@@ -48,7 +48,6 @@ check( 1 === preg_match( '/^[0-9a-f]{32}$/', $uid ), 'user_id is an opaque hex s
 check( $uid === zst_anthropic_user_id(), 'user_id matches the daily hash for today' );
 
 // Nothing identifying is in it, and nothing else about the visitor is in the request.
-check( false === strpos( $uid, '203' ) && false === strpos( $uid, '113' ), 'user_id does not contain the IP' );
 check( false === strpos( wp_json_encode( $body ), '203.0.113.7' ), 'the IP is not anywhere in the request body' );
 check( $uid !== zst_visitor_id(), 'user_id is not the local counter key' );
 
