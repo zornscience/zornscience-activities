@@ -77,10 +77,15 @@ test("pages have one CSP, no inline scripts or styles, and only the expected out
   // college uses, listed here.
   var schoolData = path.join("test-policy-checker", "data.js");
   var schoolLink = /^https:\/\/([a-z0-9-]+\.)+edu(\/[^\s"'<>]*)?$|^https:\/\/bsu\.smartcatalogiq\.com\//i;
+  // Sticker Price vs Your Price sends students to two official U.S. Department of Education sites for real numbers
+  // (plain anchors the student opens; nothing is fetched).
+  var priceFile = path.join("sticker-price-vs-your-price", "index.html");
+  var priceLinks = new Set(["https://collegescorecard.ed.gov/", "https://studentaid.gov/h/apply-for-aid/fafsa"]);
   pages.concat(siteJs).forEach(function (f) {
     (read(f).match(/https?:\/\/[^\s"'<>);]+/g) || []).forEach(function (url) {
       if (shareFiles.has(f) && shareLinks.has(url)) return;
       if (f === schoolData && schoolLink.test(url)) return;
+      if (f === priceFile && priceLinks.has(url)) return;
       assert.match(url, allowed, f + " links to " + url);
     });
   });
