@@ -658,7 +658,6 @@ html.zst-noscroll body { overflow: hidden !important; }
 .zst-chat .zst-lessons-link:hover { background: var(--zst-blue-dark); color: #fff; }
 .zst-chat .zst-gate-go[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 .zst-chat .zst-lessons p { margin: 0; font-size: 1.05em; }
-.zst-chat .zst-lessons:focus { outline: none; }
 .zst-chat .zst-lessons:focus-visible { outline: 3px solid #0b3d91; outline-offset: 4px; border-radius: 6px; }
 /* Phones: two columns of ranges, so the question, the ranges and Continue fit without scrolling. */
 @media (max-width: 560px) {
