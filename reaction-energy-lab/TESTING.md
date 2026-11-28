@@ -1,7 +1,18 @@
 # Reaction Energy Lab verification
 
-Version: 1.1.0
+Version: 1.1.1
 
+
+## Check before answers (1.1.1)
+
+Five browser tests in `tests/e2e/reaction-energy-lab.spec.js` cover the fix that withholds answers until Check:
+
+- Stoichiometry: no Calculation steps, no final q and no heading on load or after the mass, substance or reaction changes; they appear after Check and are gone again after any change or a mode switch. The Data table keeps its row throughout.
+- Energy diagram: the ΔH, Ea and exothermic or endothermic readout is hidden and empty on load and after any change to the reactant, product, peak or catalyst; it appears after the Check in Read and sketch and is cleared again after a change or a mode switch.
+- Switching to Mexican Spanish reloads the lab and returns both modes to the state before Check.
+- Before Check there is no empty box: the readout has no layout box, and the Stoichiometry answer card holds only its notes.
+
+The two older tests that read the readout and the final q now press Check first. These tests fail on 1.1.0.
 
 ## Lab bench verification (1.1.0)
 
