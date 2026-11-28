@@ -584,3 +584,92 @@ html.zst-noscroll body { overflow: hidden !important; }
   text-decoration: none;
 }
 .zst-chat .zst-bubble a.zst-link:hover { color: var(--zst-blue); }
+
+/* ---------- v1.8: age screen ---------- */
+.zst-chat.zst-locked .zst-log,
+.zst-chat.zst-locked .zst-chips,
+.zst-chat.zst-locked .zst-preview,
+.zst-chat.zst-locked .zst-voicebar,
+.zst-chat.zst-locked .zst-mic-status,
+.zst-chat.zst-locked .zst-form,
+.zst-chat.zst-locked .zst-new,
+.zst-chat.zst-locked .zst-speak-toggle { display: none !important; }
+.zst-chat:not(.zst-locked) .zst-gate,
+.zst-chat .zst-gate[hidden],
+.zst-chat .zst-gate-form[hidden],
+.zst-chat .zst-lessons[hidden],
+.zst-chat .zst-gate-error[hidden] { display: none; }
+.zst-chat .zst-gate {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 20px 16px;
+  background: linear-gradient(#fff, #f7faff);
+}
+/* Auto margins center the box and still let it scroll from the top in a short window. */
+.zst-chat .zst-gate-form,
+.zst-chat .zst-lessons { width: 100%; max-width: 440px; margin: auto; }
+.zst-chat .zst-gate fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.zst-chat .zst-gate-q { padding: 0; margin: 0 0 4px; font-size: 1.25em; font-weight: 700; color: var(--zst-ink); }
+.zst-chat .zst-gate-help { margin: 0 0 14px; font-size: 0.92em; color: var(--zst-muted); }
+.zst-chat .zst-gate-options { display: grid; gap: 8px; }
+.zst-chat .zst-gate-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--zst-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--zst-ink);
+  cursor: pointer;
+}
+.zst-chat .zst-gate-options label:hover { border-color: var(--zst-blue); }
+.zst-chat .zst-gate-options label:has(input:checked) { border-color: var(--zst-blue); background: var(--zst-blue-soft); }
+.zst-chat .zst-gate-options input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--zst-blue); }
+.zst-chat .zst-gate-error {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--zst-error-bg);
+  color: var(--zst-error-ink);
+}
+.zst-chat .zst-gate-go,
+.zst-chat .zst-lessons-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 14px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--zst-blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.zst-chat .zst-gate-go { width: 100%; }
+.zst-chat .zst-gate-go:hover,
+.zst-chat .zst-lessons-link:hover { background: var(--zst-blue-dark); color: #fff; }
+.zst-chat .zst-gate-go[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.zst-chat .zst-lessons p { margin: 0; font-size: 1.05em; }
+.zst-chat .zst-lessons:focus { outline: none; }
+.zst-chat .zst-lessons:focus-visible { outline: 3px solid #0b3d91; outline-offset: 4px; border-radius: 6px; }
+/* Phones: two columns of ranges, so the question, the ranges and Continue fit without scrolling. */
+@media (max-width: 560px) {
+  .zst-chat .zst-gate { padding: 12px; }
+  .zst-chat .zst-gate-q { font-size: 1.12em; }
+  .zst-chat .zst-gate-help { margin-bottom: 10px; font-size: 0.86em; line-height: 1.4; }
+  .zst-chat .zst-gate-options { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .zst-chat .zst-gate-options label { gap: 8px; padding: 8px 10px; line-height: 1.25; }
+  .zst-chat .zst-gate-go, .zst-chat .zst-lessons-link { margin-top: 10px; }
+  .zst-chat .zst-gate-error { margin-top: 8px; padding: 6px 10px; font-size: 0.9em; }
+}
+@media (max-width: 300px) {
+  .zst-chat .zst-gate-options { grid-template-columns: 1fr; }
+}

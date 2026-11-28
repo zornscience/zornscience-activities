@@ -18,6 +18,7 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 * Caps on reply length, student message length, and conversation memory.
 * No logins, and conversations are not stored on the server.
 * Uncheck "Chat enabled" to pause the bot instantly.
+* Age screen before the chat opens (on by default, see 1.8.0 below). The chat endpoint refuses any request without a valid signed pass.
 
 == Photos and voice (1.1) ==
 
@@ -50,7 +51,26 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 * The microphone is hidden in browsers without speech recognition (for example Firefox). It uses the browser's own service. In Chrome and Edge the browser sends audio to its maker for transcription. ZornScience does not record or save voice, and the plugin still stores no conversations.
 * If you saved the built-in welcome messages or instructions in Settings unchanged, they upgrade on their own. Customized ones are kept as you wrote them, so add Biology to them by hand or use "Restore the built-in prompt".
 
+== Age screen (1.8) ==
+
+* Before the chat opens, visitors answer "How old are you?" with one of four ranges: Under 13, 13 to 17, 18 or older, or Prefer not to answer. None is chosen in advance, and the screen does not say which answers open the chat.
+* 13 to 17 and 18 or older: the server returns a signed pass that lasts about 24 hours. The browser keeps it (localStorage) and sends it with each question. /wp-json/zst/v1/chat refuses any request without a valid pass, before limits are counted or anything is sent to Anthropic. A pass that is missing, altered, signed by another site, expired, or claims to last longer than 24 hours is refused, and the browser shows the age question again with the student's question kept in the box.
+* Under 13 and Prefer not to answer: no pass, and a message pointing to the lessons ("Go to the lessons" links to /science/, or /es/students/ in Spanish). The browser shows that message instead of the question for about 24 hours, so reloading, New chat, or switching language does not bring the question back.
+* The server does not store the answer: no option, transient, log, or usage count holds it, and every answer leaves the same two attempt counters behind. The pass says only when it runs out. It does not say which range was chosen and the server keeps no list of passes.
+* The age endpoint (/wp-json/zst/v1/age) only accepts requests from your own site's pages and is limited to 30 answers an hour and 100 a day per visitor, counted with the same salted daily IP hash as the chat limits. Set ZST_AGE_PER_HOUR or ZST_AGE_PER_DAY in wp-config.php to change them (a school behind one IP address shares one count).
+* English and Spanish, full screen, phones, keyboard (arrow keys pick a range, Tab reaches Continue), and screen readers (a named group, a described error, focus moved to the chat or the message).
+* Settings > ZornScience Tutor > "Require age screen" turns it off. "Chat enabled" is still the switch that pauses the tutor for everyone.
+
 == Changelog ==
+
+= 1.8.0 (age screen) =
+* New: age screen before the chat, a signed 24-hour pass kept only in the browser, and /wp-json/zst/v1/chat refuses requests without one. Details in "Age screen (1.8)" above.
+* New: /wp-json/zst/v1/age, limited per visitor with the salted daily IP hash. It stores no answer.
+* New setting: "Require age screen" (on by default). Sites upgrading from 1.7.x get it switched on.
+* While the age question or the lessons message is showing, the conversation, the question box, the suggestions, New chat and read aloud are hidden.
+* Update the Student Privacy pages (/privacy/ and /es/privacy/) when this version goes live, to say the chat asks for an age range, that the answer is not stored on the server, and that the browser keeps a pass (or the lessons message) for about 24 hours.
+* The note under the chat ("The ZornScience tutor is an AI program, not a person.") and the tutor instructions are unchanged.
+
 
 = 1.7.3 (privacy) =
 * Each request to Anthropic now carries an anonymous visitor ID (metadata.user_id). It is a second scrambled version of the daily visitor hash, so it changes every day (UTC) and cannot be linked from one day to the next. It lets Anthropic act on one abusive visitor without blocking the whole site. The IP address, names and every other detail are never sent. If no ID can be made, the field is left out.
