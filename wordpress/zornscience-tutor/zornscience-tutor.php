@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.7.2
+ * Version:           1.7.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.7.2' );
+define( 'ZST_VERSION', '1.7.3' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -331,7 +331,7 @@ function zst_render_settings_page() {
 					<td>
 						<input type="number" min="1" name="per_visitor_hour" value="<?php echo esc_attr( $s['per_visitor_hour'] ); ?>" class="small-text"> per hour,
 						<input type="number" min="1" name="per_visitor_day" value="<?php echo esc_attr( $s['per_visitor_day'] ); ?>" class="small-text"> per day
-						<p class="description">Visitors are counted by a salted hash of their IP address that changes every day. The plain IP address is not stored, and counters from different days cannot be linked. No names or accounts.</p>
+						<p class="description">Visitors are counted by a salted hash of their IP address that changes every day. The plain IP address is not stored, and counters from different days cannot be linked. No names or accounts. A second scrambled version of that daily hash is sent to Anthropic with each message as an anonymous visitor ID, so Anthropic can act on abuse without blocking the whole site. The IP address itself is never sent.</p>
 					</td>
 				</tr>
 				<tr>
@@ -547,11 +547,65 @@ function zst_record_stats( $in_tokens, $out_tokens, $blocked = false, $cache_rea
  * Rate limiting
  * ---------------------------------------------------------------------- */
 
-function zst_visitor_id() {
+function zst_visitor_id( $ymd = null ) {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+	if ( null === $ymd ) {
+		$ymd = gmdate( 'Ymd' );
+	}
 	// Salted hash that changes every day (UTC), so counters from different days
 	// cannot be linked to each other. The raw IP is never stored.
-	return substr( hash_hmac( 'sha256', $ip . '|' . gmdate( 'Ymd' ), wp_salt( 'auth' ) ), 0, 20 );
+	return substr( hash_hmac( 'sha256', $ip . '|' . $ymd, wp_salt( 'auth' ) ), 0, 20 );
+}
+
+/**
+ * The opaque ID sent to Anthropic as metadata.user_id, so Anthropic can act on one
+ * abusive visitor without blocking the whole site. It is a second hash of the
+ * daily visitor hash, so it changes every UTC day, cannot be linked from one day
+ * to the next, and is not the key used for the local counters. The IP address,
+ * name and every other detail stay out of it. Returns '' when no ID can be made.
+ */
+function zst_anthropic_user_id( $ymd = null ) {
+	if ( ! isset( $_SERVER['REMOTE_ADDR'] ) || '' === $_SERVER['REMOTE_ADDR'] ) {
+		return '';
+	}
+	return substr( hash_hmac( 'sha256', 'anthropic-user|' . zst_visitor_id( $ymd ), wp_salt( 'auth' ) ), 0, 32 );
+}
+
+/**
+ * Builds the JSON body for the Messages API.
+ */
+function zst_build_request_body( $messages, $settings ) {
+	// Haiku 5.5 rejects non-default sampling parameters and assistant prefill,
+	// so the request sends only the essentials and always ends on a user turn.
+	// Prompt caching: the long, unchanging part (tutor instructions plus the
+	// site page list) is marked for caching so repeat requests read it at a
+	// tenth of the price. The top-level cache_control also caches the growing
+	// conversation. The short language note comes after the cached part.
+	$system = array(
+		array(
+			'type'          => 'text',
+			'text'          => $settings['system_prompt'],
+			'cache_control' => array( 'type' => 'ephemeral' ),
+		),
+	);
+	if ( ! empty( $settings['system_extra'] ) ) {
+		$system[] = array(
+			'type' => 'text',
+			'text' => $settings['system_extra'],
+		);
+	}
+	$body = array(
+		'model'         => $settings['model'],
+		'max_tokens'    => (int) $settings['max_tokens'],
+		'system'        => $system,
+		'messages'      => $messages,
+		'cache_control' => array( 'type' => 'ephemeral' ),
+	);
+	$uid = zst_anthropic_user_id();
+	if ( '' !== $uid ) {
+		$body['metadata'] = array( 'user_id' => $uid );
+	}
+	return $body;
 }
 
 /**
@@ -731,32 +785,7 @@ function zst_call_claude( $messages, $settings ) {
 		return new WP_Error( 'zst_no_key', 'No API key saved.' );
 	}
 
-	// Haiku 5.5 rejects non-default sampling parameters and assistant prefill,
-	// so the request sends only the essentials and always ends on a user turn.
-	// Prompt caching: the long, unchanging part (tutor instructions plus the
-	// site page list) is marked for caching so repeat requests read it at a
-	// tenth of the price. The top-level cache_control also caches the growing
-	// conversation. The short language note comes after the cached part.
-	$system = array(
-		array(
-			'type'          => 'text',
-			'text'          => $settings['system_prompt'],
-			'cache_control' => array( 'type' => 'ephemeral' ),
-		),
-	);
-	if ( ! empty( $settings['system_extra'] ) ) {
-		$system[] = array(
-			'type' => 'text',
-			'text' => $settings['system_extra'],
-		);
-	}
-	$body = array(
-		'model'         => $settings['model'],
-		'max_tokens'    => (int) $settings['max_tokens'],
-		'system'        => $system,
-		'messages'      => $messages,
-		'cache_control' => array( 'type' => 'ephemeral' ),
-	);
+	$body = zst_build_request_body( $messages, $settings );
 
 	$response = wp_remote_post(
 		ZST_API_URL,
