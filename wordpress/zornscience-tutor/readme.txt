@@ -52,6 +52,11 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 
 == Changelog ==
 
+= 1.7.3 (privacy) =
+* Each request to Anthropic now carries an anonymous visitor ID (metadata.user_id). It is a second scrambled version of the daily visitor hash, so it changes every day (UTC) and cannot be linked from one day to the next. It lets Anthropic act on one abusive visitor without blocking the whole site. The IP address, names and every other detail are never sent. If no ID can be made, the field is left out.
+* Update the Student Privacy pages (/privacy/ and /es/privacy/) when this version goes live. They said the scrambled address is used only to limit messages.
+* Tutor behavior, instructions, limits, and age handling are unchanged.
+
 = 1.7.2 (accessibility) =
 * Full screen is a named dialog. The page behind it cannot be reached with Tab, and Escape, the Exit button and the browser's Back button all return focus to the Full screen button.
 * Focus rings are dark blue (white on the blue header), at least 3:1 against what is around them.
