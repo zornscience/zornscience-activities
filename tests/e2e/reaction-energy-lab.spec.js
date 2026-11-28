@@ -6,8 +6,8 @@ const modes=['diagram','process','heating','stoich','bonds','formation','hess'];
 const base='/reaction-energy-lab/';
 test.use({reducedMotion:'reduce'});
 test('diagram values, catalyst, read and sketch misconceptions',async({page})=>{
-  await page.goto(base+'?r=120&p=180&peak=250');await expect(page.locator('#diagram-readout')).toContainText('ΔH = 60.0');await expect(page.locator('#diagram-readout')).toContainText('Ea = 130');
-  await page.locator('#catalyst').check();await expect(page.locator('#diagram-readout')).toContainText('ΔH = 60.0');await expect(page.locator('#diagram-readout')).toContainText('Ea = 91.5');
+  await page.goto(base+'?r=120&p=180&peak=250');await page.locator('#check-diagram').click();await expect(page.locator('#diagram-readout')).toContainText('ΔH = 60.0');await expect(page.locator('#diagram-readout')).toContainText('Ea = 130');
+  await page.locator('#catalyst').check();await page.locator('#check-diagram').click();await expect(page.locator('#diagram-readout')).toContainText('ΔH = 60.0');await expect(page.locator('#diagram-readout')).toContainText('Ea = 91.5');
   await page.locator('#read-dh').fill('130');await page.locator('#read-ea').fill('130');await page.locator('#check-diagram').click();await expect(page.locator('#diagram-feedback')).toContainText('peak gives Ea');
   await page.locator('#read-dh').fill('60');await page.locator('#check-diagram').click();await expect(page.locator('#diagram-feedback')).toHaveText('Correct.');
   await page.locator('#sketch-products').fill('75');await page.locator('#sketch-products').press('Tab');await page.locator('#check-sketch').click();await expect(page.locator('#sketch-feedback')).toHaveText('Correct.');
@@ -24,7 +24,7 @@ test('heating lesson example, plateau controls, particles, negative cooling and 
   await page.goto(base+'?mode=heating&mass=36&start=0&end=0&startPhase=ice&endPhase=liquid');await expect(page.locator('#heat-total')).toHaveText('Total q = 12.0 kJ');await page.locator('#play').click();await expect(page.locator('#play')).toHaveText('Pause');await page.locator('#reset-heat').click();await expect(page.locator('#heat-progress')).toHaveValue('0');
 });
 test('stoichiometry flags omitted coefficient and bond tallies flag three NH bonds',async({page})=>{
-  await page.goto(base+'?mode=stoich&rxn=h2');await expect(page.locator('#panel-stoich')).toContainText('−1.42 × 10³ kJ');await page.locator('#stoich-answer').fill('-2.84 × 10³');await page.locator('#check-stoich').click();await expect(page.locator('#stoich-feedback')).toContainText('coefficient');await page.locator('#stoich-answer').fill('−1.42 × 10³');await page.locator('#check-stoich').click();await expect(page.locator('#stoich-feedback')).toHaveText('Correct.');
+  await page.goto(base+'?mode=stoich&rxn=h2');await page.locator('#stoich-answer').fill('-2.84 × 10³');await page.locator('#check-stoich').click();await expect(page.locator('#panel-stoich')).toContainText('−1.42 × 10³ kJ');await expect(page.locator('#stoich-feedback')).toContainText('coefficient');await page.locator('#stoich-answer').fill('−1.42 × 10³');await page.locator('#check-stoich').click();await expect(page.locator('#stoich-feedback')).toHaveText('Correct.');
   await page.goto(base+'?mode=bonds&rxn=nh3');await page.locator('#broken-0').fill('1');await page.locator('#broken-1').fill('3');await page.locator('#formed-2').fill('3');await page.locator('#check-bonds').click();await expect(page.locator('#bonds-feedback')).toContainText('6 N-H');await page.locator('#formed-2').fill('6');await page.locator('#check-bonds').click();await expect(page.locator('#bonds-feedback')).toHaveText('Correct.');await expect(page.locator('#panel-bonds .zsa-re-result')).toContainText('−97');await expect(page.locator('#data-table tbody tr').nth(2).locator('td').nth(1)).toHaveText('6');await expect(page.locator('#panel-bonds .zsa-re-result sub')).toHaveText('rxn');
   await page.goto(base+'?mode=stoich&course=chem');await expect(page.locator('#panel-stoich')).not.toContainText('kJ/molrxn');
 });
@@ -197,4 +197,59 @@ test('with reduced motion the boiling bubbles hold still between updates',async(
   const after=await flask.locator('circle[fill="none"]').evaluateAll(cs=>cs.map(c=>c.getAttribute('cy')));
   const seed=await flask.locator('circle[fill="none"]').evaluateAll(cs=>cs.length);expect(seed).toBe(9);
   await page.waitForTimeout(250);expect(await flask.locator('circle[fill="none"]').evaluateAll(cs=>cs.map(c=>c.getAttribute('cy')))).toEqual(after);
+});
+test('stoichiometry steps and final q appear only after Check and clear on any change',async({page})=>{
+  const steps=page.locator('#panel-stoich .zsa-re-result'),title=page.getByRole('heading',{name:'Calculation steps'}),table=page.locator('#data-table tbody tr');
+  await page.goto(base+'?mode=stoich&rxn=h2');
+  await expect(steps).toHaveCount(0);await expect(title).toBeHidden();await expect(page.locator('#panel-stoich')).not.toContainText('Convert mass to moles');
+  await expect(table).toHaveCount(1);await expect(table.first()).toContainText('−1.42');
+  await page.locator('#stoich-mass').fill('10');await page.locator('#stoich-mass').press('Tab');
+  await expect(steps).toHaveCount(0);await expect(title).toBeHidden();
+  await page.locator('#check-stoich').click();
+  await expect(title).toBeVisible();await expect(steps).toHaveCount(1);await expect(steps).toContainText('kJ');await expect(page.locator('#panel-stoich')).toContainText('1. Convert mass to moles.');
+  await page.locator('#stoich-mass').fill('20');await page.locator('#stoich-mass').press('Tab');
+  await expect(steps).toHaveCount(0);await expect(title).toBeHidden();await expect(page.locator('#stoich-feedback')).toHaveText('');
+  await page.locator('#check-stoich').click();await expect(steps).toHaveCount(1);
+  await page.locator('#substance').selectOption('1');await expect(steps).toHaveCount(0);await expect(title).toBeHidden();
+  await page.locator('#check-stoich').click();await expect(steps).toHaveCount(1);
+  await page.locator('#reaction').selectOption('ch4');await expect(page.locator('#panel-stoich .zsa-re-result')).toHaveCount(0);
+  await page.locator('#check-stoich').click();await expect(steps).toHaveCount(1);
+  await page.locator('#tab-diagram').click();await page.locator('#tab-stoich').click();await expect(steps).toHaveCount(0);await expect(title).toBeHidden();
+});
+test('stoichiometry steps are hidden again after switching to Spanish, and Check shows them',async({page})=>{
+  const steps=page.locator('#panel-stoich .zsa-re-result');
+  await page.goto(base+'?mode=stoich&rxn=h2');await page.locator('#check-stoich').click();await expect(steps).toHaveCount(1);
+  await page.locator('.zsa-languages a[lang="es-MX"]').click();await expect(page.locator('html')).toHaveAttribute('lang','es-MX');
+  await expect(page.locator('#panel-stoich')).toBeVisible();await expect(steps).toHaveCount(0);await expect(page.locator('#panel-stoich')).not.toContainText('Convierte');
+  await page.locator('#check-stoich').click();await expect(steps).toHaveCount(1);
+});
+test('energy diagram readout appears only after Check and clears on any change',async({page})=>{
+  const out=page.locator('#diagram-readout');
+  await page.goto(base+'?r=120&p=180&peak=250');
+  await expect(out).toBeHidden();await expect(out).toHaveText('');await expect(page.locator('#panel-diagram')).not.toContainText('Ea = 130');await expect(page.locator('#panel-diagram')).not.toContainText('ΔH = 60.0');
+  await expect(page.locator('#data-table tbody tr')).toHaveCount(5);
+  await page.locator('#r').fill('100');await page.locator('#r').press('Tab');await expect(out).toBeHidden();await expect(out).toHaveText('');
+  await page.locator('#check-diagram').click();await expect(out).toBeVisible();await expect(out).toContainText('ΔH = 80.0');await expect(out).toContainText('endothermic');
+  await page.locator('#p').fill('60');await page.locator('#p').press('Tab');await expect(out).toBeHidden();await expect(out).toHaveText('');await expect(page.locator('#diagram-feedback')).toHaveText('');
+  await page.locator('#check-diagram').click();await expect(out).toBeVisible();await expect(out).toContainText('exothermic');
+  await page.locator('#catalyst').check();await expect(out).toBeHidden();
+  await page.locator('#check-diagram').click();await expect(out).toContainText('Catalyst');
+  await page.locator('#peak').fill('280');await page.locator('#peak').press('Tab');await expect(out).toBeHidden();
+  await page.locator('#check-diagram').click();await expect(out).toBeVisible();
+  await page.locator('#tab-heating').click();await page.locator('#tab-diagram').click();await expect(out).toBeHidden();await expect(out).toHaveText('');
+});
+test('energy diagram readout is hidden again after switching to Spanish',async({page})=>{
+  const out=page.locator('#diagram-readout');
+  await page.goto(base+'?r=120&p=180&peak=250');await page.locator('#check-diagram').click();await expect(out).toBeVisible();
+  await page.locator('.zsa-languages a[lang="es-MX"]').click();await expect(page.locator('html')).toHaveAttribute('lang','es-MX');
+  await expect(out).toBeHidden();await expect(out).toHaveText('');
+  await page.locator('#check-diagram').click();await expect(out).toBeVisible();await expect(out).toContainText('ΔH = 60.0');
+});
+test('the answer areas leave no empty box or layout gap before Check, and exports keep their data',async({page})=>{
+  await page.goto(base+'?r=120&p=180&peak=250');
+  const out=await page.locator('#diagram-readout').boundingBox();expect(out).toBeNull();
+  await expect(page.locator('#data-table')).toContainText('Activation energy (Ea)');
+    await page.goto(base+'?mode=stoich&rxn=h2');
+  expect(await page.locator('#panel-stoich .zsa-re-layout > section').nth(1).evaluate(n=>Array.from(n.children).filter(c=>c.getBoundingClientRect().height>0).map(c=>c.tagName+(c.className||'')))).toEqual(['P']);
+  await expect(page.locator('#data-table tbody tr')).toHaveCount(1);
 });
