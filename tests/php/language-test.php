@@ -228,6 +228,7 @@ check( false !== strpos( $out, '<a href="/science/chemistry/unit-2-quantum/"><sp
 check( false !== strpos( $out, '<a href="/teaching/virtual-labs/chemistry/"><span>Química</span></a>' ), 'fixed labels translate even on English links' );
 check( false !== strpos( $out, '<summary>Buscar</summary>' ) && false !== strpos( $out, 'placeholder="Busca lecciones, laboratorios y temas"' ), 'search translated' );
 check( false !== strpos( $out, '← Todas las unidades de Química' ), 'back link translated' );
+check( false !== strpos( zs_lang_translate_ui( '<p class="zs-back-link"><a href="https://zornscience.org/es/science/biology/">&larr; All Biology Units</a></p>' ), '>← Todas las unidades de Biología</a>' ), 'Biology back link translated' );
 check( false !== strpos( $out, 'wp-block-pages-list__item current-menu-item"><a class="wp-block-pages-list__item__link" href="https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/" aria-current="page">Iones</a>' ), 'current sidebar item marked, title Spanish' );
 check( false !== strpos( $out, 'href="https://zornscience.org/science/chemistry/unit-1-atomic-structure/average-atomic-mass/">Average Atomic Mass</a>' ), 'sidebar falls back to English for unpublished lesson' );
 check( false !== strpos( $out, '<a href="https://zornscience.org/es/science/chemistry/">Química</a> · Estructura atómica</p>' ), 'lesson label in Spanish' );
