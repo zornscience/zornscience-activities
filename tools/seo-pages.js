@@ -209,6 +209,10 @@ module.exports = {
     en: "Pick starting moles of two reactants, watch molecules pair up into products, and see the excess reactant left over when the limiting one runs out.",
     es: "Elige los moles iniciales de dos reactivos, observa cómo forman productos y ve qué reactivo sobra cuando se acaba el reactivo limitante."
   },
+  "isotope-lab": {
+    en: "Weigh and sort atoms of a made-up element by isotope, find percent abundance and calculate average atomic mass in this free Chemistry virtual lab.",
+    es: "Pesa y clasifica átomos de un elemento ficticio por isótopo, halla la abundancia porcentual y calcula la masa atómica promedio en este laboratorio virtual."
+  },
   "metals-lab": {
     en: "Investigate three unknown solids with realistic lab equipment. Explore luster, malleability, conductivity, and reactions with hydrochloric acid.",
     es: "Investiga tres sólidos desconocidos con equipo de laboratorio realista. Explora su brillo, maleabilidad, conductividad y reacción con ácido clorhídrico."

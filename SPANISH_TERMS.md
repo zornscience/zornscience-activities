@@ -4101,3 +4101,31 @@ Source check (November 29, 2026): the live Spanish lessons 9.5 Transcripción, 9
 | a short or scrambled chain | una cadena corta o revuelta | ZornScience 9.7 ("Una proteína más corta o revuelta") | |
 | Mutate (progress track) | Mutar | Plain wording, matches Transcribir and Traducir | |
 | DNA and Gene Expression (landing page topic) | ADN y expresión génica | Style Kit Appendix A (Unit 9) | |
+
+## Isotope Sorting Lab (isotope-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in isotope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) match Pedigree Detective. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: isótopo, número de masa, masa atómica promedio, muestra, balanza, tabla periódica, cifras significativas, espectrómetro de masas, notación con guion (Zo-84). Terms from the live Spanish lesson Masa atómica promedio: abundancia porcentual, promedio ponderado, promedio simple, término, planteamiento (Style Kit "conversion setup").
+
+Source check (November 29, 2026): the live Spanish lesson Masa atómica promedio on zornscience.org was read directly. The other sources were found through web search results; the build environment could not open openstax.org, nuevaescuelamexicana.sep.gob.mx, blogs.ugto.mx, espanol.libretexts.org, the RAE or Fundéu pages directly, so wording quoted from them may be paraphrased by the search tool. Rows marked limited check should be rechecked.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Isotope Sorting Lab (title) | Laboratorio de clasificación de isótopos (lab pages: Laboratorio virtual de clasificación de isótopos) | Noun-phrase title (Style Kit section 5), like Laboratorio de muestreo de poblaciones; clasificación as below | |
+| sort / sorting | clasificar / clasificación | SEP Nueva Escuela Mexicana ("Clasifiquemos en sólidos, líquidos y gaseosos"); LEGO Education Spanish lessons ("Crear una máquina clasificadora", "Clasificar para reciclar"); "Clasificación de frijoles" (GreatSchools, Spanish). Mexican waste rules use separación for sorting trash. | |
+| bin (one per isotope) | recipiente | Mexican regulations define contenedor as "el recipiente destinado al depósito de los residuos" (SEDEMA CDMX, NADF-024-AMBT-2013), so recipiente is the general word and contenedor has a waste sense. Charola is a flat tray, kept for the sample tray. No science activity found that names its sorting bins. | limited check |
+| sample tray | charola de la muestra | charola is the Mexican word for a tray (Larousse; the unpublished Penny Isotope Lab used charola) | |
+| pan (of a balance) | platillo | Standard name of the balance pan | |
+| percent abundance | abundancia porcentual | ZornScience Masa atómica promedio (live page); OpenStax Química 2e exercises; LibreTexts Español ("equivalente decimal de su abundancia porcentual"); Universidad de Guanajuato, Clase digital 8. Khan Academy en español and UNAM Facultad de Química guides say abundancia relativa (Style Kit "relative abundance"). | |
+| decimal abundance | abundancia en forma decimal | Universidad de Guanajuato ("abundancia (en forma decimal)"); the live lesson says "Usa la abundancia como decimal" and "abundancia decimal". LibreTexts Español (CK-12, Malik) and Ciencias de Joseleg call it abundancia fraccionaria (fraccional). En forma decimal keeps the lesson's word and is clear for students. | limited check |
+| weighted average | promedio ponderado | ZornScience Masa atómica promedio; Khan Academy en español video "Masa atómica promedio"; Universidad de Guanajuato; OpenStax Química 2e 2.3; LibreTexts Español (CK-12) 4.20; SEP DGETA Química I. Guanajuato also says media ponderada. | |
+| simple average | promedio simple | ZornScience Masa atómica promedio; Mextudia (Mexico). Universidad de Guanajuato says promedio aritmético; a UNAM thesis says media aritmética. | |
+| atomic mass unit (amu) | amu (unidad de masa atómica) | Kept as amu, the symbol on the live Spanish lesson, under Style Kit section 4 (unit symbols are not translated). Mexican sources write uma (UNAM course notes, UNAM Facultad de Ingeniería, Universidad de Guanajuato) or u (SEP Nueva Escuela Mexicana secundaria). Recorded here so a future change to uma is made on the lessons and the lab together. | |
+| made-up element | elemento ficticio | Eduteka ("un nuevo elemento químico ficticio"); edtk.co lesson plan ("inventará un elemento ficticio"); CCFP Rosario ("elementos ficticios"). Fisicoquimica56 says elemento imaginario. No Mexican source found. | limited check |
+| balance reading | lectura (de la balanza) | Universidad Veracruzana balance instructions ("una vez tomada la lectura"); the UNAM Facultad de Química manual says indicación | limited check |
+| count (noun, a tally) | conteo | RAE DLE (conteo: cuenta, acción de contar; used in América); chemistry texts say número de átomos, used for the box label | |
+| made-up element names | zornio, quintio, vexio, lumenio, kalorio, nebulio | Spanish element names end in -io and are lowercase (sodio, magnesio) | |
+| lab robot | robot del laboratorio | Plain wording | |
+| sentence starter | inicio de oración | Plain wording; Style Kit has marco de oración for sentence frames | |
+| look inside (a bin) | ver adentro | Plain Mexican wording (adentro, not dentro) | |
+| key 1 (keyboard key) | tecla 1 | | |
+| Isotopes and atomic mass (landing page topic) | Isótopos y masa atómica | | |
