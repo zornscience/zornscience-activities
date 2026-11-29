@@ -87,6 +87,7 @@ reaction-energy-lab/      Reaction Energy Lab, v1.1.1 (a ball that rides the ene
 free-energy-lab/          Free Energy Lab, v1.1.0 (a phase chamber from solid to gas with temperature, a shaded ΔG versus T chart and a ΔG° to K mixture view; entropy, Gibbs free energy, temperature, K, kinetic control, dissolving and coupling; English and Mexican Spanish)
 chemical-bonding-lab/      Chemical Bonding Lab, v1.1.4 (four unknown solids tested for appearance, conductivity, melting, solubility and malleability; English and Mexican Spanish)
 molar-mass-trap-lab/       The Molar Mass Trap Lab, v1.2.2 (wax paper, steel shot and five mixtures, with data recorded on the lab worksheet; English and Mexican Spanish)
+nuclear-stability/         Nuclear Stability Model, v1.0.0 (add and remove protons and neutrons; stable, radioactive or a new element; band of stability chart for Z = 1 to 20; six challenges; English and Mexican Spanish)
 isotope-lab/               Isotope Sorting Lab, v1.0.0 (weigh about 100 atoms of a made-up element, sort them into three isotope bins, then percent abundance and the weighted average step by step, bigger samples and reflection; English and Mexican Spanish)
 metals-lab/                Metals, Nonmetals & Metalloids Lab, v1.1.4 (classify three unknown solids from physical and chemical evidence; English and Mexican Spanish)
 iodine-clock-lab/          Iodine Clock Lab, v1.1.4 (concentration and temperature trials with a timed blue endpoint and a 20-second challenge; English and Mexican Spanish)

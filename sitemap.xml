@@ -601,6 +601,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/net-ionic-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/nuclear-stability/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/nuclear-stability/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/nuclear-stability/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/nuclear-stability/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/nuclear-stability/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/nuclear-stability/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/nuclear-stability/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/nuclear-stability/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/pendulum-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/pendulum-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/pendulum-lab/?lang=es"/>
