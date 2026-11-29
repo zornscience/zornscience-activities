@@ -204,6 +204,11 @@ body:has(.zsa-iso) {background:#eef2f7;}
 .zsa-iso-copystatus {font-size:15px; color:var(--iso-green); min-height:1.4em;}
 /* About this model */
 .zsa-iso > .zsa-iso-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--iso-line); border-radius:12px;}
+/* Lab check (?check=1, ../shared/zsa-labcheck.css): below the bench and task card, above About this model. */
+.zsa-iso-checkmount {margin-top:18px; min-width:0;}
+.zsa-iso-checkmount:empty {display:none;}
+.zsa-iso-checkmount .zsa-labcheck {margin:0; background:white; border-color:var(--iso-line); border-radius:12px;}
+.zsa-iso-checkmount .zsa-labcheck h2 {font-size:1.15rem;}
 @media (max-width:480px) {
   .zsa-iso {padding-left:10px; padding-right:10px;}
   .zsa-iso-bench {padding:10px;}
