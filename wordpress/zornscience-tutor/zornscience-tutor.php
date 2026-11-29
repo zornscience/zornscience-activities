@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.7.3
+ * Version:           1.8.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.7.3' );
+define( 'ZST_VERSION', '1.8.0' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -28,6 +28,15 @@ define( 'ZST_MAX_BODY_BYTES', 4500000 );
 define( 'ZST_MAX_MESSAGES', 100 );
 define( 'ZST_MAX_IMAGE_EDGE', 3072 );
 define( 'ZST_MAX_IMAGE_PIXELS', 9500000 );
+// Age screen. A pass lasts about 24 hours and lives only in the visitor's browser. The age endpoint is limited per
+// visitor (the same salted daily IP hash as the chat limits). Either limit can be set in wp-config.php.
+define( 'ZST_AGE_TTL', 86400 );
+if ( ! defined( 'ZST_AGE_PER_HOUR' ) ) {
+	define( 'ZST_AGE_PER_HOUR', 30 );
+}
+if ( ! defined( 'ZST_AGE_PER_DAY' ) ) {
+	define( 'ZST_AGE_PER_DAY', 100 );
+}
 
 /**
  * The Anthropic API key. A ZST_API_KEY constant in wp-config.php wins over the
@@ -50,6 +59,7 @@ function zst_api_key() {
 function zst_defaults() {
 	return array(
 		'enabled'            => 1,
+		'age_gate'           => 1,
 		'model'              => 'claude-haiku-5-5',
 		'bot_name'           => 'ZornScience Tutor',
 		'welcome'            => "Hey there! I'm the ZornScience Tutor. Stuck on a chemistry, physics, or biology problem? Tell me what you're working on and how far you've gotten, and we'll figure it out together.",
@@ -165,6 +175,7 @@ function zst_handle_save_settings() {
 	$out = array();
 
 	$out['enabled']          = empty( $in['enabled'] ) ? 0 : 1;
+	$out['age_gate']         = empty( $in['age_gate'] ) ? 0 : 1;
 	$out['model']            = sanitize_text_field( $in['model'] ?? $def['model'] );
 	$out['bot_name']         = sanitize_text_field( $in['bot_name'] ?? $def['bot_name'] );
 	$out['welcome']          = sanitize_textarea_field( $in['welcome'] ?? $def['welcome'] );
@@ -306,6 +317,11 @@ function zst_render_settings_page() {
 					<th scope="row">Chat enabled</th>
 					<td><label><input type="checkbox" name="enabled" value="1" <?php checked( $s['enabled'], 1 ); ?>> Turn the tutor on for visitors</label>
 					<p class="description">Uncheck to pause the bot instantly. Visitors will see a "taking a break" message.</p></td>
+				</tr>
+				<tr>
+					<th scope="row">Require age screen</th>
+					<td><label><input type="checkbox" name="age_gate" value="1" <?php checked( $s['age_gate'], 1 ); ?>> Ask visitors for their age range before the chat opens</label>
+					<p class="description">On by default. Visitors choose Under 13, 13 to 17, 18 or older, or Prefer not to answer. The chat opens only for 13 to 17 and 18 or older. Everyone else sees a message pointing to the lessons and is not asked again in that browser for about 24 hours. The answer is not saved on the server. The browser keeps a signed pass for about 24 hours, and the chat refuses requests without a valid one. To pause the tutor for everyone, use "Chat enabled" above.</p></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="zst_api_key">Anthropic API key</label></th>
@@ -475,6 +491,9 @@ function zst_t( $text ) {
 		'The tutor is very busy right now. Please wait a moment and try again.' => 'El tutor está muy ocupado ahora. Espera un momento e inténtalo de nuevo.',
 		'Something went wrong on my end. Please try again in a minute.' => 'Algo salió mal de mi lado. Inténtalo de nuevo en un minuto.',
 		'That message is too long. Please keep it under %d characters.' => 'Ese mensaje es demasiado largo. Escribe menos de %d caracteres, por favor.',
+		'Please answer the age question to use the chat.' => 'Responde la pregunta sobre tu edad para usar el chat.',
+		'Please choose one of the options.' => 'Elige una de las opciones, por favor.',
+		'Too many tries for now. Please wait a while and try again.' => 'Demasiados intentos por ahora. Espera un rato e inténtalo de nuevo.',
 	);
 	return isset( $es[ $text ] ) ? $es[ $text ] : $text;
 }
@@ -987,6 +1006,15 @@ function zst_register_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'zst_rest_chat',
+			'permission_callback' => '__return_true', // Public by design; protected by origin check, the age pass and rate limits.
+		)
+	);
+	register_rest_route(
+		'zst/v1',
+		'/age',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'zst_rest_age',
 			'permission_callback' => '__return_true', // Public by design; protected by origin check and rate limits.
 		)
 	);
@@ -1026,6 +1054,130 @@ function zst_sign_reply( $text ) {
 
 function zst_reply_sig_ok( $m ) {
 	return isset( $m['sig'] ) && is_string( $m['sig'] ) && hash_equals( zst_sign_reply( $m['content'] ), $m['sig'] );
+}
+
+/* -------------------------------------------------------------------------
+ * Age screen
+ *
+ * The visitor picks an age range. The server checks it once and keeps nothing:
+ * no option, transient, log or counter holds the answer. For 13 to 17 and 18 or
+ * older it returns a signed pass that the browser keeps for about 24 hours and
+ * sends with each chat request. The pass says only "allowed until this time".
+ * It does not say which range was picked and is not tied to the visitor.
+ * ---------------------------------------------------------------------- */
+
+/** The answers the screen offers, and whether each one opens the chat. */
+function zst_age_answers() {
+	return array(
+		'under-13'  => false,
+		'13-17'     => true,
+		'18-plus'   => true,
+		'no-answer' => false,
+	);
+}
+
+function zst_age_sig( $exp, $nonce ) {
+	return hash_hmac( 'sha256', 'zst_age|1|' . $exp . '|' . $nonce, wp_salt( 'auth' ) );
+}
+
+/** A new pass: "1.<expiry, Unix seconds>.<random>.<signature>". */
+function zst_age_token_make( $now = null ) {
+	$now   = null === $now ? time() : (int) $now;
+	$exp   = $now + ZST_AGE_TTL;
+	$nonce = bin2hex( random_bytes( 8 ) );
+	return '1.' . $exp . '.' . $nonce . '.' . zst_age_sig( $exp, $nonce );
+}
+
+/**
+ * True when $token is a pass this site signed and it has not run out. A pass
+ * that claims to last longer than ZST_AGE_TTL (plus five minutes for clock
+ * differences) is refused even with a valid signature.
+ */
+function zst_age_token_ok( $token, $now = null ) {
+	if ( ! is_string( $token ) || strlen( $token ) > 200 ) {
+		return false;
+	}
+	if ( ! preg_match( '/^1\.(\d{1,12})\.([0-9a-f]{16})\.([0-9a-f]{64})\z/', $token, $m ) ) {
+		return false;
+	}
+	$now = null === $now ? time() : (int) $now;
+	$exp = (int) $m[1];
+	if ( $exp <= $now || $exp > $now + ZST_AGE_TTL + 300 ) {
+		return false;
+	}
+	return hash_equals( zst_age_sig( $m[1], $m[2] ), $m[3] );
+}
+
+/**
+ * Counts one age screen answer for this visitor, whatever the answer was, and
+ * returns true or a WP_Error when the limit is reached. Keys use the salted
+ * daily IP hash, so the plain address is never stored.
+ */
+function zst_reserve_age_attempt() {
+	$vid     = zst_visitor_id();
+	$buckets = array(
+		array( 'key' => 'zst_ah_' . $vid . '_' . gmdate( 'YmdH' ), 'limit' => (int) ZST_AGE_PER_HOUR, 'ttl' => 3600 ),
+		array( 'key' => 'zst_ad_' . $vid . '_' . gmdate( 'Ymd' ), 'limit' => (int) ZST_AGE_PER_DAY, 'ttl' => 86400 ),
+	);
+	foreach ( $buckets as $b ) {
+		if ( zst_counter_get( $b['key'] ) >= $b['limit'] ) {
+			return new WP_Error( 'zst_age_limited', zst_t( 'Too many tries for now. Please wait a while and try again.' ) );
+		}
+	}
+	$done = array();
+	foreach ( $buckets as $b ) {
+		$n      = zst_counter_add( $b['key'], 1, $b['ttl'] );
+		$done[] = $b;
+		if ( $n > $b['limit'] ) {
+			foreach ( $done as $d ) {
+				zst_counter_add( $d['key'], -1, $d['ttl'] );
+			}
+			return new WP_Error( 'zst_age_limited', zst_t( 'Too many tries for now. Please wait a while and try again.' ) );
+		}
+	}
+	return true;
+}
+
+function zst_rest_age( WP_REST_Request $request ) {
+	$settings = zst_get_settings();
+	$params   = $request->get_json_params();
+	if ( ! is_array( $params ) ) {
+		$params = array();
+	}
+	zst_lang( isset( $params['lang'] ) && is_string( $params['lang'] ) ? $params['lang'] : 'en' );
+
+	if ( empty( $settings['enabled'] ) || '' === zst_api_key() ) {
+		return new WP_REST_Response( array( 'error' => zst_t( 'The tutor is taking a break right now. Please check back later.' ) ), 503 );
+	}
+	if ( ! zst_origin_ok( $request ) ) {
+		return new WP_REST_Response( array( 'error' => zst_t( 'This chat only works on ZornScience.org.' ) ), 403 );
+	}
+	if ( strlen( (string) $request->get_body() ) > 2000 ) {
+		return new WP_REST_Response( array( 'error' => zst_t( 'Please choose one of the options.' ) ), 400 );
+	}
+
+	// Counted before the answer is read, so every answer costs the same.
+	$reserved = zst_reserve_age_attempt();
+	if ( is_wp_error( $reserved ) ) {
+		return new WP_REST_Response( array( 'error' => $reserved->get_error_message(), 'limited' => true ), 429 );
+	}
+
+	$answers = zst_age_answers();
+	$answer  = isset( $params['answer'] ) && is_string( $params['answer'] ) ? $params['answer'] : '';
+	if ( ! isset( $answers[ $answer ] ) ) {
+		return new WP_REST_Response( array( 'error' => zst_t( 'Please choose one of the options.' ) ), 400 );
+	}
+	if ( ! $answers[ $answer ] ) {
+		return new WP_REST_Response( array( 'chat' => false ), 200 );
+	}
+	return new WP_REST_Response(
+		array(
+			'chat'    => true,
+			'token'   => zst_age_token_make(),
+			'expires' => time() + ZST_AGE_TTL,
+		),
+		200
+	);
 }
 
 /**
@@ -1092,6 +1244,11 @@ function zst_rest_chat( WP_REST_Request $request ) {
 
 	if ( ! zst_origin_ok( $request ) ) {
 		return new WP_REST_Response( array( 'error' => zst_t( 'This chat only works on ZornScience.org.' ) ), 403 );
+	}
+
+	// No valid age pass, no chat. Checked before any limit is counted or the API is called.
+	if ( ! empty( $settings['age_gate'] ) && ! zst_age_token_ok( $params['eligibility'] ?? null ) ) {
+		return new WP_REST_Response( array( 'error' => zst_t( 'Please answer the age question to use the chat.' ), 'needsAge' => true ), 403 );
 	}
 
 	if ( strlen( (string) $request->get_body() ) > ZST_MAX_BODY_BYTES ) {
@@ -1273,11 +1430,20 @@ function zst_shortcode( $atts ) {
 		// [zornscience_tutor lang="es"] on the Spanish tutor page starts the widget in Spanish. A student's own
 		// choice (the English / Español buttons) still wins on later visits.
 		'startLang'    => ( is_array( $atts ) && isset( $atts['lang'] ) && 'es' === $atts['lang'] ) ? 'es' : '',
+		// Age screen ("Require age screen" in Settings). The browser keeps the pass; the server keeps nothing.
+		'ageGate'      => ! empty( $s['age_gate'] ),
+		'ageEndpoint'  => esc_url_raw( rest_url( 'zst/v1/age' ) ),
+		'lessonsUrl'   => esc_url_raw( home_url( '/science/' ) ),
+		'lessonsUrlEs' => esc_url_raw( home_url( '/es/students/' ) ),
 	);
+	$gated = ! empty( $s['age_gate'] );
+	static $instance = 0;
+	$instance++;
+	$gid = 'zst-age-' . $instance;
 
 	ob_start();
 	?>
-	<div class="zst-chat" data-zst-chat data-zst-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+	<div class="zst-chat<?php echo $gated ? ' zst-locked' : ''; ?>" data-zst-chat data-zst-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 		<div class="zst-header">
 			<div class="zst-avatar" aria-hidden="true"></div>
 			<div class="zst-title">
@@ -1298,6 +1464,28 @@ function zst_shortcode( $atts ) {
 			<label for="zst-voice" data-zst-i18n="voice">Voice</label>
 			<select id="zst-voice" data-zst-voice></select>
 		</div>
+		<?php if ( $gated ) : ?>
+		<div class="zst-gate" data-zst-gate>
+			<form class="zst-gate-form" data-zst-gate-form novalidate>
+				<fieldset aria-describedby="<?php echo esc_attr( $gid ); ?>-help">
+					<legend class="zst-gate-q" data-zst-i18n="ageQuestion">How old are you?</legend>
+					<p class="zst-gate-help" id="<?php echo esc_attr( $gid ); ?>-help" data-zst-i18n="ageHelp">Choose the range that fits you. Your answer is not saved on our server and is not sent to Anthropic.</p>
+					<div class="zst-gate-options">
+						<label><input type="radio" name="<?php echo esc_attr( $gid ); ?>" value="under-13"> <span data-zst-i18n="ageUnder13">Under 13</span></label>
+						<label><input type="radio" name="<?php echo esc_attr( $gid ); ?>" value="13-17"> <span data-zst-i18n="age13to17">13 to 17</span></label>
+						<label><input type="radio" name="<?php echo esc_attr( $gid ); ?>" value="18-plus"> <span data-zst-i18n="age18plus">18 or older</span></label>
+						<label><input type="radio" name="<?php echo esc_attr( $gid ); ?>" value="no-answer"> <span data-zst-i18n="ageNoAnswer">Prefer not to answer</span></label>
+					</div>
+				</fieldset>
+				<p class="zst-gate-error" id="<?php echo esc_attr( $gid ); ?>-error" data-zst-gate-error hidden></p>
+				<button type="submit" class="zst-gate-go" data-zst-gate-go data-zst-i18n="ageContinue">Continue</button>
+			</form>
+			<div class="zst-lessons" data-zst-lessons tabindex="-1" hidden>
+				<p data-zst-i18n="lessonsOnly">Thanks for answering. The tutor chat is not available here, but all the lessons and practice activities on ZornScience.org are open to you.</p>
+				<a class="zst-lessons-link" data-zst-lessons-link data-zst-i18n="lessonsLink" href="<?php echo esc_url( home_url( '/science/' ) ); ?>">Go to the lessons</a>
+			</div>
+		</div>
+		<?php endif; ?>
 		<div class="zst-log" data-zst-log role="log" aria-live="polite" aria-label="Conversation with the tutor" tabindex="0"></div>
 		<div class="zst-chips" data-zst-chips>
 			<button type="button" data-zst-chip="I'm stuck on a stoichiometry problem. Can you help me get started?">Stuck on stoichiometry</button>

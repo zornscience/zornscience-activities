@@ -15,7 +15,8 @@ function wp_register_style() {}
 function wp_register_script() {}
 function wp_enqueue_style() {}
 function wp_enqueue_script() {}
-function get_option( $k, $d = false ) { return $d; }
+// Third argument "nogate" prints the widget with "Require age screen" turned off.
+function get_option( $k, $d = false ) { return ( 'zst_settings' === $k && isset( $GLOBALS['argv'][3] ) && 'nogate' === $GLOBALS['argv'][3] ) ? array( 'age_gate' => 0 ) : $d; }
 function wp_parse_args( $a, $d ) { return array_merge( $d, $a ); }
 function rest_url( $p ) { return $GLOBALS['zst_origin'] . '/wp-json/' . $p; }
 function home_url( $p = '' ) { return $GLOBALS['zst_origin'] . $p; }
@@ -27,5 +28,5 @@ function esc_html( $t ) { return htmlspecialchars( $t, ENT_QUOTES ); }
 function wp_json_encode( $v ) { return json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); }
 
 require dirname( __DIR__, 2 ) . '/wordpress/zornscience-tutor/zornscience-tutor.php';
-// Second argument "es" prints the markup of [zornscience_tutor lang="es"].
-echo zst_shortcode( isset( $argv[2] ) ? array( 'lang' => $argv[2] ) : array() );
+// Second argument "es" prints the markup of [zornscience_tutor lang="es"] ("en" or "-" for the default).
+echo zst_shortcode( isset( $argv[2] ) && 'es' === $argv[2] ? array( 'lang' => 'es' ) : array() );
