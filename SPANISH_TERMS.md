@@ -4129,3 +4129,17 @@ Source check (November 29, 2026): the live Spanish lesson Masa atómica promedio
 | look inside (a bin) | ver adentro | Plain Mexican wording (adentro, not dentro) | |
 | key 1 (keyboard key) | tecla 1 | | |
 | Isotopes and atomic mass (landing page topic) | Isótopos y masa atómica | | |
+
+## Nuclear Stability Model (nuclear-stability 1.0.0)
+
+Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Nuclear Stability Model (title) | Modelo de estabilidad nuclear | Noun-phrase title; estabilidad nuclear from the Style Kit | |
+| Build a nucleus / Check my nucleus | Construye un núcleo / Revisar mi núcleo | Plain wording | |
+| Challenges / Challenge 1 of 6 | Retos / Reto 1 de 6 | Plain wording | |
+| Neutrons per proton | Neutrones por protón | Plain wording | |
+| New element: {element}. | Elemento nuevo: {element}. | Plain wording | |
+| Virtual model | Modelo virtual | Plain wording | |
+| Nuclear stability (landing page topic) | Estabilidad nuclear | Style Kit section 6 | |
