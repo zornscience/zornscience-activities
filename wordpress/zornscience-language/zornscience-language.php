@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.2
+ * Version: 1.3.3
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.2' );
+define( 'ZS_LANG_VERSION', '1.3.3' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -71,12 +71,34 @@ function zs_lang_ui_strings() {
 	);
 }
 
-/* Attribute text on Spanish pages (search box and similar). */
+/*
+ * Attribute text on Spanish pages: the search box, and the labels screen readers read for the header,
+ * the phone menu and the menu's submenu buttons. "ariaLabel" is the phone menu dialog's label, which the
+ * navigation block keeps in its data-wp-context JSON.
+ */
 function zs_lang_attr_strings() {
 	return array(
-		'placeholder="Search lessons, labs, topics"' => 'placeholder="Busca lecciones, laboratorios y temas"',
-		'aria-label="Search ZornScience"'            => 'aria-label="Buscar en ZornScience"',
-		'aria-label="Search"'                        => 'aria-label="Buscar"',
+		'placeholder="Search lessons, labs, topics"'   => 'placeholder="Busca lecciones, laboratorios y temas"',
+		'aria-label="Search ZornScience"'              => 'aria-label="Buscar en ZornScience"',
+		'aria-label="Search"'                          => 'aria-label="Buscar"',
+		'aria-label="Open menu"'                       => 'aria-label="Abrir menú"',
+		'aria-label="Close menu"'                      => 'aria-label="Cerrar menú"',
+		'"ariaLabel":"Menu"'                           => '"ariaLabel":"Menú"',
+		'aria-label="Shop ZornScience merchandise"'    => 'aria-label="Tienda de ZornScience"',
+		'aria-label="Navigation"'                      => 'aria-label="Navegación"',
+		'aria-label="Mobile Navigation"'               => 'aria-label="Navegación móvil"',
+		'aria-label="Lessons submenu"'                 => 'aria-label="Submenú de Lecciones"',
+		'aria-label="Chemistry submenu"'               => 'aria-label="Submenú de Química"',
+		'aria-label="AP Chemistry submenu"'            => 'aria-label="Submenú de Química AP"',
+		'aria-label="Physics submenu"'                 => 'aria-label="Submenú de Física"',
+		'aria-label="Biology submenu"'                 => 'aria-label="Submenú de Biología"',
+		'aria-label="Quantitative Skills submenu"'     => 'aria-label="Submenú de Habilidades cuantitativas"',
+		'aria-label="Students submenu"'                => 'aria-label="Submenú de Estudiantes"',
+		'aria-label="Teachers submenu"'                => 'aria-label="Submenú de Maestros"',
+		'aria-label="Virtual Labs submenu"'            => 'aria-label="Submenú de Laboratorios virtuales"',
+		'aria-label="Physical Labs submenu"'           => 'aria-label="Submenú de Laboratorios presenciales"',
+		'aria-label="Classroom Strategies submenu"'    => 'aria-label="Submenú de Estrategias para el aula"',
+		'aria-label="About submenu"'                   => 'aria-label="Submenú de Acerca de"',
 	);
 }
 
