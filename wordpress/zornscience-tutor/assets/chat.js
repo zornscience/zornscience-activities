@@ -6,6 +6,9 @@
   var STORE_KEY = 'zst_chat_v1';
   var SPEAK_KEY = 'zst_speak_v1';
   var LANG_KEY = 'zst_lang_v1';
+  // The age screen's result, kept only in this browser: {t: signed pass} or {lessons: time it ends, in ms}.
+  var AGE_KEY = 'zst_age_v1';
+  var AGE_HOLD_MS = 24 * 60 * 60 * 1000;
   var MAX_IMG_EDGE = 1568;
 
   /* ---------- Interface text in English and Spanish ---------- */
@@ -62,6 +65,17 @@
       transcript: 'Conversation with the tutor',
       sending: 'Sending your question. The tutor is thinking.',
       fullscreenDialog: 'ZornScience tutor, full screen',
+      ageQuestion: 'How old are you?',
+      ageHelp: 'Choose the range that fits you. Your answer is not saved on our server and is not sent to Anthropic.',
+      ageUnder13: 'Under 13',
+      age13to17: '13 to 17',
+      age18plus: '18 or older',
+      ageNoAnswer: 'Prefer not to answer',
+      ageContinue: 'Continue',
+      ageChoose: 'Please choose one of the options.',
+      ageReady: 'The chat is open. Type your question below.',
+      lessonsOnly: 'Thanks for answering. The tutor chat is not available here, but all the lessons and practice activities on ZornScience.org are open to you.',
+      lessonsLink: 'Go to the lessons',
       micLang: 'en-US',
       recLang: 'en-US'
     },
@@ -116,6 +130,17 @@
       transcript: 'Conversación con el tutor',
       sending: 'Enviando tu pregunta. El tutor está pensando.',
       fullscreenDialog: 'Tutor de ZornScience, pantalla completa',
+      ageQuestion: '¿Cuántos años tienes?',
+      ageHelp: 'Elige el rango que te corresponde. Tu respuesta no se guarda en nuestro servidor y no se envía a Anthropic.',
+      ageUnder13: 'Menos de 13',
+      age13to17: 'De 13 a 17',
+      age18plus: '18 o más',
+      ageNoAnswer: 'Prefiero no responder',
+      ageContinue: 'Continuar',
+      ageChoose: 'Elige una de las opciones, por favor.',
+      ageReady: 'El chat está abierto. Escribe tu pregunta abajo.',
+      lessonsOnly: 'Gracias por responder. El chat con el tutor no está disponible aquí, pero todas las lecciones y actividades de práctica de ZornScience.org están abiertas para ti.',
+      lessonsLink: 'Ir a las lecciones',
       micLang: 'es-US',
       recLang: 'es-MX'
     }
@@ -366,6 +391,41 @@
   function localSet(key, val) {
     try { window.localStorage.setItem(key, val); } catch (e) { /* ignore */ }
   }
+  function localDel(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- Age screen result (browser only) ---------- */
+
+  // Kept in memory too, so the screen works for the rest of the visit when storage is blocked.
+  var ageMemory = null;
+  function tokenExpiry(t) {
+    var m = /^1\.(\d{1,12})\.[0-9a-f]{16}\.[0-9a-f]{64}$/.exec(String(t || ''));
+    return m ? Number(m[1]) * 1000 : 0;
+  }
+  // 'pass' (a pass that has not run out), 'lessons' (the lessons message, for about 24 hours) or 'ask'.
+  function ageState() {
+    var v = ageMemory;
+    try { var saved = JSON.parse(localGet(AGE_KEY) || 'null'); if (saved && typeof saved === 'object') v = saved; } catch (e) { /* use memory */ }
+    var now = Date.now();
+    if (v && typeof v.t === 'string' && tokenExpiry(v.t) > now) return 'pass';
+    if (v && typeof v.lessons === 'number' && v.lessons > now && v.lessons <= now + AGE_HOLD_MS) return 'lessons';
+    if (v) ageClear();
+    return 'ask';
+  }
+  function agePass() {
+    var v = ageMemory;
+    try { var saved = JSON.parse(localGet(AGE_KEY) || 'null'); if (saved && typeof saved === 'object') v = saved; } catch (e) { /* use memory */ }
+    return v && typeof v.t === 'string' && tokenExpiry(v.t) > Date.now() ? v.t : null;
+  }
+  function ageSave(v) {
+    ageMemory = v;
+    localSet(AGE_KEY, JSON.stringify(v));
+  }
+  function ageClear() {
+    ageMemory = null;
+    localDel(AGE_KEY);
+  }
   // Chats saved before each message carried a language have none. Guess it from the words (accents, inverted
   // punctuation and common function words), and when that cannot tell, use the message before it.
   var ES_WORDS = /(?:^|[^a-záéíóúñü])(el|la|los|las|un|una|unos|unas|del|que|qué|es|en|y|para|con|por|cómo|como|cuántos|cuántas|cuál|tiene|tienen|se|su|mi|tu|no|más|hola|gracias|puedo|puedes|está|son|me|te|lo|al)(?![a-záéíóúñü])/gi;
@@ -481,6 +541,15 @@
     var fsBtn = root.querySelector('[data-zst-fs]');
     var narrowMq = window.matchMedia ? window.matchMedia('(max-width: 560px)') : null;
     var isFullscreen = false;
+    var gate = root.querySelector('[data-zst-gate]');
+    var gateForm = root.querySelector('[data-zst-gate-form]');
+    var gateError = root.querySelector('[data-zst-gate-error]');
+    var gateGo = root.querySelector('[data-zst-gate-go]');
+    var lessonsBox = root.querySelector('[data-zst-lessons]');
+    var lessonsLink = root.querySelector('[data-zst-lessons-link]');
+    var gated = !!(CFG.ageGate && gate && gateForm && CFG.ageEndpoint);
+    var gateErrorKey = null;
+    var ageBusy = false;
 
     var history = loadHistory(lang);
     var busy = false;
@@ -1020,7 +1089,7 @@
       // In: the question box on a wide screen, the Exit button on a phone (so the keyboard does not open over the
       // chat). Out: back to the button that opened it, however it was closed.
       if (on) {
-        if (!narrowMq || !narrowMq.matches) input.focus(); else if (fsBtn) fsBtn.focus();
+        if (!narrowMq || !narrowMq.matches) focusMain(); else if (fsBtn) fsBtn.focus();
       } else if (fsBtn) {
         fsBtn.focus();
       }
@@ -1102,6 +1171,122 @@
       var group = root.querySelector('[data-zst-langgroup]');
       if (group) group.setAttribute('aria-label', T('language'));
       renderChips();
+      if (lessonsLink) {
+        var lessonsUrl = lang === 'es' ? (CFG.lessonsUrlEs || CFG.lessonsUrl) : CFG.lessonsUrl;
+        if (lessonsUrl && /^https?:\/\//i.test(lessonsUrl)) lessonsLink.href = lessonsUrl;
+      }
+      if (gateError && gateErrorKey) gateError.textContent = T(gateErrorKey);
+    }
+
+    /* ----- Age screen ----- */
+
+    function radios() {
+      return gateForm ? Array.prototype.slice.call(gateForm.querySelectorAll('input[type="radio"]')) : [];
+    }
+
+    function showGateError(message, key) {
+      if (!gateError) return;
+      gateErrorKey = key || null;
+      gateError.textContent = message || '';
+      gateError.hidden = !message;
+      var fs = gateForm && gateForm.querySelector('fieldset');
+      if (fs) {
+        var help = (fs.getAttribute('aria-describedby') || '').split(' ')[0];
+        fs.setAttribute('aria-describedby', message ? help + ' ' + gateError.id : help);
+      }
+      if (message) say(message);
+    }
+
+    // Shows the chat, the age question or the lessons message, from what this browser has kept.
+    function applyGate() {
+      var state = gated ? ageState() : 'pass';
+      root.classList.toggle('zst-locked', state !== 'pass');
+      if (gate) gate.hidden = state === 'pass';
+      if (gateForm) gateForm.hidden = state !== 'ask';
+      if (lessonsBox) lessonsBox.hidden = state !== 'lessons';
+      return state;
+    }
+
+    // The control a student lands on: the question box, the chosen (or first) age option, or the lessons message.
+    function focusMain() {
+      var state = gated ? ageState() : 'pass';
+      if (state === 'pass') { input.focus(); return; }
+      if (state === 'lessons') { if (lessonsBox) lessonsBox.focus(); return; }
+      var list = radios();
+      var picked = list.filter(function (r) { return r.checked; })[0] || list[0];
+      if (picked) picked.focus();
+    }
+
+    // Asks again: clears the kept pass and any earlier choice, and shows the question.
+    function askAge(message) {
+      // The lessons message is never cleared from here, so it cannot be skipped by sending or starting a new chat.
+      if (ageState() === 'lessons') {
+        applyGate();
+        focusMain();
+        return;
+      }
+      ageClear();
+      radios().forEach(function (r) { r.checked = false; });
+      showGateError('', null);
+      applyGate();
+      focusMain();
+      if (message) say(message);
+    }
+
+    if (gated) {
+      gateForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (ageBusy) return;
+        var picked = radios().filter(function (r) { return r.checked; })[0];
+        if (!picked) {
+          showGateError(T('ageChoose'), 'ageChoose');
+          focusMain();
+          return;
+        }
+        ageBusy = true;
+        if (gateGo) gateGo.setAttribute('aria-disabled', 'true');
+        showGateError('', null);
+        fetch(CFG.ageEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ answer: picked.value, lang: lang })
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: res.ok, data: data || {} };
+            });
+          })
+          .then(function (r) {
+            if (r.ok && r.data.chat === true && tokenExpiry(r.data.token) > Date.now()) {
+              ageSave({ t: r.data.token });
+              applyGate();
+              scrollDown();
+              input.focus();
+              say(T('ageReady'));
+            } else if (r.ok && r.data.chat === false) {
+              // No pass, and no way back to the question in this browser for about 24 hours.
+              ageSave({ lessons: Date.now() + AGE_HOLD_MS });
+              history = [];
+              storeDel(STORE_KEY);
+              renderAll();
+              applyGate();
+              if (lessonsBox) lessonsBox.focus();
+            } else {
+              showGateError(r.data.error || T('genericError'), r.data.error ? null : 'genericError');
+            }
+          })
+          .catch(function () {
+            showGateError(T('noConnect'), 'noConnect');
+          })
+          .then(function () {
+            ageBusy = false;
+            if (gateGo) gateGo.removeAttribute('aria-disabled');
+          });
+      });
+      radios().forEach(function (r) {
+        r.addEventListener('change', function () { if (gateErrorKey === 'ageChoose') showGateError('', null); });
+      });
     }
 
     function setLanguage(next) {
@@ -1130,6 +1315,11 @@
         usedDefault = true;
       }
       if (!text) return;
+      // The pass ran out since the page loaded: ask again. The question stays in the box.
+      if (gated && ageState() !== 'pass') {
+        askAge();
+        return;
+      }
       if (CFG.maxChars && text.length > CFG.maxChars) {
         addBubble('bot', T('tooLong').replace('{n}', CFG.maxChars), 'zst-error');
         return;
@@ -1181,6 +1371,7 @@
         return out;
       });
       var payload = { messages: outgoing, lang: lang };
+      if (gated) payload.eligibility = agePass();
       if (image) payload.image = { media_type: image.mediaType, data: image.data };
 
       fetch(CFG.endpoint, {
@@ -1205,6 +1396,10 @@
             addBubble('bot', r.data.reply, '', null, false, reqLang);
             say('');
             speak(r.data.reply);
+          } else if (r.data && r.data.needsAge && gated) {
+            // The server did not accept the pass (it ran out, or the site's keys changed): ask again.
+            failed(r.data.error || T('genericError'), reqLang, true, true);
+            askAge(r.data.error);
           } else if (r.data && r.data.error) {
             // The server's message is in the language of the request.
             failed(r.data.error, reqLang, true, !r.data.imageLimited);
@@ -1266,6 +1461,11 @@
 
     newBtn.addEventListener('click', function () {
       if (busy) return;
+      // A new chat keeps the pass. If it ran out, the age question comes back instead.
+      if (gated && ageState() !== 'pass') {
+        askAge();
+        return;
+      }
       stopSpeaking();
       if (listening && recognizer) recognizer.abort();
       input.value = '';
@@ -1279,6 +1479,7 @@
 
     applyLanguage();
     renderAll();
+    applyGate();
   }
 
   function boot() {
