@@ -4035,3 +4035,38 @@ The bond dipoles cancel: no net dipole. | Los dipolos de enlace se cancelan: no 
 The bonds are nearly nonpolar: no net dipole. | Los enlaces son casi no polares: no hay dipolo neto.
 
 Sources that agreed (November 2026): modelo de Bohr and nivel de energía in OpenStax Química 2e (6.2 El modelo de Bohr) and the SEP Nueva Escuela Mexicana unit "¿Cómo representar los átomos?"; dipolo de enlace and dipolo neto in OpenStax Química 2e (7.6 Estructura molecular y polaridad), the Universitat de València polarity questions (uv.es/quimicajmol) and UNAM course notes (Polaridad molecular); cuñas y guiones for wedges and dashes in UNAM course notes (TRPECV y teoría del enlace de valencia) and LibreTexts en español (Fórmulas moleculares y estructuras de Lewis).
+
+## Pedigree Detective (pedigree-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in pedigree-lab/data.js. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: árbol genealógico, autosómico, dominante, recesivo, ligado al X (recesivo ligado al X), portador, genotipo, fenotipo, homocigoto, heterocigoto, alelos, probabilidad, cuadro de Punnett, afectado, AER (afirmación, evidencia, razonamiento), banco de palabras. Allele letters, genotypes (Aa, X<sup>A</sup>X<sup>a</sup>), generation labels (II-3) and numbers stay as written; percents are written 25%, as in the other Spanish activities. Before a generation I label, "y" becomes "e" (I-1 e I-2), as on the live 10.7 lesson.
+
+Source check (November 29, 2026): the live Spanish lesson 10.7 Árboles genealógicos on zornscience.org was read directly. The other sources below were found through web search results; es.khanacademy.org and espanol.libretexts.org could not be opened from the build environment, and OpenStax, SEP (CONALITEG) and UNAM course pages were not opened directly. Rows marked limited check should be rechecked against those sources.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Pedigree Detective (title) | Detective de árboles genealógicos | Noun-phrase title like Detective de la mitosis; árbol genealógico from the Style Kit | |
+| clue (evidence in the tree) | pista | ZornScience 10.7 ("Pista: dos progenitores sin el rasgo..."); estudyando.com pedigree explainer | |
+| parent (either sex) | progenitor, progenitores | ZornScience 10.7; MSD Manual en español ("un progenitor afectado"); Khan Academy genetics course on LibreTexts ("genotipos progenitores"). CK-12 on LibreTexts uses padres. | limited check |
+| key (legend of symbols) | simbología | UNAM Revista de la Facultad de Medicina, "Genética básica 1" ("simbología más frecuentemente utilizada"); UNAM FES Zaragoza Genética course plan ("Simbología"); Clínica Universidad de Navarra dictionary. The 10.7 lesson's image alt text says "Clave de los símbolos"; clave was not used because it means answer key on the site. | limited check |
+| shaded (affected symbol) | relleno | ZornScience 10.7 ("Un símbolo relleno significa que la persona tiene el rasgo"); Clínica Universidad de Navarra ("figura rellena"). Khan Academy's course on LibreTexts uses sombreado. Relleno matches the site's lesson. | limited check |
+| half shaded (carrier symbol) | medio relleno | No source found for medio relleno; one diagram software guide uses medio sombreado. Chosen to match relleno. | limited check |
+| male / female (animal families) | macho / hembra | Khan Academy course on LibreTexts ("los machos... que las hembras"). The 10.7 lesson uses hombres / mujeres for people. | limited check |
+| married into the family | entró a la familia por matrimonio | ZornScience 10.7 ("una persona que entró a la familia por matrimonio no es portadora"). Universidad de Granada problems phrase it "se casase con". | |
+| pattern (of inheritance) | patrón (patrón de herencia) | ZornScience 10.7 ("qué patrón sigue", "Halla el patrón"); Clínica Universidad de Navarra ("el patrón de herencia de un rasgo"); Osmosis en español; MedlinePlus en español | |
+| rule out | descartar | ZornScience 10.7 ("se descarta aa") | |
+| cannot tell (answer choice) | No se puede determinar | No source found with either option as an answer choice. Chosen as the usual wording for answer choices; No se puede saber was the other option. | limited check |
+| box (of a Punnett square) | casilla | ZornScience 10.7 ("tiene cuatro casillas"); Khan Academy and CK-12 on LibreTexts ("las letras en las casillas"). One LibreTexts page uses celdas. | |
+| affected / not affected | afectado / no afectado (afectada for a female) | Style Kit; MSD Manual en español ("un progenitor afectado y otro no afectado"); Khan Academy on LibreTexts ("están afectados") | |
+| has the trait / does not have the trait | tiene el rasgo / no tiene el rasgo (sin el rasgo) | ZornScience 10.7 | |
+| carrier (female) | portadora | ZornScience 10.7 ("una hija que es portadora") | |
+| first couple (generation I) | primera pareja | Plain wording | |
+| partner / new partner | pareja / nueva pareja | Plain wording | |
+| pin (mark a clue) | fijar (marca de pista) | Plain wording; chincheta and tachuela avoided | |
+| cross out | tachar | Plain wording | |
+| case / case number / case file | caso / número de caso / expediente del caso | Seed = semilla, as in the other labs | |
+| level | nivel | | |
+| family member | miembro de la familia | | |
+| son / daughter | hijo / hija | ZornScience 10.7 | |
+| bunny, fox, cat, mouse family | familia de conejos, zorros, gatos, ratones | | |
+| blue fur, a curly tail, spotted ears, long whiskers, a star-shaped nose, a white-tipped tail | pelaje azul, cola rizada, orejas con manchas, bigotes largos, nariz en forma de estrella, cola con punta blanca | Made-up traits | |
+| Heredity (landing page topic) | Herencia | Style Kit Appendix A (Unit 10) | |
