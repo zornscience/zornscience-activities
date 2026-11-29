@@ -20,6 +20,11 @@
     "bio-lessons": ["bio", "", "Biology lessons", "Lecciones de Biología (needs review)"],
     "bio-population-sampling": ["bio", "unit-2-populations/population-sampling/", "Population Sampling", "Muestreo de poblaciones (needs review)"],
     "bio-course": ["bio", "", "Biology", "Biología"],
+    // Spanish titles are the official ones in Style Kit Appendix A.
+    "bio-passive-transport": ["bio", "unit-6-cells-and-homeostasis/passive-transport/", "Passive Transport", "Transporte pasivo"],
+    "bio-enzymes": ["bio", "unit-5-molecules-of-life/enzymes/", "Enzymes", "Enzimas"],
+    "bio-punnett-squares": ["bio", "unit-10-heredity/punnett-squares/", "Punnett Squares", "Cuadros de Punnett"],
+    "bio-fermentation": ["bio", "unit-8-photosynthesis-and-respiration/fermentation/", "Fermentation", "Fermentación"],
     "bio-carbon-cycle": ["bio", "unit-1-matter-and-energy-in-ecosystems/the-carbon-cycle/", "The Carbon Cycle", "El ciclo del carbono"],
     "bio-natural-selection": ["bio", "unit-4-evolution-and-natural-selection/natural-selection/", "Natural Selection", "Selección natural (needs review)"],
     "bio-pedigrees": ["bio", "unit-10-heredity/pedigrees/", "Pedigrees", "Árboles genealógicos"],
@@ -147,7 +152,7 @@
   // Activity folder: intro (one or two short sentences) and its lessons, most specific first. On pages whose
   // root has no side padding, wrap names the class that lines the section up with the page's footer.
   var ACTIVITIES = {
-    "osmosis-lab": {lessons: ["bio-lessons"],
+    "osmosis-lab": {lessons: ["bio-passive-transport"],
       en: "Soak potato cores in six sucrose solutions, weigh them before and after, graph the percent change in mass and find the concentration where there is no net movement of water.",
       es: "Remoja cilindros de papa en seis soluciones de sacarosa, pésalos antes y después, grafica el cambio porcentual de masa y encuentra la concentración en la que no hay movimiento neto de agua."},
     "population-sampling-lab": {lessons: ["bio-population-sampling"],
@@ -156,10 +161,10 @@
     "mitosis-lab": {lessons: ["bio-lessons"],
       en: "Find the part of an onion root where cells divide, then identify and tally cells in each phase of mitosis. Turn your counts into percents and minutes.",
       es: "Encuentra la parte de una raíz de cebolla donde se dividen las células, y luego identifica y cuenta las células en cada fase de la mitosis. Convierte tus conteos en porcentajes y minutos."},
-    "enzyme-lab": {lessons: ["bio-lessons"],
+    "enzyme-lab": {lessons: ["bio-enzymes"],
       en: "Find out what makes catalase work best. Set up a fair test of temperature or pH, measure the foam, graph an optimum and zoom in on the active site.",
       es: "Descubre qué hace que la catalasa funcione mejor. Prepara una prueba justa de temperatura o pH, mide la espuma, grafica el óptimo y observa el sitio activo."},
-    "fruit-fly-genetics-lab": {lessons: ["bio-course"],
+    "fruit-fly-genetics-lab": {lessons: ["bio-punnett-squares"],
       en: "Breed fruit flies to follow wing shape and eye color. Build Punnett squares, compare predictions with offspring counts, and use a test cross to find a hidden genotype.",
       es: "Cruza moscas de la fruta para seguir la forma de las alas y el color de los ojos. Construye cuadros de Punnett, compara predicciones con conteos de descendientes y usa una cruza de prueba para encontrar un genotipo oculto."},
     "pedigree-lab": {lessons: ["bio-pedigrees"],
@@ -177,7 +182,7 @@
     "btb-carbon-cycle-lab": {lessons: ["bio-photosynthesis"],
       en: "Find out if spinach adds or removes carbon dioxide. Prepare green bromothymol blue, set up three tubes, predict their colors, then watch 24 hours of change.",
       es: "Descubre si la espinaca agrega o quita dióxido de carbono. Prepara azul de bromotimol verde, arma tres tubos, predice sus colores y observa 24 horas de cambio."},
-    "yeast-fermentation-lab": {lessons: ["bio-photosynthesis"],
+    "yeast-fermentation-lab": {lessons: ["bio-fermentation"],
       en: "Feed yeast four foods and measure the gas they make with balloons. Find out which sugars yeast can use, where the carbon dioxide comes from, and why more sugar stops helping.",
       es: "Alimenta a la levadura con cuatro alimentos y mide con globos el gas que produce. Descubre qué azúcares puede usar, de dónde viene el dióxido de carbono y por qué más azúcar deja de ayudar."},
     "act": {lessons: ["act-prep"], wrap: "zsa-act-wrap",

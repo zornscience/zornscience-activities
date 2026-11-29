@@ -161,6 +161,8 @@
 
   // ---------- Static text, language, links ----------
   document.title = t("title") + " | ZornScience";
+  // The shared language module swaps the search description and canonical link for a Spanish page.
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: shared => { if (shared.head) shared.head(lang); }}}));
   if (lang === "es") {
     document.documentElement.lang = "es-MX";
     root.querySelectorAll("[data-fy-t]").forEach(node => { node.textContent = t(node.getAttribute("data-fy-t")); });

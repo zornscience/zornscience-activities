@@ -982,6 +982,8 @@
   function translateStatic() {
     document.documentElement.lang = lang === "es" ? "es-MX" : "en";
     document.title = t("title") + " | ZornScience";
+    // The shared language module swaps the search description and canonical link for a Spanish page.
+    root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: shared => { if (shared.head) shared.head(lang); }}}));
     root.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = t(node.getAttribute("data-i18n")); });
     root.querySelectorAll("[data-i18n-label]").forEach(node => { node.setAttribute("aria-label", t(node.getAttribute("data-i18n-label"))); });
     if (data.SPANISH_PUBLISHED) {

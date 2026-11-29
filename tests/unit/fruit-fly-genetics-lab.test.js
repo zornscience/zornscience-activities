@@ -241,11 +241,12 @@ test("genetics: English and Spanish have the same keys and slots, no dashes, and
   [...html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]+)</g)].forEach(([, key, text]) => assert.equal(text, en[key], key));
 });
 
-test("genetics: the Spanish stays unpublished until it is proofread", () => {
-  assert.equal(content.SPANISH_PUBLISHED, false, "flip only after the Spanish is proofread, and update this test, tools/seo-pages.js and home.js");
+test("genetics: the Spanish is published (proofread Nov 28, 2026) and the search tags know it", () => {
+  assert.equal(content.SPANISH_PUBLISHED, true);
   const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
-  assert.doesNotMatch(html, /zsa-i18n\.js|hreflang="es"/);
-  assert.equal(require("../../tools/seo-pages.js")["fruit-fly-genetics-lab"].es, null);
+  assert.match(html, /zsa-i18n\.js/);
+  assert.match(html, /hreflang="es"/);
+  assert.equal(typeof require("../../tools/seo-pages.js")["fruit-fly-genetics-lab"].es, "string");
 });
 
 test("genetics: student copy identifies the seeded offspring as simulated", () => {
