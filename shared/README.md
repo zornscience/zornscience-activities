@@ -17,6 +17,9 @@ shared/
   zsa-codes.js        completion codes: the activity registry, writing and reading codes
   zsa-about.js        "About this activity": each activity's intro and related lesson links (English and Mexican Spanish)
   zsa-about.css       styles for that section, in the page's own colors
+  zsa-labkit.js       the seeded Biology labs' shared pieces (Pedigree Detective, Codon Translator and Mutation Lab): word banks and
+                      sentence cards for claim, evidence and reasoning, the Copy my data panel, the safe back link, a fresh seed
+                      and the in-place language switch
   fonts/              Inter (SIL OFL 1.1)
 ```
 
