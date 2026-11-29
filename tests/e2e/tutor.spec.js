@@ -691,3 +691,26 @@ test("age screen turned off in Settings: no question, and chat requests carry no
   expect("eligibility" in calls[0]).toBe(false);
   expect(calls.age.length).toBe(0);
 });
+
+test("tutor name: the Spanish tutor page prints and keeps the Spanish name, the English page the English one, and the language buttons switch it", async ({page, problems}) => {
+  void problems;
+  // First paint: the server prints the name for the starting language, before chat.js runs.
+  expect(MARKUP_ES).toContain('<strong class="zst-name" data-zst-name>Tutor de ZornScience</strong>');
+  expect(MARKUP).toContain('<strong class="zst-name" data-zst-name>ZornScience Tutor</strong>');
+  var name = page.locator("[data-zst-name]");
+  await openTutor(page, {es: true, lang: null});
+  await expect(name).toHaveText("Tutor de ZornScience");
+  await page.getByRole("button", {name: "English", exact: true}).click();
+  await expect(name).toHaveText("ZornScience Tutor");
+  await page.getByRole("button", {name: "Español", exact: true}).click();
+  await expect(name).toHaveText("Tutor de ZornScience");
+});
+
+test("tutor name: the English page starts with the English name and Español switches it", async ({page, problems}) => {
+  void problems;
+  var name = page.locator("[data-zst-name]");
+  await openTutor(page, {lang: "en"});
+  await expect(name).toHaveText("ZornScience Tutor");
+  await page.getByRole("button", {name: "Español", exact: true}).click();
+  await expect(name).toHaveText("Tutor de ZornScience");
+});
