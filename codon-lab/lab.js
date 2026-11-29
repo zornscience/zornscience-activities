@@ -593,7 +593,8 @@
   }
   function stepMutate(host) {
     const s3 = state.s3, g = state.g, card = currentCard();
-    if (rules().cards) cardBox(host, card);
+    // During a reveal the box shows the card that change was for, so "Challenge met!" sits under its own card.
+    if (rules().cards) cardBox(host, s3.made && s3.shownFor === s3.made && s3.last.card ? s3.last.card : card);
     if (s3.made && s3.shownFor === s3.made) { reveal(host); return; }
     if (s3.made) { predictPart(host); return; }
     if (!card && rules().cards) {
@@ -754,7 +755,7 @@
     const box = el("section", {class: "zsa-cl-card", "aria-labelledby": "zsa-cl-card-title"}, host);
     const h = el("h3", {id: "zsa-cl-card-title"}, box);
     icon("cards", h);
-    el("span", {}, h, card ? t("Challenge card {n} of {total}", {n: s3.cards.length + 1, total}) : t("Challenge cards"));
+    el("span", {}, h, card ? t("Challenge card {n} of {total}", {n: state.g.cards.indexOf(card) + 1, total}) : t("Challenge cards"));
     if (card) el("p", {class: "zsa-cl-card-text"}, box, t(CARD_TEXT[card]));
     const list = el("ol", {class: "zsa-cl-cardlist"}, box);
     state.g.cards.forEach((c, i) => {
