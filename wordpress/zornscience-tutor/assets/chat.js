@@ -1131,6 +1131,10 @@
       root.querySelectorAll('[data-zst-i18n]').forEach(function (el) {
         el.textContent = T(el.getAttribute('data-zst-i18n'));
       });
+      // The tutor's name has an English and a Spanish setting ("Tutor name" and "Tutor name (Spanish)").
+      var nameEl = root.querySelector('[data-zst-name]');
+      var name = lang === 'es' ? (CFG.botNameEs || CFG.botName) : CFG.botName;
+      if (nameEl && name) nameEl.textContent = name;
       var note = root.querySelector('[data-zst-note]');
       if (note) {
         note.textContent = T('note');
