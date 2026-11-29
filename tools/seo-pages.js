@@ -28,6 +28,10 @@ module.exports = {
     en: "Breed virtual fruit flies, build Punnett squares and compare predicted ratios with simulated offspring counts in a free Biology genetics lab.",
     es: "Cruza moscas de la fruta virtuales, arma cuadros de Punnett y compara las proporciones predichas con conteos simulados en este laboratorio de genética."
   },
+  "pedigree-lab": {
+    en: "Solve family tree cases: find whether a trait is dominant, recessive or X-linked, work out genotypes and predict a child in this Biology lab.",
+    es: "Resuelve casos de árboles genealógicos: decide si un rasgo es dominante, recesivo o ligado al X, deduce genotipos y predice un hijo en este laboratorio."
+  },
   "natural-selection-lab": {
     en: "Explore natural selection with beetles. Compare camouflage, changing ground, variation and population size in a bilingual ZornScience Biology lab.",
     es: "Explora la selección natural con escarabajos. Compara camuflaje, suelo cambiante, variación y tamaño de población en un laboratorio de ZornScience."
