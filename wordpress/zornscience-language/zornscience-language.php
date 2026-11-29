@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.0' );
+define( 'ZS_LANG_VERSION', '1.3.1' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -54,6 +54,7 @@ function zs_lang_ui_strings() {
 		'Practice Activities'                         => 'Actividades de práctica',
 		'About'                                       => 'Acerca de',
 		'Contact'                                     => 'Contacto',
+		'Student Privacy'                             => 'Privacidad de los estudiantes',
 		'Lab Notes'                                   => 'Notas de laboratorio',
 		'Explore'                                     => 'Explora',
 		'Buy Me a Coffee'                             => 'Invítame un café',
