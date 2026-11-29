@@ -143,7 +143,7 @@ test("osmosis: tab separated text is safe to paste into Sheets", () => {
 });
 
 test("osmosis: every string has English and Spanish, matching placeholders and no em or en dashes", () => {
-  assert.equal(typeof SPANISH_READY, "boolean");
+  assert.equal(SPANISH_READY, true, "Spanish was proofread and published Nov 28, 2026");
   const keys = Object.keys(STRINGS);
   assert.ok(keys.length > 100);
   const seen = new Set();

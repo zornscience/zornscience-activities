@@ -250,17 +250,16 @@ test("yeast: no sideways scrolling, 44 px targets and one next action at 360x640
   }
 });
 
-test("yeast: Spanish is written but hidden until proofread; ?lang=es&preview=1 shows it for reviewers", async ({page}) => {
-  await page.goto("/yeast-fermentation-lab/?lang=es");
+test("yeast: Spanish is published; ?lang=es opens it with the EN / ES toggle", async ({page}) => {
+  await page.goto("/yeast-fermentation-lab/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("link", {name: "ES Español"})).toHaveCount(0);
   await expect(page.getByRole("heading", {level: 1})).toHaveText(data.en.title);
-  await page.goto("/yeast-fermentation-lab/?lang=es&preview=1");
+  await page.goto("/yeast-fermentation-lab/?lang=es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(page).toHaveTitle(data.es.title + " | ZornScience");
   await expect(page.getByRole("heading", {level: 1})).toHaveText(data.es.title);
   await expect(page.getByRole("button", {name: data.es.instructions, exact: true})).toBeVisible();
-  await expect(page.getByRole("link", {name: "ES Español"})).toHaveCount(0);
+  await expect(page.locator(".zsa-languages")).toHaveCount(1);
   await expect(page.locator("#zsa-fy-back")).toHaveAttribute("href", /^https:\/\/zornscience\.org\/es\//);
   await page.getByRole("button", {name: data.es.tourSkip}).click();
   await expect(page.locator("#zsa-fy-action")).toHaveText(data.es.hookWatch);
@@ -381,9 +380,10 @@ test("yeast: the back link accepts only zornscience.org lessons; share and embed
   await expect(page.getByRole("link", {name: t("back")})).toBeHidden();
 });
 
-test("yeast: the landing page lists the lab, marked as English for now in Spanish", async ({page}) => {
+test("yeast: the landing page lists the lab, and in Spanish it opens the Spanish page", async ({page}) => {
   await page.goto("/");
   await expect(page.getByRole("link", {name: data.en.title, exact: true})).toHaveAttribute("href", "yeast-fermentation-lab/");
   await page.goto("/?lang=es");
-  await expect(page.locator(".zsa-home-card h3").filter({hasText: data.es.title})).toHaveText(data.es.title + " (en inglés)");
+  await expect(page.locator(".zsa-home-card h3").filter({hasText: data.es.title})).toHaveText(data.es.title);
+  await expect(page.locator(".zsa-home-card h3 a").filter({hasText: data.es.title})).toHaveAttribute("href", "yeast-fermentation-lab/?lang=es");
 });

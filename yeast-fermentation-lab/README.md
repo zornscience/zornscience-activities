@@ -1,6 +1,6 @@
 # Feed the Yeast: Fermentation and Energy
 
-Version: 1.0.1
+Version: 1.1.0
 
 Grade 9 Biology virtual lab. Students feed yeast different foods, measure the carbon dioxide they make with balloons
 and a virtual tape, test how much glucose yeast can use, and zoom into a yeast cell to connect fermentation with
@@ -77,19 +77,11 @@ visit gets a seed from `crypto.getRandomValues`.
 
 ## Languages
 
-All strings live in `data.js` in English and Mexican Spanish. **The Spanish is written but not yet proofread**, so
-`spanishReady` is `false`: the EN / ES toggle in the header is removed, `?lang=es` opens the lab in English, the SEO
-entry has no Spanish (`es: null`, no hreflang, not in the sitemap in Spanish), and the landing page marks the card
-"(en inglés)". Reviewers can see the Spanish with `?lang=es&preview=1`.
-
-To publish the Spanish after proofreading:
-
-1. Set `spanishReady: true` in `data.js`.
-2. Add a Spanish description in `tools/seo-pages.js` and run `node tools/build-seo.js`.
-3. Delete the `"yeast-fermentation-lab"` line in `shared/zsa-locales.js`.
-4. Add `"yeast-fermentation-lab"` to the `labs` list in `tests/e2e/i18n.spec.js` and flip the Spanish assertions in
-   `tests/e2e/yeast-fermentation-lab.spec.js` and `tests/unit/yeast-fermentation-lab.test.js`.
-5. Bump the version.
+All strings live in `data.js` in English and Mexican Spanish. The Spanish was proofread and published Nov 28, 2026, so
+`spanishReady` is `true`: the EN / ES toggle shows in the header, `?lang=es` opens the Spanish, and the SEO entry has a
+Spanish description (hreflang and sitemap entry). The page loads `shared/zsa-i18n.js` for the search description and
+canonical swap (`ZSAI18n.head`). To hide it again, set `spanishReady: false`, restore the `"review"` line for this lab
+in `shared/zsa-locales.js`, and set `es: null` in `tools/seo-pages.js`.
 
 ## Accessibility
 
@@ -109,5 +101,6 @@ behavior and hides the tour.
 
 ## Changelog
 
+- 1.1.0: Mexican Spanish published (toggle, ?lang=es, Spanish search description, hreflang and sitemap entry).
 - 1.0.1: "Back to the lesson" now goes to the Fermentation lesson (Unit 8) instead of Rates of Photosynthesis.
 - 1.0.0: First version.

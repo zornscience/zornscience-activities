@@ -1,11 +1,10 @@
 (function () {
   "use strict";
   // Every word a student sees, in English and Mexican Spanish, keyed by id. {name} slots are filled by lab.js.
-  // The Spanish has not been proofread yet. Until it has, SPANISH_PUBLISHED stays false: the page shows no EN / ES
-  // toggle, search engines are not told about a Spanish page, and the landing page marks this lab "(en inglés)".
-  // ?lang=es still shows the Spanish so a reviewer can read it in place. See README.md, "Publishing the Spanish".
+  // The Spanish was proofread against the Style Kit on Nov 28, 2026 and is published. If SPANISH_PUBLISHED is false,
+  // the page shows no EN / ES toggle (?lang=es still renders Spanish). See README.md, "Spanish".
   // No em or en dashes anywhere in this file.
-  const SPANISH_PUBLISHED = false;
+  const SPANISH_PUBLISHED = true;
   const I18N = {
     en: {
       "title": "Genetics Lab: Crossing Fruit Flies",
@@ -645,7 +644,7 @@
       "copy.missing": "Todavía falta: {steps}. Aun así puedes copiar lo que tienes.",
       "copy.previewTitle": "Lo que se va a copiar",
       "copy.previewLabel": "Tus datos, separados por tabulaciones",
-      "copy.startersTitle": "Inicios de oraciones para tus conclusiones",
+      "copy.startersTitle": "Inicios de oración para tus conclusiones",
       "copy.starter1": "Cuando obtuve más descendientes (8, luego 40 y luego 200), el porcentaje con el rasgo dominante se movió ___ del ___% predicho. Esto pasó porque...",
       "copy.starter2": "Cuando crucé dos moscas F1 (Nn × Nn), los descendientes F2 mostraron cerca de ___ moscas con alas normales por cada mosca con alas vestigiales. Esto coincide con el cuadro de Punnett porque...",
       "copy.starter3": "La mosca misteriosa ___ era ___ (homocigota o heterocigota). Mi evidencia de la cruza de prueba es...",

@@ -215,8 +215,8 @@ test("yeast: Copy my data is tab-separated, in the student's language, with blan
   }
 });
 
-test("yeast: every string exists in English and Spanish with the same placeholders, and Spanish stays hidden", () => {
-  assert.equal(data.spanishReady, false, "the language toggle stays hidden until the Spanish is proofread");
+test("yeast: every string exists in English and Spanish with the same placeholders, and Spanish is published", () => {
+  assert.equal(data.spanishReady, true, "Spanish was proofread and published Nov 28, 2026");
   const en = Object.keys(data.en), es = Object.keys(data.es);
   assert.deepEqual(es.slice().sort(), en.slice().sort());
   const slots = s => (s.match(/\{\w+\}/g) || []).sort().join();

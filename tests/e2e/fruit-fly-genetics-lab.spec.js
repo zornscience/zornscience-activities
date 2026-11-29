@@ -1,5 +1,5 @@
 // Genetics Lab: Crossing Fruit Flies in the browser: the whole flow by tapping, dragging and keyboard, the copied
-// data, seeds, layout at 360x640 and 1366x768, reduced motion, the unpublished Spanish, sharing and back links.
+// data, seeds, layout at 360x640 and 1366x768, reduced motion, the published Spanish, sharing and back links.
 "use strict";
 const {test, expect} = require("@playwright/test");
 const m = require("../../fruit-fly-genetics-lab/model.js");
@@ -63,8 +63,8 @@ test("fruit-fly-genetics-lab: the whole lab by tapping, with the copied data", a
   const {problems, requests} = await open(page);
   await expect(page).toHaveTitle(en.title + " | ZornScience");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  // No language toggle while the Spanish is unpublished, and focus has not moved on load.
-  await expect(page.locator(".zsa-languages")).toHaveCount(0);
+  // The EN / ES toggle is there, and focus has not moved on load.
+  await expect(page.locator(".zsa-languages")).toHaveCount(1);
   expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
   // 9 step chips; the bonus is locked.
   await expect(page.locator(".zsa-ff-chip")).toHaveCount(9);
@@ -194,7 +194,7 @@ test("fruit-fly-genetics-lab: the whole lab by tapping, with the copied data", a
   expect(lines.filter(l => l.includes("\t")).length).toBeGreaterThan(20);
   await expect(page.getByRole("button", {name: /^Step 9: Copy my data \(done\)/})).toBeVisible();
   expect(requests.every(u => u.startsWith("http://127.0.0.1:"))).toBe(true);
-  requests.filter(u => /\.(js|css|png)\?/.test(u)).forEach(u => expect(u).toMatch(/\?v=1\.0\.1$/));
+  requests.filter(u => /\.(js|css|png)\?/.test(u)).forEach(u => expect(u).toMatch(/\?v=1\.1\.0$/));
   expect(problems).toEqual([]);
 });
 
@@ -383,14 +383,14 @@ test("fruit-fly-genetics-lab: reduced motion shows all flies at once; normal mot
   }
 });
 
-test("fruit-fly-genetics-lab: ?lang=es previews the unproofread Spanish without a toggle", async ({page}) => {
+test("fruit-fly-genetics-lab: ?lang=es opens the Spanish with the EN / ES toggle", async ({page}) => {
   const {problems} = await open(page, "&lang=es", {title: I18N.es["step.hook"]});
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(page).toHaveTitle(I18N.es.title + " | ZornScience");
   await expect(page.locator("h1")).toHaveText(I18N.es.title);
-  await expect(page.locator(".zsa-languages")).toHaveCount(0);
+  await expect(page.locator(".zsa-languages")).toHaveCount(1);
   await expect(page.locator("#zsa-ff-back")).toHaveAttribute("href", "https://zornscience.org/es/science/biology/unit-10-heredity/punnett-squares/");
-  await expect(page.locator("#zsa-th-share-url")).toHaveValue("https://activities.zornscience.org/fruit-fly-genetics-lab/");
+  await expect(page.locator("#zsa-th-share-url")).toHaveValue("https://activities.zornscience.org/fruit-fly-genetics-lab/?lang=es");
   await page.locator('[data-key="nav:2"]').click();
   await fill(page, square("Nn", "nn"));
   await page.getByRole("button", {name: I18N.es["square.check"]}).click();
