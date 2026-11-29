@@ -1,5 +1,5 @@
 # ZornScience Language (WordPress plugin)
-Version: 1.3.0
+Version: 1.3.2
 
 Connects the Spanish pages under `/es/` on zornscience.org to their English twins. It runs on zornscience.org and is not part of the static activities site.
 
