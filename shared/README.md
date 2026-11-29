@@ -138,7 +138,7 @@ The round summary of a full mixed round, right under "Round complete", shows "Co
 
 There is no code for single practice, Practice my misses or an unfinished round, for a round started with any type other than `"mixed"` (Periodic Trends Practice starts a round of one trend as `"trend"`, so it gives no code), for an activity that is not registered, or when the result does not fit the activity's registered layout (then the summary is exactly as before).
 
-Activities with codes: the Ion Charge Trainer (`ICT`), the Ionic Formula Builder (`IFB`, retired; its codes still check), Periodic Trends Practice (`PTR`), the Lewis Structure and VSEPR Builder (`LVB` with the octet rule, `LVA` with the AP setting), the Gas Laws and KMT Lab (`GAS` for its Investigations, `GLC` for its Lab check), the Atwood Machine Lab check (`ALC`, for example `ALC-03EV-SG02-2F0H-8A9`) the Simple Pendulum Lab check (`PLC`, for example `PLC-02R2-SG02-2F0S-9CD`), the Hooke’s Law & Harmonic Motion Lab check (`HLC`, for example `HLC-0378-SG02-2F0S-AGV`) the Inclined Plane & Friction Lab check (`ILC`, registry id 11, for example `ILC-0378-SG02-2F0H-B0Q`) the Collision Carts Lab check (`CLC`, registry id 12, for example `CLC-02R2-SG02-2F0H-CRZ`) the Projectile Motion Vector Lab Lab check (`PRLC`, registry id 13, for example `PRLC-0378-SG02-2F0H-DRT`; the prefix is four letters because `PLC` is the Simple Pendulum) and the Snell’s Law & Refraction Lab check (`SLC`, registry id 14, for example `SLC-0378-SG02-2F0H-ECX`), and the Standing Waves on a String Lab check (`STLC`, registry id 15, for example `STLC-0378-SG02-2F0H-F6K`; the prefix is `STLC` because `SLC` is the Snell’s Law check). Ids 1 to 15 are used; ids 16 to 31 are free.
+Activities with codes: the Ion Charge Trainer (`ICT`), the Ionic Formula Builder (`IFB`, retired; its codes still check), Periodic Trends Practice (`PTR`), the Lewis Structure and VSEPR Builder (`LVB` with the octet rule, `LVA` with the AP setting), the Gas Laws and KMT Lab (`GAS` for its Investigations, `GLC` for its Lab check), the Atwood Machine Lab check (`ALC`, for example `ALC-03EV-SG02-2F0H-8A9`) the Simple Pendulum Lab check (`PLC`, for example `PLC-02R2-SG02-2F0S-9CD`), the Hooke’s Law & Harmonic Motion Lab check (`HLC`, for example `HLC-0378-SG02-2F0S-AGV`) the Inclined Plane & Friction Lab check (`ILC`, registry id 11, for example `ILC-0378-SG02-2F0H-B0Q`) the Collision Carts Lab check (`CLC`, registry id 12, for example `CLC-02R2-SG02-2F0H-CRZ`) the Projectile Motion Vector Lab Lab check (`PRLC`, registry id 13, for example `PRLC-0378-SG02-2F0H-DRT`; the prefix is four letters because `PLC` is the Simple Pendulum) and the Snell’s Law & Refraction Lab check (`SLC`, registry id 14, for example `SLC-0378-SG02-2F0H-ECX`), and the Standing Waves on a String Lab check (`STLC`, registry id 15, for example `STLC-0378-SG02-2F0H-F6K`; the prefix is `STLC` because `SLC` is the Snell’s Law check). Ids 1 to 15 are used and ids 16 to 31 are reserved by the first-group lab check briefs. The Isotope Sorting Lab check (`ISLC`, registry id 41, for example `ISLC-0378-SG02-2F0H-090C-A`) is the first activity past id 31; its codes are two characters longer (see Ids past 31 below and `claude/lab-check-code-format-brief.md`).
 
 ### Format
 
@@ -157,7 +157,8 @@ The payload is one whole number in mixed radix, written in base 32 with the most
 
 | Field | Range | Notes |
 |---|---|---|
-| Activity id | 0 to 31 | From the registry. Exactly the last payload character. |
+| Activity id | 0 to 31 | From the registry. Exactly the last payload character. 0 means an extended id (below). |
+| Extended id | 0 to 1023 | Only for ids 32 to 1055: id − 32, exactly the two payload characters before the activity character. Not there for ids 1 to 31. |
 | Major version | 0 to 7 | From `<meta name="zsa-version">`. |
 | Minor version | 0 to 31 | Patch versions are not recorded. |
 | Day | 0 to 8191 | Days since 2026-01-01, the calendar day in America/Chicago from the device clock (through 2048-06-05). |
@@ -167,6 +168,10 @@ The payload is one whole number in mixed radix, written in base 32 with the most
 | One first-try count per stat | 0 to its total | As on the round summary. |
 
 The number of original items is the sum of the totals of the activity's `items` groups. A code is as long as the largest possible payload for that activity needs; for the Ion Charge Trainer and the Ionic Formula Builder (4 stats, 2 totals groups, 10 items) that is 12 characters, about 60 bits. Periodic Trends Practice (3 stats, 1 totals group, 9 items) needs 11, and the Lewis builder (7 stats, 6 totals groups, 6 items) 16, so its codes are `LVB-` plus 16 payload and 2 check characters.
+
+### Ids past 31
+
+The activity field holds 32 values and id 0 was never used, so 0 marks an extended id: the next field (1,024 values) holds the id minus 32. Both sizes are powers of 32, so the activity is still exactly the last payload character and the extended id exactly the two before it. Codes for ids 1 to 31 are unchanged: same fields, same length and the same check characters (checked on 11,644 random results against the old `zsa-codes.js`). A code for an id from 32 to 1055 is two characters longer; a five-question lab check code is the prefix plus 15 payload and 2 check characters. An older checker that does not know the id reads such a code as Unknown activity, never as another activity. The decision and the id assignments for the second-group labs are in `claude/lab-check-code-format-brief.md`.
 
 ### Check characters
 
@@ -185,7 +190,7 @@ Add an entry to `ACTIVITIES` in `zsa-codes.js` and load `zsa-codes.js` on the ac
   items:[0]}                                                  // the totals groups that add up to the original items
 ```
 
-- `id` is 1 to 31 and `prefix` is 2 to 4 capital letters. Both must be new and are never reused, even after an activity is retired. A prefix must not be the start of another prefix (codes pasted without hyphens are found by their prefix).
+- `id` is 1 to 1055 (ids 32 and up take the extended field; see the id table in `claude/lab-check-code-format-brief.md`) and `prefix` is 2 to 4 capital letters. Both must be new and are never reused, even after an activity is retired. A prefix must not be the start of another prefix (codes pasted without hyphens are found by their prefix).
 - An activity whose setting should be recorded registers one entry per setting with the same `slug` and a `setting` label, which the checker shows after the name ("Lewis Structure and VSEPR Builder (AP setting)"). Found by slug, the first entry is used; the activity asks for another by its prefix. The Lewis builder runs one engine copy per setting and answers each copy's `zsa:request-codes` itself, with the module's `encode` wrapped to pass `activity: "LVA"` or `"LVB"` (see `lewis-vsepr/builder.js`). The code format does not change.
 - `stats` lists the activity's `stats` keys in the same order, with the labels from its `data.js` (the unit tests compare them).
 - `maxItems` is the round size. A round with more original items gets no code.

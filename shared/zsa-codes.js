@@ -19,7 +19,10 @@
 
   // Every activity that gives codes. An entry never changes once its codes are in use: the id, prefix, stat keys,
   // totals and maxItems decide how a code is read. To change any of them, register a new id.
-  //   id        1 to 31, unique, never reused
+  //   id        1 to 1055, unique, never reused. Ids 1 to 31 fit the one-character activity field. Ids 32 to 1055
+  //             write 0 there (no activity has id 0) and add a two-character extended id field (EXTENDED below), so
+  //             their codes are two characters longer and every code for ids 1 to 31 reads exactly as before.
+  //             See claude/lab-check-code-format-brief.md.
   //   prefix    2 to 4 capital letters, unique; the start of every code
   //   slug      the activity folder and data-zsa-activity value (two entries can share one: see setting)
   //   setting   optional: the activity's setting, for an activity that writes its codes under one entry per setting
@@ -87,12 +90,24 @@
     {id:15, prefix:"STLC", slug:"standing-waves-lab", setting:"Lab check", name:"Standing Waves on a String", maxItems:5,
       stats:[["harmonic3", "Three loops"], ["wavelength", "Wavelength from the nodes"], ["speed", "The same speed"],
         ["tension", "More tension"], ["density", "A heavier cord"]],
-      totals:[["harmonic3"], ["wavelength"], ["speed"], ["tension"], ["density"]], items:[0, 1, 2, 3, 4]}
+      totals:[["harmonic3"], ["wavelength"], ["speed"], ["tension"], ["density"]], items:[0, 1, 2, 3, 4]},
+    // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
+    // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
+    {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
+      stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
+        ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],
+      totals:[["isotope"], ["count"], ["percent"], ["average"], ["sample"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
   var FIELDS = [["activity", 32], ["major", 8], ["minor", 32], ["day", 8192], ["show", 64], ["hints", 128]];
   var LIMIT = {show:63, hints:127};
+  // An id of 32 or more writes 0 in the activity field, then id - 32 in a field of 1024 values right after it. Both
+  // radixes are powers of 32, so the activity is still exactly the last payload character and the extended id
+  // exactly the two before it.
+  var EXTENDED = {first:32, size:1024};
+  function extended(spec) {return spec.id >= EXTENDED.first;}
+  function idFields(id) {return id >= EXTENDED.first ? [[0, 32], [id - EXTENDED.first, EXTENDED.size]] : [[id, 32]];}
 
   function find(list, test) {for (var i = 0; i < list.length; i++) if (test(list[i])) return list[i]; return null;}
   function activity(ref) {return find(ACTIVITIES, function (a) {return a.id === ref || a.slug === ref || a.prefix === ref;});}
@@ -130,6 +145,7 @@
   function payloadLength(spec) {
     var digits = [1];
     FIELDS.forEach(function (f) {mulAdd(digits, f[1], 0);});
+    if (extended(spec)) mulAdd(digits, EXTENDED.size, 0);
     for (var i = 0; i < spec.totals.length + spec.stats.length; i++) mulAdd(digits, spec.maxItems + 1, 0);
     while (digits.length > 1 && digits[digits.length - 1] === 0) digits.pop();
     // The largest payload is one less than the product: one digit fewer when the product is a power of 32.
@@ -189,8 +205,9 @@
     if (!spec) return null;
     var v = /^(\d+)\.(\d+)/.exec(String(r.version || ""));
     if (!v) return null;
-    var fields = [[spec.id, 32], [Number(v[1]), 8], [Number(v[2]), 32], [r.day, 8192],
-      [Math.min(r.show || 0, LIMIT.show), 64], [Math.min(r.hints || 0, LIMIT.hints), 128]];
+    if (!(Number.isInteger(spec.id) && spec.id >= 1 && spec.id < EXTENDED.first + EXTENDED.size)) return null;
+    var fields = idFields(spec.id).concat([[Number(v[1]), 8], [Number(v[2]), 32], [r.day, 8192],
+      [Math.min(r.show || 0, LIMIT.show), 64], [Math.min(r.hints || 0, LIMIT.hints), 128]]);
     var totals = r.totals || {}, results = r.results || {}, items = 0, ok = true;
     spec.totals.forEach(function (group, g) {
       var t = totals[group[0]] || 0;
@@ -241,14 +258,20 @@
     if (c[0] !== values[values.length - 2] || c[1] !== values[values.length - 1]) return out;
     out.code = format(prefix, values.map(function (x) {return ALPHABET.charAt(x);}).join(""));
     out.prefix = prefix;
-    // The activity id is the least significant field, which is exactly the last payload character.
-    var spec = activity(payload[payload.length - 1]);
+    // The activity id is the least significant field, which is exactly the last payload character. A 0 there means an
+    // extended id, held in the two characters before it.
+    var n = payload.length, id = payload[n - 1];
+    if (id === 0) id = n >= 3 ? EXTENDED.first + payload[n - 2] + 32 * payload[n - 3] : -1;
+    var spec = activity(id);
     if (!spec) {out.status = "unknown"; return out;}
     if (spec.prefix !== prefix || payload.length !== payloadLength(spec)) return out;
     var digits = payload.slice().reverse();
     function take(radix) {return divMod(digits, radix);}
     var f = {};
-    FIELDS.forEach(function (field) {f[field[0]] = take(field[1]);});
+    FIELDS.forEach(function (field) {
+      f[field[0]] = take(field[1]);
+      if (field[0] === "activity" && extended(spec)) take(EXTENDED.size);
+    });
     var totals = spec.totals.map(function () {return take(spec.maxItems + 1);});
     var items = 0;
     spec.items.forEach(function (g) {items += totals[g];});
