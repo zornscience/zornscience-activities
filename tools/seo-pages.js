@@ -225,6 +225,10 @@ module.exports = {
     en: "Mix ten pairs of reagents on a virtual lab bench and observe precipitates, metal displacement and mixtures with no visible reaction.",
     es: "Mezcla diez pares de reactivos en una mesa de laboratorio virtual y observa precipitados, desplazamiento de metales y mezclas sin reacción visible."
   },
+  "nuclear-stability": {
+    en: "Add protons and neutrons to build a nucleus. See when it is stable, when it is radioactive, and when it becomes a new element on the band of stability.",
+    es: "Agrega protones y neutrones para construir un núcleo. Observa cuándo es estable, cuándo es radiactivo y cuándo forma otro elemento en la banda de estabilidad."
+  },
   "pendulum-lab": {
     en: "Explore oscillations and energy with a realistic pendulum apparatus on Earth, the Moon, Jupiter and in zero gravity.",
     es: "Explora las oscilaciones y la energía con un péndulo realista en la Tierra, la Luna, Júpiter y en gravedad cero, con energía cinética y potencial."
