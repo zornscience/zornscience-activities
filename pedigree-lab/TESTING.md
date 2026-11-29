@@ -57,7 +57,20 @@ Every test fails on console errors or warnings, page errors, CSP violations, and
 
 ## Results for 1.0.0 (November 29, 2026)
 
-See the pull request for the latest run. The browser runs used the session's preinstalled Chromium through `ZSA_CHROMIUM_PATH` (Playwright 1.56.1 could not find its own browser build there). The committed configuration is unchanged. CI runs the same specs with its own Chromium.
+```
+npm run test:unit                                   826 passed, 0 failed (21 in pedigree-lab.test.js)
+pedigree-lab.spec.js                                 14 passed, 0 failed
+pedigree-lab, labs-a11y, i18n landing, about,
+  seo and activity-headers specs (filtered)         193 passed, 0 failed
+whole browser suite, 8 workers                    1,660 passed, 10 failed
+  the 10 (Ion Charge Trainer, Lewis builder, Mitosis frame rate, Molar Mass Trap,
+  Periodic Trends, Yeast copy fallback) are timing tests in other activities;
+  run again with 2 workers                           12 passed, 0 failed
+node tools/build-about.js --check                   up to date
+node tools/build-seo.js --check                     up to date
+```
+
+The browser runs used the session's preinstalled Chromium through `ZSA_CHROMIUM_PATH` (Playwright 1.56.1 could not find its own browser build there). The committed configuration is unchanged. CI runs the same specs with its own Chromium.
 
 ## Not automated
 
