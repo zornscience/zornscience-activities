@@ -4,18 +4,13 @@
 //             any activity not listed below.
 //   "review"  Spanish is written but waits for a bilingual educator to review the whole workflow (instructions,
 //             feedback, graphs, exports). The page opens in English, the card says so, and there is no ES toggle.
-//             To publish one: turn on its flag (SPANISH_READY in osmosis-lab/data.js, SPANISH_PUBLISHED in
-//             fruit-fly-genetics-lab/data.js, spanishReady in yeast-fermentation-lab/data.js, FLAGS.spanishToggle
-//             in mitosis-lab/data.js), add its Spanish description to tools/seo-pages.js, and delete its line here.
+//             To publish one: turn on its flag (FLAGS.spanishToggle in mitosis-lab/data.js), add its Spanish
+//             description to tools/seo-pages.js, and delete its line here.
 //   "en"      There is no Spanish version.
 (function () {
   "use strict";
   var NOT_PUBLISHED = {
-    "osmosis-lab": "review",
     "mitosis-lab": "review",
-    "fruit-fly-genetics-lab": "review",
-    "yeast-fermentation-lab": "review",
-    "enzyme-lab": "en",
     "act": "en",
     "act-question-generator": "en"
   };

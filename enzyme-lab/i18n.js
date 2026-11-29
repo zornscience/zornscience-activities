@@ -1,9 +1,9 @@
 (function () {
   "use strict";
   // Every student-facing string in the Enzyme Activity Lab, in English and Mexican Spanish.
-  // SPANISH_ENABLED stays false until the Spanish has been proofread. While it is false the page is always in
-  // English and shows no language toggle. Reviewers can still see the Spanish in context with ?lang=es&es-review=1.
-  const SPANISH_ENABLED = false;
+  // The Spanish was proofread against the Style Kit on Nov 28, 2026 and is published. If SPANISH_ENABLED is false the
+  // page is always in English and shows no language toggle (?lang=es&es-review=1 still shows the Spanish).
+  const SPANISH_ENABLED = true;
   const STRINGS = {
     "title": {en: "Enzyme Activity Lab", es: "Laboratorio de actividad enzimática"},
     "subtitle": {en: "What makes catalase work best?", es: "¿Qué hace que la catalasa funcione mejor?"},
@@ -181,7 +181,7 @@
     "graph-figure": {en: "Graph of average foam height versus {variable}", es: "Gráfica de la altura promedio de la espuma contra la variable {variable}"},
     "graph-my-prediction": {en: "My prediction", es: "Mi predicción"},
     "graph-optimum-label": {en: "Optimum", es: "Óptimo"},
-    "graph-legend": {en: "Key: dashed purple line = your prediction. Star = the optimum you marked. ✓ = point placed correctly.", es: "Clave: línea morada punteada = tu predicción. Estrella = el óptimo que marcaste. ✓ = punto bien colocado."},
+    "graph-legend": {en: "Key: dashed purple line = your prediction. Star = the optimum you marked. ✓ = point placed correctly.", es: "Simbología: línea morada punteada = tu predicción. Estrella = el óptimo que marcaste. ✓ = punto bien colocado."},
     "point-label": {en: "Point for {level}", es: "Punto para {level}"},
     "graph-check": {en: "Check my points", es: "Revisar mis puntos"},
     "graph-right": {en: "All points match your averages.", es: "Todos los puntos coinciden con tus promedios."},
@@ -311,6 +311,8 @@
   // Static markup carries data-i18n (text) and data-i18n-label (aria-label) keys.
   document.documentElement.lang = lang === "es" ? "es-MX" : "en";
   document.title = api.t("title") + " | ZornScience";
+  // The shared language module swaps the search description and canonical link for a Spanish page.
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: shared => { if (shared.head) shared.head(lang); }}}));
   root.querySelectorAll("[data-i18n]").forEach(node => { node.textContent = api.t(node.getAttribute("data-i18n")); });
   root.querySelectorAll("[data-i18n-label]").forEach(node => { node.setAttribute("aria-label", api.t(node.getAttribute("data-i18n-label"))); });
   // Lesson and share links keep the language once Spanish is enabled.

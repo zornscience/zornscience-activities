@@ -14,18 +14,23 @@ const cards = [...read("index.html").matchAll(/<li class="zsa-home-card">[\s\S]*
 
 // The flag that keeps each reviewed-later activity's Spanish off.
 const FLAGS = {
-  "osmosis-lab": ["osmosis-lab/data.js", /const SPANISH_READY = false;/],
-  "mitosis-lab": ["mitosis-lab/data.js", /FLAGS = Object\.freeze\(\{spanishToggle: false\}\)/],
-  "fruit-fly-genetics-lab": ["fruit-fly-genetics-lab/data.js", /const SPANISH_PUBLISHED = false;/],
-  "yeast-fermentation-lab": ["yeast-fermentation-lab/data.js", /spanishReady: false,/]
+  "mitosis-lab": ["mitosis-lab/data.js", /FLAGS = Object\.freeze\(\{spanishToggle: false\}\)/]
 };
 
-test("the list covers the landing page: 81 cards, 74 with Spanish, 7 without", () => {
+// The flag that turns each published activity's EN / ES toggle on (the four Biology labs published Nov 28, 2026).
+const PUBLISHED_FLAGS = {
+  "osmosis-lab": ["osmosis-lab/data.js", /const SPANISH_READY = true;/],
+  "enzyme-lab": ["enzyme-lab/i18n.js", /const SPANISH_ENABLED = true;/],
+  "fruit-fly-genetics-lab": ["fruit-fly-genetics-lab/data.js", /const SPANISH_PUBLISHED = true;/],
+  "yeast-fermentation-lab": ["yeast-fermentation-lab/data.js", /spanishReady: true,/]
+};
+
+test("the list covers the landing page: 81 cards, 78 with Spanish, 3 without", () => {
   assert.equal(cards.length, 81);
   assert.equal(new Set(cards).size, 81);
   Object.keys(locales.NOT_PUBLISHED).forEach(slug => assert.ok(cards.includes(slug), slug + " is on the landing page"));
-  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 74);
-  assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 7);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 78);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 3);
 });
 
 test("every activity with published Spanish loads the language module, and no other activity does", () => {
@@ -45,6 +50,13 @@ test("an activity held for review keeps its Spanish switched off until it is tak
   });
 });
 
+test("a published Biology lab has its Spanish switched on", () => {
+  Object.entries(PUBLISHED_FLAGS).forEach(([slug, [file, pattern]]) => {
+    assert.equal(locales.status(slug + "/"), "es", slug + " is listed with Spanish");
+    assert.match(read(file), pattern, slug + ": the flag in " + file + " must be on while the card says EN / ES");
+  });
+});
+
 test("search tags agree: Spanish alternates and a Spanish description exist exactly for the published pages", () => {
   cards.forEach(slug => {
     const published = locales.status(slug + "/") === "es";
@@ -57,7 +69,7 @@ test("card links add lang=es only for published Spanish, in Spanish only", () =>
   assert.equal(locales.link("gas-lab/", "es"), "gas-lab/?lang=es");
   assert.equal(locales.link("gas-lab/", "en"), "gas-lab/");
   assert.equal(locales.link("gas-lab/?x=1", "es"), "gas-lab/?x=1&lang=es");
-  ["osmosis-lab/", "mitosis-lab/", "fruit-fly-genetics-lab/", "yeast-fermentation-lab/", "enzyme-lab/", "act/", "act-question-generator/"].forEach(href => {
+  ["mitosis-lab/", "act/", "act-question-generator/"].forEach(href => {
     assert.equal(locales.link(href, "es"), href, href);
     assert.equal(locales.status(href) === "es", false, href);
   });
@@ -66,8 +78,9 @@ test("card links add lang=es only for published Spanish, in Spanish only", () =>
 test("badges say what opens, in the language of the page", () => {
   assert.deepEqual(locales.badge("gas-lab/", "en"), {text: "EN / ES", words: "Available in English and Spanish"});
   assert.deepEqual(locales.badge("gas-lab/", "es"), {text: "EN / ES", words: "Disponible en inglés y español"});
-  assert.equal(locales.badge("enzyme-lab/", "en").text, "English only");
-  assert.equal(locales.badge("enzyme-lab/", "es").text, "Solo en inglés");
+  assert.equal(locales.badge("enzyme-lab/", "en").text, "EN / ES");
+  assert.equal(locales.badge("act/", "en").text, "English only");
+  assert.equal(locales.badge("act/", "es").text, "Solo en inglés");
 });
 
 test("the catalog descriptions are accurate", () => {
