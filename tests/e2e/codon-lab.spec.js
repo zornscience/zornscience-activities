@@ -249,6 +249,9 @@ test("codon-lab: level 3 challenge cards must be met; hints after two misses, sk
     const solution = model.solutions(g, card, 3).find(m => m.type !== "ins" || m.bases.length === 1) || model.solutions(g, card, 3)[0];
     await mutate(page, g, solution);
     await expect(task(page)).toContainText("Challenge met!");
+    // The box still shows the card that was just met.
+    await expect(page.locator(".zsa-cl-card-text")).toHaveText(cardText[card]);
+    await expect(page.locator("#zsa-cl-card-title")).toContainText("Challenge card " + (i + 1) + " of 3");
     if (i < 2) await key(page, "nextcard").click();
   }
   await expect(page.locator(".zsa-cl-cardlist--met")).toHaveCount(3);

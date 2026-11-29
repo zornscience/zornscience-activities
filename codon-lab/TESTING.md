@@ -65,7 +65,22 @@ Every test fails on console errors or warnings, page errors, CSP violations, and
 
 ## Results for 1.0.0 (November 29, 2026)
 
-RESULTS_RUN
+```
+npm run test:unit                                   853 passed, 0 failed (20 in codon-lab.test.js, 5 in labkit.test.js)
+codon-lab.spec.js                                    12 passed, 0 failed
+pedigree-lab.spec.js (on the shared kit)             14 passed, 0 failed
+labs-a11y, i18n landing, about, seo and
+  activity-headers specs (filtered)                 227 passed, 0 failed
+whole browser suite, 8 workers                    1,686 passed, 5 failed
+  the 5 (Lewis builder layout, Molar Mass Trap puddles, Periodic Trends feedback routing x3)
+  are timing tests in other activities; run again with 2 workers   5 passed, 0 failed
+node tools/build-about.js --check                   up to date
+node tools/build-seo.js --check                     up to date
+```
+
+After the full run, one fix was made (during a level 3 reveal the card box now shows the card that was just tried, not the next one). The challenge card test gained two assertions for it, which fail without the fix; the codon-lab spec (12), its labs-a11y tests (6) and the unit suite (853) were run again and pass.
+
+The browser runs used the session's preinstalled Chromium through `ZSA_CHROMIUM_PATH`. The committed configuration is unchanged. CI runs the same specs with its own Chromium. Setting `ZSA_SHOTS` to a folder makes the codon-lab spec save the screenshots used in the pull request.
 
 ## Not automated
 
