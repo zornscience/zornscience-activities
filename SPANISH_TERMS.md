@@ -4070,3 +4070,34 @@ Source check (November 29, 2026): the live Spanish lesson 10.7 Árboles genealó
 | bunny, fox, cat, mouse family | familia de conejos, zorros, gatos, ratones | | |
 | blue fur, a curly tail, spotted ears, long whiskers, a star-shaped nose, a white-tipped tail | pelaje azul, cola rizada, orejas con manchas, bigotes largos, nariz en forma de estrella, cola con punta blanca | Made-up traits | |
 | Heredity (landing page topic) | Herencia | Style Kit Appendix A (Unit 10) | |
+
+## Codon Translator and Mutation Lab (codon-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in codon-lab/data.js; the six strings of the shared word banks and Copy my data panel (shared/zsa-labkit.js) match Pedigree Detective. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: ADN, ARN, ARNm, ARNt, transcripción, traducción, ARN polimerasa, cadena molde, cadena codificante, codón, anticodón, código genético, marco de lectura, codón de inicio, codón de terminación, aminoácidos, polipéptido, ribosoma, mutación, sustitución, inserción, deleción, mutación silenciosa, mutación de sentido erróneo, mutación sin sentido, mutación de cambio del marco de lectura, adenina, timina, guanina, citosina, uracilo, apareamiento de bases, rasgo, afirmación, evidencia y razonamiento, banco de palabras, semilla. Base letters, codons, amino acid abbreviations (Met, Ala), gene numbers and positions stay as written.
+
+Source check (November 29, 2026): the live Spanish lessons 9.5 Transcripción, 9.6 Traducción and 9.7 Mutaciones on zornscience.org were read directly. The other sources were found only through web search results: portalacademico.cch.unam.mx, espanol.libretexts.org, openstax.org, es.khanacademy.org, rae.es, fundeu.es and libros.conaliteg.gob.mx could not be opened from the build environment, and no SEP or CONALITEG textbook page came up. Every outside source below is snippet only, so rows marked limited check should be rechecked.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Codon Translator and Mutation Lab (title) | Laboratorio de traducción de codones y mutaciones | Noun phrase title like the other labs; traducción and mutación from the Style Kit | |
+| the 20 amino acids | alanina, arginina, asparagina, ácido aspártico, cisteína, glutamina, ácido glutámico, glicina, histidina, isoleucina, leucina, lisina, metionina, fenilalanina, prolina, serina, treonina, triptófano, tirosina, valina | ZornScience 9.6 ("AUG codifica la metionina (Met)"); UNAM CCH Guía de Biología I codon table ("Ac. Aspártico", "Ac. Glutámico"); a UNAM Facultad de Química thesis ("ácido glutámico y ácido aspártico"); RAE DLE (cisteína); Khan Academy en español (triptófano). Differed: Khan Academy en español, UNAM UAPA Aminoácidos and Facultad de Medicina UNAM biochemistry notes use aspartato and glutamato. High school codon tables use the ácido forms. | limited check |
+| in-frame insertion or deletion (fifth choice) | inserción o deleción que conserva el marco de lectura; adjective in a sentence: que conserva el marco de lectura | ZornScience 9.7 ("Agregar o quitar un múltiplo de 3 bases conserva el marco"); Khan Academy en español ("Las inserciones y deleciones que son múltiplos de tres nucleótidos no causan mutaciones de marco de lectura"); NHGRI glosario ("no cambiará la fase de lectura"). Differed: LibreTexts Suza y Lee "inserciones y deleciones en marco"; an IPN thesis "en fase". No fixed name exists, so a description is used. | limited check |
+| stop codon lost / start codon lost (feedback) | ya no está el codón de terminación / ya no está el codón de inicio | Descriptive, built on codón de terminación and codón de inicio (Style Kit; Khan Academy en español; Facultad de Ciencias UNAM). No Spanish source gives a fixed name for a nonstop or start-loss mutation; "mutación sin parada" got no hits. Mexican sources also say codón de paro (Facultad de Medicina UNAM, IPN); the site keeps codón de terminación. | limited check |
+| amino acid chain | cadena de aminoácidos | ZornScience 9.6 and 9.7 ("la cadena"); Khan Academy en español ("una sola cadena de aminoácidos") | |
+| codon chart | tabla del código genético | ZornScience 9.6 ("la tabla del código genético"); UNAM CCH Guía de Biología I ("Tabla del código genético"). Differed: Khan Academy en español and LibreTexts say tabla de codones. | |
+| pairs with (A pairs with U) | se aparea con | ZornScience 9.6 ("un anticodón que se aparea"); Clínica Universidad de Navarra dictionary ("La adenina se aparea con el uracilo"); Revista de Educación Bioquímica, Facultad de Medicina UNAM. Differed: NHGRI glosario "se emparejan"; ZornScience 9.5 uses empareja for the polymerase's action. | |
+| glow protein (made up) | proteína luminosa | Plain wording. Educación Química (UNAM journal) says "proteína verde bioluminiscente"; Gaceta UNAM "ratones que brillan". Fluorescente was not used: fluorescence needs outside light. | limited check |
+| glow critter (made up) | criatura luminosa (la criatura) | Plain wording | |
+| glows brightly / glows dimly / does not glow | brilla mucho / brilla poco / no brilla | No source found; Gaceta UNAM uses brillan. Brilla con fuerza / débilmente were judged more formal. | limited check |
+| challenge card | tarjeta de reto | Reto is the everyday Mexican school word (SEP Nueva Escuela Mexicana "Los retos y yo"; UNAM "Reto docente"). Differed: desafío (CIMAT puzzle cards; SEP "Desafíos matemáticos"). | limited check |
+| RNA polymerase reads the template strand | la ARN polimerasa lee la cadena molde | ZornScience 9.5; Khan Academy en español (cadena molde). Differed: some Khan pages say cadena no codificante. | |
+| codon finder | buscador de codones | Plain wording | |
+| station (of the lab) | estación | Plain wording | |
+| gene number (seed) | número de gen (semilla); "Gen número 12" on the gene bar | Seed = semilla, as in the other labs | |
+| Start / Stop tags on codons; STOP bead | Inicio / Fin; FIN | Short labels for codón de inicio and codón de terminación | |
+| Stop (no amino acid) (answer choice) | Terminación (ningún aminoácido) | ZornScience 9.6 ("UAA = terminación") | |
+| 1st / 2nd: U (chart headers) | 1.ª / 2.ª: U | Feminine ordinal for base (primera base, segunda base, as in 9.6) | |
+| work the same / work less / stop working (word bank) | funcionara igual / funcionara menos / dejara de funcionar | Fits "hizo que la proteína luminosa ___" | |
+| a short or scrambled chain | una cadena corta o revuelta | ZornScience 9.7 ("Una proteína más corta o revuelta") | |
+| Mutate (progress track) | Mutar | Plain wording, matches Transcribir and Traducir | |
+| DNA and Gene Expression (landing page topic) | ADN y expresión génica | Style Kit Appendix A (Unit 9) | |

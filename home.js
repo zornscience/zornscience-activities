@@ -29,6 +29,9 @@
   "Genetics": "Genética",
   // The genetics lab's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).
   "Genetics Lab: Crossing Fruit Flies": "Laboratorio de genética: cruzas de moscas de la fruta",
+  "DNA and Gene Expression": "ADN y expresión génica",
+  "Codon Translator and Mutation Lab": "Laboratorio de traducción de codones y mutaciones",
+  "Transcribe a gene into mRNA and translate it with the codon chart. Then change the DNA, predict the mutation and see how the protein and a glowing critter change.": "Transcribe un gen a ARNm y tradúcelo con la tabla del código genético. Luego cambia el ADN, predice la mutación y mira cómo cambian la proteína y una criatura luminosa.",
   "Heredity": "Herencia",
   "Pedigree Detective": "Detective de árboles genealógicos",
   "Find the clues in a family tree. Decide if a trait is dominant, recessive or X-linked, work out genotypes and predict the next child.": "Encuentra las pistas en un árbol genealógico. Decide si un rasgo es dominante, recesivo o ligado al X, deduce genotipos y predice el próximo hijo.",

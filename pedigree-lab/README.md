@@ -1,6 +1,6 @@
 # Pedigree Detective
 
-Version: 1.0.0
+Version: 1.0.1
 
 Grade 9 Biology and Honors Biology virtual lab for Biology 10.7 Pedigrees: "How can a family tree show how a trait is inherited?" (NGSS HS-LS3-3). Each case is a new family tree of 8 to 14 members in three generations with one made-up trait. Students find the pattern of inheritance from the evidence, work out genotypes, predict the next child and build a claim, evidence and reasoning from word banks. English and Mexican Spanish. No completion code or lab check, no login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
@@ -17,7 +17,7 @@ There are no typed answers. Students tap, choose and copy. Written work goes on 
 | `TEACHER_NOTES.md` | Seeds to try, answer notes and classroom notes. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
-Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs, clean share link), `zsa-i18n.js` (language), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity). There is no `share.js` copy: the shared header script handles sharing.
+Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs, clean share link), `zsa-i18n.js` (language), `zsa-labkit.js` (the word banks and sentence cards of the CER builder, the Copy my data panel and the back link check, shared with the Codon Translator and Mutation Lab), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity). There is no `share.js` copy: the shared header script handles sharing.
 
 ## What students do
 
@@ -83,4 +83,5 @@ Back to the lesson goes to the Pedigrees lesson (Unit 10), or its `/es/` twin in
 
 ## Changelog
 
+- 1.0.1: The word banks, sentence cards, Copy my data panel and back link check moved to `shared/zsa-labkit.js` so the Codon Translator and Mutation Lab uses the same code. Nothing a student sees changed.
 - 1.0.0: First version. Three patterns, three levels, seeded cases checked by a solver, four steps with hints, Punnett reveal, CER builder, Copy my data, English and Mexican Spanish.
