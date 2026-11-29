@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.8.0
+ * Version:           1.8.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.8.0' );
+define( 'ZST_VERSION', '1.8.1' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -62,8 +62,9 @@ function zst_defaults() {
 		'age_gate'           => 1,
 		'model'              => 'claude-haiku-5-5',
 		'bot_name'           => 'ZornScience Tutor',
+		'bot_name_es'        => 'Tutor de ZornScience',
 		'welcome'            => "Hey there! I'm the ZornScience Tutor. Stuck on a chemistry, physics, or biology problem? Tell me what you're working on and how far you've gotten, and we'll figure it out together.",
-		'welcome_es'         => "¡Hola! Soy el ZornScience Tutor. ¿Tienes un problema de química, física o biología que no te sale? Cuéntame en qué estás trabajando y hasta dónde llegaste, y lo resolvemos juntos.",
+		'welcome_es'         => "¡Hola! Soy el tutor de ZornScience. ¿Tienes un problema de química, física o biología que no te sale? Cuéntame en qué estás trabajando y hasta dónde llegaste, y lo resolvemos juntos.",
 		'avatar_url'         => '',
 		'max_tokens'         => 1500,
 		'history_messages'   => 12,
@@ -122,6 +123,7 @@ function zst_get_settings() {
 	);
 	$old_welcome_es = array(
 		'¡Hola! Soy el ZornScience Tutor. ¿Tienes un problema de química o física que no te sale? Cuéntame en qué estás trabajando y hasta dónde llegaste, y lo resolvemos juntos.',
+		'¡Hola! Soy el ZornScience Tutor. ¿Tienes un problema de química, física o biología que no te sale? Cuéntame en qué estás trabajando y hasta dónde llegaste, y lo resolvemos juntos.',
 	);
 	foreach ( $old_welcome_en as $old ) {
 		if ( zst_prompt_norm( $settings['welcome'] ) === zst_prompt_norm( $old ) ) {
@@ -178,6 +180,7 @@ function zst_handle_save_settings() {
 	$out['age_gate']         = empty( $in['age_gate'] ) ? 0 : 1;
 	$out['model']            = sanitize_text_field( $in['model'] ?? $def['model'] );
 	$out['bot_name']         = sanitize_text_field( $in['bot_name'] ?? $def['bot_name'] );
+	$out['bot_name_es']      = sanitize_text_field( $in['bot_name_es'] ?? $def['bot_name_es'] );
 	$out['welcome']          = sanitize_textarea_field( $in['welcome'] ?? $def['welcome'] );
 	$out['welcome_es']       = sanitize_textarea_field( $in['welcome_es'] ?? $def['welcome_es'] );
 	$out['avatar_url']       = esc_url_raw( $in['avatar_url'] ?? '' );
@@ -388,6 +391,11 @@ function zst_render_settings_page() {
 				<tr>
 					<th scope="row"><label for="zst_bot_name">Tutor name</label></th>
 					<td><input type="text" id="zst_bot_name" name="bot_name" value="<?php echo esc_attr( $s['bot_name'] ); ?>" class="regular-text"></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="zst_bot_name_es">Tutor name (Spanish)</label></th>
+					<td><input type="text" id="zst_bot_name_es" name="bot_name_es" value="<?php echo esc_attr( $s['bot_name_es'] ); ?>" class="regular-text">
+					<p class="description">Shown at the top of the chat when it is in Español.</p></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="zst_avatar">Avatar image URL</label></th>
@@ -1413,10 +1421,13 @@ function zst_shortcode( $atts ) {
 	wp_enqueue_style( 'zst-chat' );
 	wp_enqueue_script( 'zst-chat' );
 
+	$start_es = is_array( $atts ) && isset( $atts['lang'] ) && 'es' === $atts['lang'];
+
 	// Config goes on the element itself, which works in every theme type.
 	$config = array(
 		'endpoint'     => esc_url_raw( rest_url( 'zst/v1/chat' ) ),
 		'botName'      => $s['bot_name'],
+		'botNameEs'    => $s['bot_name_es'],
 		'welcome'      => $s['welcome'],
 		'welcomeEs'    => $s['welcome_es'],
 		'avatar'       => $s['avatar_url'],
@@ -1429,7 +1440,7 @@ function zst_shortcode( $atts ) {
 		'privacyUrlEs' => esc_url_raw( home_url( '/es/privacy/#privacidad-estudiantil' ) ),
 		// [zornscience_tutor lang="es"] on the Spanish tutor page starts the widget in Spanish. A student's own
 		// choice (the English / Español buttons) still wins on later visits.
-		'startLang'    => ( is_array( $atts ) && isset( $atts['lang'] ) && 'es' === $atts['lang'] ) ? 'es' : '',
+		'startLang'    => $start_es ? 'es' : '',
 		// Age screen ("Require age screen" in Settings). The browser keeps the pass; the server keeps nothing.
 		'ageGate'      => ! empty( $s['age_gate'] ),
 		'ageEndpoint'  => esc_url_raw( rest_url( 'zst/v1/age' ) ),
@@ -1447,7 +1458,7 @@ function zst_shortcode( $atts ) {
 		<div class="zst-header">
 			<div class="zst-avatar" aria-hidden="true"></div>
 			<div class="zst-title">
-				<strong class="zst-name"><?php echo esc_html( $s['bot_name'] ); ?></strong>
+				<strong class="zst-name" data-zst-name><?php echo esc_html( $start_es && '' !== $s['bot_name_es'] ? $s['bot_name_es'] : $s['bot_name'] ); ?></strong>
 				<span class="zst-sub" data-zst-i18n="sub">Here to help with chemistry, physics, and biology</span>
 			</div>
 			<div class="zst-controls">

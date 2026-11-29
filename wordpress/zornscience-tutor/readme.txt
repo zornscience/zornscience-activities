@@ -63,6 +63,10 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 
 == Changelog ==
 
+= 1.8.1 (Spanish name) =
+* New setting: "Tutor name (Spanish)", default "Tutor de ZornScience". The top of the chat shows it whenever the chat is in Español, and [zornscience_tutor lang="es"] prints it from the start, so the Spanish tutor page (/es/tutor/) never shows the English name first.
+* The default Spanish welcome now says "Soy el tutor de ZornScience". A site still using the 1.8.0 default gets the new one; a welcome changed in Settings is kept.
+
 = 1.8.0 (age screen) =
 * New: age screen before the chat, a signed 24-hour pass kept only in the browser, and /wp-json/zst/v1/chat refuses requests without one. Details in "Age screen (1.8)" above.
 * New: /wp-json/zst/v1/age, limited per visitor with the salted daily IP hash. It stores no answer.
