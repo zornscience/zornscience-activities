@@ -5,11 +5,12 @@
   // Nothing is stored or sent. The case lives in the URL (?seed=&level=) so a reload or a language switch keeps it.
   const root = document.querySelector('[data-zsa-activity="pedigree-lab"]');
   if (!root) return;
-  let model, data, i18n;
+  let model, data, i18n, kit;
   root.dispatchEvent(new CustomEvent("pedigree-model", {detail: {receive: api => { model = api; }}}));
   root.dispatchEvent(new CustomEvent("pedigree-data", {detail: {receive: api => { data = api; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: api => { i18n = api; }}}));
-  if (!model || !data || !i18n) return;
+  root.dispatchEvent(new CustomEvent("zsa:request-labkit", {detail: {receive: api => { kit = api; }}}));
+  if (!model || !data || !i18n || !kit) return;
   const $ = id => root.querySelector("#zsa-pd-" + id);
   const SVG = "http://www.w3.org/2000/svg";
   const t = (text, values) => i18n.text(text, values || {});
@@ -17,23 +18,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Static text: remember the English before zsa-i18n translates it, so the language can switch in place. ----
-  const dynamic = new Set(["zsa-pd-task", "zsa-pd-tree", "zsa-pd-key-items", "zsa-pd-casebar", "zsa-pd-track", "zsa-pd-list-body", "zsa-pd-live", "zsa-pd-case-title", "zsa-pd-case-trait"]);
-  const staticText = [], staticLabels = [];
-  (function collect() {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const node = walker.currentNode, parent = node.parentElement;
-      if (!node.textContent.trim() || parent.closest("[data-zsa-about], script, style, noscript")) continue;
-      if (Array.from(dynamic).some(id => parent.closest("#" + id))) continue;
-      staticText.push([node, node.textContent]);
-    }
-    root.querySelectorAll("[aria-label], [title], [alt]").forEach(element => {
-      if (element.closest("[data-zsa-about]") || Array.from(dynamic).some(id => element.closest("#" + id))) return;
-      ["aria-label", "title", "alt"].forEach(attribute => { if (element.hasAttribute(attribute)) staticLabels.push([element, attribute, element.getAttribute(attribute)]); });
-    });
-    const label = root.getAttribute("aria-label");
-    if (label) staticLabels.push([root, "aria-label", label]);
-  }());
+  const restoreStatic = kit.rememberStatic(root, ["zsa-pd-task", "zsa-pd-tree", "zsa-pd-key-items", "zsa-pd-casebar", "zsa-pd-track", "zsa-pd-list-body", "zsa-pd-live", "zsa-pd-case-title", "zsa-pd-case-trait"]);
   i18n.configure(data.copy);
 
   // ---- Small DOM helpers ----
@@ -153,11 +138,7 @@
 
   // ---- State ----
   let state;
-  function freshSeed() {
-    const a = new Uint32Array(1);
-    crypto.getRandomValues(a);
-    return a[0];
-  }
+  const freshSeed = kit.freshSeed;
   function newCase(seed, level) {
     const c = model.generate(seed, level);
     state = {seed: c.seed, level: c.level, c, step: 1, reached: 1, reveal: true,
@@ -802,19 +783,9 @@
   const RULE = {dominantNeedsParent: "two parents without the trait cannot pass on a dominant allele", recessiveParents: "two parents with a recessive trait can only pass on the recessive allele",
     marriedNotCarrier: "a family member who married in is not a carrier", daughterXFromFather: "a daughter gets one X from her father",
     sonXFromMother: "a son gets his only X from his mother"};
-  function bank(parent, legendText, name, options, value, onPick) {
-    const set = el("fieldset", {class: "zsa-pd-bank"}, parent);
-    el("legend", {}, set, legendText);
-    const wrap = el("div", {class: "zsa-pd-chips"}, set);
-    options.forEach(([v, label]) => {
-      const chip = el("label", {class: "zsa-pd-chip"}, wrap);
-      const input = el("input", {type: "radio", name, value: v, "data-zsa-key": name + ":" + v}, chip);
-      input.checked = value === v;
-      input.addEventListener("change", () => { if (input.checked) onPick(v); });
-      el("span", {}, chip, label);
-    });
-  }
-  function blank(value) { return value === undefined ? "____" : value; }
+  // The word bank, sentence cards and Copy my data panel are shared with the other seeded labs (shared/zsa-labkit.js).
+  function bank(parent, legend, name, options, value, onPick) { return kit.wordBank(parent, {prefix: "zsa-pd", legend, name, options, value, onPick}); }
+  const blank = kit.blank;
   function cerSentences() {
     const cer = state.cer, out = {};
     out.claim = t("The trait is {pattern}.", {pattern: blank(cer.claim && patternPhrase(cer.claim))});
@@ -831,18 +802,7 @@
     const people = state.pins.length ? state.pins.slice() : [];
     state.c.people.filter(p => p.father && people.indexOf(p.id) < 0).forEach(p => people.push(p.id));
     const patterns = model.PATTERNS.map(p => [p, patternPhrase(p)]);
-    const part = (title, sentence, result) => {
-      const sec = el("section", {class: "zsa-pd-cer"}, host);
-      const h = el("h3", {}, sec);
-      el("span", {class: "zsa-pd-cer-tag"}, h, t(title));
-      const p = el("p", {class: "zsa-pd-sentence"}, sec, sentence);
-      if (result) {
-        el("span", {class: "zsa-pd-cer-mark zsa-pd-cer-mark--" + (result.ok ? "good" : "retry"), "aria-hidden": "true"}, p, result.ok ? " ✓" : " ↻");
-        el("span", {class: "zsa-sr-only"}, p, " " + t(result.ok ? "(correct)" : "(try again)"));
-      }
-      if (result && result.text) el("p", {class: "zsa-pd-cer-note"}, sec, result.text);
-      return sec;
-    };
+    const part = (title, sentence, result) => kit.cerPart(host, {prefix: "zsa-pd", t, tag: t(title), sentence, result});
     const res = state.cerResult || {};
     const claim = part("Claim", s.claim, res.claim);
     bank(claim, t("Word bank: pattern"), "zsa-pd-claim", patterns, cer.claim, v => set({claim: v}));
@@ -922,28 +882,7 @@
       t(!state.cerChecked ? "Claim, evidence and reasoning: changed since the last check" : state.cerAllRight ? "Claim, evidence and reasoning: all supported" : "Claim, evidence and reasoning: some sentences need work")
     ];
     items.forEach(text => { const li = el("li", {}, list); icon("check", li); el("span", {}, li, text); });
-    const panel = el("section", {class: "zsa-pd-data", "aria-labelledby": "zsa-pd-data-title"}, host);
-    el("h3", {id: "zsa-pd-data-title"}, panel, t("Copy my data"));
-    el("p", {class: "zsa-pd-small"}, panel, t("Copy this summary and paste it into your worksheet or document."));
-    const rows = dataRows();
-    const table = el("table", {class: "zsa-pd-datatable", id: "zsa-pd-datatable"}, panel);
-    const body = el("tbody", {}, table);
-    rows.forEach(([k, v]) => { const tr = el("tr", {}, body); el("th", {scope: "row"}, tr, k); el("td", {}, tr, v); });
-    const text = rows.map(r => r.join("\t")).join("\n");
-    const row = el("div", {class: "zsa-pd-row"}, panel);
-    const status = el("p", {class: "zsa-pd-copystatus", role: "status", "aria-live": "polite", id: "zsa-pd-copystatus"}, panel);
-    button(t("Copy my data"), "copy", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "copy", id: "zsa-pd-copy"}, row, async () => {
-      try {
-        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
-        await navigator.clipboard.writeText(text);
-        status.textContent = t("Copied. Paste it into your worksheet or document.");
-      } catch (error) {
-        const range = document.createRange();
-        range.selectNodeContents(table);
-        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-        status.textContent = t("The data is selected. Press Ctrl+C, or Command+C on a Mac, to copy it.");
-      }
-    });
+    kit.dataPanel(host, {prefix: "zsa-pd", t, rows: dataRows(), button});
     const more = el("div", {class: "zsa-pd-row"}, host);
     button(t("Try another case"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
       newCase(freshSeed(), state.level); render(); $("tree").scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"});
@@ -959,27 +898,17 @@
 
   // ---- Links, language and start ----
   function setBackLink() {
-    const back = $("back"), from = params.get("from");
-    const lesson = "https://zornscience.org/science/biology/unit-10-heredity/pedigrees/";
-    back.href = i18n.lang === "es" ? lesson.replace("zornscience.org/", "zornscience.org/es/") : lesson;
-    if (!from) return;
-    try {
-      const url = new URL(from);
-      if (url.protocol === "https:" && url.hostname === "zornscience.org" && !url.port && !url.username && !url.password) back.href = url.href;
-    } catch (error) { /* Keep the default lesson link. */ }
+    $("back").href = kit.backLink("https://zornscience.org/science/biology/unit-10-heredity/pedigrees/", i18n.lang, params.get("from"));
   }
   $("carriers").addEventListener("click", () => {
     state.carriers = !state.carriers; render();
     announce(t(state.carriers ? "Solved carriers are half shaded." : "Carriers are hidden."));
   });
   i18n.onChange = () => {
-    staticText.forEach(([node, source]) => { node.textContent = source.replace(source.trim(), t(source.trim())); });
-    staticLabels.forEach(([element, attribute, source]) => element.setAttribute(attribute, t(source)));
+    restoreStatic(t);
     setBackLink();
     render();
-    root.querySelectorAll("a[href]").forEach(a => {
-      if (!a.closest(".zsa-languages") && !a.getAttribute("href").startsWith("#") && a.id !== "zsa-pd-back") a.href = i18n.url(a.href);
-    });
+    kit.relink(root, i18n, ["zsa-pd-back"]);
   };
   const pinned = model.normalizeSeed(params.get("seed"));
   newCase(pinned === null ? freshSeed() : pinned, model.normalizeLevel(params.get("level")));

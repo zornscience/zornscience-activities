@@ -28,6 +28,10 @@ module.exports = {
     en: "Breed virtual fruit flies, build Punnett squares and compare predicted ratios with simulated offspring counts in a free Biology genetics lab.",
     es: "Cruza moscas de la fruta virtuales, arma cuadros de Punnett y compara las proporciones predichas con conteos simulados en este laboratorio de genética."
   },
+  "codon-lab": {
+    en: "Transcribe a gene into mRNA, translate it codon by codon, then mutate the DNA and classify silent, missense, nonsense and frameshift changes.",
+    es: "Transcribe un gen a ARNm, tradúcelo codón por codón y luego cambia el ADN para clasificar mutaciones silenciosas, de sentido erróneo y sin sentido."
+  },
   "pedigree-lab": {
     en: "Solve family tree cases: find whether a trait is dominant, recessive or X-linked, work out genotypes and predict a child in this Biology lab.",
     es: "Resuelve casos de árboles genealógicos: decide si un rasgo es dominante, recesivo o ligado al X, deduce genotipos y predice un hijo en este laboratorio."
