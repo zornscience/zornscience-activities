@@ -1,10 +1,10 @@
 (function () {
   "use strict";
   // Every student-facing string, in English and Mexican Spanish, keyed by id. Placeholders in {braces} are filled by
-  // lab.js. spanishReady stays false until the Spanish has been proofread: the EN / ES toggle stays hidden and
-  // ?lang=es is ignored. Reviewers can see the Spanish with ?lang=es&preview=1.
+  // lab.js. The Spanish was proofread against the Style Kit on Nov 28, 2026 and is published. If spanishReady is
+  // false the EN / ES toggle stays hidden and ?lang=es is ignored (?lang=es&preview=1 still shows it).
   const data = {
-    spanishReady: false,
+    spanishReady: true,
     questions: [
       {id: "q1", options: ["q1a", "q1b", "q1c", "q1d"], correct: 1},
       {id: "q2", options: ["q2a", "q2b", "q2c", "q2d"], correct: 2},
@@ -719,7 +719,7 @@
       guideCopy: "Toca Copiar mis datos y pégalos en tu documento.",
       guideCopied: "¡Copiado! Pégalo en tu documento. Excelente trabajo, científico.",
       previewPredictions: "Mis predicciones",
-      previewStarters: "Inicios de oraciones para tus conclusiones",
+      previewStarters: "Inicios de oración para tus conclusiones",
       startOver: "Empezar todo el laboratorio de nuevo",
       startOverDone: "Se borró el laboratorio.",
       copyTitle: "Alimenta a la levadura: fermentación y energía",
@@ -729,7 +729,7 @@
       copyPartB: "Parte B: ¿Cuánta glucosa? (cambio en el tamaño del globo en cm después de 30 minutos)",
       copyPlateau: "Dónde se nivela mi gráfica",
       copyPlateauValue: "cerca de {dose} g de glucosa",
-      copyStarters: "Inicios de oraciones para tus conclusiones",
+      copyStarters: "Inicios de oración para tus conclusiones",
       predictionHookLabel: "¿Qué llena el globo?",
       predictionALabel: "¿Qué alimento va a producir más gas?",
       predictionBLabel: "¿Qué pasa con más glucosa?",

@@ -17,6 +17,10 @@ const labs = {
   "population-sampling-lab":"Laboratorio de muestreo de poblaciones",
   "natural-selection-lab":"Laboratorio de selección natural",
   "leaf-disk-lab":"Laboratorio de discos de hoja",
+  "osmosis-lab":"Ósmosis: cilindros de papa en soluciones de sacarosa",
+  "enzyme-lab":"Laboratorio de actividad enzimática",
+  "fruit-fly-genetics-lab":"Laboratorio de genética: cruzas de moscas de la fruta",
+  "yeast-fermentation-lab":"Alimenta a la levadura: fermentación y energía",
   "btb-carbon-cycle-lab":"Laboratorio del ciclo del carbono con azul de bromotimol",
   "atwood-machine":"La máquina de Atwood",
   "beers-law-lab":"Laboratorio de la ley de Beer con espectrofotómetro",
@@ -3162,16 +3166,16 @@ for (const lang of ["en", "es"]) {
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
     expect(await cards.count()).toBe(81);
-    // Every card has exactly one language badge: 74 with Spanish, 7 without (4 awaiting review, Enzyme and the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(74);
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(7);
+    // Every card has exactly one language badge: 78 with Spanish, 3 without (Mitosis Detective awaiting review and the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(78);
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(3);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";
     const only = lang === "es" ? "Solo en inglés" : "English only";
     await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]').first()).toContainText("EN / ES");
     await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]').first().locator(".zsa-sr-only")).toHaveText(full);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"]').first()).toContainText(only);
-    // Where each card goes: Spanish ones to ?lang=es in Spanish, and the seven without Spanish never do.
+    // Where each card goes: Spanish ones to ?lang=es in Spanish, and the three without Spanish never do.
     const hrefs = await cards.evaluateAll(list => list.map(c => { const a = c.querySelector("h3 a"); return [a.getAttribute("href"), c.querySelector("[data-zsa-locale]").getAttribute("data-zsa-locale"), a.getAttribute("lang"), a.textContent]; }));
     for (const [href, status, aLang, text] of hrefs) {
       if (status === "es") expect(href, text).toBe(lang === "es" ? href.replace(/\?lang=es$/, "") + "?lang=es" : href.replace(/\?lang=es$/, ""));
@@ -3180,19 +3184,18 @@ for (const lang of ["en", "es"]) {
       else expect(text, href).not.toMatch(/\(en inglés\)/);
       if (status === "es" || href !== "act/" && href !== "act-question-generator/") expect(aLang, href).toBeNull();
     }
-    // Enzyme Activity Lab has a Spanish card and an English page: the notice is in its link.
-    if (lang === "es") {
-      const enzyme = page.getByRole("link", {name:"Laboratorio de actividad enzimática (en inglés)", exact:true});
-      await expect(enzyme).toHaveAttribute("href", "enzyme-lab/");
+    // The four Biology labs published Nov 28, 2026 carry the EN / ES badge. Mitosis Detective still awaits review, so its card says English only in both languages.
+    for (const slug of ["osmosis-lab/", "enzyme-lab/", "fruit-fly-genetics-lab/", "yeast-fermentation-lab/"]) {
+      const card = cards.filter({has:page.locator('h3 a[href^="' + slug + '"]')});
+      await expect(card.locator("[data-zsa-locale]")).toHaveAttribute("data-zsa-locale", "es");
     }
-    // The four Spanish previews wait for bilingual review, so their cards say English only in both languages.
-    for (const slug of ["osmosis-lab/", "mitosis-lab/", "fruit-fly-genetics-lab/", "yeast-fermentation-lab/"]) {
+    for (const slug of ["mitosis-lab/"]) {
       const card = cards.filter({has:page.locator('h3 a[href="' + slug + '"]')});
       await expect(card.locator("[data-zsa-locale]")).toHaveAttribute("data-zsa-locale", "review");
       await expect(card.locator(".zsa-home-tag").last()).toContainText(only);
     }
     // The Osmosis card says "estimate", not "find", the concentration with no net movement of water.
-    const osmosis = cards.filter({has:page.locator('h3 a[href="osmosis-lab/"]')});
+    const osmosis = cards.filter({has:page.locator('h3 a[href^="osmosis-lab/"]')});
     await expect(osmosis).toContainText(lang === "es" ? "Grafica el cambio porcentual de masa para estimar la concentración en la que no hay movimiento neto de agua." : "Graph the percent change in mass to estimate the concentration where there is no net movement of water.");
     // The Polyatomic Ion Trainer: untimed practice with an optional 20-second challenge, no five-minute race.
     const poly = cards.filter({has:page.locator('h3 a[href^="polyatomic-ion-trainer/"]')});

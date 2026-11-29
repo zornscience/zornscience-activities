@@ -41,6 +41,8 @@
     description.setAttribute("content", code === "es" ? description.getAttribute("data-zsa-es") : english);
     if (canonical) canonical.setAttribute("href", link(canonical.getAttribute("href"), canonical.getAttribute("href"), code));
   }
+  // For an activity with its own language engine: swap the description and canonical link for the page language.
+  api.head = head;
   api.configure = function (copy) {
     strings = copy.es || {};
     document.documentElement.lang = lang === "es" ? "es-MX" : "en";
