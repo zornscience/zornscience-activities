@@ -2,9 +2,9 @@
   "use strict";
   // Every student-facing string in one object: English and Mexican Spanish side by side, keyed for lab.js.
   // The shared i18n module looks text up by its English, so static page text in index.html must match an en value.
-  // Spanish is written but not yet proofread. While SPANISH_READY is false, the EN / ES toggle is removed; the page
-  // still opens in Spanish at ?lang=es so a reviewer can check it. See README.md, "Turning on Spanish".
-  const SPANISH_READY = false;
+  // Spanish was proofread against the Style Kit on Nov 28, 2026 and is published. While SPANISH_READY is false the
+  // EN / ES toggle is removed (the page still opens in Spanish at ?lang=es). See README.md, "Language".
+  const SPANISH_READY = true;
   const STRINGS = {
     // Page, header, dialog and sharing
     "title": {en: "Osmosis: Potato Cores in Sucrose Solutions", es: "Ósmosis: cilindros de papa en soluciones de sacarosa"},

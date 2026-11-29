@@ -195,7 +195,7 @@ test("enzyme lab: the copy text is tab separated for Docs and Sheets", () => {
 });
 
 test("enzyme lab: every string has English and Spanish, matching placeholders and no en or em dashes", () => {
-  assert.equal(i18n.SPANISH_ENABLED, false, "Spanish stays hidden until it has been proofread");
+  assert.equal(i18n.SPANISH_ENABLED, true, "Spanish was proofread and published Nov 28, 2026");
   const keys = Object.keys(i18n.STRINGS);
   assert.ok(keys.length > 200);
   keys.forEach(key => {
@@ -206,7 +206,7 @@ test("enzyme lab: every string has English and Spanish, matching placeholders an
     const slots = text => (text.match(/\{\w+\}/g) || []).sort().join();
     assert.equal(slots(es), slots(en), key + " placeholders");
   });
-  assert.equal(i18n.language("?lang=es", false), "en");
+  assert.equal(i18n.language("?lang=es", false), "en", "with the flag off, ?lang=es stays English");
   assert.equal(i18n.language("?lang=es&es-review=1", false), "es");
   assert.equal(i18n.language("?lang=es", true), "es");
   assert.equal(i18n.language("", true), "en");

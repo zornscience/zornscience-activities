@@ -8,9 +8,7 @@
 module.exports = {
   "osmosis-lab": {
     en: "Soak potato cores in sucrose solutions, weigh them, graph percent change in mass and find the isotonic point in this grade 9 Biology lab.",
-    // English only until the Spanish in osmosis-lab/data.js is reviewed (SPANISH_READY).
-    es: null,
-    spanishPending: true
+    es: "Remoja cilindros de papa en soluciones de sacarosa, pésalos, grafica el cambio porcentual de masa y halla el punto isotónico en este laboratorio de biología."
   },
   "population-sampling-lab": {
     en: "Estimate hidden plant and fish populations with quadrats and mark and recapture. Compare random samples, sample sizes and bias in this Biology lab.",
@@ -24,12 +22,11 @@ module.exports = {
   },
   "enzyme-lab": {
     en: "Test what makes the enzyme catalase work best. Run a fair test of temperature or pH, measure foam, graph the optimum and see the active site denature.",
-    es: null
+    es: "Prueba qué hace que la catalasa funcione mejor: haz una prueba justa de temperatura o pH, mide la espuma y grafica el óptimo en este laboratorio de biología."
   },
-  // Spanish is written in data.js but not proofread yet, so the page is English only here until SPANISH_PUBLISHED.
   "fruit-fly-genetics-lab": {
     en: "Breed virtual fruit flies, build Punnett squares and compare predicted ratios with simulated offspring counts in a free Biology genetics lab.",
-    es: null
+    es: "Cruza moscas de la fruta virtuales, arma cuadros de Punnett y compara las proporciones predichas con conteos simulados en este laboratorio de genética."
   },
   "pedigree-lab": {
     en: "Solve family tree cases: find whether a trait is dominant, recessive or X-linked, work out genotypes and predict a child in this Biology lab.",
@@ -53,7 +50,7 @@ module.exports = {
   },
   "yeast-fermentation-lab": {
     en: "Feed yeast glucose, table sugar, sweetener and starch, measure the balloons, and graph where fermentation levels off in this Biology virtual lab.",
-    es: null
+    es: "Alimenta a la levadura con distintos azúcares, mide los globos y grafica dónde se nivela la fermentación en este laboratorio virtual de biología."
   },
   "": {
     en: "Free interactive chemistry and physics activities from ZornScience: virtual labs, simulations, AP Chemistry review and ACT practice, no login needed.",

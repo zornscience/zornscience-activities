@@ -1,6 +1,6 @@
 # Genetics Lab: Crossing Fruit Flies
 
-Version: 1.0.1
+Version: 1.1.0
 
 Standalone Grade 9 Biology lab. Students breed virtual fruit flies (Drosophila melanogaster) to follow two traits, build Punnett squares, compare predicted ratios with seeded offspring counts at growing sample sizes, and use test crosses to infer hidden genotypes. Plain HTML, CSS and classic deferred scripts in strict IIFEs. No build step, no runtime dependencies, no network calls, no storage, no completion code. Licensed CC BY-NC-SA 4.0.
 
@@ -55,16 +55,13 @@ Every step has Redo this step. Start over (with a confirmation dialog) clears ev
 - Every drawing has a name (`role="img"` and a title). Nothing flashes. With reduced motion, flies appear all at once and scrolling is instant.
 - Focus moves to the step heading only when a student changes step, never on first load.
 
-## Publishing the Spanish
+## Spanish
 
-All Spanish is written in `data.js` but has not been proofread. Until it is:
-
-- `SPANISH_PUBLISHED` is `false`, so there is no EN / ES toggle.
-- `tools/seo-pages.js` has `es: null`, so there is no Spanish hreflang or sitemap entry.
-- The Spanish landing page shows the card's Spanish title with "(en inglés)" and links to the English page (`home.js`).
-- `?lang=es` still renders the page in Spanish for review.
-
-To publish: set `SPANISH_PUBLISHED = true`; add the Spanish description to `tools/seo-pages.js` and load `../shared/zsa-i18n.js` (the SEO tests expect a page with Spanish to load it) or adjust that test; remove the folder from `shared/zsa-locales.js` in `home.js`; add the lab to `labs` in `tests/e2e/i18n.spec.js`; update the last unit test in `tests/unit/fruit-fly-genetics-lab.test.js`; run `node tools/build-seo.js`; bump the version.
+All Spanish is in `data.js`, proofread and published Nov 28, 2026. `SPANISH_PUBLISHED` is `true`, so the page shows the
+EN / ES toggle and `?lang=es` opens the Spanish. The page loads `shared/zsa-i18n.js` for the search description and
+canonical swap (`ZSAI18n.head`). `tools/seo-pages.js` has the Spanish description and the lab is gone from
+`shared/zsa-locales.js`, so the Spanish landing page links straight to it. To hide it again, set the flag to `false`,
+restore the `"review"` line in `shared/zsa-locales.js`, and set `es: null` in `tools/seo-pages.js`.
 
 ## Links and embedding
 
@@ -72,5 +69,6 @@ The back link defaults to `https://zornscience.org/science/biology/` because no 
 
 ## Changelog
 
+- 1.1.0: Mexican Spanish published (toggle, ?lang=es, Spanish search description, hreflang and sitemap entry).
 - 1.0.1: "Back to the lesson" now goes to the Punnett Squares lesson (Unit 10), and the label now reads "Back to the lesson" (was "Back to Biology") instead of the Biology hub.
 - 1.0.0: First version. Two traits (vestigial wings, sepia eyes), nine steps with an optional dihybrid bonus, seeded offspring at 8, 40 and 200, mystery parents, four check questions, Copy my data, English and unpublished Mexican Spanish.

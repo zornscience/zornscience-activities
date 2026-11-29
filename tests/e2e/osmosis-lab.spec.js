@@ -73,7 +73,7 @@ for (const size of SIZES) {
   test(`osmosis-lab ${size.width}x${size.height}: the full flow works start to finish`, async ({page}) => {
     await page.setViewportSize(size);
     await open(page);
-    await expect(page.locator(".zsa-languages")).toHaveCount(0);
+    await expect(page.locator(".zsa-languages")).toHaveCount(1);
     await audit(page, "hook");
     // 1. Prediction
     await page.locator('input[name="zsa-os-pred-water"][value="gain"]').check();
@@ -253,14 +253,14 @@ test("osmosis-lab: reduced motion skips the 24 hour animation and starts the zoo
   await expect($(page, "hours")).toHaveText("24 of 24 hours");
 });
 
-test("osmosis-lab: Spanish is complete at ?lang=es, while the language toggle stays hidden", async ({page}) => {
+test("osmosis-lab: Spanish is complete at ?lang=es, with the EN / ES toggle", async ({page}) => {
   // Report any text the page asks for that has no Spanish.
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");
     return route.fulfill({contentType: "text/javascript", body: source.replace("strings = copy.es || {};", `strings = copy.es || {};
     var originalText = api.text;
     api.text = function (text, values) {
-      if (/[A-Za-z]{2}/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience|About this activity|Related lessons|Soak potato cores|Biology)/.test(text)) document.documentElement.setAttribute("data-missing", (document.documentElement.getAttribute("data-missing") || "") + "|" + text);
+      if (/[A-Za-z]{2}/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience|About this activity|Related lessons|Soak potato cores|Biology|Passive Transport)/.test(text)) document.documentElement.setAttribute("data-missing", (document.documentElement.getAttribute("data-missing") || "") + "|" + text);
       return originalText(text, values);
     };`)});
   });
@@ -268,7 +268,7 @@ test("osmosis-lab: Spanish is complete at ?lang=es, while the language toggle st
   await open(page, "&lang=es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(page.locator("h1")).toHaveText(STRINGS.title.es);
-  await expect(page.locator(".zsa-languages")).toHaveCount(0);
+  await expect(page.locator(".zsa-languages")).toHaveCount(1);
   await $(page, "go-bench").click();
   await tapTrial(page, [0]);
   await expect($(page, "blot-hint")).toContainText("Pista:");
@@ -279,12 +279,12 @@ test("osmosis-lab: Spanish is complete at ?lang=es, while the language toggle st
   expect(await page.locator("html").getAttribute("data-missing")).toBeNull();
 });
 
-test("osmosis-lab: the landing page lists it, and in Spanish it opens in English until the Spanish is proofread", async ({page}) => {
+test("osmosis-lab: the landing page lists it, and in Spanish it opens the Spanish page", async ({page}) => {
   await page.goto("/");
   await expect(page.locator('.zsa-home-card a[href="osmosis-lab/"]')).toHaveText("Osmosis: Potato Cores in Sucrose Solutions");
   await page.goto("/?lang=es");
-  const card = page.locator('.zsa-home-card h3').filter({has: page.locator('a[href="osmosis-lab/"]')});
-  await expect(card).toHaveText("Ósmosis: cilindros de papa en soluciones de sacarosa (en inglés)");
+  const card = page.locator('.zsa-home-card h3').filter({has: page.locator('a[href="osmosis-lab/?lang=es"]')});
+  await expect(card).toHaveText("Ósmosis: cilindros de papa en soluciones de sacarosa");
   await expect(page.locator(".zsa-home-card a[href^='leaf-disk-lab/']")).toHaveAttribute("href", "leaf-disk-lab/?lang=es");
 });
 

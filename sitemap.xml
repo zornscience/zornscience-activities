@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://activities.zornscience.org/osmosis-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/osmosis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/osmosis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/osmosis-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/osmosis-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/osmosis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/osmosis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/osmosis-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/population-sampling-lab/</loc>
@@ -20,9 +29,27 @@
   </url>
   <url>
     <loc>https://activities.zornscience.org/enzyme-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/enzyme-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/enzyme-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/enzyme-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/enzyme-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/enzyme-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/enzyme-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/enzyme-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/fruit-fly-genetics-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/fruit-fly-genetics-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/fruit-fly-genetics-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/fruit-fly-genetics-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/fruit-fly-genetics-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/fruit-fly-genetics-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/fruit-fly-genetics-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/fruit-fly-genetics-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/pedigree-lab/</loc>
@@ -86,6 +113,15 @@
   </url>
   <url>
     <loc>https://activities.zornscience.org/yeast-fermentation-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/yeast-fermentation-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/yeast-fermentation-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/yeast-fermentation-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/yeast-fermentation-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/yeast-fermentation-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/yeast-fermentation-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/yeast-fermentation-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/</loc>

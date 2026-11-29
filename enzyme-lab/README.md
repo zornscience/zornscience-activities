@@ -1,6 +1,6 @@
 # Enzyme Activity Lab
 
-Version: 1.0.1
+Version: 1.1.0
 
 Grade 9 Biology: "What makes catalase work best?" Students set up a fair test of temperature or pH, measure oxygen
 foam with a virtual ruler over three trials, graph the averages, find the optimum and see the active site denature.
@@ -51,12 +51,11 @@ separately, so a student can do both paths; Copy my data then includes both.
 
 ## Spanish
 
-All strings have Mexican Spanish drafts in `i18n.js`. `SPANISH_ENABLED` is `false` until they are proofread, so the
-page stays English (even with `?lang=es`) and shows no language toggle. Reviewers can see the Spanish in context at
-`?lang=es&es-review=1`. To publish Spanish: set the flag to `true`, add a Spanish description in
-`tools/seo-pages.js` (the SEO test currently expects `es: null` because the page does not load `shared/zsa-i18n.js`;
-update that check or load it), run `node tools/build-seo.js`, and confirm the Spanish lesson title in
-`shared/zsa-about.js`.
+All strings have Mexican Spanish in `i18n.js`, proofread and published Nov 28, 2026. `SPANISH_ENABLED` is `true`, so the
+page shows the EN / ES toggle and `?lang=es` opens the Spanish. The page also loads `shared/zsa-i18n.js`, only to swap
+the search description and canonical link (`ZSAI18n.head`) when the language changes. `tools/seo-pages.js` has the
+Spanish description, and the About block uses the Spanish lesson title "Enzimas". To hide it again, set the flag to
+`false` and restore the `"en"` line for this lab in `shared/zsa-locales.js`.
 
 ## Links
 
@@ -66,5 +65,6 @@ and update the back link in index.html together.
 
 ## Changelog
 
+- 1.1.0: Mexican Spanish published (toggle, ?lang=es, Spanish search description, hreflang and sitemap entry).
 - 1.0.1: "Back to the lesson" now goes to the Enzymes lesson (Unit 5), and the label now reads "Back to the lesson" (was "Back to Biology") instead of the Biology hub.
 - 1.0.0: Initial lab.

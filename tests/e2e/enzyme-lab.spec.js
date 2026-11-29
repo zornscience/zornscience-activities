@@ -123,7 +123,7 @@ for (const [variable, control] of [["temperature", null], ["ph", 37]]) {
       await page.setViewportSize(viewport);
       await page.goto("/enzyme-lab/?seed=" + SEED);
       await expect(page).toHaveTitle("Enzyme Activity Lab | ZornScience");
-      await expect(page.locator(".zsa-languages")).toHaveCount(0);
+      await expect(page.locator(".zsa-languages")).toHaveCount(1);
       await expect(page.locator("input[type=text], textarea, [contenteditable]")).toHaveCount(0);
 
       // 1. Hook
@@ -313,15 +313,12 @@ test("enzyme-lab: reduced motion starts the zoom view paused and steps the foam"
   await expect(page.locator(".zsa-ez-figure svg").getByText("Does not fit")).toBeVisible();
 });
 
-test("enzyme-lab: Spanish is hidden behind the flag, complete and ready for review", async ({page}) => {
-  expect(i18n.SPANISH_ENABLED).toBe(false);
-  await page.goto("/enzyme-lab/?lang=es");
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator("h1")).toHaveText("Enzyme Activity Lab");
-  await page.goto("/enzyme-lab/?lang=es&es-review=1&seed=" + SEED);
+test("enzyme-lab: Spanish is published, complete, and has the EN / ES toggle", async ({page}) => {
+  expect(i18n.SPANISH_ENABLED).toBe(true);
+  await page.goto("/enzyme-lab/?lang=es&seed=" + SEED);
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(page.locator("h1")).toHaveText("Laboratorio de actividad enzimática");
-  await expect(page.locator(".zsa-languages")).toHaveCount(0);
+  await expect(page.locator(".zsa-languages")).toHaveCount(1);
   for (const step of ["bench", "zoom", "check"]) {
     await $(page, "step-" + step).click();
     await expect($(page, step + "-title")).toHaveText(i18n.STRINGS[step === "bench" ? "bench-title" : step === "zoom" ? "zoom-title" : "check-title"].es);
@@ -342,4 +339,11 @@ test("enzyme-lab: the clipboard fallback selects the data on the page", async ({
   await expect($(page, "copy-text")).toBeVisible();
   await expect($(page, "copy-text")).toContainText("Temperature (°C)\tTrial 1 (mm)");
   expect(await page.evaluate(() => getSelection().toString())).toContain("Conclusion sentence starters");
+});
+
+test("enzyme-lab: the EN / ES toggle is hidden in an embed", async ({page}) => {
+  await page.goto("/enzyme-lab/?embed=1&seed=" + SEED);
+  await expect(page.locator(".zsa-languages")).toBeHidden();
+  await page.goto("/enzyme-lab/?embed=1&lang=es&seed=" + SEED);
+  await expect(page.locator(".zsa-languages")).toBeHidden();
 });

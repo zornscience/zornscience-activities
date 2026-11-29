@@ -1,6 +1,6 @@
 # Testing
 
-Version: 1.0.1
+Version: 1.1.0
 
 No build step. From the repository root:
 
@@ -23,7 +23,7 @@ check on every step (prediction, bench rules, a tapped trial with an unblotted c
 the formula example, two helper trials, keyboard-only graphing to "great fit" and "right where your data crosses
 zero", the revealed hidden point, the zoom in three solutions with live counts, the four questions, and the exact
 clipboard text checked against the model); a real pointer drag; redo and Start over; reduced motion; complete
-Spanish at ?lang=es with no missing strings and no toggle; the landing page cards; Tab and a visible focus ring
+Spanish at ?lang=es with no missing strings and the EN / ES toggle; the landing page cards; Tab and a visible focus ring
 on all nine graph handles. Every test fails on console errors or warnings, page errors or any request that
 leaves the local server.
 
