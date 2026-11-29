@@ -146,6 +146,9 @@
   function listText(ids) { return ids.join(", "); }
   // "I-1 and I-2". Spanish writes "e" before a word that starts with an i sound, so "I-1 e I-2" (as in the lesson), but "II-4 y II-5".
   function and(a, b) { return i18n.lang === "es" && /^I-/.test(b) ? a + " e " + b : t("{a} and {b}", {a, b}); }
+  // Feedback keeps how to write its text, not the text, so a language switch rewrites it in the new language.
+  function msg(kind, make) { return {kind, get text() { return make(); }}; }
+  function note(ok, make) { return make ? {ok, get text() { return make(); }} : {ok}; }
   function announce(text) { const live = $("live"); live.textContent = ""; requestAnimationFrame(() => { live.textContent = text; }); }
 
   // ---- State ----
@@ -375,7 +378,7 @@
     }
     if (state.step !== 2) return;
     if (state.c.targets.indexOf(id) < 0) {
-      state.fb2 = {kind: "info", text: t("{id} is not on your list. Tap a family member marked ?.", {id})};
+      state.fb2 = msg("info", () => t("{id} is not on your list. Tap a family member marked ?.", {id}));
       render(); announce(state.fb2.text); return;
     }
     state.selected = id; state.hint = null; state.look = []; state.fb2 = null;
@@ -512,10 +515,10 @@
   const NOT_ALLOW = {
     AD: ["Autosomal dominant would not allow two parents without the trait to have a child with the trait."],
     AR: ["Autosomal recessive would not allow two parents with the trait to have a child without it.",
-      "It would also need a carrier to marry into the family. Carriers are rare."],
+      "It would not allow a child with the trait if a parent who married in does not have it, because people who marry in are not carriers."],
     XR: ["X-linked recessive would not allow a daughter with the trait if her father does not have it.",
       "It would not allow a son without the trait if his mother has it.",
-      "It would also need a carrier to marry into the family. Carriers are rare."]
+      "It would not allow a child with the trait if the mother married in and does not have it."]
   };
   function helper(host) {
     const box = el("section", {class: "zsa-pd-helper", "aria-labelledby": "zsa-pd-helper-title"}, host);
@@ -545,38 +548,38 @@
       traitMarriedParent: "A child has the trait, but a parent who married in does not. An X-linked trait would need a carrier to marry in. Carriers are rare."}
   };
   function checkPattern() {
-    if (!state.pins.length) { state.fb1 = {kind: "info", text: t("Pin at least one clue first. Tap a family member in the tree.")}; render(); announce(state.fb1.text); return; }
-    if (!state.choice) { state.fb1 = {kind: "info", text: t("Choose a pattern.")}; render(); announce(state.fb1.text); return; }
+    if (!state.pins.length) { state.fb1 = msg("info", () => t("Pin at least one clue first. Tap a family member in the tree.")); render(); announce(state.fb1.text); return; }
+    if (!state.choice) { state.fb1 = msg("info", () => t("Choose a pattern.")); render(); announce(state.fb1.text); return; }
     state.tries1++;
-    const r = model.judgePattern(state.c, state.choice, state.pins);
-    const lines = [];
+    const r = model.judgePattern(state.c, state.choice, state.pins), choice = state.choice;
     state.look = [];
     if (!r.patternRight) {
-      const miss = state.misses[state.choice] = (state.misses[state.choice] || 0) + 1;
+      const miss = state.misses[choice] = (state.misses[choice] || 0) + 1;
       const a = r.against;
-      lines.push(t("Not quite. The {pattern} pattern does not fit this family.", {pattern: patternPhrase(state.choice)}));
-      lines.push(t(HINTS[a.pattern][a.kind]));
-      if (miss >= 2) {
-        lines.push(t("Look at {child} and the parents, {pair}.", {child: a.child, pair: and(a.father, a.mother)}));
-        state.look = [a.child, a.father, a.mother];
-      }
+      if (miss >= 2) state.look = [a.child, a.father, a.mother];
       state.helper = true;
-      state.fb1 = {kind: "retry", text: lines};
+      state.fb1 = msg("retry", () => {
+        const lines = [t("Not quite. The {pattern} pattern does not fit this family.", {pattern: patternPhrase(choice)}), t(HINTS[a.pattern][a.kind])];
+        if (miss >= 2) lines.push(t("Look at {child} and the parents, {pair}.", {child: a.child, pair: and(a.father, a.mother)}));
+        return lines;
+      });
     } else if (r.uncovered.length) {
-      lines.push(t("Right pattern. Now pin a clue that rules out {pattern}.", {pattern: patternPhrase(r.uncovered[0])}));
-      lines.push(t(NOT_ALLOW[r.uncovered[0]][0]));
-      if (r.nearMiss.length) lines.push(t("{list}: a parent in a clue family. Pin the child instead.", {list: listText(r.nearMiss)}));
-      else if (r.extra.length) lines.push(t("Not clues: {list}. Tap a pin again to remove it.", {list: listText(r.extra)}));
       state.helper = true;
-      state.fb1 = {kind: "retry", text: lines};
+      state.fb1 = msg("retry", () => {
+        const lines = [t("Right pattern. Now pin a clue that rules out {pattern}.", {pattern: patternPhrase(r.uncovered[0])}), t(NOT_ALLOW[r.uncovered[0]][0])];
+        if (r.nearMiss.length) lines.push(t("{list}: a parent in a clue family. Pin the child instead.", {list: listText(r.nearMiss)}));
+        else if (r.extra.length) lines.push(t("Not clues: {list}. Tap a pin again to remove it.", {list: listText(r.extra)}));
+        return lines;
+      });
     } else {
       state.solved1 = true;
       const good = state.pins.filter(id => r.extra.indexOf(id) < 0);
-      lines.push(t("Solved. The trait is {pattern}.", {pattern: patternPhrase(state.c.pattern)}));
-      lines.push(t("Your clues {list} rule out the other two patterns.", {list: listText(good)}));
-      if (r.extra.length) lines.push(t("{list} does not rule out a pattern, but your other clues do.", {list: listText(r.extra)}));
-      if (state.c.pattern !== "AD") lines.push(t("Recessive traits have carriers. You can show the carriers you solve in the key."));
-      state.fb1 = {kind: "good", text: lines};
+      state.fb1 = msg("good", () => {
+        const lines = [t("Solved. The trait is {pattern}.", {pattern: patternPhrase(state.c.pattern)}), t("Your clues {list} rule out the other two patterns.", {list: listText(good)})];
+        if (r.extra.length) lines.push(t("{list} does not rule out a pattern, but your other clues do.", {list: listText(r.extra)}));
+        if (state.c.pattern !== "AD") lines.push(t("Recessive traits have carriers. You can show the carriers you solve in the key."));
+        return lines;
+      });
     }
     render();
     announce((state.fb1.kind === "good" ? t("Correct.") + " " : "") + state.fb1.text.join(" "));
@@ -619,7 +622,7 @@
       button(t("Which clue helps here?"), "bulb", {"data-zsa-key": "hint2"}, row, () => {
         const r = state.c.reasons[p.id];
         state.hint = p.id; state.look = r.look.slice();
-        state.fb2 = {kind: "info", text: hintText(p, r)};
+        state.fb2 = msg("info", () => hintText(p, r));
         render(); announce(state.fb2.text.join(" "));
       });
     }
@@ -642,28 +645,32 @@
     const r = model.judgeGenotype(state.c, id, g);
     if (r.ok) {
       state.locked[id] = g; state.look = []; state.hint = null;
-      const answer = state.c.answers[id];
-      const text = answer === model.CANNOT_TELL
-        ? t("Right. You cannot tell. {options} both fit.", {options: model.solve(state.c, state.c.pattern).sets[id].map(genotypePlain).join(" " + t("and") + " ")})
-        : t("Right. {id} is {genotype}.", {id, genotype: genotypePlain(g)});
+      const answer = state.c.answers[id], options = model.solve(state.c, state.c.pattern).sets[id];
       const next = state.c.targets.find(x => !state.locked[x]);
       state.selected = next || null;
-      state.fb2 = {kind: "good", text: next ? [text, t("Next up: {id}.", {id: next})] : [text, t("All genotypes solved.")]};
+      state.fb2 = msg("good", () => {
+        const text = answer === model.CANNOT_TELL
+          ? t("Right. You cannot tell. {options} both fit.", {options: options.map(genotypePlain).join(" " + t("and") + " ")})
+          : t("Right. {id} is {genotype}.", {id, genotype: genotypePlain(g)});
+        return next ? [text, t("Next up: {id}.", {id: next})] : [text, t("All genotypes solved.")];
+      });
       render();
       announce(state.fb2.text.join(" "));
       return;
     }
     (state.wrong[id] = state.wrong[id] || []).push(g);
-    const name = genotypePlain(g);
-    const why = {
-      canTell: t("You can tell. A relative settles it. Try Which clue helps here?"),
-      phenotype: t("{genotype} does not match {id}'s symbol. Look at the shading.", {genotype: name, id}),
-      notSure: t("{genotype} fits, but another genotype fits too. Can you be sure?", {genotype: name}),
-      rule: t("{id} married into the family, so {id} is not a carrier.", {id}),
-      family: t("{genotype} does not fit {id}'s family. Check the parents and children.", {genotype: name, id}),
-      invalid: t("Choose one of the genotypes.")
-    }[r.why];
-    state.fb2 = {kind: "retry", text: [t("Not quite."), why]};
+    state.fb2 = msg("retry", () => {
+      const name = genotypePlain(g);
+      const why = {
+        canTell: () => t("You can tell. A relative settles it. Try Which clue helps here?"),
+        phenotype: () => t("{genotype} does not match {id}'s symbol. Look at the shading.", {genotype: name, id}),
+        notSure: () => t("{genotype} fits, but another genotype fits too. Can you be sure?", {genotype: name}),
+        rule: () => t("{id} married into the family, so {id} is not a carrier.", {id}),
+        family: () => t("{genotype} does not fit {id}'s family. Check the parents and children.", {genotype: name, id}),
+        invalid: () => t("Choose one of the genotypes.")
+      }[r.why]();
+      return [t("Not quite."), why];
+    });
     render();
     announce(state.fb2.text.join(" "));
   }
@@ -733,23 +740,25 @@
   }
   function checkPredict() {
     const pr = state.c.prediction, keys = state.c.pattern === "XR" ? ["boy", "girl"] : ["any"];
-    if (keys.some(k => state.picks[k] === undefined)) { state.fb3 = {kind: "info", text: t(keys.length > 1 ? "Choose a chance for a son and for a daughter." : "Choose a chance.")}; render(); announce(state.fb3.text); return; }
+    if (keys.some(k => state.picks[k] === undefined)) { state.fb3 = msg("info", () => t(keys.length > 1 ? "Choose a chance for a son and for a daughter." : "Choose a chance.")); render(); announce(state.fb3.text); return; }
     state.tries3++;
     const right = keys.every(k => state.picks[k] === pr.chance[k]);
     const {father, mother} = predictionPeople();
     if (right) {
       state.solved3 = true;
-      state.fb3 = {kind: "good", text: [t("Right. The Punnett square shows why.")]};
+      state.fb3 = msg("good", () => [t("Right. The Punnett square shows why.")]);
     } else if (state.tries3 < 2) {
       const wrongKeys = keys.filter(k => state.picks[k] !== pr.chance[k]);
-      const lines = [t("Not quite.")];
-      if (keys.length > 1) lines.push(t(wrongKeys.length === 2 ? "Check both answers." : wrongKeys[0] === "boy" ? "Check the son answer." : "Check the daughter answer."));
-      lines.push(t("Start with the parents. {father} is {fg}. {mother} is {mg}. Which alleles can each pass on?",
-        {father: who(father, true), mother: who(mother), fg: genotypePlain(pr.fatherGenotype), mg: genotypePlain(pr.motherGenotype)}));
-      state.fb3 = {kind: "retry", text: lines};
+      state.fb3 = msg("retry", () => {
+        const lines = [t("Not quite.")];
+        if (keys.length > 1) lines.push(t(wrongKeys.length === 2 ? "Check both answers." : wrongKeys[0] === "boy" ? "Check the son answer." : "Check the daughter answer."));
+        lines.push(t("Start with the parents. {father} is {fg}. {mother} is {mg}. Which alleles can each pass on?",
+          {father: who(father, true), mother: who(mother), fg: genotypePlain(pr.fatherGenotype), mg: genotypePlain(pr.motherGenotype)}));
+        return lines;
+      });
     } else {
       state.revealed = true;
-      state.fb3 = {kind: "info", text: [t("Here is the answer. Study the Punnett square to see why.")]};
+      state.fb3 = msg("info", () => [t("Here is the answer. Study the Punnett square to see why.")]);
     }
     render();
     announce(state.fb3.text.join(" ") + (state.solved3 || state.revealed ? " " + explanation(pr) : ""));
@@ -818,7 +827,7 @@
   function stepCer(host) {
     const cer = state.cer, s = cerSentences();
     el("p", {class: "zsa-pd-lead"}, host, t("Build your explanation. Tap words in each word bank to fill the blanks."));
-    const set = v => { state.cerChecked = false; state.cerResult = null; Object.assign(state.cer, v); render(); };
+    const set = v => { state.cerChecked = false; state.cerResult = null; state.cerAllRight = false; Object.assign(state.cer, v); render(); };
     const people = state.pins.length ? state.pins.slice() : [];
     state.c.people.filter(p => p.father && people.indexOf(p.id) < 0).forEach(p => people.push(p.id));
     const patterns = model.PATTERNS.map(p => [p, patternPhrase(p)]);
@@ -853,27 +862,26 @@
   // Each sentence gets ok, a note, or no mark (null) when an earlier blank already explains the problem.
   function judgePair(n) {
     const cer = state.cer, person = cer["person" + n], obs = cer["obs" + n], out = cer["out" + n], rule = cer["rule" + n];
-    if (!person && !obs && !out && !rule) return n === 2 ? null : {evidence: {ok: false, text: t("Fill in the evidence and the reasoning.")}, reasoning: null};
-    if (!person || !obs || !out || !rule) return {evidence: {ok: false, text: t("Fill every blank in this evidence and reasoning.")}, reasoning: null};
+    if (!person && !obs && !out && !rule) return n === 2 ? null : {evidence: note(false, () => t("Fill in the evidence and the reasoning.")), reasoning: null};
+    if (!person || !obs || !out || !rule) return {evidence: note(false, () => t("Fill every blank in this evidence and reasoning.")), reasoning: null};
     const r = model.judgeEvidence(state.c, person, obs, out, rule);
-    if (r.ok) return {evidence: {ok: true}, reasoning: {ok: true}};
-    if (r.why === "observationFalse") return {evidence: {ok: false, text: t("That is not true for {person}. Look at {person} and the parents again.", {person})}, reasoning: null};
-    if (r.why === "truePattern") return {evidence: {ok: true}, reasoning: {ok: false, text: t("You cannot rule out the pattern you found in step 1.")}};
-    if (r.why === "wrongRule") return {evidence: {ok: true}, reasoning: {ok: false, text: t("Choose the reason that explains why {pattern} cannot make this family.", {pattern: patternPhrase(out)})}};
-    return {evidence: {ok: true}, reasoning: {ok: false, text: t("That fact does not rule out {pattern}. Choose the pattern it rules out.", {pattern: patternPhrase(out)})}};
+    if (r.ok) return {evidence: note(true), reasoning: note(true)};
+    if (r.why === "observationFalse") return {evidence: note(false, () => t("That is not true for {person}. Look at {person} and the parents again.", {person})), reasoning: null};
+    if (r.why === "truePattern") return {evidence: note(true), reasoning: note(false, () => t("You cannot rule out the pattern you found in step 1."))};
+    if (r.why === "wrongRule") return {evidence: note(true), reasoning: note(false, () => t("Choose the reason that explains why {pattern} cannot make this family.", {pattern: patternPhrase(out)}))};
+    return {evidence: note(true), reasoning: note(false, () => t("That fact does not rule out {pattern}. Choose the pattern it rules out.", {pattern: patternPhrase(out)}))};
   }
   function checkCer() {
-    const res = {};
-    res.claim = state.cer.claim === state.c.pattern ? {ok: true} : {ok: false, text: state.cer.claim ? t("Check your claim. Which pattern did you find in step 1?") : t("Choose a pattern for your claim.")};
+    const res = {}, claim = state.cer.claim;
+    res.claim = claim === state.c.pattern ? note(true) : note(false, () => claim ? t("Check your claim. Which pattern did you find in step 1?") : t("Choose a pattern for your claim."));
     [1, 2].forEach(n => {
       const r = judgePair(n);
       if (!r) return;
       res["evidence" + n] = r.evidence; res["reasoning" + n] = r.reasoning;
-      if (r.reasoning === null) res["reasoning" + n] = null;
     });
     const all = Object.keys(res).every(k => res[k] === null || res[k].ok);
-    res.summary = all ? {kind: "good", text: t("Strong explanation. Every sentence is supported by the tree.")}
-      : {kind: "retry", text: t("Some sentences need work. Read the notes, change a word, and check again.")};
+    res.summary = all ? msg("good", () => t("Strong explanation. Every sentence is supported by the tree."))
+      : msg("retry", () => t("Some sentences need work. Read the notes, change a word, and check again."));
     state.cerResult = res; state.cerChecked = true; state.cerAllRight = all;
     render();
     announce(res.summary.text);
@@ -911,7 +919,7 @@
       t("Pattern: {pattern} ({tries} {word})", {pattern: patternPhrase(c.pattern), tries: state.tries1, word: t(state.tries1 === 1 ? "try" : "tries")}),
       t("Genotypes: {n} of {total} right on the first try", {n: firstTry, total: c.targets.length}),
       t(state.solved3 ? "Prediction: solved" : "Prediction: shown after two tries"),
-      t(state.cerAllRight ? "Claim, evidence and reasoning: all supported" : "Claim, evidence and reasoning: some sentences need work")
+      t(!state.cerChecked ? "Claim, evidence and reasoning: changed since the last check" : state.cerAllRight ? "Claim, evidence and reasoning: all supported" : "Claim, evidence and reasoning: some sentences need work")
     ];
     items.forEach(text => { const li = el("li", {}, list); icon("check", li); el("span", {}, li, text); });
     const panel = el("section", {class: "zsa-pd-data", "aria-labelledby": "zsa-pd-data-title"}, host);

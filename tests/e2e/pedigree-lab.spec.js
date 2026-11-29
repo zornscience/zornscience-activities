@@ -82,6 +82,8 @@ async function stepOne(page, c, es) {
   await key(page, "check1").click();
   await expect(task(page).locator(".zsa-pd-feedback--retry")).toBeVisible();
   await expect(task(page).locator(".zsa-pd-helper")).toBeVisible();
+  // The helper states general rules, never that this tree needs a carrier.
+  await expect(task(page).locator(".zsa-pd-helper")).not.toContainText(es ? "necesitaría que un portador" : "would also need a carrier");
   await key(page, "check1").click();
   const a = c.clues[wrong][0];
   await expect(person(page, a).locator(".zsa-pd-look")).toHaveCount(1);
@@ -206,8 +208,11 @@ test("pedigree-lab: the language switches in place and keeps the case and the pr
   const id = c.targets[0];
   await person(page, id).click();
   await key(page, "geno:" + c.answers[id]).click();
+  await expect(task(page).locator(".zsa-pd-feedback--good")).toContainText(/^✓Right\. .*(Next up|All genotypes)/);
   await page.getByRole("link", {name: "ES Español", exact: true}).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  // Feedback already on screen is rewritten in the new language.
+  await expect(task(page).locator(".zsa-pd-feedback--good")).toContainText(/^✓Correcto\. .*(Sigue|Resolviste)/);
   await expect(page).toHaveURL(new RegExp("seed=" + seed + ".*lang=es|lang=es.*seed=" + seed));
   await expect(page.locator("#zsa-pd-task-title")).toHaveText("Paso 2. Deduce los genotipos");
   await expect(page.locator("h1")).toHaveText("Detective de árboles genealógicos");
@@ -219,6 +224,7 @@ test("pedigree-lab: the language switches in place and keeps the case and the pr
   await page.getByRole("link", {name: "EN English", exact: true}).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#zsa-pd-task-title")).toHaveText("Step 2. Work out genotypes");
+  await expect(task(page).locator(".zsa-pd-feedback--good")).toContainText(/^✓Right\. .*(Next up|All genotypes)/);
   await expect(page.locator(".zsa-pd-key summary")).toHaveText("Key");
   await expect(page.locator("#zsa-pd-back")).toHaveAttribute("href", "https://zornscience.org/science/biology/unit-10-heredity/pedigrees/");
   expect(new URL(page.url()).searchParams.get("lang")).toBeNull();
@@ -328,6 +334,12 @@ test("pedigree-lab: copy fallback selects the data, and the case resets with Try
   await stepTwo(page, c, false);
   await stepThree(page, c, false);
   await stepFour(page, c, false);
+  await expect(task(page).locator(".zsa-pd-summary")).toContainText("Claim, evidence and reasoning: all supported");
+  // Editing the CER after a check: the results no longer claim it is supported.
+  await key(page, "track:4").click();
+  await page.locator('input[name="zsa-pd-claim"][value="' + model.PATTERNS.find(p => p !== c.pattern) + '"]').check();
+  await key(page, "track:5").click();
+  await expect(task(page).locator(".zsa-pd-summary")).toContainText("changed since the last check");
   await key(page, "copy").click();
   await expect(page.locator("#zsa-pd-copystatus")).toContainText("The data is selected");
   const selected = await page.evaluate(() => getSelection().toString());

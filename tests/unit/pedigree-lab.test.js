@@ -252,24 +252,44 @@ test("pedigree: step 2 judging names the mistake", () => {
 test("pedigree: CER accepts exactly the reasons that explain each true fact (independent table)", () => {
   // Which reasons explain why an observation rules out a pattern. A daughter without the trait whose parents both have
   // it rules out X-linked recessive too: she gets an X from each parent.
-  const FITS = {
-    traitNeitherParent: {AD: ["dominantNeedsParent"]},
-    noTraitBothParents: {AR: ["recessiveParents"], XR: ["recessiveParents", "daughterXFromFather"]},
-    traitMarriedParent: {AR: ["marriedNotCarrier"], XR: ["marriedNotCarrier", "sonXFromMother", "daughterXFromFather"]},
-    daughterFather: {XR: ["daughterXFromFather"]},
-    sonMother: {XR: ["sonXFromMother"]}
-  };
-  let checked = 0;
-  for (const c of all.slice(0, 200)) for (const p of m.PATTERNS.filter(q => q !== c.pattern)) for (const id of c.clues[p]) {
+  // The X-linked reasons follow the child's sex and which parent married in without the trait.
+  function fits(c, id, obs, p) {
+    const kid = c.people.find(q => q.id === id), f = c.people.find(q => q.id === kid.father), mo = c.people.find(q => q.id === kid.mother);
+    const son = kid.sex === "M";
+    if (obs === "traitNeitherParent") return p === "AD" ? ["dominantNeedsParent"] : null;
+    if (obs === "noTraitBothParents") return p === "AR" ? ["recessiveParents"] : p === "XR" ? ["recessiveParents", son ? "sonXFromMother" : "daughterXFromFather"] : null;
+    if (obs === "traitMarriedParent") {
+      if (p === "AR") return ["marriedNotCarrier"];
+      if (p !== "XR") return null;
+      const out = [];
+      if (mo.role === "married" && !mo.affected) out.push("marriedNotCarrier", ...(son ? ["sonXFromMother"] : []));
+      if (f.role === "married" && !f.affected && !son) out.push("daughterXFromFather");
+      return out;
+    }
+    if (obs === "daughterFather") return p === "XR" ? ["daughterXFromFather"] : null;
+    if (obs === "sonMother") return p === "XR" ? ["sonXFromMother"] : null;
+    return null;
+  }
+  let checked = 0, sons = 0;
+  for (const c of all.slice(0, 300)) for (const p of m.PATTERNS.filter(q => q !== c.pattern)) for (const id of c.clues[p]) {
     for (const obs of m.observations(c, id)) {
-      if (!(FITS[obs] || {})[p]) continue;
+      const allowed = fits(c, id, obs, p);
+      if (!allowed) continue;
+      if (p === "XR" && obs === "noTraitBothParents" && c.people.find(q => q.id === id).sex === "M") sons++;
       for (const rule of m.RULES) {
-        assert.equal(m.judgeEvidence(c, id, obs, p, rule).ok, FITS[obs][p].includes(rule), [c.seed, id, obs, p, rule].join(" "));
+        assert.equal(m.judgeEvidence(c, id, obs, p, rule).ok, allowed.includes(rule), [c.seed, id, obs, p, rule].join(" "));
         checked++;
       }
     }
   }
   assert.ok(checked > 1000, "checked " + checked);
+  assert.ok(sons > 0, "a son without the trait whose parents both have it is checked");
+  // The case Codex found: an unaffected son of two affected parents is not explained by "a daughter gets one X from her father".
+  const c12 = m.generate(12, 1), son = c12.people.find(q => q.id === "II-4");
+  if (son && son.sex === "M" && m.observations(c12, "II-4").includes("noTraitBothParents") && c12.clues.XR.includes("II-4")) {
+    assert.equal(m.judgeEvidence(c12, "II-4", "noTraitBothParents", "XR", "daughterXFromFather").ok, false);
+    assert.equal(m.judgeEvidence(c12, "II-4", "noTraitBothParents", "XR", "sonXFromMother").ok, true);
+  }
 });
 test("pedigree: CER evidence is judged by truth, by pattern and by reason", () => {
   let checked = 0;
