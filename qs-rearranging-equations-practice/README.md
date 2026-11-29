@@ -1,6 +1,6 @@
 # Rearranging Equations Practice
 
-Version: 1.2.0
+Version: 1.3.0
 
 Generated practice for the Quantitative Skills lesson [Rearranging Equations](https://zornscience.org/science/quantitative-skills/equations/rearranging-equations/). Every set is new. Three skills: solving for one variable, the first step, and rearranging, then calculating. A skill gives 8 questions (Solve mixes multiple choice and typed equations); Mixed review gives 12, four of each. English: `/qs-rearranging-equations-practice/`. Mexican Spanish: `/qs-rearranging-equations-practice/?lang=es`.
 
@@ -66,6 +66,8 @@ Rearrangements are chosen from four written formulas or typed as an equation (So
 Runs on the shared question-set engine (`../shared/zsa-practice.js`) with the generated-bank options described in `../shared/README.md`. Native controls only. Spanish follows the live lesson "Despeje de ecuaciones" and the Style Kit: despejar ("despeja m"), reacomodar, dejar sola la variable, sustituir, operación opuesta, en ambos lados, orden inverso, deshacer, balanza, denominador, el atajo del triángulo, dividir entre. New wording is in `../SPANISH_TERMS.md`.
 
 ## Changelog
+
+1.3.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the skill bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
 1.2.0: The shared practice engine is rebuilt to match the bench labs. The start screen is a grid of skill cards (real radio inputs, with an icon, a line about the question kinds and the question count) plus a Mixed review card, in place of the topic menu. A set shows one progress pip per question (current, right, missed; missed pips are also striped), keeps the spoken "Question 3 of 8" for screen readers, and counts a streak of right answers in memory for that set only. Feedback draws a check or a cross, highlights the correct answer and adds a Show the steps panel that numbers the sentences of the existing explanation; it opens by itself after a miss. The results show a score ring, a bar per skill, the missed questions with their steps, and Practice my misses, New numbers and Choose a skill. Question ids, `bank.rebuild(id)`, answer checking, scoring and every feedback message and explanation are unchanged. The Instructions line about the end of a set names the new buttons. Motion stops with reduced motion; nothing is shown only by motion.
 

@@ -1,6 +1,6 @@
 # AP Chemistry Unit 9 Practice
 
-Version: 1.1.1
+Version: 1.2.0
 
 Original bilingual ZornScience practice aligned to College Board CED Unit 9, Thermodynamics and Electrochemistry. Each of eleven topics has six questions: four multiple choice and two numeric entry. There are 66 questions, 44 multiple choice and 22 numeric, with individual English and Mexican Spanish explanations for all 132 distractors. These are original aligned questions, not official College Board exam items.
 
@@ -45,6 +45,8 @@ Choose a six-question topic or Mixed review for all 66. Submit once, read feedba
 English: `/apchem-unit9-practice/`. Spanish: `/apchem-unit9-practice/?lang=es`. Mexican Spanish follows the supplied AP glossary, including entropía absoluta, energía libre de Gibbs, favorabilidad termodinámica, termodinámicamente favorable, control cinético, reacciones acopladas, celda galvánica (voltaica), celda electrolítica, ánodo, cátodo, puente salino, semirreacción, potencial estándar de reducción, potencial de celda, constante de Faraday, electrólisis and ley de Faraday. Additional wording is recorded in `../SPANISH_TERMS.md`. Decimal points, formulas and state symbols are preserved. Unit names follow the Style Kit, including ampere and coulomb.
 
 ## Changelog
+
+1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the topic bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
 1.1.1: Each of this unit's topics has a one-line summary in English and Mexican Spanish (`summary` in `data.js`), written from its six questions. The topic cards show it in place of the derived question counts, which were the same on every card. Questions, answers, scoring and feedback are unchanged.
 

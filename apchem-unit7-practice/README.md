@@ -1,6 +1,6 @@
 # AP Chemistry Unit 7 Practice
 
-Version: 1.1.1
+Version: 1.2.0
 
 Version 1.0.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -46,6 +46,8 @@ Choose one six-question topic or Mixed review. Submit once per question, read fe
 English: `/apchem-unit7-practice/`. Spanish: `/apchem-unit7-practice/?lang=es`. Mexican Spanish follows the supplied AP glossary, including tabla ICE (inicial, cambio, equilibrio), equilibrio dinámico, cociente de reacción, ley de acción de masas, desplazamiento, principio de Le Châtelier, producto de solubilidad, solubilidad molar, efecto del ion común and solución saturada. Ion has no accent. Additional wording is recorded in `../SPANISH_TERMS.md`.
 
 ## Changelog
+
+1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the topic bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
 1.1.1: Each of this unit's topics has a one-line summary in English and Mexican Spanish (`summary` in `data.js`), written from its six questions. The topic cards show it in place of the derived question counts, which were the same on every card. Questions, answers, scoring and feedback are unchanged.
 

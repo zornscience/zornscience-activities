@@ -1,4 +1,4 @@
-// The shared question-set engine's interface (shared/zsa-practice.js 1.1): the start cards on every practice page, then
+// The shared question-set engine's interface (shared/zsa-practice.js 1.1, and the confidence rating of 1.2): the start cards on every practice page, then
 // a whole set on two Quantitative Skills pages and two AP pages, in English and Spanish: the progress pips and the
 // spoken position, the streak, the Show the steps panel, the results ring and bars, Practice my misses, New numbers or
 // Try again, Choose a skill or a topic, reduced motion, embed mode, layout and axe-core. Expected answers come from each
@@ -208,6 +208,112 @@ for (const slug of ["qs-percents-practice", "qs-rearranging-equations-practice",
     });
   }
 }
+
+// The optional confidence rating (engine 1.2): three radios between the answer and Check, kept in memory for the set
+// only. A wrong Very sure answer and a right guess get a note; the results show a bar per rating used and list the
+// wrong Very sure answers first, with a badge. Without any rating, the results are as before.
+const sureWords = {
+  en:{legend:"How sure are you? Optional", levels:{guess:"Guessing", fair:"Fairly sure", very:"Very sure"}, title:"How sure you were",
+    veryNote:"You were very sure, but this answer is wrong.", guessNote:"Correct, but you were guessing.", badge:"Very sure",
+    callout:n => `Wrong but very sure: ${n}. Start your review with these. They are marked below.`, of:(n, t) => `${n} of ${t} correct`},
+  es:{legend:"¿Qué tanta seguridad tienes? Opcional", levels:{guess:"Estoy adivinando", fair:"Algo de seguridad", very:"Mucha seguridad"}, title:"Qué tanta seguridad tenías",
+    veryNote:"Tenías mucha seguridad, pero esta respuesta es incorrecta.", guessNote:"Es correcta, pero estabas adivinando.", badge:"Mucha seguridad",
+    callout:n => `Incorrectas con mucha seguridad: ${n}. Empieza tu repaso con estas. Están marcadas abajo.`, of:(n, t) => `${n} de ${t} correctas`}
+};
+for (const slug of ["qs-percents-practice", "apchem-unit1-practice"]) {
+  const a = page(slug);
+  for (const lang of ["en", "es"]) {
+    test(slug + ": the optional confidence rating, its notes and its results in " + lang, async ({page: pg, problems}) => {
+      void problems;
+      const w = words[lang], s = sureWords[lang];
+      await pg.addInitScript(seedRandom, 17);
+      await pg.setViewportSize({width:390, height:664});
+      await pg.goto("/" + slug + "/" + (lang === "es" ? "?lang=es" : ""));
+      const {el, answer, choose} = helpers(pg, a);
+      const topic = a.bank.topics[0].id;
+      await choose(topic);
+      const total = a.generated ? a.bank.perTopic : a.bank.questions.filter(q => q.topic === topic).length;
+      const sure = el("sure"), radios = sure.locator('input[type="radio"]');
+      // A named group of three radios inside the answer form, after the answer and before the error line and Check.
+      await expect(sure).toBeVisible();
+      await expect(sure.locator("legend")).toHaveText(s.legend);
+      await expect(radios).toHaveCount(3);
+      expect(await radios.evaluateAll(n => n.map(i => i.value))).toEqual(["guess", "fair", "very"]);
+      for (const level of ["guess", "fair", "very"]) await expect(sure.locator('input[value="' + level + '"]')).toHaveAccessibleName(s.levels[level]);
+      expect(await sure.evaluate((f, prefix) => f.closest("form").id === prefix + "-answer" &&
+        !!(f.compareDocumentPosition(document.getElementById(prefix + "-check")) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+        !!(f.compareDocumentPosition(document.getElementById(prefix + "-error")) & Node.DOCUMENT_POSITION_FOLLOWING), a.prefix)).toBe(true);
+      await targets(pg); await noOverflow(pg);
+      // Plan: a right guess, a wrong Very sure, a wrong answer with no rating, then right and Fairly sure to the end.
+      const plan = [["guess", true], ["very", false], ["", false]].concat(Array.from({length:total - 3}, () => ["fair", true]));
+      const prompts = [];
+      for (const [i, [level, right]] of plan.entries()) {
+        for (let k = 0; k < 3; k++) await expect(radios.nth(k)).not.toBeChecked();
+        for (let k = 0; k < 3; k++) await expect(radios.nth(k)).toBeEnabled();
+        if (level) await sure.locator('input[value="' + level + '"]').check();
+        const q = await answer(right);
+        prompts.push(strip(q.prompt[lang]));
+        const feedback = el("feedback");
+        await expect(feedback).toContainText(right ? w.right : w.wrong);
+        // The rating is locked once the answer is checked, and the chosen one stays shown.
+        for (let k = 0; k < 3; k++) await expect(radios.nth(k)).toBeDisabled();
+        if (level) await expect(sure.locator('input[value="' + level + '"]')).toBeChecked();
+        if (level === "very" && !right) await expect(feedback).toContainText(s.veryNote); else await expect(feedback).not.toContainText(s.veryNote);
+        if (level === "guess" && right) await expect(feedback).toContainText(s.guessNote); else await expect(feedback).not.toContainText(s.guessNote);
+        if (i === 1) { await targets(pg); await noOverflow(pg); await audit(pg); }
+        await el("next").click();
+      }
+      // Results: one line per rating used (Guessing 1 of 1, Fairly sure all right, Very sure 0 of 1), then the callout.
+      const summary = el("sure-summary"), rows = summary.locator("li");
+      await expect(summary).toBeVisible();
+      await expect(summary.locator("h3")).toHaveText(s.title);
+      await expect(summary).toHaveAccessibleName(s.title);
+      await expect(rows).toHaveCount(3);
+      expect(await rows.evaluateAll(n => n.map(li => li.getAttribute("data-sure")))).toEqual(["guess", "fair", "very"]);
+      await expect(rows.nth(0)).toHaveText(s.levels.guess + ": " + s.of(1, 1));
+      await expect(rows.nth(1)).toHaveText(s.levels.fair + ": " + s.of(total - 3, total - 3));
+      await expect(rows.nth(2)).toHaveText(s.levels.very + ": " + s.of(0, 1));
+      await expect(summary.locator(".zsa-practice-sure-callout")).toHaveText(s.callout(1));
+      // The topic bars and the score are unchanged.
+      await expect(el("breakdown").locator("li")).toContainText(strip(a.bank.topics[0].title[lang]) + ": " + (total - 2) + "/" + total);
+      // The wrong Very sure question comes first in the review list, with its badge; the unrated miss follows without one.
+      const items = el("review").locator("details");
+      await expect(items).toHaveCount(2);
+      await expect(items.nth(0).locator("summary")).toHaveText(squash(s.badge + " " + prompts[1]));
+      await expect(items.nth(0).locator(".zsa-practice-sure-badge")).toHaveText(s.badge);
+      await expect(items.nth(1).locator(".zsa-practice-sure-badge")).toHaveCount(0);
+      await expect(items.nth(1).locator("summary")).toHaveText(squash(prompts[2]));
+      await targets(pg); await noOverflow(pg); await audit(pg);
+      // Nothing is stored.
+      expect(await pg.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
+      // A set with no ratings has no rating summary, and Practice my misses starts with the rating cleared.
+      await el("misses").click();
+      for (let k = 0; k < 3; k++) await expect(radios.nth(k)).not.toBeChecked();
+      for (let i = 0; i < 2; i++) { await answer(true); await el("next").click(); }
+      await expect(el("sure-summary")).toBeHidden();
+      await expect(el("review").locator(".zsa-practice-sure-badge")).toHaveCount(0);
+    });
+  }
+}
+
+test("confidence rating: Every answer you were very sure of was correct, and the keyboard picks a rating", async ({page: pg, problems}) => {
+  void problems;
+  const a = page("apchem-unit5-practice");
+  await pg.goto("/" + a.slug + "/");
+  const {el, answer, choose} = helpers(pg, a);
+  await choose("5.6");
+  for (let i = 0; i < 6; i++) {
+    // Tab from the last answer control reaches the rating group; arrow keys move within it.
+    const radio = el("sure").locator('input[value="guess"]');
+    await radio.focus(); await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowRight");
+    await expect(el("sure").locator('input[value="very"]')).toBeChecked();
+    await answer(true); await el("next").click();
+  }
+  await expect(el("sure-summary").locator("li")).toHaveCount(1);
+  await expect(el("sure-summary").locator(".zsa-practice-sure-good")).toHaveText("Every answer you were very sure of was correct.");
+  await expect(el("sure-summary").locator(".zsa-practice-sure-callout")).toHaveCount(0);
+  await expect(el("review")).toContainText("All correct.");
+});
 
 test("motion: animated by default, still with reduced motion, and the same final state either way", async ({page: pg, problems}) => {
   void problems;
