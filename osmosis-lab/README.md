@@ -1,6 +1,6 @@
 # Osmosis: Potato Cores in Sucrose Solutions
 
-Version: 1.0.1
+Version: 1.1.0
 
 Grade 9 Biology virtual lab. Students soak potato cores in 0, 0.2, 0.4, 0.6, 0.8 and 1.0 M sucrose, weigh them
 before and after 24 simulated hours, calculate percent change in mass, graph it and estimate the isotonic point
@@ -73,19 +73,12 @@ All strings live in data.js STRINGS as {en, es}. The shared zsa-i18n.js looks te
 text in index.html must equal an en value (a unit test checks this). Decimal points and units are the same in both
 languages. No em or en dashes anywhere.
 
-### Turning on Spanish
+### Spanish is published
 
-The Spanish is written but has not been proofread. Until it is:
-
-- data.js has SPANISH_READY = false, which removes the EN / ES toggle from the page. ?lang=es still shows the
-  Spanish, for the proofreader.
-- shared/zsa-locales.js lists osmosis-lab/ as "review", so the Spanish landing page opens this lab in English and marks
-  the card "(en inglés)".
-- tools/seo-pages.js marks osmosis-lab spanishPending, so search results and sitemap.xml list it as English only.
-
-After proofreading: set SPANISH_READY to true, delete the osmosis-lab line in shared/zsa-locales.js, set spanishPending to false and add the Spanish description in tools/seo-pages.js, update the
-two landing page tests in tests/e2e/osmosis-lab.spec.js, add the lab to the labs list in tests/e2e/i18n.spec.js,
-bump the version, and run the tests.
+The Spanish was proofread against the Style Kit and published Nov 28, 2026. data.js has SPANISH_READY = true, so the
+EN / ES toggle shows and ?lang=es opens the Spanish. shared/zsa-locales.js no longer lists the lab, tools/seo-pages.js
+has the Spanish description (hreflang and sitemap.xml list it), and the About block uses the Spanish lesson title
+"Transporte pasivo". To hide it again, set the flag to false and restore the "review" line in shared/zsa-locales.js.
 
 ## Accessibility
 
@@ -103,5 +96,6 @@ until the osmosis lesson's address is confirmed. ?from= accepts only an HTTPS zo
 
 ## Changelog
 
+- 1.1.0: Mexican Spanish published (toggle, ?lang=es, Spanish search description, hreflang and sitemap entry).
 - 1.0.1: "Back to the lesson" now goes to the Passive Transport lesson (Unit 6) instead of the Biology hub.
 - 1.0.0: First version.

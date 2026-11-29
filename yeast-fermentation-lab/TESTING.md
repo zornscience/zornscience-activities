@@ -1,6 +1,6 @@
 # Validation
 
-Version: 1.0.1
+Version: 1.1.0
 
 Run `npm ci`, `npm run test:unit` and the Playwright specs below. No build step. After any change to registrations,
 run `node tools/build-seo.js` and `node tools/build-about.js`; both `--check` modes must pass.
@@ -32,7 +32,7 @@ The model and the strings load directly in Node.
 - Averages, snapping to 0.5 cm and the ±0.5 cm plot match.
 - Copy text in English and Spanish: title, predictions with "(not answered)", both tables with headers, blank cells
   for missing data, the plateau line and three numbered starters, 19 tab-separated lines, no dashes.
-- Strings: `spanishReady` is false; English and Spanish have the same keys and placeholders, nothing empty and no en
+- Strings: `spanishReady` is true; English and Spanish have the same keys and placeholders, nothing empty and no en
   or em dash; every key used by `lab.js`, `share.js` and `index.html` exists; five questions with four options and an
   explanation each, with the right answer in different positions; the page's static English equals `data.js`.
 
@@ -51,7 +51,7 @@ Every test fails on any console error or warning, page error or CSP violation.
    and the copy screen at 1366 and 360 px.
 2. At 360x640 and 1366x768, on all six steps: no sideways scrolling, every button, link, label and summary at least
    44 by 44 px, at most one coral button, and the guide bar on screen.
-3. `?lang=es` stays English with no language toggle; `?lang=es&preview=1` shows the Spanish title, Instructions,
+3. `?lang=es` opens the Spanish with the EN / ES toggle; it shows the Spanish title, Instructions,
    guide text and the `/es/` back link.
 4. The tour shows without taking focus, steps through three tips, ends on the guide button, and Skip removes it.
 5. With motion, the fast-forward runs for over 2.5 seconds with a live clock; with reduced motion it finishes at once
@@ -62,7 +62,7 @@ Every test fails on any console error or warning, page error or CSP violation.
 8. With the clipboard blocked, Copy my data selects the preview and says how to copy it.
 9. The back link accepts only HTTPS zornscience.org pages through `?from=`; Share gives a clean link and Escape
    returns focus; embed mode hides the chrome and the tour.
-10. The landing page lists the lab, and in Spanish marks it "(en inglés)".
+10. The landing page lists the lab, and in Spanish links it with no "(en inglés)" label.
 
 The shared specs also cover this lab automatically: `labs-a11y.spec.js` (axe at 1366x900 and 390x664, the Tab walk
 with a visible focus change at every stop, sliders and their keys, the Instructions dialog, in English and with
@@ -98,4 +98,4 @@ a temporary config that sets `executablePath`; the committed Playwright config i
   and 4x, 57 fps at 6x (95th percentile frame 33 ms). This is an emulation in a fast container, not a real Chromebook.
 
 Manual review: walk the lab on a real Chromebook and a phone, by touch and by keyboard only, with a screen reader on
-the graphs and the cell, and have the Spanish proofread before turning it on.
+the graphs and the cell, and get a native-speaker read of the Spanish.

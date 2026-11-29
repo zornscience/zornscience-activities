@@ -1,6 +1,6 @@
 # Validation
 
-Version: 1.0.1
+Version: 1.1.0
 
 Run `npm ci`, `npm run test:unit` and the browser specs below. There is no build step. After any change to the About or SEO registration, run `node tools/build-about.js` and `node tools/build-seo.js`; both `--check` modes must pass.
 
@@ -17,7 +17,7 @@ The model is imported directly in Node. Expected ratios come from a separate all
 - Mystery flies over 5,000 seeds: always 3, repeatable, at least one homozygous and one heterozygous and both traits, each about half overall.
 - Checking: any allele order in a box, any gamete order in the headers.
 - Text: identical keys and `{slots}` in English and Spanish, no en or em dashes, no untranslated Spanish, every key used by the page exists, and the page's static English equals `data.js`.
-- The Spanish stays unpublished: `SPANISH_PUBLISHED` is false, the page loads no `zsa-i18n.js` and has no Spanish hreflang, and `tools/seo-pages.js` has `es: null`.
+- The Spanish is published: `SPANISH_PUBLISHED` is true, the page loads `zsa-i18n.js` and has a Spanish hreflang, and `tools/seo-pages.js` has a Spanish description.
 
 ## Browser: tests/e2e/fruit-fly-genetics-lab.spec.js
 
@@ -30,7 +30,7 @@ Every test fails on console errors, warnings, page errors or CSP violations.
 5. Every step at 360x640 and 1366x768: no sideways scrolling and every button and choice at least 44 px.
 6. axe-core (WCAG 2.0, 2.1 and 2.2 A and AA, best practices) on every step at 360x640 and 1366x768 with results, ✓ and ✗ marks, feedback, charts and the 4 × 4 square showing.
 7. Reduced motion shows all 200 flies at once; normal motion adds them over about a second.
-8. `?lang=es`: Spanish title, `lang="es-MX"`, no EN / ES toggle, the `/es/` back link, a clean English share link, and no leftover English or dashes on any step.
+8. `?lang=es`: Spanish title, `lang="es-MX"`, the EN / ES toggle, the `/es/` back link, a clean English share link, and no leftover English or dashes on any step.
 9. Copy fallback without the Clipboard API (the text is selected), the Share link without the seed, `?from=` accepted only for zornscience.org, and `?embed=1`.
 
 ## Shared specs that cover this lab
@@ -55,4 +55,4 @@ Fixed during validation: a nested list in the trait readout, the bonus table ove
 
 ## Not automated
 
-Real screen readers (ChromeVox, NVDA, VoiceOver), real Chromebook touchpads and touch screens, Firefox and Safari, and the live site. A Spanish proofread is still needed before publishing the Spanish.
+Real screen readers (ChromeVox, NVDA, VoiceOver), real Chromebook touchpads and touch screens, Firefox and Safari, and the live site. The Spanish was proofread by Claude against the Style Kit; a native-speaker read is still welcome.
