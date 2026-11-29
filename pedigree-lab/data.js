@@ -165,8 +165,10 @@
       "El patrón autosómico dominante no permitiría que dos progenitores sin el rasgo tuvieran un hijo con el rasgo.",
     "Autosomal recessive would not allow two parents with the trait to have a child without it.":
       "El patrón autosómico recesivo no permitiría que dos progenitores con el rasgo tuvieran un hijo sin el rasgo.",
-    "It would also need a carrier to marry into the family. Carriers are rare.":
-      "Además, necesitaría que un portador entrara a la familia por matrimonio. Los portadores son poco comunes.",
+    "It would not allow a child with the trait if a parent who married in does not have it, because people who marry in are not carriers.":
+      "Tampoco permitiría un hijo con el rasgo si uno de sus progenitores entró por matrimonio y no lo tiene, porque quienes entran por matrimonio no son portadores.",
+    "It would not allow a child with the trait if the mother married in and does not have it.":
+      "Tampoco permitiría un hijo con el rasgo si la madre entró por matrimonio y no lo tiene.",
     "X-linked recessive would not allow a daughter with the trait if her father does not have it.":
       "El patrón recesivo ligado al X no permitiría una hija con el rasgo si su padre no lo tiene.",
     "It would not allow a son without the trait if his mother has it.":
@@ -320,6 +322,7 @@
     "Prediction: shown after two tries": "Predicción: se mostró después de dos intentos",
     "Claim, evidence and reasoning: all supported": "Afirmación, evidencia y razonamiento: todas las oraciones tienen apoyo",
     "Claim, evidence and reasoning: some sentences need work": "Afirmación, evidencia y razonamiento: algunas oraciones necesitan cambios",
+    "Claim, evidence and reasoning: changed since the last check": "Afirmación, evidencia y razonamiento: cambiaron después de la última comprobación",
     "Copy my data": "Copiar mis datos",
     "Copy this summary and paste it into your worksheet or document.": "Copia este resumen y pégalo en tu hoja de trabajo o en tu documento.",
     "Activity": "Actividad",

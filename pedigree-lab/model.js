@@ -198,10 +198,16 @@
     if (observations(c, id).indexOf(observation) < 0) return {ok: false, why: "observationFalse"};
     if (pattern === c.pattern) return {ok: false, why: "truePattern"};
     if (clues(c)[pattern].indexOf(id) < 0) return {ok: false, why: "notClue"};
+    // The X-linked reasons depend on the child: a son's only X comes from his mother; a daughter has one X from each parent.
+    const byId2 = index(c), father = byId2[p.father], mother = byId2[p.mother];
+    const xChild = p.sex === "M" ? "sonXFromMother" : "daughterXFromFather";
+    const marriedXR = [];
+    if (mother.role === "married" && !mother.affected) marriedXR.push("marriedNotCarrier", ...(p.sex === "M" ? ["sonXFromMother"] : []));
+    if (father.role === "married" && !father.affected && p.sex === "F") marriedXR.push("daughterXFromFather");
     const fits = {
       traitNeitherParent: {AD: ["dominantNeedsParent"]},
-      noTraitBothParents: {AR: ["recessiveParents"], XR: ["recessiveParents", "daughterXFromFather"]},
-      traitMarriedParent: {AR: ["marriedNotCarrier"], XR: ["marriedNotCarrier", "sonXFromMother", "daughterXFromFather"]},
+      noTraitBothParents: {AR: ["recessiveParents"], XR: ["recessiveParents", xChild]},
+      traitMarriedParent: {AR: ["marriedNotCarrier"], XR: marriedXR},
       daughterFather: {XR: ["daughterXFromFather"]},
       sonMother: {XR: ["sonXFromMother"]}
     };
