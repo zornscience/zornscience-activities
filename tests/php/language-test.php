@@ -257,4 +257,23 @@ check( false !== strpos( $out, 'aria-label="Submenú de Química"' ) && false !=
 check( false !== strpos( $out, '<p><button aria-label="Open menu">x</button></p>' ), 'labels inside page content untouched' );
 check( false === strpos( $out, 'submenu"' ) && false === strpos( $out, 'Shop ZornScience' ), 'no English header labels left' );
 
+// Menu and footer text that was still English on Spanish pages, as the site prints it.
+$footer = '<html><body><nav><li class="wp-block-navigation-item"><a class="wp-block-navigation-item__content" href="/teaching/virtual-labs/biology/"><span class="wp-block-navigation-item__label">Biology</span></a></li></nav>'
+	. '<form role="search"><label class="wp-block-search__label screen-reader-text" for="s1">Search ZornScience</label></form>'
+	. '<footer><p class="has-small-font-size wp-block-paragraph">Science, teaching, and life outside the lab</p>'
+	. '<span class="wp-block-social-link-label screen-reader-text">ZornScience on GitHub</span><span class="wp-block-social-link-label screen-reader-text">ZornScience on Instagram</span>'
+	. '<span class="wp-block-social-link-label screen-reader-text">ZornScience on YouTube</span>'
+	. '<ul><li><a href="/tutor/">ZornScience Tutor</a></li><li><a href="https://shop.zornscience.org">Shop ZornScience Merch</a></li></ul></footer>'
+	. ZS_LANG_CONTENT_START . '<p>ZornScience Tutor</p>' . ZS_LANG_CONTENT_END . '</body></html>';
+$out = zs_lang_process_page( $footer, array(
+	'map' => $map, 'site_host' => 'zornscience.org', 'home' => $home,
+	'current_url' => 'https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/', 'unit_title' => 'Estructura atómica',
+) );
+check( false !== strpos( $out, '<span class="wp-block-navigation-item__label">Biología</span>' ), 'Biology menu label in Spanish' );
+check( false !== strpos( $out, 'screen-reader-text" for="s1">Buscar en ZornScience</label>' ), 'search field label in Spanish' );
+check( false !== strpos( $out, '>Ciencia, enseñanza y la vida fuera del laboratorio</p>' ), 'footer tagline in Spanish' );
+check( false !== strpos( $out, '>ZornScience en GitHub<' ) && false !== strpos( $out, '>ZornScience en Instagram<' ) && false !== strpos( $out, '>ZornScience en YouTube<' ), 'social link labels in Spanish' );
+check( false !== strpos( $out, '>Tutor de ZornScience</a>' ) && false !== strpos( $out, '>Tienda de ZornScience</a>' ), 'footer tutor and shop links in Spanish' );
+check( false !== strpos( $out, '<p>ZornScience Tutor</p>' ), 'page content keeps its own wording' );
+
 echo "OK $checks\n";

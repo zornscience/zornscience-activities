@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.3
+ * Version: 1.3.4
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.3' );
+define( 'ZS_LANG_VERSION', '1.3.4' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -32,7 +32,8 @@ function zs_lang_ui_strings() {
 		'Chemistry'                                   => 'Química',
 		'AP Chemistry'                                => 'Química AP',
 		'Physics'                                     => 'Física',
-		'Quantitative Skills'                         => 'Habilidades cuantitativas',
+		'Biology'                                     => 'Biología',
+		'Quantitative Skills'                        => 'Habilidades cuantitativas',
 		'Numbers'                                     => 'Números',
 		'Units'                                       => 'Unidades',
 		'Ratios and Percents'                         => 'Razones y porcentajes',
@@ -58,6 +59,11 @@ function zs_lang_ui_strings() {
 		'Lab Notes'                                   => 'Notas de laboratorio',
 		'Explore'                                     => 'Explora',
 		'Buy Me a Coffee'                             => 'Invítame un café',
+		'Shop ZornScience Merch'                      => 'Tienda de ZornScience',
+		'ZornScience Tutor'                           => 'Tutor de ZornScience',
+		'ZornScience on GitHub'                       => 'ZornScience en GitHub',
+		'ZornScience on Instagram'                    => 'ZornScience en Instagram',
+		'ZornScience on YouTube'                      => 'ZornScience en YouTube',
 		'Unit Overview'                               => 'Resumen de la unidad',
 		'← All Chemistry Units'                       => '← Todas las unidades de Química',
 		'← All AP Chemistry Units'                    => '← Todas las unidades de Química AP',
@@ -65,7 +71,9 @@ function zs_lang_ui_strings() {
 		'← All Biology Units'                         => '← Todas las unidades de Biología',
 		'← All Quantitative Skills'                   => '← Todas las habilidades cuantitativas',
 		'Chemistry, teaching, and life outside the lab' => 'Química, enseñanza y la vida fuera del laboratorio',
+		'Science, teaching, and life outside the lab' => 'Ciencia, enseñanza y la vida fuera del laboratorio',
 		'Search'                                      => 'Buscar',
+		'Search ZornScience'                          => 'Buscar en ZornScience',
 		'Nick Zorn. Materials licensed under'         => 'Nick Zorn. Materiales con licencia',
 		'unless otherwise noted.'                     => 'salvo que se indique lo contrario.',
 	);
