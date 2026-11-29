@@ -11,7 +11,7 @@ var {loadData} = require("../support/load-data");
 var ROOT = path.join(__dirname, "..", "..");
 var FAR = 8191; // a "today" after every encodable day
 // Payload characters per activity: the code is the prefix, the payload and 2 check characters in groups of 4.
-var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13};
+var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, ISLC: 15};
 var RETIRED = ["ionic-formula-builder"];
 var SYMBOL = "[0-9A-HJKMNP-TV-Z]";
 function shape(spec) {
@@ -49,7 +49,8 @@ function randomResult(spec, rand) {
 test("the registry matches the activities and their round summaries", function () {
   var ids = new Set(), prefixes = new Set();
   codes.ACTIVITIES.forEach(function (spec) {
-    assert.ok(spec.id >= 1 && spec.id <= 31 && !ids.has(spec.id), spec.slug + " id");
+    // Ids 1 to 31 use the one-character activity field; 32 to 1055 the extended field (claude/lab-check-code-format-brief.md).
+    assert.ok(spec.id >= 1 && spec.id <= 1055 && !ids.has(spec.id), spec.slug + " id");
     assert.match(spec.prefix, /^[A-Z]{2,4}$/);
     assert.ok(!prefixes.has(spec.prefix), spec.slug + " prefix");
     ids.add(spec.id); prefixes.add(spec.prefix);
@@ -101,7 +102,8 @@ test("the registry matches the activities and their round summaries", function (
   assert.deepEqual(codes.ACTIVITIES.map(function (a) { return [a.id, a.prefix, a.slug]; }), [
     [1, "ICT", "ion-charge-trainer"], [2, "IFB", "ionic-formula-builder"], [3, "GAS", "gas-lab"], [4, "PTR", "periodic-trends"],
     [5, "LVB", "lewis-vsepr"], [6, "LVA", "lewis-vsepr"], [7, "GLC", "gas-lab"], [8, "ALC", "atwood-machine"], [9, "PLC", "pendulum-lab"], [10, "HLC", "hookes-law-lab"],
-    [11, "ILC", "inclined-plane"], [12, "CLC", "collision-carts"], [13, "PRLC", "projectile-lab"], [14, "SLC", "snells-law-lab"], [15, "STLC", "standing-waves-lab"]
+    [11, "ILC", "inclined-plane"], [12, "CLC", "collision-carts"], [13, "PRLC", "projectile-lab"], [14, "SLC", "snells-law-lab"], [15, "STLC", "standing-waves-lab"],
+    [41, "ISLC", "isotope-lab"]
   ]);
 });
 
@@ -151,7 +153,7 @@ test("the example codes in the docs check as valid", function () {
       prefixes.add(d.activity.prefix);
     });
   });
-  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "CLC", "GAS", "HLC", "ICT", "IFB", "ILC", "LVA", "LVB", "PLC", "PRLC", "PTR", "SLC", "STLC"]);
+  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "CLC", "GAS", "HLC", "ICT", "IFB", "ILC", "ISLC", "LVA", "LVB", "PLC", "PRLC", "PTR", "SLC", "STLC"]);
 });
 
 // The new activities' codes: the fields a full round gives, read back exactly; the setting of the Lewis builder.
@@ -389,4 +391,53 @@ test("pasted text: one row per line, codes found among other text", function () 
   ]);
   assert.equal(codes.findCode("2026-10-16 and 10-16-2026"), null, "dates are not codes");
   assert.equal(codes.spoken("ICT-1A2B-3C"), "I C T, 1 A 2 B, 3 C");
+});
+
+// Ids past 31 (claude/lab-check-code-format-brief.md): the activity character is 0 and the two characters before it hold
+// id - 32. Codes for ids 1 to 31 are laid out exactly as before: their last payload character is the id itself.
+test("extended ids: ids 32 to 1055 read back, ids 1 to 31 keep their layout", function () {
+  var five = [["a", "A"], ["b", "B"], ["c", "C"], ["d", "D"], ["e", "E"]];
+  function spec(id) { return {id: id, prefix: "ZQLC", slug: "zq", setting: "Lab check", name: "Test", maxItems: 5, stats: five, totals: five.map(function (x) { return [x[0]]; }), items: [0, 1, 2, 3, 4]}; }
+  var r = {version: "1.4.0", day: 332, items: 5, totals: {a: 1, b: 1, c: 1, d: 1, e: 1}, results: {a: 1, b: 0, c: 1, d: 1, e: 0}, show: 2, hints: 0};
+  [32, 33, 42, 63, 64, 500, 1055].forEach(function (id) {
+    var sp = spec(id);
+    codes.ACTIVITIES.push(sp);
+    try {
+      var code = codes.encode(Object.assign({activity: id}, r));
+      assert.ok(code, String(id));
+      var payload = code.replace(/^ZQLC-/, "").replace(/-/g, "").slice(0, -2);
+      assert.equal(payload.length, codes.payloadLength(spec(15)) + 2, "two characters longer than a 5-item id under 32");
+      assert.equal(payload.slice(-1), "0", "the activity character is 0");
+      var ext = codes.ALPHABET.indexOf(payload.charAt(payload.length - 2)) + 32 * codes.ALPHABET.indexOf(payload.charAt(payload.length - 3));
+      assert.equal(ext + 32, id);
+      var d = codes.decode(code, FAR);
+      assert.equal(d.status, "valid", code); assert.equal(d.activity.id, id); assert.equal(d.version, "1.4"); assert.equal(d.day, 332);
+      assert.deepEqual(d.stats.map(function (st) { return st.correct; }), [1, 0, 1, 1, 0]);
+      assert.equal(d.show, 2);
+      // Every single-character change and every swap of neighbors is caught, as for the other codes.
+      var chars = code.replace(/-/g, "").slice(4).split("");
+      for (var i = 0; i < chars.length; i++) {
+        codes.ALPHABET.split("").forEach(function (c) {
+          if (c === chars[i]) return;
+          var t = chars.slice(); t[i] = c;
+          assert.notEqual(codes.decode("ZQLC" + t.join(""), FAR).status, "valid", "changed " + i);
+        });
+        if (i + 1 < chars.length && chars[i] !== chars[i + 1]) {
+          var w = chars.slice(); w[i] = chars[i + 1]; w[i + 1] = chars[i];
+          assert.notEqual(codes.decode("ZQLC" + w.join(""), FAR).status, "valid", "swapped " + i);
+        }
+      }
+      // With the entry gone the same code is a well-formed code from an unknown activity, never another activity's.
+      codes.ACTIVITIES.pop();
+      assert.equal(codes.decode(code, FAR).status, "unknown");
+    } finally { if (codes.ACTIVITIES[codes.ACTIVITIES.length - 1] === sp) codes.ACTIVITIES.pop(); }
+  });
+  // Out of range ids give no code.
+  [0, 1056, 2.5].forEach(function (id) { assert.equal(codes.encode(Object.assign({activity: id}, r), spec(id)), null, String(id)); });
+  // Every registered id under 32 still writes its own id as the last payload character.
+  codes.ACTIVITIES.filter(function (a) { return a.id < 32; }).forEach(function (a) {
+    var rand = seeded(a.id), code = codes.encode(randomResult(a, rand));
+    var payload = code.slice(a.prefix.length + 1).replace(/-/g, "").slice(0, -2);
+    assert.equal(codes.ALPHABET.indexOf(payload.slice(-1)), a.id, a.prefix);
+  });
 });

@@ -215,6 +215,11 @@ test("isotope: every English string in lab.js and index.html has Mexican Spanish
   }
   for (const match of lab.matchAll(/nextButton\([^,]+,\s*\d,\s*"([^"]+)"\)/g)) used.add(match[1]);
   for (const match of lab.matchAll(/t\(\["([^\]]+)"\]\[/g)) match[1].split('", "').forEach(x => used.add(x));
+  // The Lab check (labcheck.js) looks up its labels and every question string with words in it.
+  const lc = require("../../isotope-lab/labcheck.js");
+  Object.values(data.check.labels).forEach(x => used.add(x));
+  data.check.questions.forEach(q => [q.title, q.question, q.explanation].concat(q.choices.map(c => c[1]), Object.values(q.feedback))
+    .filter(lc.words).forEach(x => used.add(x)));
   const missing = [...used].filter(s => !Object.hasOwn(es, s));
   assert.deepEqual(missing, []);
   // Every Spanish entry is used (no leftovers), except the shared header strings the header script asks for.
@@ -243,18 +248,23 @@ test("isotope: Style Kit glossary terms are used in the Spanish", () => {
   assert.doesNotMatch(all, /\buma\b/);
 });
 test("isotope: no dashes in the lab's files and the page is wired like the other seeded labs", () => {
-  for (const f of ["index.html", "lab.js", "data.js", "model.js", "lab.css", "README.md", "TESTING.md", "TEACHER_NOTES.md"]) {
+  for (const f of ["index.html", "lab.js", "data.js", "model.js", "labcheck.js", "lab.css", "README.md", "TESTING.md", "TEACHER_NOTES.md"]) {
     assert.doesNotMatch(read("isotope-lab/" + f), /[—–]/, f);
   }
   const html = read("isotope-lab/index.html");
-  for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "../shared/zsa-about.js", "model.js", "data.js", "lab.js"]) {
-    assert.ok(html.includes('src="' + asset + "?v=1.0.0\""), asset);
+  for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "../shared/zsa-about.js",
+    "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
+    assert.ok(html.includes('src="' + asset + "?v=1.1.0\""), asset);
   }
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.1.0"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.1\.0">/);
+  // The Lab check loads after the lab, which answers its zsa-iso:request-lab event.
+  assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
+  assert.equal((html.match(/id="zsa-iso-check"/g) || []).length, 1);
   assert.match(html, /hreflang="es" href="https:\/\/activities\.zornscience\.org\/isotope-lab\/\?lang=es"/);
   assert.match(html, /unit-1-atomic-structure\/average-atomic-mass\//);
   assert.match(read("index.html"), /<a href="isotope-lab\/">Isotope Sorting Lab<\/a>/);
   assert.ok(Object.hasOwn(require("../../tools/seo-pages.js"), "isotope-lab"));
-  // No completion code: the lab is not registered in the code registry.
-  assert.doesNotMatch(read("shared/zsa-codes.js"), /isotope/);
+  // The completion code is the Lab check's (ISLC), not the lab's own steps.
+  assert.equal(require("../../shared/zsa-codes.js").activity("isotope-lab").prefix, "ISLC");
 });
