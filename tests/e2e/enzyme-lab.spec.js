@@ -340,3 +340,10 @@ test("enzyme-lab: the clipboard fallback selects the data on the page", async ({
   await expect($(page, "copy-text")).toContainText("Temperature (°C)\tTrial 1 (mm)");
   expect(await page.evaluate(() => getSelection().toString())).toContain("Conclusion sentence starters");
 });
+
+test("enzyme-lab: the EN / ES toggle is hidden in an embed", async ({page}) => {
+  await page.goto("/enzyme-lab/?embed=1&seed=" + SEED);
+  await expect(page.locator(".zsa-languages")).toBeHidden();
+  await page.goto("/enzyme-lab/?embed=1&lang=es&seed=" + SEED);
+  await expect(page.locator(".zsa-languages")).toBeHidden();
+});

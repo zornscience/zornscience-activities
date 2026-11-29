@@ -330,6 +330,7 @@
       if (code === lang) a.setAttribute("aria-current", "true");
       nav.append(a);
     });
+    nav.hidden = root.classList.contains("zsa--embedded");
     if (host) host.append(nav);
   }
   root.addEventListener("enzyme-i18n", event => event.detail.receive(api));
