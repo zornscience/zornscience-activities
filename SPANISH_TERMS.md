@@ -4143,3 +4143,20 @@ Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built Novemb
 | New element: {element}. | Elemento nuevo: {element}. | Plain wording | |
 | Virtual model | Modelo virtual | Plain wording | |
 | Nuclear stability (landing page topic) | Estabilidad nuclear | Style Kit section 6 | |
+
+## Confidence rating in the question-set practice engine (shared/zsa-practice.js 1.2)
+
+The optional "How sure are you?" row on all 24 AP Chemistry and Quantitative Skills practice sets, its feedback notes and its results. The words are in `M.engineEs` (`shared/zsa-practice-model.js`). The wording is gender-neutral on purpose: "¿Qué tan seguro estás?" would need seguro or segura for each student, so every line names the noun seguridad instead. "Qué tanto" / "qué tanta" is the everyday Mexican form of "cuánto" / "cuánta" (RAE Diccionario panhispánico de dudas, entry "qué": "qué tanto" is common in American Spanish, especially Mexico). Interface wording, no science term, so no outside glossary check.
+
+English | Mexican Spanish
+--- | ---
+How sure are you? | ¿Qué tanta seguridad tienes?
+Optional | Opcional
+Guessing | Estoy adivinando
+Fairly sure | Algo de seguridad
+Very sure | Mucha seguridad
+How sure you were (results heading) | Qué tanta seguridad tenías
+You were very sure, but this answer is wrong. A sure answer that is wrong usually means a mixed-up idea, so read the steps closely. | Tenías mucha seguridad, pero esta respuesta es incorrecta. Cuando una respuesta con mucha seguridad es incorrecta, casi siempre hay una idea confundida, así que lee los pasos con atención.
+Correct, but you were guessing. Read the steps so you know it next time. | Es correcta, pero estabas adivinando. Lee los pasos para que la próxima vez lo sepas.
+Wrong but very sure: {n}. Start your review with these. They are marked below. | Incorrectas con mucha seguridad: {n}. Empieza tu repaso con estas. Están marcadas abajo.
+Every answer you were very sure of was correct. | Todas las respuestas en las que tenías mucha seguridad fueron correctas.

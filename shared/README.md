@@ -212,7 +212,7 @@ New terminology beyond Style Kit sections 4 to 6 is recorded in `SPANISH_TERMS.m
 
 ## Question-set practice engine
 
-AP Chemistry Units 1, 2 and 3 use `zsa-practice-model.js`, `zsa-practice.js` and `zsa-practice.css`. This engine submits one answer per question and scores a set. It is separate from the step-based `zsa-engine.js`, which is unchanged.
+The 24 AP Chemistry and Quantitative Skills practice sets use `zsa-practice-model.js`, `zsa-practice.js` and `zsa-practice.css`. This engine submits one answer per question and scores a set. It is separate from the step-based `zsa-engine.js`, which is unchanged.
 
 `zsa-practice-model.js` exports `parse(raw)`, `inspect(question, raw, unit)`, `shuffle(items, random)`, `makeSet(questions, topic, random)` and `lessonLink(from, language)` in Node. In the browser it provides the same API through `zsa:request-model` on roots with `data-zsa-practice`. No browser globals are created. The optional random function makes shuffles reproducible in tests.
 
@@ -249,6 +249,17 @@ The engine draws the interface in the bench labs' style (white 14 px cards with 
 - **Results.** A score ring (decorative; the sentence in `total` is unchanged), the best streak, a bar per topic in `breakdown` (each item still reads "Title: 3/4"), then Practice my misses (only when something was missed; it asks the same questions again in a new order), New numbers for a generated bank or Try again for a fixed one, and Choose a skill or Choose a topic, which returns focus to the chosen card. Each missed question is a `<details>` with the correct answer and its steps.
 - **Motion.** Pips fill, the check draws, cards and the feedback glow or slide briefly, and the ring and bars grow. Nothing moves the text's contrast, and `prefers-reduced-motion: reduce` stops every animation and transition; the still page shows the same states.
 - **Words.** The engine's new words are in `M.engineEs` (merged into `M.interfaceEs`). The engine uses them before a page's own table, then the page's table, then `M.interfaceEs`, so the fixed AP banks needed no data change for them. `tests/unit/practice-engine.test.js` checks that every string the engine passes to `t()` has Spanish on all 24 pages.
+
+### Confidence rating (engine 1.2)
+
+Every question-set page gets an optional "How sure are you?" row from the engine, with no page or data change: a `<fieldset id="PREFIX-sure" class="zsa-practice-sure">` inserted in the answer form just before `#PREFIX-error`, with a legend ("How sure are you?" and an "Optional" tag) and three real radios named `PREFIX-sure` (values `guess`, `fair`, `very`; labels Guessing, Fairly sure, Very sure). It is the first tier of the two-tier question work; a second tier (choosing a reason) will be added set by set with its own data.
+
+- **Optional.** Check works with or without a rating, so answering, scoring and every existing test path are unchanged. Each new question starts with no rating; Check locks the fieldset and keeps the chosen pill shown.
+- **In memory only.** The rating is stored with the answer in the set's `records` (`{question, correct, sure}`) and is gone when the set ends or the page closes. Nothing is stored or sent.
+- **Feedback.** A wrong answer rated Very sure adds a note after the verdict (a sure wrong answer usually means a mixed-up idea, so read the steps closely); a right answer rated Guessing adds a note to read the steps so it sticks. Other combinations add nothing.
+- **Results.** `#PREFIX-sure-summary` (created by the engine after `#PREFIX-breakdown`, labelled by its "How sure you were" heading) shows one bar per rating the student used with "n of total correct", then either "Wrong but very sure: n. Start your review with these." or, when every Very sure answer was right, a line saying so. It is hidden when no question was rated. In the review list, wrong Very sure questions come first with a "Very sure" badge in their summary. Practice my misses still shuffles the missed questions.
+- **Words.** In `M.engineEs`, gender-neutral in Spanish (see `SPANISH_TERMS.md`).
+- **Tests.** `tests/e2e/practice-ui.spec.js` covers the group, its names and order, the notes, the locking, the results and badge, the keyboard, axe, 44 px targets, no storage, and a set with no ratings.
 
 ### Generated question sets (Quantitative Skills)
 
