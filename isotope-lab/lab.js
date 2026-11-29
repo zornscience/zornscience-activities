@@ -277,13 +277,13 @@
       });
     });
   }
-  function goTo(n) {
+  function goTo(n, opts) {
     state.step = n;
     if (n > 2) state.openBin = null;
     layoutOrder();
     renderTrack(); renderBench(); renderTask();
     const h = $("task-title");
-    if (h) { h.focus({preventScroll: true}); if (matchMedia("(max-width: 959px)").matches) h.scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"}); }
+    if (h && !(opts && opts.keepFocus)) { h.focus({preventScroll: true}); if (matchMedia("(max-width: 959px)").matches) h.scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"}); }
     announce(t("Step {n}: {name}", {n, name: t(STEPS[n - 1])}));
   }
 
@@ -848,9 +848,27 @@
     setBackLink();
     render();
     kit.relink(root, i18n, ["zsa-iso-back"]);
+    // The Lab check (labcheck.js) builds its text once, so it rebuilds itself in the new language.
+    root.dispatchEvent(new CustomEvent("zsa-iso:language"));
   };
+
+  // ---- Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js) ----
+  // Every student gets the same sample, so the answers match the Lab check sheet. Its number is not the worksheet's
+  // (1234), so the worksheet key does not give the Lab check answers away.
+  const CHECK_SEED = data.check.seed;
+  const checking = params.get("check") === "1";
+  // setup(q.setup) brings back the Lab check sample if another one is showing, then opens the question's step, or the
+  // furthest step the student has reached. Focus stays on the Set up the lab button. No answer is filled in.
+  function labSetup(setup) {
+    if (s.seed !== CHECK_SEED) { newSample(CHECK_SEED); render(); }
+    const n = Math.min(setup.step, state.reached);
+    goTo(n, {keepFocus: true});
+    if (n < setup.step) announce(t("Finish step {n} first.", {n}));
+  }
+  root.addEventListener("zsa-iso:request-lab", e => e.detail.receive({model, setup: labSetup, seed: CHECK_SEED}));
+
   const pinned = model.normalizeSeed(params.get("seed"));
-  newSample(pinned === null ? kit.freshSeed() : pinned);
+  newSample(checking ? CHECK_SEED : pinned === null ? kit.freshSeed() : pinned);
   setBackLink();
   render();
 }());

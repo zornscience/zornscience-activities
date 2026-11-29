@@ -297,10 +297,170 @@
     "Periodic table value": "Valor de la tabla periódica",
     "Sorting": "Clasificación",
     "Sorted {n} atoms by hand, then the lab sorted the rest": "Clasifiqué {n} átomos a mano y luego el laboratorio clasificó el resto",
-    "Open this sample": "Abrir esta muestra"
+    "Open this sample": "Abrir esta muestra",
+
+    // Lab check: the shared labels, word for word as in the other lab checks
+    "Lab check": "Comprobación del laboratorio",
+    "Question {current} of {total}": "Pregunta {current} de {total}",
+    "Set up the lab": "Preparar el laboratorio",
+    "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+    "Check": "Comprobar",
+    "Show me": "Muéstrame",
+    "Previous": "Anterior",
+    "Next": "Siguiente",
+    "Start over": "Empezar de nuevo",
+    "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+    "Correct answer": "Respuesta correcta",
+    "Correct. {explanation}": "Correcto. {explanation}",
+    "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+    "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+    "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+    "Completion code": "Código de finalización",
+    "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+    // Lab check, question 1
+    "Which isotope is it?": "¿Qué isótopo es?",
+    "Put atom {n} on the balance. If you already sorted it, open its bin with Look inside. Which isotope is atom {n}?":
+      "Pon el átomo {n} en la balanza. Si ya lo clasificaste, abre su recipiente con Ver adentro. ¿Qué isótopo es el átomo {n}?",
+    "A different element, not {element}": "Otro elemento, no {element}",
+    "{other} atoms read {otherMass} amu. Atom {n} reads {mass} amu. Find the bin that matches all three decimal places.":
+      "Los átomos de {other} marcan {otherMass} amu. El átomo {n} marca {mass} amu. Busca el recipiente que coincide en los tres decimales.",
+    "Every atom in the tray is {element}: they all have the same number of protons. A different mass means a different number of neutrons, so it is a different isotope of the same element.":
+      "Todos los átomos de la charola son de {element}: todos tienen el mismo número de protones. Una masa distinta significa un número distinto de neutrones, así que es otro isótopo del mismo elemento.",
+    "Atom {n} reads {mass} amu, the mass of {right}. Atoms of one isotope all have the same mass, and the isotopes of {element} differ only in their number of neutrons.":
+      "El átomo {n} marca {mass} amu, la masa del {right}. Todos los átomos de un isótopo tienen la misma masa, y los isótopos del {element} solo se diferencian en su número de neutrones.",
+    // Lab check, question 2
+    "Count one bin": "Cuenta un recipiente",
+    "Sort every atom. After 30 by hand you can let the lab sort the rest. How many {common} atoms are in the sample?":
+      "Clasifica todos los átomos. Después de 30 a mano, puedes dejar que el laboratorio clasifique el resto. ¿Cuántos átomos de {common} hay en la muestra?",
+    "{size} is every atom in the sample. Count only the atoms in the {common} bin.":
+      "{size} son todos los átomos de la muestra. Cuenta solo los átomos del recipiente de {common}.",
+    "{secondCount} is the number of {second} atoms. Count the {common} bin: each row holds 10 atoms.":
+      "{secondCount} es el número de átomos de {second}. Cuenta el recipiente de {common}: cada fila tiene 10 átomos.",
+    "{commonMassNumber} is the mass number in the name {common}, not a count. Count the atoms in its bin.":
+      "{commonMassNumber} es el número de masa del nombre {common}, no un conteo. Cuenta los átomos de su recipiente.",
+    "The {common} bin holds {commonCount} of the {size} atoms. It is the most common isotope in this sample, so it pulls the average atomic mass toward its own mass.":
+      "El recipiente de {common} tiene {commonCount} de los {size} átomos. Es el isótopo más común de esta muestra, así que jala la masa atómica promedio hacia su propia masa.",
+    // Lab check, question 3
+    "The rarest isotope": "El isótopo menos común",
+    "What is the percent abundance of {rare} in this sample, to 2 decimal places?":
+      "¿Cuál es la abundancia porcentual del {rare} en esta muestra, con 2 decimales?",
+    "{rareCount} is the number of {rare} atoms, not a percent. Divide by the {size} atoms in the sample, then multiply by 100.":
+      "{rareCount} es el número de átomos de {rare}, no un porcentaje. Divide entre los {size} átomos de la muestra y luego multiplica por 100.",
+    "That divides the wrong way: {size} ÷ {rareCount}. Percent abundance is the isotope's count divided by the total number of atoms, times 100.":
+      "Esa división está al revés: {size} ÷ {rareCount}. La abundancia porcentual es el conteo del isótopo entre el número total de átomos, por 100.",
+    "{third}% would mean the three isotopes are equally common. Use the counts: {rare} has only {rareCount} of the {size} atoms.":
+      "{third}% significaría que los tres isótopos son igual de comunes. Usa los conteos: el {rare} tiene solo {rareCount} de los {size} átomos.",
+    "{rareCount} ÷ {size} × 100 = {rarePct}%. {rare} is the least common isotope in this sample.":
+      "{rareCount} ÷ {size} × 100 = {rarePct}%. El {rare} es el isótopo menos común de esta muestra.",
+    // Lab check, question 4 (the title is the step name, "Average atomic mass")
+    "Work through step 4. What is the average atomic mass of this sample, to 2 decimal places?":
+      "Resuelve el paso 4. ¿Cuál es la masa atómica promedio de esta muestra, con 2 decimales?",
+    "{simple} amu is the simple average of the three masses. It treats the isotopes as if they were equally common. Multiply each mass by its decimal abundance, then add.":
+      "{simple} amu es el promedio simple de las tres masas. Trata a los isótopos como si fueran igual de comunes. Multiplica cada masa por su abundancia en forma decimal y luego suma.",
+    "{commonMass} amu is the mass of {common} alone. The most common isotope pulls the average toward itself, but the other two isotopes count too.":
+      "{commonMass} amu es solo la masa del {common}. El isótopo más común jala el promedio hacia él, pero los otros dos isótopos también cuentan.",
+    "{percentSum} amu is 100 times too big: it uses the percents instead of the decimal abundances. Divide each percent by 100 first.":
+      "{percentSum} amu es 100 veces más grande: usa los porcentajes en lugar de las abundancias en forma decimal. Primero divide cada porcentaje entre 100.",
+    "Multiply each mass by its decimal abundance and add the products: {avg} amu. The answer is between the lightest and the heaviest isotope, and closest to {common}, the most common one.":
+      "Multiplica cada masa por su abundancia en forma decimal y suma los productos: {avg} amu. La respuesta está entre el isótopo más ligero y el más pesado, y más cerca del {common}, el más común.",
+    // Lab check, question 5
+    "Why bigger samples land closer": "Por qué las muestras más grandes se acercan más",
+    "In step 5, have the robot sort bigger samples. Its {big} atom average, {robot} amu, is closer to the periodic table value, {periodic} amu, than this sample's {avg} amu. Why?":
+      "En el paso 5, deja que el robot clasifique muestras más grandes. Su promedio con {big} átomos, {robot} amu, está más cerca del valor de la tabla periódica, {periodic} amu, que el {avg} amu de esta muestra. ¿Por qué?",
+    "In a bigger random sample, the share of each isotope comes closer to its natural abundance.":
+      "En una muestra al azar más grande, la proporción de cada isótopo se acerca más a su abundancia natural.",
+    "The robot's balance measures each atom more precisely.": "La balanza del robot mide cada átomo con más precisión.",
+    "The robot does not put atoms in the wrong bin.": "El robot no pone átomos en el recipiente equivocado.",
+    "Bigger samples have more of the heavier isotopes.": "Las muestras más grandes tienen más de los isótopos más pesados.",
+    "Every atom of one isotope reads the same mass on the balance. The difference comes from which atoms ended up in the sample.":
+      "Todos los átomos de un isótopo marcan la misma masa en la balanza. La diferencia viene de qué átomos quedaron en la muestra.",
+    "The true value for this sample uses the real isotope of every atom, so sorting mistakes are not the reason. A small sample can have a few too many or too few atoms of an isotope just by chance.":
+      "El valor real de esta muestra usa el isótopo verdadero de cada átomo, así que los errores al clasificar no son la razón. Una muestra pequeña puede tener unos átomos de más o de menos de un isótopo solo por azar.",
+    "No isotope is favored in a big sample. Its percents just come closer to the natural abundances, which the periodic table value uses.":
+      "Ningún isótopo sale favorecido en una muestra grande. Sus porcentajes solo se acercan más a las abundancias naturales, que son las que usa el valor de la tabla periódica.",
+    "Atoms are drawn at random, so a sample of {size} atoms can have a few too many or too few of an isotope. With {big} atoms the percents come very close to the natural abundances, so the average comes very close to the periodic table value.":
+      "Los átomos se eligen al azar, así que una muestra de {size} átomos puede tener unos átomos de más o de menos de un isótopo. Con {big} átomos los porcentajes quedan muy cerca de las abundancias naturales, así que el promedio queda muy cerca del valor de la tabla periódica."
   };
   const copy = Object.freeze({title: "Isotope Sorting Lab", es: Object.freeze(es)});
-  const api = Object.freeze({copy});
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the model (model.js) for the Lab check sample,
+  // so no answer is written here. Each wrong choice is a common mistake, and the step names match the lab's track.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, ISLC).
+  const check = Object.freeze({
+    seed: 2026,
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "isotope", title: "Which isotope is it?", setup: {step: 1},
+        question: "Put atom {n} on the balance. If you already sorted it, open its bin with Look inside. Which isotope is atom {n}?",
+        choices: [["right", "{right}", null], ["lighter", "{lighter}", "lighter"], ["heavier", "{heavier}", "heavier"], ["element", "A different element, not {element}", "element"]],
+        feedback: {
+          // {other} and {otherMass} are the isotope the student picked (labcheck.js fills them for each key).
+          lighter: "{other} atoms read {otherMass} amu. Atom {n} reads {mass} amu. Find the bin that matches all three decimal places.",
+          heavier: "{other} atoms read {otherMass} amu. Atom {n} reads {mass} amu. Find the bin that matches all three decimal places.",
+          element: "Every atom in the tray is {element}: they all have the same number of protons. A different mass means a different number of neutrons, so it is a different isotope of the same element."
+        },
+        explanation: "Atom {n} reads {mass} amu, the mass of {right}. Atoms of one isotope all have the same mass, and the isotopes of {element} differ only in their number of neutrons."},
+      {id: "count", title: "Count one bin", setup: {step: 2},
+        question: "Sort every atom. After 30 by hand you can let the lab sort the rest. How many {common} atoms are in the sample?",
+        choices: [["right", "{commonCount}", null], ["total", "{size}", "total"], ["second", "{secondCount}", "second"], ["massNumber", "{commonMassNumber}", "massNumber"]],
+        feedback: {
+          total: "{size} is every atom in the sample. Count only the atoms in the {common} bin.",
+          second: "{secondCount} is the number of {second} atoms. Count the {common} bin: each row holds 10 atoms.",
+          massNumber: "{commonMassNumber} is the mass number in the name {common}, not a count. Count the atoms in its bin."
+        },
+        explanation: "The {common} bin holds {commonCount} of the {size} atoms. It is the most common isotope in this sample, so it pulls the average atomic mass toward its own mass."},
+      {id: "percent", title: "The rarest isotope", setup: {step: 3},
+        question: "What is the percent abundance of {rare} in this sample, to 2 decimal places?",
+        choices: [["right", "{rarePct}%", null], ["count", "{countPct}%", "count"], ["flipped", "{flipped}%", "flipped"], ["third", "{third}%", "third"]],
+        feedback: {
+          count: "{rareCount} is the number of {rare} atoms, not a percent. Divide by the {size} atoms in the sample, then multiply by 100.",
+          flipped: "That divides the wrong way: {size} ÷ {rareCount}. Percent abundance is the isotope's count divided by the total number of atoms, times 100.",
+          third: "{third}% would mean the three isotopes are equally common. Use the counts: {rare} has only {rareCount} of the {size} atoms."
+        },
+        explanation: "{rareCount} ÷ {size} × 100 = {rarePct}%. {rare} is the least common isotope in this sample."},
+      {id: "average", title: "Average atomic mass", setup: {step: 4},
+        question: "Work through step 4. What is the average atomic mass of this sample, to 2 decimal places?",
+        choices: [["right", "{avgAmu}", null], ["simple", "{simpleAmu}", "simple"], ["common", "{commonMassAmu}", "common"], ["percent", "{percentSumAmu}", "percent"]],
+        feedback: {
+          simple: "{simple} amu is the simple average of the three masses. It treats the isotopes as if they were equally common. Multiply each mass by its decimal abundance, then add.",
+          common: "{commonMass} amu is the mass of {common} alone. The most common isotope pulls the average toward itself, but the other two isotopes count too.",
+          percent: "{percentSum} amu is 100 times too big: it uses the percents instead of the decimal abundances. Divide each percent by 100 first."
+        },
+        explanation: "Multiply each mass by its decimal abundance and add the products: {avg} amu. The answer is between the lightest and the heaviest isotope, and closest to {common}, the most common one."},
+      {id: "sample", title: "Why bigger samples land closer", setup: {step: 5},
+        question: "In step 5, have the robot sort bigger samples. Its {big} atom average, {robot} amu, is closer to the periodic table value, {periodic} amu, than this sample's {avg} amu. Why?",
+        choices: [["right", "In a bigger random sample, the share of each isotope comes closer to its natural abundance.", null],
+          ["balance", "The robot's balance measures each atom more precisely.", "balance"],
+          ["sorting", "The robot does not put atoms in the wrong bin.", "sorting"],
+          ["heavy", "Bigger samples have more of the heavier isotopes.", "heavy"]],
+        feedback: {
+          balance: "Every atom of one isotope reads the same mass on the balance. The difference comes from which atoms ended up in the sample.",
+          sorting: "The true value for this sample uses the real isotope of every atom, so sorting mistakes are not the reason. A small sample can have a few too many or too few atoms of an isotope just by chance.",
+          heavy: "No isotope is favored in a big sample. Its percents just come closer to the natural abundances, which the periodic table value uses."
+        },
+        explanation: "Atoms are drawn at random, so a sample of {size} atoms can have a few too many or too few of an isotope. With {big} atoms the percents come very close to the natural abundances, so the average comes very close to the periodic table value."}
+    ]
+  });
+  const api = Object.freeze({copy, check});
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   const root = document.querySelector('[data-zsa-activity="isotope-lab"]');

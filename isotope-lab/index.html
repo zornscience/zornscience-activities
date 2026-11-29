@@ -2,28 +2,32 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.0.0"><title>Isotope Sorting Lab | ZornScience</title>
+<meta name="zsa-version" content="1.1.0"><title>Isotope Sorting Lab | ZornScience</title>
 <meta name="description" content="Weigh and sort atoms of a made-up element by isotope, find percent abundance and calculate average atomic mass in this free Chemistry virtual lab." data-zsa-es="Pesa y clasifica átomos de un elemento ficticio por isótopo, halla la abundancia porcentual y calcula la masa atómica promedio en este laboratorio virtual.">
 <link rel="canonical" href="https://activities.zornscience.org/isotope-lab/">
 <link rel="alternate" hreflang="en" href="https://activities.zornscience.org/isotope-lab/">
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/isotope-lab/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/isotope-lab/">
-<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
-<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
-<link rel="stylesheet" href="lab.css?v=1.0.0">
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
-<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
-<script src="data.js?v=1.0.0" defer></script>
-<script src="model.js?v=1.0.0" defer></script>
-<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
-<script src="lab.js?v=1.0.0" defer></script>
-<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
-<link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"><script src="../shared/zsa-about.js?v=1.0.0" defer></script></head><body><main class="zsa zsa-iso" data-zsa-activity="isotope-lab">
+<link rel="icon" href="../favicon.png?v=1.1.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.1.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.1.0">
+<link rel="stylesheet" href="lab.css?v=1.1.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.1.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.1.0">
+<script src="../shared/zsa-embed.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.1.0" defer></script>
+<script src="data.js?v=1.1.0" defer></script>
+<script src="model.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.1.0" defer></script>
+<script src="lab.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.1.0" defer></script>
+<script src="labcheck.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.1.0" defer></script>
+<link rel="stylesheet" href="../shared/zsa-about.css?v=1.1.0"><script src="../shared/zsa-about.js?v=1.1.0" defer></script></head><body><main class="zsa zsa-iso" data-zsa-activity="isotope-lab">
 <header data-zsa-header>
 <div data-zsa-header-row>
-<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../ionic-reactions/zornscience-logo.png?v=1.0.0" alt="" width="40" height="39"></a><h1>Isotope Sorting Lab</h1></div>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../ionic-reactions/zornscience-logo.png?v=1.1.0" alt="" width="40" height="39"></a><h1>Isotope Sorting Lab</h1></div>
 <nav data-zsa-header-tools aria-label="Activity tools"><div>
 <button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
 <button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
@@ -58,6 +62,7 @@
 <section class="zsa-iso-bench" id="zsa-iso-bench" aria-label="Lab bench"></section>
 <section class="zsa-iso-taskcard" id="zsa-iso-task" aria-labelledby="zsa-iso-task-title"></section>
 </div>
+<div class="zsa-iso-checkmount" id="zsa-iso-check"></div>
 <p class="zsa-sr-only" id="zsa-iso-live" aria-live="polite" aria-atomic="true"></p>
 <details class="zsa-iso-model"><summary>About this model</summary>
 <p>The element and its isotopes are made up, so you cannot look up the answer. Real isotopes behave the same way: atoms of one isotope all have the same mass, and isotope masses sit a little below their mass numbers.</p>

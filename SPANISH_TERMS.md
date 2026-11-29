@@ -4130,6 +4130,10 @@ Source check (November 29, 2026): the live Spanish lesson Masa atómica promedio
 | key 1 (keyboard key) | tecla 1 | | |
 | Isotopes and atomic mass (landing page topic) | Isótopos y masa atómica | | |
 
+### Isotope Sorting Lab check (isotope-lab 1.1.0)
+
+The shared Lab check labels are the Gas lab pilot's, word for word (Comprobación del laboratorio, Preparar el laboratorio, Comprobar, Muéstrame, Empezar de nuevo, Código de finalización). Lab words follow the lab's own Spanish: balanza, recipiente, charola, Ver adentro, abundancia porcentual, abundancia en forma decimal, promedio simple, masa atómica promedio, valor real, valor de la tabla periódica, abundancia natural, robot, al azar, and "jala el promedio hacia él" as in the live lesson. No new science terms. Plain wording added: "marca" for what the balance reads (la balanza marca 64.949 amu), "isótopo menos común" for the rarest isotope, "proporción de cada isótopo" for an isotope's share of the sample, "unos átomos de más o de menos" for a few too many or too few, and "por azar" for by chance. Numbers keep the decimal point; 10,000 comes from a slot so no Spanish sentence writes a digit, comma, digit.
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.

@@ -1,6 +1,6 @@
 # Validation
 
-Version: 1.0.0
+Version: 1.1.0
 
 Run `npm ci`, `npm run test:unit` and the browser specs below. There is no build step. After any change to the About or SEO registration, run `node tools/build-about.js` and `node tools/build-seo.js`; both `--check` modes must pass.
 
@@ -30,9 +30,44 @@ Every test fails on console errors or warnings, page errors, CSP violations, and
 7. Reduced motion reads the balance at once; normal motion settles.
 8. Back link, `?from=` accepted only for zornscience.org, the clean share link, only local requests, and `?embed=1`.
 
+## Unit: tests/unit/isotope-labcheck.test.js
+
+- The Lab check sample is seed 2026 (vexium, 98 atoms), not the worksheet's 1234.
+- Every choice label for the five questions is the value in the brief, resolved by `labcheck.js` from the model.
+- The right answers agree with the sample's atoms counted in the test (not with the model's own sums): the most and least common counts, the rare isotope's percent, the average, and atom 1 being the middle isotope. A careful student's rounded work gives the same 65.53 amu and the lab's own checks accept it, and the lab's checks call the distractors a simple average and an answer 100 times too big. The robot's 10,000 atom sample is closer to the periodic table value than the sample.
+- Each question has four choices, one right, four different values and labels, feedback for each wrong choice and no unfilled slot, in English and Spanish; the Spanish element name is used.
+- The ISLC entry is id 41 with the question ids and titles as its stats, its payload is 15 characters, and all 32 first-try patterns with every Show me count round-trip through the checker. The browser run's code is pinned.
+- ISLC is a new prefix: not used, not reserved by a brief, not the start of another prefix and not started by one. Older codes read the same.
+- `lab.js` answers `zsa-iso:request-lab` with its model, the setup and the Lab check seed; the setup only changes the step; `labcheck.js` writes no answer, seed or random number and does nothing without `?check=1`.
+
+`tests/unit/codes.test.js` also covers the extended ids (32 to 1055): the layout, every one-character change and neighbor swap, unknown ids, out-of-range ids, and that ids under 32 keep their layout. `isotope-lab.test.js` checks that every Lab check string has Spanish and that the page loads the Lab check scripts after the lab.
+
+## Browser: tests/e2e/isotope-labcheck.spec.js
+
+Same rules as the lab's spec (console errors and warnings, page errors, CSP, missing Spanish).
+
+1. The whole Lab check answered while doing the lab, in English and in Spanish (2 tests): `?check=1&seed=1234` opens seed 2026; atom 1 on the balance and one wrong try; Set up before step 1 is done says to finish step 1; 30 sorted by hand and the rest by the lab; the bin's dots counted; counts, percents and the average checked by the lab's own steps; the robot's 10,000 atoms; the score and a valid ISLC code with the right per-question results.
+2. Show me after two wrong tries, Start over, a full run, and the code pasted into the teacher checker.
+3. The language switch rebuilds the Lab check in Spanish, keeps the seed, `?check=1` and the lab's work.
+4. Without `?check=1` there is no Lab check and the student's seed is kept.
+5. At 360x640 and 1366x768 in English and Spanish, with feedback showing: no sideways scrolling, Lab check targets at least 44 px, and axe with no violations (4 tests).
+
 ## Shared specs that cover this lab
 
 `labs-a11y.spec.js` finds it through `lab.js` (axe at two sizes, Tab walk with visible focus on every stop, custom controls, drawings, live region, Instructions dialog; English and Spanish). `i18n.spec.js` (the landing page card in Spanish: 84 cards, 81 with Spanish), `about.spec.js`, `seo.spec.js`, `activity-headers.spec.js`, `static.test.js`, `locales.test.js`, `labkit.test.js` and `focus-css.test.js` also run on it.
+
+## Results for 1.1.0 (November 29, 2026)
+
+```
+npm run test:unit                                   875 passed, 0 failed (7 in isotope-labcheck.test.js, 13 in codes.test.js)
+isotope-labcheck.spec.js                              9 passed, 0 failed
+isotope-lab, codes, labcheck, standing-waves-labcheck,
+  lewis-codes, i18n, activity-headers, about and seo
+  specs (whole files)                               270 passed, 0 failed
+labs-a11y.spec.js                                   282 passed, 0 failed
+node tools/build-about.js --check                   up to date
+node tools/build-seo.js --check                     up to date
+```
 
 ## Results for 1.0.0 (November 29, 2026)
 
