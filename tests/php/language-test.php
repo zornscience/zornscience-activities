@@ -237,4 +237,24 @@ check( false !== strpos( $out, '<h4>Explora</h4>' ) && false !== strpos( $out, '
 check( false !== strpos( $out, '<a class="zs-lang-toggle-opt" href="https://zornscience.org/science/chemistry/unit-1-atomic-structure/ions/" lang="en"><span>English</span></a>' ), 'switch links are not rewritten to Spanish' );
 check( false === strpos( $out, ZS_LANG_CONTENT_START ) && false === strpos( $out, ZS_LANG_CONTENT_END ), 'markers removed' );
 
+// Screen reader labels in the header and phone menu, as the navigation block prints them; page content keeps its own text.
+$labels = '<html><body><header><a class="zs-shop-link" href="https://shop.zornscience.org" aria-label="Shop ZornScience merchandise"><svg aria-hidden="true"></svg></a>'
+	. '<nav class="zs-desktop-menu wp-block-navigation" aria-label="Navigation"><button aria-label="Chemistry submenu" class="wp-block-navigation-submenu__toggle"></button>'
+	. '<button aria-label="Quantitative Skills submenu"></button><button aria-label="About submenu"></button></nav>'
+	. '<nav class="is-responsive zs-mobile-menu wp-block-navigation" aria-label="Mobile Navigation" data-wp-context=\'{"overlayOpenedBy":{"click":false},"type":"overlay","roleAttribute":"","ariaLabel":"Menu"}\'>'
+	. '<button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open"></button>'
+	. '<button aria-label="Close menu" class="wp-block-navigation__responsive-container-close"></button></nav></header>'
+	. ZS_LANG_CONTENT_START . '<p><button aria-label="Open menu">x</button></p>' . ZS_LANG_CONTENT_END . '</body></html>';
+$out = zs_lang_process_page( $labels, array(
+	'map' => $map, 'site_host' => 'zornscience.org', 'home' => $home,
+	'current_url' => 'https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/', 'unit_title' => 'Estructura atómica',
+) );
+check( false !== strpos( $out, 'aria-label="Abrir menú" class="wp-block-navigation__responsive-container-open"' ) && false !== strpos( $out, 'aria-label="Cerrar menú"' ), 'phone menu buttons in Spanish' );
+check( false !== strpos( $out, '"ariaLabel":"Menú"}' ), 'phone menu dialog label in Spanish' );
+check( false !== strpos( $out, 'aria-label="Tienda de ZornScience"' ), 'shop link label in Spanish' );
+check( false !== strpos( $out, 'aria-label="Navegación"' ) && false !== strpos( $out, 'aria-label="Navegación móvil"' ), 'menu landmarks in Spanish' );
+check( false !== strpos( $out, 'aria-label="Submenú de Química"' ) && false !== strpos( $out, 'aria-label="Submenú de Habilidades cuantitativas"' ) && false !== strpos( $out, 'aria-label="Submenú de Acerca de"' ), 'submenu buttons in Spanish' );
+check( false !== strpos( $out, '<p><button aria-label="Open menu">x</button></p>' ), 'labels inside page content untouched' );
+check( false === strpos( $out, 'submenu"' ) && false === strpos( $out, 'Shop ZornScience' ), 'no English header labels left' );
+
 echo "OK $checks\n";

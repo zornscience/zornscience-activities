@@ -1,5 +1,5 @@
 # ZornScience Language (WordPress plugin)
-Version: 1.3.2
+Version: 1.3.3
 
 Connects the Spanish pages under `/es/` on zornscience.org to their English twins. It runs on zornscience.org and is not part of the static activities site.
 
@@ -7,7 +7,7 @@ Connects the Spanish pages under `/es/` on zornscience.org to their English twin
 - **Language toggle.** Adds a flag toggle to the header, next to search. On an English page it appears only when that page's Spanish twin is published. On a Spanish page it always links back to English (or to the home page if there is no English twin).
 - **Phone menu switch.** Adds an English/Español switch near the bottom of the phone menu, with the current language highlighted. It follows the same rule as the header toggle.
 - **Links that never dead-end.** On Spanish pages, every link to a zornscience.org page points to the Spanish twin when it is published and to the English page when it is not. This covers the menus, the unit sidebar, the "Course · Unit" label, Previous and Next buttons, and links inside lessons. Links to media files, activities.zornscience.org and other sites are left alone.
-- **Spanish interface.** On Spanish pages, the menus, unit sidebar, lesson label, search box and footer are shown in Spanish. Linked page titles come from the published Spanish pages; fixed wording (menu labels, footer text) comes from `zs_lang_ui_strings()`. The page content itself is never changed by this step.
+- **Spanish interface.** On Spanish pages, the menus, unit sidebar, lesson label, search box and footer are shown in Spanish, and so are the labels screen readers read in the header (the Open menu and Close menu buttons, the phone menu dialog, the shop link, the two menu landmarks and the submenu buttons). Linked page titles come from the published Spanish pages; fixed wording (menu labels, footer text) comes from `zs_lang_ui_strings()`, and attribute wording (search placeholder, screen reader labels) from `zs_lang_attr_strings()`. The page content itself is never changed by this step.
 - **Search engines and browsers.** Spanish pages get `lang="es-MX"` and an `es_MX` Open Graph locale for shared links. Every page or post with a published twin gets `hreflang` links: en-US and en for the English URL, es-MX and es for the Spanish URL (so Spanish speakers in the US are matched, not only Mexico), and x-default pointing at English.
 - **Lab Notes.** A blog post pairs with the Spanish page at `/es/lab-notes/<post slug>/`, and the Lab Notes index (the posts page) pairs with `/es/lab-notes/`. These get the toggle, the phone menu switch and `hreflang` like any page, and links to a translated post from a Spanish page go to its Spanish version.
 
@@ -31,7 +31,7 @@ The Spanish pages are made by the ZornScience Spanish Translator agent (Claude M
 - English pages are never buffered or rewritten.
 
 ## Changing the Spanish wording
-Edit `zs_lang_ui_strings()` (whole text nodes, such as menu labels) or `zs_lang_attr_strings()` (attributes, such as the search placeholder) in `zornscience-language.php`.
+Edit `zs_lang_ui_strings()` (whole text nodes, such as menu labels) or `zs_lang_attr_strings()` (attributes, such as the search placeholder and the header's screen reader labels; a new submenu in the site menu needs its own "X submenu" row) in `zornscience-language.php`.
 
 ## Installing or updating
 Zip the `zornscience-language` folder and upload it under Plugins > Add New > Upload Plugin on zornscience.org, then activate it. To update, upload the new zip and choose to replace the installed version.
