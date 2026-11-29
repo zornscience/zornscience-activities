@@ -29,6 +29,9 @@
   "Genetics": "Genética",
   // The genetics lab's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).
   "Genetics Lab: Crossing Fruit Flies": "Laboratorio de genética: cruzas de moscas de la fruta",
+  "Heredity": "Herencia",
+  "Pedigree Detective": "Detective de árboles genealógicos",
+  "Find the clues in a family tree. Decide if a trait is dominant, recessive or X-linked, work out genotypes and predict the next child.": "Encuentra las pistas en un árbol genealógico. Decide si un rasgo es dominante, recesivo o ligado al X, deduce genotipos y predice el próximo hijo.",
   "Breed virtual fruit flies, build Punnett squares and compare predicted ratios with simulated offspring proportions. Then use a test cross to identify a mystery parent.": "Cruza moscas de la fruta virtuales, construye cuadros de Punnett y compara las proporciones que predices con las de los descendientes simulados. Luego usa una cruza de prueba para identificar a un progenitor misterioso.",
   // Mitosis Detective's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).
   "Cell Division": "División celular",

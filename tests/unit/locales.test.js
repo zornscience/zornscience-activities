@@ -20,11 +20,11 @@ const FLAGS = {
   "yeast-fermentation-lab": ["yeast-fermentation-lab/data.js", /spanishReady: false,/]
 };
 
-test("the list covers the landing page: 81 cards, 74 with Spanish, 7 without", () => {
-  assert.equal(cards.length, 81);
-  assert.equal(new Set(cards).size, 81);
+test("the list covers the landing page: 82 cards, 75 with Spanish, 7 without", () => {
+  assert.equal(cards.length, 82);
+  assert.equal(new Set(cards).size, 82);
   Object.keys(locales.NOT_PUBLISHED).forEach(slug => assert.ok(cards.includes(slug), slug + " is on the landing page"));
-  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 74);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 75);
   assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 7);
 });
 
