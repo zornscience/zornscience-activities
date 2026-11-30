@@ -501,14 +501,16 @@ test("gas lab: axe-core finds no violations in 8 states", async ({page, problems
     ["investigation feedback", "?tab=investigate", 390, 664], ["embed", "?embed=1&mix=1&mb=1", 768, 1024]];
   for (var [name, query, w, h] of states) {
     await page.setViewportSize({width: w, height: h});
+    // The investigation and the order of its choices come from Math.random. Unseeded, every pick could land on a right
+    // answer until the investigation ends with no wrong pick to show (about 1 run in 16). A fixed seed makes it repeat.
+    if (name === "investigation feedback") await page.addInitScript(seedRandom, 77);
     await go(page, query);
     if (name === "real gas condensed") { await page.check('input[name="zsa-gl-hold"][value="V"]'); await setNumber(page, "zsa-gl-T-num", 200); }
     if (name === "speeds compare") await page.click("#zsa-gl-preset-t");
     if (name === "graph with table") { await page.click("#zsa-gl-sweep"); await page.click("#zsa-gl-table-toggle"); }
     if (name === "investigation feedback") {
-      // The investigation and the order of its choices are random, and a correct pick moves on to the next step, so keep
-      // picking untried choices until one is wrong and the wrong-answer feedback shows. Hint and Show me always exist,
-      // so only the feedback itself says a wrong pick happened.
+      // A correct pick moves on to the next step, so keep picking untried choices until one is wrong and the
+      // wrong-answer feedback shows. Hint and Show me always exist, so only the feedback itself says a wrong pick happened.
       var choices = page.locator('#zsa-gl-work > fieldset [data-zsa-part] button:not([aria-disabled="true"])');
       var feedback = page.locator("#zsa-gl-work > fieldset .zsa-feedback--wrong");
       for (var i = 0; i < 40 && !(await feedback.isVisible()); i++) await choices.first().click();
