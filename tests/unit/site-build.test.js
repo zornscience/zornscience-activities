@@ -19,6 +19,14 @@ test("answer keys, briefs, notes, tests, tools, plugins and build inputs are not
   assert.deepEqual(leaks, []);
 });
 
+test("no lab check answer key is tracked anywhere in the repository", function () {
+  // The keys were removed from the whole history on Nov 30, 2026, because the repository is public. A key added again,
+  // or brought back by merging a branch made before the rewrite, fails here.
+  var tracked = require("child_process").execFileSync("git", ["ls-files", "-z"], {cwd: path.join(__dirname, "../.."), encoding: "utf8"})
+    .split("\0").filter(Boolean);
+  assert.deepEqual(tracked.filter(function (f) { return /-key[^/]*\.pdf$/i.test(f); }), []);
+});
+
 test("the landing page, every activity in the sitemap and the shared files are published", function () {
   ["index.html", "home.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME",
     "shared/zsa-base.css", "shared/zsa-i18n.js", "shared/fonts/InterVariable.woff2", "shared/fonts/Inter-OFL.txt",
