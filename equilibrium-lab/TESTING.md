@@ -1,6 +1,6 @@
 # Verification
 
-Version: 1.4.1
+Version: 1.4.2
 
 - `npx playwright test tests/e2e/equilibrium-thermo.spec.js`: includes a reduced-motion test (paused start, Play, Advance, Reset and the Spanish label).
 

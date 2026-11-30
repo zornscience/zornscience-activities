@@ -1,6 +1,8 @@
 # Equilibrium Sandbox
 
-Version: 1.4.1
+Version: 1.4.2
+
+Version 1.4.2 makes the running lab much lighter. Every quarter second the lab used to rebuild the four tiles, the vessel with up to 120 molecules and the whole graph from text. Now the tiles are made once and only changed text is written, the vessel is drawn again only when the volume or the number of molecules shown changes, and the graph keeps its parts and the text of each point, adding new points to the end of each line and working out x or y again only when an axis grows. The graph and readouts look exactly as before. While the vessel and the graph are both scrolled fully out of view the clock keeps running and recording (so the graph, the CSV and the 3600 point limit are unchanged), but nothing is drawn until one of them is back, and the molecules' drift animation pauses while the vessel is out of view. Because the vessel is no longer rebuilt four times a second, the molecules now show the gentle 2 px drift that `lab.css` always described, instead of restarting it every quarter second. Measured at a 4x CPU slowdown, script time per second drops from about 27 to 4 ms at equilibrium and from about 68 to 35 ms with 3000 points recorded, and out of view the page drops from about 440 to 20 ms of main thread work a second. The model, readouts, Lab check and completion code are unchanged.
 
 Version 1.4.1 starts the run paused when the visitor's device asks for reduced motion, with a Play button and a note (Reproducir in Spanish); Advance 1 s still steps the model. Reset experiment stays paused too. Set up the lab for the Lab check still pauses the run as before.
 
