@@ -36,7 +36,7 @@ async function open(page, query) {
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
   // Every text the page looks up must have Spanish. Not counted: the About this activity section, which
-  // shared/zsa-about.js translates itself, the name Haber, and formulas, symbols and equations (see WORDS).
+  // carries its own Spanish (tools/build-about.js), the name Haber, and formulas, symbols and equations (see WORDS).
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");
     const instrument = `strings = copy.es || {};

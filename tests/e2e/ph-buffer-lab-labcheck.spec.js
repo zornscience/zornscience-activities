@@ -37,7 +37,7 @@ async function open(page, query, opts = {}) {
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
   // Every text the page looks up must have Spanish. Not counted: the About this activity section, which
-  // shared/zsa-about.js translates itself, and the lab's symbols, formulas and names that read the same in Spanish.
+  // carries its own Spanish (tools/build-about.js), and the lab's symbols, formulas and names that read the same in Spanish.
   const same = JSON.stringify(["pH", "pOH", "[OH⁻]", "[HA]", "[HA] (M)", "[A⁻]/[HA]", "[HCO₃⁻]/[H₂CO₃]", "HCl / NaCl", "HNO₃ / KNO₃", "NaOH / NaCl",
     "Henderson-Hasselbalch", "pH = pKa + log", "pH = {pKa} + log({a} / {ha}) = {pH}","pH = −log[H₃O⁺]; pOH = −log[OH⁻]; pH + pOH = 14.00.", "CC BY-NC-SA 4.0"]);
   await page.route("**/shared/zsa-i18n.js*", route => {

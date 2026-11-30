@@ -30,7 +30,7 @@ async function open(page, query, opts = {}) {
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
   // Every text the page looks up must have Spanish. Not counted: the About this activity section, which
-  // shared/zsa-about.js translates itself, the license, and templates with nothing to translate once their {slots} and
+  // carries its own Spanish (tools/build-about.js), the license, and templates with nothing to translate once their {slots} and
   // the symbols pH, pKa and mL are taken out.
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");

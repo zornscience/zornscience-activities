@@ -1,4 +1,4 @@
-/* "About this activity" (shared/zsa-about.js): a short intro and related lessons just above the footer.
+/* "About this activity" (tools/build-about.js): a short intro and related lessons just above the footer.
    Text and links take the page's own color, so the section reads on light and dark lab pages alike. */
 .zsa-about {box-sizing:border-box;max-width:760px;margin:32px 0 0;padding-top:20px;border-top:1px solid color-mix(in srgb, currentColor 25%, transparent);font-size:16px;line-height:1.6;overflow-wrap:anywhere;}
 .zsa-about[hidden] {display:none;}

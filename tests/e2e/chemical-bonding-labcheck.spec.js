@@ -24,7 +24,7 @@ async function open(page, query, opts = {}) {
     window.__bdMissing = [];
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
-  // Every text the page looks up must have Spanish, except the shared About section, which zsa-about.js translates,
+  // Every text the page looks up must have Spanish, except the shared About section, which carries its own Spanish,
   // and the volume labels on the glassware (a number and mL, the same in both languages).
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");

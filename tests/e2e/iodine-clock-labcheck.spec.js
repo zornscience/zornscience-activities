@@ -32,7 +32,7 @@ async function open(page, query, opts = {}) {
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
   // Every text the page looks up must have Spanish. Not counted: the About this activity section, which
-  // shared/zsa-about.js translates itself; the lab's volumes, formulas and bench marks, which read the same in both
+  // carries its own Spanish (tools/build-about.js); the lab's volumes, formulas and bench marks, which read the same in both
   // languages; and the two halves of the challenge note, which lab.js rebuilds from one Spanish template.
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");

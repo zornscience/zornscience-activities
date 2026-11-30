@@ -20,14 +20,14 @@ shared/
   README.md                the activity engine and how to make a new activity
   zsa-base.css             design tokens and shared components (scoped to .zsa)
   zsa-activity.css         activity layout and engine components
-  zsa-i18n.js              shared English and Mexican Spanish interface and URLs
+  zsa-i18n.js              shared English and Mexican Spanish interface and URLs; swaps in the Spanish written into the page (About section)
   zsa-locales.js           which activities open in Spanish (the landing page badges, links and notices; checked by tests/unit/locales.test.js)
   zsa-engine.js            the activity engine
   zsa-track.js, zsa-track.css  the trainers' progress track (the practice engine's pips), drawing stage and animations on right and missed answers
   zsa-embed.js             ?embed=1 mode and zsa:resize messages
   zsa-formula.js           typed equations for practice questions, read as algebra (used by Rearranging Equations Practice)
   zsa-codes.js             completion codes: activity registry, writing and reading codes
-  zsa-about.js, zsa-about.css  "About this activity" on each activity page: a short intro and related lesson links
+  zsa-about.css            styles for "About this activity" on each activity page (a short intro and related lesson links, written into the page)
   fonts/InterVariable.woff2, Inter-OFL.txt
 ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.4 (element card with a Bohr model that follows each step, and a progress track)
 ionic-formula-builder/     Redirect only: the retired Ionic Formula Builder now sends visitors to ionic-reactions/
@@ -123,7 +123,8 @@ equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two 
 check/                     completion code checker for teachers, v1.2.1 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
 templates/starter/         starter template for a new activity (not linked from the site)
-tools/build-about.js       writes each page's "About this activity" section from shared/zsa-about.js (Node only)
+tools/about-data.js        each activity's "About this activity" intro and related lessons in English and Mexican Spanish (Node only)
+tools/build-about.js       writes each page's "About this activity" section, with its Spanish, from tools/about-data.js (Node only)
 tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js (Node only; --check only checks)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)

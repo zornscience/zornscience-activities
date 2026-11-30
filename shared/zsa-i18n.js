@@ -97,4 +97,34 @@
     });
   };
   root.addEventListener("zsa:request-i18n", function (event) { event.detail.receive(api); });
+
+  // Text written into the page in both languages, like the "About this activity" section (tools/build-about.js): the
+  // English is the element's text and href, the Mexican Spanish its data-zsa-es and data-zsa-es-href, and an element
+  // marked data-zsa-lang takes the language as its lang. It follows the page language (<html lang>), which activities
+  // set from ?lang=es and when they switch in place; pages without Spanish keep lang="en", so it stays in English.
+  function bilingual() {
+    // Embedded in a zornscience.org lesson, the host page already introduces the activity.
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.querySelectorAll("[data-zsa-about]").forEach(function (el) { el.hidden = true; });
+    }
+    var shown = "en", nodes = Array.from(document.body.querySelectorAll("[data-zsa-es], [data-zsa-es-href], [data-zsa-lang]"));
+    if (!nodes.length) return;
+    var english = nodes.map(function (el) { return {text: el.textContent, href: el.getAttribute("href")}; });
+    function show(code) {
+      if (code === shown) return;
+      shown = code;
+      nodes.forEach(function (el, i) {
+        var es = code === "es";
+        if (el.hasAttribute("data-zsa-es")) el.textContent = es ? el.getAttribute("data-zsa-es") : english[i].text;
+        if (el.hasAttribute("data-zsa-es-href")) el.setAttribute("href", es ? el.getAttribute("data-zsa-es-href") : english[i].href);
+        if (el.hasAttribute("data-zsa-lang")) el.lang = es ? "es-MX" : "en";
+      });
+    }
+    function current() { return /^es\b/.test(document.documentElement.lang) ? "es" : "en"; }
+    show(current());
+    new MutationObserver(function () { show(current()); }).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  }
+  if (typeof document.querySelectorAll !== "function" || typeof MutationObserver !== "function") return;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bilingual);
+  else bilingual();
 }());
