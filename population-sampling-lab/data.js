@@ -41,7 +41,7 @@
     "1. Quadrat Sampling": "1. Muestreo con cuadrantes",
     "2. Mark and Recapture": "2. Captura y recaptura",
     "3. What Can Go Wrong": "3. Posibles problemas",
-    "Check your understanding": "Revisión de lo aprendido",
+    "Check your understanding": "Comprueba lo que aprendiste",
     "I choose": "Yo elijo",
     "Random": "Al azar",
     "Placement method": "Método de colocación",

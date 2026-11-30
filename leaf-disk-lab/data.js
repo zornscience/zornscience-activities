@@ -90,7 +90,7 @@
     "2. Light brightness": "2. Intensidad de la luz",
     "3. Temperature": "3. Temperatura",
     "Design your own test": "Diseño de tu propio experimento",
-    "Check your understanding": "Comprobación de lo aprendido",
+    "Check your understanding": "Comprueba lo que aprendiste",
     "Bicarbonate gives the disks carbon dioxide. Compare water only with 1% bicarbonate.": "El bicarbonato les da dióxido de carbono a los discos. Compara agua sola con bicarbonato al 1%.",
     "Which light color makes the disks float fastest? Test red, blue, green, white, and dark.": "¿Con qué color de luz flotan más rápido los discos? Prueba luz roja, azul, verde, blanca y oscuridad.",
     "A closer lamp gives brighter light. Compare all four distances and a dark trial.": "Una lámpara más cercana da luz más intensa. Compara las cuatro distancias y un ensayo en la oscuridad.",

@@ -6,7 +6,7 @@
   let B,activeBench=null;root.dispatchEvent(new CustomEvent('zsa-re:request-bench',{detail:{receive:a=>{B=a;}}}));
   const exact=n=>n.toFixed(1).replace(/^-/, '−');
   const $=id=>document.getElementById(id),t=(s,v)=>{let text=I.text(s,v||{});if(I.lang==='es')text=text.replace(/\(graphite\)/g,'(grafito)').replace(/\(diamond\)/g,'(diamante)');return text;},f=(n,d)=>M.format(n,d||3),modes=['diagram','process','heating','stoich','bonds','formation','hess'];
-  const params=new URLSearchParams(location.search),chem=params.get('course')==='chem',course=chem?'chem':'ap',unit=chem?'kJ':'kJ/molrxn';
+  const params=new URLSearchParams(location.search);let chem=params.get('course')==='chem',course=chem?'chem':'ap',unit=chem?'kJ':'kJ/molrxn';
   const own=(o,k)=>Object.hasOwn(o,k),valid=(v,min,max,fallback)=>{const n=M.parse(v);return Number.isFinite(n)&&n>=min&&n<=max?n:fallback;};
   let mode=modes.includes(params.get('mode'))?params.get('mode'):'diagram',r=valid(params.get('r'),0,300,120),p=valid(params.get('p'),0,300,180),peak=valid(params.get('peak'),0,300,250),catalyst=params.get('catalyst')==='1';
   if(peak<Math.max(r,p))peak=250>=Math.max(r,p)?250:300;
@@ -123,5 +123,24 @@
   $('copy-data').onclick=()=>{const value=exportRows.map(row=>row.join('\t')).join('\n');function fallback(){const box=$('copy-fallback');box.hidden=false;box.value=value;box.focus();box.select();$('export-status').textContent=t('Data selected. Copy with Ctrl+C or Command+C.');}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>{$('export-status').textContent=t('Data copied.');},fallback);else fallback();};
   $('download-data').onclick=()=>{const csv=exportRows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='reaction-energy-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('export-status').textContent=t('CSV downloaded.');};
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='heating'){stop();if($('play'))$('play').textContent=t('Play');}});window.addEventListener('pagehide',stop);
+  // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): a setup that only sets the lab, and the number formats
+  // on the screen. s = {course: 'chem' | 'ap', mode: 'heating' | 'bonds' | 'process' | 'hess', rxn: the reaction or set id
+  // (bonds, process, hess), mass, start, end, startPhase, endPhase (heating)}. Hess multipliers and reversals, bond tallies
+  // and the process prediction are left at their fresh-load values: the student sets them. It never presses Check, Start
+  // process or a Hess control, and it never touches the diagram or stoichiometry mode. The model is zsa-re:request-model.
+  root.addEventListener('zsa-re:request-lab',e=>e.detail.receive({
+    setup(s){
+      stop();progress=0;
+      chem=s.course==='chem';course=chem?'chem':'ap';unit=chem?'kJ':'kJ/molrxn';
+      $('tab-diagram').textContent=t(chem?'PE diagram':'Energy diagram');$('tab-formation').textContent=t(chem?'Heat of Formation Calculations':'Enthalpy of Formation');
+      mode=s.mode;
+      if(s.mode==='heating'){mass=s.mass;start=s.start;end=s.end;startPhase=s.startPhase||'auto';endPhase=s.endPhase||'auto';}
+      else if(s.rxn&&own(collections[s.mode],s.rxn))chosen[s.mode]=s.rxn;
+      sync();render();
+    },
+    // sig: the lab's significant figures (3 unless given); kJ: Total q, given in J; one: one decimal, as the Hess and
+    // process lines print.
+    format:{sig:(n,d)=>f(n,d),kJ:n=>f(n/1000),one:exact}
+  }));
   sync();render();
 }());

@@ -1,6 +1,6 @@
 # Verification record
-Version: 1.1.3
-Date: 2026-10-20
+Version: 1.2.0
+Date: 2026-11-30
 Reviewer: Claude (built and tested 1.0.0)
 
 PASS means the check was run on version 1.0.0 as committed and passed. Browser checks use Playwright with Chromium.
@@ -38,3 +38,8 @@ Real screen readers (NVDA, VoiceOver, ChromeVox), Firefox, Safari, Chromebooks a
 `tests/e2e/i18n.spec.js` opens the lab with `?lang=es`, checks text and accessible attributes for leftover English, and exercises zeroing, standards, the curve, the unknown, a wrong and a right answer, Show the answer, the instructions and the share panel, with full-sentence templates. English output of every model text function (solution text, insight, checks and hints, the worked answer, instrument and graph descriptions and the CSV) was compared with version 1.0.1 for all three solutions across many wavelengths, standards and answers, and is identical; the English page text was compared with 1.0.1 through the same states. The language toggle intentionally adds header controls. The Spanish knob label in the drawing is two short lines ("Perilla", "de λ") so it fits beside the display.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
+
+## Lab check (1.2.0)
+
+- `tests/unit/beers-law-labcheck.test.js`: every choice and explanation resolved from the model with no reading noise (A 0.000 and %T 100.0 for the blank; 0.956 and 11.1% for 0.200 M at 510 nm; 0.058 and 87.5% at 600 nm; A = 4.750c + 0.005 from 0.100, 0.200 and 0.300 M; the fixed 0.150 M unknown at 0.718), checked against Beer's law with 0.1% stray light and a least squares line worked in the test, and against the lab's own answer check; four different values, labels and numbers and feedback for each wrong choice in every question; no unfilled {slot}, dash or decimal comma in English or Spanish; Spanish for every string with the same {slots}, the shared Lab check labels and the lab's own button and readout names; the `BLC` entry (id 32, an extended id with 15 payload characters) and all 32 first-try patterns with every Show me count through the teacher checker; the `zsa-bl:request-lab` hook (quiet readings, the fixed unknown, a setup that measures and answers nothing, New unknown turning the noise back on); the page's scripts, styles and the one `#zsa-blc-check` mount beside the lab's own `#zsa-bl-check`.
+- `tests/e2e/beers-law-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by using the lab's own buttons (Insert blank and zero, Measure standard, Measure the unknown and Check my answer, which says Correct for 0.150 M), with a valid completion code; Set up the lab run twice in one page gives identical readings, and after New unknown ten readings of one standard are not all the same; each wrong choice's feedback, Start over and the teacher checker; the lab without `?check=1` (a closed Lab check and the lab's own Check my answer still working); and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Spanish strings missing from `data.js`.

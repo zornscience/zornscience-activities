@@ -4166,6 +4166,34 @@ tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuad
 
 status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
 
+### pH & Buffer Lab check (ph-buffer-lab 1.2.0)
+
+Shared Lab check labels word for word. pH readout = lectura de pH; formula unit = unidad fórmula; square root = raíz cuadrada; ratio = razón (the lab's own word); substitution line = línea de sustitución; buffer = solución amortiguadora (the lab's own word). No new science terms.
+
+### Reaction Energy Lab check (reaction-energy-lab 1.2.0)
+
+Shared Lab check labels word for word. Lab words: tramo (segment), q total, Calculadora de tramos, calor de fusión, condensación, Invertir / Multiplicador, reacción objetivo, reacción neta, enlaces rotos / formados, ΔH medido, alrededores, liberó / absorbió energía, joules. No new science terms.
+
+### Equilibrium Constant Lab check (equilibrium-k-lab 1.2.0)
+
+Shared Lab check labels word for word. Controls and readouts follow the lab (Perturbación de la mezcla, Especie, Agregar 0.050 M, Iniciar, Tabla de datos, Calentar +25 K, línea Equilibrio). Wording: readout = lectura; top of Q = numerador de Q; multiplier = factor; ratio = razón; takes in heat = absorbe calor. No new science terms.
+
+### Free Energy Lab check (free-energy-lab 1.2.0)
+
+Shared Lab check labels word for word, except that the lab's own buttons stay "Verificar" when a question names them (the Lab check's own button is "Comprobar"). Wording: temperatura de cruce, lectura, magnitud de ΔG, joules, "divide entre 1000". No new science terms.
+
+### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.0)
+
+Shared Lab check labels word for word. Titles: Ajuste a cero con el blanco (Zero with the blank), Lejos del pico (Away from the peak), La pendiente de la línea de calibración, Concentración desconocida (the lab's own words). readout = lectura. Existing terms: blanco, absortividad molar, ordenada al origen, luz parásita, transmitancia, celda, línea de mejor ajuste. No new science terms.
+
+### Virtual Flame Test Lab check (flame-test-lab 1.2.0)
+
+Shared Lab check labels word for word. flame readout = lectura de la llama; tray counter = contador de la charola; Group 1 chlorides = cloruros del grupo 1; emission wavelengths = longitudes de onda de emisión; bottle = frasco (the lab's own word). No new science terms.
+
+### Gas Laws Sandbox lab check (gas-laws 1.2.0)
+
+Shared Lab check labels word for word. Lab words: Presión P, Temperatura T, Cantidad de gas n, lectura de V / P, se mantienen fijos, Ley de Boyle / Charles / Gay-Lussac / Avogadro. number box = casilla; press Enter = presiona Enter; upside-down ratio = relación invertida; title Two changes in a row = Dos cambios seguidos. No new science terms.
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.

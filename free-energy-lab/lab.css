@@ -484,3 +484,29 @@ body {
     flex-basis: 100%;
   }
 }
+/* Lab check (../shared/zsa-labcheck.css): below the Data table, outside every mode panel. The lab's own label and
+   heading sizes are set back to the shared Lab check look here. */
+.zsa-fe .labcheck-mount {
+  margin: 20px 0;
+  min-width: 0;
+}
+.zsa-fe .labcheck-mount .zsa-labcheck {
+  margin: 0;
+}
+.zsa-fe .zsa-labcheck h2 {
+  font-size: 1.15rem;
+  margin: 8px 0;
+}
+.zsa-fe .zsa-labcheck-choices {
+  border: 0;
+  border-radius: 0;
+  margin: 12px 0;
+  padding: 0;
+}
+.zsa-fe .zsa-labcheck-choice {
+  display: flex;
+  margin: 6px 0;
+}
+.zsa-fe .zsa-labcheck-completion label {
+  margin-top: 12px;
+}
