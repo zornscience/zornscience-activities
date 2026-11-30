@@ -1,5 +1,5 @@
 # Verification record
-Version: 1.1.4
+Version: 1.2.0
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
 
@@ -33,3 +33,7 @@ Real screen readers (NVDA, VoiceOver, ChromeVox), Firefox, Safari, Chromebooks a
 `tests/e2e/i18n.spec.js` opens the simulator with `?lang=es`, checks text and accessible attributes for leftover English, and exercises the setup, drops, the stopcock, the endpoint, wrong and right answers, the key points, the instructions and the share panel, with full-sentence templates. English output of every `chem.js` text function (reaction, insight, questions, checks with right, wrong and blank answers, indicator verdicts and text, colors, graph descriptions and the CSV) was compared with version 1.0.1 for every analyte, titrant, concentration and two volumes, and is identical. The page's English text was compared with version 1.0.1 through the same states and matches apart from the language links. The language toggle intentionally adds header controls.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
+
+## Lab check (1.2.0)
+
+`tests/unit/titration-labcheck.test.js` checks every number in `claude/titration-check-questions-brief.md` from `chem.js` and against moles and pH worked in the test (10.00 mL from M₁V₁ = M₂V₂, pH 1.00 for a 0.100 M strong acid, 0.136 M from the equivalence volume), the question data (one right choice, four different values and labels, feedback for each wrong choice, every slot filled in English and Spanish, exactly one good indicator in question 4, no question or wrong-choice feedback that states an equivalence volume, equivalence pH, pKa or the unknown), the setups against the lab's own menus, Spanish for every string with the same slots and the shared labels word for word, the TLC registry entry (id 38, 15 payload characters) and all 32 first-try patterns with Show me counts through `codes.checkText`, the `zsa-ti:request-lab` hook and the page wiring (one `#zsa-tlc-check`, the lab's `#zsa-ti-check` untouched). `tests/e2e/titration-labcheck.spec.js` answers the whole check by using the lab in English and Spanish (the readouts match the right choices), checks a setup during a running stopcock, Start over and the teacher checker, the lab without `?check=1` (closed and unchanged, its own Check my answers working), and axe, no sideways scrolling and 44 px targets at 360 and 1366 px, failing on console errors, CSP violations and missing Spanish.

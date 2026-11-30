@@ -2,13 +2,8 @@
   "use strict";
   // Virtual Titration Simulator: every English string with its Mexican Spanish translation. English is the default
   // and the fallback. Formulas, numbers, units and decimal points stay exactly as written. Color names are feminine
-  // because they always describe the solution (la solución).
-  var root = document.querySelector('[data-zsa-activity="titration-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
-  var copy = {title:"Virtual Titration Simulator", es:{
+  // because they always describe the solution (la solución). The Lab check's questions (check, below) are here too.
+  var copy ={title:"Virtual Titration Simulator", es:{
   // Header, instructions and share
   "Virtual Titration Simulator": "Simulador virtual de titulación",
   "ZornScience home": "Inicio de ZornScience",
@@ -219,7 +214,173 @@
   "Titration data downloaded as zornscience-titration-data.csv: {n} readings of volume and pH.": "Datos de la titulación descargados como zornscience-titration-data.csv: {n} lecturas de volumen y pH.",
   "Titration data downloaded as zornscience-titration-data.csv: {one} reading of volume and pH.": "Datos de la titulación descargados como zornscience-titration-data.csv: {one} lectura de volumen y pH.",
   "Titrate. Graph. Explain. Nothing you enter leaves this tab.": "Titula. Grafica. Explica. Nada de lo que escribes sale de esta pestaña.",
-  "← Back to the lesson": "← Volver a la lección"
+  "← Back to the lesson": "← Volver a la lección",
+  // Lab check: the shared labels, word for word as in the other lab checks ("Start over" is above, with the lab's own
+  // Start over button, and has the same Spanish)
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "Volume at the endpoint": "Volumen en el punto final",
+  "Open the stopcock to add NaOH, then add one drop at a time near the end. When the solution turns pink, press Record endpoint. About how much NaOH did it take? Choose the closest value.":
+    "Abre la llave de paso para agregar NaOH y, cerca del final, agrega una gota a la vez. Cuando la solución se vuelva rosa, presiona Registrar punto final. ¿Aproximadamente cuánto NaOH se necesitó? Elige el valor más cercano.",
+  "Equal volumes only work when the two concentrations are equal. The NaOH ({ct} M) is more concentrated than the HCl ({ca} M), so it takes less NaOH. Read Titrant added at the endpoint.":
+    "Los volúmenes iguales solo funcionan cuando las dos concentraciones son iguales. El NaOH ({ct} M) está más concentrado que el HCl ({ca} M), así que se necesita menos NaOH. Lee Titulante agregado en el punto final.",
+  "That is the ratio upside down. A more concentrated NaOH needs a smaller volume, not a larger one. Read Titrant added at the endpoint.":
+    "La relación está invertida. Un NaOH más concentrado necesita un volumen menor, no uno mayor. Lee Titulante agregado en el punto final.",
+  "That is {ca} M × {va} mL, the amount of HCl, not a volume of NaOH. Divide that amount by the NaOH concentration.":
+    "Eso es {ca} M × {va} mL, la cantidad de HCl, no un volumen de NaOH. Divide esa cantidad entre la concentración del NaOH.",
+  "Moles of HCl = {ca} M × {vaL} L = {mol} mol. At the equivalence point the moles of NaOH are the same, so V = {mol} mol ÷ {ct} M = {rightL} L = {right} mL. The pink endpoint comes within a drop or two of it.":
+    "Moles de HCl = {ca} M × {vaL} L = {mol} mol. En el punto de equivalencia los moles de NaOH son los mismos, así que V = {mol} mol ÷ {ct} M = {rightL} L = {right} mL. El punto final rosa queda a una o dos gotas de ese volumen.",
+  // Lab check, question 2
+  "A weak acid's starting pH": "El pH inicial de un ácido débil",
+  "The flask holds {ca} M acetic acid and nothing has been added yet. What does the pH readout show?":
+    "El matraz tiene ácido acético {ca} M y todavía no se ha agregado nada. ¿Qué valor muestra la lectura de pH?",
+  "That is the pH of a strong acid at {ca} M, where every molecule gives up its H⁺. Acetic acid is a weak acid, so only a few molecules do. Read the pH readout.":
+    "Ese es el pH de un ácido fuerte {ca} M, en el que todas las moléculas ceden su H⁺. El ácido acético es un ácido débil, así que solo unas pocas moléculas lo hacen. Lee el valor de pH.",
+  "That is 14 minus the strong acid pH, a pOH mix-up. A pH above 7 is basic, and the flask holds an acid. Read the pH readout.":
+    "Eso es 14 menos el pH del ácido fuerte, una confusión con el pOH. Un pH mayor que 7 es básico, y el matraz tiene un ácido. Lee el valor de pH.",
+  "pH 7 is neutral. An acid in water has a pH below 7. Read the pH readout before you add any NaOH.":
+    "El pH 7 es neutro. Un ácido en agua tiene un pH menor que 7. Lee el valor de pH antes de agregar NaOH.",
+  "Acetic acid is a weak acid: only a small fraction of its molecules give up H⁺, so [H⁺] is far less than {ca} M and the pH is {right}, not {strong}. Choose Hydrochloric acid in the Analyte menu to see a {ca} M strong acid start at pH {strong}.":
+    "El ácido acético es un ácido débil: solo una pequeña parte de sus moléculas cede H⁺, así que [H⁺] es mucho menor que {ca} M y el pH es {right}, no {strong}. Elige Ácido clorhídrico en el menú Analito para ver que un ácido fuerte {ca} M empieza en pH {strong}.",
+  // Lab check, question 3
+  "pH at the equivalence point": "pH en el punto de equivalencia",
+  "Ammonia, a weak base, is in the flask and HCl is in the burette. Add HCl with the stopcock until the solution turns red, then press Show key points. What pH does the Equivalence point row show?":
+    "El matraz tiene amoniaco, una base débil, y la bureta tiene HCl. Agrega HCl con la llave de paso hasta que la solución se vuelva roja y luego presiona Mostrar puntos clave. ¿Qué pH muestra la fila Punto de equivalencia?",
+  "pH 7 at equivalence is true only when both the acid and the base are strong. Ammonia is a weak base. Read the Equivalence point row in Key points.":
+    "El pH 7 en el punto de equivalencia solo se cumple cuando el ácido y la base son fuertes. El amoniaco es una base débil. Lee la fila Punto de equivalencia en Puntos clave.",
+  "The flask starts basic, but at equivalence all of the NH₃ has reacted. What is left, NH₄⁺, is a weak acid. Read the Equivalence point row in Key points.":
+    "El matraz empieza básico, pero en el punto de equivalencia todo el NH₃ ya reaccionó. Lo que queda, NH₄⁺, es un ácido débil. Lee la fila Punto de equivalencia en Puntos clave.",
+  "That is the Starting pH, before any HCl was added. Read the Equivalence point row.":
+    "Ese es el pH inicial, antes de agregar HCl. Lee la fila Punto de equivalencia.",
+  "At equivalence all of the NH₃ has become NH₄⁺, which is a weak acid, so the pH is {right}, below 7. That is why {name} works here: its color change, pH {low} to {high}, includes {right}.":
+    "En el punto de equivalencia todo el NH₃ se convirtió en NH₄⁺, que es un ácido débil, así que el pH es {right}, menor que 7. Por eso aquí funciona el {name}: su cambio de color, de pH {low} a {high}, incluye {right}.",
+  // Lab check, question 4
+  "Choosing an indicator": "Elegir un indicador",
+  "Methyl orange is chosen in the Indicator menu. Press Show key points and read the sentence about the indicator. Then choose each of the other indicators and read it again. Which indicator is a good choice for this titration?":
+    "En el menú Indicador está elegido el naranja de metilo. Presiona Mostrar puntos clave y lee la oración sobre el indicador. Luego elige cada uno de los otros indicadores y vuelve a leerla. ¿Qué indicador es una buena elección para esta titulación?",
+  "Methyl orange changes color at a low pH, so here it changes long before the equivalence point. Read its sentence under Key points.":
+    "El naranja de metilo cambia de color a un pH bajo, así que aquí cambia mucho antes del punto de equivalencia. Lee su oración en Puntos clave.",
+  "Methyl red also changes color before the equivalence point. This solution is basic at equivalence, so choose an indicator that changes color above pH 7.":
+    "El rojo de metilo también cambia de color antes del punto de equivalencia. En el punto de equivalencia esta solución es básica, así que elige un indicador que cambie de color por encima de pH 7.",
+  "Close, but bromothymol blue finishes changing just before the equivalence point, because the equivalence pH is above its range. Read its sentence under Key points.":
+    "Casi, pero el azul de bromotimol termina de cambiar justo antes del punto de equivalencia, porque el pH de equivalencia está por encima de su intervalo. Lee su oración en Puntos clave.",
+  "At equivalence only the conjugate base, C₂H₃O₂⁻, is left, so the pH is {eq}, above 7. {right} changes color across that pH, at about {v} mL, right at the equivalence point ({veq} mL).":
+    "En el punto de equivalencia solo queda la base conjugada, C₂H₃O₂⁻, así que el pH es {eq}, mayor que 7. {right} cambia de color en ese pH, a unos {v} mL, justo en el punto de equivalencia ({veq} mL).",
+  // Lab check, question 5
+  "Finding an unknown concentration": "Encontrar una concentración desconocida",
+  "The HCl concentration is unknown. Titrate to the pink endpoint as in question 1 and press Record endpoint. At the endpoint, moles of NaOH = moles of HCl. Use your Titrant added volume to find the HCl concentration. Choose the closest value.":
+    "La concentración del HCl es desconocida. Titula hasta el punto final rosa como en la pregunta 1 y presiona Registrar punto final. En el punto final, moles de NaOH = moles de HCl. Usa tu volumen de Titulante agregado para encontrar la concentración del HCl. Elige el valor más cercano.",
+  "You divided by the wrong volume. Find the moles of NaOH from your endpoint volume, then divide by the HCl volume, {va} mL ({vaL} L).":
+    "Dividiste entre el volumen equivocado. Calcula los moles de NaOH con tu volumen en el punto final y luego divide entre el volumen del HCl, {va} mL ({vaL} L).",
+  "That is {ct} M × your endpoint volume in mL, an amount of NaOH, not a concentration. Divide it by the HCl volume, {va} mL.":
+    "Eso es {ct} M × tu volumen en el punto final en mL, una cantidad de NaOH, no una concentración. Divídela entre el volumen del HCl, {va} mL.",
+  "That is the NaOH concentration. The two volumes at the endpoint are not equal, so the two concentrations are not equal either. Use your endpoint volume.":
+    "Esa es la concentración del NaOH. Los dos volúmenes en el punto final no son iguales, así que las dos concentraciones tampoco lo son. Usa tu volumen en el punto final.",
+  "At the equivalence point ({veq} mL), moles of NaOH = {ct} M × {veqL} L = {mol} mol, and that equals the moles of HCl. Concentration = {mol} mol ÷ {vaL} L = {right} M. Show key points lists the Analyte concentration to confirm it.":
+    "En el punto de equivalencia ({veq} mL), moles de NaOH = {ct} M × {veqL} L = {mol} mol, y eso es igual a los moles de HCl. Concentración = {mol} mol ÷ {vaL} L = {right} M. Mostrar puntos clave muestra la Concentración del analito para confirmarlo."
 }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (chem.js) and its number
+  // format for the question's setup, so no answer is written here. setup is what Set up the lab puts in the lab (the
+  // zsa-ti:request-lab event in lab.js): every input, and in question 5 the unknown concentration, fixed so every
+  // student titrates the same sample. The question ids and titles are also the completion code's stat keys and labels
+  // (shared/zsa-codes.js, TLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "volume", title: "Volume at the endpoint",
+        setup: {analyte: "hcl", ca: 0.1, va: 20, titrant: "naoh", ct: 0.2, indicator: "phenolphthalein"},
+        question: "Open the stopcock to add NaOH, then add one drop at a time near the end. When the solution turns pink, press Record endpoint. About how much NaOH did it take? Choose the closest value.",
+        choices: [["right", "{right} mL", null], ["same", "{same} mL", "same"], ["flipped", "{flipped} mL", "flipped"], ["amount", "{amount} mL", "amount"]],
+        feedback: {
+          same: "Equal volumes only work when the two concentrations are equal. The NaOH ({ct} M) is more concentrated than the HCl ({ca} M), so it takes less NaOH. Read Titrant added at the endpoint.",
+          flipped: "That is the ratio upside down. A more concentrated NaOH needs a smaller volume, not a larger one. Read Titrant added at the endpoint.",
+          amount: "That is {ca} M × {va} mL, the amount of HCl, not a volume of NaOH. Divide that amount by the NaOH concentration."
+        },
+        explanation: "Moles of HCl = {ca} M × {vaL} L = {mol} mol. At the equivalence point the moles of NaOH are the same, so V = {mol} mol ÷ {ct} M = {rightL} L = {right} mL. The pink endpoint comes within a drop or two of it."},
+      {id: "weak", title: "A weak acid's starting pH",
+        setup: {analyte: "acetic", ca: 0.1, va: 25, titrant: "naoh", ct: 0.1, indicator: "phenolphthalein"},
+        question: "The flask holds {ca} M acetic acid and nothing has been added yet. What does the pH readout show?",
+        choices: [["right", "pH {right}", null], ["strong", "pH {strong}", "strong"], ["basic", "pH {basic}", "basic"], ["neutral", "pH {neutral}", "neutral"]],
+        feedback: {
+          strong: "That is the pH of a strong acid at {ca} M, where every molecule gives up its H⁺. Acetic acid is a weak acid, so only a few molecules do. Read the pH readout.",
+          basic: "That is 14 minus the strong acid pH, a pOH mix-up. A pH above 7 is basic, and the flask holds an acid. Read the pH readout.",
+          neutral: "pH 7 is neutral. An acid in water has a pH below 7. Read the pH readout before you add any NaOH."
+        },
+        explanation: "Acetic acid is a weak acid: only a small fraction of its molecules give up H⁺, so [H⁺] is far less than {ca} M and the pH is {right}, not {strong}. Choose Hydrochloric acid in the Analyte menu to see a {ca} M strong acid start at pH {strong}."},
+      {id: "eqph", title: "pH at the equivalence point",
+        setup: {analyte: "ammonia", ca: 0.1, va: 25, titrant: "hcl", ct: 0.1, indicator: "methylred"},
+        question: "Ammonia, a weak base, is in the flask and HCl is in the burette. Add HCl with the stopcock until the solution turns red, then press Show key points. What pH does the Equivalence point row show?",
+        choices: [["right", "pH {right}", null], ["neutral", "pH {neutral}", "neutral"], ["basic", "pH {basic}", "basic"], ["start", "pH {start}", "start"]],
+        feedback: {
+          neutral: "pH 7 at equivalence is true only when both the acid and the base are strong. Ammonia is a weak base. Read the Equivalence point row in Key points.",
+          basic: "The flask starts basic, but at equivalence all of the NH₃ has reacted. What is left, NH₄⁺, is a weak acid. Read the Equivalence point row in Key points.",
+          start: "That is the Starting pH, before any HCl was added. Read the Equivalence point row."
+        },
+        explanation: "At equivalence all of the NH₃ has become NH₄⁺, which is a weak acid, so the pH is {right}, below 7. That is why {name} works here: its color change, pH {low} to {high}, includes {right}."},
+      {id: "indicator", title: "Choosing an indicator",
+        setup: {analyte: "acetic", ca: 0.1, va: 25, titrant: "naoh", ct: 0.1, indicator: "methylorange"},
+        question: "Methyl orange is chosen in the Indicator menu. Press Show key points and read the sentence about the indicator. Then choose each of the other indicators and read it again. Which indicator is a good choice for this titration?",
+        choices: [["right", "{right}", null], ["methylorange", "{methylorange}", "methylorange"], ["methylred", "{methylred}", "methylred"], ["bromothymol", "{bromothymol}", "bromothymol"]],
+        feedback: {
+          methylorange: "Methyl orange changes color at a low pH, so here it changes long before the equivalence point. Read its sentence under Key points.",
+          methylred: "Methyl red also changes color before the equivalence point. This solution is basic at equivalence, so choose an indicator that changes color above pH 7.",
+          bromothymol: "Close, but bromothymol blue finishes changing just before the equivalence point, because the equivalence pH is above its range. Read its sentence under Key points."
+        },
+        explanation: "At equivalence only the conjugate base, C₂H₃O₂⁻, is left, so the pH is {eq}, above 7. {right} changes color across that pH, at about {v} mL, right at the equivalence point ({veq} mL)."},
+      {id: "unknown", title: "Finding an unknown concentration",
+        setup: {analyte: "hcl", ca: 0.136, unknown: true, va: 25, titrant: "naoh", ct: 0.1, indicator: "phenolphthalein"},
+        question: "The HCl concentration is unknown. Titrate to the pink endpoint as in question 1 and press Record endpoint. At the endpoint, moles of NaOH = moles of HCl. Use your Titrant added volume to find the HCl concentration. Choose the closest value.",
+        choices: [["right", "{right} M", null], ["flipped", "{flipped} M", "flipped"], ["amount", "{amount} M", "amount"], ["titrant", "{titrant} M", "titrant"]],
+        feedback: {
+          flipped: "You divided by the wrong volume. Find the moles of NaOH from your endpoint volume, then divide by the HCl volume, {va} mL ({vaL} L).",
+          amount: "That is {ct} M × your endpoint volume in mL, an amount of NaOH, not a concentration. Divide it by the HCl volume, {va} mL.",
+          titrant: "That is the NaOH concentration. The two volumes at the endpoint are not equal, so the two concentrations are not equal either. Use your endpoint volume."
+        },
+        explanation: "At the equivalence point ({veq} mL), moles of NaOH = {ct} M × {veqL} L = {mol} mol, and that equals the moles of HCl. Concentration = {mol} mol ÷ {vaL} L = {right} M. Show key points lists the Analyte concentration to confirm it."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="titration-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());
