@@ -1,6 +1,6 @@
 # Natural Selection Lab
 
-Version: 1.0.0
+Version: 1.1.0
 
 Grade 9 Biology, an original beetle population activity for the Natural Selection
 lesson. This is an illustrative teaching model, not real data. Shell color is a
@@ -48,8 +48,12 @@ radios provide three predictions for each investigation. The final section has
 three multiple-choice understanding checks with instant explanatory feedback.
 
 Next generation and Run to generation use the identical step function. There
-are no animation clocks, timers or hunting animations. Results are unaffected
-by reduced motion or hidden tabs. Graphs show only observed points, with a
+are no animation clocks or timers. Version 1.1.0 draws illustrated beetles (head, antennae,
+legs, shadow and, on dark beetles, a wing-case line and sheen) on a pebbled ground, and a
+population bar under the scene shows the share of dark adults. The new generation's beetles
+pop in and the bar grows once, with CSS animations that do not run with reduced motion.
+The bar is hidden from screen readers; the counts line says the same in words. Results are
+unaffected by reduced motion or hidden tabs. Graphs show only observed points, with a
 distinct dash, marker, direct run label and full caption for each run. Tables
 are the exact text alternative. Ground textures and beetle patterns and shapes
 convey meaning alongside the shared navy, blue, slate and sky color tokens.
@@ -124,5 +128,5 @@ while preserving the stronger no-textarea requirement. It is the only deviation.
 
 ## Changelog
 
-- 1.0.0: Initial bilingual investigations, deterministic model, worksheet tables,
+- 1.1.0: Initial bilingual investigations, deterministic model, worksheet tables,
   graphs, clean sharing and understanding checks.
