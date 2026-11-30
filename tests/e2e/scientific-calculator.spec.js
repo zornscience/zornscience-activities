@@ -43,7 +43,7 @@ test('calculator supports memory, statistics, keyboard input and mobile navigati
 test('ZornScience branding and sharing match the activity shell',async({page})=>{
  await page.goto('/scientific-calculator/');
  await expect(page.getByRole('heading',{level:1})).toHaveText('Scientific Calculator Practice');
- await expect(page.getByRole('link',{name:'ZornScience home'}).locator('img')).toHaveAttribute('src','../ionic-reactions/zornscience-logo.png');
+ await expect(page.getByRole('link',{name:'ZornScience home'}).locator('img')).toHaveAttribute('src','../favicon.png');
  await expect(page.locator('.calc-top')).toContainText('ZornScience');
  await page.getByRole('button',{name:'Share',exact:true}).click();
  await expect(page.locator('#share-url')).toHaveValue('https://activities.zornscience.org/scientific-calculator/');

@@ -501,7 +501,7 @@ test("branding and randomized first problems appear after starting selected prac
   void problems;
   await go(page);
   await expect(page.locator("#zsa-ir-round")).toHaveText("Problem 1 of 10");
-  var logo = page.locator("img[src*='zornscience-logo']").first();
+  var logo = page.locator("img[src='../favicon.png']").first();
   await expect(logo).toBeVisible();
   expect(await logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
   await expect(page.locator("#zsa-ir-balance")).toBeHidden();
