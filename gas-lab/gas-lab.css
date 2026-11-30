@@ -181,3 +181,17 @@
 #zsa-gl-check .zsa-labcheck {margin:0;}
 @media(min-width:900px) {#zsa-gl-check {grid-column:1 / -1;}}
 @media(min-width:1200px) {#zsa-gl-check {grid-column:1 / 3;grid-row:2;} .zsa-gl-panel {grid-column:3;grid-row:1 / 3;}}
+
+/* Until lab.js has drawn the lab (it then sets data-zsa-gl-ready), hold the space that first drawing takes: the gas
+   and moles rows, the gauge readings, the Celsius value, the note and the readouts. On a slow connection the page is
+   shown before the scripts arrive, and without this the controls jump down when they do. English heights. */
+.zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-gases {min-height:88px;}
+.zsa-gl:not([data-zsa-gl-ready]) #zsa-gl-row-T {min-height:54px;}
+.zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-gauge {min-height:121px;}
+.zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-note {min-height:36px;}
+.zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-more {min-height:235px;}
+@media(min-width:600px) {.zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-gauge {min-height:150px;} .zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-note {min-height:20px;} .zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-more {min-height:194px;}}
+@media(min-width:900px) {.zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-gauge {min-height:78px;} .zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-note {min-height:39px;} .zsa-gl:not([data-zsa-gl-ready]) .zsa-gl-more {min-height:235px;}}
+/* The graph is drawn by charts.js at its holder's width, 0.6 times as tall, from 230 to 320 px: held until then. */
+.zsa-gl-chart:empty {aspect-ratio:5 / 3;min-height:230px;max-height:320px;}
+#zsa-gl-sweep-note:empty, #zsa-gl-fit:empty {min-height:1lh;}
