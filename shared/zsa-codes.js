@@ -91,6 +91,25 @@
       stats:[["harmonic3", "Three loops"], ["wavelength", "Wavelength from the nodes"], ["speed", "The same speed"],
         ["tension", "More tension"], ["density", "A heavier cord"]],
       totals:[["harmonic3"], ["wavelength"], ["speed"], ["tension"], ["density"]], items:[0, 1, 2, 3, 4]},
+    // The Calorimetry prefix is CALC because CLC is the Collision Carts lab check.
+    {id:20, prefix:"CALC", slug:"calorimetry-lab", setting:"Lab check", name:"Calorimetry & Enthalpy", maxItems:5,
+      stats:[["balance", "Heated copper in water"], ["sign", "The sign of the temperature change"], ["mass", "Double the metal mass"],
+        ["acid", "Acid and base"], ["cold", "A metal colder than the water"]],
+      totals:[["balance"], ["sign"], ["mass"], ["acid"], ["cold"]], items:[0, 1, 2, 3, 4]},
+    // The Gravimetric Analysis prefix is GRLC because GLC is the Gas Laws and KMT Lab check.
+    {id:21, prefix:"GRLC", slug:"gravimetric-lab", setting:"Lab check", name:"Gravimetric Analysis", maxItems:5,
+      stats:[["mass", "Mass by difference"], ["constant", "Constant mass"], ["precip", "Mass of the precipitate"],
+        ["moles", "Moles from the mole ratio"], ["identify", "Identify the unknown"]],
+      totals:[["mass"], ["constant"], ["precip"], ["moles"], ["identify"]], items:[0, 1, 2, 3, 4]},
+    {id:22, prefix:"MLC", slug:"metals-lab", setting:"Lab check", name:"Metals, Nonmetals & Metalloids", maxItems:5,
+      stats:[["luster", "Color and luster of Unknown C"], ["conduct", "Conductivity of Unknown C"], ["press", "Pressing Unknown C"],
+        ["acid", "Unknown A in hydrochloric acid"], ["open", "Open circuit or no current"]],
+      totals:[["luster"], ["conduct"], ["press"], ["acid"], ["open"]], items:[0, 1, 2, 3, 4]},
+    // The Chemical Bonding prefix is CHLC because CLC is the Collision Carts lab check.
+    {id:23, prefix:"CHLC", slug:"chemical-bonding-lab", setting:"Lab check", name:"Chemical Bonding Lab", maxItems:5,
+      stats:[["solid", "Solid conductivity"], ["water", "Dissolving and conducting"], ["melt", "Melting at 300 °C"],
+        ["solvent", "Like dissolves like"], ["press", "Malleable or brittle"]],
+      totals:[["solid"], ["water"], ["melt"], ["solvent"], ["press"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,

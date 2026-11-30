@@ -1,6 +1,8 @@
 # Calorimetry & Enthalpy Lab
 
-Version: 1.3.3
+Version: 1.4.0
+
+Version 1.4.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `CALC`, registry id 20 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the energy balance and the lab works as before. Set up the lab puts the question's settings in the controls (through the `zsa-cal:request-lab` event in `lab.js`, which also hands over the model and the thermometer and table number formats) and resets the run; the student still presses Place metal & start (or Mix solutions & start) and Go to final reading, then reads the thermometer or the Measured temperatures table. `labcheck.js` fills every number in the questions from `model.js` for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-calorimetry-lab-check.pdf` and `claude/chem-calorimetry-lab-check-key.pdf`. The rest of the lab, its science and its own Check calculation are unchanged.
 
 Version 1.3.3 improves keyboard and screen reader access. Section headings are now level 2 (they jumped from the page's heading 1 to level 3), with the same look. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -16,7 +18,7 @@ Copper, aluminum or iron in water, or strong HCl/NaOH neutralization. Insulated 
 
 The branded header provides a keyboard-accessible Instructions dialog and Share panel (copy, email, and native sharing when supported). Share links always open this lab with default conditions, without student data. CSV export and print retain their original behavior.
 
-Open investigations do not issue completion codes.
+Only the Lab check issues a completion code. The open investigations, the calculation check and the comparison table do not.
 
 Visual presentation: an instrument bench, labeled apparatus, numeric readout tiles and responsive controls. Illustrations are schematic; models are idealized and timing is accelerated.
 

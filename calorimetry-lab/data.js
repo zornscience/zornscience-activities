@@ -2,11 +2,6 @@
   "use strict";
   // Calorimetry & Enthalpy Lab: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Formulas, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="calorimetry-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Calorimetry & Enthalpy Lab", es:{
   // Header, instructions and share
   "Calorimetry & Enthalpy Lab": "Laboratorio de calorimetría y entalpía",
@@ -164,8 +159,167 @@
   "Download lab data (CSV)": "Descargar datos del laboratorio (CSV)",
   "Print lab": "Imprimir laboratorio",
   "Run an experiment before downloading data.": "Realiza un experimento antes de descargar los datos.",
-  "time_s,temperature_C": "tiempo_s,temperatura_C"
+  "time_s,temperature_C": "tiempo_s,temperatura_C",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, the question asked in questions 1 and 5
+  "Press Place metal & start, then Go to final reading. What does the thermometer show?":
+    "Presiona Coloca el metal e inicia y luego Ir a la lectura final. ¿Qué marca el termómetro?",
+  // Lab check, question 1
+  "Heated copper in water": "Cobre caliente en agua",
+  "That is the midpoint of the two starting temperatures. The water has a much larger heat capacity than the copper, so the final temperature is not halfway.":
+    "Ese es el punto medio entre las dos temperaturas iniciales. El agua tiene una capacidad calorífica mucho mayor que la del cobre, así que la temperatura final no queda a la mitad.",
+  "That weights by mass only. Heat capacity is mass times specific heat, and the specific heat of water is much larger than copper's.":
+    "Ese promedio solo toma en cuenta la masa. La capacidad calorífica es la masa por el calor específico, y el calor específico del agua es mucho mayor que el del cobre.",
+  "The water cannot reach the metal's starting temperature. Both end at one final temperature that comes from the energy balance. Read the thermometer after the final reading.":
+    "El agua no puede llegar a la temperatura inicial del metal. Los dos terminan a una misma temperatura final, que sale del balance de energía. Lee el termómetro después de ir a la lectura final.",
+  "The energy balance is q(metal) + q(water) = 0. The copper has a heat capacity of {Cm} J/°C and the water has {Cw} J/°C, so the final temperature is {right} °C, close to the water's starting {tw} °C.":
+    "El balance de energía es q(metal) + q(agua) = 0. El cobre tiene una capacidad calorífica de {Cm} J/°C y el agua de {Cw} J/°C, así que la temperatura final es {right} °C, cerca de la temperatura inicial del agua, {tw} °C.",
+  // Lab check, question 2
+  "The sign of the temperature change": "El signo del cambio de temperatura",
+  "After the run, what is ΔT for the metal in the Measured temperatures table?":
+    "Después del experimento, ¿cuál es el ΔT del metal en la tabla Temperaturas medidas?",
+  "ΔT is final minus initial. The metal cools, so its ΔT is negative.": "ΔT es final menos inicial. El metal se enfría, así que su ΔT es negativo.",
+  "That is the water's ΔT. Read the Metal row of the Measured temperatures table.": "Ese es el ΔT del agua. Lee la fila Metal de la tabla Temperaturas medidas.",
+  "The two ΔT values are not equal and opposite. The energies are equal and opposite, not the temperature changes.":
+    "Los dos valores de ΔT no son iguales y opuestos. Las energías son iguales y opuestas, no los cambios de temperatura.",
+  "ΔT is final minus initial, so the cooling copper has ΔT = {final} - {tm} = {right} °C. The water warms by {water} °C. The energies are equal and opposite: q(water) = +{q} J and q(metal) = -{q} J.":
+    "ΔT es final menos inicial, así que el cobre, que se enfría, tiene ΔT = {final} - {tm} = {right} °C. El agua se calienta {water} °C. Las energías son iguales y opuestas: q(agua) = +{q} J y q(metal) = -{q} J.",
+  // Lab check, question 3
+  "Double the metal mass": "Duplica la masa del metal",
+  "After the run, what is ΔT for the water in the Measured temperatures table?":
+    "Después del experimento, ¿cuál es el ΔT del agua en la tabla Temperaturas medidas?",
+  "Close, but not exactly double. The copper ends warmer, so each gram gives up less energy than before. Read the water's ΔT in the table.":
+    "Casi, pero no es exactamente el doble. El cobre termina más caliente, así que cada gramo cede menos energía que antes. Lee el ΔT del agua en la tabla.",
+  "That is the ΔT with {baseMass} g of copper. Check the metal mass in the setup. More copper gives up more energy.":
+    "Ese es el ΔT con {baseMass} g de cobre. Revisa la masa del metal en las condiciones. Más cobre cede más energía.",
+  "That is the final temperature, not the change. ΔT is final minus initial.": "Esa es la temperatura final, no el cambio. ΔT es final menos inicial.",
+  "With {mass} g of copper the water warms by {right} °C, not twice {same} = {double} °C. The copper ends warmer, at {final} °C, so it changes by less than before. Heat stops flowing when the temperatures match.":
+    "Con {mass} g de cobre el agua se calienta {right} °C, no el doble de {same}, que sería {double} °C. El cobre termina más caliente, a {final} °C, así que cambia menos que antes. El calor deja de fluir cuando las temperaturas se igualan.",
+  // Lab check, question 4
+  "Acid and base": "Ácido y base",
+  "Press Mix solutions & start, then Go to final reading. What does the thermometer show?":
+    "Presiona Mezcla las soluciones e inicia y luego Ir a la lectura final. ¿Qué marca el termómetro?",
+  "That uses the moles of HCl, which is in excess. The limiting reactant sets how much H₂O forms. Compare the moles of HCl and NaOH.":
+    "Eso usa los moles de HCl, que está en exceso. El reactivo limitante determina cuánta H₂O se forma. Compara los moles de HCl y de NaOH.",
+  "That adds the moles of HCl and NaOH. Each H₂O needs one H⁺ and one OH⁻, so count the limiting reactant only.":
+    "Eso suma los moles de HCl y de NaOH. Cada H₂O necesita un H⁺ y un OH⁻, así que cuenta solo el reactivo limitante.",
+  "The reaction releases energy into the solution, so the solution warms. It does not cool.":
+    "La reacción libera energía hacia la solución, así que la solución se calienta. No se enfría.",
+  "HCl is {nA} mol and NaOH is {nB} mol, so NaOH limits. H₂O formed = {n} mol and q = {n} × {dH} kJ = {qkJ} kJ. ΔT = {q} J / ({mass} g × {c} J/g·°C) = {dT} °C, so the solution warms to {right} °C.":
+    "Hay {nA} mol de HCl y {nB} mol de NaOH, así que el NaOH es el reactivo limitante. H₂O formada = {n} mol y q = {n} × {dH} kJ = {qkJ} kJ. ΔT = {q} J / ({mass} g × {c} J/g·°C) = {dT} °C, así que la solución se calienta hasta {right} °C.",
+  // Lab check, question 5
+  "A metal colder than the water": "Un metal más frío que el agua",
+  "The metal is colder than the water, so heat flows from the water to the metal. The water cools, not warms.":
+    "El metal está más frío que el agua, así que el calor fluye del agua al metal. El agua se enfría, no se calienta.",
+  "Heat flows until the metal and water reach the same temperature, so the water does change. Read the thermometer after the final reading.":
+    "El calor fluye hasta que el metal y el agua llegan a la misma temperatura, así que el agua sí cambia. Lee el termómetro después de ir a la lectura final.",
+  "That is the midpoint of {tm} °C and {tw} °C. The water has a much larger heat capacity, so the final temperature stays near {tw} °C.":
+    "Ese es el punto medio entre {tm} °C y {tw} °C. El agua tiene una capacidad calorífica mucho mayor, así que la temperatura final queda cerca de {tw} °C.",
+  "Heat flows from the warmer water to the cooler iron. The iron's heat capacity is {Cm} J/°C and the water's is {Cw} J/°C, so the final temperature is {right} °C. The water falls by only {dTw} °C and the iron warms by {dTm} °C.":
+    "El calor fluye del agua, más caliente, al hierro, más frío. La capacidad calorífica del hierro es {Cm} J/°C y la del agua es {Cw} J/°C, así que la temperatura final es {right} °C. El agua baja solo {dTw} °C y el hierro se calienta {dTm} °C."
 }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js) and its number
+  // formats (two decimals on the thermometer, three in the Measured temperatures table), so no answer is written here.
+  // setup is what Set up the lab puts in the controls (the zsa-cal:request-lab event in lab.js); metal is the Metal
+  // option value (0.385 copper, 0.449 iron). base is question 1's setup, the one question 3 doubles the copper of.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, CALC).
+  var copper = {experiment: "metal", metal: "0.385", mass: 50, hot: 90, water: 100, initial: 22};
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    base: copper,
+    questions: [
+      {id: "balance", title: "Heated copper in water", setup: copper,
+        question: "Press Place metal & start, then Go to final reading. What does the thermometer show?",
+        choices: [["right", "{right} °C", null], ["average", "{average} °C", "average"], ["massOnly", "{massOnly} °C", "massOnly"], ["hot", "{hot} °C", "hot"]],
+        feedback: {
+          average: "That is the midpoint of the two starting temperatures. The water has a much larger heat capacity than the copper, so the final temperature is not halfway.",
+          massOnly: "That weights by mass only. Heat capacity is mass times specific heat, and the specific heat of water is much larger than copper's.",
+          hot: "The water cannot reach the metal's starting temperature. Both end at one final temperature that comes from the energy balance. Read the thermometer after the final reading."
+        },
+        explanation: "The energy balance is q(metal) + q(water) = 0. The copper has a heat capacity of {Cm} J/°C and the water has {Cw} J/°C, so the final temperature is {right} °C, close to the water's starting {tw} °C."},
+      {id: "sign", title: "The sign of the temperature change", setup: copper,
+        question: "After the run, what is ΔT for the metal in the Measured temperatures table?",
+        choices: [["right", "{right} °C", null], ["flip", "{flip} °C", "flip"], ["water", "{water} °C", "water"], ["negWater", "{negWater} °C", "negWater"]],
+        feedback: {
+          flip: "ΔT is final minus initial. The metal cools, so its ΔT is negative.",
+          water: "That is the water's ΔT. Read the Metal row of the Measured temperatures table.",
+          negWater: "The two ΔT values are not equal and opposite. The energies are equal and opposite, not the temperature changes."
+        },
+        explanation: "ΔT is final minus initial, so the cooling copper has ΔT = {final} - {tm} = {right} °C. The water warms by {water} °C. The energies are equal and opposite: q(water) = +{q} J and q(metal) = -{q} J."},
+      {id: "mass", title: "Double the metal mass", setup: {experiment: "metal", metal: "0.385", mass: 100, hot: 90, water: 100, initial: 22},
+        question: "After the run, what is ΔT for the water in the Measured temperatures table?",
+        choices: [["right", "{right} °C", null], ["double", "{double} °C", "double"], ["same", "{same} °C", "same"], ["final", "{final} °C", "final"]],
+        feedback: {
+          double: "Close, but not exactly double. The copper ends warmer, so each gram gives up less energy than before. Read the water's ΔT in the table.",
+          same: "That is the ΔT with {baseMass} g of copper. Check the metal mass in the setup. More copper gives up more energy.",
+          final: "That is the final temperature, not the change. ΔT is final minus initial."
+        },
+        explanation: "With {mass} g of copper the water warms by {right} °C, not twice {same} = {double} °C. The copper ends warmer, at {final} °C, so it changes by less than before. Heat stops flowing when the temperatures match."},
+      {id: "acid", title: "Acid and base", setup: {experiment: "acid", av: 60, ac: 1, bv: 40, bc: 0.8, initial: 22},
+        question: "Press Mix solutions & start, then Go to final reading. What does the thermometer show?",
+        choices: [["right", "{right} °C", null], ["excess", "{excess} °C", "excess"], ["sum", "{sum} °C", "sum"], ["sign", "{sign} °C", "sign"]],
+        feedback: {
+          excess: "That uses the moles of HCl, which is in excess. The limiting reactant sets how much H₂O forms. Compare the moles of HCl and NaOH.",
+          sum: "That adds the moles of HCl and NaOH. Each H₂O needs one H⁺ and one OH⁻, so count the limiting reactant only.",
+          sign: "The reaction releases energy into the solution, so the solution warms. It does not cool."
+        },
+        explanation: "HCl is {nA} mol and NaOH is {nB} mol, so NaOH limits. H₂O formed = {n} mol and q = {n} × {dH} kJ = {qkJ} kJ. ΔT = {q} J / ({mass} g × {c} J/g·°C) = {dT} °C, so the solution warms to {right} °C."},
+      {id: "cold", title: "A metal colder than the water", setup: {experiment: "metal", metal: "0.449", mass: 50, hot: 10, water: 100, initial: 22},
+        question: "Press Place metal & start, then Go to final reading. What does the thermometer show?",
+        choices: [["right", "{right} °C", null], ["mirror", "{mirror} °C", "mirror"], ["same", "{same} °C", "same"], ["avg", "{avg} °C", "avg"]],
+        feedback: {
+          mirror: "The metal is colder than the water, so heat flows from the water to the metal. The water cools, not warms.",
+          same: "Heat flows until the metal and water reach the same temperature, so the water does change. Read the thermometer after the final reading.",
+          avg: "That is the midpoint of {tm} °C and {tw} °C. The water has a much larger heat capacity, so the final temperature stays near {tw} °C."
+        },
+        explanation: "Heat flows from the warmer water to the cooler iron. The iron's heat capacity is {Cm} J/°C and the water's is {Cw} J/°C, so the final temperature is {right} °C. The water falls by only {dTw} °C and the iron warms by {dTm} °C."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="calorimetry-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   // configure() rewrites links to absolute URLs; the back link keeps its relative form, with ?lang=es in Spanish.
   var back = root.querySelector(".zsa-back"), backHref = back && back.getAttribute("href");
   i18n.configure(copy);
