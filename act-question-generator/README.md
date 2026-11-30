@@ -1,6 +1,8 @@
 # ACT Question Generator
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 reshuffles the answer choices so the correct letter no longer repeats across subjects. `tools/build-bank.py` seeded each shuffle with the question's position alone, so question N had the same correct letter in English, Math and Science. The seed now names the subject. No question, choice or correct answer changed, only the order of the choices. The script also writes `bank.js` as UTF-8 on every system and runs with `python -I`.
 
 Version 1.2.2 adds search engine tags to the page head: a canonical link to the clean activity address, and a meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 

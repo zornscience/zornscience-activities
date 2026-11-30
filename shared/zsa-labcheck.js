@@ -26,7 +26,9 @@
     var body = node("div", "zsa-labcheck-body"), live = node("p", "zsa-sr-only");
     live.setAttribute("role", "status"); live.setAttribute("aria-atomic", "true");
     section.append(body, live); options.mount.appendChild(section);
-    var index = 0, entries, completion = null;
+    // shownOrder is the choice order on screen. Each visit to a question shuffles it again; the redraw right after
+    // Check or Show me keeps it, so the choices do not jump while the student reads the feedback.
+    var index = 0, entries, completion = null, shownOrder = null;
     function reset() {
       entries = questions.map(function () { return {tries: 0, done: false, shown: false, choice: null, feedback: ""}; });
       index = 0; completion = null;
@@ -53,7 +55,7 @@
         day: codes.dayNumber(new Date()), items: questions.length, totals: totals, results: results, show: show, hints: 0})};
       return completion;
     }
-    function render(focus) {
+    function render(focus, keepOrder) {
       updateProgress(); body.replaceChildren();
       if (!section.open) return;
       var q = questions[index], e = entries[index];
@@ -61,7 +63,8 @@
       body.append(title, button(ui.setupButton, function () { options.setup(q); announce(ui.setupDone); }));
       var field = node("fieldset", "zsa-labcheck-choices"), legend = node("legend", "", q.question);
       field.appendChild(legend);
-      var order = shuffled(q.choices), selected = null;
+      var order = keepOrder && shownOrder ? shownOrder : shuffled(q.choices), selected = null;
+      shownOrder = order;
       order.forEach(function (choice, i) {
         var label = node("label", "zsa-labcheck-choice"), radio = node("input");
         radio.type = "radio"; radio.name = options.activity + "-question"; radio.value = String(i); radio.disabled = e.done;
@@ -78,7 +81,7 @@
         if (!selected || e.done) return;
         e.tries++; e.choice = selected[0];
         if (selected[2] === null) {
-          e.done = true; e.feedback = fill(ui.correct, {explanation: q.explanation}); render(true); announceAnswer(e);
+          e.done = true; e.feedback = fill(ui.correct, {explanation: q.explanation}); render(true, true); announceAnswer(e);
         } else {
           e.feedback = fill(ui.retry, {feedback: q.feedback[selected[2]]}); feedback.textContent = e.feedback;
           show.hidden = e.tries < 2;
@@ -88,7 +91,7 @@
       var show = button(ui.show, function () {
         if (e.done || e.tries < 2) return;
         e.done = true; e.shown = true; e.choice = q.choices.filter(function (c) { return c[2] === null; })[0][0];
-        e.feedback = fill(ui.shown, {explanation: q.explanation}); render(true); announceAnswer(e);
+        e.feedback = fill(ui.shown, {explanation: q.explanation}); render(true, true); announceAnswer(e);
       });
       show.hidden = e.done || e.tries < 2;
       var actions = node("div", "zsa-labcheck-actions"); actions.append(check, show);

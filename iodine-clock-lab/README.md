@@ -44,7 +44,9 @@ Use `?lang=es` or the shared EN / ES header links. English is the fallback, and 
 - 1.1.1: The Spanish instructions call the playback speed "ritmo de reproducción", matching the Physics labs, so velocidad keeps its rate meaning.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links.
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 fixes the bench animations' first frame. Its timestamp can be a little earlier than the moment the animation starts, so the progress came out slightly below zero and the graduated cylinder's liquid got a negative height (a console error, and an intermittent failure of `tests/e2e/iodine-clock-labcheck.spec.js`). The progress is now clamped at zero. Nothing else changes; completion codes still record version 1.2.
 
 Version 1.2.0 adds the Lab check. With `?check=1` a five-question Lab check opens below the bench (diluting the stock, half the iodate, a warm bath, an ice bath and mixing, the 20-second challenge) and gives a completion code (IOLC, registry id 27). Without `?check=1` it is a closed Lab check section and the rest of the lab is unchanged. See "Lab check" above.
 

@@ -1,0 +1,54 @@
+name: Deploy site
+
+# Publishes activities.zornscience.org. tools/build-site.js copies only the site (the landing page, the activity
+# folders, shared/ and the files the pages need) into _site, so answer keys, briefs, tests, docs, tools, the WordPress
+# plugins and notes stay in the repository and are never served. The build fails, and nothing is published, if a page
+# refers to a file that would not be published.
+#
+# Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions". The custom domain stays as it is.
+# Actions are pinned to commit SHAs (tag shown in the comment), as in test.yml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits for the running one instead of cancelling it partway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site folder
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: node tools/build-site.js _site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

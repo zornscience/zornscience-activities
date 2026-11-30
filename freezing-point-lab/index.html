@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Freezing Point Depression Lab | ZornScience</title>
+<meta name="description" content="Cool pure water and sugar, salt and calcium chloride solutions, read each freezing point from a cooling curve, and connect the drop to dissolved particles." data-zsa-es="Enfría agua pura y soluciones de azúcar, sal y cloruro de calcio, lee cada punto de congelación y relaciona el descenso con las partículas disueltas.">
+<link rel="canonical" href="https://activities.zornscience.org/freezing-point-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/freezing-point-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/freezing-point-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/freezing-point-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"><script src="../shared/zsa-about.js?v=1.0.0" defer></script></head><body><main class="zsa zsa-fpd" data-zsa-activity="freezing-point-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../ionic-reactions/zornscience-logo.png?v=1.0.0" alt="" width="40" height="39"></a><h1>Freezing Point Depression Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Four test tubes each hold 20.0 g of water. One is pure water. The other three also hold the same number of moles of sugar, table salt or calcium chloride. Find out which solute lowers the freezing point the most, and why.</p>
+<ol>
+<li>Predict which tube will freeze at the lowest temperature.</li>
+<li>Cool each tube in the ice and salt bath. Read its freezing point where the cooling curve levels off after the dip.</li>
+<li>Find how far each solute lowered the freezing point. Count the dissolved particles each formula unit makes.</li>
+<li>Compare the drops and choose a conclusion.</li>
+<li>Answer the reflection questions. Then copy your data into your worksheet.</li>
+</ol>
+<p>Nothing is graded, saved or sent. The run number lets your teacher open the same numbers.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-fpd-back" data-zsa-chrome href="https://zornscience.org/science/chemistry/unit-7-solutions/characteristics-of-solutions/">Back to the lesson</a>
+<div class="zsa-fpd-runbar" id="zsa-fpd-runbar"></div>
+<nav class="zsa-fpd-tracknav" aria-label="Lab progress"><ol class="zsa-fpd-track" id="zsa-fpd-track"></ol></nav>
+<div class="zsa-fpd-layout">
+<section class="zsa-fpd-bench" id="zsa-fpd-bench" aria-label="Lab bench"></section>
+<section class="zsa-fpd-taskcard" id="zsa-fpd-task" aria-labelledby="zsa-fpd-task-title"></section>
+</div>
+<p class="zsa-sr-only" id="zsa-fpd-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-fpd-model"><summary>About this model</summary>
+<p>The freezing point drop in this lab is the number of dissolved particles per formula unit × 1.86 °C·kg/mol × the moles of solute per kilogram of water. The model counts every ion as a separate particle. In real salt solutions a few ions stay paired, so salt and calcium chloride lower the freezing point a little less than the model shows.</p>
+<p>The digital thermometer reads to 0.1 °C and, like many real thermometers, can read a few tenths of a degree off. Pure water may read 0.2 °C or −0.1 °C instead of 0.0 °C. That is why you measure pure water too and find each drop from your own water reading.</p>
+<p>Real liquids often cool a little below their freezing point before the first ice crystals form (supercooling). Then the temperature jumps back up to the freezing point. A solution's curve keeps sloping down slowly while it freezes, because the water left behind gets more concentrated. Each run comes from a run number (a seed), so time is sped up and the curves repeat for the same run number.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="freezing-point-lab" data-zsa-chrome aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading>About this activity</h2><p data-zsa-about-intro>Cool pure water and three solutions in an ice and salt bath, read each freezing point from a cooling curve, and find out why salt lowers the freezing point more than sugar.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading>Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-characteristics-solutions"><a href="https://zornscience.org/science/chemistry/unit-7-solutions/characteristics-of-solutions/">Characteristics of Solutions</a><span data-zsa-lesson-course>Chemistry</span></li><li data-zsa-lesson="chem-heating-cooling"><a href="https://zornscience.org/science/chemistry/unit-9-thermochemistry/heating-and-cooling-curves/">Heating &amp; Cooling Curves</a><span data-zsa-lesson-course>Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

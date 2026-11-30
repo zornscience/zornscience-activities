@@ -66,7 +66,8 @@ function animate(duration, draw, complete) {
  const token = runToken; const start = performance.now(); busy = true; $('action').disabled = true;
  function tick(now) {
   if (token !== runToken) return;
-  const p = Math.min(1, (now - start) / duration); draw(p);
+  // A frame's timestamp can be a little earlier than start, so p is clamped at 0 (a negative p drew negative heights).
+  const p = Math.max(0, Math.min(1, (now - start) / duration)); draw(p);
   if (p < 1) frame = requestAnimationFrame(tick);
   else { busy = false; $('action').disabled = false; complete(); }
  }
