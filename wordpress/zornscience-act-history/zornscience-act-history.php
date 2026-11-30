@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.4.0' );
+define( 'ZSA_ACT_VERSION', '1.4.1' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -392,12 +392,14 @@ function zsa_act_gate( $kind ) {
 }
 
 /**
- * Counts requests per network address and kind for one hour. The address itself is never stored: the counter's
- * name is a salted hash of it, and the counter disappears after an hour.
+ * Counts requests per network address and kind in each clock hour (UTC). The address itself is never stored: the
+ * counter's name is a salted hash of it, and the counter disappears after an hour. The hour is part of the name
+ * because set_transient() restarts the expiry on every write: without it, a counter that kept being used (a class
+ * on one school address) never reset and stayed blocked until a full hour passed with no accepted request.
  */
 function zsa_act_rate_ok( $kind, $limit ) {
 	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	$key = 'zsa_act_rl_' . $kind . '_' . substr( hash_hmac( 'sha256', $ip, wp_salt( 'nonce' ) ), 0, 24 );
+	$key = 'zsa_act_rl_' . $kind . '_' . gmdate( 'YmdH' ) . '_' . substr( hash_hmac( 'sha256', $ip, wp_salt( 'nonce' ) ), 0, 24 );
 	$n   = (int) get_transient( $key );
 	if ( $n >= $limit ) {
 		return false;
