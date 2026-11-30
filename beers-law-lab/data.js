@@ -2,11 +2,6 @@
   "use strict";
   // Beer's Law Spectrophotometer Lab: every English string with its Mexican Spanish translation. English is the
   // default and the fallback. Formulas, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="beers-law-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Beer's Law Spectrophotometer Lab", es:{
   // Header, instructions and share
   "Beer's Law Spectrophotometer Lab": "Laboratorio de la ley de Beer con espectrofotómetro",
@@ -217,7 +212,168 @@
   "Data downloaded as {file}: {n} standard.": "Datos descargados como {file}: {n} estándar.",
   "Data downloaded as {file}: {n} standards.": "Datos descargados como {file}: {n} estándares.",
   "Data downloaded as {file}: {n} standard and the unknown.": "Datos descargados como {file}: {n} estándar y la muestra desconocida.",
-  "Data downloaded as {file}: {n} standards and the unknown.": "Datos descargados como {file}: {n} estándares y la muestra desconocida."
+  "Data downloaded as {file}: {n} standards and the unknown.": "Datos descargados como {file}: {n} estándares y la muestra desconocida.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1 (its four choices are the readouts as the display prints them, "A 0.000, %T 100.0")
+  "Zero with the blank": "Ajuste a cero con el blanco",
+  "Press Insert blank and zero. What do the Absorbance and Transmittance readouts show for the blank?":
+    "Presiona Colocar el blanco y ajustar a cero. ¿Qué marcan las lecturas de Absorbancia y Transmitancia para el blanco?",
+  "The blank is the reference, so all of the light gets through. Transmittance is {full}%, not {none}%. Read the Transmittance readout after you zero.":
+    "El blanco es la referencia, así que pasa toda la luz. La transmitancia es {full}%, no {none}%. Lee la lectura de Transmitancia después de ajustar a cero.",
+  "An absorbance of {one} would mean only {tenth}% of the light gets through. The blank absorbs nothing, so A is {zero}. Press Insert blank and zero and read the lab.":
+    "Una absorbancia de {one} significaría que solo pasa el {tenth}% de la luz. El blanco no absorbe nada, así que A es {zero}. Presiona Colocar el blanco y ajustar a cero y lee lo que marca el laboratorio.",
+  "The two values are the wrong way round. A blank has no absorbance and full transmittance. Read both readouts after you zero.":
+    "Los dos valores están al revés. Un blanco no tiene absorbancia y tiene transmitancia completa. Lee las dos lecturas después de ajustar a cero.",
+  "The blank (distilled water) sets the reference. All of the light that reaches the detector counts as {full}% (A = {zero}), and every later reading is compared with it.":
+    "El blanco (agua destilada) fija la referencia. Toda la luz que llega al detector cuenta como {full}% (A = {zero}), y cada lectura posterior se compara con ella.",
+  // Lab check, question 2
+  "Absorbance of a standard": "Absorbancia de un estándar",
+  "Zero with the blank. Enter {c} M and press Measure standard. What absorbance does the lab show?":
+    "Ajusta a cero con el blanco. Escribe {c} M y presiona Medir estándar. ¿Qué absorbancia marca el laboratorio?",
+  "That is the concentration you entered. Absorbance is a different number. Read the Absorbance readout.":
+    "Esa es la concentración que escribiste. La absorbancia es otro número. Lee la lectura de Absorbancia.",
+  "That is the molar absorptivity, {eps} L/(mol·cm). Absorbance is A = εbc, so multiply by the concentration and the {path} cm path.":
+    "Esa es la absortividad molar, {eps} L/(mol·cm). La absorbancia es A = εbc, así que multiplica por la concentración y por la longitud de trayectoria de {path} cm.",
+  "That is the transmittance (percent), not the absorbance. Read the Absorbance readout.":
+    "Esa es la transmitancia (en porcentaje), no la absorbancia. Lee la lectura de Absorbancia.",
+  "A = εbc = ({eps})({path})({c}) = {plain}. The lab shows {right} because a little stray light reaches the detector and makes dark samples read slightly low. The transmittance is {pct}%.":
+    "A = εbc = ({eps})({path})({c}) = {plain}. El laboratorio marca {right} porque un poco de luz parásita llega al detector y hace que las muestras oscuras salgan un poco bajas. La transmitancia es {pct}%.",
+  // Lab check, question 3
+  "Away from the peak": "Lejos del pico",
+  "The wavelength is {nm} nm, away from the peak. Zero with the blank, enter {c} M and press Measure standard. What absorbance does the lab show?":
+    "La longitud de onda es {nm} nm, lejos del pico. Ajusta a cero con el blanco, escribe {c} M y presiona Medir estándar. ¿Qué absorbancia marca el laboratorio?",
+  "That is the reading at the peak, {peakNm} nm. The lab is set to {nm} nm, where the solution absorbs much less. Check the Wavelength readout.":
+    "Esa es la lectura en el pico, {peakNm} nm. El laboratorio está a {nm} nm, donde la solución absorbe mucho menos. Revisa la lectura de Longitud de onda.",
+  "The solution still absorbs a little at {nm} nm. Read the Absorbance readout after you measure the standard.":
+    "La solución todavía absorbe un poco a {nm} nm. Lee la lectura de Absorbancia después de medir el estándar.",
+  "That is the transmittance (percent). Read the Absorbance readout.":
+    "Esa es la transmitancia (en porcentaje). Lee la lectura de Absorbancia.",
+  "At {nm} nm the molar absorptivity is far smaller than at the peak, so the same {c} M standard reads only {right} instead of {peak}. That is why you measure at λmax: the readings, and the slope, are largest there.":
+    "A {nm} nm la absortividad molar es mucho menor que en el pico, así que el mismo estándar de {c} M marca solo {right} en lugar de {peak}. Por eso se mide en λmax: ahí las lecturas, y la pendiente, son las más grandes.",
+  // Lab check, question 4
+  "The slope of the calibration line": "La pendiente de la línea de calibración",
+  "Zero with the blank. Measure standards of {c1}, {c2} and {c3} M. What slope does the best-fit equation under the graph show?":
+    "Ajusta a cero con el blanco. Mide estándares de {c1}, {c2} y {c3} M. ¿Qué pendiente muestra la ecuación de la línea de mejor ajuste debajo de la gráfica?",
+  "That is 1 divided by the slope. The slope is how much A rises for each 1 M, absorbance over concentration. Read the number in front of c in the equation.":
+    "Eso es 1 dividido entre la pendiente. La pendiente es cuánto sube A por cada 1 M, absorbancia entre concentración. Lee el número que está antes de c en la ecuación.",
+  "That is the intercept b, the number added at the end. The slope is the number multiplied by c.":
+    "Esa es la ordenada al origen b, el número que se suma al final. La pendiente es el número que multiplica a c.",
+  "That is the highest absorbance, the {c3} M standard. The slope is the change in A for each 1 M of concentration. Read the equation under the graph.":
+    "Esa es la absorbancia más alta, la del estándar de {c3} M. La pendiente es el cambio de A por cada 1 M de concentración. Lee la ecuación debajo de la gráfica.",
+  "The standards read {a1}, {a2} and {a3}, and the best-fit line is {eq}. The slope is {right} M⁻¹, which is εb for a {path} cm cuvette: A rises by {right} for each 1 M.":
+    "Los estándares marcan {a1}, {a2} y {a3}, y la línea de mejor ajuste es {eq}. La pendiente es {right} M⁻¹, que es εb para una celda de {path} cm: A sube {right} por cada 1 M.",
+  // Lab check, question 5 (its title, "Find the unknown", is the lab's own heading above)
+  "Zero with the blank and measure standards of {c1}, {c2} and {c3} M. Then press Measure the unknown. Use c = (A − b) / m. What is the unknown's concentration?":
+    "Ajusta a cero con el blanco y mide estándares de {c1}, {c2} y {c3} M. Luego presiona Medir la muestra desconocida. Usa c = (A − b) / m. ¿Cuál es la concentración de la muestra desconocida?",
+  "That is the unknown's absorbance. Convert it with the line: c = (A − b) / m.":
+    "Esa es la absorbancia de la muestra desconocida. Conviértela con la línea: c = (A − b) / m.",
+  "You multiplied by the slope. Divide by it instead: c = (A − b) / m.":
+    "Multiplicaste por la pendiente. Mejor divide entre ella: c = (A − b) / m.",
+  "That is the concentration of one of your standards. The unknown's absorbance is lower than that standard's {a2}, so its concentration is lower. Use the equation.":
+    "Esa es la concentración de uno de tus estándares. La absorbancia de la muestra desconocida es menor que la de ese estándar, {a2}, así que su concentración es menor. Usa la ecuación.",
+  "The unknown's absorbance is {abs}. From the line, c = (A − b) / m = ({abs} − {b}) / {m} = {right} M. It falls between your standards' absorbances, so the answer comes from the data. Press Check my answer in the lab to confirm.":
+    "La absorbancia de la muestra desconocida es {abs}. Con la línea, c = (A − b) / m = ({abs} − {b}) / {m} = {right} M. Queda entre las absorbancias de tus estándares, así que la respuesta sale de los datos. Presiona Revisar mi respuesta en el laboratorio para confirmarlo."
   }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js) with the page's
+  // number formats (absorbance to 3 decimals, %T to 1, the slope to 4 significant figures), so no answer is written
+  // here. setup is what Set up the lab does (the zsa-bl:request-lab event in lab.js): the solution, the wavelength
+  // (default its λmax), and the unknown, fixed for the Lab check. Set up the lab also turns the reading noise off.
+  // standards are the concentrations the question asks the student to measure; labcheck.js works the readings from
+  // them. The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, BLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "blank", title: "Zero with the blank", setup: {solution: "cocl2", unknown: 0.15, standards: []},
+        question: "Press Insert blank and zero. What do the Absorbance and Transmittance readouts show for the blank?",
+        choices: [["right", "A {zero}, %T {full}", null], ["noLight", "A {zero}, %T {none}", "noLight"], ["one", "A {one}, %T {tenth}", "one"], ["swap", "A {swapA}, %T {none}", "swap"]],
+        feedback: {
+          noLight: "The blank is the reference, so all of the light gets through. Transmittance is {full}%, not {none}%. Read the Transmittance readout after you zero.",
+          one: "An absorbance of {one} would mean only {tenth}% of the light gets through. The blank absorbs nothing, so A is {zero}. Press Insert blank and zero and read the lab.",
+          swap: "The two values are the wrong way round. A blank has no absorbance and full transmittance. Read both readouts after you zero."
+        },
+        explanation: "The blank (distilled water) sets the reference. All of the light that reaches the detector counts as {full}% (A = {zero}), and every later reading is compared with it."},
+      {id: "standard", title: "Absorbance of a standard", setup: {solution: "cocl2", unknown: 0.15, standards: [0.2]},
+        question: "Zero with the blank. Enter {c} M and press Measure standard. What absorbance does the lab show?",
+        choices: [["right", "{right}", null], ["conc", "{conc}", "conc"], ["eps", "{eps}", "eps"], ["pct", "{pct}", "pct"]],
+        feedback: {
+          conc: "That is the concentration you entered. Absorbance is a different number. Read the Absorbance readout.",
+          eps: "That is the molar absorptivity, {eps} L/(mol·cm). Absorbance is A = εbc, so multiply by the concentration and the {path} cm path.",
+          pct: "That is the transmittance (percent), not the absorbance. Read the Absorbance readout."
+        },
+        explanation: "A = εbc = ({eps})({path})({c}) = {plain}. The lab shows {right} because a little stray light reaches the detector and makes dark samples read slightly low. The transmittance is {pct}%."},
+      {id: "offpeak", title: "Away from the peak", setup: {solution: "cocl2", wavelength: 600, unknown: 0.15, standards: [0.2]},
+        question: "The wavelength is {nm} nm, away from the peak. Zero with the blank, enter {c} M and press Measure standard. What absorbance does the lab show?",
+        choices: [["right", "{right}", null], ["peak", "{peak}", "peak"], ["zero", "{zero}", "zero"], ["pct", "{pct}", "pct"]],
+        feedback: {
+          peak: "That is the reading at the peak, {peakNm} nm. The lab is set to {nm} nm, where the solution absorbs much less. Check the Wavelength readout.",
+          zero: "The solution still absorbs a little at {nm} nm. Read the Absorbance readout after you measure the standard.",
+          pct: "That is the transmittance (percent). Read the Absorbance readout."
+        },
+        explanation: "At {nm} nm the molar absorptivity is far smaller than at the peak, so the same {c} M standard reads only {right} instead of {peak}. That is why you measure at λmax: the readings, and the slope, are largest there."},
+      {id: "slope", title: "The slope of the calibration line", setup: {solution: "cocl2", unknown: 0.15, standards: [0.1, 0.2, 0.3]},
+        question: "Zero with the blank. Measure standards of {c1}, {c2} and {c3} M. What slope does the best-fit equation under the graph show?",
+        choices: [["right", "{right} M⁻¹", null], ["inverse", "{inverse} M⁻¹", "inverse"], ["intercept", "{intercept} M⁻¹", "intercept"], ["top", "{top} M⁻¹", "top"]],
+        feedback: {
+          inverse: "That is 1 divided by the slope. The slope is how much A rises for each 1 M, absorbance over concentration. Read the number in front of c in the equation.",
+          intercept: "That is the intercept b, the number added at the end. The slope is the number multiplied by c.",
+          top: "That is the highest absorbance, the {c3} M standard. The slope is the change in A for each 1 M of concentration. Read the equation under the graph."
+        },
+        explanation: "The standards read {a1}, {a2} and {a3}, and the best-fit line is {eq}. The slope is {right} M⁻¹, which is εb for a {path} cm cuvette: A rises by {right} for each 1 M."},
+      {id: "unknown", title: "Find the unknown", setup: {solution: "cocl2", unknown: 0.15, standards: [0.1, 0.2, 0.3]},
+        question: "Zero with the blank and measure standards of {c1}, {c2} and {c3} M. Then press Measure the unknown. Use c = (A − b) / m. What is the unknown's concentration?",
+        choices: [["right", "{right} M", null], ["abs", "{abs} M", "abs"], ["times", "{times} M", "times"], ["standard", "{standard} M", "standard"]],
+        feedback: {
+          abs: "That is the unknown's absorbance. Convert it with the line: c = (A − b) / m.",
+          times: "You multiplied by the slope. Divide by it instead: c = (A − b) / m.",
+          standard: "That is the concentration of one of your standards. The unknown's absorbance is lower than that standard's {a2}, so its concentration is lower. Use the equation."
+        },
+        explanation: "The unknown's absorbance is {abs}. From the line, c = (A − b) / m = ({abs} − {b}) / {m} = {right} M. It falls between your standards' absorbances, so the answer comes from the data. Press Check my answer in the lab to confirm."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="beers-law-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());

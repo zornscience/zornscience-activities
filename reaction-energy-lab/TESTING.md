@@ -1,7 +1,12 @@
 # Reaction Energy Lab verification
 
-Version: 1.1.1
+Version: 1.2.0
 
+## Lab check (1.2.0)
+
+- `node --test tests/unit/reaction-energy-labcheck.test.js`: every choice in the five questions resolved from `chem.js` with the lab's number formats (the values in the brief and on the live lab: 7.83 kJ, −56.5 kJ, 226.8 kJ, −808 kJ and a 13.5 °C rise), the right answers checked against heat, Hess and bond sums worked in the test, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, Spanish for every string with the lab's own words, the `RLC` registry entry (id 28) and all 32 first-try patterns through the teacher checker, the `zsa-re:request-lab` hook (the course now a `let`, a setup that presses nothing), and the page wiring (one `#zsa-re-check`, no Lab check style on the lab's `.zsa-re-check` class).
+- `npx playwright test tests/e2e/reaction-energy-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by using the lab (Total q and the Segment calculator, the phase selects, Reverse and Multiplier until Σ ΔH reads 226.8 kJ and the Net reaction matches the target, the bond tallies and Check, a prediction and Start process), with a valid completion code; the lab's own heating, Hess and bond Check buttons after a setup; a page opened in the AP course switched to Chemistry numbers and kJ, with `check=1` kept in the URL; a setup stopping a running process; each wrong choice's own feedback, Start over and the teacher checker; the lab without `?check=1` (a closed Lab check and the Energy diagram Check unchanged); and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Lab check strings missing from the Spanish in `data.js`.
+- The existing `tests/e2e/reaction-energy-lab.spec.js` still passes unchanged, including all 15 README presets, which never call the setup.
 
 ## Check before answers (1.1.1)
 
@@ -31,8 +36,8 @@ The existing test that keeps the ΔH and Ea labels inside the charts still passe
 From the repository root:
 
 ```sh
-node --test tests/unit/reaction-energy-lab.test.js
-npx playwright test tests/e2e/reaction-energy-lab.spec.js
+node --test tests/unit/reaction-energy-lab.test.js tests/unit/reaction-energy-labcheck.test.js
+npx playwright test tests/e2e/reaction-energy-lab.spec.js tests/e2e/reaction-energy-labcheck.spec.js
 npm run test:unit
 npm run test:browser
 ```

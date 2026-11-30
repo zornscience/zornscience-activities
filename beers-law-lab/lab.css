@@ -132,7 +132,15 @@
 .zsa-bl-textarea:focus-visible {outline:var(--zsa-focus-ring);outline-offset:var(--zsa-focus-offset);}
 
 /* Print: the summary line, the instrument, the curve, the data and the whole reflection; no controls. */
+/* Lab check (?check=1, ../shared/zsa-labcheck.css): the top of the work column, just above the spectrophotometer and
+   the curve whose readouts the questions ask about. */
+.zsa-bl-checkmount {min-width:0;}
+.zsa-bl-checkmount:empty {display:none;}
+.zsa-bl-checkmount .zsa-labcheck {margin:0 0 16px;}
+.zsa-bl .zsa-bl-checkmount .zsa-labcheck h2 {font-size:1.15rem;margin:8px 0;}
+
 @media print {
+  .zsa-bl-checkmount {display:none!important;}
   .zsa.zsa-bl {max-width:none;padding:0;}
   .zsa-bl-topline,.zsa-bl-lede,.zsa-bl-toolbar,.zsa-bl-side,.zsa-bl-steps,.zsa-bl-status,.zsa-bl-actions,.zsa-bl-fitrow .zsa-btn,.zsa-bl-remove,#zsa-bl-clear,.zsa-bl .zsa-footer,.zsa-bl-textarea,#zsa-bl-reflection-note {display:none!important;}
   .zsa-bl-print-only {display:block;}

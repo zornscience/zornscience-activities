@@ -1,6 +1,8 @@
 # pH & Buffer Lab
 
-Version: 1.1.0
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `PBLC`, registry id 29 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the tab panels and the lab works as before. Set up the lab opens the question's tab and puts its settings in the controls (through the `zsa-pb:request-lab` event in `lab.js`, which also hands over the model and the lab's pH format): the pH Explorer with 0.10 M acetic acid or 0.010 M Ba(OH)₂, the Buffer Builder with NH₄⁺ / NH₃ at 0.10 and 0.010 M, a fresh Stress Test with the 0.020 M acetate buffer, or Pick the indicator at equivalence point pH 9.20 with no feedback showing. It never adds acid or base or picks an indicator; the student does that and reads the lab. `labcheck.js` fills every number in the questions from `chem.js` for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-ph-buffer-lab-check.pdf` and `claude/chem-ph-buffer-lab-check-key.pdf`. The rest of the lab, its science and its Challenges are unchanged.
 
 Version 1.1.0 adds lab bench drawings in the dark bench look of the other virtual labs. The pH Explorer has a beaker of universal indicator whose color follows the pH (approximate colors from red through orange, yellow, green and blue to violet), a pH meter with its probe in the beaker, a pH strip with a marker, and H₃O⁺ and OH⁻ ions drawn on a log scale: 4 ions for every factor of 10 in concentration (32 at 1 M, 28 at 0.1 M, 4 at 1 × 10⁻⁷ M, none below 1 × 10⁻⁸ M), so the ions change as the concentration slider moves. The ions drift after a change and stop after 8 seconds; Pause motion stops them at any time, and nothing moves at load. In the Stress Test the water and buffer beakers sit side by side on the bench: each addition falls into both beakers drop by drop from a dropper (0.05 mL per drop, so 2, 20 or 100 drops, every one drawn until it reaches the liquid), the indicator color and a pH strip marker under each beaker move after each drop using the lab's own equilibrium model at the intermediate volumes, and the beaker fills. The readouts, data table and graph update at once as before. With reduced motion the beakers show the final state with no falling drops. Every drawing has a text alternative that names the pH, the volume and the indicator color. The chemistry, calculations, data table, Copy data and Download CSV, tabs and Challenges are unchanged.
 
@@ -10,7 +12,7 @@ Version 1.0.3 adds search engine tags to the page head: a canonical link to the 
 
 Version 1.0.2 adds an "About this activity" section above the footer: a short intro and links to the related zornscience.org lessons, in English and Mexican Spanish, from `shared/zsa-about.js`. It is hidden when the activity is embedded in a lesson.
 
-A static Chemistry and AP Chemistry activity with four modes: pH Explorer, Buffer Builder, Stress Test, and Challenges. It uses the existing ZornScience header, dialogs, footer, Inter font, shared styles, language module, safe lesson return links, and embed behavior. There is no build step, account, storage, tracking, completion code, or external request. All four modes work offline after the page and its local assets have loaded.
+A static Chemistry and AP Chemistry activity with four modes: pH Explorer, Buffer Builder, Stress Test, and Challenges. It uses the existing ZornScience header, dialogs, footer, Inter font, shared styles, language module, safe lesson return links, and embed behavior. There is no build step, account, storage, tracking, or external request. Only the Lab check issues a completion code; the modes and Challenges do not. All four modes work offline after the page and its local assets have loaded.
 
 Open `/ph-buffer-lab/` on the existing GitHub Pages site. From the repository root, run `npm run serve` and visit `http://localhost:8000/ph-buffer-lab/` to work locally. No changes to shared files are needed.
 
@@ -74,7 +76,8 @@ Copy data exports tab-separated columns with a selectable fallback. Download CSV
 | `index.html` | Accessible static shell, shared header and dialogs, four tab panels, table, and footer. |
 | `chem.js` | DOM-independent equilibrium calculations, constants, and challenge checks; CommonJS export for unit tests and event-based browser API. |
 | `lab.js` | URL presets, controls, accessible SVG drawings, live feedback, table, and exports. |
-| `data.js` | Complete English-to-Mexican-Spanish sentence dictionary for the shared i18n module. |
+| `data.js` | Complete English-to-Mexican-Spanish sentence dictionary for the shared i18n module, and the Lab check questions (`check`). |
+| `labcheck.js` | The Lab check: fills each question from `chem.js` and hands it to `../shared/zsa-labcheck.js`. |
 | `lab.css` | Responsive activity layout with the shared ZornScience tokens. |
 | `TESTING.md` | Validation commands and coverage. |
 

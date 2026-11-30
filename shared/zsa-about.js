@@ -26,7 +26,7 @@
     "bio-punnett-squares": ["bio", "unit-10-heredity/punnett-squares/", "Punnett Squares", "Cuadros de Punnett"],
     "bio-fermentation": ["bio", "unit-8-photosynthesis-and-respiration/fermentation/", "Fermentation", "Fermentación"],
     "bio-carbon-cycle": ["bio", "unit-1-matter-and-energy-in-ecosystems/the-carbon-cycle/", "The Carbon Cycle", "El ciclo del carbono"],
-    "bio-natural-selection": ["bio", "unit-4-evolution-and-natural-selection/natural-selection/", "Natural Selection", "Selección natural (needs review)"],
+    "bio-natural-selection": ["bio", "unit-4-evolution-and-natural-selection/natural-selection/", "Natural Selection", "Selección natural"],
     "bio-pedigrees": ["bio", "unit-10-heredity/pedigrees/", "Pedigrees", "Árboles genealógicos"],
     "bio-transcription": ["bio", "unit-9-dna-and-gene-expression/transcription/", "Transcription", "Transcripción"],
     "bio-translation": ["bio", "unit-9-dna-and-gene-expression/translation/", "Translation", "Traducción"],
