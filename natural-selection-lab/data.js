@@ -139,7 +139,7 @@
   "Copy": "Copiar",
   "Data for manual copying": "Datos para copiar manualmente",
   "Answer these in your document": "Responde estas preguntas en tu documento",
-  "Check your understanding": "Comprueba tu comprensión",
+  "Check your understanding": "Comprueba lo que aprendiste",
   "Choose an answer. You get feedback right away.": "Elige una respuesta. Recibes retroalimentación de inmediato.",
   "All activities": "Todas las actividades",
   "This simulation requires JavaScript.": "Esta simulación requiere JavaScript.",
