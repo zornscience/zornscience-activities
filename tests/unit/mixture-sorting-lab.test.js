@@ -44,6 +44,8 @@ test("mixture sorting: every run has two of each kind, milk and both suspensions
 test("mixture sorting: looks alone can fool you, and settling matches the kind", () => {
   // A clear colloid (gelatin), a colored solution (copper(II) sulfate) and cloudy white suspensions that look like milk.
   assert.equal(m.sample("gelatin").clear, true);
+  // Every run's second colloid (gelatin or boiled starch) is clear, so reflection 3 always has a clear colloid.
+  for (const run of runs) assert.ok(run.unknowns.some(u => u.sample.kind === "colloid" && u.id !== "milk" && u.sample.clear), "seed " + run.seed);
   assert.equal(m.sample("cuso4").color, "blue");
   assert.equal(m.sample("chalk").clear, false);
   assert.equal(m.sample("chalk").color, m.sample("milk").color);
@@ -109,7 +111,7 @@ test("mixture sorting: every English string in lab.js and index.html has Mexican
   for (const match of lab.matchAll(/\[((?:"[^"]+",\s*)+"[^"]+")\]\.forEach\(h =>/g)) match[1].split(/",\s*"/).forEach(x => used.add(x.replace(/^"|"$/g, "")));
   m.SAMPLES.forEach(s => { used.add(s.name); used.add(s.color); });
   Object.values(data.messages).forEach(x => used.add(x));
-  data.questions.forEach(q => { used.add(q.q); used.add(q.starter); used.add(q.model); if (q.modelStarch) used.add(q.modelStarch); });
+  data.questions.forEach(q => { used.add(q.q); used.add(q.starter); used.add(q.model); });
   for (const s of [...used]) if (!/[A-Za-z]{2}/.test(s) || /^(#|true$|false$|settles$|filter$|beam$)/.test(s)) used.delete(s);
   const missing = [...used].filter(s => !Object.hasOwn(es, s));
   assert.deepEqual(missing, []);

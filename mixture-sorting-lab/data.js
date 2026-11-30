@@ -42,8 +42,8 @@
       "Lo que muestra cada prueba depende del tamaño de las partículas. Las partículas de una solución son iones o moléculas sueltas, de menos de 1 nm. Las partículas de un coloide miden de 1 a 1000 nm. Las partículas de una suspensión miden más de 1000 nm, lo bastante grandes para sedimentarse y quedar atrapadas en el papel filtro.",
     "The light test is the Tyndall effect: colloid particles are big enough to scatter light, so the beam is visible, but solution particles are too small. A stirred suspension scatters light too, so the light test alone cannot tell a colloid from a suspension. That is why you also let each mixture stand and filter it.":
       "La prueba de la luz es el efecto Tyndall: las partículas de un coloide son lo bastante grandes para dispersar la luz, así que el haz se ve, pero las partículas de una solución son demasiado pequeñas. Una suspensión recién revuelta también dispersa la luz, así que la prueba de la luz sola no distingue un coloide de una suspensión. Por eso también dejas reposar y filtras cada mezcla.",
-    "The starch is boiled first: unboiled cornstarch grains are big and settle like a suspension. Vinegar makes the protein particles in milk stick together into curds, which is coagulation. Real mixtures can be messier than this model. Muddy water, for example, has sand that settles and tiny clay particles that stay as a colloid.":
-      "El almidón se hierve primero: los granos de fécula de maíz sin hervir son grandes y se sedimentan como una suspensión. El vinagre hace que las partículas de proteína de la leche se peguen y formen grumos, y eso es la coagulación. Las mezclas reales pueden ser más complicadas que este modelo. El agua lodosa, por ejemplo, tiene arena que se sedimenta y partículas diminutas de arcilla que se quedan como coloide.",
+    "The starch is boiled first and kept dilute, so it looks clear. Unboiled cornstarch grains are big and settle like a suspension. Vinegar makes the protein particles in milk stick together into curds, which is coagulation. Real mixtures can be messier than this model. Muddy water, for example, has sand that settles and tiny clay particles that stay as a colloid.":
+      "El almidón se hierve primero y se usa diluido, así que se ve transparente. Los granos de fécula de maíz sin hervir son grandes y se sedimentan como una suspensión. El vinagre hace que las partículas de proteína de la leche se peguen y formen grumos, y eso es la coagulación. Las mezclas reales pueden ser más complicadas que este modelo. El agua lodosa, por ejemplo, tiene arena que se sedimenta y partículas diminutas de arcilla que se quedan como coloide.",
     // Run bar and track
     "Run number {n}": "Ensayo número {n}",
     "Six unknown mixtures, A to F. Each run mixes the unknowns up.": "Seis mezclas desconocidas, de la A a la F. Cada ensayo revuelve los desconocidos.",
@@ -278,8 +278,7 @@
   });
 
   // Reflection questions. {c1} {c2}: the colloid letters; {s1} {s2}: the solution letters; {milk}, {chalk}: those
-  // letters; {other}: the colloid that is not milk and {otherName} its mixture. modelStarch replaces model when the
-  // run's second colloid is boiled starch instead of gelatin.
+  // letters; {other}: the colloid that is not milk (gelatin or boiled starch, both clear) and {otherName} its mixture.
   const questions = Object.freeze([
     Object.freeze({
       q: "Which test told the colloids (Unknowns {c1} and {c2}) apart from the solutions (Unknowns {s1} and {s2})? Explain why it works, using particle size.",
@@ -294,8 +293,7 @@
     Object.freeze({
       q: "A classmate says, \"If you can see through it, it is a solution.\" Use Unknown {other} ({otherName}) to explain why looks are not enough.",
       starter: "Unknown {other} looked...",
-      model: "Unknown {other}, gelatin and water, was clear like the solutions, but the beam was visible inside it. Its particles are big enough to scatter light, so it is a colloid, not a solution. You need the light test, not just looks.",
-      modelStarch: "Unknown {other}, boiled starch and water, looked only a little cloudy, but the beam was clearly visible inside it and it never settled. Its particles are 1 to 1000 nm, so it is a colloid. A liquid can be easy to see through and still not be a solution, so you need the light test, not just looks."
+      model: "Unknown {other} ({otherName}) was clear like the solutions, but the beam was visible inside it. Its particles are big enough to scatter light, so it is a colloid, not a solution. You need the light test, not just looks."
     }),
     Object.freeze({
       q: "Water treatment plants add alum to muddy river water. The tiny clay particles clump together and settle, and then the water is filtered. Use what you saw with the milk and vinegar to explain why this works.",
@@ -317,10 +315,8 @@
     "A classmate says, \"If you can see through it, it is a solution.\" Use Unknown {other} ({otherName}) to explain why looks are not enough.":
       "Un compañero dice: \"Si se puede ver a través de la mezcla, es una solución\". Usa Desconocido {other} ({otherName}) para explicar por qué la apariencia no basta.",
     "Unknown {other} looked...": "Desconocido {other} se veía...",
-    "Unknown {other}, gelatin and water, was clear like the solutions, but the beam was visible inside it. Its particles are big enough to scatter light, so it is a colloid, not a solution. You need the light test, not just looks.":
-      "Desconocido {other}, grenetina y agua, era transparente como las soluciones, pero el haz se vio dentro de la mezcla. Sus partículas son lo bastante grandes para dispersar la luz, así que es un coloide, no una solución. Necesitas la prueba de la luz, no solo la apariencia.",
-    "Unknown {other}, boiled starch and water, looked only a little cloudy, but the beam was clearly visible inside it and it never settled. Its particles are 1 to 1000 nm, so it is a colloid. A liquid can be easy to see through and still not be a solution, so you need the light test, not just looks.":
-      "Desconocido {other}, almidón hervido y agua, se veía solo un poco turbio, pero el haz se vio claramente dentro de la mezcla y nunca se sedimentó. Sus partículas miden de 1 a 1000 nm, así que es un coloide. Un líquido puede dejar ver a través y aun así no ser una solución, así que necesitas la prueba de la luz, no solo la apariencia.",
+    "Unknown {other} ({otherName}) was clear like the solutions, but the beam was visible inside it. Its particles are big enough to scatter light, so it is a colloid, not a solution. You need the light test, not just looks.":
+      "Desconocido {other} ({otherName}) era transparente como las soluciones, pero el haz se vio dentro de la mezcla. Sus partículas son lo bastante grandes para dispersar la luz, así que es un coloide, no una solución. Necesitas la prueba de la luz, no solo la apariencia.",
     "Water treatment plants add alum to muddy river water. The tiny clay particles clump together and settle, and then the water is filtered. Use what you saw with the milk and vinegar to explain why this works.":
       "Las plantas potabilizadoras le agregan alumbre al agua lodosa de los ríos. Las partículas diminutas de arcilla se juntan en grumos y se sedimentan, y luego el agua se filtra. Usa lo que observaste con la leche y el vinagre para explicar por qué funciona.",
     "The tiny clay particles are like the milk particles because...": "Las partículas diminutas de arcilla son como las partículas de la leche porque...",
