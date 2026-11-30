@@ -187,12 +187,165 @@
       "Zero {distance} mm left of center": "Cero a {distance} mm a la izquierda del centro",
       "Zero {distance} mm right of center": "Cero a {distance} mm a la derecha del centro",
       "Zero at center": "Cero en el centro",
-      "Left edge {left} mm. Right edge {right} mm. Side-view height about {height} mm.": "Borde izquierdo {left} mm. Borde derecho {right} mm. Altura aproximada en la vista lateral {height} mm."
+      "Left edge {left} mm. Right edge {right} mm. Side-view height about {height} mm.": "Borde izquierdo {left} mm. Borde derecho {right} mm. Altura aproximada en la vista lateral {height} mm.",
+      // Lab check: the shared labels, word for word as in the other lab checks
+      "Lab check": "Comprobación del laboratorio",
+      "Question {current} of {total}": "Pregunta {current} de {total}",
+      "Set up the lab": "Preparar el laboratorio",
+      "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+      "Check": "Comprobar",
+      "Show me": "Muéstrame",
+      "Previous": "Anterior",
+      "Next": "Siguiente",
+      "Start over": "Empezar de nuevo",
+      "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+      "Correct answer": "Respuesta correcta",
+      "Correct. {explanation}": "Correcto. {explanation}",
+      "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+      "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+      "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+      "Completion code": "Código de finalización",
+      "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+      // Lab check, question 1
+      "Water on wax paper": "Agua en papel encerado",
+      "Press Add a drop 3 times for box W. When the Settling time reads 0:30, move the ruler so its zero lines up with the left edge of the puddle, then press Read edges. What is the diameter of the water puddle?":
+        "Presiona Agregar una gota 3 veces para la casilla W. Cuando el Tiempo de reposo marque 0:30, mueve la regla hasta alinear su cero con el borde izquierdo del charco y luego presiona Leer los bordes. ¿Cuál es el diámetro del charco de agua?",
+      "That is half the puddle, from the center to one edge. The diameter goes all the way across, from the left edge to the right edge.":
+        "Esa es la mitad del charco, del centro a un borde. El diámetro atraviesa todo el charco, del borde izquierdo al borde derecho.",
+      "That reading has the ruler's zero away from the left edge. Move the ruler until zero lines up with the left edge, then read the right edge.":
+        "En esa lectura el cero de la regla no está en el borde izquierdo. Mueve la regla hasta alinear el cero con el borde izquierdo y luego lee el borde derecho.",
+      "That is the height in the eye-level view. The diameter is the width across the top view.":
+        "Esa es la altura en la vista lateral. El diámetro es el ancho en la vista desde arriba.",
+      "With zero on the left edge, the right edge reads {right} mm, so the water puddle is {right} mm across and about {height} mm tall. Water molecules are small, but each one forms hydrogen bonds with its neighbors. This strong cohesion pulls the water into a tall bead on the wax.":
+        "Con el cero en el borde izquierdo, el borde derecho marca {right} mm, así que el charco de agua mide {right} mm de ancho y unos {height} mm de alto. Las moléculas de agua son pequeñas, pero cada una forma puentes de hidrógeno con sus vecinas. Esta cohesión fuerte junta el agua en una gota alta sobre la cera.",
+      // Lab check, question 2
+      "Mineral oil on wax paper": "Aceite mineral en papel encerado",
+      "Mineral oil molecules are more than 15 times heavier than water molecules. Add 3 drops to box M and wait until the Settling time reads 0:30. How tall is the puddle? Read the upright ruler in the eye-level view, or press Read edges.":
+        "Las moléculas del aceite mineral son más de 15 veces más pesadas que las del agua. Agrega 3 gotas en la casilla M y espera a que el Tiempo de reposo marque 0:30. ¿Qué altura tiene el charco? Lee la regla vertical de la vista lateral o presiona Leer los bordes.",
+      "The eye-level view is enlarged 2 times, so the drawing is twice as tall as the puddle. Read the upright ruler beside it, which shows real millimeters, or press Read edges.":
+        "La vista lateral está ampliada 2 veces, así que el dibujo es el doble de alto que el charco. Lee la regla vertical que está a su lado, que marca milímetros reales, o presiona Leer los bordes.",
+      "About {water} mm is the height of the water bead. Read the height of the mineral oil puddle in box M.":
+        "Unos {water} mm es la altura de la gota de agua. Lee la altura del charco de aceite mineral en la casilla M.",
+      "That is the width across the top view. The height is in the eye-level view.":
+        "Ese es el ancho en la vista desde arriba. La altura está en la vista lateral.",
+      "The mineral oil puddle is about {right} mm tall and {diameter} mm across, much flatter than the {water} mm water bead, even though its molecules are much heavier. Mineral oil molecules are nonpolar and attract each other only by London dispersion forces. They are also attracted to the nonpolar wax, so the oil spreads out. Molar mass alone does not predict cohesion.":
+        "El charco de aceite mineral mide unos {right} mm de alto y {diameter} mm de ancho, mucho más plano que la gota de agua de {water} mm, aunque sus moléculas son mucho más pesadas. Las moléculas del aceite mineral son no polares y se atraen solo por fuerzas de dispersión de London. También son atraídas por la cera, que es no polar, así que el aceite se extiende. La masa molar por sí sola no predice la cohesión.",
+      // Lab check, question 3
+      "The steel shot race": "La carrera del perdigón de acero",
+      "Time one fall in each tube: choose the tube, press Tilt tube, then Turn upright, and read the Stopwatch when the shot touches the bottom. Which tube has the longest fall time?":
+        "Mide una caída en cada tubo: elige el tubo, presiona Inclinar tubo y luego Poner en vertical, y lee el Cronómetro cuando el perdigón toque el fondo. ¿En qué tubo es más largo el tiempo de caída?",
+      "Mineral oil does have the heaviest molecules, but molar mass alone does not decide how fast the shot falls. Compare all four Stopwatch readings.":
+        "El aceite mineral sí tiene las moléculas más pesadas, pero la masa molar por sí sola no decide qué tan rápido cae el perdigón. Compara las cuatro lecturas del Cronómetro.",
+      "1-octanol molecules are heavier than glycerin and water molecules, but compare the Stopwatch readings, not the molar masses. Time the shot in every tube.":
+        "Las moléculas del 1-octanol son más pesadas que las de la glicerina y el agua, pero compara las lecturas del Cronómetro, no las masas molares. Mide la caída en todos los tubos.",
+      "That is the shortest time, the fastest fall. A liquid that holds the shot back more gives a longer time. Look for the largest Stopwatch reading.":
+        "Ese es el tiempo más corto, la caída más rápida. Un líquido que frena más al perdigón da un tiempo más largo. Busca la lectura más grande del Cronómetro.",
+      "The Stopwatch reads {G} in glycerin, {M} in mineral oil, {O} in 1-octanol and {W} in water. Glycerin has three O-H groups, so each molecule forms many hydrogen bonds with its neighbors. That makes glycerin very viscous, more viscous than mineral oil, whose molecules are about three times heavier but attract each other only by London dispersion forces.":
+        "El Cronómetro marca {G} en la glicerina, {M} en el aceite mineral, {O} en el 1-octanol y {W} en el agua. La glicerina tiene tres grupos O-H, así que cada molécula forma muchos puentes de hidrógeno con sus vecinas. Por eso la glicerina es muy viscosa, más viscosa que el aceite mineral, cuyas moléculas son unas tres veces más pesadas pero se atraen solo por fuerzas de dispersión de London.",
+      // Lab check, question 4
+      "Water and glycerin": "Agua y glicerina",
+      "In tube 1, choose W Water in the pipette and press Dispense liquid. Do the same with G Glycerin. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?":
+        "En el tubo 1, elige W Agua en la pipeta y presiona Agregar líquido. Haz lo mismo con G Glicerina. Presiona Poner el tapón, presiona Invertir con cuidado 5 veces y luego presiona Avanzar a 60 s. ¿Qué indica Leer las capas?",
+      "That is the reading before you invert the tube. Invert it 5 times and let it stand for 60 s, then press Read layers.":
+        "Esa es la lectura antes de invertir el tubo. Inviértelo 5 veces, déjalo reposar 60 s y luego presiona Leer las capas.",
+      "That reading comes before the tube has stood for 60 s. Press Advance to 60 s, or wait until the stopwatch reads 1:00, then press Read layers.":
+        "Esa lectura es de antes de que el tubo repose 60 s. Presiona Avanzar a 60 s o espera a que el cronómetro marque 1:00, y luego presiona Leer las capas.",
+      "That is how the two liquids sit when they are first added. Read the layers after 5 inversions and 60 s upright.":
+        "Así quedan los dos líquidos cuando apenas los agregas. Lee las capas después de 5 inversiones y 60 s de reposo en vertical.",
+      "Water and glycerin form one layer, and the blue dye spreads through all of it. Both liquids have O-H groups and form hydrogen bonds, so their molecules attract each other about as well as they attract their own kind. Like dissolves like.":
+        "El agua y la glicerina forman una sola capa, y el colorante azul se reparte en toda ella. Los dos líquidos tienen grupos O-H y forman puentes de hidrógeno, así que sus moléculas se atraen entre sí casi tanto como atraen a las de su mismo tipo. Lo semejante disuelve a lo semejante.",
+      // Lab check, question 5
+      "Water and 1-octanol": "Agua y 1-octanol",
+      "In tube 1, use the pipette to add W Water and O 1-octanol. It adds only 0.5 mL of 1-octanol. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?":
+        "En el tubo 1, usa la pipeta para agregar W Agua y O 1-octanol. La pipeta agrega solo 0.5 mL de 1-octanol. Presiona Poner el tapón, presiona Invertir con cuidado 5 veces y luego presiona Avanzar a 60 s. ¿Qué indica Leer las capas?",
+      "An O-H group alone does not decide whether two liquids mix. Invert the tube 5 times, advance to 60 s, then press Read layers.":
+        "Un grupo O-H por sí solo no decide si dos líquidos se mezclan. Invierte el tubo 5 veces, avanza a 60 s y luego presiona Leer las capas.",
+      "Heavier molecules do not make a liquid sink. The denser liquid sits below. Check which band Read layers names on top.":
+        "Que las moléculas sean más pesadas no hace que un líquido se hunda. El líquido más denso queda abajo. Revisa qué franja queda arriba según Leer las capas.",
+      "Look at the band sizes. The pipette adds 1.0 mL of water but only 0.5 mL of 1-octanol, so the bands are not the same size.":
+        "Fíjate en el tamaño de las franjas. La pipeta agrega 1.0 mL de agua, pero solo 0.5 mL de 1-octanol, así que las franjas no son del mismo tamaño.",
+      "Water and 1-octanol form two layers. Most of a 1-octanol molecule is a long nonpolar carbon chain, so it cannot join in water's hydrogen bonding, even with its one O-H group. The smaller clear 1-octanol band floats on the blue water because 1-octanol is less dense, even though its molecules are heavier.":
+        "El agua y el 1-octanol forman dos capas. Casi toda la molécula de 1-octanol es una cadena larga de carbonos, no polar, así que no puede unirse a los puentes de hidrógeno del agua, aunque tenga un grupo O-H. La franja transparente y más pequeña de 1-octanol flota sobre el agua azul porque el 1-octanol es menos denso, aunque sus moléculas son más pesadas."
     }
   };
 
-  if (typeof module === "object" && module.exports) module.exports = copy;
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js) and the lab's
+  // own readouts: Read edges, the Stopwatch and Read layers. Nothing here is an answer. heaviest and alcohol name the
+  // liquids two wrong choices use (mineral oil has the heaviest molecules; 1-octanol is the heavier alcohol), and pair
+  // is the two liquids the student adds to the tube.
+  const check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "diameter", title: "Water on wax paper", setup: {station: "wax", liquid: "W"},
+        question: "Press Add a drop 3 times for box W. When the Settling time reads 0:30, move the ruler so its zero lines up with the left edge of the puddle, then press Read edges. What is the diameter of the water puddle?",
+        choices: [["right", "{right} mm", null], ["radius", "{radius} mm", "radius"], ["unaligned", "{unaligned} mm", "unaligned"], ["height", "{height} mm", "height"]],
+        feedback: {
+          radius: "That is half the puddle, from the center to one edge. The diameter goes all the way across, from the left edge to the right edge.",
+          unaligned: "That reading has the ruler's zero away from the left edge. Move the ruler until zero lines up with the left edge, then read the right edge.",
+          height: "That is the height in the eye-level view. The diameter is the width across the top view."
+        },
+        explanation: "With zero on the left edge, the right edge reads {right} mm, so the water puddle is {right} mm across and about {height} mm tall. Water molecules are small, but each one forms hydrogen bonds with its neighbors. This strong cohesion pulls the water into a tall bead on the wax."},
+      {id: "spread", title: "Mineral oil on wax paper", setup: {station: "wax", liquid: "M"},
+        question: "Mineral oil molecules are more than 15 times heavier than water molecules. Add 3 drops to box M and wait until the Settling time reads 0:30. How tall is the puddle? Read the upright ruler in the eye-level view, or press Read edges.",
+        choices: [["right", "{right} mm", null], ["double", "{double} mm", "double"], ["water", "{water} mm", "water"], ["diameter", "{diameter} mm", "diameter"]],
+        feedback: {
+          double: "The eye-level view is enlarged 2 times, so the drawing is twice as tall as the puddle. Read the upright ruler beside it, which shows real millimeters, or press Read edges.",
+          water: "About {water} mm is the height of the water bead. Read the height of the mineral oil puddle in box M.",
+          diameter: "That is the width across the top view. The height is in the eye-level view."
+        },
+        explanation: "The mineral oil puddle is about {right} mm tall and {diameter} mm across, much flatter than the {water} mm water bead, even though its molecules are much heavier. Mineral oil molecules are nonpolar and attract each other only by London dispersion forces. They are also attracted to the nonpolar wax, so the oil spreads out. Molar mass alone does not predict cohesion."},
+      {id: "race", title: "The steel shot race", setup: {station: "shot", liquid: "W"}, liquids: {heaviest: "M", alcohol: "O"},
+        question: "Time one fall in each tube: choose the tube, press Tilt tube, then Turn upright, and read the Stopwatch when the shot touches the bottom. Which tube has the longest fall time?",
+        choices: [["right", "{right}", null], ["heaviest", "{heaviest}", "heaviest"], ["alcohol", "{alcohol}", "alcohol"], ["fastest", "{fastest}", "fastest"]],
+        feedback: {
+          heaviest: "Mineral oil does have the heaviest molecules, but molar mass alone does not decide how fast the shot falls. Compare all four Stopwatch readings.",
+          alcohol: "1-octanol molecules are heavier than glycerin and water molecules, but compare the Stopwatch readings, not the molar masses. Time the shot in every tube.",
+          fastest: "That is the shortest time, the fastest fall. A liquid that holds the shot back more gives a longer time. Look for the largest Stopwatch reading."
+        },
+        explanation: "The Stopwatch reads {G} in glycerin, {M} in mineral oil, {O} in 1-octanol and {W} in water. Glycerin has three O-H groups, so each molecule forms many hydrogen bonds with its neighbors. That makes glycerin very viscous, more viscous than mineral oil, whose molecules are about three times heavier but attract each other only by London dispersion forces."},
+      {id: "mix", title: "Water and glycerin", setup: {station: "mixing", tube: 1}, pair: ["W", "G"],
+        question: "In tube 1, choose W Water in the pipette and press Dispense liquid. Do the same with G Glycerin. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?",
+        choices: [["right", "{right}", null], ["before", "{before}", "before"], ["early", "{early}", "early"], ["apart", "{apart}", "apart"]],
+        feedback: {
+          before: "That is the reading before you invert the tube. Invert it 5 times and let it stand for 60 s, then press Read layers.",
+          early: "That reading comes before the tube has stood for 60 s. Press Advance to 60 s, or wait until the stopwatch reads 1:00, then press Read layers.",
+          apart: "That is how the two liquids sit when they are first added. Read the layers after 5 inversions and 60 s upright."
+        },
+        explanation: "Water and glycerin form one layer, and the blue dye spreads through all of it. Both liquids have O-H groups and form hydrogen bonds, so their molecules attract each other about as well as they attract their own kind. Like dissolves like."},
+      {id: "layers", title: "Water and 1-octanol", setup: {station: "mixing", tube: 1}, pair: ["W", "O"],
+        question: "In tube 1, use the pipette to add W Water and O 1-octanol. It adds only 0.5 mL of 1-octanol. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?",
+        choices: [["right", "{right}", null], ["oneLayer", "{oneLayer}", "oneLayer"], ["sink", "{sink}", "sink"], ["equal", "{equal}", "equal"]],
+        feedback: {
+          oneLayer: "An O-H group alone does not decide whether two liquids mix. Invert the tube 5 times, advance to 60 s, then press Read layers.",
+          sink: "Heavier molecules do not make a liquid sink. The denser liquid sits below. Check which band Read layers names on top.",
+          equal: "Look at the band sizes. The pipette adds 1.0 mL of water but only 0.5 mL of 1-octanol, so the bands are not the same size."
+        },
+        explanation: "Water and 1-octanol form two layers. Most of a 1-octanol molecule is a long nonpolar carbon chain, so it cannot join in water's hydrogen bonding, even with its one O-H group. The smaller clear 1-octanol band floats on the blue water because 1-octanol is less dense, even though its molecules are heavier."}
+    ]
+  };
+
+  if (typeof module === "object" && module.exports) module.exports = {copy, check};
   if (typeof document === "undefined") return;
   const root = document.querySelector('[data-zsa-activity="molar-mass-trap-lab"]');
   root.addEventListener("zsa:molar-mass-copy", (event) => event.detail(copy));
+  root.addEventListener("zsa:request-data", (event) => event.detail.receive({check}));
 }());

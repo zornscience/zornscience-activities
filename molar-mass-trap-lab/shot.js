@@ -234,6 +234,7 @@
     });
     action("shot-reset", () => { getState().shot.tubes[code()] = model.createShotTube(); });
     action("shot-replay", () => model.playShotReplay(tube(), code(), clock()));
-    return {paint, pause};
+    // The Lab check (labcheck.js) prints a finished fall the way the Stopwatch does.
+    return {paint, pause, reading: (elapsedMs) => readingText({startedAt: 0}, elapsedMs)};
   }
 }());
