@@ -289,6 +289,8 @@
     if (t.phase === "setup") return model.core(SEED, state.trial, t.attempt, core.slot).initial;
     return model.finalMass(SEED, ISO, state.trial, t.attempt, core.slot, C[core.beaker], core.blotted);
   }
+  // The core drawn in each beaker, so a fast-forward can change only how swollen it looks.
+  const soaking = [];
   function drawBeaker(i) {
     const b = $("beaker-" + i), art = b.querySelector("svg"), t = trial();
     art.replaceChildren();
@@ -297,7 +299,7 @@
     svg("path", {d: "M18 " + level + "H82V104Q82 112 74 112H26Q18 112 18 104Z", fill: "#d7eefa", stroke: "none"}, art);
     // Sugar is shown as dots, more dots for more sucrose, so color is never the only signal.
     for (let k = 0; k < Math.round(C[i] * 10); k++) svg("circle", {cx: 26 + (k * 13) % 50, cy: 60 + Math.floor(k * 13 / 50) * 14 + (k % 2) * 5, r: 2.2, fill: "#b07a12"}, art);
-    if (core) drawCore(art, 50, 86, soakScale(core, state.trial), core.slot);
+    soaking[i] = core ? {core, node: drawCore(art, 50, 86, soakScale(core, state.trial), core.slot)} : null;
     svg("path", {d: "M12 18H88M16 18V104Q16 114 26 114H74Q84 114 84 104V18", fill: "none", stroke: "#4a6b7c", "stroke-width": 3, "stroke-linejoin": "round"}, art);
     svg("path", {d: "M16 " + level + "H84", stroke: "#6aa7c7", "stroke-width": 2}, art);
     [60, 74, 88].forEach(y => svg("path", {d: "M70 " + y + "H80", stroke: "#4a6b7c", "stroke-width": 1.5}, art));
@@ -483,9 +485,19 @@
       t.hour = Math.min(24, (now - start) / 1800 * 24);
       if (state.step !== "bench" || t !== trial()) { done(); return; }
       if (t.hour >= 24) { done(); return; }
-      renderBench();
+      if (now === start) renderBench(); else renderSoak();
       requestAnimationFrame(frame);
     }(start));
+  }
+  // During a fast-forward only the clock, the hours and the swelling of the cores change: the rest of the bench is
+  // drawn once when it starts and again when it ends.
+  function renderSoak() {
+    const t = trial(), hours = s("bench.hours", {hours: Math.round(t.hour)});
+    if ($("hours").textContent !== hours) $("hours").textContent = hours;
+    drawClock();
+    soaking.forEach(item => {
+      if (item) item.node.setAttribute("transform", "translate(50 86) scale(" + soakScale(item.core, state.trial).toFixed(3) + " 1)");
+    });
   }
   function helper() {
     const t = trial();
