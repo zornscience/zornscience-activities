@@ -241,6 +241,32 @@
     $("misses").textContent = t("Practice my misses");
     if ($("breakdown-title")) $("breakdown-title").textContent = t(generated ? "Results by skill" : "Results by topic");
 
+    // How sure are you? An optional rating before Check, kept in memory with the answer for this set only (nothing is
+    // stored or sent). A wrong answer given with "Very sure" is the one most worth reviewing, so the feedback and the
+    // results point it out; a right answer given as a guess gets a note to read the steps.
+    var SURE = [["guess", t("Guessing")], ["fair", t("Fairly sure")], ["very", t("Very sure")]];
+    var sure = node("fieldset", undefined, "zsa-practice-sure"); sure.id = prefix + "-sure";
+    var sureLegend = node("legend");
+    sureLegend.appendChild(node("span", t("How sure are you?"), "zsa-practice-sure-question"));
+    sureLegend.appendChild(document.createTextNode(" "));
+    sureLegend.appendChild(node("span", t("Optional"), "zsa-practice-sure-optional"));
+    sure.appendChild(sureLegend);
+    var sureRow = node("div", undefined, "zsa-practice-sure-row");
+    SURE.forEach(function (level) {
+      var input = node("input"); input.type = "radio"; input.name = prefix + "-sure"; input.value = level[0]; input.id = prefix + "-sure-" + level[0];
+      var label = node("label", undefined, "zsa-practice-sure-choice"); label.htmlFor = input.id;
+      label.appendChild(input); label.appendChild(node("span", level[1]));
+      sureRow.appendChild(label);
+    });
+    sure.appendChild(sureRow);
+    $("error").parentNode.insertBefore(sure, $("error"));
+    function sureLevel() { var picked = sure.querySelector("input:checked"); return picked ? picked.value : ""; }
+    function sureName(level) { return SURE.find(function (entry) { return entry[0] === level; })[1]; }
+    // The results summary of the ratings sits between the topic bars and the actions.
+    var sureSummary = node("section", undefined, "zsa-practice-sure-summary"); sureSummary.id = prefix + "-sure-summary";
+    sureSummary.setAttribute("aria-labelledby", prefix + "-sure-title"); sureSummary.hidden = true;
+    $("breakdown").parentNode.insertBefore(sureSummary, $("breakdown").nextSibling);
+
     function begin(questions) {
       set = questions; index = 0; records = []; streak = 0; best = 0;
       var track = $("progress");
@@ -286,6 +312,8 @@
       $("value").value = ""; $("value").disabled = false; $("value").removeAttribute("aria-invalid");
       $("unit").value = ""; $("unit").disabled = false; $("unit").removeAttribute("aria-invalid");
       $("options").replaceChildren();
+      sure.disabled = false;
+      sure.querySelectorAll("input").forEach(function (input) { input.checked = false; });
       if ($("formula")) {
         // The typed-equation block exists only on pages with a formula bank; its hint names the letters to use.
         $("formula").hidden = q.type !== "formula";
@@ -350,7 +378,9 @@
           $(target).setAttribute("aria-invalid", "true"); $(target).focus(); return;
         }
       }
-      answered = true; records.push({question:q, correct:result.correct});
+      var level = sureLevel();
+      answered = true; records.push({question:q, correct:result.correct, sure:level});
+      sure.disabled = true;
       streak = result.correct ? streak + 1 : 0; best = Math.max(best, streak);
       $("check").disabled = true; $("choices").disabled = true; $("value").disabled = true; $("unit").disabled = true;
       if ($("equation")) $("equation").disabled = true;
@@ -363,6 +393,8 @@
       verdict.appendChild(node("span", t(message)));
       feedback.appendChild(verdict);
       if (streak >= 2) feedback.appendChild(node("p", t("{n} correct in a row.", {n:streak}), "zsa-practice-streak-note"));
+      if (level === "very" && !result.correct) feedback.appendChild(node("p", t("You were very sure, but this answer is wrong. A sure answer that is wrong usually means a mixed-up idea, so read the steps closely."), "zsa-practice-sure-note"));
+      else if (level === "guess" && result.correct) feedback.appendChild(node("p", t("Correct, but you were guessing. Read the steps so you know it next time."), "zsa-practice-sure-note"));
       if (q.type === "mc") {
         if (!result.correct) feedback.appendChild(chemistry(node("p"), local(q.choices[Number(chosenChoice.value)].why)));
         $("options").querySelectorAll("input").forEach(function (input) {
@@ -420,6 +452,32 @@
       if (right) svg("rect", {x:"0", y:"0", width:String(right / total * 100), height:"10", rx:"5", "class":"zsa-practice-bar-fill"}, art);
       return art;
     }
+    // One line per rating the student used: how many of those answers were right, with the same bar as the topics.
+    function sureResults() {
+      sureSummary.replaceChildren();
+      var rated = records.filter(function (r) { return r.sure; });
+      sureSummary.hidden = !rated.length;
+      if (!rated.length) return;
+      var title = node("h3", t("How sure you were")); title.id = prefix + "-sure-title";
+      sureSummary.appendChild(title);
+      var list = node("ul", undefined, "zsa-practice-breakdown zsa-practice-sure-list");
+      SURE.forEach(function (level) {
+        var group = rated.filter(function (r) { return r.sure === level[0]; });
+        if (!group.length) return;
+        var right = group.filter(function (r) { return r.correct; }).length, li = node("li");
+        li.setAttribute("data-sure", level[0]);
+        li.appendChild(node("span", sureName(level[0]), "zsa-practice-breakdown-name"));
+        li.appendChild(node("span", ": ", "zsa-sr-only"));
+        li.appendChild(bar(right, group.length));
+        li.appendChild(node("span", t("{n} of {total} correct", {n:right, total:group.length}), "zsa-practice-breakdown-score"));
+        list.appendChild(li);
+      });
+      sureSummary.appendChild(list);
+      var very = rated.filter(function (r) { return r.sure === "very"; });
+      var veryWrong = very.filter(function (r) { return !r.correct; }).length;
+      if (veryWrong) sureSummary.appendChild(node("p", t("Wrong but very sure: {n}. Start your review with these. They are marked below.", {n:veryWrong}), "zsa-practice-sure-callout"));
+      else if (very.length) sureSummary.appendChild(node("p", t("Every answer you were very sure of was correct."), "zsa-practice-sure-good"));
+    }
     function finish() {
       show("results");
       var score = correctCount(), percent = Math.round(score / set.length * 100);
@@ -438,19 +496,28 @@
         li.appendChild(node("span", right + "/" + group.length, "zsa-practice-breakdown-score"));
         $("breakdown").appendChild(li);
       });
+      sureResults();
       $("review").replaceChildren();
-      missed = records.filter(function (r) { return !r.correct; }).map(function (r) { return r.question; });
+      // Wrong answers given with "Very sure" come first in the review list, marked.
+      var wrong = records.filter(function (r) { return !r.correct; });
+      var confident = wrong.filter(function (r) { return r.sure === "very"; });
+      missed = confident.concat(wrong.filter(function (r) { return r.sure !== "very"; })).map(function (r) { return r.question; });
       $("misses").hidden = !missed.length;
       $("misses").classList.toggle("zsa-btn--primary", !!missed.length);
       $("retry").classList.toggle("zsa-btn--primary", !missed.length);
       if (missed.length) {
         $("review").appendChild(node("h3", t("Review these questions")));
-        missed.forEach(function (q) {
+        missed.forEach(function (q, i) {
           var details = node("details", undefined, prefix + "-review-item zsa-practice-review-item");
           // The prompt is one flex item beside the mark, so its words wrap as a paragraph.
           var summary = node("summary");
           summary.appendChild(icon("cross", "zsa-practice-icon zsa-practice-review-mark"));
-          summary.appendChild(chemistry(node("span", undefined, "zsa-practice-review-prompt"), local(q.prompt)));
+          var prompt = chemistry(node("span", undefined, "zsa-practice-review-prompt"), local(q.prompt));
+          if (i < confident.length) {
+            prompt.insertBefore(document.createTextNode(" "), prompt.firstChild);
+            prompt.insertBefore(node("span", t("Very sure"), "zsa-practice-sure-badge"), prompt.firstChild);
+          }
+          summary.appendChild(prompt);
           details.appendChild(summary);
           var body = node("div", undefined, "zsa-practice-review-body");
           body.appendChild(correctAnswer(q));

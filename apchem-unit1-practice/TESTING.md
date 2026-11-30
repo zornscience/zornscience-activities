@@ -1,6 +1,6 @@
 # AP Chemistry Unit 1 Practice checks
 
-Version: 1.1.0
+Version: 1.2.0
 
 ## Original release automated checks (1.0.0)
 
@@ -89,3 +89,5 @@ One unrelated failure remains: the unchanged Lewis AP routing group 2 test excee
 The full repository parity check also passes: 11 scenarios, 3,723 states and 3,296 screenshot pairs, with zero differences.
 
 Version 1.1.0: `tests/e2e/practice-ui.spec.js` checks the shared engine's start cards (one radio per topic plus Mixed review, arrow keys, names and descriptions), the progress pips and the spoken position, the streak, the Show the steps panel (closed after a right answer, open after a miss, the explanation unchanged), the results ring and bars, Practice my misses, Try again and Choose a topic, reduced motion, embed mode and Spanish. The other browser tests choose topics through the cards.
+
+Version 1.2.0: `tests/e2e/practice-ui.spec.js` checks the optional confidence rating: three named radios in a fieldset between the answer and Check, none chosen on each new question, answers still checked without a rating, the rating locked after Check, the Very sure and Guessing notes, the "How sure you were" bars and the Very sure badge and order in the review list, in English and Spanish, with no storage. `tests/unit/practice-engine.test.js` checks that its words have Mexican Spanish.
