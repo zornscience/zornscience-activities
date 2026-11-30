@@ -1,0 +1,161 @@
+/* Freezing Point Depression Lab. Classes are zsa-fpd-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A cold lab bench holds the tube picker, the ice and salt bath, a digital thermometer and the cooling curves. Every
+   curve has its own color, line pattern and marker shape, and feedback has ✓ or ↻ and words, so nothing relies on
+   color alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-fpd {--zsa-max-width:1200px; --fpd-ink:#0f2540; --fpd-bench:#dbe7f3; --fpd-line:#cbd5e1; --fpd-teal:#0d6466;
+  --fpd-green:#166534; --fpd-amber:#9a3412; background:#eef2f7; color:#1e293b; font-size:17px;}
+body:has(.zsa-fpd) {background:#eef2f7;}
+.zsa-fpd [hidden] {display:none!important;}
+.zsa-fpd h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-fpd h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-fpd p {margin:8px 0;}
+.zsa-fpd-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-fpd .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px;}
+.zsa-fpd .zsa-btn--primary {background:var(--fpd-teal); border-color:var(--fpd-teal);}
+.zsa-fpd .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-fpd-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-fpd-small {font-size:15px; color:#475569;}
+.zsa-fpd-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--fpd-teal); margin:0 0 2px;}
+.zsa-fpd-formula sub, .zsa-fpd-formula sup {font-size:.72em; line-height:0;}
+
+/* Run bar */
+.zsa-fpd-runbar {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--fpd-line); border-radius:14px; padding:12px 14px;}
+.zsa-fpd-barinfo {min-width:0;}
+.zsa-fpd .zsa-fpd-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--fpd-ink); font-variant-numeric:tabular-nums;}
+.zsa-fpd .zsa-fpd-barmeta {margin:2px 0 0; font-size:15px; color:#475569; font-variant-numeric:tabular-nums;}
+.zsa-fpd-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end;}
+.zsa-fpd .zsa-fpd-confirm {margin:0; font-size:15px; font-weight:600; color:var(--fpd-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track */
+.zsa-fpd-tracknav {margin:0 0 14px;}
+.zsa-fpd-track {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-fpd .zsa-fpd-trackstep {position:relative; width:100%; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--fpd-line); border-radius:12px; background:white; color:var(--fpd-ink); font:inherit; font-size:15px; text-align:left; line-height:1.2; cursor:pointer;}
+.zsa-fpd-trackstep:hover {background:#f8fafc;}
+.zsa-fpd-trackstep[aria-current="step"] {background:var(--fpd-ink); border-color:var(--fpd-ink); color:white;}
+.zsa-fpd-trackstep[aria-current="step"]:hover {background:var(--fpd-ink);}
+.zsa-fpd-trackstep[aria-disabled="true"] {border-style:dashed; color:#526072; background:#f1f5f9; cursor:not-allowed;}
+.zsa-fpd-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-fpd-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--fpd-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-fpd-trackdone .zsa-fpd-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:820px) { .zsa-fpd-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:420px) {
+  .zsa-fpd-track {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .zsa-fpd .zsa-fpd-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;}
+  .zsa-fpd-tracknum {flex-basis:24px; height:24px;}
+}
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-fpd-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-fpd-layout {grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);} }
+@media (max-width:979px) { .zsa-fpd-layout--task-first .zsa-fpd-taskcard {order:-1;} }
+
+/* The bench */
+.zsa-fpd-bench {min-width:0; background:var(--fpd-bench); border:1px solid #b8cbe0; border-radius:16px; padding:14px; color:var(--fpd-ink);}
+.zsa-fpd .zsa-fpd-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-fpd-picker {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:12px;}
+@media (max-width:640px) { .zsa-fpd-picker {grid-template-columns:repeat(2,minmax(0,1fr));} }
+.zsa-fpd .zsa-fpd-tube {display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:72px; padding:8px 10px; border:2px solid #7d93ad; border-radius:12px;
+  background:white; color:var(--fpd-ink); font:inherit; font-size:15px; text-align:left; line-height:1.2; cursor:pointer; min-width:0;}
+.zsa-fpd-tube:hover {background:#f1f6fc;}
+.zsa-fpd .zsa-fpd-tube[aria-pressed="true"] {border-color:var(--fpd-ink); box-shadow:inset 0 0 0 2px var(--fpd-ink); background:#f8fbff;}
+.zsa-fpd-tubename {display:flex; align-items:flex-start; gap:6px; font-weight:650; overflow-wrap:anywhere; text-align:left;}
+.zsa-fpd-tubename span, .zsa-fpd-tubesub {text-align:left;}
+.zsa-fpd-tubesub {font-size:14px; color:#475569;}
+.zsa-fpd-tubedone {display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:650; color:var(--fpd-green);}
+.zsa-fpd-tubedone .zsa-fpd-icon {width:16px; height:16px; flex-basis:16px;}
+.zsa-fpd-marker {width:30px; height:14px; flex:0 0 30px;}
+.zsa-fpd-tubename .zsa-fpd-marker {margin-top:3px;}
+.zsa-fpd-station {display:grid; gap:12px; grid-template-columns:minmax(0,1fr); align-items:center; background:white; border:1px solid var(--fpd-line); border-radius:14px; padding:10px 12px;}
+@media (min-width:560px) { .zsa-fpd-station {grid-template-columns:minmax(170px,220px) minmax(0,1fr);} }
+.zsa-fpd-apparatus {display:block; width:100%; max-width:220px; height:auto; margin:0 auto;}
+.zsa-fpd-svgtext {font-size:15px; font-weight:650; fill:var(--fpd-ink);}
+.zsa-fpd-meter {background:#0b1d12; color:#4ade80; border-radius:12px; padding:10px 14px; font-variant-numeric:tabular-nums;}
+.zsa-fpd .zsa-fpd-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em;}
+.zsa-fpd .zsa-fpd-display {margin:2px 0; font-size:40px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
+.zsa-fpd-unit {font-size:22px;}
+.zsa-fpd .zsa-fpd-clock {margin:0; font-size:15px; color:#d1fae5;}
+.zsa-fpd .zsa-fpd-benchnote {margin:8px 0 0;}
+.zsa-fpd-graphbox {margin-top:12px; background:white; border:1px solid var(--fpd-line); border-radius:14px; padding:10px 12px;}
+.zsa-fpd-graphhead {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;}
+.zsa-fpd-graphhead h3 {margin:0;}
+.zsa-fpd-graph {display:block; width:100%; height:auto; margin-top:6px;}
+.zsa-fpd-tick {font-size:13px; fill:#334155;}
+.zsa-fpd-axis {font-size:14px; font-weight:600; fill:#1e293b;}
+.zsa-fpd-endlabel {font-size:14px; font-weight:700;}
+.zsa-fpd-legend {display:flex; flex-wrap:wrap; gap:4px 16px; list-style:none; margin:6px 0 0; padding:0; font-size:14px;}
+.zsa-fpd-legend li {display:flex; align-items:center; gap:6px;}
+.zsa-fpd-readings {margin-top:12px; background:white; border:1px solid var(--fpd-line); border-radius:14px; padding:2px 12px 8px;}
+.zsa-fpd-readings summary, .zsa-fpd-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--fpd-ink);}
+.zsa-fpd-readings summary::before, .zsa-fpd-model summary::before {content:"\25B8"; font-size:14px; transition:transform .15s;}
+.zsa-fpd-readings[open] summary::before, .zsa-fpd-model[open] summary::before {transform:rotate(90deg);}
+.zsa-fpd-tablebox {max-width:420px; max-height:300px; overflow:auto; border:1px solid var(--fpd-line); border-radius:10px;}
+.zsa-fpd-tablebox thead th {position:sticky; top:0;}
+
+/* Tables */
+.zsa-fpd-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-fpd-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--fpd-ink);}
+.zsa-fpd-table th, .zsa-fpd-table td {padding:6px 8px; border-top:1px solid var(--fpd-line); text-align:right; vertical-align:middle;}
+.zsa-fpd-table th[scope="row"], .zsa-fpd-table thead th:first-child {text-align:left;}
+.zsa-fpd-table thead th {background:#f1f5f9; color:var(--fpd-ink); font-size:14px;}
+.zsa-fpd-tablewrap {overflow-x:auto; margin:8px 0; max-width:100%;}
+.zsa-fpd-table--wide {margin:0;}
+.zsa-fpd-table--wide th[scope="row"] {font-weight:600;}
+.zsa-fpd-table th[scope="row"] .zsa-fpd-marker {vertical-align:middle; margin-right:6px;}
+.zsa-fpd-entry td {text-align:left;}
+.zsa-fpd-entry td .zsa-btn {margin:4px 0 0 6px;}
+.zsa-fpd-unitlabel {margin-left:4px;}
+
+/* Task card */
+.zsa-fpd-taskcard {background:white; border:1px solid var(--fpd-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-fpd-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-fpd-background {margin:12px 0; padding:8px 12px; border-left:4px solid var(--fpd-teal); background:#f0f9f9; border-radius:0 10px 10px 0;}
+.zsa-fpd-tips {margin:6px 0; padding-left:22px;}
+.zsa-fpd-tips li {margin:4px 0;}
+.zsa-fpd-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--fpd-line); border-radius:12px;}
+.zsa-fpd-choices legend {font-weight:650; color:var(--fpd-ink); padding:0 4px;}
+.zsa-fpd-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35;}
+.zsa-fpd-choice:hover {background:#f1f6fc;}
+.zsa-fpd-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--fpd-teal);}
+.zsa-fpd-choices--row {display:flex; flex-wrap:wrap; gap:4px 10px;}
+.zsa-fpd-choices--row legend {flex:1 1 100%;}
+.zsa-fpd-choice--small {min-width:64px; justify-content:center; border:2px solid var(--fpd-line); align-items:center;}
+.zsa-fpd-input {width:8em; max-width:100%; min-height:44px; padding:6px 10px; border:2px solid #64748b; border-radius:8px; font:inherit; font-variant-numeric:tabular-nums; color:#0f172a; background:white;}
+.zsa-fpd-field {display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:8px 0;}
+.zsa-fpd-field label {flex:1 1 100%; font-size:15px; font-weight:650; color:var(--fpd-ink);}
+.zsa-fpd-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-fpd-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-fpd-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-fpd-mark {font-weight:800;}
+.zsa-fpd-formulaline {padding:10px 12px; border-left:4px solid var(--fpd-teal); background:#f0f9f9; color:var(--fpd-ink); font-weight:650; border-radius:0 8px 8px 0;}
+.zsa-fpd-solcard {margin:12px 0; padding:10px 12px; border:1px solid var(--fpd-line); border-radius:12px; background:#fbfdff;}
+.zsa-fpd-solcard h3 {display:flex; align-items:center; gap:8px;}
+.zsa-fpd-equation {font-weight:650; color:var(--fpd-ink); font-size:17px;}
+.zsa-fpd-particles {display:block; width:100%; max-width:300px; height:auto;}
+.zsa-fpd-ion {font-size:12px; font-weight:700; fill:#0f172a;}
+.zsa-fpd-bars {display:block; width:100%; max-width:520px; height:auto; margin:8px 0;}
+.zsa-fpd-barvalue {font-size:14px; font-weight:700; fill:#0f172a;}
+.zsa-fpd-prediction {padding:8px 12px; border-radius:10px; background:#f1f5f9; border:1px solid var(--fpd-line);}
+.zsa-fpd-question {margin:14px 0; padding:10px 12px; border:1px solid var(--fpd-line); border-radius:12px; background:#fbfdff;}
+.zsa-fpd-question h3 {font-size:17px;}
+.zsa-fpd-question label {display:block;}
+.zsa-fpd-area {width:100%; min-height:96px; padding:8px 10px; border:2px solid #64748b; border-radius:8px; font:inherit; font-size:16px; color:#0f172a; resize:vertical;}
+.zsa-fpd-modelans:not(:empty) {margin-top:6px; padding:8px 12px; border-left:4px solid var(--fpd-green); background:#f0fdf4; border-radius:0 8px 8px 0;}
+.zsa-fpd .zsa-fpd-modeltag {font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--fpd-green); margin:0;}
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-fpd-data {margin-top:18px; padding:10px 12px; border:1px solid var(--fpd-line); border-radius:12px; background:#f8fafc;}
+.zsa-fpd-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-fpd-datatable th, .zsa-fpd-datatable td {padding:4px 6px; border-top:1px solid var(--fpd-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-fpd-datatable th {width:42%; color:var(--fpd-ink);}
+.zsa-fpd-copystatus {font-size:15px; color:var(--fpd-green); min-height:1.4em;}
+/* About this model */
+.zsa-fpd > .zsa-fpd-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--fpd-line); border-radius:12px;}
+@media (max-width:480px) {
+  .zsa-fpd {padding-left:10px; padding-right:10px;}
+  .zsa-fpd-bench {padding:10px;}
+  .zsa-fpd-taskcard {padding:12px;}
+  .zsa-fpd .zsa-fpd-display {font-size:34px;}
+  .zsa-fpd-table th, .zsa-fpd-table td {padding:5px 5px;}
+  .zsa-fpd-table--wide {font-size:14px;}
+}
