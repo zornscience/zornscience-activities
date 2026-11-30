@@ -12,7 +12,8 @@
   //   suspension (over 1000 nm):         settles, the filter catches the particles, stirred, the beam is visible too.
   // So the sorting rule is: settles or caught by the filter -> suspension; otherwise a visible beam -> colloid;
   // otherwise solution. A suspension scatters light while it is stirred, so the light test alone cannot tell a colloid
-  // from a suspension, and looks alone cannot tell a clear colloid (gelatin) from a solution.
+  // from a suspension, and looks alone cannot tell a clear colloid (gelatin, or dilute boiled starch) from a solution.
+  // Every run has one clear colloid, so the reflection on "if you can see through it" always has evidence.
   //
   // Coagulation (step 4): a few drops of vinegar make the milk colloid's protein particles clump into curds, big
   // enough to settle and to be caught by the filter, so the curdled milk behaves like a suspension.
@@ -29,7 +30,7 @@
     {id: "sugar", kind: "solution", name: "Sugar water", clear: true, color: "colorless", settleTime: null},
     {id: "cuso4", kind: "solution", name: "Copper(II) sulfate solution", clear: true, color: "blue", settleTime: null},
     {id: "milk", kind: "colloid", name: "Milk and water", clear: false, color: "white", settleTime: null},
-    {id: "starch", kind: "colloid", name: "Boiled starch and water", clear: false, color: "white", settleTime: null},
+    {id: "starch", kind: "colloid", name: "Boiled starch and water", clear: true, color: "colorless", settleTime: null},
     {id: "gelatin", kind: "colloid", name: "Gelatin and water", clear: true, color: "pale yellow", settleTime: null},
     {id: "sand", kind: "suspension", name: "Sand and water", clear: false, color: "tan", settleTime: 30},
     {id: "chalk", kind: "suspension", name: "Chalk powder and water", clear: false, color: "white", settleTime: 240},

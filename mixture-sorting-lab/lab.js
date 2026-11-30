@@ -554,7 +554,8 @@
       el("td", {}, row, mixtureName(u.id));
       el("td", {}, row, kindName(u.sample.kind));
       el("td", {}, row, t(SIZE[u.sample.kind]));
-      const g = el("td", {}, row, kindName(state.guess[k]) + " ");
+      // A guess can be cleared after step 2 unlocks; it then shows ____ and counts as not right.
+      const g = el("td", {}, row, (state.guess[k] ? kindName(state.guess[k]) : kit.BLANK) + " ");
       const right = state.guess[k] === u.sample.kind;
       el("span", {class: right ? "zsa-msl-okmark" : "zsa-msl-nomark", "aria-hidden": "true"}, g, right ? "✓" : "✗");
       el("span", {class: "zsa-sr-only"}, g, t(right ? "(right)" : "(not right)"));
@@ -643,7 +644,6 @@
   function stepReflect(task) {
     el("p", {}, task, t("Answer in full sentences. Write your own answer first, then compare it with a sample answer."));
     const v = qValues();
-    const gelatin = run.unknowns.some(u => u.id === "gelatin");
     data.questions.forEach((q, i) => {
       const sec = el("section", {class: "zsa-msl-question", "aria-labelledby": "zsa-msl-q" + i}, task);
       const h = el("h3", {id: "zsa-msl-q" + i}, sec);
@@ -661,7 +661,7 @@
         const again = root.querySelector('[data-zsa-key="show:' + i + '"]'); if (again) again.focus();
       });
       const m = el("div", {class: "zsa-msl-modelans", id: "zsa-msl-m" + i}, sec);
-      if (state.seen[i]) { el("p", {class: "zsa-msl-modeltag"}, m, t("Sample answer")); el("p", {}, m, t(q.model && q.modelStarch && !gelatin ? q.modelStarch : q.model, v)); }
+      if (state.seen[i]) { el("p", {class: "zsa-msl-modeltag"}, m, t("Sample answer")); el("p", {}, m, t(q.model, v)); }
     });
     // Rebuilt as the reflection answers change, so Copy my data and its table always match the boxes.
     const dataHost = el("div", {}, task);

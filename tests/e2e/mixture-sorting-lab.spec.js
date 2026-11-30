@@ -75,6 +75,9 @@ async function sortAll(page) {
   await expect(key(page, "next:4")).toBeVisible();
 }
 async function coagulate(page) {
+  await coagulateFrom(page);
+}
+async function coagulateFrom(page) {
   await key(page, "next:4").click();
   await key(page, "to-milk").click();
   await key(page, "vinegar").click();
@@ -166,7 +169,7 @@ for (const lang of ["en", "es"]) {
     await key(page, "show:0").click();
     await expect(page.locator("#zsa-msl-live")).toHaveText(es ? "Primero escribe tu propia respuesta. Luego compara." : "Write your own answer first. Then compare.");
     for (let i = 0; i < 4; i++) { await page.fill("#zsa-msl-a" + i, "An answer that is long enough to compare."); await key(page, "show:" + i).click(); }
-    await expect(page.locator("#zsa-msl-m2")).toContainText(es ? "Desconocido B, grenetina y agua" : "Unknown B, gelatin and water");
+    await expect(page.locator("#zsa-msl-m2")).toContainText(es ? "Desconocido B (Grenetina y agua) era transparente" : "Unknown B (Gelatin and water) was clear");
     await expect(page.locator("#zsa-msl-m0")).toContainText(es ? "Desconocidos B y C" : "Unknowns B and C");
     await page.fill("#zsa-msl-a1", "My revised answer: chalk settles and milk does not.");
     await expect(page.locator("#zsa-msl-datatable")).toContainText("My revised answer: chalk settles and milk does not.");
@@ -182,6 +185,32 @@ for (const lang of ["en", "es"]) {
     await finish(page);
   });
 }
+
+test("a guess cleared after step 2 shows as blank in the reveal, and a starch run's reflection names the clear starch", async ({page}) => {
+  await open(page, "?seed=300", {reduced: true});
+  const run = model.generate(300), u = k => model.byLetter(run, k);
+  for (const k of LETTERS) await key(page, "guess:" + k).selectOption("solution");
+  await key(page, "next:2").click();
+  await key(page, "go:1").click();
+  await key(page, "guess:A").selectOption("");
+  await key(page, "go:2").click();
+  await testAll(page);
+  for (const k of LETTERS) for (const t of TESTS) await key(page, "obs:" + k + ":" + t).selectOption(yn(u(k).results[t]));
+  await key(page, "check-obs").click();
+  await key(page, "next:3").click();
+  for (const k of LETTERS) await key(page, "kind:" + k).selectOption(u(k).sample.kind);
+  await key(page, "check-kind").click();
+  await expect(key(page, "next:4")).toBeVisible();
+  await expect(page.locator("#zsa-msl-task")).toContainText("____");
+  const starch = model.byId(run, "starch").letter;
+  await expect(key(page, "pick:" + starch)).toContainText("clear, colorless");
+  await coagulateFrom(page);
+  await key(page, "next:5").click();
+  await page.fill("#zsa-msl-a2", "An answer that is long enough to compare.");
+  await key(page, "show:2").click();
+  await expect(page.locator("#zsa-msl-m2")).toContainText("Unknown " + starch + " (Boiled starch and water) was clear like the solutions");
+  await finish(page);
+});
 
 test("keyboard: picking unknowns, running tests and checking work without a mouse", async ({page}) => {
   await open(page, "?seed=" + SEED, {reduced: true});
