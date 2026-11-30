@@ -1,5 +1,7 @@
 # Limiting Reactant Visualizer
-Version: 1.1.3
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the visualizer, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `LLC`, registry id 36 in `shared/zsa-codes.js`, an extended id, so its codes are two characters longer than those of ids 1 to 31; see `claude/lab-check-code-format-brief.md`). `?check=1` opens it; without it the Lab check is a closed section at the end of the work column, below the reflection, and the visualizer works as before. Set up the lab sets the reaction and the starting moles (through the `zsa-lrc:request-lab` event in `lab.js`, which also hands over the model and the page's own formula and mol formats) and always starts over: it stops any run and clears and unlocks the predictions. The student still predicts in Before you react, presses React all, and reads the status line or the Before, change, after table. `labcheck.js` fills every number and formula in the questions from `model.js` (`plan()` and `after()`) for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The mount is `#zsa-lrc-check` and the event `zsa-lrc:` because `#zsa-lr-check` is the lab's own Check my answers button and `zsa-lr:` its model event. The printed Lab check sheet and key are `claude/chem-limiting-reactant-lab-check.pdf` and `claude/chem-limiting-reactant-lab-check-key.pdf`. The four questions in Test each idea in the box, the predictions and the rest of the visualizer are unchanged. Only the Lab check issues a completion code.
 
 Version 1.1.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -12,7 +14,7 @@ A stoichiometry visualizer for Chemistry (Unit 6, Stoichiometry). Students pick 
 ## Assumptions and decisions
 - Built from a one-paragraph request, not a handoff. Built on the house conventions of the Kinetics and Collision Theory Sandbox: plain JavaScript in strict IIFEs, classic deferred scripts, no globals (the page reaches the model through a `zsa-lr:request-model` event), every element built with `createElement` and `textContent`, the shared Content Security Policy, tokens and Inter font, embed mode, and no storage, cookies or outside requests. Nothing in `shared/` changed.
 - Named "Limiting Reactant Visualizer", slug `limiting-reactant`, class prefix `zsa-lr-`.
-- Not an engine activity, and no completion code: there is no round or score. A code could be added later by registering it in `shared/zsa-codes.js`.
+- Not an engine activity. Only the Lab check (`?check=1`, version 1.2.0) issues a completion code; the four questions in Test each idea in the box do not.
 - Four reactions of diatomic molecules (CO counts as diatomic): water, ammonia, hydrogen chloride and carbon dioxide from carbon monoxide.
 - Built and browser-tested in Chromium by Claude. Real screen readers, Firefox, Safari and school devices remain untested. See TESTING.md.
 
@@ -62,19 +64,33 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Questions.** Four multiple choice questions: what stops the reaction, equal moles with a 2 to 1 ratio, the reactant you have less of not being limiting (N₂ + 3 H₂), and adding more of the excess reactant. Every choice has its own feedback, and each wrong answer suggests a box to try.
 - **Reflection and printing.** The reflection stays in the tab. Print prints a line with the reaction, the starting amounts and the result, the predictions, the box, the table, the explanation, the questions and the whole reflection, without the controls.
 
+## Lab check (`?check=1`)
+Five questions, each with its own setup. Set up the lab puts the setup in the lab and starts over; the student predicts in Before you react, presses React all and reads the status line or the table. The molecules' random positions never change a readout: the limiting reactant, the moles made and the table all come from `plan()` in `model.js`.
+
+| Question | Setup | What the student reads |
+|---|---|---|
+| 1. The limiting reactant | 2 CO + O₂ → 2 CO₂, 5 mol CO and 3 mol O₂ | the reactant with the limiting tag in the table |
+| 2. Adding more of the excess reactant | 2 H₂ + O₂ → 2 H₂O, 6 mol H₂ and 8 mol O₂ | the mol of H₂O made in the status line |
+| 3. Excess left over | N₂ + 3 H₂ → 2 NH₃, 4 mol N₂ and 9 mol H₂ | the N₂ left over in the After row |
+| 4. Exactly the right ratio | N₂ + 3 H₂ → 2 NH₃, 2 mol N₂ and 6 mol H₂ | what is left over (the Stopped line and the After row) |
+| 5. The mole ratio in the equation | H₂ + Cl₂ → 2 HCl, 3 mol H₂ and 5 mol Cl₂ | the mol of HCl made in the status line |
+
+The shared runner gives Check, Show me after two tries, Previous, Next and Start over, and after the last question the first-try score and the completion code, for example `LLC-01SP-SG02-2K8H-040K-K` (4 of 5 right on the first try, Show me once, November 30, 2026). Teachers read it at activities.zornscience.org/check/. The language links reload the page, so the Lab check is built in the page language and a switch starts it over.
+
 ## Decisions for the teacher to confirm
 - **Default back link**: the Chemistry Unit 6 stoichiometry page, inferred from the Stoichiometry Coach's lesson address. Set the default in `index.html` and `DEFAULT_BACK` in `tests/e2e/limiting-reactant.spec.js` if that page has another address, or give each lesson its own `?from=`.
 - **The four reactions** and the default box (6 mol H₂ and 5 mol O₂, where H₂ is limiting even though there is more of it). Add or change reactions in `REACTIONS` in `model.js`.
 - **Whole numbers of mol from 0 to 10.** Change `MOLES` in `model.js` (the product grid grows to fit).
-- **No completion code** for now.
+- **Completion code** only from the Lab check (`LLC`, registry id 36).
 
 ## Files
 | File | What it holds |
 |---|---|
 | `index.html` | Page shell: set up, predictions, the box, the table, the explanation, the questions, the reflection and the live region. |
-| `data.js` | Every English string and its Mexican Spanish translation, for the shared language module. |
+| `data.js` | Every English string and its Mexican Spanish translation, for the shared language module, and the Lab check questions (`check`). |
 | `model.js` | The model: elements, molecules, reactions, the plan for starting amounts, the table, number formatting, explanations, spoken descriptions, predictions and questions. No page code. |
-| `lab.js` | The page: set up controls, the animation loop, drawing the box, the table, the explanation, the questions, printing and deep links. |
+| `lab.js` | The page: set up controls, the animation loop, drawing the box, the table, the explanation, the questions, printing and deep links. Answers the Lab check's `zsa-lrc:request-lab` event. |
+| `labcheck.js` | The Lab check (`?check=1`): fills the question data in `data.js` from `model.js` for each setup and hands it to the shared runner (`../shared/zsa-labcheck.js`, `../shared/zsa-labcheck.css`, `../shared/zsa-codes.js`). |
 | `lab.css` | Layout, colors and print styles, prefixed `zsa-lr-`. |
 
 ## Keyboard and screen readers
@@ -92,6 +108,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, field and radio label is at least 44 px.
 
 ## Changelog
+- 1.2.0: Lab check (`?check=1`): five questions with an LLC completion code (registry id 36). Only the Lab check issues a completion code. The visualizer is unchanged without `?check=1`.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.
 

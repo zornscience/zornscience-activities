@@ -550,6 +550,27 @@
     if (a !== null) settings.a = a;
     if (b !== null) settings.b = b;
   }());
+
+  // ---------- Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js) ----------
+  // The model, a setup and the page's own text formats. s = {rxn: "water" | "ammonia" | "hcl" | "co2", a, b}: the
+  // reaction and the starting moles (whole numbers 0 to 10). The setup always starts over, even when the settings
+  // match: it clears and unlocks the predictions and stops any run. The student still predicts and presses React all.
+  // Focus stays where it is.
+  root.addEventListener("zsa-lrc:request-lab", function (e) {
+    e.detail.receive({
+      model: M,
+      setup: function (s) {
+        window.clearTimeout(settleTimer);
+        clearPrediction();
+        settings = {rxn: s.rxn, a: s.a, b: s.b};
+        showSetup();
+        reset();
+        nudge();
+      },
+      // The text as the page prints it: M.mol gives "5 mol" and "0.5 mol"; M.name gives the formula, such as "H₂".
+      format: {name: function (f) { return M.name(f); }, mol: function (v) { return M.mol(v); }}
+    });
+  });
   showSetup();
   reset();
   resize();
