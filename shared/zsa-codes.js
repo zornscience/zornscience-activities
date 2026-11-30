@@ -105,6 +105,11 @@
       stats:[["luster", "Color and luster of Unknown C"], ["conduct", "Conductivity of Unknown C"], ["press", "Pressing Unknown C"],
         ["acid", "Unknown A in hydrochloric acid"], ["open", "Open circuit or no current"]],
       totals:[["luster"], ["conduct"], ["press"], ["acid"], ["open"]], items:[0, 1, 2, 3, 4]},
+    // The Chemical Bonding prefix is CHLC because CLC is the Collision Carts lab check.
+    {id:23, prefix:"CHLC", slug:"chemical-bonding-lab", setting:"Lab check", name:"Chemical Bonding Lab", maxItems:5,
+      stats:[["solid", "Solid conductivity"], ["water", "Dissolving and conducting"], ["melt", "Melting at 300 °C"],
+        ["solvent", "Like dissolves like"], ["press", "Malleable or brittle"]],
+      totals:[["solid"], ["water"], ["melt"], ["solvent"], ["press"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,

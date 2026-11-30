@@ -7,13 +7,11 @@
   if (root) root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
   function t(text, values) { return i18n ? i18n.text(text, values) : text.replace(/\{(\w+)\}/g, function (m, k) { return values && values[k] !== undefined ? values[k] : m; }); }
   var selected = 1, station = "appearance", phase = 0, busy = false, timer = null;
-  var elapsed = 0, temp = 25, peakTemp = 25, target = 300, heating = false, lifted = false, light = 50;
-  var samples = {
-    1: {appearance: "Shiny, silver-gray solid with a reflective metallic surface.", solid: "VERY HIGH", water: "An undissolved silver-gray solid remains at the bottom. The water stays clear.", cyclo: "The silver-gray solid remains undissolved; the solvent stays clear.", dissolved: false, conductivity: "NONE", press: "The solid flattens into a thin piece rather than crumbling. It is malleable."},
-    2: {appearance: "White, angular crystals. Facets reflect the light, but the sample has no metallic luster.", solid: "NONE", water: "The white crystals dissolve completely, leaving a clear, colorless solution.", cyclo: "The white crystals remain at the bottom. No visible dissolution.", dissolved: true, conductivity: "HIGH", press: "The crystals fracture into smaller angular pieces. The solid is brittle."},
-    3: {appearance: "White to off-white granules with a dull, powdery surface.", solid: "NONE", water: "The pale granules dissolve completely, leaving a clear, colorless solution.", cyclo: "The pale granules remain undissolved. The solvent stays clear.", dissolved: true, conductivity: "NONE", press: "The granules crumble into finer powder. The solid is brittle."},
-    4: {appearance: "Dark gray crystals with a violet cast and reflective facets.", solid: "NONE", water: "Only a small portion dissolves. Dark crystals remain under a faint yellow-brown liquid.", cyclo: "The dark crystals dissolve, producing a violet solution.", dissolved: false, conductivity: "NONE", press: "The dark crystals break into small fragments. The solid is brittle."}
-  };
+  var elapsed = 0, temp = 25, peakTemp = 25, heating = false, lifted = false, light = 50;
+  // The samples and temperatures come from model.js, so the lab and its Lab check (labcheck.js) share one copy.
+  var model;
+  if (root) root.dispatchEvent(new CustomEvent("zsa-bd:request-model", {detail:{receive:function (api) { model = api; }}}));
+  var samples = model.samples, melt = model.melt, target = melt.plate;
   var stations = {
     appearance: ["Appearance", "WATCH GLASS / INSPECTION LIGHT", "Sweep the light across the solid. Look for color, texture, and luster."],
     solid: ["Solid conductivity", "DIRECT-CONTACT CONDUCTIVITY TESTER", "Lower both probes so they touch the same solid and complete the test circuit."],
@@ -61,11 +59,11 @@
       [[1,350,180],[2,530,180],[3,350,220],[4,530,220]].forEach(function (a) {
         var n=a[0], x=a[1], y=a[2];
         s += label(String(n), x - 47, y + 5, "svg-dark");
-        if (n === 4 && peakTemp >= 184) s += label("VAPORIZED", x, y + 3, "svg-dark");
-        else if ((n === 1 && temp >= 232) || (n === 4 && temp >= 114)) s += '<ellipse cx="' + x + '" cy="' + y + '" rx="30" ry="8" fill="' + (n === 1 ? "url(#metal)" : "#34233c") + '" stroke="#9d9aa8"/>';
-        else if (n === 3 && peakTemp >= 203) s += '<path d="m' + (x-28) + ' ' + y + ' 12-8 24 3 20 9-33 5Z" fill="#9b6441" stroke="#c98e5b"/>';
+        if (n === 4 && peakTemp >= melt.iodineVaporizes) s += label("VAPORIZED", x, y + 3, "svg-dark");
+        else if ((n === 1 && temp >= melt.tinMelts) || (n === 4 && temp >= melt.iodineMelts)) s += '<ellipse cx="' + x + '" cy="' + y + '" rx="30" ry="8" fill="' + (n === 1 ? "url(#metal)" : "#34233c") + '" stroke="#9d9aa8"/>';
+        else if (n === 3 && peakTemp >= melt.lactoseBrowns) s += '<path d="m' + (x-28) + ' ' + y + ' 12-8 24 3 20 9-33 5Z" fill="#9b6441" stroke="#c98e5b"/>';
         else s += solid(n,x,y,.46);
-        if (n === 4 && temp > 80 && !lifted) s += '<g class="vapor" opacity=".45"><path d="M520 209q-17-20 0-35t0-35M540 210q14-20 0-36t0-35" fill="none" stroke="#b09acf" stroke-width="9" stroke-linecap="round"/></g>';
+        if (n === 4 && temp > melt.iodineSublimes && !lifted) s += '<g class="vapor" opacity=".45"><path d="M520 209q-17-20 0-35t0-35M540 210q14-20 0-36t0-35" fill="none" stroke="#b09acf" stroke-width="9" stroke-linecap="round"/></g>';
       });
     }
     s += '</g>';
@@ -154,11 +152,11 @@
     else solventControls();
   }
   function meltingObservation() {
-    if(temp<80) return t("All four portions remain solid as the foil boat warms.");
-    if(temp<114) return t("Unknown 4 gives off faint violet vapor as some of the solid sublimes. The other portions remain solid.");
-    if(temp<184) return t("Unknown 4 forms a dark liquid near 114 °C and gives off violet vapor. Unknowns 1, 2, and 3 remain solid.");
-    if(temp<203) return t("Unknown 4 has vaporized as heating passes about 184 °C. Unknowns 1, 2, and 3 remain solid.");
-    if(temp<232) return t("Unknown 3 softens and browns near 203 °C; decomposition accompanies the change. Unknown 4 melted first and has now vaporized. Unknowns 1 and 2 remain solid.");
+    if(temp<melt.iodineSublimes) return t("All four portions remain solid as the foil boat warms.");
+    if(temp<melt.iodineMelts) return t("Unknown 4 gives off faint violet vapor as some of the solid sublimes. The other portions remain solid.");
+    if(temp<melt.iodineVaporizes) return t("Unknown 4 forms a dark liquid near 114 °C and gives off violet vapor. Unknowns 1, 2, and 3 remain solid.");
+    if(temp<melt.lactoseBrowns) return t("Unknown 4 has vaporized as heating passes about 184 °C. Unknowns 1, 2, and 3 remain solid.");
+    if(temp<melt.tinMelts) return t("Unknown 3 softens and browns near 203 °C; decomposition accompanies the change. Unknown 4 melted first and has now vaporized. Unknowns 1 and 2 remain solid.");
     return t("Unknown 1 melts near 232 °C into a shiny liquid. Unknown 2 remains solid up to 300 °C. Unknown 3 has browned and decomposed; Unknown 4 melted first and then vaporized. The foil stays solid.");
   }
   function meltingControls() {
@@ -225,5 +223,8 @@
     else fallbackCopy();
   });
   function fallbackCopy(){$("share-url").focus();$("share-url").select();$("share-status").textContent=t("Select and copy the link using your device's copy command.");}
+  // Lab check (?check=1, labcheck.js): the model and a setup that picks the unknown and the station and starts a fresh
+  // portion, as the unknown and station buttons do. It never starts a test or fills in an answer.
+  root.addEventListener("zsa-bd:request-lab", function (e) { e.detail.receive({model: model, setup: function (s) { selected = s.sample; station = s.station; reset(); }}); });
   reset();
 }());
