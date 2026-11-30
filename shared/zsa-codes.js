@@ -96,6 +96,11 @@
       stats:[["balance", "Heated copper in water"], ["sign", "The sign of the temperature change"], ["mass", "Double the metal mass"],
         ["acid", "Acid and base"], ["cold", "A metal colder than the water"]],
       totals:[["balance"], ["sign"], ["mass"], ["acid"], ["cold"]], items:[0, 1, 2, 3, 4]},
+    // The Gravimetric Analysis prefix is GRLC because GLC is the Gas Laws and KMT Lab check.
+    {id:21, prefix:"GRLC", slug:"gravimetric-lab", setting:"Lab check", name:"Gravimetric Analysis", maxItems:5,
+      stats:[["mass", "Mass by difference"], ["constant", "Constant mass"], ["precip", "Mass of the precipitate"],
+        ["moles", "Moles from the mole ratio"], ["identify", "Identify the unknown"]],
+      totals:[["mass"], ["constant"], ["precip"], ["moles"], ["identify"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
