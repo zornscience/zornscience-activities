@@ -6,15 +6,20 @@
   // Student text goes through t(): full templates from data.js, with English as the fallback.
   var i18n;
   root.dispatchEvent(new CustomEvent('zsa:request-i18n', {detail:{receive:function (api) { i18n = api; }}}));
+  // The bench's words and numbers (model.js), shared with the Lab check.
+  var model;
+  root.dispatchEvent(new CustomEvent('zsa-mt:request-model', {detail:{receive:function (api) { model = api; }}}));
+  if (!model) return;
   function t(text, values) { return i18n ? i18n.text(text, values) : text.replace(/\{(\w+)\}/g, function (m, k) { return values && values[k] !== undefined ? values[k] : m; }); }
   var NS = 'http://www.w3.org/2000/svg';
   var sample = 'A', station = 'appearance', strikes = 0, contact = false;
   var acid = 'empty', elapsed = 0, paused = false, lastFrame = 0, generation = 0, timer = null;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // The long sentences for each sample. Its color, luster, press status and tester reading come from model.js.
   var samples = {
-    A: {appearance: 'Silvery gray with a bright metallic reflection as the light moves across the surface.', mechanical: 'The solid spreads into a flatter piece under pressure. It bends and flattens instead of shattering.', current: 'STRONG', led: '#9ae6a2', conductivity: 'The tester detects strong current through the solid. Both probes are in direct contact with the sample.'},
-    B: {appearance: 'Yellow with a dull surface. Moving the light produces little metallic reflection.', mechanical: 'The solid fractures into smaller yellow pieces. More pressure breaks those pieces further; it does not form a sheet.', current: 'NONE', led: '#3b4637', conductivity: 'No current is detected by this tester. Both probes are touching the solid, but the current indicator stays dark.'},
-    C: {appearance: 'Dark gray with shiny, reflective crystal faces. Look for the flash on individual faces as the light moves.', mechanical: 'The shiny solid fractures into sharp, smaller pieces. It is brittle even though its surface has metallic luster.', current: 'WEAK', led: '#668b58', conductivity: 'The sensitive tester detects weak current, much less than for Unknown A. This sample shows semiconductor behavior; real readings depend strongly on purity, doping, and probe contact.'}
+    A: {appearance: 'Silvery gray with a bright metallic reflection as the light moves across the surface.', mechanical: 'The solid spreads into a flatter piece under pressure. It bends and flattens instead of shattering.', led: '#9ae6a2', conductivity: 'The tester detects strong current through the solid. Both probes are in direct contact with the sample.'},
+    B: {appearance: 'Yellow with a dull surface. Moving the light produces little metallic reflection.', mechanical: 'The solid fractures into smaller yellow pieces. More pressure breaks those pieces further; it does not form a sheet.', led: '#3b4637', conductivity: 'No current is detected by this tester. Both probes are touching the solid, but the current indicator stays dark.'},
+    C: {appearance: 'Dark gray with shiny, reflective crystal faces. Look for the flash on individual faces as the light moves.', mechanical: 'The shiny solid fractures into sharp, smaller pieces. It is brittle even though its surface has metallic luster.', led: '#668b58', conductivity: 'The sensitive tester detects weak current, much less than for Unknown A. This sample shows semiconductor behavior; real readings depend strongly on purity, doping, and probe contact.'}
   };
   var titles = {appearance: 'Appearance', malleability: 'Malleability', conductivity: 'Conductivity', acid: 'Reaction with HCl'};
   var equipment = {appearance: 'WATCH GLASS / INSPECTION LIGHT', malleability: 'PORCELAIN MORTAR / PESTLE', conductivity: 'SOLID CONDUCTIVITY TESTER / PROBES', acid: 'TEST TUBE / PIPETTE / HCl WASTE'};
@@ -44,11 +49,10 @@
     setHidden(el('waste-stream'), acid !== 'disposing');
     setHidden(el('bubbles'), !(sample === 'A' && elapsed >= 35 && ['running','complete'].includes(acid)));
     el('reaction-progress').value = elapsed;
-    var seconds = Math.min(300, Math.floor(elapsed));
+    var seconds = Math.min(model.END, Math.floor(elapsed));
     el('clock').textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0') + ' / 05:00 · 20×';
-    var warming = sample === 'A' ? Math.max(0, Math.min(1, (elapsed - 35) / 220)) * 2.6 : 0;
-    el('temperature').textContent = (22 + warming).toFixed(1) + ' °C';
-    el('tube-solid').setAttribute('transform','translate(406 338) scale(' + (sample === 'A' ? .31 - .1 * Math.min(elapsed / 300, 1) : .31) + ')');
+    el('temperature').textContent = model.formatTemperature(model.acidTemperature(sample, elapsed));
+    el('tube-solid').setAttribute('transform','translate(406 338) scale(' + (sample === 'A' ? .31 - .1 * Math.min(elapsed / model.END, 1) : .31) + ')');
     var states = {empty:'EMPTY TUBE',pipetting:'PIPETTING ACID',ready:'3 mL HCl / READY FOR SOLID',adding:'ADDING FRESH SOLID',running:paused ? 'OBSERVATION PAUSED' : 'OBSERVING / 20× TIME',complete:'OBSERVATION COMPLETE',disposing:'POURING INTO WASTE',disposed:'WASTE COLLECTED'};
     el('scene-state').textContent = t(states[acid]);
     setAcidLocks();
@@ -77,14 +81,14 @@
     root.querySelectorAll('.solid-holder').forEach(cloneSolid); cloneSolid(el('tube-solid')); cloneSolid(el('falling-solid')); buildFragments();
     setHidden(el('fragments'), true); setHidden(el('flattened'), true); setHidden(el('mortar-solid'), false);
     el('press').disabled = false; el('press').textContent = t('Press with pestle'); el('fresh-mortar').disabled = false;
-    el('meter-value').textContent = t('OPEN'); el('meter-led').setAttribute('fill','#3b4637'); el('contact').textContent = t('Touch probes to solid');
+    el('meter-value').textContent = t(model.OPEN); el('meter-led').setAttribute('fill','#3b4637'); el('contact').textContent = t('Touch probes to solid');
     ['appearance','malleability','conductivity','acid'].forEach(function (key) { setHidden(el(key + '-scene'), key !== station); setHidden(el(key + '-controls'), key !== station); });
     el('station-title').textContent = t(titles[station]); el('sample-badge').textContent = t('UNKNOWN {sample}', {sample:sample}); el('equipment').textContent = t(equipment[station]);
     el('scene-title').textContent = t({appearance:'Appearance station, Unknown {sample}',malleability:'Malleability station, Unknown {sample}',conductivity:'Conductivity station, Unknown {sample}',acid:'Reaction with HCl station, Unknown {sample}'}[station], {sample:sample});
     el('scene-desc').textContent = t({appearance:'A solid on a glass watch glass under an inspection lamp.',malleability:'A solid inside a porcelain mortar with a pestle above it.',conductivity:'Two probes and a sensitive solid conductivity tester next to a solid sample.',acid:'A test tube in a wooden rack, a pipette, dilute hydrochloric acid, and a waste beaker.'}[station]);
     root.querySelectorAll('[data-sample]').forEach(function (btn) { btn.setAttribute('aria-pressed',String(btn.dataset.sample === sample)); });
     root.querySelectorAll('[data-station]').forEach(function (btn) { btn.setAttribute('aria-pressed',String(btn.dataset.station === station)); });
-    el('scene-state').textContent = t({appearance:'READY TO INSPECT',malleability:'FRESH SOLID IN MORTAR',conductivity:'PROBES DISCONNECTED',acid:'EMPTY TUBE'}[station]);
+    el('scene-state').textContent = t({appearance:'READY TO INSPECT',malleability:model.STATES.fresh,conductivity:'PROBES DISCONNECTED',acid:'EMPTY TUBE'}[station]);
     el('clock').textContent = t('FRESH PORTION');
     if (station === 'appearance') { el('light-angle').value = '50'; light(); }
     if (station === 'malleability') say(t('A fresh portion of Unknown {sample} is in the mortar. Press with the pestle and watch whether it flattens or fractures.', {sample:sample}));
@@ -106,20 +110,20 @@
   el('fresh-mortar').addEventListener('click',restore);
   el('press').addEventListener('click',function () {
     strikes++; root.classList.add('pressing'); el('press').disabled = true; el('fresh-mortar').disabled = true;
-    say(t('Applying pressure with the porcelain pestle…')); el('scene-state').textContent = t('TESTING MALLEABILITY');
+    say(t('Applying pressure with the porcelain pestle…')); el('scene-state').textContent = t(model.STATES.pressing);
     defer(function () {
       root.classList.remove('pressing'); setHidden(el('mortar-solid'), true);
       setHidden(el('flattened'), sample !== 'A'); setHidden(el('fragments'), sample === 'A');
       el('flattened').setAttribute('rx',String(65 + Math.min(strikes,3) * 10));
       el('flattened').setAttribute('ry',String(16 - Math.min(strikes,3) * 2));
       if (strikes > 1 && sample !== 'A') el('fragments').querySelectorAll('g > g').forEach(function (g) { g.setAttribute('transform','scale(.7)'); });
-      say(t(samples[sample].mechanical)); el('scene-state').textContent = t(sample === 'A' ? 'SOLID FLATTENS' : 'SOLID FRACTURES');
+      say(t(samples[sample].mechanical)); el('scene-state').textContent = t(model.SAMPLES[sample].press);
       el('press').disabled = strikes >= 3; el('press').textContent = t(strikes >= 3 ? 'Test complete' : 'Press again'); el('fresh-mortar').disabled = false;
     },reduced.matches ? 100 : 1950);
   });
   el('contact').addEventListener('click',function () {
     contact = !contact; root.classList.toggle('contacted',contact);
-    el('meter-value').textContent = t(contact ? samples[sample].current : 'OPEN'); el('meter-led').setAttribute('fill',contact ? samples[sample].led : '#3b4637');
+    el('meter-value').textContent = t(contact ? model.SAMPLES[sample].current : model.OPEN); el('meter-led').setAttribute('fill',contact ? samples[sample].led : '#3b4637');
     el('contact').textContent = t(contact ? 'Lift probes' : 'Touch probes to solid');
     el('scene-state').textContent = t(contact ? 'BOTH PROBES TOUCHING SOLID' : 'PROBES DISCONNECTED');
     say(t(contact ? samples[sample].conductivity : 'The probes are lifted. The circuit is open and the tester no longer detects current.'));
@@ -143,7 +147,7 @@
   el('fresh-tube').addEventListener('click',restore);
   function frame(now) {
     if (station === 'acid' && acid === 'running' && !paused && !document.hidden) {
-      if (lastFrame) elapsed = Math.min(300, elapsed + Math.min((now - lastFrame) / 1000, .1) * 20);
+      if (lastFrame) elapsed = Math.min(model.END, elapsed + Math.min((now - lastFrame) / 1000, .1) * model.SPEED);
       lastFrame = now;
       var oldStage = el('observation').textContent; var newStage = acidObservation();
       if (oldStage !== newStage) say(newStage);
@@ -152,10 +156,19 @@
         var phase = reduced.matches ? (j / 16) : ((elapsed / 32 + j / 16) % 1);
         b.setAttribute('cx',String(389 + (j * 13 % 34) + Math.sin(j + phase * 5) * 3)); b.setAttribute('cy',String(339 - phase * 66)); b.setAttribute('opacity',String(1 - phase * .7));
       });
-      if (elapsed >= 300) { acid = 'complete'; updateAcid(); say(t('Five-minute observation complete. {observation} Dispose of the mixture in HCl Waste.', {observation:acidObservation()})); }
+      if (elapsed >= model.END) { acid = 'complete'; updateAcid(); say(t('Five-minute observation complete. {observation} Dispose of the mixture in HCl Waste.', {observation:acidObservation()})); }
     } else lastFrame = 0;
     window.requestAnimationFrame(frame);
   }
   document.addEventListener('visibilitychange',function () { lastFrame = 0; });
+  // The Lab check (labcheck.js) reaches the lab through this one event, never a global. It gets the model (model.js),
+  // setup({sample, station}) and the temperature readout's formatting. setup chooses the unknown and the station and
+  // starts them fresh, exactly as pressing their buttons does (a pending animation is cancelled and an open acid run
+  // is dropped). The student still presses the lab's own buttons, so setup fills in no reading.
+  function labSetup(s) {
+    if (!model.SAMPLES[s.sample] || !titles[s.station]) return;
+    sample = s.sample; station = s.station; restore();
+  }
+  root.addEventListener('zsa-mt:request-lab',function (e) { e.detail.receive({model:model, setup:labSetup, format:{temperature:model.formatTemperature}}); });
   restore(); window.requestAnimationFrame(frame);
 }());

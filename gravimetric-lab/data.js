@@ -6,7 +6,6 @@
   if (!root) return;
   var i18n;
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Gravimetric Analysis", es:{
   // Header, instructions and share
   "Gravimetric Analysis": "Análisis gravimétrico",
@@ -196,7 +195,172 @@
   "About this simulation": "Acerca de esta simulación",
   "Based on U6.A2: Gravimetric Analysis of a Metal Carbonate. Equipment is illustrated to resemble real laboratory apparatus. Heating, cooling, filtration, and overnight settling are accelerated; temperatures and timings are procedural targets, not a heat-transfer model. The model assumes quantitative reaction and recovery after three washes. A 2.000 g sodium or potassium carbonate sample reacts with 125 mL of 0.200 M calcium chloride (excess). Lithium carbonate is excluded because its limited solubility makes complete dissolution in 200 mL water unreliable under these conditions. Residual moisture makes the first precipitate weighing too high; repeat drying until the mass is constant. The watch glass is excluded from the filter-paper-plus-solid balance measurement. No student data is recorded or stored.": "Basado en U6.A2: Análisis gravimétrico de un carbonato metálico. El equipo está ilustrado para parecerse a los aparatos reales de laboratorio. El calentamiento, el enfriamiento, la filtración y la sedimentación durante la noche están acelerados; las temperaturas y los tiempos son metas del procedimiento, no un modelo de transferencia de calor. El modelo supone una reacción y una recuperación cuantitativas después de tres lavados. Una muestra de 2.000 g de carbonato de sodio o de potasio reacciona con 125 mL de cloruro de calcio 0.200 M (en exceso). Se excluye el carbonato de litio porque su solubilidad limitada hace que no sea confiable disolverlo por completo en 200 mL de agua en estas condiciones. La humedad residual hace que la primera pesada del precipitado salga demasiado alta; repite el secado hasta que la masa sea constante. El vidrio de reloj no se incluye en la medición del papel filtro más el sólido en la balanza. No se registra ni se guarda ningún dato de los estudiantes.",
   "ZornScience · Gravimetric Analysis · Idealized model for learning ·": "ZornScience · Análisis gravimétrico · Modelo idealizado para aprender ·",
-  "Enable JavaScript to use this simulation.": "Activa JavaScript para usar esta simulación."
+  "Enable JavaScript to use this simulation.": "Activa JavaScript para usar esta simulación.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "Mass by difference": "Masa por diferencia",
+  "Press the action button 3 times and write down the balance reading for the empty crucible. Press it 4 more times (7 in all) and read the balance for crucible + carbonate. What is the mass of the dry carbonate?":
+    "Presiona el botón de acción 3 veces y anota la lectura de la balanza del crisol vacío. Presiónalo 4 veces más (7 en total) y lee la balanza con el crisol + carbonato. ¿Cuál es la masa del carbonato seco?",
+  "That is the reading for the crucible and the carbonate together. The balance also weighs the crucible, so subtract the empty crucible reading.":
+    "Esa es la lectura del crisol y el carbonato juntos. La balanza también pesa el crisol, así que resta la lectura del crisol vacío.",
+  "That is the empty crucible from Weigh empty crucible. Subtract it from the crucible + carbonate reading to get the carbonate alone.":
+    "Esa es la masa del crisol vacío de Pesa el crisol vacío. Réstala a la lectura del crisol + carbonato para obtener solo el carbonato.",
+  "Do not add the two readings. The carbonate is the extra mass, so subtract the empty crucible.":
+    "No sumes las dos lecturas. El carbonato es la masa que se agregó, así que resta el crisol vacío.",
+  "The balance reads {withSample} g with the carbonate and {empty} g without it. The carbonate is the difference: {withSample} - {empty} = {mass} g.":
+    "La balanza marca {withSample} g con el carbonato y {empty} g sin él. El carbonato es la diferencia: {withSample} - {empty} = {mass} g.",
+  // Lab check, question 2
+  "Constant mass": "Masa constante",
+  "Press Cool & weigh paper + solid, then Dry, cool & reweigh. How much mass did the paper and solid lose between the first and second readings?":
+    "Presiona Enfría y pesa papel + sólido y luego Seca, enfría y vuelve a pesar. ¿Cuánta masa perdieron el papel y el sólido entre la primera y la segunda lectura?",
+  "The two readings are not the same yet. A lower second reading means water was still in the solid. Subtract the second reading from the first.":
+    "Las dos lecturas todavía no son iguales. Una segunda lectura menor significa que todavía había agua en el sólido. Resta la segunda lectura a la primera.",
+  "That is the second balance reading, not the change. Subtract it from the first reading.":
+    "Esa es la segunda lectura de la balanza, no el cambio. Réstala a la primera lectura.",
+  "That is the mass of the filter paper. The change is the first reading minus the second reading.":
+    "Esa es la masa del papel filtro. El cambio es la primera lectura menos la segunda.",
+  "The first weighing was {first} g and the second was {constant} g. The solid lost {water} g of water. A lower reading means water was still present, so you dry and weigh again until two readings in a row agree.":
+    "La primera pesada fue de {first} g y la segunda de {constant} g. El sólido perdió {water} g de agua. Una lectura menor significa que todavía había agua, así que secas y vuelves a pesar hasta que dos lecturas seguidas coincidan.",
+  // Lab check, question 3
+  "Mass of the precipitate": "Masa del precipitado",
+  "The dry filter paper has a mass of {paper} g. Press the action button 3 times, until two readings in a row match. What is the mass of CaCO₃?":
+    "El papel filtro seco tiene una masa de {paper} g. Presiona el botón de acción 3 veces, hasta que dos lecturas seguidas coincidan. ¿Cuál es la masa de CaCO₃?",
+  "That is the paper and solid together. Subtract the mass of the filter paper.":
+    "Esa es la masa del papel y el sólido juntos. Resta la masa del papel filtro.",
+  "That uses the first weighing, which still had water in it. Use the constant mass, where two readings in a row match.":
+    "Eso usa la primera pesada, que todavía tenía agua. Usa la masa constante, cuando dos lecturas seguidas coinciden.",
+  "That is the mass of the carbonate you started with. The question asks for the mass of CaCO₃ that formed, so use the final balance reading.":
+    "Esa es la masa del carbonato con el que empezaste. La pregunta pide la masa de CaCO₃ que se formó, así que usa la lectura final de la balanza.",
+  "Constant mass is reached when two readings in a row match: {constant} g. Take away the filter paper: {constant} - {paper} = {precip} g of CaCO₃.":
+    "Se llega a masa constante cuando dos lecturas seguidas coinciden: {constant} g. Quita el papel filtro: {constant} - {paper} = {precip} g de CaCO₃.",
+  // Lab check, question 4
+  "Moles from the mole ratio": "Moles a partir de la relación molar",
+  "The dry filter paper is {paper} g and CaCO₃ is {caco3} g/mol. Press the action button 3 times to reach constant mass. How many moles of carbonate were in the sample? One mole of M₂CO₃ makes one mole of CaCO₃.":
+    "El papel filtro seco tiene una masa de {paper} g y la masa molar del CaCO₃ es {caco3} g/mol. Presiona el botón de acción 3 veces para llegar a masa constante. ¿Cuántos moles de carbonato había en la muestra? Un mol de M₂CO₃ forma un mol de CaCO₃.",
+  "That uses the paper and solid together. Subtract the filter paper first, then divide by the molar mass.":
+    "Eso usa el papel y el sólido juntos. Primero resta el papel filtro y luego divide entre la masa molar.",
+  "That divides the carbonate sample mass by the molar mass of CaCO₃. Use the mass of CaCO₃ that formed.":
+    "Eso divide la masa de la muestra de carbonato entre la masa molar del CaCO₃. Usa la masa de CaCO₃ que se formó.",
+  "The mole ratio is 1 to 1, not 2 to 1. One mole of M₂CO₃ makes one mole of CaCO₃.":
+    "La relación molar es 1 a 1, no 2 a 1. Un mol de M₂CO₃ forma un mol de CaCO₃.",
+  "CaCO₃ = {constant} - {paper} = {precip} g. Moles of CaCO₃ = {precip} g / {caco3} g/mol = {nCaCO3} mol. The ratio is 1 to 1, so the sample held {nCaCO3} mol of carbonate.":
+    "CaCO₃ = {constant} - {paper} = {precip} g. Moles de CaCO₃ = {precip} g / {caco3} g/mol = {nCaCO3} mol. La relación es 1 a 1, así que la muestra tenía {nCaCO3} mol de carbonato.",
+  // Lab check, question 5
+  "Identify the unknown": "Identifica la muestra desconocida",
+  "The dry filter paper is {paper} g, the sample was {sampleMass} g and CaCO₃ is {caco3} g/mol. Press the action button 3 times to reach constant mass. What is the molar mass of the carbonate? Compare it with Li₂CO₃ ({li}), Na₂CO₃ ({na}) and K₂CO₃ ({k} g/mol).":
+    "El papel filtro seco tiene una masa de {paper} g, la muestra era de {sampleMass} g y la masa molar del CaCO₃ es {caco3} g/mol. Presiona el botón de acción 3 veces para llegar a masa constante. ¿Cuál es la masa molar del carbonato? Compárala con la de Li₂CO₃ ({li}), Na₂CO₃ ({na}) y K₂CO₃ ({k} g/mol).",
+  "That leaves the filter paper in the precipitate mass, so the moles come out too high and the molar mass too low. Subtract the paper.":
+    "Eso deja el papel filtro en la masa del precipitado, así que los moles salen demasiado altos y la masa molar demasiado baja. Resta el papel.",
+  "That uses the first weighing, which still had {water} g of water. Use the constant mass, where two readings in a row match.":
+    "Eso usa la primera pesada, que todavía tenía {water} g de agua. Usa la masa constante, cuando dos lecturas seguidas coinciden.",
+  "The mole ratio is 1 to 1. Do not double the moles of CaCO₃.":
+    "La relación molar es 1 a 1. No dupliques los moles de CaCO₃.",
+  "CaCO₃ = {constant} - {paper} = {precip} g, which is {nCaCO3} mol. Molar mass = {sampleMass} g / {nCaCO3} mol = {mm} g/mol. That matches K₂CO₃ ({k} g/mol), so Unknown B is potassium carbonate.":
+    "CaCO₃ = {constant} - {paper} = {precip} g, que son {nCaCO3} mol. Masa molar = {sampleMass} g / {nCaCO3} mol = {mm} g/mol. Coincide con el K₂CO₃ ({k} g/mol), así que la muestra desconocida B es carbonato de potasio."
 }};
-  i18n.configure(copy);
+  if (i18n) i18n.configure(copy);
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js, through the
+  // zsa-gv:request-lab event in lab.js) and its balance format, so no answer is written here. Each wrong choice is a
+  // common mistake. setup is {unknown: "Na" or "K", step: how many of the 23 steps are already done}. The question ids
+  // and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, GRLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "mass", title: "Mass by difference", setup: {unknown: "Na", step: 0},
+        question: "Press the action button 3 times and write down the balance reading for the empty crucible. Press it 4 more times (7 in all) and read the balance for crucible + carbonate. What is the mass of the dry carbonate?",
+        choices: [["right", "{mass} g", null], ["total", "{withSample} g", "total"], ["empty", "{empty} g", "empty"], ["sum", "{sum} g", "sum"]],
+        feedback: {
+          total: "That is the reading for the crucible and the carbonate together. The balance also weighs the crucible, so subtract the empty crucible reading.",
+          empty: "That is the empty crucible from Weigh empty crucible. Subtract it from the crucible + carbonate reading to get the carbonate alone.",
+          sum: "Do not add the two readings. The carbonate is the extra mass, so subtract the empty crucible."
+        },
+        explanation: "The balance reads {withSample} g with the carbonate and {empty} g without it. The carbonate is the difference: {withSample} - {empty} = {mass} g."},
+      {id: "constant", title: "Constant mass", setup: {unknown: "Na", step: 19},
+        question: "Press Cool & weigh paper + solid, then Dry, cool & reweigh. How much mass did the paper and solid lose between the first and second readings?",
+        choices: [["right", "{water} g", null], ["zero", "{zero} g", "zero"], ["second", "{constant} g", "second"], ["paper", "{paper} g", "paper"]],
+        feedback: {
+          zero: "The two readings are not the same yet. A lower second reading means water was still in the solid. Subtract the second reading from the first.",
+          second: "That is the second balance reading, not the change. Subtract it from the first reading.",
+          paper: "That is the mass of the filter paper. The change is the first reading minus the second reading."
+        },
+        explanation: "The first weighing was {first} g and the second was {constant} g. The solid lost {water} g of water. A lower reading means water was still present, so you dry and weigh again until two readings in a row agree."},
+      {id: "precip", title: "Mass of the precipitate", setup: {unknown: "Na", step: 19},
+        question: "The dry filter paper has a mass of {paper} g. Press the action button 3 times, until two readings in a row match. What is the mass of CaCO₃?",
+        choices: [["right", "{precip} g", null], ["withPaper", "{constant} g", "withPaper"], ["first", "{precipFirst} g", "first"], ["sample", "{sampleMass} g", "sample"]],
+        feedback: {
+          withPaper: "That is the paper and solid together. Subtract the mass of the filter paper.",
+          first: "That uses the first weighing, which still had water in it. Use the constant mass, where two readings in a row match.",
+          sample: "That is the mass of the carbonate you started with. The question asks for the mass of CaCO₃ that formed, so use the final balance reading."
+        },
+        explanation: "Constant mass is reached when two readings in a row match: {constant} g. Take away the filter paper: {constant} - {paper} = {precip} g of CaCO₃."},
+      {id: "moles", title: "Moles from the mole ratio", setup: {unknown: "Na", step: 19},
+        question: "The dry filter paper is {paper} g and CaCO₃ is {caco3} g/mol. Press the action button 3 times to reach constant mass. How many moles of carbonate were in the sample? One mole of M₂CO₃ makes one mole of CaCO₃.",
+        choices: [["right", "{nCaCO3} mol", null], ["noPaper", "{nNoPaper} mol", "noPaper"], ["sample", "{nSample} mol", "sample"], ["double", "{nDouble} mol", "double"]],
+        feedback: {
+          noPaper: "That uses the paper and solid together. Subtract the filter paper first, then divide by the molar mass.",
+          sample: "That divides the carbonate sample mass by the molar mass of CaCO₃. Use the mass of CaCO₃ that formed.",
+          double: "The mole ratio is 1 to 1, not 2 to 1. One mole of M₂CO₃ makes one mole of CaCO₃."
+        },
+        explanation: "CaCO₃ = {constant} - {paper} = {precip} g. Moles of CaCO₃ = {precip} g / {caco3} g/mol = {nCaCO3} mol. The ratio is 1 to 1, so the sample held {nCaCO3} mol of carbonate."},
+      {id: "identify", title: "Identify the unknown", setup: {unknown: "K", step: 19},
+        question: "The dry filter paper is {paper} g, the sample was {sampleMass} g and CaCO₃ is {caco3} g/mol. Press the action button 3 times to reach constant mass. What is the molar mass of the carbonate? Compare it with Li₂CO₃ ({li}), Na₂CO₃ ({na}) and K₂CO₃ ({k} g/mol).",
+        choices: [["right", "{mm} g/mol", null], ["noPaper", "{mmNoPaper} g/mol", "noPaper"], ["first", "{mmFirst} g/mol", "first"], ["half", "{mmHalf} g/mol", "half"]],
+        feedback: {
+          noPaper: "That leaves the filter paper in the precipitate mass, so the moles come out too high and the molar mass too low. Subtract the paper.",
+          first: "That uses the first weighing, which still had {water} g of water. Use the constant mass, where two readings in a row match.",
+          half: "The mole ratio is 1 to 1. Do not double the moles of CaCO₃."
+        },
+        explanation: "CaCO₃ = {constant} - {paper} = {precip} g, which is {nCaCO3} mol. Molar mass = {sampleMass} g / {nCaCO3} mol = {mm} g/mol. That matches K₂CO₃ ({k} g/mol), so Unknown B is potassium carbonate."}
+    ]
+  };
+  // The runner gets the check in the page language. Only text with words in it is looked up: a choice such as
+  // "{mass} g" or "{mm} g/mol" is a number and a unit, the same in both languages.
+  function words(value) { return /[A-Za-z]{2,}/.test(value.replace(/\{\w+\}/g, "").replace(/\b(g\/mol|mol|g)\b/g, "")); }
+  function text(value) { return i18n && words(value) ? i18n.text(value) : value; }
+  var labels = {};
+  Object.keys(check.labels).forEach(function (k) { labels[k] = text(check.labels[k]); });
+  var localized = {labels: labels, questions: check.questions.map(function (q) {
+    var feedback = {};
+    Object.keys(q.feedback).forEach(function (k) { feedback[k] = text(q.feedback[k]); });
+    return {id: q.id, title: text(q.title), setup: q.setup, question: text(q.question),
+      choices: q.choices.map(function (c) { return [c[0], text(c[1]), c[2]]; }), feedback: feedback, explanation: text(q.explanation)};
+  })};
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: localized}); });
 }());
