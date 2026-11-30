@@ -6,3 +6,4 @@
 
 /* Compact single-line activity identity. */
 .clock .zsa-th-brand{min-width:40px;min-height:40px}.clock .zsa-th-brand img{width:40px;height:auto}.clock .zsa-th-identity{gap:10px}
+.clock .labcheck-mount{margin-top:22px;min-width:0}.clock .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:12px}.clock .zsa-labcheck h2{font-size:1.15rem}

@@ -64,3 +64,13 @@ body:has(.thermo){background:#edf2f7}.thermo{--zsa-blue:#2457d6;--zsa-navy:#102d
 html[lang="es-MX"] .thermo .layout aside:before{content:"CONTROLES DEL LABORATORIO"}
 
 .thermo aside h2.zsa-h3{line-height:1.25}
+
+/* Lab check (../shared/zsa-labcheck.css): below the explanation panel, above About the model. The lab's own label and
+   input rules are for its controls, so the check's choices and code box get their shared look back. */
+.thermo .labcheck-mount{margin:0 0 20px;min-width:0}.thermo .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:15px;background:#fff}
+.thermo .zsa-labcheck summary{font-size:15px;color:#102d4f}.thermo .zsa-labcheck h2{font-size:1.15rem;margin:8px 0}
+.thermo .zsa-labcheck-choices legend{font-size:15px;color:#102d4f;line-height:1.5}
+.thermo .zsa-labcheck-choice{display:flex;margin:6px 0;font-size:15px;font-weight:400;color:#25445f;line-height:1.5}
+.thermo .zsa-labcheck-choice input{width:18px;height:18px;min-height:0;margin:0;padding:0}
+.thermo .zsa-labcheck-feedback{font-size:15px;line-height:1.6}
+.thermo .zsa-labcheck-completion label{margin-top:12px}.thermo .zsa-labcheck-code{width:26ch;max-width:100%;font-size:16px;font-weight:600;color:#102d4f}

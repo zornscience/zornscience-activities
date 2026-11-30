@@ -4150,6 +4150,22 @@ Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, D
 
 shared labels word for word; lab words: muestra desconocida, conductímetro, puntas, sonda, NULA / ALTA / MUY ALTA / ABIERTO, parrilla, EN LA MESA, disolvente no polar, maleable, quebradizo, mar de electrones, lo semejante disuelve a lo semejante; "marca" for what the tester reads. New term: sólido iónico / sólido molecular (sources: UNAM Facultad de Química course material amyd.quimica.unam.mx; UNAM "13 Líquidos y sólidos" notes epaginapersonal.unam.mx; OpenStax Química 2e 10.5).
 
+### Electrochemistry Cell Builder lab check (electrochemistry-lab 1.5.0)
+
+Shared labels as the Gas lab pilot. Lab words: Avanzar un paso, Iniciar la celda, vaso de precipitados, puente salino, potencial de reducción, fuente de poder, voltímetro, conteos de partículas, átomos de Zn perdidos / átomos de Ag depositados; Más de 0.46 V, magnitud de E°, sentido inverso. No new science terms.
+
+### Net Ionic Reactions Lab check (net-ionic-lab 1.2.0)
+
+Shared Lab check labels word for word. Lab words: Mezclar reactivos, Mezclado, Mostrar la química, vaso de precipitados, recubrimiento, tira de zinc, café rojizo, No hay reacción iónica neta. Terms in file: ecuación iónica neta, ecuación molecular, ion espectador, desplaza. Plain wording: Balanceo y estados físicos, ion metálico, espera a que diga Mezclado. No new science terms.
+
+### Equilibrium Sandbox lab check (equilibrium-lab 1.4.0)
+
+tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuadro); slider = el control deslizante Volumen / Temperatura; Home / End = la tecla Inicio (Home) / Fin (End); substance menu = el menú Agregar o quitar sustancia; rate panel = el panel de velocidades; Reverse / Forward = Inversa / Directa (the lab's own labels); la Kc, el Qc; bottom of Qc = el denominador de Qc. Titles: Agrega reactivo, Comprime el recipiente, Calienta la reacción, Equilibrio dinámico, Constante o cociente. No new science terms.
+
+### Iodine Clock Lab check (iodine-clock-lab 1.2.0)
+
+status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.

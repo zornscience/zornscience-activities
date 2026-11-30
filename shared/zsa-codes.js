@@ -110,6 +110,25 @@
       stats:[["solid", "Solid conductivity"], ["water", "Dissolving and conducting"], ["melt", "Melting at 300 °C"],
         ["solvent", "Like dissolves like"], ["press", "Malleable or brittle"]],
       totals:[["solid"], ["water"], ["melt"], ["solvent"], ["press"]], items:[0, 1, 2, 3, 4]},
+    {id:24, prefix:"NLC", slug:"net-ionic-lab", setting:"Lab check", name:"Net Ionic Reactions", maxItems:5,
+      stats:[["silver", "A precipitate forms"], ["none", "A color change, no reaction"], ["single", "A metal displaces a metal ion"],
+        ["balance", "Balance and states"], ["spectator", "Spectator ions"]],
+      totals:[["silver"], ["none"], ["single"], ["balance"], ["spectator"]], items:[0, 1, 2, 3, 4]},
+    // The Electrochemistry prefix is ELLC because ELC is the Equipotential lab check.
+    {id:25, prefix:"ELLC", slug:"electrochemistry-lab", setting:"Lab check", name:"Electrochemistry Cell Builder", maxItems:5,
+      stats:[["voltage", "Cell voltage"], ["anode", "Anode and cathode"], ["atoms", "Atoms lost and gained"],
+        ["reverse", "Running a cell in reverse"], ["bridge", "The salt bridge"]],
+      totals:[["voltage"], ["anode"], ["atoms"], ["reverse"], ["bridge"]], items:[0, 1, 2, 3, 4]},
+    // The Equilibrium Sandbox prefix is EQLC because ELC is kept for the Equipotential lab.
+    {id:26, prefix:"EQLC", slug:"equilibrium-lab", setting:"Lab check", name:"Equilibrium Sandbox", maxItems:5,
+      stats:[["reactant", "Add reactant"], ["squeeze", "Squeeze the vessel"], ["heat", "Heat the reaction"],
+        ["rates", "Dynamic equilibrium"], ["kcvol", "Constant or quotient"]],
+      totals:[["reactant"], ["squeeze"], ["heat"], ["rates"], ["kcvol"]], items:[0, 1, 2, 3, 4]},
+    // The Iodine Clock prefix is IOLC because ILC is the Inclined Plane lab check.
+    {id:27, prefix:"IOLC", slug:"iodine-clock-lab", setting:"Lab check", name:"Iodine Clock", maxItems:5,
+      stats:[["dilution", "Diluting the stock"], ["half", "Less iodate, longer wait"], ["warm", "A warm bath"],
+        ["ice", "An ice bath and mixing"], ["challenge", "Beat the 20-second clock"]],
+      totals:[["dilution"], ["half"], ["warm"], ["ice"], ["challenge"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
