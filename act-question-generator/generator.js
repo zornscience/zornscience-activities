@@ -1,10 +1,31 @@
 (function () {
   "use strict";
   var root = document.querySelector('[data-zsa-activity="act-question-generator"]');
-  var bank, createDeck;
-  root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: function (data) { bank = data; }}}));
+  // Each subject's questions are in their own file (bank-english.js, bank-math.js, bank-science.js), loaded the
+  // first time the subject is chosen. A loaded file answers this event once with its subject and questions.
+  var bank = {english: null, math: null, science: null}, createDeck, loading = {};
+  function receive(name, questions) { if (Object.prototype.hasOwnProperty.call(bank, name)) bank[name] = questions; }
   root.dispatchEvent(new CustomEvent("zsa-generator-deck", {detail: {receive: function (factory) { createDeck = factory; }}}));
   var deck = createDeck(bank);
+  var version = document.querySelector('meta[name="zsa-version"]').getAttribute('content');
+  // done(ok) runs at once if the subject is already here, or when its file has loaded (ok false if it could not).
+  function load(name, done) {
+    if (bank[name]) { done(true); return; }
+    if (loading[name]) { loading[name].push(done); return; }
+    loading[name] = [done];
+    var script = document.createElement('script');
+    function finish() {
+      root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: receive}}));
+      script.remove();
+      var waiting = loading[name];
+      delete loading[name];
+      waiting.forEach(function (callback) { callback(!!bank[name]); });
+    }
+    script.addEventListener('load', finish);
+    script.addEventListener('error', finish);
+    script.src = 'bank-' + name + '.js?v=' + version;
+    document.head.appendChild(script);
+  }
   var subject = null, current = null, selected = null, revealed = false;
   var names = {english: 'English', math: 'Math', science: 'Science'};
   function el(id) { return document.getElementById(id); }
@@ -64,12 +85,29 @@
     el('check').disabled = true; el('reveal').disabled = true;
     el('reveal').textContent = 'Answer shown'; el('reveal').setAttribute('aria-expanded', 'true');
   }
+  function press(name) {
+    document.querySelectorAll('[data-subject]').forEach(function (item) { item.setAttribute('aria-pressed', String(item.dataset.subject === name)); });
+  }
+  // wanted: the subject chosen last, which may still be loading.
+  var wanted = null;
   document.querySelectorAll('[data-subject]').forEach(function (button) {
     button.addEventListener('click', function () {
-      if (subject === button.dataset.subject) return;
-      subject = button.dataset.subject;
-      document.querySelectorAll('[data-subject]').forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
-      draw(true);
+      var name = button.dataset.subject;
+      if (wanted === name) return;
+      wanted = name;
+      press(name);
+      if (!bank[name]) el('session-status').textContent = 'Loading ' + names[name] + ' questions…';
+      load(name, function (ok) {
+        if (wanted !== name) return;
+        if (!ok) {
+          wanted = subject;
+          press(subject);
+          el('session-status').textContent = 'The ' + names[name] + ' questions could not load. Check your connection and choose ' + names[name] + ' again.';
+          return;
+        }
+        subject = name;
+        draw(true);
+      });
     });
   });
   el('next').addEventListener('click', function () { if (subject) draw(true); });
