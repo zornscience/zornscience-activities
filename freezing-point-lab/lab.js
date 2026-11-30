@@ -424,7 +424,14 @@
     return p;
   }
   const MSG = data.messages;
-  function message(result, values) { return {ok: result.ok, text: t(MSG[result.key], values || {})}; }
+  // Feedback keeps its message key and a function for its values, and is translated each time it is read, so it
+  // follows the language toggle. extra adds a second message (the freezing-point hint after two tries).
+  function message(result, values) {
+    return {ok: result.ok, extra: null, get text() {
+      const v = values ? values() : {};
+      return t(MSG[result.key], v) + (this.extra ? " " + t(MSG[this.extra], v) : "");
+    }};
+  }
 
   // Step 1: what is in each tube, a short background and the prediction.
   function stepPredict(task) {
@@ -488,6 +495,7 @@
       const input = el("input", {type: "text", inputmode: "decimal", autocomplete: "off", spellcheck: "false", class: "zsa-fpd-input", id: "zsa-fpd-fp-" + id,
         "data-zsa-key": "fp:" + id, "aria-label": t("Freezing point of {sample} in °C", {sample: name(id)}), "aria-describedby": row.result ? "zsa-fpd-fpfb-" + id : null}, cell);
       input.value = row.text;
+      if (fpRight(id)) input.readOnly = true;
       input.addEventListener("input", () => { row.text = input.value; });
       input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkFp(id); } });
       el("span", {class: "zsa-fpd-unitlabel", "aria-hidden": "true"}, cell, "°C");
@@ -500,9 +508,9 @@
     const row = state.fp[id], tr = trialOf(id);
     const r = model.judgeFreezing(tr, row.text);
     if (!r.ok) row.tries += 1;
-    const values = {sample: name(id), dip: deg(tr.dipReading), start: deg(tr.startReading), end: deg(tr.endReading), fp: deg(tr.freezingPoint), time: tr.freezeTime};
+    const values = () => ({sample: name(id), dip: deg(tr.dipReading), start: deg(tr.startReading), end: deg(tr.endReading), fp: deg(tr.freezingPoint), time: tr.freezeTime});
     row.result = message(r, values);
-    if (!r.ok && row.tries >= 2) row.result.text += " " + t(MSG["freeze-show"], values);
+    if (!r.ok && row.tries >= 2) row.result.extra = "freeze-show";
     if (r.ok) row.text = deg(tr.freezingPoint);
     if (state.current !== id) { state.current = id; drawBench(false); }
     drawTask();
@@ -553,6 +561,7 @@
       const di = el("input", {type: "text", inputmode: "decimal", autocomplete: "off", spellcheck: "false", class: "zsa-fpd-input", id: "zsa-fpd-drop-" + id, "data-zsa-key": "drop:" + id,
         "aria-describedby": d.result ? "zsa-fpd-dropfb-" + id : null}, dl);
       di.value = d.text;
+      if (d.result && d.result.ok) di.readOnly = true;
       di.addEventListener("input", () => { d.text = di.value; });
       if (d.result) feedback(sec, d.result, "zsa-fpd-dropfb-" + id);
       // Particles per formula unit
@@ -564,6 +573,7 @@
         const lab = el("label", {class: "zsa-fpd-choice zsa-fpd-choice--small"}, set);
         const input = el("input", {type: "radio", name: "zsa-fpd-part-" + id, value: String(n), "data-zsa-key": "particles:" + id + ":" + n}, lab);
         input.checked = pr.value === n;
+        if (pr.result && pr.result.ok) input.disabled = true;
         input.addEventListener("change", () => { pr.value = n; });
         el("span", {}, lab, String(n));
       });
@@ -578,6 +588,7 @@
         const ri = el("input", {type: "text", inputmode: "decimal", autocomplete: "off", spellcheck: "false", class: "zsa-fpd-input", id: "zsa-fpd-ratio-" + id, "data-zsa-key": "ratio:" + id,
           "aria-describedby": ra.result ? "zsa-fpd-ratiofb-" + id : null}, rl);
         ri.value = ra.text;
+        if (ra.result && ra.result.ok) ri.readOnly = true;
         ri.addEventListener("input", () => { ra.text = ri.value; });
         if (ra.result) feedback(sec, ra.result, "zsa-fpd-ratiofb-" + id);
       }
@@ -590,7 +601,7 @@
     let wrong = 0, firstWrong = null;
     SOLUTE_IDS.forEach(id => {
       const tr = trialOf(id), drop = dropValue(id);
-      const values = {sample: name(id), w: deg(w), fp: deg(tr.freezingPoint), drop: num1(drop), sugar: num1(sugar), ratio: num1(model.ratioOf(drop, sugar) || 0)};
+      const values = () => ({sample: name(id), w: deg(w), fp: deg(tr.freezingPoint), drop: num1(drop), sugar: num1(sugar), ratio: num1(model.ratioOf(drop, sugar) || 0)});
       const d = model.judgeDrop(w, tr.freezingPoint, state.drop[id].text);
       state.drop[id].result = message(d, values);
       if (!d.ok) { wrong += 1; firstWrong = firstWrong || "drop:" + id; }
@@ -663,10 +674,12 @@
       ["mass", "The mass of solute. More grams of solute means a bigger drop."],
       ["ions-only", "Only ions lower the freezing point. Sugar does not change it."],
       ["kind", "The kind of element in the solute. Chlorine lowers the freezing point the most."]];
+    const locked = !!(state.conclusionResult && state.conclusionResult.ok);
     options.forEach(([value, label]) => {
       const lab = el("label", {class: "zsa-fpd-choice"}, set);
       const input = el("input", {type: "radio", name: "zsa-fpd-conclude", value, "data-zsa-key": "conclude:" + value}, lab);
       input.checked = state.conclusion === value;
+      if (locked) input.disabled = true;
       input.addEventListener("change", () => { state.conclusion = value; });
       el("span", {}, lab, t(label));
     });
@@ -675,7 +688,7 @@
     button(t("Check my conclusion"), "check", {"data-zsa-key": "check-conclude", class: "zsa-btn zsa-btn--primary"}, row, () => {
       const tr = trialOf("sucrose");
       const r = model.judgeConclusion(state.conclusion);
-      state.conclusionResult = message(r, {grams: tr.grams.toFixed(2), sugar: num1(dropValue("sucrose")), salt: num1(dropValue("nacl")), cacl2: num1(dropValue("cacl2"))});
+      state.conclusionResult = message(r, () => ({grams: tr.grams.toFixed(2), sugar: num1(dropValue("sucrose")), salt: num1(dropValue("nacl")), cacl2: num1(dropValue("cacl2"))}));
       if (r.ok) unlock(5);
       drawTask(); drawTrack();
       announce(state.conclusionResult.text);
@@ -708,7 +721,7 @@
       el("label", {for: "zsa-fpd-a" + i, class: "zsa-fpd-small"}, sec, t("Sentence starter: {starter}", {starter: t(q.starter, v)}));
       const area = el("textarea", {id: "zsa-fpd-a" + i, rows: "4", class: "zsa-fpd-area", "data-zsa-key": "answer:" + i}, sec);
       area.value = state.answers[i];
-      area.addEventListener("input", () => { state.answers[i] = area.value; });
+      area.addEventListener("input", () => { state.answers[i] = area.value; drawData(); });
       const row = el("div", {class: "zsa-fpd-row"}, sec);
       button(t(state.seen[i] ? "Hide the sample answer" : "Compare with a sample answer"), "eye", {"data-zsa-key": "show:" + i, "aria-expanded": state.seen[i] ? "true" : "false", "aria-controls": "zsa-fpd-m" + i}, row, () => {
         if (!state.seen[i] && state.answers[i].trim().length < 20) { announce(t("Write your own answer first. Then compare.")); area.focus(); return; }
@@ -719,7 +732,10 @@
       const m = el("div", {class: "zsa-fpd-modelans", id: "zsa-fpd-m" + i}, sec);
       if (state.seen[i]) { el("p", {class: "zsa-fpd-modeltag"}, m, t("Sample answer")); el("p", {}, m, t(q.model, v)); }
     });
-    kit.dataPanel(task, {prefix: "zsa-fpd", t, rows: dataRows(), button});
+    // Rebuilt as the reflection answers change, so Copy my data and its table always match the boxes.
+    const dataHost = el("div", {}, task);
+    function drawData() { dataHost.replaceChildren(); kit.dataPanel(dataHost, {prefix: "zsa-fpd", t, rows: dataRows(), button}); }
+    drawData();
     const more = el("div", {class: "zsa-fpd-row"}, task);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
       startNew();

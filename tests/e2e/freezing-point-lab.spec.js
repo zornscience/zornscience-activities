@@ -152,6 +152,10 @@ for (const lang of ["en", "es"]) {
     await expect(key(page, "next:4")).toBeFocused();
     await expect(page.locator(".zsa-fpd-equation")).toHaveCount(3);
     await expect(key(page, "check-drops")).toHaveCount(0);
+    // Checked answers are locked once the check button is gone.
+    await expect(page.locator("#zsa-fpd-drop-nacl")).toHaveAttribute("readonly", "");
+    await expect(page.locator("#zsa-fpd-ratio-cacl2")).toHaveAttribute("readonly", "");
+    await expect(key(page, "particles:cacl2:1")).toBeDisabled();
     // Step 4: a wrong conclusion uses the student's own data, then the right one.
     await key(page, "next:4").click();
     await expect(page.locator(".zsa-fpd-bars title")).toContainText("1.2");
@@ -164,6 +168,7 @@ for (const lang of ["en", "es"]) {
     await key(page, "conclude:particles").check();
     await key(page, "check-conclude").click();
     await expect(page.locator(".zsa-fpd-prediction")).toContainText(es ? "Acertaste" : "You were right");
+    await expect(key(page, "conclude:mass")).toBeDisabled();
     // Step 5: write first, then compare; Copy my data.
     await key(page, "next:5").click();
     await key(page, "show:0").click();
@@ -171,12 +176,15 @@ for (const lang of ["en", "es"]) {
     await expect(page.locator("#zsa-fpd-a0")).toBeFocused();
     for (let i = 0; i < 4; i++) { await page.fill("#zsa-fpd-a" + i, "An answer that is long enough to compare."); await key(page, "show:" + i).click(); }
     await expect(page.locator("#zsa-fpd-m3")).toContainText("4.8 °C");
+    await page.fill("#zsa-fpd-a1", "My revised answer: the number of particles decides the drop.");
+    await expect(page.locator("#zsa-fpd-datatable")).toContainText("My revised answer: the number of particles decides the drop.");
     await key(page, "copy").click();
     await expect(page.locator("#zsa-fpd-copystatus")).toHaveText(es ? "Copiado. Pégalo en tu hoja de trabajo o documento." : "Copied. Paste it into your worksheet or document.");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toContain("2222");
     expect(copied).toContain("−2.2 °C");
     expect(copied).toContain("2.4 °C, 2, 2.0");
+    expect(copied).toContain("My revised answer: the number of particles decides the drop.");
     expect(copied).toContain("freezing-point-lab/?seed=2222" + (es ? "&lang=es" : ""));
     await expect(page.locator("#zsa-fpd-track [aria-disabled]")).toHaveCount(0);
     await finish(page);
@@ -215,14 +223,31 @@ test("keyboard: tubes, cooling, typing and checking work without a mouse; focus 
 test("the language switches in place and keeps the run and the work", async ({page}) => {
   await open(page, "?seed=" + SEED);
   await stepTwo(page);
+  // Feedback is drawn again in the new language.
+  await expect(page.locator("#zsa-fpd-fpfb-cacl2")).toHaveText(/Right\./);
   await page.getByRole("link", {name: "ES Español"}).click();
   await expect(page.locator("#zsa-fpd-task-title")).toHaveText("Enfría los tubos");
+  await expect(page.locator("#zsa-fpd-fpfb-cacl2")).toContainText("Correcto.");
+  await expect(page.locator("#zsa-fpd-fpfb-cacl2")).not.toContainText("Right.");
   expect(new URL(page.url()).searchParams.get("seed")).toBe(String(SEED));
   await expect(page.locator("#zsa-fpd-fpfb-cacl2")).toHaveClass(/good/);
   await expect(page.locator("#zsa-fpd-back")).toHaveAttribute("href", "https://zornscience.org/es/science/chemistry/unit-7-solutions/characteristics-of-solutions/");
   await expect(page.locator("h1")).toHaveText("Laboratorio de descenso del punto de congelación");
   await page.getByRole("link", {name: "EN English"}).click();
   await expect(page.locator("#zsa-fpd-task-title")).toHaveText("Cool the tubes");
+  await finish(page);
+});
+
+test("the hint after two tries follows the language toggle", async ({page}) => {
+  await open(page, "?seed=" + SEED, {reduced: true});
+  await key(page, "predict:nacl").click();
+  await key(page, "next:2").click();
+  await cool(page, "water");
+  for (let i = 0; i < 2; i++) { await page.fill("#zsa-fpd-fp-water", "5"); await key(page, "check-fp:water").click(); }
+  await expect(page.locator("#zsa-fpd-fpfb-water")).toContainText("right after the dip");
+  await page.getByRole("link", {name: "ES Español"}).click();
+  await expect(page.locator("#zsa-fpd-fpfb-water")).toContainText("justo después de la bajada");
+  await expect(page.locator("#zsa-fpd-fpfb-water")).not.toContainText("right after the dip");
   await finish(page);
 });
 
