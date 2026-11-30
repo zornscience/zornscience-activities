@@ -229,7 +229,7 @@
   "Dissolving does not always mean conducting. Only ions carry current in water. Read the meter after you immerse the probe.": "Disolverse no siempre significa conducir. En el agua solo los iones conducen la corriente. Lee el conductímetro después de sumergir la sonda.",
   "Watch the beaker after you stir. The pale granules dissolve completely and leave a clear, colorless solution.": "Observa el vaso de precipitados después de agitar. Los gránulos pálidos se disuelven por completo y dejan una solución transparente e incolora.",
   "That is what Unknown 4 does. Check that Unknown 3 is selected. Unknown 3 dissolves completely.": "Eso es lo que hace la muestra desconocida 4. Revisa que esté elegida la muestra desconocida 3. La muestra desconocida 3 se disuelve por completo.",
-  "Unknown 3 dissolves as whole neutral molecules (it is lactose), so no ions form and the liquid conductivity is {liquid3}. Unknown 2 also dissolves completely, but it gives {liquid2} because it makes ions.": "La muestra desconocida 3 se disuelve como moléculas neutras completas (es lactosa), así que no se forman iones y la conductividad del líquido es {liquid3}. La muestra desconocida 2 también se disuelve por completo, pero da {liquid2} porque forma iones.",
+  "Unknown 3 dissolves as whole neutral molecules, so no ions form and the liquid conductivity is {liquid3}. Unknown 2 also dissolves completely, but it gives {liquid2} because it makes ions.": "La muestra desconocida 3 se disuelve como moléculas neutras completas, así que no se forman iones y la conductividad del líquido es {liquid3}. La muestra desconocida 2 también se disuelve por completo, pero da {liquid2} porque forma iones.",
   // Lab check, question 3
   "Melting at 300 °C": "Fusión a 300 °C",
   "Press Load all four portions, then Switch on hot plate. Wait until the plate reaches {plate} °C and read the At the bench line. Which unknown is still an unchanged solid?": "Presiona Coloca las cuatro porciones y luego Enciende la parrilla. Espera a que la parrilla llegue a {plate} °C y lee el texto de EN LA MESA. ¿Qué muestra desconocida sigue siendo un sólido sin cambios?",
@@ -251,7 +251,7 @@
   "That is what happens to Unknowns 2 and 3 in cyclohexane. Check that Unknown 4 is selected and that you advanced to 5:00.": "Eso es lo que les pasa a las muestras desconocidas 2 y 3 en ciclohexano. Revisa que esté elegida la muestra desconocida 4 y que hayas adelantado a 5:00.",
   "Look at the color of the liquid after five minutes. Something dissolved in it.": "Fíjate en el color del líquido después de cinco minutos. Algo se disolvió en él.",
   "That is how Unknown 4 looks in water, where only a little dissolves. Cyclohexane is a different solvent.": "Así se ve la muestra desconocida 4 en agua, donde solo se disuelve un poco. El ciclohexano es un disolvente distinto.",
-  "Cyclohexane is nonpolar, and Unknown 4 is a nonpolar molecular solid (iodine), so it dissolves and gives a violet solution. In polar water only a small part dissolves.": "El ciclohexano es no polar, y la muestra desconocida 4 es un sólido molecular no polar (yodo), así que se disuelve y forma una solución violeta. En el agua, que es polar, solo se disuelve una pequeña parte.",
+  "Cyclohexane is nonpolar, and Unknown 4 is a nonpolar molecular solid, so it dissolves and gives a violet solution. In polar water only a small part dissolves.": "El ciclohexano es no polar, y la muestra desconocida 4 es un sólido molecular no polar, así que se disuelve y forma una solución violeta. En el agua, que es polar, solo se disuelve una pequeña parte.",
   // Lab check, question 5
   "Malleable or brittle": "Maleable o quebradizo",
   "Press Press with pestle. What does Unknown 1 do?": "Usa el botón Presiona con el pistilo. ¿Qué hace la muestra desconocida 1?",
@@ -321,7 +321,7 @@
           stays: "Watch the beaker after you stir. The pale granules dissolve completely and leave a clear, colorless solution.",
           part: "That is what Unknown 4 does. Check that Unknown 3 is selected. Unknown 3 dissolves completely."
         },
-        explanation: "Unknown 3 dissolves as whole neutral molecules (it is lactose), so no ions form and the liquid conductivity is {liquid3}. Unknown 2 also dissolves completely, but it gives {liquid2} because it makes ions."},
+        explanation: "Unknown 3 dissolves as whole neutral molecules, so no ions form and the liquid conductivity is {liquid3}. Unknown 2 also dissolves completely, but it gives {liquid2} because it makes ions."},
       {id: "melt", title: "Melting at 300 °C", setup: {sample: 1, station: "melting"},
         question: "Press Load all four portions, then Switch on hot plate. Wait until the plate reaches {plate} °C and read the At the bench line. Which unknown is still an unchanged solid?",
         choices: [["right", "Unknown {still}", null], ["one", "Unknown {melted}", "one"], ["three", "Unknown {decomposed}", "three"], ["four", "Unknown {vaporized}", "four"]],
@@ -342,7 +342,7 @@
           clear: "Look at the color of the liquid after five minutes. Something dissolved in it.",
           water: "That is how Unknown 4 looks in water, where only a little dissolves. Cyclohexane is a different solvent."
         },
-        explanation: "Cyclohexane is nonpolar, and Unknown 4 is a nonpolar molecular solid (iodine), so it dissolves and gives a violet solution. In polar water only a small part dissolves."},
+        explanation: "Cyclohexane is nonpolar, and Unknown 4 is a nonpolar molecular solid, so it dissolves and gives a violet solution. In polar water only a small part dissolves."},
       {id: "press", title: "Malleable or brittle", setup: {sample: 1, station: "malleability"},
         question: "Press Press with pestle. What does Unknown 1 do?",
         choices: [["right", "It flattens into a thin piece", null], ["fracture", "It fractures into smaller angular pieces", "fracture"],
