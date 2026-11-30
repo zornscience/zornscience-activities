@@ -1,6 +1,6 @@
 # BTB Carbon Cycle Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Automated: `npm run test:unit` (tests/unit/btb-carbon-cycle-lab.test.js) checks the solver against the reference
 table, seed determinism, expected colors, the open and yellow start cases, house rules and Spanish coverage.

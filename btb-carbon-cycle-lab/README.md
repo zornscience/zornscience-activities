@@ -1,6 +1,6 @@
 # BTB Carbon Cycle Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Grade 9 Biology virtual lab. It turns the paper "BTB Carbon Cycle Lab" (spinach and bromothymol blue in light, foil
 and no-spinach tubes) into a five step investigation: prepare green BTB by blowing through a straw, set up three
@@ -70,3 +70,12 @@ the shared files. Spanish comes from `data.js` through `shared/zsa-i18n.js`.
 The hypothesis, variables table, discussion questions and CER conclusion stay on the paper worksheet, as in the Leaf
 Disk Lab, because the repository does not allow student text to be stored or sent. There is no autosave for the same
 reason. Points, badges, timers and leaderboards are not used.
+
+## Changelog
+
+- 1.0.1: The 24 hour time-lapse no longer rebuilds the three tube readouts (a line of text and a CO2 meter each) in
+  every frame: they are made once and changed in place, and the readouts, the clock and the bench drawing write a
+  value only when it changes. The first frame after Play could get a negative time step when its timestamp came
+  before the moment Play was pressed; it is now clamped at 0, as in the Leaf Disk Lab. Measured at a 4x CPU slowdown
+  while playing, DOM writes drop from about 3,250 to 130 a second. Colors, readouts and timing are unchanged.
+- 1.0.0: First version.
