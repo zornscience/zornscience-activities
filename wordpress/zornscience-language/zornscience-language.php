@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.4
+ * Version: 1.3.5
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.4' );
+define( 'ZS_LANG_VERSION', '1.3.5' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -107,6 +107,8 @@ function zs_lang_attr_strings() {
 		'aria-label="Physical Labs submenu"'           => 'aria-label="Submenú de Laboratorios presenciales"',
 		'aria-label="Classroom Strategies submenu"'    => 'aria-label="Submenú de Estrategias para el aula"',
 		'aria-label="About submenu"'                   => 'aria-label="Submenú de Acerca de"',
+		// The activities catalog link in the shared menus and footer opens the Spanish catalog (Style Kit section 4).
+		'href="https://activities.zornscience.org/"'   => 'href="https://activities.zornscience.org/?lang=es"',
 	);
 }
 
