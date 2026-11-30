@@ -4,7 +4,9 @@ Virtual standing-wave lab. A function generator drives a mechanical vibrator, an
 
 The model uses tension T = mg, wave speed v = √(T/μ), harmonics fₙ = nv/(2L) and wavelengths λₙ = 2L/n. Within 0.5% of a resonance a single ideal harmonic gives exactly stationary nodes; away from resonance a lightly damped modal sum gives the forced response. Normal playback is 1/40 of real time, and the generator shows the physical frequency.
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 makes the vibrating string lighter on slower computers. Each frame used to read the drive amplitude once for each of the 401 points of the string and read all four setup controls again; it now uses the model saved when the setup last changed and reads the amplitude once per frame. The animation loop runs only while the oscillator is on, strobe lock is off and the workspace is on screen, so a lab at rest, locked or scrolled away asks for no frames; when the string comes back into view (or the oscillator starts) its first frame starts the clock, as after a hidden tab. The physics, drawing, readouts, wording and completion codes are unchanged.
 
 ## Lab check (1.2.0)
 

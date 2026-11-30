@@ -8,21 +8,22 @@ if(root)root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:a
 const tr=(text,values)=>i18n?i18n.text(text,values):text.replace(/\{(\w+)\}/g,(m,k)=>values&&values[k]!==undefined?values[k]:m);
 const ids=['frequency','amplitude','mass','length','density','phase','cursor-a','cursor-b'];
 let running=false,locked=false,time=0,last=0,drag=null;
-let samples=[],task="harmonics";
+let samples=[],task="harmonics",wave=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 locked=reduced;
 function svg(tag,attrs,parent,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;}
 function compute(L,mass,mu,f){const T=mass/1000*9.81,v=Math.sqrt(T/mu),f1=v/(2*L),n=Math.max(1,Math.round(f/f1)),detune=Math.abs(f-n*f1)/(n*f1);return{L,T,v,f1,f,n,detune,resonant:detune<0.005};}
 function model(){return compute(+$('length').value,+$('mass').value,+$('density').value,+$('frequency').value);}
 function response(m,x,phase){if(m.resonant)return Math.sin(m.n*Math.PI*x)*Math.sin(phase-Math.PI/2)/m.n;let y=0;for(let n=1;n<=Math.max(16,Math.ceil(m.f/m.f1)+4);n++){const r=m.f/(n*m.f1),d=1-r*r,b=2*0.018*r;const gain=0.036/(n*Math.sqrt(d*d+b*b));y+=gain*Math.sin(n*Math.PI*x)*Math.sin(phase-Math.atan2(b,d));}return y;}
-// Spatial quadrature samples only change when the setup changes. Animation reuses them.
-function prepareWave(){const m=model();samples=[];for(let i=0;i<=400;i++){const x=i/400;samples.push([response(m,x,0),response(m,x,Math.PI/2)]);}}
-function displacement(sample,phase){return running?(sample[0]*Math.cos(phase)+sample[1]*Math.sin(phase))*72*(+$('amplitude').value/100):0;}
-function draw(){const phase=locked?(+$('phase').value*Math.PI/180+Math.PI/2):2*Math.PI*model().f*time;
-$('wave').setAttribute('d',samples.map((v,i)=>(i?'L':'M')+(326+514*i/400).toFixed(2)+' '+(180-displacement(v,phase)).toFixed(2)).join(''));
-$('particle-dot').setAttribute('cy',(180-displacement(samples[100],phase)).toFixed(2));
+// Spatial quadrature samples only change when the setup changes. Animation reuses them, and the setup's model (wave),
+// so a frame reads no controls: the drive amplitude, the phase's cosine and sine are read once per frame, not per sample.
+function prepareWave(){const m=wave=model();samples=[];for(let i=0;i<=400;i++){const x=i/400;samples.push([response(m,x,0),response(m,x,Math.PI/2)]);}}
+function displacement(sample,cos,sin,amplitude){return running?(sample[0]*cos+sample[1]*sin)*72*amplitude:0;}
+function draw(){const phase=locked?(+$('phase').value*Math.PI/180+Math.PI/2):2*Math.PI*wave.f*time,cos=Math.cos(phase),sin=Math.sin(phase),amplitude=+$('amplitude').value/100;
+$('wave').setAttribute('d',samples.map((v,i)=>(i?'L':'M')+(326+514*i/400).toFixed(2)+' '+(180-displacement(v,cos,sin,amplitude)).toFixed(2)).join(''));
+$('particle-dot').setAttribute('cy',(180-displacement(samples[100],cos,sin,amplitude)).toFixed(2));
 }
-function decorations(){const m=model();let env='';for(const sign of [-1,1])samples.forEach((v,i)=>{const h=running?Math.hypot(...v)*72*(+$('amplitude').value/100):0;env+=(i?'L':'M')+(326+514*i/400).toFixed(2)+' '+(180+sign*h).toFixed(2);});
+function decorations(){const m=model(),amplitude=+$('amplitude').value/100;let env='';for(const sign of [-1,1])samples.forEach((v,i)=>{const h=running?Math.hypot(...v)*72*amplitude:0;env+=(i?'L':'M')+(326+514*i/400).toFixed(2)+' '+(180+sign*h).toFixed(2);});
 $('envelope').setAttribute('d',env);$('envelope').setAttribute('display',$('ghost').checked?'inline':'none');
 $('particle').setAttribute('display',$('track').checked?'inline':'none');
 $('markers').replaceChildren();if($('nodes').checked&&m.resonant&&running&&+$('amplitude').value>0){for(let i=0;i<=m.n;i++){const x=326+514*i/m.n;svg('circle',{cx:x,cy:180,r:5,fill:'#79d8e0',stroke:'#112c3c'},$('markers'));if(m.n<=12)svg('text',{x,y:145,fill:'#a2e9ef','text-anchor':'middle','font-size':11},$('markers'),'N');}for(let i=0;i<m.n;i++){const x=326+514*(i+.5)/m.n;svg('path',{d:`M${x} 165v30`,stroke:'#e6b473','stroke-dasharray':'3 3'},$('markers'));if(m.n<=12)svg('text',{x,y:115,fill:'#f4cd95','text-anchor':'middle','font-size':11},$('markers'),'A');}}
@@ -37,7 +38,7 @@ function cursors(){const m=model();$('cursors').replaceChildren();['a','b'].forE
 function update(rebuild=true){const m=model();for(const k of ['cursor-a','cursor-b']){$(k).max=m.L;if(+$(k).value>m.L)$(k).value=m.L;}
 $('frequency-value').textContent=m.f.toFixed(2)+' Hz';$('display').textContent=m.f.toFixed(2)+' Hz';$('amplitude-value').textContent=$('amplitude').value+'%';$('mass-value').textContent=$('mass').value+' g';$('weight-label').textContent=$('mass').value+' g';$('length-value').textContent=m.L.toFixed(2)+' m';$('phase-value').textContent=$('phase').value+'°';$('tension').textContent=tr('TENSION {t} N',{t:m.T.toFixed(2)});$('velocity').textContent=m.v.toFixed(2)+' m/s';$('fundamental').textContent=m.f1.toFixed(2)+' Hz';$('harmonic').textContent='n = '+m.n;$('resonance').textContent=tr(m.resonant?'Tuned':'Detuned');$('badge').textContent=tr(!running?'OSCILLATOR OFF':locked?'STROBE LOCKED':'SLOW MOTION');$('state').textContent=!running?tr('READY TO DRIVE THE STRING'):m.resonant?tr(m.n===1?'HARMONIC {n} · {n} LOOP':'HARMONIC {n} · {n} LOOPS',{n:m.n}):tr('TUNE THE GENERATOR TO BUILD A STANDING WAVE');$('view-label').textContent=tr(locked?'STROBE · SYNCHRONIZED PHASE':'SLOW MOTION · 1/40 SPEED');$('power').textContent=tr(running?'■ Stop oscillator':'▶ Start oscillator');$('power').setAttribute('aria-pressed',running);$('strobe').textContent=tr(locked?'Strobe lock: on':'Strobe lock: off');$('strobe').setAttribute('aria-pressed',locked);$('phase').disabled=!locked;
 $('insight').textContent=!running?tr('Start the oscillator, then tune the frequency to make the string resonate.'):+$('amplitude').value===0?tr('Drive amplitude is zero: the string is at rest.'):m.resonant?tr('Harmonic {n}: {nodes} nodes, {n} antinodes. Adjacent nodes are {spacing} m apart; wavelength is {wavelength} m.',{n:m.n,nodes:m.n+1,spacing:(m.L/m.n).toFixed(3),wavelength:(2*m.L/m.n).toFixed(3)}):tr('Between resonances: the response is smaller and interior points do not form exact stationary nodes. Try a harmonic preset or fine-tune the frequency.');
-document.querySelectorAll('[data-harmonic]').forEach(b=>{let target=+b.dataset.harmonic*m.f1;b.disabled=target>180;b.setAttribute('aria-pressed',Math.abs(m.f-target)<.051);b.title=target.toFixed(2)+' Hz';});if(rebuild)ruler();prepareWave();decorations();cursors();learningFeedback();draw();}
+document.querySelectorAll('[data-harmonic]').forEach(b=>{let target=+b.dataset.harmonic*m.f1;b.disabled=target>180;b.setAttribute('aria-pressed',Math.abs(m.f-target)<.051);b.title=target.toFixed(2)+' Hz';});if(rebuild)ruler();prepareWave();decorations();cursors();learningFeedback();draw();wake();}
 ids.forEach(k=>$(k).addEventListener('input',()=>update(!k.startsWith('cursor')&&k!=='phase')));['nodes','ghost','track'].forEach(k=>$(k).addEventListener('change',()=>{decorations();draw();}));
 document.querySelectorAll('[data-harmonic]').forEach(b=>b.addEventListener('click',()=>{$('frequency').value=(+b.dataset.harmonic*model().f1).toFixed(2);update();}));
 $('power').addEventListener('click',()=>{running=!running;update(false);});$('strobe').addEventListener('click',()=>{locked=!locked;update(false);});$('reset').addEventListener('click',()=>{Object.entries({frequency:26.1,amplitude:65,mass:200,length:1.2,density:.002,phase:90,'cursor-a':0,'cursor-b':.4}).forEach(([k,v])=>$(k).value=v);running=false;locked=reduced;time=0;$('nodes').checked=false;$('ghost').checked=true;$('track').checked=false;task='harmonics';update();});
@@ -71,7 +72,13 @@ apparatus.addEventListener('keydown',e=>{const target=e.target.closest('[data-cu
 const narrow=matchMedia('(max-width: 760px)'),setupControls=document.querySelector('.controls'),workspace=document.querySelector('.workspace');
 function placeControls(){if(narrow.matches){$('mobile-controls').appendChild(setupControls);$('apparatus').setAttribute('viewBox','280 65 660 300');}else{workspace.insertBefore(setupControls,workspace.firstChild);$('apparatus').setAttribute('viewBox','0 0 1000 490');}}
 narrow.addEventListener('change',placeControls);placeControls();
-function frame(now){if(last&&!document.hidden&&running&&!locked)time+=Math.min((now-last)/1000,.05)/40;last=now;if(running&&!locked)draw();requestAnimationFrame(frame);}$('frequency').value=26.1;update();requestAnimationFrame(frame);
+// One animation loop at most, only while the string vibrates unlocked with the workspace on screen; update() wakes it
+// (from its first frame, as after a hidden tab). Off, strobe locked or scrolled away, the page asks for no frames.
+let frameId=0,onScreen=true;
+function wake(){if(!frameId&&running&&!locked&&onScreen){last=0;frameId=requestAnimationFrame(frame);}}
+function frame(now){frameId=0;if(!running||locked||!onScreen)return;if(last&&!document.hidden)time+=Math.min((now-last)/1000,.05)/40;last=now;draw();frameId=requestAnimationFrame(frame);}
+if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;wake();}).observe(document.querySelector('.workspace'));
+$('frequency').value=26.1;update();
 // The lab check (labcheck.js) reaches the lab through this event, never a global. model(s) is the lab's own model for a
 // setup {frequency, mass, length, density} without touching the controls, so the check can work out every question's
 // numbers up front. setup(s) puts the controls in a question's starting state: frequency (Hz), hanging mass (g),
