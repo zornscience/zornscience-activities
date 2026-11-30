@@ -91,6 +91,11 @@
       stats:[["harmonic3", "Three loops"], ["wavelength", "Wavelength from the nodes"], ["speed", "The same speed"],
         ["tension", "More tension"], ["density", "A heavier cord"]],
       totals:[["harmonic3"], ["wavelength"], ["speed"], ["tension"], ["density"]], items:[0, 1, 2, 3, 4]},
+    // The Calorimetry prefix is CALC because CLC is the Collision Carts lab check.
+    {id:20, prefix:"CALC", slug:"calorimetry-lab", setting:"Lab check", name:"Calorimetry & Enthalpy", maxItems:5,
+      stats:[["balance", "Heated copper in water"], ["sign", "The sign of the temperature change"], ["mass", "Double the metal mass"],
+        ["acid", "Acid and base"], ["cold", "A metal colder than the water"]],
+      totals:[["balance"], ["sign"], ["mass"], ["acid"], ["cold"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
