@@ -276,4 +276,16 @@ check( false !== strpos( $out, '>ZornScience en GitHub<' ) && false !== strpos( 
 check( false !== strpos( $out, '>Tutor de ZornScience</a>' ) && false !== strpos( $out, '>Tienda de ZornScience</a>' ), 'footer tutor and shop links in Spanish' );
 check( false !== strpos( $out, '<p>ZornScience Tutor</p>' ), 'page content keeps its own wording' );
 
+// The activities catalog link in the shared footer opens the Spanish catalog; links in page content and to single activities are left alone.
+$catalog = '<html><body><footer><ul><li><a href="https://activities.zornscience.org/">Practice Activities</a></li></ul></footer>'
+	. '<p><a href="https://activities.zornscience.org/periodic-table/">Tabla</a></p>'
+	. ZS_LANG_CONTENT_START . '<p><a href="https://activities.zornscience.org/">Actividades</a></p>' . ZS_LANG_CONTENT_END . '</body></html>';
+$out = zs_lang_process_page( $catalog, array(
+	'map' => $map, 'site_host' => 'zornscience.org', 'home' => $home,
+	'current_url' => 'https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/', 'unit_title' => 'Estructura atómica',
+) );
+check( false !== strpos( $out, '<a href="https://activities.zornscience.org/?lang=es">Actividades de práctica</a>' ), 'footer catalog link opens the Spanish catalog' );
+check( false !== strpos( $out, 'href="https://activities.zornscience.org/periodic-table/"' ), 'links to single activities unchanged' );
+check( false !== strpos( $out, '<p><a href="https://activities.zornscience.org/">Actividades</a></p>' ), 'catalog link in page content unchanged' );
+
 echo "OK $checks\n";
