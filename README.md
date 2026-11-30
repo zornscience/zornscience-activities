@@ -33,7 +33,7 @@ periodic-table/            Periodic Table reference, v1.3.2 (data built by perio
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
 act/                       ACT Practice, v1.11.2 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
-act-question-generator/    Standalone ACT question generator, v1.2.2 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
+act-question-generator/    Standalone ACT question generator, v1.2.3 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
 wordpress/zornscience-act-history/  WordPress plugin for zornscience.org that stores ACT Practice scores under anonymous practice codes (not part of the static site)
 wordpress/zornscience-language/  WordPress plugin for zornscience.org that connects the Spanish pages under /es/ to their English twins: language toggle, Spanish menus and links, hreflang (not part of the static site)
@@ -113,7 +113,7 @@ standing-waves-lab/        Standing Waves on a String, v1.1.3 (oscillator harmon
 snells-law-lab/            Snell’s Law & Refraction, v1.1.3 (laser through optical blocks, snapping protractor and total internal reflection; English and Mexican Spanish)
 hookes-law-lab/            Hooke’s Law & Harmonic Motion, v1.3.1 (slotted masses on a spring, ruler extension and a live position graph; optional Lab check with an HLC completion code; English and Mexican Spanish)
 pendulum-lab/              The Simple Pendulum, v1.3.0 (mass, length and gravity on Earth, the Moon and Jupiter, with energy exchange; optional Lab check with a PLC completion code; English and Mexican Spanish)
-inclined-plane/            Inclined Plane & Friction, v1.2.1 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
+inclined-plane/            Inclined Plane & Friction, v1.2.2 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
 equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two standalone labs, v1.2.0 (English and Mexican Spanish)
 check/                     completion code checker for teachers, v1.2.1 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes

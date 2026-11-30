@@ -141,3 +141,15 @@ test('new science calculations follow the four supplied treatment means', () => 
     assert.ok(Math.abs(value-expected)<1e-8,q.id);
   }
 });
+test('answer letters are shuffled independently per subject', () => {
+  // build-bank.py once seeded each shuffle with the position alone, so question N had one letter in all three subjects.
+  let same = 0;
+  for (let i = 0; i < 400; i++) if (bank.english[i].answer === bank.math[i].answer && bank.math[i].answer === bank.science[i].answer) same++;
+  assert.ok(same < 60, same + ' of 400 positions share the answer letter in every subject (about 25 expected by chance)');
+  for (const questions of Object.values(bank)) {
+    for (let k = 0; k < 4; k++) {
+      const n = questions.filter(q => q.answer === k).length;
+      assert.ok(n >= 70 && n <= 130, 'letter ' + k + ' is the answer ' + n + ' times');
+    }
+  }
+});
