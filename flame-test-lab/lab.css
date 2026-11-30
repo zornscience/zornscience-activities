@@ -91,3 +91,11 @@ body{background:#fff}
 .flame-lab .unknown-row .sample:hover{background:#f1f7f6;border-color:#93afbd}
 .flame-lab .unknown-row .sample.selected{background:#eaf4f3;border-color:#8bb9b1}
 .flame-lab #progress{background:#eff4f6}
+/* Lab check (../shared/zsa-labcheck.css): below the workbench and sample tray, above About this activity, in the
+   lab's white panels with its border and radius. */
+.flame-lab .labcheck-mount{margin:24px 0 0;min-width:0}.flame-lab .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce2e7;border-radius:15px;background:#fff}
+.flame-lab .zsa-labcheck summary{font-size:15px;color:#132b43}.flame-lab .zsa-labcheck h2{font-size:1.15rem;margin:8px 0}
+.flame-lab .zsa-labcheck-choices legend{font-size:15px;color:#132b43;line-height:1.5}
+.flame-lab .zsa-labcheck-choice{font-size:15px;color:#254150;line-height:1.5}
+.flame-lab .zsa-labcheck-feedback{font-size:15px;line-height:1.6}
+.flame-lab .zsa-labcheck .zsa-btn{min-height:44px}
