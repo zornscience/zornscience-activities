@@ -170,11 +170,14 @@
   }
 
   // One animation loop at most: frameId is the pending frame, and a new frame is only requested when none is pending.
-  var frameId = 0, last = 0, lastLogLength = 0, lastSlow = -1;
-  function loop() { if (!frameId) { last = 0; frameId = window.requestAnimationFrame(tick); } }
+  // It runs only while the box and graph or the energy charts are in view: scrolled fully out of view, the run waits
+  // (still playing) and goes on from the same moment when they are back.
+  var frameId = 0, last = 0, lastLogLength = 0, lastSlow = -1, labIn = true, energyIn = true;
+  function shown() { return labIn || energyIn; }
+  function loop() { if (!frameId && shown()) { last = 0; frameId = window.requestAnimationFrame(tick); } }
   function tick(now) {
     frameId = 0;
-    if (!playing) return;
+    if (!playing || !shown()) return;
     // Real time, but at most 0.1 s per frame, so a stalled tab does not jump ahead.
     var dt = last ? Math.min(now - last, 100) / 1000 : 0;
     last = now;
@@ -252,14 +255,16 @@
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
 
   // ---------- Readouts ----------
+  // Each readout is written only when its text changes.
+  function put(id, text) { var el = $(id); if (el.textContent !== text) el.textContent = text; }
   function showReadouts() {
     var r = M.rates(run);
-    $("time-value").textContent = fmt(run.t, 1) + " s";
-    $("a-value").textContent = fmt(M.conc(run.nA), 2) + " M";
-    $("hits-value").textContent = fmt(r.collisions, 0) + " /s";
-    $("wins-value").textContent = fmt(r.successes, 1) + " /s";
-    $("pct-value").textContent = r.collisions ? M.percent(r.successes / r.collisions) : t("none yet");
-    $("rate-value").textContent = fmt(r.rate, 3) + " M/s";
+    put("time-value", fmt(run.t, 1) + " s");
+    put("a-value", fmt(M.conc(run.nA), 2) + " M");
+    put("hits-value", fmt(r.collisions, 0) + " /s");
+    put("wins-value", fmt(r.successes, 1) + " /s");
+    put("pct-value", r.collisions ? M.percent(r.successes / r.collisions) : t("none yet"));
+    put("rate-value", fmt(r.rate, 3) + " M/s");
   }
   function show() {
     $("play").textContent = playing ? t("Pause") : t("Play");
@@ -279,12 +284,15 @@
 
   // ---------- The graph ----------
   // Drawn at its own width (320 units tall), so its labels keep their real size on phones; redrawn when it changes.
+  // The width is read once and then kept up to date by the ResizeObserver below, since reading it right after the
+  // readouts change would make the browser lay out the page again in every frame.
   var G = {};
   function lastTime(r) { return r.log[r.log.length - 1][0]; }
   function drawGraph() {
-    var el = $("graph"), W = Math.round(Math.max(280, Math.min(900, el.clientWidth || 640))), H = 320;
+    var el = $("graph");
+    if (G.width === undefined) G.width = el.clientWidth;
+    var W = Math.round(Math.max(280, Math.min(900, G.width || 640))), H = 320;
     el.setAttribute("viewBox", "0 0 " + W + " " + H);
-    G.width = el.clientWidth;
     lastLogLength = run.log.length;
     var all = earlier.concat([run]);
     var tmax = Math.max.apply(null, all.map(function (r) { return Math.max(lastTime(r), r.t); }));
@@ -336,9 +344,19 @@
   }
   if (typeof ResizeObserver !== "undefined") {
     new ResizeObserver(function () {
-      if (!run || $("graph").clientWidth === G.width) return;
-      drawGraph();
+      var w = $("graph").clientWidth;
+      if (w === G.width) return;
+      G.width = w;
+      if (run) drawGraph();
     }).observe($("graph"));
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    var labCards = root.querySelector(".zsa-kn-lab"), seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.target === labCards) labIn = e.isIntersecting; else energyIn = e.isIntersecting; });
+      if (playing) loop();
+    });
+    seen.observe(labCards);
+    seen.observe(root.querySelector(".zsa-kn-energy"));
   }
   function showEarlier() {
     var list = $("runs");
