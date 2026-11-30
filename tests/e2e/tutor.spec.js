@@ -637,10 +637,13 @@ test("age screen: a pass or a lessons message that has run out brings the questi
   await expectChatClosed(page, "en");
   expect(await kept(page)).toBe(null);
   // The pass runs out while the page is open: the next question brings the screen back and stays in the box.
-  await page.evaluate((t) => localStorage.setItem("zst_age_v1", JSON.stringify({t: t})), pass(1));
+  // pass(1) ran out at the next whole second, which could be only milliseconds away, so on a slow runner it sometimes
+  // ran out before the reload finished. This pass has 3 to 4 seconds, and the test waits until it has run out.
+  var soon = pass(3), outAt = Number(soon.split(".")[1]) * 1000;
+  await page.evaluate((t) => localStorage.setItem("zst_age_v1", JSON.stringify({t: t})), soon);
   await page.reload();
   await expect(input(page)).toBeVisible();
-  await page.waitForTimeout(1100);
+  await page.waitForTimeout(Math.max(0, outAt - Date.now()) + 100);
   await ask(page, "What is a mole?");
   await expect(ageGroup(page, "en")).toBeVisible();
   await expect(option(page, "en", 0)).toBeFocused();
