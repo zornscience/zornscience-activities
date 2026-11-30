@@ -195,6 +195,9 @@
     dots.insertBefore(svg("circle", {cx:100, cy:100, r:outer.toFixed(2)}, "zsa-ict-ring-flash"), dots.firstChild);
   }
   function renderStrip(entry, strip) {
+    // Once the trainer has drawn its first element, trainer.css stops holding space for the empty card, table and
+    // question area (they are empty again at the end of a round, and must not keep that space then).
+    if (root) root.setAttribute("data-zsa-ict-started", "");
     var e = entry.item;
     var card = node("div", "zsa-ict-card");
     var tile = node("div", "zsa-ict-element-tile"); tile.setAttribute("aria-hidden", "true");
