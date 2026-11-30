@@ -2,17 +2,18 @@
   "use strict";
 // Full-precision state is authoritative. Rounded strings never feed calculations.
 function markup(el, text, svg=false){const doc=new DOMParser().parseFromString(svg?'<svg xmlns="http://www.w3.org/2000/svg">'+text+'</svg>':text,svg?'image/svg+xml':'text/html');el.replaceChildren(...(svg?doc.documentElement:doc.body).childNodes);}
-const R=0.0821, STANDARD={P:1,V:R*273,n:1,T:273};
 const LIMITS={P:[0.1,10],V:[2,80],T:[1,1200],n:[0.1,4]};
 const UNITS={P:'atm',V:'L',T:'K',n:'mol'};
 const MODES={boyle:{free:['V','P'],locked:['T','n'],relation:'PV = constant'},charles:{free:['T','V'],locked:['P','n'],relation:'V/T = constant'},gay:{free:['T','P'],locked:['V','n'],relation:'P/T = constant'},avogadro:{free:['n','V'],locked:['P','T'],relation:'V/n = constant'}};
 let COPY, i18n;
 const root = document.querySelector('[data-zsa-activity="gas-laws"]');
+// The PV = nRT model (model.js), shared with the Lab check.
+let MODEL;root.dispatchEvent(new CustomEvent("gas-laws-model", {detail:{receive:value=>{MODEL=value;}}}));
+const {R,STANDARD,solve}=MODEL;
 root.dispatchEvent(new CustomEvent("zsa:request-data", {detail:{receive:value=>{COPY=value;}}}));
 root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:value=>{i18n=value;}}}));
 let state={...STANDARD},mode='boyle',lang=i18n.lang,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id),tr=()=>COPY[lang],fmt=v=>Number(v).toPrecision(3);
-function solve(s,k){if(k==='P')return s.n*R*s.T/s.V;if(k==='V')return s.n*R*s.T/s.P;if(k==='T')return s.P*s.V/(s.n*R);return s.P*s.V/(R*s.T);}
 function other(k){return MODES[mode].free.find(v=>v!==k);}
 function bounds(k){const partner=other(k);if(!partner)return LIMITS[k];const a=solve({...state,[partner]:LIMITS[partner][0]},k),b=solve({...state,[partner]:LIMITS[partner][1]},k);return [Math.max(LIMITS[k][0],Math.min(a,b)),Math.min(LIMITS[k][1],Math.max(a,b))];}
 function change(k,value){if(!MODES[mode].free.includes(k)||!Number.isFinite(value)||value<=0)return false;const [lo,hi]=bounds(k);if(value<lo-1e-10||value>hi+1e-10)return false;const next={...state,[k]:Math.max(lo,Math.min(hi,value))};next[other(k)]=solve(next,other(k));if(!Object.values(next).every(v=>Number.isFinite(v)&&v>0))return false;state=next;return true;}
@@ -33,5 +34,16 @@ function syncDots(){const count=Math.round(80*state.n);while(dots.length<count){
 function advance(dt){let hits=0;const speed=85*Math.sqrt(state.T/273),length=chamberWidth()-8,height=stageHeight-72;for(const d of dots){d.x+=d.vx*speed*dt/length;d.y+=d.vy*speed*dt/height;while(d.x<0||d.x>1){const side=d.x<0?0:1;d.x=side===0?-d.x:2-d.x;d.vx=-d.vx;flashes.push({side,pos:Math.max(0,Math.min(1,d.y)),life:0.2});hits++;}while(d.y<0||d.y>1){const side=d.y<0?2:3;d.y=side===2?-d.y:2-d.y;d.vy=-d.vy;flashes.push({side,pos:d.x,life:0.2});hits++;}}flashes=flashes.filter(f=>(f.life-=dt)>0).slice(-120);return hits;}
 function drawParticles(dt){const canvas=$('particles'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}stageWidth=w;stageHeight=h;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const left=18,top=28,height=h-64,width=chamberWidth(),right=left+width;ctx.fillStyle='#112f55';ctx.fillRect(left,top,w-42,height);ctx.fillStyle='#173e69';ctx.fillRect(left,top,width,height);ctx.strokeStyle='#6d8caf';ctx.lineWidth=2;ctx.strokeRect(left,top,w-42,height);ctx.fillStyle='#b9cfea';ctx.fillRect(right-3,top-5,6,height+10);ctx.fillRect(right,top+height/2-3,w-30-right,6);if(dt)advance(dt);ctx.fillStyle='#8ed9ff';for(const d of dots){ctx.beginPath();ctx.arc(left+4+d.x*(width-8),top+4+d.y*(height-8),2.5,0,Math.PI*2);ctx.fill();}for(const f of flashes){const x=f.side===0?left:f.side===1?right:left+f.pos*width,y=f.side===2?top:f.side===3?top+height:top+f.pos*height;ctx.strokeStyle=`rgba(255,209,102,${f.life/0.2})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,5+(0.2-f.life)*25,0,Math.PI*2);ctx.stroke();}ctx.font='13px system-ui';ctx.fillStyle='#dbeafe';ctx.fillText(`V = ${fmt(state.V)} L`,left,h-12);ctx.textAlign='right';ctx.fillText(`T = ${fmt(state.T)} K`,w-15,17);ctx.textAlign='left';}
 function frame(time){const dt=last?Math.min((time-last)/1000,0.04):0;last=time;if(!document.hidden)drawParticles(paused?0:dt);requestAnimationFrame(frame);}
-$('law').addEventListener('change',e=>setMode(e.target.value));$('reset').addEventListener('click',reset);$('pause').addEventListener('click',()=>{paused=!paused;render();});i18n.onChange=code=>{lang=code;$('error').textContent='';if($('status').textContent)$('status').textContent=tr().resetDone;render();};makeControls();render();requestAnimationFrame(frame);
+$('law').addEventListener('change',e=>setMode(e.target.value));$('reset').addEventListener('click',reset);$('pause').addEventListener('click',()=>{paused=!paused;render();});i18n.onChange=code=>{lang=code;$('error').textContent='';if($('status').textContent)$('status').textContent=tr().resetDone;render();root.dispatchEvent(new CustomEvent('zsa-gs:language'));};makeControls();
+// Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the model, a setup and the readout format. The setup
+// s = {law: "boyle" | "charles" | "gay" | "avogadro", P, T, n} chooses the law and puts the gas in that starting state
+// (V is solved from PV = nRT), which also undoes any earlier typed values. It does not touch the paused state or the
+// particles, and it types nothing: the student still types the question's value in a box and presses Enter.
+root.addEventListener('zsa-gs:request-lab',e=>e.detail.receive({
+ model:MODEL,
+ setup(s){mode=s.law;$('law').value=mode;const st={P:s.P,T:s.T,n:s.n};st.V=solve(st,'V');state=st;$('error').textContent='';render();},
+ // The readouts print 3 significant figures, as fmt does.
+ format:{sig3:fmt}
+}));
+render();requestAnimationFrame(frame);
 })();

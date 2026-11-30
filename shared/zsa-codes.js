@@ -149,7 +149,21 @@
         ["catalyst", "A catalyst and the barrier"], ["k", "From Gibbs energy to K"]],
       totals:[["entropy"], ["gibbs"], ["cross"], ["catalyst"], ["k"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
-    // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
+    // claude/lab-check-code-format-brief.md). Ids from 32 up use the extended field.
+    {id:32, prefix:"BLC", slug:"beers-law-lab", setting:"Lab check", name:"Beer's Law Spectrophotometer", maxItems:5,
+      stats:[["blank", "Zero with the blank"], ["standard", "Absorbance of a standard"], ["offpeak", "Away from the peak"],
+        ["slope", "The slope of the calibration line"], ["unknown", "Find the unknown"]],
+      totals:[["blank"], ["standard"], ["offpeak"], ["slope"], ["unknown"]], items:[0, 1, 2, 3, 4]},
+    // The Flame Test prefix is FLLC because FLC is reserved for the Faraday lab check.
+    {id:33, prefix:"FLLC", slug:"flame-test-lab", setting:"Lab check", name:"Virtual Flame Test Lab", maxItems:5,
+      stats:[["lithium", "Lithium's flame"], ["green", "Green flames"], ["group1", "Group 1 chlorides"],
+        ["tray", "The tray counter"], ["unknown", "Identify the unknown"]],
+      totals:[["lithium"], ["green"], ["group1"], ["tray"], ["unknown"]], items:[0, 1, 2, 3, 4]},
+    // The Gas Laws Sandbox prefix is GALC because GLC is the Gas Laws and KMT Lab check and GAS its investigations.
+    {id:34, prefix:"GALC", slug:"gas-laws", setting:"Lab check", name:"Gas Laws Sandbox", maxItems:5,
+      stats:[["boyle", "Boyle's law"], ["kelvin", "Charles's law and kelvin"], ["gaylussac", "Gay-Lussac's law"],
+        ["avogadro", "Avogadro's law"], ["combined", "Two changes in a row"]],
+      totals:[["boyle"], ["kelvin"], ["gaylussac"], ["avogadro"], ["combined"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],
