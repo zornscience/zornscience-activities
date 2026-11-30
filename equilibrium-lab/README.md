@@ -1,8 +1,8 @@
 # Equilibrium Sandbox
 
-Version: 1.3.3
+Version: 1.3.4
 
-Version 1.3.3 improves keyboard and screen reader access. Section headings are now level 2 (they jumped from the page's heading 1 to level 3), with the same look. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
+Version 1.3.4 starts the run paused when the visitor's device asks for reduced motion, with a Play button and a note (Reproducir in Spanish); Advance 1 s still steps the model. Reset experiment stays paused too. Version 1.3.3 improves keyboard and screen reader access. Section headings are now level 2 (they jumped from the page's heading 1 to level 3), with the same look. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
 Version 1.3.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -33,4 +33,5 @@ The activity opens directly into the experiment, without an introductory banner 
 Use `?lang=es` or the shared EN / ES header links. English is the fallback. All student text, the instructions dialog, the share panel and share text, state and explanation messages, rate notes, graph axis text and SVG titles, accessible labels, the CSV header row and the printed page use the activity's `data.js`. Every sentence is one full template with placeholders, so Spanish keeps its own word order. Formulas, numeric values, units and decimal points stay unchanged. In Spanish the share link carries `?lang=es`. The EN / ES links reload the page, so a running experiment starts fresh. See `../SPANISH_TERMS.md` for choices beyond the supplied glossary.
 
 ## Changelog
+- 1.3.4: Reduced motion. With prefers-reduced-motion on, the run starts and resets paused, the button reads Play, and the explanation says why. Nothing changes without that setting.
 - 1.3.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.

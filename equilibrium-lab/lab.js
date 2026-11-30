@@ -19,7 +19,8 @@ function graph(id,rows,keys,labels){
  keys.forEach((k,i)=>{out+='<path fill="none" stroke="'+(i?'#964a20':'#1d4ed8')+'" stroke-width="3" '+(i?'stroke-dasharray="8 4"':'')+' d="'+rows.map((r,j)=>(j?'L':'M')+x(r[0]).toFixed(2)+' '+y(r[k]).toFixed(2)).join(' ')+'"/>';});
  put(svg,'<title>'+labels+'</title>'+out+'<text x="350" y="274" text-anchor="middle" font-size="12" fill="#334155">'+t('Simulated time (s)')+'</text>');
 }
-let e,eh,marks=[],playing=true;
+const reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let e,eh,marks=[],playing=!reduceMotion;
 function record(){const a=e.a/e.v,b=e.b/e.v,r=M.rates(e);eh.push([e.time,a,b,e.t,e.v,M.K(e.t),a>1e-12?b*b/a:'',r.forward,r.reverse]);}
 function renderEq(){
  $('temp-out').textContent=e.t+' K';$('volume-out').textContent=e.v.toFixed(1)+' L';
@@ -42,7 +43,7 @@ function renderEq(){
  $('rate-note').textContent=t(empty?'No molecules: neither reaction can occur. Add substance to begin.':balanced?'Nearly equal, nonzero rates: both reactions continue while concentrations are stable. Equilibrium is detected when Qc is within 0.5% of Kc. Values are illustrative mol/(L·simulated s), not experimental kinetics.':'The faster direction changes the composition. Rate indicators are illustrative mol/(L·simulated s); compare their sizes.');
  put($('vessel'),out);graph('eq-graph',eh,[1,2],t('Concentration (mol/L) versus time; blue N2O4, dashed brown NO2.'));
 }
-function resetEq(){e={...M.equilibrium(2,.2,5,298),v:5,t:298,time:0};eh=[];marks=[];record();$('temp').value=298;$('volume').value=5;playing=true;document.querySelector('.thermo').classList.remove('is-paused');$('pause').textContent=t('Pause');$('explanation').textContent=t('Start at equilibrium. Make one change and compare Qc with Kc as the system responds.');renderEq();}
+function resetEq(){e={...M.equilibrium(2,.2,5,298),v:5,t:298,time:0};eh=[];marks=[];record();$('temp').value=298;$('volume').value=5;playing=!reduceMotion;document.querySelector('.thermo').classList.toggle('is-paused',!playing);$('pause').textContent=t(playing?'Pause':'Play');$('explanation').textContent=t(reduceMotion?'Paused because your device asks for less motion. Press Play to run, or Advance 1 s to step.':'Start at equilibrium. Make one change and compare Qc with Kc as the system responds.');renderEq();}
 function disturb(text,values){marks.push(e.time);record();$('explanation').textContent=t(text,values);renderEq();}
 $('temp').oninput=()=>{let t=+$('temp').value,up=t>e.t;if(t===e.t)return;e.t=t;disturb(up?'Heating favors the endothermic forward reaction. Kc increases; the system produces more NO₂.':'Cooling favors the exothermic reverse reaction. Kc decreases; the system produces more N₂O₄.');};
 $('volume').oninput=()=>{let v=+$('volume').value,compress=v<e.v;if(v===e.v)return;e.v=v;disturb(compress?'Compression instantly raises both concentrations. The reaction then shifts left toward fewer gas molecules. Kc stays constant.':'Expansion instantly lowers both concentrations. The reaction then shifts right toward more gas molecules. Kc stays constant.');};
