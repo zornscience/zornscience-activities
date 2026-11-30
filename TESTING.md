@@ -6,7 +6,7 @@ The site has no build step and no runtime dependencies. The tests are developmen
 npm ci
 npx playwright install chromium     # once; not needed where Chromium is preinstalled
 npm test                            # unit tests, then browser tests (950 unit and 1,817 browser tests; about 25 minutes on 4 cores)
-npm run test:unit                   # Node only, a few seconds
+npm run test:unit                   # Node only, about 30 seconds; any test or test file still running after 3 minutes fails with its name
 npx playwright test tests/e2e/keyboard.spec.js    # one browser file
 npm run parity                      # behavior parity with origin/main (about 6 minutes; --quick: about 1.5)
 npm run serve                       # the site at http://127.0.0.1:8000/
