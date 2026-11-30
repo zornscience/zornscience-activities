@@ -45,6 +45,8 @@ Ids 16 to 31 stay with the first-group briefs that already name them. New ids, i
 | 39 | (choose in its brief) | Leaf Disk Lab | no brief yet |
 | 40 | (choose in its brief) | Population Sampling Lab | no brief yet |
 | 41 | ISLC | Isotope Sorting Lab | built (isotope-lab 1.1.0) |
+| 42 | MMLC | Molar Mass Trap Lab | built (molar-mass-trap-lab 1.3.0; `MLC` is the Metals lab check) |
+| 43 | NSLC | Nuclear Stability Model | built (nuclear-stability 1.1.0; brief `nuclear-stability-check-questions-brief.md`) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 

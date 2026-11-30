@@ -380,7 +380,8 @@
       requestedReading = false;
       refresh();
     });
-    return {paint, renderLabels, reset() {
+    // The Lab check (labcheck.js) words its choices with the same Read layers descriptions.
+    return {paint, renderLabels, describe: describeObservation, describeBands, reset() {
       liquid.value = "";
       requestedReading = false;
     }};

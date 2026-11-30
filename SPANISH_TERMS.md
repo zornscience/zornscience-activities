@@ -4210,6 +4210,14 @@ Shared Lab check labels word for word; the restart button uses its own key, "Lab
 
 Shared Lab check labels word for word. the pink endpoint = el punto final rosa; The ratio is upside down. = La relación está invertida.; a pOH mix-up = una confusión con el pOH. Lab words for buttons, the Indicator menu and Key points as in the lab. No new science terms.
 
+### Molar Mass Trap Lab check (molar-mass-trap-lab 1.3.0)
+
+Shared Lab check labels word for word. The lab's own words: Agregar una gota, Tiempo de reposo, Leer los bordes, regla vertical, vista lateral, Inclinar tubo, Poner en vertical, Cronómetro, Agregar líquido, Poner el tapón, Invertir con cuidado, Avanzar a 60 s, Leer las capas, franja. Existing terms: puentes de hidrógeno, fuerzas de dispersión de London, no polar, lo semejante disuelve a lo semejante. New term: viscous / viscosity = viscoso / viscosidad (sources: UNAM "13 Líquidos y sólidos" notes, epaginapersonal.unam.mx; UAEH Preparatoria 4 article, repository.uaeh.edu.mx).
+
+### Nuclear Stability Model Lab check (nuclear-stability 1.1.0)
+
+Shared Lab check labels word for word. Lab words: lectura Neutrones por protón, etiqueta (Estable / Radiactivo), el botón + de los neutrones, demasiados / muy pocos neutrones, la gráfica, número de masa; names "Aluminio-27" on screen and "el aluminio-27" in a sentence. Style Kit: decaimiento beta, decaimiento alfa, decaer, banda de estabilidad. Titles: Neutrones por protón, La banda de estabilidad, El decaimiento beta forma un elemento nuevo, Muy pocos neutrones, Decaer hasta ser estable. New term: positron emission = emisión de positrones (sources: OpenStax Química 2e 21.3 Decaimiento radiactivo; UNAM thesis repository ru.dgb.unam.mx, tomografía por emisión de positrones; UNAM Facultad de Química notes, amyd.quimica.unam.mx).
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.
