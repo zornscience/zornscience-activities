@@ -35,6 +35,9 @@
     return el;
   }
   function clear(el, keep) { while (el.childNodes.length > (keep || 0)) el.removeChild(el.lastChild); }
+  // Readouts are written only when their words change, so a frame touches only what moved.
+  function put(id, text) { var el = $(id); if (el.textContent !== text) el.textContent = text; }
+  function attr(el, name, value) { if (el.getAttribute(name) !== value) el.setAttribute(name, value); }
   function announce(text) {
     var live = $("live");
     live.textContent = "";
@@ -149,22 +152,35 @@
     scene.long = a.long;
   }
   // An arrow from (x, y) by (dx, dy) pixels, with a head, and a label beside its tip. Nothing when it is too short.
-  function arrow(g, x, y, dx, dy, kind, label, sub) {
+  // arrowParts() is its geometry: the attributes of the line, the head and the label, or null when too short.
+  function arrowParts(x, y, dx, dy, label) {
     var len = Math.sqrt(dx * dx + dy * dy);
-    if (len < 3) return;
+    if (len < 3) return null;
     var ux = dx / len, uy = dy / len, head = Math.min(11, len * 0.6), w = head * 0.55, x2 = x + dx, y2 = y + dy;
     var bx = x2 - ux * head, by = y2 - uy * head;
-    var a = svg("g", {class: "zsa-pj-arrow zsa-pj-arrow-" + kind});
-    a.appendChild(svg("line", {x1: x.toFixed(1), y1: y.toFixed(1), x2: bx.toFixed(1), y2: by.toFixed(1)}));
-    a.appendChild(svg("path", {d: "M" + x2.toFixed(1) + " " + y2.toFixed(1) + "L" + (bx - uy * w).toFixed(1) + " " + (by + ux * w).toFixed(1) +
-      "L" + (bx + uy * w).toFixed(1) + " " + (by - ux * w).toFixed(1) + "Z"}));
+    var parts = {line: {x1: x.toFixed(1), y1: y.toFixed(1), x2: bx.toFixed(1), y2: by.toFixed(1)},
+      head: {d: "M" + x2.toFixed(1) + " " + y2.toFixed(1) + "L" + (bx - uy * w).toFixed(1) + " " + (by + ux * w).toFixed(1) +
+        "L" + (bx + uy * w).toFixed(1) + " " + (by - ux * w).toFixed(1) + "Z"}};
     if (label) {
       var lx = x2 + ux * 9 + (Math.abs(ux) < 0.3 ? 9 : 0), ly = y2 + uy * 9 + (Math.abs(uy) < 0.3 ? 13 : 4);
-      var text = svg("text", {x: lx.toFixed(1), y: ly.toFixed(1), "text-anchor": ux < -0.3 ? "end" : Math.abs(ux) < 0.3 ? "start" : "start", class: "zsa-pj-arrowlabel"}, label);
+      parts.text = {x: lx.toFixed(1), y: ly.toFixed(1), "text-anchor": ux < -0.3 ? "end" : Math.abs(ux) < 0.3 ? "start" : "start"};
+    }
+    return parts;
+  }
+  function arrowNode(parts, kind, label, sub) {
+    var a = svg("g", {class: "zsa-pj-arrow zsa-pj-arrow-" + kind});
+    a.appendChild(svg("line", parts.line));
+    a.appendChild(svg("path", parts.head));
+    if (label) {
+      var text = svg("text", Object.assign({}, parts.text, {class: "zsa-pj-arrowlabel"}), label);
       if (sub) text.appendChild(svg("tspan", {dy: 4, class: "zsa-pj-sub"}, sub));
       a.appendChild(text);
     }
-    g.appendChild(a);
+    return a;
+  }
+  function arrow(g, x, y, dx, dy, kind, label, sub) {
+    var parts = arrowParts(x, y, dx, dy, label);
+    if (parts) g.appendChild(arrowNode(parts, kind, label, sub));
   }
   // The ball at one moment with the arrows that are on. `ghost` draws a faded snapshot without labels.
   function drawBall(g, st, ghost) {
@@ -176,6 +192,34 @@
     }
     if (shown.v) arrow(g, X, Y, st.vx * k, -st.vy * k, "v", labels ? "v" : "");
     g.appendChild(svg("circle", {cx: X.toFixed(1), cy: Y.toFixed(1), r: ghost ? 5 : 7, class: ghost ? "zsa-pj-ghost" : "zsa-pj-ball"}));
+  }
+  // The moving ball: the same arrows and ball as drawBall(g, st, false), but its elements are kept (scene.live, made
+  // again with the scene) and only moved. An arrow too short to draw is taken out and later put back in its place.
+  function showBall(st) {
+    var g = scene.ball, live = scene.live || (scene.live = {}), X = scene.X(st.x), Y = scene.Y(Math.max(0, st.y)), k = scene.fit.arrows.perMps;
+    var want = [], prev = null, drawn = {};
+    if (shown.a) want.push(["a", 0, scene.fit.arrows.accel, "a", ""]);
+    if (shown.c) want.push(["vx", st.vx * k, 0, "v", "x"], ["vy", 0, -st.vy * k, "v", "y"]);
+    if (shown.v) want.push(["v", st.vx * k, -st.vy * k, "v", ""]);
+    want.concat([["ball"]]).forEach(function (w) {
+      var el;
+      if (w[0] === "ball") {
+        el = live.ball || (live.ball = svg("circle", {r: 7, class: "zsa-pj-ball"}));
+        attr(el, "cx", X.toFixed(1)); attr(el, "cy", Y.toFixed(1));
+      } else {
+        var parts = arrowParts(X, Y, w[1], w[2], w[3]);
+        if (!parts) return;
+        el = live[w[0]];
+        if (!el) el = live[w[0]] = arrowNode(parts, w[0], w[3], w[4]);
+        Object.keys(parts.line).forEach(function (n) { attr(el.firstChild, n, parts.line[n]); });
+        attr(el.childNodes[1], "d", parts.head.d);
+        Object.keys(parts.text).forEach(function (n) { attr(el.lastChild, n, parts.text[n]); });
+      }
+      drawn[w[0]] = true;
+      if (el.parentNode !== g || el.previousSibling !== prev) g.insertBefore(el, prev ? prev.nextSibling : g.firstChild);
+      prev = el;
+    });
+    Object.keys(live).forEach(function (key) { if (!drawn[key] && live[key].parentNode) live[key].remove(); });
   }
   if (typeof ResizeObserver !== "undefined") {
     new ResizeObserver(function () {
@@ -218,16 +262,19 @@
     el.appendChild(marks);
     $("graph-desc").textContent = T() > 0 ? M.graphDescription(p) : tr("Velocity components versus time: no flight to graph.");
   }
+  // The lines hold one point per 1/120 of the flight up to now, then the current time. Points already passed are kept
+  // (graph.trail, reset by buildGraph or a step back in time), so each frame computes only the new ones.
   function showGraph(st) {
-    var n = 120, vx = [], vy = [], X = graph.X, Y = graph.Y;
-    for (var i = 0; i <= n; i++) {
-      var s = M.stateAt(p, Math.min(t, T() * i / n));
-      vx.push(X(s.t).toFixed(1) + "," + Y(s.vx).toFixed(1));
-      vy.push(X(s.t).toFixed(1) + "," + Y(s.vy).toFixed(1));
-      if (T() * i / n >= t) break;
+    var n = 120, X = graph.X, Y = graph.Y, f = T(), trail = graph.trail;
+    if (!trail || t < trail.t) trail = graph.trail = {t: 0, n: 0, vx: [], vy: []};
+    for (; trail.n <= n && f * trail.n / n < t; trail.n++) {
+      var s = M.stateAt(p, f * trail.n / n);
+      trail.vx.push(X(s.t).toFixed(1) + "," + Y(s.vx).toFixed(1));
+      trail.vy.push(X(s.t).toFixed(1) + "," + Y(s.vy).toFixed(1));
     }
-    graph.vx.setAttribute("points", vx.join(" "));
-    graph.vy.setAttribute("points", vy.join(" "));
+    trail.t = t;
+    graph.vx.setAttribute("points", trail.vx.concat(X(st.t).toFixed(1) + "," + Y(st.vx).toFixed(1)).join(" "));
+    graph.vy.setAttribute("points", trail.vy.concat(X(st.t).toFixed(1) + "," + Y(st.vy).toFixed(1)).join(" "));
     graph.cursor.setAttribute("x1", X(t).toFixed(1));
     graph.cursor.setAttribute("x2", X(t).toFixed(1));
     graph.dvx.setAttribute("cx", X(t).toFixed(1)); graph.dvx.setAttribute("cy", Y(st.vx).toFixed(1));
@@ -246,21 +293,24 @@
   function show() {
     var st = M.stateAt(p, t), f = T();
     if (f > 0 && t >= f) landed = true;
-    $("t-value").textContent = fmt(t) + " s";
-    $("x-value").textContent = fmt(st.x) + " m";
-    $("y-value").textContent = fmt(Math.max(0, st.y)) + " m";
-    $("speed-value").textContent = fmt(st.speed) + " m/s";
-    $("vx-value").textContent = signed(st.vx, "{v} m/s right", "{v} m/s left");
-    $("vy-value").textContent = signed(st.vy, "{v} m/s up", "{v} m/s down");
-    $("a-value").textContent = tr("9.80 m/s² down");
-    $("dir-value").textContent = M.direction(st.vx, st.vy);
-    $("time").value = String(Math.min(t, Number($("time").max)));
-    $("time").setAttribute("aria-valuetext", tr(M.phase(p, t) === "top" ? "{t} seconds, top of the path" : M.phase(p, t) === "landed" ? "{t} seconds, landed" : "{t} seconds", {t: fmt(t)}));
-    // The path so far.
-    var pts = [], n = 150;
-    for (var i = 0; i <= n && f * i / n <= t; i++) { var s = M.stateAt(p, f * i / n); pts.push(scene.X(s.x).toFixed(1) + "," + scene.Y(Math.max(0, s.y)).toFixed(1)); }
-    pts.push(scene.X(st.x).toFixed(1) + "," + scene.Y(Math.max(0, st.y)).toFixed(1));
-    scene.path.setAttribute("points", t > 0 ? pts.join(" ") : "");
+    put("t-value", fmt(t) + " s");
+    put("x-value", fmt(st.x) + " m");
+    put("y-value", fmt(Math.max(0, st.y)) + " m");
+    put("speed-value", fmt(st.speed) + " m/s");
+    put("vx-value", signed(st.vx, "{v} m/s right", "{v} m/s left"));
+    put("vy-value", signed(st.vy, "{v} m/s up", "{v} m/s down"));
+    put("a-value", tr("9.80 m/s² down"));
+    put("dir-value", M.direction(st.vx, st.vy));
+    var slider = String(Math.min(t, Number($("time").max)));
+    if ($("time").value !== slider) $("time").value = slider;
+    attr($("time"), "aria-valuetext", tr(M.phase(p, t) === "top" ? "{t} seconds, top of the path" : M.phase(p, t) === "landed" ? "{t} seconds, landed" : "{t} seconds", {t: fmt(t)}));
+    // The path so far: one point per 1/150 of the flight, then the ball. Points already passed are kept (scene.trail,
+    // reset by buildScene or a step back in time), so a frame computes only the new ones.
+    var trail = scene.trail, n = 150;
+    if (!trail || t < trail.t) trail = scene.trail = {t: 0, n: 0, pts: []};
+    for (; trail.n <= n && f * trail.n / n <= t; trail.n++) { var s = M.stateAt(p, f * trail.n / n); trail.pts.push(scene.X(s.x).toFixed(1) + "," + scene.Y(Math.max(0, s.y)).toFixed(1)); }
+    trail.t = t;
+    scene.path.setAttribute("points", t > 0 ? trail.pts.concat(scene.X(st.x).toFixed(1) + "," + scene.Y(Math.max(0, st.y)).toFixed(1)).join(" ") : "");
     scene.peak.classList.toggle("zsa-pj-hidden", !(M.topTime(p) !== null && t >= M.topTime(p) - 1e-9));
     // Snapshots up to now, redrawn only when one is added or the arrows change.
     var times = shown.s && f > 0 ? M.snapTimes(p).filter(function (s) { return s <= t + 1e-9; }) : [];
@@ -270,16 +320,19 @@
       clear(scene.snaps);
       times.forEach(function (s) { drawBall(scene.snaps, M.stateAt(p, s), true); });
     }
-    clear(scene.ball);
-    drawBall(scene.ball, st, false);
+    showBall(st);
     showGraph(st);
     var words = M.insight(p, t);
     if ($("insight").textContent !== words) $("insight").textContent = words;
-    $("scene-desc").textContent = M.describe(p, t, shown);
-    showResults();
-    printSummary();
+    put("scene-desc", M.describe(p, t, shown));
+    // The results change only on landing or with new settings; the print line is brought up to date whenever the
+    // ball is not moving (and before printing).
+    if (results.p !== p || results.landed !== landed) showResults();
+    if (!playing) printSummary();
   }
+  var results = {};
   function showResults() {
+    results = {p: p, landed: landed};
     var r = M.summary(p), names = ["time", "height", "range", "landing"];
     if (!landed) {
       names.forEach(function (n) { $("r-" + n).textContent = "?"; });
@@ -307,6 +360,7 @@
     if (frameId) window.cancelAnimationFrame(frameId);
     frameId = 0;
     playLabel();
+    printSummary();
   }
   function play() {
     if (t >= T()) { t = 0; scene.snapKey = ""; }
@@ -316,7 +370,7 @@
     }
     playing = true;
     last = 0;
-    if (!frameId) frameId = window.requestAnimationFrame(tick);
+    if (!frameId && onScreen) frameId = window.requestAnimationFrame(tick);
     playLabel();
   }
   function topWords(st) {
@@ -324,7 +378,7 @@
   }
   function tick(now) {
     frameId = 0;
-    if (!playing) return;
+    if (!playing || !onScreen) return;
     var before = t, top = M.topTime(p), f = T();
     // Real time (or a quarter of it), but at most 0.1 s per frame, so a stalled tab does not jump ahead.
     if (last) t = Math.min(f, t + Math.min(now - last, 100) / 1000 * ($("slow").checked ? 0.25 : 1));
@@ -350,6 +404,17 @@
   $("reset").addEventListener("click", function () { stop(); t = 0; scene.snapKey = ""; playLabel(); show(); announce(tr("Reset to the launch.")); });
   $("time").addEventListener("input", function () { stop(); t = Math.min(T(), Number($("time").value)); playLabel(); show(); });
   document.addEventListener("visibilitychange", function () { last = 0; });
+  // A flight scrolled out of view (the scene and the graph both off screen) waits where it is and asks for no frames;
+  // when either is back in view it goes on from its first frame, as after a hidden tab.
+  var onScreen = true, inView = new Map();
+  if (typeof IntersectionObserver !== "undefined") {
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { inView.set(e.target, e.isIntersecting); });
+      onScreen = Array.from(inView.values()).some(Boolean);
+      if (onScreen && playing && !frameId) { last = 0; frameId = window.requestAnimationFrame(tick); }
+    });
+    [".zsa-pj-scenecard", ".zsa-pj-graphcard"].forEach(function (sel) { watch.observe(root.querySelector(sel)); });
+  }
 
   // ---------- Toggles ----------
   ["v", "c", "a", "s"].forEach(function (k) {
