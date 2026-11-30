@@ -88,6 +88,26 @@ body:has(.zsa-practice) {background:#edf2f7;}
 .zsa-practice .is-wrong input[type="text"],.zsa-practice .is-wrong select {border:2px solid var(--zp-red); background:var(--zp-red-soft); color:var(--zsa-navy);}
 .zsa-practice .zsa-practice-error {color:var(--zp-red); font-size:16px;}
 
+/* How sure are you? An optional row of three pills between the answer and Check. Each is a label around a real radio. */
+.zsa-practice .zsa-practice-sure {margin:18px 0 0;}
+.zsa-practice .zsa-practice-sure legend {margin:0 0 8px;}
+.zsa-practice .zsa-practice-sure-question {color:var(--zsa-navy); font-weight:600; font-size:16px;}
+.zsa-practice .zsa-practice-sure-optional {margin-left:4px; padding:0 8px; border:1px solid var(--zp-line); border-radius:999px; color:var(--zp-muted); font-size:13px; font-weight:600;}
+.zsa-practice .zsa-practice-sure-row {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-practice .zsa-practice-sure-choice {display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0; padding:8px 16px 8px 12px; border:1px solid var(--zp-line-strong); border-radius:999px; background:#fff; color:var(--zsa-navy); cursor:pointer; font-size:16px; font-weight:500; transition:border-color .15s ease, background-color .15s ease;}
+.zsa-practice .zsa-practice-sure-choice:hover:not(:has(input:disabled)) {border-color:var(--zp-teal-line); background:#fafcfd;}
+.zsa-practice .zsa-practice-sure-choice:has(input:checked) {border-color:var(--zp-teal); background:var(--zp-teal-soft); box-shadow:0 0 0 1px var(--zp-teal);}
+.zsa-practice .zsa-practice-sure-choice:has(input:disabled) {cursor:default;}
+.zsa-practice .zsa-practice-sure-choice:has(input:disabled):not(:has(input:checked)) {color:var(--zp-muted);}
+.zsa-practice .zsa-practice-sure-choice input {flex:0 0 18px; width:18px; height:18px; margin:0; accent-color:var(--zp-teal);}
+.zsa-practice .zsa-practice-sure-note {padding:8px 12px; border:1px solid var(--zp-line); border-radius:9px; background:#fff; color:var(--zsa-navy); font-size:16px;}
+.zsa-practice .zsa-practice-sure-summary {margin-top:24px;}
+.zsa-practice .zsa-practice-sure-summary .zsa-practice-breakdown-score {white-space:nowrap;}
+.zsa-practice .zsa-practice-sure-callout,.zsa-practice .zsa-practice-sure-good {margin:14px 0 0; padding:10px 14px; border:1px solid; border-left-width:4px; border-radius:10px; color:var(--zsa-navy);}
+.zsa-practice .zsa-practice-sure-callout {border-color:var(--zp-red-line); border-left-color:var(--zp-red); background:var(--zp-red-soft);}
+.zsa-practice .zsa-practice-sure-good {border-color:var(--zp-mint-line); border-left-color:var(--zp-teal); background:var(--zp-mint);}
+.zsa-practice .zsa-practice-sure-badge {display:inline-block; margin-right:2px; padding:0 8px; border:1px solid var(--zp-red-line); border-radius:999px; background:var(--zp-red-soft); color:var(--zp-red-ink); font-size:13px; font-weight:700; vertical-align:1px; white-space:nowrap;}
+
 /* Feedback: a check or a cross, the bank's own messages unchanged, the answer briefly highlighted, then the steps. */
 .zsa-practice .zsa-practice-feedback {margin:20px 0; padding:16px 18px; border:1px solid; border-left-width:4px; border-radius:12px; animation:zp-rise .35s ease-out;}
 .zsa-practice .zsa-practice-feedback p {margin:10px 0;}

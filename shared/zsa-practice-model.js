@@ -370,7 +370,14 @@
     "Typed answers":"Respuestas escritas", "Typed answers with units":"Respuestas escritas con unidades", "Typed equations":"Ecuaciones escritas",
     "Multiple choice":"Opción múltiple", "Show the steps":"Mostrar los pasos", "{n} correct in a row.":"{n} correctas seguidas.",
     "{n} in a row":"{n} seguidas", "Best streak: {n} in a row":"Mejor racha: {n} seguidas", "New numbers":"Números nuevos",
-    "Practice my misses":"Practicar mis errores", "Results by skill":"Resultados por habilidad"
+    "Practice my misses":"Practicar mis errores", "Results by skill":"Resultados por habilidad",
+    // The optional confidence rating (engine 1.2). Gender-neutral wording, so no form of "seguro" or "segura" is needed.
+    "How sure are you?":"¿Qué tanta seguridad tienes?", "Optional":"Opcional", "Guessing":"Estoy adivinando",
+    "Fairly sure":"Algo de seguridad", "Very sure":"Mucha seguridad", "How sure you were":"Qué tanta seguridad tenías",
+    "You were very sure, but this answer is wrong. A sure answer that is wrong usually means a mixed-up idea, so read the steps closely.":"Tenías mucha seguridad, pero esta respuesta es incorrecta. Cuando una respuesta con mucha seguridad es incorrecta, casi siempre hay una idea confundida, así que lee los pasos con atención.",
+    "Correct, but you were guessing. Read the steps so you know it next time.":"Es correcta, pero estabas adivinando. Lee los pasos para que la próxima vez lo sepas.",
+    "Wrong but very sure: {n}. Start your review with these. They are marked below.":"Incorrectas con mucha seguridad: {n}. Empieza tu repaso con estas. Están marcadas abajo.",
+    "Every answer you were very sure of was correct.":"Todas las respuestas en las que tenías mucha seguridad fueron correctas."
   };
   Object.keys(engineEs).forEach(function (key) { interfaceEs[key] = engineEs[key]; });
 
