@@ -515,6 +515,29 @@
     if (ea !== null) settings.ea = ea;
     if (params.get("catalyst") === "1") settings.catalyst = true;
   }());
+  // Lab check setup (labcheck.js): the same conditions every time, paused at time 0 with a fixed seed, so every readout
+  // is the same. It also undoes earlier slider changes and clears the earlier runs.
+  root.addEventListener("zsa-kt:request-lab", function (event) {
+    event.detail.receive({
+      // s = {T, conc, ea, catalyst}: T in K (200 to 600, steps of 10), conc in M, ea in kJ/mol, catalyst true or false
+      setup: function (s) {
+        window.clearTimeout(concTimer);
+        window.clearTimeout(settleTimer);
+        settings = {conc: s.conc, T: s.T, ea: s.ea, catalyst: !!s.catalyst};
+        earlier = [];
+        runNumber = 1;
+        playing = false;
+        flashes = [];
+        halfTold = false;
+        run = M.createRun(settings, 1);
+        showSettings();
+        showEarlier();
+        show();
+      },
+      // The numbers as the page prints them: the share of collisions, and energies in kJ/mol with 1 or 2 decimals.
+      format: {percent: M.percent, kj1: function (v) { return fmt(v, 1); }, kj2: function (v) { return fmt(v, 2); }}
+    });
+  });
   showSettings();
   newRun(true);
   resize();

@@ -164,6 +164,11 @@
       stats:[["boyle", "Boyle's law"], ["kelvin", "Charles's law and kelvin"], ["gaylussac", "Gay-Lussac's law"],
         ["avogadro", "Avogadro's law"], ["combined", "Two changes in a row"]],
       totals:[["boyle"], ["kelvin"], ["gaylussac"], ["avogadro"], ["combined"]], items:[0, 1, 2, 3, 4]},
+    // The Kinetics prefix is KLC, the lab's initial plus LC; the lab's own ids use zsa-kn-, so its Lab check uses zsa-kt-.
+    {id:35, prefix:"KLC", slug:"kinetics-lab", setting:"Lab check", name:"Kinetics and Collision Theory Sandbox", maxItems:5,
+      stats:[["temp", "Temperature and the share that react"], ["ea", "Lowering the activation energy"], ["catalyst", "Adding a catalyst"],
+        ["rt", "Average collision energy"], ["both", "A catalyst and a higher temperature"]],
+      totals:[["temp"], ["ea"], ["catalyst"], ["rt"], ["both"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],

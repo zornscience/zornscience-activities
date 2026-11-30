@@ -1,7 +1,12 @@
 # Verification record
-Version: 1.1.3
-Date: 2026-10-18
+Version: 1.2.0
+Date: 2026-11-30
 Reviewer: Claude (built and tested 1.0.0)
+
+## Lab check (1.2.0)
+
+- `node --test tests/unit/kinetics-labcheck.test.js`: every choice in the five questions from collision theory in `sim.js` with the lab's own formats (the brief's values: 20%, 45%, 9.0%, 3.33 kJ/mol and 16%), checked against e^(-Ea/RT) worked in the test and against the energy text the model prints for each final state; four different values and labels, feedback for each wrong choice and no unfilled slot in English and Spanish; no text that answers the lab's own four questions; the shared Lab check labels word for word; the `KLC` entry (id 35, extended) with all 32 first-try patterns and Show me counts through the teacher checker; the `zsa-kt:request-lab` setup (paused, fixed seed 1, earlier runs cleared); the script order and the one `#zsa-kt-check` mount, with `#zsa-kn-check` untouched.
+- `npx playwright test tests/e2e/kinetics-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish with the lab's own controls (the slider labels with End, Home and the Right arrow, and Add a catalyst), the energy text and the collision energy chart showing each right answer, and a valid completion code; each setup 20 times after letting the box run for different lengths of time, with identical text, outputs and readouts and the lab paused; Show me, Start over and the teacher checker; the lab without `?check=1`; and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Spanish strings missing from `data.js`.
 
 PASS means the check was run on version 1.0.0 as committed and passed. Browser checks use Playwright with Chromium.
 
