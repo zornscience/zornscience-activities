@@ -709,6 +709,10 @@
     }
     render();
   }
+  // The crossover temperature as the "Crossover temperature" line prints it (also used by the Lab check).
+  function crossText(cross) {
+    return cross >= 1000 && cross < 10000 ? f(cross / 1000) + " × 10³" : f(cross);
+  }
   function dgGraph(h, dh, ds, temp, revealed) {
     title(h, "ΔG vs T graph");
     var vals = [M.gibbs(dh, ds, 100), M.gibbs(dh, ds, 2000), 0],
@@ -747,13 +751,7 @@
         cross
           ? "T = ΔH ÷ (ΔS ÷ 1000) = {t} K"
           : "No positive crossover temperature.",
-        {
-          t: cross
-            ? cross >= 1000 && cross < 10000
-              ? f(cross / 1000) + " × 10³"
-              : f(cross)
-            : "",
-        },
+        { t: cross ? crossText(cross) : "" },
         "zsa-fe-readout",
       );
       if (cross && (cross < 100 || cross > 2000))
@@ -1865,5 +1863,42 @@
   if (chem) {
     $("tab-k").textContent = t("ΔG° and K");
   }
+  // The Lab check (labcheck.js) gets the model, the course, the readouts' own number formats and a setup that only
+  // opens a mode and sets the lab's own controls. Every worked answer stays hidden until the student checks it.
+  root.addEventListener("zsa-fe:request-lab", function (e) {
+    e.detail.receive({
+      model: M,
+      chem: chem,
+      // s = {mode: "ds" | "dg" | "control" | "k", rxn: the Reaction or Case value, dh and ds (dg only, typed in the
+      // boxes), t (dg and k: the temperature in K), catalyst (control only)}
+      setup: function (s) {
+        activate(s.mode); // rebuilds the mode from its defaults, with every answer hidden
+        var pick = function (id, value) {
+          $(id).value = value;
+          $(id).onchange();
+        };
+        pick({ ds: "ds-rxn", dg: "dg-rxn", control: "control-case", k: "k-case" }[s.mode], s.rxn);
+        // ΔG and Temperature can start from ?dh=, ?ds= and ?t=, and keeps its temperature when the reaction changes, so
+        // set all three: the typed ΔH and ΔS, or the reaction's own.
+        if (s.mode === "dg") {
+          var r = M.thermo(s.rxn, chem);
+          pick("dh", s.dh !== undefined ? s.dh : given(r.dh));
+          pick("ds", s.ds !== undefined ? s.ds : given(r.ds));
+        }
+        if (s.t !== undefined && (s.mode === "dg" || s.mode === "k"))
+          pick(s.mode === "dg" ? "temperature-number" : "k-temperature", s.t);
+        if (s.mode === "control" && s.catalyst) $("catalyst").click();
+      },
+      // The same expressions the readouts use.
+      format: {
+        f: f,
+        given: given,
+        gibbs: function (dh, ds, temp) {
+          return M.gibbsDisplay(dh, ds, temp);
+        },
+        cross: crossText,
+      },
+    });
+  });
   activate(mode);
 })();

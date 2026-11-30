@@ -143,6 +143,11 @@
       stats:[["quotient", "The reaction quotient Q"], ["stress", "Adding a product"], ["equilibrium", "Equilibrium concentrations"],
         ["heat", "Temperature changes K"], ["small", "A very small K"]],
       totals:[["quotient"], ["stress"], ["equilibrium"], ["heat"], ["small"]], items:[0, 1, 2, 3, 4]},
+    // The Free Energy prefix is FRLC because FLC is kept for the Faraday lab check.
+    {id:31, prefix:"FRLC", slug:"free-energy-lab", setting:"Lab check", name:"Free Energy Lab", maxItems:5,
+      stats:[["entropy", "Entropy change from tables"], ["gibbs", "Gibbs energy at 298 K"], ["cross", "The crossover temperature"],
+        ["catalyst", "A catalyst and the barrier"], ["k", "From Gibbs energy to K"]],
+      totals:[["entropy"], ["gibbs"], ["cross"], ["catalyst"], ["k"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,

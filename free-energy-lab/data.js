@@ -1,17 +1,6 @@
 (function () {
   "use strict";
-  var root = document.querySelector('[data-zsa-activity="free-energy-lab"]'),
-    I;
-  root.dispatchEvent(
-    new CustomEvent("zsa:request-i18n", {
-      detail: {
-        receive: function (a) {
-          I = a;
-        },
-      },
-    }),
-  );
-  I.configure({
+  var copy = {
     title: "Free Energy Lab",
     es: {
       Reaction: "Reacción",
@@ -397,5 +386,236 @@
       "Favored: {g} < 0": "Favorecida: {g} < 0",
       "Blue line: Gibbs free energy. Dashed line: zero. Green zone: negative Gibbs free energy. Red zone: positive Gibbs free energy. Yellow marker: the chosen temperature.": "Línea azul: energía libre de Gibbs. Línea discontinua: cero. Zona verde: energía libre de Gibbs negativa. Zona roja: energía libre de Gibbs positiva. Marcador amarillo: la temperatura elegida.",
     },
+  };
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (chem.js) and the
+  // readouts' own number formats, so no answer is written here. setup is what Set up the lab puts in the controls
+  // (the zsa-fe:request-lab event in lab.js). The question ids and titles are also the completion code's stat keys
+  // and labels (shared/zsa-codes.js, FRLC). es holds the Mexican Spanish of every Lab check string. It is its own
+  // table because the Lab check's Check button is "Comprobar" in every lab, while this lab's own Check buttons say
+  // "Verificar".
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment.",
+    },
+    questions: [
+      {
+        id: "entropy",
+        title: "Entropy change from tables",
+        setup: { mode: "ds", rxn: "ch4" },
+        question:
+          "Use the S° table. In ΣnS°(products) enter {pSum} and press Check products. In ΣnS°(reactants) enter {rSum} and press Check reactants. What ΔS does the lab then show, in J/K?",
+        choices: [
+          ["right", "{right}", null],
+          ["flip", "{flip}", "flip"],
+          ["noProd", "{noProd}", "noProd"],
+          ["noO2", "{noO2}", "noO2"],
+        ],
+        feedback: {
+          flip: "ΔS is products minus reactants. Check the sign. {gasR} mol of gas become {gasP} mol of gas and {liqP} mol of liquid, so the matter is less dispersed.",
+          noProd: "Multiply each S° by its coefficient. There are {pN} mol of {pSpecies}, so use {pTerm} in the products sum.",
+          noO2: "Multiply each S° by its coefficient. There are {rN} mol of {rSpecies}, so use {rTerm} in the reactants sum.",
+        },
+        explanation:
+          "ΣnS°(products) = {p} and ΣnS°(reactants) = {r}. ΔS = {p} − {r} = {right} J/K. It is negative because {gasR} mol of gas become {gasP} mol of gas, so the matter is less dispersed.",
+      },
+      {
+        id: "gibbs",
+        title: "Gibbs energy at 298 K",
+        setup: { mode: "dg", rxn: "n2o4", t: 298 },
+        question:
+          "Type 0 in Your Gibbs free energy, press Check, then press Show solution. What ΔG does the lab show, in kJ?",
+        choices: [
+          ["right", "{right}", null],
+          ["noConv", "{noConv}", "noConv"],
+          ["celsius", "{celsius}", "celsius"],
+          ["flip", "{flip}", "flip"],
+        ],
+        feedback: {
+          noConv: "ΔS is in J/K but ΔH is in kJ. Divide ΔS by 1000 before you multiply by T.",
+          celsius: "Use kelvin in ΔG = ΔH − TΔS. The lab reminds you that 25 °C = 298 K.",
+          flip: "The equation is ΔG = ΔH − TΔS. ΔS is negative, so −TΔS is positive. Check the signs.",
+        },
+        explanation:
+          "ΔG = ΔH − TΔS = {dh} − ({t} K)({dsk} kJ/K) = {dh} + {tds} = {right} kJ. ΔG is negative, so the reaction is spontaneous at {t} K, but only just.",
+      },
+      {
+        id: "cross",
+        title: "The crossover temperature",
+        setup: { mode: "dg", rxn: "caco3", dh: "178", ds: "161", t: 298 },
+        question:
+          "Type 0 in Your Gibbs free energy, press Check, then press Show solution. What crossover temperature does the lab show, in K?",
+        choices: [
+          ["right", "{right} K", null],
+          ["noConv", "{noConv} K", "noConv"],
+          ["inverted", "{inverted} K", "inverted"],
+          ["double", "{double} K", "double"],
+        ],
+        feedback: {
+          noConv: "ΔH is in kJ but ΔS is in J/K. Divide ΔS by 1000 first, so T = ΔH ÷ (ΔS ÷ 1000).",
+          inverted: "Set ΔG = 0 in ΔG = ΔH − TΔS. That gives T = ΔH ÷ ΔS, with ΔH on top.",
+          double: "Convert only one number. ΔH is already in kJ, so only ΔS needs the ÷ 1000.",
+        },
+        explanation:
+          "At the crossover ΔG = 0, so T = ΔH ÷ ΔS = {dh} kJ ÷ {dsk} kJ/K = {right} K. Above this temperature the entropy term wins, ΔG is negative and the reaction is spontaneous. Below it, ΔG is positive.",
+      },
+      {
+        id: "catalyst",
+        title: "A catalyst and the barrier",
+        setup: { mode: "control", rxn: "hcl", catalyst: false },
+        question:
+          "Press Add a catalyst. What Ea does the readout under the energy diagram show, in kJ/mol?",
+        choices: [
+          ["right", "{right}", null],
+          ["same", "{same}", "same"],
+          ["dg", "{dg}", "dg"],
+          ["cut", "{cut}", "cut"],
+        ],
+        feedback: {
+          same: "A catalyst lowers Ea. Press Add a catalyst, then read the Ea in the readout again.",
+          dg: "That is the size of ΔG, which does not change with a catalyst. Ea is the second number in the readout.",
+          cut: "That is how much Ea dropped. The question asks for the new Ea shown in the readout.",
+        },
+        explanation:
+          "The catalyst lowers Ea from {same} to {right} kJ/mol, so the reaction is faster. ΔG stays {dgSigned} kJ. A catalyst does not change ΔG or the spontaneity.",
+      },
+      {
+        id: "k",
+        title: "From Gibbs energy to K",
+        setup: { mode: "k", rxn: "n2o4", t: 298 },
+        question:
+          "Type 0 in Your result, press Check, then press Show solution. What K does the lab show?",
+        choices: [
+          ["right", "{right}", null],
+          ["noConv", "{noConv}", "noConv"],
+          ["flip", "{flip}", "flip"],
+          ["celsius", "{celsius}", "celsius"],
+        ],
+        feedback: {
+          noConv: "R is 8.314 J/(mol·K), so ΔG must be in joules. Multiply kJ by 1000.",
+          flip: "K = exp(−ΔG ÷ RT). ΔG is negative, so the exponent is positive and K is greater than 1.",
+          celsius: "Use kelvin in RT. The Temperature (K) box shows {t} K.",
+        },
+        explanation:
+          "K = exp[−ΔG ÷ (RT)] = exp[−({j} J) ÷ (8.314 × {t})] = exp({exponent}) = {right}. ΔG is negative, so K is greater than 1 and the products are favored.",
+      },
+    ],
+    es: {
+      // The shared labels, word for word as in the other lab checks
+      "Lab check": "Comprobación del laboratorio",
+      "Question {current} of {total}": "Pregunta {current} de {total}",
+      "Set up the lab": "Preparar el laboratorio",
+      "The lab is set up. Follow the question and use the lab controls.":
+        "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+      Check: "Comprobar",
+      "Show me": "Muéstrame",
+      Previous: "Anterior",
+      Next: "Siguiente",
+      "Start over": "Empezar de nuevo",
+      "Lab check started over. All answers are cleared.":
+        "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+      "Correct answer": "Respuesta correcta",
+      "Correct. {explanation}": "Correcto. {explanation}",
+      "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+      "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+      "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+      "Completion code": "Código de finalización",
+      "Paste this code into your Google Classroom assignment.":
+        "Pega este código en tu tarea de Google Classroom.",
+      // Question 1
+      "Entropy change from tables": "Cambio de entropía con tablas",
+      "Use the S° table. In ΣnS°(products) enter {pSum} and press Check products. In ΣnS°(reactants) enter {rSum} and press Check reactants. What ΔS does the lab then show, in J/K?":
+        "Usa la Tabla de S°. En ΣnS°(productos) escribe {pSum} y presiona Verificar productos. En ΣnS°(reactivos) escribe {rSum} y presiona Verificar reactivos. ¿Qué ΔS muestra entonces el laboratorio, en J/K?",
+      "ΔS is products minus reactants. Check the sign. {gasR} mol of gas become {gasP} mol of gas and {liqP} mol of liquid, so the matter is less dispersed.":
+        "ΔS es productos menos reactivos. Revisa el signo. {gasR} mol de gas se convierten en {gasP} mol de gas y {liqP} mol de líquido, así que la materia se dispersa menos.",
+      "Multiply each S° by its coefficient. There are {pN} mol of {pSpecies}, so use {pTerm} in the products sum.":
+        "Multiplica cada S° por su coeficiente. Hay {pN} mol de {pSpecies}, así que usa {pTerm} en la suma de los productos.",
+      "Multiply each S° by its coefficient. There are {rN} mol of {rSpecies}, so use {rTerm} in the reactants sum.":
+        "Multiplica cada S° por su coeficiente. Hay {rN} mol de {rSpecies}, así que usa {rTerm} en la suma de los reactivos.",
+      "ΣnS°(products) = {p} and ΣnS°(reactants) = {r}. ΔS = {p} − {r} = {right} J/K. It is negative because {gasR} mol of gas become {gasP} mol of gas, so the matter is less dispersed.":
+        "ΣnS°(productos) = {p} y ΣnS°(reactivos) = {r}. ΔS = {p} − {r} = {right} J/K. Es negativo porque {gasR} mol de gas se convierten en {gasP} mol de gas, así que la materia se dispersa menos.",
+      // Question 2
+      "Gibbs energy at 298 K": "Energía de Gibbs a 298 K",
+      "Type 0 in Your Gibbs free energy, press Check, then press Show solution. What ΔG does the lab show, in kJ?":
+        "Escribe 0 en Tu energía libre de Gibbs, presiona Verificar y luego presiona Mostrar solución. ¿Qué ΔG muestra el laboratorio, en kJ?",
+      "ΔS is in J/K but ΔH is in kJ. Divide ΔS by 1000 before you multiply by T.":
+        "ΔS está en J/K, pero ΔH está en kJ. Divide ΔS entre 1000 antes de multiplicar por T.",
+      "Use kelvin in ΔG = ΔH − TΔS. The lab reminds you that 25 °C = 298 K.":
+        "Usa kelvin en ΔG = ΔH − TΔS. El laboratorio te recuerda que 25 °C = 298 K.",
+      "The equation is ΔG = ΔH − TΔS. ΔS is negative, so −TΔS is positive. Check the signs.":
+        "La ecuación es ΔG = ΔH − TΔS. ΔS es negativo, así que −TΔS es positivo. Revisa los signos.",
+      "ΔG = ΔH − TΔS = {dh} − ({t} K)({dsk} kJ/K) = {dh} + {tds} = {right} kJ. ΔG is negative, so the reaction is spontaneous at {t} K, but only just.":
+        "ΔG = ΔH − TΔS = {dh} − ({t} K)({dsk} kJ/K) = {dh} + {tds} = {right} kJ. ΔG es negativo, así que la reacción es espontánea a {t} K, aunque apenas.",
+      // Question 3
+      "The crossover temperature": "La temperatura de cruce",
+      "Type 0 in Your Gibbs free energy, press Check, then press Show solution. What crossover temperature does the lab show, in K?":
+        "Escribe 0 en Tu energía libre de Gibbs, presiona Verificar y luego presiona Mostrar solución. ¿Qué temperatura de cruce muestra el laboratorio, en K?",
+      "ΔH is in kJ but ΔS is in J/K. Divide ΔS by 1000 first, so T = ΔH ÷ (ΔS ÷ 1000).":
+        "ΔH está en kJ, pero ΔS está en J/K. Primero divide ΔS entre 1000, así que T = ΔH ÷ (ΔS ÷ 1000).",
+      "Set ΔG = 0 in ΔG = ΔH − TΔS. That gives T = ΔH ÷ ΔS, with ΔH on top.":
+        "Haz ΔG = 0 en ΔG = ΔH − TΔS. Así obtienes T = ΔH ÷ ΔS, con ΔH en el numerador.",
+      "Convert only one number. ΔH is already in kJ, so only ΔS needs the ÷ 1000.":
+        "Convierte solo un número. ΔH ya está en kJ, así que solo ΔS necesita el ÷ 1000.",
+      "At the crossover ΔG = 0, so T = ΔH ÷ ΔS = {dh} kJ ÷ {dsk} kJ/K = {right} K. Above this temperature the entropy term wins, ΔG is negative and the reaction is spontaneous. Below it, ΔG is positive.":
+        "En la temperatura de cruce ΔG = 0, así que T = ΔH ÷ ΔS = {dh} kJ ÷ {dsk} kJ/K = {right} K. Por encima de esta temperatura gana el término de entropía, ΔG es negativo y la reacción es espontánea. Por debajo, ΔG es positivo.",
+      // Question 4
+      "A catalyst and the barrier": "Un catalizador y la barrera",
+      "Press Add a catalyst. What Ea does the readout under the energy diagram show, in kJ/mol?":
+        "Presiona Agregar un catalizador. ¿Qué Ea muestra la lectura debajo del diagrama de energía, en kJ/mol?",
+      "A catalyst lowers Ea. Press Add a catalyst, then read the Ea in the readout again.":
+        "Un catalizador reduce Ea. Presiona Agregar un catalizador y vuelve a leer Ea en la lectura.",
+      "That is the size of ΔG, which does not change with a catalyst. Ea is the second number in the readout.":
+        "Esa es la magnitud de ΔG, que no cambia con un catalizador. Ea es el segundo número de la lectura.",
+      "That is how much Ea dropped. The question asks for the new Ea shown in the readout.":
+        "Eso es lo que bajó Ea. La pregunta pide la nueva Ea que muestra la lectura.",
+      "The catalyst lowers Ea from {same} to {right} kJ/mol, so the reaction is faster. ΔG stays {dgSigned} kJ. A catalyst does not change ΔG or the spontaneity.":
+        "El catalizador reduce Ea de {same} a {right} kJ/mol, así que la reacción es más rápida. ΔG sigue en {dgSigned} kJ. Un catalizador no cambia ΔG ni la espontaneidad.",
+      // Question 5
+      "From Gibbs energy to K": "De la energía de Gibbs a K",
+      "Type 0 in Your result, press Check, then press Show solution. What K does the lab show?":
+        "Escribe 0 en Tu resultado, presiona Verificar y luego presiona Mostrar solución. ¿Qué K muestra el laboratorio?",
+      "R is 8.314 J/(mol·K), so ΔG must be in joules. Multiply kJ by 1000.":
+        "R es 8.314 J/(mol·K), así que ΔG debe estar en joules. Multiplica los kJ por 1000.",
+      "K = exp(−ΔG ÷ RT). ΔG is negative, so the exponent is positive and K is greater than 1.":
+        "K = exp(−ΔG ÷ RT). ΔG es negativo, así que el exponente es positivo y K es mayor que 1.",
+      "Use kelvin in RT. The Temperature (K) box shows {t} K.":
+        "Usa kelvin en RT. La casilla Temperatura (K) muestra {t} K.",
+      "K = exp[−ΔG ÷ (RT)] = exp[−({j} J) ÷ (8.314 × {t})] = exp({exponent}) = {right}. ΔG is negative, so K is greater than 1 and the products are favored.":
+        "K = exp[−ΔG ÷ (RT)] = exp[−({j} J) ÷ (8.314 × {t})] = exp({exponent}) = {right}. ΔG es negativo, así que K es mayor que 1 y se favorecen los productos.",
+    },
+  };
+  if (typeof module === "object" && module.exports) module.exports = { copy: copy, check: check };
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="free-energy-lab"]'),
+    I;
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) {
+    event.detail.receive({ check: check });
   });
+  root.dispatchEvent(
+    new CustomEvent("zsa:request-i18n", {
+      detail: {
+        receive: function (a) {
+          I = a;
+        },
+      },
+    }),
+  );
+  I.configure(copy);
 })();
