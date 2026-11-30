@@ -209,6 +209,14 @@ module.exports = {
     en: "Pick starting moles of two reactants, watch molecules pair up into products, and see the excess reactant left over when the limiting one runs out.",
     es: "Elige los moles iniciales de dos reactivos, observa cómo forman productos y ve qué reactivo sobra cuando se acaba el reactivo limitante."
   },
+  "freezing-point-lab": {
+    en: "Cool pure water and sugar, salt and calcium chloride solutions, read each freezing point from a cooling curve, and connect the drop to dissolved particles.",
+    es: "Enfría agua pura y soluciones de azúcar, sal y cloruro de calcio, lee cada punto de congelación y relaciona el descenso con las partículas disueltas."
+  },
+  "mixture-sorting-lab": {
+    en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
+    es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."
+  },
   "isotope-lab": {
     en: "Weigh and sort atoms of a made-up element by isotope, find percent abundance and calculate average atomic mass in this free Chemistry virtual lab.",
     es: "Pesa y clasifica átomos de un elemento ficticio por isótopo, halla la abundancia porcentual y calcula la masa atómica promedio en este laboratorio virtual."

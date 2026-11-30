@@ -1,0 +1,96 @@
+// Builds the folder GitHub Pages publishes (.github/workflows/deploy.yml). Only the site goes out: the landing
+// page, each activity folder (a top-level folder with an index.html), shared/, and the files the pages need.
+// Everything else in the repository stays in the repository: lab check answer keys and briefs (claude/), tests,
+// docs, tools, templates, the WordPress plugins, screenshots, notes (*.md) and build inputs such as CSV files.
+//   Published file types: .html .css .js .png .jpg .jpeg .gif .svg .webp .ico .woff2, plus robots.txt,
+//   sitemap.xml, CNAME and the font licenses (*-OFL.txt). Folders named tools/ or screenshots/ are never published.
+//   After copying, every src and href in the published pages and every url() in the published styles must point to
+//   a published file, and every page in sitemap.xml must be published, or the build fails.
+// Run from the repository root:   node tools/build-site.js [output folder, default _site]
+// List what would be published:   node tools/build-site.js --list
+// Node only, no dependencies. It publishes files git tracks, so local leftovers (test results) never go out.
+"use strict";
+var fs = require("fs");
+var path = require("path");
+var childProcess = require("child_process");
+
+var ROOT = path.join(__dirname, "..");
+var ROOT_FILES = ["index.html", "home.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME"];
+// Top-level folders that are never published, even if they hold an index.html.
+var NOT_SITE = ["claude", "docs", "node_modules", "templates", "test-results", "tests", "tools", "wordpress"];
+var TYPES = /\.(html|css|js|png|jpe?g|gif|svg|webp|ico|woff2)$/i;
+var SKIP_FOLDERS = /(^|\/)(tools|screenshots)\//;
+
+function tracked() {
+  return childProcess.execFileSync("git", ["ls-files", "-z"], {cwd: ROOT, encoding: "utf8"}).split("\0").filter(Boolean);
+}
+
+// The repository paths to publish, sorted.
+function siteFiles(files) {
+  files = files || tracked();
+  var folders = {};
+  files.forEach(function (f) {
+    var parts = f.split("/");
+    if (parts.length === 2 && parts[1] === "index.html" && NOT_SITE.indexOf(parts[0]) < 0) folders[parts[0]] = true;
+  });
+  folders.shared = true;
+  return files.filter(function (f) {
+    if (f.indexOf("/") < 0) return ROOT_FILES.indexOf(f) >= 0;
+    if (!folders[f.split("/")[0]] || SKIP_FOLDERS.test(f)) return false;
+    return TYPES.test(f) || /-OFL\.txt$/.test(f);
+  }).sort();
+}
+
+// Local addresses in a page or style sheet, resolved to repository paths (a folder address means its index.html).
+function references(file, text) {
+  var out = [], found, pattern = /\.css$/.test(file) ? /url\(\s*["']?([^"')]+)["']?\s*\)/g : /\s(?:src|href)="([^"]*)"/g;
+  while ((found = pattern.exec(text))) {
+    var raw = found[1].replace(/[?#].*$/, "");
+    if (!raw || /^[a-z][a-z0-9+.-]*:/i.test(found[1]) || found[1].indexOf("//") === 0) continue;
+    var target = raw.charAt(0) === "/" ? raw.slice(1) : path.posix.join(path.posix.dirname(file), raw);
+    if (target === "" || target === "." || /\/$/.test(raw)) target = path.posix.join(target, "index.html");
+    out.push({from: file, address: found[1], target: path.posix.normalize(target)});
+  }
+  return out;
+}
+
+// Problems with a list of published files: broken references and sitemap pages that would not be published.
+function problems(published) {
+  var set = {}, out = [];
+  published.forEach(function (f) { set[f] = true; });
+  published.forEach(function (f) {
+    if (!/\.(html|css)$/.test(f)) return;
+    references(f, fs.readFileSync(path.join(ROOT, f), "utf8")).forEach(function (r) {
+      if (!set[r.target]) out.push(r.from + " refers to " + r.address + ", which is not published (" + r.target + ")");
+    });
+  });
+  var sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8"), found, loc = /<loc>https:\/\/[^/]+\/([^<?]*)/g;
+  while ((found = loc.exec(sitemap))) {
+    var page = found[1] + (found[1] && !/\/$/.test(found[1]) ? "/" : "") + "index.html";
+    if (!set[page]) out.push("sitemap.xml lists " + found[1] + ", which is not published");
+  }
+  return out.filter(function (p, i) { return out.indexOf(p) === i; });
+}
+
+function build(dir) {
+  var published = siteFiles(), errors = problems(published);
+  if (errors.length) throw new Error("The site build failed:\n" + errors.join("\n"));
+  fs.rmSync(dir, {recursive: true, force: true});
+  published.forEach(function (f) {
+    fs.mkdirSync(path.join(dir, path.dirname(f)), {recursive: true});
+    fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+  });
+  return published;
+}
+
+module.exports = {siteFiles: siteFiles, references: references, problems: problems, build: build};
+
+if (require.main === module) {
+  if (process.argv[2] === "--list") {
+    process.stdout.write(siteFiles().join("\n") + "\n");
+  } else {
+    var dir = path.resolve(process.argv[2] || path.join(ROOT, "_site"));
+    var published = build(dir);
+    console.log("Published " + published.length + " files to " + (path.relative(process.cwd(), dir) || "."));
+  }
+}

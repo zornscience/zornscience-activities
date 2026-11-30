@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.5
+ * Version: 1.3.6
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.5' );
+define( 'ZS_LANG_VERSION', '1.3.6' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -120,7 +120,7 @@ function zs_lang_map() {
 	if ( null !== $map ) {
 		return $map;
 	}
-	$key    = 'zs_lang_map_' . md5( wp_cache_get_last_changed( 'posts' ) );
+	$key    = 'zs_lang_map';
 	$cached = get_transient( $key );
 	if ( is_array( $cached ) ) {
 		$map = $cached;
@@ -161,7 +161,7 @@ function zs_lang_post_map() {
 	if ( null !== $posts ) {
 		return $posts;
 	}
-	$key    = 'zs_lang_posts_' . md5( wp_cache_get_last_changed( 'posts' ) );
+	$key    = 'zs_lang_posts';
 	$cached = get_transient( $key );
 	if ( is_array( $cached ) ) {
 		$posts = $cached;
@@ -192,6 +192,27 @@ function zs_lang_post_map() {
 }
 
 /* Path of the blog index page (the "posts page"), or lab-notes if none is set. */
+/*
+ * The two maps above are stored under fixed keys and cleared when a page or post changes. They used to be keyed by
+ * wp_cache_get_last_changed( 'posts' ), which without a persistent object cache is new on every request, so every
+ * front-end view loaded every page and post and stored two more transients.
+ */
+function zs_lang_clear_maps() {
+	delete_transient( 'zs_lang_map' );
+	delete_transient( 'zs_lang_posts' );
+}
+
+function zs_lang_clear_maps_for_post( $post_id ) {
+	if ( in_array( get_post_type( $post_id ), array( 'page', 'post' ), true ) ) {
+		zs_lang_clear_maps();
+	}
+}
+// clean_post_cache runs whenever a post is saved, published, unpublished, trashed, restored or deleted.
+add_action( 'clean_post_cache', 'zs_lang_clear_maps_for_post' );
+add_action( 'update_option_page_on_front', 'zs_lang_clear_maps', 10, 0 );
+add_action( 'update_option_page_for_posts', 'zs_lang_clear_maps', 10, 0 );
+add_action( 'update_option_permalink_structure', 'zs_lang_clear_maps', 10, 0 );
+
 function zs_lang_blog_path() {
 	$id = (int) get_option( 'page_for_posts' );
 	return $id ? trim( (string) get_page_uri( $id ), '/' ) : ZS_LANG_BLOG_PATH;

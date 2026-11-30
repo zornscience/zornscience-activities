@@ -513,7 +513,12 @@ test("gas lab: axe-core finds no violations in 8 states", async ({page, problems
       // wrong-answer feedback shows. Hint and Show me always exist, so only the feedback itself says a wrong pick happened.
       var choices = page.locator('#zsa-gl-work > fieldset [data-zsa-part] button:not([aria-disabled="true"])');
       var feedback = page.locator("#zsa-gl-work > fieldset .zsa-feedback--wrong");
-      for (var i = 0; i < 40 && !(await feedback.isVisible()); i++) await choices.first().click();
+      // If every pick happened to be right, the investigation finishes and no choice is left to click. Open a new
+      // random investigation instead of waiting for a button that will never come (this timed out the test in CI).
+      for (var i = 0; i < 40 && !(await feedback.isVisible()); i++) {
+        if (await choices.count() === 0) { await go(page, query); continue; }
+        await choices.first().click();
+      }
       await expect(feedback).toBeVisible();
     }
     await audit(page, name);

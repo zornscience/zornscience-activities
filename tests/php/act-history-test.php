@@ -306,6 +306,17 @@ for ( $i = 0; $i < 3; $i++ ) {
 }
 check( 429 === status( open_code( $code, $pin ) ), 'fourth lookup in an hour is 429' );
 check( 201 === status( save_to( $code, $pin, $good ) ), 'saves have their own limit' );
+// Counters belong to one clock hour: last hour's full counter does not block this hour (a busy school address once
+// stayed blocked, because each write restarted the counter's one-hour expiry).
+$hour = gmdate( 'YmdH' );
+foreach ( $GLOBALS['zsa_transients'] as $k => $v ) {
+	if ( 0 === strpos( $k, 'zsa_act_rl_' ) ) {
+		check( false !== strpos( $k, '_' . $hour . '_' ), 'a counter name has the current hour' );
+		unset( $GLOBALS['zsa_transients'][ $k ] );
+		$GLOBALS['zsa_transients'][ str_replace( '_' . $hour . '_', '_' . gmdate( 'YmdH', time() - 3600 ) . '_', $k ) ] = $v;
+	}
+}
+check( 200 === status( open_code( $code, $pin ) ), "last hour's full counter does not block a lookup" );
 foreach ( array_keys( $GLOBALS['zsa_transients'] ) as $k ) {
 	check( false === strpos( $k, '127.0.0.1' ), 'the address is not in a counter name' );
 }

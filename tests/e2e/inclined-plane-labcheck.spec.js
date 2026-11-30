@@ -337,3 +337,21 @@ test("inclined plane lab check: a perfect Spanish run and all five Show me resul
   var decoded = codes.decode(await check(page).getByRole("textbox", {name: "Código de finalización"}).inputValue(), 8191);
   expect(decoded.show).toBe(5); expect(decoded.stats.map(s => s.correct)).toEqual([0, 0, 0, 0, 0]);
 });
+
+test("inclined plane: at rest nothing is rewritten, and the live explanation changes only with the state", async ({page, problems}) => {
+  void problems; await open(page, "");
+  await page.evaluate(() => {
+    window.zsaMutations = {explanation: 0, speed: 0};
+    for (const id of Object.keys(window.zsaMutations)) {
+      new MutationObserver(list => { window.zsaMutations[id] += list.length; }).observe(document.getElementById(id), {childList: true, characterData: true, subtree: true});
+    }
+  });
+  await page.clock.runFor(2000);
+  expect(await page.evaluate(() => window.zsaMutations)).toEqual({explanation: 0, speed: 0});
+  await change(page, "#angle", "35"); await untilSliding(page);
+  await page.clock.runFor(300);
+  var sliding = await page.evaluate(() => window.zsaMutations);
+  expect(sliding.speed).toBeGreaterThan(1);
+  expect(sliding.explanation).toBeLessThanOrEqual(2);
+  await expect(page.locator("#explanation")).toHaveText("Gravity overcomes kinetic friction. The block accelerates downhill.");
+});
