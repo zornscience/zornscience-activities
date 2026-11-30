@@ -124,6 +124,11 @@
       stats:[["reactant", "Add reactant"], ["squeeze", "Squeeze the vessel"], ["heat", "Heat the reaction"],
         ["rates", "Dynamic equilibrium"], ["kcvol", "Constant or quotient"]],
       totals:[["reactant"], ["squeeze"], ["heat"], ["rates"], ["kcvol"]], items:[0, 1, 2, 3, 4]},
+    // The Iodine Clock prefix is IOLC because ILC is the Inclined Plane lab check.
+    {id:27, prefix:"IOLC", slug:"iodine-clock-lab", setting:"Lab check", name:"Iodine Clock", maxItems:5,
+      stats:[["dilution", "Diluting the stock"], ["half", "Less iodate, longer wait"], ["warm", "A warm bath"],
+        ["ice", "An ice bath and mixing"], ["challenge", "Beat the 20-second clock"]],
+      totals:[["dilution"], ["half"], ["warm"], ["ice"], ["challenge"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,

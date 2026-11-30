@@ -170,5 +170,19 @@ $('close-instructions').addEventListener('click', () => $('instructions').close(
 $('instructions').addEventListener('click', e => { if (e.target === $('instructions')) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); } });
 // Hidden browser tabs suspend the clock rather than producing a surprise endpoint.
 document.addEventListener('visibilitychange', () => { if (document.hidden && stage === 'running' && !paused) $('pause').click(); });
+// The Lab check (labcheck.js) gets the model, the lab's number formats and a setup that only clicks and sets the lab's own
+// controls, so the student still measures, dilutes, conditions and mixes. Set up the lab never starts a run.
+document.querySelector('.clock').addEventListener('zsa-ic:request-lab', e => e.detail.receive({
+ model,
+ // s = {mode: "concentration" | "temperature" | "challenge", volume: stock mL (concentration and challenge only), temp: 5 | 22 | 45 (temperature only)}
+ setup(s) {
+  document.querySelector('[data-mode="' + s.mode + '"]').click();
+  $('speed').value = '1';
+  if (s.mode !== 'temperature' && s.volume) { $('stock').value = s.volume; $('stock').dispatchEvent(new Event('input', {bubbles: true})); }
+  if (s.mode === 'temperature' && s.temp) document.querySelector('[data-temp="' + s.temp + '"]').click();
+ },
+ // [KIO₃] in Solution A has four decimals, the thermometer one, and the stopwatch and status line two.
+ format: {c4: v => v.toFixed(4), t1: v => v.toFixed(1), t2: v => v.toFixed(2)}
+}));
 reset();
 })();
