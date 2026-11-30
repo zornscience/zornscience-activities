@@ -149,7 +149,11 @@
         ["catalyst", "A catalyst and the barrier"], ["k", "From Gibbs energy to K"]],
       totals:[["entropy"], ["gibbs"], ["cross"], ["catalyst"], ["k"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
-    // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
+    // claude/lab-check-code-format-brief.md).
+    {id:32, prefix:"BLC", slug:"beers-law-lab", setting:"Lab check", name:"Beer's Law Spectrophotometer", maxItems:5,
+      stats:[["blank", "Zero with the blank"], ["standard", "Absorbance of a standard"], ["offpeak", "Away from the peak"],
+        ["slope", "The slope of the calibration line"], ["unknown", "Find the unknown"]],
+      totals:[["blank"], ["standard"], ["offpeak"], ["slope"], ["unknown"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],

@@ -1,5 +1,7 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.1.3
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check. Open the lab with `?check=1` for five multiple-choice questions answered while using the lab (zeroing with the blank, one standard, a standard away from the peak, the slope of the calibration line and a fixed unknown), with feedback on each wrong choice, retries, Show me and a completion code (`BLC`, registry id 32) for the teacher checker. Set up the lab turns the reading noise off and fixes the unknown at the question's concentration, so every student sees the same readings; New unknown turns the noise back on. Without `?check=1` the Lab check is a closed panel above the spectrophotometer and the lab works as before. Only the Lab check issues a completion code. Every number in the questions comes from `model.js` (see `labcheck.js`). The Lab check's mount is `#zsa-blc-check`, because `#zsa-bl-check` is the lab's own Check my answer button.
 
 Version 1.1.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -12,7 +14,7 @@ A spectrophotometry lab for Chemistry and AP Chemistry (Beer's law, Beer-Lambert
 ## Assumptions and decisions
 - Built from a one-paragraph request, not a handoff. Built on the house conventions of the Virtual Titration Simulator: plain JavaScript in strict IIFEs, classic deferred scripts, no globals (the page reaches the model through a `zsa-bl:request-model` event), every element built with `createElement`, `createElementNS` and `textContent`, the shared Content Security Policy, tokens and Inter font, embed mode, and no storage, cookies or outside requests. Nothing in `shared/` changed.
 - Named "Beer's Law Spectrophotometer Lab", slug `beers-law-lab`, class prefix `zsa-bl-`.
-- Not an engine activity, and no completion code: there is no round or score. A code could be added later by registering it in `shared/zsa-codes.js`.
+- Not an engine activity. The open lab has no round, score or completion code. Only the Lab check (`?check=1`) issues a completion code, registered in `shared/zsa-codes.js` as `BLC` (id 32).
 - Three solutions of colored metal ions, with concentrations in M so the answer is a molarity. No dye in µM, so no scientific notation is needed.
 - Built and browser-tested in Chromium by Claude. Real screen readers, Firefox, Safari and school devices remain untested. See TESTING.md.
 
@@ -76,8 +78,8 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Default back link**: the AP Chemistry page, because the topic 3.13 lesson's address was not known. Set the default in `index.html` and `DEFAULT_BACK` in `tests/e2e/beers-law-lab.spec.js` once it is, or give each lesson its own `?from=`.
 - **The best-fit line is on by default**, with its equation, as in most school graphing software. `?fit=0` starts with it hidden.
 - **Show the answer is always available**, so a stuck student can see the method. It does not count toward Unknowns found.
-- **Noise** is small and always on. Set `NOISE` in `model.js` to `{base: 0, rel: 0}` for exact readings.
-- **No completion code** for now.
+- **Noise** is small and on in the open lab. Set `NOISE` in `model.js` to `{base: 0, rel: 0}` for exact readings. The Lab check's Set up the lab turns it off and fixes the unknown, until New unknown or a reload.
+- **Completion code** only from the Lab check (`?check=1`).
 
 ## Files
 | File | What it holds |
@@ -86,6 +88,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 | `index.html` | Page shell: setup, the spectrophotometer with its readouts and controls, the graph, the table and the unknown, reflection and the live region. |
 | `model.js` | The solutions and their spectra, Beer's law readings with stray light and noise, λmax, the best-fit line, random unknowns, the answer check and hints, the worked answer, light and solution colors, insight text, spoken descriptions, graph scales, number formatting and the CSV. No page code. |
 | `lab.js` | The page: the instrument drawing, the blank, standards and unknown, the wavelength lock, the graph, the table, checking and showing the answer, printing, the download and deep links. |
+| `labcheck.js` | The Lab check: fills every number in the questions in `data.js` (`check`) from `model.js` through the `zsa-bl:request-lab` event and hands them to `../shared/zsa-labcheck.js`. |
 | `lab.css` | Layout, instrument and graph colors and print styles, prefixed `zsa-bl-`. |
 
 ## Keyboard and screen readers
@@ -102,6 +105,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, select, slider and box is at least 44 px.
 
 ## Changelog
+- 1.2.0: the Lab check (`?check=1`, code prefix `BLC`, registry id 32), in English and Mexican Spanish. `lab.js` answers a `zsa-bl:request-lab` event with the model, a setup (no reading noise, a fixed unknown) and the page's number formats.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.
 
