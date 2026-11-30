@@ -1,4 +1,4 @@
-# The Atwood Machine - v1.1.0
+# The Atwood Machine - v1.2.1
 
 Ideal Newton's second-law simulation. Two adjustable 50-500 g total masses (including 50 g hangers), realistic SVG brass weights, support stand, string, rotating pulley, travel ruler, signed acceleration and driving force, tension and speed. Mass swaps, equal masses, fixed-total 25 g transfer, pause/resume, reset, slow motion, optional acceleration and force arrows. Instructions and sharing use the Metals Lab header pattern. Shared local fonts, logo and embed support. No student data entry, records, tracking, dependencies or external requests.
 
