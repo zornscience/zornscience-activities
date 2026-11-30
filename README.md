@@ -7,8 +7,10 @@ A full round ends with a completion code that students paste into Google Classro
 ## Layout
 
 ```
-index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish)
-home.js                    the landing page's Mexican Spanish, for shared/zsa-i18n.js
+index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish); each card's EN / ES badge is written by tools/build-home.js
+home.js                    the landing page's language toggle and links (shared/zsa-i18n.js), and its "(en inglés)" notices in Spanish
+home-lang.js               runs at the end of the landing page's head: with ?lang=es it hides the page until the Spanish is in and starts downloading home-es.js (English does nothing)
+home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it)
 home.css                   landing page styles (subject sections and the activity card grid)
 favicon.png                ZornScience logo, the landing page icon
 .nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
@@ -19,6 +21,7 @@ shared/
   zsa-base.css             design tokens and shared components (scoped to .zsa)
   zsa-activity.css         activity layout and engine components
   zsa-i18n.js              shared English and Mexican Spanish interface and URLs
+  zsa-locales.js           which activities open in Spanish (the landing page badges, links and notices; checked by tests/unit/locales.test.js)
   zsa-engine.js            the activity engine
   zsa-track.js, zsa-track.css  the trainers' progress track (the practice engine's pips), drawing stage and animations on right and missed answers
   zsa-embed.js             ?embed=1 mode and zsa:resize messages
@@ -121,6 +124,7 @@ check/                     completion code checker for teachers, v1.2.1 (linked 
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
 templates/starter/         starter template for a new activity (not linked from the site)
 tools/build-about.js       writes each page's "About this activity" section from shared/zsa-about.js (Node only)
+tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js (Node only; --check only checks)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
 tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools (Node only)

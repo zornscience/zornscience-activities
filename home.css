@@ -53,3 +53,8 @@
 /* On phones the logo and the EN / ES links share the first row, and the title takes the full second row. */
 @media(max-width:599px) {.zsa-home-hero .zsa-languages {order:1;} .zsa-home-hero h1 {order:2;flex-basis:100%;}}
 .zsa-home-teachers a.zsa-btn--primary {color:var(--zsa-white);}
+
+/* Spanish (?lang=es): home-lang.js hides the page until home.js has put the Spanish in, so the English text never
+   flashes and nothing moves when the translation lands. If that never happens, the page shows itself after 3 s. */
+.zsa-home-wait .zsa-home {visibility:hidden;animation:zsa-home-show 0s 3s forwards;}
+@keyframes zsa-home-show {to {visibility:visible;}}

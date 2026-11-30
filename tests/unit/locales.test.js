@@ -84,7 +84,7 @@ test("badges say what opens, in the language of the page", () => {
 });
 
 test("the catalog descriptions are accurate", () => {
-  const home = read("home.js"), page = read("index.html");
+  const home = read("home-es.js"), page = read("index.html");
   assert.ok(page.includes("Graph the percent change in mass to estimate the concentration where there is no net movement of water."));
   assert.ok(home.includes("Grafica el cambio porcentual de masa para estimar la concentración en la que no hay movimiento neto de agua."));
   assert.doesNotMatch(page + home, /five-minute clock|reloj de cinco minutos/);

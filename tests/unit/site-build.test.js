@@ -28,7 +28,7 @@ test("no lab check answer key is tracked anywhere in the repository", function (
 });
 
 test("the landing page, every activity in the sitemap and the shared files are published", function () {
-  ["index.html", "home.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME",
+  ["index.html", "home.js", "home-lang.js", "home-es.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME",
     "shared/zsa-base.css", "shared/zsa-i18n.js", "shared/fonts/InterVariable.woff2", "shared/fonts/Inter-OFL.txt",
     "check/index.html", "gas-lab/index.html", "act/fonts/AtkinsonHyperlegible-Regular.woff2"].forEach(function (f) {
     assert.ok(published.indexOf(f) >= 0, f);
