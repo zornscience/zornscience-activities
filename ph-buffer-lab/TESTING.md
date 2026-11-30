@@ -1,6 +1,6 @@
 # pH & Buffer Lab validation
 
-Version: 1.1.0
+Version: 1.2.0
 
 Run from the repository root:
 
@@ -17,6 +17,11 @@ The chemistry tests cover independent charge and mass-action checks, Kw, very di
 Browser coverage includes the four example URL patterns, unsafe return-link rejection, direct and weak methods, HH numerator and range, nonbuffer explanations, setup transfer, stress reactions and reversal, table rows, CSV, clipboard fallback, challenge feedback, English and Spanish, 1366/390/320 px layouts, tab keyboard navigation, local-only requests, offline interaction, embed chrome, shared dialogs, index listing, and axe WCAG A/AA checks in every mode.
 
 Manual device validation remains useful for real Chromebook keyboards, iOS Safari, Firefox, and screen readers. The particle diagram is schematic, and the numerical ionization readout remains authoritative when a fraction is too small to draw.
+
+## Lab check (1.2.0)
+
+- `node --test tests/unit/ph-buffer-lab-labcheck.test.js`: every choice in the five questions resolved from `chem.js` (the values in the brief and on the live lab: 2.88, 12.30, 8.25, 4.27 and Phenolphthalein), the right answers checked against pH worked here, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, every Lab check string in Mexican Spanish with the same slots and the lab's own words, the `PBLC` registry entry (id 29) and all 32 first-try patterns through the teacher checker, the `zsa-pb:request-lab` hook, and the page wiring.
+- `npx playwright test tests/e2e/ph-buffer-lab-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by using the lab (Set up the lab, then the pH Explorer and Buffer Builder readouts, Add 5.0 mL HCl and the Buffer beaker, and each indicator in Pick the indicator), with a valid completion code; each wrong choice's feedback, Show me, Start over and the teacher checker; the Stress Test setup leaving only the Initial row and the indicator setup leaving no feedback; Check buffer and Check indicator still working; the lab without `?check=1` (a closed Lab check and the default lab); one `#zsa-pb-check`; and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Spanish strings missing from `data.js`.
 
 ## Lab bench verification (1.1.0)
 

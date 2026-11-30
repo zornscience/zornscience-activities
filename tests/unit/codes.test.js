@@ -11,7 +11,7 @@ var {loadData} = require("../support/load-data");
 var ROOT = path.join(__dirname, "..", "..");
 var FAR = 8191; // a "today" after every encodable day
 // Payload characters per activity: the code is the prefix, the payload and 2 check characters in groups of 4.
-var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13};
+var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13};
 var RETIRED = ["ionic-formula-builder"];
 var SYMBOL = "[0-9A-HJKMNP-TV-Z]";
 function shape(spec) {
@@ -115,6 +115,10 @@ test("the registry matches the activities and their round summaries", function (
     [25, "ELLC", "electrochemistry-lab"],
     [26, "EQLC", "equilibrium-lab"],
     [27, "IOLC", "iodine-clock-lab"],
+    [28, "RLC", "reaction-energy-lab"],
+    [29, "PBLC", "ph-buffer-lab"],
+    [30, "EKLC", "equilibrium-k-lab"],
+    [31, "FRLC", "free-energy-lab"],
     [41, "ISLC", "isotope-lab"]
   ]);
 });
@@ -165,7 +169,7 @@ test("the example codes in the docs check as valid", function () {
       prefixes.add(d.activity.prefix);
     });
   });
-  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "CALC", "CHLC", "CLC", "ELLC", "EQLC", "GAS", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "ISLC", "LVA", "LVB", "MLC", "NLC", "PLC", "PRLC", "PTR", "SLC", "STLC"]);
+  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "CALC", "CHLC", "CLC", "EKLC", "ELLC", "EQLC", "FRLC", "GAS", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "ISLC", "LVA", "LVB", "MLC", "NLC", "PBLC", "PLC", "PRLC", "PTR", "RLC", "SLC", "STLC"]);
 });
 
 // The new activities' codes: the fields a full round gives, read back exactly; the setting of the Lewis builder.
@@ -355,8 +359,9 @@ test("future dates, unknown activities and a mismatched prefix are flagged", fun
   var future = codes.decode(code, 299);
   assert.equal(future.status, "future", "made tomorrow");
   assert.equal(future.items, 10, "a future code still shows its fields");
-  // A code from an activity this checker does not know (a newer site, say) is well formed but unknown.
-  var other = {id: 31, prefix: "ZZQ", slug: "not-here", name: "Not here", maxItems: 6, stats: [["0", "One"]], totals: [["0"]], items: [0]};
+  // A code from an activity this checker does not know (a newer site, say) is well formed but unknown. Every id from
+  // 1 to 31 is registered or reserved, so the stranger has an extended id.
+  var other = {id: 1000, prefix: "ZZQ", slug: "not-here", name: "Not here", maxItems: 6, stats: [["0", "One"]], totals: [["0"]], items: [0]};
   var unknown = codes.encode({version: "1.0.0", day: 10, items: 6, totals: {"0": 6}, results: {"0": 3}, show: 0, hints: 0}, other);
   assert.match(unknown, /^ZZQ-/);
   assert.equal(codes.decode(unknown, FAR).status, "unknown");

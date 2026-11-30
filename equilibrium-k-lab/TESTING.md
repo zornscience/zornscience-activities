@@ -1,6 +1,11 @@
 # Equilibrium Constant Lab testing
 
-Version: 1.1.0
+Version: 1.2.0
+
+## Lab check (1.2.0)
+
+- `node --test tests/unit/equilibrium-k-labcheck.test.js`: every choice in the five questions resolved from `chem.js` (the readouts in the brief and on the live lab: Q = 0.0125, Q = 0.0156, [HI] = 0.311 M, K = 0.0274 and [B] = 0.00990 M), the right answers checked against mass action worked here, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, the `EKLC` registry entry (id 30) and all 32 first-try patterns through the teacher checker, the `zsa-ek:request-lab` hook, and the page wiring.
+- `npx playwright test tests/e2e/equilibrium-k-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish with the lab's own controls (the readout after Set up the lab, Add 0.050 M on Cl₂, Run to time 80, Heat +25 K, the Equilibrium line), with a valid completion code; Show me, Start over and the teacher checker; a setup after a run leaving no old rows or Q; the lab's own Check row, Check answer, Check target and K and Check x buttons still working; the lab without `?check=1`; one `#zsa-ek-check`; and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and missing Spanish.
 
 ## Automated checks
 
@@ -8,7 +13,8 @@ Run from the repository root:
 
 ```sh
 node tests/unit/equilibrium-k-lab.test.js
-npx playwright test tests/e2e/equilibrium-k-lab.spec.js
+node --test tests/unit/equilibrium-k-labcheck.test.js
+npx playwright test tests/e2e/equilibrium-k-lab.spec.js tests/e2e/equilibrium-k-labcheck.spec.js
 npm run test:unit
 npm run test:browser
 ```

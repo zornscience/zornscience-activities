@@ -76,3 +76,9 @@
 .zsa-pb-bench-pair h3 {color:#eef6fb;margin:4px 0 8px;}
 .zsa-pb .zsa-pb-bench-pair .zsa-pb-meter {color:#7dffb0;}
 @media print {.zsa-pb-bench,.zsa-pb-bench-pair {print-color-adjust:exact;-webkit-print-color-adjust:exact;}.zsa-pb-bench-motion {display:none;}}
+/* Lab check (../shared/zsa-labcheck.css), below the tab panels. The lab's own label rule is for its controls, so the
+   check's choices and code label get their shared look back. */
+.zsa-pb .labcheck-mount {min-width:0;margin:0 0 16px;}
+.zsa-pb .labcheck-mount .zsa-labcheck {margin:0;}
+.zsa-pb label.zsa-labcheck-choice {display:flex;margin:6px 0;font-weight:400;}
+.zsa-pb .zsa-labcheck-completion label {margin:12px 0 4px;}

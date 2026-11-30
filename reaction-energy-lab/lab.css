@@ -195,3 +195,7 @@
 .zsa-re svg.zsa-re-bond-svg{flex:1 1 100%}
 .zsa-re-bench-meters{display:flex;flex-wrap:wrap;gap:0 20px}.zsa-re-bench-meter{flex:1 1 200px}
 .zsa-re svg.zsa-re-bond-narrow{max-width:340px;margin:0 auto}
+/* Lab check (../shared/zsa-labcheck.css): below the Data table, the full width of the lab. The lab's own label rule would
+   turn the choices into stacked blocks, so the shared choice layout is restored. */
+.zsa-re .labcheck-mount{margin-top:12px;min-width:0}.zsa-re .labcheck-mount .zsa-labcheck{margin:0}
+.zsa-re .zsa-labcheck label.zsa-labcheck-choice{display:flex;margin:6px 0;font-weight:400;color:inherit}
