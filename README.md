@@ -11,7 +11,7 @@ index.html                 landing page listing the activities, grouped by subje
 home.js                    the landing page's Mexican Spanish, for shared/zsa-i18n.js
 home.css                   landing page styles (subject sections and the activity card grid)
 favicon.png                ZornScience logo, the landing page icon
-.nojekyll                  tells GitHub Pages to serve files as they are
+.nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
 sitemap.xml                every listed page in English and Spanish with hreflang alternates (built by tools/build-seo.js)
 robots.txt                 points crawlers to sitemap.xml and keeps them out of development folders (built by tools/build-seo.js)
 shared/
@@ -33,7 +33,7 @@ periodic-table/            Periodic Table reference, v1.3.2 (data built by perio
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
 act/                       ACT Practice, v1.11.2 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
-act-question-generator/    Standalone ACT question generator, v1.2.2 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
+act-question-generator/    Standalone ACT question generator, v1.2.3 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
 wordpress/zornscience-act-history/  WordPress plugin for zornscience.org that stores ACT Practice scores under anonymous practice codes (not part of the static site)
 wordpress/zornscience-language/  WordPress plugin for zornscience.org that connects the Spanish pages under /es/ to their English twins: language toggle, Spanish menus and links, hreflang (not part of the static site)
@@ -92,7 +92,7 @@ freezing-point-lab/        Freezing Point Depression Lab, v1.0.0 (cool pure wate
 mixture-sorting-lab/       Mixture Sorting Lab, v1.0.0 (six unknown mixtures, two solutions, two colloids and two suspensions: let each stand, filter it and shine a light through it, sort it by particle size, then coagulate milk with vinegar; English and Mexican Spanish)
 isotope-lab/               Isotope Sorting Lab, v1.0.0 (weigh about 100 atoms of a made-up element, sort them into three isotope bins, then percent abundance and the weighted average step by step, bigger samples and reflection; English and Mexican Spanish)
 metals-lab/                Metals, Nonmetals & Metalloids Lab, v1.1.4 (classify three unknown solids from physical and chemical evidence; English and Mexican Spanish)
-iodine-clock-lab/          Iodine Clock Lab, v1.1.4 (concentration and temperature trials with a timed blue endpoint and a 20-second challenge; English and Mexican Spanish)
+iodine-clock-lab/          Iodine Clock Lab, v1.2.1 (concentration and temperature trials with a timed blue endpoint and a 20-second challenge; English and Mexican Spanish)
 fruit-fly-genetics-lab/    Genetics Lab: Crossing Fruit Flies, v1.0.1 (grade 9 Biology, Punnett squares by drag, tap or keyboard, seeded offspring at 8, 40 and 200, F1 to F2, test crosses on mystery parents, check questions, optional dihybrid, tab-separated data copy; Spanish written, toggle off until proofread)
 osmosis-lab/               Osmosis: Potato Cores in Sucrose Solutions, v1.0.1 (grade 9 Biology, seeded masses and noise, blotting, three trials, graphing to the isotonic point, membrane zoom and tab-separated data copy; Spanish written, toggle off until proofread)
 population-sampling-lab/   Population Sampling Lab, v1.0.0 (grade 9 Biology, seeded quadrats, mark and recapture, sampling bias and worksheet tables; English and Mexican Spanish)
@@ -115,7 +115,7 @@ standing-waves-lab/        Standing Waves on a String, v1.1.3 (oscillator harmon
 snells-law-lab/            Snell’s Law & Refraction, v1.1.3 (laser through optical blocks, snapping protractor and total internal reflection; English and Mexican Spanish)
 hookes-law-lab/            Hooke’s Law & Harmonic Motion, v1.3.1 (slotted masses on a spring, ruler extension and a live position graph; optional Lab check with an HLC completion code; English and Mexican Spanish)
 pendulum-lab/              The Simple Pendulum, v1.3.0 (mass, length and gravity on Earth, the Moon and Jupiter, with energy exchange; optional Lab check with a PLC completion code; English and Mexican Spanish)
-inclined-plane/            Inclined Plane & Friction, v1.2.1 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
+inclined-plane/            Inclined Plane & Friction, v1.2.2 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
 equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two standalone labs, v1.2.0 (English and Mexican Spanish)
 check/                     completion code checker for teachers, v1.2.1 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
@@ -123,13 +123,16 @@ templates/starter/         starter template for a new activity (not linked from 
 tools/build-about.js       writes each page's "About this activity" section from shared/zsa-about.js (Node only)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
+tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools (Node only)
+.github/workflows/deploy.yml  publishes _site to GitHub Pages on every push to main
 tests/                     automated tests (development only; see TESTING.md)
 package.json               test tooling only; the site has no dependencies
 ```
 
 ## Publishing (GitHub Pages)
 
-1. Repository settings, Pages: deploy from branch `main`, folder `/ (root)`.
+1. Repository settings, Pages, Build and deployment: Source **GitHub Actions**. `.github/workflows/deploy.yml` then publishes the site on every push to `main` (it can also be run by hand from the Actions tab). It runs `node tools/build-site.js`, which copies only the site into `_site`: the landing page, every top-level folder with an `index.html` (except `claude/`, `docs/`, `templates/`, `tests/`, `tools/` and `wordpress/`), `shared/`, and only the file types pages load (HTML, CSS, JavaScript, images, fonts and their licenses, `robots.txt`, `sitemap.xml`, `CNAME`). Folders named `tools/` or `screenshots/`, Markdown notes (README, TESTING, TEACHER_NOTES), PDFs and CSV files are never published. The build fails, and nothing is published, if a page or style sheet refers to a file that would not be published, or a sitemap page is missing. `node tools/build-site.js --list` shows what would go out.
+   Deploying straight from the branch (`main`, `/ (root)`) also works, but it publishes everything in the repository, including the lab check answer keys in `claude/`.
 2. Optional custom domain: add a `CNAME` file containing `activities.zornscience.org` only after the DNS record exists (see below). Without it, the site is served at `https://<username>.github.io/zornscience-activities/`.
 3. DNS for the custom domain: one CNAME record, host `activities`, value `<username>.github.io`. Then turn on "Enforce HTTPS" in Pages settings.
 

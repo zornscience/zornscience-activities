@@ -8,12 +8,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "have been",
         "were",
         "are",
-        "is"
+        "is",
+        "have been"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The singular subject “exhibit” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The exhibit, along with several artifacts, ___ ready for visitors."
     },
@@ -23,9 +23,9 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "are",
+        "was",
         "is",
-        "has been",
-        "was"
+        "has been"
       ],
       "answer": 0,
       "explanation": "The plural subject “artifacts” requires the plural verb “are.”",
@@ -36,12 +36,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "before",
-        "; before",
         "before;",
-        ", before,"
+        "; before",
+        ", before,",
+        "before"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Maya organized the exhibit ___ the visitors arrived."
     },
@@ -50,12 +50,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ";",
+        ": because",
         " ,",
-        "no punctuation",
-        ": because"
+        ";",
+        "no punctuation"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The museum closed early ___ Maya returned the following morning."
     },
@@ -65,11 +65,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "no punctuation",
-        ",",
+        ": ",
         "; ",
-        ": "
+        ","
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the artifacts ___ Maya recorded several observations."
     },
@@ -78,12 +78,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "no punctuation",
         ": ",
         ",",
-        "no punctuation",
         "; "
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The nonessential appositive “the director of the museum” must be set off with a pair of commas.",
       "context": "Maya, the director of the museum ___ welcomed the visitors."
     },
@@ -92,9 +92,9 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "director",
-        "directors’",
         "directors",
+        "directors’",
+        "director",
         "director’s"
       ],
       "answer": 3,
@@ -106,12 +106,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteer’s",
-        "volunteer",
+        "volunteers’",
         "volunteers",
-        "volunteers’"
+        "volunteer",
+        "volunteer’s"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the museum. The ___ schedules are posted by the door."
     },
@@ -120,12 +120,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "myself",
         "mine",
         "me",
-        "myself",
         "I"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Maya and ___ to explain the exhibit."
     },
@@ -134,12 +134,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Herself",
         "She",
+        "Herself",
         "Hers",
         "Her"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
       "context": "___ and Maya arranged the artifacts before the opening."
     },
@@ -149,11 +149,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "to guide",
+        "guided",
         "guides",
-        "guiding",
-        "guided"
+        "guiding"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Maya enjoys planning the exhibit, arranging the artifacts, and ___ visitors."
     },
@@ -162,12 +162,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "wrote",
         "will write",
         "writes",
-        "is writing"
+        "is writing",
+        "wrote"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Maya inspected the artifacts and ___ a detailed report."
     },
@@ -177,8 +177,8 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "finishes",
-        "is finishing",
         "will finish",
+        "is finishing",
         "had finished"
       ],
       "answer": 3,
@@ -190,12 +190,12 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "clearest",
         "clearness",
         "clearly",
+        "clearest",
         "clear"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Maya explained the exhibit so ___ that every visitor understood it."
     },
@@ -204,12 +204,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
-        "in advance",
-        "beforehand ahead of time",
+        "ahead of time in advance",
         "in advance before it happened",
-        "ahead of time in advance"
+        "in advance",
+        "beforehand ahead of time"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the museum, Maya made a plan ___ for the upcoming exhibit."
     },
@@ -218,12 +218,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Therefore",
-        "Similarly",
         "For example",
-        "Nevertheless"
+        "Therefore",
+        "Nevertheless",
+        "Similarly"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The museum had a small budget. ___, Maya created an impressive exhibit."
     },
@@ -232,12 +232,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "In contrast",
-        "However",
         "Nevertheless",
-        "Consequently"
+        "In contrast",
+        "Consequently",
+        "However"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
       "context": "Maya labeled all the artifacts. ___, visitors could identify each one without assistance."
     },
@@ -246,12 +246,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Maya noticed the artifacts",
-        "there were artifacts near Maya",
+        "the artifacts caught the attention of Maya",
         "the exhibit was visible to Maya",
-        "the artifacts caught the attention of Maya"
+        "Maya noticed the artifacts",
+        "there were artifacts near Maya"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the museum, ___."
     },
@@ -260,12 +260,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
-        "Maya checked every label against the inventory and corrected three dates.",
+        "Many people think an exhibit can be interesting.",
         "The museum is a building in the city.",
         "Maya sometimes enjoys visiting other cities.",
-        "Many people think an exhibit can be interesting."
+        "Maya checked every label against the inventory and corrected three dates."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Maya’s careful preparation for an exhibit at the museum. Which sentence provides the most specific supporting detail?"
     },
@@ -274,12 +274,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "Before sentence 1",
+        "Between sentences 1 and 2",
         "Between sentences 2 and 3",
-        "After sentence 3",
-        "Between sentences 1 and 2"
+        "Before sentence 1",
+        "After sentence 3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Maya prepared the exhibit at the museum. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -288,12 +288,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "were",
-        "is",
+        "have been",
         "are",
-        "have been"
+        "were",
+        "is"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The singular subject “display” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The display, along with several seedlings, ___ ready for visitors."
     },
@@ -303,11 +303,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "is",
+        "was",
         "are",
-        "has been",
-        "was"
+        "has been"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The plural subject “seedlings” requires the plural verb “are.”",
       "context": "The seedlings in the garden ___ examined every Friday."
     },
@@ -316,12 +316,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "before",
+        "; before",
         ", before,",
         "before;",
-        "; before"
+        "before"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Noah organized the display ___ the visitors arrived."
     },
@@ -330,12 +330,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
         ": because",
-        ";",
-        " ,"
+        "no punctuation",
+        " ,",
+        ";"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The garden closed early ___ Noah returned the following morning."
     },
@@ -345,8 +345,8 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "no punctuation",
-        ": ",
         "; ",
+        ": ",
         ","
       ],
       "answer": 3,
@@ -372,12 +372,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "directors’",
         "director’s",
+        "directors",
         "director",
-        "directors"
+        "directors’"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The garden has one director. The ___ notes describe the display."
     },
@@ -386,12 +386,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteers",
         "volunteer’s",
-        "volunteer",
-        "volunteers’"
+        "volunteers’",
+        "volunteers",
+        "volunteer"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the garden. The ___ schedules are posted by the door."
     },
@@ -400,12 +400,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "I",
         "mine",
         "myself",
-        "me",
-        "I"
+        "me"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Noah and ___ to explain the display."
     },
@@ -414,12 +414,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "Her",
         "She",
         "Herself",
-        "Her",
         "Hers"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
       "context": "___ and Noah arranged the seedlings before the opening."
     },
@@ -428,12 +428,12 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "guiding",
         "guided",
-        "to guide",
-        "guides"
+        "guiding",
+        "guides",
+        "to guide"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Noah enjoys planning the display, arranging the seedlings, and ___ visitors."
     },
@@ -442,12 +442,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "is writing",
         "wrote",
-        "writes",
         "will write",
-        "is writing"
+        "writes"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Noah inspected the seedlings and ___ a detailed report."
     },
@@ -456,9 +456,9 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "finishes",
-        "is finishing",
         "will finish",
+        "is finishing",
+        "finishes",
         "had finished"
       ],
       "answer": 3,
@@ -471,9 +471,9 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "clearness",
-        "clear",
+        "clearest",
         "clearly",
-        "clearest"
+        "clear"
       ],
       "answer": 2,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
@@ -485,11 +485,11 @@ var bank = {
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
         "in advance before it happened",
-        "ahead of time in advance",
         "in advance",
-        "beforehand ahead of time"
+        "beforehand ahead of time",
+        "ahead of time in advance"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the garden, Noah made a plan ___ for the upcoming display."
     },
@@ -498,12 +498,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Similarly",
+        "Nevertheless",
         "Therefore",
         "For example",
-        "Nevertheless"
+        "Similarly"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The garden had a small budget. ___, Noah created an impressive display."
     },
@@ -527,11 +527,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "the seedlings caught the attention of Noah",
-        "Noah noticed the seedlings",
+        "the display was visible to Noah",
         "there were seedlings near Noah",
-        "the display was visible to Noah"
+        "Noah noticed the seedlings"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the garden, ___."
     },
@@ -540,12 +540,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
-        "The garden is a building in the city.",
-        "Noah checked every label against the inventory and corrected three dates.",
+        "Many people think a display can be interesting.",
         "Noah sometimes enjoys visiting other cities.",
-        "Many people think a display can be interesting."
+        "The garden is a building in the city.",
+        "Noah checked every label against the inventory and corrected three dates."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Noah’s careful preparation for a display at the garden. Which sentence provides the most specific supporting detail?"
     },
@@ -554,12 +554,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "Between sentences 1 and 2",
-        "Between sentences 2 and 3",
         "Before sentence 1",
-        "After sentence 3"
+        "Between sentences 2 and 3",
+        "After sentence 3",
+        "Between sentences 1 and 2"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Noah prepared the display at the garden. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -568,12 +568,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "were",
-        "have been",
+        "is",
         "are",
-        "is"
+        "have been",
+        "were"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The singular subject “collection” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The collection, along with several manuscripts, ___ ready for visitors."
     },
@@ -582,12 +582,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "has been",
         "is",
-        "was",
-        "are"
+        "are",
+        "has been",
+        "was"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The plural subject “manuscripts” requires the plural verb “are.”",
       "context": "The manuscripts in the library ___ examined every Friday."
     },
@@ -596,12 +596,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "; before",
-        "before;",
+        "before",
         ", before,",
-        "before"
+        "before;",
+        "; before"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Lena organized the collection ___ the visitors arrived."
     },
@@ -610,10 +610,10 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
+        ": because",
         ";",
-        " ,",
-        ": because"
+        "no punctuation",
+        " ,"
       ],
       "answer": 1,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
@@ -624,12 +624,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
-        "; ",
         ",",
-        ": "
+        ": ",
+        "; ",
+        "no punctuation"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the manuscripts ___ Lena recorded several observations."
     },
@@ -638,12 +638,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ": ",
         "no punctuation",
+        ",",
         "; ",
-        ","
+        ": "
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The nonessential appositive “the director of the library” must be set off with a pair of commas.",
       "context": "Lena, the director of the library ___ welcomed the visitors."
     },
@@ -652,12 +652,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "director’s",
-        "director",
+        "directors’",
         "directors",
-        "directors’"
+        "director’s",
+        "director"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The library has one director. The ___ notes describe the collection."
     },
@@ -666,12 +666,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteers",
         "volunteers’",
-        "volunteer’s",
-        "volunteer"
+        "volunteers",
+        "volunteer",
+        "volunteer’s"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the library. The ___ schedules are posted by the door."
     },
@@ -681,11 +681,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "I",
+        "myself",
         "me",
-        "mine",
-        "myself"
+        "mine"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Lena and ___ to explain the collection."
     },
@@ -694,9 +694,9 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "Hers",
         "Her",
         "Herself",
-        "Hers",
         "She"
       ],
       "answer": 3,
@@ -708,12 +708,12 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "to guide",
-        "guiding",
         "guided",
-        "guides"
+        "guides",
+        "to guide",
+        "guiding"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Lena enjoys planning the collection, arranging the manuscripts, and ___ visitors."
     },
@@ -722,12 +722,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "writes",
-        "is writing",
         "will write",
-        "wrote"
+        "wrote",
+        "writes",
+        "is writing"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Lena inspected the manuscripts and ___ a detailed report."
     },
@@ -736,12 +736,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "will finish",
-        "had finished",
         "is finishing",
-        "finishes"
+        "finishes",
+        "had finished",
+        "will finish"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the library opened yesterday, Lena ___ the collection."
     },
@@ -750,12 +750,12 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "clear",
         "clearness",
-        "clearly",
         "clearest",
-        "clear"
+        "clearly"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Lena explained the collection so ___ that every visitor understood it."
     },
@@ -764,12 +764,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
-        "in advance before it happened",
         "ahead of time in advance",
-        "beforehand ahead of time",
-        "in advance"
+        "in advance",
+        "in advance before it happened",
+        "beforehand ahead of time"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the library, Lena made a plan ___ for the upcoming collection."
     },
@@ -778,12 +778,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Nevertheless",
         "Similarly",
         "Therefore",
+        "Nevertheless",
         "For example"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The library had a small budget. ___, Lena created an impressive collection."
     },
@@ -792,9 +792,9 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "In contrast",
-        "Nevertheless",
         "However",
+        "Nevertheless",
+        "In contrast",
         "Consequently"
       ],
       "answer": 3,
@@ -806,12 +806,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "the manuscripts caught the attention of Lena",
-        "Lena noticed the manuscripts",
+        "the collection was visible to Lena",
         "there were manuscripts near Lena",
-        "the collection was visible to Lena"
+        "Lena noticed the manuscripts",
+        "the manuscripts caught the attention of Lena"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the library, ___."
     },
@@ -820,12 +820,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
+        "Lena checked every label against the inventory and corrected three dates.",
         "The library is a building in the city.",
-        "Many people think a collection can be interesting.",
         "Lena sometimes enjoys visiting other cities.",
-        "Lena checked every label against the inventory and corrected three dates."
+        "Many people think a collection can be interesting."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Lena’s careful preparation for a collection at the library. Which sentence provides the most specific supporting detail?"
     },
@@ -834,12 +834,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "After sentence 3",
-        "Before sentence 1",
         "Between sentences 2 and 3",
-        "Between sentences 1 and 2"
+        "After sentence 3",
+        "Between sentences 1 and 2",
+        "Before sentence 1"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Lena prepared the collection at the library. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -848,12 +848,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "are",
-        "have been",
         "is",
-        "were"
+        "are",
+        "were",
+        "have been"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The singular subject “project” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The project, along with several telescopes, ___ ready for visitors."
     },
@@ -876,12 +876,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "before;",
         ", before,",
-        "; before",
-        "before"
+        "before",
+        "before;",
+        "; before"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Omar organized the project ___ the visitors arrived."
     },
@@ -890,12 +890,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
         ": because",
         " ,",
-        ";"
+        ";",
+        "no punctuation"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The observatory closed early ___ Omar returned the following morning."
     },
@@ -904,12 +904,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "; ",
-        ",",
         ": ",
-        "no punctuation"
+        "no punctuation",
+        "; ",
+        ","
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the telescopes ___ Omar recorded several observations."
     },
@@ -918,10 +918,10 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ": ",
+        "no punctuation",
         ",",
-        "; ",
-        "no punctuation"
+        ": ",
+        "; "
       ],
       "answer": 1,
       "explanation": "The nonessential appositive “the director of the observatory” must be set off with a pair of commas.",
@@ -933,9 +933,9 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "director’s",
-        "directors’",
         "directors",
-        "director"
+        "director",
+        "directors’"
       ],
       "answer": 0,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
@@ -946,12 +946,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteer’s",
-        "volunteers",
         "volunteer",
-        "volunteers’"
+        "volunteers’",
+        "volunteer’s",
+        "volunteers"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the observatory. The ___ schedules are posted by the door."
     },
@@ -960,9 +960,9 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "I",
         "mine",
         "myself",
+        "I",
         "me"
       ],
       "answer": 3,
@@ -975,8 +975,8 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "Herself",
-        "Her",
         "Hers",
+        "Her",
         "She"
       ],
       "answer": 3,
@@ -988,12 +988,12 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "to guide",
         "guiding",
         "guides",
-        "to guide",
         "guided"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Omar enjoys planning the project, arranging the telescopes, and ___ visitors."
     },
@@ -1002,12 +1002,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "wrote",
+        "is writing",
         "writes",
-        "will write",
-        "is writing"
+        "wrote",
+        "will write"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Omar inspected the telescopes and ___ a detailed report."
     },
@@ -1016,12 +1016,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "finishes",
         "had finished",
+        "is finishing",
         "will finish",
-        "is finishing"
+        "finishes"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the observatory opened yesterday, Omar ___ the project."
     },
@@ -1030,12 +1030,12 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "clearest",
-        "clearness",
         "clear",
-        "clearly"
+        "clearly",
+        "clearness",
+        "clearest"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Omar explained the project so ___ that every visitor understood it."
     },
@@ -1044,12 +1044,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
-        "in advance",
-        "ahead of time in advance",
         "beforehand ahead of time",
+        "ahead of time in advance",
+        "in advance",
         "in advance before it happened"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the observatory, Omar made a plan ___ for the upcoming project."
     },
@@ -1059,11 +1059,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "For example",
-        "Nevertheless",
+        "Therefore",
         "Similarly",
-        "Therefore"
+        "Nevertheless"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The observatory had a small budget. ___, Omar created an impressive project."
     },
@@ -1073,11 +1073,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "However",
-        "Consequently",
+        "In contrast",
         "Nevertheless",
-        "In contrast"
+        "Consequently"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
       "context": "Omar labeled all the telescopes. ___, visitors could identify each one without assistance."
     },
@@ -1086,12 +1086,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Omar noticed the telescopes",
         "the telescopes caught the attention of Omar",
-        "the project was visible to Omar",
-        "there were telescopes near Omar"
+        "Omar noticed the telescopes",
+        "there were telescopes near Omar",
+        "the project was visible to Omar"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the observatory, ___."
     },
@@ -1101,8 +1101,8 @@ var bank = {
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
         "Omar checked every label against the inventory and corrected three dates.",
-        "Omar sometimes enjoys visiting other cities.",
         "Many people think a project can be interesting.",
+        "Omar sometimes enjoys visiting other cities.",
         "The observatory is a building in the city."
       ],
       "answer": 0,
@@ -1114,12 +1114,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "Before sentence 1",
+        "Between sentences 1 and 2",
         "After sentence 3",
         "Between sentences 2 and 3",
-        "Between sentences 1 and 2"
+        "Before sentence 1"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Omar prepared the project at the observatory. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -1128,12 +1128,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "are",
+        "is",
         "have been",
         "were",
-        "is"
+        "are"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The singular subject “installation” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The installation, along with several tanks, ___ ready for visitors."
     },
@@ -1142,12 +1142,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "was",
-        "are",
         "has been",
-        "is"
+        "was",
+        "is",
+        "are"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The plural subject “tanks” requires the plural verb “are.”",
       "context": "The tanks in the aquarium ___ examined every Friday."
     },
@@ -1156,12 +1156,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "before;",
         "; before",
-        "before",
-        ", before,"
+        "before;",
+        ", before,",
+        "before"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Iris organized the installation ___ the visitors arrived."
     },
@@ -1171,11 +1171,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         " ,",
+        ";",
         "no punctuation",
-        ": because",
-        ";"
+        ": because"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The aquarium closed early ___ Iris returned the following morning."
     },
@@ -1184,12 +1184,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ": ",
-        ",",
+        "no punctuation",
         "; ",
-        "no punctuation"
+        ": ",
+        ","
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the tanks ___ Iris recorded several observations."
     },
@@ -1198,12 +1198,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
-        ": ",
         ",",
-        "; "
+        ": ",
+        "; ",
+        "no punctuation"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The nonessential appositive “the director of the aquarium” must be set off with a pair of commas.",
       "context": "Iris, the director of the aquarium ___ welcomed the visitors."
     },
@@ -1212,10 +1212,10 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "directors’",
+        "directors",
         "director’s",
-        "director",
-        "directors"
+        "directors’",
+        "director"
       ],
       "answer": 1,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
@@ -1226,12 +1226,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteer",
-        "volunteer’s",
         "volunteers",
-        "volunteers’"
+        "volunteers’",
+        "volunteer",
+        "volunteer’s"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the aquarium. The ___ schedules are posted by the door."
     },
@@ -1240,12 +1240,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "I",
         "me",
+        "I",
         "mine",
         "myself"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Iris and ___ to explain the installation."
     },
@@ -1254,12 +1254,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "Herself",
         "Her",
         "She",
-        "Hers",
-        "Herself"
+        "Hers"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
       "context": "___ and Iris arranged the tanks before the opening."
     },
@@ -1268,12 +1268,12 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "guides",
         "to guide",
-        "guided",
-        "guiding"
+        "guiding",
+        "guides",
+        "guided"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Iris enjoys planning the installation, arranging the tanks, and ___ visitors."
     },
@@ -1282,12 +1282,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "writes",
         "will write",
-        "wrote",
-        "is writing"
+        "writes",
+        "is writing",
+        "wrote"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Iris inspected the tanks and ___ a detailed report."
     },
@@ -1296,12 +1296,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "finishes",
         "had finished",
         "is finishing",
-        "finishes",
         "will finish"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the aquarium opened yesterday, Iris ___ the installation."
     },
@@ -1310,12 +1310,12 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "clearly",
         "clear",
         "clearness",
+        "clearly",
         "clearest"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Iris explained the installation so ___ that every visitor understood it."
     },
@@ -1324,9 +1324,9 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
+        "ahead of time in advance",
         "beforehand ahead of time",
         "in advance before it happened",
-        "ahead of time in advance",
         "in advance"
       ],
       "answer": 3,
@@ -1352,12 +1352,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "In contrast",
         "Nevertheless",
         "Consequently",
-        "However",
-        "In contrast"
+        "However"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
       "context": "Iris labeled all the tanks. ___, visitors could identify each one without assistance."
     },
@@ -1366,12 +1366,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "there were tanks near Iris",
         "Iris noticed the tanks",
         "the installation was visible to Iris",
+        "there were tanks near Iris",
         "the tanks caught the attention of Iris"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the aquarium, ___."
     },
@@ -1380,12 +1380,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
-        "The aquarium is a building in the city.",
         "Iris checked every label against the inventory and corrected three dates.",
-        "Many people think an installation can be interesting.",
-        "Iris sometimes enjoys visiting other cities."
+        "Iris sometimes enjoys visiting other cities.",
+        "The aquarium is a building in the city.",
+        "Many people think an installation can be interesting."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Iris’s careful preparation for an installation at the aquarium. Which sentence provides the most specific supporting detail?"
     },
@@ -1394,12 +1394,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "Before sentence 1",
-        "Between sentences 1 and 2",
+        "After sentence 3",
         "Between sentences 2 and 3",
-        "After sentence 3"
+        "Before sentence 1",
+        "Between sentences 1 and 2"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Iris prepared the installation at the aquarium. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -1408,12 +1408,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "have been",
-        "were",
         "are",
-        "is"
+        "is",
+        "have been",
+        "were"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The singular subject “production” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The production, along with several costumes, ___ ready for visitors."
     },
@@ -1422,9 +1422,9 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "is",
-        "are",
         "has been",
+        "are",
+        "is",
         "was"
       ],
       "answer": 1,
@@ -1436,12 +1436,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "before",
         "before;",
-        "; before",
-        ", before,"
+        "before",
+        ", before,",
+        "; before"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Eli organized the production ___ the visitors arrived."
     },
@@ -1450,12 +1450,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ": because",
         ";",
-        " ,",
-        "no punctuation"
+        ": because",
+        "no punctuation",
+        " ,"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The theater closed early ___ Eli returned the following morning."
     },
@@ -1464,12 +1464,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "; ",
         ",",
+        ": ",
         "no punctuation",
-        ": "
+        "; "
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the costumes ___ Eli recorded several observations."
     },
@@ -1478,12 +1478,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
-        ": ",
+        ",",
         "; ",
-        ","
+        ": ",
+        "no punctuation"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The nonessential appositive “the director of the theater” must be set off with a pair of commas.",
       "context": "Eli, the director of the theater ___ welcomed the visitors."
     },
@@ -1492,12 +1492,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "directors",
         "director",
-        "director’s",
-        "directors’"
+        "directors",
+        "directors’",
+        "director’s"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The theater has one director. The ___ notes describe the production."
     },
@@ -1506,12 +1506,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteers’",
-        "volunteer’s",
         "volunteer",
-        "volunteers"
+        "volunteers",
+        "volunteers’",
+        "volunteer’s"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the theater. The ___ schedules are posted by the door."
     },
@@ -1520,12 +1520,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "mine",
         "I",
         "me",
+        "mine",
         "myself"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Eli and ___ to explain the production."
     },
@@ -1534,12 +1534,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Her",
         "She",
+        "Her",
         "Hers",
         "Herself"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
       "context": "___ and Eli arranged the costumes before the opening."
     },
@@ -1548,12 +1548,12 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "guiding",
         "guided",
         "to guide",
+        "guiding",
         "guides"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Eli enjoys planning the production, arranging the costumes, and ___ visitors."
     },
@@ -1576,12 +1576,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "will finish",
         "had finished",
         "is finishing",
-        "finishes",
-        "will finish"
+        "finishes"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the theater opened yesterday, Eli ___ the production."
     },
@@ -1591,11 +1591,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "clear",
-        "clearly",
         "clearest",
-        "clearness"
+        "clearness",
+        "clearly"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Eli explained the production so ___ that every visitor understood it."
     },
@@ -1604,12 +1604,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
+        "ahead of time in advance",
         "in advance",
         "in advance before it happened",
-        "beforehand ahead of time",
-        "ahead of time in advance"
+        "beforehand ahead of time"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the theater, Eli made a plan ___ for the upcoming production."
     },
@@ -1618,12 +1618,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Nevertheless",
-        "Therefore",
         "Similarly",
-        "For example"
+        "For example",
+        "Nevertheless",
+        "Therefore"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The theater had a small budget. ___, Eli created an impressive production."
     },
@@ -1646,12 +1646,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "the production was visible to Eli",
-        "there were costumes near Eli",
         "the costumes caught the attention of Eli",
-        "Eli noticed the costumes"
+        "there were costumes near Eli",
+        "Eli noticed the costumes",
+        "the production was visible to Eli"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the theater, ___."
     },
@@ -1661,9 +1661,9 @@ var bank = {
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
         "Eli checked every label against the inventory and corrected three dates.",
-        "The theater is a building in the city.",
+        "Many people think a production can be interesting.",
         "Eli sometimes enjoys visiting other cities.",
-        "Many people think a production can be interesting."
+        "The theater is a building in the city."
       ],
       "answer": 0,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
@@ -1674,12 +1674,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "Before sentence 1",
-        "Between sentences 2 and 3",
         "After sentence 3",
-        "Between sentences 1 and 2"
+        "Before sentence 1",
+        "Between sentences 1 and 2",
+        "Between sentences 2 and 3"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Eli prepared the production at the theater. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -1702,12 +1702,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "was",
-        "is",
         "are",
-        "has been"
+        "was",
+        "has been",
+        "is"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The plural subject “samples” requires the plural verb “are.”",
       "context": "The samples in the laboratory ___ examined every Friday."
     },
@@ -1730,12 +1730,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        " ,",
-        ": because",
+        ";",
         "no punctuation",
-        ";"
+        " ,",
+        ": because"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The laboratory closed early ___ Zoe returned the following morning."
     },
@@ -1744,12 +1744,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "; ",
         ",",
         "no punctuation",
-        ": "
+        ": ",
+        "; "
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the samples ___ Zoe recorded several observations."
     },
@@ -1758,12 +1758,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ",",
         "no punctuation",
-        "; ",
-        ": "
+        ",",
+        ": ",
+        "; "
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The nonessential appositive “the director of the laboratory” must be set off with a pair of commas.",
       "context": "Zoe, the director of the laboratory ___ welcomed the visitors."
     },
@@ -1773,11 +1773,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "directors",
-        "director’s",
+        "director",
         "directors’",
-        "director"
+        "director’s"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The laboratory has one director. The ___ notes describe the investigation."
     },
@@ -1786,12 +1786,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteers",
-        "volunteer",
         "volunteer’s",
-        "volunteers’"
+        "volunteers",
+        "volunteers’",
+        "volunteer"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the laboratory. The ___ schedules are posted by the door."
     },
@@ -1800,10 +1800,10 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "myself",
+        "I",
         "mine",
         "me",
-        "I"
+        "myself"
       ],
       "answer": 2,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
@@ -1814,10 +1814,10 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Herself",
+        "Her",
         "She",
         "Hers",
-        "Her"
+        "Herself"
       ],
       "answer": 1,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
@@ -1828,12 +1828,12 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "guided",
         "guiding",
         "guides",
-        "to guide"
+        "to guide",
+        "guided"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Zoe enjoys planning the investigation, arranging the samples, and ___ visitors."
     },
@@ -1842,12 +1842,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "will write",
+        "writes",
         "is writing",
-        "wrote",
-        "writes"
+        "will write",
+        "wrote"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Zoe inspected the samples and ___ a detailed report."
     },
@@ -1870,12 +1870,12 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "clearly",
         "clear",
+        "clearest",
         "clearness",
-        "clearest"
+        "clearly"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Zoe explained the investigation so ___ that every visitor understood it."
     },
@@ -1884,12 +1884,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
-        "beforehand ahead of time",
-        "ahead of time in advance",
+        "in advance before it happened",
         "in advance",
-        "in advance before it happened"
+        "ahead of time in advance",
+        "beforehand ahead of time"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the laboratory, Zoe made a plan ___ for the upcoming investigation."
     },
@@ -1898,12 +1898,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Nevertheless",
-        "Similarly",
+        "For example",
         "Therefore",
-        "For example"
+        "Nevertheless",
+        "Similarly"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The laboratory had a small budget. ___, Zoe created an impressive investigation."
     },
@@ -1914,10 +1914,10 @@ var bank = {
       "choices": [
         "In contrast",
         "However",
-        "Nevertheless",
-        "Consequently"
+        "Consequently",
+        "Nevertheless"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
       "context": "Zoe labeled all the samples. ___, visitors could identify each one without assistance."
     },
@@ -1926,12 +1926,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "the investigation was visible to Zoe",
-        "the samples caught the attention of Zoe",
+        "there were samples near Zoe",
         "Zoe noticed the samples",
-        "there were samples near Zoe"
+        "the samples caught the attention of Zoe",
+        "the investigation was visible to Zoe"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the laboratory, ___."
     },
@@ -1940,12 +1940,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
-        "The laboratory is a building in the city.",
         "Zoe checked every label against the inventory and corrected three dates.",
+        "Many people think an investigation can be interesting.",
         "Zoe sometimes enjoys visiting other cities.",
-        "Many people think an investigation can be interesting."
+        "The laboratory is a building in the city."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Zoe’s careful preparation for an investigation at the laboratory. Which sentence provides the most specific supporting detail?"
     },
@@ -1954,12 +1954,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
-        "Between sentences 1 and 2",
         "Between sentences 2 and 3",
+        "After sentence 3",
         "Before sentence 1",
-        "After sentence 3"
+        "Between sentences 1 and 2"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Zoe prepared the investigation at the laboratory. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -1968,9 +1968,9 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "have been",
-        "is",
         "were",
+        "is",
+        "have been",
         "are"
       ],
       "answer": 1,
@@ -1996,12 +1996,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ", before,",
-        "before;",
+        "before",
         "; before",
-        "before"
+        ", before,",
+        "before;"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Ava organized the demonstration ___ the visitors arrived."
     },
@@ -2011,11 +2011,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         ": because",
+        ";",
         "no punctuation",
-        " ,",
-        ";"
+        " ,"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The workshop closed early ___ Ava returned the following morning."
     },
@@ -2024,12 +2024,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "; ",
         ",",
         "no punctuation",
-        ": "
+        ": ",
+        "; "
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the models ___ Ava recorded several observations."
     },
@@ -2038,12 +2038,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "no punctuation",
-        ",",
         "; ",
-        ": "
+        ": ",
+        ",",
+        "no punctuation"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The nonessential appositive “the director of the workshop” must be set off with a pair of commas.",
       "context": "Ava, the director of the workshop ___ welcomed the visitors."
     },
@@ -2052,12 +2052,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "director’s",
         "director",
-        "directors’",
-        "directors"
+        "directors",
+        "director’s",
+        "directors’"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The workshop has one director. The ___ notes describe the demonstration."
     },
@@ -2066,12 +2066,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteer",
         "volunteers",
         "volunteer’s",
-        "volunteers’"
+        "volunteers’",
+        "volunteer"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the workshop. The ___ schedules are posted by the door."
     },
@@ -2080,9 +2080,9 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "mine",
-        "myself",
         "I",
+        "myself",
+        "mine",
         "me"
       ],
       "answer": 3,
@@ -2108,10 +2108,10 @@ var bank = {
       "skill": "Parallel structure",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "guides",
-        "guiding",
         "guided",
-        "to guide"
+        "guiding",
+        "to guide",
+        "guides"
       ],
       "answer": 1,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
@@ -2122,12 +2122,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "is writing",
         "writes",
         "wrote",
-        "will write",
-        "is writing"
+        "will write"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Ava inspected the models and ___ a detailed report."
     },
@@ -2136,12 +2136,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "will finish",
-        "is finishing",
         "had finished",
-        "finishes"
+        "will finish",
+        "finishes",
+        "is finishing"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the workshop opened yesterday, Ava ___ the demonstration."
     },
@@ -2150,10 +2150,10 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "clearness",
         "clear",
+        "clearest",
         "clearly",
-        "clearest"
+        "clearness"
       ],
       "answer": 2,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
@@ -2164,12 +2164,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
-        "in advance",
         "ahead of time in advance",
+        "beforehand ahead of time",
         "in advance before it happened",
-        "beforehand ahead of time"
+        "in advance"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the workshop, Ava made a plan ___ for the upcoming demonstration."
     },
@@ -2178,12 +2178,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Similarly",
         "Therefore",
-        "For example",
-        "Nevertheless"
+        "Similarly",
+        "Nevertheless",
+        "For example"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The workshop had a small budget. ___, Ava created an impressive demonstration."
     },
@@ -2193,11 +2193,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "Nevertheless",
-        "However",
         "Consequently",
+        "However",
         "In contrast"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
       "context": "Ava labeled all the models. ___, visitors could identify each one without assistance."
     },
@@ -2206,12 +2206,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "the demonstration was visible to Ava",
         "there were models near Ava",
         "Ava noticed the models",
-        "the models caught the attention of Ava"
+        "the models caught the attention of Ava",
+        "the demonstration was visible to Ava"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the workshop, ___."
     },
@@ -2220,12 +2220,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
-        "Ava checked every label against the inventory and corrected three dates.",
-        "The workshop is a building in the city.",
         "Ava sometimes enjoys visiting other cities.",
-        "Many people think a demonstration can be interesting."
+        "Ava checked every label against the inventory and corrected three dates.",
+        "Many people think a demonstration can be interesting.",
+        "The workshop is a building in the city."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Ava’s careful preparation for a demonstration at the workshop. Which sentence provides the most specific supporting detail?"
     },
@@ -2234,12 +2234,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
+        "Between sentences 1 and 2",
         "Between sentences 2 and 3",
-        "After sentence 3",
         "Before sentence 1",
-        "Between sentences 1 and 2"
+        "After sentence 3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Ava prepared the demonstration at the workshop. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -2248,12 +2248,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "were",
-        "are",
         "is",
-        "have been"
+        "are",
+        "have been",
+        "were"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The singular subject “catalog” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The catalog, along with several photographs, ___ ready for visitors."
     },
@@ -2262,12 +2262,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "is",
         "has been",
-        "are",
         "was",
-        "is"
+        "are"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The plural subject “photographs” requires the plural verb “are.”",
       "context": "The photographs in the archive ___ examined every Friday."
     },
@@ -2277,8 +2277,8 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         ", before,",
-        "; before",
         "before;",
+        "; before",
         "before"
       ],
       "answer": 3,
@@ -2290,12 +2290,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        ": because",
         ";",
         " ,",
-        ": because",
         "no punctuation"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
       "context": "The archive closed early ___ Leo returned the following morning."
     },
@@ -2304,12 +2304,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "; ",
-        ": ",
         "no punctuation",
-        ","
+        ",",
+        "; ",
+        ": "
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the photographs ___ Leo recorded several observations."
     },
@@ -2318,12 +2318,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        ": ",
-        "no punctuation",
         "; ",
-        ","
+        "no punctuation",
+        ",",
+        ": "
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The nonessential appositive “the director of the archive” must be set off with a pair of commas.",
       "context": "Leo, the director of the archive ___ welcomed the visitors."
     },
@@ -2332,12 +2332,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "directors’",
         "directors",
-        "director’s",
-        "director"
+        "director",
+        "directors’",
+        "director’s"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The archive has one director. The ___ notes describe the catalog."
     },
@@ -2346,12 +2346,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteers’",
+        "volunteers",
         "volunteer’s",
-        "volunteer",
-        "volunteers"
+        "volunteers’",
+        "volunteer"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the archive. The ___ schedules are posted by the door."
     },
@@ -2360,12 +2360,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "myself",
-        "mine",
         "me",
-        "I"
+        "I",
+        "mine",
+        "myself"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Leo and ___ to explain the catalog."
     },
@@ -2374,12 +2374,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "She",
-        "Her",
+        "Herself",
         "Hers",
-        "Herself"
+        "Her",
+        "She"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
       "context": "___ and Leo arranged the photographs before the opening."
     },
@@ -2389,11 +2389,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "to guide",
-        "guides",
         "guiding",
-        "guided"
+        "guided",
+        "guides"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
       "context": "Leo enjoys planning the catalog, arranging the photographs, and ___ visitors."
     },
@@ -2402,12 +2402,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "is writing",
-        "wrote",
         "writes",
-        "will write"
+        "will write",
+        "wrote",
+        "is writing"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Leo inspected the photographs and ___ a detailed report."
     },
@@ -2416,12 +2416,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "will finish",
         "is finishing",
         "had finished",
-        "finishes",
-        "will finish"
+        "finishes"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the archive opened yesterday, Leo ___ the catalog."
     },
@@ -2430,12 +2430,12 @@ var bank = {
       "skill": "Adjective and adverb",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "clearest",
         "clearly",
         "clearness",
-        "clear"
+        "clear",
+        "clearest"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Leo explained the catalog so ___ that every visitor understood it."
     },
@@ -2444,12 +2444,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
-        "ahead of time in advance",
+        "in advance before it happened",
         "beforehand ahead of time",
-        "in advance",
-        "in advance before it happened"
+        "ahead of time in advance",
+        "in advance"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the archive, Leo made a plan ___ for the upcoming catalog."
     },
@@ -2458,12 +2458,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Therefore",
-        "For example",
+        "Nevertheless",
         "Similarly",
-        "Nevertheless"
+        "Therefore",
+        "For example"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The archive had a small budget. ___, Leo created an impressive catalog."
     },
@@ -2474,8 +2474,8 @@ var bank = {
       "choices": [
         "However",
         "Consequently",
-        "In contrast",
-        "Nevertheless"
+        "Nevertheless",
+        "In contrast"
       ],
       "answer": 1,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
@@ -2486,9 +2486,9 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "there were photographs near Leo",
-        "the catalog was visible to Leo",
         "the photographs caught the attention of Leo",
+        "the catalog was visible to Leo",
+        "there were photographs near Leo",
         "Leo noticed the photographs"
       ],
       "answer": 3,
@@ -2500,8 +2500,8 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
-        "The archive is a building in the city.",
         "Leo sometimes enjoys visiting other cities.",
+        "The archive is a building in the city.",
         "Many people think a catalog can be interesting.",
         "Leo checked every label against the inventory and corrected three dates."
       ],
@@ -2514,12 +2514,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
+        "Between sentences 1 and 2",
         "Before sentence 1",
         "Between sentences 2 and 3",
-        "Between sentences 1 and 2",
         "After sentence 3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Leo prepared the catalog at the archive. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -2528,12 +2528,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "were",
         "is",
         "have been",
-        "were",
         "are"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The singular subject “presentation” takes “is.” The phrase beginning “along with” does not change the subject.",
       "context": "The presentation, along with several plants, ___ ready for visitors."
     },
@@ -2542,12 +2542,12 @@ var bank = {
       "skill": "Subject-verb agreement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "was",
         "is",
         "are",
-        "has been"
+        "has been",
+        "was"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The plural subject “plants” requires the plural verb “are.”",
       "context": "The plants in the conservatory ___ examined every Friday."
     },
@@ -2556,12 +2556,12 @@ var bank = {
       "skill": "Sentence boundaries",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "before;",
         "; before",
-        "before",
         ", before,",
-        "before;"
+        "before"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "“Before the visitors arrived” is a dependent clause attached directly to the main clause.",
       "context": "Nina organized the presentation ___ the visitors arrived."
     },
@@ -2571,9 +2571,9 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         ";",
-        " ,",
+        "no punctuation",
         ": because",
-        "no punctuation"
+        " ,"
       ],
       "answer": 0,
       "explanation": "A semicolon joins two complete, closely related sentences. A comma alone creates a comma splice.",
@@ -2584,12 +2584,12 @@ var bank = {
       "skill": "Introductory punctuation",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        ",",
         ": ",
-        "; ",
         "no punctuation",
-        ","
+        "; "
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Use a comma after an introductory dependent clause or phrase.",
       "context": "After inspecting the plants ___ Nina recorded several observations."
     },
@@ -2598,12 +2598,12 @@ var bank = {
       "skill": "Nonessential information",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "; ",
         "no punctuation",
         ": ",
-        ",",
-        "; "
+        ","
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The nonessential appositive “the director of the conservatory” must be set off with a pair of commas.",
       "context": "Nina, the director of the conservatory ___ welcomed the visitors."
     },
@@ -2612,12 +2612,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "directors",
         "director’s",
-        "directors’",
-        "director"
+        "director",
+        "directors",
+        "directors’"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "One director owns the notes, so use the singular possessive “director’s.”",
       "context": "The conservatory has one director. The ___ notes describe the presentation."
     },
@@ -2626,12 +2626,12 @@ var bank = {
       "skill": "Possessives",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "volunteer’s",
         "volunteer",
-        "volunteers’",
-        "volunteers"
+        "volunteer’s",
+        "volunteers",
+        "volunteers’"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The schedules belong to several volunteers. Add an apostrophe after the plural ending -s.",
       "context": "Three volunteers work at the conservatory. The ___ schedules are posted by the door."
     },
@@ -2640,12 +2640,12 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "I",
-        "me",
         "myself",
-        "mine"
+        "I",
+        "mine",
+        "me"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The pronoun is an object of “asked.” Removing the other person makes the construction clear: “asked me.”",
       "context": "The director asked Nina and ___ to explain the presentation."
     },
@@ -2654,10 +2654,10 @@ var bank = {
       "skill": "Pronoun case",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Her",
         "Herself",
+        "Hers",
         "She",
-        "Hers"
+        "Her"
       ],
       "answer": 2,
       "explanation": "The pronoun is part of the subject of “arranged,” so the subject form “She” is required.",
@@ -2669,9 +2669,9 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "guiding",
-        "to guide",
+        "guided",
         "guides",
-        "guided"
+        "to guide"
       ],
       "answer": 0,
       "explanation": "The three items must share the same grammatical form: planning, arranging, and guiding.",
@@ -2682,12 +2682,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "will write",
         "writes",
-        "wrote",
-        "is writing"
+        "is writing",
+        "will write",
+        "wrote"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“Yesterday” and “inspected” establish the past tense; “wrote” keeps the sequence consistent.",
       "context": "Yesterday, Nina inspected the plants and ___ a detailed report."
     },
@@ -2696,12 +2696,12 @@ var bank = {
       "skill": "Verb tense",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "is finishing",
-        "finishes",
         "will finish",
-        "had finished"
+        "is finishing",
+        "had finished",
+        "finishes"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The past perfect “had finished” places completion before another event in the past.",
       "context": "By the time the conservatory opened yesterday, Nina ___ the presentation."
     },
@@ -2711,11 +2711,11 @@ var bank = {
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
         "clearness",
+        "clearly",
         "clear",
-        "clearest",
-        "clearly"
+        "clearest"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "An adverb modifies the verb “explained.” “Clearly” tells how the explanation was delivered.",
       "context": "Nina explained the presentation so ___ that every visitor understood it."
     },
@@ -2724,12 +2724,12 @@ var bank = {
       "skill": "Concise expression",
       "prompt": "Which choice completes the sentence most concisely without changing its meaning?",
       "choices": [
+        "ahead of time in advance",
         "in advance before it happened",
         "in advance",
-        "beforehand ahead of time",
-        "ahead of time in advance"
+        "beforehand ahead of time"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“In advance” expresses the timing once. The other choices repeat the same idea.",
       "context": "At the conservatory, Nina made a plan ___ for the upcoming presentation."
     },
@@ -2738,12 +2738,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
+        "For example",
         "Similarly",
         "Nevertheless",
-        "Therefore",
-        "For example"
+        "Therefore"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The second sentence contrasts the successful result with the budget limitation. “Nevertheless” signals that contrast.",
       "context": "The conservatory had a small budget. ___, Nina created an impressive presentation."
     },
@@ -2752,12 +2752,12 @@ var bank = {
       "skill": "Logical transitions",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "Consequently",
         "In contrast",
+        "Consequently",
         "However",
         "Nevertheless"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The second statement is a result of the labeling; “Consequently” shows cause and effect.",
       "context": "Nina labeled all the plants. ___, visitors could identify each one without assistance."
     },
@@ -2766,12 +2766,12 @@ var bank = {
       "skill": "Modifier placement",
       "prompt": "Which choice best completes the sentence in standard written English?",
       "choices": [
-        "there were plants near Nina",
         "Nina noticed the plants",
-        "the plants caught the attention of Nina",
-        "the presentation was visible to Nina"
+        "the presentation was visible to Nina",
+        "there were plants near Nina",
+        "the plants caught the attention of Nina"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The person walking must be the subject immediately after the introductory modifier. Only the correct choice makes that person the subject.",
       "context": "While walking through the conservatory, ___."
     },
@@ -2780,12 +2780,12 @@ var bank = {
       "skill": "Rhetorical purpose",
       "prompt": "Which sentence best supports the stated focus?",
       "choices": [
+        "Nina checked every label against the inventory and corrected three dates.",
         "Nina sometimes enjoys visiting other cities.",
         "The conservatory is a building in the city.",
-        "Many people think a presentation can be interesting.",
-        "Nina checked every label against the inventory and corrected three dates."
+        "Many people think a presentation can be interesting."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Checking every label and correcting dates gives concrete evidence of careful preparation. The other details do not support that focus.",
       "context": "A writer is describing Nina’s careful preparation for a presentation at the conservatory. Which sentence provides the most specific supporting detail?"
     },
@@ -2794,12 +2794,12 @@ var bank = {
       "skill": "Organization",
       "prompt": "Where should the new sentence be placed to make the sequence clearest?",
       "choices": [
+        "Before sentence 1",
         "Between sentences 1 and 2",
         "Between sentences 2 and 3",
-        "After sentence 3",
-        "Before sentence 1"
+        "After sentence 3"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The check occurs after preparation but before opening day, so placing it between sentences 1 and 2 preserves the chronology.",
       "context": "[1] Nina prepared the presentation at the conservatory. [2] Visitors tested it on opening day. [3] Their feedback led to several improvements. The writer wants to add: “Before the opening, staff members checked that every part worked.”"
     },
@@ -2808,12 +2808,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
+        "it",
         "its",
         "its’",
-        "it’s",
-        "it"
+        "it’s"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Rhea coordinates a neighborhood repair fair. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -2825,9 +2825,9 @@ var bank = {
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
         "whom",
-        "which",
+        "whose",
         "whoever",
-        "whose"
+        "which"
       ],
       "answer": 0,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
@@ -2840,12 +2840,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "least",
-        "fewer",
         "fewest",
-        "less"
+        "least",
+        "less",
+        "fewer"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a neighborhood repair fair used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -2856,12 +2856,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        ",",
         ";",
-        "no punctuation",
-        ":"
+        ":",
+        ",",
+        "no punctuation"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A colon can introduce a list after the complete clause “Rhea requested two supplies for the project.”",
       "context": "Rhea requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -2872,12 +2872,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "broken lamps that",
         "broken lamps; that",
-        "broken lamps, which",
-        "broken lamps, that"
+        "broken lamps that",
+        "broken lamps, that",
+        "broken lamps, which"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some broken lamps were damaged. Rhea set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -2888,12 +2888,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
-        "clearer",
         "more clearer",
+        "most clearest",
         "clearest",
-        "most clearest"
+        "clearer"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a neighborhood repair fair, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -2904,12 +2904,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
+        "wrote",
         "writing",
         "written",
-        "write",
-        "wrote"
+        "write"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Rhea had ___ the final report about a neighborhood repair fair before the meeting began.",
       "difficulty": "standard",
@@ -2921,11 +2921,11 @@ var bank = {
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
         "It asked whether the assistant could be enlarged.",
+        "The assistant asked whether this could enlarge them.",
         "The assistant asked whether the diagram could be enlarged.",
-        "They asked whether they could be enlarged.",
-        "The assistant asked whether this could enlarge them."
+        "They asked whether they could be enlarged."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Rhea showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -2953,9 +2953,9 @@ var bank = {
       "prompt": "Which title best reflects the whole report?",
       "choices": [
         "From First Design to Tested Revision",
-        "A Complete History of the Neighborhood",
         "The Personal Hobbies of Volunteers",
-        "Why Every Trial Must Succeed"
+        "Why Every Trial Must Succeed",
+        "A Complete History of the Neighborhood"
       ],
       "answer": 0,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
@@ -2968,12 +2968,12 @@ var bank = {
       "skill": "Scope of conclusions",
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
-        "The project will produce the same result in every neighborhood.",
-        "The pilot proves that all alternative approaches are ineffective.",
+        "The pilot produced a promising result that merits further testing.",
         "The outcome establishes that no additional data are necessary.",
-        "The pilot produced a promising result that merits further testing."
+        "The project will produce the same result in every neighborhood.",
+        "The pilot proves that all alternative approaches are ineffective."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a neighborhood repair fair, forty lamps were repaired instead of discarded. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -2984,12 +2984,12 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "Even so",
-        "In other words",
+        "As a result of its small size",
         "For the same reason",
-        "As a result of its small size"
+        "In other words",
+        "Even so"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
       "context": "Rhea writes: “The trial of a neighborhood repair fair was small. ___, its consistent records provide a useful starting point for a larger study.”",
       "difficulty": "hard",
@@ -3000,9 +3000,9 @@ var bank = {
       "skill": "Paired punctuation",
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
-        "no punctuation; semicolon",
         "semicolon; comma",
         "colon; semicolon",
+        "no punctuation; semicolon",
         "comma; comma"
       ],
       "answer": 3,
@@ -3034,10 +3034,10 @@ var bank = {
       "choices": [
         "has completed; discussed",
         "will complete; had discussed",
-        "will have completed; will discuss",
-        "had completed; discusses"
+        "had completed; discusses",
+        "will have completed; will discuss"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
       "context": "By next Friday, Rhea ___ the comparison report, which the committee ___ at its meeting the following Monday.",
       "difficulty": "hard",
@@ -3048,10 +3048,10 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
-        "that of the second team",
+        "the second team",
         "the second team keeps",
         "those of the second team",
-        "the second team"
+        "that of the second team"
       ],
       "answer": 2,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
@@ -3066,8 +3066,8 @@ var bank = {
       "choices": [
         "Between sentences 2 and 3",
         "Between sentences 3 and 4",
-        "Before sentence 1",
-        "After sentence 4"
+        "After sentence 4",
+        "Before sentence 1"
       ],
       "answer": 0,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
@@ -3080,12 +3080,12 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
+        "To provide a concrete outcome that can inform a later revision",
         "To show that measurements can replace all practical judgment",
         "To establish that the design works under every condition",
-        "To provide a concrete outcome that can inform a later revision",
         "To introduce an unrelated historical digression"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a neighborhood repair fair, the writer states, “Forty lamps were repaired instead of discarded.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -3097,9 +3097,9 @@ var bank = {
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
         "Although the first trial was limited, the project should continue.",
+        "Although the project should continue, the first trial was limited.",
         "The project should continue, the first trial was limited.",
-        "The first trial was limited because every project should continue.",
-        "Although the project should continue, the first trial was limited."
+        "The first trial was limited because every project should continue."
       ],
       "answer": 0,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
@@ -3112,12 +3112,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The mechanism has been verified because it sounds plausible.",
         "The observation proves the proposed mechanism is the only possible explanation.",
-        "The proposed explanation is consistent with the observation but remains untested.",
-        "The observation is impossible unless the proposed mechanism is correct."
+        "The mechanism has been verified because it sounds plausible.",
+        "The observation is impossible unless the proposed mechanism is correct.",
+        "The proposed explanation is consistent with the observation but remains untested."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a neighborhood repair fair finds that forty lamps were repaired instead of discarded. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -3128,12 +3128,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "its’",
-        "it",
         "it’s",
-        "its"
+        "its’",
+        "its",
+        "it"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Cal coordinates a school rain garden. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -3145,11 +3145,11 @@ var bank = {
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
         "whoever",
-        "which",
         "whom",
-        "whose"
+        "whose",
+        "which"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
       "context": "The volunteers ___ Cal trained will lead the demonstration.",
       "difficulty": "standard",
@@ -3160,12 +3160,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "less",
-        "least",
         "fewer",
-        "fewest"
+        "least",
+        "fewest",
+        "less"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a school rain garden used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -3177,11 +3177,11 @@ var bank = {
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
         "no punctuation",
-        ",",
+        ":",
         ";",
-        ":"
+        ","
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A colon can introduce a list after the complete clause “Cal requested two supplies for the project.”",
       "context": "Cal requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -3192,12 +3192,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "storm drains that",
         "storm drains, which",
-        "storm drains, that",
-        "storm drains; that"
+        "storm drains; that",
+        "storm drains that",
+        "storm drains, that"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some storm drains were damaged. Cal set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -3208,12 +3208,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
-        "more clearer",
         "most clearest",
-        "clearer",
-        "clearest"
+        "clearest",
+        "more clearer",
+        "clearer"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a school rain garden, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -3224,10 +3224,10 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
+        "write",
         "wrote",
-        "writing",
         "written",
-        "write"
+        "writing"
       ],
       "answer": 2,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
@@ -3240,12 +3240,12 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "They asked whether they could be enlarged.",
         "It asked whether the assistant could be enlarged.",
-        "The assistant asked whether this could enlarge them.",
-        "The assistant asked whether the diagram could be enlarged."
+        "They asked whether they could be enlarged.",
+        "The assistant asked whether the diagram could be enlarged.",
+        "The assistant asked whether this could enlarge them."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Cal showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -3257,9 +3257,9 @@ var bank = {
       "prompt": "Which detail best develops that focus?",
       "choices": [
         "Students measured water flow before and after planting.",
+        "Several volunteers enjoy playing board games.",
         "The meeting room has two windows.",
-        "Cal prefers to work in the morning.",
-        "Several volunteers enjoy playing board games."
+        "Cal prefers to work in the morning."
       ],
       "answer": 0,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
@@ -3272,9 +3272,9 @@ var bank = {
       "skill": "Paragraph summary",
       "prompt": "Which title best reflects the whole report?",
       "choices": [
-        "Why Every Trial Must Succeed",
-        "The Personal Hobbies of Volunteers",
         "A Complete History of the Neighborhood",
+        "The Personal Hobbies of Volunteers",
+        "Why Every Trial Must Succeed",
         "From First Design to Tested Revision"
       ],
       "answer": 3,
@@ -3288,12 +3288,12 @@ var bank = {
       "skill": "Scope of conclusions",
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
-        "The outcome establishes that no additional data are necessary.",
+        "The pilot produced a promising result that merits further testing.",
         "The project will produce the same result in every neighborhood.",
         "The pilot proves that all alternative approaches are ineffective.",
-        "The pilot produced a promising result that merits further testing."
+        "The outcome establishes that no additional data are necessary."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a school rain garden, runoff reached the drain six minutes later after planting. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -3304,9 +3304,9 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "As a result of its small size",
         "In other words",
         "For the same reason",
+        "As a result of its small size",
         "Even so"
       ],
       "answer": 3,
@@ -3322,8 +3322,8 @@ var bank = {
       "choices": [
         "comma; comma",
         "no punctuation; semicolon",
-        "colon; semicolon",
-        "semicolon; comma"
+        "semicolon; comma",
+        "colon; semicolon"
       ],
       "answer": 0,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
@@ -3336,9 +3336,9 @@ var bank = {
       "skill": "Agreement across clauses",
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
-        "are; need",
         "are; needs",
         "is; needs",
+        "are; need",
         "is; need"
       ],
       "answer": 3,
@@ -3368,12 +3368,12 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
+        "the second team keeps",
         "those of the second team",
         "the second team",
-        "the second team keeps",
         "that of the second team"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Cal compares a pilot team with a second team. Both teams kept records about a school rain garden. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -3384,12 +3384,12 @@ var bank = {
       "skill": "Sentence placement",
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
-        "Between sentences 2 and 3",
+        "Before sentence 1",
         "After sentence 4",
-        "Between sentences 3 and 4",
-        "Before sentence 1"
+        "Between sentences 2 and 3",
+        "Between sentences 3 and 4"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Cal launched a school rain garden. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -3400,12 +3400,12 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
+        "To introduce an unrelated historical digression",
         "To show that measurements can replace all practical judgment",
         "To provide a concrete outcome that can inform a later revision",
-        "To introduce an unrelated historical digression",
         "To establish that the design works under every condition"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a school rain garden, the writer states, “Runoff reached the drain six minutes later after planting.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -3416,12 +3416,12 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "The first trial was limited because every project should continue.",
+        "The project should continue, the first trial was limited.",
         "Although the project should continue, the first trial was limited.",
-        "Although the first trial was limited, the project should continue.",
-        "The project should continue, the first trial was limited."
+        "The first trial was limited because every project should continue.",
+        "Although the first trial was limited, the project should continue."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a school rain garden should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -3432,12 +3432,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The proposed explanation is consistent with the observation but remains untested.",
         "The observation proves the proposed mechanism is the only possible explanation.",
         "The mechanism has been verified because it sounds plausible.",
+        "The proposed explanation is consistent with the observation but remains untested.",
         "The observation is impossible unless the proposed mechanism is correct."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a school rain garden finds that runoff reached the drain six minutes later after planting. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -3448,12 +3448,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "it’s",
         "its’",
+        "it’s",
         "it",
         "its"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Suri coordinates a traveling sound exhibit. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -3464,12 +3464,12 @@ var bank = {
       "skill": "Relative clauses",
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
-        "whoever",
         "which",
-        "whose",
-        "whom"
+        "whoever",
+        "whom",
+        "whose"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
       "context": "The volunteers ___ Suri trained will lead the demonstration.",
       "difficulty": "standard",
@@ -3480,12 +3480,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "fewer",
+        "less",
         "fewest",
-        "least",
-        "less"
+        "fewer",
+        "least"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a traveling sound exhibit used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -3496,12 +3496,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
+        ",",
         ":",
         "no punctuation",
-        ";",
-        ","
+        ";"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "A colon can introduce a list after the complete clause “Suri requested two supplies for the project.”",
       "context": "Suri requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -3529,11 +3529,11 @@ var bank = {
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
         "more clearer",
-        "clearer",
         "clearest",
-        "most clearest"
+        "most clearest",
+        "clearer"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a traveling sound exhibit, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -3544,12 +3544,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "written",
+        "wrote",
         "write",
         "writing",
-        "wrote"
+        "written"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Suri had ___ the final report about a traveling sound exhibit before the meeting began.",
       "difficulty": "standard",
@@ -3560,12 +3560,12 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "It asked whether the assistant could be enlarged.",
-        "The assistant asked whether the diagram could be enlarged.",
+        "The assistant asked whether this could enlarge them.",
         "They asked whether they could be enlarged.",
-        "The assistant asked whether this could enlarge them."
+        "The assistant asked whether the diagram could be enlarged.",
+        "It asked whether the assistant could be enlarged."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Suri showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -3576,12 +3576,12 @@ var bank = {
       "skill": "Relevant detail",
       "prompt": "Which detail best develops that focus?",
       "choices": [
-        "Suri prefers to work in the morning.",
         "Several volunteers enjoy playing board games.",
-        "The meeting room has two windows.",
-        "Recordists labeled each clip with its time and location."
+        "Suri prefers to work in the morning.",
+        "Recordists labeled each clip with its time and location.",
+        "The meeting room has two windows."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a traveling sound exhibit focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -3592,10 +3592,10 @@ var bank = {
       "skill": "Paragraph summary",
       "prompt": "Which title best reflects the whole report?",
       "choices": [
-        "Why Every Trial Must Succeed",
+        "The Personal Hobbies of Volunteers",
         "From First Design to Tested Revision",
         "A Complete History of the Neighborhood",
-        "The Personal Hobbies of Volunteers"
+        "Why Every Trial Must Succeed"
       ],
       "answer": 1,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
@@ -3624,12 +3624,12 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "In other words",
-        "As a result of its small size",
         "For the same reason",
-        "Even so"
+        "In other words",
+        "Even so",
+        "As a result of its small size"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
       "context": "Suri writes: “The trial of a traveling sound exhibit was small. ___, its consistent records provide a useful starting point for a larger study.”",
       "difficulty": "hard",
@@ -3640,12 +3640,12 @@ var bank = {
       "skill": "Paired punctuation",
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
-        "colon; semicolon",
         "semicolon; comma",
         "no punctuation; semicolon",
-        "comma; comma"
+        "comma; comma",
+        "colon; semicolon"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
       "context": "Suri’s report contains an interrupting phrase: “The results of a traveling sound exhibit ___ although preliminary ___ justify a second trial.”",
       "difficulty": "hard",
@@ -3656,12 +3656,12 @@ var bank = {
       "skill": "Agreement across clauses",
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
-        "is; needs",
         "are; needs",
-        "is; need",
-        "are; need"
+        "is; needs",
+        "are; need",
+        "is; need"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“Set” is singular and takes “is”; “entries” is plural and takes “need.” Neither intervening plural “records” nor “volunteers” changes the first subject.",
       "context": "The set of records that the volunteers collected during a traveling sound exhibit ___ available, but several entries still ___ review.",
       "difficulty": "hard",
@@ -3672,12 +3672,12 @@ var bank = {
       "skill": "Tense sequence",
       "prompt": "Which pair best expresses the stated chronology?",
       "choices": [
-        "had completed; discusses",
+        "will have completed; will discuss",
         "has completed; discussed",
         "will complete; had discussed",
-        "will have completed; will discuss"
+        "had completed; discusses"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
       "context": "By next Friday, Suri ___ the comparison report, which the committee ___ at its meeting the following Monday.",
       "difficulty": "hard",
@@ -3689,9 +3689,9 @@ var bank = {
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
         "those of the second team",
-        "the second team keeps",
+        "that of the second team",
         "the second team",
-        "that of the second team"
+        "the second team keeps"
       ],
       "answer": 0,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
@@ -3705,11 +3705,11 @@ var bank = {
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
         "After sentence 4",
-        "Between sentences 3 and 4",
         "Before sentence 1",
-        "Between sentences 2 and 3"
+        "Between sentences 2 and 3",
+        "Between sentences 3 and 4"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Suri launched a traveling sound exhibit. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -3720,10 +3720,10 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
+        "To show that measurements can replace all practical judgment",
         "To introduce an unrelated historical digression",
-        "To establish that the design works under every condition",
         "To provide a concrete outcome that can inform a later revision",
-        "To show that measurements can replace all practical judgment"
+        "To establish that the design works under every condition"
       ],
       "answer": 2,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
@@ -3736,12 +3736,12 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "Although the first trial was limited, the project should continue.",
         "The project should continue, the first trial was limited.",
+        "The first trial was limited because every project should continue.",
         "Although the project should continue, the first trial was limited.",
-        "The first trial was limited because every project should continue."
+        "Although the first trial was limited, the project should continue."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a traveling sound exhibit should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -3752,12 +3752,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The observation proves the proposed mechanism is the only possible explanation.",
-        "The proposed explanation is consistent with the observation but remains untested.",
         "The observation is impossible unless the proposed mechanism is correct.",
-        "The mechanism has been verified because it sounds plausible."
+        "The mechanism has been verified because it sounds plausible.",
+        "The proposed explanation is consistent with the observation but remains untested.",
+        "The observation proves the proposed mechanism is the only possible explanation."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a traveling sound exhibit finds that visitors could compare the same street at dawn and dusk. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -3768,12 +3768,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "it",
-        "its",
         "it’s",
-        "its’"
+        "its",
+        "its’",
+        "it"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Jonah coordinates a community seed exchange. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -3784,12 +3784,12 @@ var bank = {
       "skill": "Relative clauses",
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
-        "whose",
+        "whom",
         "which",
         "whoever",
-        "whom"
+        "whose"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
       "context": "The volunteers ___ Jonah trained will lead the demonstration.",
       "difficulty": "standard",
@@ -3801,11 +3801,11 @@ var bank = {
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
         "fewest",
+        "less",
         "fewer",
-        "least",
-        "less"
+        "least"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a community seed exchange used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -3816,12 +3816,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        ":",
         "no punctuation",
+        ";",
         ",",
-        ";"
+        ":"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A colon can introduce a list after the complete clause “Jonah requested two supplies for the project.”",
       "context": "Jonah requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -3832,12 +3832,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "seed packets that",
-        "seed packets, that",
         "seed packets; that",
-        "seed packets, which"
+        "seed packets, which",
+        "seed packets, that",
+        "seed packets that"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some seed packets were damaged. Jonah set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -3848,12 +3848,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
-        "clearest",
-        "more clearer",
         "clearer",
-        "most clearest"
+        "clearest",
+        "most clearest",
+        "more clearer"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a community seed exchange, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -3864,12 +3864,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "written",
-        "wrote",
         "write",
+        "wrote",
+        "written",
         "writing"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Jonah had ___ the final report about a community seed exchange before the meeting began.",
       "difficulty": "standard",
@@ -3880,12 +3880,12 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "The assistant asked whether this could enlarge them.",
         "They asked whether they could be enlarged.",
-        "The assistant asked whether the diagram could be enlarged.",
-        "It asked whether the assistant could be enlarged."
+        "The assistant asked whether this could enlarge them.",
+        "It asked whether the assistant could be enlarged.",
+        "The assistant asked whether the diagram could be enlarged."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Jonah showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -3896,12 +3896,12 @@ var bank = {
       "skill": "Relevant detail",
       "prompt": "Which detail best develops that focus?",
       "choices": [
-        "Jonah prefers to work in the morning.",
-        "Gardeners recorded the source of each seed variety.",
         "The meeting room has two windows.",
-        "Several volunteers enjoy playing board games."
+        "Several volunteers enjoy playing board games.",
+        "Jonah prefers to work in the morning.",
+        "Gardeners recorded the source of each seed variety."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a community seed exchange focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -3912,10 +3912,10 @@ var bank = {
       "skill": "Paragraph summary",
       "prompt": "Which title best reflects the whole report?",
       "choices": [
-        "Why Every Trial Must Succeed",
         "A Complete History of the Neighborhood",
+        "The Personal Hobbies of Volunteers",
         "From First Design to Tested Revision",
-        "The Personal Hobbies of Volunteers"
+        "Why Every Trial Must Succeed"
       ],
       "answer": 2,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
@@ -3928,12 +3928,12 @@ var bank = {
       "skill": "Scope of conclusions",
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
-        "The project will produce the same result in every neighborhood.",
-        "The outcome establishes that no additional data are necessary.",
         "The pilot produced a promising result that merits further testing.",
-        "The pilot proves that all alternative approaches are ineffective."
+        "The pilot proves that all alternative approaches are ineffective.",
+        "The outcome establishes that no additional data are necessary.",
+        "The project will produce the same result in every neighborhood."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a community seed exchange, seventy households exchanged seeds during the first weekend. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -3944,12 +3944,12 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "As a result of its small size",
         "Even so",
+        "As a result of its small size",
         "For the same reason",
         "In other words"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
       "context": "Jonah writes: “The trial of a community seed exchange was small. ___, its consistent records provide a useful starting point for a larger study.”",
       "difficulty": "hard",
@@ -3961,9 +3961,9 @@ var bank = {
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
         "semicolon; comma",
-        "colon; semicolon",
+        "no punctuation; semicolon",
         "comma; comma",
-        "no punctuation; semicolon"
+        "colon; semicolon"
       ],
       "answer": 2,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
@@ -3977,11 +3977,11 @@ var bank = {
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
         "are; needs",
-        "are; need",
         "is; need",
-        "is; needs"
+        "is; needs",
+        "are; need"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "“Set” is singular and takes “is”; “entries” is plural and takes “need.” Neither intervening plural “records” nor “volunteers” changes the first subject.",
       "context": "The set of records that the volunteers collected during a community seed exchange ___ available, but several entries still ___ review.",
       "difficulty": "hard",
@@ -3992,12 +3992,12 @@ var bank = {
       "skill": "Tense sequence",
       "prompt": "Which pair best expresses the stated chronology?",
       "choices": [
-        "will have completed; will discuss",
         "will complete; had discussed",
-        "has completed; discussed",
-        "had completed; discusses"
+        "will have completed; will discuss",
+        "had completed; discusses",
+        "has completed; discussed"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
       "context": "By next Friday, Jonah ___ the comparison report, which the committee ___ at its meeting the following Monday.",
       "difficulty": "hard",
@@ -4008,12 +4008,12 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
-        "that of the second team",
         "the second team",
-        "the second team keeps",
-        "those of the second team"
+        "that of the second team",
+        "those of the second team",
+        "the second team keeps"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Jonah compares a pilot team with a second team. Both teams kept records about a community seed exchange. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -4025,11 +4025,11 @@ var bank = {
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
         "Before sentence 1",
+        "Between sentences 2 and 3",
         "After sentence 4",
-        "Between sentences 3 and 4",
-        "Between sentences 2 and 3"
+        "Between sentences 3 and 4"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Jonah launched a community seed exchange. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -4040,12 +4040,12 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
-        "To establish that the design works under every condition",
-        "To show that measurements can replace all practical judgment",
         "To provide a concrete outcome that can inform a later revision",
-        "To introduce an unrelated historical digression"
+        "To introduce an unrelated historical digression",
+        "To establish that the design works under every condition",
+        "To show that measurements can replace all practical judgment"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a community seed exchange, the writer states, “Seventy households exchanged seeds during the first weekend.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -4056,12 +4056,12 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "The project should continue, the first trial was limited.",
+        "Although the first trial was limited, the project should continue.",
         "The first trial was limited because every project should continue.",
-        "Although the project should continue, the first trial was limited.",
-        "Although the first trial was limited, the project should continue."
+        "The project should continue, the first trial was limited.",
+        "Although the project should continue, the first trial was limited."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a community seed exchange should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -4072,12 +4072,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
+        "The proposed explanation is consistent with the observation but remains untested.",
         "The observation is impossible unless the proposed mechanism is correct.",
-        "The mechanism has been verified because it sounds plausible.",
         "The observation proves the proposed mechanism is the only possible explanation.",
-        "The proposed explanation is consistent with the observation but remains untested."
+        "The mechanism has been verified because it sounds plausible."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a community seed exchange finds that seventy households exchanged seeds during the first weekend. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -4088,12 +4088,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "its’",
-        "its",
         "it",
-        "it’s"
+        "its’",
+        "it’s",
+        "its"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Esme coordinates a tactile map project. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -4104,12 +4104,12 @@ var bank = {
       "skill": "Relative clauses",
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
+        "whose",
         "which",
         "whom",
-        "whose",
         "whoever"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
       "context": "The volunteers ___ Esme trained will lead the demonstration.",
       "difficulty": "standard",
@@ -4121,11 +4121,11 @@ var bank = {
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
         "fewest",
-        "least",
         "fewer",
+        "least",
         "less"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a tactile map project used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -4136,12 +4136,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        "no punctuation",
-        ";",
         ":",
-        ","
+        ",",
+        "no punctuation",
+        ";"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A colon can introduce a list after the complete clause “Esme requested two supplies for the project.”",
       "context": "Esme requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -4152,12 +4152,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "raised maps, which",
-        "raised maps; that",
         "raised maps, that",
-        "raised maps that"
+        "raised maps that",
+        "raised maps; that",
+        "raised maps, which"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some raised maps were damaged. Esme set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -4168,12 +4168,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
-        "clearer",
         "clearest",
         "more clearer",
+        "clearer",
         "most clearest"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a tactile map project, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -4184,12 +4184,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "wrote",
-        "write",
         "writing",
-        "written"
+        "wrote",
+        "written",
+        "write"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Esme had ___ the final report about a tactile map project before the meeting began.",
       "difficulty": "standard",
@@ -4201,8 +4201,8 @@ var bank = {
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
         "The assistant asked whether the diagram could be enlarged.",
-        "The assistant asked whether this could enlarge them.",
         "It asked whether the assistant could be enlarged.",
+        "The assistant asked whether this could enlarge them.",
         "They asked whether they could be enlarged."
       ],
       "answer": 0,
@@ -4217,11 +4217,11 @@ var bank = {
       "prompt": "Which detail best develops that focus?",
       "choices": [
         "Several volunteers enjoy playing board games.",
+        "Esme prefers to work in the morning.",
         "The meeting room has two windows.",
-        "Designers tested different textures with volunteers.",
-        "Esme prefers to work in the morning."
+        "Designers tested different textures with volunteers."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a tactile map project focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -4232,9 +4232,9 @@ var bank = {
       "skill": "Paragraph summary",
       "prompt": "Which title best reflects the whole report?",
       "choices": [
-        "The Personal Hobbies of Volunteers",
-        "A Complete History of the Neighborhood",
         "Why Every Trial Must Succeed",
+        "A Complete History of the Neighborhood",
+        "The Personal Hobbies of Volunteers",
         "From First Design to Tested Revision"
       ],
       "answer": 3,
@@ -4248,12 +4248,12 @@ var bank = {
       "skill": "Scope of conclusions",
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
-        "The pilot proves that all alternative approaches are ineffective.",
-        "The pilot produced a promising result that merits further testing.",
         "The outcome establishes that no additional data are necessary.",
-        "The project will produce the same result in every neighborhood."
+        "The project will produce the same result in every neighborhood.",
+        "The pilot produced a promising result that merits further testing.",
+        "The pilot proves that all alternative approaches are ineffective."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a tactile map project, three visitors navigated the route without spoken directions. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -4264,12 +4264,12 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "For the same reason",
-        "As a result of its small size",
         "In other words",
-        "Even so"
+        "Even so",
+        "For the same reason",
+        "As a result of its small size"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
       "context": "Esme writes: “The trial of a tactile map project was small. ___, its consistent records provide a useful starting point for a larger study.”",
       "difficulty": "hard",
@@ -4281,9 +4281,9 @@ var bank = {
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
         "comma; comma",
+        "no punctuation; semicolon",
         "colon; semicolon",
-        "semicolon; comma",
-        "no punctuation; semicolon"
+        "semicolon; comma"
       ],
       "answer": 0,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
@@ -4297,11 +4297,11 @@ var bank = {
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
         "are; needs",
-        "is; need",
         "is; needs",
+        "is; need",
         "are; need"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“Set” is singular and takes “is”; “entries” is plural and takes “need.” Neither intervening plural “records” nor “volunteers” changes the first subject.",
       "context": "The set of records that the volunteers collected during a tactile map project ___ available, but several entries still ___ review.",
       "difficulty": "hard",
@@ -4313,9 +4313,9 @@ var bank = {
       "prompt": "Which pair best expresses the stated chronology?",
       "choices": [
         "has completed; discussed",
-        "will complete; had discussed",
+        "had completed; discusses",
         "will have completed; will discuss",
-        "had completed; discusses"
+        "will complete; had discussed"
       ],
       "answer": 2,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
@@ -4329,11 +4329,11 @@ var bank = {
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
         "that of the second team",
-        "the second team",
         "the second team keeps",
-        "those of the second team"
+        "those of the second team",
+        "the second team"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Esme compares a pilot team with a second team. Both teams kept records about a tactile map project. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -4344,12 +4344,12 @@ var bank = {
       "skill": "Sentence placement",
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
-        "Between sentences 2 and 3",
         "Between sentences 3 and 4",
         "After sentence 4",
+        "Between sentences 2 and 3",
         "Before sentence 1"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Esme launched a tactile map project. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -4360,12 +4360,12 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
+        "To establish that the design works under every condition",
         "To provide a concrete outcome that can inform a later revision",
         "To show that measurements can replace all practical judgment",
-        "To establish that the design works under every condition",
         "To introduce an unrelated historical digression"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a tactile map project, the writer states, “Three visitors navigated the route without spoken directions.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -4376,12 +4376,12 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "Although the project should continue, the first trial was limited.",
-        "The first trial was limited because every project should continue.",
+        "The project should continue, the first trial was limited.",
         "Although the first trial was limited, the project should continue.",
-        "The project should continue, the first trial was limited."
+        "Although the project should continue, the first trial was limited.",
+        "The first trial was limited because every project should continue."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a tactile map project should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -4392,12 +4392,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The proposed explanation is consistent with the observation but remains untested.",
-        "The observation proves the proposed mechanism is the only possible explanation.",
         "The mechanism has been verified because it sounds plausible.",
-        "The observation is impossible unless the proposed mechanism is correct."
+        "The observation is impossible unless the proposed mechanism is correct.",
+        "The proposed explanation is consistent with the observation but remains untested.",
+        "The observation proves the proposed mechanism is the only possible explanation."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a tactile map project finds that three visitors navigated the route without spoken directions. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -4408,12 +4408,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "its",
-        "it’s",
         "its’",
-        "it"
+        "it",
+        "it’s",
+        "its"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Pavel coordinates a school bicycle workshop. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -4424,10 +4424,10 @@ var bank = {
       "skill": "Relative clauses",
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
-        "whose",
+        "which",
         "whom",
         "whoever",
-        "which"
+        "whose"
       ],
       "answer": 1,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
@@ -4440,12 +4440,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "fewer",
-        "least",
         "less",
-        "fewest"
+        "least",
+        "fewest",
+        "fewer"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a school bicycle workshop used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -4456,12 +4456,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        ";",
-        ",",
+        "no punctuation",
         ":",
-        "no punctuation"
+        ",",
+        ";"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "A colon can introduce a list after the complete clause “Pavel requested two supplies for the project.”",
       "context": "Pavel requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -4472,12 +4472,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "bicycles; that",
-        "bicycles, that",
         "bicycles, which",
-        "bicycles that"
+        "bicycles that",
+        "bicycles; that",
+        "bicycles, that"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some bicycles were damaged. Pavel set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -4488,12 +4488,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
-        "clearest",
-        "more clearer",
         "most clearest",
-        "clearer"
+        "clearer",
+        "clearest",
+        "more clearer"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a school bicycle workshop, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -4504,12 +4504,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "writing",
         "written",
-        "write",
-        "wrote"
+        "wrote",
+        "writing",
+        "write"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Pavel had ___ the final report about a school bicycle workshop before the meeting began.",
       "difficulty": "standard",
@@ -4520,12 +4520,12 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "The assistant asked whether the diagram could be enlarged.",
+        "The assistant asked whether this could enlarge them.",
         "They asked whether they could be enlarged.",
-        "It asked whether the assistant could be enlarged.",
-        "The assistant asked whether this could enlarge them."
+        "The assistant asked whether the diagram could be enlarged.",
+        "It asked whether the assistant could be enlarged."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Pavel showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -4536,12 +4536,12 @@ var bank = {
       "skill": "Relevant detail",
       "prompt": "Which detail best develops that focus?",
       "choices": [
-        "Experienced mechanics paired with first-time volunteers.",
+        "The meeting room has two windows.",
         "Several volunteers enjoy playing board games.",
         "Pavel prefers to work in the morning.",
-        "The meeting room has two windows."
+        "Experienced mechanics paired with first-time volunteers."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a school bicycle workshop focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -4553,11 +4553,11 @@ var bank = {
       "prompt": "Which title best reflects the whole report?",
       "choices": [
         "A Complete History of the Neighborhood",
+        "From First Design to Tested Revision",
         "Why Every Trial Must Succeed",
-        "The Personal Hobbies of Volunteers",
-        "From First Design to Tested Revision"
+        "The Personal Hobbies of Volunteers"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
       "context": "A report on a school bicycle workshop describes the initial design, a trial with volunteers, and changes made in response to feedback.",
       "difficulty": "standard",
@@ -4569,11 +4569,11 @@ var bank = {
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
         "The pilot proves that all alternative approaches are ineffective.",
-        "The outcome establishes that no additional data are necessary.",
+        "The pilot produced a promising result that merits further testing.",
         "The project will produce the same result in every neighborhood.",
-        "The pilot produced a promising result that merits further testing."
+        "The outcome establishes that no additional data are necessary."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a school bicycle workshop, the average repair time fell from fifty minutes to thirty. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -4584,12 +4584,12 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "In other words",
-        "Even so",
         "For the same reason",
-        "As a result of its small size"
+        "As a result of its small size",
+        "In other words",
+        "Even so"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
       "context": "Pavel writes: “The trial of a school bicycle workshop was small. ___, its consistent records provide a useful starting point for a larger study.”",
       "difficulty": "hard",
@@ -4600,10 +4600,10 @@ var bank = {
       "skill": "Paired punctuation",
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
-        "no punctuation; semicolon",
-        "comma; comma",
         "colon; semicolon",
-        "semicolon; comma"
+        "comma; comma",
+        "semicolon; comma",
+        "no punctuation; semicolon"
       ],
       "answer": 1,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
@@ -4616,9 +4616,9 @@ var bank = {
       "skill": "Agreement across clauses",
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
+        "are; needs",
         "are; need",
         "is; needs",
-        "are; needs",
         "is; need"
       ],
       "answer": 3,
@@ -4633,11 +4633,11 @@ var bank = {
       "prompt": "Which pair best expresses the stated chronology?",
       "choices": [
         "has completed; discussed",
-        "will have completed; will discuss",
         "will complete; had discussed",
-        "had completed; discusses"
+        "had completed; discusses",
+        "will have completed; will discuss"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
       "context": "By next Friday, Pavel ___ the comparison report, which the committee ___ at its meeting the following Monday.",
       "difficulty": "hard",
@@ -4648,12 +4648,12 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
-        "that of the second team",
         "the second team",
-        "the second team keeps",
-        "those of the second team"
+        "those of the second team",
+        "that of the second team",
+        "the second team keeps"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Pavel compares a pilot team with a second team. Both teams kept records about a school bicycle workshop. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -4664,12 +4664,12 @@ var bank = {
       "skill": "Sentence placement",
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
-        "Between sentences 3 and 4",
         "Between sentences 2 and 3",
+        "Between sentences 3 and 4",
         "After sentence 4",
         "Before sentence 1"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Pavel launched a school bicycle workshop. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -4680,12 +4680,12 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
-        "To provide a concrete outcome that can inform a later revision",
         "To introduce an unrelated historical digression",
+        "To provide a concrete outcome that can inform a later revision",
         "To establish that the design works under every condition",
         "To show that measurements can replace all practical judgment"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a school bicycle workshop, the writer states, “The average repair time fell from fifty minutes to thirty.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -4697,11 +4697,11 @@ var bank = {
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
         "Although the project should continue, the first trial was limited.",
-        "The project should continue, the first trial was limited.",
         "Although the first trial was limited, the project should continue.",
-        "The first trial was limited because every project should continue."
+        "The first trial was limited because every project should continue.",
+        "The project should continue, the first trial was limited."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a school bicycle workshop should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -4728,12 +4728,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "it’s",
-        "its’",
         "it",
-        "its"
+        "its",
+        "it’s",
+        "its’"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Tala coordinates a night-sky survey. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -4744,12 +4744,12 @@ var bank = {
       "skill": "Relative clauses",
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
-        "whose",
-        "which",
         "whom",
-        "whoever"
+        "whoever",
+        "which",
+        "whose"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
       "context": "The volunteers ___ Tala trained will lead the demonstration.",
       "difficulty": "standard",
@@ -4760,12 +4760,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "less",
-        "fewest",
         "least",
-        "fewer"
+        "less",
+        "fewer",
+        "fewest"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a night-sky survey used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -4792,12 +4792,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "observations that",
         "observations, that",
+        "observations; that",
         "observations, which",
-        "observations; that"
+        "observations that"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some observations were damaged. Tala set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -4808,12 +4808,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
-        "most clearest",
         "clearer",
-        "clearest",
-        "more clearer"
+        "more clearer",
+        "most clearest",
+        "clearest"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a night-sky survey, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -4824,9 +4824,9 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
+        "writing",
         "write",
         "wrote",
-        "writing",
         "written"
       ],
       "answer": 3,
@@ -4841,11 +4841,11 @@ var bank = {
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
         "The assistant asked whether this could enlarge them.",
-        "They asked whether they could be enlarged.",
         "It asked whether the assistant could be enlarged.",
-        "The assistant asked whether the diagram could be enlarged."
+        "The assistant asked whether the diagram could be enlarged.",
+        "They asked whether they could be enlarged."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Tala showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -4856,12 +4856,12 @@ var bank = {
       "skill": "Relevant detail",
       "prompt": "Which detail best develops that focus?",
       "choices": [
-        "Several volunteers enjoy playing board games.",
         "Observers compared the same sky region on clear nights.",
-        "Tala prefers to work in the morning.",
-        "The meeting room has two windows."
+        "The meeting room has two windows.",
+        "Several volunteers enjoy playing board games.",
+        "Tala prefers to work in the morning."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a night-sky survey focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -4872,12 +4872,12 @@ var bank = {
       "skill": "Paragraph summary",
       "prompt": "Which title best reflects the whole report?",
       "choices": [
-        "Why Every Trial Must Succeed",
-        "From First Design to Tested Revision",
+        "A Complete History of the Neighborhood",
         "The Personal Hobbies of Volunteers",
-        "A Complete History of the Neighborhood"
+        "From First Design to Tested Revision",
+        "Why Every Trial Must Succeed"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
       "context": "A report on a night-sky survey describes the initial design, a trial with volunteers, and changes made in response to feedback.",
       "difficulty": "standard",
@@ -4888,9 +4888,9 @@ var bank = {
       "skill": "Scope of conclusions",
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
-        "The project will produce the same result in every neighborhood.",
-        "The outcome establishes that no additional data are necessary.",
         "The pilot proves that all alternative approaches are ineffective.",
+        "The outcome establishes that no additional data are necessary.",
+        "The project will produce the same result in every neighborhood.",
         "The pilot produced a promising result that merits further testing."
       ],
       "answer": 3,
@@ -4904,9 +4904,9 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
+        "In other words",
         "As a result of its small size",
         "For the same reason",
-        "In other words",
         "Even so"
       ],
       "answer": 3,
@@ -4920,12 +4920,12 @@ var bank = {
       "skill": "Paired punctuation",
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
-        "no punctuation; semicolon",
-        "comma; comma",
+        "semicolon; comma",
         "colon; semicolon",
-        "semicolon; comma"
+        "no punctuation; semicolon",
+        "comma; comma"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
       "context": "Tala’s report contains an interrupting phrase: “The results of a night-sky survey ___ although preliminary ___ justify a second trial.”",
       "difficulty": "hard",
@@ -4936,9 +4936,9 @@ var bank = {
       "skill": "Agreement across clauses",
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
-        "are; need",
-        "are; needs",
         "is; needs",
+        "are; needs",
+        "are; need",
         "is; need"
       ],
       "answer": 3,
@@ -4968,12 +4968,12 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
-        "the second team keeps",
-        "that of the second team",
         "those of the second team",
-        "the second team"
+        "the second team",
+        "the second team keeps",
+        "that of the second team"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Tala compares a pilot team with a second team. Both teams kept records about a night-sky survey. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -4984,9 +4984,9 @@ var bank = {
       "skill": "Sentence placement",
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
+        "Before sentence 1",
         "Between sentences 3 and 4",
         "After sentence 4",
-        "Before sentence 1",
         "Between sentences 2 and 3"
       ],
       "answer": 3,
@@ -5000,12 +5000,12 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
+        "To introduce an unrelated historical digression",
         "To provide a concrete outcome that can inform a later revision",
         "To establish that the design works under every condition",
-        "To show that measurements can replace all practical judgment",
-        "To introduce an unrelated historical digression"
+        "To show that measurements can replace all practical judgment"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a night-sky survey, the writer states, “Fainter stars became visible when the nearby lights were shielded.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -5017,11 +5017,11 @@ var bank = {
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
         "The project should continue, the first trial was limited.",
-        "The first trial was limited because every project should continue.",
         "Although the project should continue, the first trial was limited.",
-        "Although the first trial was limited, the project should continue."
+        "Although the first trial was limited, the project should continue.",
+        "The first trial was limited because every project should continue."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a night-sky survey should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -5032,12 +5032,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
+        "The observation is impossible unless the proposed mechanism is correct.",
         "The proposed explanation is consistent with the observation but remains untested.",
         "The mechanism has been verified because it sounds plausible.",
-        "The observation proves the proposed mechanism is the only possible explanation.",
-        "The observation is impossible unless the proposed mechanism is correct."
+        "The observation proves the proposed mechanism is the only possible explanation."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a night-sky survey finds that fainter stars became visible when the nearby lights were shielded. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -5048,12 +5048,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "it’s",
-        "it",
         "its",
-        "its’"
+        "it’s",
+        "its’",
+        "it"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Ren coordinates a neighborhood oral-history project. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -5065,11 +5065,11 @@ var bank = {
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
         "whoever",
-        "whose",
         "whom",
+        "whose",
         "which"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
       "context": "The volunteers ___ Ren trained will lead the demonstration.",
       "difficulty": "standard",
@@ -5081,8 +5081,8 @@ var bank = {
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
         "least",
-        "fewest",
         "less",
+        "fewest",
         "fewer"
       ],
       "answer": 3,
@@ -5096,12 +5096,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        ",",
         "no punctuation",
-        ";",
-        ":"
+        ":",
+        ",",
+        ";"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A colon can introduce a list after the complete clause “Ren requested two supplies for the project.”",
       "context": "Ren requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -5112,12 +5112,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "interviews, which",
-        "interviews, that",
         "interviews; that",
-        "interviews that"
+        "interviews, which",
+        "interviews that",
+        "interviews, that"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some interviews were damaged. Ren set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -5128,12 +5128,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
+        "clearer",
         "clearest",
         "most clearest",
-        "more clearer",
-        "clearer"
+        "more clearer"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a neighborhood oral-history project, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -5144,12 +5144,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "write",
-        "wrote",
         "written",
-        "writing"
+        "writing",
+        "wrote",
+        "write"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Ren had ___ the final report about a neighborhood oral-history project before the meeting began.",
       "difficulty": "standard",
@@ -5160,12 +5160,12 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "The assistant asked whether the diagram could be enlarged.",
         "It asked whether the assistant could be enlarged.",
+        "They asked whether they could be enlarged.",
         "The assistant asked whether this could enlarge them.",
-        "They asked whether they could be enlarged."
+        "The assistant asked whether the diagram could be enlarged."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Ren showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -5177,11 +5177,11 @@ var bank = {
       "prompt": "Which detail best develops that focus?",
       "choices": [
         "Several volunteers enjoy playing board games.",
-        "Interviewers compared memories with dated city records.",
         "Ren prefers to work in the morning.",
-        "The meeting room has two windows."
+        "The meeting room has two windows.",
+        "Interviewers compared memories with dated city records."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a neighborhood oral-history project focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -5192,12 +5192,12 @@ var bank = {
       "skill": "Paragraph summary",
       "prompt": "Which title best reflects the whole report?",
       "choices": [
-        "From First Design to Tested Revision",
-        "Why Every Trial Must Succeed",
         "A Complete History of the Neighborhood",
-        "The Personal Hobbies of Volunteers"
+        "Why Every Trial Must Succeed",
+        "The Personal Hobbies of Volunteers",
+        "From First Design to Tested Revision"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
       "context": "A report on a neighborhood oral-history project describes the initial design, a trial with volunteers, and changes made in response to feedback.",
       "difficulty": "standard",
@@ -5209,11 +5209,11 @@ var bank = {
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
         "The outcome establishes that no additional data are necessary.",
-        "The project will produce the same result in every neighborhood.",
         "The pilot proves that all alternative approaches are ineffective.",
-        "The pilot produced a promising result that merits further testing."
+        "The pilot produced a promising result that merits further testing.",
+        "The project will produce the same result in every neighborhood."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a neighborhood oral-history project, residents described four former uses of the same building. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -5224,12 +5224,12 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "As a result of its small size",
         "In other words",
-        "Even so",
-        "For the same reason"
+        "As a result of its small size",
+        "For the same reason",
+        "Even so"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
       "context": "Ren writes: “The trial of a neighborhood oral-history project was small. ___, its consistent records provide a useful starting point for a larger study.”",
       "difficulty": "hard",
@@ -5241,9 +5241,9 @@ var bank = {
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
         "comma; comma",
+        "semicolon; comma",
         "no punctuation; semicolon",
-        "colon; semicolon",
-        "semicolon; comma"
+        "colon; semicolon"
       ],
       "answer": 0,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
@@ -5257,9 +5257,9 @@ var bank = {
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
         "is; need",
-        "is; needs",
         "are; needs",
-        "are; need"
+        "are; need",
+        "is; needs"
       ],
       "answer": 0,
       "explanation": "“Set” is singular and takes “is”; “entries” is plural and takes “need.” Neither intervening plural “records” nor “volunteers” changes the first subject.",
@@ -5272,12 +5272,12 @@ var bank = {
       "skill": "Tense sequence",
       "prompt": "Which pair best expresses the stated chronology?",
       "choices": [
-        "had completed; discusses",
         "has completed; discussed",
         "will complete; had discussed",
-        "will have completed; will discuss"
+        "will have completed; will discuss",
+        "had completed; discusses"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
       "context": "By next Friday, Ren ___ the comparison report, which the committee ___ at its meeting the following Monday.",
       "difficulty": "hard",
@@ -5288,12 +5288,12 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
-        "that of the second team",
         "the second team keeps",
         "those of the second team",
+        "that of the second team",
         "the second team"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Ren compares a pilot team with a second team. Both teams kept records about a neighborhood oral-history project. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -5304,12 +5304,12 @@ var bank = {
       "skill": "Sentence placement",
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
-        "Before sentence 1",
         "After sentence 4",
         "Between sentences 3 and 4",
-        "Between sentences 2 and 3"
+        "Between sentences 2 and 3",
+        "Before sentence 1"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Ren launched a neighborhood oral-history project. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -5336,12 +5336,12 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "Although the first trial was limited, the project should continue.",
-        "Although the project should continue, the first trial was limited.",
         "The first trial was limited because every project should continue.",
-        "The project should continue, the first trial was limited."
+        "Although the first trial was limited, the project should continue.",
+        "The project should continue, the first trial was limited.",
+        "Although the project should continue, the first trial was limited."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a neighborhood oral-history project should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -5352,12 +5352,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The observation proves the proposed mechanism is the only possible explanation.",
         "The proposed explanation is consistent with the observation but remains untested.",
-        "The observation is impossible unless the proposed mechanism is correct.",
-        "The mechanism has been verified because it sounds plausible."
+        "The observation proves the proposed mechanism is the only possible explanation.",
+        "The mechanism has been verified because it sounds plausible.",
+        "The observation is impossible unless the proposed mechanism is correct."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a neighborhood oral-history project finds that residents described four former uses of the same building. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -5368,8 +5368,8 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "it",
         "its’",
+        "it",
         "its",
         "it’s"
       ],
@@ -5384,10 +5384,10 @@ var bank = {
       "skill": "Relative clauses",
       "prompt": "Which choice makes a complete, grammatical sentence?",
       "choices": [
-        "which",
+        "whoever",
         "whom",
-        "whose",
-        "whoever"
+        "which",
+        "whose"
       ],
       "answer": 1,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
@@ -5400,12 +5400,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "fewest",
-        "less",
         "fewer",
-        "least"
+        "least",
+        "less",
+        "fewest"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a river litter study used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -5416,12 +5416,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        "no punctuation",
-        ";",
+        ":",
         ",",
-        ":"
+        "no punctuation",
+        ";"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A colon can introduce a list after the complete clause “Amina requested two supplies for the project.”",
       "context": "Amina requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -5432,10 +5432,10 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "collection bags, that",
-        "collection bags that",
         "collection bags; that",
-        "collection bags, which"
+        "collection bags that",
+        "collection bags, which",
+        "collection bags, that"
       ],
       "answer": 1,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
@@ -5448,10 +5448,10 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
+        "clearest",
         "most clearest",
-        "more clearer",
         "clearer",
-        "clearest"
+        "more clearer"
       ],
       "answer": 2,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
@@ -5464,12 +5464,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "write",
         "wrote",
         "written",
-        "writing"
+        "writing",
+        "write"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Amina had ___ the final report about a river litter study before the meeting began.",
       "difficulty": "standard",
@@ -5480,12 +5480,12 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "The assistant asked whether this could enlarge them.",
+        "They asked whether they could be enlarged.",
         "It asked whether the assistant could be enlarged.",
-        "The assistant asked whether the diagram could be enlarged.",
-        "They asked whether they could be enlarged."
+        "The assistant asked whether this could enlarge them.",
+        "The assistant asked whether the diagram could be enlarged."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Repeating the specific noun “diagram” removes uncertainty about what is to be enlarged.",
       "context": "Amina showed the new assistant a diagram. The assistant asked whether the diagram could be enlarged.",
       "difficulty": "standard",
@@ -5513,8 +5513,8 @@ var bank = {
       "prompt": "Which title best reflects the whole report?",
       "choices": [
         "From First Design to Tested Revision",
-        "The Personal Hobbies of Volunteers",
         "Why Every Trial Must Succeed",
+        "The Personal Hobbies of Volunteers",
         "A Complete History of the Neighborhood"
       ],
       "answer": 0,
@@ -5529,11 +5529,11 @@ var bank = {
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
         "The pilot proves that all alternative approaches are ineffective.",
-        "The pilot produced a promising result that merits further testing.",
         "The outcome establishes that no additional data are necessary.",
-        "The project will produce the same result in every neighborhood."
+        "The project will produce the same result in every neighborhood.",
+        "The pilot produced a promising result that merits further testing."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a river litter study, the team counted fewer plastic wrappers after bins were installed. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -5544,10 +5544,10 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "As a result of its small size",
         "In other words",
+        "For the same reason",
         "Even so",
-        "For the same reason"
+        "As a result of its small size"
       ],
       "answer": 2,
       "explanation": "“Even so” concedes the small sample while introducing a benefit that remains despite that limitation.",
@@ -5561,11 +5561,11 @@ var bank = {
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
         "no punctuation; semicolon",
-        "colon; semicolon",
         "comma; comma",
-        "semicolon; comma"
+        "semicolon; comma",
+        "colon; semicolon"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
       "context": "Amina’s report contains an interrupting phrase: “The results of a river litter study ___ although preliminary ___ justify a second trial.”",
       "difficulty": "hard",
@@ -5576,12 +5576,12 @@ var bank = {
       "skill": "Agreement across clauses",
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
-        "are; need",
-        "are; needs",
         "is; need",
-        "is; needs"
+        "is; needs",
+        "are; need",
+        "are; needs"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "“Set” is singular and takes “is”; “entries” is plural and takes “need.” Neither intervening plural “records” nor “volunteers” changes the first subject.",
       "context": "The set of records that the volunteers collected during a river litter study ___ available, but several entries still ___ review.",
       "difficulty": "hard",
@@ -5592,12 +5592,12 @@ var bank = {
       "skill": "Tense sequence",
       "prompt": "Which pair best expresses the stated chronology?",
       "choices": [
-        "will have completed; will discuss",
-        "will complete; had discussed",
+        "had completed; discusses",
         "has completed; discussed",
-        "had completed; discusses"
+        "will have completed; will discuss",
+        "will complete; had discussed"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
       "context": "By next Friday, Amina ___ the comparison report, which the committee ___ at its meeting the following Monday.",
       "difficulty": "hard",
@@ -5608,12 +5608,12 @@ var bank = {
       "skill": "Logical comparison",
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
-        "the second team",
         "those of the second team",
-        "that of the second team",
-        "the second team keeps"
+        "the second team keeps",
+        "the second team",
+        "that of the second team"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Amina compares a pilot team with a second team. Both teams kept records about a river litter study. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -5625,9 +5625,9 @@ var bank = {
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
         "Between sentences 3 and 4",
-        "Before sentence 1",
+        "After sentence 4",
         "Between sentences 2 and 3",
-        "After sentence 4"
+        "Before sentence 1"
       ],
       "answer": 2,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
@@ -5640,10 +5640,10 @@ var bank = {
       "skill": "Function of evidence",
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
-        "To show that measurements can replace all practical judgment",
+        "To introduce an unrelated historical digression",
         "To provide a concrete outcome that can inform a later revision",
         "To establish that the design works under every condition",
-        "To introduce an unrelated historical digression"
+        "To show that measurements can replace all practical judgment"
       ],
       "answer": 1,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
@@ -5656,12 +5656,12 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "The first trial was limited because every project should continue.",
-        "The project should continue, the first trial was limited.",
         "Although the first trial was limited, the project should continue.",
-        "Although the project should continue, the first trial was limited."
+        "The project should continue, the first trial was limited.",
+        "Although the project should continue, the first trial was limited.",
+        "The first trial was limited because every project should continue."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Placing the limitation in an “although” clause subordinates it. The independent clause gives the recommendation the main emphasis; the last choice is a comma splice.",
       "context": "A writer wants to emphasize that a river litter study should continue while acknowledging that the first trial was limited.",
       "difficulty": "hard",
@@ -5672,12 +5672,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The observation is impossible unless the proposed mechanism is correct.",
         "The observation proves the proposed mechanism is the only possible explanation.",
+        "The proposed explanation is consistent with the observation but remains untested.",
         "The mechanism has been verified because it sounds plausible.",
-        "The proposed explanation is consistent with the observation but remains untested."
+        "The observation is impossible unless the proposed mechanism is correct."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a river litter study finds that the team counted fewer plastic wrappers after bins were installed. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -5688,12 +5688,12 @@ var bank = {
       "skill": "Contractions",
       "prompt": "Which choice correctly completes the sentence?",
       "choices": [
-        "its’",
+        "it",
         "its",
-        "it’s",
-        "it"
+        "its’",
+        "it’s"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "“It’s” means “it is,” which supplies the subject and verb needed before “ready.”",
       "context": "Dario coordinates a low-cost cooling project. The team is certain that ___ ready for opening day.",
       "difficulty": "standard",
@@ -5706,8 +5706,8 @@ var bank = {
       "choices": [
         "which",
         "whom",
-        "whose",
-        "whoever"
+        "whoever",
+        "whose"
       ],
       "answer": 1,
       "explanation": "“Whom” is the object of “trained”: the coordinator trained the volunteers. The clause modifies “volunteers.”",
@@ -5720,12 +5720,12 @@ var bank = {
       "skill": "Count and comparison",
       "prompt": "Which choice is correct in formal written English?",
       "choices": [
-        "fewer",
         "fewest",
         "less",
-        "least"
+        "least",
+        "fewer"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Use “fewer” with a countable plural noun such as “people”; “than” calls for a comparative form.",
       "context": "Because a low-cost cooling project used a reservation system, ___ people waited outside than expected.",
       "difficulty": "standard",
@@ -5736,12 +5736,12 @@ var bank = {
       "skill": "Colon usage",
       "prompt": "Which punctuation best introduces the list?",
       "choices": [
-        ":",
-        ",",
         ";",
-        "no punctuation"
+        ",",
+        "no punctuation",
+        ":"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A colon can introduce a list after the complete clause “Dario requested two supplies for the project.”",
       "context": "Dario requested two supplies for the project___ paper and pencils.",
       "difficulty": "standard",
@@ -5752,12 +5752,12 @@ var bank = {
       "skill": "Restrictive clauses",
       "prompt": "Which choice preserves the intended restriction?",
       "choices": [
-        "test panels, that",
+        "test panels that",
         "test panels, which",
         "test panels; that",
-        "test panels that"
+        "test panels, that"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The clause identifies only the damaged items, so it is essential and begins without a separating comma.",
       "context": "Only some test panels were damaged. Dario set aside the ___ needed repairs.",
       "difficulty": "standard",
@@ -5768,12 +5768,12 @@ var bank = {
       "skill": "Comparative form",
       "prompt": "Which choice avoids a faulty comparison?",
       "choices": [
+        "more clearer",
         "most clearest",
-        "clearer",
         "clearest",
-        "more clearer"
+        "clearer"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Use the single comparative “clearer” before “than.” Adding “more” creates a double comparative.",
       "context": "After a trial run of a low-cost cooling project, the revised instructions were ___ than the first draft.",
       "difficulty": "standard",
@@ -5784,12 +5784,12 @@ var bank = {
       "skill": "Past participles",
       "prompt": "Which verb form is correct?",
       "choices": [
-        "writing",
         "write",
-        "wrote",
-        "written"
+        "written",
+        "writing",
+        "wrote"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "“Had” forms the past perfect with the past participle “written,” not the simple past “wrote.”",
       "context": "Dario had ___ the final report about a low-cost cooling project before the meeting began.",
       "difficulty": "standard",
@@ -5800,8 +5800,8 @@ var bank = {
       "skill": "Pronoun clarity",
       "prompt": "Which revision of the second sentence is clearest?",
       "choices": [
-        "The assistant asked whether this could enlarge them.",
         "It asked whether the assistant could be enlarged.",
+        "The assistant asked whether this could enlarge them.",
         "The assistant asked whether the diagram could be enlarged.",
         "They asked whether they could be enlarged."
       ],
@@ -5816,12 +5816,12 @@ var bank = {
       "skill": "Relevant detail",
       "prompt": "Which detail best develops that focus?",
       "choices": [
-        "Several volunteers enjoy playing board games.",
-        "Dario prefers to work in the morning.",
         "Builders logged surface temperatures at fixed intervals.",
+        "Dario prefers to work in the morning.",
+        "Several volunteers enjoy playing board games.",
         "The meeting room has two windows."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The correct detail describes a concrete project procedure rather than an unrelated personal fact.",
       "context": "A paragraph about a low-cost cooling project focuses on the specific procedures used to carry out the project.",
       "difficulty": "standard",
@@ -5834,8 +5834,8 @@ var bank = {
       "choices": [
         "Why Every Trial Must Succeed",
         "From First Design to Tested Revision",
-        "The Personal Hobbies of Volunteers",
-        "A Complete History of the Neighborhood"
+        "A Complete History of the Neighborhood",
+        "The Personal Hobbies of Volunteers"
       ],
       "answer": 1,
       "explanation": "The title covers design, testing, and revision without claiming the report addresses unrelated history or universal success.",
@@ -5848,12 +5848,12 @@ var bank = {
       "skill": "Scope of conclusions",
       "prompt": "Which concluding sentence stays within the evidence?",
       "choices": [
-        "The pilot proves that all alternative approaches are ineffective.",
-        "The outcome establishes that no additional data are necessary.",
         "The pilot produced a promising result that merits further testing.",
-        "The project will produce the same result in every neighborhood."
+        "The pilot proves that all alternative approaches are ineffective.",
+        "The project will produce the same result in every neighborhood.",
+        "The outcome establishes that no additional data are necessary."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "One limited pilot supports cautious further testing, not universal effectiveness or claims about every alternative.",
       "context": "In a pilot of a low-cost cooling project, the shaded panel remained five degrees cooler at noon. The report describes only this trial, without random assignment or long-term follow-up.",
       "difficulty": "hard",
@@ -5864,8 +5864,8 @@ var bank = {
       "skill": "Concession and argument",
       "prompt": "Which transition preserves both the limitation and the qualified positive claim?",
       "choices": [
-        "In other words",
         "For the same reason",
+        "In other words",
         "As a result of its small size",
         "Even so"
       ],
@@ -5881,11 +5881,11 @@ var bank = {
       "prompt": "Which pair correctly sets off the interruption?",
       "choices": [
         "no punctuation; semicolon",
-        "colon; semicolon",
         "semicolon; comma",
-        "comma; comma"
+        "comma; comma",
+        "colon; semicolon"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The dependent interruption “although preliminary” is nonessential and can be enclosed by paired commas. A semicolon cannot isolate this fragment.",
       "context": "Dario’s report contains an interrupting phrase: “The results of a low-cost cooling project ___ although preliminary ___ justify a second trial.”",
       "difficulty": "hard",
@@ -5896,12 +5896,12 @@ var bank = {
       "skill": "Agreement across clauses",
       "prompt": "Which pair agrees with both subjects?",
       "choices": [
-        "are; need",
-        "is; need",
         "is; needs",
-        "are; needs"
+        "are; needs",
+        "are; need",
+        "is; need"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "“Set” is singular and takes “is”; “entries” is plural and takes “need.” Neither intervening plural “records” nor “volunteers” changes the first subject.",
       "context": "The set of records that the volunteers collected during a low-cost cooling project ___ available, but several entries still ___ review.",
       "difficulty": "hard",
@@ -5914,8 +5914,8 @@ var bank = {
       "choices": [
         "will have completed; will discuss",
         "has completed; discussed",
-        "will complete; had discussed",
-        "had completed; discusses"
+        "had completed; discusses",
+        "will complete; had discussed"
       ],
       "answer": 0,
       "explanation": "The future perfect marks completion before a specified future deadline; the later discussion is also in the future.",
@@ -5929,11 +5929,11 @@ var bank = {
       "prompt": "Which completion makes a parallel comparison?",
       "choices": [
         "that of the second team",
-        "those of the second team",
         "the second team keeps",
+        "those of the second team",
         "the second team"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Records must be compared with records. “Those” refers to the plural records of the second team, avoiding a comparison between records and people.",
       "context": "Dario compares a pilot team with a second team. Both teams kept records about a low-cost cooling project. “The pilot team’s records are more detailed than ___.”",
       "difficulty": "hard",
@@ -5944,12 +5944,12 @@ var bank = {
       "skill": "Sentence placement",
       "prompt": "Where does the new sentence best explain both the problem and the reason for the revision?",
       "choices": [
-        "After sentence 4",
-        "Before sentence 1",
         "Between sentences 3 and 4",
-        "Between sentences 2 and 3"
+        "Between sentences 2 and 3",
+        "Before sentence 1",
+        "After sentence 4"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The sentence specifies the gap just mentioned and gives the reason for rewriting the section before the revision is described.",
       "context": "[1] Dario launched a low-cost cooling project. [2] The first trial exposed a gap in the instructions. [3] The team rewrote that section. [4] A second trial produced fewer requests for help. New sentence: “Several volunteers had interpreted the same step in two different ways.”",
       "difficulty": "hard",
@@ -5961,11 +5961,11 @@ var bank = {
       "prompt": "What is the most likely function of the quoted detail?",
       "choices": [
         "To establish that the design works under every condition",
-        "To provide a concrete outcome that can inform a later revision",
         "To introduce an unrelated historical digression",
+        "To provide a concrete outcome that can inform a later revision",
         "To show that measurements can replace all practical judgment"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The concrete observed outcome supports using evidence in subsequent decisions; it does not prove universal effectiveness.",
       "context": "In a discussion of a low-cost cooling project, the writer states, “The shaded panel remained five degrees cooler at noon.” The surrounding paragraph argues that observations should guide later design decisions.",
       "difficulty": "hard",
@@ -5976,9 +5976,9 @@ var bank = {
       "skill": "Subordination and emphasis",
       "prompt": "Which sentence best gives the recommendation main-clause emphasis?",
       "choices": [
-        "The project should continue, the first trial was limited.",
         "The first trial was limited because every project should continue.",
         "Although the project should continue, the first trial was limited.",
+        "The project should continue, the first trial was limited.",
         "Although the first trial was limited, the project should continue."
       ],
       "answer": 3,
@@ -5992,12 +5992,12 @@ var bank = {
       "skill": "Precision and uncertainty",
       "prompt": "Which revision most accurately states the status of a proposed explanation?",
       "choices": [
-        "The proposed explanation is consistent with the observation but remains untested.",
-        "The observation proves the proposed mechanism is the only possible explanation.",
         "The observation is impossible unless the proposed mechanism is correct.",
-        "The mechanism has been verified because it sounds plausible."
+        "The proposed explanation is consistent with the observation but remains untested.",
+        "The mechanism has been verified because it sounds plausible.",
+        "The observation proves the proposed mechanism is the only possible explanation."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Compatibility with one observation does not establish a causal mechanism or rule out other explanations.",
       "context": "The report on a low-cost cooling project finds that the shaded panel remained five degrees cooler at noon. No causal mechanism has been tested.",
       "difficulty": "hard",
@@ -6011,8 +6011,8 @@ var bank = {
       "prompt": "If 3x + 3 = 15, what is x?",
       "choices": [
         "12",
-        "3",
         "5",
+        "3",
         "4"
       ],
       "answer": 3,
@@ -6023,12 +6023,12 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $60 is discounted by 15%. What is the sale price, before tax?",
       "choices": [
-        "51",
+        "15",
         "60",
-        "111",
-        "15"
+        "51",
+        "111"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The remaining price is 85% of $60: 60 × 0.85 = $51."
     },
     {
@@ -6036,12 +6036,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 20 tiles total, how many are blue?",
       "choices": [
-        "12",
         "8",
+        "12",
         "16",
         "4"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "There are 5 equal ratio parts. Each part has 4 tiles, and blue uses 3 parts: 12."
     },
     {
@@ -6051,8 +6051,8 @@ var bank = {
       "choices": [
         "2",
         "3",
-        "6",
-        "-2"
+        "-2",
+        "6"
       ],
       "answer": 0,
       "explanation": "Slope is change in y divided by change in x: 6/3 = 2."
@@ -6062,12 +6062,12 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 3x − 3, what is f(5)?",
       "choices": [
-        "13",
         "12",
+        "13",
         "18",
         "10"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Substitute 5 for x: 3(5) − 3 = 12."
     },
     {
@@ -6075,12 +6075,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 9 = 0?",
       "choices": [
-        "9",
-        "3",
         "4",
-        "-3"
+        "-3",
+        "3",
+        "9"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "x² = 9, so x = ±3. The positive solution is 3."
     },
     {
@@ -6088,12 +6088,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 5x + 4?",
       "choices": [
-        "(x + 2)(x + 3)",
         "(x + 1)(x − 4)",
-        "(x − 1)(x − 4)",
-        "(x + 1)(x + 4)"
+        "(x + 1)(x + 4)",
+        "(x + 2)(x + 3)",
+        "(x − 1)(x − 4)"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The two constants must multiply to 4 and add to 5; 1 and 4 do both."
     },
     {
@@ -6101,12 +6101,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 7 and x − y = 3, what is y?",
       "choices": [
-        "5",
         "3",
+        "2",
         "7",
-        "2"
+        "5"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract the second equation from the first: 2y = 4, so y = 2."
     },
     {
@@ -6114,12 +6114,12 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −3x > 6?",
       "choices": [
+        "x > −2",
         "x > 2",
         "x < −2",
-        "x < 2",
-        "x > −2"
+        "x < 2"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Dividing by −3 reverses the inequality sign, giving x < −2."
     },
     {
@@ -6127,12 +6127,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^4 · x^2 ÷ x^1?",
       "choices": [
-        "x^7",
         "x^5",
-        "x^3",
-        "x^6"
+        "x^6",
+        "x^7",
+        "x^3"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Add exponents when multiplying and subtract when dividing: 4 + 2 − 1 = 5."
     },
     {
@@ -6140,12 +6140,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 4 cm and a perimeter of 22 cm. What is its area in square centimeters?",
       "choices": [
-        "22",
-        "11",
+        "32",
         "28",
-        "32"
+        "22",
+        "11"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Length = 22/2 − 4 = 7 cm. Area = 4 × 7 = 28 cm²."
     },
     {
@@ -6154,8 +6154,8 @@ var bank = {
       "prompt": "A right triangle has legs of length 3 and 4. What is the hypotenuse length?",
       "choices": [
         "5",
-        "1",
         "7",
+        "1",
         "25"
       ],
       "answer": 0,
@@ -6179,12 +6179,12 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 6 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "30",
-        "12",
         "10",
-        "6"
+        "12",
+        "6",
+        "30"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The scale factor is 6/3 = 2. Multiply 5 by 2 to get 10."
     },
     {
@@ -6192,12 +6192,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 3, the adjacent leg is 4, and the hypotenuse is 5. What is sin θ?",
       "choices": [
-        "3/5",
-        "5/3",
         "3/4",
-        "4/5"
+        "4/5",
+        "3/5",
+        "5/3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Sine is opposite divided by hypotenuse: 3/5 = 3/5."
     },
     {
@@ -6205,8 +6205,8 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 11. Three of the numbers are 7, 9, and 13. What is the fourth number?",
       "choices": [
-        "11",
         "44",
+        "11",
         "13",
         "15"
       ],
@@ -6218,12 +6218,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 3 green, 4 yellow, and 6 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
-        "6/13",
+        "4/13",
         "3/13",
-        "4/7",
-        "4/13"
+        "6/13",
+        "4/7"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "There are 13 counters total and 4 favorable outcomes, so the probability is 4/13."
     },
     {
@@ -6232,9 +6232,9 @@ var bank = {
       "prompt": "A vehicle travels at a constant speed of 35 miles per hour for 2 hours. How many miles does it travel?",
       "choices": [
         "70",
-        "35",
+        "37",
         "105",
-        "37"
+        "35"
       ],
       "answer": 0,
       "explanation": "Distance = rate × time = 35 × 2 = 70 miles."
@@ -6244,12 +6244,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 3, 6, 9, …. What is its 12th term?",
       "choices": [
-        "36",
         "33",
         "39",
+        "36",
         "42"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 3 + 11(3) = 36."
     },
     {
@@ -6257,12 +6257,12 @@ var bank = {
       "skill": "Coordinate geometry",
       "prompt": "What is the midpoint of the segment with endpoints (1, 3) and (7, 11)?",
       "choices": [
+        "(4, 7)",
         "(7, 9)",
-        "(8, 14)",
         "(3, 4)",
-        "(4, 7)"
+        "(8, 14)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Average the x-coordinates and y-coordinates: ((1 + 7)/2, (3 + 11)/2) = (4, 7)."
     },
     {
@@ -6284,11 +6284,11 @@ var bank = {
       "prompt": "A jacket priced at $80 is discounted by 20%. What is the sale price, before tax?",
       "choices": [
         "80",
-        "64",
         "144",
+        "64",
         "20"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The remaining price is 80% of $80: 80 × 0.8 = $64."
     },
     {
@@ -6296,12 +6296,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 25 tiles total, how many are blue?",
       "choices": [
-        "15",
         "5",
         "20",
+        "15",
         "10"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "There are 5 equal ratio parts. Each part has 5 tiles, and blue uses 3 parts: 15."
     },
     {
@@ -6309,12 +6309,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 2) and (4, 11). What is its slope?",
       "choices": [
-        "9",
         "-3",
-        "3",
-        "4"
+        "4",
+        "9",
+        "3"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Slope is change in y divided by change in x: 9/3 = 3."
     },
     {
@@ -6323,11 +6323,11 @@ var bank = {
       "prompt": "If f(x) = 4x − 5, what is f(6)?",
       "choices": [
         "20",
-        "17",
+        "19",
         "29",
-        "19"
+        "17"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Substitute 6 for x: 4(6) − 5 = 19."
     },
     {
@@ -6336,11 +6336,11 @@ var bank = {
       "prompt": "What is the positive solution of x² − 16 = 0?",
       "choices": [
         "-4",
-        "4",
         "16",
+        "4",
         "5"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "x² = 16, so x = ±4. The positive solution is 4."
     },
     {
@@ -6348,10 +6348,10 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 7x + 10?",
       "choices": [
-        "(x + 2)(x − 5)",
+        "(x − 2)(x − 5)",
         "(x + 2)(x + 5)",
-        "(x + 3)(x + 4)",
-        "(x − 2)(x − 5)"
+        "(x + 2)(x − 5)",
+        "(x + 3)(x + 4)"
       ],
       "answer": 1,
       "explanation": "The two constants must multiply to 10 and add to 7; 2 and 5 do both."
@@ -6361,12 +6361,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 9 and x − y = 3, what is y?",
       "choices": [
-        "9",
         "6",
+        "3",
         "4",
-        "3"
+        "9"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract the second equation from the first: 2y = 6, so y = 3."
     },
     {
@@ -6374,12 +6374,12 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −4x > 12?",
       "choices": [
-        "x > 3",
-        "x < 3",
         "x < −3",
-        "x > −3"
+        "x > −3",
+        "x > 3",
+        "x < 3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Dividing by −4 reverses the inequality sign, giving x < −3."
     },
     {
@@ -6387,12 +6387,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^5 · x^2 ÷ x^2?",
       "choices": [
+        "x^3",
         "x^5",
         "x^9",
-        "x^6",
-        "x^3"
+        "x^6"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Add exponents when multiplying and subtract when dividing: 5 + 2 − 2 = 5."
     },
     {
@@ -6400,12 +6400,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 5 cm and a perimeter of 28 cm. What is its area in square centimeters?",
       "choices": [
-        "45",
-        "50",
         "28",
-        "14"
+        "14",
+        "45",
+        "50"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Length = 28/2 − 5 = 9 cm. Area = 5 × 9 = 45 cm²."
     },
     {
@@ -6413,12 +6413,12 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 6 and 8. What is the hypotenuse length?",
       "choices": [
-        "10",
         "14",
+        "10",
         "2",
         "50"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The hypotenuse is √((6)² + (8)²) = √100 = 10."
     },
     {
@@ -6427,11 +6427,11 @@ var bank = {
       "prompt": "A circle has radius 4. What is its area?",
       "choices": [
         "4π",
-        "64π",
+        "16π",
         "8π",
-        "16π"
+        "64π"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Area = πr² = π(4)² = 16π."
     },
     {
@@ -6439,12 +6439,12 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 9 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "17",
-        "9",
         "15",
-        "45"
+        "45",
+        "17",
+        "9"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The scale factor is 9/3 = 3. Multiply 5 by 3 to get 15."
     },
     {
@@ -6452,12 +6452,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 6, the adjacent leg is 8, and the hypotenuse is 10. What is sin θ?",
       "choices": [
-        "3/4",
-        "4/5",
         "3/5",
+        "4/5",
+        "3/4",
         "5/3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Sine is opposite divided by hypotenuse: 6/10 = 3/5."
     },
     {
@@ -6465,12 +6465,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 12. Three of the numbers are 8, 10, and 14. What is the fourth number?",
       "choices": [
-        "48",
         "12",
         "14",
-        "16"
+        "16",
+        "48"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Total = 4(12) = 48. Subtract the three known numbers (32) to obtain 16."
     },
     {
@@ -6478,12 +6478,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 4 green, 5 yellow, and 7 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
-        "5/16",
         "5/9",
+        "5/16",
         "4/16",
         "7/16"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "There are 16 counters total and 5 favorable outcomes, so the probability is 5/16."
     },
     {
@@ -6504,10 +6504,10 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 4, 7, 10, …. What is its 12th term?",
       "choices": [
-        "34",
+        "43",
         "37",
         "40",
-        "43"
+        "34"
       ],
       "answer": 1,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 4 + 11(3) = 37."
@@ -6518,9 +6518,9 @@ var bank = {
       "prompt": "What is the midpoint of the segment with endpoints (2, 4) and (8, 12)?",
       "choices": [
         "(5, 8)",
+        "(3, 4)",
         "(10, 16)",
-        "(8, 10)",
-        "(3, 4)"
+        "(8, 10)"
       ],
       "answer": 0,
       "explanation": "Average the x-coordinates and y-coordinates: ((2 + 8)/2, (4 + 12)/2) = (5, 8)."
@@ -6530,12 +6530,12 @@ var bank = {
       "skill": "Linear equations",
       "prompt": "If 5x + 7 = 37, what is x?",
       "choices": [
-        "5",
-        "30",
         "7",
-        "6"
+        "6",
+        "5",
+        "30"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract 7, then divide by 5: x = (37 − 7)/5 = 6."
     },
     {
@@ -6544,11 +6544,11 @@ var bank = {
       "prompt": "A jacket priced at $100 is discounted by 25%. What is the sale price, before tax?",
       "choices": [
         "175",
+        "75",
         "100",
-        "25",
-        "75"
+        "25"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The remaining price is 75% of $100: 100 × 0.75 = $75."
     },
     {
@@ -6556,12 +6556,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 30 tiles total, how many are blue?",
       "choices": [
-        "12",
+        "18",
         "24",
         "6",
-        "18"
+        "12"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "There are 5 equal ratio parts. Each part has 6 tiles, and blue uses 3 parts: 18."
     },
     {
@@ -6569,12 +6569,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 4) and (4, 16). What is its slope?",
       "choices": [
-        "12",
         "4",
+        "12",
         "5",
         "-4"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Slope is change in y divided by change in x: 12/3 = 4."
     },
     {
@@ -6582,10 +6582,10 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 5x − 7, what is f(7)?",
       "choices": [
-        "29",
+        "26",
         "42",
         "28",
-        "26"
+        "29"
       ],
       "answer": 2,
       "explanation": "Substitute 7 for x: 5(7) − 7 = 28."
@@ -6595,12 +6595,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 25 = 0?",
       "choices": [
-        "25",
-        "6",
+        "5",
         "-5",
-        "5"
+        "25",
+        "6"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "x² = 25, so x = ±5. The positive solution is 5."
     },
     {
@@ -6608,12 +6608,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 9x + 18?",
       "choices": [
-        "(x + 3)(x + 6)",
-        "(x + 4)(x + 5)",
         "(x − 3)(x − 6)",
-        "(x + 3)(x − 6)"
+        "(x + 3)(x − 6)",
+        "(x + 4)(x + 5)",
+        "(x + 3)(x + 6)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The two constants must multiply to 18 and add to 9; 3 and 6 do both."
     },
     {
@@ -6621,12 +6621,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 11 and x − y = 3, what is y?",
       "choices": [
-        "11",
-        "4",
+        "5",
         "7",
-        "5"
+        "11",
+        "4"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Subtract the second equation from the first: 2y = 8, so y = 4."
     },
     {
@@ -6634,10 +6634,10 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −5x > 20?",
       "choices": [
-        "x > −4",
+        "x < 4",
         "x < −4",
         "x > 4",
-        "x < 4"
+        "x > −4"
       ],
       "answer": 1,
       "explanation": "Dividing by −5 reverses the inequality sign, giving x < −4."
@@ -6647,12 +6647,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^6 · x^2 ÷ x^3?",
       "choices": [
-        "x^6",
-        "x^11",
         "x^3",
-        "x^5"
+        "x^11",
+        "x^5",
+        "x^6"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Add exponents when multiplying and subtract when dividing: 6 + 2 − 3 = 5."
     },
     {
@@ -6660,12 +6660,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 6 cm and a perimeter of 34 cm. What is its area in square centimeters?",
       "choices": [
-        "34",
         "66",
+        "34",
         "72",
         "17"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Length = 34/2 − 6 = 11 cm. Area = 6 × 11 = 66 cm²."
     },
     {
@@ -6673,12 +6673,12 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 9 and 12. What is the hypotenuse length?",
       "choices": [
-        "21",
         "75",
         "3",
-        "15"
+        "15",
+        "21"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The hypotenuse is √((9)² + (12)²) = √225 = 15."
     },
     {
@@ -6686,12 +6686,12 @@ var bank = {
       "skill": "Circles",
       "prompt": "A circle has radius 5. What is its area?",
       "choices": [
-        "10π",
         "25π",
-        "100π",
-        "5π"
+        "10π",
+        "5π",
+        "100π"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Area = πr² = π(5)² = 25π."
     },
     {
@@ -6699,10 +6699,10 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 12 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "22",
-        "20",
         "60",
-        "12"
+        "20",
+        "12",
+        "22"
       ],
       "answer": 1,
       "explanation": "The scale factor is 12/3 = 4. Multiply 5 by 4 to get 20."
@@ -6712,9 +6712,9 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 9, the adjacent leg is 12, and the hypotenuse is 15. What is sin θ?",
       "choices": [
-        "3/4",
-        "4/5",
         "5/3",
+        "4/5",
+        "3/4",
         "3/5"
       ],
       "answer": 3,
@@ -6725,12 +6725,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 13. Three of the numbers are 9, 11, and 15. What is the fourth number?",
       "choices": [
-        "17",
-        "52",
+        "15",
         "13",
-        "15"
+        "17",
+        "52"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Total = 4(13) = 52. Subtract the three known numbers (35) to obtain 17."
     },
     {
@@ -6738,12 +6738,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 5 green, 6 yellow, and 8 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
-        "8/19",
+        "6/19",
         "6/11",
-        "5/19",
-        "6/19"
+        "8/19",
+        "5/19"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "There are 19 counters total and 6 favorable outcomes, so the probability is 6/19."
     },
     {
@@ -6751,10 +6751,10 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 45 miles per hour for 4 hours. How many miles does it travel?",
       "choices": [
-        "49",
+        "225",
         "180",
-        "135",
-        "225"
+        "49",
+        "135"
       ],
       "answer": 1,
       "explanation": "Distance = rate × time = 45 × 4 = 180 miles."
@@ -6764,8 +6764,8 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 5, 8, 11, …. What is its 12th term?",
       "choices": [
-        "35",
         "44",
+        "35",
         "41",
         "38"
       ],
@@ -6778,8 +6778,8 @@ var bank = {
       "prompt": "What is the midpoint of the segment with endpoints (3, 5) and (9, 13)?",
       "choices": [
         "(3, 4)",
-        "(9, 11)",
         "(12, 18)",
+        "(9, 11)",
         "(6, 9)"
       ],
       "answer": 3,
@@ -6791,11 +6791,11 @@ var bank = {
       "prompt": "If 6x + 9 = 51, what is x?",
       "choices": [
         "8",
-        "42",
         "7",
+        "42",
         "6"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Subtract 9, then divide by 6: x = (51 − 9)/6 = 7."
     },
     {
@@ -6803,12 +6803,12 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $120 is discounted by 30%. What is the sale price, before tax?",
       "choices": [
-        "30",
-        "204",
         "84",
-        "120"
+        "30",
+        "120",
+        "204"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The remaining price is 70% of $120: 120 × 0.7 = $84."
     },
     {
@@ -6817,11 +6817,11 @@ var bank = {
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 35 tiles total, how many are blue?",
       "choices": [
         "28",
-        "7",
         "14",
-        "21"
+        "21",
+        "7"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "There are 5 equal ratio parts. Each part has 7 tiles, and blue uses 3 parts: 21."
     },
     {
@@ -6829,12 +6829,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 6) and (4, 21). What is its slope?",
       "choices": [
-        "15",
         "-5",
+        "5",
         "6",
-        "5"
+        "15"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Slope is change in y divided by change in x: 15/3 = 5."
     },
     {
@@ -6842,9 +6842,9 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 6x − 9, what is f(8)?",
       "choices": [
-        "57",
-        "39",
         "37",
+        "39",
+        "57",
         "40"
       ],
       "answer": 1,
@@ -6855,12 +6855,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 36 = 0?",
       "choices": [
-        "36",
         "6",
         "-6",
+        "36",
         "7"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "x² = 36, so x = ±6. The positive solution is 6."
     },
     {
@@ -6868,12 +6868,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 11x + 28?",
       "choices": [
-        "(x + 4)(x + 7)",
-        "(x + 4)(x − 7)",
+        "(x + 5)(x + 6)",
         "(x − 4)(x − 7)",
-        "(x + 5)(x + 6)"
+        "(x + 4)(x − 7)",
+        "(x + 4)(x + 7)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The two constants must multiply to 28 and add to 11; 4 and 7 do both."
     },
     {
@@ -6881,12 +6881,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 13 and x − y = 3, what is y?",
       "choices": [
-        "8",
-        "13",
+        "5",
         "6",
-        "5"
+        "8",
+        "13"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Subtract the second equation from the first: 2y = 10, so y = 5."
     },
     {
@@ -6894,12 +6894,12 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −6x > 30?",
       "choices": [
-        "x > −5",
+        "x < −5",
         "x > 5",
-        "x < 5",
-        "x < −5"
+        "x > −5",
+        "x < 5"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Dividing by −6 reverses the inequality sign, giving x < −5."
     },
     {
@@ -6909,10 +6909,10 @@ var bank = {
       "choices": [
         "x^13",
         "x^6",
-        "x^3",
-        "x^5"
+        "x^5",
+        "x^3"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Add exponents when multiplying and subtract when dividing: 7 + 2 − 4 = 5."
     },
     {
@@ -6920,12 +6920,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 7 cm and a perimeter of 40 cm. What is its area in square centimeters?",
       "choices": [
-        "91",
         "20",
-        "40",
-        "98"
+        "98",
+        "91",
+        "40"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Length = 40/2 − 7 = 13 cm. Area = 7 × 13 = 91 cm²."
     },
     {
@@ -6933,12 +6933,12 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 12 and 16. What is the hypotenuse length?",
       "choices": [
+        "100",
         "20",
-        "28",
         "4",
-        "100"
+        "28"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The hypotenuse is √((12)² + (16)²) = √400 = 20."
     },
     {
@@ -6947,11 +6947,11 @@ var bank = {
       "prompt": "A circle has radius 6. What is its area?",
       "choices": [
         "6π",
+        "144π",
         "36π",
-        "12π",
-        "144π"
+        "12π"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Area = πr² = π(6)² = 36π."
     },
     {
@@ -6972,12 +6972,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 12, the adjacent leg is 16, and the hypotenuse is 20. What is sin θ?",
       "choices": [
-        "3/5",
         "4/5",
-        "5/3",
-        "3/4"
+        "3/4",
+        "3/5",
+        "5/3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Sine is opposite divided by hypotenuse: 12/20 = 3/5."
     },
     {
@@ -6985,12 +6985,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 14. Three of the numbers are 10, 12, and 16. What is the fourth number?",
       "choices": [
+        "14",
         "16",
-        "18",
         "56",
-        "14"
+        "18"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Total = 4(14) = 56. Subtract the three known numbers (38) to obtain 18."
     },
     {
@@ -6999,11 +6999,11 @@ var bank = {
       "prompt": "A box contains 6 green, 7 yellow, and 9 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
         "6/22",
+        "9/22",
         "7/22",
-        "7/13",
-        "9/22"
+        "7/13"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "There are 22 counters total and 7 favorable outcomes, so the probability is 7/22."
     },
     {
@@ -7011,12 +7011,12 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 50 miles per hour for 5 hours. How many miles does it travel?",
       "choices": [
+        "200",
         "250",
         "55",
-        "300",
-        "200"
+        "300"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Distance = rate × time = 50 × 5 = 250 miles."
     },
     {
@@ -7024,12 +7024,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 6, 9, 12, …. What is its 12th term?",
       "choices": [
-        "39",
-        "42",
         "45",
-        "36"
+        "36",
+        "39",
+        "42"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 6 + 11(3) = 39."
     },
     {
@@ -7037,12 +7037,12 @@ var bank = {
       "skill": "Coordinate geometry",
       "prompt": "What is the midpoint of the segment with endpoints (4, 6) and (10, 14)?",
       "choices": [
-        "(10, 12)",
-        "(3, 4)",
         "(14, 20)",
-        "(7, 10)"
+        "(3, 4)",
+        "(7, 10)",
+        "(10, 12)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Average the x-coordinates and y-coordinates: ((4 + 10)/2, (6 + 14)/2) = (7, 10)."
     },
     {
@@ -7050,9 +7050,9 @@ var bank = {
       "skill": "Linear equations",
       "prompt": "If 7x + 11 = 67, what is x?",
       "choices": [
+        "7",
         "9",
         "56",
-        "7",
         "8"
       ],
       "answer": 3,
@@ -7063,12 +7063,12 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $140 is discounted by 35%. What is the sale price, before tax?",
       "choices": [
-        "35",
-        "91",
+        "140",
         "231",
-        "140"
+        "91",
+        "35"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The remaining price is 65% of $140: 140 × 0.65 = $91."
     },
     {
@@ -7076,12 +7076,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 40 tiles total, how many are blue?",
       "choices": [
-        "32",
-        "16",
         "24",
-        "8"
+        "8",
+        "16",
+        "32"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "There are 5 equal ratio parts. Each part has 8 tiles, and blue uses 3 parts: 24."
     },
     {
@@ -7089,12 +7089,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 8) and (4, 26). What is its slope?",
       "choices": [
-        "7",
-        "18",
+        "6",
         "-6",
-        "6"
+        "18",
+        "7"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Slope is change in y divided by change in x: 18/3 = 6."
     },
     {
@@ -7102,12 +7102,12 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 7x − 11, what is f(9)?",
       "choices": [
-        "50",
         "52",
-        "74",
-        "53"
+        "50",
+        "53",
+        "74"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Substitute 9 for x: 7(9) − 11 = 52."
     },
     {
@@ -7115,12 +7115,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 49 = 0?",
       "choices": [
-        "8",
+        "-7",
         "49",
-        "7",
-        "-7"
+        "8",
+        "7"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "x² = 49, so x = ±7. The positive solution is 7."
     },
     {
@@ -7128,12 +7128,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 13x + 40?",
       "choices": [
-        "(x + 5)(x − 8)",
         "(x + 5)(x + 8)",
         "(x + 6)(x + 7)",
+        "(x + 5)(x − 8)",
         "(x − 5)(x − 8)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The two constants must multiply to 40 and add to 13; 5 and 8 do both."
     },
     {
@@ -7142,11 +7142,11 @@ var bank = {
       "prompt": "If x + y = 15 and x − y = 3, what is y?",
       "choices": [
         "7",
-        "9",
+        "6",
         "15",
-        "6"
+        "9"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract the second equation from the first: 2y = 12, so y = 6."
     },
     {
@@ -7154,12 +7154,12 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −7x > 42?",
       "choices": [
-        "x > −6",
-        "x < −6",
+        "x < 6",
         "x > 6",
-        "x < 6"
+        "x > −6",
+        "x < −6"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Dividing by −7 reverses the inequality sign, giving x < −6."
     },
     {
@@ -7168,11 +7168,11 @@ var bank = {
       "prompt": "For nonzero x, which expression equals x^8 · x^2 ÷ x^5?",
       "choices": [
         "x^6",
-        "x^5",
+        "x^15",
         "x^3",
-        "x^15"
+        "x^5"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Add exponents when multiplying and subtract when dividing: 8 + 2 − 5 = 5."
     },
     {
@@ -7180,12 +7180,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 8 cm and a perimeter of 46 cm. What is its area in square centimeters?",
       "choices": [
-        "23",
-        "46",
         "128",
-        "120"
+        "23",
+        "120",
+        "46"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Length = 46/2 − 8 = 15 cm. Area = 8 × 15 = 120 cm²."
     },
     {
@@ -7193,8 +7193,8 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 15 and 20. What is the hypotenuse length?",
       "choices": [
-        "35",
         "5",
+        "35",
         "25",
         "125"
       ],
@@ -7206,12 +7206,12 @@ var bank = {
       "skill": "Circles",
       "prompt": "A circle has radius 7. What is its area?",
       "choices": [
-        "49π",
         "196π",
-        "7π",
-        "14π"
+        "49π",
+        "14π",
+        "7π"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Area = πr² = π(7)² = 49π."
     },
     {
@@ -7219,12 +7219,12 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 18 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "30",
         "18",
         "32",
-        "90"
+        "90",
+        "30"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The scale factor is 18/3 = 6. Multiply 5 by 6 to get 30."
     },
     {
@@ -7232,12 +7232,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 15, the adjacent leg is 20, and the hypotenuse is 25. What is sin θ?",
       "choices": [
-        "5/3",
-        "3/4",
+        "3/5",
         "4/5",
-        "3/5"
+        "3/4",
+        "5/3"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Sine is opposite divided by hypotenuse: 15/25 = 3/5."
     },
     {
@@ -7245,12 +7245,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 15. Three of the numbers are 11, 13, and 17. What is the fourth number?",
       "choices": [
+        "60",
         "17",
         "19",
-        "60",
         "15"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Total = 4(15) = 60. Subtract the three known numbers (41) to obtain 19."
     },
     {
@@ -7258,10 +7258,10 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 7 green, 8 yellow, and 10 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
-        "8/15",
+        "10/25",
         "8/25",
         "7/25",
-        "10/25"
+        "8/15"
       ],
       "answer": 1,
       "explanation": "There are 25 counters total and 8 favorable outcomes, so the probability is 8/25."
@@ -7271,12 +7271,12 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 55 miles per hour for 6 hours. How many miles does it travel?",
       "choices": [
-        "275",
-        "330",
+        "61",
         "385",
-        "61"
+        "275",
+        "330"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Distance = rate × time = 55 × 6 = 330 miles."
     },
     {
@@ -7284,12 +7284,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 7, 10, 13, …. What is its 12th term?",
       "choices": [
+        "46",
         "37",
         "40",
-        "46",
         "43"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 7 + 11(3) = 40."
     },
     {
@@ -7297,12 +7297,12 @@ var bank = {
       "skill": "Coordinate geometry",
       "prompt": "What is the midpoint of the segment with endpoints (5, 7) and (11, 15)?",
       "choices": [
-        "(11, 13)",
-        "(8, 11)",
+        "(3, 4)",
         "(16, 22)",
-        "(3, 4)"
+        "(11, 13)",
+        "(8, 11)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Average the x-coordinates and y-coordinates: ((5 + 11)/2, (7 + 15)/2) = (8, 11)."
     },
     {
@@ -7310,12 +7310,12 @@ var bank = {
       "skill": "Linear equations",
       "prompt": "If 8x + 13 = 85, what is x?",
       "choices": [
-        "72",
         "8",
+        "9",
         "10",
-        "9"
+        "72"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract 13, then divide by 8: x = (85 − 13)/8 = 9."
     },
     {
@@ -7336,12 +7336,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 45 tiles total, how many are blue?",
       "choices": [
-        "27",
-        "36",
         "18",
-        "9"
+        "27",
+        "9",
+        "36"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "There are 5 equal ratio parts. Each part has 9 tiles, and blue uses 3 parts: 27."
     },
     {
@@ -7350,11 +7350,11 @@ var bank = {
       "prompt": "A line passes through (1, 10) and (4, 31). What is its slope?",
       "choices": [
         "-7",
-        "7",
+        "21",
         "8",
-        "21"
+        "7"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Slope is change in y divided by change in x: 21/3 = 7."
     },
     {
@@ -7362,12 +7362,12 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 8x − 13, what is f(10)?",
       "choices": [
+        "68",
         "93",
         "67",
-        "68",
         "65"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Substitute 10 for x: 8(10) − 13 = 67."
     },
     {
@@ -7375,12 +7375,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 64 = 0?",
       "choices": [
-        "9",
-        "64",
         "-8",
-        "8"
+        "64",
+        "8",
+        "9"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "x² = 64, so x = ±8. The positive solution is 8."
     },
     {
@@ -7388,8 +7388,8 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 15x + 54?",
       "choices": [
-        "(x − 6)(x − 9)",
         "(x + 7)(x + 8)",
+        "(x − 6)(x − 9)",
         "(x + 6)(x + 9)",
         "(x + 6)(x − 9)"
       ],
@@ -7401,12 +7401,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 17 and x − y = 3, what is y?",
       "choices": [
-        "7",
         "10",
         "8",
+        "7",
         "17"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Subtract the second equation from the first: 2y = 14, so y = 7."
     },
     {
@@ -7414,12 +7414,12 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −8x > 56?",
       "choices": [
-        "x > 7",
         "x > −7",
         "x < −7",
-        "x < 7"
+        "x < 7",
+        "x > 7"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Dividing by −8 reverses the inequality sign, giving x < −7."
     },
     {
@@ -7427,12 +7427,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^9 · x^2 ÷ x^6?",
       "choices": [
-        "x^6",
         "x^5",
         "x^3",
+        "x^6",
         "x^17"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Add exponents when multiplying and subtract when dividing: 9 + 2 − 6 = 5."
     },
     {
@@ -7440,12 +7440,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 9 cm and a perimeter of 52 cm. What is its area in square centimeters?",
       "choices": [
-        "153",
         "162",
         "52",
+        "153",
         "26"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Length = 52/2 − 9 = 17 cm. Area = 9 × 17 = 153 cm²."
     },
     {
@@ -7453,12 +7453,12 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 18 and 24. What is the hypotenuse length?",
       "choices": [
-        "6",
         "42",
+        "30",
         "150",
-        "30"
+        "6"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The hypotenuse is √((18)² + (24)²) = √900 = 30."
     },
     {
@@ -7466,12 +7466,12 @@ var bank = {
       "skill": "Circles",
       "prompt": "A circle has radius 8. What is its area?",
       "choices": [
-        "64π",
         "256π",
+        "64π",
         "8π",
         "16π"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Area = πr² = π(8)² = 64π."
     },
     {
@@ -7492,12 +7492,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 18, the adjacent leg is 24, and the hypotenuse is 30. What is sin θ?",
       "choices": [
-        "3/5",
+        "4/5",
         "3/4",
-        "5/3",
-        "4/5"
+        "3/5",
+        "5/3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Sine is opposite divided by hypotenuse: 18/30 = 3/5."
     },
     {
@@ -7505,12 +7505,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 16. Three of the numbers are 12, 14, and 18. What is the fourth number?",
       "choices": [
+        "18",
         "20",
-        "16",
         "64",
-        "18"
+        "16"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Total = 4(16) = 64. Subtract the three known numbers (44) to obtain 20."
     },
     {
@@ -7518,12 +7518,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 8 green, 9 yellow, and 11 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
+        "9/17",
         "9/28",
         "11/28",
-        "8/28",
-        "9/17"
+        "8/28"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "There are 28 counters total and 9 favorable outcomes, so the probability is 9/28."
     },
     {
@@ -7531,12 +7531,12 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 60 miles per hour for 7 hours. How many miles does it travel?",
       "choices": [
-        "480",
-        "360",
         "67",
-        "420"
+        "360",
+        "420",
+        "480"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Distance = rate × time = 60 × 7 = 420 miles."
     },
     {
@@ -7544,12 +7544,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 8, 11, 14, …. What is its 12th term?",
       "choices": [
-        "41",
         "38",
-        "44",
-        "47"
+        "41",
+        "47",
+        "44"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 8 + 11(3) = 41."
     },
     {
@@ -7557,12 +7557,12 @@ var bank = {
       "skill": "Coordinate geometry",
       "prompt": "What is the midpoint of the segment with endpoints (6, 8) and (12, 16)?",
       "choices": [
-        "(12, 14)",
         "(18, 24)",
         "(3, 4)",
-        "(9, 12)"
+        "(9, 12)",
+        "(12, 14)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Average the x-coordinates and y-coordinates: ((6 + 12)/2, (8 + 16)/2) = (9, 12)."
     },
     {
@@ -7570,12 +7570,12 @@ var bank = {
       "skill": "Linear equations",
       "prompt": "If 9x + 15 = 105, what is x?",
       "choices": [
-        "10",
         "11",
-        "9",
-        "90"
+        "10",
+        "90",
+        "9"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Subtract 15, then divide by 9: x = (105 − 15)/9 = 10."
     },
     {
@@ -7583,10 +7583,10 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $180 is discounted by 45%. What is the sale price, before tax?",
       "choices": [
-        "45",
         "180",
+        "279",
         "99",
-        "279"
+        "45"
       ],
       "answer": 2,
       "explanation": "The remaining price is 55% of $180: 180 × 0.55 = $99."
@@ -7596,8 +7596,8 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 50 tiles total, how many are blue?",
       "choices": [
-        "20",
         "40",
+        "20",
         "30",
         "10"
       ],
@@ -7609,12 +7609,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 12) and (4, 36). What is its slope?",
       "choices": [
-        "9",
-        "-8",
+        "8",
         "24",
-        "8"
+        "-8",
+        "9"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Slope is change in y divided by change in x: 24/3 = 8."
     },
     {
@@ -7622,12 +7622,12 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 9x − 15, what is f(11)?",
       "choices": [
+        "85",
         "114",
         "84",
-        "85",
         "82"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Substitute 11 for x: 9(11) − 15 = 84."
     },
     {
@@ -7635,12 +7635,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 81 = 0?",
       "choices": [
+        "81",
         "9",
         "10",
-        "-9",
-        "81"
+        "-9"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "x² = 81, so x = ±9. The positive solution is 9."
     },
     {
@@ -7648,12 +7648,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 17x + 70?",
       "choices": [
-        "(x − 7)(x − 10)",
         "(x + 7)(x + 10)",
         "(x + 7)(x − 10)",
+        "(x − 7)(x − 10)",
         "(x + 8)(x + 9)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The two constants must multiply to 70 and add to 17; 7 and 10 do both."
     },
     {
@@ -7661,12 +7661,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 19 and x − y = 3, what is y?",
       "choices": [
+        "8",
         "19",
         "9",
-        "11",
-        "8"
+        "11"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Subtract the second equation from the first: 2y = 16, so y = 8."
     },
     {
@@ -7675,11 +7675,11 @@ var bank = {
       "prompt": "Which inequality is equivalent to −9x > 72?",
       "choices": [
         "x < 8",
-        "x > 8",
         "x < −8",
-        "x > −8"
+        "x > −8",
+        "x > 8"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Dividing by −9 reverses the inequality sign, giving x < −8."
     },
     {
@@ -7713,12 +7713,12 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 21 and 28. What is the hypotenuse length?",
       "choices": [
-        "7",
         "175",
         "35",
+        "7",
         "49"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The hypotenuse is √((21)² + (28)²) = √1225 = 35."
     },
     {
@@ -7727,11 +7727,11 @@ var bank = {
       "prompt": "A circle has radius 9. What is its area?",
       "choices": [
         "324π",
+        "9π",
         "81π",
-        "18π",
-        "9π"
+        "18π"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Area = πr² = π(9)² = 81π."
     },
     {
@@ -7739,12 +7739,12 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 24 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "40",
+        "120",
         "24",
         "42",
-        "120"
+        "40"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The scale factor is 24/3 = 8. Multiply 5 by 8 to get 40."
     },
     {
@@ -7753,11 +7753,11 @@ var bank = {
       "prompt": "In a right triangle, the side opposite angle θ is 21, the adjacent leg is 28, and the hypotenuse is 35. What is sin θ?",
       "choices": [
         "5/3",
+        "3/4",
         "4/5",
-        "3/5",
-        "3/4"
+        "3/5"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Sine is opposite divided by hypotenuse: 21/35 = 3/5."
     },
     {
@@ -7765,12 +7765,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 17. Three of the numbers are 13, 15, and 19. What is the fourth number?",
       "choices": [
-        "21",
         "68",
         "17",
+        "21",
         "19"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Total = 4(17) = 68. Subtract the three known numbers (47) to obtain 21."
     },
     {
@@ -7778,12 +7778,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 9 green, 10 yellow, and 12 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
+        "10/31",
         "12/31",
         "9/31",
-        "10/19",
-        "10/31"
+        "10/19"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "There are 31 counters total and 10 favorable outcomes, so the probability is 10/31."
     },
     {
@@ -7791,12 +7791,12 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 65 miles per hour for 8 hours. How many miles does it travel?",
       "choices": [
+        "520",
         "585",
         "73",
-        "520",
         "455"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Distance = rate × time = 65 × 8 = 520 miles."
     },
     {
@@ -7804,12 +7804,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 9, 12, 15, …. What is its 12th term?",
       "choices": [
-        "39",
         "42",
-        "45",
-        "48"
+        "39",
+        "48",
+        "45"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 9 + 11(3) = 42."
     },
     {
@@ -7830,12 +7830,12 @@ var bank = {
       "skill": "Linear equations",
       "prompt": "If 10x + 17 = 127, what is x?",
       "choices": [
+        "10",
         "110",
         "11",
-        "10",
         "12"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Subtract 17, then divide by 10: x = (127 − 17)/10 = 11."
     },
     {
@@ -7843,12 +7843,12 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $200 is discounted by 50%. What is the sale price, before tax?",
       "choices": [
-        "100",
-        "50",
         "300",
-        "200"
+        "50",
+        "200",
+        "100"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The remaining price is 50% of $200: 200 × 0.5 = $100."
     },
     {
@@ -7856,12 +7856,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 55 tiles total, how many are blue?",
       "choices": [
-        "11",
+        "33",
         "44",
-        "22",
-        "33"
+        "11",
+        "22"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "There are 5 equal ratio parts. Each part has 11 tiles, and blue uses 3 parts: 33."
     },
     {
@@ -7882,10 +7882,10 @@ var bank = {
       "skill": "Linear functions",
       "prompt": "If f(x) = 10x − 17, what is f(12)?",
       "choices": [
-        "137",
-        "103",
         "104",
-        "101"
+        "103",
+        "101",
+        "137"
       ],
       "answer": 1,
       "explanation": "Substitute 12 for x: 10(12) − 17 = 103."
@@ -7895,10 +7895,10 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 100 = 0?",
       "choices": [
-        "11",
+        "100",
         "10",
-        "-10",
-        "100"
+        "11",
+        "-10"
       ],
       "answer": 1,
       "explanation": "x² = 100, so x = ±10. The positive solution is 10."
@@ -7908,12 +7908,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 19x + 88?",
       "choices": [
+        "(x − 8)(x − 11)",
         "(x + 8)(x + 11)",
-        "(x + 9)(x + 10)",
         "(x + 8)(x − 11)",
-        "(x − 8)(x − 11)"
+        "(x + 9)(x + 10)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The two constants must multiply to 88 and add to 19; 8 and 11 do both."
     },
     {
@@ -7922,8 +7922,8 @@ var bank = {
       "prompt": "If x + y = 21 and x − y = 3, what is y?",
       "choices": [
         "10",
-        "21",
         "12",
+        "21",
         "9"
       ],
       "answer": 3,
@@ -7935,11 +7935,11 @@ var bank = {
       "prompt": "Which inequality is equivalent to −10x > 90?",
       "choices": [
         "x > 9",
-        "x < 9",
+        "x < −9",
         "x > −9",
-        "x < −9"
+        "x < 9"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Dividing by −10 reverses the inequality sign, giving x < −9."
     },
     {
@@ -7947,12 +7947,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^11 · x^2 ÷ x^8?",
       "choices": [
+        "x^21",
         "x^5",
         "x^3",
-        "x^21",
         "x^6"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Add exponents when multiplying and subtract when dividing: 11 + 2 − 8 = 5."
     },
     {
@@ -7961,11 +7961,11 @@ var bank = {
       "prompt": "A rectangle has a width of 11 cm and a perimeter of 64 cm. What is its area in square centimeters?",
       "choices": [
         "32",
-        "231",
         "242",
+        "231",
         "64"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Length = 64/2 − 11 = 21 cm. Area = 11 × 21 = 231 cm²."
     },
     {
@@ -7973,10 +7973,10 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 24 and 32. What is the hypotenuse length?",
       "choices": [
-        "56",
+        "200",
         "40",
-        "8",
-        "200"
+        "56",
+        "8"
       ],
       "answer": 1,
       "explanation": "The hypotenuse is √((24)² + (32)²) = √1600 = 40."
@@ -7986,12 +7986,12 @@ var bank = {
       "skill": "Circles",
       "prompt": "A circle has radius 10. What is its area?",
       "choices": [
-        "20π",
-        "400π",
         "100π",
-        "10π"
+        "400π",
+        "10π",
+        "20π"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Area = πr² = π(10)² = 100π."
     },
     {
@@ -7999,12 +7999,12 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 27 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "47",
-        "27",
         "45",
+        "27",
+        "47",
         "135"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The scale factor is 27/3 = 9. Multiply 5 by 9 to get 45."
     },
     {
@@ -8012,12 +8012,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 24, the adjacent leg is 32, and the hypotenuse is 40. What is sin θ?",
       "choices": [
-        "3/5",
-        "4/5",
         "3/4",
-        "5/3"
+        "3/5",
+        "5/3",
+        "4/5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Sine is opposite divided by hypotenuse: 24/40 = 3/5."
     },
     {
@@ -8025,12 +8025,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 18. Three of the numbers are 14, 16, and 20. What is the fourth number?",
       "choices": [
-        "72",
-        "18",
         "20",
-        "22"
+        "18",
+        "22",
+        "72"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Total = 4(18) = 72. Subtract the three known numbers (50) to obtain 22."
     },
     {
@@ -8038,12 +8038,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 10 green, 11 yellow, and 13 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
-        "11/21",
-        "10/34",
         "11/34",
-        "13/34"
+        "11/21",
+        "13/34",
+        "10/34"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "There are 34 counters total and 11 favorable outcomes, so the probability is 11/34."
     },
     {
@@ -8051,10 +8051,10 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 70 miles per hour for 9 hours. How many miles does it travel?",
       "choices": [
-        "700",
         "560",
+        "79",
         "630",
-        "79"
+        "700"
       ],
       "answer": 2,
       "explanation": "Distance = rate × time = 70 × 9 = 630 miles."
@@ -8064,12 +8064,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 10, 13, 16, …. What is its 12th term?",
       "choices": [
+        "46",
         "43",
         "40",
-        "46",
         "49"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 10 + 11(3) = 43."
     },
     {
@@ -8077,12 +8077,12 @@ var bank = {
       "skill": "Coordinate geometry",
       "prompt": "What is the midpoint of the segment with endpoints (8, 10) and (14, 18)?",
       "choices": [
-        "(22, 28)",
-        "(3, 4)",
+        "(11, 14)",
         "(14, 16)",
-        "(11, 14)"
+        "(22, 28)",
+        "(3, 4)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Average the x-coordinates and y-coordinates: ((8 + 14)/2, (10 + 18)/2) = (11, 14)."
     },
     {
@@ -8090,12 +8090,12 @@ var bank = {
       "skill": "Linear equations",
       "prompt": "If 11x + 19 = 151, what is x?",
       "choices": [
-        "11",
         "13",
-        "12",
-        "132"
+        "11",
+        "132",
+        "12"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Subtract 19, then divide by 11: x = (151 − 19)/11 = 12."
     },
     {
@@ -8103,10 +8103,10 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $220 is discounted by 55%. What is the sale price, before tax?",
       "choices": [
-        "319",
+        "220",
         "99",
         "55",
-        "220"
+        "319"
       ],
       "answer": 1,
       "explanation": "The remaining price is 45% of $220: 220 × 0.45 = $99."
@@ -8116,9 +8116,9 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 60 tiles total, how many are blue?",
       "choices": [
+        "48",
         "12",
         "24",
-        "48",
         "36"
       ],
       "answer": 3,
@@ -8129,12 +8129,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 16) and (4, 46). What is its slope?",
       "choices": [
-        "10",
-        "11",
         "-10",
-        "30"
+        "10",
+        "30",
+        "11"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Slope is change in y divided by change in x: 30/3 = 10."
     },
     {
@@ -8143,8 +8143,8 @@ var bank = {
       "prompt": "If f(x) = 11x − 19, what is f(13)?",
       "choices": [
         "162",
-        "122",
         "125",
+        "122",
         "124"
       ],
       "answer": 3,
@@ -8155,12 +8155,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 121 = 0?",
       "choices": [
-        "121",
         "12",
-        "-11",
-        "11"
+        "11",
+        "121",
+        "-11"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "x² = 121, so x = ±11. The positive solution is 11."
     },
     {
@@ -8168,10 +8168,10 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 21x + 108?",
       "choices": [
-        "(x + 9)(x − 12)",
         "(x − 9)(x − 12)",
+        "(x + 10)(x + 11)",
         "(x + 9)(x + 12)",
-        "(x + 10)(x + 11)"
+        "(x + 9)(x − 12)"
       ],
       "answer": 2,
       "explanation": "The two constants must multiply to 108 and add to 21; 9 and 12 do both."
@@ -8181,12 +8181,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 23 and x − y = 3, what is y?",
       "choices": [
-        "10",
-        "13",
         "11",
-        "23"
+        "23",
+        "10",
+        "13"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Subtract the second equation from the first: 2y = 20, so y = 10."
     },
     {
@@ -8194,12 +8194,12 @@ var bank = {
       "skill": "Inequalities",
       "prompt": "Which inequality is equivalent to −11x > 110?",
       "choices": [
-        "x < 10",
-        "x > 10",
         "x < −10",
-        "x > −10"
+        "x > −10",
+        "x < 10",
+        "x > 10"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Dividing by −11 reverses the inequality sign, giving x < −10."
     },
     {
@@ -8207,12 +8207,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^12 · x^2 ÷ x^9?",
       "choices": [
-        "x^5",
+        "x^23",
         "x^6",
-        "x^3",
-        "x^23"
+        "x^5",
+        "x^3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Add exponents when multiplying and subtract when dividing: 12 + 2 − 9 = 5."
     },
     {
@@ -8221,11 +8221,11 @@ var bank = {
       "prompt": "A rectangle has a width of 12 cm and a perimeter of 70 cm. What is its area in square centimeters?",
       "choices": [
         "70",
-        "35",
         "276",
+        "35",
         "288"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Length = 70/2 − 12 = 23 cm. Area = 12 × 23 = 276 cm²."
     },
     {
@@ -8233,12 +8233,12 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 27 and 36. What is the hypotenuse length?",
       "choices": [
-        "225",
         "45",
         "63",
-        "9"
+        "9",
+        "225"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The hypotenuse is √((27)² + (36)²) = √2025 = 45."
     },
     {
@@ -8246,12 +8246,12 @@ var bank = {
       "skill": "Circles",
       "prompt": "A circle has radius 11. What is its area?",
       "choices": [
+        "11π",
         "484π",
         "121π",
-        "11π",
         "22π"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Area = πr² = π(11)² = 121π."
     },
     {
@@ -8259,9 +8259,9 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 30 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "150",
-        "50",
         "52",
+        "50",
+        "150",
         "30"
       ],
       "answer": 1,
@@ -8272,12 +8272,12 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 27, the adjacent leg is 36, and the hypotenuse is 45. What is sin θ?",
       "choices": [
+        "3/5",
         "4/5",
         "5/3",
-        "3/5",
         "3/4"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Sine is opposite divided by hypotenuse: 27/45 = 3/5."
     },
     {
@@ -8298,12 +8298,12 @@ var bank = {
       "skill": "Probability",
       "prompt": "A box contains 11 green, 12 yellow, and 14 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
-        "11/37",
-        "12/37",
+        "12/23",
         "14/37",
-        "12/23"
+        "12/37",
+        "11/37"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "There are 37 counters total and 12 favorable outcomes, so the probability is 12/37."
     },
     {
@@ -8311,12 +8311,12 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 75 miles per hour for 10 hours. How many miles does it travel?",
       "choices": [
-        "675",
+        "750",
         "825",
-        "85",
-        "750"
+        "675",
+        "85"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Distance = rate × time = 75 × 10 = 750 miles."
     },
     {
@@ -8324,12 +8324,12 @@ var bank = {
       "skill": "Sequences",
       "prompt": "An arithmetic sequence begins 11, 14, 17, …. What is its 12th term?",
       "choices": [
+        "44",
         "41",
         "47",
-        "50",
-        "44"
+        "50"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 11 + 11(3) = 44."
     },
     {
@@ -8337,12 +8337,12 @@ var bank = {
       "skill": "Coordinate geometry",
       "prompt": "What is the midpoint of the segment with endpoints (9, 11) and (15, 19)?",
       "choices": [
-        "(15, 17)",
-        "(24, 30)",
+        "(3, 4)",
         "(12, 15)",
-        "(3, 4)"
+        "(24, 30)",
+        "(15, 17)"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Average the x-coordinates and y-coordinates: ((9 + 15)/2, (11 + 19)/2) = (12, 15)."
     },
     {
@@ -8351,9 +8351,9 @@ var bank = {
       "prompt": "If 12x + 21 = 177, what is x?",
       "choices": [
         "13",
-        "156",
         "12",
-        "14"
+        "14",
+        "156"
       ],
       "answer": 0,
       "explanation": "Subtract 21, then divide by 12: x = (177 − 21)/12 = 13."
@@ -8363,12 +8363,12 @@ var bank = {
       "skill": "Percents",
       "prompt": "A jacket priced at $240 is discounted by 60%. What is the sale price, before tax?",
       "choices": [
-        "60",
-        "240",
         "96",
+        "240",
+        "60",
         "336"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The remaining price is 40% of $240: 240 × 0.4 = $96."
     },
     {
@@ -8376,12 +8376,12 @@ var bank = {
       "skill": "Ratios",
       "prompt": "A bag contains red and blue tiles in a ratio of 2:3. If there are 65 tiles total, how many are blue?",
       "choices": [
-        "26",
         "39",
-        "13",
-        "52"
+        "52",
+        "26",
+        "13"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "There are 5 equal ratio parts. Each part has 13 tiles, and blue uses 3 parts: 39."
     },
     {
@@ -8389,12 +8389,12 @@ var bank = {
       "skill": "Slope",
       "prompt": "A line passes through (1, 18) and (4, 51). What is its slope?",
       "choices": [
-        "11",
         "12",
         "-11",
-        "33"
+        "33",
+        "11"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Slope is change in y divided by change in x: 33/3 = 11."
     },
     {
@@ -8403,8 +8403,8 @@ var bank = {
       "prompt": "If f(x) = 12x − 21, what is f(14)?",
       "choices": [
         "145",
-        "189",
         "148",
+        "189",
         "147"
       ],
       "answer": 3,
@@ -8415,12 +8415,12 @@ var bank = {
       "skill": "Quadratics",
       "prompt": "What is the positive solution of x² − 144 = 0?",
       "choices": [
-        "13",
+        "-12",
         "144",
-        "12",
-        "-12"
+        "13",
+        "12"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "x² = 144, so x = ±12. The positive solution is 12."
     },
     {
@@ -8428,12 +8428,12 @@ var bank = {
       "skill": "Factoring",
       "prompt": "Which expression is equivalent to x² + 23x + 130?",
       "choices": [
-        "(x − 10)(x − 13)",
         "(x + 10)(x + 13)",
         "(x + 10)(x − 13)",
-        "(x + 11)(x + 12)"
+        "(x + 11)(x + 12)",
+        "(x − 10)(x − 13)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The two constants must multiply to 130 and add to 23; 10 and 13 do both."
     },
     {
@@ -8441,12 +8441,12 @@ var bank = {
       "skill": "Systems of equations",
       "prompt": "If x + y = 25 and x − y = 3, what is y?",
       "choices": [
-        "14",
-        "12",
         "11",
-        "25"
+        "12",
+        "25",
+        "14"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Subtract the second equation from the first: 2y = 22, so y = 11."
     },
     {
@@ -8455,11 +8455,11 @@ var bank = {
       "prompt": "Which inequality is equivalent to −12x > 132?",
       "choices": [
         "x > −11",
+        "x > 11",
         "x < −11",
-        "x < 11",
-        "x > 11"
+        "x < 11"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Dividing by −12 reverses the inequality sign, giving x < −11."
     },
     {
@@ -8467,12 +8467,12 @@ var bank = {
       "skill": "Exponents",
       "prompt": "For nonzero x, which expression equals x^13 · x^2 ÷ x^10?",
       "choices": [
-        "x^6",
-        "x^25",
         "x^5",
-        "x^3"
+        "x^25",
+        "x^3",
+        "x^6"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Add exponents when multiplying and subtract when dividing: 13 + 2 − 10 = 5."
     },
     {
@@ -8480,12 +8480,12 @@ var bank = {
       "skill": "Geometry: area",
       "prompt": "A rectangle has a width of 13 cm and a perimeter of 76 cm. What is its area in square centimeters?",
       "choices": [
-        "325",
         "76",
-        "38",
-        "338"
+        "338",
+        "325",
+        "38"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Length = 76/2 − 13 = 25 cm. Area = 13 × 25 = 325 cm²."
     },
     {
@@ -8493,8 +8493,8 @@ var bank = {
       "skill": "Pythagorean theorem",
       "prompt": "A right triangle has legs of length 30 and 40. What is the hypotenuse length?",
       "choices": [
-        "10",
         "70",
+        "10",
         "50",
         "250"
       ],
@@ -8506,12 +8506,12 @@ var bank = {
       "skill": "Circles",
       "prompt": "A circle has radius 12. What is its area?",
       "choices": [
-        "576π",
+        "144π",
         "12π",
         "24π",
-        "144π"
+        "576π"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Area = πr² = π(12)² = 144π."
     },
     {
@@ -8519,12 +8519,12 @@ var bank = {
       "skill": "Similar triangles",
       "prompt": "Two triangles are similar. A side of length 3 in the smaller triangle corresponds to a side of length 33 in the larger triangle. A second side of the smaller triangle is 5. What is the corresponding length in the larger triangle?",
       "choices": [
-        "57",
         "33",
+        "55",
         "165",
-        "55"
+        "57"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The scale factor is 33/3 = 11. Multiply 5 by 11 to get 55."
     },
     {
@@ -8532,10 +8532,10 @@ var bank = {
       "skill": "Trigonometry",
       "prompt": "In a right triangle, the side opposite angle θ is 30, the adjacent leg is 40, and the hypotenuse is 50. What is sin θ?",
       "choices": [
-        "3/4",
+        "4/5",
         "3/5",
         "5/3",
-        "4/5"
+        "3/4"
       ],
       "answer": 1,
       "explanation": "Sine is opposite divided by hypotenuse: 30/50 = 3/5."
@@ -8545,12 +8545,12 @@ var bank = {
       "skill": "Statistics: mean",
       "prompt": "The mean of four numbers is 20. Three of the numbers are 16, 18, and 22. What is the fourth number?",
       "choices": [
+        "20",
         "80",
         "24",
-        "20",
         "22"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Total = 4(20) = 80. Subtract the three known numbers (56) to obtain 24."
     },
     {
@@ -8559,8 +8559,8 @@ var bank = {
       "prompt": "A box contains 12 green, 13 yellow, and 15 purple counters. One counter is selected at random. What is the probability it is yellow?",
       "choices": [
         "13/40",
-        "15/40",
         "12/40",
+        "15/40",
         "13/25"
       ],
       "answer": 0,
@@ -8571,10 +8571,10 @@ var bank = {
       "skill": "Rates",
       "prompt": "A vehicle travels at a constant speed of 80 miles per hour for 11 hours. How many miles does it travel?",
       "choices": [
-        "800",
+        "960",
         "880",
-        "91",
-        "960"
+        "800",
+        "91"
       ],
       "answer": 1,
       "explanation": "Distance = rate × time = 80 × 11 = 880 miles."
@@ -8585,11 +8585,11 @@ var bank = {
       "prompt": "An arithmetic sequence begins 12, 15, 18, …. What is its 12th term?",
       "choices": [
         "48",
+        "45",
         "42",
-        "51",
-        "45"
+        "51"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The common difference is 3. Term 12 is the first term plus 11 differences: 12 + 11(3) = 45."
     },
     {
@@ -8599,8 +8599,8 @@ var bank = {
       "choices": [
         "(13, 16)",
         "(26, 32)",
-        "(3, 4)",
-        "(16, 18)"
+        "(16, 18)",
+        "(3, 4)"
       ],
       "answer": 0,
       "explanation": "Average the x-coordinates and y-coordinates: ((10 + 16)/2, (12 + 20)/2) = (13, 16)."
@@ -8610,12 +8610,12 @@ var bank = {
       "skill": "Absolute-value equations",
       "prompt": "A sensor’s offset x satisfies |x - 5| = 3. What is the sum of the two possible offsets?",
       "choices": [
+        "10",
         "5",
         "13",
-        "10",
         "9"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The offsets are 2 and 8; their sum is 10.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -8625,12 +8625,12 @@ var bank = {
       "skill": "Weighted mean",
       "prompt": "A club has 5 students with a mean of 12 service hours and 10 students with a mean of 18 hours. What is the combined mean?",
       "choices": [
-        "16",
-        "18",
         "30",
+        "18",
+        "16",
         "15"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Total hours = 5×12 + 10×18 = 240. Divide by 15 students to obtain 16 hours.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -8640,12 +8640,12 @@ var bank = {
       "skill": "Compound probability",
       "prompt": "A box holds 5 white tokens and 7 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
       "choices": [
-        "49/144",
         "25/144",
+        "5/12",
         "20/132",
-        "5/12"
+        "49/144"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -8655,12 +8655,12 @@ var bank = {
       "skill": "Unit conversion",
       "prompt": "A pipe releases 5 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
-        "300",
+        "12.5",
         "750",
         "7.5",
-        "12.5"
+        "300"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "150 seconds is 2.5 minutes; 5 × 2.5 = 12.5 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -8671,9 +8671,9 @@ var bank = {
       "prompt": "A culture begins with 5 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
         "80",
-        "13",
+        "20",
         "40",
-        "20"
+        "13"
       ],
       "answer": 0,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 80.",
@@ -8685,12 +8685,12 @@ var bank = {
       "skill": "Triangle angle sums",
       "prompt": "A triangle has angles x°, (x + 5)°, and (x + 10)°. What is its smallest angle?",
       "choices": [
-        "55",
-        "60",
         "165",
-        "65"
+        "65",
+        "60",
+        "55"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The angle sum is 3x + 15 = 180, so x = 55. The other angles are larger.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -8699,306 +8699,6 @@ var bank = {
       "id": "math-207",
       "skill": "Volume scaling",
       "prompt": "A solid cube has side length 5 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
-      "choices": [
-        "16:1",
-        "8:1",
-        "4:1",
-        "2:1"
-      ],
-      "answer": 1,
-      "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-208",
-      "skill": "Function composition",
-      "prompt": "For f(x) = 2x + 5 and g(x) = x - 3, what is f(g(10))?",
-      "choices": [
-        "25",
-        "19",
-        "22",
-        "14"
-      ],
-      "answer": 1,
-      "explanation": "g(10) = 7, then f(7) = 2(7) + 5 = 19.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-209",
-      "skill": "Median with an unknown",
-      "prompt": "The ordered list 2, 5, x, 15, 25 has median 8. What is x?",
-      "choices": [
-        "8",
-        "5",
-        "15",
-        "25"
-      ],
-      "answer": 0,
-      "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-210",
-      "skill": "Coordinate transformations",
-      "prompt": "The point (5, -7) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
-      "choices": [
-        "(-5, -4)",
-        "(5, -4)",
-        "(5, 7)",
-        "(-5, 10)"
-      ],
-      "answer": 0,
-      "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-211",
-      "skill": "Rational equations and domain",
-      "prompt": "For x ≠ 5, the equation (x² - 25)/(x - 5) = 15 has what solution?",
-      "choices": [
-        "5",
-        "15",
-        "-10",
-        "10"
-      ],
-      "answer": 3,
-      "explanation": "Factor the numerator and cancel x - 5 only when x ≠ 5. Then x + 5 = 15, so x = 10, which is allowed.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-212",
-      "skill": "Quadratic discriminant",
-      "prompt": "The equation x² - 10x + k = 0 has exactly one distinct real solution. What is k?",
-      "choices": [
-        "25",
-        "100",
-        "24",
-        "10"
-      ],
-      "answer": 0,
-      "explanation": "The discriminant must be zero: (10)² - 4k = 0. Therefore k = 25.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-213",
-      "skill": "Inverse functions",
-      "prompt": "The function f(x) = (3x - 5)/2 is invertible. What is f⁻¹(8)?",
-      "choices": [
-        "5",
-        "8",
-        "21",
-        "7"
-      ],
-      "answer": 3,
-      "explanation": "Solve y = (3x - 5)/2 for x: x = (2y + 5)/3. At y = 8, this is 7.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-214",
-      "skill": "Conditional probability",
-      "prompt": "Of 20 students, 5 study both art and music, 6 study only art, 4 study only music, and 5 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
-      "choices": [
-        "5/11",
-        "9/20",
-        "5/9",
-        "5/20"
-      ],
-      "answer": 2,
-      "explanation": "Restrict the sample space to the 9 music students; 5 of them also study art.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-215",
-      "skill": "Mixture equations",
-      "prompt": "How many liters of a 60% solution must be mixed with 5 liters of a 20% solution to obtain a 40% solution?",
-      "choices": [
-        "15",
-        "2.5",
-        "5",
-        "10"
-      ],
-      "answer": 2,
-      "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(5) = 0.40(v + 5); hence 0.20v = 1, so v = 5.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-216",
-      "skill": "Combined work rates",
-      "prompt": "Pump A fills a tank in 15 minutes; pump B fills it in 30 minutes. Starting empty, how many minutes do the pumps need together?",
-      "choices": [
-        "45",
-        "20",
-        "10",
-        "15"
-      ],
-      "answer": 2,
-      "explanation": "Combined rate is 1/15 + 1/30 = 1/10 tank per minute, so the required time is 10 minutes.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-217",
-      "skill": "Geometric series",
-      "prompt": "A grant pays $500 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
-      "choices": [
-        "937.5",
-        "1000",
-        "875",
-        "750"
-      ],
-      "answer": 0,
-      "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $500 by 15/8 to obtain $937.5.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-218",
-      "skill": "Logarithmic equations",
-      "prompt": "If log₂(x - 5) + log₂(4) = 5, what is x?",
-      "choices": [
-        "-3",
-        "8",
-        "13",
-        "37"
-      ],
-      "answer": 2,
-      "explanation": "log₂(4) = 2, so log₂(x - 5) = 3. Thus x - 5 = 8 and x = 13; the logarithm’s argument is positive.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-219",
-      "skill": "Quadratic optimization",
-      "prompt": "An open rectangular pen uses 20 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
-      "choices": [
-        "50",
-        "200",
-        "100",
-        "25"
-      ],
-      "answer": 0,
-      "explanation": "For width w, length is 20 - 2w and area is -2w² + 20w. The vertex occurs at w = 5, giving length 10 and area 50.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-220",
-      "skill": "Parameter constraints",
-      "prompt": "The system 2x + 3y = 5 and 4x + ky = 11 has no solution. What is k?",
-      "choices": [
-        "4",
-        "3",
-        "6",
-        "8"
-      ],
-      "answer": 2,
-      "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-221",
-      "skill": "Absolute-value equations",
-      "prompt": "A sensor’s offset x satisfies |x - 6| = 3. What is the sum of the two possible offsets?",
-      "choices": [
-        "15",
-        "11",
-        "12",
-        "6"
-      ],
-      "answer": 2,
-      "explanation": "The offsets are 3 and 9; their sum is 12.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-222",
-      "skill": "Weighted mean",
-      "prompt": "A club has 6 students with a mean of 12 service hours and 12 students with a mean of 18 hours. What is the combined mean?",
-      "choices": [
-        "30",
-        "18",
-        "16",
-        "15"
-      ],
-      "answer": 2,
-      "explanation": "Total hours = 6×12 + 12×18 = 288. Divide by 18 students to obtain 16 hours.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-223",
-      "skill": "Compound probability",
-      "prompt": "A box holds 6 white tokens and 8 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
-      "choices": [
-        "6/14",
-        "64/196",
-        "36/196",
-        "30/182"
-      ],
-      "answer": 2,
-      "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-224",
-      "skill": "Unit conversion",
-      "prompt": "A pipe releases 6 liters per minute for 150 seconds. How many liters does it release?",
-      "choices": [
-        "9.0",
-        "360",
-        "900",
-        "15.0"
-      ],
-      "answer": 3,
-      "explanation": "150 seconds is 2.5 minutes; 6 × 2.5 = 15 liters.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-225",
-      "skill": "Exponential growth",
-      "prompt": "A culture begins with 6 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
-      "choices": [
-        "96",
-        "48",
-        "24",
-        "14"
-      ],
-      "answer": 0,
-      "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 96.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-226",
-      "skill": "Triangle angle sums",
-      "prompt": "A triangle has angles x°, (x + 6)°, and (x + 12)°. What is its smallest angle?",
-      "choices": [
-        "60",
-        "66",
-        "54",
-        "162"
-      ],
-      "answer": 2,
-      "explanation": "The angle sum is 3x + 18 = 180, so x = 54. The other angles are larger.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-227",
-      "skill": "Volume scaling",
-      "prompt": "A solid cube has side length 6 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
         "2:1",
         "16:1",
@@ -9011,16 +8711,316 @@ var bank = {
       "edition": "expansion-2026-10"
     },
     {
+      "id": "math-208",
+      "skill": "Function composition",
+      "prompt": "For f(x) = 2x + 5 and g(x) = x - 3, what is f(g(10))?",
+      "choices": [
+        "22",
+        "25",
+        "19",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "g(10) = 7, then f(7) = 2(7) + 5 = 19.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-209",
+      "skill": "Median with an unknown",
+      "prompt": "The ordered list 2, 5, x, 15, 25 has median 8. What is x?",
+      "choices": [
+        "15",
+        "5",
+        "25",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-210",
+      "skill": "Coordinate transformations",
+      "prompt": "The point (5, -7) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
+      "choices": [
+        "(-5, 10)",
+        "(5, 7)",
+        "(5, -4)",
+        "(-5, -4)"
+      ],
+      "answer": 3,
+      "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-211",
+      "skill": "Rational equations and domain",
+      "prompt": "For x ≠ 5, the equation (x² - 25)/(x - 5) = 15 has what solution?",
+      "choices": [
+        "10",
+        "5",
+        "15",
+        "-10"
+      ],
+      "answer": 0,
+      "explanation": "Factor the numerator and cancel x - 5 only when x ≠ 5. Then x + 5 = 15, so x = 10, which is allowed.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-212",
+      "skill": "Quadratic discriminant",
+      "prompt": "The equation x² - 10x + k = 0 has exactly one distinct real solution. What is k?",
+      "choices": [
+        "10",
+        "24",
+        "100",
+        "25"
+      ],
+      "answer": 3,
+      "explanation": "The discriminant must be zero: (10)² - 4k = 0. Therefore k = 25.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-213",
+      "skill": "Inverse functions",
+      "prompt": "The function f(x) = (3x - 5)/2 is invertible. What is f⁻¹(8)?",
+      "choices": [
+        "8",
+        "21",
+        "7",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Solve y = (3x - 5)/2 for x: x = (2y + 5)/3. At y = 8, this is 7.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-214",
+      "skill": "Conditional probability",
+      "prompt": "Of 20 students, 5 study both art and music, 6 study only art, 4 study only music, and 5 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
+      "choices": [
+        "5/20",
+        "9/20",
+        "5/9",
+        "5/11"
+      ],
+      "answer": 2,
+      "explanation": "Restrict the sample space to the 9 music students; 5 of them also study art.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-215",
+      "skill": "Mixture equations",
+      "prompt": "How many liters of a 60% solution must be mixed with 5 liters of a 20% solution to obtain a 40% solution?",
+      "choices": [
+        "10",
+        "5",
+        "15",
+        "2.5"
+      ],
+      "answer": 1,
+      "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(5) = 0.40(v + 5); hence 0.20v = 1, so v = 5.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-216",
+      "skill": "Combined work rates",
+      "prompt": "Pump A fills a tank in 15 minutes; pump B fills it in 30 minutes. Starting empty, how many minutes do the pumps need together?",
+      "choices": [
+        "15",
+        "10",
+        "45",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "Combined rate is 1/15 + 1/30 = 1/10 tank per minute, so the required time is 10 minutes.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-217",
+      "skill": "Geometric series",
+      "prompt": "A grant pays $500 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
+      "choices": [
+        "937.5",
+        "750",
+        "875",
+        "1000"
+      ],
+      "answer": 0,
+      "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $500 by 15/8 to obtain $937.5.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-218",
+      "skill": "Logarithmic equations",
+      "prompt": "If log₂(x - 5) + log₂(4) = 5, what is x?",
+      "choices": [
+        "-3",
+        "37",
+        "8",
+        "13"
+      ],
+      "answer": 3,
+      "explanation": "log₂(4) = 2, so log₂(x - 5) = 3. Thus x - 5 = 8 and x = 13; the logarithm’s argument is positive.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-219",
+      "skill": "Quadratic optimization",
+      "prompt": "An open rectangular pen uses 20 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
+      "choices": [
+        "200",
+        "100",
+        "25",
+        "50"
+      ],
+      "answer": 3,
+      "explanation": "For width w, length is 20 - 2w and area is -2w² + 20w. The vertex occurs at w = 5, giving length 10 and area 50.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-220",
+      "skill": "Parameter constraints",
+      "prompt": "The system 2x + 3y = 5 and 4x + ky = 11 has no solution. What is k?",
+      "choices": [
+        "8",
+        "3",
+        "6",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-221",
+      "skill": "Absolute-value equations",
+      "prompt": "A sensor’s offset x satisfies |x - 6| = 3. What is the sum of the two possible offsets?",
+      "choices": [
+        "11",
+        "12",
+        "6",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "The offsets are 3 and 9; their sum is 12.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-222",
+      "skill": "Weighted mean",
+      "prompt": "A club has 6 students with a mean of 12 service hours and 12 students with a mean of 18 hours. What is the combined mean?",
+      "choices": [
+        "30",
+        "15",
+        "18",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "Total hours = 6×12 + 12×18 = 288. Divide by 18 students to obtain 16 hours.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-223",
+      "skill": "Compound probability",
+      "prompt": "A box holds 6 white tokens and 8 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
+      "choices": [
+        "6/14",
+        "36/196",
+        "30/182",
+        "64/196"
+      ],
+      "answer": 1,
+      "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-224",
+      "skill": "Unit conversion",
+      "prompt": "A pipe releases 6 liters per minute for 150 seconds. How many liters does it release?",
+      "choices": [
+        "15.0",
+        "900",
+        "360",
+        "9.0"
+      ],
+      "answer": 0,
+      "explanation": "150 seconds is 2.5 minutes; 6 × 2.5 = 15 liters.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-225",
+      "skill": "Exponential growth",
+      "prompt": "A culture begins with 6 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
+      "choices": [
+        "24",
+        "48",
+        "96",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 96.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-226",
+      "skill": "Triangle angle sums",
+      "prompt": "A triangle has angles x°, (x + 6)°, and (x + 12)°. What is its smallest angle?",
+      "choices": [
+        "66",
+        "162",
+        "54",
+        "60"
+      ],
+      "answer": 2,
+      "explanation": "The angle sum is 3x + 18 = 180, so x = 54. The other angles are larger.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-227",
+      "skill": "Volume scaling",
+      "prompt": "A solid cube has side length 6 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
+      "choices": [
+        "4:1",
+        "16:1",
+        "8:1",
+        "2:1"
+      ],
+      "answer": 2,
+      "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
       "id": "math-228",
       "skill": "Function composition",
       "prompt": "For f(x) = 2x + 6 and g(x) = x - 3, what is f(g(11))?",
       "choices": [
+        "22",
         "25",
-        "28",
         "16",
-        "22"
+        "28"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "g(11) = 8, then f(8) = 2(8) + 6 = 22.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9030,12 +9030,12 @@ var bank = {
       "skill": "Median with an unknown",
       "prompt": "The ordered list 2, 5, x, 16, 26 has median 9. What is x?",
       "choices": [
-        "9",
         "16",
-        "5",
-        "26"
+        "9",
+        "26",
+        "5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9045,12 +9045,12 @@ var bank = {
       "skill": "Coordinate transformations",
       "prompt": "The point (6, -8) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
-        "(-6, 11)",
-        "(6, 8)",
+        "(-6, -5)",
         "(6, -5)",
-        "(-6, -5)"
+        "(6, 8)",
+        "(-6, 11)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9060,9 +9060,9 @@ var bank = {
       "skill": "Rational equations and domain",
       "prompt": "For x ≠ 6, the equation (x² - 36)/(x - 6) = 18 has what solution?",
       "choices": [
-        "-12",
         "6",
         "18",
+        "-12",
         "12"
       ],
       "answer": 3,
@@ -9075,12 +9075,12 @@ var bank = {
       "skill": "Quadratic discriminant",
       "prompt": "The equation x² - 12x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
-        "12",
-        "144",
+        "36",
         "35",
-        "36"
+        "144",
+        "12"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The discriminant must be zero: (12)² - 4k = 0. Therefore k = 36.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9091,9 +9091,9 @@ var bank = {
       "prompt": "The function f(x) = (3x - 6)/2 is invertible. What is f⁻¹(9)?",
       "choices": [
         "8",
-        "6",
+        "9",
         "24",
-        "9"
+        "6"
       ],
       "answer": 0,
       "explanation": "Solve y = (3x - 6)/2 for x: x = (2y + 6)/3. At y = 9, this is 8.",
@@ -9105,12 +9105,12 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 24 students, 6 study both art and music, 7 study only art, 5 study only music, and 6 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
-        "6/24",
-        "11/24",
         "6/13",
-        "6/11"
+        "11/24",
+        "6/11",
+        "6/24"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Restrict the sample space to the 11 music students; 6 of them also study art.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9120,12 +9120,12 @@ var bank = {
       "skill": "Mixture equations",
       "prompt": "How many liters of a 60% solution must be mixed with 6 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
-        "6",
         "3.0",
-        "18",
-        "12"
+        "6",
+        "12",
+        "18"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(6) = 0.40(v + 6); hence 0.20v = 1.2, so v = 6.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9135,12 +9135,12 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 18 minutes; pump B fills it in 36 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "12",
+        "54",
         "18",
-        "24",
-        "54"
+        "12",
+        "24"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Combined rate is 1/18 + 1/36 = 1/12 tank per minute, so the required time is 12 minutes.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9150,12 +9150,12 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $600 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "1125.0",
-        "900",
         "1200",
-        "1050"
+        "1050",
+        "900",
+        "1125.0"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $600 by 15/8 to obtain $1125.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9165,10 +9165,10 @@ var bank = {
       "skill": "Logarithmic equations",
       "prompt": "If log₂(x - 6) + log₂(4) = 5, what is x?",
       "choices": [
-        "-2",
+        "9",
         "14",
-        "38",
-        "9"
+        "-2",
+        "38"
       ],
       "answer": 1,
       "explanation": "log₂(4) = 2, so log₂(x - 6) = 3. Thus x - 6 = 8 and x = 14; the logarithm’s argument is positive.",
@@ -9181,11 +9181,11 @@ var bank = {
       "prompt": "An open rectangular pen uses 24 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
         "144",
+        "288",
         "36",
-        "72",
-        "288"
+        "72"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "For width w, length is 24 - 2w and area is -2w² + 24w. The vertex occurs at w = 6, giving length 12 and area 72.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9194,306 +9194,6 @@ var bank = {
       "id": "math-240",
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 6 and 4x + ky = 13 has no solution. What is k?",
-      "choices": [
-        "6",
-        "3",
-        "4",
-        "8"
-      ],
-      "answer": 0,
-      "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-241",
-      "skill": "Absolute-value equations",
-      "prompt": "A sensor’s offset x satisfies |x - 7| = 3. What is the sum of the two possible offsets?",
-      "choices": [
-        "14",
-        "17",
-        "13",
-        "7"
-      ],
-      "answer": 0,
-      "explanation": "The offsets are 4 and 10; their sum is 14.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-242",
-      "skill": "Weighted mean",
-      "prompt": "A club has 7 students with a mean of 12 service hours and 14 students with a mean of 18 hours. What is the combined mean?",
-      "choices": [
-        "30",
-        "18",
-        "15",
-        "16"
-      ],
-      "answer": 3,
-      "explanation": "Total hours = 7×12 + 14×18 = 336. Divide by 21 students to obtain 16 hours.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-243",
-      "skill": "Compound probability",
-      "prompt": "A box holds 7 white tokens and 9 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
-      "choices": [
-        "49/256",
-        "42/240",
-        "81/256",
-        "7/16"
-      ],
-      "answer": 0,
-      "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-244",
-      "skill": "Unit conversion",
-      "prompt": "A pipe releases 7 liters per minute for 150 seconds. How many liters does it release?",
-      "choices": [
-        "17.5",
-        "10.5",
-        "1050",
-        "420"
-      ],
-      "answer": 0,
-      "explanation": "150 seconds is 2.5 minutes; 7 × 2.5 = 17.5 liters.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-245",
-      "skill": "Exponential growth",
-      "prompt": "A culture begins with 7 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
-      "choices": [
-        "28",
-        "15",
-        "112",
-        "56"
-      ],
-      "answer": 2,
-      "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 112.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-246",
-      "skill": "Triangle angle sums",
-      "prompt": "A triangle has angles x°, (x + 7)°, and (x + 14)°. What is its smallest angle?",
-      "choices": [
-        "60",
-        "53",
-        "159",
-        "67"
-      ],
-      "answer": 1,
-      "explanation": "The angle sum is 3x + 21 = 180, so x = 53. The other angles are larger.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-247",
-      "skill": "Volume scaling",
-      "prompt": "A solid cube has side length 7 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
-      "choices": [
-        "8:1",
-        "4:1",
-        "16:1",
-        "2:1"
-      ],
-      "answer": 0,
-      "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-248",
-      "skill": "Function composition",
-      "prompt": "For f(x) = 2x + 7 and g(x) = x - 3, what is f(g(12))?",
-      "choices": [
-        "31",
-        "25",
-        "28",
-        "18"
-      ],
-      "answer": 1,
-      "explanation": "g(12) = 9, then f(9) = 2(9) + 7 = 25.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-249",
-      "skill": "Median with an unknown",
-      "prompt": "The ordered list 2, 5, x, 17, 27 has median 10. What is x?",
-      "choices": [
-        "5",
-        "27",
-        "17",
-        "10"
-      ],
-      "answer": 3,
-      "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-250",
-      "skill": "Coordinate transformations",
-      "prompt": "The point (7, -9) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
-      "choices": [
-        "(-7, 12)",
-        "(-7, -6)",
-        "(7, -6)",
-        "(7, 9)"
-      ],
-      "answer": 1,
-      "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
-      "difficulty": "standard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-251",
-      "skill": "Rational equations and domain",
-      "prompt": "For x ≠ 7, the equation (x² - 49)/(x - 7) = 21 has what solution?",
-      "choices": [
-        "7",
-        "21",
-        "-14",
-        "14"
-      ],
-      "answer": 3,
-      "explanation": "Factor the numerator and cancel x - 7 only when x ≠ 7. Then x + 7 = 21, so x = 14, which is allowed.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-252",
-      "skill": "Quadratic discriminant",
-      "prompt": "The equation x² - 14x + k = 0 has exactly one distinct real solution. What is k?",
-      "choices": [
-        "196",
-        "14",
-        "48",
-        "49"
-      ],
-      "answer": 3,
-      "explanation": "The discriminant must be zero: (14)² - 4k = 0. Therefore k = 49.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-253",
-      "skill": "Inverse functions",
-      "prompt": "The function f(x) = (3x - 7)/2 is invertible. What is f⁻¹(10)?",
-      "choices": [
-        "27",
-        "10",
-        "7",
-        "9"
-      ],
-      "answer": 3,
-      "explanation": "Solve y = (3x - 7)/2 for x: x = (2y + 7)/3. At y = 10, this is 9.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-254",
-      "skill": "Conditional probability",
-      "prompt": "Of 28 students, 7 study both art and music, 8 study only art, 6 study only music, and 7 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
-      "choices": [
-        "7/15",
-        "13/28",
-        "7/13",
-        "7/28"
-      ],
-      "answer": 2,
-      "explanation": "Restrict the sample space to the 13 music students; 7 of them also study art.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-255",
-      "skill": "Mixture equations",
-      "prompt": "How many liters of a 60% solution must be mixed with 7 liters of a 20% solution to obtain a 40% solution?",
-      "choices": [
-        "14",
-        "21",
-        "3.5",
-        "7"
-      ],
-      "answer": 3,
-      "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(7) = 0.40(v + 7); hence 0.20v = 1.4, so v = 7.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-256",
-      "skill": "Combined work rates",
-      "prompt": "Pump A fills a tank in 21 minutes; pump B fills it in 42 minutes. Starting empty, how many minutes do the pumps need together?",
-      "choices": [
-        "14",
-        "28",
-        "21",
-        "63"
-      ],
-      "answer": 0,
-      "explanation": "Combined rate is 1/21 + 1/42 = 1/14 tank per minute, so the required time is 14 minutes.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-257",
-      "skill": "Geometric series",
-      "prompt": "A grant pays $700 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
-      "choices": [
-        "1050",
-        "1400",
-        "1225",
-        "1312.5"
-      ],
-      "answer": 3,
-      "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $700 by 15/8 to obtain $1312.5.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-258",
-      "skill": "Logarithmic equations",
-      "prompt": "If log₂(x - 7) + log₂(4) = 5, what is x?",
-      "choices": [
-        "39",
-        "10",
-        "15",
-        "-1"
-      ],
-      "answer": 2,
-      "explanation": "log₂(4) = 2, so log₂(x - 7) = 3. Thus x - 7 = 8 and x = 15; the logarithm’s argument is positive.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-259",
-      "skill": "Quadratic optimization",
-      "prompt": "An open rectangular pen uses 28 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
-      "choices": [
-        "98",
-        "392",
-        "49",
-        "196"
-      ],
-      "answer": 0,
-      "explanation": "For width w, length is 28 - 2w and area is -2w² + 28w. The vertex occurs at w = 7, giving length 14 and area 98.",
-      "difficulty": "hard",
-      "edition": "expansion-2026-10"
-    },
-    {
-      "id": "math-260",
-      "skill": "Parameter constraints",
-      "prompt": "The system 2x + 3y = 7 and 4x + ky = 15 has no solution. What is k?",
       "choices": [
         "3",
         "6",
@@ -9506,12 +9206,312 @@ var bank = {
       "edition": "expansion-2026-10"
     },
     {
+      "id": "math-241",
+      "skill": "Absolute-value equations",
+      "prompt": "A sensor’s offset x satisfies |x - 7| = 3. What is the sum of the two possible offsets?",
+      "choices": [
+        "13",
+        "14",
+        "17",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "The offsets are 4 and 10; their sum is 14.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-242",
+      "skill": "Weighted mean",
+      "prompt": "A club has 7 students with a mean of 12 service hours and 14 students with a mean of 18 hours. What is the combined mean?",
+      "choices": [
+        "15",
+        "18",
+        "30",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "Total hours = 7×12 + 14×18 = 336. Divide by 21 students to obtain 16 hours.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-243",
+      "skill": "Compound probability",
+      "prompt": "A box holds 7 white tokens and 9 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
+      "choices": [
+        "42/240",
+        "7/16",
+        "49/256",
+        "81/256"
+      ],
+      "answer": 2,
+      "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-244",
+      "skill": "Unit conversion",
+      "prompt": "A pipe releases 7 liters per minute for 150 seconds. How many liters does it release?",
+      "choices": [
+        "420",
+        "10.5",
+        "1050",
+        "17.5"
+      ],
+      "answer": 3,
+      "explanation": "150 seconds is 2.5 minutes; 7 × 2.5 = 17.5 liters.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-245",
+      "skill": "Exponential growth",
+      "prompt": "A culture begins with 7 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
+      "choices": [
+        "15",
+        "56",
+        "112",
+        "28"
+      ],
+      "answer": 2,
+      "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 112.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-246",
+      "skill": "Triangle angle sums",
+      "prompt": "A triangle has angles x°, (x + 7)°, and (x + 14)°. What is its smallest angle?",
+      "choices": [
+        "60",
+        "67",
+        "53",
+        "159"
+      ],
+      "answer": 2,
+      "explanation": "The angle sum is 3x + 21 = 180, so x = 53. The other angles are larger.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-247",
+      "skill": "Volume scaling",
+      "prompt": "A solid cube has side length 7 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
+      "choices": [
+        "2:1",
+        "16:1",
+        "4:1",
+        "8:1"
+      ],
+      "answer": 3,
+      "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-248",
+      "skill": "Function composition",
+      "prompt": "For f(x) = 2x + 7 and g(x) = x - 3, what is f(g(12))?",
+      "choices": [
+        "25",
+        "28",
+        "31",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "g(12) = 9, then f(9) = 2(9) + 7 = 25.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-249",
+      "skill": "Median with an unknown",
+      "prompt": "The ordered list 2, 5, x, 17, 27 has median 10. What is x?",
+      "choices": [
+        "5",
+        "10",
+        "27",
+        "17"
+      ],
+      "answer": 1,
+      "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-250",
+      "skill": "Coordinate transformations",
+      "prompt": "The point (7, -9) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
+      "choices": [
+        "(7, 9)",
+        "(-7, -6)",
+        "(-7, 12)",
+        "(7, -6)"
+      ],
+      "answer": 1,
+      "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
+      "difficulty": "standard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-251",
+      "skill": "Rational equations and domain",
+      "prompt": "For x ≠ 7, the equation (x² - 49)/(x - 7) = 21 has what solution?",
+      "choices": [
+        "21",
+        "14",
+        "7",
+        "-14"
+      ],
+      "answer": 1,
+      "explanation": "Factor the numerator and cancel x - 7 only when x ≠ 7. Then x + 7 = 21, so x = 14, which is allowed.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-252",
+      "skill": "Quadratic discriminant",
+      "prompt": "The equation x² - 14x + k = 0 has exactly one distinct real solution. What is k?",
+      "choices": [
+        "14",
+        "48",
+        "196",
+        "49"
+      ],
+      "answer": 3,
+      "explanation": "The discriminant must be zero: (14)² - 4k = 0. Therefore k = 49.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-253",
+      "skill": "Inverse functions",
+      "prompt": "The function f(x) = (3x - 7)/2 is invertible. What is f⁻¹(10)?",
+      "choices": [
+        "9",
+        "27",
+        "7",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "Solve y = (3x - 7)/2 for x: x = (2y + 7)/3. At y = 10, this is 9.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-254",
+      "skill": "Conditional probability",
+      "prompt": "Of 28 students, 7 study both art and music, 8 study only art, 6 study only music, and 7 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
+      "choices": [
+        "7/28",
+        "7/13",
+        "13/28",
+        "7/15"
+      ],
+      "answer": 1,
+      "explanation": "Restrict the sample space to the 13 music students; 7 of them also study art.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-255",
+      "skill": "Mixture equations",
+      "prompt": "How many liters of a 60% solution must be mixed with 7 liters of a 20% solution to obtain a 40% solution?",
+      "choices": [
+        "3.5",
+        "7",
+        "21",
+        "14"
+      ],
+      "answer": 1,
+      "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(7) = 0.40(v + 7); hence 0.20v = 1.4, so v = 7.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-256",
+      "skill": "Combined work rates",
+      "prompt": "Pump A fills a tank in 21 minutes; pump B fills it in 42 minutes. Starting empty, how many minutes do the pumps need together?",
+      "choices": [
+        "21",
+        "14",
+        "28",
+        "63"
+      ],
+      "answer": 1,
+      "explanation": "Combined rate is 1/21 + 1/42 = 1/14 tank per minute, so the required time is 14 minutes.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-257",
+      "skill": "Geometric series",
+      "prompt": "A grant pays $700 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
+      "choices": [
+        "1050",
+        "1400",
+        "1312.5",
+        "1225"
+      ],
+      "answer": 2,
+      "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $700 by 15/8 to obtain $1312.5.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-258",
+      "skill": "Logarithmic equations",
+      "prompt": "If log₂(x - 7) + log₂(4) = 5, what is x?",
+      "choices": [
+        "-1",
+        "15",
+        "39",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "log₂(4) = 2, so log₂(x - 7) = 3. Thus x - 7 = 8 and x = 15; the logarithm’s argument is positive.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-259",
+      "skill": "Quadratic optimization",
+      "prompt": "An open rectangular pen uses 28 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
+      "choices": [
+        "196",
+        "49",
+        "98",
+        "392"
+      ],
+      "answer": 2,
+      "explanation": "For width w, length is 28 - 2w and area is -2w² + 28w. The vertex occurs at w = 7, giving length 14 and area 98.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
+      "id": "math-260",
+      "skill": "Parameter constraints",
+      "prompt": "The system 2x + 3y = 7 and 4x + ky = 15 has no solution. What is k?",
+      "choices": [
+        "8",
+        "4",
+        "3",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
+      "difficulty": "hard",
+      "edition": "expansion-2026-10"
+    },
+    {
       "id": "math-261",
       "skill": "Absolute-value equations",
       "prompt": "A sensor’s offset x satisfies |x - 8| = 3. What is the sum of the two possible offsets?",
       "choices": [
-        "15",
         "8",
+        "15",
         "16",
         "19"
       ],
@@ -9525,12 +9525,12 @@ var bank = {
       "skill": "Weighted mean",
       "prompt": "A club has 8 students with a mean of 12 service hours and 16 students with a mean of 18 hours. What is the combined mean?",
       "choices": [
-        "15",
         "18",
+        "16",
         "30",
-        "16"
+        "15"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Total hours = 8×12 + 16×18 = 384. Divide by 24 students to obtain 16 hours.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9540,12 +9540,12 @@ var bank = {
       "skill": "Compound probability",
       "prompt": "A box holds 8 white tokens and 10 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
       "choices": [
+        "8/18",
         "56/306",
-        "64/324",
         "100/324",
-        "8/18"
+        "64/324"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9555,12 +9555,12 @@ var bank = {
       "skill": "Unit conversion",
       "prompt": "A pipe releases 8 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
+        "480",
         "20.0",
         "12.0",
-        "480",
         "1200"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "150 seconds is 2.5 minutes; 8 × 2.5 = 20 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9570,12 +9570,12 @@ var bank = {
       "skill": "Exponential growth",
       "prompt": "A culture begins with 8 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
+        "64",
         "128",
-        "32",
         "16",
-        "64"
+        "32"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 128.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9586,11 +9586,11 @@ var bank = {
       "prompt": "A triangle has angles x°, (x + 8)°, and (x + 16)°. What is its smallest angle?",
       "choices": [
         "156",
-        "60",
         "52",
-        "68"
+        "68",
+        "60"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The angle sum is 3x + 24 = 180, so x = 52. The other angles are larger.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9600,12 +9600,12 @@ var bank = {
       "skill": "Volume scaling",
       "prompt": "A solid cube has side length 8 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
+        "16:1",
         "8:1",
-        "2:1",
         "4:1",
-        "16:1"
+        "2:1"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9631,11 +9631,11 @@ var bank = {
       "prompt": "The ordered list 2, 5, x, 18, 28 has median 11. What is x?",
       "choices": [
         "5",
-        "11",
         "18",
+        "11",
         "28"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9645,10 +9645,10 @@ var bank = {
       "skill": "Coordinate transformations",
       "prompt": "The point (8, -10) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
-        "(-8, 13)",
+        "(8, 10)",
         "(8, -7)",
         "(-8, -7)",
-        "(8, 10)"
+        "(-8, 13)"
       ],
       "answer": 2,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
@@ -9662,10 +9662,10 @@ var bank = {
       "choices": [
         "8",
         "-16",
-        "16",
-        "24"
+        "24",
+        "16"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Factor the numerator and cancel x - 8 only when x ≠ 8. Then x + 8 = 24, so x = 16, which is allowed.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9675,12 +9675,12 @@ var bank = {
       "skill": "Quadratic discriminant",
       "prompt": "The equation x² - 16x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
-        "16",
         "64",
         "63",
+        "16",
         "256"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The discriminant must be zero: (16)² - 4k = 0. Therefore k = 64.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9690,12 +9690,12 @@ var bank = {
       "skill": "Inverse functions",
       "prompt": "The function f(x) = (3x - 8)/2 is invertible. What is f⁻¹(11)?",
       "choices": [
-        "11",
         "30",
         "10",
+        "11",
         "8"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Solve y = (3x - 8)/2 for x: x = (2y + 8)/3. At y = 11, this is 10.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9705,8 +9705,8 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 32 students, 8 study both art and music, 9 study only art, 7 study only music, and 8 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
-        "15/32",
         "8/32",
+        "15/32",
         "8/15",
         "8/17"
       ],
@@ -9735,12 +9735,12 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 24 minutes; pump B fills it in 48 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
+        "16",
         "72",
-        "24",
         "32",
-        "16"
+        "24"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Combined rate is 1/24 + 1/48 = 1/16 tank per minute, so the required time is 16 minutes.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9750,9 +9750,9 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $800 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "1400",
-        "1200",
         "1600",
+        "1200",
+        "1400",
         "1500.0"
       ],
       "answer": 3,
@@ -9767,10 +9767,10 @@ var bank = {
       "choices": [
         "11",
         "0",
-        "16",
-        "40"
+        "40",
+        "16"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "log₂(4) = 2, so log₂(x - 8) = 3. Thus x - 8 = 8 and x = 16; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9781,8 +9781,8 @@ var bank = {
       "prompt": "An open rectangular pen uses 32 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
         "512",
-        "256",
         "64",
+        "256",
         "128"
       ],
       "answer": 3,
@@ -9795,12 +9795,12 @@ var bank = {
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 8 and 4x + ky = 17 has no solution. What is k?",
       "choices": [
-        "8",
         "4",
-        "3",
-        "6"
+        "8",
+        "6",
+        "3"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9810,12 +9810,12 @@ var bank = {
       "skill": "Absolute-value equations",
       "prompt": "A sensor’s offset x satisfies |x - 9| = 3. What is the sum of the two possible offsets?",
       "choices": [
-        "21",
         "9",
-        "17",
-        "18"
+        "21",
+        "18",
+        "17"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The offsets are 6 and 12; their sum is 18.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9825,10 +9825,10 @@ var bank = {
       "skill": "Weighted mean",
       "prompt": "A club has 9 students with a mean of 12 service hours and 18 students with a mean of 18 hours. What is the combined mean?",
       "choices": [
-        "18",
-        "16",
         "15",
-        "30"
+        "16",
+        "30",
+        "18"
       ],
       "answer": 1,
       "explanation": "Total hours = 9×12 + 18×18 = 432. Divide by 27 students to obtain 16 hours.",
@@ -9841,9 +9841,9 @@ var bank = {
       "prompt": "A box holds 9 white tokens and 11 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
       "choices": [
         "72/380",
-        "121/400",
+        "9/20",
         "81/400",
-        "9/20"
+        "121/400"
       ],
       "answer": 2,
       "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
@@ -9856,11 +9856,11 @@ var bank = {
       "prompt": "A pipe releases 9 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
         "13.5",
-        "1350",
         "22.5",
+        "1350",
         "540"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "150 seconds is 2.5 minutes; 9 × 2.5 = 22.5 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9870,12 +9870,12 @@ var bank = {
       "skill": "Exponential growth",
       "prompt": "A culture begins with 9 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
-        "72",
         "17",
-        "36",
-        "144"
+        "72",
+        "144",
+        "36"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 144.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9901,11 +9901,11 @@ var bank = {
       "prompt": "A solid cube has side length 9 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
         "2:1",
-        "4:1",
+        "8:1",
         "16:1",
-        "8:1"
+        "4:1"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9915,12 +9915,12 @@ var bank = {
       "skill": "Function composition",
       "prompt": "For f(x) = 2x + 9 and g(x) = x - 3, what is f(g(14))?",
       "choices": [
-        "31",
         "22",
+        "34",
         "37",
-        "34"
+        "31"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "g(14) = 11, then f(11) = 2(11) + 9 = 31.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9931,9 +9931,9 @@ var bank = {
       "prompt": "The ordered list 2, 5, x, 19, 29 has median 12. What is x?",
       "choices": [
         "29",
-        "19",
+        "5",
         "12",
-        "5"
+        "19"
       ],
       "answer": 2,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
@@ -9946,11 +9946,11 @@ var bank = {
       "prompt": "The point (9, -11) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
         "(9, 11)",
+        "(-9, -8)",
         "(9, -8)",
-        "(-9, 14)",
-        "(-9, -8)"
+        "(-9, 14)"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -9960,12 +9960,12 @@ var bank = {
       "skill": "Rational equations and domain",
       "prompt": "For x ≠ 9, the equation (x² - 81)/(x - 9) = 27 has what solution?",
       "choices": [
+        "9",
         "27",
-        "18",
         "-18",
-        "9"
+        "18"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Factor the numerator and cancel x - 9 only when x ≠ 9. Then x + 9 = 27, so x = 18, which is allowed.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9975,12 +9975,12 @@ var bank = {
       "skill": "Quadratic discriminant",
       "prompt": "The equation x² - 18x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
-        "80",
         "18",
+        "81",
         "324",
-        "81"
+        "80"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The discriminant must be zero: (18)² - 4k = 0. Therefore k = 81.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -9990,12 +9990,12 @@ var bank = {
       "skill": "Inverse functions",
       "prompt": "The function f(x) = (3x - 9)/2 is invertible. What is f⁻¹(12)?",
       "choices": [
-        "11",
+        "9",
         "33",
-        "12",
-        "9"
+        "11",
+        "12"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Solve y = (3x - 9)/2 for x: x = (2y + 9)/3. At y = 12, this is 11.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10005,12 +10005,12 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 36 students, 9 study both art and music, 10 study only art, 8 study only music, and 9 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
-        "17/36",
         "9/17",
-        "9/19",
-        "9/36"
+        "17/36",
+        "9/36",
+        "9/19"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Restrict the sample space to the 17 music students; 9 of them also study art.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10020,10 +10020,10 @@ var bank = {
       "skill": "Mixture equations",
       "prompt": "How many liters of a 60% solution must be mixed with 9 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
-        "27",
         "4.5",
+        "18",
         "9",
-        "18"
+        "27"
       ],
       "answer": 2,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(9) = 0.40(v + 9); hence 0.20v = 1.8, so v = 9.",
@@ -10035,12 +10035,12 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 27 minutes; pump B fills it in 54 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "81",
         "27",
+        "18",
         "36",
-        "18"
+        "81"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Combined rate is 1/27 + 1/54 = 1/18 tank per minute, so the required time is 18 minutes.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10050,12 +10050,12 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $900 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
+        "1575",
         "1687.5",
         "1800",
-        "1350",
-        "1575"
+        "1350"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $900 by 15/8 to obtain $1687.5.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10065,12 +10065,12 @@ var bank = {
       "skill": "Logarithmic equations",
       "prompt": "If log₂(x - 9) + log₂(4) = 5, what is x?",
       "choices": [
-        "17",
         "1",
+        "41",
         "12",
-        "41"
+        "17"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "log₂(4) = 2, so log₂(x - 9) = 3. Thus x - 9 = 8 and x = 17; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10080,12 +10080,12 @@ var bank = {
       "skill": "Quadratic optimization",
       "prompt": "An open rectangular pen uses 36 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
-        "81",
         "324",
-        "162",
-        "648"
+        "81",
+        "648",
+        "162"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "For width w, length is 36 - 2w and area is -2w² + 36w. The vertex occurs at w = 9, giving length 18 and area 162.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10096,9 +10096,9 @@ var bank = {
       "prompt": "The system 2x + 3y = 9 and 4x + ky = 19 has no solution. What is k?",
       "choices": [
         "6",
-        "3",
         "4",
-        "8"
+        "8",
+        "3"
       ],
       "answer": 0,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
@@ -10140,12 +10140,12 @@ var bank = {
       "skill": "Compound probability",
       "prompt": "A box holds 10 white tokens and 12 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
       "choices": [
-        "100/484",
-        "144/484",
         "10/22",
-        "90/462"
+        "144/484",
+        "90/462",
+        "100/484"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10155,12 +10155,12 @@ var bank = {
       "skill": "Unit conversion",
       "prompt": "A pipe releases 10 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
-        "1500",
-        "600",
+        "15.0",
         "25.0",
-        "15.0"
+        "1500",
+        "600"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "150 seconds is 2.5 minutes; 10 × 2.5 = 25 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10185,9 +10185,9 @@ var bank = {
       "skill": "Triangle angle sums",
       "prompt": "A triangle has angles x°, (x + 10)°, and (x + 20)°. What is its smallest angle?",
       "choices": [
+        "70",
         "150",
         "60",
-        "70",
         "50"
       ],
       "answer": 3,
@@ -10201,11 +10201,11 @@ var bank = {
       "prompt": "A solid cube has side length 10 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
         "16:1",
-        "8:1",
+        "2:1",
         "4:1",
-        "2:1"
+        "8:1"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10215,12 +10215,12 @@ var bank = {
       "skill": "Function composition",
       "prompt": "For f(x) = 2x + 10 and g(x) = x - 3, what is f(g(15))?",
       "choices": [
-        "34",
+        "24",
         "37",
-        "40",
-        "24"
+        "34",
+        "40"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "g(15) = 12, then f(12) = 2(12) + 10 = 34.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10230,12 +10230,12 @@ var bank = {
       "skill": "Median with an unknown",
       "prompt": "The ordered list 2, 5, x, 20, 30 has median 13. What is x?",
       "choices": [
-        "13",
         "30",
+        "13",
         "5",
         "20"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10245,12 +10245,12 @@ var bank = {
       "skill": "Coordinate transformations",
       "prompt": "The point (10, -12) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
+        "(-10, -9)",
         "(10, -9)",
-        "(-10, 15)",
         "(10, 12)",
-        "(-10, -9)"
+        "(-10, 15)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10261,8 +10261,8 @@ var bank = {
       "prompt": "For x ≠ 10, the equation (x² - 100)/(x - 10) = 30 has what solution?",
       "choices": [
         "30",
-        "-20",
         "10",
+        "-20",
         "20"
       ],
       "answer": 3,
@@ -10276,11 +10276,11 @@ var bank = {
       "prompt": "The equation x² - 20x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
         "400",
-        "100",
         "99",
+        "100",
         "20"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The discriminant must be zero: (20)² - 4k = 0. Therefore k = 100.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10290,12 +10290,12 @@ var bank = {
       "skill": "Inverse functions",
       "prompt": "The function f(x) = (3x - 10)/2 is invertible. What is f⁻¹(13)?",
       "choices": [
-        "10",
         "12",
+        "13",
         "36",
-        "13"
+        "10"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Solve y = (3x - 10)/2 for x: x = (2y + 10)/3. At y = 13, this is 12.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10305,9 +10305,9 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 40 students, 10 study both art and music, 11 study only art, 9 study only music, and 10 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
-        "10/40",
-        "10/21",
         "19/40",
+        "10/21",
+        "10/40",
         "10/19"
       ],
       "answer": 3,
@@ -10321,11 +10321,11 @@ var bank = {
       "prompt": "How many liters of a 60% solution must be mixed with 10 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
         "30",
+        "20",
         "10",
-        "5.0",
-        "20"
+        "5.0"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(10) = 0.40(v + 10); hence 0.20v = 2, so v = 10.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10335,12 +10335,12 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 30 minutes; pump B fills it in 60 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "90",
+        "20",
         "30",
-        "40",
-        "20"
+        "90",
+        "40"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Combined rate is 1/30 + 1/60 = 1/20 tank per minute, so the required time is 20 minutes.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10350,12 +10350,12 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $1000 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "2000",
-        "1875.0",
         "1500",
-        "1750"
+        "1750",
+        "1875.0",
+        "2000"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $1000 by 15/8 to obtain $1875.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10365,12 +10365,12 @@ var bank = {
       "skill": "Logarithmic equations",
       "prompt": "If log₂(x - 10) + log₂(4) = 5, what is x?",
       "choices": [
-        "18",
         "42",
         "13",
-        "2"
+        "2",
+        "18"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "log₂(4) = 2, so log₂(x - 10) = 3. Thus x - 10 = 8 and x = 18; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10395,12 +10395,12 @@ var bank = {
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 10 and 4x + ky = 21 has no solution. What is k?",
       "choices": [
-        "3",
-        "8",
         "6",
-        "4"
+        "4",
+        "8",
+        "3"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10425,8 +10425,8 @@ var bank = {
       "skill": "Weighted mean",
       "prompt": "A club has 11 students with a mean of 12 service hours and 22 students with a mean of 18 hours. What is the combined mean?",
       "choices": [
-        "15",
         "18",
+        "15",
         "16",
         "30"
       ],
@@ -10456,11 +10456,11 @@ var bank = {
       "prompt": "A pipe releases 11 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
         "16.5",
-        "27.5",
+        "1650",
         "660",
-        "1650"
+        "27.5"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "150 seconds is 2.5 minutes; 11 × 2.5 = 27.5 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10470,12 +10470,12 @@ var bank = {
       "skill": "Exponential growth",
       "prompt": "A culture begins with 11 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
+        "19",
         "176",
-        "44",
         "88",
-        "19"
+        "44"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 176.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10485,12 +10485,12 @@ var bank = {
       "skill": "Triangle angle sums",
       "prompt": "A triangle has angles x°, (x + 11)°, and (x + 22)°. What is its smallest angle?",
       "choices": [
+        "60",
         "71",
         "49",
-        "147",
-        "60"
+        "147"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The angle sum is 3x + 33 = 180, so x = 49. The other angles are larger.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10500,9 +10500,9 @@ var bank = {
       "skill": "Volume scaling",
       "prompt": "A solid cube has side length 11 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
-        "4:1",
-        "2:1",
         "16:1",
+        "2:1",
+        "4:1",
         "8:1"
       ],
       "answer": 3,
@@ -10516,11 +10516,11 @@ var bank = {
       "prompt": "For f(x) = 2x + 11 and g(x) = x - 3, what is f(g(16))?",
       "choices": [
         "26",
-        "40",
         "43",
-        "37"
+        "37",
+        "40"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "g(16) = 13, then f(13) = 2(13) + 11 = 37.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10531,11 +10531,11 @@ var bank = {
       "prompt": "The ordered list 2, 5, x, 21, 31 has median 14. What is x?",
       "choices": [
         "31",
+        "21",
         "14",
-        "5",
-        "21"
+        "5"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10545,12 +10545,12 @@ var bank = {
       "skill": "Coordinate transformations",
       "prompt": "The point (11, -13) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
-        "(-11, 16)",
         "(-11, -10)",
         "(11, 13)",
-        "(11, -10)"
+        "(11, -10)",
+        "(-11, 16)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10561,8 +10561,8 @@ var bank = {
       "prompt": "For x ≠ 11, the equation (x² - 121)/(x - 11) = 33 has what solution?",
       "choices": [
         "11",
-        "-22",
         "33",
+        "-22",
         "22"
       ],
       "answer": 3,
@@ -10575,12 +10575,12 @@ var bank = {
       "skill": "Quadratic discriminant",
       "prompt": "The equation x² - 22x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
-        "22",
-        "120",
+        "121",
         "484",
-        "121"
+        "22",
+        "120"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The discriminant must be zero: (22)² - 4k = 0. Therefore k = 121.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10590,12 +10590,12 @@ var bank = {
       "skill": "Inverse functions",
       "prompt": "The function f(x) = (3x - 11)/2 is invertible. What is f⁻¹(14)?",
       "choices": [
-        "11",
-        "13",
         "39",
-        "14"
+        "11",
+        "14",
+        "13"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Solve y = (3x - 11)/2 for x: x = (2y + 11)/3. At y = 14, this is 13.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10605,12 +10605,12 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 44 students, 11 study both art and music, 12 study only art, 10 study only music, and 11 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
+        "11/21",
         "11/44",
         "21/44",
-        "11/23",
-        "11/21"
+        "11/23"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Restrict the sample space to the 21 music students; 11 of them also study art.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10620,12 +10620,12 @@ var bank = {
       "skill": "Mixture equations",
       "prompt": "How many liters of a 60% solution must be mixed with 11 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
-        "11",
-        "5.5",
+        "33",
         "22",
-        "33"
+        "5.5",
+        "11"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(11) = 0.40(v + 11); hence 0.20v = 2.2, so v = 11.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10635,12 +10635,12 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 33 minutes; pump B fills it in 66 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "44",
-        "99",
+        "33",
         "22",
-        "33"
+        "99",
+        "44"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Combined rate is 1/33 + 1/66 = 1/22 tank per minute, so the required time is 22 minutes.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10650,12 +10650,12 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $1100 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "2200",
-        "1650",
         "1925",
-        "2062.5"
+        "2062.5",
+        "2200",
+        "1650"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $1100 by 15/8 to obtain $2062.5.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10665,12 +10665,12 @@ var bank = {
       "skill": "Logarithmic equations",
       "prompt": "If log₂(x - 11) + log₂(4) = 5, what is x?",
       "choices": [
-        "19",
-        "14",
         "3",
-        "43"
+        "43",
+        "14",
+        "19"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "log₂(4) = 2, so log₂(x - 11) = 3. Thus x - 11 = 8 and x = 19; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10680,9 +10680,9 @@ var bank = {
       "skill": "Quadratic optimization",
       "prompt": "An open rectangular pen uses 44 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
-        "968",
         "484",
         "121",
+        "968",
         "242"
       ],
       "answer": 3,
@@ -10695,12 +10695,12 @@ var bank = {
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 11 and 4x + ky = 23 has no solution. What is k?",
       "choices": [
-        "6",
-        "4",
+        "8",
         "3",
-        "8"
+        "4",
+        "6"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10710,12 +10710,12 @@ var bank = {
       "skill": "Absolute-value equations",
       "prompt": "A sensor’s offset x satisfies |x - 12| = 3. What is the sum of the two possible offsets?",
       "choices": [
+        "12",
         "24",
         "23",
-        "12",
         "27"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The offsets are 9 and 15; their sum is 24.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10725,12 +10725,12 @@ var bank = {
       "skill": "Weighted mean",
       "prompt": "A club has 12 students with a mean of 12 service hours and 24 students with a mean of 18 hours. What is the combined mean?",
       "choices": [
-        "30",
-        "15",
         "16",
+        "15",
+        "30",
         "18"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Total hours = 12×12 + 24×18 = 576. Divide by 36 students to obtain 16 hours.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10755,12 +10755,12 @@ var bank = {
       "skill": "Unit conversion",
       "prompt": "A pipe releases 12 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
-        "720",
+        "30.0",
         "18.0",
-        "1800",
-        "30.0"
+        "720",
+        "1800"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "150 seconds is 2.5 minutes; 12 × 2.5 = 30 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10770,12 +10770,12 @@ var bank = {
       "skill": "Exponential growth",
       "prompt": "A culture begins with 12 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
-        "96",
-        "48",
         "20",
-        "192"
+        "192",
+        "48",
+        "96"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 192.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10785,12 +10785,12 @@ var bank = {
       "skill": "Triangle angle sums",
       "prompt": "A triangle has angles x°, (x + 12)°, and (x + 24)°. What is its smallest angle?",
       "choices": [
-        "144",
+        "48",
         "72",
-        "60",
-        "48"
+        "144",
+        "60"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The angle sum is 3x + 36 = 180, so x = 48. The other angles are larger.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10801,11 +10801,11 @@ var bank = {
       "prompt": "A solid cube has side length 12 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
         "4:1",
-        "2:1",
         "8:1",
+        "2:1",
         "16:1"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10815,12 +10815,12 @@ var bank = {
       "skill": "Function composition",
       "prompt": "For f(x) = 2x + 12 and g(x) = x - 3, what is f(g(17))?",
       "choices": [
-        "40",
         "46",
         "28",
+        "40",
         "43"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "g(17) = 14, then f(14) = 2(14) + 12 = 40.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10830,12 +10830,12 @@ var bank = {
       "skill": "Median with an unknown",
       "prompt": "The ordered list 2, 5, x, 22, 32 has median 15. What is x?",
       "choices": [
+        "22",
         "32",
         "15",
-        "5",
-        "22"
+        "5"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -10846,8 +10846,8 @@ var bank = {
       "prompt": "The point (12, -14) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
         "(-12, -11)",
-        "(-12, 17)",
         "(12, -11)",
+        "(-12, 17)",
         "(12, 14)"
       ],
       "answer": 0,
@@ -10860,12 +10860,12 @@ var bank = {
       "skill": "Rational equations and domain",
       "prompt": "For x ≠ 12, the equation (x² - 144)/(x - 12) = 36 has what solution?",
       "choices": [
-        "-24",
+        "24",
         "12",
         "36",
-        "24"
+        "-24"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Factor the numerator and cancel x - 12 only when x ≠ 12. Then x + 12 = 36, so x = 24, which is allowed.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10875,12 +10875,12 @@ var bank = {
       "skill": "Quadratic discriminant",
       "prompt": "The equation x² - 24x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
-        "24",
-        "576",
         "144",
-        "143"
+        "143",
+        "576",
+        "24"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The discriminant must be zero: (24)² - 4k = 0. Therefore k = 144.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10891,9 +10891,9 @@ var bank = {
       "prompt": "The function f(x) = (3x - 12)/2 is invertible. What is f⁻¹(15)?",
       "choices": [
         "14",
-        "12",
         "42",
-        "15"
+        "15",
+        "12"
       ],
       "answer": 0,
       "explanation": "Solve y = (3x - 12)/2 for x: x = (2y + 12)/3. At y = 15, this is 14.",
@@ -10905,12 +10905,12 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 48 students, 12 study both art and music, 13 study only art, 11 study only music, and 12 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
-        "12/23",
         "12/25",
+        "12/48",
         "23/48",
-        "12/48"
+        "12/23"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Restrict the sample space to the 23 music students; 12 of them also study art.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10920,12 +10920,12 @@ var bank = {
       "skill": "Mixture equations",
       "prompt": "How many liters of a 60% solution must be mixed with 12 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
+        "12",
         "24",
         "36",
-        "6.0",
-        "12"
+        "6.0"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(12) = 0.40(v + 12); hence 0.20v = 2.4, so v = 12.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10935,10 +10935,10 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 36 minutes; pump B fills it in 72 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "108",
         "48",
+        "36",
         "24",
-        "36"
+        "108"
       ],
       "answer": 2,
       "explanation": "Combined rate is 1/36 + 1/72 = 1/24 tank per minute, so the required time is 24 minutes.",
@@ -10950,12 +10950,12 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $1200 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "2100",
         "1800",
-        "2400",
-        "2250.0"
+        "2100",
+        "2250.0",
+        "2400"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $1200 by 15/8 to obtain $2250.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10965,12 +10965,12 @@ var bank = {
       "skill": "Logarithmic equations",
       "prompt": "If log₂(x - 12) + log₂(4) = 5, what is x?",
       "choices": [
-        "15",
-        "44",
         "20",
-        "4"
+        "4",
+        "15",
+        "44"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "log₂(4) = 2, so log₂(x - 12) = 3. Thus x - 12 = 8 and x = 20; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -10981,9 +10981,9 @@ var bank = {
       "prompt": "An open rectangular pen uses 48 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
         "288",
-        "144",
         "576",
-        "1152"
+        "1152",
+        "144"
       ],
       "answer": 0,
       "explanation": "For width w, length is 48 - 2w and area is -2w² + 48w. The vertex occurs at w = 12, giving length 24 and area 288.",
@@ -10995,12 +10995,12 @@ var bank = {
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 12 and 4x + ky = 25 has no solution. What is k?",
       "choices": [
-        "3",
-        "6",
         "8",
-        "4"
+        "4",
+        "3",
+        "6"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11011,8 +11011,8 @@ var bank = {
       "prompt": "A sensor’s offset x satisfies |x - 13| = 3. What is the sum of the two possible offsets?",
       "choices": [
         "25",
-        "29",
         "13",
+        "29",
         "26"
       ],
       "answer": 3,
@@ -11026,11 +11026,11 @@ var bank = {
       "prompt": "A club has 13 students with a mean of 12 service hours and 26 students with a mean of 18 hours. What is the combined mean?",
       "choices": [
         "18",
-        "16",
         "15",
+        "16",
         "30"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Total hours = 13×12 + 26×18 = 624. Divide by 39 students to obtain 16 hours.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11041,11 +11041,11 @@ var bank = {
       "prompt": "A box holds 13 white tokens and 15 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
       "choices": [
         "156/756",
-        "13/28",
         "169/784",
+        "13/28",
         "225/784"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11055,12 +11055,12 @@ var bank = {
       "skill": "Unit conversion",
       "prompt": "A pipe releases 13 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
-        "19.5",
-        "1950",
         "780",
-        "32.5"
+        "19.5",
+        "32.5",
+        "1950"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "150 seconds is 2.5 minutes; 13 × 2.5 = 32.5 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11070,12 +11070,12 @@ var bank = {
       "skill": "Exponential growth",
       "prompt": "A culture begins with 13 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
-        "52",
-        "208",
         "21",
-        "104"
+        "52",
+        "104",
+        "208"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 208.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11085,12 +11085,12 @@ var bank = {
       "skill": "Triangle angle sums",
       "prompt": "A triangle has angles x°, (x + 13)°, and (x + 26)°. What is its smallest angle?",
       "choices": [
-        "73",
-        "60",
         "47",
-        "141"
+        "141",
+        "73",
+        "60"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The angle sum is 3x + 39 = 180, so x = 47. The other angles are larger.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11100,12 +11100,12 @@ var bank = {
       "skill": "Volume scaling",
       "prompt": "A solid cube has side length 13 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
-        "4:1",
+        "16:1",
         "2:1",
-        "8:1",
-        "16:1"
+        "4:1",
+        "8:1"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Doubling all three dimensions multiplies volume by 2³ = 8; the original side length cancels.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11115,8 +11115,8 @@ var bank = {
       "skill": "Function composition",
       "prompt": "For f(x) = 2x + 13 and g(x) = x - 3, what is f(g(18))?",
       "choices": [
-        "30",
         "49",
+        "30",
         "43",
         "46"
       ],
@@ -11130,12 +11130,12 @@ var bank = {
       "skill": "Median with an unknown",
       "prompt": "The ordered list 2, 5, x, 23, 33 has median 16. What is x?",
       "choices": [
-        "16",
+        "33",
         "23",
-        "5",
-        "33"
+        "16",
+        "5"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11145,12 +11145,12 @@ var bank = {
       "skill": "Coordinate transformations",
       "prompt": "The point (13, -15) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
-        "(-13, -12)",
+        "(13, -12)",
         "(13, 15)",
         "(-13, 18)",
-        "(13, -12)"
+        "(-13, -12)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11160,12 +11160,12 @@ var bank = {
       "skill": "Rational equations and domain",
       "prompt": "For x ≠ 13, the equation (x² - 169)/(x - 13) = 39 has what solution?",
       "choices": [
-        "39",
         "26",
-        "-26",
-        "13"
+        "39",
+        "13",
+        "-26"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Factor the numerator and cancel x - 13 only when x ≠ 13. Then x + 13 = 39, so x = 26, which is allowed.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11175,12 +11175,12 @@ var bank = {
       "skill": "Quadratic discriminant",
       "prompt": "The equation x² - 26x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
-        "26",
         "676",
         "169",
+        "26",
         "168"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The discriminant must be zero: (26)² - 4k = 0. Therefore k = 169.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11190,12 +11190,12 @@ var bank = {
       "skill": "Inverse functions",
       "prompt": "The function f(x) = (3x - 13)/2 is invertible. What is f⁻¹(16)?",
       "choices": [
-        "13",
-        "45",
         "15",
-        "16"
+        "16",
+        "45",
+        "13"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Solve y = (3x - 13)/2 for x: x = (2y + 13)/3. At y = 16, this is 15.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11205,12 +11205,12 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 52 students, 13 study both art and music, 14 study only art, 12 study only music, and 13 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
-        "13/52",
-        "25/52",
         "13/25",
-        "13/27"
+        "13/52",
+        "13/27",
+        "25/52"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Restrict the sample space to the 25 music students; 13 of them also study art.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11220,12 +11220,12 @@ var bank = {
       "skill": "Mixture equations",
       "prompt": "How many liters of a 60% solution must be mixed with 13 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
-        "13",
         "6.5",
         "39",
+        "13",
         "26"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(13) = 0.40(v + 13); hence 0.20v = 2.6, so v = 13.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11235,9 +11235,9 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 39 minutes; pump B fills it in 78 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "39",
-        "26",
         "117",
+        "26",
+        "39",
         "52"
       ],
       "answer": 1,
@@ -11250,12 +11250,12 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $1300 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "2600",
-        "2275",
         "2437.5",
+        "2275",
+        "2600",
         "1950"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The four multipliers sum to 1 + 1/2 + 1/4 + 1/8 = 15/8. Multiply $1300 by 15/8 to obtain $2437.5.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11266,11 +11266,11 @@ var bank = {
       "prompt": "If log₂(x - 13) + log₂(4) = 5, what is x?",
       "choices": [
         "5",
-        "21",
         "16",
-        "45"
+        "45",
+        "21"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "log₂(4) = 2, so log₂(x - 13) = 3. Thus x - 13 = 8 and x = 21; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11280,8 +11280,8 @@ var bank = {
       "skill": "Quadratic optimization",
       "prompt": "An open rectangular pen uses 52 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
-        "676",
         "1352",
+        "676",
         "338",
         "169"
       ],
@@ -11295,12 +11295,12 @@ var bank = {
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 13 and 4x + ky = 27 has no solution. What is k?",
       "choices": [
-        "8",
+        "6",
         "3",
-        "4",
-        "6"
+        "8",
+        "4"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11327,8 +11327,8 @@ var bank = {
       "choices": [
         "18",
         "16",
-        "15",
-        "30"
+        "30",
+        "15"
       ],
       "answer": 1,
       "explanation": "Total hours = 14×12 + 28×18 = 672. Divide by 42 students to obtain 16 hours.",
@@ -11340,12 +11340,12 @@ var bank = {
       "skill": "Compound probability",
       "prompt": "A box holds 14 white tokens and 16 black tokens. A token is drawn, replaced, and then another is drawn. What is the probability both are white?",
       "choices": [
+        "256/900",
         "196/900",
-        "182/870",
         "14/30",
-        "256/900"
+        "182/870"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Replacement keeps each draw independent. Multiply the white-token probability by itself.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11355,12 +11355,12 @@ var bank = {
       "skill": "Unit conversion",
       "prompt": "A pipe releases 14 liters per minute for 150 seconds. How many liters does it release?",
       "choices": [
-        "35.0",
-        "840",
         "2100",
-        "21.0"
+        "21.0",
+        "840",
+        "35.0"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "150 seconds is 2.5 minutes; 14 × 2.5 = 35 liters.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11370,12 +11370,12 @@ var bank = {
       "skill": "Exponential growth",
       "prompt": "A culture begins with 14 cells and doubles every hour. In this model, how many cells are present after 4 hours?",
       "choices": [
-        "56",
-        "112",
         "22",
-        "224"
+        "224",
+        "56",
+        "112"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Four doublings multiply the starting count by 2⁴ = 16, giving 224.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11385,12 +11385,12 @@ var bank = {
       "skill": "Triangle angle sums",
       "prompt": "A triangle has angles x°, (x + 14)°, and (x + 28)°. What is its smallest angle?",
       "choices": [
-        "74",
         "46",
         "138",
-        "60"
+        "60",
+        "74"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The angle sum is 3x + 42 = 180, so x = 46. The other angles are larger.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11400,9 +11400,9 @@ var bank = {
       "skill": "Volume scaling",
       "prompt": "A solid cube has side length 14 cm. A second cube has sides twice as long. What is the ratio of the second cube’s volume to the first cube’s volume?",
       "choices": [
-        "16:1",
-        "4:1",
         "2:1",
+        "4:1",
+        "16:1",
         "8:1"
       ],
       "answer": 3,
@@ -11415,8 +11415,8 @@ var bank = {
       "skill": "Function composition",
       "prompt": "For f(x) = 2x + 14 and g(x) = x - 3, what is f(g(19))?",
       "choices": [
-        "32",
         "52",
+        "32",
         "46",
         "49"
       ],
@@ -11430,12 +11430,12 @@ var bank = {
       "skill": "Median with an unknown",
       "prompt": "The ordered list 2, 5, x, 24, 34 has median 17. What is x?",
       "choices": [
-        "34",
         "5",
-        "17",
-        "24"
+        "34",
+        "24",
+        "17"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "In an ordered list of five values, the third value is the median. Therefore x equals the stated median.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11445,12 +11445,12 @@ var bank = {
       "skill": "Coordinate transformations",
       "prompt": "The point (14, -16) is reflected across the y-axis and then translated up 3 units. What are its final coordinates?",
       "choices": [
+        "(14, 16)",
         "(-14, 19)",
         "(-14, -13)",
-        "(14, 16)",
         "(14, -13)"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Reflection across the y-axis reverses the x-coordinate only. Adding 3 to the y-coordinate gives the final point.",
       "difficulty": "standard",
       "edition": "expansion-2026-10"
@@ -11460,12 +11460,12 @@ var bank = {
       "skill": "Rational equations and domain",
       "prompt": "For x ≠ 14, the equation (x² - 196)/(x - 14) = 42 has what solution?",
       "choices": [
-        "42",
         "-28",
         "28",
-        "14"
+        "14",
+        "42"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Factor the numerator and cancel x - 14 only when x ≠ 14. Then x + 14 = 42, so x = 28, which is allowed.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11476,8 +11476,8 @@ var bank = {
       "prompt": "The equation x² - 28x + k = 0 has exactly one distinct real solution. What is k?",
       "choices": [
         "784",
-        "195",
         "28",
+        "195",
         "196"
       ],
       "answer": 3,
@@ -11490,12 +11490,12 @@ var bank = {
       "skill": "Inverse functions",
       "prompt": "The function f(x) = (3x - 14)/2 is invertible. What is f⁻¹(17)?",
       "choices": [
-        "14",
         "48",
-        "17",
-        "16"
+        "14",
+        "16",
+        "17"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Solve y = (3x - 14)/2 for x: x = (2y + 14)/3. At y = 17, this is 16.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11505,12 +11505,12 @@ var bank = {
       "skill": "Conditional probability",
       "prompt": "Of 56 students, 14 study both art and music, 15 study only art, 13 study only music, and 14 study neither. Given that a randomly chosen student studies music, what is the probability that student also studies art?",
       "choices": [
+        "27/56",
         "14/56",
         "14/27",
-        "14/29",
-        "27/56"
+        "14/29"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Restrict the sample space to the 27 music students; 14 of them also study art.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11520,12 +11520,12 @@ var bank = {
       "skill": "Mixture equations",
       "prompt": "How many liters of a 60% solution must be mixed with 14 liters of a 20% solution to obtain a 40% solution?",
       "choices": [
+        "28",
         "14",
-        "42",
         "7.0",
-        "28"
+        "42"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Let v be the added volume. Solute balance gives 0.60v + 0.20(14) = 0.40(v + 14); hence 0.20v = 2.8, so v = 14.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11535,12 +11535,12 @@ var bank = {
       "skill": "Combined work rates",
       "prompt": "Pump A fills a tank in 42 minutes; pump B fills it in 84 minutes. Starting empty, how many minutes do the pumps need together?",
       "choices": [
-        "126",
         "28",
+        "42",
         "56",
-        "42"
+        "126"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Combined rate is 1/42 + 1/84 = 1/28 tank per minute, so the required time is 28 minutes.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11550,9 +11550,9 @@ var bank = {
       "skill": "Geometric series",
       "prompt": "A grant pays $1400 in its first year and half the preceding year’s amount in each following year. What is the total paid in the first four years?",
       "choices": [
-        "2100",
         "2450",
         "2800",
+        "2100",
         "2625.0"
       ],
       "answer": 3,
@@ -11565,12 +11565,12 @@ var bank = {
       "skill": "Logarithmic equations",
       "prompt": "If log₂(x - 14) + log₂(4) = 5, what is x?",
       "choices": [
-        "17",
         "22",
-        "46",
-        "6"
+        "17",
+        "6",
+        "46"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "log₂(4) = 2, so log₂(x - 14) = 3. Thus x - 14 = 8 and x = 22; the logarithm’s argument is positive.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11580,12 +11580,12 @@ var bank = {
       "skill": "Quadratic optimization",
       "prompt": "An open rectangular pen uses 56 meters of fence for three sides, with a wall forming the fourth side. What is the maximum possible enclosed area in square meters?",
       "choices": [
-        "1568",
         "784",
         "196",
-        "392"
+        "392",
+        "1568"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "For width w, length is 56 - 2w and area is -2w² + 56w. The vertex occurs at w = 14, giving length 28 and area 392.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11595,12 +11595,12 @@ var bank = {
       "skill": "Parameter constraints",
       "prompt": "The system 2x + 3y = 14 and 4x + ky = 29 has no solution. What is k?",
       "choices": [
-        "6",
-        "3",
         "8",
-        "4"
+        "6",
+        "4",
+        "3"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "For parallel distinct lines, the x- and y-coefficient ratios must match: k/3 = 4/2, so k = 6. The constants differ from exact doubling by 1, preventing coincident lines.",
       "difficulty": "hard",
       "edition": "expansion-2026-10"
@@ -11612,12 +11612,12 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At daily light exposure (h) = 6, what value was measured for mean seedling height (cm)?",
       "choices": [
-        "15",
         "9",
         "6",
-        "12"
+        "12",
+        "15"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The row for 6 lists 12 in the measured-response column.",
       "context": "Light and seedling growth. Seedlings of the same species were grown in identical pots for 14 days. Soil, water, and temperature were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -11651,9 +11651,9 @@ var bank = {
       "prompt": "As daily light exposure (h) increased across the tested range, how did mean seedling height (cm) change?",
       "choices": [
         "It increased.",
-        "It decreased.",
+        "It remained constant.",
         "It first increased, then decreased.",
-        "It remained constant."
+        "It decreased."
       ],
       "answer": 0,
       "explanation": "The values progress from 6 to 15, with each successive value higher.",
@@ -11688,12 +11688,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in mean seedling height (cm) between daily light exposure (h) = 2 and 8?",
       "choices": [
-        "9",
-        "3",
+        "6",
         "21",
-        "6"
+        "9",
+        "3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Take the absolute difference: |15 − 6| = 9.",
       "context": "Light and seedling growth. Seedlings of the same species were grown in identical pots for 14 days. Soil, water, and temperature were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -11726,12 +11726,12 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of mean seedling height (cm) at daily light exposure (h) = 5?",
       "choices": [
-        "10.5",
+        "15",
         "9",
-        "12",
-        "15"
+        "10.5",
+        "12"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "5 is halfway between 4 and 6. The estimated response is halfway between 9 and 12: 10.5.",
       "context": "Light and seedling growth. Seedlings of the same species were grown in identical pots for 14 days. Soil, water, and temperature were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -11764,10 +11764,10 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "Both table variables were held constant",
-        "daily light exposure (h)",
         "mean seedling height (cm)",
-        "The number of trials per condition"
+        "daily light exposure (h)",
+        "The number of trials per condition",
+        "Both table variables were held constant"
       ],
       "answer": 1,
       "explanation": "The researchers varied daily light exposure (h) and measured the resulting mean seedling height (cm).",
@@ -11802,12 +11802,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "The number of trials per condition",
-        "mean seedling height (cm)",
+        "daily light exposure (h)",
         "The study title",
-        "daily light exposure (h)"
+        "mean seedling height (cm)",
+        "The number of trials per condition"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The second column, mean seedling height (cm), records the outcome measured in response to the manipulated variable.",
       "context": "Light and seedling growth. Seedlings of the same species were grown in identical pots for 14 days. Soil, water, and temperature were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -11840,9 +11840,9 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing daily light exposure (h) had no effect on mean seedling height (cm) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "The table uses two column headings.",
-        "Only four conditions were tested.",
         "Three trials were conducted at each condition.",
+        "Only four conditions were tested.",
+        "The table uses two column headings.",
         "The mean response changed from 6 to 15 across the tested conditions."
       ],
       "answer": 3,
@@ -11878,12 +11878,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did mean seedling height (cm) change, including the sign, for each increase of 2 in daily light exposure (h)?",
       "choices": [
-        "-3",
-        "+9",
+        "+3",
         "+6",
-        "+3"
+        "-3",
+        "+9"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Adjacent rows are spaced by 2 in the first column. The second column changes by 9 − 6 = +3.",
       "context": "Light and seedling growth. Seedlings of the same species were grown in identical pots for 14 days. Soil, water, and temperature were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -11916,10 +11916,10 @@ var bank = {
       "skill": "Reliability",
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
-        "To prove the trend holds at all untested values.",
+        "To guarantee that the hypothesis was correct.",
         "To reduce the influence of random variation on the mean.",
-        "To eliminate the need to control other variables.",
-        "To guarantee that the hypothesis was correct."
+        "To prove the trend holds at all untested values.",
+        "To eliminate the need to control other variables."
       ],
       "answer": 1,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
@@ -11954,12 +11954,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
-        "Every individual trial must have equaled its group mean.",
         "Within the tested range, higher daily light exposure (h) was associated with higher mean seedling height (cm).",
-        "Changing any controlled variable would have no effect.",
-        "The same pattern must hold at every possible value."
+        "Every individual trial must have equaled its group mean.",
+        "The same pattern must hold at every possible value.",
+        "Changing any controlled variable would have no effect."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Light and seedling growth. Seedlings of the same species were grown in identical pots for 14 days. Soil, water, and temperature were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -11994,10 +11994,10 @@ var bank = {
       "choices": [
         "110",
         "90",
-        "70",
-        "50"
+        "50",
+        "70"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The row for 30 lists 70 in the measured-response column.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12030,12 +12030,12 @@ var bank = {
       "skill": "Identify a trend",
       "prompt": "As water temperature (°C) increased across the tested range, how did dissolving time (s) change?",
       "choices": [
-        "It decreased.",
+        "It first increased, then decreased.",
         "It remained constant.",
         "It increased.",
-        "It first increased, then decreased."
+        "It decreased."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The values progress from 110 to 50, with each successive value lower.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12068,9 +12068,9 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in dissolving time (s) between water temperature (°C) = 10 and 40?",
       "choices": [
-        "40",
-        "160",
         "20",
+        "160",
+        "40",
         "60"
       ],
       "answer": 3,
@@ -12106,12 +12106,12 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of dissolving time (s) at water temperature (°C) = 25?",
       "choices": [
-        "50",
-        "70",
+        "90",
         "80",
-        "90"
+        "70",
+        "50"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "25 is halfway between 20 and 30. The estimated response is halfway between 90 and 70: 80.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12144,12 +12144,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "water temperature (°C)",
-        "Both table variables were held constant",
         "The number of trials per condition",
-        "dissolving time (s)"
+        "water temperature (°C)",
+        "dissolving time (s)",
+        "Both table variables were held constant"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The researchers varied water temperature (°C) and measured the resulting dissolving time (s).",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12182,12 +12182,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "water temperature (°C)",
-        "The study title",
         "The number of trials per condition",
-        "dissolving time (s)"
+        "dissolving time (s)",
+        "The study title",
+        "water temperature (°C)"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The second column, dissolving time (s), records the outcome measured in response to the manipulated variable.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12220,12 +12220,12 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing water temperature (°C) had no effect on dissolving time (s) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "Only four conditions were tested.",
-        "Three trials were conducted at each condition.",
         "The table uses two column headings.",
-        "The mean response changed from 110 to 50 across the tested conditions."
+        "The mean response changed from 110 to 50 across the tested conditions.",
+        "Only four conditions were tested.",
+        "Three trials were conducted at each condition."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The change from 110 to 50 directly contradicts a claim of an unchanged measured response.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12258,12 +12258,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did dissolving time (s) change, including the sign, for each increase of 10 in water temperature (°C)?",
       "choices": [
-        "-20",
-        "-60",
+        "+20",
         "-40",
-        "+20"
+        "-20",
+        "-60"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Adjacent rows are spaced by 10 in the first column. The second column changes by 90 − 110 = -20.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12297,9 +12297,9 @@ var bank = {
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
         "To reduce the influence of random variation on the mean.",
-        "To guarantee that the hypothesis was correct.",
+        "To prove the trend holds at all untested values.",
         "To eliminate the need to control other variables.",
-        "To prove the trend holds at all untested values."
+        "To guarantee that the hypothesis was correct."
       ],
       "answer": 0,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
@@ -12334,12 +12334,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
+        "Within the tested range, higher water temperature (°C) was associated with lower dissolving time (s).",
         "The same pattern must hold at every possible value.",
-        "Changing any controlled variable would have no effect.",
         "Every individual trial must have equaled its group mean.",
-        "Within the tested range, higher water temperature (°C) was associated with lower dissolving time (s)."
+        "Changing any controlled variable would have no effect."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Temperature and dissolving. Equal masses of sugar were added to equal volumes of water. Stirring speed and sugar grain size were held constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12372,9 +12372,9 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At fertilizer concentration (mg/L) = 20, what value was measured for mean dry biomass (g)?",
       "choices": [
-        "12",
-        "16",
         "8",
+        "16",
+        "12",
         "20"
       ],
       "answer": 1,
@@ -12410,12 +12410,12 @@ var bank = {
       "skill": "Identify a trend",
       "prompt": "As fertilizer concentration (mg/L) increased across the tested range, how did mean dry biomass (g) change?",
       "choices": [
-        "It decreased.",
-        "It increased.",
+        "It remained constant.",
         "It first increased, then decreased.",
-        "It remained constant."
+        "It increased.",
+        "It decreased."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The values progress from 8 to 20, with each successive value higher.",
       "context": "Fertilizer and biomass. Plants of the same species grew for 21 days with equal light and water. Each group received a different fertilizer concentration. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12448,12 +12448,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in mean dry biomass (g) between fertilizer concentration (mg/L) = 0 and 30?",
       "choices": [
-        "12",
-        "8",
         "28",
-        "4"
+        "8",
+        "4",
+        "12"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Take the absolute difference: |20 − 8| = 12.",
       "context": "Fertilizer and biomass. Plants of the same species grew for 21 days with equal light and water. Each group received a different fertilizer concentration. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12486,8 +12486,8 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of mean dry biomass (g) at fertilizer concentration (mg/L) = 15?",
       "choices": [
-        "16",
         "20",
+        "16",
         "14",
         "12"
       ],
@@ -12524,12 +12524,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "Both table variables were held constant",
-        "The number of trials per condition",
+        "fertilizer concentration (mg/L)",
         "mean dry biomass (g)",
-        "fertilizer concentration (mg/L)"
+        "Both table variables were held constant",
+        "The number of trials per condition"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The researchers varied fertilizer concentration (mg/L) and measured the resulting mean dry biomass (g).",
       "context": "Fertilizer and biomass. Plants of the same species grew for 21 days with equal light and water. Each group received a different fertilizer concentration. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12562,12 +12562,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "fertilizer concentration (mg/L)",
-        "mean dry biomass (g)",
+        "The study title",
         "The number of trials per condition",
-        "The study title"
+        "fertilizer concentration (mg/L)",
+        "mean dry biomass (g)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The second column, mean dry biomass (g), records the outcome measured in response to the manipulated variable.",
       "context": "Fertilizer and biomass. Plants of the same species grew for 21 days with equal light and water. Each group received a different fertilizer concentration. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12600,10 +12600,10 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing fertilizer concentration (mg/L) had no effect on mean dry biomass (g) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "Only four conditions were tested.",
-        "The mean response changed from 8 to 20 across the tested conditions.",
         "The table uses two column headings.",
-        "Three trials were conducted at each condition."
+        "The mean response changed from 8 to 20 across the tested conditions.",
+        "Three trials were conducted at each condition.",
+        "Only four conditions were tested."
       ],
       "answer": 1,
       "explanation": "The change from 8 to 20 directly contradicts a claim of an unchanged measured response.",
@@ -12638,12 +12638,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did mean dry biomass (g) change, including the sign, for each increase of 10 in fertilizer concentration (mg/L)?",
       "choices": [
-        "+8",
-        "-4",
         "+12",
-        "+4"
+        "-4",
+        "+4",
+        "+8"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Adjacent rows are spaced by 10 in the first column. The second column changes by 12 − 8 = +4.",
       "context": "Fertilizer and biomass. Plants of the same species grew for 21 days with equal light and water. Each group received a different fertilizer concentration. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12676,12 +12676,12 @@ var bank = {
       "skill": "Reliability",
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
-        "To prove the trend holds at all untested values.",
-        "To eliminate the need to control other variables.",
+        "To guarantee that the hypothesis was correct.",
         "To reduce the influence of random variation on the mean.",
-        "To guarantee that the hypothesis was correct."
+        "To prove the trend holds at all untested values.",
+        "To eliminate the need to control other variables."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
       "context": "Fertilizer and biomass. Plants of the same species grew for 21 days with equal light and water. Each group received a different fertilizer concentration. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12715,9 +12715,9 @@ var bank = {
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
         "Within the tested range, higher fertilizer concentration (mg/L) was associated with higher mean dry biomass (g).",
-        "Every individual trial must have equaled its group mean.",
         "The same pattern must hold at every possible value.",
-        "Changing any controlled variable would have no effect."
+        "Changing any controlled variable would have no effect.",
+        "Every individual trial must have equaled its group mean."
       ],
       "answer": 0,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
@@ -12753,9 +12753,9 @@ var bank = {
       "prompt": "At salt concentration (g/L) = 4, what value was measured for number germinated out of 100?",
       "choices": [
         "60",
+        "75",
         "45",
-        "90",
-        "75"
+        "90"
       ],
       "answer": 0,
       "explanation": "The row for 4 lists 60 in the measured-response column.",
@@ -12790,12 +12790,12 @@ var bank = {
       "skill": "Identify a trend",
       "prompt": "As salt concentration (g/L) increased across the tested range, how did number germinated out of 100 change?",
       "choices": [
-        "It decreased.",
         "It increased.",
+        "It decreased.",
         "It remained constant.",
         "It first increased, then decreased."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The values progress from 90 to 45, with each successive value lower.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12828,12 +12828,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in number germinated out of 100 between salt concentration (g/L) = 0 and 6?",
       "choices": [
-        "30",
         "135",
-        "15",
-        "45"
+        "30",
+        "45",
+        "15"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Take the absolute difference: |45 − 90| = 45.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12867,9 +12867,9 @@ var bank = {
       "prompt": "Based on the table, what is the best estimate of number germinated out of 100 at salt concentration (g/L) = 3?",
       "choices": [
         "60",
-        "75",
+        "45",
         "67.5",
-        "45"
+        "75"
       ],
       "answer": 2,
       "explanation": "3 is halfway between 2 and 4. The estimated response is halfway between 75 and 60: 67.5.",
@@ -12904,12 +12904,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "The number of trials per condition",
-        "number germinated out of 100",
         "salt concentration (g/L)",
+        "number germinated out of 100",
+        "The number of trials per condition",
         "Both table variables were held constant"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The researchers varied salt concentration (g/L) and measured the resulting number germinated out of 100.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12942,12 +12942,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
+        "number germinated out of 100",
         "The study title",
         "salt concentration (g/L)",
-        "The number of trials per condition",
-        "number germinated out of 100"
+        "The number of trials per condition"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The second column, number germinated out of 100, records the outcome measured in response to the manipulated variable.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -12980,12 +12980,12 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing salt concentration (g/L) had no effect on number germinated out of 100 in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "The mean response changed from 90 to 45 across the tested conditions.",
+        "Only four conditions were tested.",
         "The table uses two column headings.",
         "Three trials were conducted at each condition.",
-        "Only four conditions were tested."
+        "The mean response changed from 90 to 45 across the tested conditions."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The change from 90 to 45 directly contradicts a claim of an unchanged measured response.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13018,12 +13018,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did number germinated out of 100 change, including the sign, for each increase of 2 in salt concentration (g/L)?",
       "choices": [
-        "+15",
         "-15",
         "-45",
-        "-30"
+        "-30",
+        "+15"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Adjacent rows are spaced by 2 in the first column. The second column changes by 75 − 90 = -15.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13094,12 +13094,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
-        "Within the tested range, higher salt concentration (g/L) was associated with lower number germinated out of 100.",
-        "Changing any controlled variable would have no effect.",
+        "Every individual trial must have equaled its group mean.",
         "The same pattern must hold at every possible value.",
-        "Every individual trial must have equaled its group mean."
+        "Changing any controlled variable would have no effect.",
+        "Within the tested range, higher salt concentration (g/L) was associated with lower number germinated out of 100."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Salt and germination. Groups of 100 seeds of the same species were given equal volumes of solution and kept at the same temperature for 7 days. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13132,9 +13132,9 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At ramp angle (degrees) = 30, what value was measured for distance traveled after leaving ramp (cm)?",
       "choices": [
-        "35",
-        "65",
         "20",
+        "65",
+        "35",
         "50"
       ],
       "answer": 3,
@@ -13171,8 +13171,8 @@ var bank = {
       "prompt": "As ramp angle (degrees) increased across the tested range, how did distance traveled after leaving ramp (cm) change?",
       "choices": [
         "It first increased, then decreased.",
-        "It decreased.",
         "It remained constant.",
+        "It decreased.",
         "It increased."
       ],
       "answer": 3,
@@ -13208,12 +13208,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in distance traveled after leaving ramp (cm) between ramp angle (degrees) = 10 and 40?",
       "choices": [
-        "15",
         "85",
-        "30",
-        "45"
+        "45",
+        "15",
+        "30"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Take the absolute difference: |65 − 20| = 45.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13246,12 +13246,12 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of distance traveled after leaving ramp (cm) at ramp angle (degrees) = 25?",
       "choices": [
-        "50",
-        "42.5",
         "35",
-        "65"
+        "50",
+        "65",
+        "42.5"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "25 is halfway between 20 and 30. The estimated response is halfway between 35 and 50: 42.5.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13285,11 +13285,11 @@ var bank = {
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
         "Both table variables were held constant",
-        "distance traveled after leaving ramp (cm)",
         "ramp angle (degrees)",
+        "distance traveled after leaving ramp (cm)",
         "The number of trials per condition"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The researchers varied ramp angle (degrees) and measured the resulting distance traveled after leaving ramp (cm).",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13322,12 +13322,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "The number of trials per condition",
         "The study title",
-        "ramp angle (degrees)",
-        "distance traveled after leaving ramp (cm)"
+        "The number of trials per condition",
+        "distance traveled after leaving ramp (cm)",
+        "ramp angle (degrees)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The second column, distance traveled after leaving ramp (cm), records the outcome measured in response to the manipulated variable.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13360,12 +13360,12 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing ramp angle (degrees) had no effect on distance traveled after leaving ramp (cm) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "The mean response changed from 20 to 65 across the tested conditions.",
+        "Only four conditions were tested.",
         "The table uses two column headings.",
-        "Three trials were conducted at each condition.",
-        "Only four conditions were tested."
+        "The mean response changed from 20 to 65 across the tested conditions.",
+        "Three trials were conducted at each condition."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The change from 20 to 65 directly contradicts a claim of an unchanged measured response.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13398,12 +13398,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did distance traveled after leaving ramp (cm) change, including the sign, for each increase of 10 in ramp angle (degrees)?",
       "choices": [
-        "+30",
         "+15",
-        "-15",
-        "+45"
+        "+45",
+        "+30",
+        "-15"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Adjacent rows are spaced by 10 in the first column. The second column changes by 35 − 20 = +15.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13436,12 +13436,12 @@ var bank = {
       "skill": "Reliability",
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
+        "To prove the trend holds at all untested values.",
         "To guarantee that the hypothesis was correct.",
         "To reduce the influence of random variation on the mean.",
-        "To prove the trend holds at all untested values.",
         "To eliminate the need to control other variables."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13474,12 +13474,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
-        "The same pattern must hold at every possible value.",
         "Every individual trial must have equaled its group mean.",
-        "Changing any controlled variable would have no effect.",
-        "Within the tested range, higher ramp angle (degrees) was associated with higher distance traveled after leaving ramp (cm)."
+        "The same pattern must hold at every possible value.",
+        "Within the tested range, higher ramp angle (degrees) was associated with higher distance traveled after leaving ramp (cm).",
+        "Changing any controlled variable would have no effect."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Ramp angle and travel. The same cart was released without a push from the top of the same ramp. Only ramp angle changed; the floor surface stayed the same. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13512,12 +13512,12 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At insulation thickness (mm) = 10, what value was measured for temperature after 10 min (°C)?",
       "choices": [
-        "35",
         "51",
         "59",
-        "43"
+        "43",
+        "35"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The row for 10 lists 51 in the measured-response column.",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13550,12 +13550,12 @@ var bank = {
       "skill": "Identify a trend",
       "prompt": "As insulation thickness (mm) increased across the tested range, how did temperature after 10 min (°C) change?",
       "choices": [
-        "It decreased.",
-        "It first increased, then decreased.",
         "It remained constant.",
-        "It increased."
+        "It increased.",
+        "It decreased.",
+        "It first increased, then decreased."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The values progress from 35 to 59, with each successive value higher.",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13588,12 +13588,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in temperature after 10 min (°C) between insulation thickness (mm) = 0 and 15?",
       "choices": [
-        "8",
-        "24",
         "94",
-        "16"
+        "16",
+        "8",
+        "24"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Take the absolute difference: |59 − 35| = 24.",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13626,12 +13626,12 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of temperature after 10 min (°C) at insulation thickness (mm) = 7.5?",
       "choices": [
-        "51",
-        "47",
+        "43",
         "59",
-        "43"
+        "51",
+        "47"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "7.5 is halfway between 5 and 10. The estimated response is halfway between 43 and 51: 47.",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13664,12 +13664,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "The number of trials per condition",
-        "temperature after 10 min (°C)",
         "Both table variables were held constant",
-        "insulation thickness (mm)"
+        "The number of trials per condition",
+        "insulation thickness (mm)",
+        "temperature after 10 min (°C)"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The researchers varied insulation thickness (mm) and measured the resulting temperature after 10 min (°C).",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13702,12 +13702,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "temperature after 10 min (°C)",
-        "The study title",
         "insulation thickness (mm)",
-        "The number of trials per condition"
+        "The number of trials per condition",
+        "The study title",
+        "temperature after 10 min (°C)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The second column, temperature after 10 min (°C), records the outcome measured in response to the manipulated variable.",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13740,9 +13740,9 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing insulation thickness (mm) had no effect on temperature after 10 min (°C) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
+        "Three trials were conducted at each condition.",
         "Only four conditions were tested.",
         "The table uses two column headings.",
-        "Three trials were conducted at each condition.",
         "The mean response changed from 35 to 59 across the tested conditions."
       ],
       "answer": 3,
@@ -13855,11 +13855,11 @@ var bank = {
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
         "Every individual trial must have equaled its group mean.",
-        "The same pattern must hold at every possible value.",
         "Changing any controlled variable would have no effect.",
-        "Within the tested range, higher insulation thickness (mm) was associated with higher temperature after 10 min (°C)."
+        "Within the tested range, higher insulation thickness (mm) was associated with higher temperature after 10 min (°C).",
+        "The same pattern must hold at every possible value."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Insulation and cooling. Identical cups began with equal volumes of water at 80°C. Room temperature was 20°C. Different thicknesses of one insulating material surrounded the cups. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13892,12 +13892,12 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At water depth (m) = 3, what value was measured for light intensity (relative units)?",
       "choices": [
-        "100",
-        "40",
         "60",
+        "40",
+        "100",
         "80"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The row for 3 lists 60 in the measured-response column.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -13930,10 +13930,10 @@ var bank = {
       "skill": "Identify a trend",
       "prompt": "As water depth (m) increased across the tested range, how did light intensity (relative units) change?",
       "choices": [
-        "It remained constant.",
         "It first increased, then decreased.",
+        "It increased.",
         "It decreased.",
-        "It increased."
+        "It remained constant."
       ],
       "answer": 2,
       "explanation": "The values progress from 100 to 40, with each successive value lower.",
@@ -13968,12 +13968,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in light intensity (relative units) between water depth (m) = 1 and 4?",
       "choices": [
-        "140",
+        "60",
         "40",
-        "20",
-        "60"
+        "140",
+        "20"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Take the absolute difference: |40 − 100| = 60.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14006,9 +14006,9 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of light intensity (relative units) at water depth (m) = 2.5?",
       "choices": [
-        "60",
-        "40",
         "80",
+        "40",
+        "60",
         "70"
       ],
       "answer": 3,
@@ -14044,12 +14044,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "light intensity (relative units)",
-        "water depth (m)",
         "The number of trials per condition",
-        "Both table variables were held constant"
+        "Both table variables were held constant",
+        "light intensity (relative units)",
+        "water depth (m)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The researchers varied water depth (m) and measured the resulting light intensity (relative units).",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14082,12 +14082,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "The number of trials per condition",
         "light intensity (relative units)",
-        "water depth (m)",
-        "The study title"
+        "The study title",
+        "The number of trials per condition",
+        "water depth (m)"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The second column, light intensity (relative units), records the outcome measured in response to the manipulated variable.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14120,12 +14120,12 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing water depth (m) had no effect on light intensity (relative units) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "The mean response changed from 100 to 40 across the tested conditions.",
         "Only four conditions were tested.",
         "Three trials were conducted at each condition.",
+        "The mean response changed from 100 to 40 across the tested conditions.",
         "The table uses two column headings."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The change from 100 to 40 directly contradicts a claim of an unchanged measured response.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14158,12 +14158,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did light intensity (relative units) change, including the sign, for each increase of 1 in water depth (m)?",
       "choices": [
-        "+20",
+        "-20",
         "-40",
         "-60",
-        "-20"
+        "+20"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Adjacent rows are spaced by 1 in the first column. The second column changes by 80 − 100 = -20.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14197,11 +14197,11 @@ var bank = {
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
         "To guarantee that the hypothesis was correct.",
+        "To reduce the influence of random variation on the mean.",
         "To prove the trend holds at all untested values.",
-        "To eliminate the need to control other variables.",
-        "To reduce the influence of random variation on the mean."
+        "To eliminate the need to control other variables."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14234,12 +14234,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
-        "Every individual trial must have equaled its group mean.",
-        "The same pattern must hold at every possible value.",
         "Changing any controlled variable would have no effect.",
-        "Within the tested range, higher water depth (m) was associated with lower light intensity (relative units)."
+        "Within the tested range, higher water depth (m) was associated with lower light intensity (relative units).",
+        "The same pattern must hold at every possible value.",
+        "Every individual trial must have equaled its group mean."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Water depth and light. A sensor measured light at several depths in a clear tank. The same lamp stayed fixed above the tank, and water clarity did not change. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14272,12 +14272,12 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At enzyme concentration (mg/mL) = 3, what value was measured for initial reaction rate (units/min)?",
       "choices": [
-        "24",
-        "18",
         "12",
-        "30"
+        "24",
+        "30",
+        "18"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The row for 3 lists 24 in the measured-response column.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14310,12 +14310,12 @@ var bank = {
       "skill": "Identify a trend",
       "prompt": "As enzyme concentration (mg/mL) increased across the tested range, how did initial reaction rate (units/min) change?",
       "choices": [
-        "It increased.",
-        "It decreased.",
+        "It first increased, then decreased.",
         "It remained constant.",
-        "It first increased, then decreased."
+        "It increased.",
+        "It decreased."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The values progress from 12 to 30, with each successive value higher.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14348,12 +14348,12 @@ var bank = {
       "skill": "Compare measurements",
       "prompt": "What is the magnitude of the difference in initial reaction rate (units/min) between enzyme concentration (mg/mL) = 1 and 4?",
       "choices": [
-        "12",
         "18",
         "6",
+        "12",
         "42"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Take the absolute difference: |30 − 12| = 18.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14424,12 +14424,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "enzyme concentration (mg/mL)",
         "initial reaction rate (units/min)",
         "Both table variables were held constant",
-        "The number of trials per condition"
+        "The number of trials per condition",
+        "enzyme concentration (mg/mL)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The researchers varied enzyme concentration (mg/mL) and measured the resulting initial reaction rate (units/min).",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14462,12 +14462,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "The number of trials per condition",
-        "initial reaction rate (units/min)",
+        "enzyme concentration (mg/mL)",
         "The study title",
-        "enzyme concentration (mg/mL)"
+        "initial reaction rate (units/min)",
+        "The number of trials per condition"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The second column, initial reaction rate (units/min), records the outcome measured in response to the manipulated variable.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14500,12 +14500,12 @@ var bank = {
       "skill": "Evaluate a claim",
       "prompt": "A student claims that changing enzyme concentration (mg/mL) had no effect on initial reaction rate (units/min) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
-        "Three trials were conducted at each condition.",
         "The mean response changed from 12 to 30 across the tested conditions.",
+        "Three trials were conducted at each condition.",
         "The table uses two column headings.",
         "Only four conditions were tested."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The change from 12 to 30 directly contradicts a claim of an unchanged measured response.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14538,12 +14538,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did initial reaction rate (units/min) change, including the sign, for each increase of 1 in enzyme concentration (mg/mL)?",
       "choices": [
-        "+6",
-        "-6",
         "+12",
-        "+18"
+        "+6",
+        "+18",
+        "-6"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Adjacent rows are spaced by 1 in the first column. The second column changes by 18 − 12 = +6.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14576,12 +14576,12 @@ var bank = {
       "skill": "Reliability",
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
-        "To reduce the influence of random variation on the mean.",
+        "To guarantee that the hypothesis was correct.",
         "To eliminate the need to control other variables.",
-        "To prove the trend holds at all untested values.",
-        "To guarantee that the hypothesis was correct."
+        "To reduce the influence of random variation on the mean.",
+        "To prove the trend holds at all untested values."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
       "context": "Enzyme amount and rate. Researchers varied enzyme concentration while keeping substrate in excess. Temperature, pH, and total solution volume stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14615,8 +14615,8 @@ var bank = {
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
         "The same pattern must hold at every possible value.",
-        "Every individual trial must have equaled its group mean.",
         "Changing any controlled variable would have no effect.",
+        "Every individual trial must have equaled its group mean.",
         "Within the tested range, higher enzyme concentration (mg/mL) was associated with higher initial reaction rate (units/min)."
       ],
       "answer": 3,
@@ -14653,11 +14653,11 @@ var bank = {
       "prompt": "At exposed surface area (cm²) = 6, what value was measured for initial gas production (mL/min)?",
       "choices": [
         "10",
-        "40",
         "20",
-        "30"
+        "30",
+        "40"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The row for 6 lists 30 in the measured-response column.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14691,11 +14691,11 @@ var bank = {
       "prompt": "As exposed surface area (cm²) increased across the tested range, how did initial gas production (mL/min) change?",
       "choices": [
         "It remained constant.",
-        "It increased.",
+        "It decreased.",
         "It first increased, then decreased.",
-        "It decreased."
+        "It increased."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The values progress from 10 to 40, with each successive value higher.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14729,11 +14729,11 @@ var bank = {
       "prompt": "What is the magnitude of the difference in initial gas production (mL/min) between exposed surface area (cm²) = 2 and 8?",
       "choices": [
         "50",
+        "20",
         "10",
-        "30",
-        "20"
+        "30"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Take the absolute difference: |40 − 10| = 30.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14767,11 +14767,11 @@ var bank = {
       "prompt": "Based on the table, what is the best estimate of initial gas production (mL/min) at exposed surface area (cm²) = 5?",
       "choices": [
         "20",
-        "30",
         "40",
-        "25"
+        "25",
+        "30"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "5 is halfway between 4 and 6. The estimated response is halfway between 20 and 30: 25.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14804,12 +14804,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "The number of trials per condition",
         "exposed surface area (cm²)",
+        "The number of trials per condition",
         "initial gas production (mL/min)",
         "Both table variables were held constant"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The researchers varied exposed surface area (cm²) and measured the resulting initial gas production (mL/min).",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14843,11 +14843,11 @@ var bank = {
       "prompt": "Which variable is the measured response?",
       "choices": [
         "The study title",
-        "The number of trials per condition",
         "initial gas production (mL/min)",
-        "exposed surface area (cm²)"
+        "exposed surface area (cm²)",
+        "The number of trials per condition"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The second column, initial gas production (mL/min), records the outcome measured in response to the manipulated variable.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14956,12 +14956,12 @@ var bank = {
       "skill": "Reliability",
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
+        "To eliminate the need to control other variables.",
         "To guarantee that the hypothesis was correct.",
         "To reduce the influence of random variation on the mean.",
-        "To prove the trend holds at all untested values.",
-        "To eliminate the need to control other variables."
+        "To prove the trend holds at all untested values."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Repeated trials help estimate a typical result and reduce the effect of random variation. They do not guarantee a conclusion or justify unlimited extrapolation.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -14994,12 +14994,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
-        "The same pattern must hold at every possible value.",
         "Within the tested range, higher exposed surface area (cm²) was associated with higher initial gas production (mL/min).",
         "Changing any controlled variable would have no effect.",
+        "The same pattern must hold at every possible value.",
         "Every individual trial must have equaled its group mean."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Surface area and reaction. Equal masses of the same solid reacted with excess acid. Acid concentration and temperature were held constant; the solid pieces had different exposed surface areas. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15032,9 +15032,9 @@ var bank = {
       "skill": "Read a data table",
       "prompt": "At wind speed (m/s) = 2, what value was measured for water lost in 1 h (g)?",
       "choices": [
-        "7",
         "4",
         "13",
+        "7",
         "10"
       ],
       "answer": 3,
@@ -15071,11 +15071,11 @@ var bank = {
       "prompt": "As wind speed (m/s) increased across the tested range, how did water lost in 1 h (g) change?",
       "choices": [
         "It decreased.",
+        "It first increased, then decreased.",
         "It remained constant.",
-        "It increased.",
-        "It first increased, then decreased."
+        "It increased."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The values progress from 4 to 13, with each successive value higher.",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15109,8 +15109,8 @@ var bank = {
       "prompt": "What is the magnitude of the difference in water lost in 1 h (g) between wind speed (m/s) = 0 and 3?",
       "choices": [
         "9",
-        "17",
         "6",
+        "17",
         "3"
       ],
       "answer": 0,
@@ -15146,12 +15146,12 @@ var bank = {
       "skill": "Interpolate",
       "prompt": "Based on the table, what is the best estimate of water lost in 1 h (g) at wind speed (m/s) = 1.5?",
       "choices": [
-        "8.5",
         "7",
-        "10",
-        "13"
+        "13",
+        "8.5",
+        "10"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "1.5 is halfway between 1 and 2. The estimated response is halfway between 7 and 10: 8.5.",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15184,12 +15184,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable did the researchers deliberately change?",
       "choices": [
-        "Both table variables were held constant",
-        "The number of trials per condition",
         "water lost in 1 h (g)",
-        "wind speed (m/s)"
+        "Both table variables were held constant",
+        "wind speed (m/s)",
+        "The number of trials per condition"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The researchers varied wind speed (m/s) and measured the resulting water lost in 1 h (g).",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15222,12 +15222,12 @@ var bank = {
       "skill": "Experimental design",
       "prompt": "Which variable is the measured response?",
       "choices": [
-        "The number of trials per condition",
-        "water lost in 1 h (g)",
+        "wind speed (m/s)",
         "The study title",
-        "wind speed (m/s)"
+        "water lost in 1 h (g)",
+        "The number of trials per condition"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The second column, water lost in 1 h (g), records the outcome measured in response to the manipulated variable.",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15261,11 +15261,11 @@ var bank = {
       "prompt": "A student claims that changing wind speed (m/s) had no effect on water lost in 1 h (g) in these trials. Which evidence most directly challenges this claim?",
       "choices": [
         "The table uses two column headings.",
+        "Only four conditions were tested.",
         "The mean response changed from 4 to 13 across the tested conditions.",
-        "Three trials were conducted at each condition.",
-        "Only four conditions were tested."
+        "Three trials were conducted at each condition."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The change from 4 to 13 directly contradicts a claim of an unchanged measured response.",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15298,12 +15298,12 @@ var bank = {
       "skill": "Calculate a rate of change",
       "prompt": "By how much did water lost in 1 h (g) change, including the sign, for each increase of 1 in wind speed (m/s)?",
       "choices": [
-        "+9",
         "+3",
-        "+6",
-        "-3"
+        "-3",
+        "+9",
+        "+6"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Adjacent rows are spaced by 1 in the first column. The second column changes by 7 − 4 = +3.",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15336,9 +15336,9 @@ var bank = {
       "skill": "Reliability",
       "prompt": "Why did the researchers run three trials per condition?",
       "choices": [
-        "To guarantee that the hypothesis was correct.",
-        "To reduce the influence of random variation on the mean.",
         "To prove the trend holds at all untested values.",
+        "To reduce the influence of random variation on the mean.",
+        "To guarantee that the hypothesis was correct.",
         "To eliminate the need to control other variables."
       ],
       "answer": 1,
@@ -15374,12 +15374,12 @@ var bank = {
       "skill": "Limits of evidence",
       "prompt": "Which conclusion is best supported by this study?",
       "choices": [
-        "The same pattern must hold at every possible value.",
         "Within the tested range, higher wind speed (m/s) was associated with higher water lost in 1 h (g).",
+        "Every individual trial must have equaled its group mean.",
         "Changing any controlled variable would have no effect.",
-        "Every individual trial must have equaled its group mean."
+        "The same pattern must hold at every possible value."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The table supports a relationship within the measured conditions. It does not establish results at all untested values or require every trial to equal the mean.",
       "context": "Wind and evaporation. Identical open dishes held equal initial masses of water. Air temperature, humidity, and exposed water surface area stayed constant. Three trials were run per condition; the table shows their means. Assume the trend is approximately linear only within the tested range.",
       "table": {
@@ -15412,12 +15412,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased algal growth rate after adding nutrients without warming the water?",
       "choices": [
-        "Neither model",
+        "Model A only",
         "Both models",
-        "Model B only",
-        "Model A only"
+        "Neither model",
+        "Model B only"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Only Model A assigns a positive effect to nutrient concentration. Model B predicts no effect from this change.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15426,12 +15426,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased algal growth rate after warming the water without adding nutrients?",
       "choices": [
-        "Model A only",
-        "Model B only",
+        "Both models",
         "Neither model",
-        "Both models"
+        "Model B only",
+        "Model A only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Only Model B assigns a positive effect to water temperature. Model A predicts no effect from this change.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15440,12 +15440,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased algal growth rate when both nutrient concentration and water temperature increase?",
       "choices": [
-        "Both models",
         "Neither model",
         "Model A only",
+        "Both models",
         "Model B only"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Model A predicts an increase because nutrient concentration increases; Model B predicts an increase because water temperature increases.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15454,12 +15454,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged algal growth rate when only nutrient concentration increases?",
       "choices": [
-        "Neither model",
-        "Model B only",
         "Model A only",
-        "Both models"
+        "Both models",
+        "Neither model",
+        "Model B only"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Model B states that changing nutrient concentration has no effect.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15469,11 +15469,11 @@ var bank = {
       "prompt": "Which model predicts unchanged algal growth rate when only water temperature increases?",
       "choices": [
         "Model B only",
+        "Both models",
         "Model A only",
-        "Neither model",
-        "Both models"
+        "Neither model"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A states that changing water temperature has no effect.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15482,12 +15482,12 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
-        "Change several uncontrolled conditions simultaneously.",
         "Repeat the baseline condition without changing anything.",
-        "Increase nutrient concentration and water temperature simultaneously.",
-        "Increase nutrient concentration while holding water temperature constant."
+        "Increase nutrient concentration while holding water temperature constant.",
+        "Change several uncontrolled conditions simultaneously.",
+        "Increase nutrient concentration and water temperature simultaneously."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The models predict different outcomes when nutrient concentration alone changes. Changing both together would make both predict an increase.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15496,12 +15496,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, adding nutrients without warming the water caused a reproducible increase in algal growth rate. How does this result compare with the models?",
       "choices": [
-        "It supports Model B and conflicts with Model A.",
         "It cannot distinguish the models because both predict an increase.",
         "It supports Model A and conflicts with Model B.",
+        "It supports Model B and conflicts with Model A.",
         "It conflicts with both models."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only nutrient concentration changes.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15510,12 +15510,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, warming the water without adding nutrients caused a reproducible increase in algal growth rate. How does this result compare with the models?",
       "choices": [
-        "It supports Model B and conflicts with Model A.",
-        "It supports Model A and conflicts with Model B.",
         "It cannot distinguish the models because both predict an increase.",
-        "It conflicts with both models."
+        "It conflicts with both models.",
+        "It supports Model A and conflicts with Model B.",
+        "It supports Model B and conflicts with Model A."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only water temperature changes.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15524,12 +15524,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either nutrient concentration alone or water temperature alone increases algal growth rate. Which model, as stated, accounts for both findings?",
       "choices": [
-        "Both models",
-        "Model A only",
+        "Model B only",
         "Neither model",
-        "Model B only"
+        "Both models",
+        "Model A only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15539,11 +15539,11 @@ var bank = {
       "prompt": "Why must water temperature be held constant when testing the effect of nutrient concentration?",
       "choices": [
         "To guarantee that Model A is true.",
-        "To avoid confusing the effect of nutrient concentration with a possible effect of water temperature.",
         "To make repeated measurements unnecessary.",
-        "To prevent measuring algal growth rate."
+        "To prevent measuring algal growth rate.",
+        "To avoid confusing the effect of nutrient concentration with a possible effect of water temperature."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Algal growth. Two researchers propose models for algal growth rate over a specified, moderate range of conditions. Model A: increasing nutrient concentration increases algal growth rate; changing water temperature has no effect. Model B: increasing water temperature increases algal growth rate; changing nutrient concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15552,12 +15552,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased germination percentage after exposing seeds to light without cooling them?",
       "choices": [
-        "Model A only",
         "Neither model",
-        "Model B only",
-        "Both models"
+        "Model A only",
+        "Both models",
+        "Model B only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Only Model A assigns a positive effect to exposure to light. Model B predicts no effect from this change.",
       "context": "Seed dormancy. Two researchers propose models for germination percentage over a specified, moderate range of conditions. Model A: increasing exposure to light increases germination percentage; changing exposure to cold has no effect. Model B: increasing exposure to cold increases germination percentage; changing exposure to light has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15566,12 +15566,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased germination percentage after cooling seeds while keeping them in darkness?",
       "choices": [
-        "Both models",
-        "Model A only",
+        "Model B only",
         "Neither model",
-        "Model B only"
+        "Both models",
+        "Model A only"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Only Model B assigns a positive effect to exposure to cold. Model A predicts no effect from this change.",
       "context": "Seed dormancy. Two researchers propose models for germination percentage over a specified, moderate range of conditions. Model A: increasing exposure to light increases germination percentage; changing exposure to cold has no effect. Model B: increasing exposure to cold increases germination percentage; changing exposure to light has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15581,9 +15581,9 @@ var bank = {
       "prompt": "Which model predicts increased germination percentage when both exposure to light and exposure to cold increase?",
       "choices": [
         "Both models",
-        "Neither model",
+        "Model A only",
         "Model B only",
-        "Model A only"
+        "Neither model"
       ],
       "answer": 0,
       "explanation": "Model A predicts an increase because exposure to light increases; Model B predicts an increase because exposure to cold increases.",
@@ -15608,12 +15608,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged germination percentage when only exposure to cold increases?",
       "choices": [
+        "Neither model",
         "Model A only",
         "Both models",
-        "Neither model",
         "Model B only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Model A states that changing exposure to cold has no effect.",
       "context": "Seed dormancy. Two researchers propose models for germination percentage over a specified, moderate range of conditions. Model A: increasing exposure to light increases germination percentage; changing exposure to cold has no effect. Model B: increasing exposure to cold increases germination percentage; changing exposure to light has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15622,12 +15622,12 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
-        "Increase exposure to light while holding exposure to cold constant.",
-        "Increase exposure to light and exposure to cold simultaneously.",
+        "Repeat the baseline condition without changing anything.",
         "Change several uncontrolled conditions simultaneously.",
-        "Repeat the baseline condition without changing anything."
+        "Increase exposure to light and exposure to cold simultaneously.",
+        "Increase exposure to light while holding exposure to cold constant."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The models predict different outcomes when exposure to light alone changes. Changing both together would make both predict an increase.",
       "context": "Seed dormancy. Two researchers propose models for germination percentage over a specified, moderate range of conditions. Model A: increasing exposure to light increases germination percentage; changing exposure to cold has no effect. Model B: increasing exposure to cold increases germination percentage; changing exposure to light has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15652,10 +15652,10 @@ var bank = {
       "choices": [
         "It conflicts with both models.",
         "It cannot distinguish the models because both predict an increase.",
-        "It supports Model A and conflicts with Model B.",
-        "It supports Model B and conflicts with Model A."
+        "It supports Model B and conflicts with Model A.",
+        "It supports Model A and conflicts with Model B."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only exposure to cold changes.",
       "context": "Seed dormancy. Two researchers propose models for germination percentage over a specified, moderate range of conditions. Model A: increasing exposure to light increases germination percentage; changing exposure to cold has no effect. Model B: increasing exposure to cold increases germination percentage; changing exposure to light has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15666,8 +15666,8 @@ var bank = {
       "choices": [
         "Neither model",
         "Model A only",
-        "Model B only",
-        "Both models"
+        "Both models",
+        "Model B only"
       ],
       "answer": 0,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
@@ -15679,8 +15679,8 @@ var bank = {
       "prompt": "Why must exposure to cold be held constant when testing the effect of exposure to light?",
       "choices": [
         "To guarantee that Model A is true.",
-        "To make repeated measurements unnecessary.",
         "To prevent measuring germination percentage.",
+        "To make repeated measurements unnecessary.",
         "To avoid confusing the effect of exposure to light with a possible effect of exposure to cold."
       ],
       "answer": 3,
@@ -15692,12 +15692,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased corrosion rate after adding salt while keeping oxygen constant?",
       "choices": [
-        "Model A only",
-        "Model B only",
         "Both models",
-        "Neither model"
+        "Model A only",
+        "Neither model",
+        "Model B only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Only Model A assigns a positive effect to salt concentration. Model B predicts no effect from this change.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15706,12 +15706,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased corrosion rate after adding oxygen while keeping salt constant?",
       "choices": [
-        "Both models",
-        "Model A only",
+        "Neither model",
         "Model B only",
-        "Neither model"
+        "Model A only",
+        "Both models"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Only Model B assigns a positive effect to oxygen concentration. Model A predicts no effect from this change.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15720,8 +15720,8 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased corrosion rate when both salt concentration and oxygen concentration increase?",
       "choices": [
-        "Model A only",
         "Neither model",
+        "Model A only",
         "Both models",
         "Model B only"
       ],
@@ -15734,12 +15734,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged corrosion rate when only salt concentration increases?",
       "choices": [
-        "Model A only",
-        "Neither model",
         "Both models",
-        "Model B only"
+        "Model B only",
+        "Neither model",
+        "Model A only"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model B states that changing salt concentration has no effect.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15748,12 +15748,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged corrosion rate when only oxygen concentration increases?",
       "choices": [
-        "Model B only",
-        "Model A only",
         "Neither model",
-        "Both models"
+        "Both models",
+        "Model A only",
+        "Model B only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A states that changing oxygen concentration has no effect.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15763,9 +15763,9 @@ var bank = {
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
         "Increase salt concentration while holding oxygen concentration constant.",
-        "Change several uncontrolled conditions simultaneously.",
+        "Repeat the baseline condition without changing anything.",
         "Increase salt concentration and oxygen concentration simultaneously.",
-        "Repeat the baseline condition without changing anything."
+        "Change several uncontrolled conditions simultaneously."
       ],
       "answer": 0,
       "explanation": "The models predict different outcomes when salt concentration alone changes. Changing both together would make both predict an increase.",
@@ -15776,12 +15776,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, adding salt while keeping oxygen constant caused a reproducible increase in corrosion rate. How does this result compare with the models?",
       "choices": [
+        "It cannot distinguish the models because both predict an increase.",
         "It supports Model B and conflicts with Model A.",
         "It supports Model A and conflicts with Model B.",
-        "It conflicts with both models.",
-        "It cannot distinguish the models because both predict an increase."
+        "It conflicts with both models."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only salt concentration changes.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15790,12 +15790,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, adding oxygen while keeping salt constant caused a reproducible increase in corrosion rate. How does this result compare with the models?",
       "choices": [
-        "It conflicts with both models.",
         "It cannot distinguish the models because both predict an increase.",
-        "It supports Model A and conflicts with Model B.",
-        "It supports Model B and conflicts with Model A."
+        "It supports Model B and conflicts with Model A.",
+        "It conflicts with both models.",
+        "It supports Model A and conflicts with Model B."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only oxygen concentration changes.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15804,12 +15804,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either salt concentration alone or oxygen concentration alone increases corrosion rate. Which model, as stated, accounts for both findings?",
       "choices": [
+        "Neither model",
         "Model B only",
         "Both models",
-        "Neither model",
         "Model A only"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15818,12 +15818,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must oxygen concentration be held constant when testing the effect of salt concentration?",
       "choices": [
-        "To prevent measuring corrosion rate.",
         "To avoid confusing the effect of salt concentration with a possible effect of oxygen concentration.",
         "To make repeated measurements unnecessary.",
-        "To guarantee that Model A is true."
+        "To guarantee that Model A is true.",
+        "To prevent measuring corrosion rate."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Metal corrosion. Two researchers propose models for corrosion rate over a specified, moderate range of conditions. Model A: increasing salt concentration increases corrosion rate; changing oxygen concentration has no effect. Model B: increasing oxygen concentration increases corrosion rate; changing salt concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15832,12 +15832,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased insect movement rate after warming the air while holding light constant?",
       "choices": [
-        "Neither model",
-        "Model A only",
         "Both models",
-        "Model B only"
+        "Model B only",
+        "Neither model",
+        "Model A only"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Only Model A assigns a positive effect to air temperature. Model B predicts no effect from this change.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15846,12 +15846,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased insect movement rate after increasing light while holding air temperature constant?",
       "choices": [
+        "Model B only",
         "Both models",
         "Neither model",
-        "Model B only",
         "Model A only"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Only Model B assigns a positive effect to light intensity. Model A predicts no effect from this change.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15860,12 +15860,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased insect movement rate when both air temperature and light intensity increase?",
       "choices": [
+        "Model B only",
         "Neither model",
         "Both models",
-        "Model A only",
-        "Model B only"
+        "Model A only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A predicts an increase because air temperature increases; Model B predicts an increase because light intensity increases.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15874,12 +15874,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged insect movement rate when only air temperature increases?",
       "choices": [
+        "Neither model",
         "Model B only",
-        "Model A only",
         "Both models",
-        "Neither model"
+        "Model A only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Model B states that changing air temperature has no effect.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15890,10 +15890,10 @@ var bank = {
       "choices": [
         "Neither model",
         "Model B only",
-        "Model A only",
-        "Both models"
+        "Both models",
+        "Model A only"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Model A states that changing light intensity has no effect.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15902,12 +15902,12 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
-        "Increase air temperature while holding light intensity constant.",
-        "Change several uncontrolled conditions simultaneously.",
+        "Repeat the baseline condition without changing anything.",
         "Increase air temperature and light intensity simultaneously.",
-        "Repeat the baseline condition without changing anything."
+        "Change several uncontrolled conditions simultaneously.",
+        "Increase air temperature while holding light intensity constant."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The models predict different outcomes when air temperature alone changes. Changing both together would make both predict an increase.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15916,12 +15916,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, warming the air while holding light constant caused a reproducible increase in insect movement rate. How does this result compare with the models?",
       "choices": [
-        "It conflicts with both models.",
-        "It supports Model B and conflicts with Model A.",
         "It cannot distinguish the models because both predict an increase.",
-        "It supports Model A and conflicts with Model B."
+        "It conflicts with both models.",
+        "It supports Model A and conflicts with Model B.",
+        "It supports Model B and conflicts with Model A."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only air temperature changes.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15932,10 +15932,10 @@ var bank = {
       "choices": [
         "It conflicts with both models.",
         "It supports Model A and conflicts with Model B.",
-        "It supports Model B and conflicts with Model A.",
-        "It cannot distinguish the models because both predict an increase."
+        "It cannot distinguish the models because both predict an increase.",
+        "It supports Model B and conflicts with Model A."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only light intensity changes.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15944,12 +15944,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either air temperature alone or light intensity alone increases insect movement rate. Which model, as stated, accounts for both findings?",
       "choices": [
-        "Model A only",
         "Neither model",
         "Model B only",
-        "Both models"
+        "Both models",
+        "Model A only"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15958,12 +15958,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must light intensity be held constant when testing the effect of air temperature?",
       "choices": [
-        "To avoid confusing the effect of air temperature with a possible effect of light intensity.",
-        "To make repeated measurements unnecessary.",
         "To guarantee that Model A is true.",
-        "To prevent measuring insect movement rate."
+        "To avoid confusing the effect of air temperature with a possible effect of light intensity.",
+        "To prevent measuring insect movement rate.",
+        "To make repeated measurements unnecessary."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Insect activity. Two researchers propose models for insect movement rate over a specified, moderate range of conditions. Model A: increasing air temperature increases insect movement rate; changing light intensity has no effect. Model B: increasing light intensity increases insect movement rate; changing air temperature has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -15972,10 +15972,10 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased dissolved oxygen concentration after increasing water movement without adding plants?",
       "choices": [
-        "Neither model",
-        "Model A only",
         "Both models",
-        "Model B only"
+        "Model A only",
+        "Model B only",
+        "Neither model"
       ],
       "answer": 1,
       "explanation": "Only Model A assigns a positive effect to water movement. Model B predicts no effect from this change.",
@@ -15986,12 +15986,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased dissolved oxygen concentration after adding plants without changing water movement?",
       "choices": [
-        "Model B only",
-        "Both models",
         "Neither model",
-        "Model A only"
+        "Model A only",
+        "Model B only",
+        "Both models"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Only Model B assigns a positive effect to number of aquatic plants. Model A predicts no effect from this change.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16000,12 +16000,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased dissolved oxygen concentration when both water movement and number of aquatic plants increase?",
       "choices": [
-        "Model B only",
-        "Neither model",
         "Model A only",
-        "Both models"
+        "Model B only",
+        "Both models",
+        "Neither model"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Model A predicts an increase because water movement increases; Model B predicts an increase because number of aquatic plants increases.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16014,12 +16014,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged dissolved oxygen concentration when only water movement increases?",
       "choices": [
-        "Neither model",
-        "Both models",
         "Model A only",
-        "Model B only"
+        "Both models",
+        "Model B only",
+        "Neither model"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Model B states that changing water movement has no effect.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16028,12 +16028,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged dissolved oxygen concentration when only number of aquatic plants increases?",
       "choices": [
+        "Neither model",
         "Model B only",
         "Model A only",
-        "Neither model",
         "Both models"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A states that changing number of aquatic plants has no effect.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16042,12 +16042,12 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
+        "Repeat the baseline condition without changing anything.",
         "Change several uncontrolled conditions simultaneously.",
-        "Increase water movement while holding number of aquatic plants constant.",
         "Increase water movement and number of aquatic plants simultaneously.",
-        "Repeat the baseline condition without changing anything."
+        "Increase water movement while holding number of aquatic plants constant."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The models predict different outcomes when water movement alone changes. Changing both together would make both predict an increase.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16056,12 +16056,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, increasing water movement without adding plants caused a reproducible increase in dissolved oxygen concentration. How does this result compare with the models?",
       "choices": [
+        "It supports Model B and conflicts with Model A.",
         "It supports Model A and conflicts with Model B.",
         "It cannot distinguish the models because both predict an increase.",
-        "It conflicts with both models.",
-        "It supports Model B and conflicts with Model A."
+        "It conflicts with both models."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only water movement changes.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16070,12 +16070,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, adding plants without changing water movement caused a reproducible increase in dissolved oxygen concentration. How does this result compare with the models?",
       "choices": [
+        "It supports Model B and conflicts with Model A.",
         "It cannot distinguish the models because both predict an increase.",
         "It conflicts with both models.",
-        "It supports Model A and conflicts with Model B.",
-        "It supports Model B and conflicts with Model A."
+        "It supports Model A and conflicts with Model B."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only number of aquatic plants changes.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16084,9 +16084,9 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either water movement alone or number of aquatic plants alone increases dissolved oxygen concentration. Which model, as stated, accounts for both findings?",
       "choices": [
+        "Model A only",
         "Both models",
         "Model B only",
-        "Model A only",
         "Neither model"
       ],
       "answer": 3,
@@ -16098,12 +16098,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must number of aquatic plants be held constant when testing the effect of water movement?",
       "choices": [
-        "To avoid confusing the effect of water movement with a possible effect of number of aquatic plants.",
         "To make repeated measurements unnecessary.",
+        "To avoid confusing the effect of water movement with a possible effect of number of aquatic plants.",
         "To prevent measuring dissolved oxygen concentration.",
         "To guarantee that Model A is true."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Pond oxygen. Two researchers propose models for dissolved oxygen concentration over a specified, moderate range of conditions. Model A: increasing water movement increases dissolved oxygen concentration; changing number of aquatic plants has no effect. Model B: increasing number of aquatic plants increases dissolved oxygen concentration; changing water movement has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16112,12 +16112,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased crystal growth rate after increasing solute concentration at a fixed cooling rate?",
       "choices": [
-        "Both models",
-        "Model A only",
+        "Model B only",
         "Neither model",
-        "Model B only"
+        "Model A only",
+        "Both models"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Only Model A assigns a positive effect to solute concentration. Model B predicts no effect from this change.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16126,12 +16126,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased crystal growth rate after increasing cooling rate at a fixed solute concentration?",
       "choices": [
+        "Neither model",
         "Model A only",
-        "Model B only",
         "Both models",
-        "Neither model"
+        "Model B only"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Only Model B assigns a positive effect to cooling rate. Model A predicts no effect from this change.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16140,10 +16140,10 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased crystal growth rate when both solute concentration and cooling rate increase?",
       "choices": [
-        "Model A only",
+        "Model B only",
         "Neither model",
         "Both models",
-        "Model B only"
+        "Model A only"
       ],
       "answer": 2,
       "explanation": "Model A predicts an increase because solute concentration increases; Model B predicts an increase because cooling rate increases.",
@@ -16155,9 +16155,9 @@ var bank = {
       "prompt": "Which model predicts unchanged crystal growth rate when only solute concentration increases?",
       "choices": [
         "Both models",
-        "Model A only",
+        "Neither model",
         "Model B only",
-        "Neither model"
+        "Model A only"
       ],
       "answer": 2,
       "explanation": "Model B states that changing solute concentration has no effect.",
@@ -16168,12 +16168,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged crystal growth rate when only cooling rate increases?",
       "choices": [
-        "Model A only",
-        "Model B only",
+        "Neither model",
         "Both models",
-        "Neither model"
+        "Model B only",
+        "Model A only"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Model A states that changing cooling rate has no effect.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16182,12 +16182,12 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
+        "Increase solute concentration while holding cooling rate constant.",
         "Change several uncontrolled conditions simultaneously.",
         "Increase solute concentration and cooling rate simultaneously.",
-        "Repeat the baseline condition without changing anything.",
-        "Increase solute concentration while holding cooling rate constant."
+        "Repeat the baseline condition without changing anything."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The models predict different outcomes when solute concentration alone changes. Changing both together would make both predict an increase.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16196,12 +16196,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, increasing solute concentration at a fixed cooling rate caused a reproducible increase in crystal growth rate. How does this result compare with the models?",
       "choices": [
-        "It cannot distinguish the models because both predict an increase.",
         "It supports Model B and conflicts with Model A.",
-        "It supports Model A and conflicts with Model B.",
-        "It conflicts with both models."
+        "It cannot distinguish the models because both predict an increase.",
+        "It conflicts with both models.",
+        "It supports Model A and conflicts with Model B."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only solute concentration changes.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16211,9 +16211,9 @@ var bank = {
       "prompt": "In a controlled experiment, increasing cooling rate at a fixed solute concentration caused a reproducible increase in crystal growth rate. How does this result compare with the models?",
       "choices": [
         "It conflicts with both models.",
-        "It cannot distinguish the models because both predict an increase.",
+        "It supports Model A and conflicts with Model B.",
         "It supports Model B and conflicts with Model A.",
-        "It supports Model A and conflicts with Model B."
+        "It cannot distinguish the models because both predict an increase."
       ],
       "answer": 2,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only cooling rate changes.",
@@ -16224,12 +16224,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either solute concentration alone or cooling rate alone increases crystal growth rate. Which model, as stated, accounts for both findings?",
       "choices": [
-        "Neither model",
         "Model A only",
-        "Model B only",
-        "Both models"
+        "Both models",
+        "Neither model",
+        "Model B only"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16238,12 +16238,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must cooling rate be held constant when testing the effect of solute concentration?",
       "choices": [
-        "To make repeated measurements unnecessary.",
         "To prevent measuring crystal growth rate.",
         "To guarantee that Model A is true.",
-        "To avoid confusing the effect of solute concentration with a possible effect of cooling rate."
+        "To avoid confusing the effect of solute concentration with a possible effect of cooling rate.",
+        "To make repeated measurements unnecessary."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Crystal growth. Two researchers propose models for crystal growth rate over a specified, moderate range of conditions. Model A: increasing solute concentration increases crystal growth rate; changing cooling rate has no effect. Model B: increasing cooling rate increases crystal growth rate; changing solute concentration has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16254,10 +16254,10 @@ var bank = {
       "choices": [
         "Both models",
         "Model B only",
-        "Model A only",
-        "Neither model"
+        "Neither model",
+        "Model A only"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Only Model A assigns a positive effect to clay proportion. Model B predicts no effect from this change.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16266,12 +16266,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased mass of water retained after increasing organic matter while keeping clay constant?",
       "choices": [
-        "Neither model",
         "Model B only",
-        "Both models",
-        "Model A only"
+        "Model A only",
+        "Neither model",
+        "Both models"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Only Model B assigns a positive effect to organic matter proportion. Model A predicts no effect from this change.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16280,12 +16280,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased mass of water retained when both clay proportion and organic matter proportion increase?",
       "choices": [
-        "Model B only",
-        "Model A only",
         "Neither model",
-        "Both models"
+        "Both models",
+        "Model A only",
+        "Model B only"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model A predicts an increase because clay proportion increases; Model B predicts an increase because organic matter proportion increases.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16294,12 +16294,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged mass of water retained when only clay proportion increases?",
       "choices": [
-        "Model B only",
         "Model A only",
-        "Neither model",
-        "Both models"
+        "Both models",
+        "Model B only",
+        "Neither model"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Model B states that changing clay proportion has no effect.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16309,11 +16309,11 @@ var bank = {
       "prompt": "Which model predicts unchanged mass of water retained when only organic matter proportion increases?",
       "choices": [
         "Model B only",
+        "Model A only",
         "Both models",
-        "Neither model",
-        "Model A only"
+        "Neither model"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model A states that changing organic matter proportion has no effect.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16338,10 +16338,10 @@ var bank = {
       "choices": [
         "It conflicts with both models.",
         "It supports Model B and conflicts with Model A.",
-        "It supports Model A and conflicts with Model B.",
-        "It cannot distinguish the models because both predict an increase."
+        "It cannot distinguish the models because both predict an increase.",
+        "It supports Model A and conflicts with Model B."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only clay proportion changes.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16350,12 +16350,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, increasing organic matter while keeping clay constant caused a reproducible increase in mass of water retained. How does this result compare with the models?",
       "choices": [
+        "It conflicts with both models.",
         "It supports Model B and conflicts with Model A.",
-        "It supports Model A and conflicts with Model B.",
         "It cannot distinguish the models because both predict an increase.",
-        "It conflicts with both models."
+        "It supports Model A and conflicts with Model B."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only organic matter proportion changes.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16364,12 +16364,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either clay proportion alone or organic matter proportion alone increases mass of water retained. Which model, as stated, accounts for both findings?",
       "choices": [
-        "Model B only",
         "Both models",
         "Neither model",
+        "Model B only",
         "Model A only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16378,12 +16378,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must organic matter proportion be held constant when testing the effect of clay proportion?",
       "choices": [
-        "To avoid confusing the effect of clay proportion with a possible effect of organic matter proportion.",
+        "To prevent measuring mass of water retained.",
         "To guarantee that Model A is true.",
         "To make repeated measurements unnecessary.",
-        "To prevent measuring mass of water retained."
+        "To avoid confusing the effect of clay proportion with a possible effect of organic matter proportion."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Soil water retention. Two researchers propose models for mass of water retained over a specified, moderate range of conditions. Model A: increasing clay proportion increases mass of water retained; changing organic matter proportion has no effect. Model B: increasing organic matter proportion increases mass of water retained; changing clay proportion has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16392,12 +16392,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased leaf water loss rate after increasing wind speed at a fixed air temperature?",
       "choices": [
-        "Model B only",
-        "Both models",
         "Model A only",
-        "Neither model"
+        "Both models",
+        "Neither model",
+        "Model B only"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Only Model A assigns a positive effect to wind speed. Model B predicts no effect from this change.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16408,8 +16408,8 @@ var bank = {
       "choices": [
         "Neither model",
         "Model B only",
-        "Model A only",
-        "Both models"
+        "Both models",
+        "Model A only"
       ],
       "answer": 1,
       "explanation": "Only Model B assigns a positive effect to air temperature. Model A predicts no effect from this change.",
@@ -16420,12 +16420,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased leaf water loss rate when both wind speed and air temperature increase?",
       "choices": [
-        "Neither model",
-        "Both models",
         "Model B only",
-        "Model A only"
+        "Neither model",
+        "Model A only",
+        "Both models"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Model A predicts an increase because wind speed increases; Model B predicts an increase because air temperature increases.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16435,11 +16435,11 @@ var bank = {
       "prompt": "Which model predicts unchanged leaf water loss rate when only wind speed increases?",
       "choices": [
         "Neither model",
-        "Model B only",
         "Both models",
-        "Model A only"
+        "Model A only",
+        "Model B only"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Model B states that changing wind speed has no effect.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16449,11 +16449,11 @@ var bank = {
       "prompt": "Which model predicts unchanged leaf water loss rate when only air temperature increases?",
       "choices": [
         "Model B only",
-        "Neither model",
         "Model A only",
-        "Both models"
+        "Both models",
+        "Neither model"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Model A states that changing air temperature has no effect.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16462,12 +16462,12 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
-        "Increase wind speed and air temperature simultaneously.",
+        "Increase wind speed while holding air temperature constant.",
         "Repeat the baseline condition without changing anything.",
-        "Change several uncontrolled conditions simultaneously.",
-        "Increase wind speed while holding air temperature constant."
+        "Increase wind speed and air temperature simultaneously.",
+        "Change several uncontrolled conditions simultaneously."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The models predict different outcomes when wind speed alone changes. Changing both together would make both predict an increase.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16476,12 +16476,12 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, increasing wind speed at a fixed air temperature caused a reproducible increase in leaf water loss rate. How does this result compare with the models?",
       "choices": [
-        "It supports Model B and conflicts with Model A.",
-        "It supports Model A and conflicts with Model B.",
+        "It cannot distinguish the models because both predict an increase.",
         "It conflicts with both models.",
-        "It cannot distinguish the models because both predict an increase."
+        "It supports Model A and conflicts with Model B.",
+        "It supports Model B and conflicts with Model A."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only wind speed changes.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16491,11 +16491,11 @@ var bank = {
       "prompt": "In a controlled experiment, increasing air temperature at a fixed wind speed caused a reproducible increase in leaf water loss rate. How does this result compare with the models?",
       "choices": [
         "It cannot distinguish the models because both predict an increase.",
-        "It conflicts with both models.",
+        "It supports Model B and conflicts with Model A.",
         "It supports Model A and conflicts with Model B.",
-        "It supports Model B and conflicts with Model A."
+        "It conflicts with both models."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only air temperature changes.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16504,12 +16504,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either wind speed alone or air temperature alone increases leaf water loss rate. Which model, as stated, accounts for both findings?",
       "choices": [
-        "Model A only",
         "Model B only",
+        "Neither model",
         "Both models",
-        "Neither model"
+        "Model A only"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16518,12 +16518,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must air temperature be held constant when testing the effect of wind speed?",
       "choices": [
-        "To guarantee that Model A is true.",
-        "To make repeated measurements unnecessary.",
+        "To prevent measuring leaf water loss rate.",
         "To avoid confusing the effect of wind speed with a possible effect of air temperature.",
-        "To prevent measuring leaf water loss rate."
+        "To guarantee that Model A is true.",
+        "To make repeated measurements unnecessary."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Leaf water loss. Two researchers propose models for leaf water loss rate over a specified, moderate range of conditions. Model A: increasing wind speed increases leaf water loss rate; changing air temperature has no effect. Model B: increasing air temperature increases leaf water loss rate; changing wind speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16532,12 +16532,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased bacterial growth rate after adding nutrients at a fixed temperature?",
       "choices": [
-        "Model A only",
-        "Neither model",
         "Both models",
-        "Model B only"
+        "Neither model",
+        "Model B only",
+        "Model A only"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Only Model A assigns a positive effect to nutrient availability. Model B predicts no effect from this change.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16546,12 +16546,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased bacterial growth rate after raising temperature at fixed nutrient availability?",
       "choices": [
-        "Both models",
-        "Model A only",
+        "Neither model",
         "Model B only",
-        "Neither model"
+        "Both models",
+        "Model A only"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Only Model B assigns a positive effect to temperature. Model A predicts no effect from this change.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16560,12 +16560,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased bacterial growth rate when both nutrient availability and temperature increase?",
       "choices": [
+        "Neither model",
         "Model A only",
         "Both models",
-        "Model B only",
-        "Neither model"
+        "Model B only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A predicts an increase because nutrient availability increases; Model B predicts an increase because temperature increases.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16574,12 +16574,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged bacterial growth rate when only nutrient availability increases?",
       "choices": [
-        "Model B only",
-        "Model A only",
         "Neither model",
+        "Model A only",
+        "Model B only",
         "Both models"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Model B states that changing nutrient availability has no effect.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16588,12 +16588,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged bacterial growth rate when only temperature increases?",
       "choices": [
-        "Both models",
         "Model B only",
-        "Neither model",
-        "Model A only"
+        "Model A only",
+        "Both models",
+        "Neither model"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model A states that changing temperature has no effect.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16602,10 +16602,10 @@ var bank = {
       "skill": "Distinguish hypotheses",
       "prompt": "Which experiment most directly distinguishes the two models?",
       "choices": [
+        "Increase nutrient availability and temperature simultaneously.",
         "Change several uncontrolled conditions simultaneously.",
-        "Repeat the baseline condition without changing anything.",
         "Increase nutrient availability while holding temperature constant.",
-        "Increase nutrient availability and temperature simultaneously."
+        "Repeat the baseline condition without changing anything."
       ],
       "answer": 2,
       "explanation": "The models predict different outcomes when nutrient availability alone changes. Changing both together would make both predict an increase.",
@@ -16617,11 +16617,11 @@ var bank = {
       "prompt": "In a controlled experiment, adding nutrients at a fixed temperature caused a reproducible increase in bacterial growth rate. How does this result compare with the models?",
       "choices": [
         "It supports Model B and conflicts with Model A.",
+        "It cannot distinguish the models because both predict an increase.",
         "It supports Model A and conflicts with Model B.",
-        "It conflicts with both models.",
-        "It cannot distinguish the models because both predict an increase."
+        "It conflicts with both models."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only nutrient availability changes.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16630,10 +16630,10 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, raising temperature at fixed nutrient availability caused a reproducible increase in bacterial growth rate. How does this result compare with the models?",
       "choices": [
-        "It supports Model A and conflicts with Model B.",
+        "It conflicts with both models.",
         "It cannot distinguish the models because both predict an increase.",
         "It supports Model B and conflicts with Model A.",
-        "It conflicts with both models."
+        "It supports Model A and conflicts with Model B."
       ],
       "answer": 2,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only temperature changes.",
@@ -16644,12 +16644,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either nutrient availability alone or temperature alone increases bacterial growth rate. Which model, as stated, accounts for both findings?",
       "choices": [
-        "Model A only",
-        "Neither model",
         "Model B only",
-        "Both models"
+        "Both models",
+        "Model A only",
+        "Neither model"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Each model claims that one of the two variables has no effect. Separate positive effects of both variables contradict that part of each model.",
       "context": "Bacterial growth. Two researchers propose models for bacterial growth rate over a specified, moderate range of conditions. Model A: increasing nutrient availability increases bacterial growth rate; changing temperature has no effect. Model B: increasing temperature increases bacterial growth rate; changing nutrient availability has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16659,9 +16659,9 @@ var bank = {
       "prompt": "Why must temperature be held constant when testing the effect of nutrient availability?",
       "choices": [
         "To guarantee that Model A is true.",
-        "To prevent measuring bacterial growth rate.",
+        "To make repeated measurements unnecessary.",
         "To avoid confusing the effect of nutrient availability with a possible effect of temperature.",
-        "To make repeated measurements unnecessary."
+        "To prevent measuring bacterial growth rate."
       ],
       "answer": 2,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
@@ -16672,12 +16672,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased mass of sediment transported after increasing water speed at fixed water volume?",
       "choices": [
-        "Model A only",
+        "Neither model",
         "Model B only",
-        "Both models",
-        "Neither model"
+        "Model A only",
+        "Both models"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Only Model A assigns a positive effect to water speed. Model B predicts no effect from this change.",
       "context": "Sediment transport. Two researchers propose models for mass of sediment transported over a specified, moderate range of conditions. Model A: increasing water speed increases mass of sediment transported; changing water volume has no effect. Model B: increasing water volume increases mass of sediment transported; changing water speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16687,11 +16687,11 @@ var bank = {
       "prompt": "Which model predicts increased mass of sediment transported after increasing water volume at fixed water speed?",
       "choices": [
         "Both models",
+        "Neither model",
         "Model A only",
-        "Model B only",
-        "Neither model"
+        "Model B only"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Only Model B assigns a positive effect to water volume. Model A predicts no effect from this change.",
       "context": "Sediment transport. Two researchers propose models for mass of sediment transported over a specified, moderate range of conditions. Model A: increasing water speed increases mass of sediment transported; changing water volume has no effect. Model B: increasing water volume increases mass of sediment transported; changing water speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16700,9 +16700,9 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts increased mass of sediment transported when both water speed and water volume increase?",
       "choices": [
+        "Model A only",
         "Neither model",
         "Model B only",
-        "Model A only",
         "Both models"
       ],
       "answer": 3,
@@ -16714,12 +16714,12 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Which model predicts unchanged mass of sediment transported when only water speed increases?",
       "choices": [
-        "Both models",
         "Model A only",
+        "Model B only",
         "Neither model",
-        "Model B only"
+        "Both models"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Model B states that changing water speed has no effect.",
       "context": "Sediment transport. Two researchers propose models for mass of sediment transported over a specified, moderate range of conditions. Model A: increasing water speed increases mass of sediment transported; changing water volume has no effect. Model B: increasing water volume increases mass of sediment transported; changing water speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16729,11 +16729,11 @@ var bank = {
       "prompt": "Which model predicts unchanged mass of sediment transported when only water volume increases?",
       "choices": [
         "Both models",
-        "Model A only",
         "Neither model",
-        "Model B only"
+        "Model B only",
+        "Model A only"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Model A states that changing water volume has no effect.",
       "context": "Sediment transport. Two researchers propose models for mass of sediment transported over a specified, moderate range of conditions. Model A: increasing water speed increases mass of sediment transported; changing water volume has no effect. Model B: increasing water volume increases mass of sediment transported; changing water speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16757,9 +16757,9 @@ var bank = {
       "prompt": "In a controlled experiment, increasing water speed at fixed water volume caused a reproducible increase in mass of sediment transported. How does this result compare with the models?",
       "choices": [
         "It supports Model A and conflicts with Model B.",
-        "It conflicts with both models.",
         "It supports Model B and conflicts with Model A.",
-        "It cannot distinguish the models because both predict an increase."
+        "It cannot distinguish the models because both predict an increase.",
+        "It conflicts with both models."
       ],
       "answer": 0,
       "explanation": "Model A predicts this increase, whereas Model B predicts no change when only water speed changes.",
@@ -16770,10 +16770,10 @@ var bank = {
       "skill": "Evaluate evidence",
       "prompt": "In a controlled experiment, increasing water volume at fixed water speed caused a reproducible increase in mass of sediment transported. How does this result compare with the models?",
       "choices": [
-        "It cannot distinguish the models because both predict an increase.",
+        "It conflicts with both models.",
         "It supports Model B and conflicts with Model A.",
         "It supports Model A and conflicts with Model B.",
-        "It conflicts with both models."
+        "It cannot distinguish the models because both predict an increase."
       ],
       "answer": 1,
       "explanation": "Model B predicts this increase, whereas Model A predicts no change when only water volume changes.",
@@ -16784,9 +16784,9 @@ var bank = {
       "skill": "Compare models",
       "prompt": "Experiments find that increasing either water speed alone or water volume alone increases mass of sediment transported. Which model, as stated, accounts for both findings?",
       "choices": [
+        "Both models",
         "Model B only",
         "Model A only",
-        "Both models",
         "Neither model"
       ],
       "answer": 3,
@@ -16798,12 +16798,12 @@ var bank = {
       "skill": "Control variables",
       "prompt": "Why must water volume be held constant when testing the effect of water speed?",
       "choices": [
+        "To prevent measuring mass of sediment transported.",
         "To avoid confusing the effect of water speed with a possible effect of water volume.",
         "To make repeated measurements unnecessary.",
-        "To prevent measuring mass of sediment transported.",
         "To guarantee that Model A is true."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Holding other potentially influential factors constant helps isolate the variable being tested; it does not predetermine which model is correct.",
       "context": "Sediment transport. Two researchers propose models for mass of sediment transported over a specified, moderate range of conditions. Model A: increasing water speed increases mass of sediment transported; changing water volume has no effect. Model B: increasing water volume increases mass of sediment transported; changing water speed has no effect. All predictions apply only within this range; all other conditions are held constant."
     },
@@ -16812,12 +16812,12 @@ var bank = {
       "skill": "Factorial table reading",
       "prompt": "In film drying, what response was measured with B alone?",
       "choices": [
-        "22",
-        "27",
         "25",
-        "37"
+        "27",
+        "37",
+        "22"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The B-only row reports 25.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -16852,12 +16852,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "Neither factor",
         "B only",
+        "Neither factor",
         "A and B",
         "A only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -16932,12 +16932,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
-        "7",
+        "3",
         "5",
-        "8",
-        "3"
+        "7",
+        "8"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Subtract the neither-factor value from B only: 25 - 22 = 3.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -16972,12 +16972,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
-        "A and B",
         "B only",
-        "Neither",
-        "A only"
+        "A only",
+        "A and B",
+        "Neither"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The combined treatment has the largest value, 37.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17014,8 +17014,8 @@ var bank = {
       "choices": [
         "A only versus A and B",
         "Neither versus A and B",
-        "Neither versus A only",
-        "A only versus B only"
+        "A only versus B only",
+        "Neither versus A only"
       ],
       "answer": 0,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
@@ -17052,12 +17052,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
+        "4",
         "10",
-        "20",
         "5",
-        "4"
+        "20"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17092,12 +17092,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
-        "5",
         "15",
         "10",
-        "59"
+        "59",
+        "5"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The range is largest minus smallest: 37 - 22 = 15.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17132,12 +17132,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To prevent sample amount from confounding treatment comparisons.",
+        "To make a baseline group unnecessary.",
         "To force the combined treatment to have the largest response.",
-        "To ensure that every individual trial has the same value.",
-        "To make a baseline group unnecessary."
+        "To prevent sample amount from confounding treatment comparisons.",
+        "To ensure that every individual trial has the same value."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17173,8 +17173,8 @@ var bank = {
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
         "A",
-        "B",
         "Neither changes the response.",
+        "B",
         "They give equal increases."
       ],
       "answer": 0,
@@ -17212,12 +17212,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "5",
-        "3",
         "15",
-        "12"
+        "3",
+        "12",
+        "5"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Compare the combined group with B only: 37 - 25 = 12. This is conditional on B being present.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17252,12 +17252,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "7",
         "12",
-        "3",
-        "5"
+        "5",
+        "7",
+        "3"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A’s effect with B is 37-25=12; without B it is 27-22=5. Their difference is 7.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17292,9 +17292,9 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
-        "45",
         "37",
         "52",
+        "45",
         "30"
       ],
       "answer": 3,
@@ -17333,9 +17333,9 @@ var bank = {
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
         "3",
-        "12",
+        "5",
         "7",
-        "5"
+        "12"
       ],
       "answer": 2,
       "explanation": "The additive prediction is 30; the observed combined response is 37. The residual is 7.",
@@ -17372,10 +17372,10 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
+        "5/12",
         "12/3",
-        "37/27",
         "12/5",
-        "5/12"
+        "37/27"
       ],
       "answer": 2,
       "explanation": "The conditional effect is 12 and the isolated effect is 5, giving (12)/(5). The response ratio is not the effect ratio.",
@@ -17412,8 +17412,8 @@ var bank = {
       "skill": "Necessary assumptions",
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
-        "That the largest listed mean is the combined group.",
         "That the table contains exactly four means.",
+        "That the largest listed mean is the combined group.",
         "A response model connecting factor settings to the outcome.",
         "That five trials were performed per group."
       ],
@@ -17452,12 +17452,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
-        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
-        "All five trial values in each group must equal its mean.",
+        "Any interaction must be a measurement error.",
         "Every pair of groups must differ significantly.",
-        "Any interaction must be a measurement error."
+        "All five trial values in each group must equal its mean.",
+        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17492,12 +17492,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
-        "Declare an interaction because the combined mean is largest.",
-        "Delete the baseline and keep the combined measurement.",
         "Repeat the combined condition at the same duration as the other groups.",
+        "Delete the baseline and keep the combined measurement.",
+        "Declare an interaction because the combined mean is largest.",
         "Double the response values for all other groups without testing."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17532,12 +17532,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "The two changes are equal.",
-        "Their signs must be opposite.",
         "The first is zero and the second is positive.",
-        "The first is twice the second."
+        "The first is twice the second.",
+        "The two changes are equal.",
+        "Their signs must be opposite."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 7. This equality follows algebraically from the same four values.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17573,11 +17573,11 @@ var bank = {
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
         "Both factors work alone, but their combination returns the response to baseline.",
-        "Neither factor works alone; only the combination changes the response.",
         "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
-        "A raises the response while B lowers it, regardless of the other factor."
+        "A raises the response while B lowers it, regardless of the other factor.",
+        "Neither factor works alone; only the combination changes the response."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Isolated gains are 5 and 3; their sum is 8. The combined gain is 15, which exceeds that sum by 7.",
       "context": "Film drying. Investigators tested airflow (factor A) and heater (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of dry film mass (g) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17652,12 +17652,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "A and B",
-        "B only",
+        "A only",
         "Neither factor",
-        "A only"
+        "B only",
+        "A and B"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17692,10 +17692,10 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
-        "4",
         "10",
+        "9",
         "6",
-        "9"
+        "4"
       ],
       "answer": 2,
       "explanation": "Subtract the neither-factor value from A only: 30 - 24 = 6.",
@@ -17732,8 +17732,8 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
-        "10",
         "9",
+        "10",
         "6",
         "4"
       ],
@@ -17772,12 +17772,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
+        "B only",
         "A and B",
         "Neither",
-        "A only",
-        "B only"
+        "A only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The combined treatment has the largest value, 43.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17812,12 +17812,12 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
+        "A only versus A and B",
         "Neither versus A and B",
         "A only versus B only",
-        "A only versus A and B",
         "Neither versus A only"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17852,12 +17852,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
-        "4",
         "10",
-        "20",
-        "5"
+        "5",
+        "4",
+        "20"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17893,11 +17893,11 @@ var bank = {
       "prompt": "What is the range of the four reported group means?",
       "choices": [
         "13",
-        "6",
         "67",
-        "19"
+        "19",
+        "6"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The range is largest minus smallest: 43 - 24 = 19.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17932,12 +17932,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To prevent sample amount from confounding treatment comparisons.",
         "To ensure that every individual trial has the same value.",
         "To force the combined treatment to have the largest response.",
+        "To prevent sample amount from confounding treatment comparisons.",
         "To make a baseline group unnecessary."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -17972,12 +17972,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "They give equal increases.",
         "Neither changes the response.",
-        "B",
-        "A"
+        "A",
+        "They give equal increases.",
+        "B"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A increases the response by 6, compared with 4 for B. Therefore A has the larger isolated increase.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18012,12 +18012,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "19",
-        "6",
         "4",
-        "15"
+        "15",
+        "6",
+        "19"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Compare the combined group with B only: 43 - 28 = 15. This is conditional on B being present.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18052,12 +18052,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "6",
-        "15",
+        "9",
         "4",
-        "9"
+        "15",
+        "6"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A’s effect with B is 43-28=15; without B it is 30-24=6. Their difference is 9.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18094,8 +18094,8 @@ var bank = {
       "choices": [
         "34",
         "53",
-        "58",
-        "43"
+        "43",
+        "58"
       ],
       "answer": 0,
       "explanation": "Add the isolated gains to baseline: 24 + (30-24) + (28-24) = 34. Do not count baseline twice.",
@@ -18132,9 +18132,9 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
-        "6",
-        "15",
         "4",
+        "15",
+        "6",
         "9"
       ],
       "answer": 3,
@@ -18173,9 +18173,9 @@ var bank = {
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
         "15/6",
-        "43/30",
         "15/4",
-        "6/15"
+        "6/15",
+        "43/30"
       ],
       "answer": 0,
       "explanation": "The conditional effect is 15 and the isolated effect is 6, giving (15)/(6). The response ratio is not the effect ratio.",
@@ -18212,12 +18212,12 @@ var bank = {
       "skill": "Necessary assumptions",
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
-        "A response model connecting factor settings to the outcome.",
-        "That five trials were performed per group.",
         "That the table contains exactly four means.",
-        "That the largest listed mean is the combined group."
+        "That the largest listed mean is the combined group.",
+        "A response model connecting factor settings to the outcome.",
+        "That five trials were performed per group."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18252,12 +18252,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
+        "Every pair of groups must differ significantly.",
         "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
         "Any interaction must be a measurement error.",
-        "All five trial values in each group must equal its mean.",
-        "Every pair of groups must differ significantly."
+        "All five trial values in each group must equal its mean."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18292,10 +18292,10 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
-        "Declare an interaction because the combined mean is largest.",
+        "Delete the baseline and keep the combined measurement.",
         "Repeat the combined condition at the same duration as the other groups.",
-        "Double the response values for all other groups without testing.",
-        "Delete the baseline and keep the combined measurement."
+        "Declare an interaction because the combined mean is largest.",
+        "Double the response values for all other groups without testing."
       ],
       "answer": 1,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
@@ -18332,12 +18332,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "The first is zero and the second is positive.",
-        "The first is twice the second.",
         "The two changes are equal.",
-        "Their signs must be opposite."
+        "The first is twice the second.",
+        "Their signs must be opposite.",
+        "The first is zero and the second is positive."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 9. This equality follows algebraically from the same four values.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18372,12 +18372,12 @@ var bank = {
       "skill": "Synthesis of evidence",
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
-        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "Neither factor works alone; only the combination changes the response.",
+        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "Both factors work alone, but their combination returns the response to baseline.",
         "A raises the response while B lowers it, regardless of the other factor."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Isolated gains are 6 and 4; their sum is 10. The combined gain is 19, which exceeds that sum by 9.",
       "context": "Water filtration. Investigators tested fine mesh (factor A) and charcoal (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of particles removed (count) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18412,12 +18412,12 @@ var bank = {
       "skill": "Factorial table reading",
       "prompt": "In compost trial, what response was measured with B alone?",
       "choices": [
-        "31",
         "33",
         "49",
+        "31",
         "26"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "The B-only row reports 31.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18452,12 +18452,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "A and B",
         "B only",
-        "A only",
-        "Neither factor"
+        "A and B",
+        "Neither factor",
+        "A only"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18493,9 +18493,9 @@ var bank = {
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
         "7",
+        "5",
         "11",
-        "12",
-        "5"
+        "12"
       ],
       "answer": 0,
       "explanation": "Subtract the neither-factor value from A only: 33 - 26 = 7.",
@@ -18532,12 +18532,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
+        "7",
         "5",
         "12",
-        "7",
         "11"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Subtract the neither-factor value from B only: 31 - 26 = 5.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18573,11 +18573,11 @@ var bank = {
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
         "A only",
+        "Neither",
         "B only",
-        "A and B",
-        "Neither"
+        "A and B"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The combined treatment has the largest value, 49.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18612,12 +18612,12 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
-        "Neither versus A and B",
-        "A only versus A and B",
+        "A only versus B only",
         "Neither versus A only",
-        "A only versus B only"
+        "Neither versus A and B",
+        "A only versus A and B"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18652,12 +18652,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
+        "4",
         "20",
-        "5",
         "10",
-        "4"
+        "5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18693,11 +18693,11 @@ var bank = {
       "prompt": "What is the range of the four reported group means?",
       "choices": [
         "7",
+        "75",
         "23",
-        "16",
-        "75"
+        "16"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The range is largest minus smallest: 49 - 26 = 23.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18734,10 +18734,10 @@ var bank = {
       "choices": [
         "To force the combined treatment to have the largest response.",
         "To make a baseline group unnecessary.",
-        "To ensure that every individual trial has the same value.",
-        "To prevent sample amount from confounding treatment comparisons."
+        "To prevent sample amount from confounding treatment comparisons.",
+        "To ensure that every individual trial has the same value."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18772,12 +18772,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
+        "B",
         "They give equal increases.",
         "A",
-        "B",
         "Neither changes the response."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "A increases the response by 7, compared with 5 for B. Therefore A has the larger isolated increase.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18813,11 +18813,11 @@ var bank = {
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
         "7",
-        "5",
         "23",
-        "18"
+        "18",
+        "5"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Compare the combined group with B only: 49 - 31 = 18. This is conditional on B being present.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18852,9 +18852,9 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "18",
         "7",
         "5",
+        "18",
         "11"
       ],
       "answer": 3,
@@ -18892,12 +18892,12 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
-        "64",
         "49",
-        "61",
-        "38"
+        "64",
+        "38",
+        "61"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "Add the isolated gains to baseline: 26 + (33-26) + (31-26) = 38. Do not count baseline twice.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18933,11 +18933,11 @@ var bank = {
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
         "5",
-        "18",
         "11",
-        "7"
+        "7",
+        "18"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The additive prediction is 38; the observed combined response is 49. The residual is 11.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -18972,12 +18972,12 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
-        "7/18",
+        "18/7",
         "18/5",
-        "49/33",
-        "18/7"
+        "7/18",
+        "49/33"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The conditional effect is 18 and the isolated effect is 7, giving (18)/(7). The response ratio is not the effect ratio.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19014,8 +19014,8 @@ var bank = {
       "choices": [
         "A response model connecting factor settings to the outcome.",
         "That the table contains exactly four means.",
-        "That five trials were performed per group.",
-        "That the largest listed mean is the combined group."
+        "That the largest listed mean is the combined group.",
+        "That five trials were performed per group."
       ],
       "answer": 0,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
@@ -19052,12 +19052,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
-        "Any interaction must be a measurement error.",
         "All five trial values in each group must equal its mean.",
+        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
         "Every pair of groups must differ significantly.",
-        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone."
+        "Any interaction must be a measurement error."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19092,12 +19092,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
-        "Double the response values for all other groups without testing.",
-        "Delete the baseline and keep the combined measurement.",
         "Repeat the combined condition at the same duration as the other groups.",
+        "Delete the baseline and keep the combined measurement.",
+        "Double the response values for all other groups without testing.",
         "Declare an interaction because the combined mean is largest."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19132,12 +19132,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "The two changes are equal.",
         "Their signs must be opposite.",
-        "The first is twice the second.",
-        "The first is zero and the second is positive."
+        "The two changes are equal.",
+        "The first is zero and the second is positive.",
+        "The first is twice the second."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 11. This equality follows algebraically from the same four values.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19172,12 +19172,12 @@ var bank = {
       "skill": "Synthesis of evidence",
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
-        "Neither factor works alone; only the combination changes the response.",
-        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "A raises the response while B lowers it, regardless of the other factor.",
-        "Both factors work alone, but their combination returns the response to baseline."
+        "Both factors work alone, but their combination returns the response to baseline.",
+        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
+        "Neither factor works alone; only the combination changes the response."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Isolated gains are 7 and 5; their sum is 12. The combined gain is 23, which exceeds that sum by 11.",
       "context": "Compost trial. Investigators tested aeration (factor A) and added leaves (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of gas collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19212,12 +19212,12 @@ var bank = {
       "skill": "Factorial table reading",
       "prompt": "In surface coating, what response was measured with B alone?",
       "choices": [
+        "34",
         "55",
         "28",
-        "34",
         "36"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The B-only row reports 34.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19252,12 +19252,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "A only",
-        "B only",
+        "Neither factor",
         "A and B",
-        "Neither factor"
+        "A only",
+        "B only"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19293,11 +19293,11 @@ var bank = {
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
         "13",
-        "8",
         "14",
+        "8",
         "6"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Subtract the neither-factor value from A only: 36 - 28 = 8.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19333,9 +19333,9 @@ var bank = {
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
         "6",
-        "14",
+        "8",
         "13",
-        "8"
+        "14"
       ],
       "answer": 0,
       "explanation": "Subtract the neither-factor value from B only: 34 - 28 = 6.",
@@ -19372,12 +19372,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
+        "Neither",
         "A and B",
         "A only",
-        "B only",
-        "Neither"
+        "B only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The combined treatment has the largest value, 55.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19414,10 +19414,10 @@ var bank = {
       "choices": [
         "Neither versus A only",
         "Neither versus A and B",
-        "A only versus A and B",
-        "A only versus B only"
+        "A only versus B only",
+        "A only versus A and B"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19454,8 +19454,8 @@ var bank = {
       "choices": [
         "20",
         "4",
-        "5",
-        "10"
+        "10",
+        "5"
       ],
       "answer": 0,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
@@ -19492,12 +19492,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
-        "83",
-        "19",
         "27",
-        "8"
+        "83",
+        "8",
+        "19"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "The range is largest minus smallest: 55 - 28 = 27.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19532,12 +19532,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To force the combined treatment to have the largest response.",
-        "To prevent sample amount from confounding treatment comparisons.",
         "To ensure that every individual trial has the same value.",
-        "To make a baseline group unnecessary."
+        "To make a baseline group unnecessary.",
+        "To prevent sample amount from confounding treatment comparisons.",
+        "To force the combined treatment to have the largest response."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19572,10 +19572,10 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "They give equal increases.",
         "B",
+        "Neither changes the response.",
         "A",
-        "Neither changes the response."
+        "They give equal increases."
       ],
       "answer": 2,
       "explanation": "A increases the response by 8, compared with 6 for B. Therefore A has the larger isolated increase.",
@@ -19612,8 +19612,8 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "8",
         "27",
+        "8",
         "21",
         "6"
       ],
@@ -19652,12 +19652,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "8",
         "13",
-        "6",
-        "21"
+        "8",
+        "21",
+        "6"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "A’s effect with B is 55-34=21; without B it is 36-28=8. Their difference is 13.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19692,12 +19692,12 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
-        "55",
-        "70",
         "42",
+        "70",
+        "55",
         "69"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Add the isolated gains to baseline: 28 + (36-28) + (34-28) = 42. Do not count baseline twice.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19732,12 +19732,12 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
-        "21",
-        "8",
+        "6",
         "13",
-        "6"
+        "8",
+        "21"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The additive prediction is 42; the observed combined response is 55. The residual is 13.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19772,12 +19772,12 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
-        "21/8",
         "55/36",
+        "21/8",
         "21/6",
         "8/21"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The conditional effect is 21 and the isolated effect is 8, giving (21)/(8). The response ratio is not the effect ratio.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19812,12 +19812,12 @@ var bank = {
       "skill": "Necessary assumptions",
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
-        "That the largest listed mean is the combined group.",
-        "That five trials were performed per group.",
         "That the table contains exactly four means.",
-        "A response model connecting factor settings to the outcome."
+        "That five trials were performed per group.",
+        "A response model connecting factor settings to the outcome.",
+        "That the largest listed mean is the combined group."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19852,12 +19852,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
-        "Every pair of groups must differ significantly.",
-        "Any interaction must be a measurement error.",
         "All five trial values in each group must equal its mean.",
-        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone."
+        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
+        "Every pair of groups must differ significantly.",
+        "Any interaction must be a measurement error."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19893,11 +19893,11 @@ var bank = {
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
         "Delete the baseline and keep the combined measurement.",
+        "Double the response values for all other groups without testing.",
         "Declare an interaction because the combined mean is largest.",
-        "Repeat the combined condition at the same duration as the other groups.",
-        "Double the response values for all other groups without testing."
+        "Repeat the combined condition at the same duration as the other groups."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19932,12 +19932,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "Their signs must be opposite.",
-        "The first is zero and the second is positive.",
         "The first is twice the second.",
-        "The two changes are equal."
+        "The two changes are equal.",
+        "The first is zero and the second is positive.",
+        "Their signs must be opposite."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 13. This equality follows algebraically from the same four values.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -19972,12 +19972,12 @@ var bank = {
       "skill": "Synthesis of evidence",
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
+        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "A raises the response while B lowers it, regardless of the other factor.",
-        "Both factors work alone, but their combination returns the response to baseline.",
         "Neither factor works alone; only the combination changes the response.",
-        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains."
+        "Both factors work alone, but their combination returns the response to baseline."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Isolated gains are 8 and 6; their sum is 14. The combined gain is 27, which exceeds that sum by 13.",
       "context": "Surface coating. Investigators tested primer (factor A) and sealant (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of load before peeling (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20013,11 +20013,11 @@ var bank = {
       "prompt": "In root culture, what response was measured with B alone?",
       "choices": [
         "39",
-        "30",
         "61",
-        "37"
+        "37",
+        "30"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The B-only row reports 37.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20052,12 +20052,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "B only",
         "Neither factor",
         "A only",
+        "B only",
         "A and B"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20092,10 +20092,10 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
-        "15",
         "16",
+        "7",
         "9",
-        "7"
+        "15"
       ],
       "answer": 2,
       "explanation": "Subtract the neither-factor value from A only: 39 - 30 = 9.",
@@ -20132,12 +20132,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
-        "16",
-        "9",
         "7",
+        "9",
+        "16",
         "15"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Subtract the neither-factor value from B only: 37 - 30 = 7.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20174,10 +20174,10 @@ var bank = {
       "choices": [
         "Neither",
         "B only",
-        "A only",
-        "A and B"
+        "A and B",
+        "A only"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The combined treatment has the largest value, 61.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20212,12 +20212,12 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
-        "A only versus A and B",
         "Neither versus A only",
-        "Neither versus A and B",
-        "A only versus B only"
+        "A only versus A and B",
+        "A only versus B only",
+        "Neither versus A and B"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20252,12 +20252,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
-        "4",
-        "5",
+        "20",
         "10",
-        "20"
+        "5",
+        "4"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20292,12 +20292,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
-        "31",
         "91",
+        "22",
         "9",
-        "22"
+        "31"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The range is largest minus smallest: 61 - 30 = 31.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20332,12 +20332,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To make a baseline group unnecessary.",
-        "To ensure that every individual trial has the same value.",
         "To prevent sample amount from confounding treatment comparisons.",
-        "To force the combined treatment to have the largest response."
+        "To force the combined treatment to have the largest response.",
+        "To make a baseline group unnecessary.",
+        "To ensure that every individual trial has the same value."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20372,8 +20372,8 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "Neither changes the response.",
         "B",
+        "Neither changes the response.",
         "They give equal increases.",
         "A"
       ],
@@ -20412,12 +20412,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "7",
-        "24",
         "31",
-        "9"
+        "9",
+        "24",
+        "7"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Compare the combined group with B only: 61 - 37 = 24. This is conditional on B being present.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20452,12 +20452,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "7",
+        "15",
         "9",
         "24",
-        "15"
+        "7"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "A’s effect with B is 61-37=24; without B it is 39-30=9. Their difference is 15.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20492,12 +20492,12 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
+        "77",
         "46",
         "76",
-        "61",
-        "77"
+        "61"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Add the isolated gains to baseline: 30 + (39-30) + (37-30) = 46. Do not count baseline twice.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20534,8 +20534,8 @@ var bank = {
       "choices": [
         "24",
         "15",
-        "7",
-        "9"
+        "9",
+        "7"
       ],
       "answer": 1,
       "explanation": "The additive prediction is 46; the observed combined response is 61. The residual is 15.",
@@ -20572,10 +20572,10 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
-        "24/7",
         "61/39",
+        "9/24",
         "24/9",
-        "9/24"
+        "24/7"
       ],
       "answer": 2,
       "explanation": "The conditional effect is 24 and the isolated effect is 9, giving (24)/(9). The response ratio is not the effect ratio.",
@@ -20612,12 +20612,12 @@ var bank = {
       "skill": "Necessary assumptions",
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
-        "That the largest listed mean is the combined group.",
         "That five trials were performed per group.",
-        "That the table contains exactly four means.",
-        "A response model connecting factor settings to the outcome."
+        "A response model connecting factor settings to the outcome.",
+        "That the largest listed mean is the combined group.",
+        "That the table contains exactly four means."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20653,9 +20653,9 @@ var bank = {
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
         "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
+        "Every pair of groups must differ significantly.",
         "All five trial values in each group must equal its mean.",
-        "Any interaction must be a measurement error.",
-        "Every pair of groups must differ significantly."
+        "Any interaction must be a measurement error."
       ],
       "answer": 0,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
@@ -20693,9 +20693,9 @@ var bank = {
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
         "Repeat the combined condition at the same duration as the other groups.",
-        "Declare an interaction because the combined mean is largest.",
+        "Double the response values for all other groups without testing.",
         "Delete the baseline and keep the combined measurement.",
-        "Double the response values for all other groups without testing."
+        "Declare an interaction because the combined mean is largest."
       ],
       "answer": 0,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
@@ -20732,12 +20732,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "The first is twice the second.",
-        "The first is zero and the second is positive.",
+        "Their signs must be opposite.",
         "The two changes are equal.",
-        "Their signs must be opposite."
+        "The first is twice the second.",
+        "The first is zero and the second is positive."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 15. This equality follows algebraically from the same four values.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20772,12 +20772,12 @@ var bank = {
       "skill": "Synthesis of evidence",
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
-        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "Neither factor works alone; only the combination changes the response.",
+        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "Both factors work alone, but their combination returns the response to baseline.",
         "A raises the response while B lowers it, regardless of the other factor."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Isolated gains are 9 and 7; their sum is 16. The combined gain is 31, which exceeds that sum by 15.",
       "context": "Root culture. Investigators tested nutrient P (factor A) and nutrient Q (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of root length (mm) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20812,12 +20812,12 @@ var bank = {
       "skill": "Factorial table reading",
       "prompt": "In sound barrier, what response was measured with B alone?",
       "choices": [
-        "32",
-        "40",
         "42",
-        "67"
+        "67",
+        "40",
+        "32"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The B-only row reports 40.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20852,12 +20852,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "A only",
-        "Neither factor",
         "A and B",
-        "B only"
+        "B only",
+        "A only",
+        "Neither factor"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20892,12 +20892,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
-        "10",
+        "17",
         "18",
         "8",
-        "17"
+        "10"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Subtract the neither-factor value from A only: 42 - 32 = 10.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20933,11 +20933,11 @@ var bank = {
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
         "10",
-        "17",
         "8",
+        "17",
         "18"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Subtract the neither-factor value from B only: 40 - 32 = 8.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -20972,9 +20972,9 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
+        "Neither",
         "B only",
         "A only",
-        "Neither",
         "A and B"
       ],
       "answer": 3,
@@ -21012,12 +21012,12 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
-        "Neither versus A only",
-        "Neither versus A and B",
         "A only versus B only",
-        "A only versus A and B"
+        "A only versus A and B",
+        "Neither versus A and B",
+        "Neither versus A only"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21052,12 +21052,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
-        "10",
-        "20",
         "5",
-        "4"
+        "10",
+        "4",
+        "20"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21132,12 +21132,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To prevent sample amount from confounding treatment comparisons.",
-        "To make a baseline group unnecessary.",
+        "To ensure that every individual trial has the same value.",
         "To force the combined treatment to have the largest response.",
-        "To ensure that every individual trial has the same value."
+        "To prevent sample amount from confounding treatment comparisons.",
+        "To make a baseline group unnecessary."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21172,12 +21172,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "B",
         "They give equal increases.",
-        "Neither changes the response.",
-        "A"
+        "B",
+        "A",
+        "Neither changes the response."
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "A increases the response by 10, compared with 8 for B. Therefore A has the larger isolated increase.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21212,9 +21212,9 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "8",
         "35",
         "10",
+        "8",
         "27"
       ],
       "answer": 3,
@@ -21254,8 +21254,8 @@ var bank = {
       "choices": [
         "27",
         "17",
-        "8",
-        "10"
+        "10",
+        "8"
       ],
       "answer": 1,
       "explanation": "A’s effect with B is 67-40=27; without B it is 42-32=10. Their difference is 17.",
@@ -21292,10 +21292,10 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
-        "85",
-        "50",
         "82",
-        "67"
+        "50",
+        "67",
+        "85"
       ],
       "answer": 1,
       "explanation": "Add the isolated gains to baseline: 32 + (42-32) + (40-32) = 50. Do not count baseline twice.",
@@ -21332,8 +21332,8 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
-        "10",
         "8",
+        "10",
         "27",
         "17"
       ],
@@ -21372,12 +21372,12 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
+        "10/27",
         "27/8",
-        "27/10",
         "67/42",
-        "10/27"
+        "27/10"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The conditional effect is 27 and the isolated effect is 10, giving (27)/(10). The response ratio is not the effect ratio.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21412,12 +21412,12 @@ var bank = {
       "skill": "Necessary assumptions",
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
+        "A response model connecting factor settings to the outcome.",
         "That the largest listed mean is the combined group.",
-        "That five trials were performed per group.",
         "That the table contains exactly four means.",
-        "A response model connecting factor settings to the outcome."
+        "That five trials were performed per group."
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21452,12 +21452,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
-        "All five trial values in each group must equal its mean.",
         "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
-        "Any interaction must be a measurement error.",
-        "Every pair of groups must differ significantly."
+        "All five trial values in each group must equal its mean.",
+        "Every pair of groups must differ significantly.",
+        "Any interaction must be a measurement error."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21492,12 +21492,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
-        "Repeat the combined condition at the same duration as the other groups.",
+        "Declare an interaction because the combined mean is largest.",
         "Double the response values for all other groups without testing.",
         "Delete the baseline and keep the combined measurement.",
-        "Declare an interaction because the combined mean is largest."
+        "Repeat the combined condition at the same duration as the other groups."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21533,11 +21533,11 @@ var bank = {
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
         "The first is twice the second.",
-        "Their signs must be opposite.",
         "The two changes are equal.",
+        "Their signs must be opposite.",
         "The first is zero and the second is positive."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 17. This equality follows algebraically from the same four values.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21572,12 +21572,12 @@ var bank = {
       "skill": "Synthesis of evidence",
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
-        "Neither factor works alone; only the combination changes the response.",
-        "A raises the response while B lowers it, regardless of the other factor.",
+        "Both factors work alone, but their combination returns the response to baseline.",
         "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
-        "Both factors work alone, but their combination returns the response to baseline."
+        "Neither factor works alone; only the combination changes the response.",
+        "A raises the response while B lowers it, regardless of the other factor."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Isolated gains are 10 and 8; their sum is 18. The combined gain is 35, which exceeds that sum by 17.",
       "context": "Sound barrier. Investigators tested foam (factor A) and air gap (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of sound reduction (relative units) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21613,9 +21613,9 @@ var bank = {
       "prompt": "In solar collector, what response was measured with B alone?",
       "choices": [
         "43",
-        "45",
         "73",
-        "34"
+        "34",
+        "45"
       ],
       "answer": 0,
       "explanation": "The B-only row reports 43.",
@@ -21653,9 +21653,9 @@ var bank = {
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
         "A only",
-        "B only",
+        "A and B",
         "Neither factor",
-        "A and B"
+        "B only"
       ],
       "answer": 2,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
@@ -21692,9 +21692,9 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
-        "9",
         "19",
         "20",
+        "9",
         "11"
       ],
       "answer": 3,
@@ -21733,11 +21733,11 @@ var bank = {
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
         "20",
-        "9",
+        "11",
         "19",
-        "11"
+        "9"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Subtract the neither-factor value from B only: 43 - 34 = 9.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21772,12 +21772,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
+        "Neither",
         "A and B",
         "A only",
-        "Neither",
         "B only"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The combined treatment has the largest value, 73.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21812,12 +21812,12 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
+        "Neither versus A and B",
         "A only versus B only",
         "A only versus A and B",
-        "Neither versus A only",
-        "Neither versus A and B"
+        "Neither versus A only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21852,12 +21852,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
-        "5",
         "4",
-        "10",
-        "20"
+        "20",
+        "5",
+        "10"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21892,12 +21892,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
-        "107",
-        "28",
         "11",
-        "39"
+        "39",
+        "107",
+        "28"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The range is largest minus smallest: 73 - 34 = 39.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21932,12 +21932,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
+        "To ensure that every individual trial has the same value.",
         "To make a baseline group unnecessary.",
-        "To prevent sample amount from confounding treatment comparisons.",
         "To force the combined treatment to have the largest response.",
-        "To ensure that every individual trial has the same value."
+        "To prevent sample amount from confounding treatment comparisons."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -21972,12 +21972,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
+        "B",
         "They give equal increases.",
-        "A",
         "Neither changes the response.",
-        "B"
+        "A"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "A increases the response by 11, compared with 9 for B. Therefore A has the larger isolated increase.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22012,12 +22012,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "11",
-        "39",
+        "30",
         "9",
-        "30"
+        "11",
+        "39"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Compare the combined group with B only: 73 - 43 = 30. This is conditional on B being present.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22053,11 +22053,11 @@ var bank = {
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
         "11",
+        "19",
         "9",
-        "30",
-        "19"
+        "30"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A’s effect with B is 73-43=30; without B it is 45-34=11. Their difference is 19.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22092,12 +22092,12 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
-        "93",
         "54",
+        "93",
         "88",
         "73"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Add the isolated gains to baseline: 34 + (45-34) + (43-34) = 54. Do not count baseline twice.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22132,12 +22132,12 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
-        "11",
         "30",
-        "9",
-        "19"
+        "19",
+        "11",
+        "9"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The additive prediction is 54; the observed combined response is 73. The residual is 19.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22172,12 +22172,12 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
-        "30/11",
         "73/45",
+        "30/11",
         "11/30",
         "30/9"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The conditional effect is 30 and the isolated effect is 11, giving (30)/(11). The response ratio is not the effect ratio.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22213,11 +22213,11 @@ var bank = {
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
         "That the table contains exactly four means.",
+        "That five trials were performed per group.",
         "That the largest listed mean is the combined group.",
-        "A response model connecting factor settings to the outcome.",
-        "That five trials were performed per group."
+        "A response model connecting factor settings to the outcome."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22252,12 +22252,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
-        "All five trial values in each group must equal its mean.",
-        "Any interaction must be a measurement error.",
         "Every pair of groups must differ significantly.",
-        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone."
+        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
+        "All five trial values in each group must equal its mean.",
+        "Any interaction must be a measurement error."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22292,12 +22292,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
-        "Repeat the combined condition at the same duration as the other groups.",
         "Delete the baseline and keep the combined measurement.",
+        "Repeat the combined condition at the same duration as the other groups.",
         "Declare an interaction because the combined mean is largest.",
         "Double the response values for all other groups without testing."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22333,11 +22333,11 @@ var bank = {
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
         "Their signs must be opposite.",
-        "The first is zero and the second is positive.",
+        "The two changes are equal.",
         "The first is twice the second.",
-        "The two changes are equal."
+        "The first is zero and the second is positive."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 19. This equality follows algebraically from the same four values.",
       "context": "Solar collector. Investigators tested reflector (factor A) and dark backing (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of temperature rise (°C) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22413,9 +22413,9 @@ var bank = {
       "prompt": "In electrode trial, what response was measured with B alone?",
       "choices": [
         "46",
-        "79",
+        "48",
         "36",
-        "48"
+        "79"
       ],
       "answer": 0,
       "explanation": "The B-only row reports 46.",
@@ -22452,12 +22452,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "A and B",
-        "A only",
+        "B only",
         "Neither factor",
-        "B only"
+        "A only",
+        "A and B"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22492,12 +22492,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
+        "12",
         "22",
-        "21",
         "10",
-        "12"
+        "21"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Subtract the neither-factor value from A only: 48 - 36 = 12.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22533,11 +22533,11 @@ var bank = {
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
         "21",
+        "10",
         "22",
-        "12",
-        "10"
+        "12"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract the neither-factor value from B only: 46 - 36 = 10.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22572,12 +22572,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
+        "A and B",
         "Neither",
         "A only",
-        "B only",
-        "A and B"
+        "B only"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "The combined treatment has the largest value, 79.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22612,12 +22612,12 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
+        "A only versus A and B",
         "Neither versus A only",
-        "A only versus B only",
         "Neither versus A and B",
-        "A only versus A and B"
+        "A only versus B only"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22652,12 +22652,12 @@ var bank = {
       "skill": "Replication units",
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
+        "10",
         "5",
         "4",
-        "20",
-        "10"
+        "20"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22692,12 +22692,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
+        "31",
         "43",
-        "12",
         "115",
-        "31"
+        "12"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The range is largest minus smallest: 79 - 36 = 43.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22732,12 +22732,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To make a baseline group unnecessary.",
-        "To prevent sample amount from confounding treatment comparisons.",
         "To force the combined treatment to have the largest response.",
-        "To ensure that every individual trial has the same value."
+        "To make a baseline group unnecessary.",
+        "To ensure that every individual trial has the same value.",
+        "To prevent sample amount from confounding treatment comparisons."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22772,12 +22772,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "A",
+        "Neither changes the response.",
         "They give equal increases.",
         "B",
-        "Neither changes the response."
+        "A"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A increases the response by 12, compared with 10 for B. Therefore A has the larger isolated increase.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22812,8 +22812,8 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "43",
         "12",
+        "43",
         "10",
         "33"
       ],
@@ -22852,12 +22852,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "12",
-        "33",
         "21",
+        "33",
+        "12",
         "10"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A’s effect with B is 79-46=33; without B it is 48-36=12. Their difference is 21.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -22894,8 +22894,8 @@ var bank = {
       "choices": [
         "58",
         "101",
-        "94",
-        "79"
+        "79",
+        "94"
       ],
       "answer": 0,
       "explanation": "Add the isolated gains to baseline: 36 + (48-36) + (46-36) = 58. Do not count baseline twice.",
@@ -22932,12 +22932,12 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
-        "21",
+        "12",
         "10",
         "33",
-        "12"
+        "21"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The additive prediction is 58; the observed combined response is 79. The residual is 21.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23013,11 +23013,11 @@ var bank = {
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
         "That the largest listed mean is the combined group.",
-        "That the table contains exactly four means.",
         "A response model connecting factor settings to the outcome.",
-        "That five trials were performed per group."
+        "That five trials were performed per group.",
+        "That the table contains exactly four means."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23052,12 +23052,12 @@ var bank = {
       "skill": "Error and inference",
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
-        "Every pair of groups must differ significantly.",
         "Any interaction must be a measurement error.",
+        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
         "All five trial values in each group must equal its mean.",
-        "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone."
+        "Every pair of groups must differ significantly."
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23092,12 +23092,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
+        "Repeat the combined condition at the same duration as the other groups.",
         "Delete the baseline and keep the combined measurement.",
         "Double the response values for all other groups without testing.",
-        "Repeat the combined condition at the same duration as the other groups.",
         "Declare an interaction because the combined mean is largest."
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23132,12 +23132,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "The two changes are equal.",
-        "The first is twice the second.",
         "The first is zero and the second is positive.",
-        "Their signs must be opposite."
+        "The two changes are equal.",
+        "Their signs must be opposite.",
+        "The first is twice the second."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 21. This equality follows algebraically from the same four values.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23172,12 +23172,12 @@ var bank = {
       "skill": "Synthesis of evidence",
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
-        "Neither factor works alone; only the combination changes the response.",
-        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
         "A raises the response while B lowers it, regardless of the other factor.",
-        "Both factors work alone, but their combination returns the response to baseline."
+        "Both factors work alone, but their combination returns the response to baseline.",
+        "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
+        "Neither factor works alone; only the combination changes the response."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Isolated gains are 12 and 10; their sum is 22. The combined gain is 43, which exceeds that sum by 21.",
       "context": "Electrode trial. Investigators tested surface polish (factor A) and electrolyte additive (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of current (mA) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23212,12 +23212,12 @@ var bank = {
       "skill": "Factorial table reading",
       "prompt": "In adhesive study, what response was measured with B alone?",
       "choices": [
-        "85",
-        "51",
         "38",
-        "49"
+        "49",
+        "85",
+        "51"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "The B-only row reports 49.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23252,12 +23252,12 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "B only",
-        "Neither factor",
+        "A and B",
         "A only",
-        "A and B"
+        "Neither factor",
+        "B only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23293,9 +23293,9 @@ var bank = {
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
         "23",
-        "11",
+        "24",
         "13",
-        "24"
+        "11"
       ],
       "answer": 2,
       "explanation": "Subtract the neither-factor value from A only: 51 - 38 = 13.",
@@ -23332,12 +23332,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
-        "24",
         "13",
-        "23",
-        "11"
+        "11",
+        "24",
+        "23"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Subtract the neither-factor value from B only: 49 - 38 = 11.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23372,12 +23372,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
-        "A only",
-        "A and B",
         "B only",
-        "Neither"
+        "Neither",
+        "A and B",
+        "A only"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The combined treatment has the largest value, 85.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23413,11 +23413,11 @@ var bank = {
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
         "A only versus B only",
-        "Neither versus A and B",
         "A only versus A and B",
-        "Neither versus A only"
+        "Neither versus A only",
+        "Neither versus A and B"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23453,11 +23453,11 @@ var bank = {
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
         "5",
+        "10",
         "4",
-        "20",
-        "10"
+        "20"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23492,12 +23492,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
+        "34",
         "123",
         "13",
-        "47",
-        "34"
+        "47"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The range is largest minus smallest: 85 - 38 = 47.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23532,12 +23532,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To prevent sample amount from confounding treatment comparisons.",
+        "To make a baseline group unnecessary.",
         "To ensure that every individual trial has the same value.",
-        "To force the combined treatment to have the largest response.",
-        "To make a baseline group unnecessary."
+        "To prevent sample amount from confounding treatment comparisons.",
+        "To force the combined treatment to have the largest response."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23572,12 +23572,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "A",
+        "B",
         "Neither changes the response.",
-        "They give equal increases.",
-        "B"
+        "A",
+        "They give equal increases."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "A increases the response by 13, compared with 11 for B. Therefore A has the larger isolated increase.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23612,12 +23612,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
-        "11",
-        "36",
+        "13",
         "47",
-        "13"
+        "11",
+        "36"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "Compare the combined group with B only: 85 - 49 = 36. This is conditional on B being present.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23652,12 +23652,12 @@ var bank = {
       "skill": "Interactions",
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
-        "13",
-        "36",
         "23",
+        "36",
+        "13",
         "11"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "A’s effect with B is 85-49=36; without B it is 51-38=13. Their difference is 23.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23692,12 +23692,12 @@ var bank = {
       "skill": "Additive model predictions",
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
-        "109",
-        "100",
         "62",
-        "85"
+        "109",
+        "85",
+        "100"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "Add the isolated gains to baseline: 38 + (51-38) + (49-38) = 62. Do not count baseline twice.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23732,12 +23732,12 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
-        "13",
-        "36",
+        "11",
         "23",
-        "11"
+        "36",
+        "13"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "The additive prediction is 62; the observed combined response is 85. The residual is 23.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23772,12 +23772,12 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
-        "36/13",
+        "13/36",
         "85/51",
         "36/11",
-        "13/36"
+        "36/13"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "The conditional effect is 36 and the isolated effect is 13, giving (36)/(13). The response ratio is not the effect ratio.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23812,9 +23812,9 @@ var bank = {
       "skill": "Necessary assumptions",
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
-        "That five trials were performed per group.",
-        "A response model connecting factor settings to the outcome.",
         "That the largest listed mean is the combined group.",
+        "A response model connecting factor settings to the outcome.",
+        "That five trials were performed per group.",
         "That the table contains exactly four means."
       ],
       "answer": 1,
@@ -23853,9 +23853,9 @@ var bank = {
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
         "All five trial values in each group must equal its mean.",
-        "Every pair of groups must differ significantly.",
+        "Any interaction must be a measurement error.",
         "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone.",
-        "Any interaction must be a measurement error."
+        "Every pair of groups must differ significantly."
       ],
       "answer": 2,
       "explanation": "Means alone do not give the spread of trials. The pattern is descriptive; variability is needed to quantify its statistical uncertainty.",
@@ -23892,12 +23892,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
-        "Declare an interaction because the combined mean is largest.",
         "Repeat the combined condition at the same duration as the other groups.",
+        "Double the response values for all other groups without testing.",
         "Delete the baseline and keep the combined measurement.",
-        "Double the response values for all other groups without testing."
+        "Declare an interaction because the combined mean is largest."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -23932,12 +23932,12 @@ var bank = {
       "skill": "Symmetry of interactions",
       "prompt": "How does the change in B’s effect caused by A compare with the change in A’s effect caused by B?",
       "choices": [
-        "The first is zero and the second is positive.",
         "Their signs must be opposite.",
         "The two changes are equal.",
-        "The first is twice the second."
+        "The first is twice the second.",
+        "The first is zero and the second is positive."
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Both difference-in-differences equal combined - A only - B only + baseline = 23. This equality follows algebraically from the same four values.",
       "context": "Adhesive study. Investigators tested surface cleaning (factor A) and curing lamp (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of joint strength (N) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24012,12 +24012,12 @@ var bank = {
       "skill": "Factorial table reading",
       "prompt": "In water recovery, what response was measured with B alone?",
       "choices": [
-        "54",
         "40",
-        "52",
-        "91"
+        "54",
+        "91",
+        "52"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The B-only row reports 52.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24052,10 +24052,10 @@ var bank = {
       "skill": "Reference groups",
       "prompt": "Which group is the baseline for measuring the effect of adding A when B is absent?",
       "choices": [
-        "B only",
+        "A and B",
         "Neither factor",
         "A only",
-        "A and B"
+        "B only"
       ],
       "answer": 1,
       "explanation": "The neither-factor group lacks both A and B. Comparing it with A only changes just A.",
@@ -24092,12 +24092,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding A increase the response when B is absent?",
       "choices": [
-        "14",
-        "25",
+        "26",
         "12",
-        "26"
+        "14",
+        "25"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "Subtract the neither-factor value from A only: 54 - 40 = 14.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24132,12 +24132,12 @@ var bank = {
       "skill": "Single-factor differences",
       "prompt": "How much does adding B increase the response when A is absent?",
       "choices": [
-        "12",
         "25",
-        "14",
-        "26"
+        "12",
+        "26",
+        "14"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Subtract the neither-factor value from B only: 52 - 40 = 12.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24172,12 +24172,12 @@ var bank = {
       "skill": "Ranking outcomes",
       "prompt": "Which tested condition gives the largest mean response?",
       "choices": [
-        "A only",
         "Neither",
-        "B only",
-        "A and B"
+        "A only",
+        "A and B",
+        "B only"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "The combined treatment has the largest value, 91.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24212,10 +24212,10 @@ var bank = {
       "skill": "Controlled comparisons",
       "prompt": "Which pair isolates B’s effect when A is already present?",
       "choices": [
-        "A only versus B only",
+        "Neither versus A and B",
         "A only versus A and B",
-        "Neither versus A only",
-        "Neither versus A and B"
+        "A only versus B only",
+        "Neither versus A only"
       ],
       "answer": 1,
       "explanation": "Both selected groups contain A, and only the combined group contains B. Thus the comparison changes only B.",
@@ -24253,11 +24253,11 @@ var bank = {
       "prompt": "How many individual trials contributed to the entire four-group table?",
       "choices": [
         "10",
-        "5",
+        "20",
         "4",
-        "20"
+        "5"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "Four groups were each tested five times: 4 × 5 = 20 trials.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24292,12 +24292,12 @@ var bank = {
       "skill": "Outcome range",
       "prompt": "What is the range of the four reported group means?",
       "choices": [
-        "131",
         "14",
-        "51",
-        "37"
+        "37",
+        "131",
+        "51"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The range is largest minus smallest: 91 - 40 = 51.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24332,12 +24332,12 @@ var bank = {
       "skill": "Fair comparisons",
       "prompt": "Why were starting sample amounts equal in every group?",
       "choices": [
-        "To make a baseline group unnecessary.",
+        "To ensure that every individual trial has the same value.",
         "To force the combined treatment to have the largest response.",
-        "To prevent sample amount from confounding treatment comparisons.",
-        "To ensure that every individual trial has the same value."
+        "To make a baseline group unnecessary.",
+        "To prevent sample amount from confounding treatment comparisons."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "An additional changing variable could explain response differences; equal sample amounts keep that variable controlled.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24372,12 +24372,12 @@ var bank = {
       "skill": "Evidence and magnitude",
       "prompt": "Which single factor gives the larger increase over baseline when tested alone?",
       "choices": [
-        "They give equal increases.",
         "A",
         "Neither changes the response.",
+        "They give equal increases.",
         "B"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "A increases the response by 14, compared with 12 for B. Therefore A has the larger isolated increase.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24413,11 +24413,11 @@ var bank = {
       "prompt": "How large is A’s effect when B is present?",
       "choices": [
         "12",
-        "51",
         "39",
+        "51",
         "14"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "Compare the combined group with B only: 91 - 52 = 39. This is conditional on B being present.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24453,11 +24453,11 @@ var bank = {
       "prompt": "By how much is A’s effect larger with B present than with B absent?",
       "choices": [
         "39",
-        "12",
+        "25",
         "14",
-        "25"
+        "12"
       ],
-      "answer": 3,
+      "answer": 1,
       "explanation": "A’s effect with B is 91-52=39; without B it is 54-40=14. Their difference is 25.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24493,8 +24493,8 @@ var bank = {
       "prompt": "A model predicts that the two isolated increases simply add. What combined mean does that model predict?",
       "choices": [
         "117",
-        "106",
         "91",
+        "106",
         "66"
       ],
       "answer": 3,
@@ -24532,12 +24532,12 @@ var bank = {
       "skill": "Model residuals",
       "prompt": "Observed combined response minus the additive-model prediction equals what?",
       "choices": [
+        "12",
         "14",
         "25",
-        "12",
         "39"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The additive prediction is 66; the observed combined response is 91. The residual is 25.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24572,12 +24572,12 @@ var bank = {
       "skill": "Comparative ratios",
       "prompt": "What is the ratio of A’s effect with B present to A’s effect with B absent?",
       "choices": [
-        "39/14",
         "39/12",
-        "91/54",
-        "14/39"
+        "39/14",
+        "14/39",
+        "91/54"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "The conditional effect is 39 and the isolated effect is 14, giving (39)/(14). The response ratio is not the effect ratio.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24613,11 +24613,11 @@ var bank = {
       "prompt": "Which assumption is needed to predict the response with both factors at twice their tested settings?",
       "choices": [
         "That the largest listed mean is the combined group.",
-        "A response model connecting factor settings to the outcome.",
+        "That five trials were performed per group.",
         "That the table contains exactly four means.",
-        "That five trials were performed per group."
+        "A response model connecting factor settings to the outcome."
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "The study tested only absence and one fixed setting for each factor. A dose-response relationship is needed to predict untested settings.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24653,8 +24653,8 @@ var bank = {
       "prompt": "The table does not report trial variability. Which statement is therefore most justified?",
       "choices": [
         "Any interaction must be a measurement error.",
-        "Every pair of groups must differ significantly.",
         "All five trial values in each group must equal its mean.",
+        "Every pair of groups must differ significantly.",
         "The means show a pattern, but statistical uncertainty in the differences cannot be quantified from this table alone."
       ],
       "answer": 3,
@@ -24692,12 +24692,12 @@ var bank = {
       "skill": "Confounding and redesign",
       "prompt": "Suppose the combined group accidentally ran twice as long. What is the best next step before attributing its extra response to an interaction?",
       "choices": [
+        "Declare an interaction because the combined mean is largest.",
         "Delete the baseline and keep the combined measurement.",
         "Repeat the combined condition at the same duration as the other groups.",
-        "Double the response values for all other groups without testing.",
-        "Declare an interaction because the combined mean is largest."
+        "Double the response values for all other groups without testing."
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Unequal duration creates a competing explanation. A repeat with matched duration directly addresses that confound.",
       "context": "Water recovery. Investigators tested drainage layer (factor A) and wick (factor B). The factors were either absent or present at a fixed setting. All four groups used equal starting samples and the same duration; all other conditions were held constant. Each entry is the mean of five independent trials. Larger values of water collected (mL) indicate a larger response. No model for other settings has been established.",
       "table": {
@@ -24773,9 +24773,9 @@ var bank = {
       "prompt": "Which interpretation best matches all four group means?",
       "choices": [
         "Both factors increase the response alone, and the combined gain exceeds the sum of the isolated gains.",
-        "Neither factor works alone; only the combination changes the response.",
+        "Both factors work alone, but their combination returns the response to baseline.",
         "A raises the response while B lowers it, regardless of the other factor.",
-        "Both factors work alone, but their combination returns the response to baseline."
+        "Neither factor works alone; only the combination changes the response."
       ],
       "answer": 0,
       "explanation": "Isolated gains are 14 and 12; their sum is 26. The combined gain is 51, which exceeds that sum by 25.",

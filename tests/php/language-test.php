@@ -61,9 +61,12 @@ function is_page() { return isset( $GLOBALS['zsl_pages'][ $GLOBALS['zsl_current'
 function is_singular( $t = '' ) { return isset( $GLOBALS['zsl_posts'][ $GLOBALS['zsl_current'] ] ); }
 function get_queried_object() { $id = $GLOBALS['zsl_current']; return isset( $GLOBALS['zsl_posts'][ $id ] ) ? (object) array( 'ID' => $id, 'post_name' => $GLOBALS['zsl_posts'][ $id ][0] ) : null; }
 function get_queried_object_id() { return $GLOBALS['zsl_current']; }
-function wp_cache_get_last_changed( $g ) { return '1'; }
-function get_transient( $k ) { return false; }
-function set_transient() { return true; }
+// Transients live in memory so the tests can see what is stored and cleared.
+$GLOBALS['zsl_transients'] = array();
+function get_transient( $k ) { return $GLOBALS['zsl_transients'][ $k ] ?? false; }
+function set_transient( $k, $v ) { $GLOBALS['zsl_transients'][ $k ] = $v; return true; }
+function delete_transient( $k ) { unset( $GLOBALS['zsl_transients'][ $k ] ); return true; }
+function get_post_type( $id ) { return isset( $GLOBALS['zsl_pages'][ $id ] ) ? 'page' : ( isset( $GLOBALS['zsl_posts'][ $id ] ) ? 'post' : 'attachment' ); }
 function home_url( $p = '' ) { return 'https://zornscience.org' . $p; }
 function trailingslashit( $s ) { return rtrim( $s, '/' ) . '/'; }
 function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
@@ -91,6 +94,22 @@ check( zs_lang_is_es_path( 'es' ) && zs_lang_is_es_path( 'es/x' ) && ! zs_lang_i
 check( zs_lang_norm( "Forces and Newton&#8217;s Laws " ) === "Forces and Newton's Laws", 'titles normalized' );
 
 $map  = zs_lang_map();
+
+// The maps are stored under fixed names and cleared only when a page or post changes (not rebuilt on every view).
+zs_lang_post_map();
+check( isset( $GLOBALS['zsl_transients']['zs_lang_map'], $GLOBALS['zsl_transients']['zs_lang_posts'] ) && 2 === count( $GLOBALS['zsl_transients'] ), 'page and post maps stored under fixed transient names' );
+foreach ( $GLOBALS['zsl_hooks']['clean_post_cache'] as $hook ) { $hook[0]( 123456 ); }
+check( 2 === count( $GLOBALS['zsl_transients'] ), 'an attachment change keeps the maps' );
+foreach ( $GLOBALS['zsl_hooks']['clean_post_cache'] as $hook ) { $hook[0]( 501 ); }
+check( array() === $GLOBALS['zsl_transients'], 'a page change clears both maps' );
+zs_lang_post_map(); $GLOBALS['zsl_transients']['zs_lang_map'] = $map;
+foreach ( $GLOBALS['zsl_hooks']['clean_post_cache'] as $hook ) { $hook[0]( 900 ); }
+check( array() === $GLOBALS['zsl_transients'], 'a post change clears both maps' );
+foreach ( array( 'page_on_front', 'page_for_posts', 'permalink_structure' ) as $option ) {
+	$GLOBALS['zsl_transients'] = array( 'zs_lang_map' => $map, 'zs_lang_posts' => array() );
+	foreach ( $GLOBALS['zsl_hooks'][ 'update_option_' . $option ] as $hook ) { $hook[0](); }
+	check( array() === $GLOBALS['zsl_transients'], "changing $option clears both maps" );
+}
 $home = 'https://zornscience.org/';
 $r    = zs_lang_localize_href( 'https://zornscience.org/science/chemistry/unit-1-atomic-structure/ions/', $map, 'zornscience.org', $home );
 check( $r && $r[0] === 'https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/' && 'es' === $r[3], 'English link goes to published Spanish twin' );

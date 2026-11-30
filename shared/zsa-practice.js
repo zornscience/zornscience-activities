@@ -139,10 +139,17 @@
       return number + (q.unit === "count" || q.unit === "ratio" ? "" : " " + unitName(q.unit));
     }
     function correctAnswer(q) { return chemistry(node("p", undefined, "zsa-practice-answer"), t("Correct answer: ") + answerText(q)); }
+    // Splits after . ! or ? and the spaces that follow, before a capital, ¿, ¡ or (. The punctuation is captured and
+    // joined back instead of using a lookbehind, which Safari before 16.4 (iPads that stop at iPadOS 15) cannot parse.
+    function sentencesOf(text) {
+      var parts = text.split(/([.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡(])/), sentences = [parts[0]];
+      for (var i = 1; i < parts.length; i += 2) { sentences[sentences.length - 1] += parts[i]; sentences.push(parts[i + 1]); }
+      return sentences;
+    }
     // The worked solution: the bank's explanation, one numbered step per sentence. A space between the steps keeps the
     // text exactly as authored for anything that reads the panel as one string.
     function steps(q) {
-      var sentences = String(local(q.explanation)).split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡(])/);
+      var sentences = sentencesOf(String(local(q.explanation)));
       if (sentences.length < 2) return chemistry(node("p", undefined, "zsa-practice-step-text"), sentences[0] || "");
       var list = node("ol", undefined, "zsa-practice-step-list");
       sentences.forEach(function (sentence, i) {
