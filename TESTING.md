@@ -1,11 +1,11 @@
 # Automated tests
 
-The site has no build step and no runtime dependencies. The tests are development-only: Node 22 and two dev dependencies, Playwright (Chromium) and axe-core. GitHub Actions runs them on every pull request (`.github/workflows/test.yml`).
+The site has no build step and no runtime dependencies. The tests are development-only: Node 22 and two dev dependencies, Playwright (Chromium) and axe-core. GitHub Actions runs them on every pull request and every push to `main` (`.github/workflows/test.yml`): the unit tests in one job and the browser tests split into 4 shards that run in parallel, each on its own runner, then one "Unit and browser tests" check that passes only when all of them pass. To run one shard locally: `npx playwright test --shard=1/4`.
 
 ```
 npm ci
 npx playwright install chromium     # once; not needed where Chromium is preinstalled
-npm test                            # unit tests, then browser tests (about 9 minutes: 76 unit and 193 browser tests)
+npm test                            # unit tests, then browser tests (950 unit and 1,817 browser tests; about 25 minutes on 4 cores)
 npm run test:unit                   # Node only, a few seconds
 npx playwright test tests/e2e/keyboard.spec.js    # one browser file
 npm run parity                      # behavior parity with origin/main (about 6 minutes; --quick: about 1.5)
