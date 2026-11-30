@@ -23,6 +23,21 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Snell’s Law & Refraction, Lab check: https://activities.zornscience.org/snells-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the optical bench and its readings)
    - Standing Waves on a String, Lab check: https://activities.zornscience.org/standing-waves-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the apparatus and its readouts)
    - Isotope Sorting Lab, Lab check: https://activities.zornscience.org/isotope-lab/?check=1 (five questions answered while working through steps 1 to 5 on one fixed sample, so every student has the same answers; the code comes from the Lab check section below the bench and task card. Its codes are two characters longer than the others.)
+   - Calorimetry & Enthalpy Lab, Lab check: https://activities.zornscience.org/calorimetry-lab/?check=1 (five questions answered while running the lab; the code comes from the Lab check section below the energy balance)
+   - Gravimetric Analysis, Lab check: https://activities.zornscience.org/gravimetric-lab/?check=1 (five questions answered while doing the lab; the code comes from the Lab check section below the bench and control card)
+   - Metals, Nonmetals & Metalloids, Lab check: https://activities.zornscience.org/metals-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - Chemical Bonding Lab, Lab check: https://activities.zornscience.org/chemical-bonding-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - Electrochemistry Cell Builder, Lab check: https://activities.zornscience.org/electrochemistry-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the cell)
+   - Net Ionic Reactions Lab, Lab check: https://activities.zornscience.org/net-ionic-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench and Reveal the chemistry)
+   - Equilibrium Sandbox, Lab check: https://activities.zornscience.org/equilibrium-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the explanation panel)
+   - Iodine Clock Lab, Lab check: https://activities.zornscience.org/iodine-clock-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - pH & Buffer Lab, Lab check: https://activities.zornscience.org/ph-buffer-lab/?check=1 (five questions answered while using the pH Explorer, Buffer Builder, Stress Test and Challenges; the code comes from the Lab check section below the tab panels)
+   - Reaction Energy Lab, Lab check: https://activities.zornscience.org/reaction-energy-lab/?check=1 (five questions answered while using the lab; Set up the lab always switches to the Chemistry course; the code comes from the Lab check section below the Data table)
+   - Equilibrium Constant, Lab check: https://activities.zornscience.org/equilibrium-k-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Free Energy Lab, Lab check: https://activities.zornscience.org/free-energy-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Beer's Law Spectrophotometer Lab, Lab check: https://activities.zornscience.org/beers-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section above the spectrophotometer)
+   - Virtual Flame Test Lab, Lab check: https://activities.zornscience.org/flame-test-lab/?check=1 (five questions answered by clicking the sample bottles; Set up the lab fixes the unknown sample so every student has the same one; the code comes from the Lab check section below the sample tray)
+   - Gas Laws Sandbox, Lab check: https://activities.zornscience.org/gas-laws/?check=1 (five questions answered while using the sandbox; Set up the lab only picks the law and the starting state; the code comes from the Lab check section below the law panel)
 3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
 
 A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
@@ -52,6 +67,21 @@ Example codes, one per activity (each checks as Valid):
 | Snell’s Law & Refraction, Lab check | `SLC-0378-SG02-2F0H-ECX` | Snell’s Law & Refraction (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Standing Waves on a String, Lab check | `STLC-0378-SG02-2F0H-F6K` | Standing Waves on a String (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Isotope Sorting Lab, Lab check | `ISLC-0378-SG02-2F0H-090C-A` | Isotope Sorting Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Calorimetry & Enthalpy, Lab check | `CALC-0378-SG02-2F11-MQG` | Calorimetry & Enthalpy (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Gravimetric Analysis, Lab check | `GRLC-01SP-SG02-2F0H-NWC` | Gravimetric Analysis (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Metals, Nonmetals & Metalloids, Lab check | `MLC-0378-SG02-2F0H-P11` | Metals, Nonmetals & Metalloids (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Chemical Bonding Lab, Lab check | `CHLC-0378-SG02-2F0H-QRT` | Chemical Bonding Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Electrochemistry Cell Builder, Lab check | `ELLC-0378-SG02-2F19-SKK` | Electrochemistry Cell Builder (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Net Ionic Reactions Lab, Lab check | `NLC-0378-SG02-2F0H-R8K` | Net Ionic Reactions (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Equilibrium Sandbox, Lab check | `EQLC-0378-SG02-2F11-T55` | Equilibrium Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Iodine Clock Lab, Lab check | `IOLC-03EV-SG00-2K0H-VT9` | Iodine Clock (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
+| pH & Buffer Lab, Lab check | `PBLC-0378-SG02-2F0H-X95` | pH & Buffer Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Reaction Energy Lab, Lab check | `RLC-0378-SG02-2F0H-WQE` | Reaction Energy (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Equilibrium Constant, Lab check | `EKLC-0378-SG02-2F0H-Y54` | Equilibrium Constant (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Free Energy Lab, Lab check | `FRLC-03EV-SG00-2K8H-Z11` | Free Energy Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
+| Beer's Law Spectrophotometer Lab, Lab check | `BLC-0378-SG02-2F0H-000G-1` | Beer's Law Spectrophotometer (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Virtual Flame Test Lab, Lab check | `FLLC-0378-SG02-2F0H-010S-R` | Virtual Flame Test Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Gas Laws Sandbox, Lab check | `GALC-03EV-SG02-2K8H-020S-Z` | Gas Laws Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 

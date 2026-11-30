@@ -1,10 +1,12 @@
 # Free Energy Lab
 
-Version: 1.1.0
+Version: 1.2.0
+
+Version 1.2.0 adds the Lab check. With `?check=1` a five-question Lab check opens below the Data table (entropy change from tables, Gibbs energy at 298 K, the crossover temperature, a catalyst and the barrier, from Gibbs energy to K) and gives a completion code (FRLC, registry id 31). Without `?check=1` it is a closed Lab check section and the rest of the lab is unchanged. English and Mexican Spanish. See "Lab check" below.
 
 Version 1.1.0 adds lab bench drawings in the dark bench look of the other virtual labs. Entropy Explorer has a phase chamber: 27 water molecules at 1 atm with a chamber temperature slider from 150 to 500 K. Below 273 K they vibrate in a fixed lattice (more as the temperature rises), from 273 to 373 K they slide past each other under a liquid surface, and above 373 K they spread through the chamber, faster when hotter. At exactly 273 K and 373 K half the molecules are in each phase. A thermometer marks both temperatures, and a relative, schematic entropy meter rises with temperature, with a bigger jump for boiling than for melting (as for water, about 109 versus 22 J/(mol·K)). The chamber keeps its temperature when the process changes. The ΔG vs T graph is redrawn on the dark bench: the ΔG > 0 zone is shaded red and labeled not favored (Chemistry: nonspontaneous), the ΔG < 0 zone green and labeled favored (spontaneous), and a yellow marker with a drop line glides to the chosen temperature and is labeled with T only, so the answer stays hidden until Check. The graph is as wide as its card, so its text keeps its size on a phone. ΔG° and K has a linking drawing: free energy levels for reactants and products (products lower when ΔG° is negative), the relation K = e^(−ΔG°/RT), and the equilibrium mixture of a simple A ⇌ B reaction with that K (40 particles, squares for A and diamonds for B, so color is not needed). The side the student must calculate shows a question mark until the Check passes; then the mixture converts to its equilibrium counts. The mixture uses no circles, so the log scale marker is still the panel's only circle. Every drawing has a text alternative. Nothing moves until the student changes the temperature, motion stops 10 seconds after the last change, and Pause motion stops it at any time. With reduced motion every drawing is still and shows the same information. The chemistry, calculations, answer gates, Data table, Copy data and Download CSV are unchanged.
 
-Version 1.0.4 improves keyboard and screen reader access. The data table was inside two nested scroll regions, which made two Tab stops with the inner focus ring clipped; it is now one labelled, focusable region. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
+Version 1.0.4 improves keyboard and screen reader access. The data table was inside two nested scroll regions, which made two Tab stops with the inner focus ring clipped; it is now one labelled, focusable region. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science and scoring are unchanged. The lab had no completion code then; since 1.2.0 the Lab check issues one.
 
 Version 1.0.3 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -17,6 +19,21 @@ Worked answers and computed Data rows stay hidden until the relevant Check passe
 ## Files
 
 - `bench.js`: the phase chamber, the ΔG vs T chart and the ΔG° to K link (`zsa-fe:request-bench` event). `lab.js` draws everything else.
+- `labcheck.js`: the Lab check. `lab.js` answers its `zsa-fe:request-lab` event with the model, the course, the readouts' number formats and a setup; `labcheck.js` fills every slot in the questions (`data.js`, `check`) from the model and hands them to `../shared/zsa-labcheck.js` (with `../shared/zsa-codes.js` and `../shared/zsa-labcheck.css`).
+
+## Lab check (`?check=1`)
+
+`?check=1` opens the Lab check below the Data table; without it the section is there but closed. Five multiple-choice questions, each with feedback for every wrong choice (a common mistake), retry, Show me after two tries, and after the last question the first-try score and an FRLC completion code (registry id 31) that teachers read at activities.zornscience.org/check/. Set up the lab opens the question's mode from its defaults (every worked answer hidden), picks the reaction or case and, for ΔG and Temperature, types ΔH and ΔS and sets 298 K. The student then follows the question: types the two sums and presses Check products and Check reactants, or types 0, presses Check and Show solution, or presses Add a catalyst, and reads the lab's readout. The mount is `#zsa-fe-check`, outside every `#panel-*` (the panels are rebuilt on every mode change).
+
+| # | Id (code stat) | Setup | Right answer, from `chem.js` | Wrong choices |
+| --- | --- | --- | --- | --- |
+| 1 | `entropy` Entropy change from tables | ΔS° Calculator, CH₄ combustion | ΔS −242.8 | 242.8 (reactants minus products), −312.7 (product coefficients left out), −37.8 (reactant coefficients left out) |
+| 2 | `gibbs` Gibbs energy at 298 K | ΔG and Temperature, 2NO₂ → N₂O₄, 298 K | ΔG −4.8 kJ | 5.24 × 10⁴ (ΔS in J), −52.8 (T = 25), −110 (TΔS added) |
+| 3 | `cross` The crossover temperature | ΔG and Temperature, ΔH 178, ΔS 161, 298 K | 1.11 × 10³ K | 1.11 K (ΔS in J), 904 K (ΔS ÷ ΔH), 1.11 × 10⁶ K (both converted) |
+| 4 | `catalyst` A catalyst and the barrier | Kinetic vs Thermodynamic Control, H₂ + Cl₂ | Ea 54 kJ/mol after Add a catalyst | 180 (no change), 190.6 (the size of ΔG), 126 (the drop) |
+| 5 | `k` From Gibbs energy to K | ΔG° and K, N₂O₄, ΔG to K, 298 K | K 6.9 | 1 (ΔG in kJ), 0.14 (+ΔG), 1.1 × 10¹⁰ (T = 25) |
+
+Every number comes from `chem.js` (`entropy`, `entropyTable`, `thermo`, `crossover`, `control`, `toK`) through `labcheck.js`, printed with the readouts' own formats, so no answer is written in the page. The numbers are the same in AP and Chemistry (`course=chem`). The page language is set at load (the EN / ES links reload the page), so the check is built once in that language. The Lab check strings have their own Mexican Spanish table (`check.es` in `data.js`), because the Lab check's Check button is "Comprobar" in every lab while this lab's own Check buttons say "Verificar". Example code: `FRLC-03EV-SG00-2K8H-Z11` (4 of 5 first try, question 2 wrong first, November 30, 2026). The student sheet and key are `claude/chem-free-energy-lab-check.pdf` and `claude/chem-free-energy-lab-check-key.pdf`.
 
 ## Modes
 
@@ -84,7 +101,7 @@ The Data table describes the current mode. Copy data follows the displayed table
 
 ## Implementation and scope
 
-`chem.js` is DOM-independent and exports CommonJS for tests. In the browser it answers `zsa-fe:request-model` with `event.detail.receive(api)`. `lab.js` creates views with DOM methods. `data.js` configures the unchanged shared i18n module. The shell uses shared header dialogs, Inter, base and header CSS, i18n and embed scripts, one CSP, and versioned assets.
+`chem.js` is DOM-independent and exports CommonJS for tests. In the browser it answers `zsa-fe:request-model` with `event.detail.receive(api)`. `lab.js` creates views with DOM methods. `data.js` configures the unchanged shared i18n module, holds the Lab check questions and answers `zsa:request-data` with them; it also exports CommonJS for tests. The shell uses shared header dialogs, Inter, base and header CSS, i18n and embed scripts, one CSP, and versioned assets.
 
 Reviewed against the supplied ZornScience Style Kit sections 1, 4, 5, 6 and 7. New terminology is recorded in `../SPANISH_TERMS.md`. No shared files, WordPress content, worksheets, or PDFs are changed. The shared shell, model API, scientific notation and graph conventions were checked against Reaction Energy Lab, Equilibrium Constant Lab and Solutions Lab. The home catalog includes the activity in both languages.
 

@@ -1,9 +1,7 @@
 (function () {
   "use strict";
-  var root=document.querySelector('[data-zsa-activity="ph-buffer-lab"]'), i18n;
-  if(!root)return;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n",{detail:{receive:function(api){i18n=api;}}}));
-  if(i18n)i18n.configure({title:"pH & Buffer Lab",es:{
+  // English to Mexican Spanish for zsa-i18n.js, then the Lab check questions (check, below).
+  var copy = {title:"pH & Buffer Lab",es:{
   "pH & Buffer Lab": "Laboratorio de pH y soluciones amortiguadoras",
   "ZornScience home": "Inicio de ZornScience",
   "Activity tools": "Herramientas de la actividad",
@@ -203,6 +201,167 @@
   "Indicator color: {color}. pH meter: {pH}.": "Color del indicador: {color}. Medidor de pH: {pH}.",
   "Beaker of {solute} at pH {pH}. Universal indicator is {color}. {h} H₃O⁺ and {oh} OH⁻ drawn on a log scale.": "Vaso de precipitados con {solute} a pH {pH}. El indicador universal está {color}. {h} H₃O⁺ y {oh} OH⁻ dibujados en escala logarítmica.",
   "Volume {v} mL, pH {pH}. Universal indicator is {color}.": "Volumen {v} mL, pH {pH}. El indicador universal está {color}.",
-  "+{n} drops": "+{n} gotas"
-}});
+  "+{n} drops": "+{n} gotas",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "A weak acid": "Un ácido débil",
+  "In the pH Explorer, what does the pH readout show for {c} M acetic acid?":
+    "En el Explorador de pH, ¿qué muestra la lectura de pH para ácido acético {c} M?",
+  "That is the pH of a strong acid at {c} M. Acetic acid is weak, so it ionizes only a little. Read the pH readout and the Ionized percent.":
+    "Ese es el pH de un ácido fuerte {c} M. El ácido acético es débil, así que se ioniza muy poco. Lee la lectura de pH y el porcentaje Ionizado.",
+  "That is the pOH. The lab shows pH and pOH side by side. Read the one labeled pH.":
+    "Ese es el pOH. El laboratorio muestra el pH y el pOH uno junto al otro. Lee el que dice pH.",
+  "That is -log(Ka × C). For a weak acid, [H₃O⁺] is the square root of Ka × C, so the pH is much lower. Turn on Show student method and compare.":
+    "Eso es -log(Ka × C). En un ácido débil, [H₃O⁺] es la raíz cuadrada de Ka × C, así que el pH es mucho más bajo. Activa Mostrar el método del estudiante y compara.",
+  "Acetic acid is a weak acid with Ka = {ka}. [H₃O⁺] is about √(Ka × C) = √({ka} × {c}) = {x} M, and the lab's exact pH is {right}. Only {percent}% of the molecules ionize, so the pH is much higher than the strong acid value of {strong}.":
+    "El ácido acético es un ácido débil con Ka = {ka}. [H₃O⁺] es aproximadamente √(Ka × C) = √({ka} × {c}) = {x} M, y el pH exacto del laboratorio es {right}. Solo el {percent}% de las moléculas se ioniza, así que el pH es mucho más alto que el de un ácido fuerte, {strong}.",
+  // Lab check, question 2
+  "A strong base": "Una base fuerte",
+  "In the pH Explorer, what does the pH readout show for {c} M barium hydroxide, Ba(OH)₂?":
+    "En el Explorador de pH, ¿qué muestra la lectura de pH para hidróxido de bario, Ba(OH)₂, {c} M?",
+  "That treats it as one OH⁻ per formula unit. Ba(OH)₂ gives two OH⁻ for each Ba²⁺, so [OH⁻] is twice the concentration.":
+    "Eso cuenta un solo OH⁻ por unidad fórmula. El Ba(OH)₂ libera dos OH⁻ por cada Ba²⁺, así que [OH⁻] es el doble de la concentración.",
+  "That is the pOH. A base has a low pOH and a high pH. Read the pH readout.":
+    "Ese es el pOH. Una base tiene un pOH bajo y un pH alto. Lee la lectura de pH.",
+  "That is the pH of a {c} M strong acid. This is a base, so the pH is above 7.":
+    "Ese es el pH de un ácido fuerte {c} M. Esta es una base, así que el pH es mayor que 7.",
+  "Ba(OH)₂ is a strong base with two OH⁻ per formula unit, so [OH⁻] = {factor} × {c} = {oh} M and pOH = {poh}. Then pH = 14.00 - {poh} = {right}.":
+    "El Ba(OH)₂ es una base fuerte con dos OH⁻ por unidad fórmula, así que [OH⁻] = {factor} × {c} = {oh} M y pOH = {poh}. Entonces pH = 14.00 - {poh} = {right}.",
+  // Lab check, question 3 (the title is the lab's own "Build a buffer")
+  "In the Buffer Builder, what does pH from method show for this {pair} buffer (acid {ha} M, conjugate base {a} M)?":
+    "En el Constructor de soluciones amortiguadoras, ¿qué muestra pH del método para esta solución amortiguadora de {pair} (ácido {ha} M, base conjugada {a} M)?",
+  "That is the pKa, which is the pH only when [A⁻] = [HA]. Here there is {fold} times as much acid as conjugate base. Read the substitution line under the equation.":
+    "Ese es el pKa, que es el pH solo cuando [A⁻] = [HA]. Aquí hay {fold} veces más ácido que base conjugada. Lee la línea de sustitución debajo de la ecuación.",
+  "The ratio is upside down. It is [A⁻] over [HA], conjugate base over acid. More acid than base lowers the pH below the pKa.":
+    "La razón está invertida. Es [A⁻] entre [HA], base conjugada entre ácido. Más ácido que base baja el pH por debajo del pKa.",
+  "Add the log of the ratio, not the ratio itself. log({ratio}) is {log}, not {ratio}.":
+    "Suma el logaritmo de la razón, no la razón misma. log({ratio}) es {log}, no {ratio}.",
+  "The ratio [A⁻]/[HA] = {a} / {ha} = {ratio}, and log({ratio}) = {log}. So pH = {pKa} + ({log}) = {right}. The buffer has {fold} times as much acid as base, so its pH sits {drop} below the pKa.":
+    "La razón [A⁻]/[HA] = {a} / {ha} = {ratio}, y log({ratio}) = {log}. Así que pH = {pKa} + ({log}) = {right}. La solución amortiguadora tiene {fold} veces más ácido que base, así que su pH queda {drop} por debajo del pKa.",
+  // Lab check, question 4
+  "Buffer versus acid": "Solución amortiguadora contra ácido",
+  "In the Stress Test, press Add 5.0 mL HCl once. What pH does the Buffer beaker show?":
+    "En la Prueba de resistencia, presiona Agregar 5.0 mL de HCl una vez. ¿Qué pH muestra el vaso Solución amortiguadora?",
+  "That is the Pure water beaker. Read the pH under the Buffer beaker.":
+    "Ese es el vaso Agua pura. Lee el pH debajo del vaso Solución amortiguadora.",
+  "The buffer resists a change in pH, but it does not stop it. Some A⁻ reacted, so the pH did drop a little. Press Add 5.0 mL HCl and read the Buffer beaker again.":
+    "La solución amortiguadora resiste un cambio de pH, pero no lo detiene. Parte del A⁻ reaccionó, así que el pH sí bajó un poco. Presiona Agregar 5.0 mL de HCl y vuelve a leer el vaso Solución amortiguadora.",
+  "That is the pH after adding NaOH. HCl is an acid, so the buffer pH goes down, not up.":
+    "Ese es el pH después de agregar NaOH. El HCl es un ácido, así que el pH de la solución amortiguadora baja, no sube.",
+  "The HCl reacts with the conjugate base: A⁻ + H₃O⁺ → HA + H₂O. The buffer now has {ha} mol HA and {a} mol A⁻, so its pH falls only from {before} to {right}. The same acid drops the pH of pure water to {water}.":
+    "El HCl reacciona con la base conjugada: A⁻ + H₃O⁺ → HA + H₂O. Ahora la solución amortiguadora tiene {ha} mol de HA y {a} mol de A⁻, así que su pH baja solo de {before} a {right}. El mismo ácido baja el pH del agua pura hasta {water}.",
+  // Lab check, question 5 (the title is the lab's own "Pick the indicator")
+  "In Challenges, with Equivalence point pH {target}, choose each indicator. Which one does the lab call Correct?":
+    "En Retos, con pH del punto de equivalencia {target}, elige cada indicador. ¿Cuál marca el laboratorio como Correcto?",
+  "Its pKa is {acidicPka}, far below pH {target}. Pick the indicator whose pKa is closest to the equivalence point.":
+    "Su pKa es {acidicPka}, muy por debajo del pH {target}. Elige el indicador cuyo pKa sea el más cercano al punto de equivalencia.",
+  "Its pKa is {neutralPka}, still more than one unit below pH {target}. Compare the distance from each pKa to {target}.":
+    "Su pKa es {neutralPka}, todavía más de una unidad por debajo del pH {target}. Compara la distancia de cada pKa a {target}.",
+  "Its pKa is {highPka}, {highGap} units above pH {target}. Compare the distance from each pKa to {target}.":
+    "Su pKa es {highPka}, {highGap} unidades por encima del pH {target}. Compara la distancia de cada pKa a {target}.",
+  "The best indicator has the pKa closest to the equivalence point. {right} has pKa {rightPka}, only {gap} from pH {target}. It changes from {acid} to {base} near that pH.":
+    "El mejor indicador tiene el pKa más cercano al punto de equivalencia. {right} tiene pKa de {rightPka}, a solo {gap} del pH {target}. Cambia de {acid} a {base} cerca de ese pH."
+}};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (chem.js) and its pH format
+  // (two decimals, as on every pH readout), so no answer is written here. setup is what Set up the lab puts in the
+  // controls (the zsa-pb:request-lab event in lab.js): mode is the tab; solute and conc (M) set the pH Explorer, pair,
+  // ha and a (M) the Buffer Builder, pair and capacity (total M) the Stress Test, and equivalence the Challenges
+  // Equivalence point pH (an option of that list). Set up the lab never adds acid or base or picks an indicator. added (question 4) is the mL of 0.10 M HCl
+  // or NaOH one press of an Add 5.0 mL button adds; the student presses it.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, PBLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "weak", title: "A weak acid", setup: {mode: "explore", solute: "acetic", conc: 0.1},
+        question: "In the pH Explorer, what does the pH readout show for {c} M acetic acid?",
+        choices: [["right", "{right}", null], ["strong", "{strong}", "strong"], ["poh", "{poh}", "poh"], ["noRoot", "{noRoot}", "noRoot"]],
+        feedback: {
+          strong: "That is the pH of a strong acid at {c} M. Acetic acid is weak, so it ionizes only a little. Read the pH readout and the Ionized percent.",
+          poh: "That is the pOH. The lab shows pH and pOH side by side. Read the one labeled pH.",
+          noRoot: "That is -log(Ka × C). For a weak acid, [H₃O⁺] is the square root of Ka × C, so the pH is much lower. Turn on Show student method and compare."
+        },
+        explanation: "Acetic acid is a weak acid with Ka = {ka}. [H₃O⁺] is about √(Ka × C) = √({ka} × {c}) = {x} M, and the lab's exact pH is {right}. Only {percent}% of the molecules ionize, so the pH is much higher than the strong acid value of {strong}."},
+      {id: "base", title: "A strong base", setup: {mode: "explore", solute: "baoh2", conc: 0.01},
+        question: "In the pH Explorer, what does the pH readout show for {c} M barium hydroxide, Ba(OH)₂?",
+        choices: [["right", "{right}", null], ["noFactor", "{noFactor}", "noFactor"], ["poh", "{poh}", "poh"], ["acid", "{acid}", "acid"]],
+        feedback: {
+          noFactor: "That treats it as one OH⁻ per formula unit. Ba(OH)₂ gives two OH⁻ for each Ba²⁺, so [OH⁻] is twice the concentration.",
+          poh: "That is the pOH. A base has a low pOH and a high pH. Read the pH readout.",
+          acid: "That is the pH of a {c} M strong acid. This is a base, so the pH is above 7."
+        },
+        explanation: "Ba(OH)₂ is a strong base with two OH⁻ per formula unit, so [OH⁻] = {factor} × {c} = {oh} M and pOH = {poh}. Then pH = 14.00 - {poh} = {right}."},
+      {id: "hh", title: "Build a buffer", setup: {mode: "buffer", pair: "ammonium", ha: 0.1, a: 0.01},
+        question: "In the Buffer Builder, what does pH from method show for this {pair} buffer (acid {ha} M, conjugate base {a} M)?",
+        choices: [["right", "{right}", null], ["noLog", "{noLog}", "noLog"], ["flip", "{flip}", "flip"], ["addRatio", "{addRatio}", "addRatio"]],
+        feedback: {
+          noLog: "That is the pKa, which is the pH only when [A⁻] = [HA]. Here there is {fold} times as much acid as conjugate base. Read the substitution line under the equation.",
+          flip: "The ratio is upside down. It is [A⁻] over [HA], conjugate base over acid. More acid than base lowers the pH below the pKa.",
+          addRatio: "Add the log of the ratio, not the ratio itself. log({ratio}) is {log}, not {ratio}."
+        },
+        explanation: "The ratio [A⁻]/[HA] = {a} / {ha} = {ratio}, and log({ratio}) = {log}. So pH = {pKa} + ({log}) = {right}. The buffer has {fold} times as much acid as base, so its pH sits {drop} below the pKa."},
+      {id: "stress", title: "Buffer versus acid", setup: {mode: "stress", pair: "acetate", capacity: 0.02}, added: 5,
+        question: "In the Stress Test, press Add 5.0 mL HCl once. What pH does the Buffer beaker show?",
+        choices: [["right", "{right}", null], ["water", "{water}", "water"], ["before", "{before}", "before"], ["base", "{base}", "base"]],
+        feedback: {
+          water: "That is the Pure water beaker. Read the pH under the Buffer beaker.",
+          before: "The buffer resists a change in pH, but it does not stop it. Some A⁻ reacted, so the pH did drop a little. Press Add 5.0 mL HCl and read the Buffer beaker again.",
+          base: "That is the pH after adding NaOH. HCl is an acid, so the buffer pH goes down, not up."
+        },
+        explanation: "The HCl reacts with the conjugate base: A⁻ + H₃O⁺ → HA + H₂O. The buffer now has {ha} mol HA and {a} mol A⁻, so its pH falls only from {before} to {right}. The same acid drops the pH of pure water to {water}."},
+      {id: "indicator", title: "Pick the indicator", setup: {mode: "challenge", equivalence: "9.20"},
+        question: "In Challenges, with Equivalence point pH {target}, choose each indicator. Which one does the lab call Correct?",
+        choices: [["right", "{right}", null], ["acidic", "{acidic}", "acidic"], ["neutral", "{neutral}", "neutral"], ["high", "{high}", "high"]],
+        feedback: {
+          acidic: "Its pKa is {acidicPka}, far below pH {target}. Pick the indicator whose pKa is closest to the equivalence point.",
+          neutral: "Its pKa is {neutralPka}, still more than one unit below pH {target}. Compare the distance from each pKa to {target}.",
+          high: "Its pKa is {highPka}, {highGap} units above pH {target}. Compare the distance from each pKa to {target}."
+        },
+        explanation: "The best indicator has the pKa closest to the equivalence point. {right} has pKa {rightPka}, only {gap} from pH {target}. It changes from {acid} to {base} near that pH."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="ph-buffer-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
+  if (i18n) i18n.configure(copy);
 }());

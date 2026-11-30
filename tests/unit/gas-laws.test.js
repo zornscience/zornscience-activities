@@ -3,7 +3,9 @@ test('gas sandbox equations, locks, validation, animation and local assets',()=>
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../../gas-laws/index.html'),'utf8');
 const script=fs.readFileSync(require('node:path').join(__dirname,'../../gas-laws/activity.js'),'utf8').replace('(function () {','').replace(/\}\)\(\);\s*$/, '');
-const context={matchMedia:()=>({matches:false}),console,document:{querySelector:()=>({dispatchEvent:e=>e.detail.receive(e.type==='zsa:request-i18n'?{lang:'en'}:{})})},CustomEvent:function(type,options){this.type=type;this.detail=options.detail;}};
+// The PV = nRT model is in model.js; activity.js asks for it with the gas-laws-model event.
+const MODEL=require('../../gas-laws/model.js');
+const context={matchMedia:()=>({matches:false}),console,document:{querySelector:()=>({dispatchEvent:e=>e.detail.receive(e.type==='zsa:request-i18n'?{lang:'en'}:e.type==='gas-laws-model'?MODEL:{})})},CustomEvent:function(type,options){this.type=type;this.detail=options.detail;}};
 vm.createContext(context);
 vm.runInContext(script.slice(0,script.indexOf('function makeControls'))+script.slice(script.indexOf('let dots=[]'),script.indexOf('function drawParticles')),context);
 vm.runInContext(`

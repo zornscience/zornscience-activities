@@ -1,5 +1,7 @@
 # Gas Laws Sandbox
-Version: 1.1.2
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `GALC`, registry id 34 in `shared/zsa-codes.js`, an extended id). Only the Lab check issues a completion code. `?check=1` opens it; without it the Lab check is a closed section below the graph and the lab works as before. Set up the lab chooses the question's law and puts the gas in its starting state (through the `zsa-gs:request-lab` event in `activity.js`, which also hands over the model and the readout format), and undoes any typed values. The student then types the question's value in a number box, presses Enter and reads the readouts. The PV = nRT model moved from `activity.js` to `model.js`, so the lab and `labcheck.js` use one copy; `labcheck.js` fills every number in the questions from it, so no answer is written in the code. Nothing random touches a readout (only the decorative particles use Math.random). The questions are in `data.js` (`check`), in English and Mexican Spanish, and the EN / ES toggle rebuilds the Lab check in the new language (its answers start over). The printed Lab check sheet and key are `claude/chem-gas-laws-lab-check.pdf` and `claude/chem-gas-laws-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 
 Version 1.1.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 

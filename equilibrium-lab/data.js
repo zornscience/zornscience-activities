@@ -3,11 +3,6 @@
 // {placeholders}, so each language keeps its own word order. Formulas, units, numbers and decimal points stay unchanged.
 (function () {
   "use strict";
-  var root = document.querySelector('[data-zsa-activity="equilibrium-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Equilibrium Sandbox", es:{
   // Header, share panel and footer
   "Equilibrium Sandbox": "Explorador del equilibrio",
@@ -112,8 +107,169 @@
   "Kc = [NO₂]²/[N₂O₄]. Qc uses the current concentrations. Qc < Kc favors products; Qc > Kc favors reactants. Equilibrium means equal forward and reverse rates, not equal concentrations.": "Kc = [NO₂]²/[N₂O₄]. Qc usa las concentraciones actuales. Si Qc < Kc, se favorecen los productos. Si Qc > Kc, se favorecen los reactivos. Equilibrio significa velocidades directa e inversa iguales, no concentraciones iguales.",
   "Ideal-gas, reversible mass-action teaching model. Kc = 0.150 at 298 K; van ’t Hoff temperature dependence uses constant ΔH°. The illustrative rates are rforward = 0.25 Kc[N₂O₄] and rreverse = 0.25[NO₂]²; they are not measured kinetics. The rate law models one reversible elementary step, not a rule for all reactions. Simulated seconds are accelerated. Pressure uses P = nRT/V.": "Modelo didáctico de gas ideal basado en la ley de acción de masas para una reacción reversible. Kc = 0.150 a 298 K. La dependencia de la temperatura de van ’t Hoff usa un ΔH° constante. Las velocidades ilustrativas son rdirecta = 0.25 Kc[N₂O₄] y rinversa = 0.25[NO₂]². No son cinética medida. La ley de velocidad modela un solo paso elemental reversible, no una regla para todas las reacciones. Los segundos simulados están acelerados. La presión usa P = nRT/V.",
   // CSV header row (column names students download)
-  "time_s,N2O4_M,NO2_M,temperature_K,volume_L,Kc,Qc,forward_rate_M_per_sim_s,reverse_rate_M_per_sim_s": "tiempo_s,N2O4_M,NO2_M,temperatura_K,volumen_L,Kc,Qc,velocidad_directa_M_por_s_sim,velocidad_inversa_M_por_s_sim"
+  "time_s,N2O4_M,NO2_M,temperature_K,volume_L,Kc,Qc,forward_rate_M_per_sim_s,reverse_rate_M_per_sim_s": "tiempo_s,N2O4_M,NO2_M,temperatura_K,volumen_L,Kc,Qc,velocidad_directa_M_por_s_sim,velocidad_inversa_M_por_s_sim",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "Add reactant": "Agrega reactivo",
+  "In the substance menu, N₂O₄ is chosen. Press + 0.10 mol {presses} times. What does Qc show in the Kc tile?":
+    "En el menú Agregar o quitar sustancia está elegido N₂O₄. Presiona + 0.10 mol {presses} veces. ¿Qué valor de Qc muestra el recuadro de Kc?",
+  "Qc only equals Kc when the system is at equilibrium. Adding a substance changes the concentrations at once, so read the Qc in the Kc tile after the {presses} presses.":
+    "Qc solo es igual a Kc cuando el sistema está en equilibrio. Agregar una sustancia cambia las concentraciones de inmediato, así que lee el Qc del recuadro de Kc después de presionar {presses} veces.",
+  "That adds the {n} mol to NO₂. Check the substance menu. The extra N₂O₄ goes in the bottom of Qc, so Qc gets smaller.":
+    "Eso agrega los {n} mol al NO₂. Revisa el menú Agregar o quitar sustancia. El N₂O₄ extra va en el denominador de Qc, así que Qc se hace más pequeño.",
+  "Qc is products over reactants, [NO₂]² / [N₂O₄]. More reactant makes Qc smaller than Kc, not bigger.":
+    "Qc es productos entre reactivos, [NO₂]² / [N₂O₄]. Más reactivo hace que Qc sea menor que Kc, no mayor.",
+  "Qc = [NO₂]² / [N₂O₄]. After adding {n} mol, [N₂O₄] = {nA2} M and [NO₂] = {nB} M, so Qc = {right}. That is less than Kc = {same}, so the reaction shifts right, toward NO₂.":
+    "Qc = [NO₂]² / [N₂O₄]. Después de agregar {n} mol, [N₂O₄] = {nA2} M y [NO₂] = {nB} M, así que Qc = {right}. Eso es menor que Kc = {same}, así que la reacción se desplaza a la derecha, hacia el NO₂.",
+  // Lab check, question 2
+  "Squeeze the vessel": "Comprime el recipiente",
+  "Click the Volume slider and press Home to set {v1} L. What does the pressure tile show?":
+    "Haz clic en el control deslizante Volumen y presiona la tecla Inicio (Home) para fijar {v1} L. ¿Qué muestra el recuadro Presión?",
+  "That is the reading at {v} L. Press Home on the Volume slider first, then read the pressure tile again.":
+    "Esa es la lectura a {v} L. Primero presiona Inicio (Home) en el control deslizante Volumen y luego vuelve a leer el recuadro Presión.",
+  "A smaller volume gives a higher pressure, not a lower one. The same gas is crowded into less space.":
+    "Un volumen menor da una presión mayor, no menor. El mismo gas queda apretado en menos espacio.",
+  "Pressure goes as 1 / V, not 1 / V². Cutting the volume to one fifth makes the pressure {ratio} times larger.":
+    "La presión va como 1 / V, no como 1 / V². Reducir el volumen a una quinta parte hace que la presión sea {ratio} veces mayor.",
+  "P = nRT / V with n = {nTotal} mol of gas and T = {t} K. The amounts have not changed yet, so only V changed. At {v} L the pressure is {same} atm, and at {v1} L it is {ratio} times larger, {right} atm.":
+    "P = nRT / V con n = {nTotal} mol de gas y T = {t} K. Las cantidades todavía no han cambiado, así que solo cambió V. A {v} L la presión es {same} atm, y a {v1} L es {ratio} veces mayor, {right} atm.",
+  // Lab check, question 3
+  "Heat the reaction": "Calienta la reacción",
+  "Click the Temperature slider and press End to set {t1} K. What does the Kc tile show for Kc?":
+    "Haz clic en el control deslizante Temperatura y presiona la tecla Fin (End) para fijar {t1} K. ¿Qué valor de Kc muestra el recuadro de Kc?",
+  "That is Kc at {t} K, and it is also the Qc in the tile label. Temperature changes Kc. Read the large number in the tile after you press End.":
+    "Esa es la Kc a {t} K, y también es el Qc de la etiqueta del recuadro. La temperatura cambia Kc. Lee el número grande del recuadro después de presionar Fin (End).",
+  "That is Kc for a cooler system. The forward reaction absorbs heat, so heating makes Kc larger, not smaller.":
+    "Esa es la Kc de un sistema más frío. La reacción directa absorbe calor, así que calentar hace que Kc sea mayor, no menor.",
+  "That is Kc for the reverse reaction, 1 / Kc. This tile shows Kc for N₂O₄ ⇌ 2 NO₂ as written.":
+    "Esa es la Kc de la reacción inversa, 1 / Kc. Este recuadro muestra Kc para N₂O₄ ⇌ 2 NO₂ tal como está escrita.",
+  "The forward reaction is endothermic (ΔH° = +57.2 kJ/mol), so heating favors it and Kc rises from {same} to {right}. The Qc in the tile label is still {qc}, because the amounts have not changed yet. Now Qc < Kc, so the reaction shifts right.":
+    "La reacción directa es endotérmica (ΔH° = +57.2 kJ/mol), así que calentar la favorece y Kc sube de {same} a {right}. El Qc de la etiqueta del recuadro sigue siendo {qc}, porque las cantidades todavía no han cambiado. Ahora Qc < Kc, así que la reacción se desplaza a la derecha.",
+  // Lab check, question 4 (its title is the rate panel's own heading, Dynamic equilibrium, translated above)
+  "The system is at equilibrium. What does the Reverse rate number show? (Read it in the rate panel.)":
+    "El sistema está en equilibrio. ¿Qué número muestra la velocidad Inversa? (Léelo en el panel de velocidades.)",
+  "At equilibrium the reactions do not stop. The forward and reverse reactions both keep running at the same rate. Read the Reverse number.":
+    "En el equilibrio las reacciones no se detienen. La reacción directa y la inversa siguen ocurriendo a la misma velocidad. Lee el número de Inversa.",
+  "That is not the Reverse rate. Compare it with the Forward number. At equilibrium the two rates are equal.":
+    "Esa no es la velocidad Inversa. Compárala con el número de Directa. En el equilibrio las dos velocidades son iguales.",
+  "The reverse reaction depends on [NO₂]², not [NO₂]. At equilibrium its rate equals the Forward rate.":
+    "La reacción inversa depende de [NO₂]², no de [NO₂]. En el equilibrio su velocidad es igual a la velocidad Directa.",
+  "At equilibrium the forward and reverse rates are equal, here {right} mol/(L·s) each. Both reactions keep going, so [N₂O₄] = {a} M and [NO₂] = {b} M stay steady. Equal rates do not mean equal concentrations.":
+    "En el equilibrio las velocidades directa e inversa son iguales, aquí {right} mol/(L·s) cada una. Las dos reacciones siguen ocurriendo, así que [N₂O₄] = {a} M y [NO₂] = {b} M se mantienen estables. Velocidades iguales no significan concentraciones iguales.",
+  // Lab check, question 5
+  "Constant or quotient": "Constante o cociente",
+  "Click the Volume slider and press Home to set {v1} L. What does the Kc tile show for Kc, before the label's Qc?":
+    "Haz clic en el control deslizante Volumen y presiona la tecla Inicio (Home) para fijar {v1} L. ¿Qué valor de Kc muestra el recuadro de Kc, antes del Qc de la etiqueta?",
+  "That is the Qc in the tile label. The big number is Kc. Volume changes Qc, but only temperature changes Kc.":
+    "Ese es el Qc de la etiqueta del recuadro. El número grande es Kc. El volumen cambia Qc, pero solo la temperatura cambia Kc.",
+  "Kc does not follow the volume. Only temperature changes Kc, so it stays at its {t} K value.":
+    "Kc no sigue al volumen. Solo la temperatura cambia Kc, así que se mantiene en su valor a {t} K.",
+  "Kc does not change when you squeeze the gas. Only temperature changes Kc.":
+    "Kc no cambia cuando comprimes el gas. Solo la temperatura cambia Kc.",
+  "Squeezing the gas makes every concentration {ratio} times larger, so Qc rises to {qc}. Kc stays {right} because the temperature is still {t} K. Now Qc > Kc, so the reaction shifts left, toward fewer gas molecules.":
+    "Comprimir el gas hace que cada concentración sea {ratio} veces mayor, así que Qc sube a {qc}. Kc se mantiene en {right} porque la temperatura sigue siendo {t} K. Ahora Qc > Kc, así que la reacción se desplaza a la izquierda, hacia menos moléculas de gas."
   }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js), its starting
+  // state, the step of the substance buttons, the slider limits and the readout formats (the zsa-eq2:request-lab event
+  // in lab.js), so no answer is written here. Every question starts from Set up the lab: the default equilibrium (as
+  // Reset experiment makes it), N₂O₄ in the substance menu, paused. presses is how many times question 1 presses
+  // + 0.10 mol. The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js,
+  // EQLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "reactant", title: "Add reactant", presses: 3,
+        question: "In the substance menu, N₂O₄ is chosen. Press + 0.10 mol {presses} times. What does Qc show in the Kc tile?",
+        choices: [["right", "{right}", null], ["same", "{same}", "same"], ["wrongSide", "{wrongSide}", "wrongSide"], ["flip", "{flip}", "flip"]],
+        feedback: {
+          same: "Qc only equals Kc when the system is at equilibrium. Adding a substance changes the concentrations at once, so read the Qc in the Kc tile after the {presses} presses.",
+          wrongSide: "That adds the {n} mol to NO₂. Check the substance menu. The extra N₂O₄ goes in the bottom of Qc, so Qc gets smaller.",
+          flip: "Qc is products over reactants, [NO₂]² / [N₂O₄]. More reactant makes Qc smaller than Kc, not bigger."
+        },
+        explanation: "Qc = [NO₂]² / [N₂O₄]. After adding {n} mol, [N₂O₄] = {nA2} M and [NO₂] = {nB} M, so Qc = {right}. That is less than Kc = {same}, so the reaction shifts right, toward NO₂."},
+      {id: "squeeze", title: "Squeeze the vessel",
+        question: "Click the Volume slider and press Home to set {v1} L. What does the pressure tile show?",
+        choices: [["right", "{right} atm", null], ["same", "{same} atm", "same"], ["inverse", "{inverse} atm", "inverse"], ["squared", "{squared} atm", "squared"]],
+        feedback: {
+          same: "That is the reading at {v} L. Press Home on the Volume slider first, then read the pressure tile again.",
+          inverse: "A smaller volume gives a higher pressure, not a lower one. The same gas is crowded into less space.",
+          squared: "Pressure goes as 1 / V, not 1 / V². Cutting the volume to one fifth makes the pressure {ratio} times larger."
+        },
+        explanation: "P = nRT / V with n = {nTotal} mol of gas and T = {t} K. The amounts have not changed yet, so only V changed. At {v} L the pressure is {same} atm, and at {v1} L it is {ratio} times larger, {right} atm."},
+      {id: "heat", title: "Heat the reaction",
+        question: "Click the Temperature slider and press End to set {t1} K. What does the Kc tile show for Kc?",
+        choices: [["right", "{right}", null], ["same", "{same}", "same"], ["cooled", "{cooled}", "cooled"], ["inverse", "{inverse}", "inverse"]],
+        feedback: {
+          same: "That is Kc at {t} K, and it is also the Qc in the tile label. Temperature changes Kc. Read the large number in the tile after you press End.",
+          cooled: "That is Kc for a cooler system. The forward reaction absorbs heat, so heating makes Kc larger, not smaller.",
+          inverse: "That is Kc for the reverse reaction, 1 / Kc. This tile shows Kc for N₂O₄ ⇌ 2 NO₂ as written."
+        },
+        explanation: "The forward reaction is endothermic (ΔH° = +57.2 kJ/mol), so heating favors it and Kc rises from {same} to {right}. The Qc in the tile label is still {qc}, because the amounts have not changed yet. Now Qc < Kc, so the reaction shifts right."},
+      {id: "rates", title: "Dynamic equilibrium",
+        question: "The system is at equilibrium. What does the Reverse rate number show? (Read it in the rate panel.)",
+        choices: [["right", "{right}", null], ["zero", "{zero}", "zero"], ["noKc", "{noKc}", "noKc"], ["first", "{first}", "first"]],
+        feedback: {
+          zero: "At equilibrium the reactions do not stop. The forward and reverse reactions both keep running at the same rate. Read the Reverse number.",
+          noKc: "That is not the Reverse rate. Compare it with the Forward number. At equilibrium the two rates are equal.",
+          first: "The reverse reaction depends on [NO₂]², not [NO₂]. At equilibrium its rate equals the Forward rate."
+        },
+        explanation: "At equilibrium the forward and reverse rates are equal, here {right} mol/(L·s) each. Both reactions keep going, so [N₂O₄] = {a} M and [NO₂] = {b} M stay steady. Equal rates do not mean equal concentrations."},
+      {id: "kcvol", title: "Constant or quotient",
+        question: "Click the Volume slider and press Home to set {v1} L. What does the Kc tile show for Kc, before the label's Qc?",
+        choices: [["right", "{right}", null], ["qc", "{qc}", "qc"], ["fifth", "{fifth}", "fifth"], ["squared", "{squared}", "squared"]],
+        feedback: {
+          qc: "That is the Qc in the tile label. The big number is Kc. Volume changes Qc, but only temperature changes Kc.",
+          fifth: "Kc does not follow the volume. Only temperature changes Kc, so it stays at its {t} K value.",
+          squared: "Kc does not change when you squeeze the gas. Only temperature changes Kc."
+        },
+        explanation: "Squeezing the gas makes every concentration {ratio} times larger, so Qc rises to {qc}. Kc stays {right} because the temperature is still {t} K. Now Qc > Kc, so the reaction shifts left, toward fewer gas molecules."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="equilibrium-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   // configure() rewrites link hrefs as absolute URLs. Keep the relative "All activities" link as it was, with
   // ?lang=es added in Spanish, so the English page markup stays unchanged.
   var back = root.querySelector(".zsa-back"), backHref = back && back.getAttribute("href");

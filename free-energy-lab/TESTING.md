@@ -1,6 +1,12 @@
 # Free Energy Lab testing
 
-Version: 1.1.0
+Version: 1.2.0
+
+## Lab check (1.2.0)
+
+`tests/unit/free-energy-labcheck.test.js`: each right choice is the model's own result printed with the readouts' formats (ΔS for CH₄ combustion, `gibbsDisplay(−57.2, −175.9, 298)`, the crossover for 178 and 161, Ea with a catalyst, K for N₂O₄ at 298 K), in AP and with `course=chem`, and agrees with the arithmetic worked in the test; in English and Spanish every question has four different values and labels, one right choice, feedback for each wrong choice, no unfilled slot, no dash and no digit, comma, digit; every Lab check string has Mexican Spanish with the same placeholders, the shared labels are word for word the other labs' and the questions use the lab's own Spanish button names; the FRLC entry (id 31, stats = the question titles) and all 32 first-try patterns with every Show me count round-trip through the teacher checker; FRLC is not the start of another prefix; `lab.js` answers `zsa-fe:request-lab` with the model, the formats and a setup that only opens a mode and sets controls; the page loads the scripts in order at 1.2.0 with one `#zsa-fe-check` mount outside every `#panel-*`.
+
+`tests/e2e/free-energy-labcheck.spec.js`: the whole check answered by driving the lab, in English and Spanish and with `course=chem`: each Set up the lab, the two sums and their Checks with the ΔS readout, 0 then Check and Show solution with the ΔG readout and the Crossover temperature line, Add a catalyst with the Ea readout, 0 then Check and Show solution with the K readout and the Data table K row, wrong first tries with their own feedback, Show me, and a valid FRLC code with the right per-question results; Start over and the code in the teacher checker; without `?check=1` the Lab check is closed and the lab works as before; at 360 and 1366 px in both languages no sideways scrolling, 44 px targets and no axe violations. Every test fails on console errors or warnings, page errors, CSP violations and any string the page asks `zsa-i18n.js` to translate that has no Mexican Spanish.
 
 ## Lab bench verification (1.1.0)
 

@@ -7,3 +7,13 @@ body{background:#edf2f7}.ionic-lab{--zsa-max-width:1440px;background:#f6f8fb;pad
 @media(max-width:760px){.ionic-lab .bench svg{height:auto}}
 
 .ionic-lab .logo{padding:7px;border-radius:12px}.ionic-lab .logo img{display:block;width:36px;height:auto}
+
+/* Lab check (../shared/zsa-labcheck.css): below the bench, above About this activity. The lab's own details, summary,
+   heading and input rules are for its bench, so the check's summary, choices and code box get their shared look back. */
+.ionic-lab .labcheck-mount{margin:24px 0 0;min-width:0}.ionic-lab .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:15px;background:#fff;font-size:15px}
+.ionic-lab .zsa-labcheck summary{padding:10px 14px;font-size:15px;color:#102d4f}.ionic-lab .zsa-labcheck h2{font-size:1.15rem;margin:8px 0;letter-spacing:0;color:#102d4f}
+.ionic-lab .zsa-labcheck-choices legend{font-size:15px;color:#102d4f;line-height:1.5}
+.ionic-lab .zsa-labcheck-choice{font-size:15px;color:#25445f;line-height:1.5}
+.ionic-lab .zsa-labcheck-choice input{width:18px;height:18px;min-width:0;margin:0;padding:0}
+.ionic-lab .zsa-labcheck-feedback{font-size:15px;line-height:1.6}
+.ionic-lab .zsa-labcheck-code{width:26ch;max-width:100%;padding:6px;font-size:16px;font-weight:600;color:#102d4f;background:#fff}

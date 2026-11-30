@@ -1,6 +1,6 @@
 # Net Ionic Reactions Lab v1.1.0
 
-Standalone observation simulation based on the ten mixtures in U3.A4 Net Ionic Summative Lab. Uses the existing ZornScience shared design tokens, logo and embed script. No data entry, grading, tracking or external requests.
+Standalone observation simulation based on the ten mixtures in U3.A4 Net Ionic Summative Lab. Uses the existing ZornScience shared design tokens, logo and embed script. No data entry, tracking or external requests. Only the Lab check issues a completion code, and it is kept in the browser; nothing is sent.
 
 Select a mixture, mix reagents, observe, and watch a precipitate settle automatically or reveal the net ionic equation. Reset cancels the animation. Reduced motion shows the result immediately. Native dialogs support keyboard dismissal.
 
@@ -8,7 +8,9 @@ Solutions use the concentrations specified in the source lab: 1 M sodium chlorid
 
 Validation: JavaScript syntax check; Chromium interaction checks for all ten mixtures, resets, five settling states, dialogs and mobile overflow. Existing shared code is unchanged.
 
-Version: 1.1.3
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `NLC`, registry id 24 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the bench and the lab works as before. The reagents and the ten mixtures moved unchanged from `lab.js` to `model.js`, which hands them to `lab.js` with one event (no globals). Set up the lab selects the question's mixture through the `zsa-ni:request-lab` event in `lab.js` (which also hands over the model and the lab's own text format) and leaves the beaker empty; the student still presses Mix reagents, waits for Mixed and opens Reveal the chemistry. `labcheck.js` fills every equation and explanation in the questions from `model.js`, printed as the lab prints them in the page language, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-net-ionic-lab-check.pdf` and `claude/chem-net-ionic-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 
 Version 1.1.3 improves keyboard and screen reader access. Section headings are now level 2 (they jumped from the page's heading 1 to level 3), with the same look. The reaction numbers and the small section labels are darker to reach 4.5:1 contrast. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
