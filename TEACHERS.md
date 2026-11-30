@@ -38,6 +38,10 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Beer's Law Spectrophotometer Lab, Lab check: https://activities.zornscience.org/beers-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section above the spectrophotometer)
    - Virtual Flame Test Lab, Lab check: https://activities.zornscience.org/flame-test-lab/?check=1 (five questions answered by clicking the sample bottles; Set up the lab fixes the unknown sample so every student has the same one; the code comes from the Lab check section below the sample tray)
    - Gas Laws Sandbox, Lab check: https://activities.zornscience.org/gas-laws/?check=1 (five questions answered while using the sandbox; Set up the lab only picks the law and the starting state; the code comes from the Lab check section below the law panel)
+   - Kinetics and Collision Theory Sandbox, Lab check: https://activities.zornscience.org/kinetics-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the lab)
+   - Limiting Reactant Visualizer, Lab check: https://activities.zornscience.org/limiting-reactant/?check=1 (five questions answered while using the visualizer; the code comes from the Lab check section at the end of the page, below the reflection)
+   - Solutions Lab, Lab check: https://activities.zornscience.org/solutions-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Virtual Titration Simulator, Lab check: https://activities.zornscience.org/titration-lab/?check=1 (five questions answered while titrating; question 5 uses one fixed unknown, so every student has the same answers; the code comes from the Lab check section below Find the key points)
 3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
 
 A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
@@ -82,6 +86,10 @@ Example codes, one per activity (each checks as Valid):
 | Beer's Law Spectrophotometer Lab, Lab check | `BLC-0378-SG02-2F0H-000G-1` | Beer's Law Spectrophotometer (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Virtual Flame Test Lab, Lab check | `FLLC-0378-SG02-2F0H-010S-R` | Virtual Flame Test Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Gas Laws Sandbox, Lab check | `GALC-03EV-SG02-2K8H-020S-Z` | Gas Laws Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Kinetics and Collision Theory Sandbox, Lab check | `KLC-0378-SG02-2K0H-030K-V` | Kinetics and Collision Theory Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Limiting Reactant Visualizer, Lab check | `LLC-01SP-SG02-2K8H-040K-K` | Limiting Reactant Visualizer (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Solutions Lab, Lab check | `SOLC-0378-SG02-2K09-0508-V` | Solutions Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Virtual Titration Simulator, Lab check | `TLC-0378-SG02-2F0H-060K-B` | Virtual Titration Simulator (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 

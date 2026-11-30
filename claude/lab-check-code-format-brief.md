@@ -35,13 +35,13 @@ Ids 16 to 31 stay with the first-group briefs that already name them. New ids, i
 
 | Id | Prefix | Lab | Status |
 | --- | --- | --- | --- |
-| 32 | BLC | Beer's Law Lab | brief written (prefix from its brief) |
-| 33 | FLLC | Flame Test Lab | brief written |
-| 34 | GALC | Gas Laws Sandbox | brief written |
-| 35 | KLC | Kinetics Lab | brief written |
-| 36 | LLC | Limiting Reactant Lab | brief written |
-| 37 | (choose in its brief) | Solutions Lab | no brief yet |
-| 38 | (choose in its brief) | Titration Lab | no brief yet |
+| 32 | BLC | Beer's Law Lab | built (beers-law-lab 1.2.0) |
+| 33 | FLLC | Flame Test Lab | built (flame-test-lab 1.2.0) |
+| 34 | GALC | Gas Laws Sandbox | built (gas-laws 1.2.0) |
+| 35 | KLC | Kinetics Lab | built (kinetics-lab 1.2.0) |
+| 36 | LLC | Limiting Reactant Lab | built (limiting-reactant 1.2.0) |
+| 37 | SOLC | Solutions Lab | built (solutions-lab 1.1.0; brief claude/solutions-check-questions-brief.md) |
+| 38 | TLC | Titration Lab | built (titration-lab 1.2.0; brief claude/titration-check-questions-brief.md) |
 | 39 | (choose in its brief) | Leaf Disk Lab | no brief yet |
 | 40 | (choose in its brief) | Population Sampling Lab | no brief yet |
 | 41 | ISLC | Isotope Sorting Lab | built (isotope-lab 1.1.0) |
