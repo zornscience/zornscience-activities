@@ -250,9 +250,10 @@
   }
 
   // ---------- Moving charge ----------
-  // One animation loop at most, running only while current flows, the toggle is on and the tab is visible.
-  var frameId = 0, last = 0;
-  function looping() { return $("flow").checked && flows.length > 0 && !document.hidden; }
+  // One animation loop at most, running only while current flows, the toggle is on, the tab is visible and the board
+  // is on screen. Scrolled away, the dots wait where they are and the page asks for no frames (IntersectionObserver).
+  var frameId = 0, last = 0, onScreen = true;
+  function looping() { return $("flow").checked && flows.length > 0 && !document.hidden && onScreen; }
   function startLoop() {
     if (looping() && !frameId) { last = 0; frameId = window.requestAnimationFrame(tick); }
   }
@@ -263,11 +264,15 @@
     last = now;
     flows.forEach(function (f) {
       offsets[f.id] = ((offsets[f.id] || 0) - f.speed * dt) % 1000;
-      f.el.setAttribute("stroke-dashoffset", offsets[f.id].toFixed(1));
+      var offset = offsets[f.id].toFixed(1);
+      if (f.el.getAttribute("stroke-dashoffset") !== offset) f.el.setAttribute("stroke-dashoffset", offset);
     });
     frameId = window.requestAnimationFrame(tick);
   }
   document.addEventListener("visibilitychange", function () { last = 0; startLoop(); });
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(function (entries) { onScreen = entries[entries.length - 1].isIntersecting; startLoop(); }).observe($("board"));
+  }
   $("flow").addEventListener("change", function () { drawParts(); startLoop(); });
 
   // ---------- Changing the circuit ----------

@@ -1,5 +1,7 @@
 # Circuit Builder
-Version: 1.1.4
+Version: 1.1.5
+
+Version 1.1.5 stops the moving charge while the board is scrolled out of view. The dots used to keep moving off screen, asking for about 60 frames a second; now they wait where they are and go on when the board is back in view. A dot's position is written only when its rounded value changes. On screen the dots move exactly as before. A CSS animation was tried instead of the script and measured: the browser still restyles and repaints the dots every frame, so it saved nothing and would have restarted the dots on every change to the circuit. The model, drawing, readouts and wording are unchanged.
 
 Version 1.1.4 adds a way to move and place parts without dragging. Select a part and press Move selected part, then choose an empty spot by pressing Enter on it or tapping it, or from the list under the board (Place or move from a list, with 44 px controls at every width). Escape cancels, Undo reverses a move, and the part keeps its number, value, + end and switch state on every path, the same as a drag. Placing a picked part from the list works the same way. The science, scoring and any completion code are unchanged.
 
