@@ -77,10 +77,9 @@
 
   // The start screen's skill cards. tools/build-practice.js writes them in English into each page's HTML (between
   // <!-- zsa-practice-cards --> markers), so they are there at first paint and nothing below them moves when the engine
-  // starts. The engine builds them again only in Spanish, or on a page without them. The legend and each card's text
-  // also carry the other language's words in an invisible, aria-hidden sizer laid over them (each word is a data-zsa-alt
-  // attribute drawn by CSS generated content, so it is not text in the DOM): a card is as tall in English as in Spanish,
-  // so writing the Spanish cards after the page is shown moves nothing.
+  // starts. The engine builds them again only in Spanish, or on a page without them. (The cards keep their English
+  // height: no space is held for the longer Spanish words, so a Spanish page can still move a little when they are
+  // written.)
   // The cards are a small tree of {tag, attrs, children} (text as strings), written out as HTML by the build (html)
   // and as elements by the engine (dom), so both make exactly the same markup.
   function el(tag, attrs) { return {tag:tag, attrs:attrs || {}, children:Array.prototype.slice.call(arguments, 2)}; }
@@ -193,17 +192,15 @@
     });
     return {legend:t(generated ? "Choose a skill to practice" : "Choose a topic to practice"), cards:cards};
   }
-  // The inside of the PREFIX-topic fieldset in one language, with the other language's words as invisible sizers: a
-  // list of trees. checked is the value of the card to select (the first topic at first).
+  // The inside of the PREFIX-topic fieldset in one language: a list of trees. checked is the value of the card to select (the first topic at first).
   function startTree(prefix, bank, M, lang, kindsOf, checked) {
     var memo = {};
     function found(topic) { return Object.hasOwn(memo, topic.id) ? memo[topic.id] : (memo[topic.id] = kindsOf(topic)); }
-    var main = startWords(bank, M, lang, found), other = startWords(bank, M, lang === "es" ? "en" : "es", found), group = prefix + "-topic";
+    var main = startWords(bank, M, lang, found), group = prefix + "-topic";
     function spoken(word) { return M.spoken ? M.spoken(word, lang) : ""; }
-    function sizer(cls, text) { return el("span", cls ? {"class":cls, "data-zsa-alt":plain(text)} : {"data-zsa-alt":plain(text)}); }
     var grid = el("div", {"class":"zsa-practice-skill-grid"});
     main.cards.forEach(function (c, i) {
-      var id = group + "-" + i, alt = other.cards[i];
+      var id = group + "-" + i;
       var input = {type:"radio", name:group, value:c.value, id:id, autocomplete:"off", "aria-labelledby":id + "-name", "aria-describedby":(c.about ? id + "-about " : "") + id + "-count"};
       if (c.value === checked) input.checked = true;
       var label = {"class":"zsa-practice-skill" + (c.wide ? " zsa-practice-skill--mixed" : "")};
@@ -212,14 +209,10 @@
         [el.apply(null, ["span", {}].concat(chemistryTree(c.name, spoken)))]));
       var meta = el.apply(null, ["span", {"class":"zsa-practice-skill-meta"}].concat(c.about ? [el("span", {"class":"zsa-practice-skill-about", id:id + "-about"}, c.about)] : [],
         [el("span", {"class":"zsa-practice-skill-count", id:id + "-count"}, c.count)]));
-      // The other language's name and line, in one block across the text's rows (see zsa-practice.css).
-      var sizers = el("span", {"class":"zsa-practice-skill-alt zsa-practice-sizer", "aria-hidden":"true"},
-        el.apply(null, ["span", {"class":"zsa-practice-skill-name"}].concat(c.badge ? [sizer("zsa-practice-skill-badge", c.badge)] : [], [sizer("", (c.badge ? " " : "") + alt.name)])),
-        el.apply(null, ["span", {"class":"zsa-practice-skill-meta"}].concat(alt.about ? [sizer("zsa-practice-skill-about", alt.about)] : [], [sizer("zsa-practice-skill-count", alt.count)])));
       grid.children.push(el("label", label, el("input", input), el("span", {"class":"zsa-practice-skill-art"}, iconTree(c.icon)),
-        el("span", {"class":"zsa-practice-skill-text"}, name, meta, sizers)));
+        el("span", {"class":"zsa-practice-skill-text"}, name, meta)));
     });
-    return [el("legend", {"class":"zsa-practice-legend"}, el("span", {}, main.legend), el("span", {"class":"zsa-practice-sizer", "aria-hidden":"true", "data-zsa-alt":other.legend})), grid];
+    return [el("legend", {"class":"zsa-practice-legend"}, main.legend), grid];
   }
   // The same as HTML, for tools/build-practice.js.
   function startMarkup(prefix, bank, M, lang, kindsOf, checked) { return startTree(prefix, bank, M, lang, kindsOf, checked).map(function (n) { return html(n); }).join(""); }

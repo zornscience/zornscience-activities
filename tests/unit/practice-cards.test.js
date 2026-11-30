@@ -44,7 +44,7 @@ test("each page's cards: Mixed review, then one card per topic in order, the fir
     assert.deepEqual(values.map(m => m[2]), ["mixed"].concat(bank.topics.map(t => t.id)), slug);
     assert.ok(values.every(m => m[1] === prefix + "-topic"), slug + ": one radio group");
     assert.deepEqual([...block[1].matchAll(/value="([^"]+)"[^>]*\schecked>/g)].map(m => m[1]), [bank.topics[0].id], slug + ": first topic chosen");
-    assert.match(block[1], new RegExp("<legend class=\"zsa-practice-legend\"><span>" + (generated ? "Choose a skill to practice" : "Choose a topic to practice") + "</span>"));
+    assert.match(block[1], new RegExp("<legend class=\"zsa-practice-legend\">" + (generated ? "Choose a skill to practice" : "Choose a topic to practice") + "</legend>"));
     // A generated skill without an authored summary carries the kinds of question it asks, so the page never samples.
     const kinds = [...block[1].matchAll(/<label class="zsa-practice-skill" data-zsa-kinds="([^"]*)"><input type="radio" name="[^"]+" value="([^"]+)"/g)];
     assert.deepEqual(kinds.map(m => m[2]), generated ? bank.topics.filter(t => !t.summary).map(t => t.id) : [], slug + ": kinds");
@@ -55,7 +55,7 @@ test("each page's cards: Mixed review, then one card per topic in order, the fir
   }
 });
 
-test("the English and Spanish words of every card, with the other language as an invisible sizer", () => {
+test("the English and Spanish words of every card, each language's markup holding only its own words", () => {
   for (const slug of PAGES) {
     const bank = bankOf(slug), kindsOf = topic => engine.sampleKinds(bank, topic.id);
     const en = engine.startWords(bank, M, "en", kindsOf), es = engine.startWords(bank, M, "es", kindsOf);
@@ -67,8 +67,9 @@ test("the English and Spanish words of every card, with the other language as an
     // Spanish reads as Spanish: no English interface words left on any card.
     for (const card of es.cards) assert.doesNotMatch(card.about + " " + card.count, /\b(?:questions?|typed|answers?|multiple choice|every|with units)\b/i, slug + " " + card.value);
     const html = engine.startMarkup("p", bank, M, "en", kindsOf, bank.topics[0].id);
-    for (const card of es.cards) assert.ok(html.includes('data-zsa-alt="' + card.count + '"'), slug + ": Spanish sizer for " + card.value);
+    for (const card of en.cards) assert.ok(html.includes(">" + card.count + "<"), slug + ": English count for " + card.value);
+    assert.doesNotMatch(html, /data-zsa-alt|zsa-practice-sizer/, slug + ": no hidden Spanish in the English cards");
     const spanish = engine.startMarkup("p", bank, M, "es", kindsOf, bank.topics[0].id);
-    for (const card of en.cards) assert.ok(spanish.includes('data-zsa-alt="' + card.count + '"'), slug + ": English sizer for " + card.value);
+    for (const card of es.cards) assert.ok(spanish.includes(">" + card.count + "<"), slug + ": Spanish count for " + card.value);
   }
 });
