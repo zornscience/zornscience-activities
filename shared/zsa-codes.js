@@ -178,6 +178,11 @@
       stats:[["molarity", "Molarity of a solution"], ["water", "Liters of solution, not water"], ["dilute", "Diluting a stock solution"],
         ["cooling", "Crystals on cooling"], ["gas", "Gas solubility and temperature"]],
       totals:[["molarity"], ["water"], ["dilute"], ["cooling"], ["gas"]], items:[0, 1, 2, 3, 4]},
+    // The Virtual Titration Simulator prefix is TLC (Titration plus LC); see claude/titration-check-questions-brief.md.
+    {id:38, prefix:"TLC", slug:"titration-lab", setting:"Lab check", name:"Virtual Titration Simulator", maxItems:5,
+      stats:[["volume", "Volume at the endpoint"], ["weak", "A weak acid's starting pH"], ["eqph", "pH at the equivalence point"],
+        ["indicator", "Choosing an indicator"], ["unknown", "Finding an unknown concentration"]],
+      totals:[["volume"], ["weak"], ["eqph"], ["indicator"], ["unknown"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],

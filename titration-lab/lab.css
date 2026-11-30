@@ -26,6 +26,10 @@
   .zsa-ti-layout {grid-template-columns:280px minmax(0,1fr);column-gap:24px;align-items:start;}
   .zsa-ti .zsa-card {padding:20px 24px;}
 }
+/* The Lab check (../shared/zsa-labcheck.css), between Find the key points and the reflection. */
+.zsa-ti .labcheck-mount {margin:0 0 16px;min-width:0;}
+.zsa-ti .labcheck-mount .zsa-labcheck {margin:0;}
+.zsa-ti .zsa-labcheck h2 {font-size:1.15rem;margin:8px 0;}
 .zsa-ti-lab {display:grid;grid-template-columns:minmax(0,1fr);column-gap:16px;}
 @media(min-width:760px) {.zsa-ti-lab {grid-template-columns:minmax(270px,320px) minmax(0,1fr);align-items:start;}}
 
@@ -128,7 +132,7 @@
 /* Print: the setup line, the bench, the curve, the analysis and the whole reflection; no controls. */
 @media print {
   .zsa.zsa-ti {max-width:none;padding:0;}
-  .zsa-ti-topline,.zsa-ti-lede,.zsa-ti-toolbar,.zsa-ti-side,.zsa-ti-stopcock,.zsa-ti-actions,.zsa-ti-status,.zsa-ti .zsa-footer,.zsa-ti-textarea,#zsa-ti-reflection-note,#zsa-ti-endpoint {display:none!important;}
+  .zsa-ti-topline,.zsa-ti-lede,.zsa-ti-toolbar,.zsa-ti-side,.zsa-ti-stopcock,.zsa-ti-actions,.zsa-ti-status,.zsa-ti .zsa-footer,.zsa-ti-textarea,#zsa-ti-reflection-note,#zsa-ti-endpoint,.zsa-ti .labcheck-mount {display:none!important;}
   .zsa-ti-print-only {display:block;}
   .zsa-ti-print-reflection {white-space:pre-wrap;border:1px solid #94a3b8;border-radius:6px;padding:8px 10px;min-height:6em;}
   .zsa-ti .zsa-ti-header h1 {font-size:1.6rem;margin:0 0 4px;}
