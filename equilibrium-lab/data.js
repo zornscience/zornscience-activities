@@ -61,6 +61,8 @@
   "Closed between disturbances. Substance buttons briefly open the system.": "Cerrado entre perturbaciones. Los botones de sustancia abren el sistema por un momento.",
   "Pause": "Pausar",
   "Resume": "Reanudar",
+  "Play": "Reproducir",
+  "Paused because your device asks for less motion. Press Play to run, or Advance 1 s to step.": "En pausa porque tu dispositivo pide menos movimiento. Presiona Reproducir para iniciar o Avanzar 1 s para ir paso a paso.",
   "Advance 1 s": "Avanzar 1 s",
   "Time is accelerated. Advance pauses the run for inspection.": "El tiempo está acelerado. Avanzar pausa la simulación para que la examines.",
   // Reaction vessel and rates
