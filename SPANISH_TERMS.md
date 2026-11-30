@@ -4182,6 +4182,18 @@ Shared Lab check labels word for word. Controls and readouts follow the lab (Per
 
 Shared Lab check labels word for word, except that the lab's own buttons stay "Verificar" when a question names them (the Lab check's own button is "Comprobar"). Wording: temperatura de cruce, lectura, magnitud de ΔG, joules, "divide entre 1000". No new science terms.
 
+### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.0)
+
+Shared Lab check labels word for word. Titles: Ajuste a cero con el blanco (Zero with the blank), Lejos del pico (Away from the peak), La pendiente de la línea de calibración, Concentración desconocida (the lab's own words). readout = lectura. Existing terms: blanco, absortividad molar, ordenada al origen, luz parásita, transmitancia, celda, línea de mejor ajuste. No new science terms.
+
+### Virtual Flame Test Lab check (flame-test-lab 1.2.0)
+
+Shared Lab check labels word for word. flame readout = lectura de la llama; tray counter = contador de la charola; Group 1 chlorides = cloruros del grupo 1; emission wavelengths = longitudes de onda de emisión; bottle = frasco (the lab's own word). No new science terms.
+
+### Gas Laws Sandbox lab check (gas-laws 1.2.0)
+
+Shared Lab check labels word for word. Lab words: Presión P, Temperatura T, Cantidad de gas n, lectura de V / P, se mantienen fijos, Ley de Boyle / Charles / Gay-Lussac / Avogadro. number box = casilla; press Enter = presiona Enter; upside-down ratio = relación invertida; title Two changes in a row = Dos cambios seguidos. No new science terms.
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.
