@@ -129,6 +129,10 @@
       stats:[["dilution", "Diluting the stock"], ["half", "Less iodate, longer wait"], ["warm", "A warm bath"],
         ["ice", "An ice bath and mixing"], ["challenge", "Beat the 20-second clock"]],
       totals:[["dilution"], ["half"], ["warm"], ["ice"], ["challenge"]], items:[0, 1, 2, 3, 4]},
+    {id:28, prefix:"RLC", slug:"reaction-energy-lab", setting:"Lab check", name:"Reaction Energy", maxItems:5,
+      stats:[["warm", "Ice warmed through melting"], ["steam", "Steam condensing"], ["hess", "Hess's law, reverse and multiply"],
+        ["bonds", "Bond enthalpies"], ["koh", "Dissolving KOH"]],
+      totals:[["warm"], ["steam"], ["hess"], ["bonds"], ["koh"]], items:[0, 1, 2, 3, 4]},
     // The pH & Buffer prefix is PBLC (pH + Buffer) because PLC is the Pendulum and PHLC (id 16) is the Physics Graphing Lab.
     {id:29, prefix:"PBLC", slug:"ph-buffer-lab", setting:"Lab check", name:"pH & Buffer Lab", maxItems:5,
       stats:[["weak", "A weak acid"], ["base", "A strong base"], ["hh", "Build a buffer"],
