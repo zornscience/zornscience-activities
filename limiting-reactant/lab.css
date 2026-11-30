@@ -106,10 +106,15 @@
 .zsa-lr-textarea {display:block;width:100%;min-height:8em;resize:vertical;border:1px solid var(--zsa-navy);border-radius:var(--zsa-radius);padding:10px 12px;font:inherit;font-size:16px;color:var(--zsa-slate);}
 .zsa-lr-textarea:focus-visible,.zsa-lr-text:focus-visible {outline:var(--zsa-focus-ring);outline-offset:var(--zsa-focus-offset);}
 
+/* Lab check (../shared/zsa-labcheck.css): the last card in the work column, below the reflection; open with ?check=1. Not printed. */
+.zsa-lr-labcheck {min-width:0;}
+.zsa-lr-labcheck .zsa-labcheck {margin:0 0 16px;}
+.zsa-lr .zsa-labcheck h2 {font-size:1.15rem;margin:8px 0;}
+
 /* Print: the set up line, the box, the table, the explanation, the answers and the whole reflection; no controls. */
 @media print {
   .zsa.zsa-lr {max-width:none;padding:0;}
-  .zsa-lr-topline,.zsa-lr-lede,.zsa-lr-toolbar,.zsa-lr-setup,.zsa-lr-actions,.zsa-lr .zsa-footer,.zsa-lr-textarea,#zsa-lr-reflection-note {display:none!important;}
+  .zsa-lr-topline,.zsa-lr-lede,.zsa-lr-toolbar,.zsa-lr-setup,.zsa-lr-actions,.zsa-lr .zsa-footer,.zsa-lr-textarea,#zsa-lr-reflection-note,.zsa-lr-labcheck {display:none!important;}
   .zsa-lr-print-only {display:block;}
   .zsa-lr-print-reflection {white-space:pre-wrap;border:1px solid #94a3b8;border-radius:6px;padding:8px 10px;min-height:6em;}
   .zsa-lr .zsa-lr-header h1 {font-size:1.6rem;margin:0 0 4px;}

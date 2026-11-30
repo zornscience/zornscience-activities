@@ -1,7 +1,12 @@
 # Verification record
-Version: 1.1.3
+Version: 1.2.0
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
+
+## Lab check (1.2.0)
+
+- `node --test tests/unit/limiting-reactant-labcheck.test.js`: every choice in the five questions resolved from `model.js` (CO; 6 mol H₂O; 1 mol N₂ left over; nothing left over; 6 mol HCl, as in the brief and on the live lab), the right answers checked against a mole calculation worked here, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, the `LLC` registry entry (id 36, an extended id) and all 32 first-try patterns through the teacher checker, the `zsa-lrc:request-lab` hook, and the page wiring (one `#zsa-lrc-check`, the lab's own `#zsa-lr-check` button untouched).
+- `npx playwright test tests/e2e/limiting-reactant-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by running the lab (Set up the lab, a prediction, React all, then the status line and the table), with a valid completion code; each setup run twice with the same status line and table; a setup after React once starts over with the predictions cleared and unlocked; Show me, Start over and the teacher checker; the lab without `?check=1` (a closed Lab check, the default box, and Check my answers still working); and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Spanish strings missing from `data.js`.
 
 PASS means the check was run on version 1.0.0 as committed and passed. Browser checks use Playwright with Chromium.
 
