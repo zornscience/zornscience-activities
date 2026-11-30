@@ -1,5 +1,5 @@
 # ZornScience ACT Practice History (WordPress plugin)
-Version: 1.4.0
+Version: 1.4.1
 
 Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so a student can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. It runs on zornscience.org and is used by the ACT Practice page at https://activities.zornscience.org/act/.
 
@@ -33,7 +33,7 @@ Making a code takes a moment of server work (hashing its PIN), so the plugin lim
 | Students in one class set | 50 | A larger number is refused. |
 | Class sets from one network address in an hour | 5 | The teacher is asked to try again in an hour. A school usually shares one address, so its teachers share these. |
 | New codes in any 24 hours, for the whole site | 2,000 | Students' own codes and class sets together. Past the limit, no new codes are made until older ones are more than 24 hours old ("Try again tomorrow"). Existing codes keep working. |
-| Requests from one network address in an hour | 100 new codes, 300 history openings, 600 saves, 3,000 saves of a practice in progress | Generous, because a whole school shares an address. |
+| Requests from one network address in an hour | 100 new codes, 300 history openings, 600 saves, 3,000 saves of a practice in progress | Generous, because a whole school shares an address. Counted per clock hour (UTC), so every counter starts over on the hour. Before 1.4.1, a counter that kept being used never started over. |
 
 The first three can be changed under Settings on the admin page. With the defaults, the most work anyone can cause in a day is 2,000 codes, about two minutes of server time spread over the day. The counters never store an address: each counter's name is a salted hash of it, and it disappears after the hour. Very large floods of requests to the website itself are handled by WordPress.com, before they reach the plugin.
 

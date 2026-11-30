@@ -1,5 +1,5 @@
 # ZornScience Language (WordPress plugin)
-Version: 1.3.5
+Version: 1.3.6
 
 Connects the Spanish pages under `/es/` on zornscience.org to their English twins. It runs on zornscience.org and is not part of the static activities site.
 
@@ -24,7 +24,7 @@ The front page pairs with `/es/`. Blog posts pair by slug: the post `/2026/10/10
 The Spanish pages are made by the ZornScience Spanish Translator agent (Claude Managed Agents), which translates one unit a week and publishes each page.
 
 ## How it works
-- A map of every published page (path, ID, title), and one of every published post (slug, path, title), is built once and cached in transients named after WordPress's posts "last changed" value, so it rebuilds by itself whenever a page is published, edited or removed.
+- A map of every published page (path, ID, title), and one of every published post (slug, path, title), is built once and cached in the `zs_lang_map` and `zs_lang_posts` transients for up to a day. Both are cleared when a page or post is saved, published, unpublished, trashed, restored or deleted (`clean_post_cache`), and when the front page, posts page or permalink setting changes, so the next view rebuilds them. Version 1.3.6 moved to these fixed names: the old names followed WordPress's posts "last changed" value, which without a persistent object cache changes on every request, so every page view rebuilt both maps and stored two more transients. Leftover `zs_lang_map_<hash>` and `zs_lang_posts_<hash>` transients expire within a day.
 - The toggle is added with a `render_block` filter on the header's `zs-header-tools` group, before the phone menu.
 - The phone menu switch is added with a `render_block` filter on the `zs-mobile-menu` navigation block, as the last item of its top-level list.
 - On Spanish pages only, the whole page is passed through an output buffer. The page content (`core/post-content`) is marked so the interface translations skip it; link rewriting applies everywhere. Scripts, styles, textareas and HTML comments are never touched. If anything goes wrong, the original page is sent unchanged.

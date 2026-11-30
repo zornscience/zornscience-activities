@@ -39,7 +39,7 @@ test("the lab hands the check its table, g, formatters and a setup that resets e
   assert.match(source, /\$\('angle'\)/);
   assert.match(source, /`N \$\{fixed2\(N\)\} N`/);
   assert.match(source, /\$\{moving\?'fₖ':'fₛ'\} \$\{fixed2\(f\)\} N/);
-  assert.match(source, /\$\('accel'\)\.textContent=fixed2\(ended\?0:a\)\+' m\/s²'/);
+  assert.match(source, /put\('accel',fixed2\(ended\?0:a\)\+' m\/s²'\)/);
   assert.equal(lab.format.fixed2(2.4524999999999997), "2.45"); assert.equal(lab.format.fixed1(33.0218), "33.0");
 });
 
