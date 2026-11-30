@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.1.1
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab (ice warmed through melting, steam condensing, Hess's law with reverse and multiply, bond enthalpies for methane, and dissolving KOH), with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `RLC`, registry id 28 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the Data table and the lab works as before. Set up the lab switches to the question's mode and settings through the `zsa-re:request-lab` event in `lab.js`, which also hands over the lab's number formats; it always sets the Chemistry course (per-gram constants and kJ), because the lesson links open the lab in the AP course. For that, the course in `lab.js` is now a `let` instead of a `const`; a page loaded with or without `?course=chem` behaves as before until Set up the lab is pressed. The setup never presses Check, Start process or a Hess control, leaves the bond tallies, the prediction and the Hess multipliers and reversals at their fresh values, and never uses the Energy diagram or Stoichiometry modes, so the answers that wait for Check stay hidden. `labcheck.js` fills every number in the questions from `chem.js` (through `zsa-re:request-model`) for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-reaction-energy-lab-check.pdf` and `claude/chem-reaction-energy-lab-check-key.pdf`. The rest of the lab, its science and its own Check buttons are unchanged.
 
 Version 1.1.1 stops the lab from showing answers before the student presses Check. In Stoichiometry, the Calculation steps (with the final q) now appear only after Check, and in Energy diagram the ΔH, Ea and exothermic or endothermic readout appears only after the Check in Read and sketch. Until then those areas are hidden, with no empty box left behind. Changing an input, a reaction, the substance, the catalyst or the mode clears them again, and switching language reloads the page, which also starts before Check. The Data table, Copy data and Download CSV, the science and all Spanish wording are unchanged.
 
@@ -22,17 +24,20 @@ AP Chemistry 6.1, 6.2, 6.5, 6.6, 6.7, 6.8 and 6.9. Chemistry: PE Diagrams, Heati
 | --- | --- |
 | index.html | CSP, version, shared header, dialogs, seven tab panels, exports and footer |
 | chem.js | DOM-independent lesson constants, calculations, misconception checks, formatting and safe lesson URLs |
-| data.js | Complete Mexican Spanish dictionary configured through shared zsa-i18n |
-| lab.js | Controls, SVG diagrams, particles, challenges, tables, keyboard navigation and local exports |
+| data.js | Complete Mexican Spanish dictionary configured through shared zsa-i18n, and the Lab check questions (`check`, `zsa:request-data` event) |
+| labcheck.js | Lab check: fills the questions from `chem.js` and the lab's number formats, then runs them with `../shared/zsa-labcheck.js` |
+| lab.js | Controls, SVG diagrams, particles, challenges, tables, keyboard navigation, local exports and the Lab check setup (`zsa-re:request-lab` event) |
 | bench.js | The reaction pathway ball, the bond model and the flask (`zsa-re:request-bench` event) |
 | lab.css | Activity layout, responsive controls, focus and reduced motion |
 | README.md | Parameters, lesson presets and model notes |
 | TESTING.md | Automated checks and manual verification |
 | ../tests/unit/reaction-energy-lab.test.js | Numeric lesson examples and model invariants |
 | ../tests/e2e/reaction-energy-lab.spec.js | Workflows, misconceptions, accessibility, export, settings and screenshots |
+| ../tests/unit/reaction-energy-labcheck.test.js | Lab check numbers from the model, Spanish, the RLC registry entry and the setup hook |
+| ../tests/e2e/reaction-energy-labcheck.spec.js | The whole Lab check answered in the browser in English and Spanish, layout and axe |
 | ../SPANISH_TERMS.md | Activity vocabulary additions |
 
-The shared files are reused without changes. `chem.js` exports CommonJS for tests. In the browser, dispatch `zsa-re:request-model` on the activity root with `detail.receive(api)` to receive the same API. No global model is created.
+The shared files are reused without changes; the Lab check also loads `../shared/zsa-codes.js`, `../shared/zsa-labcheck.js` and `../shared/zsa-labcheck.css`. `chem.js` exports CommonJS for tests. In the browser, dispatch `zsa-re:request-model` on the activity root with `detail.receive(api)` to receive the same API. No global model is created.
 
 ## Parameters
 
@@ -85,6 +90,8 @@ Prefix every query with `/reaction-energy-lab/?`.
 ## Student answers
 
 Bond and formation Data tables mirror student entries and clear when the reaction changes. Bond Check gives row feedback; Show answer becomes available after an incorrect Check. Process results, energy direction and thermometer changes appear only after a prediction and the process has finished. Switching reactions or modes clears the prediction.
+
+Only the Lab check issues a completion code. The lab's own Check buttons, Show answer and the exports do not.
 
 The complete 1.00 g water curve is a graph-only reading challenge. Phase names and endpoint temperatures in the sample Data table appear after Check. Segment calculator results all use J, with the Data table also showing kJ. Numerical constants and course conventions are unchanged.
 

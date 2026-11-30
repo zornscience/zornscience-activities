@@ -31,6 +31,10 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Net Ionic Reactions Lab, Lab check: https://activities.zornscience.org/net-ionic-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench and Reveal the chemistry)
    - Equilibrium Sandbox, Lab check: https://activities.zornscience.org/equilibrium-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the explanation panel)
    - Iodine Clock Lab, Lab check: https://activities.zornscience.org/iodine-clock-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - pH & Buffer Lab, Lab check: https://activities.zornscience.org/ph-buffer-lab/?check=1 (five questions answered while using the pH Explorer, Buffer Builder, Stress Test and Challenges; the code comes from the Lab check section below the tab panels)
+   - Reaction Energy Lab, Lab check: https://activities.zornscience.org/reaction-energy-lab/?check=1 (five questions answered while using the lab; Set up the lab always switches to the Chemistry course; the code comes from the Lab check section below the Data table)
+   - Equilibrium Constant, Lab check: https://activities.zornscience.org/equilibrium-k-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Free Energy Lab, Lab check: https://activities.zornscience.org/free-energy-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
 3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
 
 A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
@@ -68,6 +72,10 @@ Example codes, one per activity (each checks as Valid):
 | Net Ionic Reactions Lab, Lab check | `NLC-0378-SG02-2F0H-R8K` | Net Ionic Reactions (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Equilibrium Sandbox, Lab check | `EQLC-0378-SG02-2F11-T55` | Equilibrium Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Iodine Clock Lab, Lab check | `IOLC-03EV-SG00-2K0H-VT9` | Iodine Clock (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
+| pH & Buffer Lab, Lab check | `PBLC-0378-SG02-2F0H-X95` | pH & Buffer Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Reaction Energy Lab, Lab check | `RLC-0378-SG02-2F0H-WQE` | Reaction Energy (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Equilibrium Constant, Lab check | `EKLC-0378-SG02-2F0H-Y54` | Equilibrium Constant (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Free Energy Lab, Lab check | `FRLC-03EV-SG00-2K8H-Z11` | Free Energy Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 

@@ -1,9 +1,6 @@
 (function () {
   "use strict";
- var root=document.querySelector('[data-zsa-activity="equilibrium-k-lab"]'),i18n;
- if(!root)return;
- root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:function(api){i18n=api;}}}));
- if(i18n)i18n.configure({title:'Equilibrium Constant Lab',es:{
+ var copy={title:'Equilibrium Constant Lab',es:{
   "Equilibrium Constant Lab": "Laboratorio virtual de la constante de equilibrio",
   "Choose a reaction, predict its direction, and use equilibrium data to explain your answer.": "Elige una reacción, predice su dirección y usa los datos de equilibrio para explicar tu respuesta.",
   "Set initial concentrations and run the reaction.": "Establece las concentraciones iniciales e inicia la reacción.",
@@ -253,6 +250,159 @@
   "Equilibrium reached. Forward and reverse reactions continue at equal rates.": "Se alcanzó el equilibrio. Las reacciones directa e inversa continúan con la misma velocidad.",
   "Step {s} of 80": "Paso {s} de 80",
   "Ready. Press Run.": "Listo. Presiona Iniciar.",
-  "Q vs K balance: Q = {q}; {constant} = {k}. {verdict}": "Balanza Q contra K: Q = {q}; {constant} = {k}. {verdict}"
-}});
+  "Q vs K balance: Q = {q}; {constant} = {k}. {verdict}": "Balanza Q contra K: Q = {q}; {constant} = {k}. {verdict}",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "The reaction quotient Q": "El cociente de reacción Q",
+  "Read the reaction quotient in the readout. What is Q for this mixture?":
+    "Lee el cociente de reacción en la lectura. ¿Cuál es Q para esta mezcla?",
+  "That leaves out the exponent. The coefficient 2 on NO₂ makes it [NO₂] squared in Q. Check the K expression shown in the lab.":
+    "Eso omite el exponente. El coeficiente 2 del NO₂ hace que en Q aparezca [NO₂] al cuadrado. Revisa la expresión de K que muestra el laboratorio.",
+  "That is reactants over products. Q is products over reactants.": "Eso es reactivos entre productos. Q es productos entre reactivos.",
+  "The coefficient 2 is an exponent, not a multiplier. Write [NO₂] squared, not 2 times [NO₂].":
+    "El coeficiente 2 es un exponente, no un factor. Escribe [NO₂] al cuadrado, no 2 por [NO₂].",
+  "Q = [NO₂]² / [N₂O₄] = ({b})² / ({a}) = {right}. Q is greater than K = {k}, so the mixture would shift left.":
+    "Q = [NO₂]² / [N₂O₄] = ({b})² / ({a}) = {right}. Q es mayor que K = {k}, así que la mezcla se desplazaría a la izquierda.",
+  // Lab check, question 2
+  "Adding a product": "Agregar un producto",
+  "Under Stress the mixture, choose Cl₂ in Species and press Add 0.050 M. What does the readout show for Q?":
+    "En Perturbación de la mezcla, elige Cl₂ en Especie y presiona Agregar 0.050 M. ¿Qué valor de Q muestra la lectura?",
+  "Q uses the concentrations right now, so adding a substance changes it. K is the number that stays the same.":
+    "Q usa las concentraciones de este momento, así que agregar una sustancia lo cambia. K es el número que no cambia.",
+  "That adds the 0.050 M to PCl₅. Check that Cl₂ is chosen in Species before you press Add 0.050 M.":
+    "Eso agrega los 0.050 M al PCl₅. Revisa que Cl₂ esté elegido en Especie antes de presionar Agregar 0.050 M.",
+  "Only the species you choose changes. Add the 0.050 M to Cl₂ only.": "Solo cambia la especie que eliges. Agrega los 0.050 M solo al Cl₂.",
+  "Adding a product raises the top of Q. Q = ({p1})({p2}) / ({p0}) = {right}, which is greater than K = {k}. So the mixture shifts left.":
+    "Agregar un producto aumenta el numerador de Q. Q = ({p1})({p2}) / ({p0}) = {right}, que es mayor que K = {k}. Así que la mezcla se desplaza a la izquierda.",
+  // Lab check, question 3
+  "Equilibrium concentrations": "Concentraciones en equilibrio",
+  "Press Run and wait until the Data table reaches time 80. What is [HI] in the last row?":
+    "Presiona Iniciar y espera a que la Tabla de datos llegue al tiempo 80. ¿Cuál es [HI] en la última fila?",
+  "That is x, the amount of H₂ that reacted. The coefficient of HI is 2, so [HI] is 2x.":
+    "Ese valor es x, la cantidad de H₂ que reaccionó. El coeficiente del HI es 2, así que [HI] es 2x.",
+  "That is [H₂] at equilibrium. Read the HI column of the last row.": "Esa es la [H₂] en equilibrio. Lee la columna de HI en la última fila.",
+  "That is the starting [H₂]. Read the last row, not the first.": "Esa es la [H₂] inicial. Lee la última fila, no la primera.",
+  "x = {x} M. [H₂] = [I₂] = {initial} - {x} = {h2} M and [HI] = 2({x}) = {right} M. Check: the last row has Q = [HI]² / [H₂][I₂] = {k} = K.":
+    "x = {x} M. [H₂] = [I₂] = {initial} - {x} = {h2} M y [HI] = 2({x}) = {right} M. Comprobación: la última fila tiene Q = [HI]² / [H₂][I₂] = {k} = K.",
+  // Lab check, question 4
+  "Temperature changes K": "La temperatura cambia K",
+  "Press Heat +25 K. What is K now?": "Presiona Calentar +25 K. ¿Cuánto vale K ahora?",
+  "Temperature is the one stress that changes K. Read K in the readout after you press Heat +25 K.":
+    "La temperatura es la única perturbación que cambia K. Lee K en la lectura después de presionar Calentar +25 K.",
+  "That is the value after cooling. This reaction takes in heat, so heating raises K.":
+    "Ese es el valor después de enfriar. Esta reacción absorbe calor, así que calentar aumenta K.",
+  "That is Q, not K. Q stays the same right after heating. Read the number after K in the readout.":
+    "Ese es Q, no K. Q no cambia justo después de calentar. Lee el número después de K en la lectura.",
+  "N₂O₄ breaking into NO₂ takes in heat, so heating favors the products and K rises to {right}. Q is still {q}, so Q is now less than K and the mixture shifts right.":
+    "La descomposición del N₂O₄ en NO₂ absorbe calor, así que calentar favorece los productos y K aumenta a {right}. Q sigue en {q}, así que ahora Q es menor que K y la mezcla se desplaza a la derecha.",
+  // Lab check, question 5
+  "A very small K": "Una K muy pequeña",
+  "Read the Equilibrium line in the readout. What is [B] at equilibrium?":
+    "Lee la línea Equilibrio en la lectura. ¿Cuál es [B] en equilibrio?",
+  "K is a ratio, not an amount. Read [B] in the Equilibrium line.": "K es una razón, no una cantidad. Lee [B] en la línea Equilibrio.",
+  "That is [A]. Read the amount for B.": "Esa es la [A]. Lee la cantidad de B.",
+  "The lab says it: a small K still gives a nonzero amount of products.":
+    "El laboratorio lo dice: una K pequeña también produce una cantidad de productos mayor que cero.",
+  "[B] / [A] = {right} / {a} = {k} = K. Almost all of the mixture stays A, but [B] is {right} M, not zero. A small K means few products, not no reaction.":
+    "[B] / [A] = {right} / {a} = {k} = K. Casi toda la mezcla sigue siendo A, pero [B] es {right} M, no cero. Una K pequeña significa pocos productos, no que no haya reacción."
+}};
+
+ // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+ // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (chem.js) and its readout
+ // format (format.n3 in lab.js), so no answer is written here. setup is what Set up the lab hands to the
+ // zsa-ek:request-lab event in lab.js (course, tab, reaction, optional K, starting values and view). dose and species
+ // are the Add 0.050 M step on Cl₂ (species 2), and from and heat are the lab's 298.15 K start and its Heat +25 K step.
+ // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, EKLC).
+ var check={
+  labels:{
+   title:"Lab check",
+   progress:"Question {current} of {total}",
+   setupButton:"Set up the lab",
+   setupDone:"The lab is set up. Follow the question and use the lab controls.",
+   check:"Check",
+   show:"Show me",
+   previous:"Previous",
+   next:"Next",
+   restart:"Start over",
+   restarted:"Lab check started over. All answers are cleared.",
+   correctChoice:"Correct answer",
+   correct:"Correct. {explanation}",
+   retry:"{feedback} Try again.",
+   shown:"Answer shown. {explanation}",
+   score:"{score} of {total} right on the first try.",
+   completion:"Completion code",
+   codeNote:"Paste this code into your Google Classroom assignment."
+  },
+  questions:[
+   {id:"quotient",title:"The reaction quotient Q",setup:{course:"chem",mode:"qk",rxn:"n2o4"},
+    question:"Read the reaction quotient in the readout. What is Q for this mixture?",
+    choices:[["right","{right}",null],["noSquare","{noSquare}","noSquare"],["flipped","{flipped}","flipped"],["coefficient","{coefficient}","coefficient"]],
+    feedback:{
+     noSquare:"That leaves out the exponent. The coefficient 2 on NO₂ makes it [NO₂] squared in Q. Check the K expression shown in the lab.",
+     flipped:"That is reactants over products. Q is products over reactants.",
+     coefficient:"The coefficient 2 is an exponent, not a multiplier. Write [NO₂] squared, not 2 times [NO₂]."
+    },
+    explanation:"Q = [NO₂]² / [N₂O₄] = ({b})² / ({a}) = {right}. Q is greater than K = {k}, so the mixture would shift left."},
+   {id:"stress",title:"Adding a product",setup:{course:"chem",mode:"qk",rxn:"pcl5"},dose:0.05,species:2,
+    question:"Under Stress the mixture, choose Cl₂ in Species and press Add 0.050 M. What does the readout show for Q?",
+    choices:[["right","{right}",null],["unchanged","{unchanged}","unchanged"],["reactant","{reactant}","reactant"],["both","{both}","both"]],
+    feedback:{
+     unchanged:"Q uses the concentrations right now, so adding a substance changes it. K is the number that stays the same.",
+     reactant:"That adds the 0.050 M to PCl₅. Check that Cl₂ is chosen in Species before you press Add 0.050 M.",
+     both:"Only the species you choose changes. Add the 0.050 M to Cl₂ only."
+    },
+    explanation:"Adding a product raises the top of Q. Q = ({p1})({p2}) / ({p0}) = {right}, which is greater than K = {k}. So the mixture shifts left."},
+   {id:"equilibrium",title:"Equilibrium concentrations",setup:{course:"chem",mode:"explore",rxn:"hi"},
+    question:"Press Run and wait until the Data table reaches time 80. What is [HI] in the last row?",
+    choices:[["right","{right} M",null],["half","{half} M","half"],["h2","{h2} M","h2"],["initial","{initial} M","initial"]],
+    feedback:{
+     half:"That is x, the amount of H₂ that reacted. The coefficient of HI is 2, so [HI] is 2x.",
+     h2:"That is [H₂] at equilibrium. Read the HI column of the last row.",
+     initial:"That is the starting [H₂]. Read the last row, not the first."
+    },
+    explanation:"x = {x} M. [H₂] = [I₂] = {initial} - {x} = {h2} M and [HI] = 2({x}) = {right} M. Check: the last row has Q = [HI]² / [H₂][I₂] = {k} = K."},
+   {id:"heat",title:"Temperature changes K",setup:{course:"chem",mode:"qk",rxn:"n2o4"},from:298.15,heat:25,
+    question:"Press Heat +25 K. What is K now?",
+    choices:[["right","{right}",null],["same","{same}","same"],["cool","{cool}","cool"],["q","{q}","q"]],
+    feedback:{
+     same:"Temperature is the one stress that changes K. Read K in the readout after you press Heat +25 K.",
+     cool:"That is the value after cooling. This reaction takes in heat, so heating raises K.",
+     q:"That is Q, not K. Q stays the same right after heating. Read the number after K in the readout."
+    },
+    explanation:"N₂O₄ breaking into NO₂ takes in heat, so heating favors the products and K rises to {right}. Q is still {q}, so Q is now less than K and the mixture shifts right."},
+   {id:"small",title:"A very small K",setup:{course:"chem",mode:"explore",rxn:"ab",k:0.01,view:"k"},
+    question:"Read the Equilibrium line in the readout. What is [B] at equilibrium?",
+    choices:[["right","{right} M",null],["k","{k} M","k"],["a","{a} M","a"],["zero","{zero} M","zero"]],
+    feedback:{
+     k:"K is a ratio, not an amount. Read [B] in the Equilibrium line.",
+     a:"That is [A]. Read the amount for B.",
+     zero:"The lab says it: a small K still gives a nonzero amount of products."
+    },
+    explanation:"[B] / [A] = {right} / {a} = {k} = K. Almost all of the mixture stays A, but [B] is {right} M, not zero. A small K means few products, not no reaction."}
+  ]
+ };
+ if(typeof module==="object"&&module.exports)module.exports={copy:copy,check:check};
+ if(typeof document==="undefined")return;
+ var root=document.querySelector('[data-zsa-activity="equilibrium-k-lab"]'),i18n;
+ if(!root)return;
+ root.addEventListener("zsa:request-data",function(event){event.detail.receive({check:check});});
+ root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:function(api){i18n=api;}}}));
+ if(i18n)i18n.configure(copy);
 }());
