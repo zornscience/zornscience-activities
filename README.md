@@ -11,7 +11,7 @@ index.html                 landing page listing the activities, grouped by subje
 home.js                    the landing page's Mexican Spanish, for shared/zsa-i18n.js
 home.css                   landing page styles (subject sections and the activity card grid)
 favicon.png                ZornScience logo, the landing page icon
-.nojekyll                  tells GitHub Pages to serve files as they are
+.nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
 sitemap.xml                every listed page in English and Spanish with hreflang alternates (built by tools/build-seo.js)
 robots.txt                 points crawlers to sitemap.xml and keeps them out of development folders (built by tools/build-seo.js)
 shared/
@@ -121,13 +121,16 @@ templates/starter/         starter template for a new activity (not linked from 
 tools/build-about.js       writes each page's "About this activity" section from shared/zsa-about.js (Node only)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
+tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools (Node only)
+.github/workflows/deploy.yml  publishes _site to GitHub Pages on every push to main
 tests/                     automated tests (development only; see TESTING.md)
 package.json               test tooling only; the site has no dependencies
 ```
 
 ## Publishing (GitHub Pages)
 
-1. Repository settings, Pages: deploy from branch `main`, folder `/ (root)`.
+1. Repository settings, Pages, Build and deployment: Source **GitHub Actions**. `.github/workflows/deploy.yml` then publishes the site on every push to `main` (it can also be run by hand from the Actions tab). It runs `node tools/build-site.js`, which copies only the site into `_site`: the landing page, every top-level folder with an `index.html` (except `claude/`, `docs/`, `templates/`, `tests/`, `tools/` and `wordpress/`), `shared/`, and only the file types pages load (HTML, CSS, JavaScript, images, fonts and their licenses, `robots.txt`, `sitemap.xml`, `CNAME`). Folders named `tools/` or `screenshots/`, Markdown notes (README, TESTING, TEACHER_NOTES), PDFs and CSV files are never published. The build fails, and nothing is published, if a page or style sheet refers to a file that would not be published, or a sitemap page is missing. `node tools/build-site.js --list` shows what would go out.
+   Deploying straight from the branch (`main`, `/ (root)`) also works, but it publishes everything in the repository, including the lab check answer keys in `claude/`.
 2. Optional custom domain: add a `CNAME` file containing `activities.zornscience.org` only after the DNS record exists (see below). Without it, the site is served at `https://<username>.github.io/zornscience-activities/`.
 3. DNS for the custom domain: one CNAME record, host `activities`, value `<username>.github.io`. Then turn on "Enforce HTTPS" in Pages settings.
 
