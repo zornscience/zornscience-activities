@@ -5,7 +5,7 @@
   "license": "CC-BY-NC-SA-4.0",
   "scripts": {
     "test": "npm run test:unit && npm run test:browser",
-    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:unit": "node --test --test-timeout=180000 \"tests/unit/*.test.js\"",
     "test:browser": "playwright test",
     "parity": "node tests/parity/parity.js",
     "serve": "node tests/support/server.js"
