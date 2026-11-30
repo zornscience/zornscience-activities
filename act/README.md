@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.11.2
+Version: 1.11.3
+
+Version 1.11.3 loads a section's questions only when they are needed. The page used to load all four bank files (233 KB, 64 KB compressed) before the home screen appeared, though one section uses 42 to 69 KB of them. Now the home screen loads none, a section loads its own bank the first time it is opened (from the home screen or a `#section` address), and the full ACT and picking up saved progress load all four. Until all four have loaded, the home screen offers the full ACT, since the banks always make one (`tests/unit/act.test.js` checks); if they ever cannot, starting it goes back to the home screen, which then says the full ACT is not ready. The questions, the sets, scoring, practice codes, saved progress and class sets work as before. On a slow connection (1.6 Mbit/s, CPU slowed 4 times) the home screen appears in about 1.2 s instead of 1.6 s.
 
 Version 1.11.2 adds search engine tags to the page head: a canonical link to the clean activity address, and a meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -97,7 +99,7 @@ With codes on, the home screen has a **For teachers** section with **Make class 
 | `index.html` | Page shell: brand band with the ZornScience logo and "Test Prep", the app area, and the trademark footer. |
 | `data.js` | Every word a student sees (`ui`), and for each section its own words, skill names and tips, and passage types (`sections`). |
 | `config.js` | For each section: question count, minutes, raw to scale conversion, national average and benchmark, the full section's mix, and practice set sizes. Also the full ACT order, the break, the composite average, and Science's national ranks. **Refresh each fall** (see the comment at the top). |
-| `bank-english.js`, `bank-math.js`, `bank-reading.js`, `bank-science.js` | The question banks, one per section. |
+| `bank-english.js`, `bank-math.js`, `bank-reading.js`, `bank-science.js` | The question banks, one per section. `act.js` loads a section's bank the first time it is needed (not from `index.html`). |
 | `act.js` | Home, start screens, the section, the score reports, the full ACT, practice codes and history, and the figure drawing (graphs, tables, diagrams). |
 | `history-api.js` | The only network code: asks the WordPress plugin for a new code, a code's history, to save an attempt, or for a class set. |
 | `act.css` | Layout, light and dark colors. |

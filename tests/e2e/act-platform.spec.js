@@ -142,6 +142,32 @@ test("home: the full ACT opens with every bank reviewed, four sections open thei
   }
 });
 
+test("the home screen loads no question bank, a section loads only its own, and the full ACT loads all four", async ({page, problems}) => {
+  void problems;
+  var banks = [];
+  page.on("request", (r) => { var m = r.url().match(/\/act\/(bank-\w+\.js)(\?v=[\d.]+)?$/); if (m) banks.push(m[1] + (m[2] || "")); });
+  await go(page);
+  var version = await page.locator('meta[name="zsa-version"]').getAttribute("content");
+  await expect(page.getByRole("region", {name: "Full ACT"}).getByRole("button", {name: "Start the full ACT"})).toBeVisible();
+  expect(banks).toEqual([]);
+  await page.getByRole("button", {name: /^Math /}).click();
+  await expect(page.getByRole("heading", {level: 1, name: words.sections.math.ui.title})).toBeFocused();
+  expect(banks).toEqual(["bank-math.js?v=" + version]);
+  // Back home and into Math again: nothing is loaded twice.
+  await page.getByRole("button", {name: "All sections"}).click();
+  await page.getByRole("button", {name: /^Math /}).click();
+  await expect(page.getByRole("heading", {level: 1, name: words.sections.math.ui.title})).toBeFocused();
+  await page.getByRole("button", {name: "All sections"}).click();
+  await page.getByRole("region", {name: "Full ACT"}).getByRole("button", {name: "Start the full ACT"}).click();
+  await expect(page.getByText("Full ACT · Section 1 of 4")).toBeVisible();
+  expect(banks.map((b) => b.split("?")[0]).sort()).toEqual(["bank-english.js", "bank-math.js", "bank-reading.js", "bank-science.js"]);
+  // A #section address loads only that section's bank.
+  banks = [];
+  await go(page, "reading");
+  await expect(page.getByRole("heading", {level: 1, name: words.sections.reading.ui.title})).toBeVisible();
+  expect(banks).toEqual(["bank-reading.js?v=" + version]);
+});
+
 test("a #section address opens that section, and the old ACT Science address redirects to it", async ({page, problems}) => {
   void problems;
   await go(page, "reading");
@@ -541,7 +567,14 @@ test("full ACT stays hidden when one required section cannot make a full set", a
   b.reading.passages.pop();
   for (var k of ["english", "math", "reading"]) await serve(page, k, b[k]);
   await go(page);
-  await expect(page.getByRole("region", {name: "Full ACT"}).getByRole("button")).toHaveCount(0);
+  // The home screen loads no bank (1.11.3), so it learns this when the full ACT is started: it loads all four banks,
+  // starts nothing and goes back home, where the full ACT is hidden from then on.
+  var full = page.getByRole("region", {name: "Full ACT"});
+  await full.getByRole("button", {name: "Start the full ACT"}).click();
+  await expect(page.getByRole("heading", {level: 1, name: "ACT Practice"})).toBeFocused();
+  await expect(full.getByText("The full ACT opens when every section has a full set of reviewed questions.", {exact: false})).toBeVisible();
+  await expect(full.getByRole("button")).toHaveCount(0);
+  await expect(page.getByText(/Section 1 of/)).toHaveCount(0);
   // English and Math can, so their own Full section modes appear.
   await go(page, "english");
   await expect(page.getByRole("button", {name: /^Full section 50 questions in 35 minutes/})).toBeVisible();

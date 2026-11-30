@@ -67,6 +67,8 @@ body {background: var(--act-bg);}
 
 .zsa-act-main {padding-top: 28px; padding-bottom: 48px; display: block;}
 .zsa-act-main:focus {outline: none;}
+/* While a section's questions load (act.js, withBanks). */
+.zsa-act-main[aria-busy="true"] {cursor: progress;}
 
 /* Start screen */
 .zsa-act-intro {display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: start;}
