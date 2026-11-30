@@ -189,6 +189,7 @@
   "Generation {generation}: {dark} dark, {light} light. {percent}% dark.": "Generación {generation}: {dark} oscuros, {light} claros. {percent}% oscuros.",
   "Dark ground with short pale cracks. Solid oval dark beetles and striped, pointed light beetles.": "Suelo oscuro con grietas claras cortas. Escarabajos oscuros ovalados sólidos y escarabajos claros puntiagudos con rayas.",
   "Light ground with long dark cracks. Solid oval dark beetles and striped, pointed light beetles.": "Suelo claro con grietas oscuras largas. Escarabajos oscuros ovalados sólidos y escarabajos claros puntiagudos con rayas.",
+  "{percent}% dark": "{percent}% oscuros",
   "Each symbol represents one beetle.": "Cada símbolo representa un escarabajo.",
   "Symbols are a sample of the population. Use the counts for exact totals.": "Los símbolos son una muestra de la población. Usa los conteos para conocer los totales exactos.",
   "No run yet. Choose a prediction and start.": "Todavía no hay ensayos. Elige una predicción y empieza.",

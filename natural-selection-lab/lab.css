@@ -38,3 +38,19 @@
 @media(max-width:400px) {.zsa-nsl {padding:12px;} .zsa-nsl-card {padding:12px;} .zsa-nsl-actions .zsa-btn {padding:10px 12px;}}
 
 .zsa-nsl .zsa-btn:disabled {background:var(--zsa-sky); color:var(--zsa-slate); border-color:var(--zsa-border-strong);}
+
+/* Beetle view: pebbles on the ground, a shadow and a sheen on each beetle, the population bar and a short payoff animation. */
+.zsa-nsl svg .zsa-nsl-pebble-dark {fill:#64748b; opacity:.55;}
+.zsa-nsl svg .zsa-nsl-pebble-light {fill:#94a3b8; opacity:.5;}
+.zsa-nsl svg .zsa-nsl-shadow {fill:#0b2a5b; opacity:.28;}
+.zsa-nsl svg .zsa-nsl-sheen {fill:#ffffff; opacity:.4;}
+.zsa-nsl-popbar {margin:10px 0 0;}
+.zsa-nsl-popbar svg {max-height:40px;}
+.zsa-nsl svg .zsa-nsl-bar-light {fill:var(--zsa-white); stroke:var(--zsa-navy); stroke-width:2;}
+.zsa-nsl svg .zsa-nsl-bar-dark {fill:var(--zsa-navy);}
+.zsa-nsl svg .zsa-nsl-bar-text-dark {fill:var(--zsa-white); font-weight:700;}
+.zsa-nsl svg .zsa-nsl-pop {transform-box:fill-box; transform-origin:center; animation:zsa-nsl-pop .45s cubic-bezier(.34,1.56,.64,1) backwards;}
+.zsa-nsl svg .zsa-nsl-grow {transform-box:fill-box; transform-origin:left center; animation:zsa-nsl-grow .6s ease-out backwards;}
+@keyframes zsa-nsl-pop {from {transform:scale(.4); opacity:0;} to {transform:scale(1); opacity:1;}}
+@keyframes zsa-nsl-grow {from {transform:scaleX(0);} to {transform:scaleX(1);}}
+@media(prefers-reduced-motion:reduce) {.zsa-nsl svg .zsa-nsl-pop,.zsa-nsl svg .zsa-nsl-grow {animation:none;}}
