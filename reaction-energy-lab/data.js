@@ -1,10 +1,8 @@
 (function () {
   "use strict";
-  const root=document.querySelector('[data-zsa-activity="reaction-energy-lab"]');
-  if(!root)return;
-  let I;
-  root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:api=>{I=api;}}}));
-  if(I)I.configure({title:'Reaction Energy Lab',es:{
+  // Reaction Energy Lab: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js, and the
+  // Lab check questions (check, below).
+  const copy={title:'Reaction Energy Lab',es:{
   "Your prediction": "Tu predicción",
   "Process running": "Proceso en curso",
   "Your prediction matched.": "Tu predicción coincidió.",
@@ -264,6 +262,168 @@
   "Steam cooling": "Vapor de agua que se enfría",
   "Hot plate: adding 500 J/s": "Parrilla: agrega 500 J/s",
   "Cold plate: removing 500 J/s": "Placa de enfriamiento: retira 500 J/s",
-  "Flask of water at {temp} °C. {phase}.": "Matraz con agua a {temp} °C. {phase}."
-}});
+  "Flask of water at {temp} °C. {phase}.": "Matraz con agua a {temp} °C. {phase}.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1 (its title, and question 2's, reuse the lab's own: Steam condensing, Dissolving KOH)
+  "Ice warmed through melting": "Hielo que se calienta y se funde",
+  "The Heating curve is set to {mass} g of water, from ice at {start} °C to liquid at {end} °C. Read Total q. How much energy does the sample take in?":
+    "La curva de calentamiento está preparada con {mass} g de agua, de hielo a {start} °C a líquido a {end} °C. Lee la q total. ¿Cuánta energía absorbe la muestra?",
+  "That leaves out the melting step. Melting is a phase change with q = mΔH, and it is the largest part. Check segment B in the Segment calculator.":
+    "Eso deja fuera la fusión. La fusión es un cambio de fase con q = mΔH, y es la parte más grande. Revisa el tramo B en la Calculadora de tramos.",
+  "That is only the melting step. The ice must also warm up before it melts, and the liquid must warm up after. Add every segment.":
+    "Eso es solo la fusión. El hielo también tiene que calentarse antes de fundirse, y el líquido tiene que calentarse después. Suma todos los tramos.",
+  "That skips segment A, where the ice warms from {start} °C to 0 °C. Add all three segments in the Segment calculator.":
+    "Eso omite el tramo A, donde el hielo se calienta de {start} °C a 0 °C. Suma los tres tramos en la Calculadora de tramos.",
+  "The path has three parts: warm the ice, melt it, warm the liquid. Segment A is {segA} J, segment B is {segB} J and segment C is {segC} J. They add to {right} kJ.":
+    "El recorrido tiene tres partes: calentar el hielo, fundirlo y calentar el líquido. El tramo A es {segA} J, el tramo B es {segB} J y el tramo C es {segC} J. Suman {right} kJ.",
+  // Lab check, question 2
+  "The Heating curve is set to {mass} g of steam at {start} °C turning into liquid water at {end} °C. Read Total q. What does it show?":
+    "La curva de calentamiento está preparada con {mass} g de vapor de agua a {start} °C que se convierte en agua líquida a {end} °C. Lee la q total. ¿Qué muestra?",
+  "Condensing releases energy, so q is negative. Cooling and condensing give negative q.":
+    "La condensación libera energía, así que q es negativo. El enfriamiento y la condensación dan q negativo.",
+  "The temperature does not change, but energy still leaves during a phase change. Use q = mΔH, not q = mcΔT.":
+    "La temperatura no cambia, pero durante un cambio de fase sí sale energía. Usa q = mΔH, no q = mcΔT.",
+  "That is the value in joules. Total q is in kJ, and the Data table has both columns. Check the unit.":
+    "Ese es el valor en joules. La q total está en kJ, y la tabla de datos tiene las dos columnas. Revisa la unidad.",
+  "Condensing is a phase change, so q = −mΔH(vap) = −({mass} g)({vap} J/g) = {qJ} J, which is {right} kJ. Using the heat of fusion by mistake would give {fus} kJ.":
+    "La condensación es un cambio de fase, así que q = −mΔH(vap) = −({mass} g)({vap} J/g) = {qJ} J, que es {right} kJ. Si usaras por error el calor de fusión, obtendrías {fus} kJ.",
+  // Lab check, question 3
+  "Hess's law, reverse and multiply": "Ley de Hess: invertir y multiplicar",
+  "The target is 2 C(s) + H₂(g) → C₂H₂(g). Use Reverse and Multiplier on the steps until the Net reaction matches the target. What does Σ ΔH show?":
+    "La reacción objetivo es 2 C(s) + H₂(g) → C₂H₂(g). Usa Invertir y Multiplicador en los pasos hasta que la reacción neta coincida con la reacción objetivo. ¿Qué muestra Σ ΔH?",
+  "Step 1 burns C₂H₂, but the target makes C₂H₂. Reverse step 1, and its ΔH changes sign.":
+    "El paso 1 quema C₂H₂, pero la reacción objetivo forma C₂H₂. Invierte el paso 1, y su ΔH cambia de signo.",
+  "The net reaction only matches the target when step 2 is multiplied by 2. Multiply the equation and its ΔH.":
+    "La reacción neta solo coincide con la reacción objetivo cuando el paso 2 se multiplica por 2. Multiplica la ecuación y su ΔH.",
+  "You reversed the wrong steps. Only the step that has C₂H₂ on the wrong side needs reversing. Check that the Net reaction matches the target.":
+    "Invertiste los pasos equivocados. Solo hay que invertir el paso que tiene C₂H₂ del lado equivocado. Revisa que la reacción neta coincida con la reacción objetivo.",
+  "Step 1 is reversed: +{s1} kJ. Step 2 is multiplied by {m2}: {m2} × ({d2}) = {s2} kJ. Step 3 stays: {s3} kJ. The sum is {right} kJ.":
+    "El paso 1 se invierte: +{s1} kJ. El paso 2 se multiplica por {m2}: {m2} × ({d2}) = {s2} kJ. El paso 3 se queda igual: {s3} kJ. La suma es {right} kJ.",
+  // Lab check, question 4
+  "Bond enthalpies": "Entalpías de enlace",
+  "Count the bonds broken and formed for CH₄ + 2O₂ → CO₂ + 2H₂O. Enter your tallies and press Check. What does the ΔH line show?":
+    "Cuenta los enlaces rotos y formados en CH₄ + 2O₂ → CO₂ + 2H₂O. Escribe tus conteos y presiona Comprobar. ¿Qué muestra la línea de ΔH?",
+  "ΔH is bonds broken minus bonds formed. Check that the broken bonds are in the Bonds broken column.":
+    "ΔH es enlaces rotos menos enlaces formados. Revisa que los enlaces rotos estén en la columna Enlaces rotos.",
+  "That is the Measured ΔH printed on the page. Read the ΔH line from your own tallies after Check.":
+    "Ese es el ΔH medido que aparece en la página. Lee la línea de ΔH que sale de tus propios conteos después de Comprobar.",
+  "Each H₂O has 2 O-H bonds, and there are 2 H₂O. Multiply by the coefficient to get 4 O-H bonds formed.":
+    "Cada H₂O tiene 2 enlaces O-H, y hay 2 H₂O. Multiplica por el coeficiente para obtener 4 enlaces O-H formados.",
+  "Broken: 4 C-H + 2 O=O = {broken} kJ. Formed: 2 C=O + 4 O-H = {formed} kJ. ΔH = {broken} − {formed} = {right} kJ. It differs a little from the Measured {measured} kJ because bond enthalpies are averages.":
+    "Rotos: 4 C-H + 2 O=O = {broken} kJ. Formados: 2 C=O + 4 O-H = {formed} kJ. ΔH = {broken} − {formed} = {right} kJ. Difiere un poco del ΔH medido, {measured} kJ, porque las entalpías de enlace son promedios.",
+  // Lab check, question 5
+  "Choose a prediction and press Start process. The water goes from {start} °C to {end} °C. What is the temperature change, and what does it say about the KOH system?":
+    "Elige una predicción y presiona Iniciar proceso. El agua pasa de {start} °C a {end} °C. ¿Cuál es el cambio de temperatura y qué indica sobre el sistema de KOH?",
+  "Up {dT} °C. The system released energy.": "Sube {dT} °C. El sistema liberó energía.",
+  "Up {dT} °C. The system absorbed energy.": "Sube {dT} °C. El sistema absorbió energía.",
+  "Down {dT} °C. The system absorbed energy.": "Baja {dT} °C. El sistema absorbió energía.",
+  "Up {end} °C. The system released energy.": "Sube {end} °C. El sistema liberó energía.",
+  "The thermometer measures the surroundings, not the system. If the surroundings warm, the system gave energy away.":
+    "El termómetro mide los alrededores, no el sistema. Si los alrededores se calientan, el sistema cedió energía.",
+  "ΔT is final minus initial, and the water ended warmer, so the change is positive.":
+    "ΔT es final menos inicial, y el agua terminó más caliente, así que el cambio es positivo.",
+  "{end} °C is the final temperature, not the change. ΔT is final minus initial.":
+    "{end} °C es la temperatura final, no el cambio. ΔT es final menos inicial.",
+  "ΔT = {end} − {start} = {dT} °C. The water is the surroundings and it warmed, so energy flowed from the KOH system to the water. The process is exothermic.":
+    "ΔT = {end} − {start} = {dT} °C. El agua forma parte de los alrededores y se calentó, así que la energía fluyó del sistema de KOH al agua. El proceso es exotérmico."
+}};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (chem.js) and its number
+  // formats (the zsa-re:request-lab event in lab.js), so no answer is written here. setup is what Set up the lab puts in
+  // the lab: the course (Chemistry, so the numbers and kJ are the same on every lesson page), the mode, then the heating
+  // settings or the reaction or set id. The student still presses Check, Start process and the Hess controls.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, RLC).
+  const check={
+    labels:{
+      title:"Lab check",
+      progress:"Question {current} of {total}",
+      setupButton:"Set up the lab",
+      setupDone:"The lab is set up. Follow the question and use the lab controls.",
+      check:"Check",
+      show:"Show me",
+      previous:"Previous",
+      next:"Next",
+      restart:"Start over",
+      restarted:"Lab check started over. All answers are cleared.",
+      correctChoice:"Correct answer",
+      correct:"Correct. {explanation}",
+      retry:"{feedback} Try again.",
+      shown:"Answer shown. {explanation}",
+      score:"{score} of {total} right on the first try.",
+      completion:"Completion code",
+      codeNote:"Paste this code into your Google Classroom assignment."
+    },
+    questions:[
+      {id:"warm",title:"Ice warmed through melting",setup:{course:"chem",mode:"heating",mass:15,start:-10,end:40},
+        question:"The Heating curve is set to {mass} g of water, from ice at {start} °C to liquid at {end} °C. Read Total q. How much energy does the sample take in?",
+        choices:[["right","{right} kJ",null],["noMelt","{noMelt} kJ","noMelt"],["meltOnly","{meltOnly} kJ","meltOnly"],["noIce","{noIce} kJ","noIce"]],
+        feedback:{
+          noMelt:"That leaves out the melting step. Melting is a phase change with q = mΔH, and it is the largest part. Check segment B in the Segment calculator.",
+          meltOnly:"That is only the melting step. The ice must also warm up before it melts, and the liquid must warm up after. Add every segment.",
+          noIce:"That skips segment A, where the ice warms from {start} °C to 0 °C. Add all three segments in the Segment calculator."
+        },
+        explanation:"The path has three parts: warm the ice, melt it, warm the liquid. Segment A is {segA} J, segment B is {segB} J and segment C is {segC} J. They add to {right} kJ."},
+      {id:"steam",title:"Steam condensing",setup:{course:"chem",mode:"heating",mass:25,start:100,end:100,startPhase:"steam",endPhase:"liquid"},
+        question:"The Heating curve is set to {mass} g of steam at {start} °C turning into liquid water at {end} °C. Read Total q. What does it show?",
+        choices:[["right","{right} kJ",null],["plus","{plus} kJ","plus"],["zero","{zero} kJ","zero"],["unit","{unit} kJ","unit"]],
+        feedback:{
+          plus:"Condensing releases energy, so q is negative. Cooling and condensing give negative q.",
+          zero:"The temperature does not change, but energy still leaves during a phase change. Use q = mΔH, not q = mcΔT.",
+          unit:"That is the value in joules. Total q is in kJ, and the Data table has both columns. Check the unit."
+        },
+        explanation:"Condensing is a phase change, so q = −mΔH(vap) = −({mass} g)({vap} J/g) = {qJ} J, which is {right} kJ. Using the heat of fusion by mistake would give {fus} kJ."},
+      {id:"hess",title:"Hess's law, reverse and multiply",setup:{course:"chem",mode:"hess",rxn:"c2h2"},
+        question:"The target is 2 C(s) + H₂(g) → C₂H₂(g). Use Reverse and Multiplier on the steps until the Net reaction matches the target. What does Σ ΔH show?",
+        choices:[["right","{right} kJ",null],["noRev","{noRev} kJ","noRev"],["noMult","{noMult} kJ","noMult"],["wrongRev","{wrongRev} kJ","wrongRev"]],
+        feedback:{
+          noRev:"Step 1 burns C₂H₂, but the target makes C₂H₂. Reverse step 1, and its ΔH changes sign.",
+          noMult:"The net reaction only matches the target when step 2 is multiplied by 2. Multiply the equation and its ΔH.",
+          wrongRev:"You reversed the wrong steps. Only the step that has C₂H₂ on the wrong side needs reversing. Check that the Net reaction matches the target."
+        },
+        explanation:"Step 1 is reversed: +{s1} kJ. Step 2 is multiplied by {m2}: {m2} × ({d2}) = {s2} kJ. Step 3 stays: {s3} kJ. The sum is {right} kJ."},
+      {id:"bonds",title:"Bond enthalpies",setup:{course:"chem",mode:"bonds",rxn:"ch4"},
+        question:"Count the bonds broken and formed for CH₄ + 2O₂ → CO₂ + 2H₂O. Enter your tallies and press Check. What does the ΔH line show?",
+        choices:[["right","{right} kJ",null],["swap","{swap} kJ","swap"],["measured","{measured} kJ","measured"],["noWater","{noWater} kJ","noWater"]],
+        feedback:{
+          swap:"ΔH is bonds broken minus bonds formed. Check that the broken bonds are in the Bonds broken column.",
+          measured:"That is the Measured ΔH printed on the page. Read the ΔH line from your own tallies after Check.",
+          noWater:"Each H₂O has 2 O-H bonds, and there are 2 H₂O. Multiply by the coefficient to get 4 O-H bonds formed."
+        },
+        explanation:"Broken: 4 C-H + 2 O=O = {broken} kJ. Formed: 2 C=O + 4 O-H = {formed} kJ. ΔH = {broken} − {formed} = {right} kJ. It differs a little from the Measured {measured} kJ because bond enthalpies are averages."},
+      {id:"koh",title:"Dissolving KOH",setup:{course:"chem",mode:"process",rxn:"koh"},
+        question:"Choose a prediction and press Start process. The water goes from {start} °C to {end} °C. What is the temperature change, and what does it say about the KOH system?",
+        choices:[["right","Up {dT} °C. The system released energy.",null],["sysSurr","Up {dT} °C. The system absorbed energy.","sysSurr"],
+          ["backwards","Down {dT} °C. The system absorbed energy.","backwards"],["final","Up {end} °C. The system released energy.","final"]],
+        feedback:{
+          sysSurr:"The thermometer measures the surroundings, not the system. If the surroundings warm, the system gave energy away.",
+          backwards:"ΔT is final minus initial, and the water ended warmer, so the change is positive.",
+          final:"{end} °C is the final temperature, not the change. ΔT is final minus initial."
+        },
+        explanation:"ΔT = {end} − {start} = {dT} °C. The water is the surroundings and it warmed, so energy flowed from the KOH system to the water. The process is exothermic."}
+    ]
+  };
+  if(typeof module==='object'&&module.exports)module.exports={copy,check};
+  if(typeof document==='undefined')return;
+  const root=document.querySelector('[data-zsa-activity="reaction-energy-lab"]');
+  if(!root)return;
+  root.addEventListener('zsa:request-data',e=>e.detail.receive({check}));
+  let I;
+  root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:api=>{I=api;}}}));
+  if(I)I.configure(copy);
 }());
