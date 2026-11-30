@@ -20,7 +20,7 @@ shared/
   zsa-labkit.js       the seeded Biology labs' shared pieces (Pedigree Detective, Codon Translator and Mutation Lab): word banks and
                       sentence cards for claim, evidence and reasoning, the Copy my data panel, the safe back link, a fresh seed
                       and the in-place language switch
-  fonts/              Inter (SIL OFL 1.1)
+  fonts/              Inter (SIL OFL 1.1), subset to the features the site uses (see "The font" below)
 ```
 
 The engine runs everything the activities have in common. A new activity is mostly a data file plus a small script with its steps and misconception rules. The Ion Charge Trainer runs on it (the retired Ionic Formula Builder did too). A working example is in [`templates/starter/`](../templates/starter/).
@@ -288,3 +288,14 @@ Each question is data: `{id, title, question, choices, feedback, explanation}`. 
 `labels` supplies `title`, `progress` (`{current}`, `{total}`), `setupButton`, `setupDone`, `check`, `show`, `previous`, `next`, `restart`, `restarted`, `correctChoice`, `correct` (`{explanation}`), `retry` (`{feedback}`), `shown` (`{explanation}`), `score` (`{score}`, `{total}`), `completion`, and `codeNote`. Every label and question sentence is a complete localized template. Another lab can reuse the runner by supplying this data and its setup callback, with a new completion-code registry entry. Gas-specific computations stay in the adapter.
 
 Only the current question is rendered, after the native details section opens. Previous and Next do not require an answer. Choice order is shuffled on each visit or reopening. A wrong answer keeps the question active, with its own feedback. After two misses, Show me marks the correct choice and completes it as missed. Only a correct first submission earns a point. Answers, attempts and Show me uses survive navigation and closing the section. Start over clears them all. Once every question is complete, a stable completion code records each question's first-try result and the Show me count. The code is selectable with the keyboard. Each question gets one total in its registry entry; those totals add up to the item count.
+
+## The font
+
+`fonts/InterVariable.woff2` is Inter 4 (variable: weight 100 to 900, optical size 14 to 32) with every character kept and the alternate letter shapes the site never turns on removed: 86 KB instead of 102 KB. It was made from the original InterVariable.woff2 with fontTools (`pip install fonttools brotli`):
+
+```
+pyftsubset InterVariable.woff2 --unicodes='*' --flavor=woff2 --notdef-outline --name-IDs='*' --name-languages='*' \
+  --layout-features='calt,locl,kern,tnum,pnum,cv05,cv08,case,frac,numr,dnom,sups,subs,sinf,ordn,zero' --output-file=InterVariable.woff2
+```
+
+The kept features are the ones browsers apply by default (`calt`, `locl`, `kern`), the ones the stylesheets ask for (`tnum` through `font-variant-numeric`, `cv05` and `cv08` in the periodic table, Lewis structures and periodic trends), and the numeric forms. If a stylesheet starts using another OpenType feature (for example `ss01` or `cv11`), subset again from the original Inter release with that feature added. Screenshots of every page in English and Spanish at 1366 and 390 px were identical before and after the subset.
