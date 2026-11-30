@@ -19,6 +19,10 @@
 /* Step navigation */
 .zsa-os-steps ol {list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:10px;background:#e7eee7;border:1px solid #cad9cb;border-radius:12px;}
 .zsa-os-steps li {flex:1 1 140px;}
+/* The steps and the lab are built by lab.js, which then sets data-zsa-ready. Until then (a slow connection) the empty
+   steps bar holds a screen's height, so the About section and the footer start below the fold instead of showing
+   under the header and jumping down when the lab appears. The first step is always taller than a screen. */
+.zsa-os:not([data-zsa-ready]) .zsa-os-steps {min-height:100vh;}
 .zsa-os-steps button {width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #829c8b;border-radius:10px;background:#ffffff;color:#1f3d2d;font-weight:600;text-align:left;}
 .zsa-os-step-number {display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#e7eee7;color:#1f3d2d;font-weight:700;}
 .zsa-os-steps button[aria-current="step"] {background:var(--zsa-navy);border-color:var(--zsa-navy);color:#ffffff;}

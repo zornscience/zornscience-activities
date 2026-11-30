@@ -1,8 +1,30 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const bank = require('../../act-question-generator/bank.js');
+const bank = require('../../act-question-generator/tools/bank.js');
 const createDeck = require('../../act-question-generator/deck.js');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const DIR = path.join(__dirname, '..', '..', 'act-question-generator');
+test('the page loads one compact file per subject, which hands the page its subject and questions once', () => {
+  const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /bank[\w-]*\.js/, 'no bank file is loaded with the page');
+  assert.match(fs.readFileSync(path.join(DIR, 'generator.js'), 'utf8'), /'bank-' \+ name \+ '\.js\?v=' \+ version/);
+  for (const subject of ['english', 'math', 'science']) {
+    const src = fs.readFileSync(path.join(DIR, 'bank-' + subject + '.js'), 'utf8');
+    assert.equal(src.split('\n').length, 11, subject + ' is compact: the questions are on one line');
+    const got = [];
+    const root = {addEventListener(name, handler, opts) {
+      assert.equal(name, 'zsa-generator-bank'); assert.equal(opts.once, true);
+      handler({detail: {receive: (s, qs) => got.push([s, qs])}});
+    }};
+    vm.runInNewContext(src, {document: {querySelector: () => root}});
+    assert.equal(got.length, 1);
+    assert.equal(got[0][0], subject);
+    assert.equal(JSON.stringify(got[0][1]), JSON.stringify(bank[subject]));
+  }
+});
 test('three independent banks contain 400 complete, distinct question contexts each', () => {
   assert.deepEqual(Object.keys(bank), ['english', 'math', 'science']);
   const ids = new Set();

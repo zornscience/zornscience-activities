@@ -1,6 +1,8 @@
 (function () {
   "use strict";
-const $=id=>document.getElementById(id), canvas=$('apparatus'), c=canvas.getContext('2d');
+const $=id=>document.getElementById(id), canvas=$('apparatus');
+// The drawing context: the visible canvas, or the offscreen bench layer while that is painted.
+let c=canvas.getContext('2d');
 let i18n;
 const root=document.querySelector('[data-zsa-activity="faraday-lab"]');
 if(root)root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:api=>{i18n=api;}}}));
@@ -32,10 +34,13 @@ function describe(){
   if(y>.15&&y<.85)return tr('Inside copper, upward magnetic braking nearly balances downward weight. The magnet keeps moving at nearly constant terminal speed; balanced forces do not mean it stops.');
   return tr('As the magnet enters or leaves the copper, the changing flux drives currents. Their fields oppose the change and the resulting force opposes the fall.');
 }
+// Readouts change only now and then during a drop, so each is written only when its words change.
+function setText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value;}
+function setAttr(el,name,value){if(el.getAttribute(name)!==value)el.setAttribute(name,value);}
 function updateReadout(){
-  $('replay').value=duration?Math.round(clock/duration*1000):0;
-  $('replay-time').textContent=phase==='ready'?tr('Ready'):clock.toFixed(2)+' s / '+duration.toFixed(2)+' s';
-  $('replay').setAttribute('aria-valuetext',phase==='ready'?tr('Release magnets first'):tr('{t} seconds into the drop',{t:clock.toFixed(2)}));
+  const position=String(duration?Math.round(clock/duration*1000):0);if($('replay').value!==position)$('replay').value=position;
+  setText('replay-time',phase==='ready'?tr('Ready'):clock.toFixed(2)+' s / '+duration.toFixed(2)+' s');
+  setAttr($('replay'),'aria-valuetext',phase==='ready'?tr('Release magnets first'):tr('{t} seconds into the drop',{t:clock.toFixed(2)}));
   const delta=y-(320-top)/scale, moving=phase!=='ready'&&phase!=='done'&&v>0&&y<1.05;
   let info;
   if(!moving)info=phase==='ready'?tr('The magnet is held still. No changing flux through the ring, so there is no induced current.'):tr('The magnet is in the catch tray. No changing flux through the ring, so there is no induced current.');
@@ -47,9 +52,9 @@ function updateReadout(){
     if($('material').value==='plastic')info+=tr('Flux changes, but plastic is an insulator: no eddy current.');
     else info+=(down?tr('The induced field points down; conventional current is clockwise viewed from above.'):tr('The induced field points up; conventional current is counterclockwise viewed from above.'))+($('material').value==='slotted'?' '+tr('The slot prevents a complete current loop; local currents are much weaker.'):'');
   }
-  $('flux-description').textContent=info;
-  $('flux-title').textContent=$('material').value==='plastic'?tr('At the fixed plastic ring'):tr('At the fixed copper ring');
-  canvas.setAttribute('aria-label',describe()+' '+(!$('flux-panel').hidden?info:''));
+  setText('flux-description',info);
+  setText('flux-title',$('material').value==='plastic'?tr('At the fixed plastic ring'):tr('At the fixed copper ring'));
+  setAttr(canvas,'aria-label',describe()+' '+(!$('flux-panel').hidden?info:''));
 }
 function reset(){
   prepareReplay();sample(0);phase='ready';$('release').disabled=false;$('release').textContent=tr('Release magnets');
@@ -67,18 +72,34 @@ function ellipse(x,y,rx,ry,fill,stroke){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Ma
 function line(x,y,xx,yy,color,w=2){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.strokeStyle=color;c.lineWidth=w;c.stroke();}
 function arrow(x,y,xx,yy,color,w=3){line(x,y,xx,yy,color,w);let a=Math.atan2(yy-y,xx-x);c.beginPath();c.moveTo(xx,yy);c.lineTo(xx-10*Math.cos(a-.45),yy-10*Math.sin(a-.45));c.lineTo(xx-10*Math.cos(a+.45),yy-10*Math.sin(a+.45));c.closePath();c.fillStyle=color;c.fill();}
 function text(s,x,y,size=14,col='#bdd3df',align='left'){c.fillStyle=col;c.font=`${size}px Inter, sans-serif`;c.textAlign=align;c.fillText(s,x,y);}
-function magnet(x,pos){const yy=top+pos*scale;box(x-18,yy-19,36,38,grad(x-18,36,[[0,'#6e7d87'],[.22,'#eef6f8'],[.48,'#a7b7c2'],[.7,'#f4fbff'],[1,'#607580']]),4);ellipse(x,yy-18,18,5,'#dae5e9','#81949c');line(x-17,yy,x+17,yy,'#586b78',1);text(north===1?'S':'N',x,yy-5,11,north===1?'#244578':'#8d2e2e','center');text(north===1?'N':'S',x,yy+13,11,north===1?'#8d2e2e':'#244578','center');}
+const magnetFill={};
+function magnet(x,pos){const yy=top+pos*scale;box(x-18,yy-19,36,38,magnetFill[x]||(magnetFill[x]=grad(x-18,36,[[0,'#6e7d87'],[.22,'#eef6f8'],[.48,'#a7b7c2'],[.7,'#f4fbff'],[1,'#607580']])),4);ellipse(x,yy-18,18,5,'#dae5e9','#81949c');line(x-17,yy,x+17,yy,'#586b78',1);text(north===1?'S':'N',x,yy-5,11,north===1?'#244578':'#8d2e2e','center');text(north===1?'N':'S',x,yy+13,11,north===1?'#8d2e2e':'#244578','center');}
 function ring(cy,sign,alpha){c.save();c.globalAlpha=alpha;if($('material').value==='slotted'){c.setLineDash([5,12]);ellipse(400,cy,63,16,null,'#69e4f4');c.setLineDash([]);}else ellipse(400,cy,63,16,null,'#69e4f4');const a=clock*sign*6;const x=400+63*Math.cos(a),yy=cy+16*Math.sin(a);const tx=-63*Math.sin(a)*sign,ty=16*Math.cos(a)*sign,mag=Math.hypot(tx,ty);arrow(x-tx/mag*13,yy-ty/mag*13,x,yy,'#80f0ff',2.5);c.restore();}
-function draw(){updateReadout();const compact=matchMedia('(max-width:850px)').matches;canvas.width=compact?820:1000;c.setTransform(1,0,0,1,compact?-180:0,0);c.clearRect(0,0,1000,640);let bg=c.createLinearGradient(0,0,0,640);bg.addColorStop(0,'#213e52');bg.addColorStop(1,'#112b3e');box(0,0,1000,640,bg);box(0,540,1000,100,'#253d49');line(0,540,1000,540,'#536b76');
+// The stand, ruler and tube never move, so they are painted once into an offscreen layer, again only when the tube,
+// the cutaway or the canvas width changes (or Inter finishes loading). Each frame copies that opaque layer in and
+// draws the rest in the original order: magnets, rim, trays, ring, overlays and labels.
+const narrow=matchMedia('(max-width:850px)'),bench=document.createElement('canvas'),copperFill={};
+let compact=false,benchKey='';
+function size(){compact=narrow.matches;const width=compact?820:1000;if(canvas.width!==width)canvas.width=width;}
+function offset(){c.setTransform(1,0,0,1,compact?-180:0,0);}
+function tube(plastic){return grad(351,98,plastic?[[0,'#b0c0ce'],[.23,'#edf4f8'],[.55,'#95aebe'],[1,'#506a80']]:[[0,'#6a3927'],[.16,'#b4744d'],[.34,'#f0bd86'],[.5,'#bf8056'],[.76,'#915133'],[1,'#4d2b22']]);}
+function paintBench(plastic){const main=c;bench.width=canvas.width;bench.height=canvas.height;c=bench.getContext('2d');offset();
+let bg=c.createLinearGradient(0,0,0,640);bg.addColorStop(0,'#213e52');bg.addColorStop(1,'#112b3e');box(0,0,1000,640,bg);box(0,540,1000,100,'#253d49');line(0,540,1000,540,'#536b76');
 // Retort stand, heavy base, steel rods and boss heads.
 ellipse(375,568,182,26,'#102330');box(209,532,292,29,grad(209,292,[[0,'#344b59'],[.5,'#80909a'],[1,'#263e4d']]),8);box(250,63,14,472,grad(250,14,[[0,'#4d697b'],[.4,'#e3edf0'],[.6,'#92a7b4'],[1,'#3e5668']]),5);ellipse(257,63,7,4,'#cfdee3');
 for(const yy of [190,420]){box(241,yy-16,32,32,'#5b7181',4);line(268,yy,354,yy,'#91a6b2',10);box(234,yy-5,17,10,'#233e50',3);line(234,yy-13,234,yy+13,'#b8c8ce',4);ellipse(400,yy,54,13,null,'#b7bfc1');}
 // Ruler.
 box(541,144,25,350,'#d5bd84',2);for(let i=0;i<=50;i++){let yy=144+i*7;line(542,yy,542+(i%5===0?14:7),yy,'#51482f',1);if(i%10===0)text(String(100-i*2),579,yy+4,11,'#bbced7');}text('cm',557,125,12,'#d3dfe4','center');
-let plastic=$('material').value==='plastic';let copper=grad(351,98,plastic?[[0,'#b0c0ce'],[.23,'#edf4f8'],[.55,'#95aebe'],[1,'#506a80']]:[[0,'#6a3927'],[.16,'#b4744d'],[.34,'#f0bd86'],[.5,'#bf8056'],[.76,'#915133'],[1,'#4d2b22']]);
+const copper=tube(plastic);
 box(351,144,98,350,copper);ellipse(400,494,49,13,copper,'#8f664d');
 if($('cutaway').checked){box(373,144,54,350,'#132c3c');box(374,144,5,350,'#684831');box(422,144,5,350,'#d09c6a');}
 if($('material').value==='slotted'){box(435,144,9,350,'#0a2232');text(tr('SLOT'),482,476,14);line(443,466,476,471,'#c9dbe5',1);}
+c=main;}
+function draw(){updateReadout();
+const plastic=$('material').value==='plastic',key=[$('material').value,$('cutaway').checked,canvas.width].join();
+if(key!==benchKey){benchKey=key;paintBench(plastic);}
+c.setTransform(1,0,0,1,0,0);c.drawImage(bench,0,0);offset();
+const copper=copperFill[plastic]||(copperFill[plastic]=tube(plastic));
 // Magnets: hidden by intact opaque wall unless cutaway is enabled.
 if($('cutaway').checked||y<.025||y>1.06)magnet(400,y);magnet(745,fy);
 ellipse(400,144,49,13,copper,'#d8a576');ellipse(400,144,35,8,'#0b2130','#6e4937');
@@ -94,9 +115,13 @@ c.save();if(compact)c.translate(215,0);
 if($('currents').checked){line(45,593,70,593,'#69e4f4',3);text(tr('Eddy current'),80,598,12);}if($('fields').checked){arrow(45,615,70,615,'#ffd584',2);text(tr('Induced field'),80,620,12);}
 c.restore();
 }
-function frame(now){let dt=last?Math.min((now-last)/1000,.05):0;last=now;if(phase==='running'){step(dt*($('slow').checked?.25:1));draw();}requestAnimationFrame(frame);}
-$('release').onclick=()=>{reset();phase='running';$('release').disabled=true;$('pause').disabled=false;$('replay').disabled=false;$('state').textContent=tr('MAGNETS FALLING');$('observation').textContent=describe();draw();};
-$('pause').onclick=()=>{phase=phase==='running'?'paused':'running';$('pause').textContent=tr(phase==='paused'?'Resume':'Pause');$('state').textContent=tr(phase==='paused'?'PAUSED · SIMULATED TIME FROZEN':'MAGNETS FALLING');$('observation').textContent=describe();draw();};
+// One animation loop at most, and only while the magnets fall with the bench on screen. wake() starts it from the
+// first frame again (as after a hidden tab); a finished, paused or off-screen drop asks for no frames.
+let frameId=0,onScreen=true;
+function wake(){if(!frameId&&phase==='running'&&onScreen){last=0;frameId=requestAnimationFrame(frame);}}
+function frame(now){frameId=0;if(phase!=='running'||!onScreen)return;let dt=last?Math.min((now-last)/1000,.05):0;last=now;step(dt*($('slow').checked?.25:1));draw();frameId=requestAnimationFrame(frame);}
+$('release').onclick=()=>{reset();phase='running';$('release').disabled=true;$('pause').disabled=false;$('replay').disabled=false;$('state').textContent=tr('MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
+$('pause').onclick=()=>{phase=phase==='running'?'paused':'running';$('pause').textContent=tr(phase==='paused'?'Resume':'Pause');$('state').textContent=tr(phase==='paused'?'PAUSED · SIMULATED TIME FROZEN':'MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
 $('replay').addEventListener('input',()=>{
   sample(Number($('replay').value)/1000*duration);phase='paused';
   $('pause').disabled=false;$('pause').textContent=tr('Resume');$('release').disabled=false;
@@ -117,6 +142,10 @@ $('try-slot').onclick=()=>{$('material').value='slotted';$('material').onchange(
 $('try-poles').onclick=()=>{$('flip').click();$('challenge').textContent=tr('Predict: will reversing the poles reverse the braking force? Use Explain and compare current directions before and after the flip, keeping the material and strength unchanged.');};
 $('slow').onchange=()=>{$('speed').textContent=tr($('slow').checked?'¼ SPEED':'REAL TIME');};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='running')$('pause').click();last=0;});
-window.addEventListener('resize',draw);
-reset();requestAnimationFrame(frame);
+// The canvas changes size only when the compact layout starts or ends; CSS scales it otherwise.
+narrow.addEventListener('change',()=>{size();draw();});
+// Ruler numbers painted before Inter arrived are repainted once it has loaded.
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{benchKey='';draw();});
+if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;wake();}).observe(document.querySelector('.workspace'));
+size();reset();
 }());

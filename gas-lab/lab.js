@@ -365,6 +365,8 @@
   function resize() {
     var rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     if (!rect.width || !rect.height) return;
+    // A resize event and the ResizeObserver can both report one change: draw it once.
+    if (rect.width === box.w && rect.height === box.h && dpr === box.dpr) return;
     canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
     box.dpr = dpr; box.w = rect.width; box.h = rect.height;
     var left = 30, top = 22, right = 8, bottom = 8;
@@ -455,10 +457,13 @@
 
   // ---------- Animation ----------
   var playBtn = $("playpause"), stepBtn = $("step"), playNote = $("play-note");
-  var last = 0, readoutClock = 0, frame = 0;
+  // The model runs only while the container (with its gauge and buttons) or the Speeds tab is in view. Scrolled fully
+  // out of view, the loop stops and Play stays on; it picks up again, without a jump, when either is back in view.
+  var last = 0, readoutClock = 0, frame = 0, stageIn = true, speedsIn = false;
+  function inView() { return stageIn || speedsIn; }
   function tick(now) {
     frame = 0;
-    if (!playing) return;
+    if (!playing || !inView()) return;
     var dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
     last = now;
     sim.step(dt);
@@ -567,6 +572,16 @@
 
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
   window.addEventListener("resize", resize);
+  if (typeof IntersectionObserver !== "undefined") {
+    var stage = root.querySelector(".zsa-gl-stage"), seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.target === stage) stageIn = e.isIntersecting; else speedsIn = e.isIntersecting; });
+      if (playing && inView() && !frame) { last = 0; frame = window.requestAnimationFrame(tick); }
+    });
+    seen.observe(stage);
+    seen.observe($("panel-speeds"));
+  }
   resize();
   setPlaying(playing);
+  // The lab is drawn: gas-lab.css stops holding space for it.
+  root.setAttribute("data-zsa-gl-ready", "true");
 }());

@@ -390,8 +390,8 @@ test("codon: no real genetic conditions or people are named", () => {
 test("codon: the page loads the shared files, publishes Spanish, links the Mutations lesson, and has no completion code", () => {
   const html = read("codon-lab/index.html");
   for (const f of ["zsa-base.css", "zsa-lab-a11y.css", "zsa-header.css", "zsa-embed.js", "zsa-i18n.js", "zsa-labkit.js", "zsa-header.js", "zsa-about.js"]) assert.match(html, new RegExp("\\.\\./shared/" + f.replace(".", "\\.")));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.equal((html.match(/\?v=(\d+\.\d+\.\d+)/g) || []).filter(v => v !== "?v=1.0.0").length, 0);
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.equal((html.match(/\?v=(\d+\.\d+\.\d+)/g) || []).filter(v => v !== "?v=1.0.1").length, 0);
   assert.match(html, /<link rel="alternate" hreflang="es" href="https:\/\/activities\.zornscience\.org\/codon-lab\/\?lang=es">/);
   assert.match(html, /id="zsa-cl-back"[^>]*href="https:\/\/zornscience\.org\/science\/biology\/unit-9-dna-and-gene-expression\/mutations\/"/);
   assert.match(html, /CC BY-NC-SA 4\.0/);

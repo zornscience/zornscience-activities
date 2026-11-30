@@ -1,5 +1,7 @@
 # Projectile Motion Vector Lab
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 makes a flight lighter on slower computers. Each frame now computes only the new points of the path and of the velocity graph (the ones already passed are kept until the settings change or the time steps back), moves the ball and its arrows instead of rebuilding them, and writes readouts only when their words change. The Flight results are filled in only on landing or after a settings change, and the print line ("Shown at t = ...") is brought up to date whenever the ball is not moving and before printing, instead of every frame. A flight with both the scene and the graph scrolled out of view waits where it is and asks for no frames; its first frame back starts the clock, as after a hidden tab. The physics, readouts, drawing, wording and completion codes are unchanged.
 
 ## Lab check (1.2.0)
 

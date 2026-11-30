@@ -830,7 +830,9 @@
       h("span", {class: "zsa-mt-legend-name", text: phaseName(seg.phase)}), h("span", {class: "zsa-mt-legend-value", text: t("time.card", {minutes: grouped(sum.minutes[seg.phase])}) + " · " + pct(sum.percent[seg.phase]) + "%"}))));
     const replay = h("button", {type: "button", class: "zsa-btn zsa-mt-quiet", text: t("wheel.replay")});
     host.append(h("h3", {text: t("wheel.title")}), h("p", {text: t("wheel.text")}), h("div", {class: "zsa-mt-wheel-row"}, art, h("div", {}, legend, replay)));
-    let frame = 0, start = 0;
+    // at: how far into the animation the last frame was. The loop stops while the wheel is fully out of view and goes
+    // on from there when it is back.
+    let frame = 0, start = 0, at = 0, inView = true, running = false;
     const lap = 16000, grow = 1500;
     function paint(sweep, angle) {
       arcs.forEach((arc, i) => arc.setAttribute("stroke-dasharray", Math.max(0, Math.min(segments[i].sweep, sweep - segments[i].start)).toFixed(2) + " 360"));
@@ -843,22 +845,31 @@
     function tick(time) {
       if (!host.isConnected) return;
       const elapsed = time - start;
+      at = elapsed;
       if (elapsed < grow) paint(360 * draw.ease(elapsed / grow), null);
       else paint(360, ((elapsed - grow) % lap) / lap * 360);
-      frame = requestAnimationFrame(tick);
+      frame = inView ? requestAnimationFrame(tick) : 0;
     }
+    function resume() { frame = requestAnimationFrame(time => { start = time - at; tick(time); }); }
     // Grow the slices once, then let a marker travel around: it lingers in long phases and races through short ones.
     function run(growFirst) {
       cancelAnimationFrame(frame);
+      frame = 0;
       if (still()) { paint(360, null); return; }
-      const offset = growFirst ? 0 : grow;
-      frame = requestAnimationFrame(time => { start = time - offset; tick(time); });
+      running = true;
+      at = growFirst ? 0 : grow;
+      resume();
     }
     replay.hidden = still();
     replay.addEventListener("click", () => run(true));
     run(!state.wheelDrawn);
     state.wheelDrawn = true;
-    cleanup.push(() => cancelAnimationFrame(frame));
+    const seen = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].isIntersecting;
+      if (inView && running && !frame && host.isConnected) resume();
+    });
+    if (seen) seen.observe(art);
+    cleanup.push(() => { cancelAnimationFrame(frame); if (seen) seen.disconnect(); });
   }
 
   // ---------- Step 5: check ----------

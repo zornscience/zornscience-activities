@@ -3,7 +3,8 @@
 // with an estimated ACT score, a skill breakdown, tips and an answer review, and the full ACT (English, Math, a
 // break, Reading and the optional Science) with a composite score. Every word on the page comes from data.js,
 // questions from the bank files, and scoring tables and national values from config.js. All arrive through one-use
-// events on the root. Figures are drawn here from the data as SVG and HTML tables.
+// events on the root. A section's bank file is loaded the first time the section is opened; the full ACT and
+// picking up saved progress load all four. Figures are drawn here from the data as SVG and HTML tables.
 (function () {
   "use strict";
   var root = document.querySelector('[data-zsa-activity="act"]');
@@ -11,7 +12,6 @@
   var data, cfg, banks = {};
   root.dispatchEvent(new CustomEvent("zsa:request-data", {detail: {receive: function (value) { data = value; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-config", {detail: {receive: function (value) { cfg = value; }}}));
-  root.dispatchEvent(new CustomEvent("zsa:request-bank", {detail: {receive: function (value) { banks[value.section] = value; }}}));
   if (!data || !cfg) return;
   var SECTIONS = data.sections;
   // ?drafts=1 lists every passage and question, drafts included, and lets the practice modes use drafts, so a
@@ -345,6 +345,9 @@
 
   // ---------- Screens ----------
   function show(children, focusEl) {
+    // A screen still waiting for a bank file is dropped once another screen is shown.
+    bankTicket += 1;
+    app.removeAttribute("aria-busy");
     app.replaceChildren.apply(app, children);
     window.scrollTo(0, 0);
     if (focusEl) focusEl.focus();
@@ -358,15 +361,55 @@
   function heading(tag, text) { var h = node(tag, null, text); h.tabIndex = -1; return h; }
 
   // ---------- Banks and sets ----------
-  // Every section's bank as a list of units: passages with their questions, or (Math) one question each.
-  var UNITS = {};
-  Object.keys(SECTIONS).forEach(function (key) {
-    var b = banks[key];
-    UNITS[key] = !b ? [] : b.questions ? b.questions.map(function (q) {
+  // Each section's bank is its own file (bank-english.js and so on), loaded when it is first needed. A loaded bank
+  // becomes a list of units: passages with their questions, or (Math) one question each. A bank that could not load
+  // counts as empty for now (the section says its questions are coming) and is asked for again the next time.
+  var UNITS = {}, bankWaits = {}, bankTicket = 0;
+  var VERSION = document.querySelector('meta[name="zsa-version"]').getAttribute("content");
+  function receiveBank(b) {
+    if (!b || !Object.prototype.hasOwnProperty.call(SECTIONS, b.section)) return;
+    var key = b.section;
+    banks[key] = b;
+    UNITS[key] = b.questions ? b.questions.map(function (q) {
       return {id: q.id, status: q.status, type: SECTIONS[key].skills[q.skill].name, solo: true, title: "", body: [], questions: [q]};
     }) : b.passages;
-  });
-  function pool(key) { return UNITS[key].filter(function (p) { return preview || p.status === "reviewed"; }); }
+  }
+  function askBanks() { root.dispatchEvent(new CustomEvent("zsa:request-bank", {detail: {receive: receiveBank}})); }
+  askBanks();
+  function requestBank(key, then) {
+    if (bankWaits[key]) { bankWaits[key].push(then); return; }
+    bankWaits[key] = [then];
+    var script = document.createElement("script");
+    function finish() {
+      askBanks();
+      script.remove();
+      if (!UNITS[key]) UNITS[key] = [];
+      var waiting = bankWaits[key];
+      delete bankWaits[key];
+      waiting.forEach(function (f) { f(); });
+    }
+    script.addEventListener("load", finish);
+    script.addEventListener("error", finish);
+    script.src = "bank-" + key + ".js?v=" + VERSION;
+    document.head.appendChild(script);
+  }
+  // next() runs at once when every bank in keys is here; otherwise once they have loaded, unless another screen was
+  // shown (or other banks asked for) in the meantime.
+  function withBanks(keys, next) {
+    var missing = keys.filter(function (k) { return !banks[k]; });
+    if (!missing.length) { next(); return; }
+    var ticket = bankTicket += 1, left = missing.length;
+    app.setAttribute("aria-busy", "true");
+    missing.forEach(function (k) {
+      requestBank(k, function () {
+        left -= 1;
+        if (left || ticket !== bankTicket) return;
+        app.removeAttribute("aria-busy");
+        next();
+      });
+    });
+  }
+  function pool(key) { return (UNITS[key] || []).filter(function (p) { return preview || p.status === "reviewed"; }); }
   function questionsIn(set) { return set.reduce(function (n, p) { return n + p.questions.length; }, 0); }
   // Math questions: easier ones first, as on the ACT.
   function byDifficulty(list) {
@@ -476,10 +519,13 @@
     full.setAttribute("aria-labelledby", "zsa-act-full-title");
     full.appendChild(node("h2", null, ui.fullTitle)).id = "zsa-act-full-title";
     full.appendChild(node("p", null, ui.fullText));
-    var ready = cfg.composite.every(function (k) { return fullSet(k); });
+    // Whether the banks can make a full ACT is known once all four are here (starting the full ACT loads them). Until
+    // then it is offered: the banks shipped with the page always can (tests/unit/act.test.js checks).
+    var loaded = cfg.order.every(function (k) { return banks[k]; });
+    var ready = !loaded || cfg.composite.every(function (k) { return fullSet(k); });
     if (ready) {
       var check = null;
-      if (fullSet("science")) {
+      if (!loaded || fullSet("science")) {
         var lab = full.appendChild(node("label", "zsa-act-check"));
         check = lab.appendChild(node("input"));
         check.type = "checkbox";
@@ -509,7 +555,8 @@
   }
 
   // ---------- A section's start screen ----------
-  function intro(key, focusIt) {
+  function intro(key, focusIt) { withBanks([key], function () { introNow(key, focusIt); }); }
+  function introNow(key, focusIt) {
     if (S) leaveTest();
     S = null;
     FULL = null;
@@ -1409,10 +1456,13 @@
   }
 
   // ---------- The full ACT: English, Math, a break, Reading, then Science if chosen ----------
-  function startFull(withScience) {
+  function startFull(withScience) { withBanks(cfg.order, function () { startFullNow(withScience); }); }
+  function startFullNow(withScience) {
     if (!CODE && !SKIP && codesOn) { withCode(function () { startFull(withScience); }); return; }
     var keys = cfg.order.filter(function (k) { return k !== "science" || withScience; }), sets = {};
     keys.forEach(function (k) { sets[k] = fullSet(k); });
+    // A bank that could not load (or cannot make a full section): back home, which then says so.
+    if (!keys.every(function (k) { return sets[k]; })) { home(true); return; }
     FULL = {keys: keys, sets: sets, i: 0, done: [], note: null, withScience: withScience};
     useSection(keys[0]);
     setHash("");
@@ -1618,7 +1668,9 @@
         if (err) { fail(err); return; }
         CODE = res.code; PIN = pin; HIST = res; SKIP = false; LOCAL = [];
         var then = prompted ? next : function () { historyScreen(back); };
-        if (res.progress && resumable(res.progress)) resumeScreen(res.progress, then); else then();
+        if (!res.progress) { then(); return; }
+        // Saved progress is checked against all four banks.
+        withBanks(cfg.order, function () { if (resumable(res.progress)) resumeScreen(res.progress, then); else then(); });
       });
     }
     function make() {
@@ -1771,7 +1823,7 @@
   }
   function unitsOf(key, ids) {
     if (!Object.prototype.hasOwnProperty.call(SECTIONS, key) || !Array.isArray(ids) || !ids.length) return null;
-    var list = ids.map(function (id) { return UNITS[key].filter(function (u) { return u.id === id; })[0]; });
+    var list = ids.map(function (id) { return (UNITS[key] || []).filter(function (u) { return u.id === id; })[0]; });
     return list.every(Boolean) ? list : null;
   }
   function snapOk(sn) { return !!(sn && typeof sn === "object" && ["one", "mixed", "full"].indexOf(sn.mode) >= 0 && unitsOf(sn.key, sn.units)); }

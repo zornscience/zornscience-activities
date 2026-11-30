@@ -469,11 +469,16 @@ test("a practice closed partway is saved with the code and picked up where it wa
   expect(lastProgress(db).progress.section).toMatchObject({answers: {1: 2, 3: 1}, flags: [2], cur: 2});
   // The practice code, PIN and saved progress are all that is sent: no names.
   expect(JSON.stringify(lastProgress(db))).not.toMatch(/name|email|school/i);
-  // A new visit: the student logs in with the code and PIN and is offered the unfinished practice.
+  // A new visit: the student logs in with the code and PIN and is offered the unfinished practice. The Science page
+  // loads only the Science bank; saved progress is checked against all four.
+  var banks = [];
+  page.on("request", (r) => { var m = r.url().match(/\/act\/(bank-\w+)\.js/); if (m) banks.push(m[1]); });
   await go(page, "science", "?codes=1", {seed: 9});
   await page.getByRole("button", {name: /^One passage/}).click();
+  expect(banks).toEqual(["bank-science"]);
   await enter(page, "M9TQ4C", "0072");
   await expect(page.getByRole("heading", {level: 1, name: "Pick up where you left off?"})).toBeFocused();
+  expect(banks.slice().sort()).toEqual(["bank-english", "bank-math", "bank-reading", "bank-science"]);
   await expect(page.getByText(new RegExp("^You have an unfinished Science practice \\(Mixed practice\\)\\. You were on question 3 of " + total + ", with \\d+:\\d\\d left\\.$"))).toBeVisible();
   await expect(page.getByText(/^Last saved /)).toBeVisible();
   await expect(page.getByText("Highlights and crossed-out or hidden choices are not.", {exact: false})).toBeVisible();

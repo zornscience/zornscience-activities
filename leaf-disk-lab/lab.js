@@ -111,35 +111,38 @@
     svg("text", {x: 327, y: 438, "text-anchor": "middle", "font-size": 17}, scene, t("Spinach leaf disks"));
     svg("text", {x: 648, y: 438, "text-anchor": "middle", "font-size": 17}, scene, t("Lamp"));
   }
+  // The scene is painted in every frame while a trial runs: an attribute is written only when its value changes.
+  function put(node, name, value) { value = String(value); if (node.getAttribute(name) !== value) node.setAttribute(name, value); }
   function paintScene() {
     const count = current ? model.countAt(current, elapsed) : 0;
     diskNodes.forEach((node, i) => {
       const bottom = 361 + Math.floor(i / 5) * 21;
       const floatTime = current ? current.floatTimes[i] : Infinity;
       const rise = mode === "meet" && preparation === 0 ? 1 - preparationProgress : elapsed >= floatTime ? (reduced || !playing ? 1 : Math.min(1, (elapsed - floatTime) / 0.35)) : 0;
-      node.setAttribute("transform", "translate(" + (190 + i % 5 * 60 + Math.floor(i / 5) * 20) + "," + (bottom + (171 + Math.floor(i / 5) * 16 - bottom) * rise) + ")");
+      put(node, "transform", "translate(" + (190 + i % 5 * 60 + Math.floor(i / 5) * 20) + "," + (bottom + (171 + Math.floor(i / 5) * 16 - bottom) * rise) + ")");
       const oxygen = current && model.rates(current.conditions).net > 0 && elapsed > 0;
-      bubbleNodes[i].setAttribute("opacity", oxygen ? ".6" : "0");
-      bubbleNodes[i].setAttribute("cy", reduced ? 280 - i % 3 * 22 : 350 - (elapsed * 14 + i * 19) % 155);
+      put(bubbleNodes[i], "opacity", oxygen ? ".6" : "0");
+      put(bubbleNodes[i], "cy", reduced ? 280 - i % 3 * 22 : 350 - (elapsed * 14 + i * 19) % 155);
     });
     const lit = conditions.color !== "dark" && !(mode === "meet" && preparation < 3);
     const color = {white: "#fff1ac", red: "#ff8972", blue: "#78b9ff", green: "#a4ed88", dark: "#a3b6b3"}[conditions.color];
     const shift = (conditions.distance - 20) * 2;
     const left = 448 + shift, right = 478 + shift;
-    beam.setAttribute("d", "M" + left + " 72L" + right + " 100L" + (right - 11) + " 187L" + (left - 130) + " 187Z");
+    put(beam, "d", "M" + left + " 72L" + right + " 100L" + (right - 11) + " 187L" + (left - 130) + " 187Z");
     // A small change in direction at the surface represents refraction.
-    waterBeam.setAttribute("d", "M" + (left - 112) + " 177L" + (right - 10) + " 177L" + (right - 38) + " 395H" + (left - 272) + "Z");
-    beam.setAttribute("opacity", lit ? ".85" : "0");
-    waterBeam.setAttribute("opacity", lit ? ".8" : "0");
-    lightStops.forEach(stop => stop.setAttribute("stop-color", color));
-    bulb.setAttribute("stroke", lit ? color : "#8ca6a2");
-    lamp.setAttribute("transform", "translate(" + shift + ",0)");
+    put(waterBeam, "d", "M" + (left - 112) + " 177L" + (right - 10) + " 177L" + (right - 38) + " 395H" + (left - 272) + "Z");
+    put(beam, "opacity", lit ? ".85" : "0");
+    put(waterBeam, "opacity", lit ? ".8" : "0");
+    lightStops.forEach(stop => put(stop, "stop-color", color));
+    put(bulb, "stroke", lit ? color : "#8ca6a2");
+    put(lamp, "transform", "translate(" + shift + ",0)");
     $("progress").value = elapsed;
-    $("clock").textContent = mode === "meet" && preparation === 0 ? t(preparing ? "Air removal in progress" : "Before air removal") :
-      t("{time} min · {count} / 10", {time: elapsed.toFixed(1), count});
-    $("scene-text").textContent = mode === "meet" && preparation === 0 ? t("Air in the leaf spaces keeps the disks afloat. The syringe pulls out air so solution can enter.") :
-      t("At {time} min, {count} of 10 disks float. The other disks are at the bottom.", {time: elapsed.toFixed(1), count});
+    write($("clock"), mode === "meet" && preparation === 0 ? t(preparing ? "Air removal in progress" : "Before air removal") :
+      t("{time} min · {count} / 10", {time: elapsed.toFixed(1), count}));
+    write($("scene-text"), mode === "meet" && preparation === 0 ? t("Air in the leaf spaces keeps the disks afloat. The syringe pulls out air so solution can enter.") :
+      t("At {time} min, {count} of 10 disks float. The other disks are at the bottom.", {time: elapsed.toFixed(1), count}));
   }
+  function write(node, text) { if (node.textContent !== text) node.textContent = text; }
   function table(parent, caption, headings, rows) {
     parent.replaceChildren();
     const node = el("table", null, parent);
@@ -212,9 +215,9 @@
   }
   let lastMinute = -1;
   function tick(now) {
-    if (!playing) return;
+    if (!playing || paused) { frame = 0; return; }
     // A frame's timestamp can precede an event handler's performance.now().
-    if (!paused) elapsed = Math.min(45, elapsed + Math.max(0, now - last) / 60000 * Number($("speed").value));
+    elapsed = Math.min(45, elapsed + Math.max(0, now - last) / 60000 * Number($("speed").value));
     last = now; paintScene();
     if (Math.floor(elapsed) !== lastMinute) { lastMinute = Math.floor(elapsed); graphs(); }
     if (elapsed >= 45) { finish(); return; }
@@ -409,7 +412,12 @@
   $("graph-details").addEventListener("toggle", () => { if ($("graph-details").open) graphs(); });
   $("run").addEventListener("click", run);
   $("skip").addEventListener("click", finish);
-  $("pause").addEventListener("click", () => { paused = !paused; last = performance.now(); $("pause").textContent = t(paused ? "Resume" : "Pause"); });
+  // Paused, the scene does not change, so the loop stops; Resume starts it again from the same minute.
+  $("pause").addEventListener("click", () => {
+    paused = !paused; last = performance.now(); $("pause").textContent = t(paused ? "Resume" : "Pause");
+    cancelAnimationFrame(frame); frame = 0;
+    if (!paused && playing) frame = requestAnimationFrame(tick);
+  });
   let resizeFrame = 0;
   window.addEventListener("resize", () => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(graphs); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && playing && !paused) $("pause").click(); });

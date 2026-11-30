@@ -1,6 +1,6 @@
 # Osmosis: Potato Cores in Sucrose Solutions
 
-Version: 1.1.0
+Version: 1.1.1
 
 Grade 9 Biology virtual lab. Students soak potato cores in 0, 0.2, 0.4, 0.6, 0.8 and 1.0 M sucrose, weigh them
 before and after 24 simulated hours, calculate percent change in mass, graph it and estimate the isotonic point
@@ -96,6 +96,13 @@ until the osmosis lesson's address is confirmed. ?from= accepts only an HTTPS zo
 
 ## Changelog
 
+- 1.1.1: Fast-forward redraws only what changes during its 1.8 seconds (the clock, the hours and how swollen each
+  core looks) instead of the whole bench, its tables and every drop target in every frame; the bench is drawn in full
+  when it starts and ends. On a slow connection the page no longer jumps when the lab appears: until `lab.js` has
+  built it (`data-zsa-ready`), the empty steps bar holds a screen's height, so the About section and the footer start
+  below the fold. Measured at a 4x CPU slowdown during fast-forward, main thread work drops from about 600 to 280 ms
+  a second and DOM writes from about 25,000 to 2,700 a second; on slow 4G the layout shift score drops from 0.60 to
+  0.01 (phone, Spanish) and from 0.36 to 0.003 (phone, English). Results and timing are unchanged.
 - 1.1.0: Mexican Spanish published (toggle, ?lang=es, Spanish search description, hreflang and sitemap entry).
 - 1.0.1: "Back to the lesson" now goes to the Passive Transport lesson (Unit 6) instead of the Biology hub.
 - 1.0.0: First version.

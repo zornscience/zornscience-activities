@@ -102,6 +102,19 @@ test("search finds schools in every state, and the policy filter narrows the lis
   await expect(page.locator("#zsa-tpc-live")).toContainText("No school matches “zzzz”");
   await expect(cards(page)).toHaveCount(0);
   await page.getByLabel("Search by school name").fill("");
+  // Typing a word key by key updates the list and the address once typing pauses, not on every key (Safari limits
+  // how often a page may replace its address).
+  await page.evaluate(() => {
+    window.__replaced = 0;
+    var replace = history.replaceState;
+    history.replaceState = function () { window.__replaced += 1; return replace.apply(history, arguments); };
+  });
+  await page.getByLabel("Search by school name").pressSequentially("university", {delay: 30});
+  await expect(heading(page)).toHaveText(/^\d+ schools match “university”$/);
+  await expect(page).toHaveURL(/[?&]q=university(&|$)/);
+  expect(await page.evaluate(() => window.__replaced)).toBeLessThanOrEqual(2);
+  await expect(cards(page)).toHaveCount(data.schools.filter((s) => /university/i.test(s[1])).length);
+  await page.getByLabel("Search by school name").fill("");
 
   await page.selectOption("#zsa-tpc-policy", "required");
   var required = data.schools.filter((s) => s[3] === "required");

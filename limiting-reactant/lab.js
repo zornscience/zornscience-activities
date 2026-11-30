@@ -117,6 +117,7 @@
       products.push({f: p.rxn.product[0], x: g.at.x, y: g.at.y, from: {x: g.at.x + (i - (p.cp - 1) / 2) * 20, y: g.at.y}, to: to, t0: now, angle: 0});
     }
     flashes.push({x: g.at.x, y: g.at.y, t0: now});
+    settleAt = Math.max(settleAt, now + Math.max(MOVE, FLASH));
     done++;
     showTable();
     showWhy();
@@ -177,19 +178,23 @@
   }
 
   // One animation loop at most: frameId is the pending frame, and a new frame is only requested when none is pending.
-  // Without reduced motion it runs all the time, so the molecules keep drifting.
-  var frameId = 0, last = 0;
+  // Without reduced motion it runs while the box is on screen, so the molecules keep drifting. When only the drift and
+  // the pulsing rings move it draws 30 frames a second, and once the box is out of view it stops until the box is back.
+  // A run, a set gathering, products sliding and bursts carry on out of view, without drawing.
+  var frameId = 0, last = 0, shown = true, settleAt = 0;
   function loop() { if (!frameId) { last = 0; frameId = window.requestAnimationFrame(tick); } }
+  function busy() { return playing || groups.length > 0 || now < settleAt; }
   function tick(t) {
     frameId = 0;
+    if (!busy() && last && t - last < 30) { frameId = window.requestAnimationFrame(tick); return; }
     // Real time, but at most 0.1 s per frame, so a stalled tab does not jump ahead.
     var dt = last ? Math.min(t - last, 100) / 1000 : 0;
     last = t;
     var before = done;
     advance(dt);
-    draw();
+    if (shown) draw();
     if (done !== before && !finished) showStatus();
-    if (!reduceMotion) frameId = window.requestAnimationFrame(tick);
+    if (!reduceMotion && (shown || busy())) frameId = window.requestAnimationFrame(tick);
   }
   document.addEventListener("visibilitychange", function () { last = 0; });
   // With reduced motion there is no loop: each action moves everything on at once and draws.
@@ -205,32 +210,46 @@
     view = {w: rect.width, h: rect.height, dpr: dpr};
     draw();
   }
+  // Each element's atom (its disk, outline and upright symbol) is drawn once at the current scale and pixel ratio and
+  // then copied into place, since setting a font and drawing text for every atom in every frame is slow. Each atom has
+  // copies offset by quarters of a device pixel, so a copy lands on whole pixels and looks as if drawn in place. The
+  // copies are made again when the scale, the pixel ratio or the loaded fonts change.
+  var sprites = {}, spriteKey = "", PHASES = 4;
+  function sprite(el, s, fx, fy) {
+    var key = s + " " + view.dpr, id = el + fx + fy;
+    if (key !== spriteKey) { sprites = {}; spriteKey = key; }
+    if (sprites[id]) return sprites[id];
+    var r = M.ELEMENTS[el].r * s, lw = Math.max(1, 1.5 * s), dpr = view.dpr, half = Math.ceil((r + lw / 2 + 2) * dpr), col = COLORS[el];
+    var img = document.createElement("canvas");
+    img.width = img.height = 2 * half;
+    var c = img.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, (half + fx / PHASES), (half + fy / PHASES));
+    c.beginPath();
+    c.arc(0, 0, r, 0, 2 * Math.PI);
+    c.fillStyle = col[0];
+    c.fill();
+    c.lineWidth = lw;
+    c.strokeStyle = col[1];
+    c.stroke();
+    if (r >= 5.5) {
+      c.fillStyle = col[2];
+      c.font = "600 " + Math.round(r * (el.length > 1 ? 0.95 : 1.15)) + "px Inter, system-ui, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(el, 0, r * 0.06);
+    }
+    sprites[id] = {img: img, half: half};
+    return sprites[id];
+  }
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { spriteKey = ""; draw(); });
+  // A molecule turned by its angle, atom by atom in order; each atom's symbol stays upright. Device pixels here.
   function molecule(c, s, m) {
-    c.save();
-    c.translate(m.x * s, m.y * s);
-    c.rotate(m.angle || 0);
+    var cos = Math.cos(m.angle || 0), sin = Math.sin(m.angle || 0), d = view.dpr, x = m.x * s, y = m.y * s;
     M.MOLECULES[m.f].atoms.forEach(function (a) {
-      var r = M.ELEMENTS[a[0]].r * s, col = COLORS[a[0]];
-      c.beginPath();
-      c.arc(a[1] * s, a[2] * s, r, 0, 2 * Math.PI);
-      c.fillStyle = col[0];
-      c.fill();
-      c.lineWidth = Math.max(1, 1.5 * s);
-      c.strokeStyle = col[1];
-      c.stroke();
-      if (r >= 5.5) {
-        c.save();
-        c.translate(a[1] * s, a[2] * s);
-        c.rotate(-(m.angle || 0));
-        c.fillStyle = col[2];
-        c.font = "600 " + Math.round(r * (a[0].length > 1 ? 0.95 : 1.15)) + "px Inter, system-ui, sans-serif";
-        c.textAlign = "center";
-        c.textBaseline = "middle";
-        c.fillText(a[0], 0, r * 0.06);
-        c.restore();
-      }
+      var px = (x + (a[1] * cos - a[2] * sin) * s) * d, py = (y + (a[1] * sin + a[2] * cos) * s) * d;
+      var ix = Math.round(px * PHASES), iy = Math.round(py * PHASES), fx = (ix % PHASES + PHASES) % PHASES, fy = (iy % PHASES + PHASES) % PHASES, sp = sprite(a[0], s, fx, fy);
+      c.drawImage(sp.img, (ix - fx) / PHASES - sp.half, (iy - fy) / PHASES - sp.half);
     });
-    c.restore();
   }
   function label(c, s, text, x, y, color, align) {
     c.font = "600 " + Math.max(11, Math.round(14 * s)) + "px Inter, system-ui, sans-serif";
@@ -288,12 +307,20 @@
       });
       c.restore();
     }
+    c.setTransform(1, 0, 0, 1, 0, 0);
     free.forEach(function (m) { molecule(c, s, m); });
     groups.forEach(function (g) { g.members.forEach(function (m) { molecule(c, s, m); }); });
     products.forEach(function (q) { molecule(c, s, q); });
   }
   function describeBox() { canvas.setAttribute("aria-label", M.describeBox(p, done)); }
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
+  // The drift stops while the box is fully out of view and starts again when any of it is back in view.
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(function (entries) {
+      shown = entries[entries.length - 1].isIntersecting;
+      if (shown && !reduceMotion) loop();
+    }).observe(canvas);
+  }
 
   // ---------- Set up ----------
   M.REACTIONS.forEach(function (r) {

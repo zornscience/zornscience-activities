@@ -38,7 +38,18 @@
     running = value;
     $('release').textContent = tr(running ? 'Ⅱ Pause' : started ? '▶ Resume' : '▶ Release bob');
     $('step').disabled = running || !g || !A;
+    wake();
   }
+  // Sentences that draw() writes: each is translated and written only when its template or values change, so a
+  // frame skips tr() and the DOM for the ones that stay the same. Attributes and properties likewise.
+  const said = {};
+  function say(id, template, values) {
+    const key = JSON.stringify([template, values]);
+    if (said[id] === key) return;
+    said[id] = key;
+    $(id).textContent = tr(template, values);
+  }
+  function set(el, name, value) { if (el.getAttribute(name) !== String(value)) el.setAttribute(name, value); }
   function reset() {
     started = false; theta = side * A; w = 0; t = 0; acc = 0;
     if (reference) { reference.theta = A; reference.w = 0; }
@@ -69,36 +80,39 @@
   function draw() {
     const len = L * 215, x = 450 + len * Math.sin(theta), y = 115 + len * Math.cos(theta);
     const radius = 18 + 10 * Math.cbrt(m / .5);
-    $('cord').setAttribute('d', `M450 115L${x} ${y}`);
-    $('bob').setAttribute('transform', `translate(${x} ${y}) scale(${radius / 23}) translate(0 -23)`);
-    $('arc').setAttribute('d', `M${450 - len * Math.sin(A)} ${115 + len * Math.cos(A)} A${len} ${len} 0 0 0 ${450 + len * Math.sin(A)} ${115 + len * Math.cos(A)}`);
+    set($('cord'), 'd', `M450 115L${x} ${y}`);
+    set($('bob'), 'transform', `translate(${x} ${y}) scale(${radius / 23}) translate(0 -23)`);
+    set($('arc'), 'd', `M${450 - len * Math.sin(A)} ${115 + len * Math.cos(A)} A${len} ${len} 0 0 0 ${450 + len * Math.sin(A)} ${115 + len * Math.cos(A)}`);
     if (reference) {
       const rx = 450 + reference.L * 215 * Math.sin(reference.theta), ry = 115 + reference.L * 215 * Math.cos(reference.theta);
-      $('reference-cord').setAttribute('d', `M450 115L${rx} ${ry}`);
-      $('reference-bob').setAttribute('cx', rx); $('reference-bob').setAttribute('cy', ry);
+      set($('reference-cord'), 'd', `M450 115L${rx} ${ry}`);
+      set($('reference-bob'), 'cx', rx); set($('reference-bob'), 'cy', ry);
     }
     const E = energy(m, g, L, A), pe = m * g * L * (1 - Math.cos(theta)), ke = .5 * m * L * L * w * w;
     const refEnergy = reference ? energy(reference.m, reference.g, reference.L, A) : 0;
     const scale = Math.max(E, refEnergy) || 1;
     ['pe', 'ke'].forEach((id, i) => {
-      $(id).max = scale; $(id).value = i ? ke : pe;
-      $(id + '-value').textContent = fixed3(i ? ke : pe) + ' J';
+      if ($(id).max !== scale) $(id).max = scale;
+      $(id).value = i ? ke : pe;
+      const joules = fixed3(i ? ke : pe) + ' J';
+      if ($(id + '-value').textContent !== joules) $(id + '-value').textContent = joules;
     });
-    $('total').textContent = tr('Total {energy} J', {energy: fixed3(E)});
-    $('energy-scale').textContent = reference ? tr('Same scale for both setups. Dashed reference total: {reference} J. Brass bob total: {total} J.', {reference: fixed3(refEnergy), total: fixed3(E)}) : tr('Both bars use the same joule scale. Total mechanical energy stays constant.');
-    $('energy-cue').textContent = tr(!g ? 'Zero gravity: no gravitational potential energy and no motion from rest.' : !A ? 'At rest at the bottom: both energies are zero.' : Math.abs(theta) / A > .98 ? 'At a turning point: greatest height and potential energy; speed reaches zero.' : Math.abs(theta) / A < .12 ? 'At the bottom: lowest potential energy and greatest kinetic energy and speed.' : theta * w < 0 ? 'Moving down: potential energy transfers to kinetic energy. The bob speeds up.' : 'Moving up: kinetic energy transfers to potential energy. The bob slows down.');
+    say('total', 'Total {energy} J', {energy: fixed3(E)});
+    if (reference) say('energy-scale', 'Same scale for both setups. Dashed reference total: {reference} J. Brass bob total: {total} J.', {reference: fixed3(refEnergy), total: fixed3(E)});
+    else say('energy-scale', 'Both bars use the same joule scale. Total mechanical energy stays constant.');
+    say('energy-cue', !g ? 'Zero gravity: no gravitational potential energy and no motion from rest.' : !A ? 'At rest at the bottom: both energies are zero.' : Math.abs(theta) / A > .98 ? 'At a turning point: greatest height and potential energy; speed reaches zero.' : Math.abs(theta) / A < .12 ? 'At the bottom: lowest potential energy and greatest kinetic energy and speed.' : theta * w < 0 ? 'Moving down: potential energy transfers to kinetic energy. The bob speeds up.' : 'Moving up: kinetic energy transfers to potential energy. The bob slows down.');
     $('velocity').textContent = fixed3(Math.abs(w) * L) + ' m/s';
     $('theta').textContent = fixed1(theta * 180 / Math.PI) + '°';
     $('clock').textContent = clock(t) + ' s';
-    $('state').textContent = tr(running ? 'OSCILLATING' : started ? 'PAUSED' : 'READY TO RELEASE');
+    say('state', running ? 'OSCILLATING' : started ? 'PAUSED' : 'READY TO RELEASE');
     const T = period(L, g, A), fraction = T ? t / T : 0, count = Math.floor(fraction);
-    $('cycles').textContent = tr(count === 1 ? '{count} complete oscillation' : '{count} complete oscillations', {count: count});
+    say('cycles', count === 1 ? '{count} complete oscillation' : '{count} complete oscillations', {count: count});
     $('cycle').value = fraction - count;
-    $('cycle-phase').textContent = tr(!T ? 'No oscillation' : !started ? 'Release to start' : fraction % 1 < .5 ? 'Outbound: toward the opposite side' : 'Returning: toward the starting side');
+    say('cycle-phase', !T ? 'No oscillation' : !started ? 'Release to start' : fraction % 1 < .5 ? 'Outbound: toward the opposite side' : 'Returning: toward the starting side');
     if (reference) {
-      $('comparison-result').hidden = false;
+      if ($('comparison-result').hidden) $('comparison-result').hidden = false;
       const labels = {mass: 'Only mass changes: 100 g → 200 g. Length, gravity and angle match. Predict: will the heavier bob swing faster?', length: 'Only length changes: 0.60 m → 1.20 m. Mass, gravity and angle match. Predict: will doubling length double the period?', moon: 'Only gravity changes: Earth → Moon. Mass, length and angle match. Predict: which pendulum will return first?'};
-      $('comparison-result').textContent = tr(started ? experiment === 'mass' ? 'Same period, twice the energy. The dashed reference and brass bob stay together: extra mass increases both inertia and gravitational force.' : experiment === 'length' ? 'Twice the length gives √2 ≈ 1.41 times the period. The longer brass pendulum takes longer to return.' : 'The brass bob on the Moon has about 2.46 times Earth’s period. Weaker gravity gives a weaker restoring effect.' : labels[experiment]);
+      say('comparison-result', started ? experiment === 'mass' ? 'Same period, twice the energy. The dashed reference and brass bob stay together: extra mass increases both inertia and gravitational force.' : experiment === 'length' ? 'Twice the length gives √2 ≈ 1.41 times the period. The longer brass pendulum takes longer to return.' : 'The brass bob on the Moon has about 2.46 times Earth’s period. Weaker gravity gives a weaker restoring effect.' : labels[experiment]);
     }
   }
   function step(dt) {
@@ -106,11 +120,19 @@
     if (reference) [reference.theta, reference.w] = integrate(reference.theta, reference.w, reference.L, reference.g, dt);
     t += dt;
   }
+  // One animation loop at most, only while the bob swings with the workspace on screen. setRunning(true) and coming
+  // back into view start it from its first frame, as after a hidden tab; at rest, paused or scrolled away the page
+  // asks for no frames.
+  let frameId = 0, onScreen = true;
+  function wake() { if (!frameId && running && onScreen) { last = 0; frameId = requestAnimationFrame(frame); } }
   function frame(now) {
+    frameId = 0;
+    if (!running || !onScreen) return;
     const dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
-    if (running) { acc += dt * +$('speed').value; while (acc >= h) { step(h); acc -= h; } draw(); }
-    requestAnimationFrame(frame);
+    acc += dt * +$('speed').value; while (acc >= h) { step(h); acc -= h; } draw();
+    frameId = requestAnimationFrame(frame);
   }
+  if (typeof IntersectionObserver !== 'undefined') new IntersectionObserver(entries => { onScreen = entries[entries.length - 1].isIntersecting; wake(); }).observe(document.querySelector('.workspace'));
   ['length', 'mass', 'angle', 'world'].forEach(id => $(id).addEventListener('input', () => { clearComparison(); side = 1; setup(); }));
   $('settings-toggle').addEventListener('click', () => {
     const open = $('settings-toggle').getAttribute('aria-expanded') !== 'true';
@@ -153,7 +175,7 @@
     last = 0; acc = 0;
     if (document.hidden && running) { setRunning(false); draw(); $('status').textContent = tr('Paused while this tab was hidden. Resume when ready.'); }
   });
-  setup(); requestAnimationFrame(frame);
+  setup();
   // The lab check (labcheck.js) reaches the lab through this event, never a global. setup() does what Free
   // exploration does, puts the sliders and the Gravity menu at a question's starting state (mass in grams), swings
   // from the right (side 1) at real-time playback, then runs the lab's own setup() as a slider change does. On a

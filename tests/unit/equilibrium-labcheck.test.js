@@ -121,7 +121,7 @@ test("the EQLC entry is id 26 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 13);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.4.1");
+  assert.equal(version, "1.4.2");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -151,8 +151,8 @@ test("the lab hands the check its model, start, step, limits, pressure and forma
   assert.match(lab, /document\.querySelector\('\.thermo'\)\.addEventListener\('zsa-eq2:request-lab',ev=>ev\.detail\.receive\(\{\n model:M,start:\{\.\.\.START\},dose:DOSE,pressure,format:F,\n limits:\{v:\[\+\$\('volume'\)\.min,\+\$\('volume'\)\.max\],t:\[\+\$\('temp'\)\.min,\+\$\('temp'\)\.max\]\},/);
   assert.match(lab, /const F=\{conc:v=>v\.toFixed\(3\),q:v=>v\.toFixed\(3\),k:v=>v\.toFixed\(3\),p:v=>v\.toFixed\(2\),rate:v=>\(v>0&&v<\.00001\?v\.toExponential\(2\):v\.toFixed\(5\)\)\};/);
   // One copy of each format: the tiles and the rate numbers print through F, and the reset and the buttons use START and DOSE.
-  assert.match(lab, /metric\(F\.conc\(a\)\+' M','\[N₂O₄\]'\)\+metric\(F\.conc\(b\)\+' M','\[NO₂\]'\)\+metric\(F\.k\(k\),t\('Kc · Qc = \{q\}',\{q:empty\?t\('undefined'\):e\.a<1e-12\?'∞':F\.q\(q\)\}\)\)\+metric\(F\.p\(pressure\(e\)\)\+' atm',t\('Pressure'\)\)/);
-  assert.match(lab, /\$\('forward-value'\)\.textContent=F\.rate\(rates\.forward\);\$\('reverse-value'\)\.textContent=F\.rate\(rates\.reverse\);/);
+  assert.match(lab, /tiles\(\[\[F\.conc\(a\)\+' M','\[N₂O₄\]'\],\[F\.conc\(b\)\+' M','\[NO₂\]'\],\[F\.k\(k\),t\('Kc · Qc = \{q\}',\{q:empty\?t\('undefined'\):e\.a<1e-12\?'∞':F\.q\(q\)\}\)\],\[F\.p\(pressure\(e\)\)\+' atm',t\('Pressure'\)\]\]\)/);
+  assert.match(lab, /text\(\$\('forward-value'\),F\.rate\(rates\.forward\)\);text\(\$\('reverse-value'\),F\.rate\(rates\.reverse\)\);/);
   assert.match(lab, /e=\{\.\.\.M\.equilibrium\(START\.a,START\.b,START\.v,START\.t\),v:START\.v,t:START\.t,time:0\}/);
   assert.match(lab, /e\[key\]=Math\.max\(0,e\[key\]\+sign\*DOSE\)/);
   assert.doesNotMatch(lab, /toFixed\([235]\)\+' (M|atm)'|\.082057\*/, "no second copy of a readout format");
@@ -168,11 +168,11 @@ test("the lab hands the check its model, start, step, limits, pressure and forma
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.4\.1" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.4\.2" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["model.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("lab.js") && at("model.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.4\.1">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.4\.2">/);
   assert.equal((html.match(/id="zsa-eqs-check"/g) || []).length, 1);
   assert.match(html, /<p class="zsa-panel" id="explanation" role="status"><\/p><div class="labcheck-mount" id="zsa-eqs-check"><\/div><details class="zsa-card">/);
   // No lab id contains "check" or starts with zsa-eqs, so the mount and the runner's ids cannot clash.

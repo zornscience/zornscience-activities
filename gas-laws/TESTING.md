@@ -1,5 +1,5 @@
 # Verification
-Version: 1.2.0
+Version: 1.2.1
 
 `tests/unit/gas-laws.test.js` verifies all four laws, both control directions, 16,000 legal settings, fixed variables, range limits, invalid inputs, particle count, temperature-dependent motion and wall collisions. It loads `model.js` first, the PV = nRT model the lab and the Lab check share.
 

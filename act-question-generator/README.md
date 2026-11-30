@@ -1,6 +1,8 @@
 # ACT Question Generator
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 loads one subject's questions at a time. The bank was one 913 KB file (55 KB compressed) with all three subjects, loaded before the page could be used. `tools/build-bank.py` now writes `bank-english.js`, `bank-math.js` and `bank-science.js` without indentation (123 to 360 KB each, 16 to 19 KB compressed), and the page loads a subject's file the first time that subject is chosen. If it cannot load, the page says so and the subject can be chosen again. The questions, choices, answers and order are exactly the same. For Node, `tools/bank.js` joins the three files.
 
 Version 1.2.3 reshuffles the answer choices so the correct letter no longer repeats across subjects. `tools/build-bank.py` seeded each shuffle with the question's position alone, so question N had the same correct letter in English, Math and Science. The seed now names the subject. No question, choice or correct answer changed, only the order of the choices. The script also writes `bank.js` as UTF-8 on every system and runs with `python -I`.
 
@@ -20,7 +22,7 @@ Each subject has a separate shuffled queue of 400 questions. Switching subjects 
 
 ## Question bank
 
-`bank.js` contains 1,200 original ACT-style practice items, not licensed or official ACT items. Each item has four choices, a zero-based answer index, a skill, and an explanation. English uses short editing and rhetorical tasks. Math covers 40 skill families. Science uses 10 original trend studies, 10 competing-model studies, and 10 new factorial studies with questions about isolated effects, interaction, controls, and uncertainty. No external passage or figure is needed.
+`bank-english.js`, `bank-math.js` and `bank-science.js` contain 1,200 original ACT-style practice items, not licensed or official ACT items. Each item has four choices, a zero-based answer index, a skill, and an explanation. English uses short editing and rhetorical tasks. Math covers 40 skill families. Science uses 10 original trend studies, 10 competing-model studies, and 10 new factorial studies with questions about isolated effects, interaction, controls, and uncertainty. No external passage or figure is needed.
 
 The original 200 questions in each subject are preserved. The October expansion adds 100 standard and 100 harder questions per subject. Harder questions carry an internal difficulty tag and display “Challenge” beside the skill. Difficulty is an editorial judgment, not a calibrated ACT score level. Structured variants of skill families and questions sharing original passages or datasets are included; these are not 400 unrelated full passages per subject.
 
@@ -32,7 +34,7 @@ Rebuild with Python 3, from any directory:
 python /absolute/path/to/act-question-generator/tools/build-bank.py
 ```
 
-The authoring script checks counts, distinct choices, and distinct context/prompt pairs and deterministically distributes correct answers among the choice positions. The browser loads the materialized bank; it does not generate answers or require an AI service.
+The authoring script checks counts, distinct choices, and distinct context/prompt pairs and deterministically distributes correct answers among the choice positions. The browser loads the materialized bank, one subject's file the first time that subject is chosen; it does not generate answers or require an AI service.
 
 ## Hosting and WordPress embedding
 

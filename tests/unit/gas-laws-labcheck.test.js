@@ -134,7 +134,7 @@ test("the GALC entry is id 34 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15, "two characters longer than a five-question code under id 32");
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.0");
+  assert.equal(version, "1.2.1");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -190,7 +190,7 @@ test("the lab hands the check its model, format and a setup that only chooses th
   assert.match(setup, /mode=s\.law;\$\('law'\)\.value=mode;const st=\{P:s\.P,T:s\.T,n:s\.n\};st\.V=solve\(st,'V'\);state=st;/);
   assert.doesNotMatch(setup, /paused|dots|change\(|number-|focus|click/, "setup does not type a value, pause or touch the particles");
   // The hook is registered before the first render, and a language switch tells the check to rebuild.
-  assert.ok(activity.indexOf("zsa-gs:request-lab") < activity.lastIndexOf("render();requestAnimationFrame(frame);"));
+  assert.ok(activity.indexOf("zsa-gs:request-lab") < activity.lastIndexOf("render();play();"));
   assert.match(activity, /render\(\);root\.dispatchEvent\(new CustomEvent\('zsa-gs:language'\)\);\};/);
   assert.match(adapter, /activity: "GALC"/);
   assert.match(adapter, /var open = new URLSearchParams\(location\.search\)\.get\("check"\) === "1";/);
@@ -199,12 +199,12 @@ test("the lab hands the check its model, format and a setup that only chooses th
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.0" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.1" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "model.js", "activity.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("model.js") && at("model.js") < at("activity.js") && at("activity.js") < at("../shared/zsa-codes.js") &&
     at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.0">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.1">/);
   assert.equal((html.match(/id="zsa-gs-check"/g) || []).length, 1);
   assert.match(html, /<\/section><\/div>\n<div id="zsa-gs-check"><\/div>\n<p class="sr" id="status"/);
   assert.equal((html.match(/id="reset"/g) || []).length, 1);

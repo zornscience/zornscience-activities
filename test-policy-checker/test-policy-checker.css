@@ -52,7 +52,9 @@
 .zsa-tpc-summary {display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:var(--zsa-text-sm); margin:0 0 12px;}
 .zsa-tpc-summary-label {font-weight:600;}
 .zsa-tpc-list {list-style:none; margin:0; padding:0; display:grid; gap:12px;}
-.zsa-tpc-school {border:1px solid var(--zsa-border); border-radius:var(--zsa-radius-lg); padding:14px 16px; background:white;}
+/* A long list (hundreds of schools) lays out and paints only the cards near the screen. */
+.zsa-tpc-school {border:1px solid var(--zsa-border); border-radius:var(--zsa-radius-lg); padding:14px 16px; background:white;
+  content-visibility:auto; contain-intrinsic-size:auto 200px;}
 .zsa-tpc-school h3 {font-size:1.15rem; margin:0 0 8px;}
 .zsa-tpc-school p {margin:6px 0 0; font-size:var(--zsa-text-sm); line-height:1.5;}
 .zsa-tpc-tags {display:flex; flex-wrap:wrap; gap:6px;}

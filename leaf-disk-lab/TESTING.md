@@ -1,6 +1,6 @@
 # Validation
 
-Version: 1.1.0
+Version: 1.1.1
 
 Run npm ci, npm run test:unit, and the relevant Playwright specs. This activity
 has no production build step. Regenerate registrations with node tools/build-seo.js

@@ -150,10 +150,11 @@
       tubeParts.push({liquid, pattern, strips, cap, foil, sun});
     }
   }
+  // Painted in every frame while playing: each attribute is written only when it changes.
   function paintLiquid(node, patternNode, pH, visible) {
-    node.setAttribute("fill", liquidColor(pH));
-    node.setAttribute("opacity", visible ? "1" : "0");
-    patternNode.setAttribute("fill", state.pattern && visible ? "url(#zsa-bt-pat-" + model.colorClass(pH) + ")" : "none");
+    setIf(node, "fill", liquidColor(pH));
+    setIf(node, "opacity", visible ? "1" : "0");
+    setIf(patternNode, "fill", state.pattern && visible ? "url(#zsa-bt-pat-" + model.colorClass(pH) + ")" : "none");
   }
   function paintScene() {
     const flaskPH = model.ph(state.startDIC);
@@ -162,10 +163,10 @@
       const parts = tubeParts[i], filled = state.step >= 1;
       const pH = state.result && state.step >= 3 ? model.at(state.result[i], state.hour).pH : flaskPH;
       paintLiquid(parts.liquid, parts.pattern, pH, filled);
-      parts.strips.setAttribute("opacity", filled && c.spinach ? "1" : "0");
-      parts.cap.setAttribute("opacity", c.capped && filled ? "1" : "0");
-      parts.foil.setAttribute("opacity", !c.light && filled ? "1" : "0");
-      parts.sun.setAttribute("opacity", c.light && filled ? "1" : "0");
+      setIf(parts.strips, "opacity", filled && c.spinach ? "1" : "0");
+      setIf(parts.cap, "opacity", c.capped && filled ? "1" : "0");
+      setIf(parts.foil, "opacity", !c.light && filled ? "1" : "0");
+      setIf(parts.sun, "opacity", c.light && filled ? "1" : "0");
     });
   }
   // A color key with swatches, shown beside the bench and in the prediction step.
@@ -395,20 +396,32 @@
   function setHour(h) {
     state.hour = Math.max(0, Math.min(24, h));
     nodes.time.value = String(state.hour);
-    nodes.time.setAttribute("aria-valuetext", t("Hour {hour}", {hour: fmtHour(state.hour)}));
-    nodes.clock.textContent = t("Hour {hour}", {hour: fmtHour(state.hour)});
+    const hour = t("Hour {hour}", {hour: fmtHour(state.hour)});
+    setIf(nodes.time, "aria-valuetext", hour);
+    if (nodes.clock.textContent !== hour) nodes.clock.textContent = hour;
     nodes.results.hidden = state.hour < 24;
-    nodes.readouts.replaceChildren();
+    // One row per tube, made once and then changed in place (setHour runs in every frame while playing).
+    if (!nodes.readoutRows || nodes.readoutRows.length !== state.result.length) {
+      nodes.readouts.replaceChildren();
+      nodes.readoutRows = state.result.map(() => {
+        const li = el("li", null, nodes.readouts);
+        return {text: el("span", null, li), meter: el("meter", "", li, {min: 0, max: 1})};
+      });
+    }
     state.result.forEach((r, i) => {
-      const a = model.at(r, state.hour), li = el("li", null, nodes.readouts);
-      el("span", t("Tube {n}", {n: i + 1}) + ": " + colorName(a.color) + ". " + t("CO2: {level}", {level: t(a.level)}), li);
-      el("meter", "", li, {min: 0, max: 1, value: Math.min(1, Math.sqrt(a.co2 / 4e-4)).toFixed(3), "aria-label": t("CO2: {level}", {level: t(a.level)}) + ", " + t("Tube {n}", {n: i + 1})});
+      const a = model.at(r, state.hour), row = nodes.readoutRows[i];
+      const text = t("Tube {n}", {n: i + 1}) + ": " + colorName(a.color) + ". " + t("CO2: {level}", {level: t(a.level)});
+      if (row.text.textContent !== text) row.text.textContent = text;
+      setIf(row.meter, "value", Math.min(1, Math.sqrt(a.co2 / 4e-4)).toFixed(3));
+      setIf(row.meter, "aria-label", t("CO2: {level}", {level: t(a.level)}) + ", " + t("Tube {n}", {n: i + 1}));
     });
     paintScene();
   }
+  function setIf(node, name, value) { if (node.getAttribute(name) !== value) node.setAttribute(name, value); }
   function tick(now) {
     if (!state.playing) return;
-    const dt = Math.min(100, now - state.last);
+    // A frame's timestamp can come before the performance.now() taken when Play was pressed.
+    const dt = Math.max(0, Math.min(100, now - state.last));
     state.last = now;
     setHour(state.hour + dt * 24 / 10000);
     if (state.hour >= 24) { stopPlay(); return; }

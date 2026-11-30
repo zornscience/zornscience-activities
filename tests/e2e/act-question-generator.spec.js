@@ -1,6 +1,6 @@
 'use strict';
 const {test, expect} = require('@playwright/test');
-const bank = require('../../act-question-generator/bank.js');
+const bank = require('../../act-question-generator/tools/bank.js');
 test('select subjects, reveal without answering, check choices, and reset feedback', async ({page}) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/act-question-generator/');
@@ -65,6 +65,7 @@ test('branded instructions and sharing work by keyboard without losing practice'
   await page.goto('/act-question-generator/?unrelated=discard');
   await expect(page.locator('.zsa-th-brand img')).toBeVisible();
   await page.locator('[data-subject="math"]').click();
+  await expect(page.locator('#progress')).toHaveText('1 of 400 seen');
   const question = await page.locator('#question-id').textContent();
   const instructions = page.getByRole('button', {name:'Instructions',exact:true});
   await instructions.click();
@@ -124,7 +125,11 @@ test('compact layout omits intro, subtitle, and steps at narrow mobile widths', 
 });
 test('new challenge questions render and reveal correctly on a narrow screen', async ({page}) => {
   const samples=Object.fromEntries(Object.entries(bank).map(([s,qs])=>[s,[qs.find(q=>q.difficulty==='hard')]]));
-  await page.route('**/bank.js*',route=>route.fulfill({contentType:'application/javascript',body:`(function(){var b=${JSON.stringify(samples)};document.querySelector('[data-zsa-activity="act-question-generator"]').addEventListener('zsa-generator-bank',e=>e.detail.receive(b));})();`}));
+  // Each subject's file (bank-english.js and so on) is served with only its sample question.
+  await page.route('**/act-question-generator/bank-*.js*',route=>{
+    const s=new URL(route.request().url()).pathname.match(/bank-(\w+)\.js$/)[1];
+    return route.fulfill({contentType:'application/javascript',body:`(function(){var b=${JSON.stringify(samples[s])};document.querySelector('[data-zsa-activity="act-question-generator"]').addEventListener('zsa-generator-bank',e=>e.detail.receive(${JSON.stringify(s)},b),{once:true});})();`});
+  });
   await page.setViewportSize({width:320,height:812});
   await page.goto('/act-question-generator/');
   for(const subject of Object.keys(samples)) {
@@ -134,4 +139,32 @@ test('new challenge questions render and reveal correctly on a narrow screen', a
     await expect(page.locator('#answer')).toContainText(samples[subject][0].explanation);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
+});
+test('each subject loads its own questions the first time it is chosen, and a failed load can be retried', async ({page}) => {
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  const banks = [];
+  page.on('request', r => { const m = r.url().match(/\/act-question-generator\/(bank[^/?]*\.js)/); if (m) banks.push(m[1]); });
+  let fail = true;
+  await page.route('**/act-question-generator/bank-science.js*', route => fail ? route.abort() : route.continue());
+  await page.goto('/act-question-generator/');
+  await expect(page.locator('#welcome')).toBeVisible();
+  expect(banks).toEqual([]);
+  await page.locator('[data-subject="math"]').click();
+  await expect(page.locator('#progress')).toHaveText('1 of 400 seen');
+  await expect(page.locator('#question-title')).toBeFocused();
+  expect(banks).toEqual(['bank-math.js']);
+  await page.locator('[data-subject="science"]').click();
+  await expect(page.locator('#session-status')).toHaveText('The Science questions could not load. Check your connection and choose Science again.');
+  await expect(page.locator('[data-subject="math"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-subject="science"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#subject-label')).toHaveText('Math');
+  fail = false;
+  await page.locator('[data-subject="science"]').click();
+  await expect(page.locator('#subject-label')).toHaveText('Science');
+  await expect(page.locator('#progress')).toHaveText('1 of 400 seen');
+  // Coming back to Math keeps its place without loading it again.
+  await page.locator('[data-subject="math"]').click();
+  await expect(page.locator('#progress')).toHaveText('2 of 400 seen');
+  expect(banks).toEqual(['bank-math.js', 'bank-science.js', 'bank-science.js']);
+  expect(errors).toEqual([]);
 });

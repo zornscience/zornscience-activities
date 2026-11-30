@@ -94,12 +94,30 @@ test("the build stops with a message on a bad row", function () {
   assert.throws(function () { builder.build(csv(row)); }, /no schools for/);
 });
 
+// The absolute points of a path made of "M x,y" and relative "l dx,dy" steps.
+function points(d) {
+  var out = [], at = null;
+  (d.match(/[Ml]-?[\d.]+,-?[\d.]+/g) || []).forEach(function (cmd) {
+    var xy = cmd.slice(1).split(",").map(Number);
+    at = cmd[0] === "M" ? xy : [at[0] + xy[0], at[1] + xy[1]];
+    out.push(at);
+  });
+  return out;
+}
+
 test("the map has all 51 states, each with a shape and a label point inside the drawing", function () {
   assert.equal(map.width, 975); assert.equal(map.height, 610);
   assert.deepEqual(Object.keys(map.states).sort(), Object.keys(data.states).sort());
   Object.keys(map.states).forEach(function (code) {
     var s = map.states[code];
-    assert.match(s.d, /^M[\d.,LMZ-]+$/, code);
+    // Only moves, straight lines (relative steps since 1.0.1) and closes.
+    assert.match(s.d, /^(M-?[\d.]+,-?[\d.]+(l-?[\d.]+,-?[\d.]+)+Z)+$/, code);
+    // Hawaii's click box (6 px around its islands) comes with the map, so the page need not measure the shape.
+    if (code === "HI") {
+      var xs = points(s.d).map(function (p) { return p[0]; }), ys = points(s.d).map(function (p) { return p[1]; });
+      var box = [Math.min.apply(null, xs) - 6, Math.min.apply(null, ys) - 6, Math.max.apply(null, xs) - Math.min.apply(null, xs) + 12, Math.max.apply(null, ys) - Math.min.apply(null, ys) + 12];
+      box.forEach(function (v, i) { assert.ok(Math.abs(v - s.hit[i]) < 1e-6, "HI hit box " + s.hit + " vs " + box); });
+    } else assert.equal(s.hit, undefined, code);
     assert.ok(s.label[0] > 0 && s.label[0] < 975 && s.label[1] > 0 && s.label[1] < 610, code + " label point");
   });
   assert.deepEqual(Object.keys(map.states).filter(function (c) { return map.states[c].small; }).sort(),

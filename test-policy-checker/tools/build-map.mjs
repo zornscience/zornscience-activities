@@ -5,6 +5,9 @@
 //   npm i us-atlas@3.0.1 d3-geo@3.1.1 topojson-client@3.1.0 topojson-simplify@3.0.3
 //   node /path/to/repo/test-policy-checker/tools/build-map.mjs
 // Run it from that scratch folder (it reads node_modules there) and it writes map.js in the repository.
+// geoPath draws each ring as absolute "M x,y L x,y ... Z" at one decimal. compact() rewrites it with relative "l"
+// steps (much shorter, and they compress better), drops a point that repeats the one before it, and drops a ring
+// that is a single point (it draws nothing). A ring of two points is kept: a chosen state's thick stroke draws it.
 import fs from "fs";
 import path from "path";
 import {fileURLToPath} from "url";
@@ -21,6 +24,32 @@ const FIPS = {"01":"AL","02":"AK","04":"AZ","05":"AR","06":"CA","08":"CO","09":"
 const LABEL = {MI: [693, 196], LA: [566, 470], FL: [790, 512], ID: [196, 160], KY: [694, 322], HI: [305, 566], AK: [110, 520]};
 // States too small to label or click on the map; the page lists them as buttons under the map.
 const SMALL = ["VT", "NH", "MA", "RI", "CT", "NJ", "DE", "MD", "DC"];
+// States whose islands are too small to tap one by one: an invisible box 6 px larger than the shape on every side
+// takes the click. It is written into map.js as hit: [x, y, width, height], so the page need not measure the shape.
+const HIT = ["HI"];
+
+// Coordinates are handled in whole tenths, so the relative steps add back up to exactly the points geoPath drew.
+function tenths(text) { return Math.round(Number(text) * 10); }
+function num(t) { return String(t / 10); }
+function rings(d) {
+  if (!/^(M[\d.,L-]+Z)+$/.test(d)) throw new Error("unexpected path data: " + d.slice(0, 80));
+  return d.split("Z").filter(Boolean).map(function (ring) {
+    const pts = ring.slice(1).split("L").map(function (p) { return p.split(",").map(tenths); });
+    return pts.filter(function (p, i) { return i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]; });
+  }).filter(function (pts) { return pts.length > 1; });
+}
+function compact(d) {
+  return rings(d).map(function (pts) {
+    return "M" + num(pts[0][0]) + "," + num(pts[0][1]) + pts.slice(1).map(function (p, i) {
+      return "l" + num(p[0] - pts[i][0]) + "," + num(p[1] - pts[i][1]);
+    }).join("") + "Z";
+  }).join("");
+}
+function hitBox(d) {
+  const all = rings(d).flat(), xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
+  const x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+  return [x - 60, y - 60, Math.max.apply(null, xs) - x + 120, Math.max.apply(null, ys) - y + 120].map(function (t) { return t / 10; });
+}
 
 let topo = JSON.parse(fs.readFileSync(require.resolve("us-atlas/states-albers-10m.json"), "utf8"));
 topo = simplify(presimplify(topo), 0.5);
@@ -29,7 +58,9 @@ const states = {};
 for (const f of feature(topo, topo.objects.states).features) {
   const code = FIPS[f.id];
   if (!code) continue;
-  states[code] = {d: draw(f), label: LABEL[code] || draw.centroid(f).map(Math.round), small: SMALL.indexOf(code) >= 0};
+  const d = draw(f);
+  states[code] = {d: compact(d), label: LABEL[code] || draw.centroid(f).map(Math.round), small: SMALL.indexOf(code) >= 0};
+  if (HIT.indexOf(code) >= 0) states[code].hit = hitBox(d);
 }
 const codes = Object.keys(states).sort();
 if (codes.length !== 51) throw new Error("expected 51 states, got " + codes.length);
