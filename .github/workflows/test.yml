@@ -13,11 +13,37 @@ permissions:
 # ("Playwright does not support chromium on ubuntu26.04-x64"). Move to a newer image together with a Playwright upgrade.
 
 jobs:
-  test:
-    name: Unit and browser tests
+  unit:
+    name: Unit tests
     runs-on: ubuntu-24.04
-    # The browser suite takes about 20 to 30 minutes on a hosted runner, and its speed varies from run to run.
-    timeout-minutes: 45
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: PHP extensions needed by the plugin tests
+        run: |
+          for m in ctype iconv pdo pdo_sqlite; do
+            php -m | grep -ixq "$m" || { echo "Missing PHP extension: $m"; exit 1; }
+          done
+      - run: npm run test:unit
+
+  # The browser suite (over 1,800 tests) took 38 to 43 minutes in one job with 2 workers, close to the old 45-minute
+  # timeout. It now runs as 4 shards in parallel, each on its own runner with Playwright's default 2 workers, about
+  # 10 to 15 minutes each. Playwright splits the tests evenly by count (fullyParallel is on).
+  browser:
+    name: Browser tests (shard ${{ matrix.shard }} of 4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -28,19 +54,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: PHP extensions needed by the plugin tests
-        run: |
-          for m in ctype iconv pdo pdo_sqlite; do
-            php -m | grep -ixq "$m" || { echo "Missing PHP extension: $m"; exit 1; }
-          done
-      - run: npm run test:unit
-      - run: npx playwright test
+      - run: npx playwright test --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:
-          name: playwright-results
+          name: playwright-results-shard-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
+
+  # One overall result, under the name the single job used to have, so a pull request still shows one check that
+  # passes only when the unit tests and every browser shard pass.
+  test:
+    name: Unit and browser tests
+    needs: [unit, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every unit and browser job passed
+        env:
+          UNIT: ${{ needs.unit.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          echo "Unit tests: $UNIT. Browser shards: $BROWSER."
+          test "$UNIT" = success && test "$BROWSER" = success
 
   parity:
     name: Behavior parity with the base branch
