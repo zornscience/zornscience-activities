@@ -2,11 +2,7 @@
   "use strict";
   // Metals, Nonmetals & Metalloids Lab: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Formulas, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="metals-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
+  // Runs in Node too (module.exports), so the unit tests read the same strings and Lab check data.
   var copy = {title:"Metals, Nonmetals & Metalloids", es:{
   // Header, instructions and share
   "Metals, Nonmetals & Metalloids": "Metales, no metales y metaloides",
@@ -158,7 +154,180 @@
   "Based on the Unit 1 Metals, Nonmetals and Metalloids lab: appearance, a mortar-and-pestle test, direct solid conductivity, and reaction with 0.65 M HCl. Use a pattern of evidence to classify an element. A shiny solid is not always a metal, and not every metal reacts visibly with dilute acid.": "Basado en el laboratorio de metales, no metales y metaloides de la Unidad 1: apariencia, una prueba con mortero y pistilo, conductividad directa del sólido y reacción con HCl 0.65 M. Usa un patrón de evidencias para clasificar un elemento. Un sólido brillante no siempre es un metal, y no todos los metales reaccionan de forma visible con un ácido diluido.",
   "Material responses and the sensitive tester are qualitative models at room temperature. Sample purity, surface oxides, doping, contact geometry, and pressure can change real observations. The five-minute reaction is accelerated; glassware and solid sizes are enlarged for visibility. A simulated temperature indicator helps show warming. Original solids are not new precipitates.": "Las respuestas de los materiales y el conductímetro sensible son modelos cualitativos a temperatura ambiente. La pureza de la muestra, los óxidos de la superficie, el dopaje, la geometría del contacto y la presión pueden cambiar las observaciones reales. La reacción de cinco minutos está acelerada; el material de vidrio y los sólidos se muestran más grandes para que se vean mejor. Un indicador de temperatura simulado ayuda a mostrar el calentamiento. Los sólidos originales no son precipitados nuevos.",
   "ZornScience · Explore. Observe. Explain.": "ZornScience · Explora. Observa. Explica.",
-  "Virtual lab · No data entry or saving": "Laboratorio virtual · Sin captura ni guardado de datos"
+  "Virtual lab · No data entry or saving": "Laboratorio virtual · Sin captura ni guardado de datos",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check: the color and luster words of model.js, and the description built from them
+  "Silvery gray": "Gris plateado",
+  "Yellow": "Amarillo",
+  "Dark gray": "Gris oscuro",
+  "shiny": "brillante",
+  "dull": "opaco",
+  "{color} and {luster}": "{color} y {luster}",
+  // Lab check, question 1
+  "Color and luster of Unknown C": "Color y brillo de la muestra desconocida C",
+  "Move the inspection light across Unknown C. Which description matches the bench note?":
+    "Mueve la lámpara de inspección sobre la muestra desconocida C. ¿Qué descripción coincide con la nota de la mesa?",
+  "That describes Unknown A. Check that Unknown C is selected (the badge says {badge}) and read the color word in the bench note.":
+    "Eso describe la muestra desconocida A. Revisa que la muestra desconocida C esté seleccionada (la etiqueta dice {badge}) y lee el color en la nota de la mesa.",
+  "That describes Unknown B. Check that Unknown C is selected and read the color in the bench note.":
+    "Eso describe la muestra desconocida B. Revisa que la muestra desconocida C esté seleccionada y lee el color en la nota de la mesa.",
+  "Look at the luster. The bench note says the crystal faces are shiny and reflective as the light moves.":
+    "Fíjate en el brillo. La nota de la mesa dice que las caras cristalinas son brillantes y reflejantes cuando la luz se mueve.",
+  "Unknown C is {cLower}. Luster alone does not make it a metal. Use malleability, conductivity and the acid test too.":
+    "La muestra desconocida C es un sólido {cLower}. El brillo por sí solo no lo convierte en un metal. Usa también la maleabilidad, la conductividad y la prueba con ácido.",
+  // Lab check, question 2
+  "Conductivity of Unknown C": "Conductividad de la muestra desconocida C",
+  "Press {touch}. What does the tester show?": "Presiona el botón “{touch}”. ¿Qué indica el conductímetro?",
+  "{curA} is Unknown A, the metal. A shiny solid is not always a strong conductor. Check which unknown is selected and read the tester.":
+    "{curA} es la lectura de la muestra desconocida A, el metal. Un sólido brillante no siempre es un buen conductor. Revisa qué muestra desconocida está seleccionada y lee el conductímetro.",
+  "{curB} means no current at all, which is Unknown B. Unknown C conducts a little. Read the tester while the probes touch the solid.":
+    "{curB} significa que no hay nada de corriente, como con la muestra desconocida B. La muestra desconocida C conduce un poco. Lee el conductímetro mientras las puntas tocan el sólido.",
+  "{open} means the probes are not touching the solid. Press {touch} first.":
+    "{open} significa que las puntas no tocan el sólido. Primero presiona el botón “{touch}”.",
+  "Unknown C reads {curC}. It conducts, but much less than the metal ({curA}) and more than the nonmetal ({curB}). That is semiconductor behavior.":
+    "La muestra desconocida C marca {curC}. Conduce, pero mucho menos que el metal ({curA}) y más que el no metal ({curB}). Se comporta como semiconductor.",
+  // Lab check, question 3
+  "Pressing Unknown C": "Presionar la muestra desconocida C",
+  "{pestle} once and wait for the press to finish. What does the status line under the picture show?":
+    "Presiona el botón “{pestle}” una vez y espera a que el pistilo termine. ¿Qué indica la línea de estado debajo de la imagen?",
+  "{pressA} is what a metal like Unknown A does. Unknown C is shiny but brittle. Read the status after the press.":
+    "{pressA} es lo que pasa con un metal como la muestra desconocida A. La muestra desconocida C es brillante pero quebradiza. Lee el estado cuando el pistilo termine.",
+  "That shows while the pestle is still pressing. Wait about two seconds until the press finishes, then read it again.":
+    "Eso aparece mientras el pistilo todavía presiona. Espera unos dos segundos a que termine y vuelve a leer la línea de estado.",
+  "That is the starting status. {pestle}, then read the status line again.":
+    "Ese es el estado inicial. Presiona el botón “{pestle}” y vuelve a leer la línea de estado.",
+  "Unknown C fractures into sharp pieces. It is shiny like a metal but brittle like a nonmetal, which is typical of a metalloid.":
+    "La muestra desconocida C se fractura en pedazos filosos. Es brillante como un metal pero quebradiza como un no metal, algo típico de un metaloide.",
+  // Lab check, question 4
+  "Unknown A in hydrochloric acid": "La muestra desconocida A en ácido clorhídrico",
+  "Press {pipette}, then {addSolid}. Wait until the clock reads {endClock} (about {wait} seconds). What does the temperature readout show?":
+    "Presiona el botón “{pipette}” y luego “{addSolid}”. Espera a que el reloj marque {endClock} (unos {wait} segundos). ¿Qué indica la lectura de temperatura?",
+  "That is the starting temperature. Unknown A reacts with the acid and releases energy. Wait until the clock reaches {endClock}.":
+    "Esa es la temperatura inicial. La muestra desconocida A reacciona con el ácido y libera energía. Espera a que el reloj llegue a {endClock}.",
+  "That is how much the temperature rose. The readout shows the temperature itself, not the change.":
+    "Eso es cuánto subió la temperatura. La lectura muestra la temperatura misma, no el cambio.",
+  "The tube warms, not cools. The reaction releases energy into the liquid.":
+    "El tubo se calienta, no se enfría. La reacción libera energía al líquido.",
+  "Unknown A reacts with the acid, bubbles gas and warms the tube by {rise} °C, from {t0} to {tEnd}. Gas and warming are evidence of a chemical reaction.":
+    "La muestra desconocida A reacciona con el ácido, forma burbujas de gas y calienta el tubo {rise} °C, de {t0} a {tEnd}. El gas y el calentamiento son evidencia de una reacción química.",
+  // Lab check, question 5
+  "Open circuit or no current": "Circuito abierto o sin corriente",
+  "Press {touch}, then press {lift}. What does the tester show now?":
+    "Presiona el botón “{touch}” y luego “{lift}”. ¿Qué indica ahora el conductímetro?",
+  "{curA} was the reading while the probes touched the solid. After you lift them, the circuit is open. Read the tester again.":
+    "{curA} era la lectura mientras las puntas tocaban el sólido. Al levantarlas, el circuito queda abierto. Vuelve a leer el conductímetro.",
+  "{curB} is what an insulator gives when the probes touch it. With the probes lifted nothing is touching the solid at all.":
+    "{curB} es lo que marca un aislante cuando las puntas lo tocan. Con las puntas levantadas, nada toca el sólido.",
+  "{curC} is the reading for Unknown C. With the probes lifted the circuit is open for every sample.":
+    "{curC} es la lectura de la muestra desconocida C. Con las puntas levantadas, el circuito está abierto con cualquier muestra.",
+  "Lifting the probes opens the circuit, so the tester reads {open} for any sample. {curB} would mean the probes touch the solid but no current flows, as with the nonmetal.":
+    "Al levantar las puntas se abre el circuito, así que el conductímetro marca {open} con cualquier muestra. {curB} significaría que las puntas tocan el sólido pero no pasa corriente, como con el no metal."
 }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right choice
+  // has a null key. Every {slot} is filled in by labcheck.js from the lab's model (model.js): the color and luster words,
+  // the press status lines, the tester readings and the acid temperatures, so no answer is written here. Each wrong
+  // choice is a common mistake. buttons are the lab's own button names, which the questions quote. The question ids
+  // and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, MLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    buttons: {touch: "Touch probes to solid", lift: "Lift probes", pestle: "Press with pestle", pipette: "1. Pipette 3 mL HCl", addSolid: "2. Add solid"},
+    // The sample badge above the picture, which question 1's feedback quotes.
+    badge: "UNKNOWN {sample}",
+    // How a sample is described from its color and luster words (model.js).
+    describe: "{color} and {luster}",
+    questions: [
+      {id: "luster", title: "Color and luster of Unknown C", setup: {sample: "C", station: "appearance"},
+        question: "Move the inspection light across Unknown C. Which description matches the bench note?",
+        choices: [["right", "{cLabel}", null], ["silver", "{aLabel}", "silver"], ["yellow", "{bLabel}", "yellow"], ["dull", "{cMixed}", "dull"]],
+        feedback: {
+          silver: "That describes Unknown A. Check that Unknown C is selected (the badge says {badge}) and read the color word in the bench note.",
+          yellow: "That describes Unknown B. Check that Unknown C is selected and read the color in the bench note.",
+          dull: "Look at the luster. The bench note says the crystal faces are shiny and reflective as the light moves."
+        },
+        explanation: "Unknown C is {cLower}. Luster alone does not make it a metal. Use malleability, conductivity and the acid test too."},
+      {id: "conduct", title: "Conductivity of Unknown C", setup: {sample: "C", station: "conductivity"},
+        question: "Press {touch}. What does the tester show?",
+        choices: [["right", "{curC}", null], ["strong", "{curA}", "strong"], ["none", "{curB}", "none"], ["open", "{open}", "open"]],
+        feedback: {
+          strong: "{curA} is Unknown A, the metal. A shiny solid is not always a strong conductor. Check which unknown is selected and read the tester.",
+          none: "{curB} means no current at all, which is Unknown B. Unknown C conducts a little. Read the tester while the probes touch the solid.",
+          open: "{open} means the probes are not touching the solid. Press {touch} first."
+        },
+        explanation: "Unknown C reads {curC}. It conducts, but much less than the metal ({curA}) and more than the nonmetal ({curB}). That is semiconductor behavior."},
+      {id: "press", title: "Pressing Unknown C", setup: {sample: "C", station: "malleability"},
+        question: "{pestle} once and wait for the press to finish. What does the status line under the picture show?",
+        choices: [["right", "{pressC}", null], ["flat", "{pressA}", "flat"], ["mid", "{pressing}", "mid"], ["fresh", "{fresh}", "fresh"]],
+        feedback: {
+          flat: "{pressA} is what a metal like Unknown A does. Unknown C is shiny but brittle. Read the status after the press.",
+          mid: "That shows while the pestle is still pressing. Wait about two seconds until the press finishes, then read it again.",
+          fresh: "That is the starting status. {pestle}, then read the status line again."
+        },
+        explanation: "Unknown C fractures into sharp pieces. It is shiny like a metal but brittle like a nonmetal, which is typical of a metalloid."},
+      {id: "acid", title: "Unknown A in hydrochloric acid", setup: {sample: "A", station: "acid"},
+        question: "Press {pipette}, then {addSolid}. Wait until the clock reads {endClock} (about {wait} seconds). What does the temperature readout show?",
+        choices: [["right", "{tEnd}", null], ["same", "{t0}", "same"], ["change", "{rise} °C", "change"], ["cool", "{drop}", "cool"]],
+        feedback: {
+          same: "That is the starting temperature. Unknown A reacts with the acid and releases energy. Wait until the clock reaches {endClock}.",
+          change: "That is how much the temperature rose. The readout shows the temperature itself, not the change.",
+          cool: "The tube warms, not cools. The reaction releases energy into the liquid."
+        },
+        explanation: "Unknown A reacts with the acid, bubbles gas and warms the tube by {rise} °C, from {t0} to {tEnd}. Gas and warming are evidence of a chemical reaction."},
+      {id: "open", title: "Open circuit or no current", setup: {sample: "A", station: "conductivity"},
+        question: "Press {touch}, then press {lift}. What does the tester show now?",
+        choices: [["right", "{open}", null], ["strong", "{curA}", "strong"], ["none", "{curB}", "none"], ["weak", "{curC}", "weak"]],
+        feedback: {
+          strong: "{curA} was the reading while the probes touched the solid. After you lift them, the circuit is open. Read the tester again.",
+          none: "{curB} is what an insulator gives when the probes touch it. With the probes lifted nothing is touching the solid at all.",
+          weak: "{curC} is the reading for Unknown C. With the probes lifted the circuit is open for every sample."
+        },
+        explanation: "Lifting the probes opens the circuit, so the tester reads {open} for any sample. {curB} would mean the probes touch the solid but no current flows, as with the nonmetal."}
+    ]
+  };
+  var api = {copy: copy, check: check};
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="metals-lab"]');
+  if (!root) return;
+  // The Lab check (labcheck.js) asks for the strings and question data with this event.
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive(api); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (value) { i18n = value; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());
