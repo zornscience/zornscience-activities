@@ -1,6 +1,6 @@
 # Leaf Disk Lab
 
-Version: 1.1.0
+Version: 1.1.1
 
 Grade 9 Biology, floating spinach leaf disks as an indirect measure of net
 photosynthesis. No completion code. Plain HTML, classic deferred scripts, strict
@@ -103,6 +103,13 @@ tests/support/activities.js is specific to the question engine and is not used
 by standalone labs; this lab has its own browser spec.
 
 ## Changelog
+
+- 1.1.1: While a trial is paused the animation loop now stops (it used to repaint the
+  unchanged scene 60 times a second) and Resume starts it again from the same minute.
+  The scene also writes an attribute or text only when it changes. Measured at a 4x CPU
+  slowdown: paused, main thread work drops from about 320 ms a second to almost none;
+  running, attribute writes drop from about 2300 to 600 a second. Results, timing and
+  the seeded model are unchanged.
 
 - 1.1.0: Larger beaker scene with light visible through water, compact navigation,
   on-demand graphs, reset controls and worksheet workflow. Removed CER fields
