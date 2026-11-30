@@ -75,5 +75,21 @@ $('check-answer').onclick=()=>{
 $('clear-trials').onclick=()=>{trials=[];compareTrials();};
 $('csv').onclick=()=>{let rows=ch;if(!rows.length){$('cal-error').textContent=t('Run an experiment before downloading data.');return;}let text=t('time_s,temperature_C')+'\n'+rows.map(r=>r.join(',')).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='calorimetry-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('print').onclick=()=>window.print();
+// Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the lab's model, a setup that only sets the controls,
+// and the two number formats on the screen. s = {experiment: "metal" | "acid", metal: the Metal option value ("0.385"
+// copper, "0.897" aluminum, "0.449" iron), mass, hot, water (metal runs), av, ac, bv, bc (acid runs), initial}. The
+// input events reset the run, so the student still presses start and Go to final reading. Focus stays where it is.
+document.querySelector('.thermo').addEventListener('zsa-cal:request-lab',e=>e.detail.receive({
+ model:M,
+ setup(s){
+  $('experiment').value=s.experiment;$('experiment').onchange();
+  const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:true}));};
+  if(s.experiment==='metal'){$('metal').value=s.metal;$('metal').dispatchEvent(new Event('change',{bubbles:true}));set('mass',s.mass);set('hot',s.hot);set('water',s.water);}
+  else for(const k of ['av','ac','bv','bc'])set(k,s[k]);
+  set('initial',s.initial);
+ },
+ // The thermometer shows two decimals; the Measured temperatures table shows three.
+ format:{t2:v=>v.toFixed(2),t3:v=>v.toFixed(3)}
+}));
 resetCal();setInterval(()=>{if(document.hidden||!calPlaying||!c||c.time>=40)return;c.time+=.25;renderCal();},250);
 }());
