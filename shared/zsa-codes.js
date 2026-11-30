@@ -173,6 +173,11 @@
       stats:[["limiting", "The limiting reactant"], ["excess", "Adding more of the excess reactant"], ["left", "Excess left over"],
         ["exact", "Exactly the right ratio"], ["ratio", "The mole ratio in the equation"]],
       totals:[["limiting"], ["excess"], ["left"], ["exact"], ["ratio"]], items:[0, 1, 2, 3, 4]},
+    // The Solutions Lab prefix is SOLC because SLC is the Snell's Law lab check. 37 is an extended id.
+    {id:37, prefix:"SOLC", slug:"solutions-lab", setting:"Lab check", name:"Solutions Lab", maxItems:5,
+      stats:[["molarity", "Molarity of a solution"], ["water", "Liters of solution, not water"], ["dilute", "Diluting a stock solution"],
+        ["cooling", "Crystals on cooling"], ["gas", "Gas solubility and temperature"]],
+      totals:[["molarity"], ["water"], ["dilute"], ["cooling"], ["gas"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],

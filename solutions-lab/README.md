@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.0.5
+Version: 1.1.0
+
+Version 1.1.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `SOLC`, registry id 37 in `shared/zsa-codes.js`, an extended id, so its codes are two characters longer). `?check=1` opens it; without it the Lab check is a closed section below the Data table and the lab works as before. Set up the lab picks the tab and puts the question's solute, flask, stock, pipet, mass or temperature in the controls, then starts that tab over (through the `zsa-sl:request-lab` event in `lab.js`, which also hands over the readouts' number formats); the student still tares, weighs, transfers, fills and mixes, or adds solute and moves the Temperature slider, then reads the lab's own readouts. `labcheck.js` fills every number in the questions from `chem.js` (the `zsa-sl:request-model` event) for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish, and avoid every Challenge answer. The brief is `claude/solutions-check-questions-brief.md`; there is no printed Lab check sheet yet. The rest of the lab, its science and its Challenges are unchanged.
 
 Version 1.0.5 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -17,10 +19,12 @@ Open `/solutions-lab/` on the static site. There is no build step or runtime dep
 - `index.html`: shared header, instructions and Share dialogs, four keyboard tabs, lab controls, data table, footer, CSP and version.
 - `chem.js`: DOM-independent calculations, significant figures, exact curve data, state transitions, parameter validation, and challenge checking. CommonJS export; browser event `zsa-sl:request-model` on the activity root.
 - `lab.js`: apparatus, meniscus, particles, graph, ordered steps, keyboard interactions, data exports, and challenge views.
-- `data.js`: full English to Mexican Spanish dictionary through `zsa-i18n`.
+- `data.js`: full English to Mexican Spanish dictionary through `zsa-i18n`, and the Lab check questions (`check`, answered through `zsa:request-data`).
+- `labcheck.js`: the Lab check (`?check=1`), run by `../shared/zsa-labcheck.js` with codes from `../shared/zsa-codes.js`. Mount `#zsa-sol-check` (`#zsa-sl-check` is the Snell's Law lab's mount and `.zsa-sl-check` is this lab's checkbox class).
 - `lab.css`: responsive layout and reduced-motion behavior.
 - `README.md` and `TESTING.md`: setup, model decisions, and validation.
 - `../tests/unit/solutions-lab.test.js` and `../tests/e2e/solutions-lab.spec.js`: automated checks.
+- `../tests/unit/solutions-labcheck.test.js` and `../tests/e2e/solutions-labcheck.spec.js`: Lab check checks.
 - `../SPANISH_TERMS.md`: activity terminology.
 
 The remote pH & Buffer Lab 1.0.1 was read as the reference because this checkout did
@@ -28,7 +32,7 @@ not contain its folder. The activity reuses the existing, unchanged `shared/`
 header, Inter font, base styles, i18n, and embed scripts. The Style Kit v1.8,
 sections 1 and 4 through 7, was read from its master Google Doc.
 
-No accounts, saved state, completion codes, tracking, or runtime network requests.
+No accounts, saved state, tracking, or runtime network requests. Only the Lab check issues a completion code.
 Experiments live only in the open page. Reloading or changing language starts fresh.
 Language links preserve the current URL settings, including `from` and `embed`.
 Share uses the shared dialog's clean activity URL with language, without student data.
@@ -168,7 +172,7 @@ concentration tolerance. Solubility checks include three classifications, 54 g
 KNO₃ crystallized, and NH₄Cl saturation at 40 °C. Numeric answers allow ±0.5 g or
 ±0.5 °C; classification uses the curve's ±1 g rule. New numbers randomizes sensible
 flasks, concentrations, aliquots, curve points, and temperatures. Each answer is
-checked by the same model. Hints are available. There are no completion codes.
+checked by the same model. Hints are available. The Challenges do not issue completion codes; only the Lab check does.
 
 ## Accessibility, localization and exports
 

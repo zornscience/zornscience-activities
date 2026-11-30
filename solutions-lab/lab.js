@@ -209,5 +209,17 @@
   on("new-challenges",function(){challengeSet=M.challenges(Math.random);renderChallenges();say(t("New challenge numbers ready."));});
   function render(){if(mode==="make")renderMake();else if(mode==="dilute")renderDilute();else if(mode==="solubility")renderCurve();renderTable();}
   var reference=node("table"),referenceHead=node("thead"),referenceRow=node("tr");reference.appendChild(node("caption",t("Solubility (g solute per 100 g H₂O)")));[t("Temperature (°C)")].concat(Object.keys(M.CURVES).map(function(id){return id==="nh3"?t("NH₃ (gas)"):M.FORMULAS[id];})).forEach(function(label){var th=node("th",label);th.scope="col";referenceRow.appendChild(th);});referenceHead.appendChild(referenceRow);reference.appendChild(referenceHead);var referenceBody=node("tbody");for(var ti=0;ti<=10;ti++){var tr=node("tr"),th=node("th",String(ti*10));th.scope="row";tr.appendChild(th);Object.keys(M.CURVES).forEach(function(id){tr.appendChild(node("td",f(M.CURVES[id][ti],1)));});referenceBody.appendChild(tr);}reference.appendChild(referenceBody);$("curve-reference").appendChild(reference);
+  // The Lab check (labcheck.js) sets the controls for one question with setup(); the student does every step after it.
+  // s = {mode:"make",solute,flask,mass,water} | {mode:"dilute",stock,pipet,flask} | {mode:"solubility",solute,temp}.
+  // format gives the readouts' own number formats: fixed(v,d) is toFixed and sig(v,d) is the significant figures one.
+  root.addEventListener("zsa-sl:request-lab",function(e){e.detail.receive({
+    setup:function(s){
+      if(s.mode==="make"){$("make-solute").value=s.solute;$("make-flask").value=s.flask;$("water-demo").checked=!!s.water;$("typed-mass").value=s.mass;resetMake();}
+      else if(s.mode==="dilute"){$("stock").value=s.stock;$("pipet").value=s.pipet;$("dilute-flask").value=s.flask;selectStock();}
+      else {$("curve-solute").value=s.solute;$("temperature").value=s.temp;$("gentle").checked=false;resetCurve();}
+      showMode(s.mode,false);
+    },
+    format:{fixed:function(v,d){return f(v,d);},sig:function(v,d){return M.sig(v,d);}}
+  });});
   selectStock();renderMake();renderChallenges();curveLog.push(Object.assign({},curve));showMode(mode,false);
 }());
