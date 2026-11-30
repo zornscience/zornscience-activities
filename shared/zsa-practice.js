@@ -75,6 +75,156 @@
     };
   }
 
+  // The start screen's skill cards. tools/build-practice.js writes them in English into each page's HTML (between
+  // <!-- zsa-practice-cards --> markers), so they are there at first paint and nothing below them moves when the engine
+  // starts. The engine builds them again only in Spanish, or on a page without them. The legend and each card's text
+  // also carry the other language's words in an invisible, aria-hidden sizer laid over them (each word is a data-zsa-alt
+  // attribute drawn by CSS generated content, so it is not text in the DOM): a card is as tall in English as in Spanish,
+  // so writing the Spanish cards after the page is shown moves nothing.
+  // The cards are a small tree of {tag, attrs, children} (text as strings), written out as HTML by the build (html)
+  // and as elements by the engine (dom), so both make exactly the same markup.
+  function el(tag, attrs) { return {tag:tag, attrs:attrs || {}, children:Array.prototype.slice.call(arguments, 2)}; }
+  function escape(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function html(n) {
+    if (typeof n === "string") return escape(n);
+    var open = "<" + n.tag + Object.keys(n.attrs).map(function (key) {
+      return n.attrs[key] === true ? " " + key : " " + key + '="' + escape(n.attrs[key]) + '"';
+    }).join("") + ">";
+    return n.tag === "input" ? open : open + n.children.map(html).join("") + "</" + n.tag + ">";
+  }
+  function dom(n, ns) {
+    if (typeof n === "string") return document.createTextNode(n);
+    ns = n.tag === "svg" ? SVG : ns;
+    var made = ns ? document.createElementNS(ns, n.tag) : document.createElement(n.tag);
+    Object.keys(n.attrs).forEach(function (key) { made.setAttribute(key, n.attrs[key] === true ? "" : n.attrs[key]); });
+    n.children.forEach(function (child) { made.appendChild(dom(child, ns)); });
+    return made;
+  }
+  function iconTree(name) {
+    return el.apply(null, ["svg", {viewBox:"0 0 24 24", "aria-hidden":"true", focusable:"false", "class":"zsa-practice-icon"}].concat(ICONS[name].map(function (part) {
+      return typeof part === "string" ? el("path", {d:part, pathLength:"1"}) : el(part[0], part[1]);
+    })));
+  }
+  // The same elements as chemistry() in the engine: <sub> and <sup> stay elements, everything else is text, and a word
+  // with a spoken form is an image named by it.
+  function richTree(text) {
+    var top = {children:[]}, open = [top];
+    String(text).split(/(<\/?(?:sub|sup)>)/g).forEach(function (part) {
+      var current = open[open.length - 1];
+      if (part === "<sub>" || part === "<sup>") { var child = el(part.slice(1, -1)); current.children.push(child); open.push(child); }
+      else if (part === "</sub>" || part === "</sup>") { if (open.length > 1) open.pop(); }
+      else if (part) current.children.push(part);
+    });
+    return top.children;
+  }
+  function chemistryTree(text, spoken) {
+    var out = [];
+    (String(text).match(/(?:<su[bp]>[^<]*<\/su[bp]>|\S)+|\s+/g) || []).forEach(function (word) {
+      var say = word && spoken ? spoken(word) : "";
+      if (say) out.push(el.apply(null, ["span", {"class":"zsa-math", role:"img", "aria-label":say}].concat(richTree(word))));
+      else out = out.concat(richTree(word));
+    });
+    return out;
+  }
+  function plain(text) { return String(text).replace(/<\/?su[bp]>/g, ""); }
+  function kinds(questions) {
+    var out = {mc:0, numeric:0, formula:0, units:false};
+    questions.forEach(function (q) {
+      out[q.type] = (out[q.type] || 0) + 1;
+      if (q.type === "numeric" && (!q.check || q.check.unit === "required")) out.units = true;
+    });
+    return out;
+  }
+  // The kinds of question a generated skill asks, from 3 questions per generator made with a fixed seed (never the
+  // page's Math.random): "numeric", "units", "formula" and "mc", space separated. tools/build-practice.js stores the
+  // result on the card as data-zsa-kinds, so the page itself makes no sample questions.
+  function sampleKinds(bank, topicId) {
+    var random = seeded(1), sample = [];
+    bank.generators.filter(function (g) { return g.topic === topicId; }).forEach(function (g) {
+      for (var i = 0; i < 3; i++) sample.push(g.build(g.make(random)));
+    });
+    var g = kinds(sample);
+    return ["numeric", "units", "formula", "mc"].filter(function (key) { return !!g[key]; }).join(" ");
+  }
+  // The interface words in one language, looked up the way the engine's t() does: the engine's own Spanish first, then
+  // the page's table (bank.copy.es, the table the page gives zsa-i18n.js), then the shared Spanish.
+  function wordsIn(M, copy, lang) {
+    var es = (copy && copy.es) || {};
+    return function (text, values) {
+      var out = text;
+      if (lang === "es") {
+        out = Object.hasOwn(M.engineEs, text) ? M.engineEs[text] : Object.hasOwn(es, text) && es[text] !== text ? es[text]
+          : Object.hasOwn(M.interfaceEs, text) ? M.interfaceEs[text] : text;
+      }
+      return out.replace(/\{(\w+)\}/g, function (match, key) { return values && values[key] !== undefined ? values[key] : match; });
+    };
+  }
+  // One language's words for the start screen: the legend, then a card for Mixed review and one per skill or topic.
+  // kindsOf(topic) gives a generated skill's kinds (see sampleKinds).
+  function startWords(bank, M, lang, kindsOf) {
+    var t = wordsIn(M, bank.copy, lang), generated = typeof bank.generate === "function";
+    function size(id) { return generated ? bank.perTopic : bank.questions.filter(function (q) { return q.topic === id; }).length; }
+    // One line about each skill, from its data: an authored summary if the bank has one, otherwise the kinds of
+    // question it asks (with counts for a fixed bank, whose questions never change).
+    function describe(topic, found) {
+      if (topic.summary) return topic.summary[lang];
+      var parts = [];
+      if (!generated) {
+        var k = kinds(bank.questions.filter(function (q) { return q.topic === topic.id; }));
+        if (k.numeric) parts.push(t(k.numeric === 1 ? "1 typed answer" : "{n} typed answers", {n:k.numeric}));
+        if (k.mc) parts.push(t("{n} multiple choice", {n:k.mc}));
+        return parts.join(" · ");
+      }
+      var g = {};
+      String(found).split(" ").forEach(function (key) { g[key] = true; });
+      if (g.numeric) parts.push(t(g.units ? "Typed answers with units" : "Typed answers"));
+      if (g.formula) parts.push(t("Typed equations"));
+      if (g.mc) parts.push(t("Multiple choice"));
+      return parts.join(" · ");
+    }
+    var cards = [{value:"mixed", name:t("Mixed review"), badge:"", about:t(generated ? "Every skill in one set" : "Every topic in one set"),
+      count:t("{n} questions", {n:generated ? bank.mixedSize : bank.questions.length}), icon:"mixed", wide:true, kinds:null}];
+    bank.topics.forEach(function (topic) {
+      var title = topic.title[lang], split = title.match(/^(\d+\.\d+)\s+(.+)$/), found = generated && !topic.summary ? kindsOf(topic) : null;
+      cards.push({value:topic.id, name:split ? split[2] : title, badge:split ? split[1] : "", about:describe(topic, found),
+        count:t("{n} questions", {n:size(topic.id)}), icon:iconFor(topic.title.en), wide:false, kinds:found});
+    });
+    return {legend:t(generated ? "Choose a skill to practice" : "Choose a topic to practice"), cards:cards};
+  }
+  // The inside of the PREFIX-topic fieldset in one language, with the other language's words as invisible sizers: a
+  // list of trees. checked is the value of the card to select (the first topic at first).
+  function startTree(prefix, bank, M, lang, kindsOf, checked) {
+    var memo = {};
+    function found(topic) { return Object.hasOwn(memo, topic.id) ? memo[topic.id] : (memo[topic.id] = kindsOf(topic)); }
+    var main = startWords(bank, M, lang, found), other = startWords(bank, M, lang === "es" ? "en" : "es", found), group = prefix + "-topic";
+    function spoken(word) { return M.spoken ? M.spoken(word, lang) : ""; }
+    function sizer(cls, text) { return el("span", cls ? {"class":cls, "data-zsa-alt":plain(text)} : {"data-zsa-alt":plain(text)}); }
+    var grid = el("div", {"class":"zsa-practice-skill-grid"});
+    main.cards.forEach(function (c, i) {
+      var id = group + "-" + i, alt = other.cards[i];
+      var input = {type:"radio", name:group, value:c.value, id:id, autocomplete:"off", "aria-labelledby":id + "-name", "aria-describedby":(c.about ? id + "-about " : "") + id + "-count"};
+      if (c.value === checked) input.checked = true;
+      var label = {"class":"zsa-practice-skill" + (c.wide ? " zsa-practice-skill--mixed" : "")};
+      if (c.kinds !== null) label["data-zsa-kinds"] = c.kinds;
+      var name = el.apply(null, ["span", {"class":"zsa-practice-skill-name", id:id + "-name"}].concat(c.badge ? [el("span", {"class":"zsa-practice-skill-badge"}, c.badge), " "] : [],
+        [el.apply(null, ["span", {}].concat(chemistryTree(c.name, spoken)))]));
+      var meta = el.apply(null, ["span", {"class":"zsa-practice-skill-meta"}].concat(c.about ? [el("span", {"class":"zsa-practice-skill-about", id:id + "-about"}, c.about)] : [],
+        [el("span", {"class":"zsa-practice-skill-count", id:id + "-count"}, c.count)]));
+      // The other language's name and line, in one block across the text's rows (see zsa-practice.css).
+      var sizers = el("span", {"class":"zsa-practice-skill-alt zsa-practice-sizer", "aria-hidden":"true"},
+        el.apply(null, ["span", {"class":"zsa-practice-skill-name"}].concat(c.badge ? [sizer("zsa-practice-skill-badge", c.badge)] : [], [sizer("", (c.badge ? " " : "") + alt.name)])),
+        el.apply(null, ["span", {"class":"zsa-practice-skill-meta"}].concat(alt.about ? [sizer("zsa-practice-skill-about", alt.about)] : [], [sizer("zsa-practice-skill-count", alt.count)])));
+      grid.children.push(el("label", label, el("input", input), el("span", {"class":"zsa-practice-skill-art"}, iconTree(c.icon)),
+        el("span", {"class":"zsa-practice-skill-text"}, name, meta, sizers)));
+    });
+    return [el("legend", {"class":"zsa-practice-legend"}, el("span", {}, main.legend), el("span", {"class":"zsa-practice-sizer", "aria-hidden":"true", "data-zsa-alt":other.legend})), grid];
+  }
+  // The same as HTML, for tools/build-practice.js.
+  function startMarkup(prefix, bank, M, lang, kindsOf, checked) { return startTree(prefix, bank, M, lang, kindsOf, checked).map(function (n) { return html(n); }).join(""); }
+  if (typeof module === "object" && module.exports) module.exports = {startMarkup:startMarkup, startWords:startWords, sampleKinds:sampleKinds};
+  if (typeof document === "undefined") return;
   document.querySelectorAll("[data-zsa-practice]").forEach(create);
   function create(root) {
     var prefix = root.getAttribute("data-zsa-practice");
@@ -171,72 +321,27 @@
       ["setup", "play", "results"].forEach(function (name) { $(name).hidden = name !== view; });
     }
 
-    // The start screen: one card per skill plus Mixed review, as real radio inputs in a fieldset.
-    function kinds(questions) {
-      var out = {mc:0, numeric:0, formula:0, units:false};
-      questions.forEach(function (q) {
-        out[q.type] = (out[q.type] || 0) + 1;
-        if (q.type === "numeric" && (!q.check || q.check.unit === "required")) out.units = true;
-      });
-      return out;
-    }
-    // One line about each skill, from its data: an authored summary if the bank has one, otherwise the kinds of
-    // question it asks (with counts for a fixed bank, whose questions never change).
-    function describe(topic) {
-      if (topic.summary) return local(topic.summary);
-      var parts = [];
-      if (!generated) {
-        var k = kinds(bank.questions.filter(function (q) { return q.topic === topic.id; }));
-        if (k.numeric) parts.push(t(k.numeric === 1 ? "1 typed answer" : "{n} typed answers", {n:k.numeric}));
-        if (k.mc) parts.push(t("{n} multiple choice", {n:k.mc}));
-        return parts.join(" · ");
-      }
-      var random = seeded(1), sample = [];
-      bank.generators.filter(function (g) { return g.topic === topic.id; }).forEach(function (g) {
-        for (var i = 0; i < 3; i++) sample.push(g.build(g.make(random)));
-      });
-      var g = kinds(sample);
-      if (g.numeric) parts.push(t(g.units ? "Typed answers with units" : "Typed answers"));
-      if (g.formula) parts.push(t("Typed equations"));
-      if (g.mc) parts.push(t("Multiple choice"));
-      return parts.join(" · ");
-    }
-    var picker = $("topic"), group = prefix + "-topic";
-    var legend = picker.querySelector("legend") || picker.insertBefore(node("legend"), picker.firstChild);
-    legend.textContent = t(generated ? "Choose a skill to practice" : "Choose a topic to practice");
-    legend.classList.add("zsa-practice-legend");
-    var grid = node("div", undefined, "zsa-practice-skill-grid");
-    picker.appendChild(grid);
-    function card(value, name, badge, description, count, iconName, wide) {
-      var id = group + "-" + grid.children.length;
-      var label = node("label", undefined, "zsa-practice-skill" + (wide ? " zsa-practice-skill--mixed" : ""));
-      var input = node("input"); input.type = "radio"; input.name = group; input.value = value; input.id = id;
-      var art = node("span", undefined, "zsa-practice-skill-art"); art.appendChild(icon(iconName));
-      var text = node("span", undefined, "zsa-practice-skill-text"), title = node("span", undefined, "zsa-practice-skill-name");
-      title.id = id + "-name";
-      if (badge) { var b = node("span", badge, "zsa-practice-skill-badge"); title.appendChild(b); title.appendChild(document.createTextNode(" ")); }
-      title.appendChild(chemistry(node("span"), name));
-      var about = node("span", description, "zsa-practice-skill-about"); about.id = id + "-about";
-      var size = node("span", t("{n} questions", {n:count}), "zsa-practice-skill-count"); size.id = id + "-count";
-      input.setAttribute("aria-labelledby", title.id);
-      input.setAttribute("aria-describedby", (description ? about.id + " " : "") + size.id);
-      var meta = node("span", undefined, "zsa-practice-skill-meta");
-      if (description) meta.appendChild(about);
-      meta.appendChild(size);
-      text.appendChild(title); text.appendChild(meta);
-      label.appendChild(input); label.appendChild(art); label.appendChild(text);
-      grid.appendChild(label);
-      return input;
-    }
-    card("mixed", t("Mixed review"), "", t(generated ? "Every skill in one set" : "Every topic in one set"),
-      generated ? bank.mixedSize : bank.questions.length, "mixed", true);
-    bank.topics.forEach(function (topic) {
-      var title = local(topic.title), split = title.match(/^(\d+\.\d+)\s+(.+)$/);
-      card(topic.id, split ? split[2] : title, split ? split[1] : "", describe(topic),
-        generated ? bank.perTopic : bank.questions.filter(function (q) { return q.topic === topic.id; }).length, iconFor(topic.title.en));
-    });
+    // The start screen: one card per skill plus Mixed review, as real radio inputs in a fieldset. The page has them in
+    // English from tools/build-practice.js, and in English the engine only checks that they say what the bank says.
+    // In Spanish, or when they are missing or out of date, they are written again here, keeping the card already chosen
+    // and the kinds the build stored, so the page makes no sample questions.
+    var picker = $("topic"), stored = {};
     function chosen() { return picker.querySelector("input:checked"); }
-    picker.querySelector('input[value="' + activeTopic + '"]').checked = true;
+    picker.querySelectorAll("[data-zsa-kinds]").forEach(function (card) { stored[card.querySelector("input").value] = card.getAttribute("data-zsa-kinds"); });
+    function kindsOf(topic) { return Object.hasOwn(stored, topic.id) ? stored[topic.id] : sampleKinds(bank, topic.id); }
+    function written() {
+      var inputs = picker.querySelectorAll(".zsa-practice-skill-grid input"), cards = startWords(bank, M, "en", kindsOf).cards;
+      function text(id) { var found = document.getElementById(id); return found ? found.textContent : ""; }
+      return inputs.length === cards.length && cards.every(function (c, i) {
+        var id = inputs[i].id;
+        return inputs[i].value === c.value && text(id + "-name") === (c.badge ? c.badge + " " : "") + plain(c.name) && text(id + "-about") === c.about && text(id + "-count") === c.count;
+      });
+    }
+    if (i18n.lang !== "en" || !written()) {
+      var picked = chosen();
+      picker.replaceChildren.apply(picker, startTree(prefix, bank, M, i18n.lang, kindsOf, picked ? picked.value : activeTopic).map(function (n) { return dom(n); }));
+    }
+    if (!chosen()) picker.querySelector('input[value="' + activeTopic + '"]').checked = true;
 
     var blankUnit = node("option", t("Choose a unit")); blankUnit.value = ""; $("unit").appendChild(blankUnit);
     (bank.units || []).forEach(function (unit) {
