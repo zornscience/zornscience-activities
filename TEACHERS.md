@@ -27,6 +27,10 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Gravimetric Analysis, Lab check: https://activities.zornscience.org/gravimetric-lab/?check=1 (five questions answered while doing the lab; the code comes from the Lab check section below the bench and control card)
    - Metals, Nonmetals & Metalloids, Lab check: https://activities.zornscience.org/metals-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
    - Chemical Bonding Lab, Lab check: https://activities.zornscience.org/chemical-bonding-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - Electrochemistry Cell Builder, Lab check: https://activities.zornscience.org/electrochemistry-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the cell)
+   - Net Ionic Reactions Lab, Lab check: https://activities.zornscience.org/net-ionic-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench and Reveal the chemistry)
+   - Equilibrium Sandbox, Lab check: https://activities.zornscience.org/equilibrium-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the explanation panel)
+   - Iodine Clock Lab, Lab check: https://activities.zornscience.org/iodine-clock-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
 3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
 
 A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
@@ -60,6 +64,10 @@ Example codes, one per activity (each checks as Valid):
 | Gravimetric Analysis, Lab check | `GRLC-01SP-SG02-2F0H-NWC` | Gravimetric Analysis (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Metals, Nonmetals & Metalloids, Lab check | `MLC-0378-SG02-2F0H-P11` | Metals, Nonmetals & Metalloids (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Chemical Bonding Lab, Lab check | `CHLC-0378-SG02-2F0H-QRT` | Chemical Bonding Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Electrochemistry Cell Builder, Lab check | `ELLC-0378-SG02-2F19-SKK` | Electrochemistry Cell Builder (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Net Ionic Reactions Lab, Lab check | `NLC-0378-SG02-2F0H-R8K` | Net Ionic Reactions (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Equilibrium Sandbox, Lab check | `EQLC-0378-SG02-2F11-T55` | Equilibrium Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Iodine Clock Lab, Lab check | `IOLC-03EV-SG00-2K0H-VT9` | Iodine Clock (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 

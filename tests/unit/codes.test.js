@@ -165,7 +165,7 @@ test("the example codes in the docs check as valid", function () {
       prefixes.add(d.activity.prefix);
     });
   });
-  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "CALC", "CHLC", "CLC", "GAS", "GRLC", "HLC", "ICT", "IFB", "ILC", "ISLC", "LVA", "LVB", "MLC", "PLC", "PRLC", "PTR", "SLC", "STLC"]);
+  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "CALC", "CHLC", "CLC", "ELLC", "EQLC", "GAS", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "ISLC", "LVA", "LVB", "MLC", "NLC", "PLC", "PRLC", "PTR", "SLC", "STLC"]);
 });
 
 // The new activities' codes: the fields a full round gives, read back exactly; the setting of the Lewis builder.
