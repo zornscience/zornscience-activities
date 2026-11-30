@@ -4196,3 +4196,29 @@ You were very sure, but this answer is wrong. A sure answer that is wrong usuall
 Correct, but you were guessing. Read the steps so you know it next time. | Es correcta, pero estabas adivinando. Lee los pasos para que la próxima vez lo sepas.
 Wrong but very sure: {n}. Start your review with these. They are marked below. | Incorrectas con mucha seguridad: {n}. Empieza tu repaso con estas. Están marcadas abajo.
 Every answer you were very sure of was correct. | Todas las respuestas en las que tenías mucha seguridad fueron correctas.
+
+## Freezing Point Depression Lab (freezing-point-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in freezing-point-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) match the Isotope Sorting Lab. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: punto de congelación, curva de enfriamiento (from curvas de calentamiento y enfriamiento), soluto, disolvente, solución, unidad fórmula, ion de sodio, ion cloruro (metal ions "ion de" + element, nonmetal anions "ion" + -uro name), subíndice, compuesto iónico, propiedades coligativas (AP Chemistry table), sacarosa, tubo de ensayo, ensayo (trial), gráfica, inicio de oración, marco de oración.
+
+Source check (November 29, 2026): sources were found through web search and read with the fetch tool where it could open them (OpenStax Química: comenzando con los átomos 2e 11.4, the UNAM Facultad de Química practice "Propiedades coligativas" (LEyC 5A and 5B), Universidad de Guanajuato Clase digital 14, divulgameteo, Science Friday en español). The RAE and es.wikipedia pages could not be opened.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Freezing Point Depression Lab (title) | Laboratorio de descenso del punto de congelación | Noun-phrase title (Style Kit section 5); descenso as below | |
+| freezing point depression | descenso del punto de congelación | Universidad de Guanajuato, Clase digital 14 ("Descenso del punto de congelación (ΔTf)"); OpenStax Química 2e 11.4 says descenso crioscópico. Differed: UNAM Facultad de Química practice says "abatimiento de la temperatura de congelación" (and "disminución"); LibreTexts Español (Ellgen) says depresión del punto de congelación. Descenso is the word two of four sources share and matches punto de congelación in the glossary. | |
+| drop (in freezing point) | descenso | Same sources; used for the number students calculate ("descenso = punto de congelación del agua − punto de congelación de la solución") | |
+| supercooling | sobreenfriamiento | divulgameteo, "Ciencia: sobreenfriamiento" ("este fenómeno, llamado sobreenfriamiento"). Differed: Science Friday en español says agua superenfriada; snowy.es says agua superenfriada. No SEP or UNAM page found that names it. | limited check |
+| ice and salt bath | baño de hielo y sal | UNAM Facultad de Química practice describes "una mezcla de hielo, agua y sal" for the cooling bath; plain wording otherwise. The bench note says "hielo, agua y sal". | limited check |
+| digital thermometer | termómetro digital | UNAM Facultad de Química practice ("Termómetro digital") | |
+| cooling curve | curva de enfriamiento | UNAM Facultad de Química practice ("curva de enfriamiento"); Style Kit curvas de calentamiento y enfriamiento | |
+| dissolved particles | partículas disueltas | Universidad de Guanajuato, Clase digital 14 ("partículas disueltas (moléculas, átomos o iones)"); OpenStax says partículas de soluto | |
+| calcium chloride / aluminum chloride | cloruro de calcio / cloruro de aluminio | OpenStax Química 2e 11.4 (cloruro de calcio); IUPAC-based names | |
+| de-icing roads with salt | derretir el hielo en las carreteras | OpenStax Química 2e 11.4 ("para derretir el hielo en las carreteras y aceras"); the lab says "Los equipos de carreteras echan sal o cloruro de calcio en los caminos con hielo" | |
+| table salt | sal de mesa | Standard; with cloruro de sodio in parentheses | |
+| run (one seeded set of four tubes) | ensayo; run number = número de ensayo; new run = ensayo nuevo | Style Kit trial = ensayo | |
+| levels off (a curve) | se nivela | Plain wording | |
+| dip (on the cooling curve) | bajada | Plain wording, so students are not given a second technical term next to sobreenfriamiento | |
+| zoom in near freezing / show the whole run | Acercar cerca de la congelación / Mostrar todo el ensayo | Plain wording | |
+| reads a little off (thermometer) | marca un poco de más o de menos | Plain Mexican wording | |
+| Solutions and freezing point (landing page topic) | Soluciones y punto de congelación | | |

@@ -553,6 +553,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/limiting-reactant/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/freezing-point-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/freezing-point-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/freezing-point-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/freezing-point-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/freezing-point-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/freezing-point-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/freezing-point-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/freezing-point-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/isotope-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/isotope-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/isotope-lab/?lang=es"/>
