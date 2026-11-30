@@ -138,6 +138,11 @@
       stats:[["weak", "A weak acid"], ["base", "A strong base"], ["hh", "Build a buffer"],
         ["stress", "Buffer versus acid"], ["indicator", "Pick the indicator"]],
       totals:[["weak"], ["base"], ["hh"], ["stress"], ["indicator"]], items:[0, 1, 2, 3, 4]},
+    // The Equilibrium Constant prefix is EKLC because ELC is the Equipotential lab and EQLC the Equilibrium Sandbox.
+    {id:30, prefix:"EKLC", slug:"equilibrium-k-lab", setting:"Lab check", name:"Equilibrium Constant", maxItems:5,
+      stats:[["quotient", "The reaction quotient Q"], ["stress", "Adding a product"], ["equilibrium", "Equilibrium concentrations"],
+        ["heat", "Temperature changes K"], ["small", "A very small K"]],
+      totals:[["quotient"], ["stress"], ["equilibrium"], ["heat"], ["small"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
