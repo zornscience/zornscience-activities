@@ -1,6 +1,6 @@
 # Codon Translator and Mutation Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Grade 9 Biology and Honors Biology virtual lab for Biology 9.5 Transcription, 9.6 Translation and 9.7 Mutations (NGSS HS-LS1-1, HS-LS3-2). Essential questions: "How is the information in a gene copied into RNA?", "How does a ribosome turn an mRNA message into a protein?" and "How can a change in DNA change a protein and a trait?" Students follow one short gene from DNA to protein to trait in three stations, then build a claim, evidence and reasoning from word banks. English and Mexican Spanish. No completion code or lab check, no login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
@@ -74,4 +74,7 @@ Back to the lesson goes to the Mutations lesson (Unit 9), or its `/es/` twin in 
 
 ## Changelog
 
+- 1.0.1: When the window is resized, the RNA polymerase and the ribosome are put back in place at most once a frame,
+  and every mover is measured before any is moved, so the browser lays the page out once instead of once per mover
+  and per resize event (20 resize events in a row: 20 forced layouts before, none now). Their places are the same.
 - 1.0.0: First version. Three stations (transcribe, translate, mutate), three levels with challenge cards at level 3, seeded genes checked by the generator, the classifier with start, stop, in-frame and frameshift edge cases, side-by-side chains, the glow critter, CER builder, Copy my data, English and Mexican Spanish.

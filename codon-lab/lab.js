@@ -295,21 +295,36 @@
       svg("path", {d: "M8 66C8 24 44 5 90 5s82 19 82 61z", class: "zsa-cl-ribo-large"}, pic);
       svg("path", {d: "M14 74h152c0 40-34 70-76 70S14 114 14 74z", class: "zsa-cl-ribo-small"}, pic);
     }
-    // Slide (animate) from the last place, or jump there when the window size changed.
-    pic.__place = animate => {
+    // Where it goes: [left, top, width, height] in the wrap, or null when its column or codon is gone. Reading this
+    // is kept apart from moving it, so a resize can measure every mover before it moves any.
+    pic.__measure = () => {
       const target = kind === "polymerase" ? wrap.querySelector('.zsa-cl-col[data-col="' + state.s1.built.length + '"]') : wrap.querySelector('.zsa-cl-mcodon[data-k="' + state.s2.k + '"]');
-      if (!target) { pic.remove(); return; }
+      if (!target) return null;
       const box = wrap.getBoundingClientRect(), r = target.getBoundingClientRect();
-      const place = kind === "polymerase" ? [r.left - box.left - 6, r.top - box.top + r.height / 3 - 4, r.width + 12, r.height * 2 / 3 + 8] : [r.left - box.left - 12, r.top - box.top - 10, r.width + 24, r.height + 20];
+      return kind === "polymerase" ? [r.left - box.left - 6, r.top - box.top + r.height / 3 - 4, r.width + 12, r.height * 2 / 3 + 8] : [r.left - box.left - 12, r.top - box.top - 10, r.width + 24, r.height + 20];
+    };
+    // Slide (animate) from the last place, or jump there when the window size changed.
+    pic.__move = (place, animate) => {
+      if (!place) { pic.remove(); return; }
       const key = kind === "polymerase" ? "polyAt" : "riboAt", from = animate ? state[key] : null;
       pic.style.setProperty("width", place[2] + "px"); pic.style.setProperty("height", place[3] + "px");
       pic.style.setProperty("transform", "translate(" + (from ? from[0] : place[0]) + "px," + (from ? from[1] : place[1]) + "px)");
       state[key] = place;
       if (from && !reduced) requestAnimationFrame(() => requestAnimationFrame(() => { pic.style.setProperty("transform", "translate(" + place[0] + "px," + place[1] + "px)"); }));
     };
-    requestAnimationFrame(() => pic.__place(true));
+    requestAnimationFrame(() => pic.__move(pic.__measure(), true));
   }
-  addEventListener("resize", () => root.querySelectorAll(".zsa-cl-mover").forEach(pic => { if (pic.__place) pic.__place(false); }));
+  // At most once a frame: measure every mover first, then move them, so the page is laid out once.
+  let resizing = 0;
+  addEventListener("resize", () => {
+    if (resizing) return;
+    resizing = requestAnimationFrame(() => {
+      resizing = 0;
+      const pics = Array.from(root.querySelectorAll(".zsa-cl-mover")).filter(pic => pic.__measure);
+      const places = pics.map(pic => pic.__measure());
+      pics.forEach((pic, i) => pic.__move(places[i], false));
+    });
+  });
   // Step 2: the mRNA in codons, the tRNA for the codon being read, and the growing chain.
   function codonView(host) {
     const g = state.g, k = state.s2.k;
