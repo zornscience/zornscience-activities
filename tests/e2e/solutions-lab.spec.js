@@ -2,7 +2,7 @@
 var {test,expect}=require("@playwright/test");
 var path=require("path"),fs=require("fs"),vm=require("vm");
 var dictionary;
-vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../../solutions-lab/data.js"),"utf8"),{document:{querySelector:function(){return {dispatchEvent:function(e){e.detail.receive({configure:function(c){dictionary=c.es;}});}};}},CustomEvent:function(n,o){this.detail=o.detail;}});
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../../solutions-lab/data.js"),"utf8"),{document:{querySelector:function(){return {addEventListener:function(){},dispatchEvent:function(e){e.detail.receive({configure:function(c){dictionary=c.es;}});}};}},CustomEvent:function(n,o){this.detail=o.detail;}});
 async function finishMake(page,mass){
   await page.locator("#tare").click();await page.locator("#typed-mass").fill(mass);await page.locator("#set-mass").click();await page.locator("#transfer").click();await page.locator("#dissolve").click();
   for(var i=0;i<3;i++)await page.locator("#make-squirt").click();

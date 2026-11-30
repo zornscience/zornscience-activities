@@ -137,10 +137,14 @@
 .zsa-kn-textarea {display:block;width:100%;min-height:8em;resize:vertical;border:1px solid var(--zsa-navy);border-radius:var(--zsa-radius);padding:10px 12px;font:inherit;font-size:16px;color:var(--zsa-slate);}
 .zsa-kn-textarea:focus-visible {outline:var(--zsa-focus-ring);outline-offset:var(--zsa-focus-offset);}
 
+/* The Lab check (labcheck.js and ../shared/zsa-labcheck.js), below the lab. */
+.zsa-kn-checkmount {margin:0 0 16px;min-width:0;}
+.zsa-kn-checkmount .zsa-labcheck {margin:0;background:var(--zsa-white);border-radius:12px;}
+
 /* Print: the conditions line, the box, the graph, the energy charts, the answers and the whole reflection; no controls. */
 @media print {
   .zsa.zsa-kn {max-width:none;padding:0;}
-  .zsa-kn-topline,.zsa-kn-lede,.zsa-kn-toolbar,.zsa-kn-side,.zsa-kn-actions,.zsa-kn-status,.zsa-kn .zsa-footer,.zsa-kn-textarea,#zsa-kn-reflection-note,#zsa-kn-clear {display:none!important;}
+  .zsa-kn-topline,.zsa-kn-lede,.zsa-kn-toolbar,.zsa-kn-side,.zsa-kn-actions,.zsa-kn-status,.zsa-kn .zsa-footer,.zsa-kn-textarea,#zsa-kn-reflection-note,#zsa-kn-clear,.zsa-kn-checkmount {display:none!important;}
   .zsa-kn-print-only {display:block;}
   .zsa-kn-print-reflection {white-space:pre-wrap;border:1px solid #94a3b8;border-radius:6px;padding:8px 10px;min-height:6em;}
   .zsa-kn .zsa-kn-header h1 {font-size:1.6rem;margin:0 0 4px;}

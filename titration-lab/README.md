@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.1.4
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `TLC`, registry id 38 in `shared/zsa-codes.js`, an extended id, so its codes are two characters longer). `?check=1` opens it; without it the Lab check is a closed section below Find the key points and the lab works as before. Set up the lab puts the question's analyte, concentrations, volume, titrant and indicator in the setup and starts the flask over (through the `zsa-ti:request-lab` event in `lab.js`, which also hands over the model, the number format and the Indicator menu labels). In question 5 it fixes the unknown HCl concentration, so every student titrates the same sample; choosing Unknown (find it) in the menu still draws a random one. The student still opens the stopcock, adds drops, records the endpoint, shows the key points and changes the indicator. `labcheck.js` fills every number in the questions from `chem.js` for each setup, so no answer is written in the code, and no question or wrong-choice feedback states an equivalence volume, an equivalence pH, a pKa or the unknown's concentration. The questions are in `data.js` (`check`), in English and Mexican Spanish. There are no printed Lab check sheets for this lab; the questions and the readouts they were checked against are in `claude/titration-check-questions-brief.md`. The rest of the lab, its science and its own Check my answers are unchanged.
 
 Version 1.1.4 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -11,7 +13,7 @@ A titration lab for AP Chemistry (Unit 8, Acids and Bases). Students choose an a
 
 ## Assumptions and decisions
 - Built from a one-paragraph request, not a handoff. Built on the house conventions of the Physics Graphing Lab: plain JavaScript in strict IIFEs, classic deferred scripts, no globals (the page reaches the model through a `zsa-ti:request-model` event), every element built with `createElement`, `createElementNS` and `textContent`, the shared Content Security Policy, tokens and Inter font, embed mode, and no storage, cookies or outside requests. Nothing in `shared/` changed.
-- Not an engine activity, and no completion code: the lab has no round or score. A code could be added later by registering it in `shared/zsa-codes.js`.
+- Not an engine activity. Only the Lab check issues a completion code (`TLC`); the open titrations, Check my answers and the key points do not.
 - Built and browser-tested in Chromium by Claude. Real screen readers, Firefox, Safari and school devices remain untested. See TESTING.md.
 
 ## Purpose
@@ -79,7 +81,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Default back link**: the AP Chemistry page, because the Unit 8 titration lesson's address was not known. Set the default in `index.html` and `DEFAULT_BACK` in `tests/e2e/titration-lab.spec.js` once it is, or give each lesson its own `?from=`.
 - **Show key points is always available**, so a student can check the picture before finishing. Hiding it until an answer is checked would push more students to work it out first.
 - **Weak titrant with weak analyte** is allowed (see above). Remove `ammonia` and `acetic` from `TITRANTS` in `chem.js` to offer only strong titrants.
-- **No completion code** for now.
+- **Completion code** from the Lab check only (`?check=1`). The Lab check's unknown in question 5 is fixed at the same concentration for every student.
 
 ## Files
 | File | What it holds |
@@ -89,6 +91,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 | `chem.js` | The species, pH from the charge balance, equivalence and half-equivalence points, indicator colors and verdicts, the analysis checks, insight text, spoken descriptions, number formatting and the CSV. No page code. |
 | `lab.js` | The page: the apparatus drawing, the stopcock and animation loop, the curve, the endpoint, questions and key points, printing, the download and deep links. |
 | `lab.css` | Layout, apparatus and graph colors and print styles, prefixed `zsa-ti-`. |
+| `labcheck.js` | The Lab check: fills the questions in `data.js` (`check`) from `chem.js` and hands them to `../shared/zsa-labcheck.js`. |
 
 ## Keyboard and screen readers
 - Every control is a native button, select, number box or text area. The stopcock is a group of four buttons with `aria-pressed`; Show key points is a toggle with `aria-pressed`.
@@ -104,6 +107,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, select and box is at least 44 px.
 
 ## Changelog
+- 1.2.0: Lab check with five questions and a `TLC` completion code (registry id 38), opened with `?check=1`. `lab.js` answers a new `zsa-ti:request-lab` event; new `labcheck.js`; the shared runner loaded on the page.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.
 

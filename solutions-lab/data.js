@@ -1,11 +1,8 @@
 (function () {
   "use strict";
-  // Full Mexican Spanish dictionary. Formulas, units and decimal points stay unchanged.
-  var root=document.querySelector('[data-zsa-activity="solutions-lab"]'), i18n;
-  if(!root)return;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n",{detail:{receive:function(api){i18n=api;}}}));
-  if(!i18n)return;
-  i18n.configure({title:"Solutions Lab",es:{
+  // Solutions Lab: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js, and the Lab
+  // check questions. Formulas, units and decimal points stay unchanged.
+  var copy = {title:"Solutions Lab", es:{
   "Solutions Lab": "Laboratorio virtual de soluciones",
   "ZornScience home": "Inicio de ZornScience",
   "Activity tools": "Herramientas de la actividad",
@@ -207,6 +204,167 @@
   "Solution state": "Estado de la solución",
   "Total added": "Total agregado",
   "Solution state uses the dissolved amount.": "El estado de la solución usa la cantidad disuelta.",
-  "Solubility curve. {formula} at {temp} °C: {mass} g dissolved; solubility {limit} g per 100 g H₂O. Solution state: {state}.": "Curva de solubilidad. {formula} a {temp} °C: {mass} g disueltos; solubilidad de {limit} g por 100 g H₂O. Estado de la solución: {state}."
-}});
+  "Solubility curve. {formula} at {temp} °C: {mass} g dissolved; solubility {limit} g per 100 g H₂O. Solution state: {state}.": "Curva de solubilidad. {formula} a {temp} °C: {mass} g disueltos; solubilidad de {limit} g por 100 g H₂O. Estado de la solución: {state}.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  // The lab's own Start over buttons say "Volver a empezar". The Lab check's button keeps the shared wording through
+  // its own key (labcheck.js looks it up as "Lab check: Start over").
+  "Lab check: Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "Molarity of a solution": "Molaridad de una solución",
+  "Press Place weigh boat and tare, then Set mass ({mass} g is filled in). Press Transfer solute to flask and Add water partway and swirl. Fill to the line with Big squirt and Single drop, then press Stopper and invert to mix. What does Molarity (M) show?":
+    "Presiona Colocar la navecilla de pesaje y tarar y luego Fijar la masa (ya está escrito {mass} g). Presiona Transferir el soluto al matraz y Agregar un poco de agua y agitar. Llena hasta la línea de aforo con Chorro grande y Una gota, y luego presiona Tapar e invertir para mezclar. ¿Qué marca Molaridad (M)?",
+  "That is the moles of KCl. Molarity is moles divided by liters of solution, so divide by {liters} L.":
+    "Esos son los moles de KCl. La molaridad es moles entre litros de solución, así que divide entre {liters} L.",
+  "That divides by {ml} mL. Change mL to liters first: {ml} mL = {liters} L.":
+    "Eso divide entre {ml} mL. Primero cambia los mL a litros: {ml} mL = {liters} L.",
+  "That divides grams by liters. Change grams to moles first with the molar mass, {molar} g/mol.":
+    "Eso divide gramos entre litros. Primero cambia los gramos a moles con la masa molar, {molar} g/mol.",
+  "n = {mass} g ÷ {molar} g/mol = {moles} mol of KCl. M = {moles} mol ÷ {liters} L = {right} M. The line on the flask marks {ml} mL of solution, solute included.":
+    "n = {mass} g ÷ {molar} g/mol = {moles} mol de KCl. M = {moles} mol ÷ {liters} L = {right} M. La línea de aforo del matraz marca {ml} mL de solución, incluido el soluto.",
+  // Lab check, question 2
+  "Liters of solution, not water": "Litros de solución, no de agua",
+  "Measure 1.00 L of water instead is checked. Press Place weigh boat and tare, Set mass ({mass} g), Transfer solute to flask, Add water partway and swirl, then Stopper and invert to mix. What does Molarity (M) show?":
+    "La casilla Medir 1.00 L de agua en su lugar está marcada. Presiona Colocar la navecilla de pesaje y tarar, Fijar la masa ({mass} g), Transferir el soluto al matraz, Agregar un poco de agua y agitar, y luego Tapar e invertir para mezclar. ¿Qué marca Molaridad (M)?",
+  "That is the molarity you get when you fill the flask to the line. Here 1.00 L of water plus the salt made more than 1.00 L of solution.":
+    "Esa es la molaridad que obtienes cuando llenas el matraz hasta la línea de aforo. Aquí, 1.00 L de agua más la sal dio más de 1.00 L de solución.",
+  "That is the Volume (L) readout. Read the Molarity (M) row.": "Esa es la lectura Volumen (L). Lee la fila Molaridad (M).",
+  "That is grams per liter. Change grams to moles first: {mass} g of NaCl is {moles} mol.":
+    "Eso es gramos por litro. Primero cambia los gramos a moles: {mass} g de NaCl son {moles} mol.",
+  "{mass} g of NaCl is {moles} mol. 1.00 L of water plus the salt gave {volume} L of solution, so M = {moles} mol ÷ {volume} L = {right} M, not {target} M. Molarity uses liters of solution, so dissolve the solute in some water, then fill to the line.":
+    "{mass} g de NaCl son {moles} mol. 1.00 L de agua más la sal dio {volume} L de solución, así que M = {moles} mol ÷ {volume} L = {right} M, no {target} M. La molaridad usa litros de solución, así que disuelve el soluto en un poco de agua y luego llena hasta la línea de aforo.",
+  // Lab check, question 3
+  "Diluting a stock solution": "Dilución de una solución concentrada",
+  "The stock solution is {m1} M NaCl, V₁ is the {v1} mL pipet and V₂ is the {v2} mL flask. Press Measure and transfer V₁, fill to the line with Big squirt, then press Stopper and invert to mix. What does Molarity (M) show?":
+    "La solución concentrada es NaCl {m1} M, V₁ es la pipeta de {v1} mL y V₂ es el matraz de {v2} mL. Presiona Medir y transferir V₁, llena hasta la línea de aforo con Chorro grande y luego presiona Tapar e invertir para mezclar. ¿Qué marca Molaridad (M)?",
+  "That is Moles before, the moles of NaCl. Molarity is moles divided by liters of solution, or use M₁V₁ = M₂V₂.":
+    "Eso es Moles antes, los moles de NaCl. La molaridad es moles entre litros de solución, o usa M₁V₁ = M₂V₂.",
+  "That uses the water added, {waterMl} mL, as V₂. V₂ is the total final volume, {v2} mL.":
+    "Eso usa el agua agregada, {waterMl} mL, como V₂. V₂ es el volumen final total, {v2} mL.",
+  "That is M₁ × V₂ ÷ V₁, upside down. Adding water makes the solution weaker, so M₂ is less than {m1} M.":
+    "Eso es M₁ × V₂ ÷ V₁, al revés. Agregar agua hace la solución más diluida, así que M₂ es menor que {m1} M.",
+  "M₁V₁ = M₂V₂, so M₂ = {m1} M × {v1} mL ÷ {v2} mL = {right} M. The {moles} mol of NaCl from the pipet is the same before and after. Only the volume grows, {factor} times, so the solution is {factor} times weaker.":
+    "M₁V₁ = M₂V₂, así que M₂ = {m1} M × {v1} mL ÷ {v2} mL = {right} M. Los {moles} mol de NaCl de la pipeta son los mismos antes y después. Solo crece el volumen, {factor} veces, así que la solución queda {factor} veces más diluida.",
+  // Lab check, question 4
+  "Crystals on cooling": "Cristales al enfriar",
+  "NaNO₃ is chosen and the water is at {start} °C. Press Add 10 g until Mass added (g) reads {added}. Then set the Temperature (°C) slider to {end} °C. What does Crystals formed (g) show?":
+    "Está elegido el NaNO₃ y el agua está a {start} °C. Presiona Agregar 10 g hasta que Masa agregada (g) marque {added}. Luego mueve el control deslizante Temperatura (°C) a {end} °C. ¿Qué marca Cristales formados (g)?",
+  "That is the drop in solubility, {startSol} g minus {endSol} g. It would be right only if the solution were saturated at {start} °C, but only {added} g was added.":
+    "Esa es la disminución de la solubilidad, {startSol} g menos {endSol} g. Sería correcto solo si la solución estuviera saturada a {start} °C, pero solo se agregaron {added} g.",
+  "That is the NaNO₃ still dissolved at {end} °C. Read the Crystals formed (g) row.":
+    "Ese es el NaNO₃ que sigue disuelto a {end} °C. Lee la fila Cristales formados (g).",
+  "Cooling lowers the solubility, so the extra solute comes out as crystals. Only gentle cooling can keep it dissolved, and Cool gently (no crystals) is off.":
+    "Al enfriar baja la solubilidad, así que el soluto de más sale en forma de cristales. Solo el enfriamiento suave puede mantenerlo disuelto, y Enfriar suavemente (sin cristales) está desactivado.",
+  "At {start} °C the solubility of NaNO₃ is {startSol} g per 100 g of water, so all {added} g dissolve. At {end} °C it is only {endSol} g, so {dissolved} g stay dissolved and {right} g crystallize. With solid on the bottom, the solution is saturated.":
+    "A {start} °C la solubilidad del NaNO₃ es de {startSol} g por 100 g de agua, así que se disuelven los {added} g. A {end} °C es solo de {endSol} g, así que {dissolved} g siguen disueltos y {right} g cristalizan. Con sólido en el fondo, la solución está saturada.",
+  // Lab check, question 5
+  "Gas solubility and temperature": "Solubilidad de un gas y temperatura",
+  "NH₃ (gas) is chosen and the water is at {start} °C. Press Add 10 g until Mass added (g) reads {added}. Then set the Temperature (°C) slider to {end} °C. What does Gas escaped (g) show?":
+    "Está elegido el NH₃ (gas) y el agua está a {start} °C. Presiona Agregar 10 g hasta que Masa agregada (g) marque {added}. Luego mueve el control deslizante Temperatura (°C) a {end} °C. ¿Qué marca Gas liberado (g)?",
+  "Gases are less soluble in warm water, not more. Heating drives some NH₃ out of the water.":
+    "Los gases son menos solubles en agua caliente, no más. Al calentar, parte del NH₃ sale del agua.",
+  "That is the NH₃ still dissolved at {end} °C. Read the Gas escaped (g) row.":
+    "Ese es el NH₃ que sigue disuelto a {end} °C. Lee la fila Gas liberado (g).",
+  "That is all of the NH₃ you added. Only the amount above the solubility at {end} °C escapes.":
+    "Ese es todo el NH₃ que agregaste. Solo se libera la cantidad que pasa de la solubilidad a {end} °C.",
+  "At {start} °C the solubility of NH₃ is {startSol} g per 100 g of water, so all {added} g dissolve. At {end} °C it is only {endSol} g, so {dissolved} g stay dissolved and {right} g of gas escape. Faster moving gas particles escape warm water more easily.":
+    "A {start} °C la solubilidad del NH₃ es de {startSol} g por 100 g de agua, así que se disuelven los {added} g. A {end} °C es solo de {endSol} g, así que {dissolved} g siguen disueltos y se liberan {right} g de gas. Las partículas de gas, que se mueven más rápido, escapan con mayor facilidad del agua caliente."
+}};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (chem.js) and its number
+  // formats, so no answer is written here. setup is what Set up the lab puts in the controls (the zsa-sl:request-lab
+  // event in lab.js); steps are the presses and the slider temperature the question asks for (not part of the setup).
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, SOLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "molarity", title: "Molarity of a solution", setup: {mode: "make", solute: "kcl", flask: 250, mass: "5.00"},
+        question: "Press Place weigh boat and tare, then Set mass ({mass} g is filled in). Press Transfer solute to flask and Add water partway and swirl. Fill to the line with Big squirt and Single drop, then press Stopper and invert to mix. What does Molarity (M) show?",
+        choices: [["right", "{right} M", null], ["moles", "{moles} M", "moles"], ["perMl", "{perMl} M", "perMl"], ["grams", "{grams} M", "grams"]],
+        feedback: {
+          moles: "That is the moles of KCl. Molarity is moles divided by liters of solution, so divide by {liters} L.",
+          perMl: "That divides by {ml} mL. Change mL to liters first: {ml} mL = {liters} L.",
+          grams: "That divides grams by liters. Change grams to moles first with the molar mass, {molar} g/mol."
+        },
+        explanation: "n = {mass} g ÷ {molar} g/mol = {moles} mol of KCl. M = {moles} mol ÷ {liters} L = {right} M. The line on the flask marks {ml} mL of solution, solute included."},
+      {id: "water", title: "Liters of solution, not water", setup: {mode: "make", solute: "nacl", flask: 1000, mass: "58.44", water: true},
+        question: "Measure 1.00 L of water instead is checked. Press Place weigh boat and tare, Set mass ({mass} g), Transfer solute to flask, Add water partway and swirl, then Stopper and invert to mix. What does Molarity (M) show?",
+        choices: [["right", "{right} M", null], ["target", "{target} M", "target"], ["volume", "{volume} M", "volume"], ["grams", "{grams} M", "grams"]],
+        feedback: {
+          target: "That is the molarity you get when you fill the flask to the line. Here 1.00 L of water plus the salt made more than 1.00 L of solution.",
+          volume: "That is the Volume (L) readout. Read the Molarity (M) row.",
+          grams: "That is grams per liter. Change grams to moles first: {mass} g of NaCl is {moles} mol."
+        },
+        explanation: "{mass} g of NaCl is {moles} mol. 1.00 L of water plus the salt gave {volume} L of solution, so M = {moles} mol ÷ {volume} L = {right} M, not {target} M. Molarity uses liters of solution, so dissolve the solute in some water, then fill to the line."},
+      {id: "dilute", title: "Diluting a stock solution", setup: {mode: "dilute", stock: "nacl-4", pipet: "25", flask: 250},
+        question: "The stock solution is {m1} M NaCl, V₁ is the {v1} mL pipet and V₂ is the {v2} mL flask. Press Measure and transfer V₁, fill to the line with Big squirt, then press Stopper and invert to mix. What does Molarity (M) show?",
+        choices: [["right", "{right} M", null], ["moles", "{moles} M", "moles"], ["water", "{water} M", "water"], ["flipped", "{flipped} M", "flipped"]],
+        feedback: {
+          moles: "That is Moles before, the moles of NaCl. Molarity is moles divided by liters of solution, or use M₁V₁ = M₂V₂.",
+          water: "That uses the water added, {waterMl} mL, as V₂. V₂ is the total final volume, {v2} mL.",
+          flipped: "That is M₁ × V₂ ÷ V₁, upside down. Adding water makes the solution weaker, so M₂ is less than {m1} M."
+        },
+        explanation: "M₁V₁ = M₂V₂, so M₂ = {m1} M × {v1} mL ÷ {v2} mL = {right} M. The {moles} mol of NaCl from the pipet is the same before and after. Only the volume grows, {factor} times, so the solution is {factor} times weaker."},
+      {id: "cooling", title: "Crystals on cooling", setup: {mode: "solubility", solute: "nano3", temp: 60}, steps: {add: 100, temp: 20},
+        question: "NaNO₃ is chosen and the water is at {start} °C. Press Add 10 g until Mass added (g) reads {added}. Then set the Temperature (°C) slider to {end} °C. What does Crystals formed (g) show?",
+        choices: [["right", "{right} g", null], ["difference", "{difference} g", "difference"], ["dissolved", "{dissolved} g", "dissolved"], ["none", "{none} g", "none"]],
+        feedback: {
+          difference: "That is the drop in solubility, {startSol} g minus {endSol} g. It would be right only if the solution were saturated at {start} °C, but only {added} g was added.",
+          dissolved: "That is the NaNO₃ still dissolved at {end} °C. Read the Crystals formed (g) row.",
+          none: "Cooling lowers the solubility, so the extra solute comes out as crystals. Only gentle cooling can keep it dissolved, and Cool gently (no crystals) is off."
+        },
+        explanation: "At {start} °C the solubility of NaNO₃ is {startSol} g per 100 g of water, so all {added} g dissolve. At {end} °C it is only {endSol} g, so {dissolved} g stay dissolved and {right} g crystallize. With solid on the bottom, the solution is saturated."},
+      {id: "gas", title: "Gas solubility and temperature", setup: {mode: "solubility", solute: "nh3", temp: 20}, steps: {add: 50, temp: 40},
+        question: "NH₃ (gas) is chosen and the water is at {start} °C. Press Add 10 g until Mass added (g) reads {added}. Then set the Temperature (°C) slider to {end} °C. What does Gas escaped (g) show?",
+        choices: [["right", "{right} g", null], ["none", "{none} g", "none"], ["dissolved", "{dissolved} g", "dissolved"], ["added", "{added} g", "added"]],
+        feedback: {
+          none: "Gases are less soluble in warm water, not more. Heating drives some NH₃ out of the water.",
+          dissolved: "That is the NH₃ still dissolved at {end} °C. Read the Gas escaped (g) row.",
+          added: "That is all of the NH₃ you added. Only the amount above the solubility at {end} °C escapes."
+        },
+        explanation: "At {start} °C the solubility of NH₃ is {startSol} g per 100 g of water, so all {added} g dissolve. At {end} °C it is only {endSol} g, so {dissolved} g stay dissolved and {right} g of gas escape. Faster moving gas particles escape warm water more easily."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="solutions-lab"]'), i18n;
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
+  if (!i18n) return;
+  i18n.configure(copy);
 }());
