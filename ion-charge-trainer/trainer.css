@@ -81,3 +81,10 @@
   .zsa-ict .zsa-track-pips {min-height:12px;}
   .zsa-ict .zsa-progress {line-height:1.4;}
 }
+/* Space held while the trainer fills these in, after the page has painted, so the options, About section and footer
+   below do not jump down (heights measured at each layout; the Spanish table is 22 px taller at 900 px and up). */
+.zsa-ict-element:empty {min-height:65px;}
+.zsa-table-wrap #zsa-ict-table:empty {min-height:171px;}
+.zsa-ict .zsa-work:empty {min-height:220px;}
+@media(min-width:600px) {.zsa-ict-element:empty {min-height:155px;}.zsa-table-wrap #zsa-ict-table:empty {min-height:237px;}.zsa-ict .zsa-work:empty {min-height:160px;}}
+@media(min-width:900px) {.zsa-ict-element:empty {min-height:241px;}}

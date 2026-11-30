@@ -29,7 +29,7 @@ shared/
   zsa-codes.js             completion codes: activity registry, writing and reading codes
   zsa-about.css            styles for "About this activity" on each activity page (a short intro and related lesson links, written into the page)
   fonts/InterVariable.woff2, Inter-OFL.txt
-ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.4 (element card with a Bohr model that follows each step, and a progress track)
+ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.5 (element card with a Bohr model that follows each step, and a progress track)
 ionic-formula-builder/     Redirect only: the retired Ionic Formula Builder now sends visitors to ionic-reactions/
 ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction families, ionic product formulas, automatic balance checks and fullscreen practice)
 periodic-table/            Periodic Table reference, v1.3.2 (data built by periodic-table/tools/build-data.js)
