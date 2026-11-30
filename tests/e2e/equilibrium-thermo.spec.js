@@ -41,6 +41,17 @@ test('equilibrium has its own branded page, instructions, sharing and working si
   await checkMobile(page);expect(errors).toEqual([]);
 });
 
+test('equilibrium starts paused with a Play button when the device asks for reduced motion',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});await page.clock.install();
+  await page.goto('/equilibrium-lab/');
+  await expect(page.locator('#pause')).toHaveText('Play');await expect(page.locator('#explanation')).toContainText('less motion');
+  await page.clock.runFor(3000);
+  await page.locator('#eq-step').click();await expect(page.locator('#pause')).toHaveText('Resume');
+  await page.locator('#pause').click();await expect(page.locator('#pause')).toHaveText('Pause');
+  await page.locator('#reset-eq').click();await expect(page.locator('#pause')).toHaveText('Play');
+  await page.goto('/equilibrium-lab/?lang=es');await expect(page.locator('#pause')).toHaveText('Reproducir');
+});
+
 test('calorimetry has its own branded page and both experiments work',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.clock.install();
   await page.goto('/calorimetry-lab/');await checkHeader(page,'calorimetry-lab','Calorimetry & Enthalpy Lab');
