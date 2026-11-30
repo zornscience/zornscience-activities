@@ -4194,6 +4194,22 @@ Shared Lab check labels word for word. flame readout = lectura de la llama; tray
 
 Shared Lab check labels word for word. Lab words: Presión P, Temperatura T, Cantidad de gas n, lectura de V / P, se mantienen fijos, Ley de Boyle / Charles / Gay-Lussac / Avogadro. number box = casilla; press Enter = presiona Enter; upside-down ratio = relación invertida; title Two changes in a row = Dos cambios seguidos. No new science terms.
 
+### Kinetics and Collision Theory Sandbox Lab check (kinetics-lab 1.2.0)
+
+Shared Lab check labels word for word. share of collisions = fracción de colisiones (existing term); the energy text under the charts = el texto de energía bajo las gráficas; click the Temperature label = haz clic en la etiqueta Temperatura; End / Home key = tecla Fin (End) / tecla Inicio (Home) (as in equilibrium-lab); Right arrow key = tecla de flecha hacia la derecha; slider reads = el control deslizante marque; high-energy tail = cola de alta energía (the lab's own word). No new science terms.
+
+### Limiting Reactant Visualizer Lab check (limiting-reactant 1.2.0)
+
+Shared Lab check labels word for word. reactivo limitante, en exceso, sobrante (Sobrante: 1 mol de N₂), relación molar, coeficiente, fila Después / Cambio, etiqueta limitante, línea de estado; the lab's buttons Antes de reaccionar, Reaccionar todo, Reacción detenida. No new science terms.
+
+### Solutions Lab check (solutions-lab 1.1.0)
+
+Shared Lab check labels word for word; the restart button uses its own key, "Lab check: Start over" = Empezar de nuevo, because the lab's own Start over is Volver a empezar. Names follow the lab: Colocar la navecilla de pesaje y tarar, Fijar la masa, Transferir el soluto al matraz, Agregar un poco de agua y agitar, Chorro grande, Una gota, Tapar e invertir para mezclar, Molaridad (M), Volumen (L), Medir 1.00 L de agua en su lugar, Medir y transferir V₁, Moles antes, Agregar 10 g, Masa agregada (g), Cristales formados (g), Gas liberado (g), Enfriar suavemente (sin cristales). Slider = el control deslizante. Plain wording: marca, más diluida, cristalizan. No new science terms.
+
+### Virtual Titration Simulator Lab check (titration-lab 1.2.0)
+
+Shared Lab check labels word for word. the pink endpoint = el punto final rosa; The ratio is upside down. = La relación está invertida.; a pOH mix-up = una confusión con el pOH. Lab words for buttons, the Indicator menu and Key points as in the lab. No new science terms.
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.
