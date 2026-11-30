@@ -110,27 +110,57 @@
     }
     $("status").textContent = status;
   }
+  // The population bar: the share of dark and light adults at the start of the shown generation. The counts line under the
+  // scene says the same in words, so the bar is hidden from screen readers.
+  function paintBar(run, row, play) {
+    const host = $("popbar"); host.replaceChildren();
+    if (!row) { host.hidden = true; return; }
+    host.hidden = false;
+    const total = run.settings.size, darkW = Math.round(480 * row.dark / total);
+    const bar = svg("svg", {viewBox: "0 0 480 34", "aria-hidden": "true", focusable: "false"}, host);
+    svg("rect", {x: 0, y: 6, width: 480, height: 22, rx: 11, class: "zsa-nsl-bar-light"}, bar);
+    if (darkW > 0) svg("rect", {x: 0, y: 6, width: darkW, height: 22, rx: 11, class: "zsa-nsl-bar-dark" + (play ? " zsa-nsl-grow" : "")}, bar);
+    svg("text", {x: 12, y: 22, "font-size": 13, class: "zsa-nsl-bar-text-dark"}, bar, t("{percent}% dark", {percent: row.percentDark}));
+  }
+  let lastPlayed = "";
   function paintScene() {
     const run = current(), row = run ? last(run) : null;
     const lightGround = row && row.ground === "light";
     const description = t(lightGround ? "Light ground with long dark cracks. Solid oval dark beetles and striped, pointed light beetles." : "Dark ground with short pale cracks. Solid oval dark beetles and striped, pointed light beetles.");
     const scene = drawing($("scene"), 480, 260, description);
     svg("rect", {x: 0, y: 0, width: 480, height: 260, rx: 12, class: lightGround ? "zsa-nsl-soil-light" : "zsa-nsl-soil-dark"}, scene);
+    // Ground texture: pebbles first, then the cracks, so both colors read against either soil.
+    for (let i = 0; i < 46; i++) {
+      const px = 6 + (i * 97) % 468, py = 6 + (i * 59) % 248, pr = 1.4 + (i % 4) * 0.6;
+      svg("ellipse", {cx: px, cy: py, rx: pr * 1.4, ry: pr, class: lightGround ? "zsa-nsl-pebble-light" : "zsa-nsl-pebble-dark"}, scene);
+    }
     for (let i = 0; i < 36; i++) {
       const x = 8 + (i * 67) % 455, y = 8 + (i * 41) % 241;
       svg("path", {d: "M" + x + " " + y + "l" + (lightGround ? "14 5 7 -5" : "4 3 3 -3"), stroke: lightGround ? "#334155" : "#eef4ff", "stroke-width": 1.5, fill: "none"}, scene);
     }
+    // The generation just drawn plays its short payoff animation once; repainting the same generation does not replay it.
+    const key = run && row ? run.index + ":" + row.generation : "";
+    const play = !!key && key !== lastPlayed;
+    lastPlayed = key;
     const n = row ? Math.min(40, run.settings.size) : 2;
     const dark = row ? Math.round(n * row.dark / run.settings.size) : 1;
     for (let i = 0; i < n; i++) {
       const group = svg("g", {transform: "translate(" + (28 + i % 8 * 60) + " " + (28 + Math.floor(i / 8) * 50) + ")"}, scene);
-      svg("path", {d: "M-9 -4L-16 -9M-10 1H-18M-9 6L-16 12M9 -4L16 -9M10 1H18M9 6L16 12", stroke: i < dark ? "white" : "#0b2a5b", "stroke-width": 2}, group);
-      if (i < dark) svg("ellipse", {rx: 10, ry: 14, class: "zsa-nsl-dark", "stroke-width": 2}, group);
-      else {
-        svg("path", {d: "M0 -16Q19 0 0 16Q-19 0 0 -16Z", class: "zsa-nsl-light", "stroke-width": 2}, group);
-        svg("path", {d: "M-5 -6H5M-8 0H8M-5 6H5", stroke: "#0b2a5b", "stroke-width": 2}, group);
+      const body = svg("g", {class: play ? "zsa-nsl-pop zsa-nsl-d" + (i % 8) : ""}, group);
+      svg("ellipse", {cx: 1, cy: 15, rx: 11, ry: 3, class: "zsa-nsl-shadow"}, body);
+      svg("path", {d: "M-9 -4L-16 -9M-10 1H-18M-9 6L-16 12M9 -4L16 -9M10 1H18M9 6L16 12", stroke: lightGround ? "#0b2a5b" : "#ffffff", "stroke-width": 2, "stroke-linecap": "round"}, body);
+      svg("path", {d: "M-3 -15Q-6 -22 -9 -21M3 -15Q6 -22 9 -21", stroke: lightGround ? "#0b2a5b" : "#ffffff", "stroke-width": 1.5, fill: "none", "stroke-linecap": "round"}, body);
+      if (i < dark) {
+        svg("ellipse", {rx: 10, ry: 14, class: "zsa-nsl-dark", "stroke-width": 2}, body);
+        svg("path", {d: "M0 -12V13", stroke: "white", "stroke-width": 1.2}, body);
+        svg("ellipse", {cx: -3.5, cy: -5, rx: 2.2, ry: 4, class: "zsa-nsl-sheen"}, body);
+      } else {
+        svg("path", {d: "M0 -16Q19 0 0 16Q-19 0 0 -16Z", class: "zsa-nsl-light", "stroke-width": 2}, body);
+        svg("path", {d: "M-5 -6H5M-8 0H8M-5 6H5", stroke: "#0b2a5b", "stroke-width": 2}, body);
       }
+      svg("circle", {cy: -15, r: 4.2, class: i < dark ? "zsa-nsl-dark" : "zsa-nsl-light", "stroke-width": 1.8}, body);
     }
+    paintBar(run, row, play);
     $("counts").textContent = row ? t("Generation {generation}: {dark} dark, {light} light. {percent}% dark.", {generation: row.generation, dark: row.dark, light: row.light, percent: row.percentDark}) : t("No run yet. Choose a prediction and start.");
     $("scene-text").textContent = description + " " + t(row && run.settings.size <= 40 ? "Each symbol represents one beetle." : "Symbols are a sample of the population. Use the counts for exact totals.");
   }
