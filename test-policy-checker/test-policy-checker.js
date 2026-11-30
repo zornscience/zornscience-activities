@@ -42,15 +42,16 @@
     es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]};
 
   // One object per school, from the compact rows in data.js.
-  var schools = data.schools.map(function (r) {
-    return {state: r[0], name: r[1], campus: r[2], policy: r[3], tests: es ? r[5] : r[4], exception: es ? r[7] : r[6],
+  var schools = data.schools.map(function (r, i) {
+    return {i: i, state: r[0], name: r[1], campus: r[2], policy: r[3], tests: es ? r[5] : r[4], exception: es ? r[7] : r[6],
       url: r[8], checked: r[9], verified: r[10] === 1, cycle: r[11], only: r[12], key: fold(r[1])};
   });
   var byState = {};
   Object.keys(data.states).forEach(function (s) { byState[s] = []; });
   schools.forEach(function (s) { byState[s.state].push(s); });
   function stateName(code) { return data.states[code][es ? 1 : 0]; }
-  var codes = Object.keys(data.states).sort(function (a, b) { return stateName(a).localeCompare(stateName(b), es ? "es" : "en"); });
+  var collator = new Intl.Collator(es ? "es" : "en");
+  var codes = Object.keys(data.states).sort(function (a, b) { return collator.compare(stateName(a), stateName(b)); });
 
   function fold(text) { return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
   function date(iso) {
@@ -72,12 +73,14 @@
   if (data.states[startState]) view.state = startState;
   if (POLICIES.indexOf(params.get("policy")) >= 0) view.policy = params.get("policy");
   view.q = (params.get("q") || "").slice(0, 80);
+  // The address is replaced only when the view changes (browsers limit how often a page may replace it).
   function syncUrl() {
     var p = new URLSearchParams(window.location.search);
     ["state", "policy", "q"].forEach(function (k) { p.delete(k); });
     if (view.q) p.set("q", view.q); else if (view.state) p.set("state", view.state);
     if (view.policy !== "all") p.set("policy", view.policy);
     var query = p.toString();
+    if (query === window.location.search.replace(/^\?/, "")) return;
     try { window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash); } catch (err) { /* a sandboxed frame may refuse */ }
   }
   // ?from= adds a back link to the lesson, for https://zornscience.org/ pages only.
@@ -109,14 +112,19 @@
   search.value = view.q;
   select.addEventListener("change", function () { choose(select.value || null, false); });
   filter.addEventListener("change", function () { view.policy = filter.value; render(true); });
-  // Typing updates the list at once; the result is announced once typing pauses, not on every key.
-  var announceTimer = null;
+  // Typing updates the list once the keys pause for 150 ms, not on every key. The result is announced, and the
+  // address updated, once typing pauses for longer.
+  var searchTimer = null, announceTimer = null;
   search.addEventListener("input", function () {
     view.q = search.value.trim().slice(0, 80);
     if (view.q) view.state = null;
-    render(false);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { render(false, true); }, 150);
     clearTimeout(announceTimer);
-    announceTimer = setTimeout(function () { if (view.q) live.textContent = $("results-title").textContent; }, 700);
+    announceTimer = setTimeout(function () {
+      syncUrl();
+      if (view.q) live.textContent = $("results-title").textContent;
+    }, 700);
   });
   root.querySelector("#zsa-tpc-controls").addEventListener("submit", function (e) { e.preventDefault(); });
 
@@ -166,12 +174,12 @@
     svg.appendChild(g);
   });
   $("map").appendChild(svg);
-  // Hawaii's islands are too small to tap one by one: an invisible box around them takes the click.
-  ["HI"].forEach(function (code) {
-    var box = shapes[code].querySelector("path").getBBox(), hit = document.createElementNS(SVG, "rect");
+  // Hawaii's islands are too small to tap one by one: an invisible box around them (from map.js) takes the click.
+  order.filter(function (c) { return map.states[c].hit; }).forEach(function (code) {
+    var box = map.states[code].hit, hit = document.createElementNS(SVG, "rect");
     hit.setAttribute("class", "zsa-tpc-hit");
-    hit.setAttribute("x", box.x - 6); hit.setAttribute("y", box.y - 6);
-    hit.setAttribute("width", box.width + 12); hit.setAttribute("height", box.height + 12);
+    hit.setAttribute("x", box[0]); hit.setAttribute("y", box[1]);
+    hit.setAttribute("width", box[2]); hit.setAttribute("height", box[3]);
     shapes[code].insertBefore(hit, shapes[code].firstChild);
   });
   var smalls = $("small");
@@ -222,8 +230,12 @@
   function matches(s) { return view.policy === "all" || s.policy === view.policy; }
   function shade(n) { return n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4; }
 
+  // The map shows only the chosen state and policy, so it is redrawn only when one of them changes.
+  var drawnMap = null;
   function renderMap() {
     var filtering = view.policy !== "all";
+    if (drawnMap === view.state + " " + view.policy) return;
+    drawnMap = view.state + " " + view.policy;
     $("shade-note").hidden = !filtering;
     order.forEach(function (code) {
       var list = byState[code], g = shapes[code];
@@ -245,7 +257,14 @@
     });
   }
 
+  // Each school's card is built once (with or without its state) and reused by later lists.
+  var cards = {};
   function card(s, showState) {
+    var id = s.i + (showState ? "s" : "");
+    if (!cards[id]) cards[id] = buildCard(s, showState);
+    return cards[id];
+  }
+  function buildCard(s, showState) {
     var li = node("li", "zsa-tpc-school");
     li.appendChild(node("h3", "", s.name));
     var tags = node("p", "zsa-tpc-tags");
@@ -290,19 +309,21 @@
     return p;
   }
 
-  function render(announce) {
+  // laterUrl: typing in the search box updates the address itself once typing pauses.
+  function render(announce, laterUrl) {
+    clearTimeout(searchTimer);
     select.value = view.state || "";
     renderMap();
     var title = $("results-title"), status = $("results-status"), list = $("list"), extra = $("results-summary");
-    list.textContent = ""; extra.textContent = ""; status.textContent = "";
-    var heading, shown;
+    extra.textContent = ""; status.textContent = "";
+    var heading, shown, items = [];
     if (view.q) {
       var words = fold(view.q).split(" ").filter(Boolean);
       var found = schools.filter(function (s) { return words.every(function (w) { return s.key.indexOf(w) >= 0; }); });
       shown = found.filter(matches);
       heading = shown.length === 0 ? t("No school matches “{q}”. Try one word of the name, such as State or Tech.", {q: view.q}) :
         t(shown.length === 1 ? "1 school matches “{q}”" : "{n} schools match “{q}”", {n: shown.length, q: view.q});
-      shown.forEach(function (s) { list.appendChild(card(s, true)); });
+      items = shown.map(function (s) { return card(s, true); });
     } else if (view.state) {
       var all = byState[view.state], name = stateName(view.state);
       shown = all.filter(matches);
@@ -312,20 +333,21 @@
           t("None of the public universities in {state} have this policy: {policy}.", {state: name, policy: t(LABEL[view.policy])});
       }
       extra.appendChild(summary(all));
-      shown.forEach(function (s) { list.appendChild(card(s, false)); });
+      items = shown.map(function (s) { return card(s, false); });
     } else {
       heading = t("Choose a state on the map or from the list, or search for a school.");
       status.textContent = t("{n} public universities in the 50 states and Washington, DC, checked {date}.", {n: schools.length, date: date(data.checked)});
       if (view.policy !== "all") {
         shown = schools.filter(matches);
         heading = t("{n} schools in all states have this policy: {policy}", {n: shown.length, policy: t(LABEL[view.policy])});
-        shown.forEach(function (s) { list.appendChild(card(s, true)); });
+        items = shown.map(function (s) { return card(s, true); });
       }
     }
+    list.replaceChildren.apply(list, items);
     title.textContent = heading;
-    list.hidden = !list.children.length;
+    list.hidden = !items.length;
     if (announce) live.textContent = heading + (status.textContent ? " " + status.textContent : "");
-    syncUrl();
+    if (!laterUrl) syncUrl();
   }
   render(false);
 }());
