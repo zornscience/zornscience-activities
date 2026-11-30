@@ -146,8 +146,7 @@
     const dark = row ? Math.round(n * row.dark / run.settings.size) : 1;
     for (let i = 0; i < n; i++) {
       const group = svg("g", {transform: "translate(" + (28 + i % 8 * 60) + " " + (28 + Math.floor(i / 8) * 50) + ")"}, scene);
-      const body = svg("g", {class: play ? "zsa-nsl-pop" : ""}, group);
-      body.style.animationDelay = play ? (i * 12) + "ms" : "";
+      const body = svg("g", {class: play ? "zsa-nsl-pop zsa-nsl-d" + (i % 8) : ""}, group);
       svg("ellipse", {cx: 1, cy: 15, rx: 11, ry: 3, class: "zsa-nsl-shadow"}, body);
       svg("path", {d: "M-9 -4L-16 -9M-10 1H-18M-9 6L-16 12M9 -4L16 -9M10 1H18M9 6L16 12", stroke: lightGround ? "#0b2a5b" : "#ffffff", "stroke-width": 2, "stroke-linecap": "round"}, body);
       svg("path", {d: "M-3 -15Q-6 -22 -9 -21M3 -15Q6 -22 9 -21", stroke: lightGround ? "#0b2a5b" : "#ffffff", "stroke-width": 1.5, fill: "none", "stroke-linecap": "round"}, body);
