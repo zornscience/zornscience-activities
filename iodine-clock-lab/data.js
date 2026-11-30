@@ -2,11 +2,6 @@
   "use strict";
   // Iodine Clock Lab: every English string with its Mexican Spanish translation. English is the default and the
   // fallback. Formulas, numbers, units and decimal points stay exactly as written. Each sentence is one full template.
-  var root = document.querySelector('[data-zsa-activity="iodine-clock-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Iodine Clock Lab", es:{
   // Header, share panel and share text
   "Iodine Clock Lab": "Laboratorio del reloj de yodo",
@@ -154,7 +149,175 @@
   "Investigate:": "Investiga:",
   "start a new trial and change one condition. The temperature investigation fixes Solution A at 0.025 M. In the challenge, aim for a 20.0 s endpoint within ±1.0 s.": "inicia un nuevo ensayo y cambia una sola condición. La investigación de temperatura fija la solución A en 0.025 M. En el reto, busca un punto final a los 20.0 s con un margen de ±1.0 s.",
   "This simulation has no data-entry areas. Use your class handout separately if assigned.": "Esta simulación no tiene espacios para registrar datos. Si te la asignaron, usa aparte la hoja de trabajo del laboratorio de tu clase.",
-  "Real-lab safety: potassium iodate is harmful if swallowed and irritating to body tissues; sodium metabisulfite is an irritant. Avoid skin and eye contact. Follow your teacher’s handling and disposal directions. Simulated timing is illustrative.": "Seguridad en el laboratorio real: el yodato de potasio es dañino si se ingiere e irrita los tejidos del cuerpo; el metabisulfito de sodio es irritante. Evita el contacto con la piel y los ojos. Sigue las indicaciones de tu docente para manejar y desechar los reactivos. Los tiempos simulados son ilustrativos."
+  "Real-lab safety: potassium iodate is harmful if swallowed and irritating to body tissues; sodium metabisulfite is an irritant. Avoid skin and eye contact. Follow your teacher’s handling and disposal directions. Simulated timing is illustrative.": "Seguridad en el laboratorio real: el yodato de potasio es dañino si se ingiere e irrita los tejidos del cuerpo; el metabisulfito de sodio es irritante. Evita el contacto con la piel y los ojos. Sigue las indicaciones de tu docente para manejar y desechar los reactivos. Los tiempos simulados son ilustrativos.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, the questions asked in questions 2 to 5 (the lab's own button names)
+  "Press Measure KIO₃, Add DI water, then Add B & start clock. What does the stopwatch show at the blue endpoint?":
+    "Presiona Medir KIO₃, Agregar agua desionizada y luego Agregar B e iniciar el reloj. ¿Qué marca el cronómetro en el punto final azul?",
+  "Press Measure KIO₃, Add DI water, Condition Solution A, then Add B & start clock. What does the stopwatch show at the blue endpoint?":
+    "Presiona Medir KIO₃, Agregar agua desionizada, Acondicionar la solución A y luego Agregar B e iniciar el reloj. ¿Qué marca el cronómetro en el punto final azul?",
+  "Press Measure KIO₃, Add DI water, Condition Solution A, then Add B & start clock. When Solution B has been added, what does the thermometer show?":
+    "Presiona Medir KIO₃, Agregar agua desionizada, Acondicionar la solución A y luego Agregar B e iniciar el reloj. Cuando ya se agregó la solución B, ¿qué marca el termómetro?",
+  "Press Measure KIO₃, Add DI water, then Add B & start clock. How far from the {target} s target does the status line say the clock stopped?":
+    "Presiona Medir KIO₃, Agregar agua desionizada y luego Agregar B e iniciar el reloj. Según el mensaje de estado, ¿qué tan lejos de la meta de {target} s se detuvo el reloj?",
+  // Lab check, question 1
+  "Diluting the stock": "Diluir la solución concentrada",
+  "Look at [KIO₃] in Solution A. What does the lab show?": "Mira [KIO₃] en la solución A. ¿Qué muestra el laboratorio?",
+  "That is the stock, before any DI water. Solution A is made up to 16.0 mL, so the concentration is lower.":
+    "Esa es la solución concentrada, antes de agregar agua desionizada. La solución A se completa hasta 16.0 mL, así que la concentración es menor.",
+  "That is the concentration after Solution B is added, but the readout is for Solution A before B. Read [KIO₃] in Solution A.":
+    "Esa es la concentración después de agregar la solución B, pero la lectura es de la solución A antes de B. Lee [KIO₃] en la solución A.",
+  "That divides by the volume of water, {water} mL, instead of the total volume of Solution A, 16.0 mL. Use M₁V₁ = M₂V₂ with the final volume.":
+    "Eso divide entre el volumen de agua, {water} mL, en lugar del volumen total de la solución A, 16.0 mL. Usa M₁V₁ = M₂V₂ con el volumen final.",
+  "M₁V₁ = M₂V₂ gives ({stock} M)({v1} mL) / (16.0 mL) = {right} M. The same moles of KIO₃ are spread over 16.0 mL.":
+    "M₁V₁ = M₂V₂ da ({stock} M)({v1} mL) / (16.0 mL) = {right} M. Los mismos moles de KIO₃ se reparten en 16.0 mL.",
+  // Lab check, question 2
+  "Less iodate, longer wait": "Menos yodato, más espera",
+  "That is the time with {v0} mL of stock. Check the volume you set. Less KIO₃ changes the time.":
+    "Ese es el tiempo con {v0} mL de solución concentrada. Revisa el volumen que pusiste. Menos KIO₃ cambia el tiempo.",
+  "Less KIO₃ means a slower clock, not a faster one. Run the trial and read the stopwatch.":
+    "Menos KIO₃ hace que el reloj sea más lento, no más rápido. Haz el ensayo y lee el cronómetro.",
+  "The time is inversely proportional to the concentration, not to its square. Half the KIO₃ doubles the time, it does not quadruple it.":
+    "El tiempo es inversamente proporcional a la concentración, no a su cuadrado. La mitad de KIO₃ duplica el tiempo, no lo cuadruplica.",
+  "The time is inversely proportional to the KIO₃ concentration. {v1} mL is half of {v0} mL, so the time is twice {same} s, which is {right} s.":
+    "El tiempo es inversamente proporcional a la concentración de KIO₃. {v1} mL es la mitad de {v0} mL, así que el tiempo es el doble de {same} s, es decir, {right} s.",
+  // Lab check, question 3
+  "A warm bath": "Un baño tibio",
+  "That is the room-temperature time. Check that you pressed Warm bath and conditioned Solution A before mixing.":
+    "Ese es el tiempo a temperatura ambiente. Revisa que hayas presionado Baño tibio y acondicionado la solución A antes de mezclar.",
+  "Solution B is added at 22 °C, so the mixture is much cooler than the {hot} °C bath. A simple doubling rule for the whole {rise} °C overestimates the speed. Read the stopwatch.":
+    "La solución B se agrega a 22 °C, así que la mezcla queda mucho más fría que el baño de {hot} °C. Una regla simple de duplicación aplicada a los {rise} °C completos sobrestima la rapidez. Lee el cronómetro.",
+  "A warmer solution reacts faster, so the time gets shorter, not longer.":
+    "Una solución más caliente reacciona más rápido, así que el tiempo se acorta, no se alarga.",
+  "Solution A is conditioned at {hot} °C, but Solution B starts at 22 °C, so the mixture starts at {mix} °C. That is still warmer than room temperature, so the clock is faster: {right} s instead of {same} s.":
+    "La solución A se acondiciona a {hot} °C, pero la solución B empieza a 22 °C, así que la mezcla empieza a {mix} °C. Eso sigue siendo más caliente que la temperatura ambiente, así que el reloj es más rápido: {right} s en lugar de {same} s.",
+  // Lab check, question 4
+  "An ice bath and mixing": "Un baño de hielo y la mezcla",
+  "That is Solution A before mixing. Solution B is at 22 °C and warms the mixture. Read the thermometer after Add B.":
+    "Esa es la solución A antes de mezclar. La solución B está a 22 °C y calienta la mezcla. Lee el termómetro después de agregar B.",
+  "That is the simple average of {cold} and 22 °C. Solution A is 16.0 mL and Solution B is only 6.4 mL, so weight by volume.":
+    "Ese es el promedio simple de {cold} y 22 °C. La solución A tiene 16.0 mL y la solución B solo 6.4 mL, así que haz un promedio ponderado por volumen.",
+  "That weights the volumes the wrong way. The larger volume is the cold Solution A, so the mixture is closer to {cold} °C.":
+    "Eso pondera los volúmenes al revés. El volumen mayor es el de la solución A fría, así que la mezcla queda más cerca de {cold} °C.",
+  "T = [(16.0 mL)({cold} °C) + (6.4 mL)(22 °C)] / (22.4 mL) = {right} °C. Most of the mixture is cold Solution A.":
+    "T = [(16.0 mL)({cold} °C) + (6.4 mL)(22 °C)] / (22.4 mL) = {right} °C. La mayor parte de la mezcla es la solución A fría.",
+  // Lab check, question 5 (each choice starts the way the lab's status line does)
+  "{right} s early": "Llegó {right} s antes",
+  "{late} s late": "Llegó {late} s tarde",
+  "{stopwatch} s early": "Llegó {stopwatch} s antes",
+  "{baseline} s early": "Llegó {baseline} s antes",
+  "Check the stopwatch. If it stopped below {target} s, the clock was early, not late. More KIO₃ makes the clock faster.":
+    "Revisa el cronómetro. Si se detuvo antes de los {target} s, el reloj llegó antes, no tarde. Más KIO₃ hace que el reloj sea más rápido.",
+  "That is the stopwatch time. The status line gives the miss, which is the target minus the stopwatch.":
+    "Ese es el tiempo del cronómetro. El mensaje de estado da la diferencia, que es la meta menos el tiempo del cronómetro.",
+  "That compares with the {base} s time for {v0} mL. Compare with the {target} s target.":
+    "Eso compara con el tiempo de {base} s para {v0} mL. Compara con la meta de {target} s.",
+  "More KIO₃ shortens the time. {vol} mL stops the clock at {stopwatch} s, which is {right} s early. Time × volume is constant ({base} s × {v0} mL), so for {target} s try {v} mL.":
+    "Más KIO₃ acorta el tiempo. Con {vol} mL el reloj se detiene a los {stopwatch} s, es decir, {right} s antes. El tiempo × volumen es constante ({base} s × {v0} mL), así que para {target} s prueba con {v} mL."
 }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js) and its number
+  // formats ([KIO₃] in Solution A to four decimals, the thermometer to one, the stopwatch and status line to two), so no
+  // answer is written here. setup is what Set up the lab puts in the controls (the zsa-ic:request-lab event in lab.js):
+  // the investigation tab, the stock volume (concentration and challenge) or the bath (temperature, where the lab fixes
+  // 4.0 mL of stock). base is the lab's reference trial, 4.0 mL of stock at room temperature, and target is the
+  // challenge's 20.0 s. The question ids and titles are also the completion code's stat keys and labels
+  // (shared/zsa-codes.js, IOLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    base: {volume: 4, temp: 22},
+    target: 20,
+    questions: [
+      {id: "dilution", title: "Diluting the stock", setup: {mode: "concentration", volume: 2},
+        question: "Look at [KIO₃] in Solution A. What does the lab show?",
+        choices: [["right", "{right} M", null], ["stock", "{stock} M", "stock"], ["mixed", "{mixed} M", "mixed"], ["ratio", "{ratio} M", "ratio"]],
+        feedback: {
+          stock: "That is the stock, before any DI water. Solution A is made up to 16.0 mL, so the concentration is lower.",
+          mixed: "That is the concentration after Solution B is added, but the readout is for Solution A before B. Read [KIO₃] in Solution A.",
+          ratio: "That divides by the volume of water, {water} mL, instead of the total volume of Solution A, 16.0 mL. Use M₁V₁ = M₂V₂ with the final volume."
+        },
+        explanation: "M₁V₁ = M₂V₂ gives ({stock} M)({v1} mL) / (16.0 mL) = {right} M. The same moles of KIO₃ are spread over 16.0 mL."},
+      {id: "half", title: "Less iodate, longer wait", setup: {mode: "concentration", volume: 2},
+        question: "Press Measure KIO₃, Add DI water, then Add B & start clock. What does the stopwatch show at the blue endpoint?",
+        choices: [["right", "{right} s", null], ["same", "{same} s", "same"], ["faster", "{faster} s", "faster"], ["square", "{square} s", "square"]],
+        feedback: {
+          same: "That is the time with {v0} mL of stock. Check the volume you set. Less KIO₃ changes the time.",
+          faster: "Less KIO₃ means a slower clock, not a faster one. Run the trial and read the stopwatch.",
+          square: "The time is inversely proportional to the concentration, not to its square. Half the KIO₃ doubles the time, it does not quadruple it."
+        },
+        explanation: "The time is inversely proportional to the KIO₃ concentration. {v1} mL is half of {v0} mL, so the time is twice {same} s, which is {right} s."},
+      {id: "warm", title: "A warm bath", setup: {mode: "temperature", temp: 45},
+        question: "Press Measure KIO₃, Add DI water, Condition Solution A, then Add B & start clock. What does the stopwatch show at the blue endpoint?",
+        choices: [["right", "{right} s", null], ["same", "{same} s", "same"], ["rule", "{rule} s", "rule"], ["slower", "{slower} s", "slower"]],
+        feedback: {
+          same: "That is the room-temperature time. Check that you pressed Warm bath and conditioned Solution A before mixing.",
+          rule: "Solution B is added at 22 °C, so the mixture is much cooler than the {hot} °C bath. A simple doubling rule for the whole {rise} °C overestimates the speed. Read the stopwatch.",
+          slower: "A warmer solution reacts faster, so the time gets shorter, not longer."
+        },
+        explanation: "Solution A is conditioned at {hot} °C, but Solution B starts at 22 °C, so the mixture starts at {mix} °C. That is still warmer than room temperature, so the clock is faster: {right} s instead of {same} s."},
+      {id: "ice", title: "An ice bath and mixing", setup: {mode: "temperature", temp: 5},
+        question: "Press Measure KIO₃, Add DI water, Condition Solution A, then Add B & start clock. When Solution B has been added, what does the thermometer show?",
+        choices: [["right", "{right} °C", null], ["cold", "{cold} °C", "cold"], ["avg", "{avg} °C", "avg"], ["swapped", "{swapped} °C", "swapped"]],
+        feedback: {
+          cold: "That is Solution A before mixing. Solution B is at 22 °C and warms the mixture. Read the thermometer after Add B.",
+          avg: "That is the simple average of {cold} and 22 °C. Solution A is 16.0 mL and Solution B is only 6.4 mL, so weight by volume.",
+          swapped: "That weights the volumes the wrong way. The larger volume is the cold Solution A, so the mixture is closer to {cold} °C."
+        },
+        explanation: "T = [(16.0 mL)({cold} °C) + (6.4 mL)(22 °C)] / (22.4 mL) = {right} °C. Most of the mixture is cold Solution A."},
+      {id: "challenge", title: "Beat the 20-second clock", setup: {mode: "challenge", volume: 8},
+        question: "Press Measure KIO₃, Add DI water, then Add B & start clock. How far from the {target} s target does the status line say the clock stopped?",
+        choices: [["right", "{right} s early", null], ["late", "{late} s late", "late"], ["stopwatch", "{stopwatch} s early", "stopwatch"], ["baseline", "{baseline} s early", "baseline"]],
+        feedback: {
+          late: "Check the stopwatch. If it stopped below {target} s, the clock was early, not late. More KIO₃ makes the clock faster.",
+          stopwatch: "That is the stopwatch time. The status line gives the miss, which is the target minus the stopwatch.",
+          baseline: "That compares with the {base} s time for {v0} mL. Compare with the {target} s target."
+        },
+        explanation: "More KIO₃ shortens the time. {vol} mL stops the clock at {stopwatch} s, which is {right} s early. Time × volume is constant ({base} s × {v0} mL), so for {target} s try {v} mL."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="iodine-clock-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());

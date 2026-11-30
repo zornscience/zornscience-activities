@@ -2,11 +2,6 @@
   "use strict";
   // Electrochemistry Cell Builder: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Formulas, symbols, charges, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="electrochemistry-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Electrochemistry Cell Builder", es:{
   // Header, instructions and share
   "Electrochemistry Cell Builder": "Constructor de celdas electroquímicas",
@@ -147,8 +142,173 @@
   "<strong>{events} / 12</strong> events": "<strong>{events} / 12</strong> eventos",
   "<strong>{n}</strong> e⁻ transferred": "<strong>{n}</strong> e⁻ transferidos",
   "<strong>{n}</strong> {metal} atoms lost": "<strong>{n}</strong> átomos de {metal} perdidos",
-  "<strong>{n}</strong> {metal} atoms deposited": "<strong>{n}</strong> átomos de {metal} depositados"
+  "<strong>{n}</strong> {metal} atoms deposited": "<strong>{n}</strong> átomos de {metal} depositados",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "Cell voltage": "Voltaje de la celda",
+  "What does the voltmeter read for the zinc / silver cell? ({anode}: {eAnode} V, {cathode}: {eCathode} V)":
+    "¿Qué marca el voltímetro en la celda de zinc / plata? ({anode}: {eAnode} V, {cathode}: {eCathode} V)",
+  "E° is cathode minus anode. In a galvanic cell the result is positive. Check which metal has the higher reduction potential.":
+    "E° es el potencial del cátodo menos el del ánodo. En una celda galvánica el resultado es positivo. Revisa qué metal tiene el mayor potencial de reducción.",
+  "You added the two potentials. Subtract: E°cell = E°cathode − E°anode.":
+    "Sumaste los dos potenciales. Réstalos: E°celda = E°cátodo − E°ánodo.",
+  "Potentials are not multiplied by the number of electrons or by coefficients. Use the table values once.":
+    "Los potenciales no se multiplican por el número de electrones ni por los coeficientes. Usa una sola vez los valores de la tabla.",
+  "E°cell = E°cathode − E°anode = ({eCathode}) − ({eAnode}) = {right} V. {cathode} is the cathode and {anode} is the anode.":
+    "E°celda = E°cátodo − E°ánodo = ({eCathode}) − ({eAnode}) = {right} V. {cathode} es el cátodo y {anode} es el ánodo.",
+  // Lab check, question 2
+  "Anode and cathode": "Ánodo y cátodo",
+  "Read the labels on the two beakers. Which metal is the anode, and what sign does the lab show for it?":
+    "Lee las etiquetas de los dos vasos de precipitados. ¿Qué metal es el ánodo y qué signo le muestra el laboratorio?",
+  "The metal with the lower reduction potential is oxidized, and oxidation happens at the anode. Compare {eAnode} V and {eCathode} V.":
+    "El metal con el menor potencial de reducción se oxida, y la oxidación ocurre en el ánodo. Compara {eAnode} V y {eCathode} V.",
+  "In a galvanic cell the anode is negative. Read the sign in the beaker label.":
+    "En una celda galvánica el ánodo es negativo. Lee el signo en la etiqueta del vaso de precipitados.",
+  "Both the metal and the sign are reversed. Read the labels on the two beakers.":
+    "Tanto el metal como el signo están invertidos. Lee las etiquetas de los dos vasos de precipitados.",
+  "{anode} ({eAnode} V) has a lower reduction potential than {cathode} ({eCathode} V), so {anode} is oxidized: {half}. It is the anode, and in a galvanic cell the anode is negative.":
+    "{anode} ({eAnode} V) tiene un potencial de reducción menor que {cathode} ({eCathode} V), así que {anode} se oxida: {half}. Es el ánodo, y en una celda galvánica el ánodo es negativo.",
+  // Lab check, question 3
+  "Atoms lost and gained": "Átomos perdidos y ganados",
+  "Press Step once {steps} times. How many Zn atoms are lost, and how many Ag atoms are deposited?":
+    "Presiona Avanzar un paso {steps} veces. ¿Cuántos átomos de Zn se pierden y cuántos átomos de Ag se depositan?",
+  "{lost} {anode} lost, {deposited} {cathode} deposited": "{lost} átomos de {anode} perdidos, {deposited} átomos de {cathode} depositados",
+  "Each {anode} gives {nAnode} electrons, but each {cathodeIon} takes only {nCathode}. Silver atoms form twice as fast as zinc atoms are lost.":
+    "Cada {anode} cede {nAnode} electrones, pero cada {cathodeIon} toma solo {nCathode}. Se depositan el doble de átomos de plata que los átomos de zinc que se pierden.",
+  "It is the other way round. {anode} gives up {nAnode} e⁻ per atom, so fewer {anode} atoms are lost than {cathode} atoms deposited.":
+    "Es al revés. Cada átomo de {anode} cede {nAnode} e⁻, así que se pierden menos átomos de {anode} que los átomos de {cathode} que se depositan.",
+  "That is the number of electrons transferred. Count atoms, not electrons: {a} {anode} atom lost per step.":
+    "Ese es el número de electrones transferidos. Cuenta átomos, no electrones: se pierde {a} átomo de {anode} por paso.",
+  "Each step is {reaction}: {a} {anode} atom is lost and {c} {cathode} atoms are deposited. So {steps} steps give {lost} {anode} lost, {deposited} {cathode} deposited and {electrons} e⁻ transferred.":
+    "Cada paso es {reaction}: se pierde {a} átomo de {anode} y se depositan {c} átomos de {cathode}. Así, {steps} pasos dan {lost} átomos de {anode} perdidos, {deposited} átomos de {cathode} depositados y {electrons} e⁻ transferidos.",
+  // Lab check, question 4
+  "Running a cell in reverse": "Una celda en sentido inverso",
+  "The lab will not run at {power} V. Read the message under the Run cell button. What is the smallest supply voltage it will accept, as a value to go above?":
+    "El laboratorio no funciona con {power} V. Lee el mensaje debajo del botón Iniciar la celda. ¿Cuál es el voltaje mínimo de la fuente que acepta, como un valor que hay que superar?",
+  "More than {v} V": "Más de {v} V",
+  "That is the reduction potential of silver alone. The needed voltage comes from the difference of both metals.":
+    "Ese es solo el potencial de reducción de la plata. El voltaje necesario sale de la diferencia entre los dos metales.",
+  "You added the potentials. Subtract them and read the size of E° for this cell.":
+    "Sumaste los potenciales. Réstalos y lee la magnitud de E° de esta celda.",
+  "That is the reduction potential of copper alone. Use the difference between both metals.":
+    "Ese es solo el potencial de reducción del cobre. Usa la diferencia entre los dos metales.",
+  "E° for {low} and {high} is ({eHigh}) − ({eLow}) = {right} V. Running it in reverse needs a supply above {right} V. The voltmeter shows {meter} V in electrolytic mode.":
+    "El E° para {low} y {high} es ({eHigh}) − ({eLow}) = {right} V. Para que funcione en sentido inverso se necesita una fuente de más de {right} V. En el modo electrolítico, el voltímetro marca {meter} V.",
+  // Lab check, question 5
+  "The salt bridge": "El puente salino",
+  "Read the line that starts with Electrons, below the particle counts. Which particle moves through the salt bridge toward the cathode?":
+    "Lee la línea que empieza con Electrones, debajo de los conteos de partículas. ¿Qué partícula se mueve por el puente salino hacia el cátodo?",
+  "Negative ions move toward the anode. The cathode is where positive charge in the solution is used up.":
+    "Los iones negativos se mueven hacia el ánodo. En el cátodo se consume la carga positiva de la solución.",
+  "{anodeIon} ions stay in their own beaker. Only the ions of the salt in the bridge move through it.":
+    "Los iones {anodeIon} se quedan en su propio vaso de precipitados. Solo los iones de la sal del puente se mueven por él.",
+  "Electrons travel through the wire. They never cross the salt bridge.":
+    "Los electrones viajan por el cable. Nunca cruzan el puente salino.",
+  "{anode} is the anode and {cathode} is the cathode. {cation} moves toward the cathode and {anion} toward the anode, which keeps each beaker neutral. Electrons stay in the wire.":
+    "{anode} es el ánodo y {cathode} es el cátodo. El {cation} se mueve hacia el cátodo y el {anion} hacia el ánodo, lo que mantiene neutro cada vaso de precipitados. Los electrones se quedan en el cable."
 }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js) and its formats
+  // (the voltmeter's signed volts, the status line's plain volts, the beaker labels' signs), so no answer is written
+  // here. In questions 3 and 4 the four choices share one label, filled with each choice's own numbers.
+  // setup is what Set up the lab puts in the controls (the zsa-ec:request-lab event in lab.js): an Example option
+  // value, the Cell type and the Power supply. steps is how many times question 3 asks for Step once.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, ELLC).
+  var count = "{lost} {anode} lost, {deposited} {cathode} deposited", above = "More than {v} V";
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "voltage", title: "Cell voltage", setup: {example: "Zn,Ag"},
+        question: "What does the voltmeter read for the zinc / silver cell? ({anode}: {eAnode} V, {cathode}: {eCathode} V)",
+        choices: [["right", "{right} V", null], ["flip", "{flip} V", "flip"], ["sum", "{sum} V", "sum"], ["double", "{double} V", "double"]],
+        feedback: {
+          flip: "E° is cathode minus anode. In a galvanic cell the result is positive. Check which metal has the higher reduction potential.",
+          sum: "You added the two potentials. Subtract: E°cell = E°cathode − E°anode.",
+          double: "Potentials are not multiplied by the number of electrons or by coefficients. Use the table values once."
+        },
+        explanation: "E°cell = E°cathode − E°anode = ({eCathode}) − ({eAnode}) = {right} V. {cathode} is the cathode and {anode} is the anode."},
+      {id: "anode", title: "Anode and cathode", setup: {example: "Cu,Ag"},
+        question: "Read the labels on the two beakers. Which metal is the anode, and what sign does the lab show for it?",
+        choices: [["right", "{right}", null], ["swap", "{swap}", "swap"], ["sign", "{sign}", "sign"], ["both", "{both}", "both"]],
+        feedback: {
+          swap: "The metal with the lower reduction potential is oxidized, and oxidation happens at the anode. Compare {eAnode} V and {eCathode} V.",
+          sign: "In a galvanic cell the anode is negative. Read the sign in the beaker label.",
+          both: "Both the metal and the sign are reversed. Read the labels on the two beakers."
+        },
+        explanation: "{anode} ({eAnode} V) has a lower reduction potential than {cathode} ({eCathode} V), so {anode} is oxidized: {half}. It is the anode, and in a galvanic cell the anode is negative."},
+      {id: "atoms", title: "Atoms lost and gained", setup: {example: "Zn,Ag"}, steps: 3,
+        question: "Press Step once {steps} times. How many Zn atoms are lost, and how many Ag atoms are deposited?",
+        choices: [["right", count, null], ["equal", count, "equal"], ["swap", count, "swap"], ["electrons", count, "electrons"]],
+        feedback: {
+          equal: "Each {anode} gives {nAnode} electrons, but each {cathodeIon} takes only {nCathode}. Silver atoms form twice as fast as zinc atoms are lost.",
+          swap: "It is the other way round. {anode} gives up {nAnode} e⁻ per atom, so fewer {anode} atoms are lost than {cathode} atoms deposited.",
+          electrons: "That is the number of electrons transferred. Count atoms, not electrons: {a} {anode} atom lost per step."
+        },
+        explanation: "Each step is {reaction}: {a} {anode} atom is lost and {c} {cathode} atoms are deposited. So {steps} steps give {lost} {anode} lost, {deposited} {cathode} deposited and {electrons} e⁻ transferred."},
+      {id: "reverse", title: "Running a cell in reverse", setup: {example: "Cu,Ag", mode: "electrolytic", power: "0.3"},
+        question: "The lab will not run at {power} V. Read the message under the Run cell button. What is the smallest supply voltage it will accept, as a value to go above?",
+        choices: [["right", above, null], ["ag", above, "ag"], ["sum", above, "sum"], ["cu", above, "cu"]],
+        feedback: {
+          ag: "That is the reduction potential of silver alone. The needed voltage comes from the difference of both metals.",
+          sum: "You added the potentials. Subtract them and read the size of E° for this cell.",
+          cu: "That is the reduction potential of copper alone. Use the difference between both metals."
+        },
+        explanation: "E° for {low} and {high} is ({eHigh}) − ({eLow}) = {right} V. Running it in reverse needs a supply above {right} V. The voltmeter shows {meter} V in electrolytic mode."},
+      {id: "bridge", title: "The salt bridge", setup: {example: "Zn,Cu"},
+        question: "Read the line that starts with Electrons, below the particle counts. Which particle moves through the salt bridge toward the cathode?",
+        choices: [["right", "{right}", null], ["anion", "{anion}", "anion"], ["zn", "{zn}", "zn"], ["e", "{e}", "e"]],
+        feedback: {
+          anion: "Negative ions move toward the anode. The cathode is where positive charge in the solution is used up.",
+          zn: "{anodeIon} ions stay in their own beaker. Only the ions of the salt in the bridge move through it.",
+          e: "Electrons travel through the wire. They never cross the salt bridge."
+        },
+        explanation: "{anode} is the anode and {cathode} is the cathode. {cation} moves toward the cathode and {anion} toward the anode, which keeps each beaker neutral. Electrons stay in the wire."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="electrochemistry-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
   // One sentence with emphasis inside: after configure, Spanish replaces it whole, with *marks* around the emphasized word.
   var note = root.querySelector(".zsa-ec-potential p.small");

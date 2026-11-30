@@ -1,6 +1,8 @@
 # Equilibrium Sandbox
 
-Version: 1.3.3
+Version: 1.4.0
+
+Version 1.4.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `EQLC`, registry id 26 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the explanation panel and the lab works as before. Set up the lab puts the lab in its starting equilibrium (as Reset experiment does), chooses N₂O₄ in the Add or remove substance menu and pauses the run (the Pause button reads Resume), so the readouts do not drift. The student then presses + 0.10 mol, or clicks the Volume or Temperature slider and presses Home or End, and reads the Kc tile, the pressure tile or the Reverse rate number. The `zsa-eq2:request-lab` event in `lab.js` hands the check the model, the starting state, the button step, the slider limits, the pressure formula and the readout formats that the tiles and rate numbers use, and `labcheck.js` fills every number in the questions from them, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-equilibrium-lab-check.pdf` and `claude/chem-equilibrium-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 
 Version 1.3.3 improves keyboard and screen reader access. Section headings are now level 2 (they jumped from the page's heading 1 to level 3), with the same look. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -16,7 +18,7 @@ N₂O₄(g) ⇌ 2 NO₂(g), ΔH° = +57.2 kJ/mol. Initial amounts: 2 mol N₂O�
 
 The branded header provides a keyboard-accessible Instructions dialog and Share panel (copy, email, and native sharing when supported). Share links always open this lab with default conditions, without student data. CSV export and print retain their original behavior.
 
-Open investigations do not issue completion codes.
+Only the Lab check issues a completion code. Free exploration, the graph and the CSV do not.
 
 Visual presentation: an instrument bench, labeled apparatus, numeric readout tiles and responsive controls. Illustrations are schematic; models are idealized and timing is accelerated.
 
@@ -33,4 +35,5 @@ The activity opens directly into the experiment, without an introductory banner 
 Use `?lang=es` or the shared EN / ES header links. English is the fallback. All student text, the instructions dialog, the share panel and share text, state and explanation messages, rate notes, graph axis text and SVG titles, accessible labels, the CSV header row and the printed page use the activity's `data.js`. Every sentence is one full template with placeholders, so Spanish keeps its own word order. Formulas, numeric values, units and decimal points stay unchanged. In Spanish the share link carries `?lang=es`. The EN / ES links reload the page, so a running experiment starts fresh. See `../SPANISH_TERMS.md` for choices beyond the supplied glossary.
 
 ## Changelog
+- 1.4.0: Lab check (`?check=1`, prefix `EQLC`, registry id 26) with English and Mexican Spanish questions, and the `zsa-eq2:request-lab` event in `lab.js`.
 - 1.3.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
