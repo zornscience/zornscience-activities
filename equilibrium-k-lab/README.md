@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab
 
-Version: 1.1.0
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `EKLC`, registry id 30 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the Data table and the lab works as before. Set up the lab uses the Chemistry wording (plain K, RICE) and puts the question's tab, reaction, K, starting mixture and view in the controls through the `zsa-ek:request-lab` event in `lab.js`, which also hands over the readout format; it clears any run, stress, heating or prediction but does not press Run or any stress button. The student then presses Run, Add 0.050 M or Heat +25 K and reads the readout or the last Data table row. `labcheck.js` works every number from the lab's own model (`chem.js`, through `zsa-ek:request-model`) and prints it the way the readout does, so no answer is written in the code. The questions: Q for an N₂O₄ and NO₂ mixture, Q after adding Cl₂ to the PCl₅ equilibrium, [HI] at equilibrium from H₂ and I₂, K after Heat +25 K for N₂O₄, and [B] for A ⇌ B with K = 0.0100. English and Mexican Spanish. The chemistry, tabs and the other modes are unchanged.
 
 Version 1.1.0 adds a lab bench to Explore K and Q vs K, in the dark bench look of the other virtual labs. A sealed reaction vessel shows the displayed mixture as particles (1, 2 or 5 times a power of ten per particle, chosen so the mixture and its equilibrium endpoint hold at most about 48 particles, and kept for the whole run). Each Run step converts particles from reactant to product colors, or back, so the vessel follows the concentration curves and the Data table step by step. At equilibrium, one particle reacts forward while another reacts back, so the counts hold while the reactions continue. Each species has its own mark as well as its color (plain, center dot, ring, bar). Pure solids sit at the bottom as an excess phase and are never counted. A Q vs K balance holds Q on the left pan and K on the right: the heavier side sinks, so the beam tips toward the direction of shift (Q < K tips right, toward products) by up to 16 degrees on a log scale, and levels at Q = K. In Q vs K, the beam stays level with a question mark until the shift is revealed. The vessel and the balance have text alternatives that give the particle counts, the particle size, Q, K and the direction, and a Pause motion button stops the movement. Nothing moves until the student runs or changes the mixture, and motion stops 8 seconds after the last change. With reduced motion the vessel and balance are drawn still, with the same counts and tilt and no Pause motion button. The chemistry, curves, data table, Copy data and Download CSV, tabs and the other modes are unchanged.
 
@@ -18,13 +20,20 @@ Open `/equilibrium-k-lab/`. This static activity teaches AP Chemistry Unit 7.1 t
 - `chem.js`: DOM-independent CommonJS model and `zsa-ek:request-model` browser event API.
 - `lab.js`: controls, accessible tables and SVGs, URL settings, data exports.
 - `bench.js`: the reaction vessel and the Q vs K balance for Explore K and Q vs K (`zsa-ek:request-bench` event).
-- `data.js`: complete Mexican Spanish dictionary using shared `zsa-i18n`.
+- `data.js`: complete Mexican Spanish dictionary using shared `zsa-i18n`, and the Lab check questions (`check`, handed over with `zsa:request-data`).
+- `labcheck.js`: the Lab check, filled from the model and run by `../shared/zsa-labcheck.js`.
 - `lab.css`: scoped responsive layout and visible focus.
 - `README.md`, `TESTING.md`: usage, model assumptions and verification.
 - `screenshots/`: five modes in English and Spanish.
 - `REPORT.md`: delivery file list, examples, terminology, numerical notes, validation and screenshots.
-- `../tests/unit/equilibrium-k-lab.test.js`, `../tests/e2e/equilibrium-k-lab.spec.js`.
+- `../tests/unit/equilibrium-k-lab.test.js`, `../tests/e2e/equilibrium-k-lab.spec.js`, `../tests/unit/equilibrium-k-labcheck.test.js`, `../tests/e2e/equilibrium-k-labcheck.spec.js`.
 - `../SPANISH_TERMS.md`: activity terminology additions.
+
+## Lab check
+
+`?check=1` opens the Lab check below the Data table. Each question has a Set up the lab button that sets the tab, reaction, K and starting mixture; the student does the steps in the lab and answers. Wrong choices get feedback and can be retried; Show me appears after two wrong tries. After the fifth question the student gets a completion code to paste into Google Classroom; teachers check it at `/check/`.
+
+Only the Lab check issues a completion code. The Q vs K predictions, the RICE and ICE tables, K Rules and Ksp checks do not.
 
 ## URL parameters
 

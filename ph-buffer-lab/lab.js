@@ -127,5 +127,25 @@
   function render(){if(mode==='explore')explore();else if(mode==='buffer')builder();else if(mode==='stress')stress();else blood();}
   var benchHost=node('div');$('explore-scale').before(benchHost);bench=B.explorer(benchHost,{text:t});beakers['water-beaker']=B.stressBeaker($('water-beaker'),{text:t});beakers['buffer-beaker']=B.stressBeaker($('buffer-beaker'),{text:t});
   reset();showMode(mode,false);blood();
+  // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the lab's model, a setup that only sets the
+  // controls, and the lab's pH format. s = {mode: "explore" | "buffer" | "stress" | "challenge"; explore: solute (an
+  // id from SOLUTES), conc (M); buffer: pair (an id from PAIRS), ha, a (M); stress: pair, capacity (total M);
+  // challenge: equivalence (an Equivalence point pH option, "4.50", "8.00", "9.20" or "11.00")}. The sliders are log
+  // scales (value = log10 of M). The Stress Test events run reset(), so no additions are left over. The challenge
+  // setup fires no change event, so no Try again shows before the student picks. It adds no acid or base, picks no
+  // indicator and moves no focus.
+  root.addEventListener('zsa-pb:request-lab',function(e){e.detail.receive({
+    model:M,
+    setup:function(s){
+      function set(id,v,ev){$(id).value=v;$(id).dispatchEvent(new Event(ev||'input',{bubbles:true}));}
+      $('tab-'+s.mode).click();
+      if(s.mode==='explore'){set('solute',s.solute,'change');set('concentration',Math.log10(s.conc));}
+      else if(s.mode==='buffer'){set('builder-pair',s.pair,'change');set('ha',Math.log10(s.ha));set('a',Math.log10(s.a));}
+      else if(s.mode==='stress'){set('stress-pair',s.pair,'change');set('capacity',Math.log10(s.capacity));}
+      else{$('equivalence-ph').value=s.equivalence;$('indicator').selectedIndex=0;$('indicator-feedback').textContent='';$('indicator-feedback').className='';}
+    },
+    // Every pH readout in the lab is f(), two decimals.
+    format:{ph:f}
+  });});
   if(window.ResizeObserver)new ResizeObserver(function(){render();}).observe(root);else window.addEventListener('resize',render);
 }());

@@ -4134,6 +4134,66 @@ Source check (November 29, 2026): the live Spanish lesson Masa atómica promedio
 
 The shared Lab check labels are the Gas lab pilot's, word for word (Comprobación del laboratorio, Preparar el laboratorio, Comprobar, Muéstrame, Empezar de nuevo, Código de finalización). Lab words follow the lab's own Spanish: balanza, recipiente, charola, Ver adentro, abundancia porcentual, abundancia en forma decimal, promedio simple, masa atómica promedio, valor real, valor de la tabla periódica, abundancia natural, robot, al azar, and "jala el promedio hacia él" as in the live lesson. No new science terms. Plain wording added: "marca" for what the balance reads (la balanza marca 64.949 amu), "isótopo menos común" for the rarest isotope, "proporción de cada isótopo" for an isotope's share of the sample, "unos átomos de más o de menos" for a few too many or too few, and "por azar" for by chance. Numbers keep the decimal point; 10,000 comes from a slot so no Spanish sentence writes a digit, comma, digit.
 
+### Calorimetry Lab check (calorimetry-lab 1.4.0)
+
+The shared labels match the isotope lab check. The questions reuse the lab's own words: Coloca el metal e inicia, Mezcla las soluciones e inicia, Ir a la lectura final, tabla Temperaturas medidas, fila Metal, marca el termómetro, experimento, condiciones. Titles: Cobre caliente en agua / El signo del cambio de temperatura / Duplica la masa del metal / Ácido y base / Un metal más frío que el agua. Science terms already in the file: capacidad calorífica, calor específico, balance de energía, reactivo limitante, en exceso, final menos inicial. "punto medio" (midpoint) is plain math wording.
+
+### Gravimetric Analysis lab check (gravimetric-lab 1.2.0)
+
+Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de acción, lectura de la balanza, crisol vacío, papel filtro, pesada, masa constante, Pesa el crisol vacío, Enfría y pesa papel + sólido, Seca, enfría y vuelve a pesar, muestra desconocida B, relación molar, masa molar. Titles: Masa por diferencia / Masa constante / Masa del precipitado / Moles a partir de la relación molar / Identifica la muestra desconocida; dos lecturas seguidas; 1 a 1. No new science terms.
+
+### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.0)
+
+Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
+
+### Chemical Bonding Lab check (chemical-bonding-lab 1.2.0)
+
+shared labels word for word; lab words: muestra desconocida, conductímetro, puntas, sonda, NULA / ALTA / MUY ALTA / ABIERTO, parrilla, EN LA MESA, disolvente no polar, maleable, quebradizo, mar de electrones, lo semejante disuelve a lo semejante; "marca" for what the tester reads. New term: sólido iónico / sólido molecular (sources: UNAM Facultad de Química course material amyd.quimica.unam.mx; UNAM "13 Líquidos y sólidos" notes epaginapersonal.unam.mx; OpenStax Química 2e 10.5).
+
+### Electrochemistry Cell Builder lab check (electrochemistry-lab 1.5.0)
+
+Shared labels as the Gas lab pilot. Lab words: Avanzar un paso, Iniciar la celda, vaso de precipitados, puente salino, potencial de reducción, fuente de poder, voltímetro, conteos de partículas, átomos de Zn perdidos / átomos de Ag depositados; Más de 0.46 V, magnitud de E°, sentido inverso. No new science terms.
+
+### Net Ionic Reactions Lab check (net-ionic-lab 1.2.0)
+
+Shared Lab check labels word for word. Lab words: Mezclar reactivos, Mezclado, Mostrar la química, vaso de precipitados, recubrimiento, tira de zinc, café rojizo, No hay reacción iónica neta. Terms in file: ecuación iónica neta, ecuación molecular, ion espectador, desplaza. Plain wording: Balanceo y estados físicos, ion metálico, espera a que diga Mezclado. No new science terms.
+
+### Equilibrium Sandbox lab check (equilibrium-lab 1.4.0)
+
+tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuadro); slider = el control deslizante Volumen / Temperatura; Home / End = la tecla Inicio (Home) / Fin (End); substance menu = el menú Agregar o quitar sustancia; rate panel = el panel de velocidades; Reverse / Forward = Inversa / Directa (the lab's own labels); la Kc, el Qc; bottom of Qc = el denominador de Qc. Titles: Agrega reactivo, Comprime el recipiente, Calienta la reacción, Equilibrio dinámico, Constante o cociente. No new science terms.
+
+### Iodine Clock Lab check (iodine-clock-lab 1.2.0)
+
+status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
+
+### pH & Buffer Lab check (ph-buffer-lab 1.2.0)
+
+Shared Lab check labels word for word. pH readout = lectura de pH; formula unit = unidad fórmula; square root = raíz cuadrada; ratio = razón (the lab's own word); substitution line = línea de sustitución; buffer = solución amortiguadora (the lab's own word). No new science terms.
+
+### Reaction Energy Lab check (reaction-energy-lab 1.2.0)
+
+Shared Lab check labels word for word. Lab words: tramo (segment), q total, Calculadora de tramos, calor de fusión, condensación, Invertir / Multiplicador, reacción objetivo, reacción neta, enlaces rotos / formados, ΔH medido, alrededores, liberó / absorbió energía, joules. No new science terms.
+
+### Equilibrium Constant Lab check (equilibrium-k-lab 1.2.0)
+
+Shared Lab check labels word for word. Controls and readouts follow the lab (Perturbación de la mezcla, Especie, Agregar 0.050 M, Iniciar, Tabla de datos, Calentar +25 K, línea Equilibrio). Wording: readout = lectura; top of Q = numerador de Q; multiplier = factor; ratio = razón; takes in heat = absorbe calor. No new science terms.
+
+### Free Energy Lab check (free-energy-lab 1.2.0)
+
+Shared Lab check labels word for word, except that the lab's own buttons stay "Verificar" when a question names them (the Lab check's own button is "Comprobar"). Wording: temperatura de cruce, lectura, magnitud de ΔG, joules, "divide entre 1000". No new science terms.
+
+### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.0)
+
+Shared Lab check labels word for word. Titles: Ajuste a cero con el blanco (Zero with the blank), Lejos del pico (Away from the peak), La pendiente de la línea de calibración, Concentración desconocida (the lab's own words). readout = lectura. Existing terms: blanco, absortividad molar, ordenada al origen, luz parásita, transmitancia, celda, línea de mejor ajuste. No new science terms.
+
+### Virtual Flame Test Lab check (flame-test-lab 1.2.0)
+
+Shared Lab check labels word for word. flame readout = lectura de la llama; tray counter = contador de la charola; Group 1 chlorides = cloruros del grupo 1; emission wavelengths = longitudes de onda de emisión; bottle = frasco (the lab's own word). No new science terms.
+
+### Gas Laws Sandbox lab check (gas-laws 1.2.0)
+
+Shared Lab check labels word for word. Lab words: Presión P, Temperatura T, Cantidad de gas n, lectura de V / P, se mantienen fijos, Ley de Boyle / Charles / Gay-Lussac / Avogadro. number box = casilla; press Enter = presiona Enter; upside-down ratio = relación invertida; title Two changes in a row = Dos cambios seguidos. No new science terms.
+
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.

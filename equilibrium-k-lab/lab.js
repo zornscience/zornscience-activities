@@ -147,5 +147,12 @@
  function exportText(separator){return (separator===','?exportRows:displayRows).map(function(row){return row.map(function(v){var s=String(v);return separator===','?'"'+s.replace(/"/g,'""')+'"':s;}).join(separator);}).join('\r\n')+'\r\n';}
  $('copy-data').onclick=function(){var text=exportText('\t');function fallback(){$('copy-fallback').hidden=false;$('copy-fallback').value=text;$('copy-fallback').focus();$('copy-fallback').select();$('export-status').textContent=t('Data selected. Copy with Ctrl+C or Command+C.');}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){$('export-status').textContent=t('Data copied.');},fallback);else fallback();};
  $('download-data').onclick=function(){var url=URL.createObjectURL(new Blob(['\ufeff'+exportText(',')],{type:'text/csv;charset=utf-8'})),link=el('a');link.href=url;link.download='zornscience-equilibrium-k.csv';root.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);$('export-status').textContent=t('CSV downloaded.');};
+ // Lab check (labcheck.js): setup puts a question's starting state in the controls without pressing Run or any stress
+ // button. s = {course:"chem", mode, rxn, k (optional), c (optional starting values in species order), view}.
+ // format.n3 is the readout and Data table format, sf(v,3).
+ root.addEventListener('zsa-ek:request-lab',function(e){e.detail.receive({
+  setup:function(s){stop();chem=s.course==='chem';mode=modes.includes(s.mode)?s.mode:'explore';rxn=Object.hasOwn(M.REACTIONS,s.rxn)?s.rxn:'hi';r=M.REACTIONS[rxn];k=Number.isFinite(s.k)?s.k:r.k;c=(s.c||r.initial).slice();view=s.view==='k'||s.view==='particles'?s.view:'curves';temp=298.15;revealed=false;prediction='';rows=[];sync();render();},
+  format:{n3:function(v){return sf(v,3);}}
+ });});
  sync();render();
 }());

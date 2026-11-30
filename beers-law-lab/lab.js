@@ -41,6 +41,9 @@
     window.setTimeout(function () { live.textContent = text; }, 50);
   }
   function rng() { return Math.random(); }
+  // quiet: the Lab check's setup turns the reading noise off, so every reading is the exact model value. New unknown
+  // turns it back on.
+  var quiet = false;
 
   // ---------- State ----------
   // lab: what the model needs (the solution, the wavelength, the standards as [M, A] pairs, the unknown's true
@@ -55,7 +58,7 @@
   function peak() { return M.lambdaMax(sol()); }
   function line() { return M.fit(lab.points); }
   function sampleC() { return cuvette.kind === "standard" ? cuvette.c : cuvette.kind === "unknown" ? lab.unknown : 0; }
-  function read() { a = cuvette.kind === "none" ? null : cuvette.kind === "blank" ? 0 : M.reading(sol(), sampleC(), lab.wavelength, rng); }
+  function read() { a = cuvette.kind === "none" ? null : cuvette.kind === "blank" ? 0 : M.reading(sol(), sampleC(), lab.wavelength, quiet ? null : rng); }
 
   // ---------- Setup ----------
   M.SOLUTIONS.forEach(function (s) {
@@ -417,6 +420,7 @@
     announce(text);
   });
   $("new").addEventListener("click", function () {
+    quiet = false;
     newUnknown();
     redraw();
     announce(t("New unknown {name} sample ready. Measure it, then find its concentration.", {name: M.lower(sol())}));
@@ -480,6 +484,29 @@
     if (/^\d{3}$/.test(nm || "") && Number(nm) >= M.RANGE.min && Number(nm) <= M.RANGE.max) lab.wavelength = Number(nm);
     if (params.get("fit") === "0") { showFit = false; $("fit").setAttribute("aria-pressed", "false"); }
   }());
+  // The Lab check (labcheck.js) asks for the model, a setup and the page's number formats. The setup only sets the
+  // controls: it turns the reading noise off, fixes the unknown and clears the standards and the zero. It measures
+  // nothing and answers nothing; the student uses the lab's own buttons.
+  root.addEventListener("zsa-bl:request-lab", function (event) {
+    event.detail.receive({
+      model: M,
+      // s = {solution: "cocl2" | "nicl2" | "cuso4", wavelength: nm (optional, default the solution's λmax), unknown: M (fixed unknown)}
+      setup: function (s) {
+        quiet = true;
+        $("solution").value = s.solution;
+        $("solution").dispatchEvent(new Event("change", {bubbles: true}));
+        lab.points = []; zeroed = false; cuvette = {kind: "none"}; a = null;
+        lab.unknown = s.unknown; lab.unknownA = null; shown = false; foundThis = false; stale = false;
+        $("conc").value = ""; $("answer").value = ""; $("feedback").hidden = true;
+        if ($("fit").getAttribute("aria-pressed") === "false") $("fit").click();
+        if (s.wavelength) setWavelength(s.wavelength, false);
+        status(t("Start by inserting the blank (distilled water) and zeroing the spectrophotometer."));
+        showSetup(); redraw();
+      },
+      // The readouts and the equation as the page prints them: 3 decimals, 1 decimal, 4 significant figures.
+      format: {f1: function (v) { return M.fmt(v, 1); }, f3: function (v) { return M.fmt(v, 3); }, s4: function (v) { return M.sig(v, 4); }}
+    });
+  });
   buildInstrument();
   newUnknown();
   showSetup();
