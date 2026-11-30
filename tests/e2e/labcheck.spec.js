@@ -211,3 +211,18 @@ test("lab check: perfect Spanish completion and all five Show me results", async
   expect(decoded.show).toBe(5); expect(decoded.stats.map(s=>s.correct)).toEqual([0,0,0,0,0]);
   await audit(page);
 });
+
+test("lab check: the choices stay in place after Check and Show me, and shuffle again on the next visit", async ({page, problems}) => {
+  void problems; await open(page);
+  var labels = () => check(page).getByRole("radio").evaluateAll(nodes => nodes.map(n => n.nextElementSibling.textContent));
+  var before = await labels();
+  await pick(page, RIGHTS[0]);
+  await expect(check(page).getByRole("button", {name: "Check", exact: true})).toBeHidden();
+  expect(await labels()).toEqual(before);
+  await next(page);
+  var second = await labels();
+  await pick(page, WRONGS[1]); await pick(page, WRONGS[1]);
+  expect(await labels()).toEqual(second);
+  await check(page).getByRole("button", {name: "Show me", exact: true}).click();
+  expect(await labels()).toEqual(second);
+});
