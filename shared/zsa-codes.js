@@ -159,6 +159,11 @@
       stats:[["lithium", "Lithium's flame"], ["green", "Green flames"], ["group1", "Group 1 chlorides"],
         ["tray", "The tray counter"], ["unknown", "Identify the unknown"]],
       totals:[["lithium"], ["green"], ["group1"], ["tray"], ["unknown"]], items:[0, 1, 2, 3, 4]},
+    // The Gas Laws Sandbox prefix is GALC because GLC is the Gas Laws and KMT Lab check and GAS its investigations.
+    {id:34, prefix:"GALC", slug:"gas-laws", setting:"Lab check", name:"Gas Laws Sandbox", maxItems:5,
+      stats:[["boyle", "Boyle's law"], ["kelvin", "Charles's law and kelvin"], ["gaylussac", "Gay-Lussac's law"],
+        ["avogadro", "Avogadro's law"], ["combined", "Two changes in a row"]],
+      totals:[["boyle"], ["kelvin"], ["gaylussac"], ["avogadro"], ["combined"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],
