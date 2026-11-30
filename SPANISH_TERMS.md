@@ -4250,3 +4250,28 @@ Source check (November 29, 2026): sources were found through web search and read
 | zoom in near freezing / show the whole run | Acercar cerca de la congelación / Mostrar todo el ensayo | Plain wording | |
 | reads a little off (thermometer) | marca un poco de más o de menos | Plain Mexican wording | |
 | Solutions and freezing point (landing page topic) | Soluciones y punto de congelación | | |
+
+## Mixture Sorting Lab (mixture-sorting-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in mixture-sorting-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) match the other labs. Published with an EN / ES toggle that switches in place. Terms used as in Style Kit section 6 and the live Spanish lesson Características de las soluciones: solución, coloide, suspensión, mezcla homogénea / heterogénea, efecto Tyndall, haz de luz, dispersar la luz, se sedimenta, transparente, turbio, partículas, tamaño de partícula, iones o moléculas sueltas, vaso de precipitados, desconocido (Desconocido A, as the label), ensayo, semilla, almidón, sulfato de cobre(II), filtración.
+
+Source check (November 30, 2026): sources were found through web search and read with the fetch tool where it could open them: the IPN CECyT 11 chemistry practice 5 (separating mixtures), the SEP Educación Básica card "¿Cómo se forma una mezcla?" (4th grade), the SEP Nueva Escuela Mexicana resource "Coloides y suspensiones", OpenStax Química 2e 11.5 Coloides, and CONAGUA's manual "Diseño de plantas potabilizadoras de tecnología simplificada" (2016).
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Mixture Sorting Lab (title) | Laboratorio de clasificación de mezclas | Noun-phrase title (Style Kit section 5); clasificación as in Laboratorio de clasificación de isótopos | |
+| filter paper | papel filtro | IPN CECyT 11 practice 5 materials list ("Papel filtro"); the lab says Pasar por un filtro for the button | |
+| let it stand | dejar reposar | IPN CECyT 11 practice 5 ("deja reposar 5 minutos y separa por decantación") | |
+| settles (to the bottom) | se sedimenta | Live Spanish lesson ("las partículas nunca se sedimentan"). OpenStax Química 2e 11.5 says "se asientan"; the live lesson wins | |
+| coagulation | coagulación | CONAGUA 2016 ("la coagulación-floculación, seguida por sedimentación") | |
+| alum | alumbre | CONAGUA 2016 ("y alumbre"); the manual also names sulfato de aluminio as the coagulant | |
+| water treatment plant | planta potabilizadora | CONAGUA 2016 title ("Diseño de Plantas Potabilizadoras") | |
+| gelatin (unflavored, as a mixture) | grenetina | SEP Educación Básica card ("grenetina y agua"). OpenStax 11.5 says gelatina (the dessert); grenetina is the Mexican word for the unflavored powder | |
+| chalk powder | gis en polvo | Mexican Spanish for chalk is gis (RAE: Méx.); no SEP page found that uses "gis en polvo" | limited check |
+| curds / clumps | grumos (cuajada once, in the coagulation note) | Plain wording | limited check |
+| the milk curdles | la leche se corta | Plain Mexican wording | |
+| striped card (behind the beaker) | tarjeta con rayas | Plain wording | |
+| clear / cloudy (how a mixture looks) | transparente / turbia | Live Spanish lesson ("se ve transparente", "se ven turbios"); feminine to agree with mezcla | |
+| colorless, white, pale yellow, tan | incolora, blanca, amarillo pálido, café claro | Plain Mexican wording | |
+| Sand and water / Salt water / Sugar water | Arena y agua / Agua con sal / Agua con azúcar | SEP Educación Básica card ("agua y arena") | |
+| Solutions, colloids and suspensions (landing page topic) | Soluciones, coloides y suspensiones | Live Spanish lesson heading | |
