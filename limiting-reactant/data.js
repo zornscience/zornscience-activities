@@ -2,11 +2,7 @@
   "use strict";
   // Limiting Reactant Visualizer: every English string with its Mexican Spanish translation. English is the
   // default and the fallback. Formulas, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="limiting-reactant"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
+  // The Lab check questions (check, below) are here too, and in Node (the unit tests) this file exports both.
   var copy = {title:"Limiting Reactant Visualizer", es:{
   // Header, instructions and share
   "Limiting Reactant Visualizer": "Visualizador del reactivo limitante",
@@ -188,7 +184,174 @@
   "{equation}, starting with {a} {A} and {b} {B}.": "{equation}, empezando con {a} de {A} y {b} de {B}.",
   "{done} of {sets} reactions done.": "Reacciones completadas: {done} de {sets}.",
   "Predict. React. Explain. Nothing you enter leaves this tab.": "Predice. Reacciona. Explica. Nada de lo que escribes sale de esta pestaña.",
-  "← Back to the lesson": "← Volver a la lección"
+  "← Back to the lesson": "← Volver a la lección",
+  // Lab check: the shared labels, word for word as in the other lab checks ("Start over" is above, with the same words)
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "The limiting reactant": "El reactivo limitante",
+  "Predict in Before you react which reactant runs out first, then press React all. Which reactant gets the limiting tag in the table?":
+    "En Antes de reaccionar, predice qué reactivo se acaba primero y luego presiona Reaccionar todo. ¿Qué reactivo tiene la etiqueta limitante en la tabla?",
+  "Both {A} and {B}": "Ambos, {A} y {B}",
+  "O₂ has fewer moles, but that is not the test. The equation uses 2 CO for each O₂. Compare moles with the coefficients, then read the limiting tag in the table.":
+    "El O₂ tiene menos moles, pero esa no es la prueba. La ecuación usa 2 CO por cada O₂. Compara los moles con los coeficientes y luego lee la etiqueta limitante en la tabla.",
+  "CO₂ is the product. The limiting reactant is one of the starting substances. Read which heading has the limiting tag.":
+    "El CO₂ es el producto. El reactivo limitante es una de las sustancias iniciales. Lee qué encabezado tiene la etiqueta limitante.",
+  "Both run out together only when the moles match the equation's ratio. Check which reactant has moles left over in the After row.":
+    "Ambos se acaban al mismo tiempo solo cuando los moles coinciden con la relación de la ecuación. Revisa qué reactivo tiene moles sobrantes en la fila Después.",
+  "To use all {a} {L} you need {need} {E}, and there are {have}. {L} runs out first, so {L} is the limiting reactant and {left} {E} is left over. Having fewer moles is not the test; the coefficients are.":
+    "Para usar por completo {a} de {L}, necesitas {need} de {E}, y hay {have}. {L} se acaba primero, así que {L} es el reactivo limitante y el sobrante de {E} es {left}. Tener menos moles no es la prueba; lo que cuenta son los coeficientes.",
+  // Lab check, question 2
+  "Adding more of the excess reactant": "Agregar más del reactivo en exceso",
+  "You raise O₂ from 5 mol to 8 mol with 6 mol H₂. Predict in Before you react, then press React all. How many mol of H₂O are made?":
+    "Subes el O₂ de 5 mol a 8 mol con 6 mol de H₂. Predice en Antes de reaccionar y luego presiona Reaccionar todo. ¿Cuántos moles de H₂O se forman?",
+  "That uses all the O₂. O₂ is in excess, so it does not set the product. Find the reactant that runs out first and use its moles.":
+    "Eso usa todo el O₂. El O₂ está en exceso, así que no determina el producto. Busca el reactivo que se acaba primero y usa sus moles.",
+  "The product is not equal to the moles of one reactant. Use the mole ratio from the equation, 2 H₂O for every 2 H₂, and the limiting reactant.":
+    "El producto no es igual a los moles de un reactivo. Usa la relación molar de la ecuación, 2 H₂O por cada 2 H₂, y el reactivo limitante.",
+  "Products are not made by adding reactant moles. Read the moles of H₂O made in the status line after the reaction stops.":
+    "Los productos no se obtienen sumando los moles de los reactivos. Lee los moles de H₂O que se forman en la línea de estado cuando la reacción se detenga.",
+  "H₂ is the limiting reactant: 6 mol H₂ makes {right} H₂O and uses only {used} O₂. The extra O₂ is stranded ({left} left over), so adding more of the excess reactant does not make more product.":
+    "El H₂ es el reactivo limitante: 6 mol de H₂ forman {right} de H₂O y usan solo {used} de O₂. El O₂ adicional se queda sin reaccionar (sobrante: {left}), así que agregar más del reactivo en exceso no forma más producto.",
+  // Lab check, question 3
+  "Excess left over": "Exceso sobrante",
+  "Predict in Before you react, then press React all. In the After row, how much N₂ is left over?":
+    "Predice en Antes de reaccionar y luego presiona Reaccionar todo. En la fila Después, ¿cuánto N₂ sobra?",
+  "Left over: {right} N₂": "Sobrante: {right} de N₂",
+  "Left over: {none} N₂": "Sobrante: {none} de N₂",
+  "Left over: {used} N₂": "Sobrante: {used} de N₂",
+  "Left over: {subtract} N₂": "Sobrante: {subtract} de N₂",
+  "Zero is the After amount of the limiting reactant. Look at the N₂ column in the After row.":
+    "Cero es la cantidad en Después del reactivo limitante. Observa la columna de N₂ en la fila Después.",
+  "That is how much N₂ reacted (the Change row). Leftover is start minus used. Read the After row.":
+    "Esa es la cantidad de N₂ que reaccionó (la fila Cambio). Lo sobrante es lo inicial menos lo que se usó. Lee la fila Después.",
+  "The reactants are not used 1 to 1, so you cannot subtract the starting amounts. The equation uses 3 H₂ for each N₂. Find how much N₂ the 9 mol H₂ uses first.":
+    "Los reactivos no se usan 1 a 1, así que no puedes restar las cantidades iniciales. La ecuación usa 3 H₂ por cada N₂. Primero averigua cuánto N₂ usan los 9 mol de H₂.",
+  "H₂ is the limiting reactant. 9 mol H₂ uses {used} N₂ (3 mol H₂ for each N₂), so 4 mol - {used} = {right} N₂ is left over. {made} NH₃ is made.":
+    "El H₂ es el reactivo limitante. 9 mol de H₂ usan {used} de N₂ (3 mol de H₂ por cada N₂), así que sobran 4 mol - {used} = {right} de N₂. Se forman {made} de NH₃.",
+  // Lab check, question 4
+  "Exactly the right ratio": "La relación exacta",
+  "Predict in Before you react whether one reactant runs out first, then press React all. What does the lab show is left over?":
+    "En Antes de reaccionar, predice si un reactivo se acaba primero y luego presiona Reaccionar todo. ¿Qué sobra según el laboratorio?",
+  "No reactant is left over": "No sobra ningún reactivo",
+  "Left over: {h2} H₂": "Sobrante: {h2} de H₂",
+  "Left over: {n2} N₂": "Sobrante: {n2} de N₂",
+  "Left over: {product} NH₃": "Sobrante: {product} de NH₃",
+  "That treats the reaction as 1 to 1. The equation uses 3 H₂ for each N₂, so 2 mol N₂ uses 6 mol H₂. Read the After row.":
+    "Eso trata la reacción como 1 a 1. La ecuación usa 3 H₂ por cada N₂, así que 2 mol de N₂ usan 6 mol de H₂. Lee la fila Después.",
+  "N₂ has fewer moles, but 2 mol N₂ needs 6 mol H₂ and there are 6 mol. Compare the moles with the coefficients, then read the After row.":
+    "El N₂ tiene menos moles, pero 2 mol de N₂ necesitan 6 mol de H₂ y hay 6 mol. Compara los moles con los coeficientes y luego lee la fila Después.",
+  "NH₃ is the product, not a leftover. Leftover means unreacted starting substance. Read the Stopped line.":
+    "El NH₃ es el producto, no un sobrante. Sobrante significa sustancia inicial que no reaccionó. Lee la línea Reacción detenida.",
+  "2 mol N₂ needs 3 × 2 = 6 mol H₂, exactly what is there. Both run out together, both get the limiting tag, and the After row shows 0 and 0. The only thing left in the box is the product, {made} NH₃.":
+    "2 mol de N₂ necesitan 3 × 2 = 6 mol de H₂, exactamente lo que hay. Ambos se acaban al mismo tiempo, los dos tienen la etiqueta limitante y la fila Después muestra 0 y 0. Lo único que queda en la caja es el producto, {made} de NH₃.",
+  // Lab check, question 5
+  "The mole ratio in the equation": "La relación molar en la ecuación",
+  "Predict in Before you react how much HCl forms, then press React all. How many mol of HCl are made?":
+    "En Antes de reaccionar, predice cuánto HCl se forma y luego presiona Reaccionar todo. ¿Cuántos moles de HCl se forman?",
+  "That treats the reaction as 1 mol of product for 1 mol of reactant. The equation makes 2 HCl for each H₂. Check the coefficient on HCl.":
+    "Eso trata la reacción como 1 mol de producto por 1 mol de reactivo. La ecuación forma 2 HCl por cada H₂. Revisa el coeficiente del HCl.",
+  "That uses the excess reactant, Cl₂. The limiting reactant sets the product. Find which reactant runs out first.":
+    "Eso usa el reactivo en exceso, el Cl₂. El reactivo limitante determina el producto. Averigua qué reactivo se acaba primero.",
+  "Products are not found by adding reactant moles. Use the limiting reactant and the mole ratio, then read the status line.":
+    "Los productos no se calculan sumando los moles de los reactivos. Usa el reactivo limitante y la relación molar y luego lee la línea de estado.",
+  "H₂ is the limiting reactant, 3 mol. The equation makes 2 mol HCl for each 1 mol H₂, so 3 × 2 = {right} HCl. The {left} Cl₂ left over does not make more.":
+    "El H₂ es el reactivo limitante, con 3 mol. La ecuación forma 2 mol de HCl por cada 1 mol de H₂, así que 3 × 2 = {right} de HCl. Los {left} de Cl₂ sobrantes no forman más."
 }};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js plan() and
+  // after()) in the page's own text (M.mol, M.name), so no answer is written here. setup is what Set up the lab puts
+  // in the lab (the zsa-lrc:request-lab event in lab.js): the reaction and the starting moles of its two reactants.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, LLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "limiting", title: "The limiting reactant", setup: {rxn: "co2", a: 5, b: 3},
+        question: "Predict in Before you react which reactant runs out first, then press React all. Which reactant gets the limiting tag in the table?",
+        choices: [["right", "{right}", null], ["fewer", "{fewer}", "fewer"], ["product", "{product}", "product"], ["both", "Both {A} and {B}", "both"]],
+        feedback: {
+          fewer: "O₂ has fewer moles, but that is not the test. The equation uses 2 CO for each O₂. Compare moles with the coefficients, then read the limiting tag in the table.",
+          product: "CO₂ is the product. The limiting reactant is one of the starting substances. Read which heading has the limiting tag.",
+          both: "Both run out together only when the moles match the equation's ratio. Check which reactant has moles left over in the After row."
+        },
+        explanation: "To use all {a} {L} you need {need} {E}, and there are {have}. {L} runs out first, so {L} is the limiting reactant and {left} {E} is left over. Having fewer moles is not the test; the coefficients are."},
+      {id: "excess", title: "Adding more of the excess reactant", setup: {rxn: "water", a: 6, b: 8},
+        question: "You raise O₂ from 5 mol to 8 mol with 6 mol H₂. Predict in Before you react, then press React all. How many mol of H₂O are made?",
+        choices: [["right", "{right}", null], ["excess", "{excess}", "excess"], ["o2", "{o2}", "o2"], ["sum", "{sum}", "sum"]],
+        feedback: {
+          excess: "That uses all the O₂. O₂ is in excess, so it does not set the product. Find the reactant that runs out first and use its moles.",
+          o2: "The product is not equal to the moles of one reactant. Use the mole ratio from the equation, 2 H₂O for every 2 H₂, and the limiting reactant.",
+          sum: "Products are not made by adding reactant moles. Read the moles of H₂O made in the status line after the reaction stops."
+        },
+        explanation: "H₂ is the limiting reactant: 6 mol H₂ makes {right} H₂O and uses only {used} O₂. The extra O₂ is stranded ({left} left over), so adding more of the excess reactant does not make more product."},
+      {id: "left", title: "Excess left over", setup: {rxn: "ammonia", a: 4, b: 9},
+        question: "Predict in Before you react, then press React all. In the After row, how much N₂ is left over?",
+        choices: [["right", "Left over: {right} N₂", null], ["none", "Left over: {none} N₂", "none"], ["used", "Left over: {used} N₂", "used"], ["subtract", "Left over: {subtract} N₂", "subtract"]],
+        feedback: {
+          none: "Zero is the After amount of the limiting reactant. Look at the N₂ column in the After row.",
+          used: "That is how much N₂ reacted (the Change row). Leftover is start minus used. Read the After row.",
+          subtract: "The reactants are not used 1 to 1, so you cannot subtract the starting amounts. The equation uses 3 H₂ for each N₂. Find how much N₂ the 9 mol H₂ uses first."
+        },
+        explanation: "H₂ is the limiting reactant. 9 mol H₂ uses {used} N₂ (3 mol H₂ for each N₂), so 4 mol - {used} = {right} N₂ is left over. {made} NH₃ is made."},
+      {id: "exact", title: "Exactly the right ratio", setup: {rxn: "ammonia", a: 2, b: 6},
+        question: "Predict in Before you react whether one reactant runs out first, then press React all. What does the lab show is left over?",
+        choices: [["right", "No reactant is left over", null], ["h2", "Left over: {h2} H₂", "h2"], ["n2", "Left over: {n2} N₂", "n2"], ["product", "Left over: {product} NH₃", "product"]],
+        feedback: {
+          h2: "That treats the reaction as 1 to 1. The equation uses 3 H₂ for each N₂, so 2 mol N₂ uses 6 mol H₂. Read the After row.",
+          n2: "N₂ has fewer moles, but 2 mol N₂ needs 6 mol H₂ and there are 6 mol. Compare the moles with the coefficients, then read the After row.",
+          product: "NH₃ is the product, not a leftover. Leftover means unreacted starting substance. Read the Stopped line."
+        },
+        explanation: "2 mol N₂ needs 3 × 2 = 6 mol H₂, exactly what is there. Both run out together, both get the limiting tag, and the After row shows 0 and 0. The only thing left in the box is the product, {made} NH₃."},
+      {id: "ratio", title: "The mole ratio in the equation", setup: {rxn: "hcl", a: 3, b: 5},
+        question: "Predict in Before you react how much HCl forms, then press React all. How many mol of HCl are made?",
+        choices: [["right", "{right}", null], ["ratio", "{ratio}", "ratio"], ["excess", "{excess}", "excess"], ["sum", "{sum}", "sum"]],
+        feedback: {
+          ratio: "That treats the reaction as 1 mol of product for 1 mol of reactant. The equation makes 2 HCl for each H₂. Check the coefficient on HCl.",
+          excess: "That uses the excess reactant, Cl₂. The limiting reactant sets the product. Find which reactant runs out first.",
+          sum: "Products are not found by adding reactant moles. Use the limiting reactant and the mole ratio, then read the status line."
+        },
+        explanation: "H₂ is the limiting reactant, 3 mol. The equation makes 2 mol HCl for each 1 mol H₂, so 3 × 2 = {right} HCl. The {left} Cl₂ left over does not make more."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="limiting-reactant"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());

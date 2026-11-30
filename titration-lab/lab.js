@@ -1,6 +1,6 @@
 // Virtual Titration Simulator: the page. The setup, the burette, stopcock, flask and pH meter, the live pH curve,
-// the endpoint, the analysis questions and key points, the reflection, printing, CSV export, deep links and the live
-// region. The chemistry and the feedback text are in chem.js, reached through a "zsa-ti:request-model" event on the
+// the endpoint, the analysis questions and key points, the reflection, printing, CSV export, deep links, the live
+// region and the setup the Lab check uses (the zsa-ti:request-lab event). The chemistry and the feedback text are in chem.js, reached through a "zsa-ti:request-model" event on the
 // root (no globals).
 (function () {
   "use strict";
@@ -64,7 +64,12 @@
   M.CONCENTRATIONS.forEach(function (c) { option($("ca"), String(c), M.fmt(c, 3) + " M"); option($("ct"), String(c), M.fmt(c, 3) + " M"); });
   option($("ca"), "unknown", t("Unknown (find it)"));
   M.VOLUMES.forEach(function (v) { option($("va"), String(v), M.fmt(v) + " mL"); });
-  M.INDICATORS.forEach(function (ind) { option($("indicator"), ind.id, ind.range ? t("{name} (pH {low} to {high})", {name: ind.name, low: M.fmt(ind.range[0], 1), high: M.fmt(ind.range[1], 1)}) : ind.name); });
+  // An indicator as the Indicator menu shows it: its name and color change range.
+  function indicatorLabel(id) {
+    var ind = M.indicator(id);
+    return ind.range ? t("{name} (pH {low} to {high})", {name: ind.name, low: M.fmt(ind.range[0], 1), high: M.fmt(ind.range[1], 1)}) : ind.name;
+  }
+  M.INDICATORS.forEach(function (ind) { option($("indicator"), ind.id, indicatorLabel(ind.id)); });
   function titrantOptions() {
     var list = M.TITRANTS[M.species(setup.analyte).type];
     clear($("titrant"));
@@ -487,6 +492,27 @@
     root.removeChild(link);
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     announce(data.length === 1 ? t("Titration data downloaded as zornscience-titration-data.csv: {one} reading of volume and pH.", {one: data.length}) : t("Titration data downloaded as zornscience-titration-data.csv: {n} readings of volume and pH.", {n: data.length}));
+  });
+
+  // ---------- The Lab check ----------
+  // labcheck.js sets the lab up for each question through this event and fills its numbers from the same model.
+  root.addEventListener("zsa-ti:request-lab", function (event) {
+    event.detail.receive({
+      model: M,
+      // s = {analyte, ca, va, titrant, ct, indicator, unknown}. ca is the analyte concentration in M; with unknown: true
+      // the menu shows Unknown (find it) and ca is the hidden value, so the Lab check's unknown is fixed. The flask then
+      // starts over as a new setup does: stopcock closed, nothing added, no endpoint, answers and key points cleared.
+      setup: function (s) {
+        ["analyte", "titrant", "indicator"].forEach(function (k) { setup[k] = s[k]; });
+        ["ca", "va", "ct"].forEach(function (k) { setup[k] = Number(s[k]); });
+        unknown = !!s.unknown;
+        showSetup();
+        restart();
+      },
+      // The lab's number format (two decimals unless asked, a true minus sign) and an indicator's menu label.
+      format: {fmt: M.fmt},
+      indicatorLabel: indicatorLabel
+    });
   });
 
   // ---------- Deep links and the back link ----------

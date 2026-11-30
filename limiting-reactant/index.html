@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.1.3">
+<meta name="zsa-version" content="1.2.0">
 <title>Limiting Reactant Visualizer | ZornScience</title>
 <meta name="description" content="Pick starting moles of two reactants, watch molecules pair up into products, and see the excess reactant left over when the limiting one runs out." data-zsa-es="Elige los moles iniciales de dos reactivos, observa cómo forman productos y ve qué reactivo sobra cuando se acaba el reactivo limitante.">
 <link rel="canonical" href="https://activities.zornscience.org/limiting-reactant/">
@@ -12,14 +12,18 @@
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/limiting-reactant/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/limiting-reactant/">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.1.3"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.1.3">
-<link rel="stylesheet" href="lab.css?v=1.1.3">
-<script src="../shared/zsa-embed.js?v=1.1.3" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.1.3" defer></script>
-<script src="data.js?v=1.1.3" defer></script>
-<script src="model.js?v=1.1.3" defer></script>
-<script src="lab.js?v=1.1.3" defer></script>
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.1.3"><script src="../shared/zsa-header.js?v=1.1.3" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.1.3"><script src="../shared/zsa-about.js?v=1.1.3" defer></script></head>
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.2.0"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.2.0">
+<link rel="stylesheet" href="lab.css?v=1.2.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.0">
+<script src="../shared/zsa-embed.js?v=1.2.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.2.0" defer></script>
+<script src="data.js?v=1.2.0" defer></script>
+<script src="model.js?v=1.2.0" defer></script>
+<script src="lab.js?v=1.2.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.2.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.2.0" defer></script>
+<script src="labcheck.js?v=1.2.0" defer></script>
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.2.0"><script src="../shared/zsa-header.js?v=1.2.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.2.0"><script src="../shared/zsa-about.js?v=1.2.0" defer></script></head>
 <body>
 <main class="zsa zsa-lr" data-zsa-activity="limiting-reactant">
 <header data-zsa-header class="zsa-lr-header">
@@ -130,6 +134,7 @@
 <p class="zsa-lr-small" id="zsa-lr-reflection-note">Your response stays in this tab. Print to keep a copy.</p>
 </div>
 </section>
+<div class="zsa-lr-labcheck" id="zsa-lrc-check"></div>
 </div>
 </div>
 <p class="zsa-sr-only" id="zsa-lr-live" aria-live="polite" aria-atomic="true"></p>
