@@ -6,7 +6,6 @@
   if (!root) return;
   var i18n;
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Chemical Bonding Lab", es:{
   // Header, instructions and share
   "Chemical Bonding Lab": "Laboratorio de enlace químico",
@@ -196,10 +195,180 @@
   // About this simulation
   "About this simulation": "Acerca de esta simulación",
   "Investigate four representative solids using the six tests in the U3 & U4 Chemical Bonding lab. The unknowns remain unlabeled so you can use their properties as evidence. These are illustrative responses, not measurements of your classroom samples. Melting changes attractions between particles; it does not break the covalent bonds within intact molecules. Real substances have exceptions, so use several tests together.": "Investiga cuatro sólidos representativos con las seis pruebas del laboratorio de enlace químico de U3 y U4. Las muestras desconocidas no tienen etiqueta para que uses sus propiedades como evidencia. Son respuestas ilustrativas, no mediciones de las muestras de tu salón. Al fundirse un sólido cambian las atracciones entre partículas; no se rompen los enlaces covalentes dentro de las moléculas intactas. Las sustancias reales tienen excepciones, así que usa varias pruebas juntas.",
-  "Heating and solvent observations use accelerated time. Lactose decomposes near its reported melting temperature, and iodine can sublime as it warms. The hot plate stops at 300 °C; a solid that remains unmelted may melt above this range. Real experiments require goggles, ventilation, and your teacher's chemical-handling instructions. Keep cyclohexane away from heat.": "Las observaciones de calentamiento y con disolventes usan tiempo acelerado. La lactosa se descompone cerca de su temperatura de fusión reportada, y el yodo puede sublimarse al calentarse. La parrilla se detiene en 300 °C; un sólido que no se funde podría fundirse por encima de este intervalo. Los experimentos reales requieren lentes de seguridad, ventilación y las instrucciones de tu maestro para manejar sustancias químicas. Mantén el ciclohexano lejos del calor."
+  "Heating and solvent observations use accelerated time. Lactose decomposes near its reported melting temperature, and iodine can sublime as it warms. The hot plate stops at 300 °C; a solid that remains unmelted may melt above this range. Real experiments require goggles, ventilation, and your teacher's chemical-handling instructions. Keep cyclohexane away from heat.": "Las observaciones de calentamiento y con disolventes usan tiempo acelerado. La lactosa se descompone cerca de su temperatura de fusión reportada, y el yodo puede sublimarse al calentarse. La parrilla se detiene en 300 °C; un sólido que no se funde podría fundirse por encima de este intervalo. Los experimentos reales requieren lentes de seguridad, ventilación y las instrucciones de tu maestro para manejar sustancias químicas. Mantén el ciclohexano lejos del calor.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1 (its title is the station name, Solid conductivity, above)
+  "Press Touch probes to solid. What does the conductivity tester show for Unknown 2?": "Presiona Toca el sólido con las puntas. ¿Qué marca el conductímetro para la muestra desconocida 2?",
+  "That is what Unknown 2 shows when it is dissolved in water. In a solid the ions are locked in place and cannot carry a current.": "Esa es la lectura de la muestra desconocida 2 cuando está disuelta en agua. En un sólido los iones están fijos en su lugar y no pueden conducir la corriente.",
+  "That is the reading for a metal. Unknown 2 has no free electrons. Check which unknown you selected and read the tester after the probes touch.": "Esa es la lectura de un metal. La muestra desconocida 2 no tiene electrones libres. Revisa qué muestra desconocida elegiste y lee el conductímetro después de que las puntas toquen el sólido.",
+  "{open} only means the test circuit is incomplete, because the probes are lifted. Press Touch probes to solid first.": "{open} solo significa que el circuito de prueba está incompleto, porque las puntas están levantadas. Primero presiona Toca el sólido con las puntas.",
+  "The tester shows {solid2}. In an ionic solid the ions can only vibrate in place, so no charge moves. Unknown 1, a metal, shows {solid1} because its electrons move freely.": "El conductímetro marca {solid2}. En un sólido iónico los iones solo pueden vibrar en su lugar, así que no se mueve ninguna carga. La muestra desconocida 1, un metal, marca {solid1} porque sus electrones se mueven libremente.",
+  // Lab check, question 2
+  "Dissolving and conducting": "Disolverse y conducir",
+  "Press the step button through Immerse conductivity probe. What happens to Unknown 3 in water, and what does the meter show?": "Presiona el botón de cada paso hasta Sumerge la sonda de conductividad. ¿Qué le pasa a la muestra desconocida 3 en agua y qué marca el conductímetro?",
+  "It dissolves completely and the conductivity is {reading}": "Se disuelve por completo y la conductividad es {reading}",
+  "It stays at the bottom and the conductivity is {reading}": "Se queda en el fondo y la conductividad es {reading}",
+  "Only a small part dissolves and the conductivity is {reading}": "Solo se disuelve una pequeña parte y la conductividad es {reading}",
+  "Dissolving does not always mean conducting. Only ions carry current in water. Read the meter after you immerse the probe.": "Disolverse no siempre significa conducir. En el agua solo los iones conducen la corriente. Lee el conductímetro después de sumergir la sonda.",
+  "Watch the beaker after you stir. The pale granules dissolve completely and leave a clear, colorless solution.": "Observa el vaso de precipitados después de agitar. Los gránulos pálidos se disuelven por completo y dejan una solución transparente e incolora.",
+  "That is what Unknown 4 does. Check that Unknown 3 is selected. Unknown 3 dissolves completely.": "Eso es lo que hace la muestra desconocida 4. Revisa que esté elegida la muestra desconocida 3. La muestra desconocida 3 se disuelve por completo.",
+  "Unknown 3 dissolves as whole neutral molecules (it is lactose), so no ions form and the liquid conductivity is {liquid3}. Unknown 2 also dissolves completely, but it gives {liquid2} because it makes ions.": "La muestra desconocida 3 se disuelve como moléculas neutras completas (es lactosa), así que no se forman iones y la conductividad del líquido es {liquid3}. La muestra desconocida 2 también se disuelve por completo, pero da {liquid2} porque forma iones.",
+  // Lab check, question 3
+  "Melting at 300 °C": "Fusión a 300 °C",
+  "Press Load all four portions, then Switch on hot plate. Wait until the plate reaches {plate} °C and read the At the bench line. Which unknown is still an unchanged solid?": "Presiona Coloca las cuatro porciones y luego Enciende la parrilla. Espera a que la parrilla llegue a {plate} °C y lee el texto de EN LA MESA. ¿Qué muestra desconocida sigue siendo un sólido sin cambios?",
+  "Unknown {still}": "Muestra desconocida {still}",
+  "Unknown {melted}": "Muestra desconocida {melted}",
+  "Unknown {decomposed}": "Muestra desconocida {decomposed}",
+  "Unknown {vaporized}": "Muestra desconocida {vaporized}",
+  "Unknown {melted} melts near {tin} °C into a shiny liquid. That is below the {plate} °C limit of the plate.": "La muestra desconocida {melted} se funde cerca de {tin} °C y forma un líquido brillante. Eso está por debajo del límite de {plate} °C de la parrilla.",
+  "Unknown {decomposed} softens and browns near {lactose} °C. It decomposes, so it does not stay unchanged.": "La muestra desconocida {decomposed} se ablanda y se pone café cerca de {lactose} °C. Se descompone, así que no queda sin cambios.",
+  "Unknown {vaporized} melts near {iodine} °C and then vaporizes. It melts first, and it has the weakest attractions.": "La muestra desconocida {vaporized} se funde cerca de {iodine} °C y luego se vaporiza. Se funde primero, y tiene las atracciones más débiles.",
+  "Only Unknown {still} is unchanged at {plate} °C. It is an ionic solid, so its strong ion-to-ion attractions take far more energy to break than the plate can supply. The others changed at {iodine}, {lactose} and {tin} °C.": "Solo la muestra desconocida {still} sigue sin cambios a {plate} °C. Es un sólido iónico, así que romper sus fuertes atracciones entre iones requiere mucha más energía de la que la parrilla puede dar. Las demás cambiaron a {iodine}, {lactose} y {tin} °C.",
+  // Lab check, question 4
+  "Like dissolves like": "Lo semejante disuelve a lo semejante",
+  "Press the three step buttons, then Advance to 5:00. What happens to Unknown 4 in cyclohexane?": "Presiona los botones de los tres pasos y luego Adelanta a 5:00. ¿Qué le pasa a la muestra desconocida 4 en ciclohexano?",
+  "The crystals dissolve and the liquid turns violet": "Los cristales se disuelven y el líquido se pone violeta",
+  "The crystals stay at the bottom and the liquid stays clear": "Los cristales se quedan en el fondo y el líquido sigue transparente",
+  "The crystals dissolve and the liquid stays clear": "Los cristales se disuelven y el líquido sigue transparente",
+  "The crystals stay at the bottom and the liquid turns yellow-brown": "Los cristales se quedan en el fondo y el líquido se pone café amarillento",
+  "That is what happens to Unknowns 2 and 3 in cyclohexane. Check that Unknown 4 is selected and that you advanced to 5:00.": "Eso es lo que les pasa a las muestras desconocidas 2 y 3 en ciclohexano. Revisa que esté elegida la muestra desconocida 4 y que hayas adelantado a 5:00.",
+  "Look at the color of the liquid after five minutes. Something dissolved in it.": "Fíjate en el color del líquido después de cinco minutos. Algo se disolvió en él.",
+  "That is how Unknown 4 looks in water, where only a little dissolves. Cyclohexane is a different solvent.": "Así se ve la muestra desconocida 4 en agua, donde solo se disuelve un poco. El ciclohexano es un disolvente distinto.",
+  "Cyclohexane is nonpolar, and Unknown 4 is a nonpolar molecular solid (iodine), so it dissolves and gives a violet solution. In polar water only a small part dissolves.": "El ciclohexano es no polar, y la muestra desconocida 4 es un sólido molecular no polar (yodo), así que se disuelve y forma una solución violeta. En el agua, que es polar, solo se disuelve una pequeña parte.",
+  // Lab check, question 5
+  "Malleable or brittle": "Maleable o quebradizo",
+  "Press Press with pestle. What does Unknown 1 do?": "Usa el botón Presiona con el pistilo. ¿Qué hace la muestra desconocida 1?",
+  "It flattens into a thin piece": "Se aplana en una pieza delgada",
+  "It fractures into smaller angular pieces": "Se fractura en pedazos angulosos más pequeños",
+  "It crumbles into a finer powder": "Se desmorona en un polvo más fino",
+  "Nothing happens, because metals are too hard": "No pasa nada, porque los metales son demasiado duros",
+  "That is how Unknown 2, an ionic solid, behaves. Check which unknown is selected. A metal does not break.": "Así se comporta la muestra desconocida 2, un sólido iónico. Revisa qué muestra desconocida está elegida. Un metal no se rompe.",
+  "That is how Unknown 3 behaves. Unknown 1 does not turn to powder.": "Así se comporta la muestra desconocida 3. La muestra desconocida 1 no se hace polvo.",
+  "Metals are hard but not brittle. Wait for the pestle to finish pressing and read the At the bench line.": "Los metales son duros, pero no quebradizos. Espera a que el pistilo termine de presionar y lee el texto de EN LA MESA.",
+  "Unknown 1 is malleable. In a metal the atoms slide past each other while the sea of electrons keeps holding them. In an ionic solid, sliding puts like charges together, so the crystal cracks.": "La muestra desconocida 1 es maleable. En un metal los átomos se deslizan unos sobre otros mientras el mar de electrones los sigue manteniendo unidos. En un sólido iónico, al deslizarse quedan juntas cargas del mismo signo, así que el cristal se agrieta."
 }};
-  // configure() rewrites links to absolute URLs; the All activities link keeps its relative form, with ?lang=es in Spanish.
-  var back = root.querySelector('.zsa-footer a[href="../"]'), backHref = back && back.getAttribute("href");
-  i18n.configure(copy);
-  if (back) back.setAttribute("href", i18n.lang === "es" ? backHref + "?lang=es" : backHref);
+  if (i18n) {
+    // configure() rewrites links to absolute URLs; the All activities link keeps its relative form, with ?lang=es in Spanish.
+    var back = root.querySelector('.zsa-footer a[href="../"]'), backHref = back && back.getAttribute("href");
+    i18n.configure(copy);
+    if (back) back.setAttribute("href", i18n.lang === "es" ? backHref + "?lang=es" : backHref);
+  }
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's model (model.js): the tester and
+  // meter words ({solid2}, {liquid2}), the water results ({water3}: a sentence below with the meter reading), which
+  // unknown is still solid at the plate limit ({still}) and the temperatures ({plate}, {tin}, {lactose}, {iodine}).
+  // setup is {sample, station}: the unknown and the station the lab's buttons select, with a fresh portion.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, CHLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    // What a solid does in water, with the meter reading: all for a sample that dissolves, none for one that does not,
+    // and part for the one that only partly dissolves.
+    water: {
+      all: "It dissolves completely and the conductivity is {reading}",
+      none: "It stays at the bottom and the conductivity is {reading}",
+      part: "Only a small part dissolves and the conductivity is {reading}"
+    },
+    questions: [
+      {id: "solid", title: "Solid conductivity", setup: {sample: 2, station: "solid"},
+        question: "Press Touch probes to solid. What does the conductivity tester show for Unknown 2?",
+        choices: [["right", "{solid2}", null], ["high", "{liquid2}", "high"], ["veryHigh", "{solid1}", "veryHigh"], ["open", "{open}", "open"]],
+        feedback: {
+          high: "That is what Unknown 2 shows when it is dissolved in water. In a solid the ions are locked in place and cannot carry a current.",
+          veryHigh: "That is the reading for a metal. Unknown 2 has no free electrons. Check which unknown you selected and read the tester after the probes touch.",
+          open: "{open} only means the test circuit is incomplete, because the probes are lifted. Press Touch probes to solid first."
+        },
+        explanation: "The tester shows {solid2}. In an ionic solid the ions can only vibrate in place, so no charge moves. Unknown 1, a metal, shows {solid1} because its electrons move freely."},
+      {id: "water", title: "Dissolving and conducting", setup: {sample: 3, station: "water"},
+        question: "Press the step button through Immerse conductivity probe. What happens to Unknown 3 in water, and what does the meter show?",
+        choices: [["right", "{water3}", null], ["ions", "{water2}", "ions"], ["stays", "{water1}", "stays"], ["part", "{part4}", "part"]],
+        feedback: {
+          ions: "Dissolving does not always mean conducting. Only ions carry current in water. Read the meter after you immerse the probe.",
+          stays: "Watch the beaker after you stir. The pale granules dissolve completely and leave a clear, colorless solution.",
+          part: "That is what Unknown 4 does. Check that Unknown 3 is selected. Unknown 3 dissolves completely."
+        },
+        explanation: "Unknown 3 dissolves as whole neutral molecules (it is lactose), so no ions form and the liquid conductivity is {liquid3}. Unknown 2 also dissolves completely, but it gives {liquid2} because it makes ions."},
+      {id: "melt", title: "Melting at 300 °C", setup: {sample: 1, station: "melting"},
+        question: "Press Load all four portions, then Switch on hot plate. Wait until the plate reaches {plate} °C and read the At the bench line. Which unknown is still an unchanged solid?",
+        choices: [["right", "Unknown {still}", null], ["one", "Unknown {melted}", "one"], ["three", "Unknown {decomposed}", "three"], ["four", "Unknown {vaporized}", "four"]],
+        feedback: {
+          one: "Unknown {melted} melts near {tin} °C into a shiny liquid. That is below the {plate} °C limit of the plate.",
+          three: "Unknown {decomposed} softens and browns near {lactose} °C. It decomposes, so it does not stay unchanged.",
+          four: "Unknown {vaporized} melts near {iodine} °C and then vaporizes. It melts first, and it has the weakest attractions."
+        },
+        explanation: "Only Unknown {still} is unchanged at {plate} °C. It is an ionic solid, so its strong ion-to-ion attractions take far more energy to break than the plate can supply. The others changed at {iodine}, {lactose} and {tin} °C."},
+      {id: "solvent", title: "Like dissolves like", setup: {sample: 4, station: "cyclohexane"},
+        question: "Press the three step buttons, then Advance to 5:00. What happens to Unknown 4 in cyclohexane?",
+        choices: [["right", "The crystals dissolve and the liquid turns violet", null],
+          ["stays", "The crystals stay at the bottom and the liquid stays clear", "stays"],
+          ["clear", "The crystals dissolve and the liquid stays clear", "clear"],
+          ["water", "The crystals stay at the bottom and the liquid turns yellow-brown", "water"]],
+        feedback: {
+          stays: "That is what happens to Unknowns 2 and 3 in cyclohexane. Check that Unknown 4 is selected and that you advanced to 5:00.",
+          clear: "Look at the color of the liquid after five minutes. Something dissolved in it.",
+          water: "That is how Unknown 4 looks in water, where only a little dissolves. Cyclohexane is a different solvent."
+        },
+        explanation: "Cyclohexane is nonpolar, and Unknown 4 is a nonpolar molecular solid (iodine), so it dissolves and gives a violet solution. In polar water only a small part dissolves."},
+      {id: "press", title: "Malleable or brittle", setup: {sample: 1, station: "malleability"},
+        question: "Press Press with pestle. What does Unknown 1 do?",
+        choices: [["right", "It flattens into a thin piece", null], ["fracture", "It fractures into smaller angular pieces", "fracture"],
+          ["crumble", "It crumbles into a finer powder", "crumble"], ["nothing", "Nothing happens, because metals are too hard", "nothing"]],
+        feedback: {
+          fracture: "That is how Unknown 2, an ionic solid, behaves. Check which unknown is selected. A metal does not break.",
+          crumble: "That is how Unknown 3 behaves. Unknown 1 does not turn to powder.",
+          nothing: "Metals are hard but not brittle. Wait for the pestle to finish pressing and read the At the bench line."
+        },
+        explanation: "Unknown 1 is malleable. In a metal the atoms slide past each other while the sea of electrons keeps holding them. In an ionic solid, sliding puts like charges together, so the crystal cracks."}
+    ]
+  };
+  // The page language is set when the page loads (the EN / ES links reload it), so the check is localized once here.
+  // Ids, setups, choice values and feedback keys stay as they are. text() also localizes the model's tester and meter
+  // words for labcheck.js.
+  var text = function (value) { return i18n ? i18n.text(value) : value; };
+  // A label that is only a slot, such as "{solid2}", has nothing to translate.
+  var label = function (value) { return /[A-Za-z]{2}/.test(value.replace(/\{\w+\}/g, "")) ? text(value) : value; };
+  var labels = {}, water = {};
+  Object.keys(check.labels).forEach(function (k) { labels[k] = text(check.labels[k]); });
+  Object.keys(check.water).forEach(function (k) { water[k] = text(check.water[k]); });
+  var localized = {labels: labels, water: water, questions: check.questions.map(function (q) {
+    var feedback = {};
+    Object.keys(q.feedback).forEach(function (k) { feedback[k] = text(q.feedback[k]); });
+    return {id: q.id, title: text(q.title), setup: q.setup, question: text(q.question),
+      choices: q.choices.map(function (c) { return [c[0], label(c[1]), c[2]]; }), feedback: feedback, explanation: text(q.explanation)};
+  })};
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: localized, text: text}); });
 }());
