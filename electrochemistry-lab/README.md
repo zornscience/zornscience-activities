@@ -1,6 +1,8 @@
 # Electrochemistry Cell Builder
 
-Version: 1.4.3
+Version: 1.5.0
+
+Version 1.5.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `ELLC`, registry id 25 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the cell and the lab works as before. Set up the lab chooses the question's example, cell type and power supply (through the `zsa-ec:request-lab` event in `lab.js`, which also hands over the model and the voltmeter, status line and beaker label formats) and clears the particle sample; it never runs the cell, so the student still reads the voltmeter, the beaker labels, the status line or the electron flow line, or presses Step once. `labcheck.js` fills every number in the questions from `model.js` for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-electrochemistry-lab-check.pdf` and `claude/chem-electrochemistry-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 
 Version 1.4.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -8,7 +10,7 @@ Version 1.4.2 adds search engine tags to the page head: a canonical link to the 
 
 Version 1.4.1 adds an "About this activity" section above the footer: a short intro and links to the related zornscience.org lessons, in English and Mexican Spanish, from `shared/zsa-about.js`. It is hidden when the activity is embedded in a lesson.
 
-Static, private-data-free AP Chemistry lab at `/electrochemistry-lab/`. No runtime dependencies, network requests, storage, accounts or completion codes. Shared font, embedding helper and branded Instructions/Share header are retained. The promotional banner, standalone reaction panel and prediction section remain removed.
+Static, private-data-free AP Chemistry lab at `/electrochemistry-lab/`. No runtime dependencies, network requests, storage or accounts. Only the Lab check issues a completion code; the cell builder and its particle sample do not. Shared font, embedding helper and branded Instructions/Share header are retained. The promotional banner, standalone reaction panel and prediction section remain removed.
 
 ## Learning outcomes
 

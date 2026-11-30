@@ -110,6 +110,11 @@
       stats:[["solid", "Solid conductivity"], ["water", "Dissolving and conducting"], ["melt", "Melting at 300 °C"],
         ["solvent", "Like dissolves like"], ["press", "Malleable or brittle"]],
       totals:[["solid"], ["water"], ["melt"], ["solvent"], ["press"]], items:[0, 1, 2, 3, 4]},
+    // The Electrochemistry prefix is ELLC because ELC is the Equipotential lab check.
+    {id:25, prefix:"ELLC", slug:"electrochemistry-lab", setting:"Lab check", name:"Electrochemistry Cell Builder", maxItems:5,
+      stats:[["voltage", "Cell voltage"], ["anode", "Anode and cathode"], ["atoms", "Atoms lost and gained"],
+        ["reverse", "Running a cell in reverse"], ["bridge", "The salt bridge"]],
+      totals:[["voltage"], ["anode"], ["atoms"], ["reverse"], ["bridge"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
