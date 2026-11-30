@@ -8,7 +8,9 @@ Solutions use the concentrations specified in the source lab: 1 M sodium chlorid
 
 Validation: JavaScript syntax check; Chromium interaction checks for all ten mixtures, resets, five settling states, dialogs and mobile overflow. Existing shared code is unchanged.
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 waits out the five seconds before a precipitate settles with a single timer instead of an animation loop that ran 60 times a second and did nothing, then animates the settling as before. Reset cancels the timer as well as the animation. What the student sees and when is unchanged; the page is idle during the wait (about 26 ms of main thread work a second at a 4x CPU slowdown before, almost none now).
 
 Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `NLC`, registry id 24 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the bench and the lab works as before. The reagents and the ten mixtures moved unchanged from `lab.js` to `model.js`, which hands them to `lab.js` with one event (no globals). Set up the lab selects the question's mixture through the `zsa-ni:request-lab` event in `lab.js` (which also hands over the model and the lab's own text format) and leaves the beaker empty; the student still presses Mix reagents, waits for Mixed and opens Reveal the chemistry. `labcheck.js` fills every equation and explanation in the questions from `model.js`, printed as the lab prints them in the page language, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-net-ionic-lab-check.pdf` and `claude/chem-net-ionic-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 

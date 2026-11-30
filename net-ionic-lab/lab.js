@@ -15,11 +15,11 @@ const lower=text=>text.charAt(0).toLowerCase()+text.slice(1);
 // The reagents and the ten mixtures are in model.js, handed over with one event (no globals).
 let M;document.querySelector('[data-zsa-activity="net-ionic-lab"]').dispatchEvent(new CustomEvent('net-ionic-lab-model',{detail:{receive:api=>{M=api;}}}));
 const reagents=M.reagents,trials=M.trials;
-const $=id=>document.getElementById(id);let selected=0,stage='ready',start=0,raf=0,settling=0;let scene={a:0,b:0,metal:0,reaction:0,active:null,time:0};const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const $=id=>document.getElementById(id);let selected=0,stage='ready',start=0,raf=0,wait=0,settling=0;let scene={a:0,b:0,metal:0,reaction:0,active:null,time:0};const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const name=m=>tr(reagents[m[0]][0])+' + '+tr(reagents[m[1]][0]);
 setMarkup($('reactions'),trials.map((t,i)=>`<button type="button" data-trial="${i}" aria-pressed="${i===0}"><span class="number">${String(i+1).padStart(2,'0')}</span><span>${name(t)}</span></button>`).join(''));
 $('reactions').addEventListener('click',e=>{const b=e.target.closest('button');if(b){selected=Number(b.dataset.trial);reset();}});
-function reset(){cancelAnimationFrame(raf);stage='ready';settling=0;scene={a:0,b:0,metal:0,reaction:0,active:null,time:0};$('mix').disabled=false;$('chemistry').open=false;$('phase').textContent=tr('Ready to mix');$('progress').textContent=tr('The beaker is empty. Ready to add the reagents.');$('observation-title').textContent=tr('Before mixing');const t=trials[selected];$('mixture-title').textContent=name(t);const look=k=>tr(k==='zn'?'a silvery gray metal strip':k==='cu'?'a transparent blue solution':k==='fe'?'a transparent yellow solution':'a clear, colorless solution');$('observation-text').textContent=tr('{first}: {firstLook}. {second}: {secondLook}.',{first:tr(reagents[t[0]][0]),firstLook:look(t[0]),second:tr(reagents[t[1]][0]),secondLook:look(t[1])});$('equation').textContent=tr(t[5]);$('explanation').textContent=tr(t[6]);document.querySelectorAll('[data-trial]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));draw();}
+function reset(){cancelAnimationFrame(raf);clearTimeout(wait);stage='ready';settling=0;scene={a:0,b:0,metal:0,reaction:0,active:null,time:0};$('mix').disabled=false;$('chemistry').open=false;$('phase').textContent=tr('Ready to mix');$('progress').textContent=tr('The beaker is empty. Ready to add the reagents.');$('observation-title').textContent=tr('Before mixing');const t=trials[selected];$('mixture-title').textContent=name(t);const look=k=>tr(k==='zn'?'a silvery gray metal strip':k==='cu'?'a transparent blue solution':k==='fe'?'a transparent yellow solution':'a clear, colorless solution');$('observation-text').textContent=tr('{first}: {firstLook}. {second}: {secondLook}.',{first:tr(reagents[t[0]][0]),firstLook:look(t[0]),second:tr(reagents[t[1]][0]),secondLook:look(t[1])});$('equation').textContent=tr(t[5]);$('explanation').textContent=tr(t[6]);document.querySelectorAll('[data-trial]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));draw();}
 const clamp=n=>Math.max(0,Math.min(1,n));
 const ease=n=>{n=clamp(n);return n*n*(3-2*n);};
 function bottle(k,x,slot){
@@ -77,7 +77,8 @@ function scheduleSettling(){
   }
   raf=requestAnimationFrame(tick);
  }
- raf=requestAnimationFrame(tick);
+ // Nothing changes for the first 5 s, so the frames start then.
+ wait=setTimeout(()=>{raf=requestAnimationFrame(tick);},5000);
 }
 function frame(seconds){
  const t=trials[selected],zinc=t[0]==='zn',first=zinc?'b':'a';
