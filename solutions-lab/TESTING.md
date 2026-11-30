@@ -1,6 +1,11 @@
 # Solutions Lab testing
 
-Version: 1.0.5
+Version: 1.1.0
+
+## Lab check (1.1.0)
+
+- `node --test tests/unit/solutions-labcheck.test.js`: every choice in the five questions resolved from `chem.js` (the values in the brief and on the live lab: 0.268 M, 0.9804 M, 0.400 M, 12.0 g and 16.0 g), the right answers checked against molarity, dilution and solubility worked here, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, the `SOLC` registry entry (id 37, an extended id) and all 32 first-try patterns through the teacher checker, the `zsa-sl:request-lab` hook, and the page wiring.
+- `npx playwright test tests/e2e/solutions-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by using the lab (Set up the lab, then the lab's own buttons and the Temperature slider), with a valid completion code; Show me, Start over and the teacher checker; a setup clearing a finished solution or a beaker; the lab without `?check=1`; one `#zsa-sol-check`; and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Spanish strings missing from `data.js`.
 
 ## Automated checks
 
