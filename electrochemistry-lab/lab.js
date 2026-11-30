@@ -13,6 +13,8 @@ const M=Electrochem,$=id=>document.getElementById(id),reduced=window.matchMedia(
 let selected='Zn',left=null,right=null,running=false,events=0,elapsed=0;
 const solutions={left:'',right:''};
 const fmt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+// The sign on a beaker label: a galvanic anode is negative, an electrolytic anode positive (the cathode is the opposite).
+const roleSign=(anode,mode)=>mode==='galvanic'?(anode?'−':'+'):(anode?'+':'−');
 function assessment(){return M.assess({left,right,mode:$('mode').value,leftSolution:solutions.left,rightSolution:solutions.right,bridge:$('bridge').checked,meter:$('meter').checked,power:Number($('power').value)});}
 function select(s){selected=s;document.querySelectorAll('[data-place]').forEach(b=>{b.textContent=placeText(b.dataset.place,s);});document.querySelectorAll('[data-metal]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metal===s)));$('selected').textContent=t('{metal} selected. Use a Place button or drag to a beaker.',metalValues(s));}
 markup($('metals'),Object.keys(M.metals).map(s=>'<button type="button" draggable="true" data-metal="'+s+'" aria-pressed="false"><b>'+s+'</b>'+metalName(s)+'</button>').join(''));
@@ -37,7 +39,7 @@ function render(){
  markup($('potential-math'),c&&valid?'<p>'+t('E°cell = E°cathode − E°anode')+'</p><p>('+fmt(M.metals[c.cathode].e)+') − ('+fmt(M.metals[c.anode].e)+') = <strong>'+fmt(c.e)+' V</strong></p><p class="small">Zn²⁺/Zn: −0.76 V · Cu²⁺/Cu: +0.34 V · Ag⁺/Ag: +0.80 V</p>':'<p>'+t('Choose two different metals and match their solutions.')+'</p>');
  markup($('beakers'),['left','right'].map(side=>{
   const s=side==='left'?left:right,an=c&&c.anode===s;
-  const role=c?t(an?'Anode · oxidation · {sign}':'Cathode · reduction · {sign}',{sign:mode==='galvanic'?(an?'−':'+'):(an?'+':'−')}):t(side==='left'?'Left half-cell':'Right half-cell');
+  const role=c?t(an?'Anode · oxidation · {sign}':'Cathode · reduction · {sign}',{sign:roleSign(an,mode)}):t(side==='left'?'Left half-cell':'Right half-cell');
   const equation=c&&s?(an?s+' → '+M.ion(s)+' + '+M.metals[s].n+'e⁻':M.ion(s)+' + '+M.metals[s].n+'e⁻ → '+s):'';
   return '<div class="zsa-ec-half" data-side="'+side+'"><div class="zsa-ec-role">'+role+'</div><p class="zsa-ec-local-equation explanation">'+equation+'</p><label for="solution-'+side+'">'+t(side==='left'?'Left solution (1 M)':'Right solution (1 M)')+'</label><select id="solution-'+side+'" data-solution="'+side+'"><option value="">'+t('Choose ionic solution')+'</option>'+Object.keys(M.metals).map(m=>'<option value="'+m+'" '+(solutions[side]===m?'selected':'')+'>'+M.ion(m)+'(aq)</option>').join('')+'</select><button id="place-'+side+'" type="button" class="zsa-btn" data-place="'+side+'">'+placeText(side,selected)+'</button><p class="small explanation">'+(s?t(c?(an?'{metal} loses neutral atoms; ions enter solution.':'{metal} gains neutral atoms; ions leave solution.'):'{metal} electrode.',metalValues(s)):t('Choose or drop an electrode.'))+'</p></div>';
  }).join(''));
@@ -128,5 +130,20 @@ setInterval(()=>{
 },100);
 reduced.addEventListener('change',syncMotion);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();updateControls();syncMotion();}});
+// Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the lab's model, a setup that only sets the controls,
+// and the number and sign formats on the screen. s = {example: an Example option value ("Zn,Cu", "Zn,Ag", "Cu,Ag"),
+// mode: "galvanic" | "electrolytic" (galvanic when left out), power: the Power supply value in volts (2.0 when left
+// out)}. The setup clears the particle sample and does not run the cell, so the student still presses Step once or Run.
+document.querySelector('.zsa-ec').addEventListener('zsa-ec:request-lab',e=>e.detail.receive({
+ model:M,
+ setup(s){
+  $('example').value=s.example;loadExample();
+  $('mode').value=s.mode||'galvanic';
+  $('power').value=s.power!==undefined?s.power:'2.0';
+  clearSample();render();
+ },
+ // volt is the voltmeter text (U+2212 minus), plain the size with no sign, as in the status line; sign is a beaker label's.
+ format:{volt:fmt,plain:v=>Math.abs(v).toFixed(2),sign:roleSign}
+}));
 select('Zn');loadExample();
 }());

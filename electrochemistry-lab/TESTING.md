@@ -1,6 +1,11 @@
 # Electrochemistry verification
 
-Version: 1.4.3
+Version: 1.5.0
+
+## Lab check (1.5.0)
+
+- `node --test tests/unit/electrochemistry-labcheck.test.js`: every choice in the five questions resolved from `model.js` (the values in the brief and on the live lab: +1.56 V, Cu with −, 3 Zn lost and 6 Ag deposited, more than 0.46 V, and K⁺), the right answers checked against reduction potentials worked here, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, the `ELLC` registry entry (id 25) and all 32 first-try patterns through the teacher checker, the `zsa-ec:request-lab` hook, and the page wiring.
+- `npx playwright test tests/e2e/electrochemistry-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by reading the lab after Set up the lab (the voltmeter, the beaker labels, the particle counts after three presses of Step once, the status line and the electron flow line), with a valid completion code; Show me, Start over and the teacher checker; the setup clearing a run in progress; the lab without `?check=1` (a closed Lab check, the zinc / copper default and Step once still working); one `#zsa-ec-check` with `#bridge`, `#voltage` and `#status` unchanged; and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, page errors, CSP violations and Spanish strings missing from `data.js`.
 
 `npm run test:unit`
 `npx playwright test tests/e2e/electrochemistry.spec.js`
