@@ -19,9 +19,9 @@ Run from the repository root: `node --test tests/unit/freezing-point-lab.test.js
 
 Every test fails on a console error or warning, a page error, a CSP violation, or any text sent to the translator without Spanish.
 
-- The whole lab in English and in Spanish on seed 2222, with mistakes: the locked step, typing 0 for pure water (the thermometer reads 0.2 °C), the dip, the hint after two tries, Enter to check, a missing minus sign, the last reading of a sloping curve, the zoom and the 61-row readings table; a negative drop, subtracting from 0, CaCl2 as 2 particles and a flipped ratio, with focus on the first one to fix; the dissociation equations; wrong conclusions answered with the student's own data (4.45 g, 2.4 °C); the prediction; write-first sample answers; Copy my data through the clipboard.
+- The whole lab in English and in Spanish on seed 2222, with mistakes: the locked step, typing 0 for pure water (the thermometer reads 0.2 °C), the dip, the hint after two tries, Enter to check, a missing minus sign, the last reading of a sloping curve, the zoom and the 61-row readings table; a negative drop, subtracting from 0, CaCl2 as 2 particles and a flipped ratio, with focus on the first one to fix; the dissociation equations; wrong conclusions answered with the student's own data (4.45 g, 2.4 °C); checked answers locked once correct (read-only fields, disabled choices); the prediction; write-first sample answers; Copy my data through the clipboard, including an answer revised after its sample answer was shown.
 - Keyboard only: the prediction, the tube picker, Start cooling (focus moves to Skip to the end), focus is not taken away while a tube cools, Skip (focus returns to Start), typing and Enter.
-- The language switches in place and keeps the run, the work and the Spanish back link.
+- The language switches in place and keeps the run, the work and the Spanish back link; feedback already shown, and the hint after two tries, are drawn again in the new language.
 - New run asks first once there is work; Keep this run keeps it; the copy fallback selects the table when the clipboard is missing.
 - At 360, 390 and 1366 px in both languages, on every step with and without hints: no sideways scrolling, 44 px targets and axe (WCAG 2.2 AA and best practice).
 - Reduced motion cools at once; normal motion animates, Skip to the end works and the tube shows ice crystals once frozen.
@@ -30,5 +30,5 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 ## Latest results (November 30, 2026)
 
 - `node --test tests/unit/freezing-point-lab.test.js`: 10 of 10 pass. Whole unit suite: 954 of 954 pass.
-- `npx playwright test tests/e2e/freezing-point-lab.spec.js` on Chrome: 13 of 13 pass.
+- `npx playwright test tests/e2e/freezing-point-lab.spec.js` on Chrome: 14 of 14 pass.
 - With the shared specs that list every activity (about, i18n, activity headers, a11y, labs accessibility) and the Isotope Sorting Lab spec: 534 of 535 pass at 6 workers. The one failure, the virtual-lab-graphing Spanish test in i18n.spec.js, does not touch this lab and passed 3 of 3 when run on its own.
