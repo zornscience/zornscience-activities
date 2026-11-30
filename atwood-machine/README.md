@@ -6,7 +6,9 @@ Mass changes reset the system. Free motion uses a=(m2-m1)g/(m1+m2), T=2m1m2g/(m1
 
 The simulation itself records nothing. The optional Lab check below the apparatus gives a completion code (see below). Arrow colors: mint acceleration, gold gravity, blue tension, each also labeled. The SVG equipment is illustrative, with enlarged hanger geometry.
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 makes a run lighter on slower computers and quieter for screen readers. The direction sentence under the apparatus is a live status, and it was rewritten about 60 times a second during a run; it is now written only when its words change, like every other readout. Each hanger is parsed from its drawing again only when its mass changes and is otherwise just moved, and the arrows are parsed again only when which arrows are shown (or their lengths) change. The animation loop runs only while the masses move and the workspace is on screen, so a lab at rest, paused, at the travel limit or scrolled away asks for no frames; a run scrolled out of view waits where it is and its first frame back starts the clock, as Release does. The physics, readouts, drawing, wording and completion codes are unchanged.
 
 ## Lab check (1.2.0)
 
