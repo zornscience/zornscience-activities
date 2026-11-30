@@ -186,7 +186,12 @@
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],
-      totals:[["isotope"], ["count"], ["percent"], ["average"], ["sample"]], items:[0, 1, 2, 3, 4]}
+      totals:[["isotope"], ["count"], ["percent"], ["average"], ["sample"]], items:[0, 1, 2, 3, 4]},
+    // The Molar Mass Trap prefix is MMLC because MLC is the Metals lab check.
+    {id:42, prefix:"MMLC", slug:"molar-mass-trap-lab", setting:"Lab check", name:"Molar Mass Trap Lab", maxItems:5,
+      stats:[["diameter", "Water on wax paper"], ["spread", "Mineral oil on wax paper"], ["race", "The steel shot race"],
+        ["mix", "Water and glycerin"], ["layers", "Water and 1-octanol"]],
+      totals:[["diameter"], ["spread"], ["race"], ["mix"], ["layers"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

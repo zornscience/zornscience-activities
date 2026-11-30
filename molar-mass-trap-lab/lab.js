@@ -338,6 +338,10 @@
     if (Number.isFinite(next)) wake = setTimeout(renderBench, Math.max(1, Math.ceil(next - now)));
   }
 
+  // Read edges prints each edge in half millimeters, with a true minus sign, and the side-view height to 0.1 mm.
+  const formatEdge = (mm) => String(mm).replace("-", "−");
+  const formatHeight = (mm) => mm.toFixed(1);
+
   function updateZero(value) {
     const sample = selectedSample();
     const rounded = Math.round(value / ruler.stepMm) * ruler.stepMm;
@@ -363,6 +367,8 @@
     renderLabels();
     renderBench();
     setText($("share-status"), shareMessage ? t(shareMessage) : "");
+    // The Lab check (labcheck.js) builds its text once, so it rebuilds itself in the new language.
+    root.dispatchEvent(new CustomEvent("zsa-mmt:language"));
   };
   slider.min = ruler.minMm;
   slider.max = ruler.maxMm;
@@ -440,11 +446,7 @@
     if (!model.isSettled(sample, now)) return;
     const geometry = model.waxGeometry(state.wax.liquid, sample, now);
     const {left, right} = model.edgeReadings(geometry.radiusMm, sample.zeroMm);
-    sample.edgeReading = {
-      left: String(left).replace("-", "−"),
-      right: String(right).replace("-", "−"),
-      height: geometry.heightMm.toFixed(1)
-    };
+    sample.edgeReading = {left: formatEdge(left), right: formatEdge(right), height: formatHeight(geometry.heightMm)};
     renderRuler(sample);
   });
 
@@ -484,6 +486,34 @@
     renderBench();
   });
   reducedMotion.addEventListener("change", renderBench);
+
+  // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js). setup(s) opens the bench and starts all three
+  // stations fresh, as Start fresh does, then selects the question's station and its liquid or tube. It adds no drop,
+  // tilts no tube and fills no tube: the student does that with the lab's own controls.
+  // s = {station: "wax" | "shot" | "mixing", liquid: "W" | "G" | "O" | "M" (wax and shot), tube: 1 to 5 (mixing)}
+  function labSetup(s) {
+    state = model.createState();
+    drag = null;
+    mixingStation.reset();
+    state.station = s.station;
+    if (s.station === "wax") state.wax.liquid = s.liquid;
+    if (s.station === "shot") state.shot.liquid = s.liquid;
+    if (s.station === "mixing") state.mixing.tube = s.tube;
+    for (const id of ["instructions", "share", "restart"]) if ($(id).open) $(id).close();
+    showIntro(false);
+    renderBench();
+  }
+  root.addEventListener("zsa-mmt:request-lab", (event) => event.detail.receive({
+    model,
+    setup: labSetup,
+    // The readouts as the lab prints them: Read edges and the Stopwatch.
+    format: {edge: formatEdge, height: formatHeight, stopwatch: (ms) => shotStation.reading(ms) + " s"},
+    // What Read layers reports for a tube holding these liquids at a stage, or for a list of bands, bottom to top.
+    layers: (pair, stage) => mixingStation.describe({
+      aliquots: pair.map((code) => ({code, ml: model.mixing.portionMl[code]})), inversions: 0
+    }, stage, 0),
+    bands: (bands) => mixingStation.describeBands(bands)
+  }));
   renderLabels();
   renderBench();
 }());
