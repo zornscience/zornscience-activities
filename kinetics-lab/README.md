@@ -1,5 +1,7 @@
 # Kinetics and Collision Theory Sandbox
-Version: 1.1.3
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `KLC`, registry id 35 in `shared/zsa-codes.js`, an extended id). `?check=1` opens it; without it the Lab check is a closed section below the lab and the lab works as before. Set up the lab (through the `zsa-kt:request-lab` event in `lab.js`; the lab's own ids use `zsa-kn-`, including its Check my answers button `#zsa-kn-check`, so the Lab check uses `zsa-kt-` and mounts in `#zsa-kt-check`) puts the question's temperature, concentration, Ea and catalyst in the lab, clears the earlier runs, and starts a new run paused at time 0 with a fixed seed, so the box and every readout are the same each time. The student then uses the lab's own controls (the Temperature or Activation energy label with End, Home or the Right arrow, and Add a catalyst) and reads the energy text under the charts. No question reads the random box: every number is collision theory's share e^(-Ea/RT) or RT, and `labcheck.js` fills each one from `sim.js` with the lab's own number formats, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-kinetics-lab-check.pdf` and `claude/chem-kinetics-lab-check-key.pdf`. The rest of the lab, its science and its own four questions are unchanged.
 
 Version 1.1.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -12,7 +14,7 @@ A collision theory lab for AP Chemistry (Unit 5, Kinetics). A 2D box holds react
 ## Assumptions and decisions
 - Built from a one-paragraph request, not a handoff. Built on the house conventions of the Virtual Titration Simulator and the Physics Graphing Lab: plain JavaScript in strict IIFEs, classic deferred scripts, no globals (the page reaches the model through a `zsa-kn:request-model` event), every element built with `createElement`, `createElementNS` and `textContent`, the shared Content Security Policy, tokens and Inter font, embed mode, and no storage, cookies or outside requests. Nothing in `shared/` changed.
 - Named "Kinetics and Collision Theory Sandbox" (with "and", like the other activity names), slug `kinetics-lab`, class prefix `zsa-kn-`.
-- Not an engine activity, and no completion code: the sandbox has no round or score. A code could be added later by registering it in `shared/zsa-codes.js`.
+- Not an engine activity: the sandbox has no round or score. Only the Lab check issues a completion code (`KLC` in `shared/zsa-codes.js`); the sandbox and its own four questions do not.
 - Built and browser-tested in Chromium by Claude. Real screen readers, Firefox, Safari and school devices remain untested. See TESTING.md.
 
 ## Purpose
@@ -70,7 +72,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Scaled activation energies** (see above). Change `EA` in `sim.js` to use other values.
 - **The catalyst halves Ea.** Change `CATALYST` in `sim.js` for another factor.
 - **Starts running** on load, except when the device asks for reduced motion.
-- **No completion code** for now.
+- **Completion code**: Only the Lab check issues a completion code. The sandbox and its own four questions do not.
 
 ## Files
 | File | What it holds |
@@ -79,6 +81,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 | `sim.js` | The model: runs, elastic collisions, reacting, changes during a run, the log, rates, collision theory, the questions, spoken descriptions, number formatting and the CSV. No page code. |
 | `data.js` | Every English string with its Mexican Spanish translation, passed to the shared language module. |
 | `lab.js` | The page: sliders and the catalyst, the animation loop, drawing the box, the graph with earlier runs, the energy charts, the questions, printing, the download and deep links. |
+| `labcheck.js` | The Lab check: fills every number in the `check` questions from `sim.js` and hands them to `../shared/zsa-labcheck.js`. |
 | `lab.css` | Layout, colors and print styles, prefixed `zsa-kn-`. |
 
 ## Keyboard and screen readers
@@ -95,6 +98,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, slider and box is at least 44 px (a radio button's whole label is the target).
 
 ## Changelog
+- 1.2.0: the Lab check (`?check=1`, prefix `KLC`, registry id 35): `labcheck.js`, the `check` questions in `data.js` in English and Mexican Spanish, and the `zsa-kt:request-lab` setup in `lab.js`.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.
 

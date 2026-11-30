@@ -2,11 +2,6 @@
   "use strict";
   // Kinetics and Collision Theory Sandbox: every English string with its Mexican Spanish translation. English is the
   // default and the fallback. Formulas, symbols, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="kinetics-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Kinetics and Collision Theory Sandbox", es:{
   // Header, instructions and share
   "Kinetics and Collision Theory Sandbox": "Simulador de cinética y teoría de colisiones",
@@ -192,7 +187,168 @@
   "Time (s),[A] (M),[B] (M),[C] (M),[D] (M),A-B collisions,Successful collisions": "Tiempo (s),[A] (M),[B] (M),[C] (M),[D] (M),Colisiones A-B,Colisiones exitosas",
   "Run data downloaded as zornscience-kinetics-data.csv: {rows} rows of time, concentrations and collisions.": "Datos de la corrida descargados como zornscience-kinetics-data.csv: {rows} filas de tiempo, concentraciones y colisiones.",
   "Collide. Graph. Explain. Nothing you enter leaves this tab.": "Choca. Grafica. Explica. Nada de lo que escribes sale de esta pestaña.",
-  "← Back to the lesson": "← Volver a la lección"
+  "← Back to the lesson": "← Volver a la lección",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, question 1
+  "Temperature and the share that react": "La temperatura y la fracción que reacciona",
+  "Click the Temperature label, then press the End key (600 K). Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea?":
+    "Haz clic en la etiqueta Temperatura y luego presiona la tecla Fin (End) para llegar a 600 K. No presiones Reproducir. Según el texto de energía bajo las gráficas, ¿qué fracción de las colisiones A-B tiene al menos Ea?",
+  "That is the share at 300 K. Click the Temperature label, press End so the slider reads 600 K, then read the energy text again.":
+    "Esa es la fracción a 300 K. Haz clic en la etiqueta Temperatura, presiona Fin para que el control deslizante marque 600 K y vuelve a leer el texto de energía.",
+  "That only doubles the starting share because 600 K is twice 300 K. The share does not grow in proportion to T. It grows much faster. Read the energy text at 600 K.":
+    "Eso solo duplica la fracción inicial porque 600 K es el doble de 300 K. La fracción no crece en proporción a T. Crece mucho más rápido. Lee el texto de energía a 600 K.",
+  "That is the share at a lower temperature. Check that the slider reads 600 K, then read the energy text again.":
+    "Esa es la fracción a una temperatura más baja. Revisa que el control deslizante marque 600 K y vuelve a leer el texto de energía.",
+  "The share is e^(-Ea/RT) with Ea = {ea} kJ/mol. From {t1} K to {t2} K the average collision energy RT rises from {rt1} to {rt2} kJ/mol, so the share goes from {same} to {right}, much more than double.":
+    "La fracción es e^(-Ea/RT) con Ea = {ea} kJ/mol. De {t1} K a {t2} K, la energía de colisión promedio RT sube de {rt1} a {rt2} kJ/mol, así que la fracción pasa de {same} a {right}, mucho más del doble.",
+  // Lab check, question 2
+  "Lowering the activation energy": "Bajar la energía de activación",
+  "Click the Activation energy label, then press the Home key (Ea 2.0 kJ/mol). Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea?":
+    "Haz clic en la etiqueta Energía de activación y luego presiona la tecla Inicio (Home) para llegar a Ea = 2.0 kJ/mol. No presiones Reproducir. Según el texto de energía bajo las gráficas, ¿qué fracción de las colisiones A-B tiene al menos Ea?",
+  "That is the share with Ea = 8.0. Click the Activation energy label, press Home so the slider reads 2.0 kJ/mol, then read the energy text.":
+    "Esa es la fracción con Ea = 8.0. Haz clic en la etiqueta Energía de activación, presiona Inicio para que el control deslizante marque 2.0 kJ/mol y lee el texto de energía.",
+  "That treats the share as proportional to Ea: a quarter of the barrier, four times the share. It is not that simple. The share is e^(-Ea/RT). Read the energy text.":
+    "Eso trata la fracción como si fuera proporcional a Ea: una cuarta parte de la barrera, cuatro veces la fracción. No es tan simple. La fracción es e^(-Ea/RT). Lee el texto de energía.",
+  "That is the share with a very high barrier. A lower Ea lets more collisions react, not fewer. Check that the slider reads 2.0 kJ/mol.":
+    "Esa es la fracción con una barrera muy alta. Una Ea más baja deja que reaccionen más colisiones, no menos. Revisa que el control deslizante marque 2.0 kJ/mol.",
+  "The share is e^(-Ea/RT). At {T} K, RT = {rt} kJ/mol, so with Ea = {low} kJ/mol the share is e^(-{low}/{rt}) = {right}, up from {same} with Ea = {ea} kJ/mol.":
+    "La fracción es e^(-Ea/RT). A {T} K, RT = {rt} kJ/mol, así que con Ea = {low} kJ/mol la fracción es e^(-{low}/{rt}) = {right}, frente al {same} con Ea = {ea} kJ/mol.",
+  // Lab check, question 3
+  "Adding a catalyst": "Agregar un catalizador",
+  "Press Add a catalyst. Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea now?":
+    "Presiona Agregar un catalizador. No presiones Reproducir. Según el texto de energía bajo las gráficas, ¿qué fracción de las colisiones A-B tiene ahora al menos Ea?",
+  "That is the share before the catalyst. Press Add a catalyst and check that the catalyst text says Ea is lowered. Then read the energy text.":
+    "Esa es la fracción antes del catalizador. Presiona Agregar un catalizador y revisa que el texto del catalizador diga que la Ea baja. Luego lee el texto de energía.",
+  "That only doubles the old share because Ea is halved. The share is e^(-Ea/RT), so halving Ea does much more than double it. Read the energy text.":
+    "Eso solo duplica la fracción anterior porque la Ea se reduce a la mitad. La fracción es e^(-Ea/RT), así que reducir la Ea a la mitad hace mucho más que duplicarla. Lee el texto de energía.",
+  "A catalyst lowers the barrier. It does not remove it, so most collisions still bounce. Read the share in the energy text.":
+    "Un catalizador baja la barrera. No la elimina, así que la mayoría de las colisiones todavía rebotan. Lee la fracción en el texto de energía.",
+  "The catalyst text shows Ea lowered from {ea} to {cat} kJ/mol. At the same {T} K, the share with at least Ea rises from {same} to {right}.":
+    "El texto del catalizador muestra que la Ea baja de {ea} a {cat} kJ/mol. A los mismos {T} K, la fracción con al menos Ea sube de {same} a {right}.",
+  // Lab check, question 4
+  "Average collision energy": "Energía de colisión promedio",
+  "Click the Temperature label, then press the Right arrow key 10 times (400 K). Do not press Play. What average collision energy (RT) does the energy text under the charts show, in kJ/mol?":
+    "Haz clic en la etiqueta Temperatura y luego presiona 10 veces la tecla de flecha hacia la derecha para llegar a 400 K. No presiones Reproducir. ¿Qué energía de colisión promedio (RT) muestra el texto de energía bajo las gráficas, en kJ/mol?",
+  "That is RT at 300 K. Press the Right arrow 10 times so the slider reads 400 K, then read the energy text again.":
+    "Ese es el RT a 300 K. Presiona 10 veces la flecha hacia la derecha para que el control deslizante marque 400 K y vuelve a leer el texto de energía.",
+  "That is R times T in joules per mole. The lab gives kJ/mol, so divide by 1000. Read the RT value in the energy text.":
+    "Ese es R por T en joules por mol. El laboratorio da kJ/mol, así que divide entre 1000. Lee el valor de RT en el texto de energía.",
+  "That is the activation energy, not the average collision energy. Read the value given for RT in the energy text.":
+    "Esa es la energía de activación, no la energía de colisión promedio. Lee el valor que da el texto de energía para RT.",
+  "RT = {R} J/(mol·K) × {T} K = {joules} J/mol = {right} kJ/mol. That is well below Ea = {ea} kJ/mol, so most collisions bounce. Only the {pct} in the high-energy tail react.":
+    "RT = {R} J/(mol·K) × {T} K = {joules} J/mol = {right} kJ/mol. Eso está muy por debajo de Ea = {ea} kJ/mol, así que la mayoría de las colisiones rebotan. Solo reacciona el {pct} que está en la cola de alta energía.",
+  // Lab check, question 5
+  "A catalyst and a higher temperature": "Un catalizador y una temperatura más alta",
+  "Press Add a catalyst. Then click the Temperature label and press the Right arrow key 10 times (400 K). Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea?":
+    "Presiona Agregar un catalizador. Luego haz clic en la etiqueta Temperatura y presiona 10 veces la tecla de flecha hacia la derecha para llegar a 400 K. No presiones Reproducir. Según el texto de energía bajo las gráficas, ¿qué fracción de las colisiones A-B tiene al menos Ea?",
+  "That is the share with the higher temperature only. Press Add a catalyst too, so the catalyst text says Ea is lowered to {catEa}, then read the energy text.":
+    "Esa es la fracción solo con la temperatura más alta. Presiona también Agregar un catalizador, para que el texto del catalizador diga que la Ea baja a {catEa}, y luego lee el texto de energía.",
+  "That is the share with the catalyst only. Raise the temperature to 400 K as well (Right arrow 10 times), then read the energy text.":
+    "Esa es la fracción solo con el catalizador. Sube también la temperatura a 400 K (10 veces la flecha hacia la derecha) y luego lee el texto de energía.",
+  "That is the starting share. Both changes make more collisions reach Ea. Check that the catalyst is on and the slider reads 400 K.":
+    "Esa es la fracción inicial. Los dos cambios hacen que más colisiones alcancen la Ea. Revisa que el catalizador esté en la caja y que el control deslizante marque 400 K.",
+  "With the catalyst Ea = {catEa} kJ/mol, and at {T} K RT = {rt} kJ/mol, so the share is e^(-{catEa}/{rt}) = {right}. The catalyst alone gives {cat} and the temperature alone gives {temp}. Together they give far more than either one.":
+    "Con el catalizador, Ea = {catEa} kJ/mol, y a {T} K, RT = {rt} kJ/mol, así que la fracción es e^(-{catEa}/{rt}) = {right}. Solo el catalizador da {cat} y solo la temperatura da {temp}. Juntos dan mucho más que cada uno por separado."
 }};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own collision theory (sim.js
+  // fractionAbove, effectiveEa and RT) printed with the lab's own number formats, so no answer is written here. The
+  // questions read only those closed-form values, never the random box. setup is what Set up the lab puts in the lab
+  // (the zsa-kt:request-lab event in lab.js): T in K, conc in M, ea in kJ/mol and the catalyst, paused at time 0.
+  // The question ids and titles are also the completion code's stat keys and labels (shared/zsa-codes.js, KLC).
+  var ea8 = {T: 300, conc: 0.5, ea: 8, catalyst: false}, ea12 = {T: 300, conc: 0.5, ea: 12, catalyst: false};
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "temp", title: "Temperature and the share that react", setup: ea8,
+        question: "Click the Temperature label, then press the End key (600 K). Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea?",
+        choices: [["right", "{right}", null], ["same", "{same}", "same"], ["double", "{double}", "double"], ["falls", "{falls}", "falls"]],
+        feedback: {
+          same: "That is the share at 300 K. Click the Temperature label, press End so the slider reads 600 K, then read the energy text again.",
+          double: "That only doubles the starting share because 600 K is twice 300 K. The share does not grow in proportion to T. It grows much faster. Read the energy text at 600 K.",
+          falls: "That is the share at a lower temperature. Check that the slider reads 600 K, then read the energy text again."
+        },
+        explanation: "The share is e^(-Ea/RT) with Ea = {ea} kJ/mol. From {t1} K to {t2} K the average collision energy RT rises from {rt1} to {rt2} kJ/mol, so the share goes from {same} to {right}, much more than double."},
+      {id: "ea", title: "Lowering the activation energy", setup: ea8,
+        question: "Click the Activation energy label, then press the Home key (Ea 2.0 kJ/mol). Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea?",
+        choices: [["right", "{right}", null], ["same", "{same}", "same"], ["quarter", "{quarter}", "quarter"], ["high", "{high}", "high"]],
+        feedback: {
+          same: "That is the share with Ea = 8.0. Click the Activation energy label, press Home so the slider reads 2.0 kJ/mol, then read the energy text.",
+          quarter: "That treats the share as proportional to Ea: a quarter of the barrier, four times the share. It is not that simple. The share is e^(-Ea/RT). Read the energy text.",
+          high: "That is the share with a very high barrier. A lower Ea lets more collisions react, not fewer. Check that the slider reads 2.0 kJ/mol."
+        },
+        explanation: "The share is e^(-Ea/RT). At {T} K, RT = {rt} kJ/mol, so with Ea = {low} kJ/mol the share is e^(-{low}/{rt}) = {right}, up from {same} with Ea = {ea} kJ/mol."},
+      {id: "catalyst", title: "Adding a catalyst", setup: ea12,
+        question: "Press Add a catalyst. Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea now?",
+        choices: [["right", "{right}", null], ["same", "{same}", "same"], ["twice", "{twice}", "twice"], ["all", "{all}", "all"]],
+        feedback: {
+          same: "That is the share before the catalyst. Press Add a catalyst and check that the catalyst text says Ea is lowered. Then read the energy text.",
+          twice: "That only doubles the old share because Ea is halved. The share is e^(-Ea/RT), so halving Ea does much more than double it. Read the energy text.",
+          all: "A catalyst lowers the barrier. It does not remove it, so most collisions still bounce. Read the share in the energy text."
+        },
+        explanation: "The catalyst text shows Ea lowered from {ea} to {cat} kJ/mol. At the same {T} K, the share with at least Ea rises from {same} to {right}."},
+      {id: "rt", title: "Average collision energy", setup: ea8,
+        question: "Click the Temperature label, then press the Right arrow key 10 times (400 K). Do not press Play. What average collision energy (RT) does the energy text under the charts show, in kJ/mol?",
+        choices: [["right", "{right} kJ/mol", null], ["same", "{same} kJ/mol", "same"], ["joules", "{joules} kJ/mol", "joules"], ["ea", "{ea} kJ/mol", "ea"]],
+        feedback: {
+          same: "That is RT at 300 K. Press the Right arrow 10 times so the slider reads 400 K, then read the energy text again.",
+          joules: "That is R times T in joules per mole. The lab gives kJ/mol, so divide by 1000. Read the RT value in the energy text.",
+          ea: "That is the activation energy, not the average collision energy. Read the value given for RT in the energy text."
+        },
+        explanation: "RT = {R} J/(mol·K) × {T} K = {joules} J/mol = {right} kJ/mol. That is well below Ea = {ea} kJ/mol, so most collisions bounce. Only the {pct} in the high-energy tail react."},
+      {id: "both", title: "A catalyst and a higher temperature", setup: ea12,
+        question: "Press Add a catalyst. Then click the Temperature label and press the Right arrow key 10 times (400 K). Do not press Play. What share of A-B collisions does the energy text under the charts say have at least Ea?",
+        choices: [["right", "{right}", null], ["temp", "{temp}", "temp"], ["cat", "{cat}", "cat"], ["start", "{start}", "start"]],
+        feedback: {
+          temp: "That is the share with the higher temperature only. Press Add a catalyst too, so the catalyst text says Ea is lowered to {catEa}, then read the energy text.",
+          cat: "That is the share with the catalyst only. Raise the temperature to 400 K as well (Right arrow 10 times), then read the energy text.",
+          start: "That is the starting share. Both changes make more collisions reach Ea. Check that the catalyst is on and the slider reads 400 K."
+        },
+        explanation: "With the catalyst Ea = {catEa} kJ/mol, and at {T} K RT = {rt} kJ/mol, so the share is e^(-{catEa}/{rt}) = {right}. The catalyst alone gives {cat} and the temperature alone gives {temp}. Together they give far more than either one."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="kinetics-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());
