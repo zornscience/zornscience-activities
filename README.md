@@ -107,7 +107,7 @@ natural-selection-lab/     Natural Selection Lab, v1.0.0 (grade 9 Biology, beetl
 leaf-disk-lab/             Leaf Disk Lab, v1.1.1 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; English and Mexican Spanish)
 yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.0.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; Mexican Spanish written, hidden until proofread)
 net-ionic-lab/             Net Ionic Reactions Lab, v1.2.1 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
-flame-test-lab/            Virtual Flame Test Lab, v1.1.3 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
+flame-test-lab/            Virtual Flame Test Lab, v1.2.1 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
 gravimetric-lab/           Gravimetric Analysis, v1.1.3 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
 electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.4.3 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)
 equilibrium-k-lab/         Equilibrium Constant Lab, v1.1.0 (a reaction vessel whose particles convert as the run plays, a Q versus K balance, K expressions, Q versus K, ICE and RICE tables, K rules, Ksp and the common-ion effect; English and Mexican Spanish)
