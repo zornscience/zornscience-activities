@@ -110,6 +110,10 @@
       stats:[["solid", "Solid conductivity"], ["water", "Dissolving and conducting"], ["melt", "Melting at 300 °C"],
         ["solvent", "Like dissolves like"], ["press", "Malleable or brittle"]],
       totals:[["solid"], ["water"], ["melt"], ["solvent"], ["press"]], items:[0, 1, 2, 3, 4]},
+    {id:24, prefix:"NLC", slug:"net-ionic-lab", setting:"Lab check", name:"Net Ionic Reactions", maxItems:5,
+      stats:[["silver", "A precipitate forms"], ["none", "A color change, no reaction"], ["single", "A metal displaces a metal ion"],
+        ["balance", "Balance and states"], ["spectator", "Spectator ions"]],
+      totals:[["silver"], ["none"], ["single"], ["balance"], ["spectator"]], items:[0, 1, 2, 3, 4]},
     // The Electrochemistry prefix is ELLC because ELC is the Equipotential lab check.
     {id:25, prefix:"ELLC", slug:"electrochemistry-lab", setting:"Lab check", name:"Electrochemistry Cell Builder", maxItems:5,
       stats:[["voltage", "Cell voltage"], ["anode", "Anode and cathode"], ["atoms", "Atoms lost and gained"],
