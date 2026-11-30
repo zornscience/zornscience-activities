@@ -76,6 +76,11 @@
 .zsa-ns-score {font-weight:650;}
 .zsa-ns summary {cursor:pointer;min-height:44px;padding:12px 0;font-weight:600;color:var(--zsa-navy);}
 .zsa-ns-model {margin:0 0 20px;max-width:900px;}
+/* Lab check (../shared/zsa-labcheck.css): below the lab, above Model details. Open with ?check=1, closed without it. */
+.zsa-ns-checkmount {margin:0 0 20px;min-width:0;}
+.zsa-ns-checkmount:empty {display:none;}
+.zsa-ns-checkmount .zsa-labcheck {margin:0;background:white;border-color:#d3dbe8;border-radius:16px;}
+.zsa-ns-checkmount .zsa-labcheck h2 {font-size:1.15rem;margin:8px 0;letter-spacing:0;}
 .zsa-ns .zsa-th-share-panel {border:1px solid var(--zsa-border);padding:18px;border-radius:12px;background:white;margin-top:12px;}
 .zsa-ns .zsa-th-share-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .zsa-ns .zsa-th-share-link {display:flex;flex-wrap:wrap;gap:8px;}
