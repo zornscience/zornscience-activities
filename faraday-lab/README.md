@@ -1,6 +1,8 @@
 # Faraday’s Law · Magnet Drop
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 makes the magnet drop lighter on slower computers. The stand, ruler and tube are painted once into an offscreen layer and copied in each frame, instead of resizing the canvas and redrawing the whole bench with about seven fresh gradients every frame; the canvas is resized only when the compact layout starts or ends. Readouts and the canvas's spoken description are written only when their words change. The animation loop now runs only while the magnets fall and the bench is on screen, so a page at rest or scrolled away asks for no frames; a drop scrolled out of view waits where it is, and its first frame back (or after Release or Resume) starts the clock, as after a hidden tab. The ruler numbers are repainted once the Inter font has loaded. The drawing, physics and wording are unchanged.
 
 Version 1.2.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
