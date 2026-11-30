@@ -1,5 +1,7 @@
 # Collision Carts
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 makes a run lighter on slower computers. Each cart is drawn again only when its mass or the bumpers change, and each frame just moves it; the vector arrows are rebuilt only when one turns on or off or passes through zero, and otherwise each frame moves the same elements. Readouts are written only when their words change. The animation loop runs only while the carts move and the workspace is on screen, so a lab at rest, paused or scrolled away asks for no frames; a run scrolled out of view waits where it is and goes on from the moment it is back, as Launch does. The physics, readouts, drawing, wording and completion codes are unchanged.
 
 ## Lab check (1.2.0)
 

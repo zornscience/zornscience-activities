@@ -29,6 +29,10 @@
     return el;
   }
 
+  // Written only when the value changes, so a frame touches only what moved.
+  function attr(el, name, value) { value = String(value); if (el.getAttribute(name) !== value) el.setAttribute(name, value); }
+  function put(el, text) { if (el.textContent !== text) el.textContent = text; }
+
   var state, running = false, last = 0;
 
   function reset() {
@@ -71,41 +75,59 @@
     svg("text", {x: 0, y: 288, fill: "#d8e7ed", "font-size": 11, "text-anchor": "middle"}, g, fmt(state.m[i]) + " kg");
   }
 
-  // A vector arrow from x, scale units per unit of value, labeled; a zero vector is a dot.
-  function drawArrow(parent, x, y, value, scale, color, label) {
+  // A vector arrow from x, scale units per unit of value, labeled; a zero vector is a dot. arrowParts() lists its
+  // elements as [tag, attributes, text].
+  function arrowParts(x, y, value, scale, color, label) {
     if (Math.abs(value) < 0.00001) {
-      svg("circle", {cx: x, cy: y, r: 3, fill: color}, parent);
-      svg("text", {x: x, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, parent, label + " = 0");
-      return;
+      return [["circle", {cx: x, cy: y, r: 3, fill: color}],
+        ["text", {x: x, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, label + " = 0"]];
     }
     var len = value * scale, end = x + len, dir = Math.sign(value);
-    svg("path", {d: "M" + x + " " + y + "H" + end, stroke: color, "stroke-width": 3}, parent);
-    svg("path", {d: "M" + (end - dir * 9) + " " + (y - 5) + "L" + end + " " + y + "L" + (end - dir * 9) + " " + (y + 5), fill: "none", stroke: color, "stroke-width": 3}, parent);
-    svg("text", {x: x + len / 2, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, parent, label + " " + fmt(value));
+    return [["path", {d: "M" + x + " " + y + "H" + end, stroke: color, "stroke-width": 3}],
+      ["path", {d: "M" + (end - dir * 9) + " " + (y - 5) + "L" + end + " " + y + "L" + (end - dir * 9) + " " + (y + 5), fill: "none", stroke: color, "stroke-width": 3}],
+      ["text", {x: x + len / 2, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, label + " " + fmt(value)]];
   }
 
+  // A cart's drawing changes only with its mass and the bumpers, so it is built again only then (cartKey); each frame
+  // moves it. The vectors are built again only when their set of shapes changes (a vector turns on, off, to zero or
+  // from zero); otherwise each frame updates the same elements.
+  var cartKey = [], vectorShape = null;
   function render() {
     for (var i = 0; i < 2; i++) {
-      var holder = $("cart" + i);
-      holder.replaceChildren();
-      drawCart(i, holder);
-      $("v" + i).textContent = fmt(state.v[i]) + " m/s";
+      var holder = $("cart" + i), key = state.m[i] + " " + state.mode;
+      if (cartKey[i] !== key || !holder.firstChild) {
+        cartKey[i] = key;
+        holder.replaceChildren();
+        drawCart(i, holder);
+      } else attr(holder.firstChild, "transform", "translate(" + (70 + state.x[i] * 215) + " 0)");
+      put($("v" + i), fmt(state.v[i]) + " m/s");
     }
-    var vectors = $("vectors");
-    vectors.replaceChildren();
+    var vectors = $("vectors"), parts = [];
     for (var k = 0; k < 2; k++) {
       var x = 70 + state.x[k] * 215;
-      if ($("show-v").checked) drawArrow(vectors, x, 83, state.v[k], 58, "#82e1e0", "v" + (k ? "B" : "A"));
-      if ($("show-p").checked) drawArrow(vectors, x, 142, state.v[k] * state.m[k], 65, "#d4b1ff", "p" + (k ? "B" : "A"));
+      if ($("show-v").checked) parts = parts.concat(arrowParts(x, 83, state.v[k], 58, "#82e1e0", "v" + (k ? "B" : "A")));
+      if ($("show-p").checked) parts = parts.concat(arrowParts(x, 142, state.v[k] * state.m[k], 65, "#d4b1ff", "p" + (k ? "B" : "A")));
     }
-    $("momentum").textContent = fmt(state.m.reduce(function (p, m, j) { return p + m * state.v[j]; }, 0)) + " kg·m/s";
-    $("energy").textContent = fmt(state.m.reduce(function (e, m, j) { return e + 0.5 * m * Math.pow(state.v[j], 2); }, 0)) + " J";
-    $("time").textContent = fmt(state.t) + " s";
-    $("phase").textContent = t(state.ended ? "PAUSED BEFORE END STOP" : state.collided ? (state.mode === "elastic" ? "AFTER COLLISION / REBOUND" : "AFTER COLLISION / JOINED")
-      : running ? "CARTS IN MOTION" : state.t ? "PAUSED" : "READY TO LAUNCH");
-    $("launch").textContent = t(running ? "Ⅱ Pause" : state.ended ? "Run complete" : state.t ? "▶ Resume" : "▶ Launch");
-    $("launch").disabled = state.ended;
-    $("step").disabled = state.ended || running;
+    var shape = parts.map(function (part) { return part[0]; }).join();
+    if (shape !== vectorShape) {
+      vectorShape = shape;
+      vectors.replaceChildren();
+      parts.forEach(function (part) { svg(part[0], part[1], vectors, part[2]); });
+    } else {
+      parts.forEach(function (part, n) {
+        var el = vectors.childNodes[n];
+        Object.keys(part[1]).forEach(function (name) { attr(el, name, part[1][name]); });
+        if (part[2] !== undefined) put(el, part[2]);
+      });
+    }
+    put($("momentum"), fmt(state.m.reduce(function (p, m, j) { return p + m * state.v[j]; }, 0)) + " kg·m/s");
+    put($("energy"), fmt(state.m.reduce(function (e, m, j) { return e + 0.5 * m * Math.pow(state.v[j], 2); }, 0)) + " J");
+    put($("time"), fmt(state.t) + " s");
+    put($("phase"), t(state.ended ? "PAUSED BEFORE END STOP" : state.collided ? (state.mode === "elastic" ? "AFTER COLLISION / REBOUND" : "AFTER COLLISION / JOINED")
+      : running ? "CARTS IN MOTION" : state.t ? "PAUSED" : "READY TO LAUNCH"));
+    put($("launch"), t(running ? "Ⅱ Pause" : state.ended ? "Run complete" : state.t ? "▶ Resume" : "▶ Launch"));
+    if ($("launch").disabled !== state.ended) $("launch").disabled = state.ended;
+    if ($("step").disabled !== (state.ended || running)) $("step").disabled = state.ended || running;
   }
 
   function tick(dt) {
@@ -122,7 +144,7 @@
     render();
   }
 
-  $("launch").addEventListener("click", function () { running = !running; last = performance.now(); render(); });
+  $("launch").addEventListener("click", function () { running = !running; last = performance.now(); render(); wake(); });
   $("reset").addEventListener("click", reset);
   $("step").addEventListener("click", function () { tick(0.02); });
   ["mode", "mass0", "mass1", "velocity0", "velocity1"].forEach(function (id) { $(id).addEventListener("input", reset); });
@@ -151,11 +173,21 @@
   }
   root.addEventListener("zsa-cc:request-lab", function (event) { event.detail.receive({setup: labSetup, format: fmt}); });
 
+  // One animation loop at most, only while the carts move and the workspace is on screen: at rest, paused, after the
+  // end stop or scrolled away the page asks for no frames. Coming back into view starts from now, as Launch does.
+  var frameId = 0, onScreen = true;
+  function wake() {
+    if (!frameId && running && onScreen) { last = performance.now(); frameId = window.requestAnimationFrame(frame); }
+  }
   function frame(now) {
-    if (running) tick(Math.min((now - last) / 1000, 0.05) * +$("speed").value);
+    frameId = 0;
+    if (!running || !onScreen) return;
+    tick(Math.min((now - last) / 1000, 0.05) * +$("speed").value);
     last = now;
-    window.requestAnimationFrame(frame);
+    if (running) frameId = window.requestAnimationFrame(frame);
+  }
+  if (typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(function (entries) { onScreen = entries[entries.length - 1].isIntersecting; wake(); }).observe(root.querySelector(".workspace"));
   }
   reset();
-  window.requestAnimationFrame(frame);
 }());
