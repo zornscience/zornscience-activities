@@ -248,6 +248,25 @@
       back.href = back.href.replace("zornscience.org/", "zornscience.org/es/");
     }
   }
+  // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the model, the lab's own name, label and ratio
+  // formats in the page language, and a setup that only sets the counts. It leaves the challenges, the focus and the
+  // live region alone, and the message has no "New element" line because no student button was pressed.
+  root.addEventListener("zsa-ns:request-lab", event => event.detail.receive({
+    model,
+    setup(s) {
+      state.z = Math.max(0, Math.min(model.MAX_Z, s.z));
+      state.n = Math.max(0, Math.min(model.MAX_N, s.n));
+      render(false, false);
+    },
+    format: {
+      name: (z, n) => cap(hyphenName(z, n)),
+      lower: hyphenName,
+      element: elementName,
+      status: (z, n) => t(statusWord(model.classify(z, n).status)),
+      ratio: fmtRatio
+    }
+  }));
+
   function init() {
     if (!model || !i18n || !copy) return;
     wire();
