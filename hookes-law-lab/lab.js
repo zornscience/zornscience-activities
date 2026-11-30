@@ -28,9 +28,13 @@ $('show-forces').onchange=()=>render();
 
 function svg(tag,attrs,parent,text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([a,z])=>n.setAttribute(a,z));if(text!==undefined)n.textContent=text;parent.append(n);return n;}
 for(let i=0;i<=60;i++){let yy=zero+i*3.5;svg('path',{d:`M568 ${yy}h${i%10===0?23:i%5===0?16:8}`,stroke:'#615c48','stroke-width':i%10===0?1.5:.7},$('ticks'));if(i%10===0)svg('text',{x:598,y:yy+4,'font-size':10,fill:'#534f40','text-anchor':'middle'},$('ticks'),i);}
-function graph(){
-const grid=$('grid'),markers=$('period-markers');grid.replaceChildren();markers.replaceChildren();
-const motion=plot==='motion',span=4*2*Math.PI*Math.sqrt(m/k),start=Math.max(0,t-span);
+// The axes, tick labels and captions change only with the plot or the setup, so axes() builds them then. Each frame
+// moves only the trace, the dot, the time labels and the period bracket, and writes nothing that has not changed.
+function attr(el,name,value){value=String(value);if(el.getAttribute(name)!==value)el.setAttribute(name,value);}
+function setText(el,value){if(el.textContent!==value)el.textContent=value;}
+let axesKey='',timeLabels=[],bracket=null,arrows=null;
+function axes(motion,span){
+const grid=$('grid');grid.replaceChildren();hideBracket();timeLabels=[];
 $('plot-title').textContent=tr(motion?'Position vs. time':'Force vs. extension');
 $('plot-scale').textContent=tr(motion?'About four cycles':'At equilibrium');
 $('graph-title').textContent=tr(motion?'Displacement from equilibrium versus time':'Equilibrium force versus extension');
@@ -44,24 +48,36 @@ if(!motion){
  message('period-read',tr('This load: {f} N at {x} m extension.',{f:(m*9.81).toFixed(3),x:meters(m*9.81/k)}));return;
 }
 for(let i=-6;i<=6;i+=2){const yy=104-i*12;svg('path',{d:`M70 ${yy}H765`,stroke:i===0?'#a6b9c7':'#e5edf1'},grid);svg('text',{x:55,y:yy+4,'text-anchor':'end',fill:'#405b70','font-size':13},grid,i);}
-for(let i=0;i<=4;i++){const xx=70+i/4*695;svg('text',{x:xx,y:200,'text-anchor':'middle',fill:'#405b70','font-size':13},grid,(start+i/4*span).toFixed(2));}
+for(let i=0;i<=4;i++){const xx=70+i/4*695;timeLabels.push(svg('text',{x:xx,y:200,'text-anchor':'middle',fill:'#405b70','font-size':13},grid,''));}
 svg('text',{x:70,y:16,fill:'#405b70','font-size':14},grid,tr('Displacement (cm), + downward'));svg('text',{x:765,y:220,'text-anchor':'end',fill:'#405b70','font-size':14},grid,tr('Time (s)'));
-$('trace').setAttribute('d',points.filter(p=>p[0]>=start).map((p,i)=>`${i?'L':'M'}${70+(p[0]-start)/span*695} ${104-p[1]*1200}`).join(' '));
-$('graph-dot').setAttribute('cx',70+(t-start)/span*695);$('graph-dot').setAttribute('cy',104-y*1200);
-if(peaks.length>=2){const a=peaks[peaks.length-2],c=peaks[peaks.length-1];if(a>=start){const x1=70+(a-start)/span*695,x2=70+(c-start)/span*695;svg('path',{d:`M${x1} 26V34H${x2}V26`,fill:'none',stroke:'#80561c','stroke-width':2},markers);svg('text',{x:(x1+x2)/2,y:52,'text-anchor':'middle',fill:'#80561c','font-size':13},markers,`T = ${fixed3(c-a)} s`);}
-message('period-read',tr('Measured period: {period} s (successive positive peaks).',{period:fixed3(c-a)}));
-}else message('period-read',tr(t>0?'Watch for two positive peaks to measure one full cycle.':'Pull and release to see the wave and measure its period.'));
 }
+function hideBracket(){const markers=$('period-markers');if(markers.firstChild)markers.replaceChildren();}
+function showBracket(x1,x2,label){const markers=$('period-markers');
+if(!bracket)bracket=[svg('path',{fill:'none',stroke:'#80561c','stroke-width':2},markers),svg('text',{y:52,'text-anchor':'middle',fill:'#80561c','font-size':13},markers,'')];else if(!bracket[0].isConnected)markers.append(...bracket);
+attr(bracket[0],'d',`M${x1} 26V34H${x2}V26`);attr(bracket[1],'x',(x1+x2)/2);setText(bracket[1],label);}
+function graph(){
+const motion=plot==='motion',span=4*2*Math.PI*Math.sqrt(m/k),start=Math.max(0,t-span),key=plot+' '+m+' '+k;
+if(key!==axesKey){axesKey=key;axes(motion,span);}
+if(!motion)return;
+for(let i=0;i<=4;i++)setText(timeLabels[i],(start+i/4*span).toFixed(2));
+attr($('trace'),'d',points.filter(p=>p[0]>=start).map((p,i)=>`${i?'L':'M'}${70+(p[0]-start)/span*695} ${104-p[1]*1200}`).join(' '));
+attr($('graph-dot'),'cx',70+(t-start)/span*695);attr($('graph-dot'),'cy',104-y*1200);
+if(peaks.length>=2){const a=peaks[peaks.length-2],c=peaks[peaks.length-1];if(a>=start)showBracket(70+(a-start)/span*695,70+(c-start)/span*695,`T = ${fixed3(c-a)} s`);else hideBracket();
+message('period-read',tr('Measured period: {period} s (successive positive peaks).',{period:fixed3(c-a)}));
+}else{hideBracket();message('period-read',tr(t>0?'Watch for two positive peaks to measure one full cycle.':'Pull and release to see the wave and measure its period.'));}
+}
+// The two arrows are built once while Show forces is on, then only moved.
 function forces(end){
-const g=$('force-arrows');g.replaceChildren();const show=$('show-forces').checked;$('force-description').hidden=!show;if(!show)return;
+const g=$('force-arrows'),show=$('show-forces').checked;if($('force-description').hidden===show)$('force-description').hidden=!show;if(!show){if(g.firstChild)g.replaceChildren();return;}
+if(!g.firstChild)arrows=[['#f5d081','mg'],['#aadff8',tr('Spring')]].map(([color,label])=>({path:svg('path',{fill:'none',stroke:color,'stroke-width':3},g),label:svg('text',{fill:color,'font-size':13},g,label)}));
 const weight=m*9.81,spring=k*(m*9.81/k+y),net=-k*y-b*v;
-const arrow=(x,value,label,color)=>{const length=Math.abs(value)*15,dir=Math.sign(value),bottom=end+45,tip=bottom+dir*length;svg('path',{d:`M${x} ${bottom}V${tip}m-5 ${-dir*8} 5 ${dir*8} 5 ${-dir*8}`,fill:'none',stroke:color,'stroke-width':3},g);svg('text',{x:x+10,y:tip+4,fill:color,'font-size':13},g,label);};
-arrow(690,weight,'mg','#f5d081');arrow(690,-spring,tr('Spring'),'#aadff8');
+const arrow=(a,x,value)=>{const length=Math.abs(value)*15,dir=Math.sign(value),bottom=end+45,tip=bottom+dir*length;attr(a.path,'d',`M${x} ${bottom}V${tip}m-5 ${-dir*8} 5 ${dir*8} 5 ${-dir*8}`);attr(a.label,'x',x+10);attr(a.label,'y',tip+4);};
+arrow(arrows[0],690,weight);arrow(arrows[1],690,-spring);
 // Three whole sentences, one template each.
 const netText=Math.abs(net)<.0005?(b>0?'Net force: {n} N (balanced) (includes damping).':'Net force: {n} N (balanced).'):net>0?(b>0?'Net force: {n} N down (includes damping).':'Net force: {n} N down.'):(b>0?'Net force: {n} N up (includes damping).':'Net force: {n} N up.');
-$('force-description').textContent=[tr('Weight: {w} N down.',{w:fixed3(weight)}),tr(spring>=0?'Spring force: {s} N up.':'Spring force: {s} N down.',{s:fixed3(Math.abs(spring))}),tr(netText,{n:fixed3(Math.abs(net))})].join(' ');
+message('force-description',[tr('Weight: {w} N down.',{w:fixed3(weight)}),tr(spring>=0?'Spring force: {s} N up.':'Spring force: {s} N down.',{s:fixed3(Math.abs(spring))}),tr(netText,{n:fixed3(Math.abs(net))})].join(' '));
 }
-function render(){const eq=zero+m*9.81/k*scale,end=eq+y*scale;let d='M465 120L465 128';for(let i=0;i<=96;i++){const f=i/96;d+=`L${465+18*Math.sin(f*12*Math.PI)} ${128+(end-138)*f}`;}d+=`L465 ${end}`;$('coil').setAttribute('d',d);$('hanger').setAttribute('transform',`translate(0 ${end})`);$('hanger').setAttribute('aria-valuenow',(y*100).toFixed(1));$('hanger').setAttribute('aria-valuetext',tr('{cm} centimeters from equilibrium, positive downward',{cm:(y*100).toFixed(1)}));$('equilibrium').setAttribute('d',`M400 ${eq}H625`);$('eq-label').setAttribute('y',eq+4);$('clock').textContent=t.toFixed(2);$('position').textContent=(y*100).toFixed(2)+' cm';$('state').textContent=tr(dragging?'HELD':running?'OSCILLATING':Math.abs(y)<.00001&&Math.abs(v)<.00001?'AT EQUILIBRIUM':'PAUSED');$('pause').textContent=tr(running?'Ⅱ Pause':'▶ Resume');$('pause').setAttribute('aria-pressed',String(!running));$('step').disabled=running||dragging;forces(end);graph();}
+function render(){const eq=zero+m*9.81/k*scale,end=eq+y*scale;let d='M465 120L465 128';for(let i=0;i<=96;i++){const f=i/96;d+=`L${465+18*Math.sin(f*12*Math.PI)} ${128+(end-138)*f}`;}d+=`L465 ${end}`;attr($('coil'),'d',d);attr($('hanger'),'transform',`translate(0 ${end})`);attr($('hanger'),'aria-valuenow',(y*100).toFixed(1));attr($('hanger'),'aria-valuetext',tr('{cm} centimeters from equilibrium, positive downward',{cm:(y*100).toFixed(1)}));attr($('equilibrium'),'d',`M400 ${eq}H625`);attr($('eq-label'),'y',eq+4);message('clock',t.toFixed(2));message('position',(y*100).toFixed(2)+' cm');message('state',tr(dragging?'HELD':running?'OSCILLATING':Math.abs(y)<.00001&&Math.abs(v)<.00001?'AT EQUILIBRIUM':'PAUSED'));message('pause',tr(running?'Ⅱ Pause':'▶ Resume'));attr($('pause'),'aria-pressed',!running);if($('step').disabled!==(running||dragging))$('step').disabled=running||dragging;forces(end);graph();wake();}
 function weights(){const g=$('weights');g.replaceChildren();const count=Math.round((m-.05)/.05);for(let i=0;i<count;i++){const yy=68-i*4;svg('path',{d:`M436 ${yy}Q465 ${yy-10} 494 ${yy}V${yy+4}Q465 ${yy+14} 436 ${yy+4}Z`,fill:'url(#brass)',stroke:'#bca56b','stroke-width':.6},g);svg('path',{d:`M466 ${yy-5}L476 ${yy-3}`,stroke:'#453c29','stroke-width':2},g);}svg('text',{x:465,y:64-count*4,'text-anchor':'middle',fill:'#e2c78a','font-size':10},g,tr('{g} g total',{g:Math.round(m*1000)}));}
 function fresh(){t=0;sample=0;points=[[0,y]];peaks=[];lastPeak=null;}
 function configure(){dragging=false;m=(Number($('mass').value)+50)/1000;k=Number($('spring').value);b=Number($('damping').value);y=0;v=0;running=false;fresh();$('mass-label').textContent=$('mass').value+' g';$('total').textContent=tr('{g} g total suspended mass',{g:Math.round(m*1000)});$('mass-read').textContent=Math.round(m*1000)+' g';$('extension').textContent=fixed2(m*9.81/k*100)+' cm';$('extension-m').textContent=meters(m*9.81/k)+' m';$('force').textContent=fixed3(m*9.81)+' N';$('constant').textContent=tr('k = {f} N / {x} m = {k} N/m. Ideal T = {period} s (no damping).',{f:(m*9.81).toFixed(3),x:meters(m*9.81/k),k:k,period:fixed3(2*Math.PI*Math.sqrt(m/k))});$('remove').disabled=+$('mass').value===0;$('add').disabled=+$('mass').value===500;selectPlot('static');weights();render();}
@@ -69,7 +85,7 @@ function advance(dt){let remaining=dt;while(remaining>1e-9){const h=Math.min(.00
 const oldV=v,oldT=t;const decay=Math.exp(-b*h/(2*m));v*=decay;v-=k/m*y*h/2;y+=v*h;v-=k/m*y*h/2;v*=decay;t+=h;
 if(oldV>0&&v<=0&&y>.0001){const peak=oldT+h*oldV/(oldV-v);if(lastPeak===null||peak-lastPeak>.1){peaks.push(peak);lastPeak=peak;peaks=peaks.slice(-4);}}
 sample+=h;remaining-=h;if(sample>=.01){points.push([t,y]);sample=0;}}
-points=points.filter(p=>p[0]>=t-8.1);render();}
+if(points.length&&points[0][0]<t-8.1)points=points.filter(p=>p[0]>=t-8.1);render();}
 ['mass','spring','damping'].forEach(id=>$(id).addEventListener('input',()=>{configure();$('status').textContent=tr('New setup at equilibrium. Pull and release to compare its motion.');}));
 $('add').onclick=()=>{$('mass').value=Math.min(500,+$('mass').value+50);configure();};$('remove').onclick=()=>{$('mass').value=Math.max(0,+$('mass').value-50);configure();};
 function amp(){ $('amp-label').textContent=(+$('amplitude').value).toFixed(1)+' cm';} $('amplitude').oninput=amp;
@@ -78,7 +94,15 @@ $('release').onclick=release;$('settle').onclick=()=>{y=0;v=0;running=false;fres
 const hanger=$('hanger'),apparatus=$('apparatus');function pointerY(e){const p=apparatus.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(apparatus.getScreenCTM().inverse());return q.y;}
 function move(e){y=Math.max(-.05,Math.min(.05,(pointerY(e)-grabOffset-zero-m*9.81/k*scale)/scale));v=0;render();}
 hanger.addEventListener('pointerdown',e=>{grabOffset=pointerY(e)-(zero+m*9.81/k*scale+y*scale);dragging=true;running=false;hanger.setPointerCapture(e.pointerId);selectPlot('motion');render();});hanger.addEventListener('pointermove',e=>{if(dragging)move(e);});hanger.addEventListener('pointerup',()=>{if(dragging){v=0;fresh();dragging=false;selectPlot('motion');running=true;render();}});hanger.addEventListener('pointercancel',()=>{dragging=false;running=false;render();});hanger.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();running=false;y=Math.max(-.05,Math.min(.05,y+(e.key==='ArrowDown'?.005:-.005)));v=0;fresh();render();}if(e.key==='Enter'||e.key===' '){e.preventDefault();v=0;fresh();selectPlot('motion');running=true;render();}});
-document.addEventListener('visibilitychange',()=>{last=0;});function frame(now){if(last&&running&&!dragging)advance(Math.min(.05,(now-last)/1000)*Number($('speed').value));last=now;requestAnimationFrame(frame);}task();amp();configure();requestAnimationFrame(frame);
+// One animation loop at most, only while the mass oscillates with the workspace on screen. render() calls wake(), so
+// every release, resume or drop starts the loop again from its first frame (as after a hidden tab); at rest, paused,
+// held or scrolled away the page asks for no frames.
+let frameId=0,onScreen=true;
+function wake(){if(!frameId&&running&&!dragging&&onScreen){last=0;frameId=requestAnimationFrame(frame);}}
+function frame(now){frameId=0;if(!running||dragging||!onScreen)return;frameId=requestAnimationFrame(frame);if(last)advance(Math.min(.05,(now-last)/1000)*Number($('speed').value));last=now;}
+document.addEventListener('visibilitychange',()=>{last=0;});
+if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;wake();}).observe(document.querySelector('.spring-workspace'));
+task();amp();configure();
 // The lab check (labcheck.js) reaches the lab through this event, never a global. setup() sets the Spring, Slotted
 // masses, Release displacement and Damping controls to a question's starting state (added mass in grams, amplitude in
 // cm), real-time playback, Show forces as asked (off by default), and Show spring constant unchecked and hidden. Then
