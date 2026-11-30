@@ -1,6 +1,11 @@
 # Verification
 
-Version: 1.3.3
+Version: 1.4.0
+
+## Lab check (1.4.0)
+
+- `node --test tests/unit/equilibrium-labcheck.test.js`: every choice in the five questions resolved from `model.js` and the lab hook (the values in the brief and on the live lab: Qc 0.126, 64.57 atm, Kc 2.598, reverse rate 0.01169 and Kc 0.150), the right answers checked against Kc, Qc, P = nRT / V and the rate law worked here, four different values and labels per question, feedback for each wrong choice, no unfilled {slot} and no comma decimal in English or Spanish, the `EQLC` registry entry (id 26) and all 32 first-try patterns through the teacher checker, the `zsa-eq2:request-lab` hook and the readouts using its formats, and the page wiring.
+- `npx playwright test tests/e2e/equilibrium-labcheck.spec.js`: the whole Lab check answered in the browser in English and Spanish by doing each question in the lab (Set up the lab, + 0.10 mol, Home on the Volume slider, End on the Temperature slider) and reading the Kc tile, the pressure tile and the Reverse number, with a valid completion code; the lab paused after Set up the lab with no change after 800 ms; each wrong choice's feedback, Start over and the teacher checker; the lab without `?check=1` (a closed Lab check, the clock running and the controls as before); one `#zsa-eqs-check`; and no sideways scroll, 44 px targets and axe at 360 and 1366 px in both languages. Every test fails on console errors, CSP violations and text with no Mexican Spanish.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
 - `node --test tests/unit/equilibrium-thermo.test.js`: conservation, positivity, ongoing equal equilibrium rates, cold-metal energy transfer, equal-temperature behavior and limiting reactants.

@@ -119,6 +119,11 @@
       stats:[["voltage", "Cell voltage"], ["anode", "Anode and cathode"], ["atoms", "Atoms lost and gained"],
         ["reverse", "Running a cell in reverse"], ["bridge", "The salt bridge"]],
       totals:[["voltage"], ["anode"], ["atoms"], ["reverse"], ["bridge"]], items:[0, 1, 2, 3, 4]},
+    // The Equilibrium Sandbox prefix is EQLC because ELC is kept for the Equipotential lab.
+    {id:26, prefix:"EQLC", slug:"equilibrium-lab", setting:"Lab check", name:"Equilibrium Sandbox", maxItems:5,
+      stats:[["reactant", "Add reactant"], ["squeeze", "Squeeze the vessel"], ["heat", "Heat the reaction"],
+        ["rates", "Dynamic equilibrium"], ["kcvol", "Constant or quotient"]],
+      totals:[["reactant"], ["squeeze"], ["heat"], ["rates"], ["kcvol"]], items:[0, 1, 2, 3, 4]},
     // Ids 16 to 31 are reserved by the first-group lab check briefs, and 32 to 40 by the second group (see
     // claude/lab-check-code-format-brief.md). 41 is the first extended id in use.
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
