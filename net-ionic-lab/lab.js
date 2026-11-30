@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-// Markup is generated exclusively from the fixed reagent library below.
+// Markup is generated exclusively from the fixed reagent library in model.js.
 function setMarkup(target, markup) {
  const svg=target.namespaceURI==='http://www.w3.org/2000/svg';
  const parsed=new DOMParser().parseFromString(svg?'<svg xmlns="http://www.w3.org/2000/svg">'+markup+'</svg>':markup,svg?'image/svg+xml':'text/html');
@@ -12,19 +12,9 @@ let i18n;document.querySelector('[data-zsa-activity="net-ionic-lab"]').dispatchE
 const tr=(text,values)=>i18n?i18n.text(text,values):text.replace(/\{(\w+)\}/g,(m,k)=>values&&values[k]!==undefined?values[k]:m);
 // Reagent names start with a capital letter; Spanish templates use the lowercase form mid-sentence.
 const lower=text=>text.charAt(0).toLowerCase()+text.slice(1);
-const reagents={nacl:['Sodium chloride','NaCl','1 M','#e2f3f5'],cu:['Copper(II) sulfate','CuSO₄','0.1 M','#309ed6'],pb:['Lead(II) nitrate','Pb(NO₃)₂','0.1 M','#e2f3f5'],ag:['Silver nitrate','AgNO₃','0.1 M','#e2f3f5'],ca:['Calcium chloride','CaCl₂','0.1 M','#e2f3f5'],fe:['Iron(III) nitrate','Fe(NO₃)₃','0.1 M','#e4bd56'],oh:['Sodium hydroxide','NaOH','1 M','#e2f3f5'],zn:['Zinc','Zn','solid','#a4adb5']};
-const trials=[
-['nacl','cu',null,'#65b9df','The mixture stays transparent and blue, paler than the original copper(II) sulfate solution. No precipitate appears.','No net ionic reaction.','The ions remain dissolved. The blue solution is diluted when mixed with colorless sodium chloride.'],
-['zn','pb','metal','#e2f3f5','A dark gray, crystalline lead coating grows on the zinc. Some zinc dissolves; the solution remains colorless.','Zn(s) + Pb²⁺(aq) → Zn²⁺(aq) + Pb(s)','Zinc transfers electrons to lead(II) ions. Lead metal deposits on the zinc surface; no gas is expected.'],
-['ag','nacl','white','#e2f3f5','A white, curdy cloud appears immediately. Silver chloride particles gather and settle, leaving a clearer liquid above.','Ag⁺(aq) + Cl⁻(aq) → AgCl(s)','Silver chloride has very low solubility. Sodium and nitrate ions remain in solution.'],
-['ca','fe',null,'#e8cf88','The mixture remains transparent and pale yellow. No solid or gas appears.','No net ionic reaction.','The salts remain soluble. The iron(III) solution becomes paler through dilution.'],
-['fe','oh','brown','#e2f3f5','A rust-brown, gelatinous precipitate forms and slowly settles into loose clumps.','Fe³⁺(aq) + 3 OH⁻(aq) → Fe(OH)₃(s)','Iron(III) hydroxide is insoluble. Hydroxide is in excess at these solution concentrations.'],
-['nacl','fe',null,'#e8cf88','The mixture stays transparent and pale yellow. No precipitate appears.','No net ionic reaction.','The ions remain dissolved under these conditions. Dilution can change the intensity of the yellow color.'],
-['cu','fe',null,'#83bfa5','The two transparent solutions combine into a blue-green mixture. No solid forms.','No net ionic reaction.','The combined blue and yellow colors do not by themselves indicate a chemical reaction. These salts remain dissolved.'],
-['pb','cu','white','#65b9df','A fine white lead(II) sulfate precipitate forms in a pale blue solution. The blue liquid remains above the settling solid.','Pb²⁺(aq) + SO₄²⁻(aq) → PbSO₄(s)','Lead(II) sulfate is sparingly soluble. Copper(II) ions remain dissolved and give the liquid its blue color.'],
-['pb','nacl','white','#e2f3f5','A white crystalline precipitate forms and settles. The liquid above it remains colorless.','Pb²⁺(aq) + 2 Cl⁻(aq) → PbCl₂(s)','At room temperature and these concentrations, lead(II) chloride precipitates. Its appearance differs from the curdy silver chloride solid.'],
-['cu','oh','blue','#e2f3f5','A light blue, gelatinous precipitate forms. Fluffy clumps gradually collect beneath the clearer liquid.','Cu²⁺(aq) + 2 OH⁻(aq) → Cu(OH)₂(s)','Copper(II) hydroxide is insoluble. Hydroxide is in excess at these solution concentrations.']
-];
+// The reagents and the ten mixtures are in model.js, handed over with one event (no globals).
+let M;document.querySelector('[data-zsa-activity="net-ionic-lab"]').dispatchEvent(new CustomEvent('net-ionic-lab-model',{detail:{receive:api=>{M=api;}}}));
+const reagents=M.reagents,trials=M.trials;
 const $=id=>document.getElementById(id);let selected=0,stage='ready',start=0,raf=0,settling=0;let scene={a:0,b:0,metal:0,reaction:0,active:null,time:0};const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const name=m=>tr(reagents[m[0]][0])+' + '+tr(reagents[m[1]][0]);
 setMarkup($('reactions'),trials.map((t,i)=>`<button type="button" data-trial="${i}" aria-pressed="${i===0}"><span class="number">${String(i+1).padStart(2,'0')}</span><span>${name(t)}</span></button>`).join(''));
@@ -112,6 +102,16 @@ $('mix').addEventListener('click',()=>{
  }
  frame(0);raf=requestAnimationFrame(tick);
 });
-$('reset').addEventListener('click',reset);$('instructions').addEventListener('click',()=>$('help').showModal());$('share').addEventListener('click',()=>$('share-dialog').showModal());{const url=i18n?i18n.url('https://activities.zornscience.org/net-ionic-lab/'):'https://activities.zornscience.org/net-ionic-lab/';$('share-url').value=url;$('email').href='mailto:?subject='+encodeURIComponent(tr('Net Ionic Reactions Lab'))+'&body='+encodeURIComponent(url);}document.querySelectorAll('dialog .close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('share-url').value);$('share-status').textContent=tr('Link copied.');}catch{$('share-url').select();$('share-status').textContent=tr('Select and copy the activity link.');}});reset();
+$('reset').addEventListener('click',reset);$('instructions').addEventListener('click',()=>$('help').showModal());$('share').addEventListener('click',()=>$('share-dialog').showModal());{const url=i18n?i18n.url('https://activities.zornscience.org/net-ionic-lab/'):'https://activities.zornscience.org/net-ionic-lab/';$('share-url').value=url;$('email').href='mailto:?subject='+encodeURIComponent(tr('Net Ionic Reactions Lab'))+'&body='+encodeURIComponent(url);}document.querySelectorAll('dialog .close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('share-url').value);$('share-status').textContent=tr('Link copied.');}catch{$('share-url').select();$('share-status').textContent=tr('Select and copy the activity link.');}});
+// Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the lab's model and a setup that only selects a
+// mixture. s = {trial: 0 to 9, the index in trials}. reset() cancels any pour, selects the mixture and leaves the beaker
+// empty, so the student still presses Mix reagents and opens Reveal the chemistry. format is how the lab prints a
+// model text (its observations, equations and explanations go through tr(), so Spanish pages show the Spanish).
+document.querySelector('[data-zsa-activity="net-ionic-lab"]').addEventListener('zsa-ni:request-lab',e=>e.detail.receive({
+ model:M,
+ setup(s){selected=s.trial;reset();},
+ format:t=>tr(t)
+}));
+reset();
 
 }());

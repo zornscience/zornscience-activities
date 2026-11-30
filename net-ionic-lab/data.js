@@ -2,11 +2,6 @@
   "use strict";
   // Net Ionic Reactions Lab: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Formulas, charges, state symbols, numbers and units stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="net-ionic-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Net Ionic Reactions Lab", es:{
   // Header, instructions and share
   "Net Ionic Reactions Lab": "Laboratorio de reacciones iónicas netas",
@@ -103,8 +98,176 @@
   "At room temperature and these concentrations, lead(II) chloride precipitates. Its appearance differs from the curdy silver chloride solid.": "A temperatura ambiente y con estas concentraciones, el cloruro de plomo(II) se precipita. Su aspecto es distinto al del sólido grumoso de cloruro de plata.",
   "Copper(II) hydroxide is insoluble. Hydroxide is in excess at these solution concentrations.": "El hidróxido de cobre(II) es insoluble. Con estas concentraciones de las soluciones, el hidróxido está en exceso.",
   // Footer
-  "ZornScience · Idealized visual simulation · Reaction and settling times are accelerated.": "ZornScience · Simulación visual idealizada · Los tiempos de reacción y de asentamiento están acelerados."
+  "ZornScience · Idealized visual simulation · Reaction and settling times are accelerated.": "ZornScience · Simulación visual idealizada · Los tiempos de reacción y de asentamiento están acelerados.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, the question asked in questions 3 and 4 (with a different observation)
+  "Press Mix reagents and wait for Mixed. A gray coating grows on the zinc strip. Open Reveal the chemistry. Which net ionic equation does the lab show?":
+    "Presiona Mezclar reactivos y espera a que diga Mezclado. Sobre la tira de zinc crece un recubrimiento gris. Abre Mostrar la química. ¿Qué ecuación iónica neta muestra el laboratorio?",
+  "Press Mix reagents and wait for Mixed. A rust-brown solid forms. Open Reveal the chemistry. Which net ionic equation does the lab show?":
+    "Presiona Mezclar reactivos y espera a que diga Mezclado. Se forma un sólido café rojizo. Abre Mostrar la química. ¿Qué ecuación iónica neta muestra el laboratorio?",
+  // Lab check, question 1
+  "A precipitate forms": "Se forma un precipitado",
+  "Press Mix reagents and wait for Mixed. Open Reveal the chemistry. Which is the net ionic equation the lab shows?":
+    "Presiona Mezclar reactivos y espera a que diga Mezclado. Abre Mostrar la química. ¿Cuál es la ecuación iónica neta que muestra el laboratorio?",
+  "That is the molecular equation. A net ionic equation shows only the ions that change, and writes soluble salts as ions.":
+    "Esa es la ecuación molecular. Una ecuación iónica neta muestra solo los iones que cambian y escribe las sales solubles como iones.",
+  "Sodium and nitrate ions stay dissolved. They are spectators, so they do not appear in the net ionic equation.":
+    "Los iones de sodio y los iones nitrato permanecen disueltos. Son iones espectadores, así que no aparecen en la ecuación iónica neta.",
+  "Look at the beaker. A white solid forms, so the ions did react. Check the observation after mixing.":
+    "Mira el vaso de precipitados. Se forma un sólido blanco, así que los iones sí reaccionaron. Revisa la observación después de mezclar.",
+  "Silver ions and chloride ions join to make solid silver chloride. Sodium and nitrate ions stay dissolved, so they are left out. The net ionic equation is {right}.":
+    "Los iones de plata y los iones cloruro se unen y forman cloruro de plata sólido. Los iones de sodio y los iones nitrato permanecen disueltos, así que no se incluyen. La ecuación iónica neta es {right}.",
+  // Lab check, question 2
+  "A color change, no reaction": "Un cambio de color sin reacción",
+  "Press Mix reagents and wait for Mixed. The mixture turns blue-green. Open Reveal the chemistry. What does the lab show?":
+    "Presiona Mezclar reactivos y espera a que diga Mezclado. La mezcla se vuelve verde azulada. Abre Mostrar la química. ¿Qué muestra el laboratorio?",
+  "No solid forms in the beaker. Iron(III) sulfate is soluble, so those ions stay dissolved.":
+    "No se forma ningún sólido en el vaso de precipitados. El sulfato de hierro(III) es soluble, así que esos iones permanecen disueltos.",
+  "No solid forms in the beaker. Copper(II) nitrate is soluble, so those ions stay dissolved.":
+    "No se forma ningún sólido en el vaso de precipitados. El nitrato de cobre(II) es soluble, así que esos iones permanecen disueltos.",
+  "Two positive ions do not join into one ion. The color changes because blue and yellow solutions mix.":
+    "Dos iones positivos no se unen en un solo ion. El color cambia porque se mezclan una solución azul y una amarilla.",
+  "Blue and yellow solutions mixing look blue-green, but no solid, gas or new substance forms. All the ions stay dissolved, so the lab shows: {right} {ex6}":
+    "Al mezclarse, una solución azul y una amarilla se ven verde azuladas, pero no se forma ningún sólido, gas ni sustancia nueva. Todos los iones permanecen disueltos, así que el laboratorio muestra: {right} {ex6}",
+  // Lab check, question 3
+  "A metal displaces a metal ion": "Un metal desplaza a un ion metálico",
+  "That has the metals the wrong way round. The coating grows on the zinc, so lead metal forms and zinc dissolves.":
+    "Ahí los metales están al revés. El recubrimiento crece sobre el zinc, así que se forma plomo metálico y el zinc se disuelve.",
+  "Charge must balance. Zn loses 2 electrons and Pb²⁺ gains 2 electrons, so zinc becomes Zn²⁺.":
+    "La carga debe estar balanceada. El Zn pierde 2 electrones y el Pb²⁺ gana 2 electrones, así que el zinc se convierte en Zn²⁺.",
+  "That is the molecular equation. A net ionic equation leaves out the nitrate spectator ions.":
+    "Esa es la ecuación molecular. Una ecuación iónica neta no incluye los iones nitrato, que son iones espectadores.",
+  "Zinc gives electrons to lead(II) ions. Zinc dissolves as Zn²⁺ and lead metal coats the strip. The net ionic equation is {right}. {ex1}":
+    "El zinc les cede electrones a los iones de plomo(II). El zinc se disuelve como Zn²⁺ y el plomo metálico recubre la tira. La ecuación iónica neta es {right}. {ex1}",
+  // Lab check, question 4
+  "Balance and states": "Balanceo y estados físicos",
+  "Count the atoms and charges. Fe(OH)₃ has three hydroxide ions, so you need 3 OH⁻ on the left.":
+    "Cuenta los átomos y las cargas. El Fe(OH)₃ tiene tres iones hidróxido, así que necesitas 3 OH⁻ a la izquierda.",
+  "A solid forms in the beaker, so the product is (s), not (aq).":
+    "En el vaso de precipitados se forma un sólido, así que el producto es (s), no (aq).",
+  "Na⁺ is on both sides, so it is a spectator. Cross it out of a net ionic equation.":
+    "El Na⁺ está en ambos lados, así que es un ion espectador. Táchalo de la ecuación iónica neta.",
+  "One Fe³⁺ needs three OH⁻ to make Fe(OH)₃, and the brown solid is (s). Na⁺ is a spectator, so it is left out. The net ionic equation is {right}.":
+    "Un Fe³⁺ necesita tres OH⁻ para formar Fe(OH)₃, y el sólido café es (s). El Na⁺ es un ion espectador, así que no se incluye. La ecuación iónica neta es {right}.",
+  // Lab check, question 5
+  "Spectator ions": "Iones espectadores",
+  "Press Mix reagents and wait for Mixed. The liquid above the white solid stays blue. Open Reveal the chemistry. Which ion stays dissolved and gives the liquid its blue color?":
+    "Presiona Mezclar reactivos y espera a que diga Mezclado. El líquido arriba del sólido blanco sigue azul. Abre Mostrar la química. ¿Qué ion permanece disuelto y le da al líquido su color azul?",
+  "Sulfate ions leave the solution in the white solid PbSO₄. Check the net ionic equation.":
+    "Los iones sulfato salen de la solución en el sólido blanco PbSO₄. Revisa la ecuación iónica neta.",
+  "Lead ions leave the solution in the white solid PbSO₄. Check the net ionic equation.":
+    "Los iones de plomo salen de la solución en el sólido blanco PbSO₄. Revisa la ecuación iónica neta.",
+  "Nitrate ions do stay dissolved, but they are colorless. Read which ion the explanation says gives the blue color.":
+    "Los iones nitrato sí permanecen disueltos, pero son incoloros. Lee qué ion, según la explicación, da el color azul.",
+  "Pb²⁺ and SO₄²⁻ form the white solid PbSO₄. Cu²⁺ and NO₃⁻ stay dissolved. Copper(II) ions are blue, so the liquid stays blue. {ex7}":
+    "El Pb²⁺ y el SO₄²⁻ forman el sólido blanco PbSO₄. El Cu²⁺ y el NO₃⁻ permanecen disueltos. Los iones de cobre(II) son azules, así que el líquido sigue azul. {ex7}"
 }};
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. setup.trial is the mixture Set up the lab selects (its index in model.js trials, through
+  // the zsa-ni:request-lab event in lab.js). labcheck.js fills the slots from model.js as the lab prints them:
+  // {eq0} to {eq9} are the mixtures' net ionic equations (Reveal the chemistry), {ex0} to {ex9} their explanations,
+  // {ag}, {nacl}, {zn}, {pb} and the other reagent keys are the formulas on the bottle labels, and {right} is the
+  // right choice. So no equation or explanation the lab shows is written here. Formulas, charges and state symbols are
+  // the same in English and Spanish. The question ids and titles are also the completion code's stat keys and labels
+  // (shared/zsa-codes.js, NLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "silver", title: "A precipitate forms", setup: {trial: 2},
+        question: "Press Mix reagents and wait for Mixed. Open Reveal the chemistry. Which is the net ionic equation the lab shows?",
+        choices: [["right", "{eq2}", null], ["molecular", "{ag}(aq) + {nacl}(aq) → AgCl(s) + NaNO₃(aq)", "molecular"],
+          ["spectator", "Na⁺(aq) + NO₃⁻(aq) → NaNO₃(s)", "spectator"], ["none", "{eq0}", "none"]],
+        feedback: {
+          molecular: "That is the molecular equation. A net ionic equation shows only the ions that change, and writes soluble salts as ions.",
+          spectator: "Sodium and nitrate ions stay dissolved. They are spectators, so they do not appear in the net ionic equation.",
+          none: "Look at the beaker. A white solid forms, so the ions did react. Check the observation after mixing."
+        },
+        explanation: "Silver ions and chloride ions join to make solid silver chloride. Sodium and nitrate ions stay dissolved, so they are left out. The net ionic equation is {right}."},
+      {id: "none", title: "A color change, no reaction", setup: {trial: 6},
+        question: "Press Mix reagents and wait for Mixed. The mixture turns blue-green. Open Reveal the chemistry. What does the lab show?",
+        choices: [["right", "{eq6}", null], ["iron", "2 Fe³⁺(aq) + 3 SO₄²⁻(aq) → Fe₂(SO₄)₃(s)", "iron"],
+          ["copper", "Cu²⁺(aq) + 2 NO₃⁻(aq) → Cu(NO₃)₂(s)", "copper"], ["join", "Cu²⁺(aq) + Fe³⁺(aq) → CuFe⁵⁺(aq)", "join"]],
+        feedback: {
+          iron: "No solid forms in the beaker. Iron(III) sulfate is soluble, so those ions stay dissolved.",
+          copper: "No solid forms in the beaker. Copper(II) nitrate is soluble, so those ions stay dissolved.",
+          join: "Two positive ions do not join into one ion. The color changes because blue and yellow solutions mix."
+        },
+        explanation: "Blue and yellow solutions mixing look blue-green, but no solid, gas or new substance forms. All the ions stay dissolved, so the lab shows: {right} {ex6}"},
+      {id: "single", title: "A metal displaces a metal ion", setup: {trial: 1},
+        question: "Press Mix reagents and wait for Mixed. A gray coating grows on the zinc strip. Open Reveal the chemistry. Which net ionic equation does the lab show?",
+        choices: [["right", "{eq1}", null], ["reverse", "Pb(s) + Zn²⁺(aq) → Pb²⁺(aq) + Zn(s)", "reverse"],
+          ["charge", "Zn(s) + Pb²⁺(aq) → Zn⁺(aq) + Pb(s)", "charge"], ["molecular", "{zn}(s) + {pb}(aq) → Zn(NO₃)₂(aq) + Pb(s)", "molecular"]],
+        feedback: {
+          reverse: "That has the metals the wrong way round. The coating grows on the zinc, so lead metal forms and zinc dissolves.",
+          charge: "Charge must balance. Zn loses 2 electrons and Pb²⁺ gains 2 electrons, so zinc becomes Zn²⁺.",
+          molecular: "That is the molecular equation. A net ionic equation leaves out the nitrate spectator ions."
+        },
+        explanation: "Zinc gives electrons to lead(II) ions. Zinc dissolves as Zn²⁺ and lead metal coats the strip. The net ionic equation is {right}. {ex1}"},
+      {id: "balance", title: "Balance and states", setup: {trial: 4},
+        question: "Press Mix reagents and wait for Mixed. A rust-brown solid forms. Open Reveal the chemistry. Which net ionic equation does the lab show?",
+        choices: [["right", "{eq4}", null], ["unbalanced", "Fe³⁺(aq) + OH⁻(aq) → Fe(OH)₃(s)", "unbalanced"],
+          ["state", "Fe³⁺(aq) + 3 OH⁻(aq) → Fe(OH)₃(aq)", "state"], ["spectators", "Fe³⁺(aq) + 3 OH⁻(aq) + 3 Na⁺(aq) → Fe(OH)₃(s) + 3 Na⁺(aq)", "spectators"]],
+        feedback: {
+          unbalanced: "Count the atoms and charges. Fe(OH)₃ has three hydroxide ions, so you need 3 OH⁻ on the left.",
+          state: "A solid forms in the beaker, so the product is (s), not (aq).",
+          spectators: "Na⁺ is on both sides, so it is a spectator. Cross it out of a net ionic equation."
+        },
+        explanation: "One Fe³⁺ needs three OH⁻ to make Fe(OH)₃, and the brown solid is (s). Na⁺ is a spectator, so it is left out. The net ionic equation is {right}."},
+      {id: "spectator", title: "Spectator ions", setup: {trial: 7},
+        question: "Press Mix reagents and wait for Mixed. The liquid above the white solid stays blue. Open Reveal the chemistry. Which ion stays dissolved and gives the liquid its blue color?",
+        choices: [["right", "Cu²⁺(aq)", null], ["sulfate", "SO₄²⁻(aq)", "sulfate"], ["lead", "Pb²⁺(aq)", "lead"], ["nitrate", "NO₃⁻(aq)", "nitrate"]],
+        feedback: {
+          sulfate: "Sulfate ions leave the solution in the white solid PbSO₄. Check the net ionic equation.",
+          lead: "Lead ions leave the solution in the white solid PbSO₄. Check the net ionic equation.",
+          nitrate: "Nitrate ions do stay dissolved, but they are colorless. Read which ion the explanation says gives the blue color."
+        },
+        explanation: "Pb²⁺ and SO₄²⁻ form the white solid PbSO₄. Cu²⁺ and NO₃⁻ stay dissolved. Copper(II) ions are blue, so the liquid stays blue. {ex7}"}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="net-ionic-lab"]');
+  if (!root) return;
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
   // Three instruction steps name a control in bold. In Spanish each step is rebuilt from one full template,
   // with the translated control name in its own <strong>, so the sentence keeps Spanish word order.
