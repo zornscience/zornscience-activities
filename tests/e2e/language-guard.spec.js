@@ -104,6 +104,115 @@ test("practice: no question before the first answer, after the results, or for t
   await expect(dialog(page)).toHaveCount(0);
 });
 
+// An answer typed or chosen but not yet checked is lost by a reload too. It once switched without asking.
+test("practice: an answer typed or chosen but not checked asks before switching", async ({page, problems}) => {
+  void problems;
+  await page.addInitScript(seedRandom, 5);
+  await page.goto("/apchem-unit1-practice/");
+  await u1(page, "topic").locator('input[value="mixed"]').check();
+  await u1(page, "start").click();
+  const id = await u1(page, "play").getAttribute("data-question-id");
+  expect(bank.questions.find(x => x.id === id).type).toBe("numeric");
+  // A typed value, not checked.
+  await u1(page, "value").fill("12.0");
+  await mark(page);
+  await ES(page).click();
+  await expect(dialog(page)).toHaveAccessibleDescription("The page will reload in Spanish, and your answers so far will be lost.");
+  await page.keyboard.press("Escape");
+  await expect(ES(page)).toBeFocused();
+  expect(await marked(page)).toBe("kept");
+  await expect(u1(page, "value")).toHaveValue("12.0");
+  await expect(u1(page, "play")).toHaveAttribute("data-question-id", id);
+  // A unit chosen, with the value erased.
+  await u1(page, "value").fill("");
+  const unit = await u1(page, "unit").locator("option").nth(1).getAttribute("value");
+  await u1(page, "unit").selectOption(unit);
+  await ES(page).click();
+  await expect(dialog(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(u1(page, "unit")).toHaveValue(unit);
+  expect(await marked(page)).toBe("kept");
+  // Both erased: nothing is at risk, so the link reloads at once.
+  await u1(page, "unit").selectOption("");
+  await ES(page).click();
+  await expect(page).toHaveURL(/\?lang=es$/);
+  await expect(dialog(page)).toHaveCount(0);
+});
+
+test("practice in Spanish: a choice selected but not checked asks before switching", async ({page, problems}) => {
+  void problems;
+  await practiceStart(page, "?lang=es");
+  const id = await u1(page, "play").getAttribute("data-question-id"), q = bank.questions.find(x => x.id === id);
+  expect(q.type).toBe("mc");
+  await page.locator('input[name="answer"][value="' + q.answer + '"]').check();
+  await mark(page);
+  await EN(page).click();
+  await expect(dialog(page)).toHaveAccessibleName("¿Cambiar a inglés?");
+  await expect(dialog(page)).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderán tus respuestas hasta ahora.");
+  await dialog(page).getByRole("button", {name: "Quedarme", exact: true}).click();
+  await expect(EN(page)).toBeFocused();
+  expect(await marked(page)).toBe("kept");
+  await expect(page.locator('input[name="answer"][value="' + q.answer + '"]')).toBeChecked();
+  await expect(u1(page, "score")).toHaveText("0 de 48 correctas");
+});
+
+// Virtual Lab Graphing keeps its table only in the tab. Switching language once reset it with no warning.
+test("graphing: entered data asks before switching, and the question names the data", async ({page, problems}) => {
+  void problems;
+  const vlg = name => page.locator("#zsa-vlg-" + name);
+  await page.goto("/virtual-lab-graphing/");
+  // An empty tool switches at once.
+  await ES(page).click();
+  await expect(page).toHaveURL(/\?lang=es$/);
+  await expect(dialog(page)).toHaveCount(0);
+  await EN(page).click();
+  await expect(page).not.toHaveURL(/lang=es/);
+  await expect(dialog(page)).toHaveCount(0);
+  // One data pair.
+  await page.getByRole("textbox", {name: "x value, row 1", exact: true}).fill("1");
+  await page.getByRole("textbox", {name: "y value, row 1", exact: true}).fill("2");
+  await expect(vlg("pointcount")).toHaveText("1 point");
+  await mark(page);
+  await ES(page).click();
+  await expect(dialog(page)).toHaveAccessibleName("Switch to Spanish?");
+  await expect(dialog(page)).toHaveAccessibleDescription("The page will reload in Spanish, and the data you entered will be lost.");
+  await expect(dialog(page).getByRole("button", {name: "Stay", exact: true})).toBeFocused();
+  await audit(page);
+  await page.keyboard.press("Escape");
+  await expect(ES(page)).toBeFocused();
+  expect(await marked(page)).toBe("kept");
+  await expect(vlg("pointcount")).toHaveText("1 point");
+  // A single value in the table, a label, or text in the paste box is at risk too.
+  await page.getByRole("textbox", {name: "y value, row 1", exact: true}).fill("");
+  await expect(vlg("pointcount")).toHaveText("0 points");
+  await ES(page).click();
+  await expect(dialog(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("textbox", {name: "x value, row 1", exact: true}).fill("");
+  await vlg("title").fill("Cooling curve");
+  await ES(page).click();
+  await expect(dialog(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await vlg("title").fill("");
+  await page.getByText("Paste data or import CSV").click();
+  await vlg("paste").fill("Time,Temp\n0,20");
+  await ES(page).click();
+  await expect(dialog(page)).toBeVisible();
+  // Switch reloads in Spanish, with an empty tool.
+  await dialog(page).getByRole("button", {name: "Switch", exact: true}).click();
+  await expect(page).toHaveURL(/\?lang=es$/);
+  expect(await marked(page)).toBe(null);
+  // In Spanish the question is in Spanish.
+  await page.getByRole("textbox", {name: "Valor de x, fila 1", exact: true}).fill("3");
+  await mark(page);
+  await EN(page).click();
+  await expect(dialog(page)).toHaveAccessibleName("¿Cambiar a inglés?");
+  await expect(dialog(page)).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderán los datos que ingresaste.");
+  await dialog(page).getByRole("button", {name: "Quedarme", exact: true}).click();
+  expect(await marked(page)).toBe("kept");
+  await expect(page.getByRole("textbox", {name: "Valor de x, fila 1", exact: true})).toHaveValue("3");
+});
+
 test("practice in Spanish: the question is in Mexican Spanish and Cambiar reloads in English", async ({page, problems}) => {
   void problems;
   await practiceStart(page, "?lang=es");

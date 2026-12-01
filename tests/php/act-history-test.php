@@ -117,7 +117,7 @@ class Fake_Wpdb {
 	}
 }
 $GLOBALS['wpdb'] = new Fake_Wpdb();
-$GLOBALS['wpdb']->query( "CREATE TABLE wp_zsa_act_codes (code TEXT PRIMARY KEY, created_at TEXT NOT NULL, last_used TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pin_hash TEXT NOT NULL DEFAULT '', pin_box TEXT NOT NULL DEFAULT '', kind INTEGER NOT NULL DEFAULT 0, progress TEXT, progress_at TEXT, progress_session TEXT NOT NULL DEFAULT '', progress_seq INTEGER NOT NULL DEFAULT 0, progress_rev INTEGER NOT NULL DEFAULT 0)" );
+$GLOBALS['wpdb']->query( "CREATE TABLE wp_zsa_act_codes (code TEXT PRIMARY KEY, created_at TEXT NOT NULL, last_used TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pin_hash TEXT NOT NULL DEFAULT '', pin_box TEXT NOT NULL DEFAULT '', kind INTEGER NOT NULL DEFAULT 0, progress TEXT, progress_at TEXT, progress_session TEXT NOT NULL DEFAULT '', progress_seq INTEGER NOT NULL DEFAULT 0, progress_rev INTEGER NOT NULL DEFAULT 0, progress_revd INTEGER NOT NULL DEFAULT 0)" );
 $GLOBALS['wpdb']->query( 'CREATE TABLE wp_zsa_act_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, created_at TEXT NOT NULL, section TEXT NOT NULL, mode TEXT NOT NULL, questions INTEGER NOT NULL, correct INTEGER NOT NULL, score INTEGER, score_low INTEGER, score_high INTEGER, seconds INTEGER NOT NULL DEFAULT 0, client_id TEXT)' );
 
 require dirname( __DIR__, 2 ) . '/wordpress/zornscience-act-history/zornscience-act-history.php';
@@ -320,7 +320,22 @@ $e = revised( $code, $pin, $mid, 'tabBBBB2222', 3, $r0 + 3 );
 check( true === $e->data['saved'] && $mid === saved_progress( $code, $pin ), 'a tab that has seen the latest revision (it opened the code again) can write' );
 $f = revised( $code, $pin, $newer, 'tabAAAA1111', 4, $r0 + 3 );
 check( true === $f->data['superseded'] && $mid === saved_progress( $code, $pin ), 'and the first tab is now the older one' );
-check( true === ordered( $code, $pin, $newer, 'tabCCCC3333', 1 )->data['saved'], 'a page without a revision is still applied (ACT Practice 1.11.4)' );
+// A tab left open from before the update (ACT Practice 1.11.4: session and seq, no rev) cannot write over progress
+// that a page with rev saved or cleared. In 1.6.0 it brought back a practice the updated tab had cleared.
+$g = ordered( $code, $pin, $newer, 'tabCCCC3333', 1 );
+check( false === $g->data['saved'] && true === $g->data['stale'] && true === $g->data['superseded'] && $g->data['rev'] === $r0 + 4, 'a page without a revision cannot overwrite progress a page with one saved' );
+check( $mid === saved_progress( $code, $pin ), 'and the updated tab\'s progress is kept' );
+$h = revised( $code, $pin, null, 'tabBBBB2222', 4, $r0 + 4 );
+check( false === $h->data['saved'] && $h->data['rev'] === $r0 + 5 && null === saved_progress( $code, $pin ), 'the updated tab clears the practice' );
+$g2 = ordered( $code, $pin, $mid, 'tabCCCC3333', 2 );
+check( true === $g2->data['superseded'] && null === saved_progress( $code, $pin ), 'a legacy autosave cannot bring back a practice the updated tab cleared' );
+check( true === progress_to( $code, $pin, $mid )->data['superseded'] && null === saved_progress( $code, $pin ), 'nor can a page from before 1.5.0 (no session)' );
+$i = revised( $code, $pin, $mid, 'tabDDDD4444', 1, $r0 + 5 );
+check( true === $i->data['saved'] && $mid === saved_progress( $code, $pin ), 'the legacy tab, reloaded as the current page, opens the latest revision and saves' );
+// While only pages without rev have written (a plugin update before the page update), they save among themselves.
+$GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET progress = NULL, progress_revd = 0 WHERE code = '$code'" );
+check( true === ordered( $code, $pin, $mid, 'tabEEEE5555', 1 )->data['saved'] && true === ordered( $code, $pin, $newer, 'tabFFFF6666', 1 )->data['saved'] && $newer === saved_progress( $code, $pin ), 'pages without a revision save as in 1.5.0 when no page with one has written' );
+check( true === progress_to( $code, $pin, $mid )->data['saved'] && $mid === saved_progress( $code, $pin ), 'and so does a page from before 1.5.0' );
 check( 400 === status( zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), array( 'pin' => $pin, 'progress' => $mid, 'rev' => 1 ) ) ) ), 'a revision without a session is refused' );
 check( 400 === status( revised( $code, $pin, $mid, 'tabAAAA1111', 9, -1 ) ) && 400 === status( revised( $code, $pin, $mid, 'tabAAAA1111', 9, '2' ) ), 'a revision must be a whole number from 0' );
 progress_to( $code, $pin, null );
@@ -693,7 +708,7 @@ $src = file_get_contents( dirname( __DIR__, 2 ) . '/wordpress/zornscience-act-hi
 preg_match_all( '/CREATE TABLE \{\$t\[\'(\w+)\'\]\} \((.*?)\) \$charset/s', $src, $m, PREG_SET_ORDER );
 check( 2 === count( $m ), 'two tables are created' );
 $want = array(
-	'codes'    => array( 'code', 'created_at', 'last_used', 'attempts', 'pin_hash', 'pin_box', 'kind', 'progress', 'progress_at', 'progress_session', 'progress_seq', 'progress_rev' ),
+	'codes'    => array( 'code', 'created_at', 'last_used', 'attempts', 'pin_hash', 'pin_box', 'kind', 'progress', 'progress_at', 'progress_session', 'progress_seq', 'progress_rev', 'progress_revd' ),
 	'attempts' => array( 'id', 'code', 'created_at', 'section', 'mode', 'questions', 'correct', 'score', 'score_low', 'score_high', 'seconds', 'client_id' ),
 );
 foreach ( $m as $table ) {

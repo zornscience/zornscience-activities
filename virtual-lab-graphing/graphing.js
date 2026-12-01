@@ -200,5 +200,11 @@
     catch(error){input.focus();input.select();el("share-status").textContent=say("The link is selected. Press Ctrl+C, or Command+C on a Mac, to copy it.");}
   });
   if (i18n) el("share-url").value=i18n.url(el("share-url").value);
+  // The data lives only in this tab, so the EN / ES links ask before reloading once anything has been typed, pasted or
+  // loaded: a value in the table, a label, or text in the paste box (zsa-i18n.js).
+  if (i18n && i18n.guard) i18n.guard(function(){
+    var typed=rows().some(function(pair){return pair.some(function(v){return v.trim()!=="";});})||fields.some(function(id){return value(id)!=="";})||value("paste")!=="";
+    return typed?"data":false;
+  });
   replaceRows([]);update();
 }());
