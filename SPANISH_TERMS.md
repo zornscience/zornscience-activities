@@ -4249,6 +4249,17 @@ Correct, but you were guessing. Read the steps so you know it next time. | Es co
 Wrong but very sure: {n}. Start your review with these. They are marked below. | Incorrectas con mucha seguridad: {n}. Empieza tu repaso con estas. Están marcadas abajo.
 Every answer you were very sure of was correct. | Todas las respuestas en las que tenías mucha seguridad fueron correctas.
 
+## Language switch confirmation (shared/zsa-i18n.js)
+
+The question the EN / ES links ask before a reload would lose answers in a practice set, a trainer round or a Lab check. It is written in the language the student is reading, so the Spanish line asks about switching to English. The words are in `LEAVE` in `shared/zsa-i18n.js`. Quedarme follows the tú form of the rest of the interface. Interface wording, no science term, so no outside glossary check.
+
+English | Mexican Spanish
+--- | ---
+Switch to English? (dialog title) | ¿Cambiar a inglés?
+The page will reload in English, and your answers so far will be lost. | La página se volverá a cargar en inglés y se perderán tus respuestas hasta ahora.
+Stay | Quedarme
+Switch | Cambiar
+
 ## Freezing Point Depression Lab (freezing-point-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in freezing-point-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) match the Isotope Sorting Lab. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: punto de congelación, curva de enfriamiento (from curvas de calentamiento y enfriamiento), soluto, disolvente, solución, unidad fórmula, ion de sodio, ion cloruro (metal ions "ion de" + element, nonmetal anions "ion" + -uro name), subíndice, compuesto iónico, propiedades coligativas (AP Chemistry table), sacarosa, tubo de ensayo, ensayo (trial), gráfica, inicio de oración, marco de oración.

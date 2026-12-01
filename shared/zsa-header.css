@@ -57,6 +57,12 @@
 .zsa .zsa-header-dialog p,.zsa .zsa-header-dialog li {font-size:16px; line-height:1.6;}
 .zsa .zsa-header-dialog li+li {margin-top:8px;}
 .zsa .zsa-header-dialog label {display:block; margin:12px 0 4px; font-size:14px;}
+/* The question before a language link reloads the page and loses work (zsa-i18n.js). */
+.zsa-header-dialog.zsa-language-dialog {max-width:480px;}
+.zsa-header-dialog.zsa-language-dialog h2 {font-size:22px; line-height:1.3; margin:0 0 8px;}
+.zsa-header-dialog.zsa-language-dialog p {margin:0;}
+.zsa-language-dialog-actions {display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:20px;}
+.zsa-language-dialog-actions .zsa-btn {min-height:44px; min-width:44px; font:inherit;}
 .zsa-header-share-link {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
 .zsa .zsa-header-share-link input {flex:1 1 200px; min-width:0; min-height:44px; padding:8px; border:1px solid #c9d7e5; border-radius:8px; font-size:14px;}
 .zsa .zsa-experiment-tools {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:16px 0;}

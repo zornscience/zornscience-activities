@@ -29,6 +29,13 @@
     // shownOrder is the choice order on screen. Each visit to a question shuffles it again; the redraw right after
     // Check or Show me keeps it, so the choices do not jump while the student reads the feedback.
     var index = 0, entries, completion = null, shownOrder = null;
+    // The answers live only in memory, so the EN / ES links ask before reloading once a question has been answered and
+    // the check is not complete (zsa-i18n.js). A check that a lab rebuilt (in place, on a language switch) no longer counts.
+    var i18n;
+    root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
+    if (i18n && i18n.guard) i18n.guard(function () {
+      return section.isConnected && entries.some(function (e) { return e.tries > 0; }) && !entries.every(function (e) { return e.done; });
+    });
     function reset() {
       entries = questions.map(function () { return {tries: 0, done: false, shown: false, choice: null, feedback: ""}; });
       index = 0; completion = null;
