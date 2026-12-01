@@ -88,7 +88,7 @@
   if (!lab || !runner || !data || !i18n || !mount) return;
   var version = document.querySelector('meta[name="zsa-version"]').content, panel = null;
   // The lab switches language in place, so the check is built in the page language and rebuilt on a switch. A
-  // rebuild keeps the panel open or closed and starts the answers over.
+  // rebuild keeps the panel open or closed, and the shared runner carries the answers and position over.
   function build() {
     var text = function (s) { return i18n.text(s); }, labels = {};
     Object.keys(data.check.labels).forEach(function (key) { labels[key] = text(data.check.labels[key]); });

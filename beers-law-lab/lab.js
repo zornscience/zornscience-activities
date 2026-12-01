@@ -512,4 +512,19 @@
   showSetup();
   redraw();
   status(t("Start by inserting the blank (distilled water) and zeroing the spectrophotometer."));
+  // The data table scrolls sideways on a narrow screen. While it does, its wrapper is a labelled region a keyboard can
+  // reach and scroll (some browsers make a scroller focusable on their own, others do not, and the columns that are
+  // cut off would then be out of reach). It is not a tab stop when everything fits.
+  var wrap = root.querySelector(".zsa-bl-tablewrap");
+  function fitTable() {
+    var scrolls = wrap.scrollWidth > wrap.clientWidth + 1;
+    if (scrolls === wrap.hasAttribute("tabindex")) return;
+    if (scrolls) { wrap.tabIndex = 0; wrap.setAttribute("role", "region"); wrap.setAttribute("aria-labelledby", "zsa-bl-table-title"); }
+    else { wrap.removeAttribute("tabindex"); wrap.removeAttribute("role"); wrap.removeAttribute("aria-labelledby"); }
+  }
+  if (wrap) {
+    fitTable();
+    window.addEventListener("resize", fitTable);
+    if (typeof ResizeObserver !== "undefined") { var watch = new ResizeObserver(fitTable); watch.observe(wrap); if (wrap.firstElementChild) watch.observe(wrap.firstElementChild); }
+  }
 }());

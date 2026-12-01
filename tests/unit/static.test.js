@@ -32,8 +32,10 @@ test("site JavaScript parses and follows the house rules", function () {
   var forbidden = [/\.innerHTML\b/, /\.outerHTML\s*=/, /insertAdjacentHTML/, /document\.write/, /\beval\s*\(/, /new Function\b/,
     /localStorage|sessionStorage|indexedDB/, /document\.cookie/, /\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/,
     /\bwindow\.\w+\s*=[^=]/, /\bglobalThis\b/, /\bsetAttribute\(\s*["']style["']/, /\.style\.\w+\s*=/];
-  // The one exception: ACT Practice's history client may call fetch, only to its WordPress plugin (see the CSP below).
-  var fetchAllowed = ["act/history-api.js"];
+  // The exceptions: ACT Practice's history client may call fetch, only to its WordPress plugin (see the CSP below), and
+  // the offline service worker (sw.js) fetches this site's own files to store them (tests/unit/offline.test.js checks
+  // that it never touches another origin).
+  var fetchAllowed = ["act/history-api.js", "sw.js"];
   siteJs.forEach(function (f) {
     var src = read(f);
     new vm.Script(src, {filename: f}); // syntax check

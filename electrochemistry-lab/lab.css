@@ -60,3 +60,6 @@
 .zsa-ec .zsa-labcheck summary{padding:10px 14px}.zsa-ec .zsa-labcheck h2{font-size:1.15rem;margin:8px 0}
 .zsa-ec .zsa-labcheck-choice{display:flex;font-size:16px}
 .zsa-ec .zsa-labcheck-completion label{margin-top:12px}
+/* 1.5.1: bigger touch targets for the view controls (WCAG 2.5.5, 44 px). Show particles and Show explanations were 25 px tall, the Speed select 36 px. */
+.zsa-ec .zsa-ec-view-controls label{min-height:44px}
+.zsa-ec .zsa-ec-view-controls select{min-height:44px}

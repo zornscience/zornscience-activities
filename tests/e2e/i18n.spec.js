@@ -3277,4 +3277,19 @@ test("landing page: if the Spanish strings cannot load, the page still shows, in
   await expect(page.getByRole("heading", {level:1})).toBeVisible();
   await expect(page.getByRole("heading", {level:1})).toHaveText("Practice Activities");
   await expect(page.getByRole("link", {name:"EN English", exact:true})).toBeVisible();
+  // The words are English, so the page says so; a short Spanish notice (in Spanish) says why.
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  const notice = page.locator(".zsa-home-notice");
+  await expect(notice).toHaveCount(1);
+  await expect(notice).toHaveAttribute("lang", "es-MX");
+  await expect(notice).toContainText("No se pudo cargar la traducción al español");
+  await expect(page.getByRole("link", {name:"EN English", exact:true})).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("link", {name:"ES Español", exact:true})).not.toHaveAttribute("aria-current", "true");
+  // Nothing in English is marked as Spanish and no card says "(en inglés)" after an English title.
+  await expect(page.locator(".zsa-home [lang=\"es-MX\"]:not(.zsa-home-notice):not(.zsa-languages a)")).toHaveCount(0);
+  // Activities that have a Spanish version still open in Spanish.
+  const spanishCard = page.locator(".zsa-home-card").filter({has: page.locator("[data-zsa-locale=es]")}).first();
+  await expect(spanishCard.locator("h3 a")).toHaveAttribute("href", /[?&]lang=es/);
+  const english = page.locator(".zsa-home-card").filter({hasNot: page.locator("[data-zsa-locale=es]")}).first();
+  if (await english.count()) await expect(english.locator("h3 a")).not.toHaveAttribute("href", /lang=es/);
 });

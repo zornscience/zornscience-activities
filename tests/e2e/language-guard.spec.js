@@ -247,14 +247,14 @@ test("an activity that switches in place never asks, and its own switch still wo
   await expect(page).toHaveURL(/lang=es/);
   expect(await marked(page)).toBe("kept");
   await expect(page.locator("#law")).toHaveValue("charles");
-  // The language already showing changes nothing either: the rebuilt check keeps a new answer.
-  await lc.getByRole("radio").first().check();
-  await lc.locator(".zsa-labcheck-actions button").first().click();
+  // The check the lab rebuilt in Spanish keeps the answer already given (its feedback now in Spanish) and the question.
+  await expect(lc.locator(".zsa-labcheck-progress")).toHaveText("Pregunta 2 de 5");
+  await expect(lc.locator(".zsa-labcheck-feedback")).toContainText(/Correcto\.|Inténtalo de nuevo\./);
+  await expect(lc.getByRole("radio").first()).toBeVisible();
   const feedback = await lc.locator(".zsa-labcheck-feedback").textContent();
-  expect(feedback).not.toBe("");
+  // The language already showing changes nothing either.
   await ES(page).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(lc.locator(".zsa-labcheck-feedback")).toHaveText(feedback);
-  await expect(lc.getByRole("radio").first()).toBeChecked();
   expect(await marked(page)).toBe("kept");
 });

@@ -12,7 +12,8 @@ var API = "https://zornscience.org/wp-json/zsa-act/v1";
 // A fake plugin. db.codes maps a code to {pin, attempts}; db.calls records every request. opts.fail(call) can return
 // a status (or "abort") to make that request fail; opts.lose(call) lets it go through but answers 500, like a save
 // whose answer was lost. Like the real plugin, a wrong PIN and an unknown code both get 403, a progress save of a page
-// load (session) applies only with a higher seq than the last one applied, and a result id is recorded once.
+// load (session) applies only with a higher seq than the last one applied, a save from another page load applies only
+// if it has seen the latest revision (rev), and a result id is recorded once.
 async function fakeApi(page, opts) {
   opts = opts || {};
   var db = {codes: JSON.parse(JSON.stringify(opts.codes || {})), calls: [], next: opts.next || [["K7M2QX", "0427"], ["P3W8ZD", "9150"]]};
@@ -40,12 +41,14 @@ async function fakeApi(page, opts) {
     } else if (req.method() === "POST" && m) {
       var entry = db.codes[m[1]];
       if (!entry || !call.body || call.body.pin !== entry.pin) { await reply(403, {code: "zsa_act_mismatch", message: "That code and PIN do not match."}); return; }
-      if (m[2] === "open") await reply(200, {code: m[1], created: "2026-09-01T12:00:00Z", attempts: entry.attempts, progress: entry.progress ? Object.assign({saved: "2026-10-24T15:05:00Z"}, entry.progress) : null});
+      if (m[2] === "open") await reply(200, {code: m[1], created: "2026-09-01T12:00:00Z", attempts: entry.attempts, progress: entry.progress ? Object.assign({saved: "2026-10-24T15:05:00Z"}, entry.progress) : null, rev: entry.rev || 0});
       else if (m[2] === "progress") {
         var b = call.body;
-        if (b.session && entry.session === b.session && entry.seq >= b.seq) { await reply(200, {saved: false, stale: true}); return; }
-        entry.progress = b.progress; entry.session = b.session || ""; entry.seq = b.seq || 0;
-        await reply(200, {saved: !!entry.progress});
+        var same = b.session && entry.session === b.session;
+        if (same && entry.seq >= b.seq) { await reply(200, {saved: false, stale: true, rev: entry.rev || 0}); return; }
+        if (!same && typeof b.rev === "number" && b.rev !== (entry.rev || 0)) { await reply(200, {saved: false, stale: true, superseded: true, rev: entry.rev || 0}); return; }
+        entry.progress = b.progress; entry.session = b.session || ""; entry.seq = b.seq || 0; entry.rev = (entry.rev || 0) + 1;
+        await reply(200, {saved: !!entry.progress, rev: entry.rev});
       } else {
         var saved = Object.assign({}, call.body);
         delete saved.pin;
@@ -547,7 +550,7 @@ test("a practice closed partway is saved with the code and picked up where it wa
   // The practice code, PIN and saved progress are all that is sent: no names.
   expect(JSON.stringify(lastProgress(db))).not.toMatch(/name|email|school/i);
   // A new visit: the student logs in with the code and PIN and is offered the unfinished practice. The Science page
-  // loads only the Science bank; saved progress is checked against all four.
+  // loads only the Science bank; saved progress needs only the banks it uses.
   var banks = [];
   page.on("request", (r) => { var m = r.url().match(/\/act\/(bank-\w+)\.js/); if (m) banks.push(m[1]); });
   await go(page, "science", "?codes=1", {seed: 9});
@@ -555,7 +558,7 @@ test("a practice closed partway is saved with the code and picked up where it wa
   expect(banks).toEqual(["bank-science"]);
   await enter(page, "M9TQ4C", "0072");
   await expect(page.getByRole("heading", {level: 1, name: "Pick up where you left off?"})).toBeFocused();
-  expect(banks.slice().sort()).toEqual(["bank-english", "bank-math", "bank-reading", "bank-science"]);
+  expect(banks).toEqual(["bank-science"]);
   await expect(page.getByText(new RegExp("^You have an unfinished Science practice \\(Mixed practice\\)\\. You were on question 3 of " + total + ", with \\d+:\\d\\d left\\.$"))).toBeVisible();
   await expect(page.getByText(/^Last saved /)).toBeVisible();
   await expect(page.getByText("Highlights and crossed-out or hidden choices are not.", {exact: false})).toBeVisible();
@@ -643,7 +646,7 @@ test("starting over deletes the unfinished practice; progress that no longer fit
   // The practice the student chose starts, and the saved one is deleted.
   await expect(page.getByRole("heading", {level: 1, name: "Math test directions"})).toBeFocused();
   await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
-  expect(Object.keys(lastProgress(db)).sort()).toEqual(["pin", "progress", "seq", "session"]);
+  expect(Object.keys(lastProgress(db)).sort()).toEqual(["pin", "progress", "rev", "seq", "session"]);
   expect(lastProgress(db)).toMatchObject({pin: "0072", progress: null});
   // A saved practice with a question no longer in the bank goes straight on.
   await go(page, "math", "?codes=1", {seed: 3});
@@ -694,4 +697,195 @@ test("the logo asks before leaving partway through a test: saved with a code, lo
   await dlg.getByRole("button", {name: "Leave"}).click();
   await page.waitForURL("https://zornscience.org/");
   await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.cur).toBe(1);
+});
+
+// ---------- A saved practice is never lost without the student's say-so ----------
+var DONE = {section: "english", mode: "mixed", questions: 20, correct: 13, score: null, low: 18, high: 24, seconds: 840};
+
+test("saving a finished result that was waiting never clears a different unfinished practice", async ({page, problems}) => {
+  void problems;
+  // Opening a code once retried the finished score, and the cleanup after it saved an empty page, which cleared the
+  // unfinished practice the student was just about to be offered.
+  var codes = JSON.parse(JSON.stringify(history));
+  codes.M9TQ4C.progress = {v: 1, section: {key: "math", mode: "mixed", units: ["m-linear-1", "m-powers-1"], answers: {1: 0}, flags: [], cur: 1, elapsed: 30, warned: false, timeUp: false},
+    pending: [{id: "resAAAA1111", attempt: DONE}]};
+  var db = await fakeApi(page, {codes: codes});
+  await go(page, "math", "?codes=1", {seed: 3});
+  await page.getByRole("button", {name: /^Practice questions/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await expect(page.getByRole("heading", {level: 1, name: "Pick up where you left off?"})).toBeFocused();
+  await expect.poll(() => db.codes.M9TQ4C.attempts.length).toBe(1);
+  // The result is no longer pending, and the practice is still saved.
+  await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.pending).toBeUndefined();
+  expect(db.codes.M9TQ4C.progress.section).toMatchObject({key: "math", cur: 1});
+  expect(db.calls.filter((c) => /\/progress$/.test(c.path)).every((c) => c.body.progress !== null)).toBe(true);
+  // The student closes the page without choosing. Opening the code again offers the same practice.
+  await go(page, "math", "?codes=1", {seed: 3});
+  await page.getByRole("button", {name: /^Practice questions/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await expect(page.getByText(/^You have an unfinished Math practice \(Mixed practice\)\. You were on question 2 of 2/)).toBeVisible();
+  // Start over still deletes it.
+  await page.getByRole("button", {name: "Start over"}).click();
+  await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
+});
+
+test("a question bank that does not download keeps the saved practice until the student chooses", async ({page, problems}) => {
+  var codes = JSON.parse(JSON.stringify(history));
+  codes.M9TQ4C.progress = {v: 1, section: {key: "math", mode: "mixed", units: ["m-linear-1", "m-powers-1"], answers: {1: 0}, flags: [], cur: 1, elapsed: 30, warned: false, timeUp: false}};
+  var db = await fakeApi(page, {codes: codes});
+  var blocked = true;
+  await page.route("**/act/bank-math.js*", (route) => (blocked ? route.abort() : route.continue()));
+  await go(page, "science", "?codes=1", {seed: 3});
+  await page.getByRole("button", {name: /^One passage/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  // Not a resume offer and not the Science directions: the practice is saved, and cannot be opened right now.
+  await expect(page.getByRole("heading", {level: 1, name: "Your saved practice could not be opened"})).toBeFocused();
+  await audit(page, "saved practice not opened");
+  expect(db.codes.M9TQ4C.progress.section.key).toBe("math");
+  // Trying again while the bank is still blocked changes nothing.
+  await page.getByRole("button", {name: "Try again"}).click();
+  await expect(page.getByRole("heading", {level: 1, name: "Your saved practice could not be opened"})).toBeVisible();
+  // With the bank back, Try again offers the practice as usual, and nothing was overwritten.
+  blocked = false;
+  await page.getByRole("button", {name: "Try again"}).click();
+  await expect(page.getByRole("heading", {level: 1, name: "Pick up where you left off?"})).toBeFocused();
+  expect(db.codes.M9TQ4C.progress.section.key).toBe("math");
+  expect(db.calls.filter((c) => /\/progress$/.test(c.path)).length).toBe(0);
+  allowFailedRequests(problems, [0]);
+});
+
+test("with the bank blocked, Start over is the only way to replace the saved practice", async ({page, problems}) => {
+  var codes = JSON.parse(JSON.stringify(history));
+  codes.M9TQ4C.progress = {v: 1, section: {key: "math", mode: "mixed", units: ["m-linear-1", "m-powers-1"], answers: {}, flags: [], cur: 0, elapsed: 0, warned: false, timeUp: false}};
+  var db = await fakeApi(page, {codes: codes});
+  await page.route("**/act/bank-math.js*", (route) => route.abort());
+  await go(page, "science", "?codes=1", {seed: 3});
+  await page.getByRole("button", {name: /^One passage/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await expect(page.getByRole("heading", {level: 1, name: "Your saved practice could not be opened"})).toBeVisible();
+  await page.getByRole("button", {name: "Start over"}).click();
+  await expect(page.getByRole("heading", {level: 1, name: "Science test directions"})).toBeFocused();
+  await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
+  allowFailedRequests(problems, [0]);
+});
+
+// ---------- The leave dialog says what is true about saving ----------
+test("the leave dialog does not say the progress is saved after saving has failed, and offers another try", async ({page, problems}) => {
+  var down = false;
+  var db = await fakeApi(page, {codes: history, fail: (call) => (/progress$/.test(call.path) && down ? 503 : null)});
+  await page.route("https://zornscience.org/", (route) => route.fulfill({status: 200, contentType: "text/html", body: "<!doctype html><title>ZornScience</title><h1>ZornScience</h1>"}));
+  var logo = page.getByRole("banner").getByRole("link", {name: "ZornScience home"});
+  await go(page, "science", "?codes=1", {seed: 4});
+  await page.getByRole("button", {name: /^Mixed practice/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.cur).toBe(0);
+  // A checkpoint is confirmed. The plugin then stops answering and the student goes on.
+  down = true;
+  await page.locator("fieldset label").nth(2).click();
+  await page.getByRole("button", {name: "Next", exact: true}).click();
+  await logo.click();
+  var dlg = page.getByRole("dialog", {name: "Leave the test?"});
+  await expect(dlg).toContainText("Your latest answers could not be saved.");
+  await expect(dlg).toContainText("your last saved checkpoint");
+  await expect(dlg).not.toContainText("Your progress is saved with your practice code");
+  await expect(dlg.getByRole("button", {name: "Leave anyway"})).toBeVisible();
+  await audit(page, "leave dialog, save failed");
+  // The plugin comes back: trying again saves the answers, and the dialog says so.
+  down = false;
+  await dlg.getByRole("button", {name: "Try saving again"}).click();
+  await expect(dlg).toContainText("Your progress is saved with your practice code.");
+  await expect(dlg.getByRole("button", {name: "Try saving again"})).toBeHidden();
+  expect(db.codes.M9TQ4C.progress.section).toMatchObject({cur: 1, answers: {1: 2}});
+  await dlg.getByRole("button", {name: "Leave", exact: true}).click();
+  await page.waitForURL("https://zornscience.org/");
+  allowFailedRequests(problems, [503]);
+});
+
+test("leaving with no confirmed checkpoint and a failing plugin says the answers will be lost", async ({page, problems}) => {
+  var db = await fakeApi(page, {codes: history, fail: (call) => (/progress$/.test(call.path) ? "abort" : null)});
+  await page.route("https://zornscience.org/", (route) => route.fulfill({status: 200, contentType: "text/html", body: "<!doctype html><title>ZornScience</title><h1>ZornScience</h1>"}));
+  var logo = page.getByRole("banner").getByRole("link", {name: "ZornScience home"});
+  await go(page, "science", "?codes=1", {seed: 4});
+  await page.getByRole("button", {name: /^One passage/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await logo.click();
+  var dlg = page.getByRole("dialog", {name: "Leave the test?"});
+  await expect(dlg).toContainText("there is no saved checkpoint yet");
+  await dlg.getByRole("button", {name: "Leave anyway"}).click();
+  await page.waitForURL("https://zornscience.org/");
+  expect(db.codes.M9TQ4C.progress).toBeUndefined();
+  allowFailedRequests(problems, [0]);
+});
+
+// ---------- Two tabs ----------
+test("an older tab cannot bring back a practice another tab finished or cleared, and says so", async ({page, problems}) => {
+  void problems;
+  var db = await fakeApi(page.context(), {codes: history});
+  // Tab one starts a Science practice.
+  await go(page, "science", "?codes=1", {seed: 4});
+  await page.getByRole("button", {name: /^Mixed practice/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await page.locator("fieldset label").nth(2).click();
+  await hidePage(page);
+  await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.answers[1]).toBe(2);
+  // Tab two opens the code, picks the practice up and finishes it.
+  var two = await page.context().newPage();
+  await go(two, "science", "?codes=1", {seed: 9});
+  await two.getByRole("button", {name: /^One passage/}).click();
+  await enter(two, "M9TQ4C", "0072");
+  await two.getByRole("button", {name: "Pick up where I left off"}).click();
+  await endNow(two);
+  await expect(two.getByRole("status").filter({hasText: "Saved to your history."})).toBeVisible();
+  await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
+  // Tab one comes back to the foreground and sends its older copy: the plugin refuses it, the page says so, and the
+  // finished practice does not come back.
+  await page.locator("fieldset label").nth(1).click();
+  await hidePage(page);
+  await expect(page.getByRole("status").filter({hasText: "picked up in another tab or window"})).toBeVisible();
+  expect(db.codes.M9TQ4C.progress).toBe(null);
+  // The page stops saving.
+  var count = db.calls.filter((c) => /\/progress$/.test(c.path)).length;
+  await page.getByRole("button", {name: "Next", exact: true}).click();
+  await hidePage(page);
+  await page.waitForTimeout(300);
+  expect(db.calls.filter((c) => /\/progress$/.test(c.path)).length).toBe(count);
+  // The leave dialog does not claim the answers are saved.
+  await page.getByRole("banner").getByRole("link", {name: "ZornScience home"}).click();
+  var dlg = page.getByRole("dialog", {name: "Leave the test?"});
+  await expect(dlg).toContainText("this page is no longer saving");
+  await dlg.getByRole("button", {name: "Stay in the test"}).click();
+  // The student can choose to keep working here: saving resumes with this tab's practice.
+  await page.getByRole("button", {name: "Keep working here"}).click();
+  await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.key).toBe("science");
+  await expect(page.getByRole("status").filter({hasText: "picked up in another tab or window"})).toHaveCount(0);
+  await two.close();
+});
+
+test("the save sent when the page is hidden or closed asks the browser to let it finish", async ({page, problems}) => {
+  void problems;
+  // The pagehide listener once passed its event as the flush's wait argument, so the final save was sent without
+  // keepalive and could be cancelled as the page unloaded.
+  await page.addInitScript(() => {
+    window.__progressFetches = [];
+    var real = window.fetch;
+    window.fetch = function (url, init) {
+      if (/\/progress$/.test(String(url))) window.__progressFetches.push({keepalive: !!(init && init.keepalive)});
+      return real.apply(this, arguments);
+    };
+  });
+  var db = await fakeApi(page, {codes: history});
+  await go(page, "science", "?codes=1", {seed: 4});
+  await page.getByRole("button", {name: /^Mixed practice/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.answers[1]).toBe(undefined);
+  await page.locator("fieldset label").nth(2).click();
+  var before = await page.evaluate(() => window.__progressFetches.length);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide")));
+  await expect.poll(() => page.evaluate(() => window.__progressFetches.length)).toBe(before + 1);
+  expect((await page.evaluate(() => window.__progressFetches)).pop()).toEqual({keepalive: true});
+  await expect.poll(() => db.codes.M9TQ4C.progress.section.answers[1]).toBe(2);
 });

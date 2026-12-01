@@ -6,6 +6,7 @@
 .zsa-home-logo img {display:block;height:calc(1.15 * clamp(2.25rem,1.8rem + 1.5vw,3rem));width:auto;}
 .zsa-home-hero h1 {margin:0;}
 .zsa-home-lede {margin:12px 0 0;}
+.zsa-home-notice {margin:8px 0 0;padding:10px 14px;border:1px solid var(--zsa-border-strong);border-radius:var(--zsa-radius);background:var(--zsa-sky);color:var(--zsa-navy);}
 .zsa-home-nav {margin:24px 0 8px;}
 .zsa-home-nav ul {list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
 .zsa-home-nav a {display:inline-flex;align-items:center;gap:8px;min-height:var(--zsa-tap);padding:6px 16px;border:1px solid var(--zsa-border-strong);border-radius:var(--zsa-radius-pill);color:var(--zsa-navy);text-decoration:none;font-size:var(--zsa-text-sm);font-weight:500;background:var(--zsa-white);}

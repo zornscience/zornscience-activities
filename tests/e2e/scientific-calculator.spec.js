@@ -128,3 +128,34 @@ test('Enter on a key reached with the keyboard presses that key; Enter elsewhere
  await page.keyboard.press('Enter');
  await expect(page.locator('#answer')).toHaveText('5');
 });
+
+test('statistics data: blank or space-only lines are skipped, and an empty cell is an error, not a zero',async({page})=>{
+ // "4", a line holding only a space, "6" once gave a mean of 3.33 (the space became a zero). Same for a missing y.
+ await page.goto('/scientific-calculator/');
+ for(const k of ['2nd','DATA','ENTER','DATA'])await key(page,k);
+ await page.locator('#dataset').fill('4\n \n\t\n6\n\n');await page.locator('#save-data').click();
+ await expect(page.locator('#modal')).toBeHidden();
+ for(const k of ['STATVAR','ENTER'])await key(page,k);
+ await expect(page.locator('#answer')).toHaveText('2');
+ for(const k of ['STATVAR','right','ENTER'])await key(page,k);
+ await expect(page.locator('#answer')).toHaveText('5');
+ // A cell that is not a number is refused, the table is left as it was, and the dialog stays open with the message.
+ for(const k of ['DATA'])await key(page,k);
+ for(const bad of ['4\n5,','4\n,5','4\n5 6','4\nabc','4\n0x10','4\n1e','4\nInfinity']){
+  await page.locator('#dataset').fill(bad);await page.locator('#save-data').click();
+  await expect(page.locator('#data-error'),bad).toHaveText('Check the values. Use one number or one x, y pair per line.');
+  await expect(page.locator('#modal')).toBeVisible();
+ }
+ await page.locator('#dataset').fill('4\n-2.5\n.5\n1e2\n+3');await page.locator('#save-data').click();
+ await expect(page.locator('#modal')).toBeHidden();
+ // Two-variable data: a pair missing its y is an error, not (x, 0); blank lines between pairs are skipped.
+ for(const k of ['2nd','DATA','right','ENTER','DATA'])await key(page,k);
+ for(const bad of ['1, 2\n3,','1, 2\n3, ','1, 2\n3']){
+  await page.locator('#dataset').fill(bad);await page.locator('#save-data').click();
+  await expect(page.locator('#data-error'),bad).toHaveText('Check the values. Use one number or one x, y pair per line.');
+ }
+ await page.locator('#dataset').fill('1, 2\n \n3, 4');await page.locator('#save-data').click();
+ await expect(page.locator('#modal')).toBeHidden();
+ for(const k of ['STATVAR','ENTER'])await key(page,k);
+ await expect(page.locator('#answer')).toHaveText('2');
+});

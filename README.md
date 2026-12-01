@@ -1,6 +1,6 @@
 # ZornScience Activities
 
-Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking, no outside requests.
+Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking, no outside requests. Each activity works offline after one online visit (see [Offline use](#offline-use)).
 
 A full round ends with a completion code that students paste into Google Classroom; teachers check codes at `/check/`. See [TEACHERS.md](TEACHERS.md) for teachers and [shared/README.md](shared/README.md#completion-codes) for the code format.
 
@@ -10,12 +10,14 @@ A full round ends with a completion code that students paste into Google Classro
 index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish); each card's EN / ES badge is written by tools/build-home.js
 home.js                    the landing page's language toggle and links (shared/zsa-i18n.js), and its "(en inglés)" notices in Spanish
 home-lang.js               runs at the end of the landing page's head: with ?lang=es it hides the page until the Spanish is in and starts downloading home-es.js (English does nothing)
-home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it)
+home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it). If it cannot load, home.js shows the English page with `lang="en"` and a short Spanish notice (`lang="es-MX"`), and the Spanish activity links keep `lang=es`
 home.css                   landing page styles (subject sections and the activity card grid)
 favicon.png                ZornScience logo, the landing page icon
 .nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
 sitemap.xml                every listed page in English and Spanish with hreflang alternates (built by tools/build-seo.js)
 robots.txt                 points crawlers to sitemap.xml and keeps them out of development folders (built by tools/build-seo.js)
+manifest.json, manifest-es.json  install manifests (English and Mexican Spanish); shared/zsa-offline.js points each page at the one for its language
+sw.js                      the offline service worker (cache first); its bundle table is written into the published copy by tools/build-site.js
 shared/
   README.md                the activity engine and how to make a new activity
   zsa-base.css             design tokens and shared components (scoped to .zsa)
@@ -27,6 +29,8 @@ shared/
   zsa-embed.js             ?embed=1 mode and zsa:resize messages
   zsa-formula.js           typed equations for practice questions, read as algebra (used by Rearranging Equations Practice)
   zsa-codes.js             completion codes: activity registry, writing and reading codes
+  zsa-offline.js           on every page: registers sw.js, asks it to store the page's bundle, and picks the install manifest for the page language
+  icons/                   install icons (192 and 512 pixels, and a maskable 512), made from the ZornScience logo
   zsa-about.css            styles for "About this activity" on each activity page (a short intro and related lesson links, written into the page)
   fonts/InterVariable.woff2, Inter-OFL.txt
 ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.5 (element card with a Bohr model that follows each step, and a progress track)
@@ -35,16 +39,16 @@ ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction familie
 periodic-table/            Periodic Table reference, v1.3.2 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
-act/                       ACT Practice, v1.11.4 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
+act/                       ACT Practice, v1.11.5 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
 act-question-generator/    Standalone ACT question generator, v1.2.4 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
 wordpress/zornscience-act-history/  WordPress plugin for zornscience.org that stores ACT Practice scores under anonymous practice codes (not part of the static site)
 wordpress/zornscience-language/  WordPress plugin for zornscience.org that connects the Spanish pages under /es/ to their English twins: language toggle, Spanish menus and links, hreflang (not part of the static site)
 wordpress/zornscience-tutor/  WordPress plugin for zornscience.org: the tutor at /tutor/ (chemistry, physics, and biology; English and Spanish; photos; voice typing). Source imported from the handoff of the version running on the site (not part of the static site)
-test-policy-checker/       Test Policy Checker, v1.0.1 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
+test-policy-checker/       Test Policy Checker, v1.0.2 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.0.1 (compare up to 4 colleges: sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
-scientific-calculator/     Scientific Calculator Practice, v1.2.5 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
-virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.5 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
+scientific-calculator/     Scientific Calculator Practice, v1.2.6 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
+virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.6 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.2 (English and Mexican Spanish)
 gas-lab/                   Gas Laws and KMT Lab, v1.2.2 (particle simulation, graphs and investigations)
@@ -83,7 +87,7 @@ redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.2 (manual pha
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)
 projectile-lab/             Projectile Motion Vector Lab, v1.2.1 (a cannon with live velocity, component and acceleration vectors, snapshots and a velocity components graph; English and Mexican Spanish)
 circuit-builder/           Circuit Builder, v1.1.5 (drag batteries, wires, resistors, switches and bulbs onto a board; a multimeter probes voltage and current, and bulbs glow by their power; English and Mexican Spanish)
-beers-law-lab/             Beer's Law Spectrophotometer Lab, v1.1.3 (zero with a blank, measure standards for a calibration curve, then calculate the concentration of a random unknown)
+beers-law-lab/             Beer's Law Spectrophotometer Lab, v1.2.1 (zero with a blank, measure standards for a calibration curve, then calculate the concentration of a random unknown)
 equilibrium-lab/          Equilibrium Sandbox, v1.4.2 (Le Chatelier stresses, Kc/Qc and live concentration graphs)
 calorimetry-lab/          Calorimetry & Enthalpy Lab, v1.3.3 (heated-metal and neutralization calorimetry)
 reaction-energy-lab/      Reaction Energy Lab, v1.1.1 (a ball that rides the energy diagram, bonds breaking and forming, a flask with a thermometer on the heating curve; energy diagrams, phase changes, reaction enthalpy, bonds, formation and Hess; English and Mexican Spanish)
@@ -128,18 +132,39 @@ tools/build-about.js       writes each page's "About this activity" section, wit
 tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js (Node only; --check only checks)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
-tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools (Node only)
-.github/workflows/deploy.yml  publishes _site to GitHub Pages on every push to main
+tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools; writes the offline bundle table into the published sw.js (Node only)
+tools/build-offline.js     writes the manifest link and offline script into every page's head (--check only checks), works out the offline bundles, and reports their sizes (--report) (Node only)
+.github/workflows/deploy.yml  publishes _site to GitHub Pages on every push to main, once the tests (test.yml) and a smoke check of the built site (tools/smoke-site.js) pass on that revision
 tests/                     automated tests (development only; see TESTING.md)
 package.json               test tooling only; the site has no dependencies
 ```
 
 ## Publishing (GitHub Pages)
 
-1. Repository settings, Pages, Build and deployment: Source **GitHub Actions**. `.github/workflows/deploy.yml` then publishes the site on every push to `main` (it can also be run by hand from the Actions tab). It runs `node tools/build-site.js`, which copies only the site into `_site`: the landing page, every top-level folder with an `index.html` (except `claude/`, `docs/`, `templates/`, `tests/`, `tools/` and `wordpress/`), `shared/`, and only the file types pages load (HTML, CSS, JavaScript, images, fonts and their licenses, `robots.txt`, `sitemap.xml`, `CNAME`). Folders named `tools/` or `screenshots/`, Markdown notes (README, TESTING, TEACHER_NOTES), PDFs and CSV files are never published. The build fails, and nothing is published, if a page or style sheet refers to a file that would not be published, or a sitemap page is missing. `node tools/build-site.js --list` shows what would go out. `node tools/build-site.js <folder>` builds into another folder, but only an empty one or one an earlier build made (it leaves a `.zsa-site-build` marker), and never the repository, a folder that contains it, or a folder inside it other than `_site`.
+1. Repository settings, Pages, Build and deployment: Source **GitHub Actions**. `.github/workflows/deploy.yml` then publishes the site on every push to `main` (it can also be run by hand from the Actions tab). It first runs the unit and browser tests on that exact revision (`test.yml`, called as a job) and publishes nothing if they fail. It then runs `node tools/build-site.js`, which copies only the site into `_site`: the landing page, every top-level folder with an `index.html` (except `claude/`, `docs/`, `templates/`, `tests/`, `tools/` and `wordpress/`), `shared/`, and only the file types pages load (HTML, CSS, JavaScript, images, fonts and their licenses, `robots.txt`, `sitemap.xml`, `CNAME`). Folders named `tools/` or `screenshots/`, Markdown notes (README, TESTING, TEACHER_NOTES), PDFs and CSV files are never published. The build fails, and nothing is published, if a page or style sheet refers to a file that would not be published, or a sitemap page is missing. `node tools/smoke-site.js _site` then checks the built folder in Chromium (the catalog and each of its links, an activity inside a lesson frame, and a question bank loaded on demand) before it is published. `node tools/build-site.js --list` shows what would go out. `node tools/build-site.js <folder>` builds into another folder, but only an empty one or one an earlier build made (it leaves a `.zsa-site-build` marker), and never the repository, a folder that contains it, or a folder inside it other than `_site`.
    Do not deploy straight from the branch (`main`, `/ (root)`): that publishes everything in the repository, including tests, tools, teacher notes and the lab check briefs in `claude/`. The lab check answer keys (`*-key*.pdf`) are kept out of the repository altogether (`.gitignore`, and `tests/unit/site-build.test.js` fails if one is tracked).
 2. Optional custom domain: add a `CNAME` file containing `activities.zornscience.org` only after the DNS record exists (see below). Without it, the site is served at `https://<username>.github.io/zornscience-activities/`.
 3. DNS for the custom domain: one CNAME record, host `activities`, value `<username>.github.io`. Then turn on "Enforce HTTPS" in Pages settings.
+
+## Offline use
+
+The site is an installable web app that works offline. Every page loads `shared/zsa-offline.js`, which registers the service worker `sw.js` at the site root. The worker is cache first and works in bundles (`tools/build-offline.js`):
+
+- **shared**: the shared engine, styles, Inter font and favicon (332 KB), stored on any visit.
+- **home**: the landing page (103 KB), also stored on any visit, because the installed app opens on it.
+- **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
+
+Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
+
+How it stays correct:
+
+- `tools/build-site.js` writes the bundle table (each file's SHA-256 start, and a hash per bundle) into the published `sw.js`, so nothing is kept up to date by hand. In the repository the table is `null` and the worker does nothing.
+- A download that does not match its sum is not stored, so a deploy still spreading never leaves a mixed version in the cache.
+- A deploy changes `sw.js`, so the browser installs the new worker on the next online visit. It refreshes each bundle the browser had kept (only changed bundles download again) and then removes the old caches. Cache first means the page open at that moment came from the old cache, so a change shows from the following visit.
+- The worker never touches another origin, so the ACT practice history calls to zornscience.org pass straight through.
+- A page shown in a frame (embedded in a zornscience.org lesson, `?embed=1`) does not register the worker: it could only work offline if the host page did, and browsers keep a framed site's storage separate.
+
+To turn offline use off, publish an `sw.js` whose install calls `self.registration.unregister()` and whose activate deletes the `zsa-offline-` caches; removing `sw.js` alone leaves installed workers serving their caches.
 
 ## Adding an activity
 
