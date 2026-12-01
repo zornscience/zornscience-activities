@@ -714,6 +714,27 @@ test("class sets: a retry after a lost answer keeps its request id; a refusal or
   allowFailedRequests(problems, [409, 429]);
 });
 
+// A single section picked up with 0:00 left goes to its score report, and that report can open the answers: the
+// section's reader and navigation are built before it ends (ACT Practice 1.11.7).
+test("a single section picked up at its time limit shows its score report, and the answers open from it", async ({page, problems}) => {
+  var codes = JSON.parse(JSON.stringify(history));
+  codes.M9TQ4C.progress = {v: 1, section: {key: "math", mode: "mixed", units: ["m-linear-1", "m-powers-1"], answers: {1: 0}, flags: [], cur: 1, elapsed: 99999, warned: true, timeUp: false}};
+  await fakeApi(page, {codes: codes});
+  await go(page, "math", "?codes=1", {seed: 3});
+  await page.getByRole("button", {name: /^Practice questions/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await expect(page.getByText(/with 0:00 left\.$/)).toBeVisible();
+  await page.getByRole("button", {name: "Pick up where I left off"}).click();
+  await expect(page.getByRole("heading", {level: 1, name: "Score report"})).toBeFocused();
+  await expect(page.getByText("Time is up.", {exact: false})).toBeVisible();
+  await page.locator(".zsa-act-open").first().click();
+  await expect(page.getByRole("button", {name: "Back to score report"})).toBeVisible();
+  await expect(page.getByRole("heading", {level: 2, name: /^Question 1 of \d+$/})).toBeVisible();
+  await page.getByRole("button", {name: "Back to score report"}).click();
+  await expect(page.getByRole("heading", {level: 1, name: "Score report"})).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 test("starting over deletes the unfinished practice; progress that no longer fits the banks is not offered", async ({page, problems}) => {
   void problems;
   var codes = JSON.parse(JSON.stringify(history));

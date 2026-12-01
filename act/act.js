@@ -715,9 +715,6 @@
   function beginSection(at) {
     S.begun = true;
     S.t0 = Date.now();
-    // A section resumed with no time left ends before any of its screen is built. Otherwise the first tick would end it
-    // and move S on to the next section, and the rest of this function would draw that section's unstarted state.
-    if (S.limit && elapsed() >= S.limit) { endSection(true); return; }
     S.qpanes = {};
     S.pwrap = node("div", "zsa-act-pwrap");
     S.pwrap.appendChild(node("div"));
@@ -725,6 +722,11 @@
     buildTestbar();
     buildTools();
     buildBottom();
+    // A section resumed with no time left ends before its clock starts or a question is drawn. Otherwise the first tick
+    // would end it and move S on to the next section, and the rest of this function would draw that section's unstarted
+    // state. Its panes, reader and navigation are built first, as for any section, so its score report can open the
+    // answers (openAnswers needs them).
+    if (S.limit && elapsed() >= S.limit) { endSection(true); return; }
     tick();
     timer = setInterval(tick, 250);
     renderTest(typeof at === "number" ? at : 0, "heading");

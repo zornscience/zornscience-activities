@@ -82,7 +82,15 @@ class Fake_Request implements ArrayAccess {
 class Fake_Wpdb {
 	public $prefix = 'wp_'; public $insert_id = 0; public $pdo;
 	function get_charset_collate() { return ''; }
-	function __construct() { $this->pdo = new PDO( 'sqlite::memory:' ); $this->pdo->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION ); }
+	function __construct() {
+		$this->pdo = new PDO( 'sqlite::memory:' );
+		$this->pdo->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION );
+		// MySQL's named locks, as one connection sees another's: GET_LOCK(name, 0) is 1 when taken and 0 when someone
+		// else holds it ($GLOBALS['zsa_locks'] stands for the other connections).
+		$GLOBALS['zsa_locks'] = array();
+		$this->pdo->sqliteCreateFunction( 'GET_LOCK', function ( $name ) { if ( isset( $GLOBALS['zsa_locks'][ $name ] ) ) { return 0; } $GLOBALS['zsa_locks'][ $name ] = true; return 1; }, 2 );
+		$this->pdo->sqliteCreateFunction( 'RELEASE_LOCK', function ( $name ) { $had = isset( $GLOBALS['zsa_locks'][ $name ] ); unset( $GLOBALS['zsa_locks'][ $name ] ); return $had ? 1 : 0; }, 1 );
+	}
 	function prepare( $sql, ...$args ) {
 		// Like WordPress, the values can also come as one array.
 		if ( 1 === count( $args ) && is_array( $args[0] ) ) { $args = $args[0]; }
@@ -567,9 +575,17 @@ check( $before + 3 === code_count() && $st['class'] + 3 === zsa_act_stats()['cla
 check( 201 === status( class_set( array( 'count' => 3, 'request' => 'a0000000000000000000000000000001' ) ) ), 'a new request id makes a new set, and the hourly limit was not used up by the retries' );
 check( $before + 6 === code_count(), 'a second set of 3' );
 $key = 'zsa_act_cls_' . substr( hash_hmac( 'sha256', 'c0000000000000000000000000000002', wp_salt( 'nonce' ) ), 0, 32 );
-set_transient( $key, 'making' );
+// Another request with this id is running (it holds the id's lock): this one is 409 and makes nothing.
+$GLOBALS['zsa_locks'][ $key ] = true;
 $r = class_set( array( 'count' => 3, 'request' => 'c0000000000000000000000000000002' ) );
 check( 409 === status( $r ) && 'zsa_act_making' === $r->code && $before + 6 === code_count(), 'a set still being made under the same id is 409 and makes nothing' );
+unset( $GLOBALS['zsa_locks'][ $key ] );
+check( 201 === status( class_set( array( 'count' => 3, 'request' => 'c0000000000000000000000000000002' ) ) ) && array() === $GLOBALS['zsa_locks'], 'once it is done the id works, and every lock is released' );
+// Only the codes are kept under an id, never the class name; a retry's files use the name the retry sends.
+$kept = get_transient( 'zsa_act_cls_' . substr( hash_hmac( 'sha256', 'b7f3c1d2e4a5968778695a4b3c2d1e0f', wp_salt( 'nonce' ) ), 0, 32 ) );
+check( array( 'codes' ) === array_keys( $kept ) && false === strpos( json_encode( $GLOBALS['zsa_transients'] ), 'Period 5' ), 'no class name is stored with the codes' );
+$renamed = class_set( array( 'count' => 3, 'name' => 'Room 12', 'request' => 'b7f3c1d2e4a5968778695a4b3c2d1e0f' ) );
+check( 200 === status( $renamed ) && $renamed->data['codes'] === $first->data['codes'] && 1 === preg_match( '/^act-class-codes-room-12-/', $renamed->data['file'] ), 'a retry names its files with the name it sends' );
 zsa_act_delete_code( $first->data['codes'][1]['code'] );
 check( 201 === status( class_set( array( 'count' => 3, 'request' => 'b7f3c1d2e4a5968778695a4b3c2d1e0f' ) ) ), 'once a code of the set is gone, the id makes a new set' );
 check( 201 === status( class_set( array( 'count' => 1, 'request' => 'short' ) ) ), 'a malformed request id is ignored' );

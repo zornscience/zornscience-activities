@@ -896,11 +896,12 @@ function zsa_act_class_list_again( $codes ) {
  * made fewer than class_per_hour lists in the last hour; and the codes fit in the site-wide limit for 24 hours. The
  * response has the codes and PINs, the CSV file and the PDF (base64). The class name is used only in the files.
  *
- * request (optional, from ACT Practice 1.11.6): a random id the page makes for one class set. For an hour, the same id
+ * request (optional, from ACT Practice 1.11.7): a random id the page makes for one class set. For an hour, the same id
  * gets the same set back (200, again: true) without making, counting or rate-limiting another, so a retry after a lost
  * answer does not use up the limits or leave the teacher with two sets. Only the codes are kept under a keyed hash of
- * the id; the PINs come from their sealed boxes. While the first request with an id is still making codes, another
- * with the same id gets 409 zsa_act_making.
+ * the id (never the class name: a retry's files use the name it sends); the PINs come from their sealed boxes. A
+ * MySQL named lock per id makes this atomic: while one request with an id is running, another with the same id gets 409
+ * zsa_act_making.
  */
 function zsa_act_rest_class_list( $request ) {
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
@@ -927,16 +928,47 @@ function zsa_act_rest_class_list( $request ) {
 	$name = isset( $p['name'] ) && is_string( $p['name'] ) ? substr( sanitize_text_field( $p['name'] ), 0, 60 ) : '';
 	$req  = isset( $p['request'] ) && is_string( $p['request'] ) && 1 === preg_match( '/^[A-Za-z0-9_-]{16,64}$/', $p['request'] ) ? $p['request'] : '';
 	$key  = '' !== $req ? 'zsa_act_cls_' . substr( hash_hmac( 'sha256', $req, wp_salt( 'nonce' ) ), 0, 32 ) : '';
-	if ( '' !== $key ) {
-		$done = get_transient( $key );
-		if ( 'making' === $done ) {
-			return new WP_Error( 'zsa_act_making', 'These class codes are still being made. Try again in a few seconds.', array( 'status' => 409 ) );
-		}
+	if ( '' === $key ) {
+		return zsa_act_class_list_new( $count, $name, $s, '' );
+	}
+	// One request per id at a time: a MySQL named lock, taken atomically, so two requests with the same id can never
+	// both find no set and both make one. The lock is released when the request ends (or its connection drops).
+	$lock = zsa_act_db_lock( $key );
+	if ( false === $lock ) {
+		return new WP_Error( 'zsa_act_making', 'These class codes are still being made. Try again in a few seconds.', array( 'status' => 409 ) );
+	}
+	try {
+		// Only the codes are kept under the id, never the class name: the name of a retry comes with the retry.
+		$done  = get_transient( $key );
 		$again = is_array( $done ) && isset( $done['codes'] ) && count( $done['codes'] ) === $count ? zsa_act_class_list_again( $done['codes'] ) : null;
 		if ( $again ) {
-			return zsa_act_class_list_response( $again, (string) $done['name'], $s, 200 );
+			return zsa_act_class_list_response( $again, $name, $s, 200 );
+		}
+		return zsa_act_class_list_new( $count, $name, $s, $key );
+	} finally {
+		if ( $lock ) {
+			zsa_act_db_unlock( $key );
 		}
 	}
+}
+
+/**
+ * Takes the MySQL named lock $name without waiting. Returns true when taken, false when another request holds it, and
+ * null when the database cannot say (GET_LOCK unavailable), in which case the request goes on without the lock.
+ */
+function zsa_act_db_lock( $name ) {
+	global $wpdb;
+	$got = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $name ) );
+	return null === $got || false === $got ? null : '1' === (string) $got;
+}
+
+function zsa_act_db_unlock( $name ) {
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) );
+}
+
+/** A new class set after the limits are checked, kept for an hour under $key (when there is one) by its codes only. */
+function zsa_act_class_list_new( $count, $name, $s, $key ) {
 	if ( ! zsa_act_rate_ok( 'class', (int) $s['class_per_hour'] ) ) {
 		return new WP_Error( 'zsa_act_busy', 'Too many class sets from this network in the last hour. Try again later.', array( 'status' => 429 ) );
 	}
@@ -944,25 +976,12 @@ function zsa_act_rest_class_list( $request ) {
 	if ( true !== $room ) {
 		return $room;
 	}
-	if ( '' !== $key ) {
-		set_transient( $key, 'making', 5 * MINUTE_IN_SECONDS );
-	}
 	$rows = zsa_act_make_class_list( $count );
 	if ( is_wp_error( $rows ) ) {
-		if ( '' !== $key ) {
-			delete_transient( $key );
-		}
 		return $rows;
 	}
 	if ( '' !== $key ) {
-		set_transient(
-			$key,
-			array(
-				'codes' => array_column( $rows, 'code' ),
-				'name'  => $name,
-			),
-			HOUR_IN_SECONDS
-		);
+		set_transient( $key, array( 'codes' => array_column( $rows, 'code' ) ), HOUR_IN_SECONDS );
 	}
 	return zsa_act_class_list_response( $rows, $name, $s, 201 );
 }
