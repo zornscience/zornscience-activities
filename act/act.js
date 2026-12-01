@@ -1579,7 +1579,7 @@
   function api(action, code, body, done, keepalive) {
     root.dispatchEvent(new CustomEvent("zsa:history", {detail: {action: action, api: cfg.history.api, code: code, body: body, done: done, keepalive: !!keepalive}}));
   }
-  function forget() { CODE = null; PIN = null; HIST = null; SKIP = false; LOCAL = []; progressSent = null; progressDirty = false; }
+  function forget() { CODE = null; PIN = null; HIST = null; SKIP = false; LOCAL = []; progressSent = null; progressDirty = false; PENDING = []; }
   // Before a practice starts: ask once per visit for a code and PIN, unless one is in use or the student chose to
   // practice without one. A wrong code or PIN never starts the practice.
   function withCode(next) {
@@ -1668,7 +1668,8 @@
         if (err) { fail(err); return; }
         CODE = res.code; PIN = pin; HIST = res; SKIP = false; LOCAL = [];
         var then = prompted ? next : function () { historyScreen(back); };
-        if (!res.progress) { then(); return; }
+        sendPending(res.progress);
+        if (!res.progress || (!res.progress.section && !res.progress.full)) { then(); return; }
         // Saved progress is checked against all four banks.
         withBanks(cfg.order, function () { if (resumable(res.progress)) resumeScreen(res.progress, then); else then(); });
       });
@@ -1720,12 +1721,46 @@
       paintSave(rec);
       return;
     }
-    rec.save = {state: "saving", attempt: attempt, code: creds.code, pin: creds.pin};
+    // The result keeps one id through retries, so the plugin records it once even if a save went through but its answer
+    // was lost. Until the save is confirmed, the result also rides in the saved progress (pending), so closing the page
+    // after a failed save does not lose it: the next time the code is opened, it is sent again.
+    var id = rec.save && rec.save.id && rec.save.code === creds.code ? rec.save.id : newId();
+    rec.save = {state: "saving", attempt: attempt, code: creds.code, pin: creds.pin, id: id};
     paintSave(rec);
-    api("save", rec.save.code, Object.assign({pin: rec.save.pin}, attempt), function (err) {
+    if (creds.code === CODE && !PENDING.some(function (p) { return p.id === id; })) { PENDING.push({id: id, attempt: attempt}); progressChanged(true); }
+    api("save", rec.save.code, Object.assign({pin: rec.save.pin, id: id}, attempt), function (err) {
       rec.save.state = err ? "error" : "saved";
       if (!err && HIST && HIST.code === rec.save.code) HIST.attempts.push(Object.assign({date: new Date().toISOString()}, attempt));
+      if (!err || err.status === 400 || err.status === 409) settle(id, rec.save.code);
       paintSave(rec);
+    });
+  }
+  // A random id for a finished result or a page load (letters and digits).
+  function newId() {
+    var bytes = new Uint8Array(12);
+    crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  // A pending result is done with once its save is confirmed, or refused for good (400, or 409: the code is full):
+  // it leaves the saved progress.
+  function settle(id, code) {
+    if (code !== CODE) return;
+    var before = PENDING.length;
+    PENDING = PENDING.filter(function (p) { return p.id !== id; });
+    if (PENDING.length !== before) progressChanged(true);
+  }
+  // Results left pending in the saved progress (a save that failed before the page was closed): sent again, quietly,
+  // once the code is open. The plugin records each id once, so one that did save is not counted twice.
+  function sendPending(progress) {
+    var code = CODE;
+    (progress && Array.isArray(progress.pending) ? progress.pending : []).forEach(function (p) {
+      if (!p || typeof p.id !== "string" || !p.attempt || PENDING.some(function (q) { return q.id === p.id; })) return;
+      PENDING.push({id: p.id, attempt: p.attempt});
+      api("save", code, Object.assign({pin: PIN, id: p.id}, p.attempt), function (err) {
+        if (CODE !== code) return;
+        if (!err && HIST && HIST.code === code) HIST.attempts.push(Object.assign({date: new Date().toISOString()}, p.attempt));
+        if (!err || err.status === 400 || err.status === 409) settle(p.id, code);
+      });
     });
   }
   function saveBox(rec) {
@@ -1754,7 +1789,10 @@
   // hidden or closed. It holds only passage and question ids, answers, flags, the question on screen and the time used;
   // a full ACT also keeps its finished sections. Logging in with the code and PIN later offers to pick it up. Tools
   // (highlights, crossed-out and hidden choices) are not saved.
+  // Each save carries this page load's random session id and a rising seq, so the plugin applies them in order: a
+  // save that arrives late cannot replace a newer one or undo a clear.
   var PROGRESS_EVERY = 30000, progressDirty = false, progressTimer = null, progressLast = 0, progressSent = null;
+  var SESSION = newId(), progressSeq = 0, PENDING = [];
   function progressChanged(now) {
     if (!codesOn || !CODE) return;
     progressDirty = true;
@@ -1770,7 +1808,7 @@
     if (text === progressSent) return;
     progressLast = Date.now();
     progressSent = text;
-    api("progress", code, {pin: PIN, progress: snap}, function (err) {
+    api("progress", code, {pin: PIN, progress: snap, session: SESSION, seq: ++progressSeq}, function (err) {
       // A failed save is tried again with the next change.
       if (err && CODE === code && progressSent === text) { progressSent = null; progressDirty = true; }
     }, keepalive);
@@ -1816,10 +1854,17 @@
     if (FULL && !FULL.over) {
       var sets = {};
       FULL.keys.forEach(function (k) { sets[k] = FULL.sets[k].map(function (p) { return p.id; }); });
-      return {v: 1, full: {keys: FULL.keys, withScience: !!FULL.withScience, sets: sets, done: FULL.done.map(snapOf),
-        next: S ? FULL.i : FULL.i + 1, section: current}};
+      return withPending({v: 1, full: {keys: FULL.keys, withScience: !!FULL.withScience, sets: sets, done: FULL.done.map(snapOf),
+        next: S ? FULL.i : FULL.i + 1, section: current}});
     }
-    return current ? {v: 1, section: current} : null;
+    return withPending(current ? {v: 1, section: current} : null);
+  }
+  // Finished results whose save is not yet confirmed go along with whatever else is saved.
+  function withPending(snap) {
+    if (!PENDING.length) return snap;
+    snap = snap || {v: 1};
+    snap.pending = PENDING.map(function (p) { return {id: p.id, attempt: p.attempt}; });
+    return snap;
   }
   function unitsOf(key, ids) {
     if (!Object.prototype.hasOwnProperty.call(SECTIONS, key) || !Array.isArray(ids) || !ids.length) return null;
@@ -1901,8 +1946,9 @@
     var row = box.appendChild(node("div", "zsa-act-row"));
     row.appendChild(button(ui.resumeGo, "zsa-btn--primary", function () { restore(p); }));
     row.appendChild(button(ui.resumeFresh, "", function () {
-      progressSent = "null";
-      api("progress", CODE, {pin: PIN, progress: null}, function () {});
+      // Deletes the practice, but not results still waiting to be saved.
+      progressDirty = true;
+      sendProgress(false);
       then();
     }));
     box.appendChild(node("p", "zsa-act-small", ui.resumeFreshNote));
