@@ -25,17 +25,35 @@ function spoken(s) {
   }).replace(/<sqrt>/g, "√").replace(/<\/?\w+>/g, "").replace(/\s+/g, " ").trim();
 }
 
+// Pages whose clock go() paused. axe-core waits on setTimeout, so audit() lets such a clock run while axe works.
+var pausedClock = new WeakSet();
+async function pauseClock(page) {
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  // A real-time sync already under way when the clock pauses finishes on the next real timer turn. Let it finish now,
+  // not after the test's next jump, which it would undo.
+  await page.waitForTimeout(250);
+}
 async function go(page, hash, opts) {
   opts = opts || {};
-  if (opts.clock) await page.clock.install();
+  if (opts.clock) {
+    // The clock is paused before the page loads, so only the test moves time (the same fix as act.spec.js). A running
+    // clock can lose a jump in Playwright 1.56: its real-time sync waits a real setTimeout after each timer it fires,
+    // and when it finishes after a fastForward it sets the clock back to before the jump. A section or break timer
+    // then never reaches its end.
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 60 * 1000));
+    pausedClock.add(page);
+  }
   if (opts.seed !== undefined) await page.addInitScript(seedRandom, opts.seed);
   if (page.url() !== "about:blank") await page.goto("about:blank");
   // ?codes=0: practice codes stay off here (act-history.spec.js covers them).
   await page.goto("/act/?codes=0" + (opts.query || "").replace(/^\?/, "&") + (hash ? "#" + hash : ""));
 }
 async function audit(page, label) {
+  if (pausedClock.has(page)) await page.clock.resume();
   await page.evaluate(AXE);
   var result = await page.evaluate(() => window.axe.run(document, {runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]}}));
+  if (pausedClock.has(page)) await pauseClock(page);
   expect(result.violations.map((v) => label + ": " + v.id + " " + v.nodes.map((n) => n.target.join(" ")).join(", "))).toEqual([]);
 }
 async function auditBoth(page, label) {
