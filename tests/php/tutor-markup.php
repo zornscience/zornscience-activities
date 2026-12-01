@@ -1,6 +1,6 @@
 <?php
 // Prints the ZornScience Tutor shortcode's markup for the browser tests (tests/e2e/tutor.spec.js), so they run the
-// plugin's real HTML and not a copy. WordPress is replaced by small stand-ins. Usage: php tutor-markup.php [origin]
+// plugin's real HTML and not a copy. WordPress is replaced by small stand-ins. Usage: php tutor-markup.php [origin] [en|es|-] [nogate|-] [proto]
 define( 'ABSPATH', __DIR__ . '/' );
 $GLOBALS['zst_origin'] = isset( $argv[1] ) ? rtrim( $argv[1], '/' ) : 'http://127.0.0.1:4173';
 
@@ -27,6 +27,10 @@ function esc_attr( $t ) { return htmlspecialchars( $t, ENT_QUOTES ); }
 function esc_html( $t ) { return htmlspecialchars( $t, ENT_QUOTES ); }
 function wp_json_encode( $v ) { return json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); }
 
+// Fourth argument "proto" prints the widget as a site with define( 'ZST_PROTOTYPE', true ); would.
+if ( isset( $argv[4] ) && 'proto' === $argv[4] ) {
+	define( 'ZST_PROTOTYPE', true );
+}
 require dirname( __DIR__, 2 ) . '/wordpress/zornscience-tutor/zornscience-tutor.php';
 // Second argument "es" prints the markup of [zornscience_tutor lang="es"] ("en" or "-" for the default).
 echo zst_shortcode( isset( $argv[2] ) && 'es' === $argv[2] ? array( 'lang' => 'es' ) : array() );

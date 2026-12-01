@@ -61,7 +61,24 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 * English and Spanish, full screen, phones, keyboard (arrow keys pick a range, Tab reaches Continue), and screen readers (a named group, a described error, focus moved to the chat or the message).
 * Settings > ZornScience Tutor > "Require age screen" turns it off. "Chat enabled" is still the switch that pauses the tutor for everyone.
 
+== Prototype: tools, photo read-back, lesson context, reminder (1.9, off by default) ==
+
+Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', true );. Without it the tutor sends exactly the same requests as 1.8.2 (a test checks this byte for byte). It is meant for a staging trial first.
+
+* Calculator and molar mass tools. The model calls them instead of doing arithmetic itself. They run on the server, never with eval, and the same input always gives the same answer. Molar masses use the Interactive Periodic Table's masses (two decimal places).
+* Answer-leak guard. A tool result about the student's own problem that the student has not written yet may not appear in a reply. A reply that states one is written again once. If the second try still states it, the student gets a fixed guiding question instead.
+* Photo read-back. On a turn with a photo the tutor only reads the problem back (question, numbers with units, any work shown) and asks the student to confirm it. No tools run on that turn. The read-back then stays in the chat as the text record of the photo.
+* Lesson context. A lesson page can link to the tutor page as /tutor/?lesson=/the/lesson/path/. The browser sends that path with each question. The server uses it only if it matches a published page in the tutor's page list, and the model sees only that page's own title and link. No lesson link is added to any page by this version.
+* Socratic reminder. From the fourth student turn on, each request carries a short reminder to keep asking one question at a time and not give final answers.
+* The photo and reminder notes go to the model as a mid-conversation system message, which students cannot type into and which leaves the cached prompt unchanged.
+* Nothing new is stored. Usage counts add up the tokens of every model call in a turn and still count one message.
+
 == Changelog ==
+
+= 1.9.0 (prototype, off by default) =
+* New: includes/prototype.php, described in "Prototype" above. Off unless wp-config.php sets ZST_PROTOTYPE. With it off, tutor behavior, instructions, limits, and age handling are unchanged.
+* chat.js sends ?lesson= from the tutor page's address only when the server turns the prototype on.
+
 
 = 1.8.2 (no endless waiting) =
 * A question now gives up after 75 seconds without an answer (the server gives the model 60), and the age step after 20 seconds. Before, a connection that stalled without failing (a network or proxy problem) left the question box read-only, or Continue on the age screen busy, until the page was reloaded.

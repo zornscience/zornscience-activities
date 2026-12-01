@@ -16,6 +16,14 @@
   var CHAT_TIMEOUT_MS = 75 * 1000;
   var AGE_TIMEOUT_MS = 20 * 1000;
 
+  // Prototype only (the server sets lessonContext): a lesson page links to the tutor as /tutor/?lesson=/its/path/.
+  // Only a plain site path is passed on, and the server uses it only if it matches a published page.
+  function lessonPath() {
+    var p = null;
+    try { p = new URLSearchParams(window.location.search).get('lesson'); } catch (e) { return null; }
+    return p && p.length <= 200 && /^\/[a-z0-9\/_-]*$/.test(p) ? p : null;
+  }
+
   /* ---------- Interface text in English and Spanish ---------- */
 
   var I18N = {
@@ -1446,6 +1454,10 @@
       var payload = { messages: outgoing, lang: lang };
       if (gated) payload.eligibility = agePass();
       if (image) payload.image = { media_type: image.mediaType, data: image.data };
+      if (CFG.lessonContext) {
+        var lesson = lessonPath();
+        if (lesson) payload.lesson = lesson;
+      }
 
       var req = postJson(CFG.endpoint, payload, CHAT_TIMEOUT_MS);
       request = req;
