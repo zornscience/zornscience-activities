@@ -50,7 +50,8 @@
   // setup: the choices. unknown: the analyte concentration is hidden and drawn at random (setup.ca holds it).
   var setup = {analyte: "acetic", ca: 0.1, va: 25, titrant: "naoh", ct: 0.1, indicator: "phenolphthalein"}, unknown = false;
   // added: titrant delivered in total (mL); refilled: the part of it from earlier fills, so the burette reading is
-  // added − refilled. points: the logged [mL, pH] data. endpoint: {v, pH, name} or null.
+  // added − refilled. points: the logged [mL, pH] data. endpoint: {v, pH, name, indicator} or null (the indicator it
+  // was seen with: it stays with the endpoint when the indicator is changed afterward).
   var added = 0, refilled = 0, flow = "closed", points = [], lastLog = 0, endpoint = null, shown = false, colorName = "";
   function reading() { return Math.round((added - refilled) * 1e6) / 1e6; }
   function pHnow() { return M.pH(setup, added); }
@@ -101,7 +102,12 @@
       else setup[id] = Number(value);
       if (id === "analyte" && unknown) drawUnknown();
       showSetup();
-      if (id === "indicator") { colorName = M.color(setup.indicator, pHnow()).name; redraw(); announce(M.indicatorText(setup.indicator)); return; }
+      if (id === "indicator") {
+        colorName = M.color(setup.indicator, pHnow()).name; redraw();
+        if (endpoint) $("endpoint-text").textContent = endpointText();
+        announce(M.indicatorText(setup.indicator) + (endpoint && endpoint.indicator !== setup.indicator ? " " + endpointNote() : ""));
+        return;
+      }
       restart();
       announce(t("New titration: {setup}. The burette is full and nothing has been added.", {setup: setupText()}));
     });
@@ -399,12 +405,21 @@
   $("endpoint").addEventListener("click", function () {
     if (added === 0) { announce(t("Add titrant before you record an endpoint.")); $("endpoint-text").textContent = t("Add titrant before you record an endpoint."); return; }
     var p = pHnow();
-    endpoint = {v: added, pH: p, name: M.color(setup.indicator, p).name};
-    var text = t(noColor() ? "Endpoint recorded at {v} mL (pH {pH})." : "Endpoint recorded at {v} mL (pH {pH}, {color}).", {v: M.fmt(added), pH: M.fmt(p), color: endpoint.name});
+    endpoint = {v: added, pH: p, name: M.color(setup.indicator, p).name, indicator: setup.indicator};
+    var text = endpointText();
     $("endpoint-text").textContent = text;
     redraw();
     announce(text);
   });
+  // The recorded endpoint as seen, and, once the indicator has been changed, which indicator it was seen with.
+  function endpointText() {
+    var values = {v: M.fmt(endpoint.v), pH: M.fmt(endpoint.pH), color: endpoint.name};
+    var text = t(endpoint.indicator === "none" ? "Endpoint recorded at {v} mL (pH {pH})." : "Endpoint recorded at {v} mL (pH {pH}, {color}).", values);
+    return endpoint.indicator === setup.indicator ? text : text + " " + endpointNote();
+  }
+  function endpointNote() {
+    return t("It was recorded with {indicator}, not {current}.", {indicator: M.indicator(endpoint.indicator).lower, current: M.indicator(setup.indicator).lower});
+  }
   function buildQuestions() {
     var box = $("questions");
     clear(box);
@@ -470,8 +485,12 @@
 
   // ---------- Reflection, printing and data ----------
   function printSummary() {
-    var values = {setup: setupText(), v: M.fmt(added), pH: M.fmt(pHnow()), end: endpoint ? M.fmt(endpoint.v) : ""};
-    $("print-summary").textContent = t(endpoint ? "Titration: {setup}. Titrant added: {v} mL, pH {pH}. Endpoint: {end} mL." : "Titration: {setup}. Titrant added: {v} mL, pH {pH}.", values);
+    // The endpoint is printed with the indicator it was seen with (and its color), whatever the indicator is now.
+    var values = {setup: setupText(), v: M.fmt(added), pH: M.fmt(pHnow()), end: endpoint ? M.fmt(endpoint.v) : "", endPH: endpoint ? M.fmt(endpoint.pH) : "",
+      color: endpoint ? endpoint.name : "", indicator: endpoint ? M.indicator(endpoint.indicator).lower : ""};
+    $("print-summary").textContent = t(!endpoint ? "Titration: {setup}. Titrant added: {v} mL, pH {pH}." : endpoint.indicator === "none" ?
+      "Titration: {setup}. Titrant added: {v} mL, pH {pH}. Endpoint: {end} mL (pH {endPH}, no indicator)." :
+      "Titration: {setup}. Titrant added: {v} mL, pH {pH}. Endpoint: {end} mL ({color} with {indicator}).", values);
   }
   // A print copy of the reflection: a text area prints only its visible lines, a paragraph prints all of it.
   function mirrorReflection() { $("print-reflection").textContent = $("reflection").value; }
