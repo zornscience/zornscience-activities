@@ -83,7 +83,7 @@ redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.2 (manual pha
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)
 projectile-lab/             Projectile Motion Vector Lab, v1.2.1 (a cannon with live velocity, component and acceleration vectors, snapshots and a velocity components graph; English and Mexican Spanish)
 circuit-builder/           Circuit Builder, v1.1.5 (drag batteries, wires, resistors, switches and bulbs onto a board; a multimeter probes voltage and current, and bulbs glow by their power; English and Mexican Spanish)
-beers-law-lab/             Beer's Law Spectrophotometer Lab, v1.1.3 (zero with a blank, measure standards for a calibration curve, then calculate the concentration of a random unknown)
+beers-law-lab/             Beer's Law Spectrophotometer Lab, v1.2.1 (zero with a blank, measure standards for a calibration curve, then calculate the concentration of a random unknown)
 equilibrium-lab/          Equilibrium Sandbox, v1.4.2 (Le Chatelier stresses, Kc/Qc and live concentration graphs)
 calorimetry-lab/          Calorimetry & Enthalpy Lab, v1.3.3 (heated-metal and neutralization calorimetry)
 reaction-energy-lab/      Reaction Energy Lab, v1.1.1 (a ball that rides the energy diagram, bonds breaking and forming, a flask with a thermometer on the heating curve; energy diagrams, phase changes, reaction enthalpy, bonds, formation and Hess; English and Mexican Spanish)
