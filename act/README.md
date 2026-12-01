@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.11.3
+Version: 1.11.4
+
+Version 1.11.4 keeps a student's work when saving goes wrong (it needs ACT Practice History 1.5.0 on zornscience.org for the second and third points; with an older plugin it saves as before). A finished section's result stays in the saved progress until its save is confirmed, so a failed save followed by closing the page no longer loses both the score and the unfinished practice: the next time the code is opened, the result is saved without asking. Each result has a random id, so trying again after a save that went through but whose answer was lost does not record it twice. And every progress save carries the page's random session id and a rising number, so the plugin applies them in order: a save that arrives late cannot replace newer answers or undo a clear. Start over deletes the unfinished practice but keeps results still waiting to be saved.
 
 Version 1.11.3 loads a section's questions only when they are needed. The page used to load all four bank files (233 KB, 64 KB compressed) before the home screen appeared, though one section uses 42 to 69 KB of them. Now the home screen loads none, a section loads its own bank the first time it is opened (from the home screen or a `#section` address), and the full ACT and picking up saved progress load all four. Until all four have loaded, the home screen offers the full ACT, since the banks always make one (`tests/unit/act.test.js` checks); if they ever cannot, starting it goes back to the home screen, which then says the full ACT is not ready. The questions, the sets, scoring, practice codes, saved progress and class sets work as before. On a slow connection (1.6 Mbit/s, CPU slowed 4 times) the home screen appears in about 1.2 s instead of 1.6 s.
 

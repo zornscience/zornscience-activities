@@ -10,7 +10,9 @@ var AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 var API = "https://zornscience.org/wp-json/zsa-act/v1";
 
 // A fake plugin. db.codes maps a code to {pin, attempts}; db.calls records every request. opts.fail(call) can return
-// a status (or "abort") to make that request fail. Like the real plugin, a wrong PIN and an unknown code both get 403.
+// a status (or "abort") to make that request fail; opts.lose(call) lets it go through but answers 500, like a save
+// whose answer was lost. Like the real plugin, a wrong PIN and an unknown code both get 403, a progress save of a page
+// load (session) applies only with a higher seq than the last one applied, and a result id is recorded once.
 async function fakeApi(page, opts) {
   opts = opts || {};
   var db = {codes: JSON.parse(JSON.stringify(opts.codes || {})), calls: [], next: opts.next || [["K7M2QX", "0427"], ["P3W8ZD", "9150"]]};
@@ -40,12 +42,16 @@ async function fakeApi(page, opts) {
       if (!entry || !call.body || call.body.pin !== entry.pin) { await reply(403, {code: "zsa_act_mismatch", message: "That code and PIN do not match."}); return; }
       if (m[2] === "open") await reply(200, {code: m[1], created: "2026-09-01T12:00:00Z", attempts: entry.attempts, progress: entry.progress ? Object.assign({saved: "2026-10-24T15:05:00Z"}, entry.progress) : null});
       else if (m[2] === "progress") {
-        entry.progress = call.body.progress;
+        var b = call.body;
+        if (b.session && entry.session === b.session && entry.seq >= b.seq) { await reply(200, {saved: false, stale: true}); return; }
+        entry.progress = b.progress; entry.session = b.session || ""; entry.seq = b.seq || 0;
         await reply(200, {saved: !!entry.progress});
       } else {
         var saved = Object.assign({}, call.body);
         delete saved.pin;
+        if (saved.id && entry.attempts.some((a) => a.id === saved.id)) { await reply(200, {saved: true, again: true}); return; }
         entry.attempts.push(Object.assign({date: "2026-10-24T15:00:00Z"}, saved));
+        if (opts.lose && opts.lose(call)) { await reply(500, {code: "x", message: "lost"}); return; }
         await reply(201, {saved: true});
       }
     } else await reply(404, {});
@@ -169,7 +175,8 @@ test("a new code and PIN are shown once, with the warning, and every finished se
   expect(save.path).toBe("/codes/K7M2QX/attempts");
   expect(save.cookie).toBe("");
   expect(save.query).toBe("");
-  expect(Object.keys(save.body).sort()).toEqual(["correct", "high", "low", "mode", "pin", "questions", "score", "seconds", "section"]);
+  expect(Object.keys(save.body).sort()).toEqual(["correct", "high", "id", "low", "mode", "pin", "questions", "score", "seconds", "section"]);
+  expect(save.body.id).toMatch(/^[0-9a-f]{24}$/); // a random id for this result, so a retry is recorded once
   expect(save.body).toMatchObject({pin: "0427", section: "science", mode: "one", questions: total, correct: 0, score: null, low: null, high: null});
   expect(db.codes.K7M2QX.attempts.length).toBe(1);
   // The code and PIN are never shown again: not on the report, the home screen or the history.
@@ -320,6 +327,76 @@ test("a failed save says so and can be tried again with the same code and PIN", 
   expect(db.codes.M9TQ4C.attempts.length).toBe(1);
   expect(db.calls.filter((c) => /attempts$/.test(c.path)).map((c) => c.body.pin)).toEqual(["0072", "0072"]);
   allowFailedRequests(problems, [500]);
+});
+
+test("a result whose save went through but whose answer was lost is recorded once when tried again", async ({page, problems}) => {
+  var lose = 1;
+  var db = await fakeApi(page, {codes: history, lose: (call) => /attempts$/.test(call.path) && lose-- > 0});
+  await go(page, "science");
+  await page.getByRole("button", {name: /^One passage/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await endNow(page);
+  await expect(page.getByRole("button", {name: "Try saving again"})).toBeVisible();
+  await page.getByRole("button", {name: "Try saving again"}).click();
+  await expect(page.getByRole("status").filter({hasText: "Saved to your history."})).toBeVisible();
+  var saves = db.calls.filter((c) => /attempts$/.test(c.path));
+  expect(saves.length).toBe(2);
+  expect(saves[0].body.id).toMatch(/^[0-9a-f]{24}$/);
+  expect(saves[1].body.id).toBe(saves[0].body.id);
+  expect(db.codes.M9TQ4C.attempts.length).toBe(1);
+  await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
+  allowFailedRequests(problems, [500]);
+});
+
+test("a finished result whose save fails stays in the saved progress and is saved when the code is opened again", async ({page, problems}) => {
+  // Finishing once cleared the saved progress at once, so a failed save followed by closing the page lost the result.
+  var down = true;
+  var db = await fakeApi(page, {codes: history, fail: (call) => (/attempts$/.test(call.path) && down ? 500 : null)});
+  await go(page, "science");
+  await page.getByRole("button", {name: /^Mixed practice/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await page.locator("fieldset label").nth(1).click();
+  await endNow(page);
+  await expect(page.getByRole("button", {name: "Try saving again"})).toBeVisible();
+  // The section is over, so the saved progress holds the result, not the section.
+  await expect.poll(() => db.codes.M9TQ4C.progress && Object.keys(db.codes.M9TQ4C.progress).sort().join()).toBe("pending,v");
+  var pending = db.codes.M9TQ4C.progress.pending;
+  expect(pending.length).toBe(1);
+  expect(pending[0].attempt).toMatchObject({section: "science", mode: "mixed"});
+  var id = pending[0].id;
+  expect(db.codes.M9TQ4C.attempts.length).toBe(0);
+  // The page is closed. Later, with the plugin answering again, the student opens the code: the result is saved once,
+  // without being asked, and leaves the saved progress. There is no practice to pick up.
+  down = false;
+  await go(page, "science");
+  await page.getByRole("button", {name: /^One passage/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await expect.poll(() => db.codes.M9TQ4C.attempts.length).toBe(1);
+  expect(db.codes.M9TQ4C.attempts[0]).toMatchObject({id: id, section: "science", mode: "mixed"});
+  await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
+  await expect(page.getByRole("heading", {level: 1, name: "Pick up where you left off?"})).toHaveCount(0);
+  allowFailedRequests(problems, [500]);
+});
+
+test("progress saves carry the page's session id and a rising number", async ({page, problems}) => {
+  void problems;
+  var db = await fakeApi(page, {codes: history});
+  await go(page, "science", "?codes=1", {seed: 4});
+  await page.getByRole("button", {name: /^Mixed practice/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await page.locator("fieldset label").nth(2).click();
+  await page.getByRole("button", {name: "Next", exact: true}).click();
+  await hidePage(page);
+  await endNow(page);
+  await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
+  var calls = db.calls.filter((c) => /\/progress$/.test(c.path)).map((c) => c.body);
+  expect(calls.length).toBeGreaterThanOrEqual(3);
+  expect(new Set(calls.map((b) => b.session)).size).toBe(1);
+  expect(calls[0].session).toMatch(/^[0-9a-f]{24}$/);
+  calls.forEach((b, i) => { if (i) expect(b.seq).toBeGreaterThan(calls[i - 1].seq); });
 });
 
 test("the full ACT asks first, then saves each section and the composite under the code", async ({page, problems}) => {
@@ -566,7 +643,8 @@ test("starting over deletes the unfinished practice; progress that no longer fit
   // The practice the student chose starts, and the saved one is deleted.
   await expect(page.getByRole("heading", {level: 1, name: "Math test directions"})).toBeFocused();
   await expect.poll(() => db.codes.M9TQ4C.progress).toBe(null);
-  expect(lastProgress(db)).toEqual({pin: "0072", progress: null});
+  expect(Object.keys(lastProgress(db)).sort()).toEqual(["pin", "progress", "seq", "session"]);
+  expect(lastProgress(db)).toMatchObject({pin: "0072", progress: null});
   // A saved practice with a question no longer in the bank goes straight on.
   await go(page, "math", "?codes=1", {seed: 3});
   await page.getByRole("button", {name: /^Practice questions/}).click();

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.4.1
+ * Version: 1.5.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.4.1' );
+define( 'ZSA_ACT_VERSION', '1.5.0' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -33,6 +33,8 @@ define( 'ZSA_ACT_MAX_ATTEMPTS', 1000 );
 // A saved practice in progress: its largest size (bytes of JSON), and how long it can be picked up again.
 define( 'ZSA_ACT_PROGRESS_MAX', 20000 );
 define( 'ZSA_ACT_PROGRESS_DAYS', 7 );
+// Finished results kept in the saved progress until their save is confirmed (see zsa_act_rest_progress).
+define( 'ZSA_ACT_PENDING_MAX', 10 );
 // The most students the class list setting can allow in one list.
 define( 'ZSA_ACT_CLASS_MAX', 100 );
 
@@ -106,6 +108,8 @@ function zsa_act_activate() {
 			kind tinyint(1) unsigned NOT NULL DEFAULT 0,
 			progress mediumtext,
 			progress_at datetime DEFAULT NULL,
+			progress_session varchar(32) NOT NULL DEFAULT '',
+			progress_seq bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (code),
 			KEY last_used (last_used),
 			KEY created_at (created_at)
@@ -124,8 +128,10 @@ function zsa_act_activate() {
 			score_low tinyint(3) unsigned DEFAULT NULL,
 			score_high tinyint(3) unsigned DEFAULT NULL,
 			seconds mediumint(8) unsigned NOT NULL DEFAULT 0,
+			client_id varchar(32) DEFAULT NULL,
 			PRIMARY KEY  (id),
-			KEY code_date (code, created_at)
+			KEY code_date (code, created_at),
+			KEY code_client (code, client_id)
 		) $charset;"
 	);
 	update_option( 'zsa_act_db_version', ZSA_ACT_VERSION );
@@ -579,10 +585,22 @@ function zsa_act_progress_of( $code ) {
 	return $p;
 }
 
+/** A page's id for a finished result or a page load: 8 to 32 letters and digits. */
+function zsa_act_token_ok( $v ) {
+	return is_string( $v ) && 1 === preg_match( '/^[A-Za-z0-9]{8,32}$/', $v );
+}
+
 /**
- * POST /codes/{code}/progress with {pin, progress}: saves the practice in progress (a JSON object from the page, with
- * "v": 1 and a "section" or "full" part), or clears it when progress is null. It holds only question and passage
- * identifiers, answers, flags, the question on screen and the time used; it is checked for shape and size, not read.
+ * POST /codes/{code}/progress with {pin, progress, session, seq}: saves the practice in progress (a JSON object from the
+ * page, with "v": 1 and a "section" or "full" part), or clears it when progress is null. It holds only question and
+ * passage identifiers, answers, flags, the question on screen and the time used; it is checked for shape and size, not
+ * read. It can also hold "pending": finished results (each {id, attempt}) whose save the page has not had confirmed,
+ * so a result is not lost if its save fails and the page is closed; the page sends them again with the code later.
+ *
+ * Ordering: session is a random id for one page load and seq counts its saves. A save is applied only if it comes from
+ * another page load than the last one applied, or has a higher seq, in one conditional UPDATE; so an older save of the
+ * same page that arrives late (a slow network, two requests at once) cannot undo a newer one or a clear. Between two
+ * tabs or devices the latest save wins. A page without session and seq (an older ACT Practice) saves as before.
  */
 function zsa_act_rest_progress( $request ) {
 	global $wpdb;
@@ -601,27 +619,60 @@ function zsa_act_rest_progress( $request ) {
 	$progress = $p['progress'];
 	$json     = '';
 	if ( null !== $progress ) {
-		$keys = is_array( $progress ) ? array_keys( $progress ) : array();
-		$ok   = is_array( $progress ) && isset( $progress['v'] ) && 1 === $progress['v'] && ! array_diff( $keys, array( 'v', 'section', 'full' ) )
-			&& ( isset( $progress['section'] ) || isset( $progress['full'] ) ) && $keys !== range( 0, count( $keys ) - 1 );
+		$keys    = is_array( $progress ) ? array_keys( $progress ) : array();
+		$pending = is_array( $progress ) && array_key_exists( 'pending', $progress ) ? $progress['pending'] : array();
+		$ok      = is_array( $progress ) && isset( $progress['v'] ) && 1 === $progress['v'] && ! array_diff( $keys, array( 'v', 'section', 'full', 'pending' ) )
+			&& ( isset( $progress['section'] ) || isset( $progress['full'] ) || ! empty( $pending ) ) && $keys !== range( 0, count( $keys ) - 1 )
+			&& is_array( $pending ) && count( $pending ) <= ZSA_ACT_PENDING_MAX && ( ! $pending || array_keys( $pending ) === range( 0, count( $pending ) - 1 ) );
+		foreach ( $ok ? $pending : array() as $item ) {
+			if ( ! is_array( $item ) || array_diff( array_keys( $item ), array( 'id', 'attempt' ) ) || ! zsa_act_token_ok( isset( $item['id'] ) ? $item['id'] : null )
+				|| ! isset( $item['attempt'] ) || is_wp_error( zsa_act_validate_attempt( $item['attempt'] ) ) ) {
+				$ok = false;
+			}
+		}
 		$json = $ok ? wp_json_encode( $progress ) : '';
 		if ( ! $ok || ! $json || strlen( $json ) > ZSA_ACT_PROGRESS_MAX ) {
 			return new WP_Error( 'zsa_act_invalid', 'That progress cannot be saved.', array( 'status' => 400 ) );
 		}
 	}
+	$session = array_key_exists( 'session', $p ) ? $p['session'] : null;
+	$seq     = array_key_exists( 'seq', $p ) ? $p['seq'] : null;
+	if ( ( null !== $session || null !== $seq ) && ( ! zsa_act_token_ok( $session ) || ! is_int( $seq ) || $seq < 1 ) ) {
+		return new WP_Error( 'zsa_act_invalid', 'Expected a session id and a save number.', array( 'status' => 400 ) );
+	}
 	$t   = zsa_act_tables();
 	$now = zsa_act_now();
-	$wpdb->update(
-		$t['codes'],
-		array(
-			'progress'    => $json,
-			'progress_at' => '' === $json ? null : $now,
-			'last_used'   => $now,
-		),
-		array( 'code' => $row['code'] ),
-		array( '%s', '%s', '%s' ),
-		array( '%s' )
-	);
+	$at  = '' === $json ? null : $now;
+	if ( null === $session ) {
+		$done = $wpdb->update(
+			$t['codes'],
+			array(
+				'progress'         => $json,
+				'progress_at'      => $at,
+				'last_used'        => $now,
+				'progress_session' => '',
+				'progress_seq'     => 0,
+			),
+			array( 'code' => $row['code'] ),
+			array( '%s', '%s', '%s', '%s', '%d' ),
+			array( '%s' )
+		);
+	} else {
+		$done = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$t['codes']} SET progress = %s, progress_at = " . ( null === $at ? 'NULL' : '%s' ) . ', last_used = %s, progress_session = %s, progress_seq = %d'
+					. ' WHERE code = %s AND (progress_session <> %s OR progress_seq < %d)',
+				array_merge( array( $json ), null === $at ? array() : array( $at ), array( $now, $session, $seq, $row['code'], $session, $seq ) )
+			)
+		);
+	}
+	if ( false === $done ) {
+		return new WP_Error( 'zsa_act_db', 'Could not save. Try again.', array( 'status' => 500 ) );
+	}
+	// 0 rows: this page already saved something newer, so this older save was not applied.
+	if ( null !== $session && 0 === (int) $done ) {
+		return zsa_act_response( array( 'saved' => false, 'stale' => true ) );
+	}
 	return zsa_act_response( array( 'saved' => '' !== $json ) );
 }
 
@@ -689,15 +740,25 @@ function zsa_act_rest_save( $request ) {
 	if ( is_wp_error( $row ) ) {
 		return $row;
 	}
-	$code = $row['code'];
+	$code   = $row['code'];
+	$params = $request->get_json_params();
+	$t      = zsa_act_tables();
+	// id: the page's id for this finished result. A result saved again with the same id (a retry after a lost
+	// response, or a pending result sent again later) is recorded once.
+	$id = is_array( $params ) && array_key_exists( 'id', $params ) ? $params['id'] : null;
+	if ( null !== $id && ! zsa_act_token_ok( $id ) ) {
+		return new WP_Error( 'zsa_act_invalid', 'Expected a result id of 8 to 32 letters and digits.', array( 'status' => 400 ) );
+	}
+	if ( null !== $id && $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t['attempts']} WHERE code = %s AND client_id = %s", $code, $id ) ) ) {
+		return zsa_act_response( array( 'saved' => true, 'again' => true ), 200 );
+	}
 	if ( (int) $row['attempts'] >= ZSA_ACT_MAX_ATTEMPTS ) {
 		return new WP_Error( 'zsa_act_full', 'This code has reached its limit of saved attempts.', array( 'status' => 409 ) );
 	}
-	$attempt = zsa_act_validate_attempt( $request->get_json_params() );
+	$attempt = zsa_act_validate_attempt( $params );
 	if ( is_wp_error( $attempt ) ) {
 		return $attempt;
 	}
-	$t   = zsa_act_tables();
 	$now = zsa_act_now();
 	$wpdb->insert(
 		$t['attempts'],
@@ -706,7 +767,8 @@ function zsa_act_rest_save( $request ) {
 				'code'       => $code,
 				'created_at' => $now,
 			),
-			$attempt
+			$attempt,
+			null === $id ? array() : array( 'client_id' => $id )
 		)
 	);
 	$id = (int) $wpdb->insert_id;

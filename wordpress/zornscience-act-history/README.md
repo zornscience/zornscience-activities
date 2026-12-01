@@ -1,5 +1,5 @@
 # ZornScience ACT Practice History (WordPress plugin)
-Version: 1.4.1
+Version: 1.5.0
 
 Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so a student can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. It runs on zornscience.org and is used by the ACT Practice page at https://activities.zornscience.org/act/.
 
@@ -12,7 +12,11 @@ Saves ACT Practice scores under anonymous six-character practice codes, each wit
 - **How PINs are stored:** each PIN is stored twice. A one-way hash (PHP `password_hash`, like a website password) is what the code and PIN are checked against. A copy encrypted with libsodium (included in WordPress) lets an administrator look up a forgotten PIN on the admin page. The encryption key comes from the site's secret keys in `wp-config.php`, not from the database, so a copy of the database alone does not reveal PINs. If those keys are ever changed, PINs can no longer be shown; Make a new PIN still works. Codes made before version 1.3.0 have only the hash, so their PINs cannot be shown.
 
 ## Picking up an unfinished practice
-While a student with a code works, the ACT Practice page saves the practice in progress: which passages or questions it uses (by id), the answers, flags, the question on screen and the time used (and, in a full ACT, the finished sections). Logging in again with the code and PIN offers to pick it up. It is saved under the code with `POST /codes/{code}/progress` (which needs the PIN, like saving a score), returned when the code is opened, and cleared when the practice is finished or the student chooses Start over. A saved practice older than 7 days is not offered. Each save is at most 20,000 characters, is checked for its shape (`v: 1` and a `section` or `full` part, nothing else), and is never shown on the admin page.
+While a student with a code works, the ACT Practice page saves the practice in progress: which passages or questions it uses (by id), the answers, flags, the question on screen and the time used (and, in a full ACT, the finished sections). Logging in again with the code and PIN offers to pick it up. It is saved under the code with `POST /codes/{code}/progress` (which needs the PIN, like saving a score), returned when the code is opened, and cleared when the practice is finished or the student chooses Start over. A saved practice older than 7 days is not offered. Each save is at most 20,000 characters, is checked for its shape (`v: 1` and a `section` or `full` part, or pending results, nothing else), and is never shown on the admin page.
+
+Since 1.5.0, two things keep a student's work from being lost:
+- **Saves apply in order.** Each save carries the page's random session id and a number that rises with every save. The plugin applies a save only if it comes from another page load than the last one applied, or has a higher number, in one conditional update. An older save that arrives late (a slow network, two requests at once) cannot replace newer answers or undo a clear. Between two tabs or devices, the latest save wins. A save the plugin did not apply returns `{saved: false, stale: true}`; a database error returns 500 instead of reporting success.
+- **A finished result is kept until its save is confirmed.** When a section ends, the page puts the result in the saved progress (`pending`: up to 10 results, each `{id, attempt}`) before it sends the score, and takes it out once the score is saved. If the save fails and the page is closed, the next time the code is opened the page sends the result again without asking. Each result has a random id, and a result saved again with the same id is recorded once, so a retry after a save went through but its answer was lost does not add a second attempt.
 
 ## Class sets for teachers
 On the ACT Practice page, **For teachers > Make class codes** (https://activities.zornscience.org/act/#teachers) is open to anyone, with no login:
@@ -42,8 +46,8 @@ Two database tables, and nothing else:
 
 | Table | Columns |
 |---|---|
-| `wp_zsa_act_codes` | the code, when it was made, when it was last used, how many attempts it has, the PIN's hash, the encrypted PIN, whether it came from a class set, and the practice in progress (if any) with when it was saved |
-| `wp_zsa_act_attempts` | the code, the date, the section (English, Math, Reading, Science or Composite), the kind of practice, the number of questions, the number correct, the estimated score or score range, and the time spent |
+| `wp_zsa_act_codes` | the code, when it was made, when it was last used, how many attempts it has, the PIN's hash, the encrypted PIN, whether it came from a class set, and the practice in progress (if any) with when it was saved, the random id of the page load that saved it and that page's save number |
+| `wp_zsa_act_attempts` | the code, the date, the section (English, Math, Reading, Science or Composite), the kind of practice, the number of questions, the number correct, the estimated score or score range, the time spent, and the page's random id for the result |
 
 Plus the settings, and running counts of codes issued (for the admin page). No names, emails, schools, IP addresses, cookies or browser details are stored.
 
@@ -87,8 +91,8 @@ All under `https://zornscience.org/wp-json/zsa-act/v1`. All are POST, so a PIN o
 |---|---|
 | `POST /codes` | Makes a new code. Returns `{code, pin}` with status 201. |
 | `POST /codes/{code}/open` with `{pin}` | Returns `{code, created, attempts: [...]}`, oldest first. Codes may be typed in small letters. |
-| `POST /codes/{code}/attempts` with `{pin, section, mode, questions, correct, score, low, high, seconds}` | Saves one finished section. Returns 201, or 400 if a value is missing or out of range, and 409 once a code has 1,000 attempts. |
-| `POST /codes/{code}/progress` with `{pin, progress}` | Saves the practice in progress (an object with `v: 1` and `section` or `full`, at most 20,000 characters), or clears it when `progress` is null. Returns `{saved}`. 400 for any other shape. The open route returns it as `progress` (with `saved`, the time it was saved), or null. |
+| `POST /codes/{code}/attempts` with `{pin, id, section, mode, questions, correct, score, low, high, seconds}` | Saves one finished section. `id` (8 to 32 letters and digits, optional) is the page's id for the result: the same id again returns 200 with `{saved: true, again: true}` and is not recorded twice. Returns 201, or 400 if a value is missing or out of range, and 409 once a code has 1,000 attempts. |
+| `POST /codes/{code}/progress` with `{pin, progress, session, seq}` | Saves the practice in progress (an object with `v: 1` and `section`, `full` or `pending`, at most 20,000 characters), or clears it when `progress` is null. `session` (8 to 32 letters and digits) and `seq` (a whole number from 1) order the saves of one page load; without them a save applies as before 1.5.0. Returns `{saved}`, or `{saved: false, stale: true}` when an older save of the same page load arrives after a newer one. 400 for any other shape, 500 if the database write fails. The open route returns it as `progress` (with `saved`, the time it was saved), or null. |
 | `POST /class-lists` with `{count, name}` | Makes a class set. Returns `{codes: [{code, pin}], csv, pdf, file}` with status 201: the CSV file's text, the PDF in base64, and a file name without its extension. 400 (with the maximum) when the count is out of range. |
 
 For the routes with a code: 403 when the code and PIN do not match (or the code does not exist), and 429 when the code is locked by wrong PINs. Every route: 429 when a limit above is reached (error code `zsa_act_daily` for the 24-hour limit), and 503 when codes (or class sets) are turned off. Browsers may call these routes only from the allowed sites (CORS), without credentials.
