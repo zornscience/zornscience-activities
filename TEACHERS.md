@@ -51,8 +51,8 @@ A sample instruction: "Open the link and finish one full round. At the end, sele
 ## 2. What students do
 
 1. Open the link. No account is needed, and nothing they enter leaves the device.
-2. Play a full round, plus any review items the activity adds: 10 elements in the Ion Charge Trainer, 9 questions (all three trends) in Periodic Trends Practice, 6 structures in the Lewis Structure and VSEPR Builder, 6 investigations in the Gas Laws and KMT Lab (Investigations tab), all 5 questions in a Lab check. In a Lab check the code appears below the last question, beside the score in words ("4 of 5 right on the first try."); students select the code and copy it.
-3. On the round summary, under "Round complete", select **Copy code** and paste the code into the assignment.
+2. Play a full round, plus any review items the activity adds: 10 elements in the Ion Charge Trainer, 9 questions (all three trends) in Periodic Trends Practice, 6 structures in the Lewis Structure and VSEPR Builder, 6 investigations in the Gas Laws and KMT Lab (Investigations tab), all 5 questions in a Lab check. In a Lab check the code appears below the last question, beside the score in words ("4 of 5 right on the first try."), with a **Copy code** button next to it.
+3. On the round summary, under "Round complete" (in a Lab check, below the last question), select **Copy code** and paste the code into the assignment.
 
 Example codes, one per activity (each checks as Valid):
 

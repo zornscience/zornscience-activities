@@ -17,6 +17,12 @@
     }
     return out;
   }
+  // The Copy code button's words, as in the trainer engine (zsa-engine.js). An activity can pass its own in labels
+  // (copyCode, codeCopied, codeSelected); otherwise they follow the page language. Spanish recorded in SPANISH_TERMS.md.
+  var COPY = {
+    en: {copyCode: "Copy code", codeCopied: "Code copied.", codeSelected: "The code is selected. Press Ctrl+C, or Command+C on a Mac, to copy it."},
+    es: {copyCode: "Copiar código", codeCopied: "Código copiado.", codeSelected: "El código está seleccionado. Presiona Ctrl+C, o Command+C en una Mac, para copiarlo."}
+  };
   function create(root, options) {
     var ui = options.labels, questions = options.questions, codes;
     root.dispatchEvent(new CustomEvent("zsa:request-codes", {detail: {receive: function (api) { codes = api; }}}));
@@ -29,6 +35,13 @@
     // shownOrder is the choice order on screen. Each visit to a question shuffles it again; the redraw right after
     // Check or Show me keeps it, so the choices do not jump while the student reads the feedback.
     var index = 0, entries, completion = null, shownOrder = null;
+    // The answers live only in memory, so the EN / ES links ask before reloading once a question has been answered and
+    // the check is not complete (zsa-i18n.js). A check that a lab rebuilt (in place, on a language switch) no longer counts.
+    var i18n;
+    root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
+    if (i18n && i18n.guard) i18n.guard(function () {
+      return section.isConnected && entries.some(function (e) { return e.tries > 0; }) && !entries.every(function (e) { return e.done; });
+    });
     function reset() {
       entries = questions.map(function () { return {tries: 0, done: false, shown: false, choice: null, feedback: ""}; });
       index = 0; completion = null;
@@ -37,6 +50,7 @@
       var b = node("button", "zsa-btn", text); b.type = "button"; b.addEventListener("click", action); return b;
     }
     function announce(text) { live.textContent = text; }
+    function word(key) { return ui[key] || COPY[i18n && i18n.lang === "es" ? "es" : "en"][key]; }
     // After the last question, the score (and where the completion code goes) is spoken with the feedback, so a
     // screen reader user does not have to hunt for the result below the question.
     function announceAnswer(e) {
@@ -109,7 +123,23 @@
           var label = node("label", "", ui.completion), input = node("input", "zsa-labcheck-code");
           input.id = options.activity + "-code"; input.readOnly = true; input.value = complete.code; input.spellcheck = false;
           input.setAttribute("aria-label", ui.completion); label.htmlFor = input.id;
-          input.addEventListener("focus", function () { input.select(); }); output.append(label, input, node("p", "", ui.codeNote));
+          input.addEventListener("focus", function () { input.select(); });
+          // Copy code uses the Clipboard API and falls back to selecting the code in its field (and the browser's own
+          // copy command), with the result in words under the button and in the live region.
+          var status = node("p", "zsa-labcheck-code-status"), row = node("div", "zsa-labcheck-code-row");
+          var copy = button(word("copyCode"), function () {
+            function done(message) { status.textContent = message; announce(message); }
+            function fallback() {
+              input.focus(); input.select();
+              var copied = false;
+              try { copied = document.execCommand("copy"); } catch (err) { copied = false; }
+              done(word(copied ? "codeCopied" : "codeSelected"));
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(function () { done(word("codeCopied")); }, fallback);
+            else fallback();
+          });
+          row.append(input, copy);
+          output.append(label, row, status, node("p", "", ui.codeNote));
         }
         body.appendChild(output);
       }

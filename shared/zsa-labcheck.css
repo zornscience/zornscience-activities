@@ -14,4 +14,6 @@
 .zsa-labcheck-actions {display:flex;flex-wrap:wrap;gap:8px;}
 .zsa-labcheck-feedback {min-height:1.5em;}
 .zsa-labcheck-code {display:block;max-width:100%;width:26ch;min-height:44px;font:inherit;font-weight:600;color:var(--zsa-navy);border:1px solid var(--zsa-border-strong);border-radius:var(--zsa-radius);padding:6px;}
+.zsa-labcheck-code-row {display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.zsa-labcheck-code-status {min-height:1.5em;margin:8px 0 0;}
 .zsa-labcheck .zsa-btn:disabled {color:var(--zsa-slate);background:#f8fafc;border-color:var(--zsa-border-strong);cursor:default;}

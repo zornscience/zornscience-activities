@@ -372,6 +372,9 @@
     sureSummary.setAttribute("aria-labelledby", prefix + "-sure-title"); sureSummary.hidden = true;
     $("breakdown").parentNode.insertBefore(sureSummary, $("breakdown").nextSibling);
 
+    // The set lives only in memory, so the EN / ES links ask before reloading once a set has an answer and its results
+    // are not showing yet (zsa-i18n.js).
+    if (i18n.guard) i18n.guard(function () { return records.length > 0 && !$("play").hidden; });
     function begin(questions) {
       set = questions; index = 0; records = []; streak = 0; best = 0;
       var track = $("progress");

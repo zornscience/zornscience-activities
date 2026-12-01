@@ -12,7 +12,13 @@
   function fill(text, values) {
     return text.replace(/\{(\w+)\}/g, function (match, key) { return values[key] === undefined ? match : values[key]; });
   }
-  var api = {language:language, link:link, fill:fill};
+  // The confirmation before a language link reloads the page and loses work, in the page's own language (the switch
+  // goes to the other one). Spanish recorded in SPANISH_TERMS.md.
+  var LEAVE = {
+    en: {title: "Switch to Spanish?", text: "The page will reload in Spanish, and your answers so far will be lost.", stay: "Stay", go: "Switch"},
+    es: {title: "¿Cambiar a inglés?", text: "La página se volverá a cargar en inglés y se perderán tus respuestas hasta ahora.", stay: "Quedarme", go: "Cambiar"}
+  };
+  var api = {language:language, link:link, fill:fill, LEAVE:LEAVE};
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   var root = document.querySelector("[data-zsa-activity]");
@@ -31,6 +37,15 @@
     return value;
   };
   api.url = function (href) { return link(href, location.href, lang); };
+  // Work kept only in memory (a practice set or a Lab check under way) is lost when a language link reloads the page.
+  // An activity registers guard(fn): while any fn returns true, the EN / ES links ask before they reload. guard returns
+  // a function that removes the guard. Activities that switch in place (api.onChange) do not reload, so they never ask.
+  var guards = [];
+  api.guard = function (fn) {
+    guards.push(fn);
+    return function () { guards = guards.filter(function (other) { return other !== fn; }); };
+  };
+  function atRisk() { return guards.some(function (fn) { return fn(); }); }
   // Search engine tags (written by tools/build-seo.js): on a page with Spanish, the description and the canonical
   // link follow the page language. The English description is the meta tag's content, the Spanish one its data-zsa-es.
   var description = document.querySelector('meta[name="description"][data-zsa-es]'), canonical = null, english = "";
@@ -76,7 +91,14 @@
         if (code === lang) a.setAttribute("aria-current", "true");
         a.addEventListener("click", function (event) {
           a.href = link(location.href, location.href, code);
-          if (!api.onChange || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          // The language already showing: nothing changes, and nothing reloads.
+          if (code === lang) { event.preventDefault(); return; }
+          if (!api.onChange) {
+            if (leaving === code) { leaving = null; return; }
+            if (atRisk()) { event.preventDefault(); ask(code, a); }
+            return;
+          }
           event.preventDefault(); lang = code; api.lang = code;
           history.replaceState(null, "", link(location.href, location.href, code));
           document.documentElement.lang = code === "es" ? "es-MX" : "en";
@@ -91,6 +113,44 @@
         nav.appendChild(a);
       });
       host.appendChild(nav);
+    }
+    // The question before a reload that would lose work, in the language the student is reading. Stay (the first
+    // focus, and Escape) keeps the page as it is and returns focus to the link; Switch follows the link.
+    var dialog = null, buttons = {}, pending = null, leaving = null;
+    function ask(code, opener) {
+      if (!dialog) {
+        dialog = document.createElement("dialog");
+        dialog.className = "zsa-header-dialog zsa-language-dialog";
+        dialog.setAttribute("aria-labelledby", "zsa-language-dialog-title");
+        dialog.setAttribute("aria-describedby", "zsa-language-dialog-text");
+        var title = document.createElement("h2"), text = document.createElement("p"), actions = document.createElement("div");
+        title.id = "zsa-language-dialog-title"; text.id = "zsa-language-dialog-text"; actions.className = "zsa-language-dialog-actions";
+        ["stay", "go"].forEach(function (name) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "zsa-btn" + (name === "stay" ? " zsa-btn--primary" : "");
+          b.setAttribute("data-zsa-language-" + name, "");
+          b.addEventListener("click", function () {
+            var target = pending;
+            if (name === "go") { pending = null; leaving = target.code; }
+            dialog.close();
+            if (name === "go") target.link.click();
+          });
+          buttons[name] = b; actions.appendChild(b);
+        });
+        dialog.append(title, text, actions);
+        dialog.addEventListener("close", function () {
+          if (pending) pending.link.focus();
+          pending = null;
+        });
+        root.appendChild(dialog);
+      }
+      var words = LEAVE[lang];
+      pending = {code: code, link: opener};
+      dialog.querySelector("h2").textContent = words.title;
+      dialog.querySelector("p").textContent = words.text;
+      buttons.stay.textContent = words.stay; buttons.go.textContent = words.go;
+      dialog.showModal();
+      buttons.stay.focus();
     }
     root.querySelectorAll("a[href]").forEach(function (a) {
       if (!a.closest(".zsa-languages") && !a.getAttribute("href").startsWith("#")) a.href = api.url(a.href);

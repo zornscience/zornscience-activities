@@ -240,6 +240,11 @@
     var codes = null, meta = document.querySelector('meta[name="zsa-version"]');
     root.dispatchEvent(new CustomEvent("zsa:request-codes", {detail:{receive:function (value) {codes = value;}}}));
     var queue, position = 0, results, totals, used;
+    // The round lives only in memory, so the EN / ES links ask before reloading once the round has an answer and has
+    // not finished (zsa-i18n.js). answered: an answer was checked or Show me used in this round.
+    var answered = false, i18n = null;
+    root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (value) {i18n = value;}}}));
+    if (i18n && i18n.guard) i18n.guard(function () {return answered && !!entry;});
     var entry, step, stepCount, stepsDone, mistakes, hints, attempts, progressEl;
     // trail: one entry per finished step of the current item; lastFeedback: the explanation for the step just finished.
     var trail = [], lastFeedback = null;
@@ -250,7 +255,7 @@
 
     function start(entries, type, quiet) {
       queue = createQueue(entries, type, rules);
-      position = 0; results = {}; totals = {}; used = {show:0, hints:0};
+      position = 0; results = {}; totals = {}; used = {show:0, hints:0}; answered = false;
       if (options) options.open = false;
       load(quiet);
     }
@@ -369,7 +374,7 @@
       var hintBox = node("p", "zsa-panel zsa-hint"); hintBox.hidden = true;
       function evaluate() {
         var answer = current();
-        attempts[s]++;
+        attempts[s]++; answered = true;
         var result = spec.classify(e, s, answer);
         if (!result) {complete(false); return;}
         // Mark each wrong pick as tried (it can't be picked again) and clear it; a right part stays picked.
@@ -394,7 +399,7 @@
         hint.textContent = hints[s] === 1 ? labels.hint2 : labels.hintsDone; if (hints[s] >= 2) hint.setAttribute("aria-disabled", "true");
         bringIntoView(hintBox); // last, after every change that can shift the layout
       });
-      var show = button(labels.show, function () {used.show++; complete(true);}); show.hidden = true;
+      var show = button(labels.show, function () {used.show++; answered = true; complete(true);}); show.hidden = true;
       actions.appendChild(hint); actions.appendChild(show);
       field.appendChild(actions); field.appendChild(feedback); field.appendChild(hintBox); work.appendChild(field);
       function showFeedback(text) {
