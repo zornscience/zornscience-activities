@@ -9,7 +9,8 @@
   // scrolling the frame, and fail altogether where a host blocks top navigation.
   root.querySelectorAll("a").forEach(function (node) {
     var href = node.getAttribute("href");
-    if (href !== null && href.charAt(0) === "#") return;
+    // A bare "#" is a placeholder (the Share dialog's Email link, which the header turns into a mailto: address).
+    if (href !== null && href.length > 1 && href.charAt(0) === "#") return;
     node.target = "_top";
   });
   if (window.parent === window) return;
