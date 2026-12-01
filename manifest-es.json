@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Actividades de práctica de ZornScience",
+  "short_name": "ZornScience",
+  "description": "Actividades interactivas gratuitas de química y física de ZornScience: laboratorios virtuales, simulaciones, repaso de Química AP y práctica para el ACT.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "./?lang=es",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2a5b",
+  "icons": [
+    {
+      "src": "shared/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "shared/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "shared/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

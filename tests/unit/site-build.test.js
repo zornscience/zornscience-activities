@@ -15,6 +15,9 @@ test("answer keys, briefs, notes, tests, tools, plugins and build inputs are not
     return /\.(md|pdf|csv|json|py|php|yml)$/i.test(f) || /TEACHER_NOTES/i.test(f) ||
       /^(claude|docs|templates|tests|tools|wordpress|node_modules|test-results|\.github)\//.test(f) ||
       /(^|\/)(tools|screenshots)\//.test(f) || /^(package(-lock)?\.json|playwright\.config\.js|\.gitignore|\.nojekyll)$/.test(f);
+  }).filter(function (f) {
+    // The install manifests are the only JSON the site publishes.
+    return ["manifest.json", "manifest-es.json"].indexOf(f) < 0;
   });
   assert.deepEqual(leaks, []);
 });
@@ -30,17 +33,20 @@ test("no lab check answer key is tracked anywhere in the repository", function (
 test("the landing page, every activity in the sitemap and the shared files are published", function () {
   ["index.html", "home.js", "home-lang.js", "home-es.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME",
     "shared/zsa-base.css", "shared/zsa-i18n.js", "shared/fonts/InterVariable.woff2", "shared/fonts/Inter-OFL.txt",
-    "check/index.html", "gas-lab/index.html", "act/fonts/AtkinsonHyperlegible-Regular.woff2"].forEach(function (f) {
+    "check/index.html", "gas-lab/index.html", "act/fonts/AtkinsonHyperlegible-Regular.woff2",
+    "manifest.json", "manifest-es.json", "sw.js", "shared/zsa-offline.js", "shared/icons/icon-192.png", "shared/icons/icon-512.png",
+    "shared/icons/icon-maskable-512.png"].forEach(function (f) {
     assert.ok(published.indexOf(f) >= 0, f);
   });
   assert.deepEqual(site.problems(published), []);
 });
 
-test("a missing file, stylesheet font or sitemap page fails the build", function () {
+test("a missing file, stylesheet font, sitemap page or manifest icon fails the build", function () {
   var without = function (f) { return published.filter(function (p) { return p !== f; }); };
   assert.ok(site.problems(without("shared/zsa-base.css")).some(function (p) { return /refers to \.\.\/shared\/zsa-base\.css/.test(p); }));
   assert.ok(site.problems(without("act/fonts/AtkinsonHyperlegible-Bold.woff2")).some(function (p) { return /^act\/act\.css refers to/.test(p); }));
   assert.ok(site.problems(without("gas-lab/index.html")).indexOf("sitemap.xml lists gas-lab/, which is not published") >= 0);
+  assert.ok(site.problems(without("shared/icons/icon-512.png")).indexOf("manifest.json lists the icon shared/icons/icon-512.png, which is not published") >= 0);
 });
 
 test("references resolve folders, parent paths and queries, and skip outside addresses", function () {
@@ -66,6 +72,9 @@ test("the build copies exactly the published files", function () {
     assert.deepEqual(copied.filter(function (f) { return f !== site.MARKER; }).sort(), published);
     assert.ok(copied.indexOf(site.MARKER) >= 0, "the build leaves its marker");
     assert.equal(fs.readFileSync(path.join(dir, "gas-lab/index.html"), "utf8"), fs.readFileSync(path.join(__dirname, "../../gas-lab/index.html"), "utf8"));
+    // The service worker goes out with its offline bundle table written in (tests/unit/offline.test.js).
+    assert.equal(fs.readFileSync(path.join(dir, "sw.js"), "utf8"), site.serviceWorker(published));
+    assert.doesNotMatch(fs.readFileSync(path.join(dir, "sw.js"), "utf8"), /var BUNDLES = null;/);
   } finally {
     fs.rmSync(dir, {recursive: true, force: true});
   }

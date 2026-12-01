@@ -1,0 +1,372 @@
+// Offline use: the page tags (tools/build-offline.js), the install manifests, the offline bundles, and the service
+// worker itself. The worker runs here as published (sw.js with the bundle table tools/build-site.js writes in), in a
+// sandbox with a fake network that serves the repository's files, fake caches and fake pages.
+"use strict";
+var test = require("node:test");
+var assert = require("node:assert/strict");
+var fs = require("fs");
+var path = require("path");
+var vm = require("vm");
+var site = require("../../tools/build-site.js");
+var offline = require("../../tools/build-offline.js");
+
+var ROOT = path.join(__dirname, "..", "..");
+var ORIGIN = "https://activities.zornscience.org/";
+var published = site.siteFiles();
+var table = offline.bundles(published);
+function read(f) { return fs.readFileSync(path.join(ROOT, f), "utf8"); }
+
+test("every published page has the manifest link and the offline script, at its own version", function () {
+  var pages = offline.pages(published);
+  assert.ok(pages.length >= 90, pages.length + " pages");
+  pages.forEach(function (f) {
+    var html = read(f), up = f === "index.html" ? "" : "../";
+    assert.equal(offline.build(f, html), html, f + " is up to date (run node tools/build-offline.js)");
+    assert.equal((html.match(/<link rel="manifest"/g) || []).length, 1, f + " has one manifest link");
+    assert.ok(html.indexOf('<link rel="manifest" href="' + up + 'manifest.json">') >= 0, f + " manifest link");
+    var version = (html.match(/<meta name="zsa-version" content="([\d.]+)">/) || [])[1] || offline.OFFLINE_VERSION;
+    var tag = '<script src="' + up + 'shared/zsa-offline.js?v=' + version + '" defer></script>';
+    assert.equal(html.split(tag).length, 2, f + " has the offline script once");
+    // Only the "About this activity" style sheet (tools/build-about.js) or, on the landing page, home-lang.js with
+    // its template (which must close the head) may follow it.
+    var rest = html.slice(html.indexOf(tag) + tag.length, html.indexOf("</head>")).trim();
+    assert.match(rest, /^(|<link rel="stylesheet" href="\.\.\/shared\/zsa-about\.css\?v=[\d.]+">|<template id="zsa-home-es"><script src="home-es\.js\?v=[\d.]+"><\/script><\/template>\n<script src="home-lang\.js\?v=[\d.]+"><\/script>)$/, f + " offline script at the end of the head");
+  });
+  // The starter template, so a new activity starts with them.
+  var starter = read("templates/starter/index.html");
+  assert.match(starter, /<link rel="manifest" href="\.\.\/\.\.\/manifest\.json">/);
+  assert.match(starter, /<script src="\.\.\/\.\.\/shared\/zsa-offline\.js\?v=1\.1\.0" defer><\/script>/);
+});
+
+test("the offline tags and tools/build-about.js agree on every page (neither undoes the other)", function () {
+  var about = require("../../tools/build-about.js");
+  offline.pages(published).forEach(function (f) {
+    var html = read(f);
+    if (html.indexOf("zsa-about.css") < 0) return; // pages without the About section
+    assert.equal(about.build(html, f.split("/")[0]), html, f + " (tools/build-about.js)");
+    assert.equal(offline.build(f, html), html, f + " (tools/build-offline.js)");
+  });
+  var sample = '<html><head><title>x</title><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head></html>';
+  assert.equal(offline.build("lab/index.html", sample), '<html><head><title>x</title><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head></html>');
+});
+
+test("writing the tags twice changes nothing, and old tags are replaced, not repeated", function () {
+  var html = '<html><head><meta name="zsa-version" content="2.0.0"><link rel="manifest" href="old.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><title>x</title></head><body></body></html>';
+  var once = offline.build("lab/index.html", html);
+  assert.equal(offline.build("lab/index.html", once), once);
+  assert.equal(once, '<html><head><meta name="zsa-version" content="2.0.0"><title>x</title><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=2.0.0" defer></script></head><body></body></html>');
+});
+
+test("the install manifests: English and Mexican Spanish, one app, icons that exist at their sizes", function () {
+  var en = JSON.parse(read("manifest.json")), es = JSON.parse(read("manifest-es.json"));
+  assert.equal(en.name, "ZornScience Practice Activities");
+  // "Practice Activities" is "Actividades de práctica" in Style Kit section 5.
+  assert.equal(es.name, "Actividades de práctica de ZornScience");
+  assert.equal(en.lang, "en"); assert.equal(es.lang, "es-MX");
+  assert.equal(en.start_url, "./"); assert.equal(es.start_url, "./?lang=es");
+  assert.equal(en.id, es.id, "both languages install the same app");
+  ["short_name", "scope", "display", "background_color", "theme_color", "icons"].forEach(function (k) { assert.deepEqual(en[k], es[k], k); });
+  var home = read("index.html").match(/<meta name="description" content="([^"]*)" data-zsa-es="([^"]*)">/);
+  assert.equal(en.description, home[1]); assert.equal(es.description, home[2]);
+  [read("manifest.json"), read("manifest-es.json")].forEach(function (text) { assert.doesNotMatch(text, /[\u2013\u2014]/, "no en or em dashes"); });
+  var purposes = {};
+  en.icons.forEach(function (icon) {
+    assert.ok(published.indexOf(icon.src) >= 0, icon.src + " is published");
+    var png = fs.readFileSync(path.join(ROOT, icon.src));
+    assert.equal(png.toString("latin1", 1, 4), "PNG", icon.src);
+    assert.equal(png.readUInt32BE(16) + "x" + png.readUInt32BE(20), icon.sizes, icon.src);
+    purposes[icon.purpose + " " + icon.sizes] = true;
+  });
+  // Chrome installs a web app only with 192 and 512 pixel icons; Android and ChromeOS crop a maskable one.
+  assert.deepEqual(Object.keys(purposes).sort(), ["any 192x192", "any 512x512", "maskable 512x512"]);
+});
+
+test("the bundles: shared, home and one per activity folder, holding every file its pages need", function () {
+  var pages = offline.pages(published);
+  assert.deepEqual(Object.keys(table).slice(0, 2), ["shared", "home"]);
+  assert.equal(Object.keys(table).length, pages.length + 1, "shared plus one bundle per page");
+  var inBundle = {};
+  Object.keys(table).forEach(function (name) {
+    assert.match(table[name].hash, /^[0-9a-f]{16}$/, name);
+    Object.keys(table[name].files).forEach(function (f) {
+      assert.ok(published.indexOf(f) >= 0, name + " lists " + f + ", which is published");
+      assert.equal(table[name].files[f], offline.sum(fs.readFileSync(path.join(ROOT, f))), f + " sum");
+      inBundle[f] = true;
+    });
+  });
+  // Every published file is in a bundle, except what no page loads (the worker itself, the manifests, the install
+  // icons, and the files for crawlers and the domain).
+  var outside = published.filter(function (f) { return !inBundle[f]; });
+  assert.deepEqual(outside, ["CNAME", "manifest-es.json", "manifest.json", "robots.txt", "shared/icons/icon-192.png",
+    "shared/icons/icon-512.png", "shared/icons/icon-maskable-512.png", "sitemap.xml", "sw.js"]);
+  // Each page, and each style sheet it uses, finds every file it loads in its own bundle or in shared.
+  pages.forEach(function (p) {
+    var name = offline.bundleOf(p), files = table[name].files;
+    Object.keys(files).filter(function (f) { return /\.(html|css)$/.test(f); }).forEach(function (f) {
+      site.references(f, read(f)).forEach(function (r) {
+        if (/\.html$/.test(r.target)) return; // a link to another page
+        if (/^manifest(-es)?\.json$/.test(r.target)) return; // read by the browser when installing, not by the page
+        assert.ok(files[r.target] || table.shared.files[r.target], name + ": " + f + " loads " + r.address + ", which is in neither bundle");
+      });
+    });
+  });
+  // Files loaded on demand by script, and style sheets borrowed from another folder.
+  ["act/bank-english.js", "act/bank-math.js", "act/bank-reading.js", "act/bank-science.js"].forEach(function (f) { assert.ok(table.act.files[f], f); });
+  ["act-question-generator/bank-english.js", "act-question-generator/bank-math.js", "act-question-generator/bank-science.js"].forEach(function (f) {
+    assert.ok(table["act-question-generator"].files[f], f);
+  });
+  assert.ok(table.home.files["home-es.js"], "the landing page Spanish");
+  assert.ok(table["iodine-clock-lab"].files["equilibrium-lab/lab.css"]);
+  assert.ok(table["polyatomic-ion-trainer"].files["ionic-reactions/activity.css"]);
+  ["shared/zsa-codes.js", "shared/zsa-labcheck.js", "shared/zsa-i18n.js", "shared/zsa-offline.js", "shared/fonts/InterVariable.woff2", "favicon.png"]
+    .forEach(function (f) { assert.ok(table.shared.files[f], f); });
+});
+
+test("the published sw.js is the repository's with the bundle table written in", function () {
+  var source = read("sw.js"), out = site.serviceWorker(published);
+  assert.match(source, /^ {2}var BUNDLES = null;/m);
+  var written = out.match(/^ {2}var BUNDLES = (\{\n[\s\S]*?\n {2}\});$/m);
+  assert.ok(written, "the table is written in");
+  assert.deepEqual(JSON.parse(written[1]), table);
+  assert.equal(out.replace(written[0], "  var BUNDLES = null; // tools/build-site.js replaces this line"), source, "nothing else changes");
+  new vm.Script(out, {filename: "sw.js (published)"});
+});
+
+// A fake browser for the worker: a network serving the repository (or offline), caches, and open pages.
+function browser(opts) {
+  opts = opts || {};
+  var handlers = {}, stores = new Map(), net = {online: true, requests: [], body: {}};
+  function key(url) { return String(url); }
+  function cacheOf(map) {
+    return {
+      match: function (url) { var r = map.get(key(url.url || url)); return Promise.resolve(r ? r.clone() : undefined); },
+      put: function (url, res) { map.set(key(url.url || url), res.clone()); return Promise.resolve(); },
+      keys: function () { return Promise.resolve(Array.from(map.keys())); }
+    };
+  }
+  var caches = {
+    has: function (n) { return Promise.resolve(stores.has(n)); },
+    open: function (n) { if (!stores.has(n)) stores.set(n, new Map()); return Promise.resolve(cacheOf(stores.get(n))); },
+    keys: function () { return Promise.resolve(Array.from(stores.keys())); },
+    delete: function (n) { return Promise.resolve(stores.delete(n)); },
+    match: function (url) {
+      for (var m of stores.values()) { var r = m.get(key(url)); if (r) return Promise.resolve(r.clone()); }
+      return Promise.resolve(undefined);
+    }
+  };
+  function fakeFetch(request) {
+    var url = new URL(request.url || request);
+    net.requests.push(url.href);
+    if (!net.online) return Promise.reject(new TypeError("Failed to fetch"));
+    if (url.origin + "/" !== ORIGIN) return Promise.resolve(new Response("elsewhere"));
+    var file = decodeURIComponent(url.pathname.slice(1));
+    if (file === "" || file.slice(-1) === "/") file += "index.html";
+    if (Object.prototype.hasOwnProperty.call(net.body, file)) return Promise.resolve(new Response(net.body[file]));
+    if (published.indexOf(file) < 0) return Promise.resolve(new Response("Not found", {status: 404}));
+    return Promise.resolve(new Response(fs.readFileSync(path.join(ROOT, file))));
+  }
+  var clients = (opts.pages || []).map(function (p) { return {url: ORIGIN + p}; });
+  var self = {
+    registration: {scope: ORIGIN},
+    addEventListener: function (type, fn) { handlers[type] = fn; },
+    skipWaiting: function () { return Promise.resolve(); },
+    clients: {matchAll: function () { return Promise.resolve(clients); }, claim: function () { return Promise.resolve(); }}
+  };
+  var context = vm.createContext({self: self, caches: caches, fetch: fakeFetch, Request: Request, Response: Response, URL: URL, crypto: globalThis.crypto});
+  vm.runInContext(opts.source || site.serviceWorker(published), context, {filename: "sw.js"});
+  function lifecycle(type) {
+    var wait = Promise.resolve();
+    handlers[type]({waitUntil: function (p) { wait = p; }});
+    return wait;
+  }
+  // A request to the worker: {responded: false} when it steps aside, else the response (or the error).
+  function request(address, mode) {
+    var responded = null, later = [];
+    handlers.fetch({request: {url: new URL(address, ORIGIN).href, method: "GET", mode: mode || "no-cors"},
+      respondWith: function (p) { responded = p; }, waitUntil: function (p) { later.push(p); }});
+    if (!responded) return Promise.all(later).then(function () { return {responded: false}; });
+    return Promise.resolve(responded).then(function (res) { return Promise.all(later).then(function () { return res; }); },
+      function (error) { return Promise.all(later).then(function () { return {error: error}; }); });
+  }
+  // A message from an open page.
+  function message(data, address) {
+    var wait = Promise.resolve();
+    handlers.message({data: data, source: address === undefined ? null : {url: new URL(address, ORIGIN).href}, waitUntil: function (p) { wait = p; }});
+    return wait;
+  }
+  return {stores: stores, net: net, install: function () { return lifecycle("install"); }, activate: function () { return lifecycle("activate"); },
+    request: request, message: message, clients: clients, handlers: handlers};
+}
+function cacheName(name) { return "zsa-offline-" + name + "-" + table[name].hash; }
+function marked(b, name) { var m = b.stores.get(cacheName(name)); return !!m && m.has(ORIGIN + "zsa-offline-complete"); }
+
+test("first visit: installing stores shared, home (the installed app's start page) and the open lab's bundle, and nothing else", async function () {
+  var b = browser({pages: ["pendulum-lab/?lang=es&check=1"]});
+  await b.install(); await b.activate();
+  assert.deepEqual(Array.from(b.stores.keys()).sort(), [cacheName("home"), cacheName("pendulum-lab"), cacheName("shared")].sort());
+  assert.ok(marked(b, "shared") && marked(b, "home") && marked(b, "pendulum-lab"));
+  // The app installed from this lab launches offline in either language (both manifests start on the landing page).
+  b.net.online = false;
+  for (var start of ["", "?lang=es"]) assert.equal(await (await b.request(start, "navigate")).text(), read("index.html"), "start page " + (start || "./"));
+  assert.equal(b.stores.get(cacheName("pendulum-lab")).size, Object.keys(table["pendulum-lab"].files).length + 1);
+  // Every download skips the HTTP cache and goes to this site only.
+  assert.ok(b.net.requests.every(function (u) { return u.indexOf(ORIGIN) === 0; }));
+});
+
+test("offline: the stored lab opens in English and Spanish with its Lab check files, and the rest goes to the network", async function () {
+  var b = browser({pages: ["pendulum-lab/"]});
+  await b.install(); await b.activate();
+  b.net.online = false; b.net.requests.length = 0;
+  for (var address of ["pendulum-lab/", "pendulum-lab/?lang=es", "pendulum-lab/index.html?check=1&embed=1"]) {
+    var page = await b.request(address, "navigate");
+    assert.equal(await page.text(), read("pendulum-lab/index.html"), address);
+  }
+  for (var file of ["pendulum-lab/labcheck.js?v=1.3.1", "pendulum-lab/data.js?v=1.3.1", "shared/zsa-codes.js?v=1.3.1", "shared/zsa-labcheck.js?v=1.3.1",
+    "shared/zsa-i18n.js?v=1.3.1", "shared/fonts/InterVariable.woff2", "favicon.png"]) {
+    var res = await b.request(file);
+    assert.equal(Buffer.from(await res.arrayBuffer()).compare(fs.readFileSync(path.join(ROOT, file.split("?")[0]))), 0, file);
+  }
+  assert.deepEqual(b.net.requests, [], "nothing went to the network");
+  // A lab never opened is not stored: offline, it fails as it would without the worker.
+  assert.ok((await b.request("act/", "navigate")).error);
+  // Other origins, other methods and files the site does not publish pass straight through.
+  assert.deepEqual(await b.request("https://zornscience.org/wp-json/zsa/v1/history"), {responded: false});
+  assert.deepEqual(await b.request("sitemap.xml"), {responded: false});
+  assert.deepEqual(await b.request("pendulum-lab/README.md"), {responded: false});
+  assert.deepEqual(await b.request("pendulum-lab/%E0%A4%A"), {responded: false}, "a malformed address");
+});
+
+test("online: a stored file comes from the cache first, and opening another page stores its bundle", async function () {
+  var b = browser({pages: ["pendulum-lab/"]});
+  await b.install(); await b.activate();
+  b.net.requests.length = 0;
+  await b.request("pendulum-lab/lab.js?v=1.3.1");
+  assert.deepEqual(b.net.requests, [], "cache first");
+  var res = await b.request("act/?lang=es", "navigate");
+  assert.equal(await res.text(), read("act/index.html"));
+  assert.ok(marked(b, "act"), "the ACT bundle is stored after the visit");
+  assert.ok(b.stores.get(cacheName("act")).has(ORIGIN + "act/bank-science.js"), "with the question banks it loads later");
+  b.net.online = false;
+  assert.equal(await (await b.request("act/bank-science.js?v=1.11.4")).text(), read("act/bank-science.js"));
+  // A folder address without its slash goes to the slash, as the server would send it.
+  var moved = await b.request("act?lang=es", "navigate");
+  assert.equal(moved.status, 301); assert.equal(moved.headers.get("Location"), ORIGIN + "act/?lang=es");
+});
+
+test("a page that opened before the worker took over asks it to store its bundle", async function () {
+  // The worker installed while another page was open; the student is now on a lab it did not see.
+  var b = browser({pages: ["act-science/"]});
+  await b.install(); await b.activate();
+  assert.ok(!b.stores.has(cacheName("act")));
+  await b.message("zsa-offline:store", "act/#science");
+  assert.ok(marked(b, "act"), "stored on the page's request");
+  // Other messages, other origins and pages outside a bundle are ignored.
+  await b.message("something else", "titration-lab/");
+  await b.message("zsa-offline:store", "https://zornscience.org/titration-lab/");
+  await b.message("zsa-offline:store");
+  assert.ok(!b.stores.has(cacheName("titration-lab")));
+});
+
+test("a cache cut short (no marker) is never read: the file comes from the network", async function () {
+  var b = browser({pages: []});
+  b.stores.set(cacheName("pendulum-lab"), new Map([[ORIGIN + "pendulum-lab/index.html", new Response("half-written copy")]]));
+  b.net.requests.length = 0;
+  var res = await b.request("pendulum-lab/lab.js?v=1.3.1");
+  assert.equal(await res.text(), read("pendulum-lab/lab.js"));
+  var page = await b.request("pendulum-lab/", "navigate");
+  assert.equal(await page.text(), read("pendulum-lab/index.html"), "not the half-written copy");
+  assert.ok(b.net.requests.indexOf(ORIGIN + "pendulum-lab/") >= 0, "asked the network");
+  assert.ok(marked(b, "pendulum-lab"), "and the visit stores it whole");
+});
+
+test("a download that does not match this version stores nothing for that bundle", async function () {
+  var b = browser({pages: ["hookes-law-lab/"]});
+  b.net.body["hookes-law-lab/labcheck.js"] = "an older copy still on the server";
+  await b.install(); await b.activate();
+  assert.ok(marked(b, "shared"));
+  assert.ok(!b.stores.has(cacheName("hookes-law-lab")), "no half-stored bundle");
+  delete b.net.body["hookes-law-lab/labcheck.js"];
+  await b.request("hookes-law-lab/", "navigate");
+  assert.ok(marked(b, "hookes-law-lab"), "the next visit stores it");
+});
+
+test("install fails when the shared bundle cannot be stored, so a broken update never takes over", async function () {
+  var b = browser({pages: ["pendulum-lab/"]});
+  b.net.body["shared/zsa-codes.js"] = "truncated";
+  await assert.rejects(b.install());
+});
+
+test("an update refreshes the bundles this browser kept, then removes their old caches", async function () {
+  var b = browser({pages: []});
+  var old = "zsa-offline-pendulum-lab-0123456789abcdef", gone = "zsa-offline-retired-lab-0123456789abcdef";
+  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")]]));
+  b.stores.set(gone, new Map());
+  b.stores.set("someone-else", new Map());
+  await b.install();
+  assert.ok(marked(b, "pendulum-lab"), "the kept lab is refreshed while the old worker still serves");
+  assert.ok(b.stores.has(old), "the old copy stays until this worker takes over: the previous worker still reads it");
+  await b.activate();
+  assert.ok(!b.stores.has(old), "old version removed"); assert.ok(!b.stores.has(gone), "removed lab's cache removed");
+  assert.ok(b.stores.has("someone-else"), "caches the worker did not make stay");
+});
+
+test("an update that cannot refresh a lab keeps the old copy for offline use", async function () {
+  var b = browser({pages: []});
+  var old = "zsa-offline-pendulum-lab-0123456789abcdef";
+  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")]]));
+  b.net.body["pendulum-lab/lab.js"] = "mid-deploy";
+  await b.install(); await b.activate();
+  assert.ok(b.stores.has(old), "kept");
+  b.net.online = false;
+  assert.equal(await (await b.request("pendulum-lab/?lang=es", "navigate")).text(), "old page");
+  // Back online and fixed: the next visit stores the new version and drops the old one.
+  b.net.online = true; delete b.net.body["pendulum-lab/lab.js"];
+  await b.request("pendulum-lab/", "navigate");
+  assert.ok(marked(b, "pendulum-lab")); assert.ok(!b.stores.has(old));
+});
+
+test("in the repository (no table) the worker stores nothing and has no fetch listener, so the browser skips it", async function () {
+  var b = browser({pages: ["pendulum-lab/"], source: read("sw.js")});
+  await b.install(); await b.activate();
+  assert.equal(b.stores.size, 0);
+  assert.equal(b.handlers.fetch, undefined);
+  await b.message("zsa-offline:store", "pendulum-lab/");
+  assert.equal(b.stores.size, 0);
+});
+
+test("the page script registers the worker at the site root, asks it to store the page, and follows the page language for the manifest", async function () {
+  var src = read("shared/zsa-offline.js");
+  function run(lang, opts) {
+    opts = opts || {};
+    var registered = [], observers = [], posted = [];
+    var link = {href: "https://activities.zornscience.org/manifest.json"};
+    var doc = {currentScript: {src: "https://activities.zornscience.org/shared/zsa-offline.js?v=1.3.1"},
+      documentElement: {lang: lang}, querySelector: function () { return link; }};
+    var nav = opts.noWorker ? {} : {serviceWorker: {
+      register: function (url, o) { registered.push([url, o.scope]); return opts.reject ? Promise.reject(new Error("blocked")) : Promise.resolve(); },
+      ready: Promise.resolve({active: {postMessage: function (m) { posted.push(m); }}})}};
+    var win = {};
+    win.self = win; win.top = opts.framed ? {} : win;
+    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL, window: win,
+      MutationObserver: function (fn) { this.observe = function () { observers.push(fn); }; }});
+    vm.runInContext(src, ctx);
+    return {registered: registered, link: link, doc: doc, observers: observers, posted: posted};
+  }
+  var en = run("en");
+  assert.deepEqual(en.registered, [["https://activities.zornscience.org/sw.js", "https://activities.zornscience.org/"]]);
+  await new Promise(function (resolve) { setTimeout(resolve, 0); });
+  assert.deepEqual(en.posted, ["zsa-offline:store"]);
+  assert.equal(en.link.href, "https://activities.zornscience.org/manifest.json");
+  var es = run("es-MX");
+  assert.equal(es.link.href, "https://activities.zornscience.org/manifest-es.json");
+  // Switching language in place updates it.
+  es.doc.documentElement.lang = "en"; es.observers.forEach(function (fn) { fn(); });
+  assert.equal(es.link.href, "https://activities.zornscience.org/manifest.json");
+  assert.deepEqual(run("en", {noWorker: true}).registered, []);
+  // In a frame (embedded in a lesson) it registers nothing: offline there would need the host page offline too.
+  var framed = run("en", {framed: true});
+  assert.deepEqual(framed.registered, []);
+  await new Promise(function (resolve) { setTimeout(resolve, 0); });
+  assert.deepEqual(framed.posted, []);
+  assert.doesNotThrow(function () { run("en", {reject: true}); });
+});

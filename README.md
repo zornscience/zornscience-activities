@@ -1,6 +1,6 @@
 # ZornScience Activities
 
-Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking, no outside requests.
+Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking, no outside requests. Each activity works offline after one online visit (see [Offline use](#offline-use)).
 
 A full round ends with a completion code that students paste into Google Classroom; teachers check codes at `/check/`. See [TEACHERS.md](TEACHERS.md) for teachers and [shared/README.md](shared/README.md#completion-codes) for the code format.
 
@@ -16,6 +16,8 @@ favicon.png                ZornScience logo, the landing page icon
 .nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
 sitemap.xml                every listed page in English and Spanish with hreflang alternates (built by tools/build-seo.js)
 robots.txt                 points crawlers to sitemap.xml and keeps them out of development folders (built by tools/build-seo.js)
+manifest.json, manifest-es.json  install manifests (English and Mexican Spanish); shared/zsa-offline.js points each page at the one for its language
+sw.js                      the offline service worker (cache first); its bundle table is written into the published copy by tools/build-site.js
 shared/
   README.md                the activity engine and how to make a new activity
   zsa-base.css             design tokens and shared components (scoped to .zsa)
@@ -27,6 +29,8 @@ shared/
   zsa-embed.js             ?embed=1 mode and zsa:resize messages
   zsa-formula.js           typed equations for practice questions, read as algebra (used by Rearranging Equations Practice)
   zsa-codes.js             completion codes: activity registry, writing and reading codes
+  zsa-offline.js           on every page: registers sw.js, asks it to store the page's bundle, and picks the install manifest for the page language
+  icons/                   install icons (192 and 512 pixels, and a maskable 512), made from the ZornScience logo
   zsa-about.css            styles for "About this activity" on each activity page (a short intro and related lesson links, written into the page)
   fonts/InterVariable.woff2, Inter-OFL.txt
 ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.5 (element card with a Bohr model that follows each step, and a progress track)
@@ -128,7 +132,8 @@ tools/build-about.js       writes each page's "About this activity" section, wit
 tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js (Node only; --check only checks)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
-tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools (Node only)
+tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools; writes the offline bundle table into the published sw.js (Node only)
+tools/build-offline.js     writes the manifest link and offline script into every page's head (--check only checks), works out the offline bundles, and reports their sizes (--report) (Node only)
 .github/workflows/deploy.yml  publishes _site to GitHub Pages on every push to main, once the tests (test.yml) and a smoke check of the built site (tools/smoke-site.js) pass on that revision
 tests/                     automated tests (development only; see TESTING.md)
 package.json               test tooling only; the site has no dependencies
@@ -140,6 +145,26 @@ package.json               test tooling only; the site has no dependencies
    Do not deploy straight from the branch (`main`, `/ (root)`): that publishes everything in the repository, including tests, tools, teacher notes and the lab check briefs in `claude/`. The lab check answer keys (`*-key*.pdf`) are kept out of the repository altogether (`.gitignore`, and `tests/unit/site-build.test.js` fails if one is tracked).
 2. Optional custom domain: add a `CNAME` file containing `activities.zornscience.org` only after the DNS record exists (see below). Without it, the site is served at `https://<username>.github.io/zornscience-activities/`.
 3. DNS for the custom domain: one CNAME record, host `activities`, value `<username>.github.io`. Then turn on "Enforce HTTPS" in Pages settings.
+
+## Offline use
+
+The site is an installable web app that works offline. Every page loads `shared/zsa-offline.js`, which registers the service worker `sw.js` at the site root. The worker is cache first and works in bundles (`tools/build-offline.js`):
+
+- **shared**: the shared engine, styles, Inter font and favicon (332 KB), stored on any visit.
+- **home**: the landing page (103 KB), also stored on any visit, because the installed app opens on it.
+- **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
+
+Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
+
+How it stays correct:
+
+- `tools/build-site.js` writes the bundle table (each file's SHA-256 start, and a hash per bundle) into the published `sw.js`, so nothing is kept up to date by hand. In the repository the table is `null` and the worker does nothing.
+- A download that does not match its sum is not stored, so a deploy still spreading never leaves a mixed version in the cache.
+- A deploy changes `sw.js`, so the browser installs the new worker on the next online visit. It refreshes each bundle the browser had kept (only changed bundles download again) and then removes the old caches. Cache first means the page open at that moment came from the old cache, so a change shows from the following visit.
+- The worker never touches another origin, so the ACT practice history calls to zornscience.org pass straight through.
+- A page shown in a frame (embedded in a zornscience.org lesson, `?embed=1`) does not register the worker: it could only work offline if the host page did, and browsers keep a framed site's storage separate.
+
+To turn offline use off, publish an `sw.js` whose install calls `self.registration.unregister()` and whose activate deletes the `zsa-offline-` caches; removing `sw.js` alone leaves installed workers serving their caches.
 
 ## Adding an activity
 

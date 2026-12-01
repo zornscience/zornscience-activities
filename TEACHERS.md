@@ -101,6 +101,8 @@ Only a full mixed round gives a code. Practicing one chosen element, compound, q
 
 If copying does not work on a device, the code is selected so the student can press Ctrl+C (Command+C on a Mac), or they can type it. Lowercase and missing hyphens are fine, and the letters I, L and O are read as 1, 1 and 0.
 
+**Without internet.** Each activity works offline, Lab check and completion code included, once it has been opened online on that device and browser. Before a day without internet (a field trip, a Chromebook going home), have students open each activity they will need once at school, in either language; both languages then work offline. An activity they never opened online will not load offline. Students paste their codes into Classroom when they are back online. The code checker also works offline once you have opened it online.
+
 ## 3. Check the codes
 
 1. Open https://activities.zornscience.org/check/ (also linked under "For teachers" on the activities home page).

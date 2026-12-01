@@ -120,7 +120,7 @@ test("equilibrium residuals and dilution, buffer and solubility trends are consi
 test("unit markup, models and reference preserve the shared engine contract", () => {
   const html=fs.readFileSync("apchem-unit8-practice/index.html","utf8");
   assert.match(html,/data-zsa-activity="apchem-unit8-practice" data-zsa-practice="zsa-u8"/);
-  assert.deepEqual([...html.matchAll(/<script src="([^?]+)[^"]*" defer>/g)].map(m=>m[1]),["../shared/zsa-embed.js","../shared/zsa-i18n.js","data.js","../shared/zsa-practice-model.js","../shared/zsa-practice.js","../shared/zsa-header.js"]);
+  assert.deepEqual([...html.matchAll(/<script src="([^?]+)[^"]*" defer>/g)].map(m=>m[1]),["../shared/zsa-embed.js","../shared/zsa-i18n.js","data.js","../shared/zsa-practice-model.js","../shared/zsa-practice.js","../shared/zsa-header.js","../shared/zsa-offline.js"]);
   for(const flag of ["curve","species"]) {assert.match(html,new RegExp(`data-zsa-practice-visual="${flag}" hidden`));assert.ok(bank.questions.some(q=>q[flag]));}
   for(const key of ["Kw =", "pH = −log", "pOH = −log", "pH + pOH = 14.00", "Ka × Kb = Kw", "pKa = −log Ka", "pH = pKa + log", "Percent ionization", "1.80 × 10<sup>−5</sup>", "6.8 × 10<sup>−4</sup>", "1.0 × 10<sup>−3</sup>","5.6 × 10<sup>−10</sup>"]) assert.ok(html.includes(key),key);
   const css=fs.readFileSync("apchem-unit8-practice/diagrams.css","utf8");
