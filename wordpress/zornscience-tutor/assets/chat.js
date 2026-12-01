@@ -60,6 +60,7 @@
       bestVoice: ' (best on this device)',
       voiceSample: "Hi! This is how I'll sound when I read my replies.",
       photoReady: 'Photo ready to send',
+      photoPreparing: 'Your photo is still being prepared. Send again in a moment.',
       photoAttached: 'Photo attached',
       removePhoto: 'Remove photo',
       photoYouShared: 'Photo you shared',
@@ -128,6 +129,7 @@
       bestVoice: ' (la mejor en este dispositivo)',
       voiceSample: '¡Hola! Así voy a sonar cuando lea mis respuestas.',
       photoReady: 'Foto lista para enviar',
+      photoPreparing: 'Tu foto todavía se está preparando. Envía de nuevo en un momento.',
       photoAttached: 'Foto adjunta',
       removePhoto: 'Quitar foto',
       photoYouShared: 'Foto que compartiste',
@@ -627,6 +629,11 @@
     var typingRow = null;
     var status = root.querySelector('[data-zst-status]');
     var pendingImage = null;
+    // Photos are decoded asynchronously. Each selection takes the next number, and New chat, Remove and a newer
+    // selection invalidate it, so a decode that finishes late cannot put an old photo back. preparing is true while the
+    // newest selection is still being decoded.
+    var attachSeq = 0;
+    var preparing = false;
     var listening = false;
 
     function welcomeText() {
@@ -758,6 +765,8 @@
     /* ----- Photo attach ----- */
 
     function clearImage() {
+      attachSeq++;
+      preparing = false;
       pendingImage = null;
       preview.hidden = true;
       preview.innerHTML = '';
@@ -783,6 +792,26 @@
       preview.hidden = false;
     }
 
+    // Decodes a chosen or pasted photo and attaches it, unless the student has reset, removed or replaced it meanwhile.
+    function attachFile(file, onFail) {
+      var seq = ++attachSeq;
+      preparing = true;
+      pendingImage = null;
+      preview.hidden = true;
+      preview.innerHTML = '';
+      shrinkImage(file, T).then(function (img) {
+        if (seq !== attachSeq) return;
+        preparing = false;
+        pendingImage = img;
+        showPreview(img);
+        input.focus();
+      }).catch(function (err) {
+        if (seq !== attachSeq) return;
+        clearImage();
+        onFail(err);
+      });
+    }
+
     if (CFG.images && attachBtn && fileInput) {
       attachBtn.innerHTML = ICONS.camera;
       attachBtn.hidden = false;
@@ -792,14 +821,7 @@
       fileInput.addEventListener('change', function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
-        shrinkImage(file, T).then(function (img) {
-          pendingImage = img;
-          showPreview(img);
-          input.focus();
-        }).catch(function (err) {
-          clearImage();
-          addBubble('bot', err.message, 'zst-error');
-        });
+        attachFile(file, function (err) { addBubble('bot', err.message, 'zst-error'); });
       });
     }
 
@@ -1388,6 +1410,12 @@
       text = (text || '').trim();
       if (busy) return;
       var usedDefault = false;
+      // A photo still being decoded would be left out of the question without a word: wait for it instead.
+      if (preparing) {
+        say(T('photoPreparing'));
+        addBubble('bot', T('photoPreparing'), 'zst-error');
+        return;
+      }
       if (!text && pendingImage) {
         text = T('photoDefault');
         usedDefault = true;
@@ -1436,7 +1464,7 @@
           input.value = usedDefault ? '' : text;
           autosize();
         }
-        if (image && keepImage) {
+        if (image && keepImage && !pendingImage && !preparing) {
           pendingImage = image;
           showPreview(image);
         }
@@ -1537,10 +1565,7 @@
           var f = items[i].getAsFile();
           if (f) {
             e.preventDefault();
-            shrinkImage(f, T).then(function (img) {
-              pendingImage = img;
-              showPreview(img);
-            }).catch(function () { /* ignore */ });
+            attachFile(f, function () { /* ignore */ });
           }
           break;
         }

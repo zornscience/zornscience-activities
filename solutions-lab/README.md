@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.1.0
+Version: 1.1.1
+
+Version 1.1.1 checks only the instrument in use when transferring V₁: a leftover bad graduated-cylinder reading no longer blocks a volumetric pipet, the hidden cylinder field is disabled, and a V₁ that cannot be used says so in the status line.
 
 Version 1.1.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `SOLC`, registry id 37 in `shared/zsa-codes.js`, an extended id, so its codes are two characters longer). `?check=1` opens it; without it the Lab check is a closed section below the Data table and the lab works as before. Set up the lab picks the tab and puts the question's solute, flask, stock, pipet, mass or temperature in the controls, then starts that tab over (through the `zsa-sl:request-lab` event in `lab.js`, which also hands over the readouts' number formats); the student still tares, weighs, transfers, fills and mixes, or adds solute and moves the Temperature slider, then reads the lab's own readouts. `labcheck.js` fills every number in the questions from `chem.js` (the `zsa-sl:request-model` event) for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish, and avoid every Challenge answer. The brief is `claude/solutions-check-questions-brief.md`; there is no printed Lab check sheet yet. The rest of the lab, its science and its Challenges are unchanged.
 

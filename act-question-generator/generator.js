@@ -3,7 +3,7 @@
   var root = document.querySelector('[data-zsa-activity="act-question-generator"]');
   // Each subject's questions are in their own file (bank-english.js, bank-math.js, bank-science.js), loaded the
   // first time the subject is chosen. A loaded file answers this event once with its subject and questions.
-  var bank = {english: null, math: null, science: null}, createDeck, loading = {};
+  var bank = {english: null, math: null, science: null}, createDeck, loading = {}, LOAD_DEADLINE = 20000;
   function receive(name, questions) { if (Object.prototype.hasOwnProperty.call(bank, name)) bank[name] = questions; }
   root.dispatchEvent(new CustomEvent("zsa-generator-deck", {detail: {receive: function (factory) { createDeck = factory; }}}));
   var deck = createDeck(bank);
@@ -13,8 +13,16 @@
     if (bank[name]) { done(true); return; }
     if (loading[name]) { loading[name].push(done); return; }
     loading[name] = [done];
-    var script = document.createElement('script');
-    function finish() {
+    var script = document.createElement('script'), settled = false, timer;
+    // A file that never answers must not leave the subject stuck on "Loading": after the deadline it counts as failed,
+    // so the subject button can ask again. A late answer from the abandoned request is ignored.
+    function finish(timedOut) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      script.removeEventListener('load', finish);
+      script.removeEventListener('error', finish);
+      if (timedOut === true) { script.remove(); var abandoned = loading[name]; delete loading[name]; abandoned.forEach(function (callback) { callback(false); }); return; }
       root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: receive}}));
       script.remove();
       var waiting = loading[name];
@@ -24,6 +32,7 @@
     script.addEventListener('load', finish);
     script.addEventListener('error', finish);
     script.src = 'bank-' + name + '.js?v=' + version;
+    timer = setTimeout(function () { finish(true); }, LOAD_DEADLINE);
     document.head.appendChild(script);
   }
   var subject = null, current = null, selected = null, revealed = false;

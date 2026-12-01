@@ -1,6 +1,8 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.6
+Version: 1.2.7
+
+Version 1.2.7 prints enough digits on x-axis and y-axis tick labels that neighboring ticks never repeat, for narrow ranges far from zero.
 
 Version 1.2.6 makes a large import fast: the rows are built together, attached in one step and numbered once, where each added row used to renumber and relabel every row before it (about 375,000 label changes for 500 points, seconds with the page blocked on a slow device). The table, its accessible names and the chart are the same.
 

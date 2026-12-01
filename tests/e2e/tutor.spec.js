@@ -276,6 +276,49 @@ async function attachPhoto(page, lang) {
   return thumb.getAttribute("src");
 }
 
+// A photo is decoded asynchronously. One that finishes after New chat must not come back and go out with the next question.
+test("photo: a decode that finishes after New chat is dropped, and a newer selection wins over an older one", async ({page, problems}) => {
+  void problems;
+  // Hold every image decode until the test releases it, in the order the test chooses.
+  await page.addInitScript(() => {
+    var held = [];
+    var real = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+    Object.defineProperty(HTMLImageElement.prototype, "src", {
+      configurable: true,
+      get() { return real.get.call(this); },
+      set(value) { if (window.__holdDecode) held.push(() => real.set.call(this, value)); else real.set.call(this, value); }
+    });
+    window.__held = () => held.length;
+    window.__release = (i) => held.splice(i, 1)[0]();
+  });
+  var calls = await openTutor(page, {lang: "en", handler: async (route, body) => { await reply(route, body); }});
+  await page.evaluate(() => { window.__holdDecode = true; });
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+  await expect.poll(() => page.evaluate(() => window.__held())).toBe(1);
+  // New chat before the preview appeared, then the decode finishes.
+  await page.getByRole("button", {name: "New chat"}).click();
+  await page.evaluate(() => window.__release(0));
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("img", {name: "Photo ready to send"})).toHaveCount(0);
+  await ask(page, "What is a mole?", "en");
+  await expect(bubbleWith(page, REPLIES.en.slice(0, 20))).toBeVisible();
+  expect(calls[0].image || null).toBeNull();
+  // Two selections finishing out of order: the second is the one attached.
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+  await page.locator("[data-zst-file]").setInputFiles(Object.assign({}, PHOTO, {name: "second.png"}));
+  await expect.poll(() => page.evaluate(() => window.__held())).toBe(2);
+  // A send while a photo is still being prepared says so and sends nothing.
+  await input(page, "en").fill("Is this right?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Your photo is still being prepared").first()).toBeVisible();
+  expect(calls.length).toBe(1);
+  await page.evaluate(() => window.__release(1));
+  await expect(page.getByRole("img", {name: "Photo ready to send"})).toBeVisible();
+  await page.evaluate(() => window.__release(0));
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("img", {name: "Photo ready to send"})).toHaveCount(1);
+});
+
 // From 1.8.2 a question that gets no answer ends after 75 seconds (the server gives the model 60). Before, a request
 // that never settled (a stalled network or proxy) left the box read-only for good. The page clock is moved on instead
 // of waiting.

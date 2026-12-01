@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.11.5
+Version: 1.11.6
+
+Version 1.11.6 fixes two things. A full ACT section saved at its time limit is now ended before its screen is built, so picking it up at 0:00 goes straight to the next directions (or the break, or the report) with no error and no early toolbar. The class codes form ignores a second Enter or click while the first request is still on its way, so one request makes one class set.
 
 Version 1.11.5 closes four ways a student could lose a saved practice (the last three need ACT Practice History 1.6.0 on zornscience.org; with an older plugin the page saves as before). (1) Opening a code that holds both an unfinished practice and a finished score waiting to be saved no longer clears the practice when the score's save is confirmed: a saved practice that has not been picked up or started over is sent back as it is. (2) The leave dialog says what is true: it waits for the save, says "saved" only after the plugin confirmed it, and after a failed save offers "Try saving again" or "Leave anyway" (naming the last confirmed checkpoint). (3) A question bank that does not download is no longer treated like a question that was removed: only the banks the saved practice uses are loaded, and if one fails the page says the practice is still saved, with Try again and Start over, and never starts another practice over it. (4) Each save carries the revision of the saved progress the page last saw; a tab that has not seen another tab's newer save, or its clear, is refused, says the practice was picked up elsewhere, and stops saving until the student chooses Keep working here.
 

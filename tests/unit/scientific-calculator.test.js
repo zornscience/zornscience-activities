@@ -46,3 +46,21 @@ test('small results stay what they are; only floating-point leftovers become 0',
   assert.equal(fraction(-0.75), '-3/4');
   assert.equal(fraction(2.5), '2 1/2');
 });
+
+test('square and reciprocal keys are postfix, so chained keys apply in order', () => {
+  assert.equal(evaluate('3²!'), 362880, '3² then ! is 9!');
+  assert.equal(evaluate('(3²)!'), 362880);
+  assert.equal(evaluate('3!²'), 36);
+  assert.equal(evaluate('2^3²'), 512, 'an exponent still binds right to left');
+  assert.equal(evaluate('−2²'), -4);
+  assert.equal(evaluate('4⁻¹'), 0.25);
+  assert.throws(() => evaluate('0⁻¹'), undefined, '0⁻¹ overflows');
+});
+
+test('huge combinations and permutations stop at overflow instead of looping', () => {
+  const started = Date.now();
+  for (const input of ['1e10nCr5e9', '1e10nPr5e9', '9e15nCr4e15']) assert.throws(() => evaluate(input), undefined, input);
+  assert.ok(Date.now() - started < 500, 'oversized input returns promptly');
+  assert.equal(evaluate('50nCr25'), 126410606437752);
+  assert.equal(evaluate('1e15nCr1'), 1e15);
+});

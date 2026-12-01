@@ -11,6 +11,8 @@
 //   Integrity: each download must match the SHA-256 start in the table, or the bundle is not stored (a deploy that
 //   is still spreading never leaves a mixed version in the cache). A bundle's cache is named after the hash of its
 //   file list, so a changed activity gets a new cache and an unchanged one keeps its own.
+//   Status: a page asks with "zsa-offline:store" and the worker answers {type: "zsa-offline:status", ok}, ok being true
+//   only when shared, home and the page's bundle are all whole, so the page can say whether it will open offline.
 //   Updates: a deploy changes this file's table, so the browser installs the new worker on the next online visit.
 //   It refreshes each bundle this browser has kept, then takes over and removes the old caches; the page open at
 //   that moment was already read from the old cache, so an update shows from the next visit (the cost of cache first).
@@ -39,6 +41,14 @@
     var file;
     try { file = decodeURIComponent(u.pathname.slice(scope.pathname.length)); } catch (e) { return null; } // a malformed address
     return file === "" || file.slice(-1) === "/" ? file + "index.html" : file;
+  }
+  // The ?v= values this release's pages use for a file (the table's "vers"), or null when none of its pages carry one.
+  // A page from a newer release asks for the same path with another value: that request must not be answered with
+  // this release's copy, or the new page runs against old shared code during a deploy.
+  function versionsOf(file) {
+    var found = null;
+    (index[file] || []).forEach(function (name) { var v = BUNDLES[name].vers && BUNDLES[name].vers[file]; if (v) found = (found || []).concat(v); });
+    return found;
   }
   function bundleOf(file) { return file.indexOf("/") < 0 ? "home" : file.split("/")[0]; }
   function hex(buffer) {
@@ -128,12 +138,15 @@
   // Stores a bundle and, once it is whole, removes its older caches. Only for the active worker (the fetch and
   // message events below): it is the one serving pages, so nothing still reads the old copies.
   function refresh(name) {
-    return store(name).then(function (ok) { return ok && stale(function (n) { return n === name; }); });
+    return store(name).then(function (ok) { return ok ? stale(function (n) { return n === name; }).then(function () { return true; }) : false; });
   }
 
-  // What every visit stores: shared, home (the installed app's start page), then the page's own bundle.
+  // What every visit stores: shared, home (the installed app's start page), then the page's own bundle. Resolves true
+  // only when all three are whole, so a page can tell its student whether it will open offline.
   function visit(file) {
-    return refresh("shared").then(function () { return refresh("home"); }).then(function () { return refresh(bundleOf(file)); });
+    var all = true;
+    function step(name) { return refresh(name).then(function (ok) { if (!ok) all = false; }); }
+    return step("shared").then(function () { return step("home"); }).then(function () { return step(bundleOf(file)); }).then(function () { return all; });
   }
 
   // A page asks after it loads (shared/zsa-offline.js), so a page that opened before this worker took over (the
@@ -142,7 +155,10 @@
     if (!BUNDLES || event.data !== "zsa-offline:store" || !event.source || !event.source.url) return;
     var file = fileOf(event.source.url);
     if (file === null || !BUNDLES[bundleOf(file)]) return;
-    event.waitUntil(visit(file));
+    // The answer goes back to the page that asked: {type, ok}. ok is true only when its whole bundle is stored.
+    event.waitUntil(visit(file).then(function (ok) { return ok; }, function () { return false; }).then(function (ok) {
+      try { event.source.postMessage({type: "zsa-offline:status", ok: ok}); } catch (e) { /* the page has gone */ }
+    }));
   });
 
   // A file from a whole cache of this version only: a cache cut short (the browser stopped mid-write) is never read,
@@ -168,6 +184,14 @@
       return;
     }
     if (!index[file]) return;
+    var asked = request.mode === "navigate" ? null : new URL(request.url).searchParams.get("v"), known = asked === null ? null : versionsOf(file);
+    if (known && known.indexOf(asked) < 0) {
+      // Not this release's copy: take it from the network, and use the stored one only when there is no connection.
+      event.respondWith(fetch(request).catch(function (error) {
+        return cached(file).then(function (hit) { if (hit) return hit; throw error; });
+      }));
+      return;
+    }
     event.respondWith(cached(file).then(function (hit) {
       if (hit) return hit;
       return fetch(request).catch(function (error) {

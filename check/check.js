@@ -46,7 +46,17 @@
       show:ok ? capped(r.show, r.showMax) : "", hints:ok ? capped(r.hints, r.hintsMax) : "", status:STATUS[r.status], key:r.status
     };
   }
+  // The table shows the text that was last checked. When the box changes after that, the rows are stale: they stay
+  // visible for reference, but copying is off until the new text is checked.
+  var checkedValue = null, STALE = "The pasted text changed after it was checked. Select Check to update the results before copying.";
+  function syncStale() {
+    var stale = checkedValue !== null && input.value !== checkedValue && !section.hidden;
+    byId("copy").disabled = stale;
+    section.classList.toggle("zsa-chk-results--stale", stale);
+    if (stale) copyStatus.textContent = STALE; else if (copyStatus.textContent === STALE) copyStatus.textContent = "";
+  }
   function render() {
+    checkedValue = input.value;
     rows = codes.checkText(input.value, codes.dayNumber(new Date()));
     body.replaceChildren();
     var tally = {};
@@ -74,6 +84,7 @@
     count.textContent = summary; copyStatus.textContent = ""; message.textContent = rows.length ? "" : summary;
     section.hidden = !rows.length;
     live.textContent = summary;
+    syncStale();
   }
   // Tab-separated text with a header row: one row per pasted line, for Google Sheets.
   function tsv() {
@@ -88,6 +99,7 @@
   function done(message) {copyStatus.textContent = message; live.textContent = message;}
   // Clipboard API first; otherwise copy from a visually hidden text box with the browser's own copy command.
   function copy() {
+    if (byId("copy").disabled) return;
     var text = tsv();
     function fallback() {
       var box = node("textarea", "zsa-sr-only"); box.value = text; box.setAttribute("readonly", ""); box.setAttribute("aria-hidden", "true"); box.tabIndex = -1;
@@ -107,7 +119,8 @@
   byId("clear").addEventListener("click", function () {
     input.value = ""; rows = []; body.replaceChildren(); section.hidden = true;
     count.textContent = ""; copyStatus.textContent = ""; message.textContent = "";
-    live.textContent = "Cleared."; input.focus();
+    live.textContent = "Cleared."; checkedValue = null; syncStale(); input.focus();
   });
+  input.addEventListener("input", syncStale);
   byId("copy").addEventListener("click", copy);
 }());

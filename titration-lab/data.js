@@ -150,6 +150,7 @@
   "Show key points": "Mostrar puntos clave",
   "Hide key points": "Ocultar puntos clave",
   "Add titrant before you record an endpoint.": "Agrega titulante antes de registrar un punto final.",
+  "Endpoint cleared because the indicator changed. Record it again with this indicator.": "Se borró el punto final porque cambió el indicador. Regístralo de nuevo con este indicador.",
   "Endpoint recorded at {v} mL (pH {pH}).": "Punto final registrado a los {v} mL (pH {pH}).",
   "Endpoint recorded at {v} mL (pH {pH}, {color}).": "Punto final registrado a los {v} mL (pH {pH}, {color}).",
   "Equivalence point volume": "Volumen en el punto de equivalencia",
