@@ -199,10 +199,15 @@ test("Lab check: a copy from the code field counts, and in Spanish the question 
   await EN(page).click();
   await expect(dialog(page)).toHaveAccessibleName("¿Cambiar a inglés?");
   await expect(dialog(page)).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.");
+  // The dialog's close handler gives focus back to the link a moment after Escape (a separate task). Wait for it, or
+  // it can take focus away from the field after the test has moved it there, and Ctrl+C then copies nothing.
+  await page.evaluate(() => { window.zsaTestClosed = new Promise(done => document.querySelector("dialog[open]").addEventListener("close", () => done(), {once: true})); });
   await page.keyboard.press("Escape");
+  await page.evaluate(() => window.zsaTestClosed);
   expect(await marked(page)).toBe("kept");
   // Ctrl+C (Command+C on a Mac) in the field copies the code, which counts as copied.
   await field.focus();
+  await expect(field).toBeFocused();
   await page.keyboard.press("ControlOrMeta+c");
   await EN(page).click();
   await expect(page).toHaveURL(/check=1$/);
