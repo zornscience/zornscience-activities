@@ -1,6 +1,6 @@
 # Test Policy Checker
 
-Version: 1.0.1
+Version: 1.0.2
 
 A map of the United States. A student chooses a state (on the map, in the State list, or with the small-state buttons) and sees every public four-year university in it that admits first-year students, with its ACT and SAT policy for students starting college in fall 2027. Search finds a school by name in every state, and the Policy filter shows one kind of policy and writes the number of matching schools on each state. The page always shows: "Policies change every admissions cycle. Confirm on the college's page before you apply."
 
@@ -51,3 +51,4 @@ No accounts, storage, analytics or network requests. The view is kept only in th
 
 - 1.0.0: First version, data checked November 23, 2026 (541 schools: 523 verified, 18 not confirmed).
 - 1.0.1: Faster search and map, with the same schools, words and look. Typing in the search box updates the list once the keys pause, not on every key, and the address only when typing stops. Each school's card is built once and reused, cards far below the screen are not drawn until they come near it, and the map is redrawn only when the state or policy changes. `map.js` is a quarter smaller (58 KB instead of 76 KB, and 18 KB compressed instead of 28 KB). Typing "university" on a slow phone (CPU slowed 4 times) went from about 340 ms per key to under 30 ms, and showing every test optional school from 240 ms to about 60 ms.
+- 1.0.2: Searching for an abbreviation such as A&M finds that school, not every name with the letters. "A&M" became two one-letter words that matched anywhere in a name, so it listed 176 of the 541 schools (Alabama State, Auburn University at Montgomery). A search with a one-letter word now matches its words in order as whole words ("a m" is in Texas A&M University), and otherwise each word must start a word of the name. Other searches match anywhere in a name, as before.

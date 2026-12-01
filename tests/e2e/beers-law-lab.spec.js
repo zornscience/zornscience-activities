@@ -419,3 +419,32 @@ test("landing page links to the Beer's Law Spectrophotometer Lab", async ({page,
   await page.getByRole("link", {name: "Beer's Law Spectrophotometer Lab"}).click();
   await expect(page).toHaveTitle("Beer's Law Spectrophotometer Lab | ZornScience");
 });
+
+test("the data table that scrolls sideways is a labelled region a keyboard can scroll, in English and Spanish", async ({page, problems}) => {
+  void problems;
+  for (var [query, name] of [["", "Your data"], ["?lang=es", null]]) {
+    // At 320 px the table is wider than the screen. Its wrapper is then a focusable, named region (some browsers
+    // make a scroller focusable themselves, and some do not).
+    await page.setViewportSize({width: 320, height: 568});
+    if (query) { await page.goto("/beers-law-lab/" + query); await expect(page.locator("html")).toHaveAttribute("lang", "es-MX"); } else await go(page);
+    var wrap = page.locator(".zsa-bl-tablewrap");
+    await expect(wrap).toHaveAttribute("tabindex", "0");
+    await expect(wrap).toHaveAttribute("role", "region");
+    var heading = await page.locator("#zsa-bl-table-title").textContent();
+    if (name) expect(heading).toBe(name);
+    await expect(page.getByRole("region", {name: heading})).toHaveCount(1);
+    await audit(page, "320 table " + (query || "en"));
+    // It can be focused and scrolled with the arrow keys, which brings the clipped column into view.
+    await wrap.focus();
+    await expect(wrap).toBeFocused();
+    expect(await wrap.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
+    var before = await wrap.evaluate((el) => el.scrollLeft);
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => wrap.evaluate((el) => el.scrollLeft)).toBeGreaterThan(before);
+    // Wide enough for the table: no tab stop to hold.
+    await page.setViewportSize({width: 1366, height: 657});
+    await expect(wrap).not.toHaveAttribute("tabindex", /.*/);
+    await expect(wrap).not.toHaveAttribute("role", /.*/);
+  }
+});

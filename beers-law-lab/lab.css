@@ -104,6 +104,7 @@
 .zsa-bl-analysis-grid > div {min-width:0;}
 @media(min-width:900px) {.zsa-bl-analysis-grid {grid-template-columns:minmax(0,3fr) minmax(0,2fr);}}
 .zsa-bl-tablewrap {overflow-x:auto;position:relative;}
+.zsa-bl-tablewrap:focus-visible {outline:var(--zsa-focus-ring);outline-offset:var(--zsa-focus-offset);}
 .zsa-bl-table {width:100%;border-collapse:collapse;font-size:var(--zsa-text-sm);font-variant-numeric:tabular-nums;margin-bottom:8px;}
 .zsa-bl-table th,.zsa-bl-table td {border-bottom:1px solid var(--zsa-border);padding:4px 8px;text-align:left;}
 .zsa-bl-table thead th {color:var(--zsa-navy);font-size:var(--zsa-text-label);text-transform:uppercase;letter-spacing:.04em;}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.5.0' );
+define( 'ZSA_ACT_VERSION', '1.6.0' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -110,6 +110,7 @@ function zsa_act_activate() {
 			progress_at datetime DEFAULT NULL,
 			progress_session varchar(32) NOT NULL DEFAULT '',
 			progress_seq bigint(20) unsigned NOT NULL DEFAULT 0,
+			progress_rev bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (code),
 			KEY last_used (last_used),
 			KEY created_at (created_at)
@@ -556,12 +557,16 @@ function zsa_act_rest_history( $request ) {
 	$code = $row['code'];
 	$t    = zsa_act_tables();
 	$wpdb->update( $t['codes'], array( 'last_used' => zsa_act_now() ), array( 'code' => $code ), array( '%s' ), array( '%s' ) );
+	// The progress and its revision come from one read, so the revision always names the progress returned with it.
+	$rev      = 0;
+	$progress = zsa_act_progress_of( $code, $rev );
 	return zsa_act_response(
 		array(
 			'code'     => $code,
 			'created'  => zsa_act_iso( $row['created_at'] ),
 			'attempts' => zsa_act_attempts( $code ),
-			'progress' => zsa_act_progress_of( $code ),
+			'progress' => $progress,
+			'rev'      => $rev,
 		)
 	);
 }
@@ -570,10 +575,11 @@ function zsa_act_rest_history( $request ) {
  * The code's saved practice in progress, with the time it was saved (as "saved"), or null if there is none or it is
  * older than ZSA_ACT_PROGRESS_DAYS.
  */
-function zsa_act_progress_of( $code ) {
+function zsa_act_progress_of( $code, &$rev = null ) {
 	global $wpdb;
 	$t   = zsa_act_tables();
-	$row = $wpdb->get_row( $wpdb->prepare( "SELECT progress, progress_at FROM {$t['codes']} WHERE code = %s", $code ), ARRAY_A );
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT progress, progress_at, progress_rev FROM {$t['codes']} WHERE code = %s", $code ), ARRAY_A );
+	$rev = $row ? (int) $row['progress_rev'] : 0;
 	if ( ! $row || '' === (string) $row['progress'] || empty( $row['progress_at'] ) || $row['progress_at'] < gmdate( 'Y-m-d H:i:s', time() - ZSA_ACT_PROGRESS_DAYS * DAY_IN_SECONDS ) ) {
 		return null;
 	}
@@ -597,10 +603,13 @@ function zsa_act_token_ok( $v ) {
  * read. It can also hold "pending": finished results (each {id, attempt}) whose save the page has not had confirmed,
  * so a result is not lost if its save fails and the page is closed; the page sends them again with the code later.
  *
- * Ordering: session is a random id for one page load and seq counts its saves. A save is applied only if it comes from
- * another page load than the last one applied, or has a higher seq, in one conditional UPDATE; so an older save of the
- * same page that arrives late (a slow network, two requests at once) cannot undo a newer one or a clear. Between two
- * tabs or devices the latest save wins. A page without session and seq (an older ACT Practice) saves as before.
+ * Ordering: session is a random id for one page load and seq counts its saves; rev is the revision of the saved progress
+ * the page last saw (progress_rev, which every write raises by one, a clear included). In one conditional UPDATE, a save
+ * is applied only if it is from the page load that saved last with a higher seq, or if rev is still the current
+ * revision. So an older save of the same page that arrives late cannot undo a newer one or a clear, and a tab that has
+ * not seen another tab's save (or its clear) cannot bring back what that tab finished: it gets
+ * {saved: false, stale: true, superseded: true} and the current rev. The response carries the new rev. A page without
+ * rev (ACT Practice 1.11.4) is ordered within its own page load only, and one without session and seq saves as before.
  */
 function zsa_act_rest_progress( $request ) {
 	global $wpdb;
@@ -640,40 +649,54 @@ function zsa_act_rest_progress( $request ) {
 	if ( ( null !== $session || null !== $seq ) && ( ! zsa_act_token_ok( $session ) || ! is_int( $seq ) || $seq < 1 ) ) {
 		return new WP_Error( 'zsa_act_invalid', 'Expected a session id and a save number.', array( 'status' => 400 ) );
 	}
-	$t   = zsa_act_tables();
-	$now = zsa_act_now();
-	$at  = '' === $json ? null : $now;
-	if ( null === $session ) {
-		$done = $wpdb->update(
-			$t['codes'],
-			array(
-				'progress'         => $json,
-				'progress_at'      => $at,
-				'last_used'        => $now,
-				'progress_session' => '',
-				'progress_seq'     => 0,
-			),
-			array( 'code' => $row['code'] ),
-			array( '%s', '%s', '%s', '%s', '%d' ),
-			array( '%s' )
-		);
-	} else {
-		$done = $wpdb->query(
-			$wpdb->prepare(
-				"UPDATE {$t['codes']} SET progress = %s, progress_at = " . ( null === $at ? 'NULL' : '%s' ) . ', last_used = %s, progress_session = %s, progress_seq = %d'
-					. ' WHERE code = %s AND (progress_session <> %s OR progress_seq < %d)',
-				array_merge( array( $json ), null === $at ? array() : array( $at ), array( $now, $session, $seq, $row['code'], $session, $seq ) )
-			)
-		);
+	// rev: the revision of the saved progress this page last saw (from the open route or its own last save).
+	$rev = array_key_exists( 'rev', $p ) ? $p['rev'] : null;
+	if ( null !== $rev && ( null === $session || ! is_int( $rev ) || $rev < 0 ) ) {
+		return new WP_Error( 'zsa_act_invalid', 'Expected a revision with a session id.', array( 'status' => 400 ) );
 	}
+	$t    = zsa_act_tables();
+	$now  = zsa_act_now();
+	$sets = 'progress = %s, progress_at = ' . ( '' === $json ? 'NULL' : '%s' ) . ', last_used = %s, progress_rev = progress_rev + 1';
+	$args = array_merge( array( $json ), '' === $json ? array() : array( $now ), array( $now ) );
+	if ( null === $session ) {
+		// A page from before 1.5.0: applied as it always was.
+		$sets  .= ", progress_session = '', progress_seq = 0";
+		$where  = 'code = %s';
+		$args[] = $row['code'];
+	} else {
+		$sets  .= ', progress_session = %s, progress_seq = %d';
+		$args[] = $session;
+		$args[] = $seq;
+		$args[] = $row['code'];
+		if ( null === $rev ) {
+			// A page from 1.5.0: ordered within its own page load only.
+			$where  = 'code = %s AND (progress_session <> %s OR progress_seq < %d)';
+			$args[] = $session;
+			$args[] = $seq;
+		} else {
+			// Another page load (tab or device) may write only if it has seen the latest save. Otherwise an older
+			// tab would bring back a section a newer one finished, or undo its clear. A page's own saves are
+			// ordered by seq, so two of them in flight at once do not collide.
+			$where  = 'code = %s AND ((progress_session = %s AND progress_seq < %d) OR progress_rev = %d)';
+			$args[] = $session;
+			$args[] = $seq;
+			$args[] = $rev;
+		}
+	}
+	$done = $wpdb->query( $wpdb->prepare( "UPDATE {$t['codes']} SET $sets WHERE $where", $args ) );
 	if ( false === $done ) {
 		return new WP_Error( 'zsa_act_db', 'Could not save. Try again.', array( 'status' => 500 ) );
 	}
-	// 0 rows: this page already saved something newer, so this older save was not applied.
 	if ( null !== $session && 0 === (int) $done ) {
-		return zsa_act_response( array( 'saved' => false, 'stale' => true ) );
+		// Not applied: this page already saved something newer, or another page load saved after the one this page
+		// last saw (superseded: the practice was picked up elsewhere).
+		$now_row = $wpdb->get_row( $wpdb->prepare( "SELECT progress_session, progress_rev FROM {$t['codes']} WHERE code = %s", $row['code'] ), ARRAY_A );
+		$other   = $now_row && $now_row['progress_session'] !== $session;
+		return zsa_act_response( array( 'saved' => false, 'stale' => true, 'superseded' => null !== $rev && $other, 'rev' => $now_row ? (int) $now_row['progress_rev'] : null ) );
 	}
-	return zsa_act_response( array( 'saved' => '' !== $json ) );
+	// The revision this write made, unless another write has followed it already.
+	$mine = $wpdb->get_var( $wpdb->prepare( "SELECT progress_rev FROM {$t['codes']} WHERE code = %s AND progress_session = %s AND progress_seq = %d", $row['code'], null === $session ? '' : $session, null === $session ? 0 : $seq ) );
+	return zsa_act_response( array( 'saved' => '' !== $json, 'rev' => null === $mine ? null : (int) $mine ) );
 }
 
 /** Checks one saved attempt from the page. Returns the row to insert, or a WP_Error. */

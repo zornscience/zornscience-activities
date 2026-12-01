@@ -125,7 +125,7 @@ test("the ELLC entry is id 25 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 13);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.5.0");
+  assert.equal(version, "1.5.1");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -172,11 +172,11 @@ test("the lab hands the check its model, formats and a setup that only sets the 
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script (?:defer )?src="([^"?]+)\?v=1\.5\.0"(?: defer)?><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script (?:defer )?src="([^"?]+)\?v=1\.5\.1"(?: defer)?><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "model.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.5\.0">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.5\.1">/);
   assert.equal((html.match(/id="zsa-ec-check"/g) || []).length, 1);
   assert.match(html, /<\/section><\/div><\/div><div class="labcheck-mount" id="zsa-ec-check"><\/div><!-- zsa-about -->/);
   for (const id of ["bridge", "voltage", "status", "step", "flow-help", "sample-counts"]) assert.equal((html + lab).split('id="' + id + '"').length - 1, 1, id);

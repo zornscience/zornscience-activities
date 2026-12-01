@@ -248,10 +248,34 @@ test("switching the language in place rebuilds the Lab check in Spanish and keep
   await expect(lc(page)).toHaveAttribute("open", "");
   await expect(lc(page).locator("summary")).toContainText("Comprobación del laboratorio");
   await expect(lc(page).locator("h2")).toHaveText("Agua en papel encerado");
-  await expect(lc(page).locator(".zsa-labcheck-feedback")).toHaveText("");
+  // The try already made is kept: the same wrong answer is still on the question, its feedback now in Spanish.
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Inténtalo de nuevo.");
+  await expect(lc(page).locator(".zsa-labcheck-progress")).toHaveText("Pregunta 1 de 5");
   await next(page, true); await next(page, true);
   await expect(lc(page).locator(".zsa-labcheck-choice span", {hasText: /^G Glicerina: 6\.40 s$/})).toHaveCount(1);
   await expect(lc(page).locator("legend")).toContainText("Inclinar tubo");
+  await finish(page);
+});
+
+test("switching the language in place keeps the questions answered and the one on screen", async ({page}) => {
+  // Question 2 of 5 once became Pregunta 1 de 5 with every answer gone.
+  await open(page, "?check=1");
+  await answer(page, false, RIGHT.diameter, true);
+  await next(page, false);
+  const wrong = (await lc(page).locator(".zsa-labcheck-choice span").allTextContents()).find(t => t !== RIGHT.spread);
+  await answer(page, false, wrong, false);
+  await expect(lc(page).locator(".zsa-labcheck-progress")).toHaveText("Question 2 of 5");
+  await page.getByRole("link", {name: "ES Español"}).click();
+  await expect(lc(page).locator(".zsa-labcheck-progress")).toHaveText("Pregunta 2 de 5");
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Inténtalo de nuevo.");
+  // The first question is still answered (and its right choice marked), in Spanish.
+  await lc(page).getByRole("button", {name: "Anterior", exact: true}).click();
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Correcto.");
+  await expect(lc(page).locator("input:checked")).toHaveCount(1);
+  // And back in English the same.
+  await page.getByRole("link", {name: "EN English"}).click();
+  await expect(lc(page).locator(".zsa-labcheck-progress")).toHaveText("Question 1 of 5");
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Correct.");
   await finish(page);
 });
 

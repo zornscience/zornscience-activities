@@ -1,6 +1,8 @@
 # Electrochemistry Cell Builder
 
-Version: 1.5.0
+Version: 1.5.1
+
+Version 1.5.1 makes the view controls easier to tap: the Show particles and Show explanations checkboxes and the Speed select are now at least 44 px tall (they were 25 px and 36 px). Styles only; the science, scoring and completion code are unchanged.
 
 Version 1.5.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `ELLC`, registry id 25 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the cell and the lab works as before. Set up the lab chooses the question's example, cell type and power supply (through the `zsa-ec:request-lab` event in `lab.js`, which also hands over the model and the voltmeter, status line and beaker label formats) and clears the particle sample; it never runs the cell, so the student still reads the voltmeter, the beaker labels, the status line or the electron flow line, or presses Step once. `labcheck.js` fills every number in the questions from `model.js` for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-electrochemistry-lab-check.pdf` and `claude/chem-electrochemistry-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 

@@ -1,7 +1,9 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.2.0
+Version: 1.2.1
 
-Version 1.2.0 adds a Lab check. Open the lab with `?check=1` for five multiple-choice questions answered while using the lab (zeroing with the blank, one standard, a standard away from the peak, the slope of the calibration line and a fixed unknown), with feedback on each wrong choice, retries, Show me and a completion code (`BLC`, registry id 32) for the teacher checker. Set up the lab turns the reading noise off and fixes the unknown at the question's concentration, so every student sees the same readings; New unknown turns the noise back on. Without `?check=1` the Lab check is a closed panel above the spectrophotometer and the lab works as before. Only the Lab check issues a completion code. Every number in the questions comes from `model.js` (see `labcheck.js`). The Lab check's mount is `#zsa-blc-check`, because `#zsa-bl-check` is the lab's own Check my answer button.
+Version 1.2.1 makes the Your data table reachable by keyboard when it scrolls sideways: at a narrow width its wrapper becomes a labelled, focusable region (named by the "Your data" heading, with a visible focus ring) so the clipped columns can be scrolled to with the arrow keys; when the table fits it is not a tab stop.
+
+Version 1.2.0 added a Lab check. Open the lab with `?check=1` for five multiple-choice questions answered while using the lab (zeroing with the blank, one standard, a standard away from the peak, the slope of the calibration line and a fixed unknown), with feedback on each wrong choice, retries, Show me and a completion code (`BLC`, registry id 32) for the teacher checker. Set up the lab turns the reading noise off and fixes the unknown at the question's concentration, so every student sees the same readings; New unknown turns the noise back on. Without `?check=1` the Lab check is a closed panel above the spectrophotometer and the lab works as before. Only the Lab check issues a completion code. Every number in the questions comes from `model.js` (see `labcheck.js`). The Lab check's mount is `#zsa-blc-check`, because `#zsa-bl-check` is the lab's own Check my answer button.
 
 Version 1.1.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -105,6 +107,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, select, slider and box is at least 44 px.
 
 ## Changelog
+- 1.2.1: the Your data table scrolls sideways as a labelled, focusable region at narrow widths (a tab stop only while it scrolls).
 - 1.2.0: the Lab check (`?check=1`, code prefix `BLC`, registry id 32), in English and Mexican Spanish. `lab.js` answers a `zsa-bl:request-lab` event with the model, a setup (no reading noise, a fixed unknown) and the page's number formats.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.

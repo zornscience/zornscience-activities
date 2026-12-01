@@ -23,6 +23,11 @@
     en: {copyCode: "Copy code", codeCopied: "Code copied.", codeSelected: "The code is selected. Press Ctrl+C, or Command+C on a Mac, to copy it."},
     es: {copyCode: "Copiar código", codeCopied: "Código copiado.", codeSelected: "El código está seleccionado. Presiona Ctrl+C, o Command+C en una Mac, para copiarlo."}
   };
+  // Answers survive a rebuild. A lab that switches language in place builds its check again in the new language; the
+  // answers, tries, position and completion of the check with the same activity code and questions are carried over
+  // (in memory only, like everything here). Feedback is kept as what happened, not as words, so it is shown in the
+  // new language.
+  var kept = {};
   function create(root, options) {
     var ui = options.labels, questions = options.questions, codes;
     root.dispatchEvent(new CustomEvent("zsa:request-codes", {detail: {receive: function (api) { codes = api; }}}));
@@ -37,8 +42,8 @@
     var index = 0, entries, completion = null, shownOrder = null;
     // The answers and the completion code live only in memory, so the EN / ES links ask before reloading once a
     // question has been answered and the check is not complete, and once it is complete until its code has been copied
-    // (Copy code, or a copy from the code field), saying then that the code would be lost (zsa-i18n.js). A check that a
-    // lab rebuilt (in place, on a language switch) no longer counts.
+    // (Copy code, or a copy from the code field), saying then that the code would be lost (zsa-i18n.js). A check a lab
+    // rebuilt in place keeps its answers and code (see kept), and the old panel, no longer on the page, no longer counts.
     var i18n;
     root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
     if (i18n && i18n.guard) i18n.guard(function () {
@@ -47,9 +52,20 @@
       if (done) return done.code && !done.copied ? "code" : false;
       return entries.some(function (e) { return e.tries > 0; });
     });
+    var signature = questions.map(function (q) { return q.id; }).join("|");
+    function remember() { kept[options.activity] = {signature: signature, entries: entries, index: index, completion: completion}; }
     function reset() {
-      entries = questions.map(function () { return {tries: 0, done: false, shown: false, choice: null, feedback: ""}; });
+      entries = questions.map(function () { return {tries: 0, done: false, shown: false, choice: null, kind: "", wrong: null}; });
       index = 0; completion = null;
+      remember();
+    }
+    // The words for what happened on a question: kind is "correct", "retry" (a wrong choice, wrong is its feedback key)
+    // or "shown" (Show me).
+    function feedbackOf(e, q) {
+      if (e.kind === "correct") return fill(ui.correct, {explanation: q.explanation});
+      if (e.kind === "shown") return fill(ui.shown, {explanation: q.explanation});
+      if (e.kind === "retry") return fill(ui.retry, {feedback: q.feedback[e.wrong]});
+      return "";
     }
     function button(text, action) {
       var b = node("button", "zsa-btn", text); b.type = "button"; b.addEventListener("click", action); return b;
@@ -60,7 +76,7 @@
     // screen reader user does not have to hunt for the result below the question.
     function announceAnswer(e) {
       var done = result();
-      announce(e.feedback + (done ? " " + fill(ui.score, {score: done.score, total: questions.length}) + (done.code && ui.codeNote ? " " + ui.codeNote : "") : ""));
+      announce(feedbackOf(e, questions[index]) + (done ? " " + fill(ui.score, {score: done.score, total: questions.length}) + (done.code && ui.codeNote ? " " + ui.codeNote : "") : ""));
     }
     function updateProgress() { progress.textContent = fill(ui.progress, {current: index + 1, total: questions.length}); }
     function result() {
@@ -94,15 +110,15 @@
         field.appendChild(label);
       });
       body.appendChild(field);
-      var feedback = node("p", "zsa-labcheck-feedback", e.feedback);
+      var feedback = node("p", "zsa-labcheck-feedback", feedbackOf(e, q));
       feedback.setAttribute("role", "status"); feedback.setAttribute("aria-atomic", "true");
       var check = button(ui.check, function () {
         if (!selected || e.done) return;
         e.tries++; e.choice = selected[0];
         if (selected[2] === null) {
-          e.done = true; e.feedback = fill(ui.correct, {explanation: q.explanation}); render(true, true); announceAnswer(e);
+          e.done = true; e.kind = "correct"; render(true, true); announceAnswer(e);
         } else {
-          e.feedback = fill(ui.retry, {feedback: q.feedback[selected[2]]}); feedback.textContent = e.feedback;
+          e.kind = "retry"; e.wrong = selected[2]; feedback.textContent = feedbackOf(e, q);
           show.hidden = e.tries < 2;
         }
       });
@@ -110,7 +126,7 @@
       var show = button(ui.show, function () {
         if (e.done || e.tries < 2) return;
         e.done = true; e.shown = true; e.choice = q.choices.filter(function (c) { return c[2] === null; })[0][0];
-        e.feedback = fill(ui.shown, {explanation: q.explanation}); render(true, true); announceAnswer(e);
+        e.kind = "shown"; render(true, true); announceAnswer(e);
       });
       show.hidden = e.done || e.tries < 2;
       var actions = node("div", "zsa-labcheck-actions"); actions.append(check, show);
@@ -150,9 +166,13 @@
         }
         body.appendChild(output);
       }
+      remember();
       if (focus) title.focus();
     }
-    reset(); updateProgress();
+    var previous = kept[options.activity];
+    reset();
+    if (previous && previous.signature === signature) { entries = previous.entries; index = previous.index; completion = previous.completion; remember(); }
+    updateProgress();
     section.addEventListener("toggle", function () { render(false); });
     section.open = !!options.open;
     return {section: section};

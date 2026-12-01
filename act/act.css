@@ -130,6 +130,7 @@ body {background: var(--act-bg);}
 .zsa-act-notice {background: var(--act-warn-soft); color: var(--act-ink); border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 10px;}
 .zsa-act-band .zsa-act-notice {margin-top: 2px;}
 #zsa-act-alert:empty {display: none;}
+.zsa-act-sync:empty, .zsa-act-sync[hidden] {display: none;}
 
 /* Directions */
 .zsa-act-dir-screen {max-width: 720px; display: grid; gap: 14px;}

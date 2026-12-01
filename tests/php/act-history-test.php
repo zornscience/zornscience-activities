@@ -117,7 +117,7 @@ class Fake_Wpdb {
 	}
 }
 $GLOBALS['wpdb'] = new Fake_Wpdb();
-$GLOBALS['wpdb']->query( "CREATE TABLE wp_zsa_act_codes (code TEXT PRIMARY KEY, created_at TEXT NOT NULL, last_used TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pin_hash TEXT NOT NULL DEFAULT '', pin_box TEXT NOT NULL DEFAULT '', kind INTEGER NOT NULL DEFAULT 0, progress TEXT, progress_at TEXT, progress_session TEXT NOT NULL DEFAULT '', progress_seq INTEGER NOT NULL DEFAULT 0)" );
+$GLOBALS['wpdb']->query( "CREATE TABLE wp_zsa_act_codes (code TEXT PRIMARY KEY, created_at TEXT NOT NULL, last_used TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pin_hash TEXT NOT NULL DEFAULT '', pin_box TEXT NOT NULL DEFAULT '', kind INTEGER NOT NULL DEFAULT 0, progress TEXT, progress_at TEXT, progress_session TEXT NOT NULL DEFAULT '', progress_seq INTEGER NOT NULL DEFAULT 0, progress_rev INTEGER NOT NULL DEFAULT 0)" );
 $GLOBALS['wpdb']->query( 'CREATE TABLE wp_zsa_act_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, created_at TEXT NOT NULL, section TEXT NOT NULL, mode TEXT NOT NULL, questions INTEGER NOT NULL, correct INTEGER NOT NULL, score INTEGER, score_low INTEGER, score_high INTEGER, seconds INTEGER NOT NULL DEFAULT 0, client_id TEXT)' );
 
 require dirname( __DIR__, 2 ) . '/wordpress/zornscience-act-history/zornscience-act-history.php';
@@ -297,6 +297,33 @@ foreach ( array(
 	if ( null !== $o[1] ) { $body['seq'] = $o[1]; }
 	check( 400 === status( zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), $body ) ) ), "refuses ordering: $why" );
 }
+// Revisions: every write raises the code's revision, and a page load that has not seen the latest one cannot write.
+reset_limits();
+progress_to( $code, $pin, null );
+function revised( $code, $pin, $progress, $session, $seq, $rev ) {
+	return zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), array( 'pin' => $pin, 'progress' => $progress, 'session' => $session, 'seq' => $seq, 'rev' => $rev ) ) );
+}
+$r0 = open_code( $code, $pin )->data['rev'];
+check( is_int( $r0 ), 'the open route returns the revision' );
+$a = revised( $code, $pin, $mid, 'tabAAAA1111', 1, $r0 );
+check( true === $a->data['saved'] && $a->data['rev'] === $r0 + 1, 'a save at the current revision applies and returns the next one' );
+$a2 = revised( $code, $pin, $newer, 'tabAAAA1111', 2, $r0 );
+check( true === $a2->data['saved'] && $a2->data['rev'] === $r0 + 2, 'the same page can send a second save before it has seen the first answer' );
+$b = revised( $code, $pin, $mid, 'tabBBBB2222', 1, $r0 );
+check( false === $b->data['saved'] && true === $b->data['stale'] && true === $b->data['superseded'] && $b->data['rev'] === $r0 + 2, 'another page load at an older revision is refused as superseded' );
+check( $newer === saved_progress( $code, $pin ), 'and the newer progress is kept' );
+$c = revised( $code, $pin, null, 'tabAAAA1111', 3, $r0 + 2 );
+check( $c->data['rev'] === $r0 + 3, 'a clear raises the revision too' );
+$d = revised( $code, $pin, $mid, 'tabBBBB2222', 2, $r0 );
+check( true === $d->data['superseded'] && null === saved_progress( $code, $pin ), 'an older tab cannot bring back a practice another tab cleared' );
+$e = revised( $code, $pin, $mid, 'tabBBBB2222', 3, $r0 + 3 );
+check( true === $e->data['saved'] && $mid === saved_progress( $code, $pin ), 'a tab that has seen the latest revision (it opened the code again) can write' );
+$f = revised( $code, $pin, $newer, 'tabAAAA1111', 4, $r0 + 3 );
+check( true === $f->data['superseded'] && $mid === saved_progress( $code, $pin ), 'and the first tab is now the older one' );
+check( true === ordered( $code, $pin, $newer, 'tabCCCC3333', 1 )->data['saved'], 'a page without a revision is still applied (ACT Practice 1.11.4)' );
+check( 400 === status( zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), array( 'pin' => $pin, 'progress' => $mid, 'rev' => 1 ) ) ) ), 'a revision without a session is refused' );
+check( 400 === status( revised( $code, $pin, $mid, 'tabAAAA1111', 9, -1 ) ) && 400 === status( revised( $code, $pin, $mid, 'tabAAAA1111', 9, '2' ) ), 'a revision must be a whole number from 0' );
+progress_to( $code, $pin, null );
 // A database error is reported, not taken as saved.
 $GLOBALS['wpdb']->query( "CREATE TRIGGER fail_seq BEFORE UPDATE ON wp_zsa_act_codes WHEN NEW.progress_seq = 99 BEGIN SELECT RAISE(ABORT, 'no'); END" );
 check( 500 === status( ordered( $code, $pin, $mid, 'pageCCCC3333', 99 ) ), 'a failed progress write is a 500' );
@@ -666,7 +693,7 @@ $src = file_get_contents( dirname( __DIR__, 2 ) . '/wordpress/zornscience-act-hi
 preg_match_all( '/CREATE TABLE \{\$t\[\'(\w+)\'\]\} \((.*?)\) \$charset/s', $src, $m, PREG_SET_ORDER );
 check( 2 === count( $m ), 'two tables are created' );
 $want = array(
-	'codes'    => array( 'code', 'created_at', 'last_used', 'attempts', 'pin_hash', 'pin_box', 'kind', 'progress', 'progress_at', 'progress_session', 'progress_seq' ),
+	'codes'    => array( 'code', 'created_at', 'last_used', 'attempts', 'pin_hash', 'pin_box', 'kind', 'progress', 'progress_at', 'progress_session', 'progress_seq', 'progress_rev' ),
 	'attempts' => array( 'id', 'code', 'created_at', 'section', 'mode', 'questions', 'correct', 'score', 'score_low', 'score_high', 'seconds', 'client_id' ),
 );
 foreach ( $m as $table ) {

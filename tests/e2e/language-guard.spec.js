@@ -199,11 +199,11 @@ test("Lab check: a copy from the code field counts, and in Spanish the question 
   await EN(page).click();
   await expect(dialog(page)).toHaveAccessibleName("¿Cambiar a inglés?");
   await expect(dialog(page)).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.");
+  // The dialog's close handler gives focus back to the link a moment after Escape (a separate task). Wait for it, or
+  // it can take focus away from the field after the test has moved it there, and Ctrl+C then copies nothing.
+  await page.evaluate(() => { window.zsaTestClosed = new Promise(done => document.querySelector("dialog[open]").addEventListener("close", () => done(), {once: true})); });
   await page.keyboard.press("Escape");
-  // The dialog gives focus back to the EN link when it closes (a task after Escape); wait for that, or it can land
-  // after the focus below and Ctrl+C then copies nothing from the field.
-  await expect(dialog(page)).toHaveCount(0);
-  await expect(EN(page)).toBeFocused();
+  await page.evaluate(() => window.zsaTestClosed);
   expect(await marked(page)).toBe("kept");
   // Ctrl+C (Command+C on a Mac) in the field copies the code, which counts as copied.
   await field.focus();
@@ -247,14 +247,14 @@ test("an activity that switches in place never asks, and its own switch still wo
   await expect(page).toHaveURL(/lang=es/);
   expect(await marked(page)).toBe("kept");
   await expect(page.locator("#law")).toHaveValue("charles");
-  // The language already showing changes nothing either: the rebuilt check keeps a new answer.
-  await lc.getByRole("radio").first().check();
-  await lc.locator(".zsa-labcheck-actions button").first().click();
+  // The check the lab rebuilt in Spanish keeps the answer already given (its feedback now in Spanish) and the question.
+  await expect(lc.locator(".zsa-labcheck-progress")).toHaveText("Pregunta 2 de 5");
+  await expect(lc.locator(".zsa-labcheck-feedback")).toContainText(/Correcto\.|Inténtalo de nuevo\./);
+  await expect(lc.getByRole("radio").first()).toBeVisible();
   const feedback = await lc.locator(".zsa-labcheck-feedback").textContent();
-  expect(feedback).not.toBe("");
+  // The language already showing changes nothing either.
   await ES(page).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(lc.locator(".zsa-labcheck-feedback")).toHaveText(feedback);
-  await expect(lc.getByRole("radio").first()).toBeChecked();
   expect(await marked(page)).toBe("kept");
 });

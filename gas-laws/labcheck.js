@@ -76,7 +76,8 @@
   }
   build();
   // The EN / ES toggle switches the lab's language in place, so the check rebuilds itself in the new language, open or
-  // closed as it was. Its answers start over.
+  // closed as it was. The shared runner carries its answers and position over (and shows the feedback again in the
+  // new language).
   root.addEventListener("zsa-gs:language", function () {
     var section = mount.querySelector(".zsa-labcheck");
     open = !!(section && section.open);
