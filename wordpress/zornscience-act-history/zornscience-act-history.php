@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.6.1
+ * Version: 1.6.2
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.6.1' );
+define( 'ZSA_ACT_VERSION', '1.6.2' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -868,10 +868,40 @@ function zsa_act_make_class_list( $count ) {
 }
 
 /**
- * POST /class-lists with {count, name}: a class set for a teacher. Each request is checked, cheapest first, before any
- * code is made: class lists are on; the count is from 1 to the class list maximum; this network address has made
- * fewer than class_per_hour lists in the last hour; and the codes fit in the site-wide limit for 24 hours. The
+ * The class set a request id already made, with each PIN opened from its sealed box, or null if there is none or any
+ * of its codes is gone or cannot show its PIN.
+ */
+function zsa_act_class_list_again( $codes ) {
+	if ( ! is_array( $codes ) || ! $codes ) {
+		return null;
+	}
+	$rows = array();
+	foreach ( $codes as $code ) {
+		$row = zsa_act_find_code( (string) $code );
+		$pin = $row ? zsa_act_unseal_pin( $row['pin_box'] ) : null;
+		if ( null === $pin ) {
+			return null;
+		}
+		$rows[] = array(
+			'code' => $row['code'],
+			'pin'  => $pin,
+		);
+	}
+	return $rows;
+}
+
+/**
+ * POST /class-lists with {count, name, request}: a class set for a teacher. Each request is checked, cheapest first,
+ * before any code is made: class lists are on; the count is from 1 to the class list maximum; this network address has
+ * made fewer than class_per_hour lists in the last hour; and the codes fit in the site-wide limit for 24 hours. The
  * response has the codes and PINs, the CSV file and the PDF (base64). The class name is used only in the files.
+ *
+ * request (optional, from ACT Practice 1.11.7): a random id the page makes for one class set. For an hour, the same id
+ * gets the same set back (200, again: true) without making, counting or rate-limiting another, so a retry after a lost
+ * answer does not use up the limits or leave the teacher with two sets. Only the codes are kept under a keyed hash of
+ * the id (never the class name: a retry's files use the name it sends); the PINs come from their sealed boxes. A
+ * MySQL named lock per id makes this atomic: while one request with an id is running, another with the same id gets 409
+ * zsa_act_making.
  */
 function zsa_act_rest_class_list( $request ) {
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
@@ -896,6 +926,49 @@ function zsa_act_rest_class_list( $request ) {
 		);
 	}
 	$name = isset( $p['name'] ) && is_string( $p['name'] ) ? substr( sanitize_text_field( $p['name'] ), 0, 60 ) : '';
+	$req  = isset( $p['request'] ) && is_string( $p['request'] ) && 1 === preg_match( '/^[A-Za-z0-9_-]{16,64}$/', $p['request'] ) ? $p['request'] : '';
+	$key  = '' !== $req ? 'zsa_act_cls_' . substr( hash_hmac( 'sha256', $req, wp_salt( 'nonce' ) ), 0, 32 ) : '';
+	if ( '' === $key ) {
+		return zsa_act_class_list_new( $count, $name, $s, '' );
+	}
+	// One request per id at a time: a MySQL named lock, taken atomically, so two requests with the same id can never
+	// both find no set and both make one. The lock is released when the request ends (or its connection drops).
+	$lock = zsa_act_db_lock( $key );
+	if ( false === $lock ) {
+		return new WP_Error( 'zsa_act_making', 'These class codes are still being made. Try again in a few seconds.', array( 'status' => 409 ) );
+	}
+	try {
+		// Only the codes are kept under the id, never the class name: the name of a retry comes with the retry.
+		$done  = get_transient( $key );
+		$again = is_array( $done ) && isset( $done['codes'] ) && count( $done['codes'] ) === $count ? zsa_act_class_list_again( $done['codes'] ) : null;
+		if ( $again ) {
+			return zsa_act_class_list_response( $again, $name, $s, 200 );
+		}
+		return zsa_act_class_list_new( $count, $name, $s, $key );
+	} finally {
+		if ( $lock ) {
+			zsa_act_db_unlock( $key );
+		}
+	}
+}
+
+/**
+ * Takes the MySQL named lock $name without waiting. Returns true when taken, false when another request holds it, and
+ * null when the database cannot say (GET_LOCK unavailable), in which case the request goes on without the lock.
+ */
+function zsa_act_db_lock( $name ) {
+	global $wpdb;
+	$got = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $name ) );
+	return null === $got || false === $got ? null : '1' === (string) $got;
+}
+
+function zsa_act_db_unlock( $name ) {
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) );
+}
+
+/** A new class set after the limits are checked, kept for an hour under $key (when there is one) by its codes only. */
+function zsa_act_class_list_new( $count, $name, $s, $key ) {
 	if ( ! zsa_act_rate_ok( 'class', (int) $s['class_per_hour'] ) ) {
 		return new WP_Error( 'zsa_act_busy', 'Too many class sets from this network in the last hour. Try again later.', array( 'status' => 429 ) );
 	}
@@ -907,6 +980,14 @@ function zsa_act_rest_class_list( $request ) {
 	if ( is_wp_error( $rows ) ) {
 		return $rows;
 	}
+	if ( '' !== $key ) {
+		set_transient( $key, array( 'codes' => array_column( $rows, 'code' ) ), HOUR_IN_SECONDS );
+	}
+	return zsa_act_class_list_response( $rows, $name, $s, 201 );
+}
+
+/** The response for a class set: the codes and PINs, the CSV file, the PDF (base64) and a file name. */
+function zsa_act_class_list_response( $rows, $name, $s, $status ) {
 	$date = function_exists( 'wp_date' ) ? wp_date( 'F j, Y' ) : gmdate( 'F j, Y' );
 	$slug = trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $name ) ), '-' );
 	return zsa_act_response(
@@ -915,8 +996,9 @@ function zsa_act_rest_class_list( $request ) {
 			'csv'   => zsa_act_class_csv( $rows ),
 			'pdf'   => base64_encode( zsa_act_class_pdf( $rows, $name, $date, $s['retention_days'] ) ),
 			'file'  => 'act-class-codes-' . ( '' !== $slug ? trim( substr( $slug, 0, 40 ), '-' ) . '-' : '' ) . gmdate( 'Y-m-d' ),
+			'again' => 200 === $status,
 		),
-		201
+		$status
 	);
 }
 

@@ -94,6 +94,13 @@
     var power = Math.pow(10, Math.floor(Math.log10(raw)));
     var ratio = raw / power;
     var step = (ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 2.5 ? 2.5 : ratio <= 5 ? 5 : 10) * power;
+    // A step finer than the numbers can hold apart (past 2^53, values near 1E17 differing by a few units) gives ticks
+    // that are the same number, so the same label: take the next round step the numbers can show.
+    var nice = [1, 2, 2.5, 5], floor = Math.max(Math.abs(lo), Math.abs(hi)) * 2 * Number.EPSILON;
+    for (var guard = 0; step <= floor && guard < 60; guard++) {
+      var p10 = Math.pow(10, Math.floor(Math.log10(step) + 1e-9)), at = nice.indexOf(Math.round(step / p10 * 10) / 10);
+      step = at >= 0 && at < nice.length - 1 ? nice[at + 1] * p10 : 10 * p10;
+    }
     var min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step;
     var ticks = [];
     for (var i = 0; i <= 12; i++) {

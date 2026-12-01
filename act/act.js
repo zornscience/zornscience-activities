@@ -715,9 +715,6 @@
   function beginSection(at) {
     S.begun = true;
     S.t0 = Date.now();
-    // A section resumed with no time left ends before any of its screen is built. Otherwise the first tick would end it
-    // and move S on to the next section, and the rest of this function would draw that section's unstarted state.
-    if (S.limit && elapsed() >= S.limit) { endSection(true); return; }
     S.qpanes = {};
     S.pwrap = node("div", "zsa-act-pwrap");
     S.pwrap.appendChild(node("div"));
@@ -725,6 +722,11 @@
     buildTestbar();
     buildTools();
     buildBottom();
+    // A section resumed with no time left ends before its clock starts or a question is drawn. Otherwise the first tick
+    // would end it and move S on to the next section, and the rest of this function would draw that section's unstarted
+    // state. Its panes, reader and navigation are built first, as for any section, so its score report can open the
+    // answers (openAnswers needs them).
+    if (S.limit && elapsed() >= S.limit) { endSection(true); return; }
     tick();
     timer = setInterval(tick, 250);
     renderTest(typeof at === "number" ? at : 0, "heading");
@@ -2104,6 +2106,12 @@
     for (var i = 0; i < text.length; i++) out[i] = text.charCodeAt(i);
     return out;
   }
+  // 32 random hex digits for one class set request.
+  function newRequestId() {
+    var b = new Uint8Array(16);
+    window.crypto.getRandomValues(b);
+    return Array.prototype.map.call(b, function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+  }
   // firstLoad: opened from the address (#teachers), so focus stays where the browser put it.
   function teacherScreen(firstLoad) {
     if (S) leaveTest();
@@ -2145,7 +2153,11 @@
     box.appendChild(node("div", "zsa-act-row zsa-act-homerow")).appendChild(button(ui.home, "", function () { home(true); }));
     // One class set per intended request: Enter in either field calls make() directly, so the guard is here and not only
     // on the button.
-    var making = false;
+    // The request id names the class set the teacher means: a retry after a lost answer (a timeout, a dropped
+    // connection) sends the same id, and the plugin hands back the set it already made instead of making and counting
+    // another. A refused request, or a changed count or name, gets a new id.
+    var making = false, requestId = newRequestId();
+    [countIn, nameIn].forEach(function (el) { el.addEventListener("input", function () { if (!making) requestId = newRequestId(); }); });
     function make() {
       if (making) return;
       var n = Number(countIn.value);
@@ -2159,13 +2171,14 @@
       making = true;
       makeBtn.disabled = true;
       msg.textContent = fill(ui.classMaking, {n: n});
-      api("class", null, {count: n, name: nameIn.value.trim()}, function (err, res) {
+      api("class", null, {count: n, name: nameIn.value.trim(), request: requestId}, function (err, res) {
         making = false;
         if (!app.contains(box)) return;
         makeBtn.disabled = false;
         if (err) {
+          if (err.status >= 400 && err.status < 500 && err.status !== 409) requestId = newRequestId();
           msg.textContent = err.status === 400 ? fill(ui.classBadCount, {max: err.max || max}) : err.status === 429 ? (err.code === "zsa_act_daily" ? ui.classDaily : ui.classHourly)
-            : err.status === 503 ? ui.classOff : ui.classDown;
+            : err.status === 409 ? ui.classPending : err.status === 503 ? ui.classOff : ui.classDown;
           return;
         }
         ready(res);

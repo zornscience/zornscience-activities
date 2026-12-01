@@ -75,6 +75,9 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 
 == Changelog ==
 
+= 1.9.2 =
+* A photo being prepared now shows in the preview ("Preparing photo…") with its remove button, so the student can see it is on its way and take it back. Removed, it does not come back when it finishes.
+
 = 1.9.1 (photo reset fix) =
 * Fixed: a photo still being decoded when the student chose New chat, removed the photo or chose another one could appear afterwards and go out with the next question. Each selection now takes a number, and a late decode from an older one is ignored.
 * A question sent while a photo is still being prepared says so and waits, instead of going out without the photo.

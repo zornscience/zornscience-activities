@@ -170,7 +170,9 @@ function browser(opts) {
     registration: {scope: ORIGIN},
     addEventListener: function (type, fn) { handlers[type] = fn; },
     skipWaiting: function () { return Promise.resolve(); },
-    clients: {matchAll: function () { return Promise.resolve(clients); }, claim: function () { return Promise.resolve(); }}
+    clients: {matchAll: function () { return Promise.resolve(clients); }, claim: function () { return Promise.resolve(); },
+      // A page by its client id: "page:" and the page's address (see request()).
+      get: function (id) { return Promise.resolve(/^page:/.test(id) ? {url: new URL(id.slice(5), ORIGIN).href} : undefined); }}
   };
   var context = vm.createContext({self: self, caches: caches, fetch: fakeFetch, Request: Request, Response: Response, URL: URL, crypto: globalThis.crypto});
   vm.runInContext(opts.source || site.serviceWorker(published), context, {filename: "sw.js"});
@@ -179,10 +181,11 @@ function browser(opts) {
     handlers[type]({waitUntil: function (p) { wait = p; }});
     return wait;
   }
-  // A request to the worker: {responded: false} when it steps aside, else the response (or the error).
-  function request(address, mode) {
+  // A request to the worker: {responded: false} when it steps aside, else the response (or the error). from: the
+  // address of the page that asked (none: no page, as for a request the worker cannot place).
+  function request(address, mode, from) {
     var responded = null, later = [];
-    handlers.fetch({request: {url: new URL(address, ORIGIN).href, method: "GET", mode: mode || "no-cors"},
+    handlers.fetch({request: {url: new URL(address, ORIGIN).href, method: "GET", mode: mode || "no-cors"}, clientId: from ? "page:" + from : "",
       respondWith: function (p) { responded = p; }, waitUntil: function (p) { later.push(p); }});
     if (!responded) return Promise.all(later).then(function () { return {responded: false}; });
     return Promise.resolve(responded).then(function (res) { return Promise.all(later).then(function () { return res; }); },
@@ -252,6 +255,42 @@ test("online: a stored file comes from the cache first, and opening another page
   // A folder address without its slash goes to the slash, as the server would send it.
   var moved = await b.request("act?lang=es", "navigate");
   assert.equal(moved.status, 301); assert.equal(moved.headers.get("Location"), ORIGIN + "act/?lang=es");
+});
+
+// The ?v= check alone misses most deploys: ?v= is each activity's own version, and a shared file is asked for with the
+// versions of every activity that uses it, so an activity's next version is usually already in the list. A page whose
+// bundle is not stored for this release came from the network, so its files come from the network too.
+test("a page from a newer deploy gets its shared files from the network even when its new ?v= is one this release knows", async function () {
+  var b = browser({pages: ["pendulum-lab/"]});
+  await b.install(); await b.activate();
+  var known = table.shared.vers["shared/zsa-i18n.js"];
+  assert.ok(known.length > 10, "many activities share this file, each with its own version");
+  var reused = known.filter((v) => v !== "1.2.1")[0];
+  // The new release: a new Beer's Law page that asks for a new shared script with a version string another activity
+  // already uses in this release.
+  b.net.body["beers-law-lab/index.html"] = "<!doctype html><title>Beer's Law, new release</title>";
+  b.net.body["shared/zsa-i18n.js"] = "// zsa-i18n.js, new release";
+  var page = await b.request("beers-law-lab/", "navigate");
+  assert.equal(await page.text(), "<!doctype html><title>Beer's Law, new release</title>");
+  assert.ok(!marked(b, "beers-law-lab"), "a page that does not match this release is not stored");
+  var script = await b.request("shared/zsa-i18n.js?v=" + reused, "no-cors", "beers-law-lab/");
+  assert.equal(await script.text(), "// zsa-i18n.js, new release", "the new page gets the new shared script");
+  // The stored lab is of this release: its files still come from the cache, without the network.
+  b.net.requests.length = 0;
+  var old = await b.request("shared/zsa-i18n.js?v=" + reused, "no-cors", "pendulum-lab/");
+  assert.equal(await old.text(), read("shared/zsa-i18n.js"));
+  assert.deepEqual(b.net.requests, []);
+  // Offline, the new page still gets the stored copy rather than nothing.
+  b.net.online = false;
+  assert.equal(await (await b.request("shared/zsa-i18n.js?v=" + reused, "no-cors", "beers-law-lab/")).text(), read("shared/zsa-i18n.js"));
+  // Once the lab matches this release, its bundle is stored and its files come from the cache.
+  b.net.online = true;
+  delete b.net.body["beers-law-lab/index.html"]; delete b.net.body["shared/zsa-i18n.js"];
+  await b.request("beers-law-lab/", "navigate");
+  assert.ok(marked(b, "beers-law-lab"));
+  b.net.requests.length = 0;
+  await b.request("shared/zsa-i18n.js?v=" + reused, "no-cors", "beers-law-lab/");
+  assert.deepEqual(b.net.requests, []);
 });
 
 test("a page that opened before the worker took over asks it to store its bundle", async function () {

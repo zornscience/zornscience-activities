@@ -1,6 +1,8 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.8
+Version: 1.2.9
+
+Version 1.2.9 keeps ticks apart past 2^53 (about 9 × 10^15), where the numbers themselves cannot hold every whole number. With x values of 1E17, 1E17 + 16 and 1E17 + 32, the 5-unit step gave ticks that rounded to the same numbers, so two pairs of ticks shared a label. The axis now takes the next round step the numbers can show (50 there). Steps the numbers can show, such as 0.5 near 1E15, are unchanged.
 
 Version 1.2.8 prints enough digits on x-axis and y-axis tick labels that neighboring ticks never repeat, for narrow ranges far from zero.
 

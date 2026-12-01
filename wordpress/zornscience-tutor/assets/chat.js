@@ -61,6 +61,7 @@
       voiceSample: "Hi! This is how I'll sound when I read my replies.",
       photoReady: 'Photo ready to send',
       photoPreparing: 'Your photo is still being prepared. Send again in a moment.',
+      photoPreparingLabel: 'Preparing photo…',
       photoAttached: 'Photo attached',
       removePhoto: 'Remove photo',
       photoYouShared: 'Photo you shared',
@@ -130,6 +131,7 @@
       voiceSample: '¡Hola! Así voy a sonar cuando lea mis respuestas.',
       photoReady: 'Foto lista para enviar',
       photoPreparing: 'Tu foto todavía se está preparando. Envía de nuevo en un momento.',
+      photoPreparingLabel: 'Preparando la foto…',
       photoAttached: 'Foto adjunta',
       removePhoto: 'Quitar foto',
       photoYouShared: 'Foto que compartiste',
@@ -792,13 +794,29 @@
       preview.hidden = false;
     }
 
+    // While a photo is being decoded the preview says so, and its remove button drops it (clearImage), so the student
+    // can see that a photo is on its way and take it back before it is attached.
+    function showPreparing() {
+      preview.innerHTML = '';
+      var label = document.createElement('span');
+      label.textContent = T('photoPreparingLabel');
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'zst-preview-remove';
+      rm.setAttribute('aria-label', T('removePhoto'));
+      rm.textContent = '×';
+      rm.addEventListener('click', clearImage);
+      preview.appendChild(label);
+      preview.appendChild(rm);
+      preview.hidden = false;
+    }
+
     // Decodes a chosen or pasted photo and attaches it, unless the student has reset, removed or replaced it meanwhile.
     function attachFile(file, onFail) {
       var seq = ++attachSeq;
       preparing = true;
       pendingImage = null;
-      preview.hidden = true;
-      preview.innerHTML = '';
+      showPreparing();
       shrinkImage(file, T).then(function (img) {
         if (seq !== attachSeq) return;
         preparing = false;

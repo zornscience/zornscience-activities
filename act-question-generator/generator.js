@@ -3,7 +3,7 @@
   var root = document.querySelector('[data-zsa-activity="act-question-generator"]');
   // Each subject's questions are in their own file (bank-english.js, bank-math.js, bank-science.js), loaded the
   // first time the subject is chosen. A loaded file answers this event once with its subject and questions.
-  var bank = {english: null, math: null, science: null}, createDeck, loading = {}, LOAD_DEADLINE = 20000;
+  var bank = {english: null, math: null, science: null}, createDeck, loading = {}, tries = {}, LOAD_DEADLINE = 20000;
   function receive(name, questions) { if (Object.prototype.hasOwnProperty.call(bank, name)) bank[name] = questions; }
   root.dispatchEvent(new CustomEvent("zsa-generator-deck", {detail: {receive: function (factory) { createDeck = factory; }}}));
   var deck = createDeck(bank);
@@ -31,7 +31,10 @@
     }
     script.addEventListener('load', finish);
     script.addEventListener('error', finish);
-    script.src = 'bank-' + name + '.js?v=' + version;
+    // A retry gets its own address (&try=2, 3, ...): Chromium holds a second request for the same address behind the
+    // stalled one, so without it the retry waited on the request that had already timed out.
+    tries[name] = (tries[name] || 0) + 1;
+    script.src = 'bank-' + name + '.js?v=' + version + (tries[name] > 1 ? '&try=' + tries[name] : '');
     timer = setTimeout(function () { finish(true); }, LOAD_DEADLINE);
     document.head.appendChild(script);
   }

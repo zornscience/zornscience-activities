@@ -116,3 +116,14 @@ test('tick labels stay distinct for a narrow range far from zero', () => {
   const labels = axis.ticks.map(tick => model.tickFormat(tick, axis.step));
   assert.equal(new Set(labels).size, labels.length, labels.join(' '));
 });
+test("past 2^53, where neighboring whole numbers cannot all be told apart, ticks still have their own labels", () => {
+  // 1E17, 1E17 + 16 and 1E17 + 32 once gave a 5-unit step whose ticks rounded to the same numbers: 100000000000000020
+  // twice and 100000000000000030 twice.
+  for (const values of [[1e17, 1e17 + 16, 1e17 + 32], [5e16, 5e16 + 8], [-1e17, -1e17 - 64], [1e15, 1e15 + 1, 1e15 + 2], [1e12, 1e12 + 1]]) {
+    const axis = M.axis(values, false), labels = axis.ticks.map(n => M.tickFormat(n, axis.step));
+    assert.equal(new Set(axis.ticks).size, axis.ticks.length, JSON.stringify(values) + " ticks");
+    assert.equal(new Set(labels).size, labels.length, JSON.stringify(values) + ": " + labels.join(", "));
+    for (const value of values) assert.ok(value >= axis.min && value <= axis.max);
+  }
+  assert.equal(M.axis([1e15, 1e15 + 1, 1e15 + 2], false).step, 0.5, "steps the numbers can show are unchanged");
+});

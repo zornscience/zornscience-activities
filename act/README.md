@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.11.6
+Version: 1.11.7
+
+Version 1.11.7 lets a retried class set request get the set that was already made. Each request to make a class set now carries a random id for the set the teacher means. A retry after a lost answer (a timeout or a dropped connection, after which the plugin may already have made the codes) sends the same id, and ACT Practice History 1.6.2 hands back that set instead of making and counting a second one; while the first request is still making codes, it answers that they are still being made, and the page says to wait a few seconds and try again. A refused request, or a changed count or class name, gets a new id. With an older plugin the id is ignored. It also fixes the score report of a section picked up with 0:00 left: its answers could not be opened (the page stopped with an error), because the section ended before its reader and question navigation were built; they are now built first, and only the clock and the first question wait.
 
 Version 1.11.6 fixes two things. A full ACT section saved at its time limit is now ended before its screen is built, so picking it up at 0:00 goes straight to the next directions (or the break, or the report) with no error and no early toolbar. The class codes form ignores a second Enter or click while the first request is still on its way, so one request makes one class set.
 
