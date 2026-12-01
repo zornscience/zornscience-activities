@@ -42,6 +42,21 @@ test("CSV imports headers, quotes, Unicode units and spreadsheet tabs", () => {
   assert.deepEqual(M.parse('"A, changed","B ""measured"""\n1,2').labels,["A, changed",'B "measured"']);
   assert.deepEqual(M.splitLabel("Temperature (°C)"),{name:"Temperature",unit:"°C"});
 });
+test("the separator comes from tabs and commas outside quotes in the first record with something in it", () => {
+  // A tab inside a quoted header does not make a comma-separated file tab-separated, after a blank line or not.
+  for (const lead of ["", "\n", " \n\n"]) {
+    const parsed=M.parse(lead+'"Time\t(seconds)","Temperature (C)"\n0,20\n1,35');
+    assert.deepEqual(parsed.labels,["Time\t(seconds)","Temperature (C)"]);
+    assert.deepEqual(parsed.rows,[["0","20"],["1","35"]]);
+  }
+  // Blank lines, a line of only a tab included, do not decide it.
+  assert.deepEqual(M.parse("\n1\t2\n3\t4").rows,[["1","2"],["3","4"]]);
+  assert.deepEqual(M.parse("\t\n1,2\n3,4").rows,[["1","2"],["3","4"]]);
+  // A quoted value can hold a comma in a tab-separated file, and can run over lines before the separator shows.
+  assert.deepEqual(M.parse('x\t"y, mL"\n1\t2').labels,["x","y, mL"]);
+  assert.deepEqual(M.parse('"Time\n(s)"\t"T"\n1\t2').labels,["Time\n(s)","T"]);
+  assert.deepEqual(M.parse('"Time\t(s)"\t"T"\n1\t2').rows,[["1","2"]]);
+});
 test("invalid imports fail as a whole and enforce the row limit", () => {
   for(const text of ["", "x,y", "1,2,3", "1,2\n3,no", "x,y\n,2", '"x,y\n1,2', '"a"oops,b\n1,2'])assert.throws(()=>M.parse(text));
   assert.equal(M.parse(Array.from({length:500},(_,i)=>i+","+i).join("\n")).rows.length,500);

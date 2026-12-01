@@ -101,13 +101,32 @@
     var m = text.trim().match(/^(.*?)\s*\(([^()]*)\)\s*$/);
     return m ? {name:m[1].trim().slice(0,50), unit:m[2].trim().slice(0,20)} : {name:text.trim().slice(0,50), unit:""};
   }
+  // The column separator: a tab if the first record with something in it has a tab outside quotes, otherwise a comma.
+  // Blank lines above the data do not count, and neither does a tab inside a quoted value ("Time<tab>(s)",...), which
+  // once made a comma-separated file read as tab-separated. Quotes open and close by the same rules as in parse(), so
+  // a quoted value can also run over several lines.
+  function separator(text) {
+    var quoted = false, cell = "", filled = false, tab = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (quoted) {
+        if (c === '"' && text[i+1] === '"') i++;
+        else if (c === '"') quoted = false;
+      } else if (c === "\n") {
+        if (filled) break;
+        cell = ""; tab = false;
+      } else if (c === "\t") { tab = true; cell = ""; }
+      else if (c === ",") cell = "";
+      else if (c === '"' && !cell.trim()) { quoted = true; filled = true; }
+      else { cell += c; if (c.trim()) filled = true; }
+    }
+    return tab ? "\t" : ",";
+  }
   // Quoted CSV and tab-separated spreadsheet data, including escaped quote characters.
   function parse(text) {
     text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
     if (text.length > 1000000) throw Error(t("Choose a file smaller than 1 MB."));
-    // The separator comes from the first line with something on it, so blank lines above the data do not matter.
-    var first = text.split("\n").filter(function (l) { return l.trim(); })[0] || "";
-    var delimiter = first.indexOf("\t") >= 0 ? "\t" : ",";
+    var delimiter = separator(text);
     // lines: the line of the pasted text or file where each kept row starts, so messages name the line the student
     // sees, even after blank lines or a header.
     var rows = [], lines = [], semicolons = [], row = [], cell = "", quoted = false, closed = false, semicolon = false;

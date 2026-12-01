@@ -116,6 +116,17 @@ for (const spanish of [false, true]) {
     expect(dialogs.length).toBe(1);
     await expect(page.locator(id("xname"))).toHaveValue(xname);
     await expect(page.getByRole("textbox", {name:spanish ? "Valor de x, fila 2" : "x value, row 2", exact:true})).toHaveValue("3");
+    // A comma-separated table after a blank line, with a tab inside its quoted first header: the quoted tab is part of
+    // the label, not a separator, so both points and both labels are imported.
+    await page.locator(id("paste")).fill('\n"Time\t(seconds)","Temperature (C)"\n0,20\n1,35');
+    await page.locator(id("import")).click();
+    await expect(error).toHaveText("");
+    await expect(count).toHaveText(spanish ? "2 puntos" : "2 points");
+    expect(dialogs.length).toBe(2);
+    await expect(page.locator(id("xname"))).toHaveValue("Time");
+    await expect(page.locator(id("xunit"))).toHaveValue("seconds");
+    await expect(page.locator(id("yname"))).toHaveValue("Temperature");
+    await expect(page.getByRole("textbox", {name:spanish ? "Valor de y, fila 2" : "y value, row 2", exact:true})).toHaveValue("35");
   });
   const T = spanish ?
     {x:"Valor de x, fila 1", y:"Valor de y, fila 1", other:"Valor de x, fila 2", note:/^Sin graficar: fila 1, valor de x\. Escribe un número, con punto decimal como en 1\.5 \(no 1,5\)\.$/, help:/Escribe los decimales con punto, como en 1\.5 \(no 1,5\)/, paste:"Datos en dos columnas", use:"Usar los datos pegados", summary:"Pegar datos o importar CSV"} :

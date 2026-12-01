@@ -1,6 +1,8 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.6
+Version: 1.2.7
+
+Version 1.2.7 fixes two ways to lose or misread data. A tab inside a quoted value no longer decides the separator: it comes from tabs and commas outside quotes in the first record with something in it, so a comma-separated file whose quoted header holds a tab ("Time<tab>(seconds)","Temperature (C)") imports instead of failing with "Unexpected text after a quoted CSV value." And the EN / ES links now ask before the reload once anything has been entered (a value in the table, a label or text in the paste box), with a message that names the data ("the data you entered will be lost"), where the table used to empty without a warning.
 
 Version 1.2.6 makes a large import fast: the rows are built together, attached in one step and numbered once, where each added row used to renumber and relabel every row before it (about 375,000 label changes for 500 points, seconds with the page blocked on a slow device). The table, its accessible names and the chart are the same.
 

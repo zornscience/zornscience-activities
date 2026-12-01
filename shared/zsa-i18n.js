@@ -16,9 +16,11 @@
   // goes to the other one). Spanish recorded in SPANISH_TERMS.md.
   var LEAVE = {
     en: {title: "Switch to Spanish?", text: "The page will reload in Spanish, and your answers so far will be lost.",
-      code: "The page will reload in Spanish, and the completion code you have not copied yet will be lost.", stay: "Stay", go: "Switch"},
+      code: "The page will reload in Spanish, and the completion code you have not copied yet will be lost.",
+      data: "The page will reload in Spanish, and the data you entered will be lost.", stay: "Stay", go: "Switch"},
     es: {title: "¿Cambiar a inglés?", text: "La página se volverá a cargar en inglés y se perderán tus respuestas hasta ahora.",
-      code: "La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.", stay: "Quedarme", go: "Cambiar"}
+      code: "La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.",
+      data: "La página se volverá a cargar en inglés y se perderán los datos que ingresaste.", stay: "Quedarme", go: "Cambiar"}
   };
   var api = {language:language, link:link, fill:fill, LEAVE:LEAVE};
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -47,8 +49,9 @@
     guards.push(fn);
     return function () { guards = guards.filter(function (other) { return other !== fn; }); };
   };
-  // A guard returns true for answers at risk, or "code" when only a completion code that has not been copied would be
-  // lost (the question then says so). Answers at risk take precedence.
+  // A guard returns true for answers at risk, "code" when only a completion code that has not been copied would be
+  // lost, or "data" for entered data that is not an answer (a graph's table); the question then says which. Answers at
+  // risk take precedence.
   function atRisk() {
     var risk = false;
     guards.forEach(function (fn) { var r = fn(); if (r === true || (r && !risk)) risk = r; });
@@ -156,7 +159,7 @@
       var words = LEAVE[lang];
       pending = {code: code, link: opener};
       dialog.querySelector("h2").textContent = words.title;
-      dialog.querySelector("p").textContent = risk === "code" ? words.code : words.text;
+      dialog.querySelector("p").textContent = risk === "code" ? words.code : risk === "data" ? words.data : words.text;
       buttons.stay.textContent = words.stay; buttons.go.textContent = words.go;
       dialog.showModal();
       buttons.stay.focus();
