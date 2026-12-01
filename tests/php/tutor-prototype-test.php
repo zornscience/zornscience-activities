@@ -233,6 +233,13 @@ foreach ( $cases as $expr => $want ) {
 	$r = zst_proto_calc( $expr );
 	check( ! is_wp_error( $r ) && close_to( $r['value'], $want ), "calculate: $expr = $want (got " . ( is_wp_error( $r ) ? $r->get_error_message() : $r['text'] ) . ')' );
 }
+// Small angles keep their value; only exact zeros of sin, cos and tan are cleaned up to 0.
+check( close_to( zst_proto_calc( 'sin(1e-11)' )['value'], sin( deg2rad( 1e-11 ) ) ) && '1.745329252e-13' === zst_proto_calc( 'sin(1e-11)' )['text'], 'calculate: sin(1e-11) is 1.745329252e-13, not 0' );
+check( close_to( zst_proto_calc( 'tan(1e-11)' )['value'], tan( deg2rad( 1e-11 ) ) ), 'calculate: tan(1e-11) keeps its value' );
+check( ! is_wp_error( zst_proto_calc( '1/sin(1e-11)' ) ), 'calculate: 1/sin(1e-11) is not a division by zero' );
+foreach ( array( 'sin(0)', 'sin(180)', 'sin(-180)', 'sin(360)', 'sin(540)', 'cos(90)', 'cos(-90)', 'cos(270)', 'tan(180)', 'tan(-360)' ) as $z ) {
+	check( 0.0 === zst_proto_calc( $z )['value'] && '0' === zst_proto_calc( $z )['text'], "calculate: $z is exactly 0" );
+}
 check( '0.3' === zst_proto_calc( '0.1+0.2' )['text'], 'calculate: 0.1+0.2 reads 0.3 at ten significant figures' );
 check( '1.387347392' === zst_proto_calc( '25.0/18.02' )['text'], 'calculate: 25.0/18.02 reads 1.387347392' );
 check( '1.2044e24' === zst_proto_calc( '6.022e23*2' )['text'], 'calculate: large results read like 1.2044e24' );
@@ -469,9 +476,15 @@ check( 7 === count( $res ) && ! isset( $res[5]['is_error'] ) && true === $res[6]
 reset_all();
 $GLOBALS['zst_queue'] = array( tool_reply( array( calc( '1+1' ) ) ), array( 'http' => 529 ) );
 $r     = chat( convo( array( 'Help?' ) ) );
-$stats = get_option( 'zst_usage_stats' );
+$stats = get_option( 'zst_usage_stats' ) ?: array( 'today' => zst_empty_row(), 'total' => zst_empty_row() );
 check( 502 === $r->status && 'The tutor is very busy right now. Please wait a moment and try again.' === $r->data['error'], 'error: an overloaded model mid-loop gives the busy message' );
-check( ! is_array( $stats ) || 0 === $stats['today']['msgs'], 'error: no message is counted' );
+check( 0 === $stats['today']['msgs'], 'error: no message is counted' );
+check( 100 === $stats['today']['in'] && 30 === $stats['today']['out'] && 50 === $stats['today']['cr'] && 100 === $stats['total']['in'], 'error: the tokens of the call that finished are still recorded' );
+// A failure on the first call: nothing finished, nothing recorded.
+reset_all();
+$GLOBALS['zst_queue'] = array( array( 'http' => 529 ) );
+chat( convo( array( 'Help?' ) ) );
+check( false === get_option( 'zst_usage_stats' ), 'error: a turn that fails on its first call records nothing' );
 
 /* ======================================================================
  * The answer-leak guard in the chat

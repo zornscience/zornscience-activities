@@ -281,14 +281,14 @@ function zst_proto_calc_function( $f, $x ) {
 		case 'abs':
 			return abs( $x );
 		case 'sin':
-			return zst_proto_calc_trig_clean( sin( deg2rad( $x ) ) );
+			return zst_proto_calc_trig_zero( $x, 0 ) ? 0.0 : sin( deg2rad( $x ) );
 		case 'cos':
-			return zst_proto_calc_trig_clean( cos( deg2rad( $x ) ) );
+			return zst_proto_calc_trig_zero( $x, 90 ) ? 0.0 : cos( deg2rad( $x ) );
 		case 'tan':
-			if ( 0.0 === fmod( abs( $x ) - 90, 180 ) ) {
+			if ( zst_proto_calc_trig_zero( $x, 90 ) ) {
 				return zst_proto_calc_error( 'tan is undefined at 90 degrees.' );
 			}
-			return zst_proto_calc_trig_clean( tan( deg2rad( $x ) ) );
+			return zst_proto_calc_trig_zero( $x, 0 ) ? 0.0 : tan( deg2rad( $x ) );
 		case 'asin':
 		case 'acos':
 			if ( $x < -1 || $x > 1 ) {
@@ -301,9 +301,13 @@ function zst_proto_calc_function( $f, $x ) {
 	return zst_proto_calc_error( 'Unknown function.' );
 }
 
-/** sin(180) is 1.2e-16 in floating point. Anything that small is a rounding remainder of zero. */
-function zst_proto_calc_trig_clean( $v ) {
-	return abs( $v ) < 1e-12 ? 0.0 : $v;
+/**
+ * True when an angle in degrees is exactly the offset plus a multiple of 180, where sin (offset 0) or cos (offset 90)
+ * is exactly zero. Floating point gives sin(180) = 1.2e-16, so those angles return 0 outright. Every other angle keeps
+ * its computed value, however small: sin(1e-11) is 1.745e-13, not 0.
+ */
+function zst_proto_calc_trig_zero( $x, $offset ) {
+	return 0.0 === fmod( $x - $offset, 180 );
 }
 
 /* -------------------------------------------------------------------------
@@ -731,6 +735,33 @@ function zst_proto_leak_fallback() {
  * The model calls for one student turn
  * ---------------------------------------------------------------------- */
 
+/**
+ * Adds tokens to the usage stats without counting a message: for a turn that failed after some model calls had
+ * already finished (a tool round, then a timeout). Same option and shape as zst_record_stats().
+ */
+function zst_proto_record_usage_only( $usage ) {
+	if ( 0 === $usage['in'] + $usage['out'] + $usage['cr'] + $usage['cw'] ) {
+		return;
+	}
+	$stats = zst_get_stats();
+	foreach ( array( 'today', 'month', 'total' ) as $k ) {
+		foreach ( array( 'in', 'out', 'cr', 'cw' ) as $f ) {
+			$stats[ $k ][ $f ] += (int) $usage[ $f ];
+		}
+	}
+	update_option(
+		ZST_STATS_OPTION,
+		array(
+			'today_key' => current_time( 'Y-m-d' ),
+			'today'     => $stats['today'],
+			'month_key' => current_time( 'Y-m' ),
+			'month'     => $stats['month'],
+			'total'     => $stats['total'],
+		),
+		false
+	);
+}
+
 /** One Messages API call with the tools. Returns the decoded response or WP_Error. */
 function zst_proto_request( $convo, $settings, $tool_choice, $deadline ) {
 	$key = zst_api_key();
@@ -788,6 +819,8 @@ function zst_proto_call_claude( $messages, $settings, $has_image ) {
 		$choice = ( $has_image || $info['rounds'] >= ZST_PROTO_MAX_TOOL_ROUNDS ) ? 'none' : 'auto';
 		$data   = zst_proto_request( $convo, $settings, $choice, $deadline );
 		if ( is_wp_error( $data ) ) {
+			// The student gets the usual error and keeps the message, but the calls that did finish were paid for.
+			zst_proto_record_usage_only( $usage );
 			return $data;
 		}
 		$usage['in']  += (int) ( $data['usage']['input_tokens'] ?? 0 );
