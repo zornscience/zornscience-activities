@@ -1,6 +1,8 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5 fixes three import edge cases. A first row is read as axis labels only when both cells are text, so numbers out of range (1e101) in the first row get the out-of-range message instead of silently becoming labels and dropping that measurement. The separator (tab or comma) comes from the first line with data, so tab-separated rows after a blank line import. Messages name the line as pasted or in the file, counting blank lines, the header and line breaks inside quotes. A failed import still leaves the table and the axis labels as they were.
 
 Version 1.2.4 reports only the cell at fault. A number written with a decimal comma (1,5) marks that one cell, and the message names it ("row 1, x value") and shows the accepted format (1.5, not 1,5), in English and Spanish. Import errors are attached to the paste box (and the file button) and mark it invalid, a failed import leaves the table as it was, and the messages name the line, the cell and the fix: a comma is always a column separator, so a decimal comma in a comma-separated line is explained as that, and a semicolon is named as the wrong separator.
 
@@ -15,7 +17,7 @@ An open-ended lab-report tool for the [Reading Graphs lesson](https://zornscienc
 ## Features
 
 - Up to 500 editable pairs, including decimals, negative numbers and scientific notation.
-- Two-column CSV/TSV paste and file import, with optional headers, quoted cells and atomic validation. Import replaces existing data only after a confirmation when the table contains values.
+- Two-column CSV/TSV paste and file import, with optional headers (a first row with text in both cells), quoted cells and atomic validation. Import replaces existing data only after a confirmation when the table contains values.
 - Live SVG scatter plot with automatic evenly spaced scales, an include-zero toggle, and accessible descriptions plus the editable data table.
 - Optional ordinary least-squares line over the measured x range; slope, intercept and R². All points receive equal weight; no points are silently removed as outliers and the intercept is not forced to zero.
 - Read a fitted y value at x, with an extrapolation reminder outside the measured range.

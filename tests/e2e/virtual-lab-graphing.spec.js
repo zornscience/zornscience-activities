@@ -84,6 +84,39 @@ test("share copies only the fresh activity link and supports clipboard denial",a
 });
 
 for (const spanish of [false, true]) {
+  test("graphing (" + (spanish ? "es" : "en") + "): out-of-range numbers in the first row are data, blank lines do not break tabs or line numbers, and a failed import keeps the table and labels", async ({page}) => {
+    const dialogs = [];
+    page.on("dialog", dialog => { dialogs.push(dialog.message()); dialog.accept(); });
+    await page.goto("/virtual-lab-graphing/" + (spanish ? "?lang=es" : ""));
+    await example(page, "water");
+    const count = page.locator(id("pointcount")), error = page.locator(id("import-error"));
+    await expect(count).toHaveText(spanish ? "6 puntos" : "6 points");
+    const xname = await page.locator(id("xname")).inputValue();
+    // Both first-row cells look like numbers but are too large: an error, not axis labels and a dropped row.
+    await paste(page, "1e101,2e101\n3,4");
+    await expect(error).toHaveText(spanish ? /^Línea 1: el valor de x está fuera del intervalo\./ : /^Line 1: the x value is out of range\./);
+    await expect(page.locator(id("paste"))).toHaveAttribute("aria-invalid", "true");
+    await expect(count).toHaveText(spanish ? "6 puntos" : "6 points");
+    await expect(page.locator(id("xname"))).toHaveValue(xname);
+    await expect(page.locator(id("yunit"))).toHaveValue("°C");
+    await expect(page.getByRole("textbox", {name:spanish ? "Valor de y, fila 6" : "y value, row 6", exact:true})).toHaveValue("95");
+    expect(dialogs).toEqual([]);
+    // A blank line after the header and data: the error names the line as pasted (line 4), and nothing changes.
+    await page.locator(id("paste")).fill("x,y\n1,2\n\n3,oops");
+    await page.locator(id("import")).click();
+    await expect(error).toHaveText(spanish ? /^Línea 4: el valor de y no es un número\./ : /^Line 4: the y value is not a number\./);
+    await expect(count).toHaveText(spanish ? "6 puntos" : "6 points");
+    expect(dialogs).toEqual([]);
+    // Tab-separated rows after a blank first line are read as tabs and imported (after the replace confirmation).
+    await page.locator(id("paste")).fill("\n1\t2\n3\t4");
+    await page.locator(id("import")).click();
+    await expect(count).toHaveText(spanish ? "2 puntos" : "2 points");
+    await expect(error).toHaveText("");
+    await expect(page.locator(id("paste"))).toHaveAttribute("aria-invalid", "false");
+    expect(dialogs.length).toBe(1);
+    await expect(page.locator(id("xname"))).toHaveValue(xname);
+    await expect(page.getByRole("textbox", {name:spanish ? "Valor de x, fila 2" : "x value, row 2", exact:true})).toHaveValue("3");
+  });
   const T = spanish ?
     {x:"Valor de x, fila 1", y:"Valor de y, fila 1", other:"Valor de x, fila 2", note:/^Sin graficar: fila 1, valor de x\. Escribe un número, con punto decimal como en 1\.5 \(no 1,5\)\.$/, help:/Escribe los decimales con punto, como en 1\.5 \(no 1,5\)/, paste:"Datos en dos columnas", use:"Usar los datos pegados", summary:"Pegar datos o importar CSV"} :
     {x:"x value, row 1", y:"y value, row 1", other:"x value, row 2", note:/^Not plotted: row 1, x value\. Enter a number, with a decimal point as in 1\.5 \(not 1,5\)\.$/, help:/Write decimals with a point, as in 1\.5 \(not 1,5\)/, paste:"Two-column data", use:"Use pasted data", summary:"Paste data or import CSV"};

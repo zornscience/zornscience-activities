@@ -105,18 +105,23 @@
   function parse(text) {
     text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
     if (text.length > 1000000) throw Error(t("Choose a file smaller than 1 MB."));
-    var delimiter = text.split("\n")[0].indexOf("\t") >= 0 ? "\t" : ",";
-    var rows = [], semicolons = [], row = [], cell = "", quoted = false, closed = false, semicolon = false;
+    // The separator comes from the first line with something on it, so blank lines above the data do not matter.
+    var first = text.split("\n").filter(function (l) { return l.trim(); })[0] || "";
+    var delimiter = first.indexOf("\t") >= 0 ? "\t" : ",";
+    // lines: the line of the pasted text or file where each kept row starts, so messages name the line the student
+    // sees, even after blank lines or a header.
+    var rows = [], lines = [], semicolons = [], row = [], cell = "", quoted = false, closed = false, semicolon = false;
+    var line = 1, rowLine = 1;
     function finishCell() { row.push(cell.trim()); cell = ""; closed = false; }
-    function finishRow() { finishCell(); if (row.some(function (c) {return c !== "";})) { rows.push(row); semicolons.push(semicolon); } row = []; semicolon = false; }
+    function finishRow() { finishCell(); if (row.some(function (c) {return c !== "";})) { rows.push(row); lines.push(rowLine); semicolons.push(semicolon); } row = []; semicolon = false; }
     for (var i = 0; i < text.length; i++) {
       var c = text[i];
       if (quoted) {
         if (c === '"' && text[i+1] === '"') {cell += '"'; i++;}
         else if (c === '"') {quoted = false; closed = true;}
-        else cell += c;
+        else { if (c === "\n") line++; cell += c; }
       } else if (c === delimiter) finishCell();
-      else if (c === "\n") finishRow();
+      else if (c === "\n") { finishRow(); line++; rowLine = line; }
       else if (c === ";" && !quoted) { semicolon = true; cell += c; }
       else if (c === '"' && !cell.trim() && !closed) {quoted = true; cell = "";}
       else if (closed && c.trim()) throw Error(t("Unexpected text after a quoted CSV value."));
@@ -129,10 +134,12 @@
     // the message says so, and a semicolon (some spreadsheets' separator) is named for what it is.
     rows.forEach(function (r, i) {
       if (r.length === 2) return;
-      throw Error(t(semicolons[i] ? "Line {line}: separate the two columns with a comma or a tab, not a semicolon." : "Line {line}: expected exactly two columns, separated by commas or tabs. Write decimals with a point, as in 1.5, because a comma starts a new column.", {line: i+1}));
+      throw Error(t(semicolons[i] ? "Line {line}: separate the two columns with a comma or a tab, not a semicolon." : "Line {line}: expected exactly two columns, separated by commas or tabs. Write decimals with a point, as in 1.5, because a comma starts a new column.", {line: lines[i]}));
     });
+    // The first row is a header only when both cells are text. A cell that looks like a number is data, even out of
+    // range (1e101), so it gets the out-of-range message instead of silently becoming an axis label.
     var labels = null;
-    if (number(rows[0][0]) === null && number(rows[0][1]) === null && rows[0][0] && rows[0][1]) labels = rows.shift();
+    if (rows[0].every(function (c) { return problem(c) === "format"; })) { labels = rows.shift(); lines.shift(); }
     if (!rows.length) throw Error(t("Add at least one data pair below the header."));
     if (rows.length > LIMIT) throw Error(t("Please import at most 500 points."));
     // The first cell at fault is named, with what is wrong with it.
@@ -140,7 +147,7 @@
       [0, 1].forEach(function (j) {
         var why = problem(r[j]);
         if (!why) return;
-        var values = {line: i+1+(labels?1:0), column: j ? "y" : "x"};
+        var values = {line: lines[i], column: j ? "y" : "x"};
         throw Error(t(why === "range" ? "Line {line}: the {column} value is out of range. Use a magnitude from 1e-100 to 1e100, or zero." : "Line {line}: the {column} value is not a number. Enter a number, with a decimal point as in 1.5 (not 1,5).", values));
       });
     });
