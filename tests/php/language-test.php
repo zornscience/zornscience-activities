@@ -276,6 +276,16 @@ check( false !== strpos( $out, 'aria-label="Submenú de Química"' ) && false !=
 check( false !== strpos( $out, '<p><button aria-label="Open menu">x</button></p>' ), 'labels inside page content untouched' );
 check( false === strpos( $out, 'submenu"' ) && false === strpos( $out, 'Shop ZornScience' ), 'no English header labels left' );
 
+// The skip link WordPress prints before the header, in Spanish on Spanish pages and untouched inside page content.
+$skip = '<html><body><a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Skip to content</a><header></header>'
+	. ZS_LANG_CONTENT_START . '<p>Skip to content</p>' . ZS_LANG_CONTENT_END . '</body></html>';
+$out = zs_lang_process_page( $skip, array(
+	'map' => $map, 'site_host' => 'zornscience.org', 'home' => $home,
+	'current_url' => 'https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/', 'unit_title' => 'Estructura atómica',
+) );
+check( false !== strpos( $out, 'id="wp-skip-link" href="#wp--skip-link--target">Saltar al contenido</a>' ), 'skip link in Spanish' );
+check( false !== strpos( $out, '<p>Skip to content</p>' ) && 1 === substr_count( $out, 'Skip to content' ), 'skip link wording inside page content untouched' );
+
 // Menu and footer text that was still English on Spanish pages, as the site prints it.
 $footer = '<html><body><nav><li class="wp-block-navigation-item"><a class="wp-block-navigation-item__content" href="/teaching/virtual-labs/biology/"><span class="wp-block-navigation-item__label">Biology</span></a></li></nav>'
 	. '<form role="search"><label class="wp-block-search__label screen-reader-text" for="s1">Search ZornScience</label></form>'
