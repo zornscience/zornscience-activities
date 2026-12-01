@@ -457,7 +457,7 @@ test("teachers make a class set: the codes and PINs, a PDF to print and a CSV fi
   await page.getByLabel("Class name (optional)").press("Enter");
   var ready = page.getByRole("heading", {level: 2, name: "Your class set is ready: 3 codes and PINs"});
   await expect(ready).toBeFocused();
-  expect(db.calls.map((c) => [c.method, c.path, c.query, c.body, c.cookie])).toEqual([["POST", "/class-lists", "", {count: 3, name: "Period 3 Chemistry"}, ""]]);
+  expect(db.calls.map((c) => [c.method, c.path, c.query, c.body, c.cookie])).toEqual([["POST", "/class-lists", "", {count: 3, name: "Period 3 Chemistry", request: expect.stringMatching(/^[0-9a-f]{32}$/)}, ""]]);
   await expect(page.getByLabel("Number of students")).toBeHidden();
   await expect(page.getByText("Download the PDF and the CSV file now. The PINs will not be shown again after you leave this page.")).toBeVisible();
   var tbl = page.getByRole("table", {name: "Codes and PINs for this class"});
@@ -680,6 +680,38 @@ test("repeated Enter in the class form makes one class set", async ({page, probl
   release();
   await expect(page.getByRole("heading", {level: 2, name: "Your class set is ready: 3 codes and PINs"})).toBeVisible();
   expect(posts).toBe(1);
+});
+
+// From ACT Practice 1.11.7 each class set request carries an id for the set the teacher means. A retry after a lost
+// answer sends the same id, so ACT Practice History 1.6.2 hands back the set it already made instead of a second one;
+// a refused request, a new count or a new name gets a new id.
+test("class sets: a retry after a lost answer keeps its request id; a refusal or a changed count gets a new one", async ({page, problems}) => {
+  var replies = ["abort", {status: 429, code: "zsa_act_busy"}];
+  var db = await fakeApi(page, {fail: (call) => call.path === "/class-lists" && call.body.count === 2 ? replies.shift() || null : null});
+  await go(page, "teachers");
+  var make = page.getByRole("button", {name: "Make class codes"}), msg = page.getByRole("status");
+  var sent = () => db.calls.filter((c) => c.path === "/class-lists").map((c) => c.body);
+  await page.getByLabel("Number of students").fill("2");
+  await make.click();
+  await expect(msg).toHaveText("Class codes are not working right now. Try again later.");
+  await make.click();
+  await expect(msg).toHaveText("This network has made as many class sets as it can for now. Try again in an hour.");
+  await page.getByLabel("Number of students").fill("3");
+  await make.click();
+  await expect(page.getByRole("heading", {level: 2, name: "Your class set is ready: 3 codes and PINs"})).toBeFocused();
+  var ids = sent().map((b) => b.request);
+  expect(ids).toHaveLength(3);
+  ids.forEach((id) => expect(id).toMatch(/^[0-9a-f]{32}$/));
+  expect(ids[1]).toBe(ids[0]);
+  expect(ids[2]).not.toBe(ids[1]);
+  // A second request with an id still being made is answered 409; the page says to wait and try again.
+  await page.getByRole("button", {name: "Make another class set"}).click();
+  await page.route(API + "/class-lists", (route) => route.request().method() === "POST" ?
+    route.fulfill({status: 409, headers: {"Access-Control-Allow-Origin": "*", "Content-Type": "application/json"}, body: JSON.stringify({code: "zsa_act_making", message: "x"})}) : route.fallback());
+  await page.getByLabel("Number of students").fill("4");
+  await make.click();
+  await expect(msg).toHaveText("Your class codes are still being made. Wait a few seconds, then press Make class codes again.");
+  allowFailedRequests(problems, [409, 429]);
 });
 
 test("starting over deletes the unfinished practice; progress that no longer fits the banks is not offered", async ({page, problems}) => {
