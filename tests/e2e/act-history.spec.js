@@ -863,3 +863,29 @@ test("an older tab cannot bring back a practice another tab finished or cleared,
   await expect(page.getByRole("status").filter({hasText: "picked up in another tab or window"})).toHaveCount(0);
   await two.close();
 });
+
+test("the save sent when the page is hidden or closed asks the browser to let it finish", async ({page, problems}) => {
+  void problems;
+  // The pagehide listener once passed its event as the flush's wait argument, so the final save was sent without
+  // keepalive and could be cancelled as the page unloaded.
+  await page.addInitScript(() => {
+    window.__progressFetches = [];
+    var real = window.fetch;
+    window.fetch = function (url, init) {
+      if (/\/progress$/.test(String(url))) window.__progressFetches.push({keepalive: !!(init && init.keepalive)});
+      return real.apply(this, arguments);
+    };
+  });
+  var db = await fakeApi(page, {codes: history});
+  await go(page, "science", "?codes=1", {seed: 4});
+  await page.getByRole("button", {name: /^Mixed practice/}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "Science");
+  await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.answers[1]).toBe(undefined);
+  await page.locator("fieldset label").nth(2).click();
+  var before = await page.evaluate(() => window.__progressFetches.length);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide")));
+  await expect.poll(() => page.evaluate(() => window.__progressFetches.length)).toBe(before + 1);
+  expect((await page.evaluate(() => window.__progressFetches)).pop()).toEqual({keepalive: true});
+  await expect.poll(() => db.codes.M9TQ4C.progress.section.answers[1]).toBe(2);
+});

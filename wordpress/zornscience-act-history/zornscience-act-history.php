@@ -557,32 +557,29 @@ function zsa_act_rest_history( $request ) {
 	$code = $row['code'];
 	$t    = zsa_act_tables();
 	$wpdb->update( $t['codes'], array( 'last_used' => zsa_act_now() ), array( 'code' => $code ), array( '%s' ), array( '%s' ) );
+	// The progress and its revision come from one read, so the revision always names the progress returned with it.
+	$rev      = 0;
+	$progress = zsa_act_progress_of( $code, $rev );
 	return zsa_act_response(
 		array(
 			'code'     => $code,
 			'created'  => zsa_act_iso( $row['created_at'] ),
 			'attempts' => zsa_act_attempts( $code ),
-			'progress' => zsa_act_progress_of( $code ),
-			'rev'      => zsa_act_progress_rev( $code ),
+			'progress' => $progress,
+			'rev'      => $rev,
 		)
 	);
-}
-
-/** The code's progress revision: it rises by one with every write of the saved progress, a clear included. */
-function zsa_act_progress_rev( $code ) {
-	global $wpdb;
-	$t = zsa_act_tables();
-	return (int) $wpdb->get_var( $wpdb->prepare( "SELECT progress_rev FROM {$t['codes']} WHERE code = %s", $code ) );
 }
 
 /**
  * The code's saved practice in progress, with the time it was saved (as "saved"), or null if there is none or it is
  * older than ZSA_ACT_PROGRESS_DAYS.
  */
-function zsa_act_progress_of( $code ) {
+function zsa_act_progress_of( $code, &$rev = null ) {
 	global $wpdb;
 	$t   = zsa_act_tables();
-	$row = $wpdb->get_row( $wpdb->prepare( "SELECT progress, progress_at FROM {$t['codes']} WHERE code = %s", $code ), ARRAY_A );
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT progress, progress_at, progress_rev FROM {$t['codes']} WHERE code = %s", $code ), ARRAY_A );
+	$rev = $row ? (int) $row['progress_rev'] : 0;
 	if ( ! $row || '' === (string) $row['progress'] || empty( $row['progress_at'] ) || $row['progress_at'] < gmdate( 'Y-m-d H:i:s', time() - ZSA_ACT_PROGRESS_DAYS * DAY_IN_SECONDS ) ) {
 		return null;
 	}

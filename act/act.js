@@ -1896,10 +1896,11 @@
   // answer can be reported (a request meant to outlive the page cannot).
   function flushProgress(wait) {
     if (CODE && S && S.begun && !S.ended) progressDirty = true;
-    sendProgress(!wait);
+    sendProgress(wait !== true);
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushProgress(); });
-  window.addEventListener("pagehide", flushProgress);
+  // An event listener is called with the event, which must not be taken for wait: the page is going away.
+  window.addEventListener("pagehide", function () { flushProgress(); });
   // ---------- Leaving partway through ----------
   // The logo goes to zornscience.org. Partway through a practice it asks first, in the page's own dialog: with a code
   // the progress is saved (now) and can be picked up later; without one, the answers are lost.
