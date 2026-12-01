@@ -151,10 +151,10 @@ package.json               test tooling only; the site has no dependencies
 The site is an installable web app that works offline. Every page loads `shared/zsa-offline.js`, which registers the service worker `sw.js` at the site root. The worker is cache first and works in bundles (`tools/build-offline.js`):
 
 - **shared**: the shared engine, styles, Inter font and favicon (332 KB), stored on any visit.
-- **home**: the landing page.
+- **home**: the landing page (103 KB), also stored on any visit, because the installed app opens on it.
 - **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
 
-Opening an activity online once stores shared and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
+Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
 
 How it stays correct:
 

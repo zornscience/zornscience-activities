@@ -1,8 +1,9 @@
 // The offline service worker for activities.zornscience.org (cache first). shared/zsa-offline.js registers it from
 // every page, with the site root as its scope.
 //   Bundles: the published site is split into bundles (tools/build-offline.js): shared (the shared engine, styles and
-//   font), home (the landing page) and one per activity folder. Opening a page online stores shared and that page's
-//   bundle (the page asks once it has loaded), so the activity then works offline in English and in Spanish (both
+//   font), home (the landing page) and one per activity folder. Opening a page online stores shared, home (the
+//   installed app opens on the landing page, so it must launch offline whichever page it was installed from) and that
+//   page's bundle (the page asks once it has loaded), so the activity then works offline in English and in Spanish (both
 //   come from the same files).
 //   Cache first: a file in a stored bundle comes from the cache, never the network. Anything else goes to the
 //   network as usual, and nothing else is stored. A navigation reads the page file whatever its query, so
@@ -95,8 +96,8 @@
     return pending[name];
   }
 
-  // Install: store shared (required), every bundle this browser already kept (an update), and the bundles of the
-  // pages open now (the first visit, before this worker controls them).
+  // Install: store shared (required), home (the installed app's start page), every bundle this browser already kept
+  // (an update), and the bundles of the pages open now (the first visit, before this worker controls them).
   self.addEventListener("install", function (event) {
     if (!BUNDLES) { self.skipWaiting(); return; }
     event.waitUntil(Promise.all([caches.keys(), self.clients.matchAll({type: "window", includeUncontrolled: true})]).then(function (found) {
@@ -104,6 +105,7 @@
       found[0].forEach(function (cn) { var m = cn.match(NAME); if (m && BUNDLES[m[1]]) want[m[1]] = true; });
       found[1].forEach(function (client) { var file = fileOf(client.url); if (file && BUNDLES[bundleOf(file)]) want[bundleOf(file)] = true; });
       delete want.shared;
+      want.home = true;
       return store("shared").then(function (ok) {
         if (!ok) throw new Error("The shared bundle could not be stored.");
         return Promise.all(Object.keys(want).map(store));
@@ -129,13 +131,18 @@
     return store(name).then(function (ok) { return ok && stale(function (n) { return n === name; }); });
   }
 
+  // What every visit stores: shared, home (the installed app's start page), then the page's own bundle.
+  function visit(file) {
+    return refresh("shared").then(function () { return refresh("home"); }).then(function () { return refresh(bundleOf(file)); });
+  }
+
   // A page asks after it loads (shared/zsa-offline.js), so a page that opened before this worker took over (the
   // first visit, or a second page opened while it was installing) is stored too. Cheap when it already is.
   self.addEventListener("message", function (event) {
     if (!BUNDLES || event.data !== "zsa-offline:store" || !event.source || !event.source.url) return;
     var file = fileOf(event.source.url);
     if (file === null || !BUNDLES[bundleOf(file)]) return;
-    event.waitUntil(refresh("shared").then(function () { return refresh(bundleOf(file)); }));
+    event.waitUntil(visit(file));
   });
 
   // A file from a whole cache of this version only: a cache cut short (the browser stopped mid-write) is never read,
@@ -168,7 +175,7 @@
         return caches.match(address(file)).then(function (old) { if (old) return old; throw error; });
       });
     }));
-    // Opening a page stores its bundle (and shared) for next time, after the page has its answer.
-    if (request.mode === "navigate") event.waitUntil(refresh("shared").then(function () { return refresh(bundleOf(file)); }));
+    // Opening a page stores its bundle (with shared and home) for next time, after the page has its answer.
+    if (request.mode === "navigate") event.waitUntil(visit(file));
   });
 }());

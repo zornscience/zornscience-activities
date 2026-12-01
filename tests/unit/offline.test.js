@@ -200,11 +200,14 @@ function browser(opts) {
 function cacheName(name) { return "zsa-offline-" + name + "-" + table[name].hash; }
 function marked(b, name) { var m = b.stores.get(cacheName(name)); return !!m && m.has(ORIGIN + "zsa-offline-complete"); }
 
-test("first visit: installing stores shared and the open lab's bundle, and nothing else", async function () {
+test("first visit: installing stores shared, home (the installed app's start page) and the open lab's bundle, and nothing else", async function () {
   var b = browser({pages: ["pendulum-lab/?lang=es&check=1"]});
   await b.install(); await b.activate();
-  assert.deepEqual(Array.from(b.stores.keys()).sort(), [cacheName("pendulum-lab"), cacheName("shared")].sort());
-  assert.ok(marked(b, "shared") && marked(b, "pendulum-lab"));
+  assert.deepEqual(Array.from(b.stores.keys()).sort(), [cacheName("home"), cacheName("pendulum-lab"), cacheName("shared")].sort());
+  assert.ok(marked(b, "shared") && marked(b, "home") && marked(b, "pendulum-lab"));
+  // The app installed from this lab launches offline in either language (both manifests start on the landing page).
+  b.net.online = false;
+  for (var start of ["", "?lang=es"]) assert.equal(await (await b.request(start, "navigate")).text(), read("index.html"), "start page " + (start || "./"));
   assert.equal(b.stores.get(cacheName("pendulum-lab")).size, Object.keys(table["pendulum-lab"].files).length + 1);
   // Every download skips the HTTP cache and goes to this site only.
   assert.ok(b.net.requests.every(function (u) { return u.indexOf(ORIGIN) === 0; }));

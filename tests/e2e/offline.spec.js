@@ -36,11 +36,14 @@ test.afterEach(stop);
 test.afterAll(() => { if (dir) fs.rmSync(dir, {recursive: true, force: true}); });
 
 // Waits until these bundles are whole in this browser's caches (each ends with its marker entry).
+// Waits until these bundles (and always shared and home, which every visit stores) are whole in this browser's
+// caches, and the worker is active: until then a navigation is not answered from the cache.
 async function stored(page, names) {
-  var caches = names.map((n) => "zsa-offline-" + n + "-" + table[n].hash);
+  var caches = Array.from(new Set(["shared", "home"].concat(names))).map((n) => "zsa-offline-" + n + "-" + table[n].hash);
   await expect.poll(() => page.evaluate((list) => Promise.all(list.map((name) => caches.has(name).then((has) =>
     has && caches.open(name).then((c) => c.match(new URL("zsa-offline-complete", location.origin + "/"))).then(Boolean)
-  ))).then((all) => all.every(Boolean)), caches), {timeout: 30000}).toBe(true);
+  ))).then((all) => all.every(Boolean) && !!navigator.serviceWorker.controller && navigator.serviceWorker.controller.state === "activated"), caches),
+  {timeout: 30000}).toBe(true);
 }
 // Opens a page online and waits until it works offline.
 async function prepare(page, address, bundle) {
@@ -76,6 +79,7 @@ async function answer(page, labels, checkWord, nextWord) {
 test("offline Lab check: the Pendulum Lab gives a valid completion code in English and Spanish, and the teacher checker reads it offline", async ({page, problems}) => {
   void problems;
   await prepare(page, "pendulum-lab/?check=1", "pendulum-lab");
+  await stored(page, ["home"]);
   var teacher = await page.context().newPage();
   await teacher.goto(origin + "check/");
   await stored(teacher, ["check"]);
@@ -101,6 +105,13 @@ test("offline Lab check: the Pendulum Lab gives a valid completion code in Engli
   await expect(check(page).getByText("5 de 5 correctas al primer intento.", {exact: true})).toBeVisible();
   var codeEs = await check(page).getByRole("textbox", {name: "Código de finalización"}).inputValue();
   expect(codes.decode(codeEs, codes.dayNumber(new Date())).status).toBe("valid");
+
+  // The installed app starts on the landing page (both manifests): it launches offline from a lab-only visit.
+  for (var start of ["", "?lang=es"]) {
+    await page.goto(origin + start);
+    await expect(page.locator("html")).toHaveAttribute("lang", start ? "es-MX" : "en");
+    await expect(page.locator("h1").first()).toBeVisible();
+  }
 
   // The teacher checker, offline, reads both codes.
   await teacher.reload();
