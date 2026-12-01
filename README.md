@@ -10,7 +10,7 @@ A full round ends with a completion code that students paste into Google Classro
 index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish); each card's EN / ES badge is written by tools/build-home.js
 home.js                    the landing page's language toggle and links (shared/zsa-i18n.js), and its "(en inglés)" notices in Spanish
 home-lang.js               runs at the end of the landing page's head: with ?lang=es it hides the page until the Spanish is in and starts downloading home-es.js (English does nothing)
-home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it)
+home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it). If it cannot load, home.js shows the English page with `lang="en"` and a short Spanish notice (`lang="es-MX"`), and the Spanish activity links keep `lang=es`
 home.css                   landing page styles (subject sections and the activity card grid)
 favicon.png                ZornScience logo, the landing page icon
 .nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
@@ -44,7 +44,7 @@ wordpress/zornscience-tutor/  WordPress plugin for zornscience.org: the tutor at
 test-policy-checker/       Test Policy Checker, v1.0.2 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.0.1 (compare up to 4 colleges: sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
 scientific-calculator/     Scientific Calculator Practice, v1.2.6 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
-virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.5 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
+virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.6 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.2 (English and Mexican Spanish)
 gas-lab/                   Gas Laws and KMT Lab, v1.2.2 (particle simulation, graphs and investigations)

@@ -1,8 +1,10 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.5
+Version: 1.2.6
 
-Version 1.2.5 fixes three import edge cases. A first row is read as axis labels only when both cells are text, so numbers out of range (1e101) in the first row get the out-of-range message instead of silently becoming labels and dropping that measurement. The separator (tab or comma) comes from the first line with data, so tab-separated rows after a blank line import. Messages name the line as pasted or in the file, counting blank lines, the header and line breaks inside quotes. A failed import still leaves the table and the axis labels as they were.
+Version 1.2.6 makes a large import fast: the rows are built together, attached in one step and numbered once, where each added row used to renumber and relabel every row before it (about 375,000 label changes for 500 points, seconds with the page blocked on a slow device). The table, its accessible names and the chart are the same.
+
+Version 1.2.5 fixed three import edge cases. A first row is read as axis labels only when both cells are text, so numbers out of range (1e101) in the first row get the out-of-range message instead of silently becoming labels and dropping that measurement. The separator (tab or comma) comes from the first line with data, so tab-separated rows after a blank line import. Messages name the line as pasted or in the file, counting blank lines, the header and line breaks inside quotes. A failed import still leaves the table and the axis labels as they were.
 
 Version 1.2.4 reports only the cell at fault. A number written with a decimal comma (1,5) marks that one cell, and the message names it ("row 1, x value") and shows the accepted format (1.5, not 1,5), in English and Spanish. Import errors are attached to the paste box (and the file button) and mark it invalid, a failed import leaves the table as it was, and the messages name the line, the cell and the fix: a comma is always a column separator, so a decimal comma in a comma-separated line is explained as that, and a semicolon is named as the wrong separator.
 
