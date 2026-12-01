@@ -17,9 +17,10 @@ site: nothing is sent to zornscience.org, nothing is installed, and no student i
 
 ## Run it
 
-The API key never appears in a file or command. The cloud environment's network proxy adds it to requests to
-api.anthropic.com (a network secret with header `x-api-key`); the plugin sends a placeholder that the proxy
-replaces. Use a key from its own Anthropic workspace with a low monthly spend limit.
+The key is read from the `ANTHROPIC_API_KEY` environment variable and is never written to the output. In a Claude
+Code cloud session, add it to the environment's variables (the network-secrets setting does not work for Anthropic's
+own API); a new session picks it up. Anyone and any command in that environment's sessions can read the variable, so
+use a key from its own Anthropic workspace with a low monthly spend limit, and delete the key after the trial.
 
 ```
 cd tests/tutor-trial

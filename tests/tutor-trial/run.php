@@ -6,8 +6,8 @@
 // Usage: php run.php <on|off> <scenarios.json> <out.json> [--mock]
 //   --mock   canned replies, no network (a free dry run of the plumbing)
 // Limits (environment): TRIAL_MAX_CALLS (default 400) and TRIAL_MAX_USD (default 3.00) for this process. The run
-// stops at either limit and writes what it has. The API key comes from the network proxy (see README.md); the plugin
-// sends a placeholder that the proxy replaces.
+// stops at either limit and writes what it has. The API key is read from the ANTHROPIC_API_KEY environment variable
+// (see README.md) and is never written to the output or the log.
 //
 // Only synthetic data is used: scripted student turns and made-up worksheet images. No student data exists here.
 
@@ -22,7 +22,13 @@ if ( ! in_array( $MODE, array( 'on', 'off' ), true ) || ! is_file( $SCEN ) || ''
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'HOUR_IN_SECONDS', 3600 );
 define( 'DAY_IN_SECONDS', 86400 );
-define( 'ZST_API_KEY', 'sk-ant-trial-placeholder' ); // Replaced by the network proxy. Never a real key.
+$key = (string) getenv( 'ANTHROPIC_API_KEY' );
+if ( ! $MOCK && '' === $key ) {
+	fwrite( STDERR, "ANTHROPIC_API_KEY is not set. Add it to this cloud environment's variables (see README.md), or use --mock.\n" );
+	exit( 2 );
+}
+define( 'ZST_API_KEY', $MOCK ? 'mock' : $key );
+unset( $key );
 if ( 'on' === $MODE ) {
 	define( 'ZST_PROTOTYPE', true );
 }
