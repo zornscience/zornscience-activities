@@ -54,7 +54,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # Ubuntu's package mirrors sometimes time out (a deploy failed on one on Dec 1, 2026), so the install is tried
+      # up to three times, 30 and then 60 seconds apart, before the job fails.
+      - name: Install Chromium for Playwright (retried)
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Installing Chromium failed (attempt $attempt of 3). Trying again in $((attempt * 30)) seconds."
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Installing Chromium failed 3 times."
+          exit 1
       - run: npx playwright test --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
@@ -97,7 +109,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # Ubuntu's package mirrors sometimes time out (a deploy failed on one on Dec 1, 2026), so the install is tried
+      # up to three times, 30 and then 60 seconds apart, before the job fails.
+      - name: Install Chromium for Playwright (retried)
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Installing Chromium failed (attempt $attempt of 3). Trying again in $((attempt * 30)) seconds."
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Installing Chromium failed 3 times."
+          exit 1
       - run: npm run parity -- --base origin/${{ github.base_ref }} --out parity-report
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
