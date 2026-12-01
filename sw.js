@@ -161,6 +161,23 @@
     }));
   });
 
+  // Whether the page that asked for a file is of this worker's release: its bundle is stored whole (a bundle is stored
+  // only when every download, the page included, matches this release's table). The ?v= check above cannot tell on
+  // its own: ?v= is each activity's own version, activities share version numbers, so a shared file is asked for with
+  // two dozen values and an activity's next version is usually among them (Beer's Law 1.2.1 to 1.2.2 is). A page whose
+  // bundle is not stored came from the network, perhaps from a newer deploy, so its files do too. A request with no
+  // page the worker can see is treated as before.
+  function pageStored(clientId) {
+    if (!clientId || !self.clients.get) return Promise.resolve(true);
+    return self.clients.get(clientId).then(function (client) {
+      var page = client && client.url ? fileOf(client.url) : null;
+      if (page === null) return !client;
+      return (index[page] || []).reduce(function (found, name) {
+        return found.then(function (ok) { return ok || whole(name); });
+      }, Promise.resolve(false));
+    }, function () { return true; });
+  }
+
   // A file from a whole cache of this version only: a cache cut short (the browser stopped mid-write) is never read,
   // so a page never mixes stored files with ones from a newer deploy.
   function cached(file) {
@@ -185,10 +202,24 @@
     }
     if (!index[file]) return;
     var asked = request.mode === "navigate" ? null : new URL(request.url).searchParams.get("v"), known = asked === null ? null : versionsOf(file);
-    if (known && known.indexOf(asked) < 0) {
-      // Not this release's copy: take it from the network, and use the stored one only when there is no connection.
-      event.respondWith(fetch(request).catch(function (error) {
+    // Not this release's copy: take it from the network, and use the stored one only when there is no connection.
+    function network() {
+      return fetch(request).catch(function (error) {
         return cached(file).then(function (hit) { if (hit) return hit; throw error; });
+      });
+    }
+    if (known && known.indexOf(asked) < 0) {
+      event.respondWith(network());
+      return;
+    }
+    if (request.mode !== "navigate") {
+      event.respondWith(pageStored(event.clientId).then(function (ours) {
+        if (!ours) return network();
+        return cached(file).then(function (hit) {
+          return hit || fetch(request).catch(function (error) {
+            return caches.match(address(file)).then(function (old) { if (old) return old; throw error; });
+          });
+        });
       }));
       return;
     }
