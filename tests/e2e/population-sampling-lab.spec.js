@@ -33,7 +33,7 @@ test.beforeEach(async ({page}) => {
     const instrument = `strings = copy.es || {};
       const originalText = api.text;
       api.text = function(text, values) {
-        if (/[A-Za-z]{2}/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience|About this activity|Related lessons|Estimate hidden meadow and pond populations|Population Sampling$|Biology$)/.test(text)) window.__samplingMissing.push(text);
+        if (/[A-Za-z]{2}/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience|About this activity|Related lessons|Estimate hidden meadow, pond and ladybug populations|Population Sampling$|Biology$)/.test(text)) window.__samplingMissing.push(text);
         return originalText(text, values);
       };`;
     return route.fulfill({contentType: "text/javascript", body: source.replace("strings = copy.es || {};", instrument)});
