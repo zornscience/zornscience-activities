@@ -1,6 +1,6 @@
 # Sticker Price vs Your Price
 
-Version: 1.0.0
+Version: 1.0.1
 
 See how grants and scholarships change what a college really costs. For high school students (mainly AVID 11 and 12) and their families comparing college offers. English and Mexican Spanish (`?lang=es`).
 
@@ -22,9 +22,10 @@ Linked from zornscience.org: Students > After High School > Sticker Price vs You
 - Net price per year = sticker price minus gift aid, never below $0. When gift aid is larger, the card says so and suggests asking the college.
 - Percent covered = gift aid divided by sticker price, rounded to a whole percent, at most 100%.
 - Four-year estimate: year n costs sticker price × (1 + rate)^(n − 1); each year's net price is rounded to the dollar and never below $0; the estimate is their sum, so the "Year by year" table adds up exactly.
-- Lowest net price (first year) and lowest four-year estimate are marked among colleges with costs entered, ties included. When they are different colleges, a note explains why (one-time awards, or costs that rise while aid stays the same).
+- Lowest net price (first year) and lowest four-year estimate are marked among colleges with costs entered and no amount that could not be read, ties included. When they are different colleges, a note explains why (one-time awards, or costs that rise while aid stays the same).
 - Left to pay = net price minus loans minus work-study, never below $0.
-- Amounts: blank is $0; "12500", "12,500" and "$12,500.75" are read (cents round); negative, unreadable and over $1,000,000 amounts show a message and count as $0 until fixed.
+- Amounts: blank is $0; "12500", "12,500" and "$12,500.75" are read (cents round); negative, unreadable and over $1,000,000 amounts show a message at the field, and the typed text is kept (also after switching tabs or language).
+- A college with a cost or award amount that cannot be read is not compared: its card and its "Money you still have to find or repay" item say "Results incomplete" and name the field to fix, with a button that opens that field; it gets no badge, and the lead sentence names it after the ranking ("Not compared until an amount is fixed: ..."). A loan or work-study amount that cannot be read only stops that college's item in "Money you still have to find or repay". A yearly increase that cannot be read hides only the four-year outputs (four-year estimates, the year-by-year tables, the lowest four-year badge and the insight note) until it is fixed.
 
 ## Example
 
@@ -48,4 +49,5 @@ Everything runs in the browser. Nothing is stored (no cookies or browser storage
 
 ## Changelog
 
+- 1.0.1: An amount that cannot be read (such as "12,5OO" with a letter O) no longer counts as $0 in the comparison. Its college is marked "Results incomplete" beside the comparison, with the field to fix and a button to go there, and is left out of the lowest price badges and the lead sentence until it is fixed. A yearly increase that cannot be read hides the four-year outputs instead of using 3%.
 - 1.0.0: First version.
