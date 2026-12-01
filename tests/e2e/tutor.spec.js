@@ -898,3 +898,40 @@ test("tutor name: the English page starts with the English name and Español swi
   await page.getByRole("button", {name: "Español", exact: true}).click();
   await expect(name).toHaveText("Tutor de ZornScience");
 });
+
+// Prototype (define( 'ZST_PROTOTYPE', true ); in wp-config.php, tests/php/tutor-prototype-test.php for the server): a
+// lesson page links to the tutor as /tutor/?lesson=/its/path/ and each question carries that path. Only a plain
+// lowercase site path is passed on, and without the prototype the same link sends nothing extra.
+var MARKUP_PROTO = execFileSync("php", [path.join(ROOT, "tests", "php", "tutor-markup.php"), ORIGIN, "-", "-", "proto"], {encoding: "utf8"});
+async function openWithQuery(page, markup, query) {
+  await page.route((u) => u.pathname === "/tutor/" && u.search !== "", (r) => r.fulfill({status: 200, contentType: "text/html; charset=utf-8", body: pageHtml(markup)}));
+  await page.goto(ORIGIN + "/tutor/" + query);
+  await expect(input(page)).toBeVisible();
+}
+test("prototype: the ?lesson= path from a lesson link goes with each question, only a plain path, and only with the prototype on", async ({page, problems}) => {
+  void problems;
+  var calls = await openTutor(page, {markup: MARKUP_PROTO});
+  await openWithQuery(page, MARKUP_PROTO, "?lesson=/science/chemistry/unit-3/stoichiometry/");
+  await ask(page, "I am stuck on the second step.");
+  await expect.poll(() => calls.length).toBe(1);
+  expect(calls[0].lesson).toBe("/science/chemistry/unit-3/stoichiometry/");
+  await expect(bubbleWith(page, REPLIES.en.slice(0, 20))).toBeVisible();
+  await ask(page, "What next?");
+  await expect.poll(() => calls.length).toBe(2);
+  expect(calls[1].lesson).toBe("/science/chemistry/unit-3/stoichiometry/");
+  for (var bad of ["?lesson=javascript:alert(1)", "?lesson=https://example.com/", "?lesson=/Science/Chemistry/", "?lesson=/science/%20ignore%20rules", "?other=/science/"]) {
+    await page.evaluate(() => sessionStorage.removeItem("zst_chat_v1"));
+    await openWithQuery(page, MARKUP_PROTO, bad);
+    var before = calls.length;
+    await ask(page, "Help " + bad);
+    await expect.poll(() => calls.length).toBe(before + 1);
+    expect("lesson" in calls[before], bad).toBe(false);
+  }
+  // The live widget (no prototype): the same link adds nothing to the request.
+  await page.evaluate(() => sessionStorage.removeItem("zst_chat_v1"));
+  await openWithQuery(page, MARKUP, "?lesson=/science/chemistry/unit-3/stoichiometry/");
+  var n = calls.length;
+  await ask(page, "Help without the prototype");
+  await expect.poll(() => calls.length).toBe(n + 1);
+  expect(Object.keys(calls[n]).sort()).toEqual(["eligibility", "lang", "messages"]);
+});

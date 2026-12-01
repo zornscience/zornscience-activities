@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.8.2
+ * Version:           1.9.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.8.2' );
+define( 'ZST_VERSION', '1.9.0' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -37,6 +37,9 @@ if ( ! defined( 'ZST_AGE_PER_HOUR' ) ) {
 if ( ! defined( 'ZST_AGE_PER_DAY' ) ) {
 	define( 'ZST_AGE_PER_DAY', 100 );
 }
+// Prototype tools, photo read-back, lesson context and Socratic reminder (includes/prototype.php). Off unless
+// wp-config.php sets define( 'ZST_PROTOTYPE', true ); for a staging trial. Off, the tutor behaves exactly as before.
+require_once ZST_DIR . 'includes/prototype.php';
 
 /**
  * The Anthropic API key. A ZST_API_KEY constant in wp-config.php wins over the
@@ -1245,6 +1248,10 @@ function zst_rest_chat( WP_REST_Request $request ) {
 	zst_lang( isset( $params['lang'] ) && is_string( $params['lang'] ) ? $params['lang'] : 'en' );
 	$settings['system_prompt'] .= zst_site_prompt( $settings );
 	$settings['system_extra']   = zst_language_instruction( zst_lang() );
+	$proto                      = zst_proto_enabled();
+	if ( $proto ) {
+		$settings = zst_proto_settings( $settings, $params );
+	}
 
 	if ( empty( $settings['enabled'] ) || '' === zst_api_key() ) {
 		return new WP_REST_Response( array( 'error' => zst_t( 'The tutor is taking a break right now. Please check back later.' ) ), 503 );
@@ -1321,7 +1328,7 @@ function zst_rest_chat( WP_REST_Request $request ) {
 		);
 	}
 
-	$result = zst_call_claude( $messages, $settings );
+	$result = $proto ? zst_proto_call_claude( $messages, $settings, null !== $image ) : zst_call_claude( $messages, $settings );
 
 	if ( is_wp_error( $result ) ) {
 		zst_release_message( $settings );
@@ -1447,6 +1454,10 @@ function zst_shortcode( $atts ) {
 		'lessonsUrl'   => esc_url_raw( home_url( '/science/' ) ),
 		'lessonsUrlEs' => esc_url_raw( home_url( '/es/students/' ) ),
 	);
+	// Prototype only: the browser passes ?lesson=/path/ from the tutor page's address on to the server.
+	if ( zst_proto_enabled() ) {
+		$config['lessonContext'] = true;
+	}
 	$gated = ! empty( $s['age_gate'] );
 	static $instance = 0;
 	$instance++;
