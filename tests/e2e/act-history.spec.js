@@ -844,7 +844,7 @@ test("an older tab cannot bring back a practice another tab finished or cleared,
   // finished practice does not come back.
   await page.locator("fieldset label").nth(1).click();
   await hidePage(page);
-  await expect(page.getByRole("alert").filter({hasText: "picked up in another tab or window"})).toBeVisible();
+  await expect(page.getByRole("status").filter({hasText: "picked up in another tab or window"})).toBeVisible();
   expect(db.codes.M9TQ4C.progress).toBe(null);
   // The page stops saving.
   var count = db.calls.filter((c) => /\/progress$/.test(c.path)).length;
@@ -860,6 +860,6 @@ test("an older tab cannot bring back a practice another tab finished or cleared,
   // The student can choose to keep working here: saving resumes with this tab's practice.
   await page.getByRole("button", {name: "Keep working here"}).click();
   await expect.poll(() => db.codes.M9TQ4C.progress && db.codes.M9TQ4C.progress.section.key).toBe("science");
-  await expect(page.getByRole("alert").filter({hasText: "picked up in another tab or window"})).toHaveCount(0);
+  await expect(page.getByRole("status").filter({hasText: "picked up in another tab or window"})).toHaveCount(0);
   await two.close();
 });

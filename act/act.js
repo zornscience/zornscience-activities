@@ -40,7 +40,7 @@
   // Shown while this page cannot save because the practice was picked up in another tab or window.
   var syncBox = document.createElement("div");
   syncBox.className = "zsa-act-wrap zsa-act-sync";
-  syncBox.setAttribute("role", "alert");
+  syncBox.setAttribute("role", "status");
   syncBox.hidden = true;
   if (alertBox && alertBox.parentNode) alertBox.parentNode.insertBefore(syncBox, alertBox);
   var SVG = "http://www.w3.org/2000/svg";
