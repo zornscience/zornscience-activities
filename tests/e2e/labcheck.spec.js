@@ -226,3 +226,64 @@ test("lab check: the choices stay in place after Check and Show me, and shuffle 
   await check(page).getByRole("button", {name: "Show me", exact: true}).click();
   expect(await labels()).toEqual(second);
 });
+
+// The completion code has a Copy code button like the trainers' round summary: the Clipboard API first, then the code
+// selected in its read-only field (and the browser's copy command), with the result in words and in the live region.
+async function finishRight(page, es) {
+  var rights = es ? [/^4\.92 atm$/, /^Aproximadamente −273/, /^La misma energía cinética promedio/, /^2\.46 atm$/, /^1\.100, porque el volumen propio/] : RIGHTS;
+  for (var i = 0; i < 5; i++) {
+    await check(page).getByRole("radio", {name:rights[i]}).check();
+    await check(page).getByRole("button", {name:es ? "Comprobar" : "Check", exact:true}).click();
+    if (i < 4) await check(page).getByRole("button", {name:es ? "Siguiente" : "Next", exact:true}).click();
+  }
+  return check(page).locator(".zsa-labcheck-code").inputValue();
+}
+
+test("lab check: Copy code copies the completion code and says so", async ({page, context, problems}) => {
+  void problems;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page);
+  await expect(check(page).getByRole("button", {name:"Copy code", exact:true})).toHaveCount(0);
+  var code = await finishRight(page, false);
+  var completion = check(page).getByRole("region", {name:"Completion code"});
+  // The code field stays (read-only, selected on focus); the button comes right after it.
+  await expect(completion.getByRole("textbox", {name:"Completion code"})).toHaveAttribute("readonly", "");
+  await completion.getByRole("textbox", {name:"Completion code"}).focus();
+  await page.keyboard.press("Tab");
+  await expect(completion.getByRole("button", {name:"Copy code", exact:true})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(completion.getByText("Code copied.", {exact:true})).toBeVisible();
+  await expect(check(page).locator(".zsa-sr-only[role=status]")).toHaveText("Code copied.");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
+  var box = await completion.getByRole("button", {name:"Copy code", exact:true}).boundingBox();
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await audit(page);
+});
+
+test("lab check: Copy code falls back to selecting the code when the Clipboard API fails", async ({page, problems}) => {
+  void problems;
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {value:{writeText:() => Promise.reject(new Error("blocked"))}});
+  });
+  await open(page);
+  var code = await finishRight(page, false);
+  await check(page).getByRole("button", {name:"Copy code", exact:true}).click();
+  var field = check(page).locator(".zsa-labcheck-code");
+  await expect(field).toBeFocused();
+  expect(await field.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd))).toBe(code);
+  await expect(check(page).locator(".zsa-labcheck-code-status")).toHaveText(/^(Code copied\.|The code is selected\. Press Ctrl\+C, or Command\+C on a Mac, to copy it\.)$/);
+  var status = await check(page).locator(".zsa-labcheck-code-status").textContent();
+  await expect(check(page).locator(".zsa-sr-only[role=status]")).toHaveText(status);
+});
+
+test("lab check: Copy code in Mexican Spanish", async ({page, context, problems}) => {
+  void problems;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "?check=1&lang=es");
+  var code = await finishRight(page, true);
+  var completion = check(page).getByRole("region", {name:"Código de finalización"});
+  await completion.getByRole("button", {name:"Copiar código", exact:true}).click();
+  await expect(completion.getByText("Código copiado.", {exact:true})).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
+  await audit(page);
+});
