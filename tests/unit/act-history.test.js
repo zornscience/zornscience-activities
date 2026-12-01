@@ -17,10 +17,11 @@ test("the plugin's PHP files have no syntax errors", function () {
 });
 
 // The PDF encoding in the history test needs iconv (UTF-8 to Windows-1252); the database stand-in needs pdo_sqlite.
-// Without them the test used to fail deep inside PHP on accented letters and curly quotes, so check up front.
-test("the PHP extensions this suite needs are loaded: ctype, iconv, pdo, pdo_sqlite", function () {
+// Without them the test used to fail deep inside PHP on accented letters and curly quotes, so check up front. The tutor
+// tests need mbstring (mb_strlen and mb_substr: WordPress supplies them on a site without it, the stand-ins do not).
+test("the PHP extensions the plugin tests need are loaded: ctype, iconv, mbstring, pdo, pdo_sqlite", function () {
   var loaded = execFileSync("php", ["-m"], {encoding: "utf8"}).toLowerCase().split(/\r?\n/);
-  var missing = ["ctype", "iconv", "pdo", "pdo_sqlite"].filter(function (m) { return loaded.indexOf(m) < 0; });
+  var missing = ["ctype", "iconv", "mbstring", "pdo", "pdo_sqlite"].filter(function (m) { return loaded.indexOf(m) < 0; });
   assert.deepEqual(missing, [], "enable these PHP extensions (see TESTING.md, PHP requirements): " + missing.join(", "));
 });
 

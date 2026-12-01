@@ -388,21 +388,35 @@
     return out;
   }
 
-  // The first thing on a line that looks like a code, or null. A code has 2 to 4 letters, a hyphen and at least 8
-  // more characters in hyphen-separated groups. Without hyphens it must start with a registered prefix. Anything
-  // else on the line (a name, a date, a score) is ignored.
-  function findCode(line) {
-    var re = /(^|[^A-Za-z0-9])([A-Za-z]{2,4}(?:-[0-9A-Za-z]{1,8}){2,})(?![A-Za-z0-9])/g, m;
+  // Everything on a line that looks like a code, in order. A code has 2 to 4 letters, a hyphen and at least 8 more
+  // characters in hyphen-separated groups. Without hyphens it must start with a registered prefix. Anything else on
+  // the line (a date, a score) is ignored, but a hyphenated name such as Anne-Marie-Smith looks like a code too.
+  function findCodes(line) {
+    var re = /(^|[^A-Za-z0-9])([A-Za-z]{2,4}(?:-[0-9A-Za-z]{1,8}){2,})(?![A-Za-z0-9])/g, m, out = [];
     while ((m = re.exec(line))) {
-      if (m[2].replace(/^[A-Za-z]+-/, "").replace(/-/g, "").length >= 8) return m[2];
+      if (m[2].replace(/^[A-Za-z]+-/, "").replace(/-/g, "").length >= 8) out.push(m[2]);
     }
-    var words = line.split(/[^A-Za-z0-9]+/);
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i].toUpperCase();
-      var spec = find(ACTIVITIES, function (a) {return w.indexOf(a.prefix) === 0 && w.length === a.prefix.length + payloadLength(a) + 2;});
-      if (spec) return words[i];
+    line.split(/[^A-Za-z0-9]+/).forEach(function (word) {
+      var w = word.toUpperCase();
+      if (find(ACTIVITIES, function (a) {return w.indexOf(a.prefix) === 0 && w.length === a.prefix.length + payloadLength(a) + 2;})) out.push(word);
+    });
+    return out;
+  }
+  // The first thing on a line that looks like a code, or null.
+  function findCode(line) { return findCodes(line)[0] || null; }
+  // A line's result: the first candidate that is a working code (valid, or dated in the future); otherwise the first
+  // whose prefix belongs to an activity (a code with a typo), so a name before it is not what gets reported; otherwise
+  // the first candidate. With two working codes on one line, the first one is checked.
+  function checkLine(line, today) {
+    var found = findCodes(line);
+    if (!found.length) return {status:"none", code:""};
+    var results = found.map(function (c) { return decode(c, today); });
+    for (var i = 0; i < results.length; i++) if (results[i].status === "valid" || results[i].status === "future") return results[i];
+    for (i = 0; i < found.length; i++) {
+      var c = found[i].toUpperCase();
+      if (find(ACTIVITIES, function (a) {return c.split("-")[0] === a.prefix || (c.indexOf("-") < 0 && c.indexOf(a.prefix) === 0);})) return results[i];
     }
-    return null;
+    return results[0];
   }
   // Every line of pasted text, in order, without the blank lines at the start and end: {line, text, result}.
   // A line without a code has the status "none", so the results keep one row for each pasted row.
@@ -412,14 +426,13 @@
     var first = 0;
     while (first < lines.length && !lines[first].trim()) first++;
     return lines.slice(first).map(function (line, i) {
-      var found = findCode(line);
-      return {line:first + i + 1, text:line, result:found ? decode(found, today) : {status:"none", code:""}};
+      return {line:first + i + 1, text:line, result:checkLine(line, today)};
     });
   }
 
   var api = {
     ALPHABET:ALPHABET, ACTIVITIES:ACTIVITIES, LIMIT:LIMIT, activity:activity, dayNumber:dayNumber, isoDate:isoDate,
-    payloadLength:payloadLength, encode:encode, decode:decode, findCode:findCode, checkText:checkText, spoken:spoken
+    payloadLength:payloadLength, encode:encode, decode:decode, findCode:findCode, findCodes:findCodes, checkText:checkText, spoken:spoken
   };
   if (typeof document !== "undefined") {
     document.querySelectorAll("[data-zsa-activity], [data-zsa-checker]").forEach(function (root) {

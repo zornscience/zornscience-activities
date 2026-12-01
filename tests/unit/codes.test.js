@@ -467,3 +467,25 @@ test("extended ids: ids 32 to 1055 read back, ids 1 to 31 keep their layout", fu
     assert.equal(codes.ALPHABET.indexOf(payload.slice(-1)), a.id, a.prefix);
   });
 });
+
+test("the checker finds the working code on a line even after a hyphenated name or label", function () {
+  // The first code-shaped thing on a line used to be the only one checked, so "Anne-Marie-Smith<tab>CODE" reported the
+  // name as a code with a typo and ignored the valid code after it.
+  var code = "ICT-K6QY-0C22-8111-TR"; // a real Ion Charge Trainer code, also used above
+  var typo = code.slice(0, -1) + (code.slice(-1) === "X" ? "Y" : "X");
+  function check(line) { return codes.checkText(line, 400)[0].result; }
+  assert.equal(check(code).status, "valid");
+  ["Anne-Marie-Smith\t" + code, "Mary-Kate Olsen, " + code, "Lab-Check-One: " + code, "Jean-Luc-Picard 2026-11-30 " + code,
+    code + "\tAnne-Marie-Smith", "ABC-DEFG-HIJK, " + code].forEach(function (line) {
+    var r = check(line);
+    assert.equal(r.status, "valid", line);
+    assert.equal(r.code, code, line);
+  });
+  // With no working code, a candidate with an activity's prefix is the one reported, so its typo is what the teacher sees.
+  var r = check("Anne-Marie-Smith\t" + typo);
+  assert.equal(r.status, "typo");
+  assert.equal(r.code, typo);
+  assert.deepEqual(codes.findCodes("Anne-Marie-Smith\t" + code), ["Anne-Marie-Smith", code]);
+  assert.equal(codes.findCode("Anne-Marie-Smith\t" + code), "Anne-Marie-Smith");
+  assert.equal(check("no code here").status, "none");
+});

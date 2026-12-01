@@ -81,7 +81,7 @@ Two known findings are recorded in the tests rather than fixed, because fixing t
 
 ## PHP requirements
 
-The WordPress plugin tests (`tests/unit/act-history.test.js` and `tests/unit/language.test.js`) run PHP from the command line. The PHP on the path needs these extensions loaded: `ctype`, `iconv`, `pdo` and `pdo_sqlite` (check with `php -m`). `iconv` is used to encode accented letters and curly quotes in the ACT history PDF as Windows-1252, and `pdo_sqlite` backs the stand-in for the WordPress database. A minimal PHP build or a scratch `php.ini` can leave `iconv` out; the first test in `act-history.test.js` names any missing extension. The CI workflow runs the same `php -m` check before the unit tests.
+The WordPress plugin tests (`tests/unit/act-history.test.js`, `tests/unit/language.test.js`, `tests/unit/tutor-age.test.js` and `tests/unit/tutor-user-id.test.js`) run PHP from the command line. The PHP on the path needs these extensions loaded: `ctype`, `iconv`, `mbstring`, `pdo` and `pdo_sqlite` (check with `php -m`). `iconv` is used to encode accented letters and curly quotes in the ACT history PDF as Windows-1252, `mbstring` by the tutor's message limits (`mb_strlen`, `mb_substr`; WordPress supplies these on a site without it, the test stand-ins do not), and `pdo_sqlite` backs the stand-in for the WordPress database. A minimal PHP build or a scratch `php.ini` can leave `iconv` out; the first test in `act-history.test.js` names any missing extension. The CI workflow runs the same `php -m` check before the unit tests.
 
 ## Behavior parity
 
