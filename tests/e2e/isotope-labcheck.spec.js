@@ -191,7 +191,9 @@ test("the language switch rebuilds the Lab check in place and the lab keeps its 
   await expect(page).toHaveURL(/check=1/);
   await expect(lc(page).locator("summary")).toContainText("Comprobación del laboratorio");
   await expect(lc(page).locator("legend")).toContainText("Pon el átomo 1 en la balanza.");
-  await expect(lc(page).locator(".zsa-labcheck-feedback")).toHaveText("");
+  // The answer already given is kept, with its feedback now in Spanish.
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Correcto. El átomo 1 marca");
+  await expect(lc(page).locator("input:checked")).toHaveCount(1);
   expect(await page.locator(".zsa-labcheck").count()).toBe(1);
   await expect(page.locator("#zsa-iso-task")).toContainText("1 de " + S.size + " átomos clasificados");
   await finish(page);

@@ -1,9 +1,10 @@
 name: Tests
 
+# Runs on every pull request, and as a step of deploy.yml: a push to main is tested by that workflow, on the exact
+# revision it is about to publish, so it is not also listed here (it would run the whole suite twice).
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read

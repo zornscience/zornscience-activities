@@ -1,6 +1,6 @@
 # Automated tests
 
-The site has no build step and no runtime dependencies. The tests are development-only: Node 22 and two dev dependencies, Playwright (Chromium) and axe-core. GitHub Actions runs them on every pull request and every push to `main` (`.github/workflows/test.yml`): the unit tests in one job and the browser tests split into 4 shards that run in parallel, each on its own runner, then one "Unit and browser tests" check that passes only when all of them pass. To run one shard locally: `npx playwright test --shard=1/4`.
+The site has no build step and no runtime dependencies. The tests are development-only: Node 22 and two dev dependencies, Playwright (Chromium) and axe-core. GitHub Actions runs them on every pull request (`.github/workflows/test.yml`) and, for a push to `main`, as the first step of `.github/workflows/deploy.yml`, which publishes the site only if they pass on that revision and the built site then passes `node tools/smoke-site.js _site`. The tests run as: the unit tests in one job and the browser tests split into 4 shards that run in parallel, each on its own runner, then one "Unit and browser tests" check that passes only when all of them pass. To run one shard locally: `npx playwright test --shard=1/4`.
 
 ```
 npm ci

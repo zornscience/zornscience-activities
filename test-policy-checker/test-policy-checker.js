@@ -54,6 +54,24 @@
   var codes = Object.keys(data.states).sort(function (a, b) { return collator.compare(stateName(a), stateName(b)); });
 
   function fold(text) { return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  // The schools a search finds. Each word may match anywhere in a school's name ("tech" finds Georgia Tech and
+  // Polytechnic), except when the search has a one-letter word, as in "A&M" or "Texas A&M": one letter matches inside
+  // almost any name, so such a search must match the words in order, as whole words ("a m" is in Texas A&M University
+  // but not in Alabama State University). Failing that, each word must start a word of the name, in any order.
+  function findSchools(q) {
+    var words = fold(q).split(" ").filter(Boolean);
+    if (!words.length) return [];
+    if (!words.some(function (w) { return w.length === 1; })) {
+      return schools.filter(function (s) { return words.every(function (w) { return s.key.indexOf(w) >= 0; }); });
+    }
+    var phrase = " " + words.join(" ") + " ";
+    var exact = schools.filter(function (s) { return (" " + s.key + " ").indexOf(phrase) >= 0; });
+    if (exact.length) return exact;
+    return schools.filter(function (s) {
+      var name = " " + s.key;
+      return words.every(function (w) { return name.indexOf(" " + w) >= 0; });
+    });
+  }
   function date(iso) {
     var p = iso.split("-").map(Number), m = MONTHS[es ? "es" : "en"][p[1] - 1];
     return es ? p[2] + " de " + m + " de " + p[0] : m + " " + p[2] + ", " + p[0];
@@ -318,8 +336,7 @@
     extra.textContent = ""; status.textContent = "";
     var heading, shown, items = [];
     if (view.q) {
-      var words = fold(view.q).split(" ").filter(Boolean);
-      var found = schools.filter(function (s) { return words.every(function (w) { return s.key.indexOf(w) >= 0; }); });
+      var found = findSchools(view.q);
       shown = found.filter(matches);
       heading = shown.length === 0 ? t("No school matches “{q}”. Try one word of the name, such as State or Tech.", {q: view.q}) :
         t(shown.length === 1 ? "1 school matches “{q}”" : "{n} schools match “{q}”", {n: shown.length, q: view.q});

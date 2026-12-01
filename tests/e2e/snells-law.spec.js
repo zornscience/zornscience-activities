@@ -93,3 +93,21 @@ test('touch measurement zoom stays readable and resets to the full apparatus',as
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await context.close();
 });
+
+test('in a lesson frame at phone width, Change materials scrolls the frame and leaves the lesson where it is',async({page,baseURL})=>{
+ // The shared embed script sent every link to the top window, in-page links included, so the lesson navigated to the activity.
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/');
+ const lesson=page.url();
+ await page.setContent('<iframe title="Snell lab" width="390" height="700" src="/snells-law-lab/?embed=1"></iframe>');
+ const frame=await (await page.locator('iframe').elementHandle()).contentFrame();
+ const link=frame.getByRole('link',{name:/Change materials/});
+ await expect(link).toBeVisible();
+ await expect(link).not.toHaveAttribute('target','_top');
+ await link.click();
+ await expect.poll(()=>frame.url()).toContain('#material-settings');
+ expect(page.url()).toBe(lesson);
+ await expect(frame.locator('#material-settings')).toBeInViewport();
+ // A link that leaves the activity still opens in the lesson's window.
+ expect(await frame.locator('a[href]:not([href^="#"])').evaluateAll(a=>a.filter(n=>n.offsetParent!==null&&n.getAttribute('href')!=='#').every(n=>n.target==='_top'))).toBe(true);
+});

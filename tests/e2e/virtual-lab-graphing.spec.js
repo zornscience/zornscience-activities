@@ -163,3 +163,32 @@ for (const spanish of [false, true]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("a 500-point import numbers the table once, and every row keeps its accessible names",async({page})=>{
+ // Each inserted row once renumbered and relabeled every row already added (about 375,000 label writes for 500 rows),
+ // which blocked the page for seconds on a slow device.
+ await page.goto("/virtual-lab-graphing/");
+ const csv="x,y\n"+Array.from({length:500},(_,i)=>i+","+(2*i+1)).join("\n");
+ await page.locator(".zsa-vlg-import summary").click();
+ await page.locator(id("paste")).fill(csv);
+ await page.evaluate(()=>{window.__labelWrites=0;new MutationObserver(list=>{list.forEach(m=>{if(m.type==="attributes"&&m.attributeName==="aria-label")window.__labelWrites++;});}).observe(document.querySelector("tbody"),{attributes:true,subtree:true});});
+ await page.locator(id("import")).click();
+ await expect(page.locator(id("pointcount"))).toHaveText("500 points");
+ expect(await page.locator("tbody tr").count()).toBe(500);
+ // Three labels a row, written once each (a few thousand at most, not hundreds of thousands).
+ expect(await page.evaluate(()=>window.__labelWrites)).toBeLessThanOrEqual(2000);
+ for(const n of [1,2,250,499,500]){
+  const row=page.locator("tbody tr").nth(n-1);
+  await expect(row.locator("td").first()).toHaveText(String(n));
+  await expect(row.locator("input").nth(0)).toHaveAttribute("aria-label","x value, row "+n);
+  await expect(row.locator("input").nth(1)).toHaveAttribute("aria-label","y value, row "+n);
+  await expect(row.locator("button")).toHaveAttribute("aria-label","Remove row "+n);
+ }
+ await expect(page.locator("tbody tr").nth(499).locator("input").nth(0)).toHaveValue("499");
+ await expect(page.locator(id("add"))).toBeDisabled();
+ // Removing a row renumbers the rest, and the chart keeps up.
+ await page.locator("tbody tr").nth(0).locator("button").click();
+ await expect(page.locator(id("pointcount"))).toHaveText("499 points");
+ await expect(page.locator("tbody tr").nth(498).locator("input").nth(0)).toHaveAttribute("aria-label","x value, row 499");
+ await expect(page.locator(id("add"))).toBeEnabled();
+});

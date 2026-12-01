@@ -38,8 +38,8 @@
     });
     el("add").disabled = tbody.rows.length >= model.limit;
   }
-  function addRow(pair) {
-    if (tbody.rows.length >= model.limit) return;
+  // One row of the table, not yet in it: numbering and the labels that name its fields come from renumber().
+  function buildRow(pair) {
     var tr = document.createElement("tr");
     for (var i = 0; i < 4; i++) tr.appendChild(document.createElement("td"));
     [0,1].forEach(function (j) {
@@ -52,9 +52,21 @@
       var index = tr.sectionRowIndex; tr.remove(); if (!tbody.rows.length) addRow(); renumber(); update();
       tbody.rows[Math.min(index,tbody.rows.length-1)].querySelector("input").focus();
     });
-    tr.cells[3].appendChild(remove); tbody.appendChild(tr); renumber();
+    tr.cells[3].appendChild(remove);
+    return tr;
   }
-  function replaceRows(data) {tbody.replaceChildren();data.forEach(addRow);if (!data.length) for (var i=0;i<5;i++) addRow();}
+  function addRow(pair) {
+    if (tbody.rows.length >= model.limit) return;
+    tbody.appendChild(buildRow(pair)); renumber();
+  }
+  // All the rows at once: built away from the page, attached in one step and numbered once. Numbering each row as it
+  // was added renumbered every row before it, so a 500-point import took seconds with the page blocked.
+  function replaceRows(data) {
+    var fragment = document.createDocumentFragment();
+    data.slice(0, model.limit).forEach(function (pair) {fragment.appendChild(buildRow(pair));});
+    if (!data.length) for (var i=0;i<5;i++) fragment.appendChild(buildRow());
+    tbody.replaceChildren(fragment); renumber();
+  }
   function hasData() {return rows().some(function (r) {return r.some(function (s) {return s.trim();});});}
   function replaceOK() {return !hasData() || window.confirm(say("Replace the current data table? Download CSV first if you want to keep it."));}
   function node(tag, attrs, text) {

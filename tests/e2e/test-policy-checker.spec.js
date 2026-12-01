@@ -240,3 +240,46 @@ test("local files only, nothing stored, and no axe violations at laptop size", a
   await page.getByRole("button", {name: "Instructions", exact: true}).click();
   await audit(page, "instructions");
 });
+
+test("a search with an abbreviation such as A&M finds that school, not every name with an a and an m", async ({page, problems}) => {
+  void problems;
+  await go(page);
+  // "A&M" once became two one-letter words that matched anywhere, so it listed 176 schools.
+  var fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  var names = (re) => data.schools.map((s) => s[1]).filter((n) => re.test(" " + fold(n) + " "));
+  var search = page.getByLabel("Search by school name");
+  var am = names(/ a m /);
+  expect(am.length).toBeGreaterThan(5);
+  await search.fill("A&M");
+  await expect(heading(page)).toHaveText(am.length + " schools match “A&M”");
+  await expect(cards(page)).toHaveCount(am.length);
+  for (var query of ["a & m", "A and M".replace(" and ", " ")]) {
+    await search.fill(query);
+    await expect(cards(page)).toHaveCount(am.length);
+  }
+  var texas = names(/ texas a m /);
+  expect(texas.length).toBeGreaterThan(1);
+  await search.fill("Texas A&M");
+  await expect(cards(page)).toHaveCount(texas.length);
+  await expect(cards(page).first()).toContainText("Texas A&M");
+  // Not listed for A&M: schools that only have the letters in their names.
+  await search.fill("A&M");
+  await expect(page.locator("#zsa-tpc-list")).not.toContainText("Alabama State University");
+  await expect(page.locator("#zsa-tpc-list")).not.toContainText("Auburn University at Montgomery");
+  // The words may come in another order: each must start a word of the name.
+  await search.fill("A&M Texas");
+  await expect(cards(page)).toHaveCount(data.schools.filter((s) => { var n = " " + fold(s[1]); return ["a", "m", "texas"].every((w) => n.indexOf(" " + w) >= 0); }).length);
+  // Ordinary searches keep matching anywhere in a name, and accents are ignored.
+  await search.fill("tech");
+  await expect(cards(page)).toHaveCount(data.schools.filter((s) => fold(s[1]).indexOf("tech") >= 0).length);
+  await search.fill("Mexico");
+  await expect(cards(page)).toHaveCount(data.schools.filter((s) => fold(s[1]).indexOf("mexico") >= 0).length);
+  await search.fill("Pur");
+  await expect(cards(page).first()).toBeVisible();
+  await expect(cards(page)).toHaveCount(data.schools.filter((s) => fold(s[1]).indexOf("pur") >= 0).length);
+  var accents = data.schools.filter((s) => /[^\x00-\x7f]/.test(s[1]));
+  if (accents.length) {
+    await search.fill(fold(accents[0][1]));
+    await expect(cards(page).first()).toBeVisible();
+  }
+});

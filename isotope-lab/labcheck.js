@@ -74,6 +74,6 @@
     });
   }
   build();
-  // A language switch rebuilds the check in the new language; its answers start over.
+  // A language switch rebuilds the check in the new language; the shared runner carries its answers over.
   root.addEventListener("zsa-iso:language", build);
 }());

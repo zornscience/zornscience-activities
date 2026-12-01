@@ -25,12 +25,24 @@
   // CODE and PIN: the practice code in use (kept only in this page, never shown after it is first given). SKIP: the
   // student chose to practice without a code; LOCAL then holds this visit's scores until the window closes.
   var CODE = null, PIN = null, SKIP = false, HIST = null, LOCAL = [];
+  // REV: the revision of the saved progress this page last saw (the plugin raises it with every write, so it can refuse
+  // a save from a tab that has not seen a newer one). HELD: the unfinished practice the plugin sent when the code was
+  // opened, until the student picks it up or starts over: while it is held, a save never clears it. SUPERSEDED: the
+  // practice was picked up in another tab or window, so this page stops saving until the student chooses to keep
+  // working here.
+  var REV = null, HELD = null, SUPERSEDED = false;
   // The section on screen: K is its key, D its words and skills, C its timing and scoring. ui is the shared words
   // with the section's own words on top.
   var K = null, D = null, C = null, ui = data.ui, SKILLS = {};
   var brandSection = root.querySelector(".zsa-act-brand-section");
   var app = root.querySelector("#zsa-act-app"), testbar = root.querySelector("#zsa-act-testbar"), bottom = root.querySelector("#zsa-act-bottom");
   var tools = root.querySelector("#zsa-act-tools"), dialog = root.querySelector("#zsa-act-dialog"), live = root.querySelector("#zsa-act-live"), alertBox = root.querySelector("#zsa-act-alert");
+  // Shown while this page cannot save because the practice was picked up in another tab or window.
+  var syncBox = document.createElement("div");
+  syncBox.className = "zsa-act-wrap zsa-act-sync";
+  syncBox.setAttribute("role", "status");
+  syncBox.hidden = true;
+  if (alertBox && alertBox.parentNode) alertBox.parentNode.insertBefore(syncBox, alertBox);
   var SVG = "http://www.w3.org/2000/svg";
   var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
   var S = null, timer = null, FULL = null;
@@ -376,12 +388,15 @@
   }
   function askBanks() { root.dispatchEvent(new CustomEvent("zsa:request-bank", {detail: {receive: receiveBank}})); }
   askBanks();
+  // Banks whose file did not download (as against a bank that loaded but does not have a saved question any more).
+  var bankFailed = {};
   function requestBank(key, then) {
     if (bankWaits[key]) { bankWaits[key].push(then); return; }
     bankWaits[key] = [then];
     var script = document.createElement("script");
     function finish() {
       askBanks();
+      bankFailed[key] = !banks[key];
       script.remove();
       if (!UNITS[key]) UNITS[key] = [];
       var waiting = bankWaits[key];
@@ -1579,7 +1594,11 @@
   function api(action, code, body, done, keepalive) {
     root.dispatchEvent(new CustomEvent("zsa:history", {detail: {action: action, api: cfg.history.api, code: code, body: body, done: done, keepalive: !!keepalive}}));
   }
-  function forget() { CODE = null; PIN = null; HIST = null; SKIP = false; LOCAL = []; progressSent = null; progressDirty = false; PENDING = []; }
+  function forget() {
+    CODE = null; PIN = null; HIST = null; SKIP = false; LOCAL = []; progressSent = null; progressDirty = false; PENDING = [];
+    REV = null; HELD = null; SUPERSEDED = false; syncBox.hidden = true; syncBox.replaceChildren();
+    saveGen += 1; inflight = 0; progressFailed = false; savedAt = null;
+  }
   // Before a practice starts: ask once per visit for a code and PIN, unless one is in use or the student chose to
   // practice without one. A wrong code or PIN never starts the practice.
   function withCode(next) {
@@ -1667,11 +1686,23 @@
         if (!app.contains(box)) return;
         if (err) { fail(err); return; }
         CODE = res.code; PIN = pin; HIST = res; SKIP = false; LOCAL = [];
+        REV = typeof res.rev === "number" ? res.rev : null;
+        SUPERSEDED = false;
+        savedAt = res.progress && res.progress.saved || null;
         var then = prompted ? next : function () { historyScreen(back); };
+        HELD = res.progress && (res.progress.section || res.progress.full) ? res.progress : null;
         sendPending(res.progress);
-        if (!res.progress || (!res.progress.section && !res.progress.full)) { then(); return; }
-        // Saved progress is checked against all four banks.
-        withBanks(cfg.order, function () { if (resumable(res.progress)) resumeScreen(res.progress, then); else then(); });
+        if (!HELD) { then(); return; }
+        // Saved progress is checked against the banks it uses. A bank that did not download is not the same as a
+        // question that is no longer in a bank: the saved practice stays, and the student chooses to try again or
+        // to start over.
+        function decide() {
+          if (!app.contains(box)) return;
+          if (resumable(HELD)) resumeScreen(HELD, then);
+          else if (bankKeys(HELD).some(function (k) { return bankFailed[k]; })) resumeFailedScreen(HELD, then);
+          else { HELD = null; then(); }
+        }
+        withBanks(bankKeys(HELD), decide);
       });
     }
     function make() {
@@ -1680,6 +1711,7 @@
         if (!app.contains(box)) return;
         if (err) { fail(err); return; }
         CODE = res.code; PIN = res.pin; HIST = {code: res.code, attempts: []}; SKIP = false; LOCAL = [];
+        REV = typeof res.rev === "number" ? res.rev : 0; HELD = null; SUPERSEDED = false; savedAt = null;
         newCodeScreen(res.code, res.pin, prompted ? next : back);
       });
     }
@@ -1793,8 +1825,40 @@
   // save that arrives late cannot replace a newer one or undo a clear.
   var PROGRESS_EVERY = 30000, progressDirty = false, progressTimer = null, progressLast = 0, progressSent = null;
   var SESSION = newId(), progressSeq = 0, PENDING = [];
+  // Whether the saved progress is up to date, for the leave dialog: saves under way (inflight), whether the last
+  // one failed, and when the plugin last confirmed one. saveGen drops answers that arrive after the code is closed.
+  var inflight = 0, progressFailed = false, savedAt = null, saveGen = 0, saveWatch = null;
+  function saveStatus() {
+    if (SUPERSEDED) return "superseded";
+    if (inflight > 0) return "saving";
+    if (progressFailed) return "failed";
+    return progressDirty ? "saving" : "saved";
+  }
+  function saveChanged() { if (saveWatch) saveWatch(); }
+  // Another tab or window saved after the last save this page saw. This page stops saving, and says so, so it cannot
+  // bring back a section the other one finished or undo what it cleared.
+  function superseded() {
+    if (SUPERSEDED) return;
+    SUPERSEDED = true;
+    if (progressTimer) { clearTimeout(progressTimer); progressTimer = null; }
+    syncBox.replaceChildren();
+    var box = node("div", "zsa-act-notice");
+    box.appendChild(node("p", null, ui.supersededText));
+    box.appendChild(button(ui.supersededKeep, "", function () {
+      SUPERSEDED = false;
+      syncBox.hidden = true;
+      syncBox.replaceChildren();
+      progressDirty = true;
+      progressSent = null;
+      sendProgress(false);
+      saveChanged();
+    }));
+    syncBox.appendChild(box);
+    syncBox.hidden = false;
+    saveChanged();
+  }
   function progressChanged(now) {
-    if (!codesOn || !CODE) return;
+    if (!codesOn || !CODE || SUPERSEDED) return;
     progressDirty = true;
     if (progressTimer && !now) return;
     if (progressTimer) clearTimeout(progressTimer);
@@ -1802,43 +1866,77 @@
   }
   function sendProgress(keepalive) {
     if (progressTimer) { clearTimeout(progressTimer); progressTimer = null; }
-    if (!progressDirty || !CODE) return;
+    if (!progressDirty || !CODE || SUPERSEDED) return;
     progressDirty = false;
-    var snap = snapshot(), text = JSON.stringify(snap), code = CODE;
+    var snap = snapshot(), text = JSON.stringify(snap), code = CODE, gen = saveGen;
     if (text === progressSent) return;
     progressLast = Date.now();
     progressSent = text;
-    api("progress", code, {pin: PIN, progress: snap, session: SESSION, seq: ++progressSeq}, function (err) {
-      // A failed save is tried again with the next change.
-      if (err && CODE === code && progressSent === text) { progressSent = null; progressDirty = true; }
+    inflight += 1;
+    progressFailed = false;
+    var body = {pin: PIN, progress: snap, session: SESSION, seq: ++progressSeq};
+    if (REV !== null) body.rev = REV;
+    api("progress", code, body, function (err, res) {
+      if (gen !== saveGen) return;
+      inflight -= 1;
+      if (err) {
+        // A failed save is tried again with the next change.
+        progressFailed = true;
+        if (CODE === code && progressSent === text) { progressSent = null; progressDirty = true; }
+      } else if (res) {
+        if (typeof res.rev === "number" && (REV === null || res.rev > REV)) REV = res.rev;
+        if (res.superseded) { progressSent = null; superseded(); return; }
+        // Not applied because an older save of this page arrived after a newer one: nothing to do.
+        if (res.saved !== false || !res.stale) savedAt = new Date().toISOString();
+      }
+      saveChanged();
     }, keepalive);
   }
-  // Hiding or closing the page always saves, so the time used is current too.
-  function flushProgress() {
+  // Hiding or closing the page always saves, so the time used is current too. wait: the page stays open, so the
+  // answer can be reported (a request meant to outlive the page cannot).
+  function flushProgress(wait) {
     if (CODE && S && S.begun && !S.ended) progressDirty = true;
-    sendProgress(true);
+    sendProgress(wait !== true);
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushProgress(); });
-  window.addEventListener("pagehide", flushProgress);
+  // An event listener is called with the event, which must not be taken for wait: the page is going away.
+  window.addEventListener("pagehide", function () { flushProgress(); });
   // ---------- Leaving partway through ----------
   // The logo goes to zornscience.org. Partway through a practice it asks first, in the page's own dialog: with a code
   // the progress is saved (now) and can be picked up later; without one, the answers are lost.
   var logoLink = root.querySelector(".zsa-act-logo-link"), leaving = false;
+  function savedWhen() {
+    return savedAt ? new Date(savedAt).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "";
+  }
   if (logoLink) logoLink.addEventListener("click", function (event) {
-    if (leaving || !snapshot()) return;
+    if (leaving || !snapshot(true)) return;
     event.preventDefault();
     dialog.replaceChildren();
     dialog.appendChild(node("h2", null, ui.leaveTitle)).id = "zsa-act-dialog-title";
-    dialog.appendChild(node("p", null, CODE ? ui.leaveSaved : ui.leaveLost));
+    var msg = dialog.appendChild(node("p"));
+    msg.setAttribute("role", "status");
     var row = dialog.appendChild(node("div", "zsa-act-row"));
     var stay = row.appendChild(button(ui.leaveStay, "zsa-btn--primary", function () { dialog.close(); }));
-    row.appendChild(button(ui.leaveGo, "", function () {
+    var retry = row.appendChild(button(ui.leaveRetry, "", function () { flushProgress(true); paint(); }));
+    var go = row.appendChild(button(ui.leaveGo, "", function () {
       flushProgress();
       leaving = true;
       dialog.close();
       logoLink.click();
     }));
-    dialog.addEventListener("close", function () { if (!leaving) logoLink.focus(); }, {once: true});
+    // With a code, the words follow what the plugin has confirmed: saved, being saved, or not saved.
+    function paint() {
+      var st = CODE ? saveStatus() : "none";
+      msg.textContent = st === "none" ? ui.leaveLost : st === "saved" ? ui.leaveSaved : st === "saving" ? ui.leaveSaving :
+        st === "superseded" ? ui.leaveSuperseded : savedAt ? fill(ui.leaveFailed, {when: savedWhen()}) : ui.leaveFailedNone;
+      retry.hidden = st !== "failed";
+      go.disabled = st === "saving";
+      go.textContent = st === "failed" || st === "superseded" ? ui.leaveAnyway : ui.leaveGo;
+    }
+    saveWatch = paint;
+    paint();
+    if (CODE && !SUPERSEDED) { flushProgress(true); paint(); }
+    dialog.addEventListener("close", function () { saveWatch = null; if (!leaving) logoLink.focus(); }, {once: true});
     dialog.showModal();
     stay.focus();
   });
@@ -1849,7 +1947,7 @@
   }
   // What to save now: the section under way, or the full ACT with its finished sections and the next one; null when
   // nothing is in progress (which clears the saved progress).
-  function snapshot() {
+  function snapshot(own) {
     var current = S && S.begun && !S.ended ? snapOf(S) : null;
     if (FULL && !FULL.over) {
       var sets = {};
@@ -1857,7 +1955,9 @@
       return withPending({v: 1, full: {keys: FULL.keys, withScience: !!FULL.withScience, sets: sets, done: FULL.done.map(snapOf),
         next: S ? FULL.i : FULL.i + 1, section: current}});
     }
-    return withPending(current ? {v: 1, section: current} : null);
+    // A saved practice not yet picked up or started over (HELD) is sent back as it is, so saving the results that
+    // were waiting never clears it.
+    return withPending(current ? {v: 1, section: current} : own || !HELD ? null : HELD.full ? {v: 1, full: HELD.full} : {v: 1, section: HELD.section});
   }
   // Finished results whose save is not yet confirmed go along with whatever else is saved.
   function withPending(snap) {
@@ -1897,6 +1997,7 @@
     return st;
   }
   function restore(p) {
+    HELD = null;
     if (p.full) {
       var f = p.full;
       FULL = {keys: f.keys.slice(), sets: {}, i: f.done.length, done: [], note: null, withScience: !!f.withScience, over: false, onBreak: false};
@@ -1921,6 +2022,30 @@
     S = stateFrom(p.section);
     setHash(S.key);
     beginSection(S.cur);
+  }
+  // The banks a saved practice uses (only keys the page knows are ever requested).
+  function bankKeys(p) {
+    var f = p && p.full, list = f ? (Array.isArray(f.keys) ? f.keys : []) : [p && p.section && p.section.key];
+    return list.filter(function (k, i) { return typeof k === "string" && Object.prototype.hasOwnProperty.call(SECTIONS, k) && list.indexOf(k) === i; });
+  }
+  // The questions of a saved practice did not download, so it cannot be opened now, but it is not lost: try again, or
+  // start over (which deletes it).
+  function resumeFailedScreen(p, then) {
+    var box = node("section", "zsa-act-dir-screen zsa-act-code-screen");
+    var h1 = box.appendChild(heading("h1", ui.resumeFailTitle));
+    box.appendChild(node("p", null, ui.resumeFailText));
+    var row = box.appendChild(node("div", "zsa-act-row"));
+    row.appendChild(button(ui.resumeFailRetry, "zsa-btn--primary", function () {
+      withBanks(bankKeys(p), function () {
+        if (!app.contains(box)) return;
+        if (resumable(p)) resumeScreen(p, then);
+        else if (bankKeys(p).some(function (k) { return bankFailed[k]; })) resumeFailedScreen(p, then);
+        else { HELD = null; then(); }
+      });
+    }));
+    row.appendChild(button(ui.resumeFresh, "", function () { HELD = null; progressDirty = true; sendProgress(false); then(); }));
+    box.appendChild(node("p", "zsa-act-small", ui.resumeFreshNote));
+    show([box], h1);
   }
   // Offered after a code and PIN open: pick up the saved practice, or start over (which deletes it).
   // The section on screen stays as it is, so Start over goes on to the practice the student chose.
@@ -1947,6 +2072,7 @@
     row.appendChild(button(ui.resumeGo, "zsa-btn--primary", function () { restore(p); }));
     row.appendChild(button(ui.resumeFresh, "", function () {
       // Deletes the practice, but not results still waiting to be saved.
+      HELD = null;
       progressDirty = true;
       sendProgress(false);
       then();

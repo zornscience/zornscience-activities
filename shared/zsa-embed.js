@@ -4,7 +4,15 @@
   if (!root || new URLSearchParams(window.location.search).get("embed") !== "1") return;
   root.classList.add("zsa--embedded");
   root.querySelectorAll("[data-zsa-chrome]").forEach(function (node) { node.hidden = true; });
-  root.querySelectorAll("a").forEach(function (node) { node.target = "_top"; });
+  // Links that leave the activity open in the lesson's window. A link to a place on this page (#material-settings)
+  // stays in the frame: sent to the top window it would reload the lesson with the activity's address instead of
+  // scrolling the frame, and fail altogether where a host blocks top navigation.
+  root.querySelectorAll("a").forEach(function (node) {
+    var href = node.getAttribute("href");
+    // A bare "#" is a placeholder (the Share dialog's Email link, which the header turns into a mailto: address).
+    if (href !== null && href.length > 1 && href.charAt(0) === "#") return;
+    node.target = "_top";
+  });
   if (window.parent === window) return;
   var last = 0;
   function report() {
