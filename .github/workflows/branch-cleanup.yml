@@ -1,0 +1,44 @@
+name: Branch cleanup
+
+# One-off, manual. Deletes the remote branches listed in .github/branch-cleanup/branches.txt (one "<sha> <branch>" per line).
+# Every listed branch has a merged pull request, or its work is already in main. A branch is deleted only if its tip is still
+# the recorded sha, so a branch that gained commits after the list was made is skipped, not deleted.
+# Run it from the Actions tab with dry_run on first, then off. Delete this workflow and the list afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what would be deleted"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    name: Delete listed branches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: true
+      - name: Delete
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -u
+          deleted=0; skipped=0
+          while read -r sha branch; do
+            [ -z "${branch:-}" ] && continue
+            case "$branch" in
+              main|"$(git remote show origin | sed -n 's/.*HEAD branch: //p')") echo "SKIP default branch: $branch"; skipped=$((skipped+1)); continue;;
+            esac
+            tip=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+            if [ -z "$tip" ]; then echo "SKIP already gone: $branch"; skipped=$((skipped+1)); continue; fi
+            if [ "$tip" != "$sha" ]; then echo "SKIP moved since list (now ${tip:0:7}, expected ${sha:0:7}): $branch"; skipped=$((skipped+1)); continue; fi
+            if [ "$DRY_RUN" = "true" ]; then echo "WOULD DELETE: $branch"; deleted=$((deleted+1)); continue; fi
+            if git push origin --delete "$branch"; then deleted=$((deleted+1)); else echo "FAILED: $branch"; skipped=$((skipped+1)); fi
+          done < .github/branch-cleanup/branches.txt
+          echo "dry_run=$DRY_RUN deleted_or_would_delete=$deleted skipped=$skipped"
