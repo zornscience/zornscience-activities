@@ -71,3 +71,26 @@ test("import errors name the line, the cell and the fix, and never half-import",
   // A tab-separated line keeps its comma inside the cell, so it is reported as a bad number, not as a third column.
   assert.match(message("1\t2,5"), /^Line 1: the y value is not a number\./);
 });
+test("numbers out of range in the first row are data, not axis labels", () => {
+  const message = text => { try { M.parse(text); } catch (error) { return error.message; } return ""; };
+  // Both cells look like numbers but are too large: the row is reported, not turned into labels and dropped.
+  assert.match(message("1e101,2e101\n3,4"), /^Line 1: the x value is out of range\. Use a magnitude from 1e-100 to 1e100, or zero\.$/);
+  assert.match(message("3\t-1e-200\n1\t2"), /^Line 1: the y value is out of range\./);
+  assert.match(message("Time,1e101\n1,2"), /^Line 1: the x value is not a number\./);
+  // Text in both cells is still a header.
+  assert.deepEqual(M.parse("Time (s),Distance (m)\n1,2"), {rows:[["1","2"]], labels:["Time (s)","Distance (m)"]});
+  assert.deepEqual(M.parse("1.2.3,x\n1,2").labels, ["1.2.3","x"]);
+});
+test("blank lines do not change the separator or the line numbers in messages", () => {
+  const message = text => { try { M.parse(text); } catch (error) { return error.message; } return ""; };
+  // The separator comes from the first line with data.
+  assert.deepEqual(M.parse("\n1\t2\n3\t4").rows, [["1","2"],["3","4"]]);
+  assert.deepEqual(M.parse("\n  \nx\ty\n1\t2"), {rows:[["1","2"]], labels:["x","y"]});
+  assert.deepEqual(M.parse("\n\n\"Time (s)\"\t\"Mass (g)\"\n0\t1\n\n2\t3\n"), {rows:[["0","1"],["2","3"]], labels:["Time (s)","Mass (g)"]});
+  // Messages name the line of the pasted text, counting blank lines, the header and line breaks inside quotes.
+  assert.match(message("x,y\n1,2\n\n3,oops"), /^Line 4: the y value is not a number\./);
+  assert.match(message("\n\nx,y\n1,2\n\n3,2,5"), /^Line 6: expected exactly two columns/);
+  assert.match(message("1,2\n\n\n4;5"), /^Line 4: separate the two columns with a comma or a tab, not a semicolon\.$/);
+  assert.match(message('"Time\n(s)",y\n1,2\n1e200,3'), /^Line 4: the x value is out of range\./);
+  assert.match(message("\n1\t2\n\n3\tx"), /^Line 4: the y value is not a number\./);
+});

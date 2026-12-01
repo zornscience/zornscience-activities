@@ -116,7 +116,7 @@ test("typing one college: costs, renewable and one-time aid, loans, bad amounts 
   var other = page.locator("#zsa-spy-other-list > li").first();
   await expect(fact(other, "Loans offered")).toContainText("$5,500");
   await expect(fact(other, "Left to pay")).toHaveText("$2,500");
-  // A bad amount shows a message, counts as $0 and stays after switching tabs.
+  // A bad amount shows a message, leaves the college out of the comparison and stays after switching tabs.
   await type(page, "Fees", "abc");
   var fees = page.getByLabel("Fees", {exact: true});
   await expect(fees).toHaveAttribute("aria-invalid", "true");
@@ -134,6 +134,84 @@ test("typing one college: costs, renewable and one-time aid, loans, bad amounts 
   await outside.getByRole("button", {name: "Remove award 1 from Outside scholarships"}).click();
   await expect(page.getByRole("button", {name: "Add an award to Outside scholarships"})).toBeFocused();
   await expect(fact(c, "Gift aid per year")).toHaveText("$6,000");
+});
+
+test("an amount that cannot be read leaves its college out of the ranking, in English and Spanish, until it is fixed", async ({page, problems}) => {
+  void problems;
+  await go(page);
+  var lead = page.locator("#zsa-spy-lead");
+  // The typo "49,OOO" (letter O) in the private college's tuition would count as $0 and make it look cheapest.
+  await page.getByRole("tab", {name: "Example Private College"}).click();
+  await type(page, "Tuition", "49,OOO");
+  await expect(page.getByLabel("Tuition", {exact: true})).toHaveAttribute("aria-invalid", "true");
+  await expect(lead).toHaveText("Lowest net price per year: Example Out-of-State University, at $19,600. Not compared until an amount is fixed: Example Private College.");
+  var priv = card(page, "Example Private College");
+  await expect(priv).toContainText("Results incomplete. To see them, fix: Tuition.");
+  await expect(priv.locator(".zsa-spy-badge")).toHaveCount(0);
+  await expect(priv.locator("dl, table, .zsa-spy-bars")).toHaveCount(0);
+  await expect(page.locator(".zsa-spy-badge")).toHaveCount(2);
+  await expect(card(page, "Example Out-of-State University").getByText("Lowest net price per year")).toBeVisible();
+  await expect(page.locator("#zsa-spy-mini")).toHaveText("This college: results incomplete. To see them, fix: Tuition.");
+  await expect(page.locator("#zsa-spy-other-list > li").nth(1)).toContainText("Results incomplete. To see them, fix: Tuition.");
+  await expect(page.locator("#zsa-spy-live")).toContainText("Not compared until an amount is fixed: Example Private College.");
+  // A second bad amount, in an award, is named too. Another tab still shows the message beside the comparison.
+  var award = page.getByRole("group", {name: "From the college, award 2"}).getByLabel("Amount per year");
+  await award.fill("10,5OO");
+  await expect(priv).toContainText("To see them, fix: Tuition and From the college, award 2.");
+  await page.getByRole("tab", {name: "Example State University"}).click();
+  await expect(priv).toContainText("Results incomplete.");
+  await expect(lead).toContainText("Not compared until an amount is fixed: Example Private College.");
+  // The button opens the college's tab at the first field to fix, with the typed text kept.
+  await priv.getByRole("button", {name: "Go to Tuition"}).click();
+  await expect(page.getByRole("tab", {name: "Example Private College"})).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByLabel("Tuition", {exact: true})).toBeFocused();
+  await expect(page.getByLabel("Tuition", {exact: true})).toHaveValue("49,OOO");
+  // Spanish, switched in place: the same message, the typed text kept.
+  await page.getByRole("link", {name: "ES Español"}).click();
+  var privEs = card(page, "Universidad Privada de Ejemplo");
+  await expect(privEs).toContainText("Resultados incompletos. Para verlos, corrige: Colegiatura y De la universidad (ayuda institucional), beca 2.");
+  await expect(privEs.getByRole("button", {name: "Ir a Colegiatura"})).toBeVisible();
+  await expect(lead).toContainText("Sin comparar hasta que corrijas una cantidad: Universidad Privada de Ejemplo.");
+  await expect(page.getByLabel("Colegiatura", {exact: true})).toHaveValue("49,OOO");
+  await audit(page, "es incomplete");
+  await page.getByRole("link", {name: "EN English"}).click();
+  // Fixing both amounts brings the college back into the ranking with its real numbers.
+  await type(page, "Tuition", "49,000");
+  await expect(priv).toContainText("Results incomplete.");
+  await page.getByRole("group", {name: "From the college, award 2"}).getByLabel("Amount per year").fill("10,500");
+  await expect(lead).toHaveText("Lowest net price per year: Example Out-of-State University, at $19,600.");
+  await expect(priv.getByText("Results incomplete.")).toHaveCount(0);
+  await expect(fact(priv, "Gift aid per year")).toHaveText("$48,700");
+  await expect(page.locator("#zsa-spy-mini")).toHaveText("This college: sticker price $69,500, gift aid $48,700, net price $20,800 a year.");
+  // A bad loan amount only stops the loans part for that college; the ranking stays.
+  await type(page, "Work-study", "2,5OO");
+  await expect(page.locator("#zsa-spy-other-list > li").nth(1)).toContainText("Results incomplete. To see them, fix: Work-study.");
+  await expect(priv.getByText("Results incomplete.")).toHaveCount(0);
+  await expect(lead).toHaveText("Lowest net price per year: Example Out-of-State University, at $19,600.");
+});
+
+test("a yearly increase that cannot be read hides only the four-year outputs", async ({page, problems}) => {
+  void problems;
+  await go(page);
+  var state = card(page, "Example State University");
+  await type(page, "Yearly cost increase for the four-year estimate", "3,5");
+  await expect(page.locator("#zsa-spy-rate-error")).toHaveText("Type a percent, like 3.");
+  // No four-year number, badge, insight or year table while it cannot be read; first-year results stay.
+  await expect(fact(state, "Four-year estimate")).toHaveText("Not shownFix the yearly cost increase above to see it.");
+  await expect(page.getByText("Lowest four-year estimate")).toHaveCount(0);
+  await expect(page.locator("#zsa-spy-insight")).toBeHidden();
+  await expect(page.locator("#zsa-spy-cards details")).toHaveCount(0);
+  await expect(page.locator("#zsa-spy-lead")).toHaveText("Lowest net price per year: Example Out-of-State University, at $19,600.");
+  await expect(card(page, "Example Out-of-State University").getByText("Lowest net price per year")).toBeVisible();
+  await page.getByRole("link", {name: "ES Español"}).click();
+  await expect(fact(card(page, "Universidad Estatal de Ejemplo"), "Estimación de cuatro años")).toHaveText("No se muestraCorrige arriba el aumento anual de los costos para verla.");
+  await page.getByRole("link", {name: "EN English"}).click();
+  await type(page, "Yearly cost increase for the four-year estimate", "3.5");
+  // 33,300 at 3.5%: 33,300, 34,465.5 → 34,466, 35,671.79 → 35,672, 36,920.30 → 36,920; minus 11,200 a year:
+  // 22,100 + 23,266 + 24,472 + 25,720 = 95,558.
+  await expect(fact(state, "Four-year estimate")).toContainText("$95,558");
+  await expect(state.getByText("Lowest four-year estimate")).toBeVisible();
+  await expect(page.locator("#zsa-spy-cards details")).toHaveCount(3);
 });
 
 test("up to four colleges, tabs by keyboard, remove, Reset, Start blank and Undo", async ({page, problems}) => {

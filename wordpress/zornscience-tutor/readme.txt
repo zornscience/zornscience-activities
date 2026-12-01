@@ -63,6 +63,12 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 
 == Changelog ==
 
+= 1.8.2 (no endless waiting) =
+* A question now gives up after 75 seconds without an answer (the server gives the model 60), and the age step after 20 seconds. Before, a connection that stalled without failing (a network or proxy problem) left the question box read-only, or Continue on the age screen busy, until the page was reloaded.
+* When a question takes too long or the connection fails, the question and any attached photo go back in the box and the chat says "That took too long, so I stopped waiting. Please try again." (Spanish: "Eso tardó demasiado, así que dejé de esperar. Inténtalo de nuevo."). On the age screen the same message appears, the chosen range is kept, and Continue works again.
+* New Cancel button (Cancelar in Spanish) next to Send, shown only while a question is on its way. It stops waiting and puts the question and photo back in the box, with nothing added to the conversation. On phones it is a square stop icon with the same name for screen readers.
+* Tutor behavior, instructions, limits, and age handling are unchanged.
+
 = 1.8.1 (Spanish name) =
 * New setting: "Tutor name (Spanish)", default "Tutor de ZornScience". The top of the chat shows it whenever the chat is in Español, and [zornscience_tutor lang="es"] prints it from the start, so the Spanish tutor page (/es/tutor/) never shows the English name first.
 * The default Spanish welcome now says "Soy el tutor de ZornScience". A site still using the 1.8.0 default gets the new one; a welcome changed in Settings is kept.

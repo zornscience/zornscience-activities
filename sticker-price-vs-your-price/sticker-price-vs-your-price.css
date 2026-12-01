@@ -43,6 +43,11 @@
 .zsa-spy-card {border:1px solid var(--zsa-border); border-radius:var(--zsa-radius-lg); padding:16px; background:white; min-width:0;}
 .zsa-spy-card.is-lowest {border:3px solid var(--spy-low); padding:14px;}
 .zsa-spy-card h3 {overflow-wrap:anywhere;}
+.zsa-spy-card.is-incomplete {border:2px dashed #b45309; padding:15px;}
+/* A college with an amount that cannot be read shows this instead of its results (text, not only color). */
+.zsa-spy-incomplete {border-left:5px solid #b45309; background:#fff8e1; color:#5b3a06; border-radius:var(--zsa-radius); padding:10px 12px; font-size:var(--zsa-text-sm); line-height:1.5;}
+.zsa-spy .zsa-spy-incomplete p {margin:0 0 8px;}
+.zsa-spy .zsa-spy-incomplete .zsa-btn {padding:8px 14px; max-width:100%; text-align:left; overflow-wrap:anywhere;}
 .zsa-spy-badges {list-style:none; margin:0 0 10px; padding:0; display:flex; flex-wrap:wrap; gap:6px;}
 .zsa-spy-badge {display:inline-flex; align-items:center; gap:6px; border-radius:var(--zsa-radius-pill); padding:2px 10px; font-size:14px; font-weight:700; line-height:1.5;}
 .zsa-spy-badge--net {background:var(--spy-low); color:white;}

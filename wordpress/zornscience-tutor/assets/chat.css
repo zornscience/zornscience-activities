@@ -672,3 +672,30 @@ html.zst-noscroll body { overflow: hidden !important; }
 @media (max-width: 300px) {
   .zst-chat .zst-gate-options { grid-template-columns: 1fr; }
 }
+
+/* ---------- v1.8.2: Cancel while a question is on its way ---------- */
+.zst-chat .zst-stop {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1.5px solid var(--zst-blue);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--zst-blue-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zst-chat .zst-stop:hover { background: var(--zst-blue-soft); }
+.zst-chat .zst-stop svg { display: none; width: 18px; height: 18px; }
+@media (max-width: 560px) {
+  .zst-chat .zst-stop { flex: 0 0 44px; width: 44px; height: 42px; padding: 0; }
+  .zst-chat .zst-stop .zst-btn-text { display: none; }
+  .zst-chat .zst-stop svg { display: block; }
+}

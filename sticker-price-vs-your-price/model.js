@@ -63,45 +63,68 @@
     return totals;
   }
 
+  // Fields whose typed text could not be read. The page keeps that text in college.raw by field key ("cost-tuition",
+  // "aid-3" for the award with id 3, "other-workStudy") and counts the field as $0 meanwhile, so results that use it
+  // are not real. Returns the keys in page order: costs, awards, then loans and work-study.
+  function invalidFields(college) {
+    var raw = college.raw || {};
+    var keys = COSTS.map(function (k) { return "cost-" + k; })
+      .concat(college.aid.map(function (a) { return "aid-" + a.id; }))
+      .concat(OTHER.map(function (k) { return "other-" + k; }));
+    return keys.filter(function (k) { return Object.prototype.hasOwnProperty.call(raw, k) && parseMoney(raw[k]).error !== null; });
+  }
+
   // One college's results. rate is the yearly cost increase in percent. Costs grow each year by that rate; renewable
   // aid stays the same each year, and one-time aid counts in year 1 only. A year's net price is never below $0.
+  // rate null means the typed increase could not be read: the four-year outputs are then left out (years is empty,
+  // fourSticker, fourGift and fourNet are null). incomplete lists the cost and award fields that could not be read
+  // (the net price is not real until they are fixed); otherIncomplete lists the loan and work-study fields.
   function summary(college, rate) {
-    var r = amount(rate * 10) / 1000, stick = sticker(college), gift = giftAid(college, 1);
+    var known = typeof rate === "number" && isFinite(rate);
+    var r = known ? amount(rate * 10) / 1000 : 0, stick = sticker(college), gift = giftAid(college, 1);
     var net = Math.max(0, stick - gift);
     var covered = stick > 0 ? Math.min(100, Math.round(Math.min(gift, stick) / stick * 100)) : 0;
     var years = [];
-    for (var y = 1; y <= YEARS; y++) {
+    for (var y = 1; known && y <= YEARS; y++) {
       var cost = stick * Math.pow(1 + r, y - 1), aid = giftAid(college, y);
       years.push({year: y, sticker: cost, gift: aid, net: Math.max(0, cost - aid)});
     }
     // Each year is rounded to the dollar first, so the year-by-year table adds up to the four-year total exactly.
-    function total(key) { return years.reduce(function (s, x) { return s + Math.round(x[key]); }, 0); }
+    function total(key) { return known ? years.reduce(function (s, x) { return s + Math.round(x[key]); }, 0) : null; }
     var loans = amount(college.other.federalLoans) + amount(college.other.otherLoans), work = amount(college.other.workStudy);
     var oneTime = college.aid.reduce(function (s, a) { return s + (a.renewable ? 0 : amount(a.amount)); }, 0);
+    var invalid = invalidFields(college);
     return {
       name: college.name, sticker: stick, gift: gift, net: net, covered: covered, overCovered: gift > stick && stick > 0,
       groups: groupTotals(college), oneTime: oneTime,
       years: years.map(function (x) { return {year: x.year, sticker: Math.round(x.sticker), gift: x.gift, net: Math.round(x.net)}; }),
       fourSticker: total("sticker"), fourGift: total("gift"), fourNet: total("net"),
       federalLoans: amount(college.other.federalLoans), otherLoans: amount(college.other.otherLoans), workStudy: work,
-      loans: loans, stillToPay: Math.max(0, net - loans - work), entered: stick > 0
+      loans: loans, stillToPay: Math.max(0, net - loans - work), entered: stick > 0,
+      incomplete: invalid.filter(function (k) { return k.indexOf("other-") !== 0; }),
+      otherIncomplete: invalid.filter(function (k) { return k.indexOf("other-") === 0; })
     };
   }
 
   // All colleges at once, with the lowest first-year net price and the lowest four-year estimate among colleges that
-  // have costs entered. Ties are all marked.
+  // have costs entered and no cost or award that could not be read. Ties are all marked. entered counts those
+  // colleges; incomplete lists the colleges left out because a cost or award could not be read. With rate null
+  // (the increase could not be read) no college is marked lowest over four years.
   function compare(colleges, rate) {
     var results = colleges.map(function (c) { return summary(c, rate); });
+    function ranked(s) { return s.entered && !s.incomplete.length; }
     function lowest(key) {
-      var entered = results.filter(function (s) { return s.entered; });
+      var entered = results.filter(ranked);
       if (entered.length < 2) return entered.length ? [results.indexOf(entered[0])] : [];
       var min = Math.min.apply(null, entered.map(function (s) { return s[key]; }));
-      return results.map(function (s, i) { return s.entered && s[key] === min ? i : -1; }).filter(function (i) { return i >= 0; });
+      return results.map(function (s, i) { return ranked(s) && s[key] === min ? i : -1; }).filter(function (i) { return i >= 0; });
     }
-    var net = lowest("net"), four = lowest("fourNet");
-    var entered = results.filter(function (s) { return s.entered; }).length;
-    return {results: results, entered: entered, lowestNet: net, lowestFour: four,
-      differ: entered > 1 && net.join() !== four.join(), maxSticker: Math.max.apply(null, [0].concat(results.map(function (s) { return s.sticker; })))};
+    var net = lowest("net"), four = typeof rate === "number" && isFinite(rate) ? lowest("fourNet") : [];
+    var entered = results.filter(ranked).length;
+    var incomplete = results.map(function (s, i) { return s.incomplete.length ? i : -1; }).filter(function (i) { return i >= 0; });
+    return {results: results, entered: entered, lowestNet: net, lowestFour: four, incomplete: incomplete,
+      differ: entered > 1 && four.length > 0 && net.join() !== four.join(),
+      maxSticker: Math.max.apply(null, [0].concat(results.filter(ranked).map(function (s) { return s.sticker; })))};
   }
 
   // The made-up example shown on first load and after Reset. Names and award labels go through t() so the
@@ -149,7 +172,7 @@
 
   var model = {COSTS: COSTS, GROUPS: GROUPS, OTHER: OTHER, MAX_COLLEGES: MAX_COLLEGES, MAX_AMOUNT: MAX_AMOUNT, MAX_RATE: MAX_RATE,
     DEFAULT_RATE: DEFAULT_RATE, YEARS: YEARS, parseMoney: parseMoney, parseRate: parseRate, blank: blank, sticker: sticker,
-    giftAid: giftAid, summary: summary, compare: compare, example: example, money: money, fieldText: fieldText};
+    giftAid: giftAid, invalidFields: invalidFields, summary: summary, compare: compare, example: example, money: money, fieldText: fieldText};
   if (typeof module === "object" && module.exports) module.exports = model;
   if (typeof document === "undefined") return;
   var root = document.querySelector('[data-zsa-activity="sticker-price-vs-your-price"]');

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.8.1
+ * Version:           1.8.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.8.1' );
+define( 'ZST_VERSION', '1.8.2' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -1514,6 +1514,7 @@ function zst_shortcode( $atts ) {
 			<textarea id="zst-input" class="zst-input" data-zst-input rows="2" placeholder="Type your chemistry, physics, or biology question..." maxlength="<?php echo esc_attr( (int) $s['max_input_chars'] ); ?>"></textarea>
 			<button type="button" class="zst-icon-btn zst-mic" data-zst-mic hidden aria-pressed="false" title="Start voice input" aria-label="Start voice input"></button>
 			<button type="submit" class="zst-send" data-zst-send aria-label="Send"><span class="zst-btn-text" data-zst-i18n="send">Send</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12l15-7-5 15-2.6-5.4z M11.4 14.6L19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+			<button type="button" class="zst-stop" data-zst-stop hidden title="Cancel" aria-label="Cancel"><span class="zst-btn-text" data-zst-i18n="cancel">Cancel</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
 		</form>
 		<p class="zst-note" data-zst-note>The ZornScience tutor is an AI program, not a person. Your message and recent messages from this chat are sent to Anthropic to generate a reply. Please leave out names, contact details, grades, and other private information, and crop names out of photos. <a class="zst-note-link" href="<?php echo esc_url( home_url( '/privacy/#student-privacy' ) ); ?>" target="_blank" rel="noopener">Read the privacy policy.</a> Your tutor can make mistakes, so double-check important work.</p>
 	</div>

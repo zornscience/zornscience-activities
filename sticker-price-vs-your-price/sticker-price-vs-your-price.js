@@ -65,7 +65,10 @@
   var RATE_ERROR = {invalid: "Type a percent, like 3.", large: "Use a number from 0 to 15."};
 
   // ---------- State: only in memory ----------
+  // rate is the last yearly increase that could be read; while rateRaw holds text that cannot be read, the four-year
+  // outputs are left out (the model gets null) instead of using a rate the student did not type.
   var colleges = [], current = 0, rate = model.DEFAULT_RATE, rateRaw = null, nextAid = 1, undoState = null;
+  function usedRate() { return rateRaw !== null ? null : rate; }
   // Field text that could not be read, so it is shown again (with its message) after switching tabs.
   function prepare(list) {
     list.forEach(function (c) {
@@ -88,6 +91,22 @@
   }
 
   function displayName(i) { return colleges[i].name.trim() || t("College {n}", {n: i + 1}); }
+  // The visible name of a money field, for the messages that say which amount to fix: "Tuition", or
+  // "Federal grants, award 1" for an award's amount.
+  function fieldName(c, key) {
+    var parts = key.split("-");
+    if (parts[0] === "cost") return t(COST_LABEL[parts[1]]);
+    if (parts[0] === "other") return t(OTHER_LABEL[parts[1]]);
+    var a = c.aid.filter(function (x) { return String(x.id) === parts[1]; })[0];
+    if (!a) return "";
+    var n = c.aid.filter(function (x) { return x.group === a.group; }).indexOf(a) + 1;
+    return t("{group}, award {n}", {group: t(GROUP_LABEL[a.group]), n: n});
+  }
+  function joinAnd(items) {
+    if (items.length < 2) return items.join("");
+    return items.slice(0, -1).join(", ") + t(" and ") + items[items.length - 1];
+  }
+  function fieldNames(i, keys) { return joinAnd(keys.map(function (k) { return fieldName(colleges[i], k); })); }
 
   // ---------- Address: ?from= back link to a zornscience.org page; nothing else is read or written ----------
   (function () {
@@ -427,19 +446,40 @@
     if (note) dd.appendChild(node("span", "zsa-spy-fact-note", note));
     dl.appendChild(dd);
   }
-  function names(list, cmp) {
-    var n = list.map(function (i) { return displayName(i); });
-    if (n.length < 2) return n.join("");
-    return n.slice(0, -1).join(", ") + t(" and ") + n[n.length - 1];
-  }
+  function names(indexes) { return joinAnd(indexes.map(function (i) { return displayName(i); })); }
+  // Colleges with an amount that could not be read are named after the ranking, so it never looks complete.
   function leadText(cmp) {
-    if (!cmp.entered) return t("Type the costs for at least one college to see its net price.");
-    if (cmp.entered === 1) {
-      var i = cmp.results.findIndex(function (s) { return s.entered; });
-      return t("{name}: net price {net} a year. Add another college to compare.", {name: displayName(i), net: money(cmp.results[i].net)});
+    var left = cmp.incomplete.length ? t("Not compared until an amount is fixed: {names}.", {names: names(cmp.incomplete)}) : "";
+    var text;
+    if (!cmp.entered) {
+      if (left) return left;
+      text = t("Type the costs for at least one college to see its net price.");
+    } else if (cmp.entered === 1) {
+      var i = cmp.results.findIndex(function (s) { return s.entered && !s.incomplete.length; });
+      text = t("{name}: net price {net} a year. Add another college to compare.", {name: displayName(i), net: money(cmp.results[i].net)});
+    } else {
+      var key = cmp.lowestNet.length > 1 ? "Lowest net price per year: {names}, tied at {net}." : "Lowest net price per year: {names}, at {net}.";
+      text = t(key, {names: names(cmp.lowestNet), net: money(cmp.results[cmp.lowestNet[0]].net)});
     }
-    var key = cmp.lowestNet.length > 1 ? "Lowest net price per year: {names}, tied at {net}." : "Lowest net price per year: {names}, at {net}.";
-    return t(key, {names: names(cmp.lowestNet), net: money(cmp.results[cmp.lowestNet[0]].net)});
+    return left ? text + " " + left : text;
+  }
+  // The message shown instead of a college's results while one of its amounts cannot be read, with a button that
+  // opens that college's tab and moves to the first such field.
+  function incompleteNote(i, keys) {
+    var box = node("div", "zsa-spy-incomplete");
+    var p = node("p");
+    p.appendChild(node("strong", "", t("Results incomplete.")));
+    p.appendChild(document.createTextNode(" " + t("To see them, fix: {fields}.", {fields: fieldNames(i, keys)})));
+    box.appendChild(p);
+    var go = node("button", "zsa-btn", t("Go to {field}", {field: fieldName(colleges[i], keys[0])}));
+    go.type = "button";
+    go.addEventListener("click", function () {
+      select(i, false);
+      var input = $("f-" + keys[0]);
+      if (input) input.focus();
+    });
+    box.appendChild(go);
+    return box;
   }
   function renderCards(cmp) {
     var list = $("cards");
@@ -449,6 +489,12 @@
       var low = cmp.entered > 1 && cmp.lowestNet.indexOf(i) >= 0, lowFour = cmp.entered > 1 && cmp.lowestFour.indexOf(i) >= 0;
       if (low) card.classList.add("is-lowest");
       card.appendChild(node("h3", "", displayName(i)));
+      if (s.incomplete.length) {
+        card.classList.add("is-incomplete");
+        card.appendChild(incompleteNote(i, s.incomplete));
+        list.appendChild(card);
+        return;
+      }
       if (low || lowFour) {
         var badges = node("ul", "zsa-spy-badges");
         if (low) badges.appendChild(badge(t("Lowest net price per year"), "net"));
@@ -474,11 +520,12 @@
       var dl = node("dl", "zsa-spy-facts");
       fact(dl, t("Gift aid per year"), money(s.gift));
       fact(dl, t("Sticker price covered by gift aid"), s.covered + "%");
-      fact(dl, t("Four-year estimate"), money(s.fourNet), t("Net price for 4 years, with costs rising {rate}% a year", {rate: rate}));
+      if (s.fourNet === null) fact(dl, t("Four-year estimate"), t("Not shown"), t("Fix the yearly cost increase above to see it."));
+      else fact(dl, t("Four-year estimate"), money(s.fourNet), t("Net price for 4 years, with costs rising {rate}% a year", {rate: rate}));
       card.appendChild(dl);
       if (s.oneTime > 0) card.appendChild(node("p", "zsa-spy-note", t("Includes {amount} of one-time aid that does not come back after year 1.", {amount: money(s.oneTime)})));
       if (s.overCovered) card.appendChild(node("p", "zsa-spy-note", t("Gift aid is more than the sticker price. Ask the college how it handles the extra.")));
-      card.appendChild(yearTable(s, i));
+      if (s.fourNet !== null) card.appendChild(yearTable(s, i));
       list.appendChild(card);
     });
   }
@@ -520,10 +567,16 @@
     clear(list);
     var shown = 0;
     cmp.results.forEach(function (s, i) {
-      if (!s.entered) return;
+      if (!s.entered && !s.incomplete.length) return;
       shown++;
       var item = node("li", "zsa-spy-other");
       item.appendChild(node("h3", "", displayName(i)));
+      var bad = s.incomplete.concat(s.otherIncomplete);
+      if (bad.length) {
+        item.appendChild(incompleteNote(i, bad));
+        list.appendChild(item);
+        return;
+      }
       var dl = node("dl", "zsa-spy-facts zsa-spy-facts--other");
       fact(dl, t("Net price per year"), money(s.net));
       fact(dl, t("Loans offered (you repay these)"), money(s.loans),
@@ -543,7 +596,8 @@
   function renderMini() {
     var mini = $("mini");
     if (!mini) return;
-    var s = model.summary(colleges[current], rate);
+    var s = model.summary(colleges[current], usedRate());
+    if (s.incomplete.length) { mini.textContent = t("This college: results incomplete. To see them, fix: {fields}.", {fields: fieldNames(current, s.incomplete)}); return; }
     mini.textContent = s.entered
       ? t("This college: sticker price {sticker}, gift aid {gift}, net price {net} a year.", {sticker: money(s.sticker), gift: money(s.gift), net: money(s.net)})
       : t("This college: type its costs to see its net price.");
@@ -551,7 +605,7 @@
 
   var lastCompare = null;
   function update(speak) {
-    var cmp = model.compare(colleges, rate);
+    var cmp = model.compare(colleges, usedRate());
     lastCompare = cmp;
     $("lead").textContent = leadText(cmp);
     var insight = $("insight");

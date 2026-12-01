@@ -10,6 +10,11 @@
   var AGE_KEY = 'zst_age_v1';
   var AGE_HOLD_MS = 24 * 60 * 60 * 1000;
   var MAX_IMG_EDGE = 1568;
+  // How long the browser waits for an answer before it stops and lets the student try again. The server gives the
+  // model 60 seconds (zornscience-tutor.php), so a question gets a little longer than that. The age step makes no
+  // model call, so it gets less.
+  var CHAT_TIMEOUT_MS = 75 * 1000;
+  var AGE_TIMEOUT_MS = 20 * 1000;
 
   /* ---------- Interface text in English and Spanish ---------- */
 
@@ -60,6 +65,9 @@
       tooLong: 'That message is a little long. Please keep it under {n} characters.',
       genericError: 'Something went wrong. Please try again.',
       noConnect: "I couldn't connect. Check your internet connection and try again.",
+      timeout: 'That took too long, so I stopped waiting. Please try again.',
+      cancel: 'Cancel',
+      cancelled: 'Stopped. You can send your question again.',
       earlierPhoto: '(I shared a photo with this message earlier.)',
       loadFail: 'The tutor could not load. Please refresh the page.',
       transcript: 'Conversation with the tutor',
@@ -125,6 +133,9 @@
       tooLong: 'Ese mensaje es un poco largo. Escribe menos de {n} caracteres, por favor.',
       genericError: 'Algo salió mal. Inténtalo de nuevo.',
       noConnect: 'No me pude conectar. Revisa tu conexión a internet e inténtalo de nuevo.',
+      timeout: 'Eso tardó demasiado, así que dejé de esperar. Inténtalo de nuevo.',
+      cancel: 'Cancelar',
+      cancelled: 'Detenido. Puedes enviar tu pregunta otra vez.',
       earlierPhoto: '(Compartí una foto con este mensaje antes.)',
       loadFail: 'No se pudo cargar el tutor. Actualiza la página.',
       transcript: 'Conversación con el tutor',
@@ -505,6 +516,55 @@
     });
   }
 
+  /* ---------- Requests with a deadline ---------- */
+
+  // POSTs JSON and reads the JSON answer. Returns {promise, cancel}: the promise resolves to {ok, data} and rejects
+  // with an Error whose reason is 'timeout' (no answer within ms), 'cancelled' (cancel() was called) or 'network'.
+  // The deadline ends the wait even when the browser never settles the request (a stalled network or proxy), and an
+  // answer that arrives after that is ignored.
+  function postJson(url, body, ms) {
+    var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    var stop = function () {};
+    var promise = new Promise(function (resolve, reject) {
+      var over = false;
+      var timer = setTimeout(function () { end('timeout'); }, ms);
+      function end(reason) {
+        if (over) return;
+        over = true;
+        clearTimeout(timer);
+        if (controller) {
+          try { controller.abort(); } catch (e) { /* the deadline still ends the wait */ }
+        }
+        var err = new Error(reason);
+        err.reason = reason;
+        reject(err);
+      }
+      stop = function () { end('cancelled'); };
+      var opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(body)
+      };
+      if (controller) opts.signal = controller.signal;
+      fetch(url, opts)
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok, data: data || {} };
+          });
+        })
+        .then(function (r) {
+          if (over) return;
+          over = true;
+          clearTimeout(timer);
+          resolve(r);
+        }, function () {
+          end('network');
+        });
+    });
+    return { promise: promise, cancel: function () { stop(); } };
+  }
+
   /* ---------- Chat widget ---------- */
 
   function initChat(root) {
@@ -528,6 +588,7 @@
     var form = root.querySelector('[data-zst-form]');
     var input = root.querySelector('[data-zst-input]');
     var send = root.querySelector('[data-zst-send]');
+    var stopBtn = root.querySelector('[data-zst-stop]');
     var chips = root.querySelector('[data-zst-chips]');
     var newBtn = root.querySelector('[data-zst-new]');
     var headerAvatar = root.querySelector('.zst-avatar');
@@ -553,6 +614,8 @@
 
     var history = loadHistory(lang);
     var busy = false;
+    // The question on its way ({promise, cancel}), so Cancel can stop it.
+    var request = null;
     var typingRow = null;
     var status = root.querySelector('[data-zst-status]');
     var pendingImage = null;
@@ -671,6 +734,12 @@
       });
       input.readOnly = b;
       root.classList.toggle('zst-is-busy', b);
+      // Cancel shows only while a question is on its way. If it has focus when it goes, focus moves to the box
+      // instead of dropping to the page.
+      if (stopBtn) {
+        if (!b && document.activeElement === stopBtn) input.focus();
+        stopBtn.hidden = !b;
+      }
     }
 
     function autosize() {
@@ -1157,6 +1226,10 @@
         newBtn.setAttribute('aria-label', T('newChat'));
       }
       send.setAttribute('aria-label', T('send'));
+      if (stopBtn) {
+        stopBtn.title = T('cancel');
+        stopBtn.setAttribute('aria-label', T('cancel'));
+      }
       log.setAttribute('aria-label', T('transcript'));
       if (isFullscreen) root.setAttribute('aria-label', T('fullscreenDialog'));
       if (busy) say(T('sending'));
@@ -1250,17 +1323,7 @@
         ageBusy = true;
         if (gateGo) gateGo.setAttribute('aria-disabled', 'true');
         showGateError('', null);
-        fetch(CFG.ageEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({ answer: picked.value, lang: lang })
-        })
-          .then(function (res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
-              return { ok: res.ok, data: data || {} };
-            });
-          })
+        postJson(CFG.ageEndpoint, { answer: picked.value, lang: lang }, AGE_TIMEOUT_MS).promise
           .then(function (r) {
             if (r.ok && r.data.chat === true && tokenExpiry(r.data.token) > Date.now()) {
               ageSave({ t: r.data.token });
@@ -1280,8 +1343,11 @@
               showGateError(r.data.error || T('genericError'), r.data.error ? null : 'genericError');
             }
           })
-          .catch(function () {
-            showGateError(T('noConnect'), 'noConnect');
+          .catch(function (err) {
+            // No answer in time, or no connection: Continue works again and the choice is kept, so the student can
+            // simply try again.
+            var key = err && err.reason === 'timeout' ? 'timeout' : 'noConnect';
+            showGateError(T(key), key);
           })
           .then(function () {
             ageBusy = false;
@@ -1349,12 +1415,15 @@
       say(T('sending'));
 
       // Puts the question back in the box and takes it out of the conversation so the student can send it again.
+      // With no message (the student pressed Cancel) nothing is added to the conversation.
       function failed(message, messageLang, keepText, keepImage) {
         history.pop();
         saveHistory(history);
         renderAll();
-        addBubble('bot', message, 'zst-error', null, false, messageLang).setAttribute('aria-live', 'off');
-        say(message);
+        if (message) {
+          addBubble('bot', message, 'zst-error', null, false, messageLang).setAttribute('aria-live', 'off');
+          say(message);
+        }
         if (keepText) {
           input.value = usedDefault ? '' : text;
           autosize();
@@ -1378,17 +1447,9 @@
       if (gated) payload.eligibility = agePass();
       if (image) payload.image = { media_type: image.mediaType, data: image.data };
 
-      fetch(CFG.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            return { ok: res.ok, data: data };
-          });
-        })
+      var req = postJson(CFG.endpoint, payload, CHAT_TIMEOUT_MS);
+      request = req;
+      req.promise
         .then(function (r) {
           removeTyping();
           setBusy(false);
@@ -1411,12 +1472,20 @@
             failed(T('genericError'), lang, true, true);
           }
         })
-        .catch(function () {
+        .catch(function (err) {
           removeTyping();
           setBusy(false);
-          failed(T('noConnect'), lang, true, true);
+          var reason = err && err.reason;
+          if (reason === 'cancelled') {
+            failed(null, lang, true, true);
+            say(T('cancelled'));
+          } else {
+            // No answer in time (a stalled network or proxy), or no connection: the question and photo come back.
+            failed(T(reason === 'timeout' ? 'timeout' : 'noConnect'), lang, true, true);
+          }
         })
         .then(function () {
+          if (request === req) request = null;
           setBusy(false);
           // Back to the question box only if focus was still on the box or on Send. If the student has moved on to
           // something else, the reply must not take focus from it.
@@ -1430,6 +1499,14 @@
       if (listening && recognizer) recognizer.abort();
       ask(input.value);
     });
+
+    if (stopBtn) {
+      stopBtn.addEventListener('click', function () {
+        // Focus goes to the box first, where the question comes back, because Cancel hides itself.
+        input.focus();
+        if (request) request.cancel();
+      });
+    }
 
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {

@@ -138,6 +138,54 @@ test("spy: the example teaches its three lessons", () => {
   assert.deepEqual(cmp.results.map(s => [s.loans, s.workStudy, s.stillToPay]), [[5500, 0, 16600], [5500, 2500, 12800], [9500, 0, 10100]]);
 });
 
+test("spy: a college with a cost or award that could not be read is left out of the ranking until it is fixed", () => {
+  // The typo "12,5OO" (letter O) is kept as text and the field counts as $0, so the college's net price is not real.
+  const a = college([20000], [["federal", 5000, true]]); // net 15,000
+  const b = college([30000], [["institutional", 12000, true]]); // net 18,000
+  b.costs.tuition = 0; b.raw = {"cost-tuition": "12,5OO"}; // net would look like $0 without the check
+  let cmp = model.compare([a, b], 3);
+  assert.deepEqual(cmp.results[1].incomplete, ["cost-tuition"]);
+  assert.deepEqual(cmp.incomplete, [1]);
+  assert.deepEqual(cmp.lowestNet, [0]);
+  assert.deepEqual(cmp.lowestFour, [0]);
+  assert.equal(cmp.entered, 1);
+  assert.equal(cmp.differ, false);
+  assert.equal(cmp.maxSticker, 20000);
+  // An award amount that could not be read does the same; fields are listed costs first, then awards.
+  b.aid[0].id = 7; b.raw["aid-7"] = "abc";
+  assert.deepEqual(model.invalidFields(b), ["cost-tuition", "aid-7"]);
+  assert.deepEqual(model.compare([b, a], 3).lowestNet, [1]);
+  // Only loans or work-study that could not be read: the net price is real, so the college is still ranked.
+  b.raw = {"other-workStudy": "2,5OO"};
+  b.costs.tuition = 30000;
+  cmp = model.compare([a, b], 3);
+  assert.deepEqual(cmp.results[1].incomplete, []);
+  assert.deepEqual(cmp.results[1].otherIncomplete, ["other-workStudy"]);
+  assert.deepEqual(cmp.incomplete, []);
+  assert.equal(cmp.entered, 2);
+  // Text that can be read (or no raw text at all) changes nothing.
+  b.raw = {"cost-fees": "1,500"};
+  assert.deepEqual(model.invalidFields(b), []);
+  assert.deepEqual(model.invalidFields(model.blank("")), []);
+  // With nothing left out, the results are the same as before.
+  const list = model.example();
+  list.forEach(c => { c.raw = {}; });
+  assert.equal(JSON.stringify(model.compare(list, 3)), JSON.stringify(model.compare(model.example(), 3)));
+});
+
+test("spy: a yearly increase that could not be read leaves out only the four-year outputs", () => {
+  const list = model.example();
+  const known = model.compare(list, 3), unknown = model.compare(list, null);
+  assert.deepEqual(unknown.lowestNet, known.lowestNet);
+  assert.deepEqual(unknown.lowestFour, []);
+  assert.equal(unknown.differ, false);
+  unknown.results.forEach((s, i) => {
+    const k = known.results[i];
+    assert.deepEqual([s.sticker, s.gift, s.net, s.covered, s.stillToPay], [k.sticker, k.gift, k.net, k.covered, k.stillToPay]);
+    assert.deepEqual([s.years, s.fourSticker, s.fourGift, s.fourNet], [[], null, null, null]);
+  });
+});
+
 test("spy: money is written $21,500 in both languages", () => {
   [[0, "$0"], [5, "$5"], [999, "$999"], [1000, "$1,000"], [21500, "$21,500"], [1234567, "$1,234,567"], [1234.6, "$1,235"]]
     .forEach(([n, s]) => assert.equal(model.money(n), s));

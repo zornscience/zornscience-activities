@@ -2,7 +2,8 @@
 // tests/php/tutor-markup.php) and chat.js on a stand-in page, with every tutor reply mocked, so no key or WordPress
 // is needed. Checks the full screen dialog (name, modal, focus order, Escape, Close and Back return focus), focus ring
 // contrast, requests (focus while one is pending, localized status, delayed success, rate limit, server error, offline
-// and retry, the draft kept), a language on each message (switching before, during and after a reply, old stored
+// and retry, the draft kept; from 1.8.2 a deadline on requests that never settle and a Cancel button, checked by
+// moving the page clock), a language on each message (switching before, during and after a reply, old stored
 // history, reload), the transcript's name and keyboard scrolling, visible language names, and axe-core in both
 // languages. Selects by role, label and text. From 1.8.0 the chat sits behind an age screen: openTutor keeps a valid
 // pass in the browser unless a test asks for the screen (age: null), and the age screen tests are at the end.
@@ -261,6 +262,142 @@ for (var lang of ["en", "es"]) {
   });
   }(lang));
 }
+
+// A small PNG for the photo button (the browser shrinks it and keeps it as a JPEG data URL).
+var PHOTO = {name: "work.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGOQizqBFTEMLQkAGBlQATpZBa0AAAAASUVORK5CYII=", "base64")};
+var STOPPED = {
+  en: {timeout: "That took too long, so I stopped waiting. Please try again.", cancel: "Cancel", cancelled: "Stopped. You can send your question again."},
+  es: {timeout: "Eso tardó demasiado, así que dejé de esperar. Inténtalo de nuevo.", cancel: "Cancelar", cancelled: "Detenido. Puedes enviar tu pregunta otra vez."}
+};
+async function attachPhoto(page, lang) {
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+  var thumb = page.getByRole("img", {name: lang === "es" ? "Foto lista para enviar" : "Photo ready to send"});
+  await expect(thumb).toBeVisible();
+  return thumb.getAttribute("src");
+}
+
+// From 1.8.2 a question that gets no answer ends after 75 seconds (the server gives the model 60). Before, a request
+// that never settled (a stalled network or proxy) left the box read-only for good. The page clock is moved on instead
+// of waiting.
+for (var lang of ["en", "es"]) {
+  (function (lang) {
+    var t = T(lang), s = STOPPED[lang];
+    test("requests (" + lang + "): a question with no answer gives up after 75 seconds, the question and photo come back with a message, a late answer is ignored, and the retry works", async ({page, problems}) => {
+      await page.clock.install();
+      var held = gate(), late = gate();
+      var calls = await openTutor(page, {lang: lang, handler: async (route, body, n) => {
+        if (n === 1) {
+          await held.promise;
+          // The browser stopped waiting long ago; the answer that comes now must not show up.
+          try { await reply(route, body); } catch (e) { /* the request was already ended */ }
+          late.release();
+          return;
+        }
+        await reply(route, body);
+      }});
+      var draft = lang === "es" ? "¿Cuántos moles hay en 18 g de agua?" : "How many moles are in 18 g of water?";
+      var src = await attachPhoto(page, lang);
+      await ask(page, draft, lang);
+      await expect(page.getByRole("status").filter({hasText: t.sending})).toBeVisible();
+      await expect(input(page, lang)).toHaveJSProperty("readOnly", true);
+      await expect(page.locator("[data-zst-preview]")).toBeHidden();
+      // A minute on (as long as the server gives the model): still waiting. The page clock also moves with real time,
+      // so the checks keep a wide margin either side of the deadline.
+      await page.clock.runFor(60 * 1000);
+      await expect(input(page, lang)).toHaveJSProperty("readOnly", true);
+      await expect(page.locator(".zst-typing")).toBeVisible();
+      // Past 75 seconds: no longer busy, the question and the same photo are back, and the message is shown and announced.
+      await page.clock.runFor(20 * 1000);
+      await expect(page.locator(".zst-error .zst-bubble").last()).toHaveText(s.timeout);
+      await expect(page.getByRole("status").filter({hasText: s.timeout})).toBeVisible();
+      await expect(input(page, lang)).toHaveJSProperty("readOnly", false);
+      await expect(input(page, lang)).toHaveValue(draft);
+      await expect(input(page, lang)).toBeFocused();
+      await expect(page.getByRole("img", {name: lang === "es" ? "Foto lista para enviar" : "Photo ready to send"})).toHaveAttribute("src", src);
+      await expect(page.locator(".zst-typing")).toHaveCount(0);
+      await expect(page.locator(".zst-user")).toHaveCount(0);
+      await expect(page.getByRole("button", {name: t.send})).not.toHaveAttribute("aria-disabled", "true");
+      await expect(page.getByRole("button", {name: s.cancel})).toBeHidden();
+      expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("zst_chat_v1") || "[]").length)).toBe(0);
+      // The first answer finally arrives: nothing changes.
+      held.release();
+      await late.promise;
+      await page.clock.runFor(1000);
+      await expect(bubbleWith(page, REPLIES[lang].slice(0, 20))).toHaveCount(0);
+      await expect(input(page, lang)).toHaveValue(draft);
+      // The retry sends the same question with the photo and gets its answer.
+      await input(page, lang).press("Enter");
+      await expect(bubbleWith(page, REPLIES[lang].slice(0, 20))).toHaveCount(1);
+      await expect(page.locator(".zst-user .zst-photo")).toHaveAttribute("src", src);
+      await expect(input(page, lang)).toHaveValue("");
+      await expect(page.locator("[data-zst-preview]")).toBeHidden();
+      expect(calls.length).toBe(2);
+      expect(calls[1].messages[calls[1].messages.length - 1].content).toBe(draft);
+      expect(calls[1].image.media_type).toBe("image/jpeg");
+      expect(calls[1].image.data).toBe(calls[0].image.data);
+      void problems;
+    });
+
+    test("requests (" + lang + "): Cancel, shown only while a question is on its way, stops waiting and puts the question and photo back without adding to the conversation", async ({page, problems}) => {
+      var held = gate();
+      var calls = await openTutor(page, {lang: lang, handler: async (route, body, n) => {
+        if (n === 1) { await held.promise; try { await reply(route, body); } catch (e) { /* ended by Cancel */ } return; }
+        await reply(route, body);
+      }});
+      var cancel = page.getByRole("button", {name: s.cancel, exact: true});
+      await expect(cancel).toBeHidden();
+      var draft = lang === "es" ? "¿Qué es un mol?" : "What is a mole?";
+      var src = await attachPhoto(page, lang);
+      await ask(page, draft, lang);
+      await expect(cancel).toBeVisible();
+      await expect(cancel).toHaveAttribute("title", s.cancel);
+      await audit(page, lang + " waiting, with Cancel");
+      // A phone: Cancel is an icon with the same name, and nothing scrolls sideways.
+      await page.setViewportSize({width: 320, height: 568});
+      await expect(cancel).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      expect((await cancel.boundingBox()).height).toBeGreaterThanOrEqual(24);
+      await page.setViewportSize({width: 1366, height: 657});
+      // Keyboard: Tab from the question box reaches Cancel; Enter on it stops the wait.
+      await expect(input(page, lang)).toBeFocused();
+      for (var i = 0; i < 4 && !(await cancel.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+      await expect(cancel).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(cancel).toBeHidden();
+      await expect(input(page, lang)).toBeFocused();
+      await expect(input(page, lang)).toHaveJSProperty("readOnly", false);
+      await expect(input(page, lang)).toHaveValue(draft);
+      await expect(page.getByRole("img", {name: lang === "es" ? "Foto lista para enviar" : "Photo ready to send"})).toHaveAttribute("src", src);
+      await expect(page.getByRole("status").filter({hasText: s.cancelled})).toBeVisible();
+      // Nothing is added to the conversation: no question, no error, no waiting indicator.
+      await expect(page.locator(".zst-user")).toHaveCount(0);
+      await expect(page.locator(".zst-error")).toHaveCount(0);
+      await expect(page.locator(".zst-typing")).toHaveCount(0);
+      held.release();
+      // The retry works and Cancel goes away when the answer arrives.
+      await input(page, lang).press("Enter");
+      await expect(bubbleWith(page, REPLIES[lang].slice(0, 20))).toHaveCount(1);
+      await expect(page.locator(".zst-user .zst-photo")).toHaveAttribute("src", src);
+      await expect(cancel).toBeHidden();
+      expect(calls.length).toBe(2);
+      expect(calls[1].messages.length).toBe(1);
+      void problems;
+    });
+  }(lang));
+}
+
+test("requests: when an answer arrives while Cancel has focus, focus moves to the question box instead of the page", async ({page, problems}) => {
+  void problems;
+  var held = gate();
+  await openTutor(page, {handler: async (route, body) => { await held.promise; await reply(route, body); }});
+  await ask(page, "What is a mole?");
+  var cancel = page.getByRole("button", {name: "Cancel", exact: true});
+  await cancel.focus();
+  held.release();
+  await expect(bubbleWith(page, REPLIES.en.slice(0, 20))).toBeVisible();
+  await expect(cancel).toBeHidden();
+  await expect(input(page)).toBeFocused();
+});
 
 test("language on each message: an English reply stays English after Español, also when the switch comes while it is pending; reload keeps both", async ({page, problems}) => {
   void problems;
@@ -682,6 +819,50 @@ test("age screen: the server's own message (a limit, an outage) and a lost conne
   expect(calls.age.length).toBe(3);
   await expect.poll(() => logged).toBe(2);
   expectedFailures(problems);
+});
+
+// From 1.8.2 the age step stops waiting after 20 seconds. Before, an answer that never came left Continue busy for good.
+test("age screen: an answer that does not come in 20 seconds ends the wait with a message in both languages, keeps the choice, and Continue works again", async ({page, problems}) => {
+  await page.clock.install();
+  var held = gate(), late = gate();
+  var calls = await openTutor(page, {lang: "es", age: null, ageHandler: async (route, body, n) => {
+    if (n === 1) { await held.promise; try { await ageReply(route, body); } catch (e) { /* the browser stopped waiting */ } late.release(); return; }
+    await ageReply(route, body);
+  }});
+  await option(page, "es", 1).check();
+  var go = page.getByRole("button", {name: "Continuar"});
+  await go.click();
+  await expect(go).toHaveAttribute("aria-disabled", "true");
+  // Half way: still waiting, and a second press sends nothing. (The page clock also moves with real time, so the
+  // checks keep a wide margin either side of the deadline.)
+  await page.clock.runFor(10 * 1000);
+  // force: Playwright would otherwise wait for aria-disabled to go away before clicking.
+  await go.click({force: true});
+  await expect(go).toHaveAttribute("aria-disabled", "true");
+  await expect(page.locator("[data-zst-gate-error]")).toBeHidden();
+  expect(calls.age.length).toBe(1);
+  await page.clock.runFor(15 * 1000);
+  await expect(page.locator("[data-zst-gate-error]")).toHaveText(STOPPED.es.timeout);
+  await expect(page.getByRole("status").filter({hasText: STOPPED.es.timeout})).toBeVisible();
+  await expect(go).not.toHaveAttribute("aria-disabled", "true");
+  await expect(option(page, "es", 1)).toBeChecked();
+  await expect(ageGroup(page, "es")).toHaveAccessibleDescription(AGE.es.help + " " + STOPPED.es.timeout);
+  expect(await kept(page)).toBe(null);
+  // The message follows the language.
+  await page.getByRole("button", {name: "English", exact: true}).click();
+  await expect(page.locator("[data-zst-gate-error]")).toHaveText(STOPPED.en.timeout);
+  // The late answer is ignored: no pass is kept and the screen stays.
+  held.release();
+  await late.promise;
+  await page.clock.runFor(1000);
+  expect(await kept(page)).toBe(null);
+  await expect(ageGroup(page, "en")).toBeVisible();
+  // Continue again: the chat opens.
+  await page.getByRole("button", {name: "Continue"}).click();
+  await expect(input(page)).toBeFocused();
+  expect(calls.age).toEqual([{answer: "13-17", lang: "es"}, {answer: "13-17", lang: "en"}]);
+  expect((await kept(page)).t).toMatch(/^1\./);
+  void problems;
 });
 
 test("age screen turned off in Settings: no question, and chat requests carry no pass", async ({page, problems}) => {
