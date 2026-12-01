@@ -1,6 +1,8 @@
 # ACT Question Generator
 
-Version: 1.2.5
+Version: 1.2.6
+
+Version 1.2.6 makes the retry after a timed-out question file work in Chrome. Since 1.2.5 a file that has not arrived in 20 seconds counts as failed and the subject can be chosen again, but the retry asked for the same address, and Chromium held it behind the stalled request, so the page stayed on "Loading Math questions…". A retry now has its own address (`&try=2`, `&try=3`, ...).
 
 Version 1.2.5 gives a subject bank request a 20 second deadline. A bank that never answers now ends with the "could not load" message, and choosing the subject again asks again; a late answer from the abandoned request is ignored.
 
