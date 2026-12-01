@@ -63,8 +63,35 @@ test("the build copies exactly the published files", function () {
         if (e.isDirectory()) walk(p); else copied.push(path.relative(dir, p).split(path.sep).join("/"));
       });
     })(dir);
-    assert.deepEqual(copied.sort(), published);
+    assert.deepEqual(copied.filter(function (f) { return f !== site.MARKER; }).sort(), published);
+    assert.ok(copied.indexOf(site.MARKER) >= 0, "the build leaves its marker");
     assert.equal(fs.readFileSync(path.join(dir, "gas-lab/index.html"), "utf8"), fs.readFileSync(path.join(__dirname, "../../gas-lab/index.html"), "utf8"));
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test("the build only replaces a folder it made", function () {
+  var root = path.join(__dirname, "../..");
+  // The repository, a folder that contains it, and folders inside it other than _site are refused before anything is touched.
+  [root, path.dirname(root), path.join(root, "tests"), path.join(root, "shared")].forEach(function (dir) {
+    assert.throws(function () { site.build(dir); }, /Refusing to build into/, dir);
+  });
+  assert.equal(site.checkOutput(path.join(root, "_site")), path.join(root, "_site"));
+  var dir = fs.mkdtempSync(path.join(os.tmpdir(), "zsa-out-"));
+  try {
+    // A folder with someone else's files is left alone.
+    fs.writeFileSync(path.join(dir, "notes.txt"), "keep me");
+    assert.throws(function () { site.build(dir); }, /Refusing to replace/);
+    assert.equal(fs.readFileSync(path.join(dir, "notes.txt"), "utf8"), "keep me");
+    // An empty folder, and then the folder that build made, can be built into.
+    fs.rmSync(path.join(dir, "notes.txt"));
+    site.build(dir);
+    fs.writeFileSync(path.join(dir, "stale.html"), "old");
+    site.build(dir);
+    assert.ok(!fs.existsSync(path.join(dir, "stale.html")), "a rebuild replaces the previous build");
+    assert.ok(fs.existsSync(path.join(dir, "index.html")));
+    assert.deepEqual(fs.readdirSync(path.dirname(dir)).filter(function (f) { return f.indexOf(path.basename(dir) + ".building-") === 0; }), [], "no staging folder is left");
   } finally {
     fs.rmSync(dir, {recursive: true, force: true});
   }

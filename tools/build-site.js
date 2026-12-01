@@ -72,18 +72,37 @@ function problems(published) {
   return out.filter(function (p, i) { return out.indexOf(p) === i; });
 }
 
+// The output folder is replaced, so it must be one this tool made: never the repository, a folder that contains it,
+// or a folder inside it other than _site, and never a non-empty folder without the marker a build leaves. The new site
+// is written to a sibling folder first and swapped in only when it is complete.
+var MARKER = ".zsa-site-build";
+function checkOutput(dir) {
+  var root = path.resolve(ROOT), out = path.resolve(dir), inside = path.relative(root, out);
+  if (out === root || !path.relative(out, root).startsWith("..")) throw new Error("Refusing to build into " + out + ": it is the repository or contains it.");
+  if (!inside.startsWith("..") && !path.isAbsolute(inside) && inside !== "_site") throw new Error("Refusing to build into " + out + ": inside the repository, only _site is allowed.");
+  if (fs.existsSync(out) && (!fs.statSync(out).isDirectory() || (fs.readdirSync(out).length && !fs.existsSync(path.join(out, MARKER))))) {
+    throw new Error("Refusing to replace " + out + ": it is not empty and was not made by tools/build-site.js.");
+  }
+  return out;
+}
+
 function build(dir) {
-  var published = siteFiles(), errors = problems(published);
+  var out = checkOutput(dir), published = siteFiles(), errors = problems(published);
   if (errors.length) throw new Error("The site build failed:\n" + errors.join("\n"));
-  fs.rmSync(dir, {recursive: true, force: true});
+  var staging = out + ".building-" + process.pid;
+  fs.rmSync(staging, {recursive: true, force: true});
   published.forEach(function (f) {
-    fs.mkdirSync(path.join(dir, path.dirname(f)), {recursive: true});
-    fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+    fs.mkdirSync(path.join(staging, path.dirname(f)), {recursive: true});
+    fs.copyFileSync(path.join(ROOT, f), path.join(staging, f));
   });
+  // A dot file, so actions/upload-pages-artifact (which leaves out hidden files) never publishes it.
+  fs.writeFileSync(path.join(staging, MARKER), "Made by tools/build-site.js; the next build may replace this folder.\n");
+  fs.rmSync(out, {recursive: true, force: true});
+  fs.renameSync(staging, out);
   return published;
 }
 
-module.exports = {siteFiles: siteFiles, references: references, problems: problems, build: build};
+module.exports = {siteFiles: siteFiles, references: references, problems: problems, build: build, checkOutput: checkOutput, MARKER: MARKER};
 
 if (require.main === module) {
   if (process.argv[2] === "--list") {
