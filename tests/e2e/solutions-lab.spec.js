@@ -102,3 +102,26 @@ test("Solutions 1.0.1: mole readouts round while CSV retains full precision",asy
   await page.locator("#dilute-reset").click();await page.locator("#stock").selectOption("nacl-2");await page.locator("#pipet").selectOption("cylinder");await page.locator("#cylinder").fill("5.1");await finishDilute(page);
   var pending=page.waitForEvent("download");await page.locator("#download-data").click();var download=await pending;var csv=fs.readFileSync(await download.path(),"utf8");expect(csv).toContain('"'+String(2*5.1/1000)+'"');
 });
+// From 1.1.1: only the chosen instrument is checked. A bad graduated cylinder reading left behind when switching to
+// a pipet used to block the transfer silently (the hidden field still failed its check); now the hidden field is
+// disabled, and a bad reading on the cylinder itself says what to enter next to the button.
+for(const lang of ["en","es"])test("dilute ("+lang+"): a bad cylinder reading never blocks a pipet, and on the cylinder it says why",async({page})=>{
+  var say=function(s){return lang==="es"?dictionary[s]:s;};
+  await page.goto("/solutions-lab/?mode=dilute&stock=2&flask=100"+(lang==="es"?"&lang=es":""));
+  await page.locator("#pipet").selectOption("cylinder");await page.locator("#cylinder").fill("11.0");
+  await page.locator("#dilute-transfer").click();
+  await expect(page.locator("#dilute-status")).toHaveText(say("Enter a graduated cylinder reading from 0.1 to 10.0 mL, in 0.1 mL steps."));
+  await expect(page.locator("#cylinder")).toHaveAttribute("aria-invalid","true");
+  await expect(page.locator("#dilute-squirt")).toBeDisabled();
+  // Switch to the 10.00 mL pipet without fixing the cylinder: the transfer works.
+  await page.locator("#pipet").selectOption("10");
+  await expect(page.locator("#cylinder")).toBeHidden();await expect(page.locator("#cylinder")).toBeDisabled();
+  await page.locator("#dilute-transfer").click();
+  await expect(page.locator("#dilute-squirt")).toBeEnabled();
+  await expect(page.locator("#dilute-status")).toHaveText(say("Fill to the line. Use single drops near the line."));
+  // Back on the cylinder after a reset, a good reading works and clears the mark.
+  await page.locator("#dilute-reset").click();await page.locator("#pipet").selectOption("cylinder");
+  await expect(page.locator("#cylinder")).toBeEnabled();await page.locator("#cylinder").fill("5.0");await page.locator("#cylinder").dispatchEvent("change");
+  await expect(page.locator("#cylinder")).not.toHaveAttribute("aria-invalid","true");
+  await page.locator("#dilute-transfer").click();await expect(page.locator("#dilute-squirt")).toBeEnabled();
+});

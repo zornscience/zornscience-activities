@@ -122,7 +122,10 @@
   function v1(){return $("pipet").value==="cylinder"?Number($("cylinder").value):Number($("pipet").value);}
   function renderDilute(){var vol=Number($("dilute-flask").value),usingCylinder=$("pipet").value==="cylinder";
     $("cylinder-wrap").hidden=!usingCylinder;put("pipet-name",usingCylinder?"Graduated cylinder, read to 0.1 mL":"Volumetric pipet");
-    ["stock","pipet","cylinder","dilute-flask"].forEach(function(id){$(id).disabled=d.stage>0;});
+    // The cylinder reading counts only while the cylinder is chosen: hidden, it is disabled, so a bad reading left in it
+    // never blocks a pipet.
+    ["stock","pipet","cylinder","dilute-flask"].forEach(function(id){$(id).disabled=d.stage>0||id==="cylinder"&&!usingCylinder;});
+    if(!usingCylinder||$("cylinder").checkValidity())$("cylinder").removeAttribute("aria-invalid");
     put("stock-info","{m} M {formula}",{m:M.sig(stock.molarity,stock.digits),formula:stock.id==="cuso4"?"CuSO₄":M.SOLUTES[stock.id].formula});
     $("dilute-transfer").disabled=d.stage!==0;$("dilute-squirt").disabled=d.stage!==1||d.ruined;$("dilute-drop").disabled=d.stage!==1||d.ruined;$("dilute-mix").disabled=d.stage!==1||d.ruined||d.fill!==1000;
     put("dilute-status",d.ruined?"Overfilled. The solution is ruined. Start over; pouring some out also loses solute.":d.stage===0?"Measure V₁ and transfer it to the flask.":d.stage===2?"Diluted solution mixed. Moles of solute are conserved.":d.fill===1000?"The bottom of the meniscus is on the fill line. Stopper and invert to mix.":"Fill to the line. Use single drops near the line.");
@@ -139,7 +142,10 @@
   }
   on("stock",function(){selectStock();syncURL();},"change");on("dilute-reset",resetDilute);
   ["pipet","cylinder","dilute-flask"].forEach(function(id){on(id,function(){renderDilute();syncURL();},"change");});on("particle-toggle",renderDilute,"change");
-  on("dilute-transfer",function(){if(!$("cylinder").reportValidity()||!Number.isFinite(v1())||v1()<=0||v1()>=Number($("dilute-flask").value))return;d.stage=1;d.fill=Math.round(1000*v1()/Number($("dilute-flask").value));renderDilute();});
+  on("dilute-transfer",function(){
+    // Only the chosen instrument is checked, and a reading that cannot be used says why next to the button.
+    if($("pipet").value==="cylinder"&&(!$("cylinder").reportValidity()||!(v1()>0))){$("cylinder").setAttribute("aria-invalid","true");put("dilute-status","Enter a graduated cylinder reading from 0.1 to 10.0 mL, in 0.1 mL steps.");return;}
+    if(!Number.isFinite(v1())||v1()<=0||v1()>=Number($("dilute-flask").value)){put("dilute-status","V₁ must be less than the volume of the flask.");return;}d.stage=1;d.fill=Math.round(1000*v1()/Number($("dilute-flask").value));renderDilute();});
   on("dilute-mix",function(){var digits=$("pipet").value==="cylinder"?M.sigFigs(f(v1(),1)):M.sigFigs(f(v1(),2));diluted=M.dilute(stock,v1(),Number($("dilute-flask").value),digits,M.sigFigs(M.FLASKS[$("dilute-flask").value]));diluted.step=diluteLog.length+1;diluted.sourceStep=stock.step||0;d.stage=2;diluteLog.push(Object.assign({},diluted));renderDilute();renderTable();animate("dilute-drawing","zsa-sl-invert");});
   on("serial-stock",function(){if(!diluted)return;addStock(diluted,t("Step {step}: {m} M {formula}",{step:diluted.step,m:diluted.displayed,formula:stock.id==="cuso4"?"CuSO₄":M.SOLUTES[stock.id].formula}));syncURL();say(t("The diluted solution is now the stock. Measure a new aliquot."));});
   var curveColors=["#1d4ed8","#b91c1c","#15803d","#9333b9","#9a4d00","#0f766e"];
