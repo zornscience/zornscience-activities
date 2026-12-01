@@ -40,3 +40,4 @@
 .zsa-chk-help h2 {margin-top:0;}
 .zsa-chk-help ul {padding-left:22px;}
 .zsa-chk-help a {overflow-wrap:anywhere;}
+.zsa-chk-results--stale table {opacity:.55;}

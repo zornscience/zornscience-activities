@@ -60,9 +60,8 @@
       bestVoice: ' (best on this device)',
       voiceSample: "Hi! This is how I'll sound when I read my replies.",
       photoReady: 'Photo ready to send',
+      photoPreparing: 'Your photo is still being prepared. Send again in a moment.',
       photoAttached: 'Photo attached',
-      photoPreparing: 'Preparing photo…',
-      photoWait: 'Your photo is still being prepared. Send again when it shows as attached.',
       removePhoto: 'Remove photo',
       photoYouShared: 'Photo you shared',
       photoShared: 'Photo shared',
@@ -130,9 +129,8 @@
       bestVoice: ' (la mejor en este dispositivo)',
       voiceSample: '¡Hola! Así voy a sonar cuando lea mis respuestas.',
       photoReady: 'Foto lista para enviar',
+      photoPreparing: 'Tu foto todavía se está preparando. Envía de nuevo en un momento.',
       photoAttached: 'Foto adjunta',
-      photoPreparing: 'Preparando la foto…',
-      photoWait: 'Tu foto todavía se está preparando. Vuelve a enviar cuando aparezca como adjunta.',
       removePhoto: 'Quitar foto',
       photoYouShared: 'Foto que compartiste',
       photoShared: 'Foto compartida',
@@ -631,10 +629,11 @@
     var typingRow = null;
     var status = root.querySelector('[data-zst-status]');
     var pendingImage = null;
-    // Each photo the student picks or pastes gets a new number. clearImage() (New chat, Remove, a send) and a newer
-    // photo change it too, so a photo that finishes shrinking after any of those is dropped instead of coming back.
-    var imageSeq = 0;
-    var preparingImage = false;
+    // Photos are decoded asynchronously. Each selection takes the next number, and New chat, Remove and a newer
+    // selection invalidate it, so a decode that finishes late cannot put an old photo back. preparing is true while the
+    // newest selection is still being decoded.
+    var attachSeq = 0;
+    var preparing = false;
     var listening = false;
 
     function welcomeText() {
@@ -766,8 +765,8 @@
     /* ----- Photo attach ----- */
 
     function clearImage() {
-      imageSeq++;
-      preparingImage = false;
+      attachSeq++;
+      preparing = false;
       pendingImage = null;
       preview.hidden = true;
       preview.innerHTML = '';
@@ -793,38 +792,23 @@
       preview.hidden = false;
     }
 
-    // While a photo is being shrunk the preview says so, and its remove button drops it.
-    function showPreparing() {
-      preview.innerHTML = '';
-      var label = document.createElement('span');
-      label.textContent = T('photoPreparing');
-      var rm = document.createElement('button');
-      rm.type = 'button';
-      rm.className = 'zst-preview-remove';
-      rm.setAttribute('aria-label', T('removePhoto'));
-      rm.textContent = '×';
-      rm.addEventListener('click', clearImage);
-      preview.appendChild(label);
-      preview.appendChild(rm);
-      preview.hidden = false;
-    }
-
-    // Shrinks a picked or pasted photo and attaches it, unless it was replaced or cleared in the meantime.
-    function prepareImage(file, quiet) {
-      var seq = ++imageSeq;
+    // Decodes a chosen or pasted photo and attaches it, unless the student has reset, removed or replaced it meanwhile.
+    function attachFile(file, onFail) {
+      var seq = ++attachSeq;
+      preparing = true;
       pendingImage = null;
-      preparingImage = true;
-      showPreparing();
+      preview.hidden = true;
+      preview.innerHTML = '';
       shrinkImage(file, T).then(function (img) {
-        if (seq !== imageSeq) return;
-        preparingImage = false;
+        if (seq !== attachSeq) return;
+        preparing = false;
         pendingImage = img;
         showPreview(img);
-        if (!quiet) input.focus();
+        input.focus();
       }).catch(function (err) {
-        if (seq !== imageSeq) return;
+        if (seq !== attachSeq) return;
         clearImage();
-        if (!quiet) addBubble('bot', err.message, 'zst-error');
+        onFail(err);
       });
     }
 
@@ -837,7 +821,7 @@
       fileInput.addEventListener('change', function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
-        prepareImage(file, false);
+        attachFile(file, function (err) { addBubble('bot', err.message, 'zst-error'); });
       });
     }
 
@@ -1425,12 +1409,13 @@
     function ask(text) {
       text = (text || '').trim();
       if (busy) return;
-      // A photo still being prepared is never left out silently: the question waits in the box.
-      if (preparingImage) {
-        say(T('photoWait'));
+      var usedDefault = false;
+      // A photo still being decoded would be left out of the question without a word: wait for it instead.
+      if (preparing) {
+        say(T('photoPreparing'));
+        addBubble('bot', T('photoPreparing'), 'zst-error');
         return;
       }
-      var usedDefault = false;
       if (!text && pendingImage) {
         text = T('photoDefault');
         usedDefault = true;
@@ -1479,9 +1464,7 @@
           input.value = usedDefault ? '' : text;
           autosize();
         }
-        // The photo comes back unless the student has picked another one since.
-        if (image && keepImage && !pendingImage && !preparingImage) {
-          imageSeq++;
+        if (image && keepImage && !pendingImage && !preparing) {
           pendingImage = image;
           showPreview(image);
         }
@@ -1582,7 +1565,7 @@
           var f = items[i].getAsFile();
           if (f) {
             e.preventDefault();
-            prepareImage(f, true);
+            attachFile(f, function () { /* ignore */ });
           }
           break;
         }

@@ -71,20 +71,14 @@
     if (n === 0) return "0";
     return String(Number(n.toPrecision(5)));
   }
-  // A tick label with exactly the decimals its step needs (a step of 2.5 × 10^k needs one more than 10^k), so
-  // neighboring ticks never share a label however far from zero they are: 1000000000000000.5 and 1000000000000001
-  // once both read 1000000000000001, because labels stopped at 16 significant digits. Rounding to the step's decimals
-  // also drops floating-point leftovers (0.30000000000000004 reads 0.3). Numbers that toFixed cannot write (1E21 and
-  // up, or more than 100 decimals) keep enough significant digits for the step.
-  function stepDecimals(step) {
-    var k = Math.floor(Math.log10(step) + 1e-9), m = step / Math.pow(10, k);
-    return Math.max(0, -k + (Math.abs(m - 2.5) < 1e-9 ? 1 : 0));
-  }
   function tickFormat(n, step) {
     if (n === 0) return "0";
-    var ok = step > 0 && Number.isFinite(step), decimals = ok ? stepDecimals(step) : 0;
-    if (ok && decimals <= 100 && Math.abs(n) < 1e21) return String(Number(n.toFixed(decimals)));
-    var precision = Math.min(21, Math.max(5, ok ? Math.ceil(Math.log10(Math.abs(n) / step)) + 3 : 5));
+    // Enough digits that neighboring ticks never print the same: the digits left of the point plus the decimals the
+    // step itself needs (0.5 needs one, 2.5 needs one, 25 needs none).
+    var decimals = 0;
+    while (decimals < 15 && Math.abs(step * Math.pow(10, decimals) - Math.round(step * Math.pow(10, decimals))) > 1e-9 * Math.max(1, step * Math.pow(10, decimals))) decimals++;
+    var intDigits = Math.max(1, Math.floor(Math.log10(Math.abs(n))) + 1);
+    var precision = Math.min(21, Math.max(5, Math.ceil(Math.log10(Math.abs(n) / step)) + 3, intDigits + decimals));
     return String(Number(n.toPrecision(precision)));
   }
   function axis(values, zero) {
@@ -100,13 +94,6 @@
     var power = Math.pow(10, Math.floor(Math.log10(raw)));
     var ratio = raw / power;
     var step = (ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 2.5 ? 2.5 : ratio <= 5 ? 5 : 10) * power;
-    // A step finer than the numbers can hold apart (values near 1E17 differing by a few units) would give ticks that
-    // are the same number: take the next round step that the numbers can show.
-    var nice = [1, 2, 2.5, 5], floor = Math.max(Math.abs(lo), Math.abs(hi)) * 2 * Number.EPSILON;
-    for (var guard = 0; step <= floor && guard < 60; guard++) {
-      var p10 = Math.pow(10, Math.floor(Math.log10(step) + 1e-9)), at = nice.indexOf(Math.round(step / p10 * 10) / 10);
-      step = at >= 0 && at < nice.length - 1 ? nice[at + 1] * p10 : 10 * p10;
-    }
     var min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step;
     var ticks = [];
     for (var i = 0; i <= 12; i++) {

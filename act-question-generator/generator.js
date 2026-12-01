@@ -3,38 +3,36 @@
   var root = document.querySelector('[data-zsa-activity="act-question-generator"]');
   // Each subject's questions are in their own file (bank-english.js, bank-math.js, bank-science.js), loaded the
   // first time the subject is chosen. A loaded file answers this event once with its subject and questions.
-  var bank = {english: null, math: null, science: null}, createDeck, loading = {};
+  var bank = {english: null, math: null, science: null}, createDeck, loading = {}, LOAD_DEADLINE = 20000;
   function receive(name, questions) { if (Object.prototype.hasOwnProperty.call(bank, name)) bank[name] = questions; }
   root.dispatchEvent(new CustomEvent("zsa-generator-deck", {detail: {receive: function (factory) { createDeck = factory; }}}));
   var deck = createDeck(bank);
   var version = document.querySelector('meta[name="zsa-version"]').getAttribute('content');
   // done(ok) runs at once if the subject is already here, or when its file has loaded (ok false if it could not).
-  // A file that has not arrived in LOAD_MS counts as failed, so a stalled connection never leaves the page loading for
-  // good: the subject can be chosen again, which asks for the file again, and the stalled request's late answer (or
-  // error) is ignored.
-  // A retry uses its own address (&try=2, 3, ...): the browser would otherwise hold it behind the stalled request for
-  // the same file.
-  var LOAD_MS = 20000, tries = {};
   function load(name, done) {
     if (bank[name]) { done(true); return; }
     if (loading[name]) { loading[name].push(done); return; }
     loading[name] = [done];
-    var script = document.createElement('script'), over = false;
-    function finish(loaded) {
-      if (over) return;
-      over = true;
+    var script = document.createElement('script'), settled = false, timer;
+    // A file that never answers must not leave the subject stuck on "Loading": after the deadline it counts as failed,
+    // so the subject button can ask again. A late answer from the abandoned request is ignored.
+    function finish(timedOut) {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
-      if (loaded) root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: receive}}));
+      script.removeEventListener('load', finish);
+      script.removeEventListener('error', finish);
+      if (timedOut === true) { script.remove(); var abandoned = loading[name]; delete loading[name]; abandoned.forEach(function (callback) { callback(false); }); return; }
+      root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: receive}}));
       script.remove();
       var waiting = loading[name];
       delete loading[name];
       waiting.forEach(function (callback) { callback(!!bank[name]); });
     }
-    var timer = setTimeout(function () { finish(false); }, LOAD_MS);
-    script.addEventListener('load', function () { finish(true); });
-    script.addEventListener('error', function () { finish(false); });
-    tries[name] = (tries[name] || 0) + 1;
-    script.src = 'bank-' + name + '.js?v=' + version + (tries[name] > 1 ? '&try=' + tries[name] : '');
+    script.addEventListener('load', finish);
+    script.addEventListener('error', finish);
+    script.src = 'bank-' + name + '.js?v=' + version;
+    timer = setTimeout(function () { finish(true); }, LOAD_DEADLINE);
     document.head.appendChild(script);
   }
   var subject = null, current = null, selected = null, revealed = false;

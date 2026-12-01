@@ -39,16 +39,16 @@ ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction familie
 periodic-table/            Periodic Table reference, v1.3.2 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
-act/                       ACT Practice, v1.11.6 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
-act-question-generator/    Standalone ACT question generator, v1.2.5 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
+act/                       ACT Practice, v1.11.5 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
+act-question-generator/    Standalone ACT question generator, v1.2.4 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
 wordpress/zornscience-act-history/  WordPress plugin for zornscience.org that stores ACT Practice scores under anonymous practice codes (not part of the static site)
 wordpress/zornscience-language/  WordPress plugin for zornscience.org that connects the Spanish pages under /es/ to their English twins: language toggle, Spanish menus and links, hreflang (not part of the static site)
 wordpress/zornscience-tutor/  WordPress plugin for zornscience.org: the tutor at /tutor/ (chemistry, physics, and biology; English and Spanish; photos; voice typing). Source imported from the handoff of the version running on the site (not part of the static site)
 test-policy-checker/       Test Policy Checker, v1.0.2 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.0.1 (compare up to 4 colleges: sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
-scientific-calculator/     Scientific Calculator Practice, v1.2.7 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
-virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.8 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
+scientific-calculator/     Scientific Calculator Practice, v1.2.6 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
+virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.7 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.2 (English and Mexican Spanish)
 gas-lab/                   Gas Laws and KMT Lab, v1.2.2 (particle simulation, graphs and investigations)
@@ -81,7 +81,7 @@ atwood-machine/           The Atwood Machine, v1.2.1 (ideal pulley, adjustable m
 physics-graphing-lab/      Physics Graphing Lab, v1.1.3 (a cart with linked position, velocity and acceleration graphs; English and Mexican Spanish)
 collision-carts/           Collision Carts, v1.2.1 (two carts on a track, elastic and inelastic collisions, live velocity and momentum vectors; optional Lab check with a CLC completion code; English and Mexican Spanish)
 ph-buffer-lab/             pH & Buffer Lab, v1.1.0 (a universal indicator beaker with ions on a log scale, drop by drop additions to water and a buffer side by side; pH exploration, buffer design, capacity experiments and challenges; English and Mexican Spanish)
-titration-lab/             Virtual Titration Simulator, v1.2.1 (burette, indicators and a live pH curve for strong and weak acids and bases)
+titration-lab/             Virtual Titration Simulator, v1.1.3 (burette, indicators and a live pH curve for strong and weak acids and bases)
 kinetics-lab/              Kinetics and Collision Theory Sandbox, v1.2.1 (colliding particles, temperature, concentration, activation energy and a catalyst, with a live concentration graph)
 redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.2 (manual phase-by-phase balancing in acidic and basic media; English and Mexican Spanish)
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)
@@ -115,7 +115,7 @@ flame-test-lab/            Virtual Flame Test Lab, v1.2.1 (eight known metal sal
 gravimetric-lab/           Gravimetric Analysis, v1.1.3 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
 electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.4.3 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)
 equilibrium-k-lab/         Equilibrium Constant Lab, v1.1.0 (a reaction vessel whose particles convert as the run plays, a Q versus K balance, K expressions, Q versus K, ICE and RICE tables, K rules, Ksp and the common-ion effect; English and Mexican Spanish)
-solutions-lab/             Solutions Lab, v1.1.1 (make solutions in a volumetric flask, dilute stock solutions and read solubility curves; English and Mexican Spanish)
+solutions-lab/             Solutions Lab, v1.0.5 (make solutions in a volumetric flask, dilute stock solutions and read solubility curves; English and Mexican Spanish)
 faraday-lab/               Faraday’s Law · Magnet Drop, v1.2.4 (realistic tube apparatus, free-fall comparison, eddy currents, induced fields, pause and slow motion; no data recording; English and Mexican Spanish)
 equipotential-lab/         Equipotential & Electric Field Mapping, v1.2.3 (point charges, a voltage probe, equipotential lines and field vectors; English and Mexican Spanish)
 standing-waves-lab/        Standing Waves on a String, v1.2.1 (oscillator harmonics, string tension, strobe and ruler for node spacing; English and Mexican Spanish)
@@ -124,7 +124,7 @@ hookes-law-lab/            Hooke’s Law & Harmonic Motion, v1.3.2 (slotted mass
 pendulum-lab/              The Simple Pendulum, v1.3.1 (mass, length and gravity on Earth, the Moon and Jupiter, with energy exchange; optional Lab check with a PLC completion code; English and Mexican Spanish)
 inclined-plane/            Inclined Plane & Friction, v1.2.2 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
 equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two standalone labs, v1.2.0 (English and Mexican Spanish)
-check/                     completion code checker for teachers, v1.2.15 (linked under "For teachers"; from 1.2.15 results are marked out of date, and Copy results is off, once the pasted text changes after Check)
+check/                     completion code checker for teachers, v1.2.1 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
 templates/starter/         starter template for a new activity (not linked from the site)
 tools/about-data.js        each activity's "About this activity" intro and related lessons in English and Mexican Spanish (Node only)
@@ -154,14 +154,12 @@ The site is an installable web app that works offline. Every page loads `shared/
 - **home**: the landing page (103 KB), also stored on any visit, because the installed app opens on it.
 - **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
 
-Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Once a page is stored, a line at the end of the page says "Ready offline: this page opens without internet on this device." If its download failed (a dropped connection, a deploy still spreading), the line says the page could not be saved for offline use and offers Try again; until it says Ready offline, the page will not open offline. Run `node tools/build-offline.js --report` for each bundle's size.
+Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
 
 How it stays correct:
 
 - `tools/build-site.js` writes the bundle table (each file's SHA-256 start, and a hash per bundle) into the published `sw.js`, so nothing is kept up to date by hand. In the repository the table is `null` and the worker does nothing.
 - A download that does not match its sum is not stored, so a deploy still spreading never leaves a mixed version in the cache.
-- A page and the files it loads are always of one release. A page's files (its own and the shared ones) come from the cache only when the page's bundle is stored whole for this worker's version; a page that came from the network, perhaps from a deploy newer than the worker, gets its files from the network too (and the stored copy only if the network fails). Query strings (`?v=`, `?lang=`) do not decide this: activities share version numbers, and pages share files.
-- The worker tells each page whether it is ready offline (stored shared and its own bundle whole), and `shared/zsa-offline.js` shows that at the end of the page's footer (or main), with Try again after a failed download. Nothing is shown until the worker answers, so where the worker has no table (the repository) or service workers are off, the page is unchanged.
 - A deploy changes `sw.js`, so the browser installs the new worker on the next online visit. It refreshes each bundle the browser had kept (only changed bundles download again) and then removes the old caches. Cache first means the page open at that moment came from the old cache, so a change shows from the following visit.
 - The worker never touches another origin, so the ACT practice history calls to zornscience.org pass straight through.
 - A page shown in a frame (embedded in a zornscience.org lesson, `?embed=1`) does not register the worker: it could only work offline if the host page did, and browsers keep a framed site's storage separate.

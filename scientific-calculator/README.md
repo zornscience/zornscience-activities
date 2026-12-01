@@ -2,7 +2,7 @@
 
 Version: 1.2.7
 
-Version 1.2.7 fixes two calculation problems. (1) The x² and x⁻¹ keys are applied in the order they are pressed, like ! and %: 3, x², then ! from the probability menu gives (3²)! = 362,880, where it used to give 9 (the square was read as ^2, so the factorial bound to the 2). Exponents keep their order: 2^3² is 2^9 = 512, 2²^3 is 64, and −3² is −9. (2) nPr and nCr stop as soon as the result is too large to show, so 1E10 nCr 5E9 says DOMAIN / OVERFLOW at once instead of freezing the page for seconds; counts past 2^53, which cannot be exact, are refused. Results that fit, such as 52 nCr 5 = 2,598,960, are unchanged.
+Version 1.2.7 makes the square and reciprocal keys postfix, so 3, x², ! reads as (3²)! = 362,880, and stops nCr and nPr as soon as the result overflows, so a huge request such as 1E10 nCr 5E9 shows an overflow at once instead of freezing the page. Both inputs must now be safe integers.
 
 Version 1.2.6 fixes a statistics entry problem: a line holding only spaces between data lines, or a missing cell such as "3," in two-variable data, was read as 0, so 4, a blank line and 6 gave a mean of 3.33. Blank lines are now skipped, and every cell must be a number (a missing one is refused with the same message as other bad values), in both statistics modes.
 

@@ -75,8 +75,9 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 
 == Changelog ==
 
-= 1.9.1 =
-* Fix: a photo that was still being prepared when the student pressed New chat, removed it, or picked another photo no longer comes back when it finishes, so it cannot go out with the next question. While a photo is being prepared the preview says "Preparing photo", and Send waits (with a spoken message) instead of sending the question without it.
+= 1.9.1 (photo reset fix) =
+* Fixed: a photo still being decoded when the student chose New chat, removed the photo or chose another one could appear afterwards and go out with the next question. Each selection now takes a number, and a late decode from an older one is ignored.
+* A question sent while a photo is still being prepared says so and waits, instead of going out without the photo.
 
 = 1.9.0 (prototype, off by default) =
 * New: includes/prototype.php, described in "Prototype" above. Off unless wp-config.php sets ZST_PROTOTYPE. With it off, tutor behavior, instructions, limits, and age handling are unchanged.

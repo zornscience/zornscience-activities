@@ -46,19 +46,18 @@
       show:ok ? capped(r.show, r.showMax) : "", hints:ok ? capped(r.hints, r.hintsMax) : "", status:STATUS[r.status], key:r.status
     };
   }
-  // checked: the text the results are for, and summary: their count line. Once the box no longer holds that text the
-  // results are stale: the count line says so and Copy results is off until Check is pressed again, so a teacher
-  // cannot copy an earlier batch's rows for a new paste.
-  var checked = null, summary = "";
-  function stale() {
-    var old = checked !== null && input.value !== checked;
-    if (old) byId("copy").setAttribute("aria-disabled", "true"); else byId("copy").removeAttribute("aria-disabled");
-    count.textContent = old ? summary + " The pasted text has changed. Press Check to update the results." : summary;
-    if (old) copyStatus.textContent = "";
+  // The table shows the text that was last checked. When the box changes after that, the rows are stale: they stay
+  // visible for reference, but copying is off until the new text is checked.
+  var checkedValue = null, STALE = "The pasted text changed after it was checked. Select Check to update the results before copying.";
+  function syncStale() {
+    var stale = checkedValue !== null && input.value !== checkedValue && !section.hidden;
+    byId("copy").disabled = stale;
+    section.classList.toggle("zsa-chk-results--stale", stale);
+    if (stale) copyStatus.textContent = STALE; else if (copyStatus.textContent === STALE) copyStatus.textContent = "";
   }
   function render() {
+    checkedValue = input.value;
     rows = codes.checkText(input.value, codes.dayNumber(new Date()));
-    checked = rows.length ? input.value : null;
     body.replaceChildren();
     var tally = {};
     rows.forEach(function (row) {
@@ -79,13 +78,13 @@
       tr.appendChild(node("td", "", c.show)); tr.appendChild(node("td", "", c.hints));
       body.appendChild(tr);
     });
-    summary = rows.length ? (rows.length === 1 ? "Checked 1 line: " : "Checked " + rows.length + " lines: ") +
+    var summary = rows.length ? (rows.length === 1 ? "Checked 1 line: " : "Checked " + rows.length + " lines: ") +
       ORDER.filter(function (k) {return tally[k];}).map(function (k) {return tally[k] + " " + STATUS[k].toLowerCase();}).join(", ") + "."
       : "Nothing to check. Paste at least one code.";
     count.textContent = summary; copyStatus.textContent = ""; message.textContent = rows.length ? "" : summary;
-    byId("copy").removeAttribute("aria-disabled");
     section.hidden = !rows.length;
     live.textContent = summary;
+    syncStale();
   }
   // Tab-separated text with a header row: one row per pasted line, for Google Sheets.
   function tsv() {
@@ -100,7 +99,7 @@
   function done(message) {copyStatus.textContent = message; live.textContent = message;}
   // Clipboard API first; otherwise copy from a visually hidden text box with the browser's own copy command.
   function copy() {
-    if (checked === null || input.value !== checked) { done("Press Check first: these results are for the text checked before."); return; }
+    if (byId("copy").disabled) return;
     var text = tsv();
     function fallback() {
       var box = node("textarea", "zsa-sr-only"); box.value = text; box.setAttribute("readonly", ""); box.setAttribute("aria-hidden", "true"); box.tabIndex = -1;
@@ -118,10 +117,10 @@
   COLUMNS.forEach(function (name) {var th = node("th", "", name); th.scope = "col"; head.appendChild(th);});
   byId("check").addEventListener("click", render);
   byId("clear").addEventListener("click", function () {
-    input.value = ""; rows = []; checked = null; summary = ""; body.replaceChildren(); section.hidden = true; byId("copy").removeAttribute("aria-disabled");
+    input.value = ""; rows = []; body.replaceChildren(); section.hidden = true;
     count.textContent = ""; copyStatus.textContent = ""; message.textContent = "";
-    live.textContent = "Cleared."; input.focus();
+    live.textContent = "Cleared."; checkedValue = null; syncStale(); input.focus();
   });
+  input.addEventListener("input", syncStale);
   byId("copy").addEventListener("click", copy);
-  input.addEventListener("input", stale);
 }());

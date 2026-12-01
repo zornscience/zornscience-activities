@@ -269,7 +269,6 @@
     classDaily: "ZornScience has made as many new codes as it can for today. Try again tomorrow.",
     classOff: "Class codes are turned off right now.",
     classDown: "Class codes are not working right now. Try again later.",
-    classPending: "Your class codes are still being made. Wait a few seconds, then press Make class codes again.",
     classReady: "Your class set is ready: {n} codes and PINs",
     classWarning: "Download the PDF and the CSV file now. The PINs will not be shown again after you leave this page.",
     classPdf: "Download PDF to print",

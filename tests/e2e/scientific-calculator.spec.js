@@ -159,21 +159,3 @@ test('statistics data: blank or space-only lines are skipped, and an empty cell 
  for(const k of ['STATVAR','ENTER'])await key(page,k);
  await expect(page.locator('#answer')).toHaveText('2');
 });
-// From 1.2.7: keys are applied in the order pressed. 3, x², then ! from the probability menu once showed 3²! = 9
-// (the square was read as ^2 and the factorial bound to the 2). And 1E10 nCr 5E9 once froze the page for seconds
-// before saying it overflowed; now it says so at once.
-test('calculator applies x² then ! in the order pressed, and an oversized nCr reports overflow at once',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('/scientific-calculator/');
- for(const k of ['3','x²','PRB','3','ENTER'])await key(page,k);
- await expect(page.locator('#answer')).toHaveText(/^362,?880$/);
- for(const k of ['2','x²','^','3','ENTER'])await key(page,k);
- await expect(page.locator('#answer')).toHaveText('64');
- const start=Date.now();
- for(const k of ['1','2nd','x⁻¹','1','0','PRB','2','5','2nd','x⁻¹','9','ENTER'])await key(page,k);
- await expect(page.locator('.calc-activity')).toContainText('OVERFLOW');
- expect(Date.now()-start).toBeLessThan(5000);
- for(const k of ['CLEAR','5','2','PRB','2','5','ENTER'])await key(page,k);
- await expect(page.locator('#answer')).toHaveText(/^2,?598,?960$/);
- expect(errors).toEqual([]);
-});

@@ -11,8 +11,8 @@ module.exports = {
     es: "Remoja cilindros de papa en soluciones de sacarosa, pésalos, grafica el cambio porcentual de masa y halla el punto isotónico en este laboratorio de biología."
   },
   "population-sampling-lab": {
-    en: "Estimate hidden plant and fish populations with quadrats and mark and recapture. Compare random samples, sample sizes and bias in this Biology lab.",
-    es: "Estima poblaciones ocultas de plantas y peces con cuadrantes y captura y recaptura. Compara muestras al azar, tamaños y sesgo en este laboratorio."
+    en: "Estimate hidden plant, fish and ladybug populations with quadrats and mark and recapture. Compare samples, sizes and bias in this Biology lab.",
+    es: "Estima poblaciones ocultas de plantas, peces y catarinas con cuadrantes y captura y recaptura. Compara muestras, tamaños y sesgo en este laboratorio."
   },
   "mitosis-lab": {
     en: "Find dividing cells in an onion root tip under a virtual microscope. Tally the phases of mitosis and turn your counts into time in this Biology lab.",

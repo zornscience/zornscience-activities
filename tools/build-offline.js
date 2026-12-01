@@ -65,6 +65,18 @@ function bundles(published) {
   var set = {}, sums = {}, out = {};
   published.forEach(function (f) { set[f] = true; });
   function fileSum(f) { return sums[f] || (sums[f] = sum(fs.readFileSync(path.join(ROOT, f)))); }
+  // The ?v= values this release's pages ask each file with. A page of a newer release asks with another value, which
+  // tells the worker that its cached copy is not the file that page needs (see "vers" in sw.js).
+  var asked = {};
+  published.filter(function (f) { return /\.html$/.test(f); }).forEach(function (page) {
+    var html = fs.readFileSync(path.join(ROOT, page), "utf8"), re = /\b(?:src|href)="([^"#?:]+)\?v=([^"&#]+)"/g, m;
+    while ((m = re.exec(html))) {
+      var target = path.posix.normalize(path.posix.join(path.posix.dirname(page), m[1]));
+      if (!set[target]) continue;
+      var list = asked[target] = asked[target] || [];
+      if (list.indexOf(m[2]) < 0) list.push(m[2]);
+    }
+  });
   var shared = published.filter(function (f) { return (/^shared\//.test(f) && !NOT_CACHED.test(f)) || SHARED_EXTRA.indexOf(f) >= 0; });
   var inShared = {};
   shared.forEach(function (f) { inShared[f] = true; });
@@ -86,8 +98,10 @@ function bundles(published) {
   function add(name, files) {
     var table = {};
     files.forEach(function (f) { table[f] = fileSum(f); });
-    var hash = sum(Object.keys(table).map(function (f) { return f + " " + table[f]; }).join("\n"));
+    var hash = sum(Object.keys(table).map(function (f) { return f + " " + table[f]; }).join("\n")), vers = {};
+    files.forEach(function (f) { if (asked[f]) vers[f] = asked[f].slice().sort(); });
     out[name] = {hash: hash, files: table};
+    if (Object.keys(vers).length) out[name].vers = vers;
   }
   add("shared", shared.sort());
   add("home", close(HOME_FILES.filter(function (f) { return set[f]; })));

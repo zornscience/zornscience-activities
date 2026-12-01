@@ -170,9 +170,7 @@ function browser(opts) {
     registration: {scope: ORIGIN},
     addEventListener: function (type, fn) { handlers[type] = fn; },
     skipWaiting: function () { return Promise.resolve(); },
-    clients: {matchAll: function () { return Promise.resolve(clients); }, claim: function () { return Promise.resolve(); },
-      // A page by its client id: "page:" and the page's address (see request()).
-      get: function (id) { return Promise.resolve(/^page:/.test(id) ? {url: new URL(id.slice(5), ORIGIN).href} : undefined); }}
+    clients: {matchAll: function () { return Promise.resolve(clients); }, claim: function () { return Promise.resolve(); }}
   };
   var context = vm.createContext({self: self, caches: caches, fetch: fakeFetch, Request: Request, Response: Response, URL: URL, crypto: globalThis.crypto});
   vm.runInContext(opts.source || site.serviceWorker(published), context, {filename: "sw.js"});
@@ -181,26 +179,24 @@ function browser(opts) {
     handlers[type]({waitUntil: function (p) { wait = p; }});
     return wait;
   }
-  // A request to the worker: {responded: false} when it steps aside, else the response (or the error). from: the
-  // address of the page that asked (none: no page, as for a request the worker cannot place).
-  function request(address, mode, from) {
+  // A request to the worker: {responded: false} when it steps aside, else the response (or the error).
+  function request(address, mode) {
     var responded = null, later = [];
-    handlers.fetch({request: {url: new URL(address, ORIGIN).href, method: "GET", mode: mode || "no-cors"}, clientId: from ? "page:" + from : "",
+    handlers.fetch({request: {url: new URL(address, ORIGIN).href, method: "GET", mode: mode || "no-cors"},
       respondWith: function (p) { responded = p; }, waitUntil: function (p) { later.push(p); }});
     if (!responded) return Promise.all(later).then(function () { return {responded: false}; });
     return Promise.resolve(responded).then(function (res) { return Promise.all(later).then(function () { return res; }); },
       function (error) { return Promise.all(later).then(function () { return {error: error}; }); });
   }
-  // A message from an open page. What the worker answers that page is in replies.
-  var replies = [];
+  // A message from an open page.
+  var answers = [];
   function message(data, address) {
     var wait = Promise.resolve();
-    handlers.message({data: data, source: address === undefined ? null : {url: new URL(address, ORIGIN).href, postMessage: function (m) { replies.push(m); }},
-      waitUntil: function (p) { wait = p; }});
+    handlers.message({data: data, source: address === undefined ? null : {url: new URL(address, ORIGIN).href, postMessage: function (m) { answers.push(m); }}, waitUntil: function (p) { wait = p; }});
     return wait;
   }
   return {stores: stores, net: net, install: function () { return lifecycle("install"); }, activate: function () { return lifecycle("activate"); },
-    request: request, message: message, replies: replies, clients: clients, handlers: handlers};
+    request: request, message: message, answers: answers, clients: clients, handlers: handlers};
 }
 function cacheName(name) { return "zsa-offline-" + name + "-" + table[name].hash; }
 function marked(b, name) { var m = b.stores.get(cacheName(name)); return !!m && m.has(ORIGIN + "zsa-offline-complete"); }
@@ -258,39 +254,6 @@ test("online: a stored file comes from the cache first, and opening another page
   assert.equal(moved.status, 301); assert.equal(moved.headers.get("Location"), ORIGIN + "act/?lang=es");
 });
 
-// A deploy reaches the server while the previous worker still runs: a lab this browser never stored opens from the
-// network (the new page), and the shared files that new page asks for must not come from the previous version's cache.
-test("a page from a newer deploy than the worker gets its files from the network, while stored pages keep their cache", async function () {
-  var b = browser({pages: ["pendulum-lab/"]});
-  await b.install(); await b.activate();
-  assert.ok(marked(b, "shared") && marked(b, "pendulum-lab"));
-  // The new release: a new Beer's Law page that needs a new shared script.
-  b.net.body["beers-law-lab/index.html"] = "<!doctype html><title>Beer's Law, new release</title>";
-  b.net.body["shared/zsa-i18n.js"] = "// zsa-i18n.js, new release";
-  b.net.requests.length = 0;
-  var page = await b.request("beers-law-lab/?lang=es", "navigate");
-  assert.equal(await page.text(), "<!doctype html><title>Beer's Law, new release</title>", "the page comes from the network");
-  assert.ok(!marked(b, "beers-law-lab"), "a page that does not match this version's table is not stored");
-  var script = await b.request("shared/zsa-i18n.js?v=9.9.9", "no-cors", "beers-law-lab/?lang=es");
-  assert.equal(await script.text(), "// zsa-i18n.js, new release", "the new page gets the new shared script");
-  // The stored lab is of this worker's version: its files still come from the cache, without the network.
-  b.net.requests.length = 0;
-  var old = await b.request("shared/zsa-i18n.js?v=1.3.1", "no-cors", "pendulum-lab/");
-  assert.equal(await old.text(), read("shared/zsa-i18n.js"));
-  assert.deepEqual(b.net.requests, []);
-  // Offline, the new page still gets the stored copy rather than nothing.
-  b.net.online = false;
-  assert.equal(await (await b.request("shared/zsa-i18n.js?v=9.9.9", "no-cors", "beers-law-lab/")).text(), read("shared/zsa-i18n.js"));
-  // Once the lab matches this version again, its bundle is stored and its files come from the cache.
-  b.net.online = true;
-  delete b.net.body["beers-law-lab/index.html"]; delete b.net.body["shared/zsa-i18n.js"];
-  await b.request("beers-law-lab/", "navigate");
-  assert.ok(marked(b, "beers-law-lab"));
-  b.net.requests.length = 0;
-  await b.request("shared/zsa-i18n.js?v=1.3.1", "no-cors", "beers-law-lab/");
-  assert.deepEqual(b.net.requests, []);
-});
-
 test("a page that opened before the worker took over asks it to store its bundle", async function () {
   // The worker installed while another page was open; the student is now on a lab it did not see.
   var b = browser({pages: ["act-science/"]});
@@ -303,33 +266,6 @@ test("a page that opened before the worker took over asks it to store its bundle
   await b.message("zsa-offline:store", "https://zornscience.org/titration-lab/");
   await b.message("zsa-offline:store");
   assert.ok(!b.stores.has(cacheName("titration-lab")));
-});
-
-// The page asks to be stored and is told how it went, so a student can see the page will open offline before going
-// offline: "saving" then "ready", "ready" alone when it already was, and "failed" when a download fails (the page's
-// own files or shared ones), after which asking again stores it.
-test("the worker tells the page whether it is ready offline, and a failed download is reported so the page can try again", async function () {
-  var b = browser({pages: ["pendulum-lab/"]});
-  await b.install(); await b.activate();
-  await b.message("zsa-offline:store", "pendulum-lab/?lang=es");
-  assert.deepEqual(b.replies.map((r) => r.zsaOffline), ["ready"], "already stored");
-  b.replies.length = 0;
-  var failing = Object.keys(table["gas-lab"].files).filter((f) => /\.js$/.test(f))[0];
-  b.net.body[failing] = "503 from a busy server";
-  await b.message("zsa-offline:store", "gas-lab/");
-  assert.deepEqual(b.replies.map((r) => r.zsaOffline), ["saving", "failed"]);
-  assert.ok(!marked(b, "gas-lab"));
-  b.replies.length = 0;
-  delete b.net.body[failing];
-  await b.message("zsa-offline:store", "gas-lab/");
-  assert.deepEqual(b.replies.map((r) => r.zsaOffline), ["saving", "ready"]);
-  assert.ok(marked(b, "gas-lab"));
-  // Without the shared bundle no page is ready.
-  var fresh = browser({pages: []});
-  fresh.net.body["shared/zsa-i18n.js"] = "changed mid-deploy";
-  await fresh.message("zsa-offline:store", "pendulum-lab/");
-  assert.deepEqual(fresh.replies.map((r) => r.zsaOffline), ["saving", "failed"]);
-  assert.ok(marked(fresh, "pendulum-lab") && !marked(fresh, "shared"));
 });
 
 test("a cache cut short (no marker) is never read: the file comes from the network", async function () {
@@ -406,16 +342,27 @@ test("the page script registers the worker at the site root, asks it to store th
     var registered = [], observers = [], posted = [];
     var link = {href: "https://activities.zornscience.org/manifest.json"};
     var doc = {currentScript: {src: "https://activities.zornscience.org/shared/zsa-offline.js?v=1.3.1"},
-      documentElement: {lang: lang}, querySelector: function (q) { return /manifest/.test(q) ? link : null; }};
-    var nav = opts.noWorker ? {} : {serviceWorker: {addEventListener: function () {},
+      documentElement: {lang: lang}, querySelector: function () { return link; }};
+    var listeners = [], shown = [];
+    function element(tag) {
+      var el = {tag: tag, children: [], attrs: {}, style: {}, listeners: {}, textContent: "",
+        setAttribute: function (k, v) { el.attrs[k] = v; }, appendChild: function (c) { el.children.push(c); c.parent = el; },
+        addEventListener: function (type, fn) { el.listeners[type] = fn; }, remove: function () { el.removed = true; }};
+      return el;
+    }
+    doc.createElement = function (tag) { return element(tag); };
+    doc.body = element("body"); doc.body.appendChild = function (c) { shown.push(c); };
+    doc.head = element("head"); doc.querySelector = function (sel) { return /^link\[data-zsa-offline-css\]/.test(sel) ? null : link; };
+    var nav = opts.noWorker ? {} : {serviceWorker: {
+      addEventListener: function (type, fn) { if (type === "message") listeners.push(fn); },
       register: function (url, o) { registered.push([url, o.scope]); return opts.reject ? Promise.reject(new Error("blocked")) : Promise.resolve(); },
       ready: Promise.resolve({active: {postMessage: function (m) { posted.push(m); }}})}};
     var win = {};
     win.self = win; win.top = opts.framed ? {} : win;
-    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL, window: win,
+    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL, window: win, setTimeout: setTimeout, clearTimeout: clearTimeout,
       MutationObserver: function (fn) { this.observe = function () { observers.push(fn); }; }});
     vm.runInContext(src, ctx);
-    return {registered: registered, link: link, doc: doc, observers: observers, posted: posted};
+    return {registered: registered, link: link, doc: doc, observers: observers, posted: posted, listeners: listeners, shown: shown};
   }
   var en = run("en");
   assert.deepEqual(en.registered, [["https://activities.zornscience.org/sw.js", "https://activities.zornscience.org/"]]);
@@ -434,4 +381,55 @@ test("the page script registers the worker at the site root, asks it to store th
   await new Promise(function (resolve) { setTimeout(resolve, 0); });
   assert.deepEqual(framed.posted, []);
   assert.doesNotThrow(function () { run("en", {reject: true}); });
+  // The worker's answer: a failed save stays on the page with a retry that asks the worker again; a good one says so.
+  var failed = run("en");
+  await new Promise(function (resolve) { setTimeout(resolve, 0); });
+  failed.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: false}}); });
+  var box = failed.shown[0];
+  assert.equal(box.attrs.role, "status");
+  assert.equal(box.attrs["data-state"], "failed");
+  var retry = box.children.find(function (c) { return c.tag === "button"; });
+  assert.ok(retry, "a retry button");
+  retry.listeners.click();
+  assert.deepEqual(failed.posted, ["zsa-offline:store", "zsa-offline:store"]);
+  var good = run("es-MX");
+  good.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: true}}); });
+  assert.equal(good.shown[0].attrs["data-state"], "ready");
+  assert.equal(good.shown[0].children[0].textContent, "Listo sin conexión");
+});
+
+test("a page from a newer release is not answered with this release's copy of a shared file", async function () {
+  var b = browser({pages: ["pendulum-lab/"]});
+  await b.install(); await b.activate();
+  var known = table.shared.vers["shared/zsa-i18n.js"];
+  assert.ok(known && known.length, "the table records the ?v= values this release's pages use");
+  // This release's own request is cache first, whatever else is stored.
+  b.net.requests.length = 0;
+  await b.request("shared/zsa-i18n.js?v=" + known[0]);
+  assert.deepEqual(b.net.requests, [], "this release's version comes from the cache");
+  // A newer page asks with a value this release never used: it goes to the network, and the new body comes back.
+  b.net.body["shared/zsa-i18n.js"] = "// the newer release";
+  var fresh = await b.request("shared/zsa-i18n.js?v=99.0.0");
+  assert.equal(await fresh.text(), "// the newer release");
+  assert.deepEqual(b.net.requests, [ORIGIN + "shared/zsa-i18n.js?v=99.0.0"]);
+  // Offline, the stored copy is better than nothing.
+  b.net.online = false;
+  assert.equal(await (await b.request("shared/zsa-i18n.js?v=99.0.0")).text(), read("shared/zsa-i18n.js"));
+});
+
+test("the worker tells the page whether its bundle is whole, and a failed save can be retried", async function () {
+  var b = browser({pages: []});
+  await b.install(); await b.activate();
+  var lab = "pendulum-lab", file = Object.keys(table[lab].files).find(function (f) { return /\.js$/.test(f); });
+  // One of the lab's files does not match this version (a deploy still spreading): the bundle is not stored and the
+  // page is told, while shared and home stay stored.
+  b.net.body[file] = "// not this version";
+  await b.message("zsa-offline:store", lab + "/");
+  assert.equal(JSON.stringify(b.answers.pop()), JSON.stringify({type: "zsa-offline:status", ok: false}));
+  assert.ok(!marked(b, lab) && marked(b, "shared") && marked(b, "home"));
+  // The retry after the files settle stores it and says so.
+  delete b.net.body[file];
+  await b.message("zsa-offline:store", lab + "/");
+  assert.equal(JSON.stringify(b.answers.pop()), JSON.stringify({type: "zsa-offline:status", ok: true}));
+  assert.ok(marked(b, lab));
 });

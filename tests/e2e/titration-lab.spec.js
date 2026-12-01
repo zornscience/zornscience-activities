@@ -273,7 +273,7 @@ test("CSV export and printing", async ({page, problems}) => {
   await page.getByLabel("Explain using evidence from your curve.").fill(long);
   await page.getByRole("button", {name: "Record endpoint"}).click();
   await page.emulateMedia({media: "print"});
-  await expect(page.locator("#zsa-ti-print-summary")).toHaveText("Titration: 25.00 mL of 0.100 M acetic acid with 0.100 M sodium hydroxide, phenolphthalein. Titrant added: 0.10 mL, pH " + M.fmt(M.pH(DEFAULT, 0.1)) + ". Endpoint: 0.10 mL (colorless with phenolphthalein).");
+  await expect(page.locator("#zsa-ti-print-summary")).toHaveText("Titration: 25.00 mL of 0.100 M acetic acid with 0.100 M sodium hydroxide, phenolphthalein. Titrant added: 0.10 mL, pH " + M.fmt(M.pH(DEFAULT, 0.1)) + ". Endpoint: 0.10 mL.");
   await expect(page.locator("#zsa-ti-print-reflection")).toHaveText(long);
   await expect(page.locator("#zsa-ti-print-reflection")).toBeVisible();
   await expect(page.getByLabel("Explain using evidence from your curve.")).toBeHidden();
@@ -404,29 +404,4 @@ test("Spanish keeps the endpoint and the equivalence point as different terms, a
   expect(text).toMatch(/Punto de equivalencia/);
   expect(text).toMatch(/pKa de NH₄⁺/);
   expect(text).not.toMatch(/\b(el|un|del) amortiguador\b/i);
-});
-
-// From 1.2.1 the endpoint keeps the indicator it was seen with. It used to keep only its color, so after a switch from
-// phenolphthalein to bromothymol blue the printout paired the endpoint with bromothymol blue.
-test("an endpoint keeps the indicator it was recorded with, on screen and in print, after the indicator is changed", async ({page, problems}) => {
-  void problems;
-  await go(page);
-  for (var i = 0; i < 3; i++) await page.getByRole("button", {name: "Add one drop"}).click();
-  await page.getByRole("button", {name: "Record endpoint"}).click();
-  var p = M.pH(DEFAULT, 0.15), text = page.locator("#zsa-ti-endpoint-text");
-  await expect(text).toHaveText("Endpoint recorded at 0.15 mL (pH " + M.fmt(p) + ", colorless).");
-  await page.locator("#zsa-ti-indicator").selectOption("bromothymol");
-  await expect(text).toHaveText("Endpoint recorded at 0.15 mL (pH " + M.fmt(p) + ", colorless). It was recorded with phenolphthalein, not bromothymol blue.");
-  await expect(live(page)).toContainText("It was recorded with phenolphthalein, not bromothymol blue.");
-  await page.emulateMedia({media: "print"});
-  await expect(page.locator("#zsa-ti-print-summary")).toHaveText("Titration: 25.00 mL of 0.100 M acetic acid with 0.100 M sodium hydroxide, bromothymol blue. Titrant added: 0.15 mL, pH " + M.fmt(p) + ". Endpoint: 0.15 mL (colorless with phenolphthalein).");
-  await page.emulateMedia({media: "screen"});
-  // Back to phenolphthalein: no note. With no indicator, the endpoint is printed with its pH.
-  await page.locator("#zsa-ti-indicator").selectOption("phenolphthalein");
-  await expect(text).toHaveText("Endpoint recorded at 0.15 mL (pH " + M.fmt(p) + ", colorless).");
-  await page.locator("#zsa-ti-indicator").selectOption("none");
-  await page.getByRole("button", {name: "Record endpoint"}).click();
-  await expect(text).toHaveText("Endpoint recorded at 0.15 mL (pH " + M.fmt(p) + ").");
-  await page.emulateMedia({media: "print"});
-  await expect(page.locator("#zsa-ti-print-summary")).toContainText("Endpoint: 0.15 mL (pH " + M.fmt(p) + ", no indicator).");
 });

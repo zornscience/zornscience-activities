@@ -714,15 +714,10 @@
   // at: the question to open (a resumed practice opens where it was left).
   function beginSection(at) {
     S.begun = true;
-    // A practice saved at its time limit (picked up with 0:00 left) ends here, before its screen or clock is built:
-    // ending it from the first tick would go on to the next section, the break or the report, and then this function
-    // would carry on drawing a question of a section that is over.
-    if (S.limit && S.elapsed >= S.limit) {
-      S.t0 = null;
-      endSection(true);
-      return;
-    }
     S.t0 = Date.now();
+    // A section resumed with no time left ends before any of its screen is built. Otherwise the first tick would end it
+    // and move S on to the next section, and the rest of this function would draw that section's unstarted state.
+    if (S.limit && elapsed() >= S.limit) { endSection(true); return; }
     S.qpanes = {};
     S.pwrap = node("div", "zsa-act-pwrap");
     S.pwrap.appendChild(node("div"));
@@ -2109,12 +2104,6 @@
     for (var i = 0; i < text.length; i++) out[i] = text.charCodeAt(i);
     return out;
   }
-  // 32 random hex digits for one class set request.
-  function newRequestId() {
-    var b = new Uint8Array(16);
-    window.crypto.getRandomValues(b);
-    return Array.prototype.map.call(b, function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
-  }
   // firstLoad: opened from the address (#teachers), so focus stays where the browser put it.
   function teacherScreen(firstLoad) {
     if (S) leaveTest();
@@ -2148,21 +2137,17 @@
     nameIn.setAttribute("aria-describedby", "zsa-act-class-name-hint");
     form.appendChild(node("p", "zsa-act-small", ui.classNameHint)).id = "zsa-act-class-name-hint";
     var makeBtn = form.appendChild(button(ui.classMake, "zsa-btn--primary", make));
-    [countIn, nameIn].forEach(function (el) {
-      el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); make(); } });
-      // A changed count or name is a different class set.
-      el.addEventListener("input", function () { if (!making) requestId = newRequestId(); });
-    });
-    // One request at a time, however the form is sent (the button, or Enter in either box). The request id names the
-    // class set the teacher means: a retry after a lost answer (a timeout, a dropped connection) sends the same id, and
-    // the plugin hands back the set it already made instead of making and counting another.
-    var making = false, requestId = newRequestId();
+    [countIn, nameIn].forEach(function (el) { el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); make(); } }); });
     var msg = box.appendChild(node("p", "zsa-act-code-msg"));
     msg.id = "zsa-act-class-msg";
     msg.setAttribute("role", "status");
     var result = box.appendChild(node("div", "zsa-act-class-result"));
     box.appendChild(node("div", "zsa-act-row zsa-act-homerow")).appendChild(button(ui.home, "", function () { home(true); }));
+    // One class set per intended request: Enter in either field calls make() directly, so the guard is here and not only
+    // on the button.
+    var making = false;
     function make() {
+      if (making) return;
       var n = Number(countIn.value);
       countIn.removeAttribute("aria-invalid");
       if (!/^\d+$/.test(countIn.value.trim()) || n < 1 || n > max) {
@@ -2171,19 +2156,16 @@
         countIn.focus();
         return;
       }
-      if (making) return;
       making = true;
       makeBtn.disabled = true;
       msg.textContent = fill(ui.classMaking, {n: n});
-      api("class", null, {count: n, name: nameIn.value.trim(), request: requestId}, function (err, res) {
-        if (!app.contains(box)) return;
+      api("class", null, {count: n, name: nameIn.value.trim()}, function (err, res) {
         making = false;
+        if (!app.contains(box)) return;
         makeBtn.disabled = false;
         if (err) {
-          // A refused request made nothing, so a retry can be a new set; after a lost answer it keeps the same id.
-          if (err.status >= 400 && err.status < 500 && err.status !== 409) requestId = newRequestId();
           msg.textContent = err.status === 400 ? fill(ui.classBadCount, {max: err.max || max}) : err.status === 429 ? (err.code === "zsa_act_daily" ? ui.classDaily : ui.classHourly)
-            : err.status === 409 ? ui.classPending : err.status === 503 ? ui.classOff : ui.classDown;
+            : err.status === 503 ? ui.classOff : ui.classDown;
           return;
         }
         ready(res);

@@ -2,7 +2,7 @@
 
 Version: 1.2.8
 
-Version 1.2.8 gives every tick its own label. Labels stopped at 16 significant digits, so with Include zero off and x values of 1000000000000000, 1000000000000001 and 1000000000000002, the half-unit ticks read 1000000000000001 twice and 1000000000000002 twice. A label now has exactly the decimals its step needs (one more for a step of 2.5, 25, 0.25 and so on), so neighbors always differ, and floating-point leftovers such as 0.30000000000000004 read 0.3. Where the numbers themselves cannot be told apart at a finer step (values past about 10^16), the axis takes the next round step they can show. The page, the printout and the PNG and SVG downloads use the same labels.
+Version 1.2.8 prints enough digits on x-axis and y-axis tick labels that neighboring ticks never repeat, for narrow ranges far from zero.
 
 Version 1.2.7 fixes two ways to lose or misread data. A tab inside a quoted value no longer decides the separator: it comes from tabs and commas outside quotes in the first record with something in it, so a comma-separated file whose quoted header holds a tab ("Time<tab>(seconds)","Temperature (C)") imports instead of failing with "Unexpected text after a quoted CSV value." And the EN / ES links now ask before the reload once anything has been entered (a value in the table, a label or text in the paste box), with a message that names the data ("the data you entered will be lost"), where the table used to empty without a warning.
 

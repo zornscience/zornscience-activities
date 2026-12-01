@@ -115,7 +115,6 @@ If copying does not work on a device, the code is selected so the student can pr
    - how many times the student used Show me and Hint in the round (review items included); very large numbers show as "63 or more" and "127 or more"
    - a status: **Valid**, **Typo or edited** (a character is wrong, missing or swapped, or the code was changed by hand), **Unknown activity** (a well-formed code from an activity this checker does not know yet: reload the page), **Future date** (dated after today, usually a wrong device clock) or **No code found**
 4. Select **Copy results** and paste into Google Sheets. You get a header row and one row per pasted line, in the same order, so the rows line up with the column you pasted.
-5. If you change the pasted text after checking, the results say they are out of date and **Copy results** copies nothing until you select **Check codes** again, so you never paste an earlier batch by mistake.
 
 ## What a code can and cannot prove
 

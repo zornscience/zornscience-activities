@@ -53,3 +53,6 @@ body:has(.metals){background:#edf2f7}.metals{--zsa-max-width:1400px;--zsa-navy:#
 /* Lab check (../shared/zsa-labcheck.css): below the workspace and above the model note, the full width of the lab. */
 .metals .labcheck-mount{margin-top:22px;min-width:0}.metals .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:12px}.metals .zsa-labcheck h2{font-size:1.15rem}
 .incline .zsa-labcheck-choice{justify-content:flex-start;margin:6px 0;gap:10px;font-weight:inherit;color:inherit}.incline .zsa-labcheck-code-label,.incline .zsa-labcheck-completion label{justify-content:flex-start}
+/* On a phone the drawing is scaled down to the screen width, so its 14 unit labels came out near 4 px. Larger labels keep them readable. */
+@media(max-width:600px){.incline #vectors text{font-size:32px;stroke-width:7px}}
+@media(max-width:400px){.incline #vectors text{font-size:38px;stroke-width:8px}}

@@ -4,9 +4,6 @@
 // manifest-es.json while the page is in Spanish (<html lang> es-MX, which can change in place), manifest.json
 // otherwise. The page looks and works the same without it: where service workers are off (a private window, blocked
 // storage, a sandboxed frame, file://), nothing happens.
-// Once the worker has stored this page (or tried), it says so, and the page shows one line at the end of its footer
-// (or of main): "Ready offline", or that it could not be saved, with Try again. Nothing is shown until the worker
-// answers, so where the worker has no bundle table (the repository) or is off, the page is unchanged.
 // A page shown in a frame (embedded in a zornscience.org lesson) registers nothing: it could only work offline if
 // the host page did, and browsers keep a framed site's storage apart, so it would only store a second copy.
 (function () {
@@ -15,55 +12,63 @@
   if (!script || !navigator.serviceWorker || window.self !== window.top) return;
   var root = new URL("../", script.src);
   var link = document.querySelector('link[rel="manifest"]');
-  var TEXT = {
-    en: {saving: "Saving this page for offline use...", ready: "Ready offline: this page opens without internet on this device.",
-      failed: "This page could not be saved for offline use.", retry: "Try again"},
-    es: {saving: "Guardando esta página para usarla sin conexión...", ready: "Lista sin conexión: esta página se abre sin internet en este dispositivo.",
-      failed: "No se pudo guardar esta página para usarla sin conexión.", retry: "Intentar de nuevo"}
-  };
-  var state = null, box = null;
-  function spanish() { return /^es\b/.test(document.documentElement.lang); }
-  function manifest() {
-    if (!link) return;
-    var href = new URL(spanish() ? "manifest-es.json" : "manifest.json", root).href;
-    if (link.href !== href) link.href = href;
+  if (link) {
+    var manifest = function () {
+      var es = /^es\b/.test(document.documentElement.lang);
+      var href = new URL(es ? "manifest-es.json" : "manifest.json", root).href;
+      if (link.href !== href) link.href = href;
+    };
+    manifest();
+    new MutationObserver(manifest).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   }
-  // The status line, in the language showing.
-  function render() {
-    if (!state) return;
-    if (!box) {
-      box = document.createElement("p");
-      box.className = "zsa-offline-status";
-      box.setAttribute("role", "status");
-      box.tabIndex = -1;
-      (document.querySelector("footer") || document.querySelector("main") || document.body).appendChild(box);
+  // The worker says whether this page's bundle is whole. "Ready offline" shows for a few seconds; a failed save stays,
+  // with a button to try again, because a student who opened the lab once expects it to work without a connection.
+  var NOTE_CSS = [
+    ".zsa-offline-note { position: fixed; left: 12px; bottom: 12px; z-index: 2147483000; max-width: min(92vw, 360px); padding: 8px 12px; border: 1px solid #14213d; border-radius: 8px; background: #fff; color: #14213d; font: 14px/1.4 system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }",
+    ".zsa-offline-note button { margin-left: 10px; padding: 4px 10px; border: 1px solid #14213d; border-radius: 6px; background: #fff; color: #14213d; font: inherit; cursor: pointer; }",
+    ".zsa-offline-note button:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }",
+    "@media print { .zsa-offline-note { display: none; } }"
+  ].join("\n");
+  var note = null, hideTimer = 0, worker = null, styled = false;
+  function es() { return /^es\b/.test(document.documentElement.lang); }
+  function say(ok) {
+    clearTimeout(hideTimer);
+    if (!note) {
+      note = document.createElement("div");
+      note.setAttribute("role", "status");
+      note.setAttribute("data-zsa-offline-status", "");
+      note.className = "zsa-offline-note";
+      if (!styled && window.CSSStyleSheet && "adoptedStyleSheets" in document) {
+        try {
+          var sheet = new CSSStyleSheet();
+          sheet.replaceSync(NOTE_CSS);
+          document.adoptedStyleSheets = document.adoptedStyleSheets.concat([sheet]);
+          styled = true;
+        } catch (e) { /* a browser without constructed stylesheets shows the note unstyled */ }
+      }
+      document.body.appendChild(note);
     }
-    var t = TEXT[spanish() ? "es" : "en"], focused = box.contains(document.activeElement);
-    box.replaceChildren(document.createTextNode(t[state]));
-    if (state === "failed") {
-      var again = document.createElement("button");
-      again.type = "button";
-      again.className = "zsa-offline-retry";
-      again.textContent = t.retry;
-      again.addEventListener("click", ask);
-      box.appendChild(document.createTextNode(" "));
-      box.appendChild(again);
-      if (focused) again.focus();
-    } else if (focused) box.focus();
+    note.textContent = "";
+    note.setAttribute("data-state", ok ? "ready" : "failed");
+    var text = document.createElement("span");
+    text.textContent = ok ? (es() ? "Listo sin conexión" : "Ready offline")
+      : (es() ? "No se pudo guardar esta página para usarla sin conexión." : "This page could not be saved for offline use.");
+    note.appendChild(text);
+    if (ok) { hideTimer = setTimeout(function () { if (note) { note.remove(); note = null; } }, 5000); return; }
+    var retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = es() ? "Reintentar" : "Try again";
+    retry.addEventListener("click", function () { if (worker) { text.textContent = es() ? "Guardando…" : "Saving…"; retry.remove(); worker.postMessage("zsa-offline:store"); } });
+    note.appendChild(retry);
   }
-  manifest();
-  new MutationObserver(function () { manifest(); render(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   navigator.serviceWorker.addEventListener("message", function (event) {
-    var s = event.data && event.data.zsaOffline;
-    if (s !== "saving" && s !== "ready" && s !== "failed") return;
-    state = s;
-    render();
+    if (event.data && event.data.type === "zsa-offline:status" && document.body) say(!!event.data.ok);
   });
   // Once a worker is running, ask it to store this page's bundle (it may have started after this page loaded).
-  function ask() {
-    navigator.serviceWorker.ready.then(function (registration) {
-      if (registration.active) registration.active.postMessage("zsa-offline:store");
-    }).catch(function () {});
-  }
-  navigator.serviceWorker.register(new URL("sw.js", root).href, {scope: root.href}).then(ask).catch(function () {});
+  navigator.serviceWorker.register(new URL("sw.js", root).href, {scope: root.href}).then(function () {
+    return navigator.serviceWorker.ready;
+  }).then(function (registration) {
+    worker = registration.active;
+    if (worker) worker.postMessage("zsa-offline:store");
+  }).catch(function () {});
 }());
