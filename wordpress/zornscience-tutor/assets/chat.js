@@ -61,6 +61,8 @@
       voiceSample: "Hi! This is how I'll sound when I read my replies.",
       photoReady: 'Photo ready to send',
       photoAttached: 'Photo attached',
+      photoPreparing: 'Preparing photo…',
+      photoWait: 'Your photo is still being prepared. Send again when it shows as attached.',
       removePhoto: 'Remove photo',
       photoYouShared: 'Photo you shared',
       photoShared: 'Photo shared',
@@ -129,6 +131,8 @@
       voiceSample: '¡Hola! Así voy a sonar cuando lea mis respuestas.',
       photoReady: 'Foto lista para enviar',
       photoAttached: 'Foto adjunta',
+      photoPreparing: 'Preparando la foto…',
+      photoWait: 'Tu foto todavía se está preparando. Vuelve a enviar cuando aparezca como adjunta.',
       removePhoto: 'Quitar foto',
       photoYouShared: 'Foto que compartiste',
       photoShared: 'Foto compartida',
@@ -627,6 +631,10 @@
     var typingRow = null;
     var status = root.querySelector('[data-zst-status]');
     var pendingImage = null;
+    // Each photo the student picks or pastes gets a new number. clearImage() (New chat, Remove, a send) and a newer
+    // photo change it too, so a photo that finishes shrinking after any of those is dropped instead of coming back.
+    var imageSeq = 0;
+    var preparingImage = false;
     var listening = false;
 
     function welcomeText() {
@@ -758,6 +766,8 @@
     /* ----- Photo attach ----- */
 
     function clearImage() {
+      imageSeq++;
+      preparingImage = false;
       pendingImage = null;
       preview.hidden = true;
       preview.innerHTML = '';
@@ -783,6 +793,41 @@
       preview.hidden = false;
     }
 
+    // While a photo is being shrunk the preview says so, and its remove button drops it.
+    function showPreparing() {
+      preview.innerHTML = '';
+      var label = document.createElement('span');
+      label.textContent = T('photoPreparing');
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'zst-preview-remove';
+      rm.setAttribute('aria-label', T('removePhoto'));
+      rm.textContent = '×';
+      rm.addEventListener('click', clearImage);
+      preview.appendChild(label);
+      preview.appendChild(rm);
+      preview.hidden = false;
+    }
+
+    // Shrinks a picked or pasted photo and attaches it, unless it was replaced or cleared in the meantime.
+    function prepareImage(file, quiet) {
+      var seq = ++imageSeq;
+      pendingImage = null;
+      preparingImage = true;
+      showPreparing();
+      shrinkImage(file, T).then(function (img) {
+        if (seq !== imageSeq) return;
+        preparingImage = false;
+        pendingImage = img;
+        showPreview(img);
+        if (!quiet) input.focus();
+      }).catch(function (err) {
+        if (seq !== imageSeq) return;
+        clearImage();
+        if (!quiet) addBubble('bot', err.message, 'zst-error');
+      });
+    }
+
     if (CFG.images && attachBtn && fileInput) {
       attachBtn.innerHTML = ICONS.camera;
       attachBtn.hidden = false;
@@ -792,14 +837,7 @@
       fileInput.addEventListener('change', function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
-        shrinkImage(file, T).then(function (img) {
-          pendingImage = img;
-          showPreview(img);
-          input.focus();
-        }).catch(function (err) {
-          clearImage();
-          addBubble('bot', err.message, 'zst-error');
-        });
+        prepareImage(file, false);
       });
     }
 
@@ -1387,6 +1425,11 @@
     function ask(text) {
       text = (text || '').trim();
       if (busy) return;
+      // A photo still being prepared is never left out silently: the question waits in the box.
+      if (preparingImage) {
+        say(T('photoWait'));
+        return;
+      }
       var usedDefault = false;
       if (!text && pendingImage) {
         text = T('photoDefault');
@@ -1436,7 +1479,9 @@
           input.value = usedDefault ? '' : text;
           autosize();
         }
-        if (image && keepImage) {
+        // The photo comes back unless the student has picked another one since.
+        if (image && keepImage && !pendingImage && !preparingImage) {
+          imageSeq++;
           pendingImage = image;
           showPreview(image);
         }
@@ -1537,10 +1582,7 @@
           var f = items[i].getAsFile();
           if (f) {
             e.preventDefault();
-            shrinkImage(f, T).then(function (img) {
-              pendingImage = img;
-              showPreview(img);
-            }).catch(function () { /* ignore */ });
+            prepareImage(f, true);
           }
           break;
         }

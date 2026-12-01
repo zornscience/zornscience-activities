@@ -386,6 +386,74 @@ for (var lang of ["en", "es"]) {
   }(lang));
 }
 
+// From 1.9.1 a photo that is still being shrunk when the student presses New chat, removes it or picks another one is
+// dropped when it finishes, instead of coming back and going out with the next question. Decoding is held by the test:
+// each blob image load waits until window.zstRelease(n) lets the nth one go.
+async function holdDecodes(page) {
+  await page.addInitScript(() => {
+    var desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+    var held = [];
+    window.zstHeld = () => held.length;
+    window.zstRelease = (n) => { var go = held[n]; held[n] = null; if (go) go(); };
+    Object.defineProperty(HTMLImageElement.prototype, "src", {configurable: true, get: desc.get, set: function (v) {
+      if (/^blob:/.test(v)) { var img = this; held.push(() => desc.set.call(img, v)); return; }
+      desc.set.call(this, v);
+    }});
+  });
+}
+var PHOTO_B = {name: "other.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGM4ISdHEmIY1TCqYfhqAADkYgQQ60fIxgAAAABJRU5ErkJggg==", "base64")};
+
+test("photos: a photo still being prepared at New chat does not come back or go out with the next question, and a send waits for one being prepared", async ({page, problems}) => {
+  void problems;
+  await holdDecodes(page);
+  var calls = await openTutor(page);
+  var preview = page.locator("[data-zst-preview]");
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+  await expect(preview).toContainText("Preparing photo");
+  // Sending now would leave the photo out: the question stays in the box and the page says why.
+  await ask(page, "Is my setup right?");
+  await expect(page.getByRole("status").filter({hasText: "still being prepared"})).toBeVisible();
+  await expect(input(page)).toHaveValue("Is my setup right?");
+  expect(calls.length).toBe(0);
+  // New chat, then the photo finishes: it stays gone.
+  await page.getByRole("button", {name: "New chat"}).click();
+  await expect(preview).toBeHidden();
+  await page.evaluate(() => window.zstRelease(0));
+  await page.waitForTimeout(300);
+  await expect(preview).toBeHidden();
+  await ask(page, "What is a mole?");
+  await expect(bubbleWith(page, REPLIES.en.slice(0, 20))).toHaveCount(1);
+  expect(calls.length).toBe(1);
+  expect(calls[0].image).toBeUndefined();
+  // Remove while preparing works the same way.
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+  await expect(preview).toContainText("Preparing photo");
+  await page.getByRole("button", {name: "Remove photo"}).click();
+  await expect(preview).toBeHidden();
+  await page.evaluate(() => window.zstRelease(1));
+  await page.waitForTimeout(300);
+  await expect(preview).toBeHidden();
+});
+
+test("photos: two photos picked one after the other keep the second, even when the first finishes last", async ({page, problems}) => {
+  void problems;
+  await holdDecodes(page);
+  var calls = await openTutor(page);
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+  await page.locator("[data-zst-file]").setInputFiles(PHOTO_B);
+  await expect.poll(() => page.evaluate(() => window.zstHeld())).toBe(2);
+  await page.evaluate(() => window.zstRelease(1));
+  var thumb = page.getByRole("img", {name: "Photo ready to send"});
+  await expect(thumb).toBeVisible();
+  var second = await thumb.getAttribute("src");
+  await page.evaluate(() => window.zstRelease(0));
+  await page.waitForTimeout(300);
+  await expect(thumb).toHaveAttribute("src", second);
+  await ask(page, "Check this one.");
+  await expect(bubbleWith(page, REPLIES.en.slice(0, 20))).toHaveCount(1);
+  expect("data:image/jpeg;base64," + calls[0].image.data).toBe(second);
+});
+
 test("requests: when an answer arrives while Cancel has focus, focus moves to the question box instead of the page", async ({page, problems}) => {
   void problems;
   var held = gate();
