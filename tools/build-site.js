@@ -15,7 +15,7 @@ var path = require("path");
 var childProcess = require("child_process");
 
 var ROOT = path.join(__dirname, "..");
-var ROOT_FILES = ["index.html", "home.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME"];
+var ROOT_FILES = ["index.html", "home.js", "home-lang.js", "home-es.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME"];
 // Top-level folders that are never published, even if they hold an index.html.
 var NOT_SITE = ["claude", "docs", "node_modules", "templates", "test-results", "tests", "tools", "wordpress"];
 var TYPES = /\.(html|css|js|png|jpe?g|gif|svg|webp|ico|woff2)$/i;

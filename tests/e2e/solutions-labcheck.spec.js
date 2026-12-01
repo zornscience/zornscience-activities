@@ -28,8 +28,8 @@ const RIGHT = {
   cooling: curve("cooling").crystals.toFixed(1) + " g",
   gas: curve("gas").escaped.toFixed(1) + " g"
 };
-// The About this activity section localizes itself from shared/zsa-about.js, so its strings are not in data.js.
-const about = require("../../shared/zsa-about.js").about("solutions-lab", "en");
+// The About this activity section carries its own Spanish (tools/build-about.js), so its strings are not in data.js.
+const about = require("../../tools/about-data.js").about("solutions-lab", "en");
 const ABOUT = [about.heading, about.intro, about.lessonsHeading].concat(about.lessons.flatMap(l => [l.title, l.course]));
 const NOT_WORDS = ["ZornScience", "CC BY-NC-SA 4.0", "2.00 M NaCl", "1.00 M CuSO₄", "4.00 M NaCl"];
 

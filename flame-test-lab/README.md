@@ -1,6 +1,8 @@
 # Virtual Flame Test Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 removes a second Inter `@font-face` rule from `lab.css`. It had no `font-display`, so it overrode the shared rule in `shared/zsa-base.css` for regular-weight text and the browser could hide that text for up to 3 seconds while the font loaded. The shared rule (same font file, `font-display: swap`) now applies everywhere; screenshots are identical.
 
 Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `FLLC`, registry id 33 in `shared/zsa-codes.js`, an extended id, so its codes are two characters longer than those of ids 1 to 31). `?check=1` opens it; without it the Lab check is a closed section below the sample tray and the lab works as before. Set up the lab starts a fresh investigation (no tested marks, the clean blue flame) and fixes the Unknown sample to the same salt for every student, through the `zsa-ft:request-lab` event in `lab.js`, which also hands over the model and the readouts as the page prints them (the flame readout, the bottle text and the tray counter). The student then clicks the bottles and reads the flame readout and the tray counter. New investigation still picks a random unknown. The eight salts moved from `lab.js` to `model.js`, the only copy. `labcheck.js` fills every choice from `model.js` and those readouts, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. No wrong-choice feedback or question names the Lab check's unknown; only the explanation after a right answer or Show me does. The printed Lab check sheet and key are `claude/chem-flame-test-lab-check.pdf` and `claude/chem-flame-test-lab-check-key.pdf`. The rest of the lab and its science are unchanged.
 

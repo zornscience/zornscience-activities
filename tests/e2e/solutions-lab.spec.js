@@ -56,8 +56,8 @@ test("Solutions: every requested translation is supplied and experiments make no
   var original=fs.readFileSync(path.join(__dirname,"../../solutions-lab/data.js"),"utf8");
   await page.route("**/solutions-lab/data.js*",function(route){return route.fulfill({contentType:"application/javascript",body:'window.__solutionsStrings=[];document.querySelector("[data-zsa-activity]").dispatchEvent(new CustomEvent("zsa:request-i18n",{detail:{receive:function(api){var original=api.text;api.text=function(s,v){window.__solutionsStrings.push(s);return original(s,v);};}}}));\n'+original});});
   var missing=[];
-  // The "About this activity" section localizes itself from shared/zsa-about.js, so its strings are not in this dictionary.
-  var about=require("../../shared/zsa-about.js").about("solutions-lab","en"),aboutStrings=[about.heading,about.intro,about.lessonsHeading].concat(about.lessons.flatMap(function(l){return [l.title,l.course];}));
+  // The "About this activity" section carries its own Spanish (tools/build-about.js), so its strings are not in this dictionary.
+  var about=require("../../tools/about-data.js").about("solutions-lab","en"),aboutStrings=[about.heading,about.intro,about.lessonsHeading].concat(about.lessons.flatMap(function(l){return [l.title,l.course];}));
   for(var mode of ["make","dilute","solubility","challenge"]){
     await page.goto("/solutions-lab/?mode="+mode+"&lang=es");
     if(mode==="make")await finishMake(page,"1.46");

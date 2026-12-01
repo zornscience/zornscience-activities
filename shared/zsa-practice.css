@@ -53,6 +53,7 @@ body:has(.zsa-practice) {background:#edf2f7;}
 .zsa-practice .zsa-practice-skill-count {font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--zp-teal-ink);}
 .zsa-practice .zsa-practice-skill--mixed {grid-column:1/-1; background:linear-gradient(120deg,#fff 40%,var(--zp-note));}
 .zsa-practice .zsa-practice-skill--mixed .zsa-practice-skill-art {background:var(--zsa-navy); border-color:var(--zsa-navy); color:#fff;}
+/* The cards are in the page's HTML in English (tools/build-practice.js), so they are there at first paint. */
 
 /* Session header: one pip per question. The spoken position and score are visually hidden text beside it. */
 .zsa-practice .zsa-practice-session {display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:16px 0 12px; padding:12px 16px; background:#fff; border:1px solid var(--zp-line); border-radius:12px; box-shadow:var(--zp-shadow);}

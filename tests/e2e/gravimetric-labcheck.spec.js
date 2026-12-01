@@ -20,7 +20,7 @@ const QUESTIONS = loadData("gravimetric-lab/data.js").check.questions;
 const LABELS = QUESTIONS.map(q => Object.fromEntries(adapter.resolve(q, model, FORMAT).choices.map(c => [c[0], c[1]])));
 const NA = adapter.values(model, FORMAT, "Na"), K = adapter.values(model, FORMAT, "K");
 // Static text in index.html that zsa-i18n.js looks up and leaves as it is, from before the Lab check: formulas, the
-// license, two readouts lab.js rewrites with a template at once, and the intro zsa-about.js translates itself.
+// license, two readouts lab.js rewrites with a template at once, and the About intro, which carries its own Spanish.
 const UNCHANGED = new Set(["Unknown A", "M₂CO₃", "CaCl₂", "125 mL", "STEP 01 / 23", "Ca²⁺(aq) + CO₃²⁻(aq)", "→ CaCO₃(s)", "CC BY-NC-SA 4.0",
   "Dissolve an unknown metal carbonate, form a precipitate, then filter, dry and weigh it. Use the mass of the precipitate to identify the metal."]);
 

@@ -3233,3 +3233,48 @@ for (const lang of ["en", "es"]) {
     await expect(page.locator("#zsa-ps-tab-ladybug")).toHaveAttribute("aria-selected", "true");
   });
 }
+
+// The landing page's Spanish strings (home-es.js) load only for ?lang=es, and until they are in the page stays hidden,
+// so a Spanish visitor never sees English or a layout shift. home-es.js is slowed down here to make the wait visible.
+test("landing page: Spanish never shows English while its strings load, and English never fetches them", async ({page}) => {
+  const requests = [];
+  page.on("request", r => requests.push(new URL(r.url()).pathname));
+  await page.addInitScript(() => {
+    window.__seen = {english: false, frames: 0, shift: 0};
+    new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__seen.shift += e.value; }).observe({type: "layout-shift", buffered: true});
+    const tick = () => {
+      const main = document.querySelector("main"), h1 = document.querySelector("h1");
+      if (main && h1 && getComputedStyle(main).visibility === "visible") {
+        window.__seen.frames++;
+        if (h1.textContent !== "Actividades de práctica") window.__seen.english = true;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.route(/\/home-es\.js\?v=/, async route => { await new Promise(r => setTimeout(r, 700)); await route.continue(); });
+  await page.goto("/?lang=es");
+  await expect(page.getByRole("heading", {level:1})).toHaveText("Actividades de práctica");
+  await expect(page.getByRole("link", {name:"ES Español", exact:true})).toHaveAttribute("aria-current", "true");
+  await page.waitForTimeout(300);
+  const seen = await page.evaluate(() => window.__seen);
+  expect(seen.frames).toBeGreaterThan(0);
+  expect(seen.english).toBe(false);
+  expect(seen.shift).toBeLessThan(0.05);
+  expect(requests.filter(p => p === "/home-es.js")).toHaveLength(1);
+  // English: the same page, without the Spanish strings or the locale list, and nothing hidden.
+  requests.length = 0;
+  await page.goto("/");
+  await expect(page.getByRole("heading", {level:1})).toHaveText("Practice Activities");
+  await expect(page.getByRole("link", {name:"EN English", exact:true})).toHaveAttribute("aria-current", "true");
+  expect(requests.filter(p => /home-es|zsa-locales/.test(p))).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.classList.contains("zsa-home-wait"))).toBe(false);
+});
+
+test("landing page: if the Spanish strings cannot load, the page still shows, in English", async ({page}) => {
+  await page.route(/\/home-es\.js\?v=/, route => route.abort());
+  await page.goto("/?lang=es");
+  await expect(page.getByRole("heading", {level:1})).toBeVisible();
+  await expect(page.getByRole("heading", {level:1})).toHaveText("Practice Activities");
+  await expect(page.getByRole("link", {name:"EN English", exact:true})).toBeVisible();
+});

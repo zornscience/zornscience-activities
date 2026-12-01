@@ -354,7 +354,7 @@ test("pedigree: no real genetic conditions are named", () => {
 });
 test("pedigree: the page loads the shared files, publishes Spanish, and its back link is the Pedigrees lesson", () => {
   const html = read("pedigree-lab/index.html");
-  for (const f of ["zsa-base.css", "zsa-lab-a11y.css", "zsa-header.css", "zsa-embed.js", "zsa-i18n.js", "zsa-labkit.js", "zsa-header.js", "zsa-about.js"]) assert.match(html, new RegExp("\\.\\./shared/" + f.replace(".", "\\.")));
+  for (const f of ["zsa-base.css", "zsa-lab-a11y.css", "zsa-header.css", "zsa-embed.js", "zsa-i18n.js", "zsa-labkit.js", "zsa-header.js", "zsa-about.css"]) assert.match(html, new RegExp("\\.\\./shared/" + f.replace(".", "\\.")));
   assert.match(html, /<link rel="alternate" hreflang="es" href="https:\/\/activities\.zornscience\.org\/pedigree-lab\/\?lang=es">/);
   assert.match(html, /id="zsa-pd-back"[^>]*href="https:\/\/zornscience\.org\/science\/biology\/unit-10-heredity\/pedigrees\/"/);
   const locales = require("../../shared/zsa-locales.js");

@@ -7,8 +7,10 @@ A full round ends with a completion code that students paste into Google Classro
 ## Layout
 
 ```
-index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish)
-home.js                    the landing page's Mexican Spanish, for shared/zsa-i18n.js
+index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish); each card's EN / ES badge is written by tools/build-home.js
+home.js                    the landing page's language toggle and links (shared/zsa-i18n.js), and its "(en inglés)" notices in Spanish
+home-lang.js               runs at the end of the landing page's head: with ?lang=es it hides the page until the Spanish is in and starts downloading home-es.js (English does nothing)
+home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it)
 home.css                   landing page styles (subject sections and the activity card grid)
 favicon.png                ZornScience logo, the landing page icon
 .nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
@@ -18,15 +20,16 @@ shared/
   README.md                the activity engine and how to make a new activity
   zsa-base.css             design tokens and shared components (scoped to .zsa)
   zsa-activity.css         activity layout and engine components
-  zsa-i18n.js              shared English and Mexican Spanish interface and URLs
+  zsa-i18n.js              shared English and Mexican Spanish interface and URLs; swaps in the Spanish written into the page (About section)
+  zsa-locales.js           which activities open in Spanish (the landing page badges, links and notices; checked by tests/unit/locales.test.js)
   zsa-engine.js            the activity engine
   zsa-track.js, zsa-track.css  the trainers' progress track (the practice engine's pips), drawing stage and animations on right and missed answers
   zsa-embed.js             ?embed=1 mode and zsa:resize messages
   zsa-formula.js           typed equations for practice questions, read as algebra (used by Rearranging Equations Practice)
   zsa-codes.js             completion codes: activity registry, writing and reading codes
-  zsa-about.js, zsa-about.css  "About this activity" on each activity page: a short intro and related lesson links
+  zsa-about.css            styles for "About this activity" on each activity page (a short intro and related lesson links, written into the page)
   fonts/InterVariable.woff2, Inter-OFL.txt
-ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.4 (element card with a Bohr model that follows each step, and a progress track)
+ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.5 (element card with a Bohr model that follows each step, and a progress track)
 ionic-formula-builder/     Redirect only: the retired Ionic Formula Builder now sends visitors to ionic-reactions/
 ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction families, ionic product formulas, automatic balance checks and fullscreen practice)
 periodic-table/            Periodic Table reference, v1.3.2 (data built by periodic-table/tools/build-data.js)
@@ -104,7 +107,7 @@ natural-selection-lab/     Natural Selection Lab, v1.0.0 (grade 9 Biology, beetl
 leaf-disk-lab/             Leaf Disk Lab, v1.1.1 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; English and Mexican Spanish)
 yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.0.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; Mexican Spanish written, hidden until proofread)
 net-ionic-lab/             Net Ionic Reactions Lab, v1.2.1 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
-flame-test-lab/            Virtual Flame Test Lab, v1.1.3 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
+flame-test-lab/            Virtual Flame Test Lab, v1.2.1 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
 gravimetric-lab/           Gravimetric Analysis, v1.1.3 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
 electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.4.3 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)
 equilibrium-k-lab/         Equilibrium Constant Lab, v1.1.0 (a reaction vessel whose particles convert as the run plays, a Q versus K balance, K expressions, Q versus K, ICE and RICE tables, K rules, Ksp and the common-ion effect; English and Mexican Spanish)
@@ -120,7 +123,9 @@ equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two 
 check/                     completion code checker for teachers, v1.2.1 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
 templates/starter/         starter template for a new activity (not linked from the site)
-tools/build-about.js       writes each page's "About this activity" section from shared/zsa-about.js (Node only)
+tools/about-data.js        each activity's "About this activity" intro and related lessons in English and Mexican Spanish (Node only)
+tools/build-about.js       writes each page's "About this activity" section, with its Spanish, from tools/about-data.js (Node only)
+tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js (Node only; --check only checks)
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
 tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools (Node only)
@@ -138,7 +143,7 @@ package.json               test tooling only; the site has no dependencies
 
 ## Adding an activity
 
-Every activity runs on the shared engine in `shared/zsa-engine.js`. A new activity is a folder named with the activity slug, holding a data file, a small script with its steps and misconception rules, a stylesheet for its strip, and README.md and TESTING.md. Start from `templates/starter/` and follow [shared/README.md](shared/README.md). Classes specific to an activity are prefixed `zsa-<code>-`; shared classes are `zsa-`. Changes to `shared/` affect every activity and need the full test suite and the parity check. Bump the version in the activity's meta tag and asset query strings on every change. Every activity page also needs an entry in `shared/zsa-about.js` (its intro and related lessons); then run `node tools/build-about.js` (see [shared/README.md](shared/README.md#about-this-activity)). It also needs an entry in `tools/seo-pages.js` (an English description and, if it has Spanish, a Mexican Spanish one, each 110 to 160 characters); then run `node tools/build-seo.js`, which writes its canonical and hreflang links and adds it to `sitemap.xml`.
+Every activity runs on the shared engine in `shared/zsa-engine.js`. A new activity is a folder named with the activity slug, holding a data file, a small script with its steps and misconception rules, a stylesheet for its strip, and README.md and TESTING.md. Start from `templates/starter/` and follow [shared/README.md](shared/README.md). Classes specific to an activity are prefixed `zsa-<code>-`; shared classes are `zsa-`. Changes to `shared/` affect every activity and need the full test suite and the parity check. Bump the version in the activity's meta tag and asset query strings on every change. Every activity page also needs an entry in `tools/about-data.js` (its intro and related lessons); then run `node tools/build-about.js` (see [shared/README.md](shared/README.md#about-this-activity)). It also needs an entry in `tools/seo-pages.js` (an English description and, if it has Spanish, a Mexican Spanish one, each 110 to 160 characters); then run `node tools/build-seo.js`, which writes its canonical and hreflang links and adds it to `sitemap.xml`.
 
 ## Tests
 

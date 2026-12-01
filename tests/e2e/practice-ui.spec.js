@@ -84,6 +84,9 @@ test.describe("start cards on every practice page", () => {
         await expect(radios).toHaveCount(a.bank.topics.length + 1);
         expect(await radios.evaluateAll(n => n.map(i => i.name))).toEqual(Array(a.bank.topics.length + 1).fill(a.prefix + "-topic"));
         await expect(radios.first()).toHaveValue("mixed");
+        // The cards come in the page's HTML (tools/build-practice.js): in English the engine keeps them as they are (their
+        // markers are still there), and in Spanish it writes them again.
+        expect(await el("topic").evaluate(f => Array.from(f.childNodes).some(n => n.nodeType === 8 && n.data === " zsa-practice-cards "))).toBe(lang === "en");
         await expect(radios.first()).toHaveAccessibleName(words[lang].mixed);
         await expect(radios.first()).toHaveAccessibleDescription(new RegExp(" " + words[lang].questions(a.generated ? a.bank.mixedSize : a.bank.questions.length) + "$"));
         await expect(el("topic").locator("legend")).toHaveText(lang === "es" ? (a.generated ? "Elige una habilidad para practicar" : "Elige un tema para practicar") : (a.generated ? "Choose a skill to practice" : "Choose a topic to practice"));

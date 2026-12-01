@@ -1,11 +1,12 @@
-// The one list of which activities open in Spanish. The landing page (home.js) builds every card's link, badge and
-// notice from it, and tests/unit/locales.test.js checks it against the activity pages themselves.
+// The one list of which activities open in Spanish. tools/build-home.js writes every landing page card's EN / ES badge
+// from it into index.html (run it after any change here), with the status that home.js reads for the card's link and
+// "(en inglés)" notice, and tests/unit/locales.test.js checks it against the activity pages themselves.
 //   "es"      Spanish is published: the card links to ?lang=es and shows the EN / ES badge. This is the default for
 //             any activity not listed below.
 //   "review"  Spanish is written but waits for a bilingual educator to review the whole workflow (instructions,
 //             feedback, graphs, exports). The page opens in English, the card says so, and there is no ES toggle.
 //             To publish one: turn on its flag (FLAGS.spanishToggle in mitosis-lab/data.js), add its Spanish
-//             description to tools/seo-pages.js, and delete its line here.
+//             description to tools/seo-pages.js, delete its line here, and run node tools/build-home.js.
 //   "en"      There is no Spanish version.
 (function () {
   "use strict";

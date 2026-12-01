@@ -1,10 +1,11 @@
-// "About this activity" (shared/zsa-about.js) on every registered page: the English intro and lesson links,
-// Mexican Spanish with ?lang=es and after an in-place language switch, hidden in embed mode, no sideways
-// scrolling at 320 px, and axe-core on the section itself (including color contrast against each page).
+// "About this activity" (tools/about-data.js, written into each page by tools/build-about.js and switched to Spanish
+// by shared/zsa-i18n.js) on every registered page: the English intro and lesson links, Mexican Spanish with ?lang=es
+// and after an in-place language switch, hidden in embed mode, no sideways scrolling at 320 px, and axe-core on the
+// section itself (including color contrast against each page). No page loads the registry itself.
 "use strict";
 var fs = require("fs");
 var {test, expect} = require("@playwright/test");
-var registry = require("../../shared/zsa-about.js");
+var registry = require("../../tools/about-data.js");
 
 var AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 var TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];

@@ -25,7 +25,7 @@ async function open(page, query, opts = {}) {
   });
   if (opts.noClipboard) await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", {value: undefined}); });
   // Record any text the page asks to translate that has no Spanish. The About section has its own Spanish in
-  // shared/zsa-about.js, so its English is skipped here.
+  // the page (tools/build-about.js), so its English is skipped here.
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");
     const instrument = `strings = copy.es || {};

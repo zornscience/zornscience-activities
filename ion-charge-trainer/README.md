@@ -1,5 +1,7 @@
 # Predicting Ion Charge Trainer
-Version: 1.5.4
+Version: 1.5.5
+
+Version 1.5.5 holds space for the element card, the periodic table and the question area while the trainer fills them in after the page first paints, so the options, About section and footer no longer jump down. Layout shift on a slow connection (4G, 4x slower CPU) fell from 0.368 to 0.003 in English at 390 px, and in Spanish from 0.406 to 0.054 (390 px), 0.502 to 0.136 (768 px) and 0.174 to 0.019 (1366 px). What remains in Spanish is the shared header growing when the Spanish title replaces the English one. Nothing else changes.
 
 Version 1.5.3 redraws the question screen: a larger element card (atomic number, symbol, name) and a Bohr model on a dark stage that follows the steps, a progress track with one pip per element and one bar per step, and short animations on right and missed answers. The steps, questions, feedback, hints, Show me, rounds and completion codes are unchanged (the code still records version 1.5). See "Question screen (1.5.3)" below.
 

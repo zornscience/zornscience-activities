@@ -103,7 +103,6 @@ With codes on, the home screen has a **For teachers** section with **Make class 
 | `act.js` | Home, start screens, the section, the score reports, the full ACT, practice codes and history, and the figure drawing (graphs, tables, diagrams). |
 | `history-api.js` | The only network code: asks the WordPress plugin for a new code, a code's history, to save an attempt, or for a class set. |
 | `act.css` | Layout, light and dark colors. |
-| `zornscience-logo.png` | The ZornScience logo for the header (the same file as the Periodic Table's), shown at 46 by 44 px. |
 | `fonts/` | Atkinson Hyperlegible, regular, bold and italic, Latin subset (SIL OFL 1.1). |
 
 ## Assumptions and departures from the brief

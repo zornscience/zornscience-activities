@@ -127,7 +127,9 @@ async function main() {
   execSync("git archive " + BASE + " | tar -x -C " + JSON.stringify(baseDir), {cwd: ROOT, shell: "/bin/bash"});
   fs.mkdirSync(OUT, {recursive: true});
   var servers = [await serve(baseDir, 4301), await serve(ROOT, 4302)];
-  var browser = await chromium.launch();
+  // ZSA_CHROMIUM_PATH runs it on an installed Chromium or Chrome when Playwright's own download is unavailable, as in
+  // playwright.config.js.
+  var browser = await chromium.launch(process.env.ZSA_CHROMIUM_PATH ? {executablePath: process.env.ZSA_CHROMIUM_PATH, args: ["--no-sandbox"]} : {});
   var differ = await (await browser.newContext()).newPage();
   var report = {base: BASE, scenarios: 0, actions: 0, screenshots: 0, problems: []};
 
