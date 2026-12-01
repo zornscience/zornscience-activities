@@ -48,7 +48,7 @@ wordpress/zornscience-tutor/  WordPress plugin for zornscience.org: the tutor at
 test-policy-checker/       Test Policy Checker, v1.0.2 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.0.1 (compare up to 4 colleges: sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
 scientific-calculator/     Scientific Calculator Practice, v1.2.6 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
-virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.6 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
+virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.7 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.2 (English and Mexican Spanish)
 gas-lab/                   Gas Laws and KMT Lab, v1.2.2 (particle simulation, graphs and investigations)

@@ -372,9 +372,15 @@
     sureSummary.setAttribute("aria-labelledby", prefix + "-sure-title"); sureSummary.hidden = true;
     $("breakdown").parentNode.insertBefore(sureSummary, $("breakdown").nextSibling);
 
-    // The set lives only in memory, so the EN / ES links ask before reloading once a set has an answer and its results
-    // are not showing yet (zsa-i18n.js).
-    if (i18n.guard) i18n.guard(function () { return records.length > 0 && !$("play").hidden; });
+    // The set lives only in memory, so the EN / ES links ask before reloading while a set is under way and has an
+    // answer: one already checked, or one typed or chosen and not yet checked (zsa-i18n.js). Once the results show,
+    // nothing is lost.
+    function draft() {
+      if (answered) return false;
+      if ($("value").value.trim() || $("unit").value || $("options").querySelector("input:checked")) return true;
+      return !!$("equation") && !!$("equation").value.trim();
+    }
+    if (i18n.guard) i18n.guard(function () { return !$("play").hidden && (records.length > 0 || draft()); });
     function begin(questions) {
       set = questions; index = 0; records = []; streak = 0; best = 0;
       var track = $("progress");
