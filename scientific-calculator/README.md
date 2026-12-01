@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5 fixes two problems. Small results are kept: the engine used to round every result under 1e-14 to 0, so 1E-15, 6.626E-34 or 1.602E-19 became 0 in the answer, Ans and history, and the fraction display could show a small value as 0. Only floating-point leftovers are 0 now: a sum or difference that cancels to within rounding of its terms (0.1+0.2-0.3), and sin, cos and tan at the angles where they are exactly 0 (sin 180°, cos 90°). And Enter on a key reached with Tab presses that key, as on any button (Space already did); it used to evaluate the expression instead. A mouse or touch press no longer leaves focus on a key, so Enter on the keyboard after clicking keys still evaluates.
 
 Version 1.2.4 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 

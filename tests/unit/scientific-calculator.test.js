@@ -25,3 +25,24 @@ test('fraction display preserves mixed and improper results without rounding irr
   assert.equal(fraction(-.5),'-1/2');
   assert.equal(fraction(Math.PI),'3.141592654');
 });
+test('small results stay what they are; only floating-point leftovers become 0', () => {
+  // The engine once rounded every result under 1e-14 to 0, so 1E-15, Planck's constant and an electron's charge were 0.
+  assert.equal(evaluate('1E-15'), 1e-15);
+  assert.equal(evaluate('1E-15*2'), 2e-15);
+  assert.equal(evaluate('6.626E-34'), 6.626e-34);
+  assert.equal(evaluate('1.602E-19*2'), 3.204e-19);
+  assert.ok(Math.abs(evaluate('Ans*10', {ans: 1e-15}) - 1e-14) < 1e-28, 'Ans keeps a small answer');
+  assert.equal(evaluate('A/2', {vars: {A: 3e-20}}), 1.5e-20);
+  assert.ok(Math.abs(evaluate('sin(1E-10)') - 1.7453292519943296e-12) < 1e-24, 'a tiny angle keeps its sine');
+  // Cancellation and the zeros of sin, cos and tan are exact.
+  for (const [input, options] of [['0.1+0.2-0.3'], ['1-1'], ['2^0.5*2^0.5-2'], ['sin(180)'], ['sin(-360)'], ['cos(90)'], ['cos(270)'], ['tan(180)'],
+    ['sin(π)', {mode: 'RAD'}], ['cos(π/2)', {mode: 'RAD'}], ['sin(200)', {mode: 'GRAD'}], ['cos(100)', {mode: 'GRAD'}]]) {
+    assert.equal(evaluate(input, options || {}), 0, input);
+  }
+  assert.throws(() => evaluate('tan(270)'), undefined, 'tan(270) is undefined');
+  // The fraction display only turns a value into a fraction that is equal to it.
+  assert.equal(fraction(1e-15), '1e-15');
+  assert.equal(fraction(0), '0');
+  assert.equal(fraction(-0.75), '-3/4');
+  assert.equal(fraction(2.5), '2 1/2');
+});

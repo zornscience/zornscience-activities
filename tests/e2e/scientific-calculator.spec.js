@@ -96,3 +96,35 @@ test('native fullscreen exit and denied fullscreen both restore usable controls'
  await page.keyboard.press('Escape');
  await expect(page.locator('body')).not.toHaveClass(/calculator-fullscreen/);
 });
+
+test('small results keep their value through the keys, Ans and history',async({page})=>{
+ // 1E-15 once evaluated to 0, and the 0 became Ans and the history entry.
+ await page.goto('/scientific-calculator/');
+ for(const k of ['1','2nd','x⁻¹','(−)','1','5','ENTER'])await key(page,k); // 2nd x⁻¹ is EE
+ await expect(page.locator('#answer')).toHaveText('1e-15');
+ for(const k of ['2nd','(−)','×','2','ENTER'])await key(page,k); // 2nd (−) is ANS
+ await expect(page.locator('#answer')).toHaveText('2e-15');
+ await expect(page.locator('#history-list button').filter({hasText:'2e-15'})).toHaveCount(1);
+ await expect(page.locator('#history-list button').filter({hasText:/1e-15$/})).toHaveCount(1);
+ await page.keyboard.type('0.1+0.2-0.3');await page.keyboard.press('Enter');
+ await expect(page.locator('#answer')).toHaveText('0');
+});
+
+test('Enter on a key reached with the keyboard presses that key; Enter elsewhere evaluates',async({page})=>{
+ await page.goto('/scientific-calculator/');
+ const k=label=>page.locator(`[data-key="${label}"]`);
+ // Enter and Space on a focused digit enter it, as on any button (Enter once evaluated the expression instead).
+ await k('7').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#expression')).toHaveText(/^7▏?$/);
+ await page.keyboard.press(' ');
+ await expect(page.locator('#expression')).toHaveText(/^77▏?$/);
+ // A key with no keyboard shortcut of its own works the same way.
+ await k('x²').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('#expression')).toHaveText(/^77²▏?$/);
+ await expect(page.locator('#answer')).toHaveText('0'); // nothing was evaluated (77² would be 5929)
+ // A mouse press does not leave focus on the key, so Enter on the keyboard still evaluates.
+ await k('CLEAR').click();await k('2').click();await k('+').click();await k('3').click();
+ await expect(k('3')).not.toBeFocused();
+ await page.keyboard.press('Enter');
+ await expect(page.locator('#answer')).toHaveText('5');
+});
