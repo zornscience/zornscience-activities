@@ -123,6 +123,7 @@
   function renderDilute(){var vol=Number($("dilute-flask").value),usingCylinder=$("pipet").value==="cylinder";
     $("cylinder-wrap").hidden=!usingCylinder;put("pipet-name",usingCylinder?"Graduated cylinder, read to 0.1 mL":"Volumetric pipet");
     ["stock","pipet","cylinder","dilute-flask"].forEach(function(id){$(id).disabled=d.stage>0;});
+    $("cylinder").disabled=d.stage>0||!usingCylinder;
     put("stock-info","{m} M {formula}",{m:M.sig(stock.molarity,stock.digits),formula:stock.id==="cuso4"?"CuSO₄":M.SOLUTES[stock.id].formula});
     $("dilute-transfer").disabled=d.stage!==0;$("dilute-squirt").disabled=d.stage!==1||d.ruined;$("dilute-drop").disabled=d.stage!==1||d.ruined;$("dilute-mix").disabled=d.stage!==1||d.ruined||d.fill!==1000;
     put("dilute-status",d.ruined?"Overfilled. The solution is ruined. Start over; pouring some out also loses solute.":d.stage===0?"Measure V₁ and transfer it to the flask.":d.stage===2?"Diluted solution mixed. Moles of solute are conserved.":d.fill===1000?"The bottom of the meniscus is on the fill line. Stopper and invert to mix.":"Fill to the line. Use single drops near the line.");
@@ -139,7 +140,7 @@
   }
   on("stock",function(){selectStock();syncURL();},"change");on("dilute-reset",resetDilute);
   ["pipet","cylinder","dilute-flask"].forEach(function(id){on(id,function(){renderDilute();syncURL();},"change");});on("particle-toggle",renderDilute,"change");
-  on("dilute-transfer",function(){if(!$("cylinder").reportValidity()||!Number.isFinite(v1())||v1()<=0||v1()>=Number($("dilute-flask").value))return;d.stage=1;d.fill=Math.round(1000*v1()/Number($("dilute-flask").value));renderDilute();});
+  on("dilute-transfer",function(){if($("pipet").value==="cylinder"&&!$("cylinder").reportValidity())return;if(!Number.isFinite(v1())||v1()<=0||v1()>=Number($("dilute-flask").value)){put("dilute-status","Choose a V₁ that is greater than 0 and smaller than the flask volume.");return;}d.stage=1;d.fill=Math.round(1000*v1()/Number($("dilute-flask").value));renderDilute();});
   on("dilute-mix",function(){var digits=$("pipet").value==="cylinder"?M.sigFigs(f(v1(),1)):M.sigFigs(f(v1(),2));diluted=M.dilute(stock,v1(),Number($("dilute-flask").value),digits,M.sigFigs(M.FLASKS[$("dilute-flask").value]));diluted.step=diluteLog.length+1;diluted.sourceStep=stock.step||0;d.stage=2;diluteLog.push(Object.assign({},diluted));renderDilute();renderTable();animate("dilute-drawing","zsa-sl-invert");});
   on("serial-stock",function(){if(!diluted)return;addStock(diluted,t("Step {step}: {m} M {formula}",{step:diluted.step,m:diluted.displayed,formula:stock.id==="cuso4"?"CuSO₄":M.SOLUTES[stock.id].formula}));syncURL();say(t("The diluted solution is now the stock. Measure a new aliquot."));});
   var curveColors=["#1d4ed8","#b91c1c","#15803d","#9333b9","#9a4d00","#0f766e"];

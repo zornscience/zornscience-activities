@@ -140,6 +140,7 @@
   "Graduated cylinder, read to 0.1 mL": "Probeta graduada, lectura hasta 0.1 mL",
   "{m} M {formula}": "{m} M {formula}",
   "Measure V₁ and transfer it to the flask.": "Mide V₁ y transfiérelo al matraz.",
+  "Choose a V₁ that is greater than 0 and smaller than the flask volume.": "Elige un V₁ mayor que 0 y menor que el volumen del matraz.",
   "Diluted solution mixed. Moles of solute are conserved.": "La solución diluida está mezclada. Los moles de soluto se conservan.",
   "Moles before (mol)": "Moles antes (mol)",
   "Moles after (mol)": "Moles después (mol)",

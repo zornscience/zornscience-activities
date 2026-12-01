@@ -72,7 +72,13 @@
     return String(Number(n.toPrecision(5)));
   }
   function tickFormat(n, step) {
-    var precision = n === 0 ? 5 : Math.min(16, Math.max(5, Math.ceil(Math.log10(Math.abs(n) / step)) + 3));
+    if (n === 0) return "0";
+    // Enough digits that neighboring ticks never print the same: the digits left of the point plus the decimals the
+    // step itself needs (0.5 needs one, 2.5 needs one, 25 needs none).
+    var decimals = 0;
+    while (decimals < 15 && Math.abs(step * Math.pow(10, decimals) - Math.round(step * Math.pow(10, decimals))) > 1e-9 * Math.max(1, step * Math.pow(10, decimals))) decimals++;
+    var intDigits = Math.max(1, Math.floor(Math.log10(Math.abs(n))) + 1);
+    var precision = Math.min(21, Math.max(5, Math.ceil(Math.log10(Math.abs(n) / step)) + 3, intDigits + decimals));
     return String(Number(n.toPrecision(precision)));
   }
   function axis(values, zero) {

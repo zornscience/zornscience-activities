@@ -1,6 +1,8 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.7
+Version: 1.2.8
+
+Version 1.2.8 prints enough digits on x-axis and y-axis tick labels that neighboring ticks never repeat, for narrow ranges far from zero.
 
 Version 1.2.7 fixes two ways to lose or misread data. A tab inside a quoted value no longer decides the separator: it comes from tabs and commas outside quotes in the first record with something in it, so a comma-separated file whose quoted header holds a tab ("Time<tab>(seconds)","Temperature (C)") imports instead of failing with "Unexpected text after a quoted CSV value." And the EN / ES links now ask before the reload once anything has been entered (a value in the table, a label or text in the paste box), with a message that names the data ("the data you entered will be lost"), where the table used to empty without a warning.
 

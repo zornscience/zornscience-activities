@@ -109,3 +109,10 @@ test("blank lines do not change the separator or the line numbers in messages", 
   assert.match(message('"Time\n(s)",y\n1,2\n1e200,3'), /^Line 4: the x value is out of range\./);
   assert.match(message("\n1\t2\n\n3\tx"), /^Line 4: the y value is not a number\./);
 });
+
+test('tick labels stay distinct for a narrow range far from zero', () => {
+  const model = require('../../virtual-lab-graphing/model.js');
+  const axis = model.axis([1e15, 1e15 + 1, 1e15 + 2], false);
+  const labels = axis.ticks.map(tick => model.tickFormat(tick, axis.step));
+  assert.equal(new Set(labels).size, labels.length, labels.join(' '));
+});

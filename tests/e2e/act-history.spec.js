@@ -632,6 +632,56 @@ test("the full ACT is picked up in the section under way, or at the next section
   expect(saved[4].questions).toBe(131);
 });
 
+test("a full ACT section saved at its time limit ends on resume and moves to the next directions, with no error", async ({page, problems}) => {
+  var db = await fakeApi(page, {codes: history});
+  await go(page, null, "?codes=1", {seed: 5});
+  await page.getByRole("region", {name: "Full ACT"}).getByRole("button", {name: "Start the full ACT"}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "English");
+  await page.locator("fieldset label").first().click();
+  await hidePage(page);
+  await expect.poll(() => lastProgress(db) && lastProgress(db).progress.full && lastProgress(db).progress.full.section).toBeTruthy();
+  // The checkpoint was taken just after the section's time ran out (45 minutes for English).
+  var checkpoint = JSON.parse(JSON.stringify(lastProgress(db).progress));
+  checkpoint.full.section.elapsed = 45 * 60;
+  await go(page, null, "?codes=1", {seed: 6});
+  // After the old page has gone (its own saves came first), so the checkpoint is the one the code opens with.
+  db.codes.M9TQ4C.progress = checkpoint;
+  await page.getByRole("region", {name: "Full ACT"}).getByRole("button", {name: "Start the full ACT"}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await page.getByRole("button", {name: "Pick up where I left off"}).click();
+  // English is finished and saved as out of time; Math's directions are next, with no test toolbar yet.
+  await expect(page.getByRole("heading", {level: 1, name: "Math test directions"})).toBeFocused();
+  await expect(nav(page)).toBeHidden();
+  await expect(page.getByRole("timer")).toBeHidden();
+  await expect.poll(() => db.codes.M9TQ4C.attempts.filter((a) => a.mode === "fullact").map((a) => a.section)).toEqual(["english"]);
+  await startSection(page, "Math");
+  await expect(page.getByRole("heading", {level: 2, name: "Question 1 of 45"})).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test("repeated Enter in the class form makes one class set", async ({page, problems}) => {
+  void problems;
+  var release, held = new Promise((resolve) => { release = resolve; });
+  await fakeApi(page);
+  await go(page, "");
+  await page.getByRole("region", {name: "For teachers"}).getByRole("button", {name: "Make class codes"}).click();
+  var count = page.getByLabel("Number of students");
+  await count.fill("3");
+  var posts = 0;
+  await page.route(API + "/class-lists", async (route) => {
+    if (route.request().method() === "POST") { posts++; await held; }
+    await route.fallback();
+  });
+  await count.press("Enter");
+  await count.press("Enter");
+  await page.getByLabel("Class name (optional)").press("Enter");
+  await expect.poll(() => posts).toBeGreaterThan(0);
+  release();
+  await expect(page.getByRole("heading", {level: 2, name: "Your class set is ready: 3 codes and PINs"})).toBeVisible();
+  expect(posts).toBe(1);
+});
+
 test("starting over deletes the unfinished practice; progress that no longer fits the banks is not offered", async ({page, problems}) => {
   void problems;
   var codes = JSON.parse(JSON.stringify(history));

@@ -101,7 +101,14 @@
       else setup[id] = Number(value);
       if (id === "analyte" && unknown) drawUnknown();
       showSetup();
-      if (id === "indicator") { colorName = M.color(setup.indicator, pHnow()).name; redraw(); announce(M.indicatorText(setup.indicator)); return; }
+      if (id === "indicator") {
+        var cleared = endpoint !== null && endpoint.indicator !== setup.indicator;
+        // An endpoint was observed with one indicator, so it is not carried over to another.
+        if (cleared) { endpoint = null; $("endpoint-text").textContent = t("Endpoint cleared because the indicator changed. Record it again with this indicator."); }
+        colorName = M.color(setup.indicator, pHnow()).name; redraw();
+        announce(M.indicatorText(setup.indicator) + (cleared ? " " + $("endpoint-text").textContent : ""));
+        return;
+      }
       restart();
       announce(t("New titration: {setup}. The burette is full and nothing has been added.", {setup: setupText()}));
     });
@@ -399,7 +406,7 @@
   $("endpoint").addEventListener("click", function () {
     if (added === 0) { announce(t("Add titrant before you record an endpoint.")); $("endpoint-text").textContent = t("Add titrant before you record an endpoint."); return; }
     var p = pHnow();
-    endpoint = {v: added, pH: p, name: M.color(setup.indicator, p).name};
+    endpoint = {v: added, pH: p, name: M.color(setup.indicator, p).name, indicator: setup.indicator};
     var text = t(noColor() ? "Endpoint recorded at {v} mL (pH {pH})." : "Endpoint recorded at {v} mL (pH {pH}, {color}).", {v: M.fmt(added), pH: M.fmt(p), color: endpoint.name});
     $("endpoint-text").textContent = text;
     redraw();

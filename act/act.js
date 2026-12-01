@@ -715,6 +715,9 @@
   function beginSection(at) {
     S.begun = true;
     S.t0 = Date.now();
+    // A section resumed with no time left ends before any of its screen is built. Otherwise the first tick would end it
+    // and move S on to the next section, and the rest of this function would draw that section's unstarted state.
+    if (S.limit && elapsed() >= S.limit) { endSection(true); return; }
     S.qpanes = {};
     S.pwrap = node("div", "zsa-act-pwrap");
     S.pwrap.appendChild(node("div"));
@@ -2140,7 +2143,11 @@
     msg.setAttribute("role", "status");
     var result = box.appendChild(node("div", "zsa-act-class-result"));
     box.appendChild(node("div", "zsa-act-row zsa-act-homerow")).appendChild(button(ui.home, "", function () { home(true); }));
+    // One class set per intended request: Enter in either field calls make() directly, so the guard is here and not only
+    // on the button.
+    var making = false;
     function make() {
+      if (making) return;
       var n = Number(countIn.value);
       countIn.removeAttribute("aria-invalid");
       if (!/^\d+$/.test(countIn.value.trim()) || n < 1 || n > max) {
@@ -2149,9 +2156,11 @@
         countIn.focus();
         return;
       }
+      making = true;
       makeBtn.disabled = true;
       msg.textContent = fill(ui.classMaking, {n: n});
       api("class", null, {count: n, name: nameIn.value.trim()}, function (err, res) {
+        making = false;
         if (!app.contains(box)) return;
         makeBtn.disabled = false;
         if (err) {
