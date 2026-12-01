@@ -5,6 +5,9 @@
 
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'HOUR_IN_SECONDS', 3600 );
+if ( ! defined( 'MINUTE_IN_SECONDS' ) ) {
+	define( 'MINUTE_IN_SECONDS', 60 );
+}
 define( 'DAY_IN_SECONDS', 86400 );
 define( 'ARRAY_A', 'ARRAY_A' );
 
@@ -547,6 +550,30 @@ foreach ( $list as $r ) {
 check( 403 === status( open_code( $list[0]['code'], $list[1]['pin'] === $list[0]['pin'] ? $wrong : $list[1]['pin'] ) ), "a classmate's PIN does not open a code" );
 update_option( 'zsa_act_settings', array() );
 check( 201 === status( class_set( array( 'count' => '3', 'name' => array( 'x' ) ) ) ), 'a count as digits is fine, and a strange name is ignored' );
+
+// A request id (ACT Practice 1.11.6): the same id gets the same set back, with the same PINs, without making or counting
+// another and without using the hourly limit; a different id makes a new set; one still being made is 409.
+reset_limits();
+$before = code_count();
+$st     = zsa_act_stats();
+$first  = class_set( array( 'count' => 3, 'name' => 'Period 5', 'request' => 'b7f3c1d2e4a5968778695a4b3c2d1e0f' ) );
+check( 201 === status( $first ) && false === $first->data['again'], 'a class set with a request id is made' );
+for ( $i = 0; $i < 6; $i++ ) {
+	$again = class_set( array( 'count' => 3, 'name' => 'Period 5', 'request' => 'b7f3c1d2e4a5968778695a4b3c2d1e0f' ) );
+	check( 200 === status( $again ) && true === $again->data['again'] && $again->data['codes'] === $first->data['codes'], "the same request id gets the same set back ($i)" );
+}
+check( $again->data['csv'] === $first->data['csv'] && $again->data['file'] === $first->data['file'], 'with the same CSV and file name' );
+check( $before + 3 === code_count() && $st['class'] + 3 === zsa_act_stats()['class'] && $st['lists'] + 1 === zsa_act_stats()['lists'], 'and nothing more is made or counted' );
+check( 201 === status( class_set( array( 'count' => 3, 'request' => 'a0000000000000000000000000000001' ) ) ), 'a new request id makes a new set, and the hourly limit was not used up by the retries' );
+check( $before + 6 === code_count(), 'a second set of 3' );
+$key = 'zsa_act_cls_' . substr( hash_hmac( 'sha256', 'c0000000000000000000000000000002', wp_salt( 'nonce' ) ), 0, 32 );
+set_transient( $key, 'making' );
+$r = class_set( array( 'count' => 3, 'request' => 'c0000000000000000000000000000002' ) );
+check( 409 === status( $r ) && 'zsa_act_making' === $r->code && $before + 6 === code_count(), 'a set still being made under the same id is 409 and makes nothing' );
+zsa_act_delete_code( $first->data['codes'][1]['code'] );
+check( 201 === status( class_set( array( 'count' => 3, 'request' => 'b7f3c1d2e4a5968778695a4b3c2d1e0f' ) ) ), 'once a code of the set is gone, the id makes a new set' );
+check( 201 === status( class_set( array( 'count' => 1, 'request' => 'short' ) ) ), 'a malformed request id is ignored' );
+reset_limits();
 
 // Limits, so no one can make codes without end: class sets per hour from one network address, then the site-wide
 // limit for 24 hours (for class sets and students' own codes alike). Refused requests make nothing.

@@ -457,7 +457,7 @@ test("teachers make a class set: the codes and PINs, a PDF to print and a CSV fi
   await page.getByLabel("Class name (optional)").press("Enter");
   var ready = page.getByRole("heading", {level: 2, name: "Your class set is ready: 3 codes and PINs"});
   await expect(ready).toBeFocused();
-  expect(db.calls.map((c) => [c.method, c.path, c.query, c.body, c.cookie])).toEqual([["POST", "/class-lists", "", {count: 3, name: "Period 3 Chemistry"}, ""]]);
+  expect(db.calls.map((c) => [c.method, c.path, c.query, c.body, c.cookie])).toEqual([["POST", "/class-lists", "", {count: 3, name: "Period 3 Chemistry", request: expect.stringMatching(/^[0-9a-f]{32}$/)}, ""]]);
   await expect(page.getByLabel("Number of students")).toBeHidden();
   await expect(page.getByText("Download the PDF and the CSV file now. The PINs will not be shown again after you leave this page.")).toBeVisible();
   var tbl = page.getByRole("table", {name: "Codes and PINs for this class"});
@@ -505,6 +505,51 @@ test("class set limits and failures say what to do, and nothing is offered", asy
   }
   await expect(page.getByRole("button", {name: "Download PDF to print"})).toHaveCount(0);
   allowFailedRequests(problems, [400, 429, 503]);
+});
+
+// From ACT Practice 1.11.6: Enter pressed again while a class set is on its way sends nothing more (the button was
+// already disabled, but Enter in a box called the request directly, and each request made and counted a set). Each
+// request carries an id for the set the teacher means: a retry after a lost answer sends the same id, so the plugin
+// can hand back the set it already made; a refused request, a new count or a new name gets a new id.
+test("class sets: Enter pressed again while one is on its way sends one request, and a retry after a lost answer keeps its id", async ({page, problems}) => {
+  var replies = ["abort", {status: 429, code: "zsa_act_busy"}];
+  var db = await fakeApi(page, {fail: (call) => call.path === "/class-lists" && call.body.count === 2 ? replies.shift() || null : null});
+  var release, held = new Promise((r) => { release = r; });
+  await page.route(API + "/class-lists", async (route) => {
+    if (route.request().method() === "POST" && JSON.parse(route.request().postData()).count === 3) await held;
+    await route.fallback();
+  });
+  await go(page, "teachers");
+  var count = page.getByLabel("Number of students"), name = page.getByLabel("Class name (optional)");
+  var make = page.getByRole("button", {name: "Make class codes"}), msg = page.getByRole("status");
+  var sent = () => db.calls.filter((c) => c.path === "/class-lists").map((c) => c.body);
+  await count.fill("3");
+  await count.press("Enter");
+  await expect(make).toBeDisabled();
+  await count.press("Enter");
+  await count.press("Enter");
+  await name.press("Enter");
+  await make.click({force: true});
+  release();
+  await expect(page.getByRole("heading", {level: 2, name: "Your class set is ready: 3 codes and PINs"})).toBeFocused();
+  await page.waitForTimeout(300);
+  expect(sent().length).toBe(1);
+  await expect(page.getByRole("button", {name: "Download PDF to print"})).toHaveCount(1);
+  // A new form: a lost answer, then the retry with the same id; a refusal, then a new id.
+  await page.getByRole("button", {name: "Make another class set"}).click();
+  await page.getByLabel("Number of students").fill("2");
+  await make.click();
+  await expect(msg).toHaveText("Class codes are not working right now. Try again later.");
+  await make.click();
+  await expect(msg).toHaveText("This network has made as many class sets as it can for now. Try again in an hour.");
+  await make.click();
+  await expect(page.getByRole("heading", {level: 2, name: "Your class set is ready: 2 codes and PINs"})).toBeFocused();
+  var ids = sent().map((b) => b.request);
+  expect(ids.length).toBe(4);
+  expect(ids[1]).not.toBe(ids[0]);
+  expect(ids[2]).toBe(ids[1]);
+  expect(ids[3]).not.toBe(ids[2]);
+  allowFailedRequests(problems, [429]);
 });
 
 test("with codes off there is no class set page", async ({page, problems}) => {
@@ -630,6 +675,64 @@ test("the full ACT is picked up in the section under way, or at the next section
   var saved = db.codes.M9TQ4C.attempts.filter((a) => a.mode === "fullact");
   expect(saved.map((a) => a.section)).toEqual(["english", "math", "reading", "science", "composite"]);
   expect(saved[4].questions).toBe(131);
+});
+
+// From ACT Practice 1.11.6 a practice saved at its time limit is ended when it is picked up, before the section's
+// screen and clock are built. Before, the first clock tick ended it and went on to the next section, and the page then
+// drew a question of the finished section over the next section's directions (an error, and the toolbar showing).
+test("a practice picked up with 0:00 left ends that section first: the next directions, the break, or the report", async ({page, problems}) => {
+  test.setTimeout(90000);
+  void problems;
+  var db = await fakeApi(page, {codes: history});
+  await go(page, null, "?codes=1", {seed: 5});
+  await page.getByRole("region", {name: "Full ACT"}).getByRole("button", {name: "Start the full ACT"}).click();
+  await enter(page, "M9TQ4C", "0072");
+  await startSection(page, "English");
+  await page.locator("fieldset label").first().click();
+  await hidePage(page);
+  await expect.poll(() => lastProgress(db) && lastProgress(db).progress.full && lastProgress(db).progress.full.section && Object.keys(lastProgress(db).progress.full.section.answers).length).toBe(1);
+  var full = JSON.parse(JSON.stringify(lastProgress(db).progress.full));
+  var english = Object.assign({}, full.section, {elapsed: 99999});
+  function sectionOf(key) { return {key: key, mode: "full", units: full.sets[key], answers: {}, flags: [], cur: 0, elapsed: 99999, warned: true, timeUp: false}; }
+  async function pickUp(progress, seed) {
+    // Seeded after the last page is gone, so its own save on the way out cannot replace it.
+    await page.goto("about:blank");
+    db.codes.M9TQ4C.progress = progress;
+    db.codes.M9TQ4C.session = "";
+    await go(page, null, "?codes=1", {seed: seed});
+    await page.getByRole("region", {name: "Full ACT"}).getByRole("button", {name: "Start the full ACT"}).click();
+    await enter(page, "M9TQ4C", "0072");
+    await expect(page.getByText(/with 0:00 left\.$/)).toBeVisible();
+    await page.getByRole("button", {name: "Pick up where I left off"}).click();
+  }
+  // English at its limit: Math's directions, with nothing of English left on screen.
+  await pickUp({v: 1, full: Object.assign({}, full, {section: english, next: 0})}, 6);
+  await expect(page.getByRole("heading", {level: 1, name: "Math test directions"})).toBeFocused();
+  await expect(page.getByText("Time ran out on the English section.", {exact: false})).toBeVisible();
+  await expect(nav(page)).toHaveCount(0);
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await expect.poll(() => lastProgress(db).progress.full.done.length).toBe(1);
+  expect(lastProgress(db).progress.full).toMatchObject({next: 1, section: null});
+  await startSection(page, "Math");
+  await expect(page.getByRole("heading", {level: 2, name: "Question 1 of 45"})).toBeFocused();
+  await expect(page.getByRole("timer")).toHaveText(/^Time left (50:00|49:5\d)$/);
+  // Math at its limit: the break.
+  var englishDone = Object.assign({}, english, {timeUp: true});
+  await pickUp({v: 1, full: Object.assign({}, full, {done: [englishDone], section: sectionOf("math"), next: 1})}, 7);
+  await expect(page.getByRole("heading", {level: 1, name: "Break"})).toBeFocused();
+  await expect(nav(page)).toHaveCount(0);
+  // Science, the last section, at its limit: the score report.
+  var done = [englishDone].concat(["math", "reading"].map((k) => Object.assign(sectionOf(k), {timeUp: true})));
+  await pickUp({v: 1, full: Object.assign({}, full, {done: done, section: sectionOf("science"), next: 3})}, 8);
+  await expect(page.getByRole("heading", {level: 1, name: "Full ACT score report"})).toBeFocused();
+  await expect(nav(page)).toHaveCount(0);
+  await expect.poll(() => lastProgress(db).progress).toBe(null);
+  // One section practice at its limit: its results.
+  await pickUp({v: 1, section: Object.assign(sectionOf("math"), {mode: "full"})}, 9);
+  await expect(page.getByRole("heading", {level: 1, name: "Score report"})).toBeFocused();
+  await expect(page.getByText("Time is up.", {exact: false})).toBeVisible();
+  await expect(nav(page)).toHaveCount(0);
+  await expect.poll(() => lastProgress(db).progress).toBe(null);
 });
 
 test("starting over deletes the unfinished practice; progress that no longer fits the banks is not offered", async ({page, problems}) => {
