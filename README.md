@@ -162,6 +162,7 @@ How it stays correct:
 - A download that does not match its sum is not stored, so a deploy still spreading never leaves a mixed version in the cache.
 - A deploy changes `sw.js`, so the browser installs the new worker on the next online visit. It refreshes each bundle the browser had kept (only changed bundles download again) and then removes the old caches. Cache first means the page open at that moment came from the old cache, so a change shows from the following visit.
 - The worker never touches another origin, so the ACT practice history calls to zornscience.org pass straight through.
+- A page shown in a frame (embedded in a zornscience.org lesson, `?embed=1`) does not register the worker: it could only work offline if the host page did, and browsers keep a framed site's storage separate.
 
 To turn offline use off, publish an `sw.js` whose install calls `self.registration.unregister()` and whose activate deletes the `zsa-offline-` caches; removing `sw.js` alone leaves installed workers serving their caches.
 

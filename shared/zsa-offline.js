@@ -4,10 +4,12 @@
 // manifest-es.json while the page is in Spanish (<html lang> es-MX, which can change in place), manifest.json
 // otherwise. The page looks and works the same without it: where service workers are off (a private window, blocked
 // storage, a sandboxed frame, file://), nothing happens.
+// A page shown in a frame (embedded in a zornscience.org lesson) registers nothing: it could only work offline if
+// the host page did, and browsers keep a framed site's storage apart, so it would only store a second copy.
 (function () {
   "use strict";
   var script = document.currentScript;
-  if (!script || !navigator.serviceWorker) return;
+  if (!script || !navigator.serviceWorker || window.self !== window.top) return;
   var root = new URL("../", script.src);
   var link = document.querySelector('link[rel="manifest"]');
   if (link) {

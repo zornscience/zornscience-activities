@@ -345,7 +345,9 @@ test("the page script registers the worker at the site root, asks it to store th
     var nav = opts.noWorker ? {} : {serviceWorker: {
       register: function (url, o) { registered.push([url, o.scope]); return opts.reject ? Promise.reject(new Error("blocked")) : Promise.resolve(); },
       ready: Promise.resolve({active: {postMessage: function (m) { posted.push(m); }}})}};
-    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL,
+    var win = {};
+    win.self = win; win.top = opts.framed ? {} : win;
+    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL, window: win,
       MutationObserver: function (fn) { this.observe = function () { observers.push(fn); }; }});
     vm.runInContext(src, ctx);
     return {registered: registered, link: link, doc: doc, observers: observers, posted: posted};
@@ -361,5 +363,10 @@ test("the page script registers the worker at the site root, asks it to store th
   es.doc.documentElement.lang = "en"; es.observers.forEach(function (fn) { fn(); });
   assert.equal(es.link.href, "https://activities.zornscience.org/manifest.json");
   assert.deepEqual(run("en", {noWorker: true}).registered, []);
+  // In a frame (embedded in a lesson) it registers nothing: offline there would need the host page offline too.
+  var framed = run("en", {framed: true});
+  assert.deepEqual(framed.registered, []);
+  await new Promise(function (resolve) { setTimeout(resolve, 0); });
+  assert.deepEqual(framed.posted, []);
   assert.doesNotThrow(function () { run("en", {reject: true}); });
 });
