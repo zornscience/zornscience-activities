@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - name: PHP extensions needed by the plugin tests
         run: |
-          for m in ctype iconv pdo pdo_sqlite; do
+          for m in ctype iconv mbstring pdo pdo_sqlite; do
             php -m | grep -ixq "$m" || { echo "Missing PHP extension: $m"; exit 1; }
           done
       - run: npm run test:unit
