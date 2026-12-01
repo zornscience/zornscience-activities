@@ -168,3 +168,35 @@ test('each subject loads its own questions the first time it is chosen, and a fa
   expect(banks).toEqual(['bank-math.js', 'bank-science.js', 'bank-science.js']);
   expect(errors).toEqual([]);
 });
+// From 1.2.5 a bank that never arrives counts as failed after 20 seconds: the page said "Loading Math questions…"
+// for good, and choosing Math again sent nothing. The page clock is moved on instead of waiting.
+test('a subject whose questions never arrive gives up after 20 seconds, can be chosen again, and a late answer is ignored', async ({page}) => {
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  const banks = [];
+  page.on('request', r => { const m = r.url().match(/\/act-question-generator\/(bank[^/?]*\.js)/); if (m) banks.push(m[1]); });
+  let release, held = new Promise(r => { release = r; }), first = true;
+  await page.route('**/act-question-generator/bank-math.js*', async route => {
+    if (first) { first = false; await held; try { await route.abort(); } catch (e) { /* the page stopped waiting */ } return; }
+    await route.continue();
+  });
+  await page.clock.install();
+  await page.goto('/act-question-generator/');
+  await page.locator('[data-subject="math"]').click();
+  await expect(page.locator('#session-status')).toHaveText('Loading Math questions…');
+  await page.clock.runFor(10000);
+  await expect(page.locator('#session-status')).toHaveText('Loading Math questions…');
+  await page.clock.runFor(15000);
+  await expect(page.locator('#session-status')).toHaveText('The Math questions could not load. Check your connection and choose Math again.');
+  await expect(page.locator('[data-subject="math"]')).toHaveAttribute('aria-pressed', 'false');
+  // Chosen again: a new request, which works.
+  await page.locator('[data-subject="math"]').click();
+  await expect(page.locator('#subject-label')).toHaveText('Math');
+  await expect(page.locator('#progress')).toHaveText('1 of 400 seen');
+  expect(banks).toEqual(['bank-math.js', 'bank-math.js']);
+  // The stalled request finally fails: nothing changes.
+  release();
+  await page.clock.runFor(1000);
+  await expect(page.locator('#progress')).toHaveText('1 of 400 seen');
+  await expect(page.locator('#subject-label')).toHaveText('Math');
+  expect(errors).toEqual([]);
+});

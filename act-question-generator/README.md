@@ -1,6 +1,8 @@
 # ACT Question Generator
 
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5 gives a subject's question file 20 seconds to arrive. On a stalled connection the page used to say "Loading Math questions…" for good, and choosing Math again sent nothing. Now, after 20 seconds, it says the questions could not load and to choose the subject again; choosing it again asks for the file again (at its own address, `&try=2`, so the browser does not hold it behind the stalled request), and a late answer from the stalled request is ignored.
 
 Version 1.2.4 loads one subject's questions at a time. The bank was one 913 KB file (55 KB compressed) with all three subjects, loaded before the page could be used. `tools/build-bank.py` now writes `bank-english.js`, `bank-math.js` and `bank-science.js` without indentation (123 to 360 KB each, 16 to 19 KB compressed), and the page loads a subject's file the first time that subject is chosen. If it cannot load, the page says so and the subject can be chosen again. The questions, choices, answers and order are exactly the same. For Node, `tools/bank.js` joins the three files.
 

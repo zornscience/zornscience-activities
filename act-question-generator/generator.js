@@ -9,21 +9,32 @@
   var deck = createDeck(bank);
   var version = document.querySelector('meta[name="zsa-version"]').getAttribute('content');
   // done(ok) runs at once if the subject is already here, or when its file has loaded (ok false if it could not).
+  // A file that has not arrived in LOAD_MS counts as failed, so a stalled connection never leaves the page loading for
+  // good: the subject can be chosen again, which asks for the file again, and the stalled request's late answer (or
+  // error) is ignored.
+  // A retry uses its own address (&try=2, 3, ...): the browser would otherwise hold it behind the stalled request for
+  // the same file.
+  var LOAD_MS = 20000, tries = {};
   function load(name, done) {
     if (bank[name]) { done(true); return; }
     if (loading[name]) { loading[name].push(done); return; }
     loading[name] = [done];
-    var script = document.createElement('script');
-    function finish() {
-      root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: receive}}));
+    var script = document.createElement('script'), over = false;
+    function finish(loaded) {
+      if (over) return;
+      over = true;
+      clearTimeout(timer);
+      if (loaded) root.dispatchEvent(new CustomEvent("zsa-generator-bank", {detail: {receive: receive}}));
       script.remove();
       var waiting = loading[name];
       delete loading[name];
       waiting.forEach(function (callback) { callback(!!bank[name]); });
     }
-    script.addEventListener('load', finish);
-    script.addEventListener('error', finish);
-    script.src = 'bank-' + name + '.js?v=' + version;
+    var timer = setTimeout(function () { finish(false); }, LOAD_MS);
+    script.addEventListener('load', function () { finish(true); });
+    script.addEventListener('error', function () { finish(false); });
+    tries[name] = (tries[name] || 0) + 1;
+    script.src = 'bank-' + name + '.js?v=' + version + (tries[name] > 1 ? '&try=' + tries[name] : '');
     document.head.appendChild(script);
   }
   var subject = null, current = null, selected = null, revealed = false;
