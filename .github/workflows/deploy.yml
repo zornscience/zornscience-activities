@@ -7,9 +7,17 @@ name: Deploy site
 #
 # Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions". The custom domain stays as it is.
 # Actions are pinned to commit SHAs (tag shown in the comment), as in test.yml.
+#
+# Deploys only tested code: it starts when the Tests workflow (test.yml) finishes for a push to main, and only if every
+# unit and browser test passed. It builds the exact commit those tests ran on, and skips it when main has already moved
+# on, because the newer commit's own test run will deploy that one (so an older run that finishes late never replaces a
+# newer site). Running it by hand from the Actions tab deploys the current main without waiting for tests: that is the
+# way to republish, or to deploy in an emergency.
 
 on:
-  push:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -24,23 +32,48 @@ concurrency:
 jobs:
   build:
     name: Build the site folder
+    # A by-hand run, or a Tests run for a push to main that passed. Tests runs for pull requests never deploy.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      current: ${{ steps.current.outputs.current }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          # The commit the tests ran on (a by-hand run uses main as it is now).
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
+      - name: Still the newest commit on main
+        id: current
+        env:
+          TESTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ -z "$TESTED" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch --quiet --depth=1 origin "+refs/heads/main:refs/remotes/origin/main"
+          MAIN=$(git rev-parse origin/main)
+          if [ "$MAIN" = "$TESTED" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::main is now at $MAIN, newer than the tested $TESTED. Its own test run deploys it, so this run publishes nothing."
+          fi
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
-      - run: node tools/build-site.js _site
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - if: steps.current.outputs.current == 'true'
+        run: node tools/build-site.js _site
+      - if: steps.current.outputs.current == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: needs.build.outputs.current == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
