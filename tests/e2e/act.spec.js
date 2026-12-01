@@ -17,8 +17,24 @@ var byTitle = {};
 data.passages.forEach((p) => { byTitle[p.title] = p; });
 var plain = (s) => s.replace(/<\/?(sub|sup|em|strong)>/g, "");
 
+// Pages whose clock go() paused. axe-core waits on setTimeout, so audit() lets such a clock run while axe works.
+var pausedClock = new WeakSet();
+async function pauseClock(page) {
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  // A real-time sync already under way when the clock pauses finishes on the next real timer turn. Let it finish now,
+  // not after the test's next jump, which it would undo.
+  await page.waitForTimeout(250);
+}
 async function go(page, seed, opts) {
-  if (opts && opts.clock) await page.clock.install();
+  if (opts && opts.clock) {
+    // The clock is paused before the page loads, so only the test moves time. A running clock can lose a jump in
+    // Playwright 1.56: its real-time sync waits a real setTimeout after each timer it fires, and when it finishes after
+    // a fastForward it sets the clock back to before the jump. The section timer then shows the old time and its next
+    // tick is a whole jump away, so the 5 minute notice or the end of the section never comes.
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 60 * 1000));
+    pausedClock.add(page);
+  }
   if (seed !== undefined) await page.addInitScript(seedRandom, seed);
   // A new load each time: going to the same address with only a #section would not reload the page.
   if (page.url() !== "about:blank") await page.goto("about:blank");
@@ -76,8 +92,10 @@ async function endSection(page) {
   await expect(page.getByRole("heading", {level: 1, name: "Score report"})).toBeFocused();
 }
 async function audit(page, label) {
+  if (pausedClock.has(page)) await page.clock.resume();
   await page.evaluate(AXE);
   var result = await page.evaluate(() => window.axe.run(document, {runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]}}));
+  if (pausedClock.has(page)) await pauseClock(page);
   expect(result.violations.map((v) => label + ": " + v.id + " " + v.nodes.map((n) => n.target.join(" ")).join(", "))).toEqual([]);
 }
 
