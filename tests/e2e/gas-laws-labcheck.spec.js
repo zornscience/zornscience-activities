@@ -246,6 +246,10 @@ test("the EN / ES toggle rebuilds the Lab check in the new language and keeps th
   await expect(page.locator(".zsa-labcheck")).toHaveCount(1);
   await expect(lc(page)).toHaveAttribute("open", "");
   await expect(lc(page).locator("summary")).toContainText("Comprobación del laboratorio");
+  // The check stays on the question the student was on (the second), not back at the first.
+  await expect(lc(page).locator(".zsa-labcheck-progress")).toHaveText("Pregunta 2 de 5");
+  await expect(lc(page).locator("h2")).toHaveText("Ley de Charles y kelvin");
+  await lc(page).getByRole("button", {name: "Anterior", exact: true}).click();
   await expect(lc(page).locator("h2")).toHaveText("Ley de Boyle");
   await expect(lc(page).locator("legend")).toHaveText("Escribe 4 en la casilla Presión P y presiona Enter. ¿Qué muestra la lectura de V, en L?");
   // The lab keeps the law and the values the student typed.
@@ -257,7 +261,9 @@ test("the EN / ES toggle rebuilds the Lab check in the new language and keeps th
   await expect(page.locator(".zsa-labcheck")).toHaveCount(1);
   await expect(lc(page).locator("summary")).toContainText("Lab check");
   await expect(lc(page).locator("h2")).toHaveText("Boyle's law");
-  await expect(lc(page).locator(".zsa-labcheck-feedback")).toHaveText("");
+  // The wrong answer already tried is still there, with its feedback now in English.
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Try again.");
+  await expect(lc(page).locator(".zsa-labcheck-progress")).toHaveText("Question 1 of 5");
   await expect(page.locator("#law")).toHaveValue("charles");
   await finish(page);
 });

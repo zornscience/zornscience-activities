@@ -5,6 +5,10 @@ name: Deploy site
 # plugins and notes stay in the repository and are never served. The build fails, and nothing is published, if a page
 # refers to a file that would not be published.
 #
+# Nothing is published unless the unit and browser tests (test.yml) pass on this exact revision, and a short browser
+# check of the built site (tools/smoke-site.js: the catalog and its links, an activity inside a lesson frame, and a
+# question bank loaded on demand) passes on the folder that would be published. A failed run leaves the site as it was.
+#
 # Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions". The custom domain stays as it is.
 # Actions are pinned to commit SHAs (tag shown in the comment), as in test.yml.
 
@@ -22,10 +26,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    name: Tests
+    uses: ./.github/workflows/test.yml
+
   build:
     name: Build the site folder
+    needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -33,7 +42,12 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
+          cache: npm
       - run: node tools/build-site.js _site
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Smoke check of the built site
+        run: node tools/smoke-site.js _site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
