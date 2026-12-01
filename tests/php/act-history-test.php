@@ -81,6 +81,8 @@ class Fake_Wpdb {
 	function get_charset_collate() { return ''; }
 	function __construct() { $this->pdo = new PDO( 'sqlite::memory:' ); $this->pdo->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION ); }
 	function prepare( $sql, ...$args ) {
+		// Like WordPress, the values can also come as one array.
+		if ( 1 === count( $args ) && is_array( $args[0] ) ) { $args = $args[0]; }
 		$i = 0;
 		return preg_replace_callback( '/%[sd]/', function ( $m ) use ( &$i, $args ) {
 			$v = $args[ $i++ ];
@@ -91,7 +93,8 @@ class Fake_Wpdb {
 	function get_results( $sql, $out ) { return $this->pdo->query( $sql )->fetchAll( PDO::FETCH_ASSOC ); }
 	function get_col( $sql ) { return $this->pdo->query( $sql )->fetchAll( PDO::FETCH_COLUMN, 0 ); }
 	function get_var( $sql ) { return $this->pdo->query( $sql )->fetchColumn(); }
-	function query( $sql ) { return $this->pdo->exec( $sql ); }
+	// Like wpdb, a failed statement returns false.
+	function query( $sql ) { try { return $this->pdo->exec( $sql ); } catch ( PDOException $e ) { return false; } }
 	function insert( $table, $data, $formats = null ) {
 		$cols = array_keys( $data );
 		$st = $this->pdo->prepare( "INSERT INTO $table (" . implode( ',', $cols ) . ') VALUES (' . implode( ',', array_fill( 0, count( $cols ), '?' ) ) . ')' );
@@ -114,8 +117,8 @@ class Fake_Wpdb {
 	}
 }
 $GLOBALS['wpdb'] = new Fake_Wpdb();
-$GLOBALS['wpdb']->query( "CREATE TABLE wp_zsa_act_codes (code TEXT PRIMARY KEY, created_at TEXT NOT NULL, last_used TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pin_hash TEXT NOT NULL DEFAULT '', pin_box TEXT NOT NULL DEFAULT '', kind INTEGER NOT NULL DEFAULT 0, progress TEXT, progress_at TEXT)" );
-$GLOBALS['wpdb']->query( 'CREATE TABLE wp_zsa_act_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, created_at TEXT NOT NULL, section TEXT NOT NULL, mode TEXT NOT NULL, questions INTEGER NOT NULL, correct INTEGER NOT NULL, score INTEGER, score_low INTEGER, score_high INTEGER, seconds INTEGER NOT NULL DEFAULT 0)' );
+$GLOBALS['wpdb']->query( "CREATE TABLE wp_zsa_act_codes (code TEXT PRIMARY KEY, created_at TEXT NOT NULL, last_used TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pin_hash TEXT NOT NULL DEFAULT '', pin_box TEXT NOT NULL DEFAULT '', kind INTEGER NOT NULL DEFAULT 0, progress TEXT, progress_at TEXT, progress_session TEXT NOT NULL DEFAULT '', progress_seq INTEGER NOT NULL DEFAULT 0)" );
+$GLOBALS['wpdb']->query( 'CREATE TABLE wp_zsa_act_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, created_at TEXT NOT NULL, section TEXT NOT NULL, mode TEXT NOT NULL, questions INTEGER NOT NULL, correct INTEGER NOT NULL, score INTEGER, score_low INTEGER, score_high INTEGER, seconds INTEGER NOT NULL DEFAULT 0, client_id TEXT)' );
 
 require dirname( __DIR__, 2 ) . '/wordpress/zornscience-act-history/zornscience-act-history.php';
 
@@ -258,6 +261,84 @@ check( 429 === status( progress_to( $code, $pin, $mid ) ), 'the third in an hour
 check( 201 === status( save_to( $code, $pin, $good ) ), 'saving a score is not affected' );
 update_option( 'zsa_act_settings', array() );
 progress_to( $code, $pin, null );
+
+// Ordered saves: session is one page load, seq counts its saves. An older save of the same page that arrives late is
+// not applied (it once replaced newer answers, or undid a clear); a save from another page load always is.
+reset_limits();
+function ordered( $code, $pin, $progress, $session, $seq ) {
+	return zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), array( 'pin' => $pin, 'progress' => $progress, 'session' => $session, 'seq' => $seq ) ) );
+}
+function saved_progress( $code, $pin ) { $p = open_code( $code, $pin )->data['progress']; if ( is_array( $p ) ) { unset( $p['saved'] ); } return $p; }
+$newer = $mid;
+$newer['section']['cur'] = 3;
+$newer['section']['answers'] = array( '1' => 2, '2' => 0, '3' => 1 );
+$r = ordered( $code, $pin, $mid, 'pageAAAA1111', 1 );
+check( 200 === status( $r ) && true === $r->data['saved'], 'an ordered save is applied' );
+check( true === ordered( $code, $pin, $newer, 'pageAAAA1111', 3 )->data['saved'] && $newer === saved_progress( $code, $pin ), 'a newer save replaces it' );
+$r = ordered( $code, $pin, $mid, 'pageAAAA1111', 2 );
+check( 200 === status( $r ) && false === $r->data['saved'] && true === $r->data['stale'], 'an older save of the same page that arrives late is not applied' );
+check( $newer === saved_progress( $code, $pin ), 'the newer progress is kept' );
+check( false === ordered( $code, $pin, $newer, 'pageAAAA1111', 3 )->data['saved'], 'the same save number again is not applied' );
+check( 200 === status( ordered( $code, $pin, null, 'pageAAAA1111', 4 ) ) && null === saved_progress( $code, $pin ), 'a clear is an ordered save too' );
+check( true === ordered( $code, $pin, $newer, 'pageAAAA1111', 3 )->data['stale'] && null === saved_progress( $code, $pin ), 'a late save cannot undo a clear' );
+check( true === ordered( $code, $pin, $mid, 'pageBBBB2222', 1 )->data['saved'] && $mid === saved_progress( $code, $pin ), 'another page load (tab or device) is applied: the latest save wins' );
+check( true === ordered( $code, $pin, $newer, 'pageAAAA1111', 5 )->data['saved'] && $newer === saved_progress( $code, $pin ), 'and the first page again after it' );
+check( true === progress_to( $code, $pin, $mid )->data['saved'] && $mid === saved_progress( $code, $pin ), 'a save without session and seq (an older page) is applied' );
+check( true === ordered( $code, $pin, $newer, 'pageAAAA1111', 1 )->data['saved'], 'after it, any ordered save is applied' );
+reset_limits();
+foreach ( array(
+	'a short session id'       => array( 'abc', 1 ),
+	'a session id with dashes' => array( 'page-AAAA-11', 1 ),
+	'no save number'           => array( 'pageAAAA1111', null ),
+	'save number 0'            => array( 'pageAAAA1111', 0 ),
+	'save number as text'      => array( 'pageAAAA1111', '7' ),
+) as $why => $o ) {
+	$body = array( 'pin' => $pin, 'progress' => $mid, 'session' => $o[0] );
+	if ( null !== $o[1] ) { $body['seq'] = $o[1]; }
+	check( 400 === status( zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), $body ) ) ), "refuses ordering: $why" );
+}
+// A database error is reported, not taken as saved.
+$GLOBALS['wpdb']->query( "CREATE TRIGGER fail_seq BEFORE UPDATE ON wp_zsa_act_codes WHEN NEW.progress_seq = 99 BEGIN SELECT RAISE(ABORT, 'no'); END" );
+check( 500 === status( ordered( $code, $pin, $mid, 'pageCCCC3333', 99 ) ), 'a failed progress write is a 500' );
+$GLOBALS['wpdb']->query( 'DROP TRIGGER fail_seq' );
+progress_to( $code, $pin, null );
+
+// Pending results: a finished result whose save the page has not had confirmed rides in the progress, alone or with
+// the next section, until the page sends it again.
+reset_limits();
+$one = array( 'id' => 'resAAAA1111', 'attempt' => $good );
+check( true === progress_to( $code, $pin, array( 'v' => 1, 'pending' => array( $one ) ) )->data['saved'], 'progress with only a pending result saves' );
+check( array( 'v' => 1, 'pending' => array( $one ) ) === saved_progress( $code, $pin ), 'and comes back when the code is opened' );
+check( true === progress_to( $code, $pin, array_merge( $mid, array( 'pending' => array( $one, array( 'id' => 'resBBBB2222', 'attempt' => $good ) ) ) ) )->data['saved'], 'a section and pending results save together' );
+reset_limits();
+$bad_pending = array(
+	'an empty list'         => array( 'v' => 1, 'pending' => array() ),
+	'not a list'            => array( 'v' => 1, 'pending' => array( 'a' => $one ) ),
+	'a short id'            => array( 'v' => 1, 'pending' => array( array( 'id' => 'r1', 'attempt' => $good ) ) ),
+	'a bad attempt'         => array( 'v' => 1, 'pending' => array( array( 'id' => 'resAAAA1111', 'attempt' => array_merge( $good, array( 'section' => 'art' ) ) ) ) ),
+	'an extra key'          => array( 'v' => 1, 'pending' => array( array_merge( $one, array( 'name' => 'Sam' ) ) ) ),
+	'more than ten results' => array( 'v' => 1, 'pending' => array_fill( 0, 11, $one ) ),
+);
+foreach ( $bad_pending as $why => $p ) {
+	check( 400 === status( progress_to( $code, $pin, $p ) ), "refuses pending results: $why" );
+}
+progress_to( $code, $pin, null );
+
+// A result saved with an id is recorded once, so a retry after a lost response, or a pending result sent again, is
+// not a second attempt.
+reset_limits();
+$before = count( zsa_act_attempts( $code ) );
+check( 201 === status( save_to( $code, $pin, array_merge( $good, array( 'id' => 'resOnce1234' ) ) ) ), 'a result with an id saves' );
+$r = save_to( $code, $pin, array_merge( $good, array( 'id' => 'resOnce1234' ) ) );
+check( 200 === status( $r ) && true === $r->data['saved'] && true === $r->data['again'], 'the same id again is taken as already saved' );
+check( $before + 1 === count( zsa_act_attempts( $code ) ) && $before + 1 === (int) zsa_act_find_code( $code )['attempts'], 'and recorded once' );
+check( 201 === status( save_to( $code, $pin, array_merge( $good, array( 'id' => 'resTwice567' ) ) ) ) && $before + 2 === count( zsa_act_attempts( $code ) ), 'another id is another attempt' );
+check( 400 === status( save_to( $code, $pin, array_merge( $good, array( 'id' => 'r!' ) ) ) ), 'refuses a bad result id' );
+check( 201 === status( save_to( $code, $pin, $good ) ) && $before + 3 === count( zsa_act_attempts( $code ) ), 'a result without an id (an older page) saves as before' );
+// Leave the code's attempts as they were for the checks that follow.
+$GLOBALS['wpdb']->query( "DELETE FROM wp_zsa_act_attempts WHERE code = '$code' AND id IN (SELECT id FROM wp_zsa_act_attempts WHERE code = '$code' ORDER BY id DESC LIMIT 3)" );
+$GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET attempts = attempts - 3 WHERE code = '$code'" );
+check( $before === count( zsa_act_attempts( $code ) ), 'the test attempts are removed' );
 $GLOBALS['wpdb']->query( "DELETE FROM wp_zsa_act_attempts WHERE code = '$code' AND id = (SELECT MAX(id) FROM wp_zsa_act_attempts)" );
 $GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET attempts = 3 WHERE code = '$code'" );
 reset_limits();
@@ -585,8 +666,8 @@ $src = file_get_contents( dirname( __DIR__, 2 ) . '/wordpress/zornscience-act-hi
 preg_match_all( '/CREATE TABLE \{\$t\[\'(\w+)\'\]\} \((.*?)\) \$charset/s', $src, $m, PREG_SET_ORDER );
 check( 2 === count( $m ), 'two tables are created' );
 $want = array(
-	'codes'    => array( 'code', 'created_at', 'last_used', 'attempts', 'pin_hash', 'pin_box', 'kind', 'progress', 'progress_at' ),
-	'attempts' => array( 'id', 'code', 'created_at', 'section', 'mode', 'questions', 'correct', 'score', 'score_low', 'score_high', 'seconds' ),
+	'codes'    => array( 'code', 'created_at', 'last_used', 'attempts', 'pin_hash', 'pin_box', 'kind', 'progress', 'progress_at', 'progress_session', 'progress_seq' ),
+	'attempts' => array( 'id', 'code', 'created_at', 'section', 'mode', 'questions', 'correct', 'score', 'score_low', 'score_high', 'seconds', 'client_id' ),
 );
 foreach ( $m as $table ) {
 	preg_match_all( '/^\s*([a-z_]+) (?:char|datetime|smallint|bigint|varchar|tinyint|mediumint|mediumtext)/m', $table[2], $c );
