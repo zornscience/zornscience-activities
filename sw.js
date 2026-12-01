@@ -24,7 +24,7 @@
   var NAME = /^zsa-offline-(.+)-([0-9a-f]{16})$/;
   var scope = new URL(self.registration.scope);
   var marker = new URL("zsa-offline-complete", scope).href; // stored last, so a bundle with it is whole
-  var index = {}, pending = {};
+  var index = {}, pending = {}, complete = {};
   if (BUNDLES) Object.keys(BUNDLES).forEach(function (name) {
     Object.keys(BUNDLES[name].files).forEach(function (file) { (index[file] = index[file] || []).push(name); });
   });
@@ -43,11 +43,13 @@
   function hex(buffer) {
     return Array.from(new Uint8Array(buffer).slice(0, 8), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
   }
+  // Whether this bundle's cache has its marker (remembered once true: a whole cache stays whole).
   function whole(name) {
+    if (complete[name]) return Promise.resolve(true);
     var cn = cacheName(name);
     return caches.has(cn).then(function (has) {
       return has && caches.open(cn).then(function (cache) { return cache.match(marker); }).then(Boolean);
-    });
+    }).then(function (ok) { if (ok) complete[name] = true; return ok; });
   }
   // Older caches of a bundle (another hash), and caches of bundles the site no longer has.
   function stale(keep) {
@@ -61,7 +63,9 @@
   }
 
   // Stores a bundle (once at a time). Resolves true when the bundle is whole, false when it could not be stored
-  // (offline, a file missing or changed, storage full); a later visit tries again.
+  // (offline, a file missing or changed, storage full); a later visit tries again. It never removes older caches:
+  // during an update the previous worker still serves open pages from them, so only the active worker does that
+  // (activate, and refresh below).
   function store(name) {
     if (!BUNDLES || !BUNDLES[name]) return Promise.resolve(false);
     if (pending[name]) return pending[name];
@@ -82,8 +86,8 @@
             .then(function () { return cache.put(marker, new Response("")); });
         });
       }).then(function () {
-        // This bundle is whole now, so its older caches can go.
-        return stale(function (n) { return n === name; }).then(function () { return true; });
+        complete[name] = true;
+        return true;
       }, function () {
         return caches.delete(cn).then(function () { return false; });
       });
@@ -119,21 +123,28 @@
     }).then(function () { return self.clients.claim(); }));
   });
 
+  // Stores a bundle and, once it is whole, removes its older caches. Only for the active worker (the fetch and
+  // message events below): it is the one serving pages, so nothing still reads the old copies.
+  function refresh(name) {
+    return store(name).then(function (ok) { return ok && stale(function (n) { return n === name; }); });
+  }
+
   // A page asks after it loads (shared/zsa-offline.js), so a page that opened before this worker took over (the
   // first visit, or a second page opened while it was installing) is stored too. Cheap when it already is.
   self.addEventListener("message", function (event) {
     if (!BUNDLES || event.data !== "zsa-offline:store" || !event.source || !event.source.url) return;
     var file = fileOf(event.source.url);
     if (file === null || !BUNDLES[bundleOf(file)]) return;
-    event.waitUntil(store("shared").then(function () { return store(bundleOf(file)); }));
+    event.waitUntil(refresh("shared").then(function () { return refresh(bundleOf(file)); }));
   });
 
+  // A file from a whole cache of this version only: a cache cut short (the browser stopped mid-write) is never read,
+  // so a page never mixes stored files with ones from a newer deploy.
   function cached(file) {
     return (index[file] || []).reduce(function (found, name) {
       return found.then(function (hit) {
         if (hit) return hit;
-        var cn = cacheName(name);
-        return caches.has(cn).then(function (has) { return has ? caches.open(cn).then(function (c) { return c.match(address(file)); }) : undefined; });
+        return whole(name).then(function (ok) { return ok ? caches.open(cacheName(name)).then(function (c) { return c.match(address(file)); }) : undefined; });
       });
     }, Promise.resolve(undefined));
   }
@@ -158,6 +169,6 @@
       });
     }));
     // Opening a page stores its bundle (and shared) for next time, after the page has its answer.
-    if (request.mode === "navigate") event.waitUntil(store("shared").then(function () { return store(bundleOf(file)); }));
+    if (request.mode === "navigate") event.waitUntil(refresh("shared").then(function () { return refresh(bundleOf(file)); }));
   });
 }());

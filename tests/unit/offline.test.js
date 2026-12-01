@@ -264,6 +264,18 @@ test("a page that opened before the worker took over asks it to store its bundle
   assert.ok(!b.stores.has(cacheName("titration-lab")));
 });
 
+test("a cache cut short (no marker) is never read: the file comes from the network", async function () {
+  var b = browser({pages: []});
+  b.stores.set(cacheName("pendulum-lab"), new Map([[ORIGIN + "pendulum-lab/index.html", new Response("half-written copy")]]));
+  b.net.requests.length = 0;
+  var res = await b.request("pendulum-lab/lab.js?v=1.3.1");
+  assert.equal(await res.text(), read("pendulum-lab/lab.js"));
+  var page = await b.request("pendulum-lab/", "navigate");
+  assert.equal(await page.text(), read("pendulum-lab/index.html"), "not the half-written copy");
+  assert.ok(b.net.requests.indexOf(ORIGIN + "pendulum-lab/") >= 0, "asked the network");
+  assert.ok(marked(b, "pendulum-lab"), "and the visit stores it whole");
+});
+
 test("a download that does not match this version stores nothing for that bundle", async function () {
   var b = browser({pages: ["hookes-law-lab/"]});
   b.net.body["hookes-law-lab/labcheck.js"] = "an older copy still on the server";
@@ -289,6 +301,7 @@ test("an update refreshes the bundles this browser kept, then removes their old 
   b.stores.set("someone-else", new Map());
   await b.install();
   assert.ok(marked(b, "pendulum-lab"), "the kept lab is refreshed while the old worker still serves");
+  assert.ok(b.stores.has(old), "the old copy stays until this worker takes over: the previous worker still reads it");
   await b.activate();
   assert.ok(!b.stores.has(old), "old version removed"); assert.ok(!b.stores.has(gone), "removed lab's cache removed");
   assert.ok(b.stores.has("someone-else"), "caches the worker did not make stay");
