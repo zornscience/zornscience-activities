@@ -122,8 +122,9 @@ test("practice in Spanish: the question is in Mexican Spanish and Cambiar reload
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("Lab check: an answered, unfinished check asks before switching; a finished one does not", async ({page, problems}) => {
+test("Lab check: an answered check asks before switching, and a finished one asks until its code is copied", async ({page, problems, context}) => {
   void problems;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const lc = page.locator("#zsa-at-check");
   await page.addInitScript(seedRandom, 42);
   await page.goto("/atwood-machine/?check=1");
@@ -145,7 +146,7 @@ test("Lab check: an answered, unfinished check asks before switching; a finished
   expect(await marked(page)).toBe("kept");
   await expect(lc.getByRole("radio", {name: "2.453 m/s²", exact: true})).toBeChecked();
   await expect(lc.locator(".zsa-labcheck-feedback")).not.toBeEmpty();
-  // Finish the check: the completion code is showing, so the switch goes straight through.
+  // Finish the check: the completion code is showing but not copied, so the question says the code would be lost.
   const rights = ["4.905 m/s²", "1.509 m/s²", /^T = 2\.140 N\./, /^a = 0\.000 m\/s² and T = 1\.472 N/, "0.45 s"];
   for (let i = 0; i < 5; i++) {
     await lc.getByRole("radio", typeof rights[i] === "string" ? {name: rights[i], exact: true} : {name: rights[i]}).check();
@@ -161,7 +162,55 @@ test("Lab check: an answered, unfinished check asks before switching; a finished
   }
   await expect(lc.locator(".zsa-labcheck-code")).toBeVisible();
   await ES(page).click();
+  await expect(dialog(page)).toHaveAccessibleName("Switch to Spanish?");
+  await expect(dialog(page)).toHaveAccessibleDescription("The page will reload in Spanish, and the completion code you have not copied yet will be lost.");
+  await audit(page);
+  await page.keyboard.press("Escape");
+  await expect(ES(page)).toBeFocused();
+  expect(await marked(page)).toBe("kept");
+  // Copied with Copy code: nothing is at risk now, so the switch goes straight through.
+  await lc.getByRole("button", {name: "Copy code", exact: true}).click();
+  await expect(lc.locator(".zsa-labcheck-code-status")).toHaveText("Code copied.");
+  await ES(page).click();
   await expect(page).toHaveURL(/check=1&lang=es$/);
+  await expect(dialog(page)).toHaveCount(0);
+});
+
+test("Lab check: a copy from the code field counts, and in Spanish the question names the code", async ({page, problems}) => {
+  void problems;
+  const lc = page.locator("#zsa-at-check");
+  await page.addInitScript(seedRandom, 42);
+  await page.goto("/atwood-machine/?check=1&lang=es");
+  await expect(lc.locator("legend")).toBeVisible();
+  // Finish the check by trying the choices in order until one is right.
+  const comprobar = lc.getByRole("button", {name: "Comprobar", exact: true});
+  for (let i = 0; i < 5; i++) {
+    const radios = lc.getByRole("radio"), n = await radios.count();
+    for (let k = 0; k < n && await comprobar.isVisible(); k++) {
+      await radios.nth(k).check();
+      await comprobar.click();
+    }
+    await expect(comprobar).toBeHidden();
+    if (i < 4) await lc.getByRole("button", {name: "Siguiente", exact: true}).click();
+  }
+  const field = lc.locator(".zsa-labcheck-code");
+  await expect(field).toBeVisible();
+  await mark(page);
+  await EN(page).click();
+  await expect(dialog(page)).toHaveAccessibleName("¿Cambiar a inglés?");
+  await expect(dialog(page)).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.");
+  // The dialog's close handler gives focus back to the link a moment after Escape (a separate task). Wait for it, or
+  // it can take focus away from the field after the test has moved it there, and Ctrl+C then copies nothing.
+  await page.evaluate(() => { window.zsaTestClosed = new Promise(done => document.querySelector("dialog[open]").addEventListener("close", () => done(), {once: true})); });
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.zsaTestClosed);
+  expect(await marked(page)).toBe("kept");
+  // Ctrl+C (Command+C on a Mac) in the field copies the code, which counts as copied.
+  await field.focus();
+  await expect(field).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+c");
+  await EN(page).click();
+  await expect(page).toHaveURL(/check=1$/);
   await expect(dialog(page)).toHaveCount(0);
 });
 
