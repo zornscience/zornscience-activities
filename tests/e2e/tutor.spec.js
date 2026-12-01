@@ -319,6 +319,37 @@ test("photo: a decode that finishes after New chat is dropped, and a newer selec
   await expect(page.getByRole("img", {name: "Photo ready to send"})).toHaveCount(1);
 });
 
+// From 1.9.2 a photo being prepared shows in the preview ("Preparing photo…", in both languages) with a remove button,
+// so the student can see it is on its way and take it back; removed, it does not come back when it finishes.
+for (var plang of ["en", "es"]) {
+  (function (lang) {
+    test("photo (" + lang + "): one being prepared shows in the preview, and removing it then keeps it out", async ({page, problems}) => {
+      void problems;
+      await page.addInitScript(() => {
+        var held = [];
+        var real = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+        Object.defineProperty(HTMLImageElement.prototype, "src", {configurable: true, get() { return real.get.call(this); },
+          set(value) { if (/^blob:/.test(value)) held.push(() => real.set.call(this, value)); else real.set.call(this, value); }});
+        window.__held = () => held.length;
+        window.__release = (i) => held[i]();
+      });
+      var calls = await openTutor(page, {lang: lang});
+      var preview = page.locator("[data-zst-preview]");
+      await page.locator("[data-zst-file]").setInputFiles(PHOTO);
+      await expect(preview).toBeVisible();
+      await expect(preview).toContainText(lang === "es" ? "Preparando la foto…" : "Preparing photo…");
+      await preview.getByRole("button", {name: lang === "es" ? "Quitar foto" : "Remove photo"}).click();
+      await expect(preview).toBeHidden();
+      await page.evaluate(() => window.__release(0));
+      await page.waitForTimeout(300);
+      await expect(preview).toBeHidden();
+      await ask(page, lang === "es" ? "¿Qué es un mol?" : "What is a mole?", lang);
+      await expect(bubbleWith(page, REPLIES[lang].slice(0, 20))).toBeVisible();
+      expect(calls[0].image || null).toBeNull();
+    });
+  }(plang));
+}
+
 // From 1.8.2 a question that gets no answer ends after 75 seconds (the server gives the model 60). Before, a request
 // that never settled (a stalled network or proxy) left the box read-only for good. The page clock is moved on instead
 // of waiting.
