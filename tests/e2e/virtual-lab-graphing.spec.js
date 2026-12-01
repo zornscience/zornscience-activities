@@ -203,3 +203,18 @@ test("a 500-point import numbers the table once, and every row keeps its accessi
  await expect(page.locator("tbody tr").nth(498).locator("input").nth(0)).toHaveAttribute("aria-label","x value, row 499");
  await expect(page.locator(id("add"))).toBeEnabled();
 });
+// From 1.2.8 neighboring tick labels always differ: zoomed in on x values near 1E15, the half-unit ticks used to be
+// labeled 1000000000000001 twice and 1000000000000002 twice. The page, the printout and the SVG download show the
+// same labels.
+test("zoomed in far from zero, every x tick has its own label on the page and in the SVG download",async({page})=>{
+ await page.goto("/virtual-lab-graphing/");
+ await paste(page,"x,y\n1000000000000000,1\n1000000000000001,2\n1000000000000002,3");
+ await page.locator(id("zero")).uncheck();
+ const expected=["999999999999999.5","1000000000000000","1000000000000000.5","1000000000000001","1000000000000001.5","1000000000000002","1000000000000002.5"];
+ const shown=async()=>(await page.locator(id("chart")).locator("text").allTextContents()).filter(t=>/^\d{15,}(\.\d+)?$/.test(t));
+ expect(await shown()).toEqual(expected);
+ await page.emulateMedia({media:"print"});expect(await shown()).toEqual(expected);await page.emulateMedia({media:"screen"});
+ const downloaded=page.waitForEvent("download");await page.locator(id("svg")).click();
+ const svg=fs.readFileSync(await (await downloaded).path()).toString();
+ expect((svg.match(/>(\d{15,}(?:\.\d+)?)</g)||[]).map(m=>m.slice(1,-1))).toEqual(expected);
+});
