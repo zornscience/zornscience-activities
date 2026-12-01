@@ -325,6 +325,44 @@ test("privacy: local files only, nothing stored, the address never changes, the 
   await expect(page.getByRole("tab")).toHaveCount(3);
 });
 
+test("share after an in-place language switch: the field, Copy link and Email link all use the language showing", async ({page, context, problems}) => {
+  void problems;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await go(page);
+  // Keep the mail app closed: the Email link is followed only as far as its click handlers.
+  await page.evaluate(() => document.addEventListener("click", (e) => { if (e.target.closest("[data-zsa-share-email]")) e.preventDefault(); }));
+  var EN = "https://activities.zornscience.org/sticker-price-vs-your-price/", ES = EN + "?lang=es";
+  function mail(title, url) { return "mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(url); }
+  var email = page.locator("[data-zsa-share-email]");
+  async function share(es, url) {
+    await page.getByRole("button", {name: es ? "Compartir actividad" : "Share activity"}).click();
+    await expect(page.locator("#zsa-header-share-url")).toHaveValue(url);
+    await expect(email).toHaveAttribute("href", mail(await page.title(), url));
+    await page.getByRole("button", {name: es ? "Copiar enlace" : "Copy link"}).click();
+    await expect(page.locator("[data-zsa-share-status]")).toHaveText(es ? "Enlace copiado." : "Link copied.");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(url);
+    await email.click();
+    await expect(email).toHaveAttribute("href", mail(await page.title(), url));
+    await page.keyboard.press("Escape");
+  }
+  await share(false, EN);
+  await page.getByRole("link", {name: "ES Español", exact: true}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  await share(true, ES);
+  await page.getByRole("link", {name: "EN English", exact: true}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await share(false, EN);
+  // A switch while the dialog is open: Copy link and Email still take the language showing when they are used.
+  await page.getByRole("button", {name: "Share activity"}).click();
+  await page.evaluate(() => document.querySelector('.zsa-languages a[lang="es-MX"]').click());
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  await page.locator("[data-zsa-share-copy]").click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(ES);
+  await email.click();
+  await expect(email).toHaveAttribute("href", mail(await page.title(), ES));
+  expect(await page.title()).toMatch(/^Precio de lista/);
+});
+
 test("layout and accessibility: phone and laptop, 44 px targets, no sideways scroll, axe-core", async ({page, problems}) => {
   void problems;
   await go(page);
