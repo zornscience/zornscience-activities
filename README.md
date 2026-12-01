@@ -35,7 +35,7 @@ ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction familie
 periodic-table/            Periodic Table reference, v1.3.2 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
-act/                       ACT Practice, v1.11.4 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
+act/                       ACT Practice, v1.11.5 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
 act-question-generator/    Standalone ACT question generator, v1.2.4 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
 wordpress/zornscience-act-history/  WordPress plugin for zornscience.org that stores ACT Practice scores under anonymous practice codes (not part of the static site)
