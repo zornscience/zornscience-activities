@@ -200,9 +200,14 @@ test("Lab check: a copy from the code field counts, and in Spanish the question 
   await expect(dialog(page)).toHaveAccessibleName("¿Cambiar a inglés?");
   await expect(dialog(page)).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.");
   await page.keyboard.press("Escape");
+  // The dialog gives focus back to the EN link when it closes (a task after Escape); wait for that, or it can land
+  // after the focus below and Ctrl+C then copies nothing from the field.
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(EN(page)).toBeFocused();
   expect(await marked(page)).toBe("kept");
   // Ctrl+C (Command+C on a Mac) in the field copies the code, which counts as copied.
   await field.focus();
+  await expect(field).toBeFocused();
   await page.keyboard.press("ControlOrMeta+c");
   await EN(page).click();
   await expect(page).toHaveURL(/check=1$/);
