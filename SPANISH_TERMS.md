@@ -2,6 +2,14 @@
 
 Reference: the ZornScience Style Kit v1.7, sections 4 to 6. Mexican Spanish, tú, noun-phrase titles, unchanged chemistry and decimal points. This inventory records choices beyond the supplied fixed interface text and glossary. Full feedback and explanatory translations are in each activity's `data.js`. Existing Gas Laws Spanish wording is preserved.
 
+## Install manifests (manifest.json, manifest-es.json)
+
+The app name a browser shows when a student installs the site. "Practice Activities" is the Style Kit section 5 term; the descriptions are the landing page's own meta descriptions.
+
+English | Mexican Spanish
+--- | ---
+ZornScience Practice Activities (app name) | Actividades de práctica de ZornScience
+
 ## About this activity (tools/about-data.js)
 
 Each activity's intro and related lessons, shown above the footer. Lesson titles are the official titles in Style Kit Appendix A; Physics Units 6 to 9, Quantitative Skills and the lab pages use the titles of their live Spanish pages on zornscience.org. The Quantitative Skills titles below are as listed on the live Spanish course page (Habilidades cuantitativas) on November 10, 2026. Activity terms in the intros follow the choices already recorded below (pesas ranuradas, línea de mejor ajuste, tarjetas de estudio, corrientes parásitas, foco, vaso de precipitados, bureta, semirreacción).

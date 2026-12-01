@@ -71,6 +71,7 @@ The three engine trainers draw what each step means: the Ion Charge Trainer's Bo
 5. Write `README.md` (purpose, content table, misconception map, keyboard notes, changelog) and `TESTING.md` (what was checked). Set the version in the meta tag and on every `?v=` query string.
 6. Add the activity to the landing page `index.html`, and to `tests/support/activities.js` and `tests/support/reference.js` so the browser tests cover it (see `TESTING.md` at the root).
 7. Register the activity for completion codes in `shared/zsa-codes.js` (see [Completion codes](#completion-codes)) and add its link to the list on `check/index.html` and in `TEACHERS.md`.
+8. Run `node tools/build-offline.js`, which writes the install manifest link and the offline script (`shared/zsa-offline.js`) into the new page's head. Nothing else is needed for offline use: the published service worker (`sw.js`) gets a bundle for every activity folder when the site is built. See [Offline use](../README.md#offline-use).
 
 ### Page skeleton
 

@@ -3,9 +3,12 @@
 // Everything else in the repository stays in the repository: lab check answer keys and briefs (claude/), tests,
 // docs, tools, templates, the WordPress plugins, screenshots, notes (*.md) and build inputs such as CSV files.
 //   Published file types: .html .css .js .png .jpg .jpeg .gif .svg .webp .ico .woff2, plus robots.txt,
-//   sitemap.xml, CNAME and the font licenses (*-OFL.txt). Folders named tools/ or screenshots/ are never published.
+//   sitemap.xml, CNAME, the font licenses (*-OFL.txt), the install manifests (manifest.json, manifest-es.json) and the
+//   service worker (sw.js). Folders named tools/ or screenshots/ are never published.
+//   The published sw.js gets the offline bundle table (tools/build-offline.js) in place of its "var BUNDLES = null"
+//   line, made from the files being published, so the worker always matches the site it serves.
 //   After copying, every src and href in the published pages and every url() in the published styles must point to
-//   a published file, and every page in sitemap.xml must be published, or the build fails.
+//   a published file, every page in sitemap.xml and every icon in the manifests must be published, or the build fails.
 // Run from the repository root:   node tools/build-site.js [output folder, default _site]
 // List what would be published:   node tools/build-site.js --list
 // Node only, no dependencies. It publishes files git tracks, so local leftovers (test results) never go out.
@@ -15,7 +18,10 @@ var path = require("path");
 var childProcess = require("child_process");
 
 var ROOT = path.join(__dirname, "..");
-var ROOT_FILES = ["index.html", "home.js", "home-lang.js", "home-es.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME"];
+var ROOT_FILES = ["index.html", "home.js", "home-lang.js", "home-es.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME",
+  "manifest.json", "manifest-es.json", "sw.js"];
+var MANIFESTS = ["manifest.json", "manifest-es.json"];
+var BUNDLES_LINE = /^ {2}var BUNDLES = null;.*$/m;
 // Top-level folders that are never published, even if they hold an index.html.
 var NOT_SITE = ["claude", "docs", "node_modules", "templates", "test-results", "tests", "tools", "wordpress"];
 var TYPES = /\.(html|css|js|png|jpe?g|gif|svg|webp|ico|woff2)$/i;
@@ -69,7 +75,21 @@ function problems(published) {
     var page = found[1] + (found[1] && !/\/$/.test(found[1]) ? "/" : "") + "index.html";
     if (!set[page]) out.push("sitemap.xml lists " + found[1] + ", which is not published");
   }
+  MANIFESTS.filter(function (m) { return set[m]; }).forEach(function (m) {
+    (JSON.parse(fs.readFileSync(path.join(ROOT, m), "utf8")).icons || []).forEach(function (icon) {
+      if (!set[icon.src]) out.push(m + " lists the icon " + icon.src + ", which is not published");
+    });
+  });
   return out.filter(function (p, i) { return out.indexOf(p) === i; });
+}
+
+// The published service worker: sw.js with its table of offline bundles written in.
+function serviceWorker(published) {
+  var source = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  if (!BUNDLES_LINE.test(source)) throw new Error("sw.js has no \"var BUNDLES = null;\" line for the offline bundle table.");
+  var table = require("./build-offline.js").bundles(published);
+  var lines = Object.keys(table).map(function (name) { return "    " + JSON.stringify(name) + ": " + JSON.stringify(table[name]); });
+  return source.replace(BUNDLES_LINE, function () { return "  var BUNDLES = {\n" + lines.join(",\n") + "\n  };"; });
 }
 
 // The output folder is replaced, so it must be one this tool made: never the repository, a folder that contains it,
@@ -95,6 +115,7 @@ function build(dir) {
     fs.mkdirSync(path.join(staging, path.dirname(f)), {recursive: true});
     fs.copyFileSync(path.join(ROOT, f), path.join(staging, f));
   });
+  if (published.indexOf("sw.js") >= 0) fs.writeFileSync(path.join(staging, "sw.js"), serviceWorker(published));
   // A dot file, so actions/upload-pages-artifact (which leaves out hidden files) never publishes it.
   fs.writeFileSync(path.join(staging, MARKER), "Made by tools/build-site.js; the next build may replace this folder.\n");
   fs.rmSync(out, {recursive: true, force: true});
@@ -102,7 +123,7 @@ function build(dir) {
   return published;
 }
 
-module.exports = {siteFiles: siteFiles, references: references, problems: problems, build: build, checkOutput: checkOutput, MARKER: MARKER};
+module.exports = {siteFiles: siteFiles, references: references, problems: problems, build: build, checkOutput: checkOutput, serviceWorker: serviceWorker, MARKER: MARKER};
 
 if (require.main === module) {
   if (process.argv[2] === "--list") {

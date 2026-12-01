@@ -66,7 +66,7 @@ test("new units, reference values and scoped models preserve the shared engine c
  assert.deepEqual(bank.units.map(u=>u.id),["J/(mol·K)","kJ/mol","K","V","C","A","s","g","mol","ratio"]);
  assert.deepEqual(bank.units.find(u=>u.id==="ratio").label,{en:"no units",es:"sin unidades"});
  const html=fs.readFileSync("apchem-unit9-practice/index.html","utf8");assert.match(html,/data-zsa-activity="apchem-unit9-practice" data-zsa-practice="zsa-u9"/);
- assert.deepEqual([...html.matchAll(/<script src="([^?]+)[^"]*" defer>/g)].map(m=>m[1]),["../shared/zsa-embed.js","../shared/zsa-i18n.js","data.js","../shared/zsa-practice-model.js","../shared/zsa-practice.js","../shared/zsa-header.js"]);
+ assert.deepEqual([...html.matchAll(/<script src="([^?]+)[^"]*" defer>/g)].map(m=>m[1]),["../shared/zsa-embed.js","../shared/zsa-i18n.js","data.js","../shared/zsa-practice-model.js","../shared/zsa-practice.js","../shared/zsa-header.js","../shared/zsa-offline.js"]);
  for(const flag of ["free","cell"]){assert.match(html,new RegExp(`data-zsa-practice-visual="${flag}" hidden`));assert.ok(bank.questions.some(q=>q[flag]));}
  for(const term of ["ΔS°rxn = Σ S°(products) − Σ S°(reactants)","ΔG° = ΔH° − TΔS°","ΔG° = −RT ln K","ΔG° = −nFE°","E°cell = E°(cathode) − E°(anode)","E = E° − (RT/nF) ln Q","I = q/t","8.314 J/(mol·K)","96,485 C/mol e<sup>−</sup>","not zero, unlike ΔH°f","69.9","188.8","160.7","282.7","191.6","130.7","205.0","192.8","−46.1","−0.76","+0.34","+0.80","63.55","107.87"])assert.ok(html.includes(term),term);
  const css=fs.readFileSync("apchem-unit9-practice/diagrams.css","utf8");for(const line of css.split("\n").filter(l=>l.trim()&&!l.startsWith("/*")))assert.ok(line.startsWith(".zsa-u9 "),line);
