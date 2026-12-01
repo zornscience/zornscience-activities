@@ -355,3 +355,19 @@ test("inclined plane: at rest nothing is rewritten, and the live explanation cha
   expect(sliding.explanation).toBeLessThanOrEqual(2);
   await expect(page.locator("#explanation")).toHaveText("Gravity overcomes kinetic friction. The block accelerates downhill.");
 });
+
+// On a phone the drawing shrinks to the screen width, so lab.css makes its labels larger: the same text stays readable.
+for (var phone of [[390, 12], [320, 9], [1366, 13]]) {
+  test("inclined plane lab: force arrow labels are at least " + phone[1] + " px on screen at " + phone[0] + " px wide", async ({page, problems}) => {
+    void problems; await page.setViewportSize({width: phone[0], height: 700});
+    await open(page, "?lang=es", true);
+    var sizes = await page.evaluate(() => {
+      var k = document.getElementById("apparatus").getBoundingClientRect().width / 1000;
+      return [...document.querySelectorAll("#vectors text")].map(t => parseFloat(getComputedStyle(t).fontSize) * k);
+    });
+    expect(sizes.length).toBeGreaterThanOrEqual(5);
+    sizes.forEach(px => expect(px).toBeGreaterThanOrEqual(phone[1]));
+    if (phone[0] === 1366) sizes.forEach(px => expect(px).toBeLessThan(14));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
