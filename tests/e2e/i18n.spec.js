@@ -3039,7 +3039,10 @@ test("virtual-lab-graphing opens in Mexican Spanish and translates the data tabl
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);
   }
+  // The table has data, so the link asks first, in Spanish, and Cambiar reloads in English with an empty table.
   await page.getByRole("link", {name:"EN English", exact:true}).click();
+  await expect(page.getByRole("dialog")).toHaveAccessibleDescription("La página se volverá a cargar en inglés y se perderán los datos que ingresaste.");
+  await page.getByRole("dialog").getByRole("button", {name:"Cambiar", exact:true}).click();
   await expect(page).toHaveTitle("Virtual Lab Graphing Tool | ZornScience");
   await expect(page.locator(id("pointcount"))).toHaveText("0 points");
   expect(errors).toEqual([]);
