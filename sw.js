@@ -8,6 +8,12 @@
 //   Cache first: a file in a stored bundle comes from the cache, never the network. Anything else goes to the
 //   network as usual, and nothing else is stored. A navigation reads the page file whatever its query, so
 //   ?lang=es, ?check=1, ?embed=1 and from= all open offline.
+//   One release per page: a page's own files and the shared files it loads come from the cache only when the page
+//   itself is of this worker's version, that is when its bundle is stored whole (a bundle is stored only if every
+//   download matches this version's table, the page included). A page whose bundle is not stored came from the
+//   network, perhaps from a newer deploy than this worker knows, so its files come from the network too (and from the
+//   cache only when the network fails): a new page never runs with an older stored copy of a shared script. The
+//   query (?v=, ?lang=) does not decide this, since activities share version numbers and pages share files.
 //   Integrity: each download must match the SHA-256 start in the table, or the bundle is not stored (a deploy that
 //   is still spreading never leaves a mixed version in the cache). A bundle's cache is named after the hash of its
 //   file list, so a changed activity gets a new cache and an unchanged one keeps its own.
@@ -138,12 +144,35 @@
 
   // A page asks after it loads (shared/zsa-offline.js), so a page that opened before this worker took over (the
   // first visit, or a second page opened while it was installing) is stored too. Cheap when it already is.
+  // The answer tells the page whether it now opens offline: {zsaOffline: "saving"} first when something has to be
+  // downloaded, then "ready" once shared and the page's own bundle are stored whole, or "failed" (a download failed
+  // or did not match this version; the page offers to try again).
   self.addEventListener("message", function (event) {
     if (!BUNDLES || event.data !== "zsa-offline:store" || !event.source || !event.source.url) return;
     var file = fileOf(event.source.url);
     if (file === null || !BUNDLES[bundleOf(file)]) return;
-    event.waitUntil(visit(file));
+    var source = event.source, name = bundleOf(file);
+    function tell(state) { try { source.postMessage({zsaOffline: state}); } catch (e) { /* the page is gone */ } }
+    function ready() { return Promise.all([whole("shared"), whole(name)]).then(function (w) { return w[0] && w[1]; }); }
+    event.waitUntil(ready().then(function (ok) {
+      if (!ok) tell("saving");
+      return visit(file);
+    }).then(ready).then(function (ok) { tell(ok ? "ready" : "failed"); }, function () { tell("failed"); }));
   });
+
+  // Whether the page that asked for a file is of this worker's version: its bundle is stored whole. A request with no
+  // page (or one the worker cannot see) is treated as before, cache first.
+  function pageStored(clientId) {
+    if (!clientId || !self.clients.get) return Promise.resolve(true);
+    return self.clients.get(clientId).then(function (client) {
+      var page = client && client.url ? fileOf(client.url) : null;
+      if (page === null) return !client;
+      var names = index[page] || [];
+      return names.reduce(function (found, name) {
+        return found.then(function (ok) { return ok || whole(name); });
+      }, Promise.resolve(false));
+    }, function () { return true; });
+  }
 
   // A file from a whole cache of this version only: a cache cut short (the browser stopped mid-write) is never read,
   // so a page never mixes stored files with ones from a newer deploy.
@@ -168,12 +197,16 @@
       return;
     }
     if (!index[file]) return;
-    event.respondWith(cached(file).then(function (hit) {
-      if (hit) return hit;
+    // Offline, and this version is not stored: an older version is better than nothing.
+    function network() {
       return fetch(request).catch(function (error) {
-        // Offline, and this version is not stored: an older version is better than nothing.
-        return caches.match(address(file)).then(function (old) { if (old) return old; throw error; });
+        return cached(file).then(function (hit) { return hit || caches.match(address(file)); }).then(function (old) { if (old) return old; throw error; });
       });
+    }
+    var ours = request.mode === "navigate" ? Promise.resolve(true) : pageStored(event.clientId);
+    event.respondWith(ours.then(function (ok) {
+      if (!ok) return network();
+      return cached(file).then(function (hit) { return hit || network(); });
     }));
     // Opening a page stores its bundle (with shared and home) for next time, after the page has its answer.
     if (request.mode === "navigate") event.waitUntil(visit(file));

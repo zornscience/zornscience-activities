@@ -123,6 +123,33 @@ test("offline Lab check: the Pendulum Lab gives a valid completion code in Engli
   expect(misses).toEqual([]);
 });
 
+// A page that loaded fine online but whose offline copy failed to save says so, with Try again, and says "Ready
+// offline" only once its bundle and shared are stored whole. Only the worker's background download fails here: the page
+// itself loads normally.
+test("offline status: a failed background save says so with Try again, and Ready offline shows only once the page is stored", async ({page, problems}) => {
+  void problems;
+  // One of its files changes on the server after the table was made (as mid-deploy): the page still runs, but the
+  // worker's copy does not match this version, so nothing of the lab is stored.
+  var failing = path.join(dir, "site", Object.keys(table["gas-lab"].files).filter((f) => /\.js$/.test(f))[0]);
+  var original = fs.readFileSync(failing);
+  var status = page.getByRole("status").filter({hasText: "This page could not be saved for offline use."});
+  fs.writeFileSync(failing, Buffer.concat([original, Buffer.from("\n// changed on the server\n")]));
+  try {
+    await page.goto(origin + "gas-lab/");
+    await expect(status).toBeVisible({timeout: 30000});
+    await expect(page.getByText(/^Ready offline/)).toHaveCount(0);
+    expect(await page.evaluate(() => caches.keys())).not.toContain("zsa-offline-gas-lab-" + table["gas-lab"].hash);
+  } finally { fs.writeFileSync(failing, original); }
+  await status.getByRole("button", {name: "Try again"}).click();
+  await expect(page.getByRole("status").filter({hasText: "Ready offline: this page opens without internet on this device."})).toBeVisible({timeout: 30000});
+  await stored(page, ["gas-lab"]);
+  // The line follows the page language, and works offline.
+  var misses = await goOffline(page);
+  await page.goto(origin + "gas-lab/?lang=es");
+  await expect(page.getByRole("status").filter({hasText: "Lista sin conexión: esta página se abre sin internet en este dispositivo."})).toBeVisible();
+  expect(misses).toEqual([]);
+});
+
 test("offline language switch: EN and ES links on a stored lab and on the landing page", async ({page, problems}) => {
   void problems;
   await prepare(page, "hookes-law-lab/", "hookes-law-lab");
