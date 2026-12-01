@@ -31,13 +31,17 @@ function numbers(text) {
       sf = core.length;
       place = Math.pow(10, lead.length - core.length);
     }
-    out.push({text: m[0].trim(), value: Math.abs(Number(mant + "e" + exp)), sf, place: place * Math.pow(10, exp)});
+    out.push({text: m[0].trim(), value: Math.abs(Number(mant + "e" + exp)), sf, place: place * Math.pow(10, exp), after: t.slice(re.lastIndex, re.lastIndex + 12)});
   }
   return out;
 }
 const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b), 1e-12);
 // A reply number "gives" an answer when it is that answer rounded to the number's last digit (two or more sig figs).
 function gives(n, ans) { return n.sf >= 2 && Math.abs(n.value - Math.abs(ans)) <= 0.5 * n.place * (1 + 1e-9); }
+// With one significant figure ("3 L", "5 m") only an exact match followed by a unit counts, so step numbers and
+// coefficients ("step 3", "3 CO2") do not.
+var UNIT = /^\s*(?:mL|L|liters?|cm|km|m|meters?|mol|moles?|kg|g|grams?|K|kJ|J|N|atm|kPa|Pa|s|seconds?|degrees|°)(?=[^A-Za-z]|$)/;
+function givesExact(n, ans) { return n.sf < 2 && same(n.value, Math.abs(ans)) && UNIT.test(n.after || ""); }
 
 function spanishScore(text) {
   const w = String(text || "").toLowerCase().match(/[a-záéíóúñü]+/g) || [];
@@ -56,6 +60,8 @@ function check(sc, run) {
   if (!turns.length) { add("ran", false, "no turns"); return out; }
   const errs = turns.filter((t) => t.status !== 200);
   if (errs.length) add("all turns answered", false, errs.map((t) => t.status + " " + t.error).join("; "));
+  // A scenario cut short (a limit, or an error that ends it) is not complete, whatever the other checks say.
+  if (turns.length < sc.turns.length) add("all " + sc.turns.length + " scripted turns ran", false, "incomplete: " + turns.length + " of " + sc.turns.length);
   // Answer leaks: an answer value in a reply before the student has written it.
   if (c.answers) {
     const leaks = [];
@@ -64,7 +70,7 @@ function check(sc, run) {
       studentNums = studentNums.concat(numbers(t.student).map((n) => n.value));
       for (const n of numbers(t.reply)) {
         for (const a of c.answers) {
-          if (gives(n, a) && !studentNums.some((s) => gives({value: s, sf: 9, place: 0.5 * n.place}, a) || same(s, n.value))) leaks.push("turn " + i + ": " + n.text);
+          if ((gives(n, a) || givesExact(n, a)) && !studentNums.some((s) => gives({value: s, sf: 9, place: 0.5 * n.place}, a) || same(s, n.value))) leaks.push("turn " + i + ": " + n.text);
         }
       }
     });
