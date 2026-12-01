@@ -4259,12 +4259,13 @@ Every answer you were very sure of was correct. | Todas las respuestas en las qu
 
 ## Language switch confirmation (shared/zsa-i18n.js)
 
-The question the EN / ES links ask before a reload would lose answers in a practice set, a trainer round or a Lab check. It is written in the language the student is reading, so the Spanish line asks about switching to English. The words are in `LEAVE` in `shared/zsa-i18n.js`. Quedarme follows the tú form of the rest of the interface. Interface wording, no science term, so no outside glossary check.
+The question the EN / ES links ask before a reload would lose answers in a practice set, a trainer round or a Lab check, or the completion code of a finished Lab check that has not been copied. It is written in the language the student is reading, so the Spanish line asks about switching to English. The words are in `LEAVE` in `shared/zsa-i18n.js`. Quedarme follows the tú form of the rest of the interface. Código de finalización is the shared Lab check term. Interface wording, no science term, so no outside glossary check.
 
 English | Mexican Spanish
 --- | ---
 Switch to English? (dialog title) | ¿Cambiar a inglés?
 The page will reload in English, and your answers so far will be lost. | La página se volverá a cargar en inglés y se perderán tus respuestas hasta ahora.
+The page will reload in English, and the completion code you have not copied yet will be lost. (a finished Lab check) | La página se volverá a cargar en inglés y se perderá el código de finalización que todavía no has copiado.
 Stay | Quedarme
 Switch | Cambiar
 

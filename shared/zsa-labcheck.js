@@ -35,12 +35,17 @@
     // shownOrder is the choice order on screen. Each visit to a question shuffles it again; the redraw right after
     // Check or Show me keeps it, so the choices do not jump while the student reads the feedback.
     var index = 0, entries, completion = null, shownOrder = null;
-    // The answers live only in memory, so the EN / ES links ask before reloading once a question has been answered and
-    // the check is not complete (zsa-i18n.js). A check that a lab rebuilt (in place, on a language switch) no longer counts.
+    // The answers and the completion code live only in memory, so the EN / ES links ask before reloading once a
+    // question has been answered and the check is not complete, and once it is complete until its code has been copied
+    // (Copy code, or a copy from the code field), saying then that the code would be lost (zsa-i18n.js). A check that a
+    // lab rebuilt (in place, on a language switch) no longer counts.
     var i18n;
     root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
     if (i18n && i18n.guard) i18n.guard(function () {
-      return section.isConnected && entries.some(function (e) { return e.tries > 0; }) && !entries.every(function (e) { return e.done; });
+      if (!section.isConnected) return false;
+      var done = result();
+      if (done) return done.code && !done.copied ? "code" : false;
+      return entries.some(function (e) { return e.tries > 0; });
     });
     function reset() {
       entries = questions.map(function () { return {tries: 0, done: false, shown: false, choice: null, feedback: ""}; });
@@ -124,6 +129,8 @@
           input.id = options.activity + "-code"; input.readOnly = true; input.value = complete.code; input.spellcheck = false;
           input.setAttribute("aria-label", ui.completion); label.htmlFor = input.id;
           input.addEventListener("focus", function () { input.select(); });
+          // Any copy from the field (Ctrl+C, Command+C, the context menu, or the browser copy command below) counts.
+          input.addEventListener("copy", function () { complete.copied = true; });
           // Copy code uses the Clipboard API and falls back to selecting the code in its field (and the browser's own
           // copy command), with the result in words under the button and in the live region.
           var status = node("p", "zsa-labcheck-code-status"), row = node("div", "zsa-labcheck-code-row");
@@ -135,7 +142,7 @@
               try { copied = document.execCommand("copy"); } catch (err) { copied = false; }
               done(word(copied ? "codeCopied" : "codeSelected"));
             }
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(function () { done(word("codeCopied")); }, fallback);
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(function () { complete.copied = true; done(word("codeCopied")); }, fallback);
             else fallback();
           });
           row.append(input, copy);
