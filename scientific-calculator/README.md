@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.7
+Version: 1.2.10
+
+Version 1.2.10 makes the keyboard shortcuts work only while the calculator has focus, so outside it the arrow keys scroll the page and typing changes nothing (WCAG 2.1.4). A click or tap anywhere on the calculator, Tab to one of its keys, or fullscreen gives it focus; a press on a key still leaves Enter as the calculator's ENTER. Starting a guided exercise no longer animates the scroll when the device asks for reduced motion.
 
 Version 1.2.7 makes the square and reciprocal keys postfix, so 3, x², ! reads as (3²)! = 362,880, and stops nCr and nPr as soon as the result overflows, so a huge request such as 1E10 nCr 5E9 shows an overflow at once instead of freezing the page. Both inputs must now be safe integers.
 

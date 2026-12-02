@@ -22,6 +22,7 @@ test('calculator supports all guided exercises under the site CSP',async({page})
 });
 test('calculator supports memory, statistics, keyboard input and mobile navigation',async({page})=>{
  await page.goto('/scientific-calculator/');
+ await page.locator('#expression').click(); // the keyboard works once the calculator has focus
  await page.keyboard.type('2+3*4');await page.keyboard.press('Enter');
  await expect(page.locator('#answer')).toHaveText('14');
  for(const k of ['STO►','ENTER','CLEAR','MEMVAR','ENTER','x²','ENTER'])await key(page,k);
@@ -40,6 +41,56 @@ test('calculator supports memory, statistics, keyboard input and mobile navigati
  await expect(page).toHaveURL(/scientific-calculator\/$/);
 });
 
+// Audit finding F-01 (WCAG 2.1.4): the shortcuts listened on the whole page, so ArrowDown outside the calculator edited
+// it instead of scrolling, and typed digits changed the expression from anywhere on the page.
+for(const size of [{width:1366,height:657},{width:320,height:640}]){
+ test('keyboard shortcuts work only while the calculator has focus at '+size.width+' px',async({page})=>{
+   await page.setViewportSize(size);
+   await page.goto('/scientific-calculator/');
+   await page.getByRole('heading',{level:1}).click();
+   await page.evaluate(()=>scrollTo(0,0));
+   await page.keyboard.press('ArrowDown');
+   await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(0);
+   await page.keyboard.type('123');
+   await expect(page.locator('#expression')).toHaveText(/^\D*$/);
+   // Tab to a control outside the calculator: still nothing.
+   await page.getByRole('button',{name:'Instructions'}).focus();
+   await page.keyboard.type('45');
+   await expect(page.locator('#expression')).toHaveText(/^\D*$/);
+   // A click on the calculator turns the shortcuts on: typing, Enter, arrows and a menu.
+   await page.locator('#expression').click();
+   await page.keyboard.type('2+2');await page.keyboard.press('Enter');
+   await expect(page.locator('#answer')).toHaveText('4');
+   await page.keyboard.press('ArrowUp');
+   await expect(page.locator('#expression')).toContainText('2+2');
+   await page.keyboard.press('Escape');
+   await key(page,'PRB');await page.keyboard.press('ArrowRight');await page.keyboard.press('Enter');
+   await expect(page.locator('#expression')).toContainText('nCr');
+   // So does a tap on a key, and Enter after it still evaluates.
+   await page.locator('#reset').click();await page.getByRole('heading',{level:1}).click();
+   await page.locator('[data-key="7"]').click();await page.keyboard.type('*6');await page.keyboard.press('Enter');
+   await expect(page.locator('#answer')).toHaveText('42');
+ });
+}
+
+// Audit finding F-03: starting a guided exercise always asked for a smooth scroll, even with reduced motion on.
+for(const motion of ['reduce','no-preference']){
+ test('starting a guided exercise scrolls '+(motion==='reduce'?'without animation when motion is reduced':'smoothly otherwise'),async({page})=>{
+   await page.emulateMedia({reducedMotion:motion});
+   await page.setViewportSize({width:320,height:640});
+   await page.addInitScript(()=>{const real=Element.prototype.scrollIntoView;window.__scrolls=[];Element.prototype.scrollIntoView=function(o){window.__scrolls.push(o&&o.behavior);return real.call(this,o)};});
+   await page.goto('/scientific-calculator/');
+   const count=await page.locator('.lesson').count();
+   for(let i=0;i<count;i++){
+     await page.locator('.lesson').nth(i).click();
+     await expect(page.locator('#lesson-detail')).toBeInViewport();
+   }
+   const behaviors=await page.evaluate(()=>window.__scrolls);
+   expect(behaviors).toHaveLength(count);
+   expect(new Set(behaviors)).toEqual(new Set([motion==='reduce'?'auto':'smooth']));
+ });
+}
+
 test('ZornScience branding and sharing match the activity shell',async({page})=>{
  await page.goto('/scientific-calculator/');
  await expect(page.getByRole('heading',{level:1})).toHaveText('Scientific Calculator Practice');
@@ -52,6 +103,7 @@ for(const size of [{width:390,height:844},{width:360,height:640},{width:844,heig
  test('fullscreen fits all keys and preserves the calculation at '+size.width+'x'+size.height,async({page})=>{
   await page.setViewportSize(size);
   await page.goto('/scientific-calculator/');
+  await page.locator('#expression').click();
   await page.keyboard.type('7*8');await page.keyboard.press('Enter');
   await page.getByRole('button',{name:'Fullscreen',exact:true}).click();
   await expect(page.locator('body')).toHaveClass(/calculator-fullscreen/);
