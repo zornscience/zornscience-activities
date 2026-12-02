@@ -4320,3 +4320,32 @@ Source check (November 30, 2026): sources were found through web search and read
 | colorless, white, pale yellow, tan | incolora, blanca, amarillo pálido, café claro | Plain Mexican wording | |
 | Sand and water / Salt water / Sugar water | Arena y agua / Agua con sal / Agua con azúcar | SEP Educación Básica card ("agua y arena") | |
 | Solutions, colloids and suspensions (landing page topic) | Soluciones, coloides y suspensiones | Live Spanish lesson heading | |
+
+## Crucible Oxide Lab (crucible-oxide-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in crucible-oxide-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: crisol, balanza, mechero Bunsen, masa constante (from secado hasta masa constante), relación molar, fórmula empírica, compuesto binario (in the lesson title), ensayo. Lesson titles from the live Spanish pages: Compuestos binarios, Fórmulas empíricas, Análisis gravimétrico. The steps follow the live Empirical Formulas lesson ("Divide entre el menor", "la relación más simple en números enteros"). "ion" has no accent.
+
+Source check (December 2, 2026): sources were found through web search (IPN CECyT 11 práctica 8 y 9 on the combustion of magnesium; the SEP Nueva Escuela Mexicana ficha on oxides; UNAM CCH practice guides; the Cosmos México catalog and the EC-350 school chemistry kit; Reasol and Jalmek reagent listings; Lifeder; OpenStax Química 2e). Search snippets were read, not whole pages, so the items marked "limited check" rest on one or two sources.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Crucible Oxide Lab (title) | Laboratorio de óxidos en el crisol | Noun-phrase title (Style Kit section 5); the worksheet title will be "Laboratorio virtual de óxidos en el crisol" | limited check |
+| crucible lid | tapa del crisol | EC-350 school kit lists "tapa para crisol"; "tapa" alone once the crucible is named | |
+| clay triangle (pipe-clay triangle) | triángulo de porcelana | Cosmos México catalog and the EC-350 kit ("triángulo de porcelana"). The Gravimetric Analysis Lab says "triángulo de arcilla"; the two labs differ and should be made the same (see the Style Kit list) | flag |
+| crucible tongs | pinzas para crisol | IPN CECyT 11 práctica 8 y 9; SEP Nueva Escuela Mexicana ficha; UNAM CCH | |
+| magnesium ribbon | cinta de magnesio | IPN CECyT 11; SEP; UNAM CCH | |
+| tin granules | granalla de estaño | Cosmos México ("Estaño granalla"), Reasol, Jalmek | |
+| sand (the ribbon), sandpaper | lijar, lija | Plain wording | limited check |
+| white smoke | humo blanco | Plain wording; a UNAM text describes the smoke as carrying oxide particles | limited check |
+| magnesium oxide | óxido de magnesio | Live Binary Compounds lesson | |
+| tin(IV) oxide | óxido de estaño(IV) | Lifeder; stock-system name as in the lessons | |
+| oxygen by difference, mass by difference | oxígeno por diferencia, masa por diferencia | The Gravimetric Analysis Lab already says "Masa por diferencia" | |
+| heat to constant mass | calentar hasta masa constante | From the Style Kit's secado hasta masa constante | |
+| heating (one round of heating) | calentamiento; after heating 2 = después del calentamiento 2 | Plain wording | |
+| desiccator | desecador | Standard; the Gravimetric Analysis Lab | |
+| heat, cool and weigh | calentar, enfriar y pesar | Plain wording | |
+| run number (seed) | número de ensayo (semilla) | As in the Freezing Point Depression Lab | |
+| Mode 1: Formula of an ionic compound / Mode 2: Empirical formula and constant mass | Modo 1: Fórmula de un compuesto iónico / Modo 2: Fórmula empírica y masa constante | Glossary terms | |
+| Lift the lid too long (error to explain) | Levantar la tapa demasiado tiempo (error para explicar) | Plain wording | |
+| balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
+| Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |

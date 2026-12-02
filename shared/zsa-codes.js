@@ -196,7 +196,12 @@
     {id:43, prefix:"NSLC", slug:"nuclear-stability", setting:"Lab check", name:"Nuclear Stability Model", maxItems:5,
       stats:[["ratio", "Neutrons per proton"], ["band", "The band of stability"], ["beta", "Beta decay makes a new element"],
         ["positron", "Too few neutrons"], ["chain", "Decay until stable"]],
-      totals:[["ratio"], ["band"], ["beta"], ["positron"], ["chain"]], items:[0, 1, 2, 3, 4]}
+      totals:[["ratio"], ["band"], ["beta"], ["positron"], ["chain"]], items:[0, 1, 2, 3, 4]},
+    // The Crucible Oxide Lab prefix is COLC (crucible oxide plus LC); CLC is Collision Carts.
+    {id:44, prefix:"COLC", slug:"crucible-oxide-lab", setting:"Lab check", name:"Crucible Oxide Lab", maxItems:5,
+      stats:[["oxygen", "Oxygen by difference"], ["formula", "The formula of magnesium oxide"], ["constant", "Constant mass"],
+        ["empirical", "The empirical formula of tin oxide"], ["smoke", "White smoke"]],
+      totals:[["oxygen"], ["formula"], ["constant"], ["empirical"], ["smoke"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
