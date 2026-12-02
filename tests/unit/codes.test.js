@@ -489,3 +489,22 @@ test("the checker finds the working code on a line even after a hyphenated name 
   assert.equal(codes.findCode("Anne-Marie-Smith\t" + code), "Anne-Marie-Smith");
   assert.equal(check("no code here").status, "none");
 });
+
+test("a hyphenated name with no code is never reported or copied as a code", function () {
+  // Audit finding E-03: "Ann-Marie-Smith" alone showed as ANN-MARIE-SMITH with a typo status, and Copy results put the
+  // name in the Code column of the teacher's spreadsheet.
+  var code = "ICT-K6QY-0C22-8111-TR";
+  function check(line) { return codes.checkText(line, 400)[0].result; }
+  ["Ann-Marie-Smith", "Jo-Ann-Lee-Smith", "Mary-Anne-Rose", "Jean-Luc-Picard 2026-11-30", "Ann-Marie-Smith, Jo-Ann-Lee"].forEach(function (line) {
+    assert.deepEqual(check(line), {status: "none", code: ""}, line);
+  });
+  // A real code with a typo still gets its diagnostic, even after a name and even when the typo is in the prefix.
+  var typo = code.slice(0, -1) + "X";
+  assert.deepEqual([check("Ann-Marie-Smith " + typo).status, check("Ann-Marie-Smith " + typo).code], ["typo", typo]);
+  var prefixTypo = "IXT" + code.slice(3);
+  assert.deepEqual([check("Ann-Marie-Smith\t" + prefixTypo).status, check("Ann-Marie-Smith\t" + prefixTypo).code], ["typo", prefixTypo]);
+  // A well-formed code from an activity this checker does not know keeps its own status, also after a name.
+  var other = {id: 1000, prefix: "ZZQ", slug: "not-here", name: "Not here", maxItems: 6, stats: [["0", "One"]], totals: [["0"]], items: [0]};
+  var unknown = codes.encode({version: "1.0.0", day: 10, items: 6, totals: {"0": 6}, results: {"0": 3}, show: 0, hints: 0}, other);
+  assert.deepEqual([check("Ann-Marie-Smith\t" + unknown).status, check("Ann-Marie-Smith\t" + unknown).code], ["unknown", unknown]);
+});

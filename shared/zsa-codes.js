@@ -404,9 +404,22 @@
   }
   // The first thing on a line that looks like a code, or null.
   function findCode(line) { return findCodes(line)[0] || null; }
+  // Could this hyphenated text be a completion code with a typo? It has a 2 to 4 letter prefix, then groups of 4 code
+  // characters (the last group can be shorter), and as many characters as some activity's codes have. A hyphenated
+  // name such as Ann-Marie-Smith is not, so it is never shown or copied as a code.
+  function codeShaped(text) {
+    var parts = String(text).toUpperCase().split("-"), body = parts.slice(1).join("");
+    if (parts.length < 2 || !/^[A-Z]{2,4}$/.test(parts[0])) return false;
+    for (var i = 1; i < parts.length; i++) {
+      if (!parts[i] || parts[i].length > GROUP || (i < parts.length - 1 && parts[i].length !== GROUP)) return false;
+    }
+    if (body.split("").some(function (ch) {return ALPHABET.indexOf(ALIASES[ch] || ch) < 0;})) return false;
+    return ACTIVITIES.some(function (a) {return body.length === payloadLength(a) + 2;});
+  }
   // A line's result: the first candidate that is a working code (valid, or dated in the future); otherwise the first
   // whose prefix belongs to an activity (a code with a typo), so a name before it is not what gets reported; otherwise
-  // the first candidate. With two working codes on one line, the first one is checked.
+  // the first well-formed code from an unknown activity or code-shaped typo. Anything else, such as a hyphenated name,
+  // counts as no code, so the teacher's results never repeat it. With two working codes on one line, the first is checked.
   function checkLine(line, today) {
     var found = findCodes(line);
     if (!found.length) return {status:"none", code:""};
@@ -416,7 +429,8 @@
       var c = found[i].toUpperCase();
       if (find(ACTIVITIES, function (a) {return c.split("-")[0] === a.prefix || (c.indexOf("-") < 0 && c.indexOf(a.prefix) === 0);})) return results[i];
     }
-    return results[0];
+    for (i = 0; i < found.length; i++) if (results[i].status === "unknown" || codeShaped(found[i])) return results[i];
+    return {status:"none", code:""};
   }
   // Every line of pasted text, in order, without the blank lines at the start and end: {line, text, result}.
   // A line without a code has the status "none", so the results keep one row for each pasted row.
