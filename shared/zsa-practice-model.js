@@ -180,11 +180,15 @@
     "\u2077":"7", "\u2078":"8", "\u2079":"9", "\u207B":"-", "\u207A":"+"};
   var SUPERS = /[\u2070\u00B9\u00B2\u00B3\u2074-\u2079\u207B\u207A]/g;
   function unsuper(s) { return s.replace(SUPERS, function (c) { return SUPER[c]; }); }
+  // An answer longer than this, or a power of ten past this exponent, is not a number any question asks for. It gets
+  // the ordinary "not a number" result instead of exact arithmetic on a huge power of ten (a pasted exponent with
+  // hundreds of digits used to throw before any feedback, and 1e9999999 froze the page). Generated values stay far inside.
+  var MAX_INPUT = 200, MAX_EXPONENT = 1000;
   function read(raw) {
     var s = String(raw).replace(/[\u2212\u2010-\u2015\uFE63\uFF0D]/g, "-").replace(/[\s\u00A0\u202F]+/g, " ").trim();
     s = s.replace(/^=\s*/, "").replace(/10\s*([\u207A\u207B]?[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]+)/g, function (_, e) { return "10^" + unsuper(e); });
     s = unsuper(s);
-    if (!s) return null;
+    if (!s || s.length > MAX_INPUT) return null;
     var m = /^([+-]?)\s*/.exec(s), negative = m[1] === "-", mant, expo = 0, form = "plain";
     s = s.slice(m[0].length);
     if ((m = /^10\s*(?:\^|\*\*)\s*(?:\(\s*([+-]?\d+)\s*\)|([+-]?\d+))(?![\d.,])/.exec(s))) {
@@ -205,6 +209,7 @@
     if (unit && !/^[A-Za-z\u00B5\u03BC\u00B0\u00BA%(\u00C0-\u024F]/.test(unit)) return null;
     var point = mant.indexOf("."), digits = mant.replace(".", "").replace(/^0+/, ""), trailing = 0;
     if (point < 0 && digits) { trailing = digits.length - digits.replace(/0+$/, "").length; digits = digits.slice(0, digits.length - trailing); }
+    if (!(Math.abs(expo) <= MAX_EXPONENT)) return null;
     var coef = exact(mant), value = mul(coef, scale(expo));
     if (negative) { coef = neg(coef); value = neg(value); }
     return {value:value, number:toNumber(value), sf:digits.length || 1, form:form, coef:coef, unit:unit,

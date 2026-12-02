@@ -360,3 +360,22 @@ test("AP Units 5 to 9: every topic has a distinct English and Mexican Spanish su
     }
   }
 });
+
+test("an answer with a huge exponent or far too long gets the ordinary not-a-number result instead of throwing", () => {
+  // Audit finding A-03: a pasted exponent with hundreds of digits threw a RangeError before any feedback, and 1e9999999
+  // spent over a second on exact arithmetic.
+  const q = {answer: "4.5e-4", precision: {sf: 2}, check: {sf: "advice", form: "any", unit: "optional"}, unit: null};
+  for (const raw of ["1e" + "9".repeat(400), "4.5 x 10^" + "9".repeat(400), "10^(" + "9".repeat(400) + ")", "1e1001", "1e-1001",
+    "4.5 × 10" + "⁹".repeat(1200), "1e9999999", "4." + "5".repeat(250)]) {
+    const started = Date.now();
+    assert.deepEqual(M.judge(q, raw), {valid: false, reason: "number"}, raw.slice(0, 24));
+    assert.ok(Date.now() - started < 200, "answered at once: " + raw.slice(0, 24));
+  }
+  // Inside the bounds nothing changes: E notation, x 10^, superscripts, negative exponents, units and the edge itself.
+  for (const raw of ["4.5e-4", "4.5E-4", "4.5 x 10^-4", "4.5×10^(−4)", "4.5 × 10⁻⁴", "0.00045", "= 4.5e-4"]) {
+    assert.equal(M.judge(q, raw).correct, true, raw);
+  }
+  assert.equal(M.read("1e1000").form, "e");
+  assert.equal(M.read("1e-1000").form, "e");
+  assert.equal(M.read("3.0 cm³").unit, "cm3");
+});

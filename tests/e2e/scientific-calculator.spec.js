@@ -58,6 +58,29 @@ for(const [lang,text,tab] of [['en','Your work will appear here. Try your first 
    await expect(page.locator('#history-empty')).toHaveText(text);
  });
 }
+// Audit finding A-01: an empty bound was read as 0, so Generate with both fields empty closed the dialog and inserted 0.
+test('randint refuses an empty bound and keeps the dialog open, and 0 to 0 still gives 0',async({page})=>{
+ await page.goto('/scientific-calculator/');
+ const open=async()=>{for(const k of ['PRB','right','right','right','right','ENTER'])await key(page,k);await expect(page.locator('#modal')).toBeVisible();};
+ for(const [min,max] of [['','6'],['1',''],['','']]){
+   await open();
+   await page.locator('#rmin').fill(min);await page.locator('#rmax').fill(max);
+   await page.locator('#roll').click();
+   await expect(page.locator('#modal')).toBeVisible();
+   await expect(page.locator('#random-error')).toHaveText('Use whole numbers with maximum ≥ minimum.');
+   await page.keyboard.press('Escape');await expect(page.locator('#modal')).toBeHidden();
+   await expect(page.locator('#expression')).toHaveText(/^\D*$/);
+ }
+ await open();
+ await page.locator('#rmin').fill('0');await page.locator('#rmax').fill('0');
+ await page.locator('#roll').click();
+ await expect(page.locator('#modal')).toBeHidden();
+ await key(page,'ENTER');
+ await expect(page.locator('#answer')).toHaveText('0');
+ await page.locator('#reset').click();
+ await open();await page.locator('#roll').click();await key(page,'ENTER');
+ expect(['1','2','3','4','5','6']).toContain(await page.locator('#answer').textContent());
+});
 
 test('ZornScience branding and sharing match the activity shell',async({page})=>{
  await page.goto('/scientific-calculator/');

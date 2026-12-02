@@ -122,7 +122,12 @@ jobs:
           done
           echo "::error::Installing Chromium failed 3 times."
           exit 1
-      - run: npm run parity -- --base origin/${{ github.base_ref }} --out parity-report
+      # The base branch name reaches the script as data in an environment variable, never as part of the command
+      # line, so no character in a branch name is read by the shell (audit finding D-01).
+      - name: Compare with the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: npm run parity -- --base "origin/$BASE_REF" --out parity-report
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: failure()
         with:

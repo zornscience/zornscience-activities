@@ -4,6 +4,8 @@ Version: 1.2.9
 
 Version 1.2.9 shows the empty History message ("Your work will appear here. Try your first calculation.") as page text instead of style sheet content, so Spanish pages show it in Spanish ("Tu trabajo aparecerá aquí. Haz tu primer cálculo."). It still hides once there is an entry and comes back after Clear history.
 
+Version 1.2.8 fixes the random integer dialog (PRB, randint): an empty Minimum or Maximum was read as 0, so Generate with both fields empty closed the dialog and inserted 0. Both fields must now hold whole numbers, and the dialog stays open with its message until they do. 0 to 0 still gives 0.
+
 Version 1.2.7 makes the square and reciprocal keys postfix, so 3, x², ! reads as (3²)! = 362,880, and stops nCr and nPr as soon as the result overflows, so a huge request such as 1E10 nCr 5E9 shows an overflow at once instead of freezing the page. Both inputs must now be safe integers.
 
 Version 1.2.6 fixes a statistics entry problem: a line holding only spaces between data lines, or a missing cell such as "3," in two-variable data, was read as 0, so 4, a blank line and 6 gave a mean of 3.33. Blank lines are now skipped, and every cell must be a number (a missing one is refused with the same message as other bad values), in both statistics modes.
