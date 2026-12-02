@@ -75,3 +75,12 @@ test("Solutions Lab 1.0.1: existing crystals prevent gentle supersaturation",fun
   a=M.beaker(a,"temp",30,true);close(a.dissolved,46);close(a.crystals,54);assert.equal(M.solutionState(a),"saturated");
   a=M.beaker(a,"temp",70,true);close(a.dissolved,100);close(a.crystals,0);
 });
+test("Solutions Lab 1.2.0: crystal marks grow with the crystal mass, one per 4 g up to 63",function(){
+  assert.equal(M.crystalMarks(0),0);assert.equal(M.crystalMarks(-1),0);assert.equal(M.crystalMarks(NaN),0);
+  assert.equal(M.crystalMarks(.1),1);assert.equal(M.crystalMarks(4),1);assert.equal(M.crystalMarks(4.01),2);assert.equal(M.crystalMarks(32),8);
+  assert.equal(M.crystalMarks(250),63);assert.equal(M.crystalMarks(1e6),63);
+  // Seeding the gently cooled 100 g KNO₃ beaker at 30 °C: 54 g crystallize, so the pile grows from 0 to 14 marks.
+  var a=M.beaker(M.newBeaker("kno3",70),"add",100,false);a=M.beaker(a,"temp",30,true);assert.equal(M.crystalMarks(a.crystals),0);
+  a=M.beaker(a,"seed",0,true);close(a.dissolved,46);assert.equal(M.crystalMarks(a.crystals),14);
+  assert.ok(M.crystalMarks(54)>M.crystalMarks(32),"54 g of crystals draws a bigger pile than 32 g");
+});

@@ -162,6 +162,7 @@
   "supersaturated": "solución sobresaturada",
   "Gas escaped: {mass} g. Dissolved: {dissolved} g.": "Gas liberado: {mass} g. Disuelto: {dissolved} g.",
   "Crystals formed: {mass} g. Dissolved: {dissolved} g.": "Cristales formados: {mass} g. Disuelto: {dissolved} g.",
+  "Seed crystal added. {grown} g crystallized out of the supersaturated solution.": "Se agregó un cristal semilla. Cristalizaron {grown} g de la solución sobresaturada.",
   "Beaker holding 100 g of water. {description}": "Vaso de precipitados con 100 g de agua. {description}",
   "Dilution steps. Moles before equal moles after.": "Pasos de dilución. Los moles antes son iguales a los moles después.",
   "Step": "Paso",

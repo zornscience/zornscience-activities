@@ -48,9 +48,14 @@
 .zsa-sl-key svg {width:30px;height:12px;}
 .zsa-sl-swirl {animation:zsa-sl-swirl .6s ease-in-out;transform-origin:center;}
 .zsa-sl-invert {animation:zsa-sl-invert 1s ease-in-out;transform-origin:center;}
-.zsa-sl-crystals {animation:zsa-sl-crystals .5s ease-out;}
+.zsa-sl-grow {transform-box:fill-box;transform-origin:50% 100%;animation:zsa-sl-grow .45s ease-out backwards;animation-delay:var(--zsa-sl-d,0ms);}
+.zsa-sl-seeded .zsa-sl-grow {animation-delay:calc(450ms + var(--zsa-sl-d,0ms));}
+.zsa-sl-d1 {--zsa-sl-d:60ms;} .zsa-sl-d2 {--zsa-sl-d:120ms;} .zsa-sl-d3 {--zsa-sl-d:180ms;} .zsa-sl-d4 {--zsa-sl-d:240ms;}
+.zsa-sl-d5 {--zsa-sl-d:300ms;} .zsa-sl-d6 {--zsa-sl-d:360ms;} .zsa-sl-d7 {--zsa-sl-d:420ms;}
+.zsa-sl-seed {transform-box:fill-box;animation:zsa-sl-seed .9s ease-in forwards;}
 @keyframes zsa-sl-swirl {25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-@keyframes zsa-sl-crystals {from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes zsa-sl-grow {from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes zsa-sl-seed {0%{opacity:1;transform:translateY(-105px)}50%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
 @media(max-width:780px) {.zsa-sl-layout,.zsa-sl-curve-layout,.zsa-sl-challenges {grid-template-columns:minmax(0,1fr);}.zsa-sl-tabs .zsa-btn {flex:1 1 42%;}.zsa-sl .zsa-card {padding:16px;}.zsa-sl h2 {font-size:24px;}}
 @media(prefers-reduced-motion:reduce) {.zsa-sl * {animation:none!important;transition:none!important;}}
 

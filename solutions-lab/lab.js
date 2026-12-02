@@ -18,7 +18,7 @@
   var p=M.parameters(location.search),mode=p.mode,modes=["make","dilute","solubility","challenge"];
   var make={stage:0,mass:0,fill:0,ruined:false},made=null,makeLog=[],diluteLog=[],curveLog=[];
   var d={stage:0,fill:0,ruined:false},diluted=null,stock={id:"nacl",molarity:2,digits:3},savedStocks={},stockIndex=0;
-  var curve=M.newBeaker(mode==="solubility"?p.solute:"kno3",p.temp),timer=null;
+  var curve=M.newBeaker(mode==="solubility"?p.solute:"kno3",p.temp),timer=null,grow=null;
   var challengeSet=M.challenges(),challengeFocus=0;
   Object.keys(M.SOLUTES).forEach(function(id){var s=M.SOLUTES[id];option("make-solute",id,s.formula+" · "+t(s.name));});
   Object.keys(M.FLASKS).forEach(function(v){option("make-flask",v,M.FLASKS[v]+" mL");if(Number(v)!==1000)option("dilute-flask",v,M.FLASKS[v]+" mL");});
@@ -161,18 +161,29 @@
     $("seed").disabled=gas||curve.dissolved<=limit;$("gentle").disabled=gas;$("gas-note").hidden=!gas;$("add-one").disabled=curve.added>=250;$("add-ten").disabled=curve.added>240;
     readouts("curve-readouts",[["Mass added (g)",f(curve.added,1)],["Solubility (g per 100 g H₂O)",f(limit,1)],["Dissolved (g)",f(curve.dissolved,1)],[gas?"Gas escaped (g)":"Crystals formed (g)",f(gas?curve.escaped:curve.crystals,1)],["Solution state",t(point)]]);
     var text=gas?t("Gas escaped: {mass} g. Dissolved: {dissolved} g.",{mass:f(curve.escaped,1),dissolved:f(curve.dissolved,1)}):t("Crystals formed: {mass} g. Dissolved: {dissolved} g.",{mass:f(curve.crystals,1),dissolved:f(curve.dissolved,1)});
+    var seeded=grow&&grow.seed&&curve.crystals>grow.grams;
+    if(seeded)text=t("Seed crystal added. {grown} g crystallized out of the supersaturated solution.",{grown:f(curve.crystals-grow.grams,1)})+" "+text;
     $("curve-status").textContent=text;
     var el=$("beaker");el.replaceChildren();el.setAttribute("aria-label",t("Beaker holding 100 g of water. {description}",{description:text}));
     el.appendChild(svg("rect",{x:55,y:85,width:190,height:115,fill:"#e6f3fb"}));el.appendChild(svg("path",{d:"M50 30 L55 200 Q55 210 65 210 H235 Q245 210 245 200 V30",fill:"none",stroke:"#607e9e","stroke-width":3}));el.appendChild(svg("text",{x:150,y:130,"text-anchor":"middle"},"100 g H₂O"));
-    for(var i=0;i<Math.min(32,Math.ceil(curve.crystals));i++)el.appendChild(svg("path",{d:"M"+(68+i%16*10)+" "+(202-Math.floor(i/16)*8)+" l4 -6 l4 6 Z",fill:"#61728a"}));
+    // One crystal mark per 4 g (up to 63 marks for 250 g), so the pile grows with the crystal mass. Marks that are new
+    // since the last step grow from the bottom; after a seed crystal they start once the seed has landed.
+    var count=M.crystalMarks(curve.crystals),from=grow?Math.min(M.crystalMarks(grow.grams),count):count,motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function spot(i){return {x:68+i%16*10,y:202-Math.floor(i/16)*8};}
+    for(var i=0;i<count;i++){var at=spot(i),mark=svg("path",{d:"M"+at.x+" "+at.y+" l4 -6 l4 6 Z",fill:"#61728a"});
+      if(i>=from)mark.classList.add("zsa-sl-grow","zsa-sl-d"+Math.min(7,i-from));el.appendChild(mark);}
+    el.classList.toggle("zsa-sl-seeded",!!seeded);
+    if(seeded&&motion){var land=spot(from);el.appendChild(svg("path",{d:"M"+(land.x+4)+" "+(land.y-9)+" l4 5 l-4 5 l-4 -5 Z",fill:"#0b2a5b","class":"zsa-sl-seed"}));}
     if(gas&&curve.escaped>0)for(var b=0;b<5;b++)el.appendChild(svg("circle",{cx:85+b*28,cy:70-b%2*20,r:5,stroke:"#2563a5",fill:"none"}));
     el.appendChild(svg("text",{x:150,y:230,"text-anchor":"middle"},curve.temp+" °C"));graph();
   }
   function logCurve(){curveLog.push(Object.assign({},curve));renderTable();}
-  function changeCurve(action,value){var previous=curve.crystals;curve=M.beaker(curve,action,value,$("gentle").checked);renderCurve();logCurve();syncURL();if(curve.crystals>previous)animate("beaker","zsa-sl-crystals");}
+  // grow is set only while changeCurve draws one step: the crystal mass before it and whether a seed crystal caused it.
+  // Unchecking Cool gently also settles the beaker with the "seed" action, but only the seed button shows a seed crystal.
+  function changeCurve(action,value,seedButton){grow={grams:curve.crystals,seed:!!seedButton};curve=M.beaker(curve,action,value,$("gentle").checked);renderCurve();grow=null;logCurve();syncURL();}
   on("add-one",function(){changeCurve("add",1);});on("add-ten",function(){changeCurve("add",10);});on("temperature",function(){stopHeat();changeCurve("temp",Number($("temperature").value));},"input");
   function heat(direction){stopHeat();if(matchMedia("(prefers-reduced-motion: reduce)").matches){changeCurve("temp",curve.temp+direction*10);return;}$(direction>0?"heat":"cool").setAttribute("aria-pressed","true");timer=setInterval(function(){if(curve.temp===0&&direction<0||curve.temp===100&&direction>0){stopHeat();return;}changeCurve("temp",curve.temp+direction);},350);}
-  on("heat",function(){heat(1);});on("cool",function(){heat(-1);});on("stop-heat",stopHeat);on("seed",function(){changeCurve("seed",0);});
+  on("heat",function(){heat(1);});on("cool",function(){heat(-1);});on("stop-heat",stopHeat);on("seed",function(){changeCurve("seed",0,true);});
   on("gentle",function(){if(!$("gentle").checked)changeCurve("seed",0);else renderCurve();},"change");
   function resetCurve(){stopHeat();curve=M.newBeaker($("curve-solute").value,Number($("temperature").value));curveLog=[];renderCurve();logCurve();syncURL();}
   on("curve-solute",resetCurve,"change");on("curve-reset",resetCurve);

@@ -1,6 +1,6 @@
 # Solutions Lab testing
 
-Version: 1.1.1
+Version: 1.2.0
 
 ## Lab check (1.1.0)
 
@@ -145,3 +145,10 @@ CSV values, plus accessibility and translation coverage in both languages.
 ## Version 1.0.2 dilution table precision
 
 The serial-dilution browser regression checks that both table mole columns match the readouts and display 0.00200, while the downloaded CSV contains 0.0019999999999999996. All 13 model tests, 16 activity browser tests and six repository static checks pass.
+
+## Version 1.2.0 crystal growth
+
+- `node --test tests/unit/solutions-lab.test.js`: `crystalMarks` gives one beaker mark per 4 g of crystals, 0 for none or bad input and at most 63 for 250 g, and seeding the gently cooled 100 g KNO₃ beaker at 30 °C goes from 0 to 14 marks with 46 g still dissolved.
+- `npx playwright test tests/e2e/solutions-lab.spec.js`: in English and Spanish, Drop in a seed crystal shows one falling seed and 14 growing marks (delays 450 ms, then 60 ms apart up to 870 ms), the status line and the beaker's text alternative say how many grams crystallized, and Dissolved (g), the last Data table row and Solution state show 46.0 g on the curve. The next temperature step grows only the new marks with no seed. Unchecking Cool gently settles the beaker with no seed message. With reduced motion there is no seed and no growth animation.
+- `tests/unit/solutions-labcheck.test.js` and `tests/e2e/solutions-labcheck.spec.js`: the Lab check questions are unchanged and still pass; only the version (1.2.0, codes read as 1.2) changed.
+- Recorded validation: unit suite 1130 passed; Solutions Lab and Lab check browser tests 27 passed; the labs accessibility, i18n and SEO suites passed. Growth frames and the finished Spanish view were checked in Chromium at 1366 px.

@@ -209,7 +209,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.id).toBe(37);
     expect(d.activity.name).toBe("Solutions Lab");
-    expect(d.version).toBe("1.1");
+    expect(d.version).toBe("1.2");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({molarity: 0, water: 1, dilute: 0, cooling: 1, gas: 1});
     expect(d.show).toBe(1);
     // The lab's own Challenges still work after the Lab check.

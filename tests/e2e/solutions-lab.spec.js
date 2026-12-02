@@ -34,7 +34,7 @@ test("Solutions: stock transfer and serial dilution conserve moles",async functi
 });
 test("Solutions: solubility, supersaturation, seed, gas and CSV",async function({page}){
   await page.goto("/solutions-lab/?mode=solubility&temp=70");for(var i=0;i<10;i++)await page.locator("#add-ten").click();await page.locator("#gentle").check();
-  await page.locator("#temperature").fill("30");await expect(page.locator("#curve-status")).toHaveText("Crystals formed: 0.0 g. Dissolved: 100.0 g.");await page.locator("#seed").click();await expect(page.locator("#curve-status")).toHaveText("Crystals formed: 54.0 g. Dissolved: 46.0 g.");
+  await page.locator("#temperature").fill("30");await expect(page.locator("#curve-status")).toHaveText("Crystals formed: 0.0 g. Dissolved: 100.0 g.");await page.locator("#seed").click();await expect(page.locator("#curve-status")).toHaveText("Seed crystal added. 54.0 g crystallized out of the supersaturated solution. Crystals formed: 54.0 g. Dissolved: 46.0 g.");
   await page.locator("#curve-solute").selectOption("nh3");await expect(page.locator("#seed")).toBeDisabled();for(var j=0;j<10;j++)await page.locator("#add-ten").click();await expect(page.locator("#curve-status")).toContainText("Gas escaped:");await expect(page.locator("#data-head")).toContainText("Gas escaped (g)");
   var downloaded=page.waitForEvent("download");await page.locator("#download-data").click();var download=await downloaded;var content=fs.readFileSync(await download.path(),"utf8");expect(content).toContain('"Temperature (°C)"');expect(content).toContain('"Gas escaped (g)"');
   for(var k=0;k<14;k++)await page.locator("#add-ten").click();for(var q=0;q<5;q++)await page.locator("#add-one").click();await expect(page.locator("#add-ten")).toBeDisabled();await expect(page.locator("#add-one")).toBeEnabled();
@@ -101,4 +101,31 @@ test("Solutions 1.0.1: mole readouts round while CSV retains full precision",asy
   var moles=page.locator("#dilute-readouts dd");await expect(moles.nth(0)).toHaveText("0.0100");await expect(moles.nth(1)).toHaveText("0.0100");
   await page.locator("#dilute-reset").click();await page.locator("#stock").selectOption("nacl-2");await page.locator("#pipet").selectOption("cylinder");await page.locator("#cylinder").fill("5.1");await finishDilute(page);
   var pending=page.waitForEvent("download");await page.locator("#download-data").click();var download=await pending;var csv=fs.readFileSync(await download.path(),"utf8");expect(csv).toContain('"'+String(2*5.1/1000)+'"');
+});
+test("Solutions 1.2.0: a seed crystal visibly grows crystals and the data panel shows the new dissolved mass",async function({page}){
+  for(var lang of ["en","es"]){
+    await page.goto("/solutions-lab/?mode=solubility&temp=70"+(lang==="es"?"&lang=es":""));for(var i=0;i<10;i++)await page.locator("#add-ten").click();
+    await page.locator("#gentle").check();await page.locator("#temperature").fill("30");
+    await expect(page.locator("#beaker path[fill='#61728a']")).toHaveCount(0);await expect(page.locator("#curve-readouts")).toContainText(lang==="es"?"solución sobresaturada":"supersaturated");
+    await page.locator("#seed").click();
+    await expect(page.locator("#curve-status")).toHaveText(lang==="es"?"Se agregó un cristal semilla. Cristalizaron 54.0 g de la solución sobresaturada. Cristales formados: 54.0 g. Disuelto: 46.0 g.":"Seed crystal added. 54.0 g crystallized out of the supersaturated solution. Crystals formed: 54.0 g. Dissolved: 46.0 g.");
+    await expect(page.locator("#beaker .zsa-sl-seed")).toHaveCount(1);await expect(page.locator("#beaker .zsa-sl-grow")).toHaveCount(14);
+    var delays=await page.locator("#beaker .zsa-sl-grow").evaluateAll(function(marks){return marks.map(function(m){return Math.round(parseFloat(getComputedStyle(m).animationDelay)*1000);});});
+    expect(delays[0]).toBe(450);expect(delays[1]).toBe(510);expect(delays[13]).toBe(870);
+    await expect(page.locator("#beaker")).toHaveAttribute("aria-label",lang==="es"?/cristal semilla/:/Seed crystal added/);
+    await expect(page.locator("#curve-readouts")).toContainText(lang==="es"?"Disuelto (g)46.0":"Dissolved (g)46.0");
+    await expect(page.locator("#data-body tr").last()).toContainText(lang==="es"?"46.0":"46.0");await expect(page.locator("#data-body tr").last()).toContainText(lang==="es"?"54.0":"54.0");
+    await expect(page.locator("#seed")).toBeDisabled();
+    // The next step draws the pile without a seed; only new crystals grow.
+    await page.locator("#temperature").fill("20");await expect(page.locator("#beaker .zsa-sl-seed")).toHaveCount(0);await expect(page.locator("#beaker")).not.toHaveClass(/zsa-sl-seeded/);await expect(page.locator("#beaker .zsa-sl-grow")).toHaveCount(3);await expect(page.locator("#beaker path[fill='#61728a']")).toHaveCount(17);
+  }
+  // Unchecking Cool gently settles the beaker the same way but is not a seed crystal.
+  await page.goto("/solutions-lab/?mode=solubility&temp=70");for(var j=0;j<10;j++)await page.locator("#add-ten").click();await page.locator("#gentle").check();await page.locator("#temperature").fill("30");
+  await page.locator("#gentle").uncheck();await expect(page.locator("#curve-status")).toHaveText("Crystals formed: 54.0 g. Dissolved: 46.0 g.");await expect(page.locator("#beaker .zsa-sl-seed")).toHaveCount(0);
+});
+test("Solutions 1.2.0: reduced motion shows the finished pile with no falling seed",async function({page}){
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/solutions-lab/?mode=solubility&temp=70");for(var i=0;i<10;i++)await page.locator("#add-ten").click();await page.locator("#gentle").check();await page.locator("#temperature").fill("30");await page.locator("#seed").click();
+  await expect(page.locator("#beaker .zsa-sl-seed")).toHaveCount(0);await expect(page.locator("#beaker path[fill='#61728a']")).toHaveCount(14);
+  var anim=await page.locator("#beaker .zsa-sl-grow").first().evaluate(function(m){return getComputedStyle(m).animationName;});expect(anim).toBe("none");
 });
