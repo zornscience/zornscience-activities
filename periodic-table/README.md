@@ -1,5 +1,7 @@
 # Periodic Table
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3 removes an unused copy of the lesson link (state.from). The back link is set straight from the checked ?from= address, as before, so nothing students see changes.
 
 Version 1.3.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 

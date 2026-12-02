@@ -37,7 +37,7 @@
   ui.modes.forEach(function (m) { modes[m.id] = m; });
   var grid = $("grid"), scroller = $("scroll"), details = $("details"), detailsBody = $("details-body"), detailsTitle = $("details-title");
   var trendsBox = $("trend-text"), status = $("status"), query = $("query");
-  var state = {mode: "block", trends: true, active: 1, selected: null, open: false, from: null};
+  var state = {mode: "block", trends: true, active: 1, selected: null, open: false};
   var cells = {};
 
   // ---------- URL parameters (the only way a view is remembered) ----------
@@ -52,7 +52,6 @@
     try {
       var u = new URL(raw);
       if (u.protocol !== "https:" || u.hostname !== "zornscience.org" || u.port || u.username || u.password) return;
-      state.from = u.href;
       // The back link shows only when a lesson sent the student here (never in embed mode, which hides it).
       var back = $("back");
       back.href = u.href; back.textContent = ui.backToLesson;
