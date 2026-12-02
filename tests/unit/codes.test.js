@@ -489,3 +489,14 @@ test("the checker finds the working code on a line even after a hyphenated name 
   assert.equal(codes.findCode("Anne-Marie-Smith\t" + code), "Anne-Marie-Smith");
   assert.equal(check("no code here").status, "none");
 });
+
+test("with two working codes on a line, the first one on the line is checked, with or without hyphens", function () {
+  // Audit finding A-02: hyphenated candidates were all listed before compact ones, so a code typed without hyphens
+  // lost to a later hyphenated code on the same line.
+  var a = "ICT-K6QY-0C22-8111-TR", b = "ICT-C952-0001-YH11-FG";
+  function check(line) { return codes.checkText(line, 400)[0].result; }
+  assert.equal(check(a.replace(/-/g, "") + " " + b).code, a, "compact, then hyphenated");
+  assert.equal(check(a + " " + b.replace(/-/g, "")).code, a, "hyphenated, then compact");
+  assert.equal(check(b.replace(/-/g, "") + "\t" + a).code, b, "the other order");
+  assert.deepEqual(codes.findCodes("x " + a.replace(/-/g, "") + " Anne-Marie-Smith " + b), [a.replace(/-/g, ""), "Anne-Marie-Smith", b]);
+});
