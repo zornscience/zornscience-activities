@@ -117,7 +117,12 @@ test("each activity's version agrees across its page, assets and docs", function
 
 test("the retired Ionic Formula Builder address redirects to the Ionic Reaction Builder", function () {
   var page = read("ionic-formula-builder/index.html");
-  assert.match(page, /<meta http-equiv="refresh" content="0; url=\.\.\/ionic-reactions\/">/);
+  assert.match(page, /<noscript><meta http-equiv="refresh" content="0; url=\.\.\/ionic-reactions\/"><\/noscript>/);
+  // With JavaScript, shared/zsa-redirect.js carries ?lang= and ?embed= to the new address (audit finding G-01).
+  assert.match(page, /<meta name="zsa-redirect" content="\.\.\/ionic-reactions\/" data-keep="lang embed">\n<script src="\.\.\/shared\/zsa-redirect\.js\?v=1\.0\.0"><\/script>/);
+  var act = read("act-science/index.html");
+  assert.match(act, /<meta name="zsa-redirect" content="\.\.\/act\/#science" data-keep="embed codes">\n<script src="\.\.\/shared\/zsa-redirect\.js\?v=1\.0\.0"><\/script>/);
+  assert.match(act, /<noscript><meta http-equiv="refresh" content="0; url=\.\.\/act\/#science"><\/noscript>/);
   assert.match(page, /<link rel="canonical" href="https:\/\/activities\.zornscience\.org\/ionic-reactions\/">/);
   assert.match(page, /<a href="\.\.\/ionic-reactions\/">Ionic Reaction Builder<\/a>/);
   assert.deepEqual(fs.readdirSync(path.join(ROOT, "ionic-formula-builder")), ["index.html"]);

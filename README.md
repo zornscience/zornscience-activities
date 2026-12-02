@@ -36,7 +36,7 @@ shared/
 ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.5 (element card with a Bohr model that follows each step, and a progress track)
 ionic-formula-builder/     Redirect only: the retired Ionic Formula Builder now sends visitors to ionic-reactions/
 ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction families, ionic product formulas, automatic balance checks and fullscreen practice)
-periodic-table/            Periodic Table reference, v1.3.2 (data built by periodic-table/tools/build-data.js)
+periodic-table/            Periodic Table reference, v1.3.3 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
 act/                       ACT Practice, v1.11.5 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)

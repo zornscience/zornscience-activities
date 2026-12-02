@@ -365,6 +365,27 @@ test("an update that cannot refresh a lab keeps the old copy for offline use", a
   assert.ok(marked(b, "pendulum-lab")); assert.ok(!b.stores.has(old));
 });
 
+// Audit finding J-02: the test above checks only the old page's HTML. The kept copy is useful offline only if the
+// old page's own scripts and its shared files load too. Today they do not (audit finding H-01: the old lab.js request
+// goes to the network and then reads only this release's caches), so this runs as a todo: it reports without failing
+// the suite. When H-01 is fixed, remove the todo option so it guards the fix.
+test("an update that cannot refresh a lab keeps a working old copy: its page, its scripts and its shared files", {todo: "fails until audit finding H-01 is fixed"}, async function () {
+  var b = browser({pages: []});
+  var old = "zsa-offline-pendulum-lab-0123456789abcdef", oldVersion = "0.0.1", page = "pendulum-lab/?lang=es";
+  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")],
+    [ORIGIN + "pendulum-lab/lab.js", new Response("old lab script")], [ORIGIN + "zsa-offline-complete", new Response("")]]));
+  b.net.body["pendulum-lab/lab.js"] = "mid-deploy";
+  await b.install(); await b.activate();
+  assert.ok(b.stores.has(old), "kept");
+  b.net.online = false;
+  assert.equal(await (await b.request(page, "navigate")).text(), "old page");
+  var script = await b.request("pendulum-lab/lab.js?v=" + oldVersion, "no-cors", page);
+  assert.ok(!script.error, "the old page's lab.js loads offline: " + (script.error && script.error.message));
+  assert.equal(await script.text(), "old lab script");
+  var shared = await b.request("shared/zsa-base.css?v=" + oldVersion, "no-cors", page);
+  assert.ok(!shared.error, "the old page's shared style sheet loads offline: " + (shared.error && shared.error.message));
+});
+
 test("in the repository (no table) the worker stores nothing and has no fetch listener, so the browser skips it", async function () {
   var b = browser({pages: ["pendulum-lab/"], source: read("sw.js")});
   await b.install(); await b.activate();
