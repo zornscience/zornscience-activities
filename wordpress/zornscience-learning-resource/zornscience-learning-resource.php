@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: ZornScience Learning Resource
- * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline on unit and lab pages that links to About.
- * Version: 1.1.1
+ * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline on lesson, unit and lab pages that links to About.
+ * Version: 1.2.0
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LR_VERSION', '1.1.1' );
+define( 'ZS_LR_VERSION', '1.2.0' );
 
 /* -------------------------------------------------------------------------
  * Fixed identifiers. The Person @id must match the Person on the About page.
@@ -102,7 +102,7 @@ function zs_lr_context_for_path( $path ) {
 			'kind'   => 'lesson',
 			'lang'   => $lang,
 			'course' => $courses[ $segs[1] ],
-			'byline' => false,
+			'byline' => true,
 		);
 	}
 	if ( 3 !== $count ) {
@@ -192,15 +192,23 @@ function zs_lr_description( $post_id ) {
 }
 
 /*
- * The "last updated" date is deliberate, not automatic. WordPress's own modified
- * time changes on any edit, including bulk settings changes, so it is not used.
+ * Unit and lab pages: the "last updated" date is deliberate, not automatic.
+ * Lesson pages: the date is the page's modified date, unless zs_last_reviewed
+ * is set, which wins. The visible line and dateModified use the same value.
  * Set a custom field named zs_last_reviewed (for example 2026-11-14) on a page
  * to show a Last updated line and emit dateModified. With no field, neither appears.
  */
-function zs_lr_modified_ts( $post_id ) {
+function zs_lr_modified_ts( $post_id, $kind = '' ) {
 	$raw = get_post_meta( $post_id, 'zs_last_reviewed', true );
 	if ( ! is_string( $raw ) || '' === trim( $raw ) ) {
-		return 0;
+		if ( 'lesson' !== $kind ) {
+			return 0;
+		}
+		/* Lesson pages always show a date: the page's modified date in the site's time zone. */
+		$raw = get_post_modified_time( 'Y-m-d', false, $post_id );
+		if ( ! is_string( $raw ) || '' === $raw ) {
+			return 0;
+		}
 	}
 	$ts = strtotime( trim( $raw ) . ' 12:00:00 UTC' );
 	return $ts ? (int) $ts : 0;
@@ -289,14 +297,14 @@ function zs_lr_build_schema( $ctx, $facts ) {
 	return apply_filters( 'zs_lr_schema', $data, $ctx );
 }
 
-function zs_lr_facts() {
+function zs_lr_facts( $ctx ) {
 	$post_id = get_the_ID();
 	return array(
 		'url'         => get_permalink( $post_id ),
 		'title'       => wp_strip_all_tags( get_the_title( $post_id ) ),
 		'description' => zs_lr_description( $post_id ),
 		'published'   => zs_lr_published_ts( $post_id ),
-		'modified'    => zs_lr_modified_ts( $post_id ),
+		'modified'    => zs_lr_modified_ts( $post_id, $ctx['kind'] ),
 	);
 }
 
@@ -305,7 +313,7 @@ function zs_lr_print_schema() {
 	if ( ! $ctx ) {
 		return;
 	}
-	$data = zs_lr_build_schema( $ctx, zs_lr_facts() );
+	$data = zs_lr_build_schema( $ctx, zs_lr_facts( $ctx ) );
 	$json = wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
 	if ( ! $json ) {
 		return;
@@ -321,8 +329,12 @@ add_action( 'wp_head', 'zs_lr_print_schema', 30 );
  * content, or at the top of the content when the content has no <h1>.
  * ---------------------------------------------------------------------- */
 function zs_lr_byline_html( $ctx, $modified_ts ) {
-	$about = esc_url( zs_lr_about_url() );
+	$lesson = 'lesson' === $ctx['kind'];
+	$about  = esc_url( zs_lr_about_url() );
 	if ( 'es' === $ctx['lang'] ) {
+		if ( $lesson ) {
+			$about = esc_url( home_url( '/es/about/' ) );
+		}
 		$line = 'Por <a href="' . $about . '" rel="author">Nick Zorn</a>';
 		if ( $modified_ts ) {
 			$line .= ' &middot; Actualizado el <time datetime="' . esc_attr( gmdate( 'Y-m-d', $modified_ts ) ) . '">' . esc_html( zs_lr_format_date( $modified_ts, 'es' ) ) . '</time>';
@@ -330,10 +342,11 @@ function zs_lr_byline_html( $ctx, $modified_ts ) {
 	} else {
 		$line = 'By <a href="' . $about . '" rel="author">Nick Zorn</a>';
 		if ( $modified_ts ) {
-			$line .= ' &middot; Last updated <time datetime="' . esc_attr( gmdate( 'Y-m-d', $modified_ts ) ) . '">' . esc_html( zs_lr_format_date( $modified_ts, 'en' ) ) . '</time>';
+			$label = $lesson ? 'Updated' : 'Last updated';
+			$line .= ' &middot; ' . $label . ' <time datetime="' . esc_attr( gmdate( 'Y-m-d', $modified_ts ) ) . '">' . esc_html( zs_lr_format_date( $modified_ts, 'en' ) ) . '</time>';
 		}
 	}
-	return '<p class="zs-byline has-small-font-size">' . $line . '</p>';
+	return '<p class="zs-byline' . ( $lesson ? ' zs-byline-lesson' : '' ) . ' has-small-font-size">' . $line . '</p>';
 }
 
 function zs_lr_insert_byline( $content, $byline ) {
@@ -355,7 +368,7 @@ function zs_lr_filter_content( $content ) {
 	if ( ! $ctx || empty( $ctx['byline'] ) ) {
 		return $content;
 	}
-	return zs_lr_insert_byline( $content, zs_lr_byline_html( $ctx, zs_lr_modified_ts( get_the_ID() ) ) );
+	return zs_lr_insert_byline( $content, zs_lr_byline_html( $ctx, zs_lr_modified_ts( get_the_ID(), $ctx['kind'] ) ) );
 }
 add_filter( 'the_content', 'zs_lr_filter_content', 20 );
 
@@ -364,6 +377,6 @@ function zs_lr_print_style() {
 	if ( ! $ctx || empty( $ctx['byline'] ) ) {
 		return;
 	}
-	echo "\n<style id=\"zs-byline-css\">.zs-byline{margin:.25rem 0 1.25rem;opacity:.85}.zs-byline a{text-decoration:underline}</style>\n";
+	echo "\n<style id=\"zs-byline-css\">.zs-byline{margin:.25rem 0 1.25rem;opacity:.85}.zs-byline a{text-decoration:underline}.zs-byline-lesson{opacity:1;color:#5f5f5f;font-size:.875rem}.zs-byline-lesson a{color:inherit}</style>\n";
 }
 add_action( 'wp_head', 'zs_lr_print_style', 31 );
