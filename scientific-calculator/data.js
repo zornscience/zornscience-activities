@@ -39,6 +39,7 @@
   "Your calculations": "Tus cálculos",
   "Select an entry to use its expression again.": "Elige una entrada para volver a usar su expresión.",
   "Clear history": "Borrar el historial",
+  "Your work will appear here. Try your first calculation.": "Tu trabajo aparecerá aquí. Haz tu primer cálculo.",
   "About this practice calculator": "Acerca de esta calculadora de práctica",
   "This independently built learning tool uses the TI-30X IIS key arrangement without manufacturer branding. It is not affiliated with Texas Instruments or ACT. Scientific operations are implemented independently; menu presentation and numeric rounding may differ from the physical device. Use an approved physical calculator on test day.": "Esta herramienta de aprendizaje, creada de forma independiente, usa la distribución de teclas de la TI-30X IIS sin la marca del fabricante. No está afiliada con Texas Instruments ni con ACT. Las operaciones científicas se programaron de forma independiente; la presentación de los menús y el redondeo de los números pueden ser distintos a los de la calculadora física. El día del examen, usa una calculadora física aprobada.",
   "All activities": "Todas las actividades",

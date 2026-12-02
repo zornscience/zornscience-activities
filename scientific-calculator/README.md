@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.8
+Version: 1.2.9
+
+Version 1.2.9 shows the empty History message ("Your work will appear here. Try your first calculation.") as page text instead of style sheet content, so Spanish pages show it in Spanish ("Tu trabajo aparecerá aquí. Haz tu primer cálculo."). It still hides once there is an entry and comes back after Clear history.
 
 Version 1.2.8 fixes the random integer dialog (PRB, randint): an empty Minimum or Maximum was read as 0, so Generate with both fields empty closed the dialog and inserted 0. Both fields must now hold whole numbers, and the dialog stays open with its message until they do. 0 to 0 still gives 0.
 

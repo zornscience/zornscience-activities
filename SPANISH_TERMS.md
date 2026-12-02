@@ -1519,6 +1519,7 @@ statistics mode (calculator) | modo estadístico
 calculator keys / computer keyboard | teclas de la calculadora / teclado
 calculator display errors SYNTAX / DOMAIN / DIVIDE BY 0 / DOMAIN / OVERFLOW / NO DATA / INSUFFICIENT DATA / ENTER OP + VALUE | kept in English, as a real calculator shows them
 history (of calculations) | historial
+Your work will appear here. Try your first calculation. (empty calculator history) | Tu trabajo aparecerá aquí. Haz tu primer cálculo.
 
 ## Additional interface labels
 

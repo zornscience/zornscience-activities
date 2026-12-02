@@ -184,6 +184,14 @@ offline.pages().forEach((file) => {
     await page.waitForLoadState("load");
     if (REDIRECTS[file]) await expect(page).toHaveURL(new RegExp("/" + REDIRECTS[file] + "/"));
     await expect(page.locator("h1").first()).toBeVisible();
+    // Offline too, the retired Ionic Formula Builder address keeps ?lang=es on the way (audit finding G-01).
+    if (REDIRECTS[file] === "ionic-reactions") {
+      await page.goto(origin + address + "?lang=es");
+      await page.waitForURL(/\/ionic-reactions\/\?lang=es$/);
+      await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+      await page.goto(origin + address);
+      await page.waitForURL(/\/ionic-reactions\/$/);
+    }
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     if (spanish) {
       await page.goto(origin + address + "?lang=es");

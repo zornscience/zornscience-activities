@@ -40,6 +40,24 @@ test('calculator supports memory, statistics, keyboard input and mobile navigati
  await expect(page).toHaveURL(/scientific-calculator\/$/);
 });
 
+// Audit finding G-04: the empty history message was CSS content, so Spanish pages showed it in English.
+for(const [lang,text,tab] of [['en','Your work will appear here. Try your first calculation.','History'],['es','Tu trabajo aparecerá aquí. Haz tu primer cálculo.','Historial']]){
+ test('the empty history message is page text in the page language ('+lang+')',async({page})=>{
+   await page.goto('/scientific-calculator/'+(lang==='es'?'?lang=es':''));
+   await page.locator('[data-tab="history"]').click();
+   await expect(page.locator('[data-tab="history"]')).toContainText(tab);
+   await expect(page.locator('#history-empty')).toBeVisible();
+   await expect(page.locator('#history-empty')).toHaveText(text);
+   expect(await page.locator('#history-list').evaluate(e=>getComputedStyle(e,'::after').content)).toBe('none');
+   for(const k of ['2','+','2','ENTER'])await key(page,k);
+   await expect(page.locator('#history-list button')).toHaveCount(1);
+   await expect(page.locator('#history-empty')).toBeHidden();
+   await page.locator('#clear-history').click();
+   await expect(page.locator('#history-list button')).toHaveCount(0);
+   await expect(page.locator('#history-empty')).toBeVisible();
+   await expect(page.locator('#history-empty')).toHaveText(text);
+ });
+}
 // Audit finding A-01: an empty bound was read as 0, so Generate with both fields empty closed the dialog and inserted 0.
 test('randint refuses an empty bound and keeps the dialog open, and 0 to 0 still gives 0',async({page})=>{
  await page.goto('/scientific-calculator/');
