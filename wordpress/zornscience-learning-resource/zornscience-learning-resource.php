@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: ZornScience Learning Resource
- * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline on lesson, unit and lab pages that links to About, plus small additions to the Organization on the English home page and a WebPage node on the Spanish home page.
- * Version: 1.3.0
+ * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline on lesson, unit and lab pages that links to About.
+ * Version: 1.3.1
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LR_VERSION', '1.3.0' );
+define( 'ZS_LR_VERSION', '1.3.1' );
 
 /* -------------------------------------------------------------------------
  * Fixed identifiers. The Person @id must match the Person on the About page.
@@ -292,6 +292,10 @@ function zs_lr_build_schema( $ctx, $facts ) {
 	}
 	if ( $facts['modified'] ) {
 		$data['dateModified'] = gmdate( 'c', $facts['modified'] );
+	} elseif ( $facts['published'] ) {
+		// Unit and lab pages with no zs_last_reviewed date: use the publish date, so every
+		// page has a dateModified. Their visible byline still shows "Updated" only with a reviewed date.
+		$data['dateModified'] = gmdate( 'c', $facts['published'] );
 	}
 
 	return apply_filters( 'zs_lr_schema', $data, $ctx );
@@ -380,75 +384,3 @@ function zs_lr_print_style() {
 	echo "\n<style id=\"zs-byline-css\">.zs-byline{margin:.25rem 0 1.25rem;opacity:.85}.zs-byline a{text-decoration:underline}.zs-byline-lesson{opacity:1;color:#5f5f5f;font-size:.875rem}.zs-byline-lesson a{color:inherit}</style>\n";
 }
 add_action( 'wp_head', 'zs_lr_print_style', 31 );
-
-/* -------------------------------------------------------------------------
- * Home pages. Other code on the site already prints the Organization and
- * WebSite nodes. This adds only what is missing, under the same @id values so
- * search engines merge the nodes: more sameAs links and a founder link to the
- * About Person on the English home page, and a WebPage node on /es/.
- * ---------------------------------------------------------------------- */
-function zs_lr_home_kind() {
-	if ( ! is_singular( 'page' ) && ! is_front_page() ) {
-		return '';
-	}
-	$permalink = get_permalink();
-	if ( ! $permalink ) {
-		return '';
-	}
-	$path = trim( (string) wp_parse_url( $permalink, PHP_URL_PATH ), '/' );
-	if ( '' === $path ) {
-		return 'en';
-	}
-	return 'es' === $path ? 'es' : '';
-}
-
-function zs_lr_home_schema( $kind ) {
-	$org_id = 'https://zornscience.org/#organization';
-	if ( 'en' === $kind ) {
-		$node = array(
-			'@type'   => 'Organization',
-			'@id'     => $org_id,
-			'sameAs'  => array(
-				'https://www.instagram.com/zornscience',
-				'https://www.youtube.com/@ZornScience',
-				'https://github.com/zornscience',
-			),
-			'founder' => array( '@id' => zs_lr_person_id() ),
-		);
-	} else {
-		$node = array(
-			'@type'      => 'WebPage',
-			'@id'        => 'https://zornscience.org/es/#webpage',
-			'url'        => 'https://zornscience.org/es/',
-			'name'       => wp_strip_all_tags( get_the_title( get_the_ID() ) ),
-			'inLanguage' => 'es-MX',
-			'isPartOf'   => array( '@id' => zs_lr_website_id() ),
-			'publisher'  => array( '@id' => $org_id ),
-		);
-		$desc = zs_lr_description( get_the_ID() );
-		if ( '' !== $desc ) {
-			$node['description'] = $desc;
-		}
-	}
-	return apply_filters(
-		'zs_lr_home_schema',
-		array(
-			'@context' => 'https://schema.org',
-			'@graph'   => array( $node ),
-		),
-		$kind
-	);
-}
-
-function zs_lr_print_home_schema() {
-	$kind = zs_lr_home_kind();
-	if ( '' === $kind ) {
-		return;
-	}
-	$json = wp_json_encode( zs_lr_home_schema( $kind ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
-	if ( ! $json ) {
-		return;
-	}
-	echo "\n<script type=\"application/ld+json\" id=\"zs-home-schema\">" . $json . "</script>\n";
-}
-add_action( 'wp_head', 'zs_lr_print_home_schema', 32 );
