@@ -204,6 +204,11 @@ test("typed answers: scientific notation, units, the comma and power messages, a
   await el("value").fill("1,5"); await el("check").click(); await expect(el("error")).toHaveText("Use a decimal point, not a comma, like 3.5.");
   await expect(el("value")).toHaveAttribute("aria-invalid", "true"); await expect(el("value")).toBeFocused();
   await el("value").fill("3 x 10"); await el("check").click(); await expect(el("error")).toHaveText("Write the power of 10 with ^, like 3.2 x 10^4.");
+  // A pasted exponent with hundreds of digits gets the ordinary message (audit finding A-03: it used to throw with no
+  // feedback), and the same question can still be answered below.
+  await el("value").fill("1e" + "9".repeat(400)); await el("check").click();
+  await expect(el("error")).toHaveText("Enter a number using a decimal point or scientific notation.");
+  await expect(el("value")).toHaveAttribute("aria-invalid", "true");
   await expect(el("next")).toBeHidden();
   const [num] = q.display.split(" "), r = M.read(num), sci = M.write(q.answer, q.precision, "sci").replace("e", " x 10^");
   void r;
