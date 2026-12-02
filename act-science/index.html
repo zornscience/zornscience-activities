@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- ACT Science Practice is now the Science section of ACT Practice. -->
-<meta http-equiv="refresh" content="0; url=../act/#science">
+<!-- The script opens the new address with the options it understands (embed, codes) from this link; without JavaScript the refresh goes to the plain address. -->
+<meta name="zsa-redirect" content="../act/#science" data-keep="embed codes">
+<script src="../shared/zsa-redirect.js?v=1.0.0"></script>
+<noscript><meta http-equiv="refresh" content="0; url=../act/#science"></noscript>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://activities.zornscience.org/act/">
 <title>Moved to ACT Practice | ZornScience</title>

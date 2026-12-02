@@ -7,6 +7,7 @@ shared/
   zsa-header.js       accessible Instructions and Share dialogs for activities without their own
   zsa-activity.css    activity layout and every engine component (load after zsa-base.css)
   zsa-embed.js        ?embed=1 mode and zsa:resize messages
+  zsa-redirect.js     retired addresses (act-science, ionic-formula-builder): opens the new activity with the old link's lang, embed or codes
   zsa-engine.js       the activity engine
   zsa-track.js        the trainers' progress track and small drawing helpers (Ion Charge Trainer, Periodic Trends, Lewis builder)
   zsa-track.css       the track, the dark drawing stage and the animations on a right or a missed answer
