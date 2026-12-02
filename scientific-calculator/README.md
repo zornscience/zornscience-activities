@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.9
+Version: 1.2.10
+
+Version 1.2.10 makes the keyboard shortcuts work only while the calculator has focus, so outside it the arrow keys scroll the page and typing changes nothing (WCAG 2.1.4). A click or tap anywhere on the calculator, Tab to one of its keys, or fullscreen gives it focus; a press on a key still leaves Enter as the calculator's ENTER. Starting a guided exercise no longer animates the scroll when the device asks for reduced motion.
 
 Version 1.2.9 shows the empty History message ("Your work will appear here. Try your first calculation.") as page text instead of style sheet content, so Spanish pages show it in Spanish ("Tu trabajo aparecerá aquí. Haz tu primer cálculo."). It still hides once there is an entry and comes back after Clear history.
 

@@ -47,7 +47,7 @@ wordpress/zornscience-language/  WordPress plugin for zornscience.org that conne
 wordpress/zornscience-tutor/  WordPress plugin for zornscience.org: the tutor at /tutor/ (chemistry, physics, and biology; English and Spanish; photos; voice typing). Source imported from the handoff of the version running on the site (not part of the static site)
 test-policy-checker/       Test Policy Checker, v1.0.2 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.0.1 (compare up to 4 colleges: sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
-scientific-calculator/     Scientific Calculator Practice, v1.2.9 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
+scientific-calculator/     Scientific Calculator Practice, v1.2.10 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
 virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.7 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.2 (English and Mexican Spanish)
@@ -124,7 +124,7 @@ hookes-law-lab/            Hooke’s Law & Harmonic Motion, v1.3.2 (slotted mass
 pendulum-lab/              The Simple Pendulum, v1.3.1 (mass, length and gravity on Earth, the Moon and Jupiter, with energy exchange; optional Lab check with a PLC completion code; English and Mexican Spanish)
 inclined-plane/            Inclined Plane & Friction, v1.2.2 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
 equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two standalone labs, v1.2.0 (English and Mexican Spanish)
-check/                     completion code checker for teachers, v1.2.1 (linked under "For teachers")
+check/                     completion code checker for teachers, v1.2.16 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
 templates/starter/         starter template for a new activity (not linked from the site)
 tools/about-data.js        each activity's "About this activity" intro and related lessons in English and Mexican Spanish (Node only)
