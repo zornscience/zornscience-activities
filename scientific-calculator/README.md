@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.7
+Version: 1.2.8
+
+Version 1.2.8 fixes the random integer dialog (PRB, randint): an empty Minimum or Maximum was read as 0, so Generate with both fields empty closed the dialog and inserted 0. Both fields must now hold whole numbers, and the dialog stays open with its message until they do. 0 to 0 still gives 0.
 
 Version 1.2.7 makes the square and reciprocal keys postfix, so 3, x², ! reads as (3²)! = 362,880, and stops nCr and nPr as soon as the result overflows, so a huge request such as 1E10 nCr 5E9 shows an overflow at once instead of freezing the page. Both inputs must now be safe integers.
 

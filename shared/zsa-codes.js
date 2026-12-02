@@ -391,16 +391,19 @@
   // Everything on a line that looks like a code, in order. A code has 2 to 4 letters, a hyphen and at least 8 more
   // characters in hyphen-separated groups. Without hyphens it must start with a registered prefix. Anything else on
   // the line (a date, a score) is ignored, but a hyphenated name such as Anne-Marie-Smith looks like a code too.
+  // Both kinds of candidate are kept in the order they appear on the line, so a code without hyphens before a
+  // hyphenated one comes first.
   function findCodes(line) {
-    var re = /(^|[^A-Za-z0-9])([A-Za-z]{2,4}(?:-[0-9A-Za-z]{1,8}){2,})(?![A-Za-z0-9])/g, m, out = [];
+    var re = /(^|[^A-Za-z0-9])([A-Za-z]{2,4}(?:-[0-9A-Za-z]{1,8}){2,})(?![A-Za-z0-9])/g, m, found = [];
     while ((m = re.exec(line))) {
-      if (m[2].replace(/^[A-Za-z]+-/, "").replace(/-/g, "").length >= 8) out.push(m[2]);
+      if (m[2].replace(/^[A-Za-z]+-/, "").replace(/-/g, "").length >= 8) found.push({at:m.index + m[1].length, text:m[2]});
     }
-    line.split(/[^A-Za-z0-9]+/).forEach(function (word) {
-      var w = word.toUpperCase();
-      if (find(ACTIVITIES, function (a) {return w.indexOf(a.prefix) === 0 && w.length === a.prefix.length + payloadLength(a) + 2;})) out.push(word);
-    });
-    return out;
+    var words = /[A-Za-z0-9]+/g;
+    while ((m = words.exec(line))) {
+      var w = m[0].toUpperCase();
+      if (find(ACTIVITIES, function (a) {return w.indexOf(a.prefix) === 0 && w.length === a.prefix.length + payloadLength(a) + 2;})) found.push({at:m.index, text:m[0]});
+    }
+    return found.sort(function (a, b) {return a.at - b.at;}).map(function (c) {return c.text;});
   }
   // The first thing on a line that looks like a code, or null.
   function findCode(line) { return findCodes(line)[0] || null; }
