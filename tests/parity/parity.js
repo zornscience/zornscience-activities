@@ -24,7 +24,7 @@
 // shared/README.md). It is static text and links that no action changes, and tests/e2e/about.spec.js covers it.
 // It is hidden in both pages and left out of the DOM (with its <!-- zsa-about --> markers) and layout.
 "use strict";
-var {execSync} = require("child_process");
+var {execFileSync} = require("child_process");
 var fs = require("fs");
 var os = require("os");
 var path = require("path");
@@ -117,6 +117,22 @@ function pixelDiff(pair) {
   });
 }
 
+// The base revision as files in dir. The revision goes to git as one argument, never through a shell, so a branch
+// name such as fix(parens) works and nothing in it can run as a command (audit finding D-01). A missing revision, or
+// a value that git would read as an option, stops the run with a clear message, and a failed archive or extract stops
+// it too instead of comparing against an empty folder.
+function extractBase(revision, dir, cwd) {
+  cwd = cwd || ROOT;
+  if (!revision || revision.charAt(0) === "-") throw new Error("--base needs a branch, tag or commit, not \"" + revision + "\".");
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", "--end-of-options", revision + "^{commit}"], {cwd: cwd, stdio: "ignore"});
+  } catch (error) {
+    throw new Error("The base revision \"" + revision + "\" is not in this repository. Fetch it first (git fetch origin) or pass another --base.");
+  }
+  var archive = execFileSync("git", ["archive", "--format=tar", revision], {cwd: cwd, maxBuffer: 1024 * 1024 * 1024});
+  execFileSync("tar", ["-x", "-C", dir], {input: archive, maxBuffer: 64 * 1024 * 1024});
+}
+
 function firstDiff(a, b) {
   var i = 0; while (i < a.length && a[i] === b[i]) i++;
   return {at: i, base: a.slice(Math.max(0, i - 120), i + 200), head: b.slice(Math.max(0, i - 120), i + 200)};
@@ -124,7 +140,7 @@ function firstDiff(a, b) {
 
 async function main() {
   var baseDir = fs.mkdtempSync(path.join(os.tmpdir(), "zsa-base-"));
-  execSync("git archive " + BASE + " | tar -x -C " + JSON.stringify(baseDir), {cwd: ROOT, shell: "/bin/bash"});
+  extractBase(BASE, baseDir);
   fs.mkdirSync(OUT, {recursive: true});
   var servers = [await serve(baseDir, 4301), await serve(ROOT, 4302)];
   // ZSA_CHROMIUM_PATH runs it on an installed Chromium or Chrome when Playwright's own download is unavailable, as in
@@ -297,4 +313,5 @@ async function main() {
   process.exitCode = 1;
 }
 
-main().catch(function (e) { console.error(e); process.exit(2); });
+module.exports = {extractBase: extractBase};
+if (require.main === module) main().catch(function (e) { console.error(e); process.exit(2); });
