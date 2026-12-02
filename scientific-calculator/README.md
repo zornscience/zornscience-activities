@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.7
+Version: 1.2.9
+
+Version 1.2.9 shows the empty History message ("Your work will appear here. Try your first calculation.") as page text instead of style sheet content, so Spanish pages show it in Spanish ("Tu trabajo aparecerá aquí. Haz tu primer cálculo."). It still hides once there is an entry and comes back after Clear history.
 
 Version 1.2.7 makes the square and reciprocal keys postfix, so 3, x², ! reads as (3²)! = 362,880, and stops nCr and nPr as soon as the result overflows, so a huge request such as 1E10 nCr 5E9 shows an overflow at once instead of freezing the page. Both inputs must now be safe integers.
 
