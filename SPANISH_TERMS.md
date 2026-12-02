@@ -1224,7 +1224,7 @@ zinc / copper / silver | zinc / cobre / plata
 balanced reaction event | evento de reacción balanceado
 analytical balance | balanza analítica
 Büchner funnel | embudo Büchner
-clay triangle | triángulo de arcilla
+clay triangle | triángulo de porcelana
 constant mass | masa constante
 crucible | crisol
 crucible tongs | pinzas para crisol
@@ -4331,7 +4331,7 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | --- | --- | --- | --- |
 | Crucible Oxide Lab (title) | Laboratorio de óxidos en el crisol | Noun-phrase title (Style Kit section 5); the worksheet title will be "Laboratorio virtual de óxidos en el crisol" | limited check |
 | crucible lid | tapa del crisol | EC-350 school kit lists "tapa para crisol"; "tapa" alone once the crucible is named | |
-| clay triangle (pipe-clay triangle) | triángulo de porcelana | Cosmos México catalog and the EC-350 kit ("triángulo de porcelana"). The Gravimetric Analysis Lab says "triángulo de arcilla"; the two labs differ and should be made the same (see the Style Kit list) | flag |
+| clay triangle (pipe-clay triangle) | triángulo de porcelana | Cosmos México catalog and the EC-350 kit ("triángulo de porcelana"). Settled December 2, 2026: both labs say triángulo de porcelana (gravimetric-lab 1.2.1 changed from triángulo de arcilla) | |
 | crucible tongs | pinzas para crisol | IPN CECyT 11 práctica 8 y 9; SEP Nueva Escuela Mexicana ficha; UNAM CCH | |
 | magnesium ribbon | cinta de magnesio | IPN CECyT 11; SEP; UNAM CCH | |
 | tin granules | granalla de estaño | Cosmos México ("Estaño granalla"), Reasol, Jalmek | |

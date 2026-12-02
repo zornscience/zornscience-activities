@@ -307,12 +307,12 @@ test("the GRLC entry and all 32 first-try patterns with Show me counts round-tri
 });
 
 test("the Lab check page wiring: assets, mount, version, unique ids and no inline script or dashes", function () {
-  assert.match(html, /<meta name="zsa-version" content="1\.2\.0">/);
-  assert.equal((html.match(/\?v=1\.2\.0/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.2.0");
+  assert.match(html, /<meta name="zsa-version" content="1\.2\.1">/);
+  assert.equal((html.match(/\?v=1\.2\.1/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.2.1");
   ["model.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"].forEach(function (src) {
-    assert.ok(html.indexOf('<script src="' + src + '?v=1.2.0" defer></script>') >= 0, src);
+    assert.ok(html.indexOf('<script src="' + src + '?v=1.2.1" defer></script>') >= 0, src);
   });
-  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.0">') >= 0);
+  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.1">') >= 0);
   // After the workspace and before the model note.
   assert.match(html, /<\/aside><\/div>\n<div class="labcheck-mount" id="zsa-gv-check"><\/div>\n<details class="model-note">/);
   // model.js before lab.js; the adapter after the lab, the data and the codes it asks for.
@@ -325,4 +325,10 @@ test("the Lab check page wiring: assets, mount, version, unique ids and no inlin
   ["gravimetric-lab/labcheck.js", "gravimetric-lab/model.js", "gravimetric-lab/lab.js", "gravimetric-lab/data.js"].forEach(function (f) {
     assert.doesNotMatch(fs.readFileSync(f, "utf8"), /[\u2014\u2013]|innerHTML/, f);
   });
+});
+
+test("the Spanish clay triangle is triángulo de porcelana, as in the Crucible Oxide Lab (1.2.1)", function () {
+  var src = fs.readFileSync(require.resolve("../../gravimetric-lab/data.js"), "utf8");
+  assert.equal((src.match(/triángulo de porcelana/g) || []).length, 2);
+  assert.doesNotMatch(src, /triángulo de arcilla/);
 });
