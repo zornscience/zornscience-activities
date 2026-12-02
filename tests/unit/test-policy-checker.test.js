@@ -33,7 +33,7 @@ test("541 schools in all 50 states and DC, with the counts the Sheet has", funct
     KS: 7, KY: 8, LA: 14, MA: 13, MD: 11, ME: 7, MI: 15, MN: 12, MO: 13, MS: 8, MT: 6, NC: 16, ND: 6, NE: 6, NH: 3, NJ: 13, NM: 7,
     NV: 3, NY: 38, OH: 17, OK: 13, OR: 7, PA: 18, RI: 2, SC: 12, SD: 6, TN: 10, TX: 36, UT: 6, VA: 15, VT: 2, WA: 10, WI: 13,
     WV: 10, WY: 1};
-  var POLICIES = {optional: 342, varies: 65, required: 55, free: 51, unknown: 13, flexible: 14, none: 1};
+  var POLICIES = {optional: 345, varies: 65, required: 55, free: 51, unknown: 10, flexible: 14, none: 1};
   assert.equal(data.schools.length, 541);
   assert.equal(Object.keys(data.states).length, 51);
   var byState = {}, byPolicy = {};
@@ -45,7 +45,7 @@ test("541 schools in all 50 states and DC, with the counts the Sheet has", funct
   assert.deepEqual(byPolicy, POLICIES);
   // And the CSV has the same number of school rows as data.js.
   assert.equal(builder.parseCsv(CSV).length - 1, data.schools.length);
-  assert.equal(data.schools.filter(function (s) { return s[VERIFIED] === 1; }).length, 528);
+  assert.equal(data.schools.filter(function (s) { return s[VERIFIED] === 1; }).length, 531);
 });
 
 test("every row follows the research rules", function () {
