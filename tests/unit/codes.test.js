@@ -500,3 +500,42 @@ test("with two working codes on a line, the first one on the line is checked, wi
   assert.equal(check(b.replace(/-/g, "") + "\t" + a).code, b, "the other order");
   assert.deepEqual(codes.findCodes("x " + a.replace(/-/g, "") + " Anne-Marie-Smith " + b), [a.replace(/-/g, ""), "Anne-Marie-Smith", b]);
 });
+
+test("a hyphenated name with no code is never reported or copied as a code", function () {
+  // Audit finding E-03: "Ann-Marie-Smith" alone showed as ANN-MARIE-SMITH with a typo status, and Copy results put the
+  // name in the Code column of the teacher's spreadsheet.
+  var code = "ICT-K6QY-0C22-8111-TR";
+  function check(line) { return codes.checkText(line, 400)[0].result; }
+  // Joy-Lynn-Vargas passes the check characters by chance (as one name in about 1,000 does) and used to show as an
+  // unknown activity's code; with no digit typed after its prefix it is not a code either.
+  ["Ann-Marie-Smith", "Jo-Ann-Lee-Smith", "Mary-Anne-Rose", "Jean-Luc-Picard 2026-11-30", "Ann-Marie-Smith, Jo-Ann-Lee", "Joy-Lynn-Vargas"].forEach(function (line) {
+    assert.deepEqual(check(line), {status: "none", code: ""}, line);
+  });
+  // A real code with a typo still gets its diagnostic, even after a name and even when the typo is in the prefix.
+  var typo = code.slice(0, -1) + "X";
+  assert.deepEqual([check("Ann-Marie-Smith " + typo).status, check("Ann-Marie-Smith " + typo).code], ["typo", typo]);
+  var prefixTypo = "IXT" + code.slice(3);
+  assert.deepEqual([check("Ann-Marie-Smith\t" + prefixTypo).status, check("Ann-Marie-Smith\t" + prefixTypo).code], ["typo", prefixTypo]);
+  // Typos that break the hyphen pattern still read as typos, not as no code: a stray hyphen, a stray space (the part
+  // after it is reported), a missing hyphen after a prefix typo, and a prefix letter moved into the payload.
+  [["IC-T-K6QY-0C22-8111-TR", "IC-T-K6QY-0C22-8111-TR"], ["ICT-K6 QY-0C22-8111-TR", "QY-0C22-8111-TR"],
+    ["IXT-K6QY0C22-8111-TR", "IXT-K6QY0C22-8111-TR"], ["ICTK-6QY-0C22-8111-TR", "ICTK-6QY-0C22-8111-TR"]].forEach(function (pair) {
+    assert.deepEqual([check(pair[0]).status, check(pair[0]).code], ["typo", pair[1]], pair[0]);
+    assert.equal(check("Ann-Marie-Smith\t" + pair[0]).status, "typo", "after a name: " + pair[0]);
+  });
+  // Every single-character change, insertion and deletion of a real code reads as something other than no code,
+  // exactly as before names were hidden (the audit's review found some that read as no code).
+  var spaced = "0123456789ABCDEFGHJKMNPQRSTVWXYZILOU-a ".split("");
+  for (var i = 0; i <= code.length; i++) {
+    var edits = [code.slice(0, i) + code.slice(i + 1)];
+    spaced.forEach(function (ch) { edits.push(code.slice(0, i) + ch + code.slice(i + 1), code.slice(0, i) + ch + code.slice(i)); });
+    edits.forEach(function (e) {
+      if (!/[A-Za-z0-9]/.test(e)) return;
+      if (codes.checkText(e, 400)[0].result.status === "none") assert.equal(codes.findCodes(e).length, 0, "an edit that still has a candidate is reported: " + e);
+    });
+  }
+  // A well-formed code from an activity this checker does not know keeps its own status, also after a name.
+  var other = {id: 1000, prefix: "ZZQ", slug: "not-here", name: "Not here", maxItems: 6, stats: [["0", "One"]], totals: [["0"]], items: [0]};
+  var unknown = codes.encode({version: "1.0.0", day: 10, items: 6, totals: {"0": 6}, results: {"0": 3}, show: 0, hints: 0}, other);
+  assert.deepEqual([check("Ann-Marie-Smith\t" + unknown).status, check("Ann-Marie-Smith\t" + unknown).code], ["unknown", unknown]);
+});

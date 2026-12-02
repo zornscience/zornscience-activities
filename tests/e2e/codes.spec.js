@@ -317,6 +317,21 @@ test("checker: Copy results falls back to the browser's copy command", async ({p
   await expect(page.getByRole("button", {name: "Copy results"})).toBeFocused();
 });
 
+test("checker: a hyphenated name never reaches the Code column or the copied results", async ({page, context, problems}) => {
+  void problems;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  var good = "ICT-K6QY-0C22-8111-TR", typo = good.slice(0, -1) + "X";
+  await page.goto("/check/");
+  await check(page, ["Ann-Marie-Smith", "Ann-Marie-Smith\t" + good, typo].join("\n"));
+  var rows = await results(page);
+  expect(rows.map((r) => [r.Code, r.Status])).toEqual([["", "No code found"], [good, "Valid"], [typo, "Typo or edited"]]);
+  await page.getByRole("button", {name: "Copy results"}).click();
+  var copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).not.toMatch(/ann|marie|smith/i);
+  expect(copied.replace(/\n$/, "").split("\n").slice(1).map((l) => l.split("\t").slice(1, 3)))
+    .toEqual([["", "No code found"], [good, "Valid"], [typo, "Typo or edited"]]);
+});
+
 test("checker: no sideways scrolling and 44 px buttons from 320 to 1920 px", async ({page, problems}) => {
   void problems;
   await page.goto("/check/");
