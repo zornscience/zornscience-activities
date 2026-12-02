@@ -79,6 +79,10 @@
     }
     return s;
   }
+  // The beaker drawing's crystal marks: one per 4 g of crystals, up to 63 marks for the 250 g limit.
+  function crystalMarks(grams) {
+    return Number.isFinite(grams)&&grams>0?Math.min(63,Math.ceil(grams/4-1e-9)):0;
+  }
   function parameters(search) {
     var p=new URLSearchParams(search),mode=["make","dilute","solubility","challenge"].includes(p.get("mode"))?p.get("mode"):"make";
     var allowed=mode==="solubility"?CURVES:SOLUTES, fallback=mode==="solubility"?"kno3":"nacl";
@@ -122,7 +126,7 @@
     return typeof answer==="number"&&Number.isFinite(answer)&&Math.abs(answer-c.answer)<=.5;
   }
   var api={ATOMS:ATOMS,SOLUTES:SOLUTES,FLASKS:FLASKS,CURVES:CURVES,FORMULAS:FORMULAS,BULBS:BULBS,sigFigs:sigFigs,sig:sig,make:make,dilute:dilute,
-    solubility:solubility,classify:classify,solutionState:solutionState,newBeaker:newBeaker,beaker:beaker,parameters:parameters,safeFrom:safeFrom,challenges:challenges,checkChallenge:checkChallenge};
+    solubility:solubility,classify:classify,solutionState:solutionState,newBeaker:newBeaker,beaker:beaker,crystalMarks:crystalMarks,parameters:parameters,safeFrom:safeFrom,challenges:challenges,checkChallenge:checkChallenge};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(typeof document!=="undefined") {
     var root=document.querySelector('[data-zsa-activity="solutions-lab"]');

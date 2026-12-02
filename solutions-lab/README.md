@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.1.1
+Version: 1.2.0
+
+Version 1.2.0 shows crystal growth in Solubility Curves. The beaker draws one crystal mark per 4 g of crystals (up to 63 marks for 250 g), so the pile now grows with the crystal mass instead of stopping at 32 g. Marks that are new since the last step grow from the bottom of the beaker. Drop in a seed crystal now shows a dark seed falling to the bottom, the crystals growing from it, and a status line that says how many grams crystallized out of the supersaturated solution; the Dissolved (g) readout, the graph point and the Data table show the new dissolved mass on the curve. Unchecking Cool gently still settles the beaker the same way but does not show a seed. Reduced motion shows the finished pile with no seed or growth animation. The model in `chem.js`, the serial dilution flow (Use as stock in Dilute, Use this as the new stock), the Challenges and the Lab check questions are unchanged.
 
 Version 1.1.1 checks only the instrument in use when transferring V₁: a leftover bad graduated-cylinder reading no longer blocks a volumetric pipet, the hidden cylinder field is disabled, and a V₁ that cannot be used says so in the status line.
 
@@ -157,7 +159,7 @@ At a fixed temperature, excess solid stays undissolved. Normal cooling crystalli
 the excess, and heating redissolves it. Gentle cooling can retain dissolved excess
 only if no crystals were present before cooling. Any added solid seeds a
 supersaturated solution immediately: dissolved solute returns to the curve and the
-added grams join the crystals. The seed-crystal button adds no measurable mass.
+added grams join the crystals. The seed-crystal button adds no measurable mass. In the beaker drawing, each crystal mark stands for 4 g of crystals.
 Turning gentle cooling off equilibrates the solution. This is a simplified
 nucleation demonstration, not a kinetic model.
 
