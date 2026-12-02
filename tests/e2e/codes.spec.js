@@ -317,6 +317,22 @@ test("checker: Copy results falls back to the browser's copy command", async ({p
   await expect(page.getByRole("button", {name: "Copy results"})).toBeFocused();
 });
 
+// Audit finding F-02: stale results were dimmed to opacity .55, so the header text fell to about 3.3:1 contrast.
+test("checker: stale results stay readable at full contrast until they are checked again", async ({page, problems}) => {
+  void problems;
+  await page.goto("/check/");
+  await check(page, "ICT-K6QY-0C22-8111-TR");
+  await page.locator("#zsa-chk-input").fill("ICT-K6QY-0C22-8111-TR\nmore text");
+  await expect(page.locator("#zsa-chk-copy-status")).toHaveText("The pasted text changed after it was checked. Select Check to update the results before copying.");
+  await expect(page.getByRole("button", {name: "Copy results"})).toBeDisabled();
+  await expect(page.locator("#zsa-chk-results")).toHaveClass(/zsa-chk-results--stale/);
+  expect(await page.locator("#zsa-chk-table").evaluate((t) => getComputedStyle(t).opacity)).toBe("1");
+  await audit(page, "checker with stale results");
+  await page.getByRole("button", {name: "Check codes"}).click();
+  await expect(page.getByRole("button", {name: "Copy results"})).toBeEnabled();
+  await expect(page.locator("#zsa-chk-results")).not.toHaveClass(/zsa-chk-results--stale/);
+});
+
 test("checker: no sideways scrolling and 44 px buttons from 320 to 1920 px", async ({page, problems}) => {
   void problems;
   await page.goto("/check/");
