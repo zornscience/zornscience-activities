@@ -1,6 +1,6 @@
 // The Test Policy Checker's data: data.js is exactly what tools/build-data.js writes from policies.csv (the download
 // of the Google Sheet "ZornScience Test Policies"), the counts per state and per policy match the Sheet as checked on
-// November 23, 2026, every row follows the research rules, and the build refuses a bad row. Also checks map.js.
+// November 23 and December 2, 2026, every row follows the research rules, and the build refuses a bad row. Also checks map.js.
 "use strict";
 var test = require("node:test");
 var assert = require("node:assert/strict");
@@ -33,7 +33,7 @@ test("541 schools in all 50 states and DC, with the counts the Sheet has", funct
     KS: 7, KY: 8, LA: 14, MA: 13, MD: 11, ME: 7, MI: 15, MN: 12, MO: 13, MS: 8, MT: 6, NC: 16, ND: 6, NE: 6, NH: 3, NJ: 13, NM: 7,
     NV: 3, NY: 38, OH: 17, OK: 13, OR: 7, PA: 18, RI: 2, SC: 12, SD: 6, TN: 10, TX: 36, UT: 6, VA: 15, VT: 2, WA: 10, WI: 13,
     WV: 10, WY: 1};
-  var POLICIES = {optional: 338, varies: 65, required: 54, free: 51, unknown: 18, flexible: 14, none: 1};
+  var POLICIES = {optional: 342, varies: 65, required: 55, free: 51, unknown: 13, flexible: 14, none: 1};
   assert.equal(data.schools.length, 541);
   assert.equal(Object.keys(data.states).length, 51);
   var byState = {}, byPolicy = {};
@@ -45,7 +45,7 @@ test("541 schools in all 50 states and DC, with the counts the Sheet has", funct
   assert.deepEqual(byPolicy, POLICIES);
   // And the CSV has the same number of school rows as data.js.
   assert.equal(builder.parseCsv(CSV).length - 1, data.schools.length);
-  assert.equal(data.schools.filter(function (s) { return s[VERIFIED] === 1; }).length, 523);
+  assert.equal(data.schools.filter(function (s) { return s[VERIFIED] === 1; }).length, 528);
 });
 
 test("every row follows the research rules", function () {
@@ -54,7 +54,7 @@ test("every row follows the research rules", function () {
     var id = s[STATE] + " " + s[NAME];
     assert.ok(!seen.has(id), id + " listed twice"); seen.add(id);
     assert.match(s[URL], /^https:\/\/([a-z0-9-]+\.)+edu(\/[^\s"'<>]*)?$|^https:\/\/bsu\.smartcatalogiq\.com\//i, id + " source link");
-    assert.equal(s[CHECKED], "2026-11-23", id);
+    assert.ok(["2026-11-23", "2026-12-02"].indexOf(s[CHECKED]) >= 0, id + " date checked");
     assert.ok(s[TESTS_ES], id + " Spanish tests");
     if (s[EXC]) assert.ok(s[EXC_ES] && s[EXC_ES] !== s[EXC], id + " Spanish exception");
     assert.ok(s[EXC].length <= 120, id + " exception length");
