@@ -4353,3 +4353,25 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | Lift the lid too long (error to explain) | Levantar la tapa demasiado tiempo (error para explicar) | Plain wording | |
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
+
+## Virtual Titration Simulator, Redox mode (titration-lab 1.3.0)
+
+Mexican Spanish, tú. All strings are in titration-lab/data.js. The user supplied titulación, punto final, permanganato de potasio and sulfato de hierro(II); the rest below are new.
+
+Source check (December 3, 2026): found through web search. The Universidad Nacional de Catamarca (UNCA, Argentina) Permanganimetría notes ("autoindicación", Fe(II) en medio ácido, MnO₄⁻ : Fe²⁺ de 1 a 5, "rosado pálido"); UNAM Facultad de Química (amyd.quimica.unam.mx) practice guides (acidular con H₂SO₄, "ligera tonalidad rosa"); the Universitat de València redox volumetry notes; a Xunta de Galicia permanganimetría handout and an Elortegui lab note (the permanganate is its own indicator). The Argentine and Spanish sources use "valoración"; the Style Kit and the live Mexican lessons use "titulación", so this lab does too. Spelling of colors is limited to one check because the sources split between "rosa" and "rosado" and between "violeta" and "violáceo"; Mexican school texts use "rosa" and "violeta".
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Redox titration (iron(II) with permanganate) | Titulación redox (hierro(II) con permanganato) | User-supplied terms; UNCA Titulaciones Redox and Permanganimetría | limited check |
+| acidified (iron(II) sulfate) | acidificado (sulfato de hierro(II) acidificado) | UNAM guides say "acidular"; "acidificado" is the plain participle | limited check |
+| permanganate is its own indicator | el permanganato es su propio indicador | UNCA ("autoindicación"); Elortegui lab note | |
+| pale pink (the endpoint color) | rosa pálido | UNCA ("rosado pálido"); UNAM ("ligera tonalidad rosa") | limited check |
+| purple (permanganate) | violeta | Elortegui and Xunta handouts ("violeta", "violáceo"); standard color name | limited check |
+| fading purple | violeta que se desvanece | Plain wording | limited check |
+| pale yellow (the iron(III) solution) | amarillo pálido | Plain wording | limited check |
+| swirl the flask | agitar el matraz | Plain wording; matraz from the glossary (UNAM guides say "matraz Erlenmeyer") | |
+| the color stays, the purple faded | el color se mantiene, el violeta se desvaneció | Plain wording | |
+| 5 Fe²⁺ for every 1 MnO₄⁻ (mole ratio) | 5 Fe²⁺ por cada 1 MnO₄⁻; relación de 5 a 1 | UNCA (stoichiometry 1 to 5); plain wording | |
+| mmol | mmol | Symbol, not translated (the labs already use it) | |
+| Mn²⁺ nearly colorless | Mn²⁺ casi incoloro | UNCA ("casi incoloro, rosa muy pálido") | |
+| Redox Lab check (TRLC) | Comprobación del laboratorio redox | Same pattern as the other Lab check labels | |

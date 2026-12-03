@@ -165,7 +165,7 @@ test("the TLC entry is id 38 (an extended id) and all 32 first-try patterns with
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.1");
+  assert.equal(version, "1.3.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -176,7 +176,7 @@ test("the TLC entry is id 38 (an extended id) and all 32 first-try patterns with
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "TLC"); assert.equal(d.activity.name, "Virtual Titration Simulator");
       assert.equal(d.activity.id, 38);
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.2"); assert.equal(d.date, "2026-11-30");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.3"); assert.equal(d.date, "2026-11-30");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }
@@ -209,18 +209,19 @@ test("the lab hands the check its model, format, menu labels and a setup that on
   // The hook is registered before the lab's first restart, and the adapter asks for nothing else from the lab.
   assert.ok(lab.indexOf("zsa-ti:request-lab") < lab.lastIndexOf("restart();\n}());"));
   assert.match(adapter, /activity: "TLC"/);
-  assert.match(adapter, /open: new URLSearchParams\(location\.search\)\.get\("check"\) === "1"/);
+  assert.match(adapter, /wanted = params\.get\("check"\) === "1"/);
+  assert.match(adapter, /open: wanted && !redoxPage/);
   assert.doesNotMatch(adapter, /10\.00|2\.88|5\.28|0\.136|34\.00|8\.72|innerHTML|Math\.random|"phenolphthalein"/, "no answer or setup written in the adapter");
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.1" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.3\.0" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "chem.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.1">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.3\.0">/);
   assert.equal((html.match(/id="zsa-tlc-check"/g) || []).length, 1);
-  assert.match(html, /<div class="zsa-ti-keypoints" id="zsa-ti-keypoints" hidden><\/div>\n<\/section>\n<div class="labcheck-mount" id="zsa-tlc-check"><\/div>\n<section class="zsa-card zsa-ti-reflection"/);
+  assert.match(html, /<div class="zsa-ti-keypoints" id="zsa-ti-keypoints" hidden><\/div>\n<\/section>\n<div class="labcheck-mount" id="zsa-tlc-check"><\/div>\n<div class="labcheck-mount" id="zsa-trlc-check" hidden><\/div>\n<section class="zsa-card zsa-ti-reflection"/);
   // The lab's own Check my answers keeps its id and handler.
   assert.equal((html.match(/id="zsa-ti-check"/g) || []).length, 1);
   assert.match(lab, /\$\("check"\)\.addEventListener\("click"/);

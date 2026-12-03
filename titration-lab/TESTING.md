@@ -1,5 +1,5 @@
 # Verification record
-Version: 1.2.1
+Version: 1.3.0
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
 
@@ -24,6 +24,9 @@ PASS means the check was run on version 1.0.0 as committed and passed. Browser c
 | Console and CSP | PASS | Every browser test fails on any console error or warning, page error or CSP violation. |
 | House rules | PASS | `tests/unit/static.test.js` with the rest of the site. |
 | Visual check | PASS | Screenshots at 1366 and 390 px after a titration past equivalence with key points shown, reviewed by eye: apparatus, flask color, curve, labels and the analysis. |
+| Redox mode: model | PASS | `tests/unit/titration-redox.test.js`: the 5 to 1 ratio worked from moles, every allowed setup and unknown fits the burette, no excess until equivalence, the endpoint within two drops, colors and the fade (swirled, near the endpoint, past equivalence), the checks and hints. |
+| Redox mode: Lab check | PASS | The same file: every number in the five TRLC questions against moles worked there, no unfilled slot or dash, no wrong-choice feedback gives away the answer, Spanish for every string, and all 32 first-try patterns with Show me counts through the teacher checker (registry id 45). The TLC entry and an old TLC code are unchanged. |
+| Redox mode: browser | PASS | `tests/e2e/titration-redox.spec.js`, in English and Mexican Spanish with a fake clock: the mode opens with the pH curve, meter and indicator hidden; each drop flashes purple and fades faster when swirled; no pink before equivalence; the first lasting pale pink within a drop of it; Record endpoint, the four answers and key points; the whole redox Lab check by using the lab; switching modes keeps each setup; layout, 44 px targets and axe-core. |
 
 ## Not tested
 Real screen readers (NVDA, VoiceOver, ChromeVox), Firefox, Safari, Chromebooks and phones, printing to paper (print media was emulated), and the live site. The chemistry was checked against standard textbook calculations, not against measured titration data.

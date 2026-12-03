@@ -293,7 +293,103 @@
   "That is the NaOH concentration. The two volumes at the endpoint are not equal, so the two concentrations are not equal either. Use your endpoint volume.":
     "Esa es la concentración del NaOH. Los dos volúmenes en el punto final no son iguales, así que las dos concentraciones tampoco lo son. Usa tu volumen en el punto final.",
   "At the equivalence point ({veq} mL), moles of NaOH = {ct} M × {veqL} L = {mol} mol, and that equals the moles of HCl. Concentration = {mol} mol ÷ {vaL} L = {right} M. Show key points lists the Analyte concentration to confirm it.":
-    "En el punto de equivalencia ({veq} mL), moles de NaOH = {ct} M × {veqL} L = {mol} mol, y eso es igual a los moles de HCl. Concentración = {mol} mol ÷ {vaL} L = {right} M. Mostrar puntos clave muestra la Concentración del analito para confirmarlo."
+    "En el punto de equivalencia ({veq} mL), moles de NaOH = {ct} M × {veqL} L = {mol} mol, y eso es igual a los moles de HCl. Concentración = {mol} mol ÷ {vaL} L = {right} M. Mostrar puntos clave muestra la Concentración del analito para confirmarlo.",
+  // Redox mode (titration-lab 1.3.0): iron(II) titrated with permanganate
+  "Type of titration": "Tipo de titulación",
+  "Mode": "Modo",
+  "Acid-base titration": "Titulación ácido-base",
+  "Redox titration (iron(II) with permanganate)": "Titulación redox (hierro(II) con permanganato)",
+  "Swirl the flask": "Agitar el matraz",
+  "Swirling the flask.": "Agitando el matraz.",
+  "Stopped swirling.": "Dejaste de agitar.",
+  "{name}, {formula} (acidified)": "{name}, {formula} (acidificado)",
+  "Iron(II) sulfate": "Sulfato de hierro(II)",
+  "iron(II) sulfate": "sulfato de hierro(II)",
+  "Potassium permanganate": "Permanganato de potasio",
+  "potassium permanganate": "permanganato de potasio",
+  "No indicator is needed. Permanganate is its own indicator: MnO₄⁻ is purple and Mn²⁺ is nearly colorless.": "No se necesita indicador. El permanganato es su propio indicador: el MnO₄⁻ es violeta y el Mn²⁺ es casi incoloro.",
+  "The iron(II) sulfate solution is acidified with dilute sulfuric acid, H₂SO₄.": "La solución de sulfato de hierro(II) está acidificada con ácido sulfúrico diluido, H₂SO₄.",
+  "{va} mL of {ca} M acidified iron(II) sulfate with {ct} M potassium permanganate": "{va} mL de sulfato de hierro(II) acidificado {ca} M con permanganato de potasio {ct} M",
+  "{va} mL of an unknown concentration of acidified iron(II) sulfate with {ct} M potassium permanganate": "{va} mL de sulfato de hierro(II) acidificado de concentración desconocida con permanganato de potasio {ct} M",
+  "Mode changed. New titration: {setup}. The burette is full and nothing has been added.": "Cambiaste de modo. Nueva titulación: {setup}. La bureta está llena y no se ha agregado nada.",
+  "25 °C. Acidified iron(II) sulfate and potassium permanganate. One drop is 0.05 mL.": "25 °C. Sulfato de hierro(II) acidificado y permanganato de potasio. Una gota es 0.05 mL.",
+  "In Redox mode, titrate acidified iron(II) sulfate with potassium permanganate. Swirl the flask, go one drop at a time near the end, and record the first pale pink that lasts.": "En el modo redox, titula sulfato de hierro(II) acidificado con permanganato de potasio. Agita el matraz, ve gota por gota cerca del final y registra el primer rosa pálido que se mantiene.",
+  "pale yellow": "amarillo pálido",
+  "purple": "violeta",
+  "fading purple": "violeta que se desvanece",
+  "Burette reading {r} mL, stopcock {flow}. The flask holds {v} mL of {color} solution.": "Lectura de la bureta: {r} mL, llave de paso {flow}. El matraz contiene {v} mL de solución {color}.",
+  "Burette reading {r} mL, stopcock {flow}. The flask holds {v} mL of {color} solution and is being swirled.": "Lectura de la bureta: {r} mL, llave de paso {flow}. El matraz contiene {v} mL de solución {color} y se está agitando.",
+  "Stopcock closed at {v} mL added, {color}.": "Llave de paso cerrada con {v} mL agregados, {color}.",
+  "One drop. {v} mL added, {color}.": "Una gota. {v} mL agregados, {color}.",
+  "The color stays. The solution is {color}.": "El color se mantiene. La solución es {color}.",
+  "The purple faded. The solution is {color}.": "El violeta se desvaneció. La solución es {color}.",
+  "Endpoint recorded at {v} mL ({color}).": "Punto final registrado a los {v} mL ({color}).",
+  "Endpoint recorded at {v} mL ({color}). The endpoint is the first pale pink that lasts, so check the color again.": "Punto final registrado a los {v} mL ({color}). El punto final es el primer rosa pálido que se mantiene, así que revisa el color otra vez.",
+  "Key points shown. Equivalence at {v} mL.": "Se muestran los puntos clave. Equivalencia a los {v} mL.",
+  "Titration: {setup}. Titrant added: {v} mL.": "Titulación: {setup}. Titulante agregado: {v} mL.",
+  "Titration: {setup}. Titrant added: {v} mL. Endpoint: {end} mL.": "Titulación: {setup}. Titulante agregado: {v} mL. Punto final: {end} mL.",
+  "When the first pale pink stays after swirling, record the endpoint.": "Cuando el primer rosa pálido se mantenga después de agitar, registra el punto final.",
+  "From your data": "Con tus datos",
+  "3. Analyze": "3. Análisis",
+  "4. Make sense of it": "4. Dale sentido",
+  "What does the color tell you?": "¿Qué te dice el color?",
+  "Add drops and watch how long each purple lasts. Swirl, then leave the flask still, and compare.": "Agrega gotas y observa cuánto dura cada color violeta. Agita el matraz, luego déjalo quieto y compara.",
+  "Why does each drop's purple fade at first? Why does a pale pink that lasts mark the endpoint? Why is no indicator needed? How does the 5 to 1 ratio change your calculation?": "¿Por qué el violeta de cada gota se desvanece al principio? ¿Por qué un rosa pálido que se mantiene marca el punto final? ¿Por qué no se necesita indicador? ¿Cómo cambia la relación de 5 a 1 tu cálculo?",
+  "I notice... The color shows... This means...": "Noto que... El color muestra... Esto significa que...",
+  "Explain using evidence from your data.": "Explica usando evidencia de tus datos.",
+  "Volume of KMnO₄ at the endpoint": "Volumen de KMnO₄ en el punto final",
+  "Moles of MnO₄⁻ added": "Moles de MnO₄⁻ agregados",
+  "Moles of Fe²⁺ in the flask": "Moles de Fe²⁺ en el matraz",
+  "Concentration of the iron(II) sulfate": "Concentración del sulfato de hierro(II)",
+  "{label}: ✓ Correct, within the precision of the endpoint.": "{label}: ✓ Correcto, dentro de la precisión del punto final.",
+  "Go one drop at a time near the end and swirl. The endpoint is the first pale pink that lasts. Read Titrant added at that moment.": "Ve gota por gota cerca del final y agita. El punto final es el primer rosa pálido que se mantiene. Lee el Titulante agregado en ese momento.",
+  "Moles of MnO₄⁻ = {ct} M × the endpoint volume in mL, which gives mmol.": "Moles de MnO₄⁻ = {ct} M × el volumen en el punto final en mL, lo que da mmol.",
+  "The balanced equation has 5 Fe²⁺ for every 1 MnO₄⁻. Multiply the moles of MnO₄⁻ by 5.": "La ecuación balanceada tiene 5 Fe²⁺ por cada 1 MnO₄⁻. Multiplica los moles de MnO₄⁻ por 5.",
+  "Concentration = mmol of Fe²⁺ ÷ the volume of the iron(II) sulfate solution, {va} mL.": "Concentración = mmol de Fe²⁺ ÷ el volumen de la solución de sulfato de hierro(II), {va} mL.",
+  "Balanced equation": "Ecuación balanceada",
+  "MnO₄⁻ added at equivalence": "MnO₄⁻ agregado en el punto de equivalencia",
+  "Fe²⁺ in the flask": "Fe²⁺ en el matraz",
+  "{n} mmol (5 × {mn} mmol)": "{n} mmol (5 × {mn} mmol)",
+  "{name}, {formula}": "{name}, {formula}",
+  "Each drop of purple MnO₄⁻ reacts with Fe²⁺ and becomes nearly colorless Mn²⁺, so the purple fades while Fe²⁺ remains. At {v} mL all of the Fe²⁺ has reacted, and the next drop of MnO₄⁻ has nothing to react with, so a pale pink stays. Permanganate is its own indicator, so no other indicator is needed. The balanced equation shows 5 mol of Fe²⁺ for each 1 mol of MnO₄⁻.": "Cada gota de MnO₄⁻ violeta reacciona con Fe²⁺ y se convierte en Mn²⁺, casi incoloro, así que el violeta se desvanece mientras queda Fe²⁺. A los {v} mL todo el Fe²⁺ ya reaccionó, y la siguiente gota de MnO₄⁻ no tiene con qué reaccionar, así que queda un rosa pálido. El permanganato es su propio indicador, por eso no se necesita otro. La ecuación balanceada muestra 5 mol de Fe²⁺ por cada 1 mol de MnO₄⁻.",
+  "Volume at the redox endpoint": "Volumen en el punto final redox",
+  "Why the purple fades": "Por qué se desvanece el violeta",
+  "The first lasting pale pink": "El primer rosa pálido que se mantiene",
+  "Moles of iron(II) from the 5 to 1 ratio": "Moles de hierro(II) con la relación de 5 a 1",
+  "Finding an unknown iron(II) concentration": "Encontrar una concentración desconocida de hierro(II)",
+  "The flask holds {va} mL of {ca} M iron(II) sulfate, acidified, and the burette holds {ct} M KMnO₄. Swirl the flask and add KMnO₄, one drop at a time near the end. When a pale pink stays, press Record endpoint. About how much KMnO₄ did it take? Choose the closest value.": "El matraz contiene {va} mL de sulfato de hierro(II) {ca} M, acidificado, y la bureta contiene KMnO₄ {ct} M. Agita el matraz y agrega KMnO₄, gota por gota cerca del final. Cuando se mantenga un rosa pálido, presiona Registrar punto final. ¿Cuánto KMnO₄ se necesitó, aproximadamente? Elige el valor más cercano.",
+  "That treats the reaction as 1 to 1. The balanced equation has 5 Fe²⁺ for each MnO₄⁻, so only one fifth as much MnO₄⁻ is needed. Read Titrant added at the endpoint.": "Eso trata la reacción como 1 a 1. La ecuación balanceada tiene 5 Fe²⁺ por cada MnO₄⁻, así que solo se necesita la quinta parte de MnO₄⁻. Lee el Titulante agregado en el punto final.",
+  "That is the volume of the iron(II) sulfate in the flask, {va} mL. The volume of KMnO₄ depends on both concentrations and on the 5 to 1 ratio. Read Titrant added at the endpoint.": "Ese es el volumen del sulfato de hierro(II) en el matraz, {va} mL. El volumen de KMnO₄ depende de las dos concentraciones y de la relación de 5 a 1. Lee el Titulante agregado en el punto final.",
+  "That multiplies by 5 when it should divide. Each MnO₄⁻ reacts with 5 Fe²⁺, so less KMnO₄ is needed, not more. Read Titrant added at the endpoint.": "Eso multiplica por 5 cuando debería dividir. Cada MnO₄⁻ reacciona con 5 Fe²⁺, así que se necesita menos KMnO₄, no más. Lee el Titulante agregado en el punto final.",
+  "Moles of Fe²⁺ = {ca} M × {va} mL = {nFe} mmol. The equation has 5 Fe²⁺ for each MnO₄⁻, so moles of MnO₄⁻ = {nFe} mmol ÷ 5 = {nMn} mmol. Volume = {nMn} mmol ÷ {ct} M = {right} mL. The pale pink comes within a drop of it.": "Moles de Fe²⁺ = {ca} M × {va} mL = {nFe} mmol. La ecuación tiene 5 Fe²⁺ por cada MnO₄⁻, así que moles de MnO₄⁻ = {nFe} mmol ÷ 5 = {nMn} mmol. Volumen = {nMn} mmol ÷ {ct} M = {right} mL. El rosa pálido aparece a una gota de ese volumen.",
+  "Add a few drops of KMnO₄, swirling the flask. Each drop turns the solution purple, and then the purple fades. Why does it fade?": "Agrega unas gotas de KMnO₄ mientras agitas el matraz. Cada gota vuelve violeta la solución y luego el violeta se desvanece. ¿Por qué se desvanece?",
+  "The purple MnO₄⁻ reacts with Fe²⁺ and becomes nearly colorless Mn²⁺, as long as Fe²⁺ remains.": "El MnO₄⁻ violeta reacciona con Fe²⁺ y se convierte en Mn²⁺, casi incoloro, mientras quede Fe²⁺.",
+  "The KMnO₄ evaporates from the flask.": "El KMnO₄ se evapora del matraz.",
+  "The sulfuric acid in the flask dissolves the purple color.": "El ácido sulfúrico del matraz disuelve el color violeta.",
+  "An indicator in the flask changes color.": "Un indicador en el matraz cambia de color.",
+  "Nothing leaves the flask. Compare Solution color just after a drop with Solution color a few seconds later, and think about what the drop reacts with.": "Nada sale del matraz. Compara el Color de la solución justo después de una gota con el color unos segundos después, y piensa con qué reacciona la gota.",
+  "The acid is there so the MnO₄⁻ reacts all the way to Mn²⁺, but it does not hide the purple by itself. The purple fades because something is reacting with the MnO₄⁻.": "El ácido está para que el MnO₄⁻ reaccione hasta Mn²⁺, pero no esconde el violeta por sí solo. El violeta se desvanece porque algo está reaccionando con el MnO₄⁻.",
+  "There is no indicator in this titration. Permanganate is its own indicator, so the purple you see is the MnO₄⁻ itself.": "En esta titulación no hay indicador. El permanganato es su propio indicador, así que el violeta que ves es el MnO₄⁻ mismo.",
+  "Each drop of purple MnO₄⁻ reacts with Fe²⁺ and becomes Mn²⁺, which is nearly colorless, so the purple fades while Fe²⁺ remains. When all of the Fe²⁺ has reacted, the next drop of MnO₄⁻ has nothing to react with, so a pale pink stays.": "Cada gota de MnO₄⁻ violeta reacciona con Fe²⁺ y se convierte en Mn²⁺, que es casi incoloro, así que el violeta se desvanece mientras queda Fe²⁺. Cuando todo el Fe²⁺ reaccionó, la siguiente gota de MnO₄⁻ no tiene con qué reaccionar, así que queda un rosa pálido.",
+  "Titrate with the stopcock open, then go one drop at a time near the end, swirling the flask. Which observation marks the endpoint of this titration?": "Titula con la llave de paso abierta y luego ve gota por gota cerca del final, agitando el matraz. ¿Qué observación marca el punto final de esta titulación?",
+  "The first pale pink that lasts after swirling.": "El primer rosa pálido que se mantiene después de agitar.",
+  "The first time a drop turns the solution purple.": "La primera vez que una gota vuelve violeta la solución.",
+  "The moment the solution turns colorless.": "El momento en que la solución se vuelve incolora.",
+  "A deep purple that fills the flask.": "Un violeta intenso que llena el matraz.",
+  "Every drop turns the solution purple for a moment, even long before the end. What matters is whether the color lasts after swirling.": "Cada gota vuelve violeta la solución por un momento, incluso mucho antes del final. Lo que importa es si el color se mantiene después de agitar.",
+  "The solution is colorless or pale yellow for the whole titration before the endpoint. The endpoint is a color that appears and stays, not one that goes away.": "La solución es incolora o amarillo pálido durante toda la titulación antes del punto final. El punto final es un color que aparece y se mantiene, no uno que desaparece.",
+  "That is far past the endpoint. One drop of extra MnO₄⁻ gives only a pale pink. Stop at the first pale pink that lasts.": "Eso está muy después del punto final. Una gota de MnO₄⁻ de más da solo un rosa pálido. Detente en el primer rosa pálido que se mantiene.",
+  "Until the Fe²⁺ is used up, the purple of each drop fades. After that, one drop of extra MnO₄⁻ has nothing to react with and leaves a pale pink that lasts. That is the endpoint, here at about {endpoint} mL (the equivalence point is {veq} mL).": "Mientras haya Fe²⁺, el violeta de cada gota se desvanece. Después, una gota de MnO₄⁻ de más no tiene con qué reaccionar y deja un rosa pálido que se mantiene. Ese es el punto final, aquí a unos {endpoint} mL (el punto de equivalencia está a {veq} mL).",
+  "The Fe²⁺ concentration is unknown. Swirl and titrate to the first pale pink that lasts, then press Record endpoint. Use your Titrant added volume to find the moles of MnO₄⁻ added, then use the 5 to 1 ratio. How many mmol of Fe²⁺ were in the flask? Choose the closest value.": "La concentración de Fe²⁺ es desconocida. Agita y titula hasta el primer rosa pálido que se mantiene, y luego presiona Registrar punto final. Usa tu volumen de Titulante agregado para hallar los moles de MnO₄⁻ agregados y luego usa la relación de 5 a 1. ¿Cuántos mmol de Fe²⁺ había en el matraz? Elige el valor más cercano.",
+  "That is the moles of MnO₄⁻, not Fe²⁺. The equation has 5 Fe²⁺ for each MnO₄⁻, so the Fe²⁺ is 5 times as many moles.": "Esos son los moles de MnO₄⁻, no de Fe²⁺. La ecuación tiene 5 Fe²⁺ por cada MnO₄⁻, así que el Fe²⁺ tiene 5 veces más moles.",
+  "That is the endpoint volume in mL, not an amount in mmol. Multiply the volume by the KMnO₄ concentration first.": "Ese es el volumen en el punto final en mL, no una cantidad en mmol. Primero multiplica el volumen por la concentración de KMnO₄.",
+  "That divides by 5 when it should multiply. Each MnO₄⁻ reacts with 5 Fe²⁺, so there are more moles of Fe²⁺ than of MnO₄⁻.": "Eso divide entre 5 cuando debería multiplicar. Cada MnO₄⁻ reacciona con 5 Fe²⁺, así que hay más moles de Fe²⁺ que de MnO₄⁻.",
+  "At the endpoint (about {veq} mL), moles of MnO₄⁻ = {ct} M × {veq} mL = {nMn} mmol. The equation has 5 Fe²⁺ for each MnO₄⁻, so moles of Fe²⁺ = 5 × {nMn} mmol = {right} mmol.": "En el punto final (a unos {veq} mL), moles de MnO₄⁻ = {ct} M × {veq} mL = {nMn} mmol. La ecuación tiene 5 Fe²⁺ por cada MnO₄⁻, así que moles de Fe²⁺ = 5 × {nMn} mmol = {right} mmol.",
+  "Use the same endpoint as in question 4. The flask holds {va} mL of iron(II) sulfate. What is its concentration? Choose the closest value.": "Usa el mismo punto final de la pregunta 4. El matraz contiene {va} mL de sulfato de hierro(II). ¿Cuál es su concentración? Elige el valor más cercano.",
+  "That forgot the 5 to 1 ratio. Find the moles of Fe²⁺ first, 5 times the moles of MnO₄⁻, then divide by the volume of the iron(II) sulfate, {va} mL.": "Eso olvidó la relación de 5 a 1. Primero halla los moles de Fe²⁺, 5 veces los moles de MnO₄⁻, y luego divide entre el volumen del sulfato de hierro(II), {va} mL.",
+  "You divided by the wrong volume. The concentration of the iron(II) sulfate is its moles divided by its own volume, {va} mL, not the volume of KMnO₄.": "Dividiste entre el volumen equivocado. La concentración del sulfato de hierro(II) son sus moles divididos entre su propio volumen, {va} mL, no el volumen de KMnO₄.",
+  "That is the KMnO₄ concentration. The two solutions react 5 to 1, so their concentrations are not equal. Use your endpoint volume.": "Esa es la concentración de KMnO₄. Las dos soluciones reaccionan 5 a 1, así que sus concentraciones no son iguales. Usa tu volumen en el punto final.",
+  "Moles of Fe²⁺ = 5 × {ct} M × {veq} mL = {nFe} mmol. Concentration = {nFe} mmol ÷ {va} mL = {right} M. Show key points lists the Analyte concentration to confirm it.": "Moles de Fe²⁺ = 5 × {ct} M × {veq} mL = {nFe} mmol. Concentración = {nFe} mmol ÷ {va} mL = {right} M. Mostrar puntos clave muestra la Concentración del analito para confirmarlo."
 }};
 
   // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
@@ -375,11 +471,68 @@
         explanation: "At the equivalence point ({veq} mL), moles of NaOH = {ct} M × {veqL} L = {mol} mol, and that equals the moles of HCl. Concentration = {mol} mol ÷ {vaL} L = {right} M. Show key points lists the Analyte concentration to confirm it."}
     ]
   };
-  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+
+  // The redox Lab check (TRLC, registry id 45): five questions for the Redox mode, with the same shared labels as
+  // check above. Each setup has mode: "redox". The question ids and titles are the completion code's stat keys and labels.
+  var redoxCheck = {
+    questions: [
+      {id: "volume", title: "Volume at the redox endpoint",
+        setup: {mode: "redox", analyte: "fe2", ca: 0.05, va: 20, titrant: "mno4", ct: 0.02, indicator: "none"},
+        question: "The flask holds {va} mL of {ca} M iron(II) sulfate, acidified, and the burette holds {ct} M KMnO₄. Swirl the flask and add KMnO₄, one drop at a time near the end. When a pale pink stays, press Record endpoint. About how much KMnO₄ did it take? Choose the closest value.",
+        choices: [["right", "{right} mL", null], ["noratio", "{noratio} mL", "noratio"], ["same", "{same} mL", "same"], ["times", "{times} mL", "times"]],
+        feedback: {
+          noratio: "That treats the reaction as 1 to 1. The balanced equation has 5 Fe²⁺ for each MnO₄⁻, so only one fifth as much MnO₄⁻ is needed. Read Titrant added at the endpoint.",
+          same: "That is the volume of the iron(II) sulfate in the flask, {va} mL. The volume of KMnO₄ depends on both concentrations and on the 5 to 1 ratio. Read Titrant added at the endpoint.",
+          times: "That multiplies by 5 when it should divide. Each MnO₄⁻ reacts with 5 Fe²⁺, so less KMnO₄ is needed, not more. Read Titrant added at the endpoint."
+        },
+        explanation: "Moles of Fe²⁺ = {ca} M × {va} mL = {nFe} mmol. The equation has 5 Fe²⁺ for each MnO₄⁻, so moles of MnO₄⁻ = {nFe} mmol ÷ 5 = {nMn} mmol. Volume = {nMn} mmol ÷ {ct} M = {right} mL. The pale pink comes within a drop of it."},
+      {id: "fade", title: "Why the purple fades",
+        setup: {mode: "redox", analyte: "fe2", ca: 0.1, va: 25, titrant: "mno4", ct: 0.02, indicator: "none"},
+        question: "Add a few drops of KMnO₄, swirling the flask. Each drop turns the solution purple, and then the purple fades. Why does it fade?",
+        choices: [["right", "The purple MnO₄⁻ reacts with Fe²⁺ and becomes nearly colorless Mn²⁺, as long as Fe²⁺ remains.", null], ["evaporate", "The KMnO₄ evaporates from the flask.", "evaporate"], ["acid", "The sulfuric acid in the flask dissolves the purple color.", "acid"], ["indicator", "An indicator in the flask changes color.", "indicator"]],
+        feedback: {
+          evaporate: "Nothing leaves the flask. Compare Solution color just after a drop with Solution color a few seconds later, and think about what the drop reacts with.",
+          acid: "The acid is there so the MnO₄⁻ reacts all the way to Mn²⁺, but it does not hide the purple by itself. The purple fades because something is reacting with the MnO₄⁻.",
+          indicator: "There is no indicator in this titration. Permanganate is its own indicator, so the purple you see is the MnO₄⁻ itself."
+        },
+        explanation: "Each drop of purple MnO₄⁻ reacts with Fe²⁺ and becomes Mn²⁺, which is nearly colorless, so the purple fades while Fe²⁺ remains. When all of the Fe²⁺ has reacted, the next drop of MnO₄⁻ has nothing to react with, so a pale pink stays."},
+      {id: "endpoint", title: "The first lasting pale pink",
+        setup: {mode: "redox", analyte: "fe2", ca: 0.1, va: 25, titrant: "mno4", ct: 0.02, indicator: "none"},
+        question: "Titrate with the stopcock open, then go one drop at a time near the end, swirling the flask. Which observation marks the endpoint of this titration?",
+        choices: [["right", "The first pale pink that lasts after swirling.", null], ["flash", "The first time a drop turns the solution purple.", "flash"], ["clear", "The moment the solution turns colorless.", "clear"], ["deep", "A deep purple that fills the flask.", "deep"]],
+        feedback: {
+          flash: "Every drop turns the solution purple for a moment, even long before the end. What matters is whether the color lasts after swirling.",
+          clear: "The solution is colorless or pale yellow for the whole titration before the endpoint. The endpoint is a color that appears and stays, not one that goes away.",
+          deep: "That is far past the endpoint. One drop of extra MnO₄⁻ gives only a pale pink. Stop at the first pale pink that lasts."
+        },
+        explanation: "Until the Fe²⁺ is used up, the purple of each drop fades. After that, one drop of extra MnO₄⁻ has nothing to react with and leaves a pale pink that lasts. That is the endpoint, here at about {endpoint} mL (the equivalence point is {veq} mL)."},
+      {id: "moles", title: "Moles of iron(II) from the 5 to 1 ratio",
+        setup: {mode: "redox", analyte: "fe2", ca: 0.072, unknown: true, va: 25, titrant: "mno4", ct: 0.02, indicator: "none"},
+        question: "The Fe²⁺ concentration is unknown. Swirl and titrate to the first pale pink that lasts, then press Record endpoint. Use your Titrant added volume to find the moles of MnO₄⁻ added, then use the 5 to 1 ratio. How many mmol of Fe²⁺ were in the flask? Choose the closest value.",
+        choices: [["right", "{right} mmol", null], ["same", "{same} mmol", "same"], ["volume", "{volume} mmol", "volume"], ["divided", "{divided} mmol", "divided"]],
+        feedback: {
+          same: "That is the moles of MnO₄⁻, not Fe²⁺. The equation has 5 Fe²⁺ for each MnO₄⁻, so the Fe²⁺ is 5 times as many moles.",
+          volume: "That is the endpoint volume in mL, not an amount in mmol. Multiply the volume by the KMnO₄ concentration first.",
+          divided: "That divides by 5 when it should multiply. Each MnO₄⁻ reacts with 5 Fe²⁺, so there are more moles of Fe²⁺ than of MnO₄⁻."
+        },
+        explanation: "At the endpoint (about {veq} mL), moles of MnO₄⁻ = {ct} M × {veq} mL = {nMn} mmol. The equation has 5 Fe²⁺ for each MnO₄⁻, so moles of Fe²⁺ = 5 × {nMn} mmol = {right} mmol."},
+      {id: "unknown", title: "Finding an unknown iron(II) concentration",
+        setup: {mode: "redox", analyte: "fe2", ca: 0.072, unknown: true, va: 25, titrant: "mno4", ct: 0.02, indicator: "none"},
+        question: "Use the same endpoint as in question 4. The flask holds {va} mL of iron(II) sulfate. What is its concentration? Choose the closest value.",
+        choices: [["right", "{right} M", null], ["noratio", "{noratio} M", "noratio"], ["flipped", "{flipped} M", "flipped"], ["titrant", "{titrant} M", "titrant"]],
+        feedback: {
+          noratio: "That forgot the 5 to 1 ratio. Find the moles of Fe²⁺ first, 5 times the moles of MnO₄⁻, then divide by the volume of the iron(II) sulfate, {va} mL.",
+          flipped: "You divided by the wrong volume. The concentration of the iron(II) sulfate is its moles divided by its own volume, {va} mL, not the volume of KMnO₄.",
+          titrant: "That is the KMnO₄ concentration. The two solutions react 5 to 1, so their concentrations are not equal. Use your endpoint volume."
+        },
+        explanation: "Moles of Fe²⁺ = 5 × {ct} M × {veq} mL = {nFe} mmol. Concentration = {nFe} mmol ÷ {va} mL = {right} M. Show key points lists the Analyte concentration to confirm it."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check, redoxCheck: redoxCheck};
   if (typeof document === "undefined") return;
   var root = document.querySelector('[data-zsa-activity="titration-lab"]');
   if (!root) return;
-  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check, redoxCheck: redoxCheck}); });
   var i18n;
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
   if (!i18n) return;

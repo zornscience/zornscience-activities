@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.2.1
+Version: 1.3.0
+
+Version 1.3.0 adds a Redox mode: titrate acidified iron(II) sulfate with potassium permanganate. `?mode=redox` opens it, or choose Redox titration in the Mode menu. Permanganate is its own indicator (MnO₄⁻ is purple, Mn²⁺ is nearly colorless), so the mode has no indicator, no pH meter, no pH curve and no CSV. Each drop turns the flask purple and the purple fades while Fe²⁺ remains; at the equivalence volume the next drop has nothing to react with and the first pale pink that lasts is the endpoint. The mole ratio is 5 Fe²⁺ : 1 MnO₄⁻ (MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O) and students find the Fe²⁺ concentration from the buret volume. The concentration is a random unknown by default. A new Swirl the flask button makes each drop mix in sooner. The burette, drops, stopcock, endpoint, answers, key points, reflection and printing are the acid-base code, branched on `mode`; the acid-base mode is unchanged. The mode has its own Lab check, with its own completion code (`TRLC`, registry id 45), so the five TLC questions and every TLC code already earned are untouched. Lab text, Spanish and `SPANISH_TERMS.md` are updated. See "Redox mode" below.
 
 Version 1.2.1 stores the indicator with a recorded endpoint. Changing the indicator clears the endpoint with a visible message instead of pairing it with the wrong indicator in the print summary.
 
@@ -37,9 +39,18 @@ Embed mode (`?embed=1`) hides the back link line and the footer and sends `{type
 | `?va=10` | Analyte volume: `10`, `20` or `25` (default) mL. |
 | `?indicator=methylred` | `phenolphthalein` (default), `bromothymol`, `methylred`, `methylorange` or `none`. |
 | `?from=<url>` | Sets "Back to the lesson". Accepted only for `https://zornscience.org/` pages (no other host, http, port or user name), as in the other activities. The default is https://zornscience.org/science/ap-chemistry/ |
+| `?mode=redox` | Redox mode (iron(II) with permanganate). In it `?ca=0.05`, `0.1` or `unknown` (the default), `?ct=0.01` or `0.02` (default) and `?va=10`, `20` or `25` (default) apply, and `?check=1` opens the redox Lab check. The acid-base parameters above are ignored. |
 | `?embed=1` | Embed mode. |
 
 Unknown values are ignored. Parameters combine, for example `?analyte=hypochlorous&indicator=bromothymol`.
+
+## Redox mode
+- **The chemistry.** Fe²⁺ in the flask (25 °C, acidified with sulfuric acid), MnO₄⁻ in the burette: MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. Moles are in mmol (M × mL). The equivalence volume is (ca × va ÷ 5) ÷ ct, and every setup the menus allow fits the 50 mL burette: Fe²⁺ 0.050 or 0.100 M or an unknown from 0.040 to 0.100 M (to the nearest 0.001 M), flask 10, 20 or 25 mL, KMnO₄ 0.0100 or 0.0200 M.
+- **The color.** Before equivalence all of each drop reacts, so the flask is colorless, then pale yellow (Fe³⁺) from 10% of the way. After equivalence the unreacted MnO₄⁻ is ct × (v − veq) ÷ (va + v). A pale pink shows and lasts from 1 × 10⁻⁵ M, pink from 5 × 10⁻⁵ M, purple from 3 × 10⁻⁴ M. One 0.0200 M drop (0.05 mL) past equivalence is about 2 × 10⁻⁵ M, a pale pink, so the endpoint is within a drop of the equivalence point (`redoxEndpoint`).
+- **The fade.** Each drop adds a flash of purple (1 = fresh) that fades exponentially while Fe²⁺ remains: time constant 0.5 s swirled, 1.8 s left alone, up to 5 times longer near the endpoint (less Fe²⁺ to react with). Past equivalence the excess only mixes in, so it fades at the plain rate and leaves the pink. A fast stream saturates the flash, so students see why to go drop by drop near the end. Not modeled: the slow first drops of a real titration (Mn²⁺ catalyzes the reaction), the 30 second wait that a real procedure uses to call the endpoint (the pink here never fades), and the faint brown of MnO₂ from too little acid.
+- **What changes on the page.** The pH readout, the pH meter and probe on the drawing, the stir bar, the indicator menu, the curve card and the CSV button are hidden; Swirl the flask, a note about the acid and the redox texts appear; the burette is purple. Section numbers close up (3. Analyze, 4. Make sense of it).
+- **Analysis.** Record endpoint, then four answers, all checked by `redoxCheck` in `chem.js`: the volume at the endpoint (2% or 0.20 mL), the mmol of MnO₄⁻ added (3%), the mmol of Fe²⁺ (3%, the 5 to 1 step) and, with an unknown, the concentration (3%). Hints give the method, not the answer. Show key points lists the balanced equation, the equivalence volume, the moles on each side, the concentration (unknown only), how far the endpoint is from equivalence and an explanation.
+- **Lab check** (`?mode=redox&check=1`): five questions, in `data.js` (`redoxCheck`): the volume at the endpoint (the 5 to 1 ratio), why the purple fades, the first lasting pale pink, the moles of iron(II) and the unknown's concentration (questions 4 and 5 use one fixed unknown, 0.0720 M, so every student has the same answers). Numbers come from the model through `labcheck.js` (`redoxValues`), so none is written in the code. The code prefix is `TRLC`; its stats are volume, fade, endpoint, moles and unknown. Only one of the two Lab check sections shows at a time, the one for the current mode.
 
 ## Lesson callouts
 The lessons are WordPress pages on zornscience.org, not files in this repository, so the links below still need to be added to them.
@@ -93,7 +104,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 | `chem.js` | The species, pH from the charge balance, equivalence and half-equivalence points, indicator colors and verdicts, the analysis checks, insight text, spoken descriptions, number formatting and the CSV. No page code. |
 | `lab.js` | The page: the apparatus drawing, the stopcock and animation loop, the curve, the endpoint, questions and key points, printing, the download and deep links. |
 | `lab.css` | Layout, apparatus and graph colors and print styles, prefixed `zsa-ti-`. |
-| `labcheck.js` | The Lab check: fills the questions in `data.js` (`check`) from `chem.js` and hands them to `../shared/zsa-labcheck.js`. |
+| `labcheck.js` | The Lab checks: fills the questions in `data.js` (`check` and `redoxCheck`) from `chem.js` and hands them to `../shared/zsa-labcheck.js`. |
 
 ## Keyboard and screen readers
 - Every control is a native button, select, number box or text area. The stopcock is a group of four buttons with `aria-pressed`; Show key points is a toggle with `aria-pressed`.
@@ -109,6 +120,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, select and box is at least 44 px.
 
 ## Changelog
+- 1.3.0: Redox mode (`?mode=redox`): iron(II) titrated with permanganate, a flash of purple that fades, the first lasting pale pink, the 5 to 1 ratio, a Swirl the flask button, a Mode menu, and its own Lab check (`TRLC`, registry id 45). New `chem.js` functions `redoxEquivalence`, `redoxExcess`, `redoxEndpoint`, `redoxFadeTime`, `redoxFade`, `redoxColor`, `redoxKeyPoints`, `redoxQuestions`, `redoxCheck`, `redoxInsight` and `redoxReaction`. The acid-base mode is unchanged.
 - 1.2.0: Lab check with five questions and a `TLC` completion code (registry id 38), opened with `?check=1`. `lab.js` answers a new `zsa-ti:request-lab` event; new `labcheck.js`; the shared runner loaded on the page.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.

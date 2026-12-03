@@ -7,8 +7,27 @@
   "use strict";
   // The indicators offered as wrong choices in question 4, by id.
   var WRONG_INDICATORS = ["methylorange", "methylred", "bromothymol"];
+  // The Redox mode's questions (data.js redoxCheck): every number from the lab's redox model, in mmol (M × mL). The 5 to 1
+  // ratio is M.REDOX.RATIO. Wrong choices are the usual mistakes: 1 to 1, the flask volume, multiplying for dividing.
+  function redoxValues(q, lab) {
+    var M = lab.model, f = lab.format.fmt, s = q.setup, v = {}, kp = M.redoxKeyPoints(s), R = M.REDOX.RATIO;
+    v.ca = f(s.ca, 3); v.ct = f(s.ct, 4); v.va = f(s.va); v.veq = f(kp.veq);
+    v.nFe = f(kp.nFe, 3); v.nMn = f(kp.nMn, 3);
+    if (q.id === "volume") {
+      v.nFe = f(s.ca * s.va, 3); v.nMn = f(s.ca * s.va / R, 3);
+      v.right = f(kp.veq); v.noratio = f(s.ca * s.va / s.ct); v.same = f(s.va); v.times = f(s.ca * s.va * R / s.ct);
+    } else if (q.id === "endpoint") {
+      v.endpoint = f(kp.endpoint);
+    } else if (q.id === "moles") {
+      v.right = f(kp.nFe, 3); v.same = f(kp.nMn, 3); v.volume = f(kp.veq); v.divided = f(kp.nMn / R, 4);
+    } else if (q.id === "unknown") {
+      v.right = f(s.ca, 3); v.noratio = f(kp.nMn / s.va, 4); v.flipped = f(kp.nFe / kp.veq, 3); v.titrant = f(s.ct, 4);
+    }
+    return v;
+  }
   // q is one question from data.js. lab is what zsa-ti:request-lab hands over: {model, format, indicatorLabel}.
   function values(q, lab) {
+    if (q.setup.mode === "redox") return redoxValues(q, lab);
     var M = lab.model, f = lab.format.fmt, s = q.setup, v = {};
     var f3 = function (x) { return f(x, 3); }, veq = M.equivalence(s), kp = M.keyPoints(s);
     if (q.id === "volume") {
@@ -40,7 +59,7 @@
     return template.replace(/\{(\w+)\}/g, function (match, key) { return slots[key] === undefined ? match : slots[key]; });
   }
   // Only text with words in it is looked up (a label that is just "{right} mL" or "pH {right}" has nothing to translate).
-  function words(text) { return /[A-Za-z]{2,}/.test(text.replace(/\{\w+\}/g, "").replace(/\b(mL|pH)\b/g, "")); }
+  function words(text) { return /[A-Za-z]{2,}/.test(text.replace(/\{\w+\}/g, "").replace(/\b(mL|mmol|pH)\b/g, "")); }
   // text(english) gives the page language. Returns the question the runner shows.
   function resolve(q, lab, text) {
     var slots = values(q, lab), tr = function (s) { return words(s) ? text(s) : s; }, feedback = {};
@@ -49,7 +68,7 @@
       choices: q.choices.map(function (c) { return [c[0], fill(tr(c[1]), slots), c[2]]; }),
       feedback: feedback, explanation: fill(tr(q.explanation), slots)};
   }
-  if (typeof module === "object" && module.exports) module.exports = {values: values, resolve: resolve, words: words};
+  if (typeof module === "object" && module.exports) module.exports = {values: values, resolve: resolve, words: words, redoxValues: redoxValues};
   if (typeof document === "undefined") return;
   var root = document.querySelector('[data-zsa-activity="titration-lab"]');
   if (!root) return;
@@ -58,15 +77,25 @@
   root.dispatchEvent(new CustomEvent("zsa:request-labcheck", {detail: {receive: function (api) { runner = api; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-data", {detail: {receive: function (value) { data = value; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
-  var mount = root.querySelector("#zsa-tlc-check");
-  if (!lab || !runner || !data || !mount) return;
+  var mount = root.querySelector("#zsa-tlc-check"), redoxMount = root.querySelector("#zsa-trlc-check");
+  if (!lab || !runner || !data || !mount || !redoxMount) return;
   // The language links reload the page, so the check is built once, in the page language.
   var text = function (s) { return i18n ? i18n.text(s) : s; }, labels = {};
   Object.keys(data.check.labels).forEach(function (key) { labels[key] = text(data.check.labels[key]); });
+  // ?check=1 opens the Lab check for the mode the page opens in: the acid-base one, or the redox one with ?mode=redox.
+  var params = new URLSearchParams(location.search), version = document.querySelector('meta[name="zsa-version"]').content;
+  var redoxPage = params.get("mode") === "redox", wanted = params.get("check") === "1";
   runner.create(root, {
-    mount: mount, labels: labels, activity: "TLC", version: document.querySelector('meta[name="zsa-version"]').content,
-    open: new URLSearchParams(location.search).get("check") === "1",
+    mount: mount, labels: labels, activity: "TLC", version: version,
+    open: wanted && !redoxPage,
     questions: data.check.questions.map(function (q) { return resolve(q, lab, text); }),
+    setup: function (q) { lab.setup(q.setup); }
+  });
+  // The redox check (TRLC, registry id 45) has its own questions and code; lab.js shows only the one for the mode.
+  runner.create(root, {
+    mount: redoxMount, labels: labels, activity: "TRLC", version: version,
+    open: wanted && redoxPage,
+    questions: data.redoxCheck.questions.map(function (q) { return resolve(q, lab, text); }),
     setup: function (q) { lab.setup(q.setup); }
   });
 }());
