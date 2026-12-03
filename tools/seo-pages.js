@@ -217,6 +217,10 @@ module.exports = {
     en: "Burn magnesium or heat tin in a crucible to constant mass, find the oxygen by difference and work out the formula of the oxide in this Chemistry lab.",
     es: "Quema magnesio o calienta estaño en un crisol hasta masa constante, halla el oxígeno por diferencia y obtén la fórmula del óxido en este laboratorio."
   },
+  "molar-volume-lab": {
+    en: "Collect hydrogen from magnesium over water, correct it to STP and compare its molar volume with 22.4 L/mol in this Chemistry virtual lab.",
+    es: "Recolecta sobre agua el hidrógeno del magnesio, corrígelo a TPE y compara su volumen molar con 22.4 L/mol en este laboratorio virtual."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."

@@ -47,6 +47,7 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Molar Mass Trap Lab, Lab check: https://activities.zornscience.org/molar-mass-trap-lab/?check=1 (five questions answered while using the three stations; Set up the lab opens the bench and starts every station fresh; the code comes from the Lab check section below the bench)
    - Nuclear Stability Model, Lab check: https://activities.zornscience.org/nuclear-stability/?check=1 (five questions answered while using the model; Set up the lab only puts a starting nucleus in and leaves the challenges alone; the code comes from the Lab check section below the model and challenges)
    - Crucible Oxide Lab, Lab check: https://activities.zornscience.org/crucible-oxide-lab/?check=1 (five questions answered while doing both modes; Set up the lab only switches the mode, metal and lid error, and keeps the progress made in that mode; the code comes from the Lab check section below the bench)
+   - Molar Volume of Hydrogen Lab, Lab check: https://activities.zornscience.org/molar-volume-lab/?check=1 (five questions answered while collecting the hydrogen and working out the molar volume; Set up the lab only turns the air bubble error on or off and keeps the progress made in that run; the code comes from the Lab check section below the bench)
 3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
 
 A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
@@ -100,6 +101,7 @@ Example codes, one per activity (each checks as Valid):
 | Molar Mass Trap Lab, Lab check | `MMLC-0378-SG02-2K8S-0A02-R` | Molar Mass Trap Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Nuclear Stability Model, Lab check | `NSLC-03EV-SG02-2K89-0B0V-K` | Nuclear Stability Model (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Crucible Oxide Lab, Lab check | `COLC-0378-SG02-2KG1-0C0V-5` | Crucible Oxide Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Molar Volume of Hydrogen Lab, Lab check | `MVLC-0378-SG02-2M01-0K0H-7` | Molar Volume of Hydrogen Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 
