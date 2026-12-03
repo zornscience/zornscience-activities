@@ -35,15 +35,17 @@
     ".zsa-offline-note button:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }",
     "@media print { .zsa-offline-note { display: none; } }"
   ].join("\n");
-  var note = null, text = null, retry = null, saving = false, hideTimer = 0, worker = null, styled = false;
+  var note = null, text = null, retry = null, saving = false, hideTimer = 0, waitTimer = 0, worker = null, styled = false;
   function es() { return /^es\b/.test(document.documentElement.lang); }
   function hide() {
     clearTimeout(hideTimer);
+    clearTimeout(waitTimer);
     if (note) note.remove();
     note = text = retry = null; saving = false;
   }
   function say(ok) {
     clearTimeout(hideTimer);
+    clearTimeout(waitTimer);
     if (!note) {
       note = document.createElement("div");
       note.setAttribute("role", "status");
@@ -86,7 +88,13 @@
         saving = true;
         retry.setAttribute("aria-disabled", "true");
         text.textContent = es() ? "Guardando…" : "Saving…";
+        // Ask the worker that controls the page now: after a release the one this page started with may be redundant and
+        // would never answer. If no answer comes, the note goes back to the failure and its Try again button.
+        var asked = note;
+        worker = navigator.serviceWorker.controller || worker;
         worker.postMessage("zsa-offline:store");
+        clearTimeout(waitTimer);
+        waitTimer = setTimeout(function () { if (saving && note === asked) say(false); }, 60000);
       });
       note.appendChild(retry);
     }

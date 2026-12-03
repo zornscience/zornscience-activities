@@ -320,3 +320,33 @@ test("each wrong choice in the Cooling curve Lab check has its own feedback", as
   await expect(page.locator("#zsa-re-cool-check")).toBeHidden();
   await finish(page, "en");
 });
+
+test("a cooling setting keeps keyboard focus, and Copy data holds the readings shown while playing", async ({page}) => {
+  await open(page, "?mode=cooling", {motion: true});
+  await page.locator("#cool-substance").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#cool-substance")).toHaveValue("lauric");
+  await expect(page.locator("#cool-substance")).toBeFocused();
+  await page.locator("#cool-mass").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#cool-mass")).toBeFocused();
+  await page.locator("#cool-supercool").focus();
+  await page.keyboard.press("Space");
+  await expect(page.locator("#cool-supercool")).toBeChecked();
+  await expect(page.locator("#cool-supercool")).toBeFocused();
+  // Mid-run, the export holds every reading up to the time on the readout (not just the last full refresh).
+  await page.locator("#cool-play").click();
+  await page.waitForTimeout(1500);
+  await page.locator("#download-data").focus();
+  const readout = await page.locator("#cool-readout").textContent();
+  const time = Number(/Time: (\d+)/.exec(readout)[1]);
+  expect(time).toBeGreaterThan(0);
+  const pending = page.waitForEvent("download");
+  await page.locator("#download-data").click();
+  const file = await (await pending).createReadStream();
+  let text = ""; for await (const chunk of file) text += chunk;
+  const rows = text.replace(/^﻿/, "").trim().split("\r\n");
+  const lastRow = rows[rows.length - 1].split(",")[0].replace(/"/g, "");
+  expect(Number(lastRow)).toBeGreaterThanOrEqual(time - 10);
+  expect(rows.length).toBeGreaterThan(2);
+});
