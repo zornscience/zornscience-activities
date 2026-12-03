@@ -62,7 +62,7 @@ async function axe(page, label) {
   const found = await page.evaluate(() => window.axe.run(document, {runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]}}));
   expect(found.violations.map(v => label + ": " + v.id + " " + v.nodes.slice(0, 4).map(n => n.target.join(" ")).join(", "))).toEqual([]);
 }
-const lc = page => page.locator(".zsa-labcheck");
+const lc = page => page.locator("#zsa-tlc-check .zsa-labcheck");
 const T = es => es ? {check: "Comprobar", next: "Siguiente", setup: "Preparar el laboratorio", show: "Muéstrame", restart: "Empezar de nuevo",
   correct: "Correcto.", retry: "Inténtalo de nuevo.", shown: "Respuesta mostrada.", q: "Pregunta", of: "de", title: "Comprobación del laboratorio",
   fast: "Chorro rápido", closed: "Cerrada", drop: "Agregar una gota", endpoint: "Registrar punto final", keys: "Mostrar puntos clave",
@@ -252,7 +252,7 @@ for (const lang of ["en", "es"]) {
     const es = lang === "es", t = T(es);
     await open(page, es ? "?lang=es" : "", {clock: true});
     expect(await page.locator("#zsa-tlc-check").count()).toBe(1);
-    expect(await page.locator(".zsa-labcheck").count()).toBe(1);
+    expect(await page.locator("#zsa-tlc-check .zsa-labcheck").count()).toBe(1);
     expect(await page.locator("#zsa-ti-check").count()).toBe(1);
     await expect(lc(page)).not.toHaveAttribute("open", "");
     await expect(lc(page).locator("summary")).toHaveText(t.title + t.q + " 1 " + t.of + " 5");
