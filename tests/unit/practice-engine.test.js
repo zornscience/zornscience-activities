@@ -379,3 +379,45 @@ test("an answer with a huge exponent or far too long gets the ordinary not-a-num
   assert.equal(M.read("1e-1000").form, "e");
   assert.equal(M.read("3.0 cm³").unit, "cm3");
 });
+
+// Audit findings A-01, B-01 and B-02 (December 2026): a pasted true minus, textbook powers of ten and the displayed
+// compound unit were rejected as "not a number" in the fixed AP banks.
+test("fixed banks read a true minus, textbook powers of ten and a pasted compound unit", () => {
+  const banks = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => require(`../../apchem-unit${n}-practice/data.js`));
+  const byId = id => banks.flatMap(b => b.questions).find(q => q.id === id);
+  const q62 = byId("6.2-5");
+  assert.match(q62.display, /^−/);
+  const minus = M.inspect(q62, q62.display, q62.unit);
+  assert.ok(minus.valid && minus.correct && minus.precisionOK, "6.2-5 with U+2212");
+  const q16 = byId("1.6-2");
+  for (const raw of ["85.0", "8.50e1", "8.50 e1", "8.50E+1", "8.50 × 10¹", "8.50 x 10^1", "8.50×10^(1)", "8.50 * 10**1", "8.50 x 10+1"]) {
+    const r = M.inspect(q16, raw, "eV");
+    assert.ok(r.valid && r.correct && r.precisionOK, raw);
+  }
+  assert.equal(M.inspect(q16, "8.5 × 10¹", "eV").precisionOK, false, "the mantissa's digits set the precision");
+  assert.equal(M.inspect(q16, "8.50 × 10¹ eV", "eV").correct, true);
+  assert.equal(M.inspect(q16, "8.50 × 10¹ J", "eV").unitOK, false);
+  assert.deepEqual(M.parse("8.50 × 10⁻³"), M.parse("8.50e-3"));
+  assert.deepEqual(M.parse("−8.50*10^-3"), M.parse("-8.50e-3"));
+  assert.equal(M.parse("3 x 10 4"), null);
+  const q91 = byId("9.1-6");
+  for (const raw of ["−122.0", "−122.0 J/(mol·K)", "-122.0 J/(mol*K)", "-122.0 J/(mol.K)"]) {
+    const r = M.inspect(q91, raw, q91.unit);
+    assert.ok(r.valid && r.correct && r.precisionOK, raw);
+  }
+  const wrong = M.inspect(q91, "−122.0 kJ/(mol·K)", q91.unit);
+  assert.ok(wrong.valid && wrong.valueOK && !wrong.unitOK && !wrong.correct, "a different compound unit is a unit mismatch");
+  const rate = numeric({unit:"M^-2 s^-1"});
+  for (const suffix of ["M^-2 s^-1", "M⁻² s⁻¹", "M⁻²·s⁻¹"]) assert.ok(M.inspect(rate, "12.5 " + suffix, rate.unit).correct, suffix);
+  assert.equal(M.inspect(rate, "12.5 M^-1 s^-1", rate.unit).unitOK, false);
+  // Every authored answer, as displayed and with its unit pasted after it, is read and correct.
+  let numeric_ = 0;
+  for (const q of banks.flatMap(b => b.questions).filter(q => q.type !== "mc")) {
+    numeric_++;
+    for (const raw of [q.display, q.display + " " + q.unit]) {
+      const r = M.inspect(q, raw, q.unit);
+      assert.ok(r.valid && r.correct, q.id + " " + raw);
+    }
+  }
+  assert.equal(numeric_, 190);
+});

@@ -13,21 +13,42 @@
       return {question:q, order:q.type === "mc" ? shuffle(q.choices.map(function (_, i) { return i; }), random) : []};
     });
   }
+  // Fixed AP banks. The number is read the way the generated sets read it (shared below): a true minus or a dash pasted
+  // for a minus sign, E notation, and a power of ten written 8.50 x 10^1, 8.50 × 10¹ or 8.50*10^-3, which counts like
+  // 8.50e1 (the mantissa's digits give the precision). An optional unit follows a space, and may be compound
+  // (J/(mol·K), kJ/mol, M⁻¹ s⁻¹); inspect compares it with the expected unit. No partial parsing: commas, arithmetic,
+  // non-finite values and trailing junk are rejected.
   function parse(raw) {
-    // No partial parsing: reject commas, arithmetic, non-finite values, and trailing junk.
-    var match = String(raw).trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(?:\s+([\p{L}%/]+))?$/u);
+    var s = tidy(raw);
+    if (!s || s.length > MAX_INPUT) return null;
+    var match = /^[+-]?(?:\d+\.?\d*|\.\d+)/.exec(s);
     if (!match) return null;
-    var value = Number(match[1]);
+    var num = match[0], rest = s.slice(num.length), power = /^ ?[eE] ?([+-]?\d+)/.exec(rest) || TIMES_TEN.exec(rest);
+    if (power) { num += "e" + (power[1] || power[2] || power[3]); rest = rest.slice(power[0].length); }
+    var suffix = "";
+    if (rest) {
+      if (rest.charAt(0) !== " ") return null;
+      suffix = rest.slice(1);
+      if (!unitShaped(suffix)) return null;
+    }
+    var value = Number(num);
     if (!Number.isFinite(value)) return null;
-    var mantissa = match[1].split(/[eE]/)[0].replace(/^[+-]/, "");
+    var mantissa = num.split(/[eE]/)[0].replace(/^[+-]/, "");
     var digits = mantissa.replace(".", "").replace(/^0+/, "");
     if (mantissa.indexOf(".") < 0) digits = digits.replace(/0+$/, "");
-    var decimals = Math.max(0, (mantissa.split(".")[1] || "").length - Number((match[1].split(/[eE]/)[1] || "0")));
-    return {value:value, sf:digits.length || 1, decimals:decimals, suffix:match[2] || ""};
+    var decimals = Math.max(0, (mantissa.split(".")[1] || "").length - Number((num.split(/[eE]/)[1] || "0")));
+    return {value:value, sf:digits.length || 1, decimals:decimals, suffix:suffix};
+  }
+  // A unit written after the number: symbols with optional powers, joined by a product sign, a slash or parentheses.
+  // A space may join two symbols only when one carries a power (M^-2 s^-1), so "12.5 g junk" is still junk.
+  function unitShaped(suffix) {
+    var words = suffix.split(" ");
+    for (var i = 1; i < words.length; i++) if (!/\d\)?$/.test(words[i - 1]) && !/\d\)?$/.test(words[i])) return false;
+    return /^(?:[\p{L}\u00B0\u00B5%]+(?:\^-?\d+)?|[()\u00B7/])+$/u.test(unitKey(suffix));
   }
   function unitMatches(raw, expected) {
     var aliases = {M:["M", "mol/L"], K:["K", "kelvin"], atoms:["atoms", "atom", "átomos", "átomo"], count:["count", "cantidad", "electrons", "electrones"], ratio:["ratio"], degrees:["degrees", "degree", "grados", "grado"]};
-    return raw === expected || !!(aliases[expected] && aliases[expected].indexOf(raw) >= 0);
+    return [expected].concat(aliases[expected] || []).some(function (alias) { return unitKey(raw) === unitKey(alias); });
   }
   function inspect(q, raw, unit) {
     var parsed = parse(raw);
@@ -184,10 +205,16 @@
   // the ordinary "not a number" result instead of exact arithmetic on a huge power of ten (a pasted exponent with
   // hundreds of digits used to throw before any feedback, and 1e9999999 froze the page). Generated values stay far inside.
   var MAX_INPUT = 200, MAX_EXPONENT = 1000;
-  function read(raw) {
+  // Shared by read and the fixed banks' parse: a true minus or a pasted dash becomes "-", runs of spaces one space, a
+  // superscript power of ten 10^n, and other superscripts plain digits.
+  function tidy(raw) {
     var s = String(raw).replace(/[\u2212\u2010-\u2015\uFE63\uFF0D]/g, "-").replace(/[\s\u00A0\u202F]+/g, " ").trim();
-    s = s.replace(/^=\s*/, "").replace(/10\s*([\u207A\u207B]?[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]+)/g, function (_, e) { return "10^" + unsuper(e); });
-    s = unsuper(s);
+    return unsuper(s.replace(/10\s*([\u207A\u207B]?[\u2070\u00B9\u00B2\u00B3\u2074-\u2079]+)/g, function (_, e) { return "10^" + unsuper(e); }));
+  }
+  // " x 10^-3", " × 10^(−3)", "*10**-3", "x10-3" after a mantissa (the exponent in group 1, 2 or 3).
+  var TIMES_TEN = /^\s*(?:[x×X*·]|\\times)\s*10\s*(?:(?:\^|\*\*)\s*(?:\(\s*([+-]?\d+)\s*\)|([+-]?\d+))|([+-]\d+))(?![\d.,])/;
+  function read(raw) {
+    var s = tidy(raw).replace(/^=\s*/, "");
     if (!s || s.length > MAX_INPUT) return null;
     var m = /^([+-]?)\s*/.exec(s), negative = m[1] === "-", mant, expo = 0, form = "plain";
     s = s.slice(m[0].length);
@@ -199,7 +226,7 @@
       mant = m[1] ? m[1].replace(/,/g, "") + (m[2] || "") : m[3] !== undefined ? m[3] + (m[4] || "") : m[5];
       s = s.slice(m[0].length);
       var e = /^\s*[eE]\s*([+-]?\d+)(?![\d.,])/.exec(s);
-      var t = /^\s*(?:[x×X*·]|\\times)\s*10\s*(?:(?:\^|\*\*)\s*(?:\(\s*([+-]?\d+)\s*\)|([+-]?\d+))|([+-]\d+))(?![\d.,])/.exec(s);
+      var t = TIMES_TEN.exec(s);
       if (e) { expo = Number(e[1]); form = "e"; m = e; }
       else if (t) { expo = Number(t[1] || t[2] || t[3]); form = "times"; m = t; }
       else if (/^\s*(?:[x×X*·]|\\times)\s*10(?!\d)/.test(s)) return {issue:"power"};

@@ -10,7 +10,7 @@ var vm = require("vm");
 var crypto = require("node:crypto");
 
 var ROOT = path.join(__dirname, "..", "..");
-var SKIP = ["node_modules", ".git", "tests", ".github", "test-results", "playwright-report"];
+var SKIP = ["node_modules", ".git", "tests", ".github", "test-results", "playwright-report", "_site"];
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap(function (e) {
     if (SKIP.indexOf(e.name) >= 0) return [];
@@ -31,7 +31,10 @@ test("site JavaScript parses and follows the house rules", function () {
   assert.ok(siteJs.length >= 5, "found " + siteJs.join(", "));
   var forbidden = [/\.innerHTML\b/, /\.outerHTML\s*=/, /insertAdjacentHTML/, /document\.write/, /\beval\s*\(/, /new Function\b/,
     /localStorage|sessionStorage|indexedDB/, /document\.cookie/, /\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /sendBeacon/,
-    /\bwindow\.\w+\s*=[^=]/, /\bglobalThis\b/, /\bsetAttribute\(\s*["']style["']/, /\.style\.\w+\s*=/];
+    /\bwindow\.\w+\s*=[^=]/, /\bglobalThis\b/, /\bsetAttribute\(\s*["']style["']/, /\.style\.\w+\s*=/,
+    // Object.hasOwn is missing before Safari 15.4 and Chrome 93, which some school devices still run; it is the only newer
+    // built-in the pages used, so Object.prototype.hasOwnProperty.call keeps them working there.
+    /\bObject\.hasOwn\s*\(/];
   // The exceptions: ACT Practice's history client may call fetch, only to its WordPress plugin (see the CSP below), and
   // the offline service worker (sw.js) fetches this site's own files to store them (tests/unit/offline.test.js checks
   // that it never touches another origin).
@@ -112,6 +115,21 @@ test("each activity's version agrees across its page, assets and docs", function
       if (fs.existsSync(path.join(ROOT, doc))) assert.match(read(doc), new RegExp("^Version: " + version.replace(/\./g, "\\.") + "$", "m"), doc);
     });
   });
+});
+
+test("the root README's layout lists each activity at the version its page carries", function () {
+  // Each line of the Layout block that starts with a folder and gives a version ("gas-lab/  Gas Laws and KMT Lab, v1.2.3 (")
+  // must match that folder's zsa-version, so the README never describes an older release.
+  var checked = 0;
+  read("README.md").split("\n").forEach(function (line) {
+    var m = line.match(/^([a-z0-9-]+)\/\s.*?\bv(\d+\.\d+\.\d+)\b/);
+    if (!m || !fs.existsSync(path.join(ROOT, m[1], "index.html"))) return;
+    var meta = read(path.join(m[1], "index.html")).match(/<meta name="zsa-version" content="([\d.]+)">/);
+    if (!meta) return;
+    assert.equal(m[2], meta[1], "README.md lists " + m[1] + " at v" + m[2] + ", its page is " + meta[1]);
+    checked++;
+  });
+  assert.ok(checked >= 30, "checked " + checked + " README lines");
 });
 
 

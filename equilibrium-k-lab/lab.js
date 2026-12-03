@@ -19,9 +19,9 @@
  function tick(n){return sf(n,3).replace(/\.0+(?= |$)/,'').replace(/(\.\d*?[1-9])0+(?= |$)/,'$1');}
  function linear(a,b,variable,digits,sign){var term=(Math.abs(b)===1?'':Math.abs(b))+variable;if(b===0)return sf(a,digits);if(a===0)return (b<0?'−':sign?'+':'')+term;return sf(a,digits)+(b<0?' − ':' + ')+term;}
  var params=new URLSearchParams(location.search),modes=['explore','qk','ice','rules','ksp'],mode=modes.includes(params.get('mode'))?params.get('mode'):'explore',chem=params.get('course')==='chem';
- var rxn=Object.hasOwn(M.REACTIONS,params.get('rxn'))?params.get('rxn'):'hi',r=M.REACTIONS[rxn],k=valid(params.get('k')||'',1e-30,1e30,r.k),c=r.initial.slice(),view=['particles','k'].includes(params.get('view'))?params.get('view'):'curves';
+ var rxn=Object.prototype.hasOwnProperty.call(M.REACTIONS,params.get('rxn'))?params.get('rxn'):'hi',r=M.REACTIONS[rxn],k=valid(params.get('k')||'',1e-30,1e30,r.k),c=r.initial.slice(),view=['particles','k'].includes(params.get('view'))?params.get('view'):'curves';
  c=c.map(function(v,i){return valid(params.get('c'+i)|| (params.get('c'+i)==='0'?'0':''),0,1,v);});
- var salt=Object.hasOwn(M.SALTS,params.get('salt'))?params.get('salt'):'agcl',ion=Object.hasOwn(M.SOURCES,params.get('ion'))?params.get('ion'):'nacl',ionc=valid(params.get('ionc')||'',0,.5,0),common=Object.hasOwn(M.SOURCES,params.get('ion')),rows=[],timer=null,temp=298.15,prediction='',revealed=false,exportRows=[],displayRows=[],ionDigits=Math.min(3,Math.max(2,M.sigDigits(params.get('ionc')||'0.10')));
+ var salt=Object.prototype.hasOwnProperty.call(M.SALTS,params.get('salt'))?params.get('salt'):'agcl',ion=Object.prototype.hasOwnProperty.call(M.SOURCES,params.get('ion'))?params.get('ion'):'nacl',ionc=valid(params.get('ionc')||'',0,.5,0),common=Object.prototype.hasOwnProperty.call(M.SOURCES,params.get('ion')),rows=[],timer=null,temp=298.15,prediction='',revealed=false,exportRows=[],displayRows=[],ionDigits=Math.min(3,Math.max(2,M.sigDigits(params.get('ionc')||'0.10')));
  function lessonURL(value){try{var back=new URL(value);if(back.protocol!=='https:'||back.hostname!=='zornscience.org'||back.port||back.username||back.password)return null;var path=back.pathname.replace(/^\/es(?=\/|$)/,'')||'/';back.pathname=I.lang==='es'?'/es'+path:path;return back.href;}catch(e){return null;}}
  var sourceLesson=lessonURL(params.get('from'));
  $('back').href=sourceLesson||lessonURL(chem?'https://zornscience.org/science/chemistry/':'https://zornscience.org/science/ap-chemistry/');
@@ -151,7 +151,7 @@
  // button. s = {course:"chem", mode, rxn, k (optional), c (optional starting values in species order), view}.
  // format.n3 is the readout and Data table format, sf(v,3).
  root.addEventListener('zsa-ek:request-lab',function(e){e.detail.receive({
-  setup:function(s){stop();chem=s.course==='chem';mode=modes.includes(s.mode)?s.mode:'explore';rxn=Object.hasOwn(M.REACTIONS,s.rxn)?s.rxn:'hi';r=M.REACTIONS[rxn];k=Number.isFinite(s.k)?s.k:r.k;c=(s.c||r.initial).slice();view=s.view==='k'||s.view==='particles'?s.view:'curves';temp=298.15;revealed=false;prediction='';rows=[];sync();render();},
+  setup:function(s){stop();chem=s.course==='chem';mode=modes.includes(s.mode)?s.mode:'explore';rxn=Object.prototype.hasOwnProperty.call(M.REACTIONS,s.rxn)?s.rxn:'hi';r=M.REACTIONS[rxn];k=Number.isFinite(s.k)?s.k:r.k;c=(s.c||r.initial).slice();view=s.view==='k'||s.view==='particles'?s.view:'curves';temp=298.15;revealed=false;prediction='';rows=[];sync();render();},
   format:{n3:function(v){return sf(v,3);}}
  });});
  sync();render();

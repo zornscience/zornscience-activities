@@ -4,7 +4,7 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 
 == Setup ==
 
-1. In the Anthropic Console, create a workspace just for this bot, set a monthly spend limit on it, and create an API key in that workspace.
+1. In the Anthropic Console, create a workspace just for this tutor, set a monthly spend limit on it, and create an API key in that workspace.
 2. In WordPress, go to Plugins > Add New > Upload Plugin, upload zornscience-tutor.zip, and activate it.
 3. Go to Settings > ZornScience Tutor, paste the API key, and click Save settings.
 4. Click Test connection. You should see a one-sentence answer about the mole.
@@ -17,7 +17,7 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 * Only accepts chat requests from your own site's pages.
 * Caps on reply length, student message length, and conversation memory.
 * No logins, and conversations are not stored on the server.
-* Uncheck "Chat enabled" to pause the bot instantly.
+* Uncheck "Chat enabled" to pause the tutor instantly.
 * Age screen before the chat opens (on by default, see 1.8.0 below). The chat endpoint refuses any request without a valid signed pass.
 
 == Photos and voice (1.1) ==
@@ -74,6 +74,10 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 * Nothing new is stored. Usage counts add up the tokens of every model call in a turn and still count one message.
 
 == Changelog ==
+
+= 1.9.3 (wording) =
+* Settings and this readme call it the tutor, not the bot ("Uncheck to pause the tutor instantly", "the hidden instructions the tutor follows"). Option keys, saved settings and the upgrade of the old "ZornScience Bot" defaults are unchanged.
+* Tutor behavior, instructions, limits, and age handling are unchanged.
 
 = 1.9.2 =
 * A photo being prepared now shows in the preview ("Preparing photo…") with its remove button, so the student can see it is on its way and take it back. Removed, it does not come back when it finishes.

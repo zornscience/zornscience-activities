@@ -87,7 +87,7 @@
     return x / Math.pow(1 + x ** SHARPNESS, 1 / SHARPNESS);
   }
   function check(bottle) {
-    if (!bottle || !Object.hasOwn(SUBSTRATES, bottle.food)) throw new RangeError("food");
+    if (!bottle || !Object.prototype.hasOwnProperty.call(SUBSTRATES, bottle.food)) throw new RangeError("food");
     return bottle;
   }
   // Gas rates in mL per simulated minute: from stored food (always) and from the food in the bottle (after the lag).

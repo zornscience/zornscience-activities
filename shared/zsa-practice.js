@@ -154,8 +154,8 @@
     return function (text, values) {
       var out = text;
       if (lang === "es") {
-        out = Object.hasOwn(M.engineEs, text) ? M.engineEs[text] : Object.hasOwn(es, text) && es[text] !== text ? es[text]
-          : Object.hasOwn(M.interfaceEs, text) ? M.interfaceEs[text] : text;
+        out = Object.prototype.hasOwnProperty.call(M.engineEs, text) ? M.engineEs[text] : Object.prototype.hasOwnProperty.call(es, text) && es[text] !== text ? es[text]
+          : Object.prototype.hasOwnProperty.call(M.interfaceEs, text) ? M.interfaceEs[text] : text;
       }
       return out.replace(/\{(\w+)\}/g, function (match, key) { return values && values[key] !== undefined ? values[key] : match; });
     };
@@ -195,7 +195,7 @@
   // The inside of the PREFIX-topic fieldset in one language: a list of trees. checked is the value of the card to select (the first topic at first).
   function startTree(prefix, bank, M, lang, kindsOf, checked) {
     var memo = {};
-    function found(topic) { return Object.hasOwn(memo, topic.id) ? memo[topic.id] : (memo[topic.id] = kindsOf(topic)); }
+    function found(topic) { return Object.prototype.hasOwnProperty.call(memo, topic.id) ? memo[topic.id] : (memo[topic.id] = kindsOf(topic)); }
     var main = startWords(bank, M, lang, found), group = prefix + "-topic";
     function spoken(word) { return M.spoken ? M.spoken(word, lang) : ""; }
     var grid = el("div", {"class":"zsa-practice-skill-grid"});
@@ -237,8 +237,8 @@
     // translation, then the shared Spanish (M.interfaceEs), so the fixed AP banks get the engine's words without a change
     // to their data files and keep their own wording for everything else.
     function t(text, values) {
-      if (i18n.lang === "es" && Object.hasOwn(M.engineEs, text)) return i18n.text(M.engineEs[text], values);
-      if (i18n.lang === "es" && i18n.text(text) === text && Object.hasOwn(M.interfaceEs, text)) return i18n.text(M.interfaceEs[text], values);
+      if (i18n.lang === "es" && Object.prototype.hasOwnProperty.call(M.engineEs, text)) return i18n.text(M.engineEs[text], values);
+      if (i18n.lang === "es" && i18n.text(text) === text && Object.prototype.hasOwnProperty.call(M.interfaceEs, text)) return i18n.text(M.interfaceEs[text], values);
       return i18n.text(text, values);
     }
     function $(id) { return root.querySelector("#" + prefix + "-" + id); }
@@ -321,7 +321,7 @@
     var picker = $("topic"), stored = {};
     function chosen() { return picker.querySelector("input:checked"); }
     picker.querySelectorAll("[data-zsa-kinds]").forEach(function (card) { stored[card.querySelector("input").value] = card.getAttribute("data-zsa-kinds"); });
-    function kindsOf(topic) { return Object.hasOwn(stored, topic.id) ? stored[topic.id] : sampleKinds(bank, topic.id); }
+    function kindsOf(topic) { return Object.prototype.hasOwnProperty.call(stored, topic.id) ? stored[topic.id] : sampleKinds(bank, topic.id); }
     function written() {
       var inputs = picker.querySelectorAll(".zsa-practice-skill-grid input"), cards = startWords(bank, M, "en", kindsOf).cards;
       function text(id) { var found = document.getElementById(id); return found ? found.textContent : ""; }

@@ -144,6 +144,12 @@
           var label = node("label", "", ui.completion), input = node("input", "zsa-labcheck-code");
           input.id = options.activity + "-code"; input.readOnly = true; input.value = complete.code; input.spellcheck = false;
           input.setAttribute("aria-label", ui.completion); label.htmlFor = input.id;
+          // The code spelled one character at a time, with a pause between groups, as its description: a screen reader
+          // otherwise reads the groups as words or runs the characters together. The field keeps the exact code to copy.
+          if (codes.spoken) {
+            var spoken = node("span", "zsa-labcheck-spoken", codes.spoken(complete.code));
+            spoken.id = options.activity + "-code-spoken"; input.setAttribute("aria-describedby", spoken.id);
+          }
           input.addEventListener("focus", function () { input.select(); });
           // Any copy from the field (Ctrl+C, Command+C, the context menu, or the browser copy command below) counts.
           input.addEventListener("copy", function () { complete.copied = true; });
@@ -163,6 +169,7 @@
           });
           row.append(input, copy);
           output.append(label, row, status, node("p", "", ui.codeNote));
+          if (spoken) output.appendChild(spoken);
         }
         body.appendChild(output);
       }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.2
+ * Version:           1.9.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.2' );
+define( 'ZST_VERSION', '1.9.3' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -322,7 +322,7 @@ function zst_render_settings_page() {
 				<tr>
 					<th scope="row">Chat enabled</th>
 					<td><label><input type="checkbox" name="enabled" value="1" <?php checked( $s['enabled'], 1 ); ?>> Turn the tutor on for visitors</label>
-					<p class="description">Uncheck to pause the bot instantly. Visitors will see a "taking a break" message.</p></td>
+					<p class="description">Uncheck to pause the tutor instantly. Visitors will see a "taking a break" message.</p></td>
 				</tr>
 				<tr>
 					<th scope="row">Require age screen</th>
@@ -436,7 +436,7 @@ function zst_render_settings_page() {
 			</table>
 
 			<h2>Tutor instructions (system prompt)</h2>
-			<p>These are the hidden instructions the bot follows. Edit carefully, and test after changes.</p>
+			<p>These are the hidden instructions the tutor follows. Edit carefully, and test after changes.</p>
 			<textarea name="system_prompt" rows="24" class="large-text code"><?php echo esc_textarea( $s['system_prompt'] ); ?></textarea>
 			<p><label><input type="checkbox" name="reset_prompt" value="1"> Restore the built-in prompt</label></p>
 

@@ -254,7 +254,7 @@
     displayRows = [];
   function chosen(obj, fallback) {
     var value = params.get("rxn") || params.get("case");
-    return Object.hasOwn(obj, value) ? value : fallback;
+    return Object.prototype.hasOwnProperty.call(obj, value) ? value : fallback;
   }
   function valid(s, lo, hi, fallback) {
     var n = M.parseNumber(s || "");

@@ -187,7 +187,7 @@
       const assignment = s.assigned[id], key = "piece-" + id;
       const node = button(formula(piece.f), () => {
         s.selected = s.selected === id ? null : id;
-        render(key); say(s.selected === null ? t("Selection cleared.") : t("{formula} selected. Choose a destination.", {formula: piece.f}), true);
+        render(key); say(s.selected === null ? t("Selection cleared.") : t("{formula} selected. Choose a destination.", {formula: M.formulaText(s.catalog, piece.f)}), true);
       }, {class: "zsa-rx-token", draggable: "true", "data-key": key,
         "aria-pressed": String(s.selected === id), "aria-label": t(piece.side === "left" ? "Select {formula} reactant" : "Select {formula} product", {formula: piece.f})});
       node.addEventListener("dragstart", event => {

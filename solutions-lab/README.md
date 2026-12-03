@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
 Version 1.2.0 shows crystal growth in Solubility Curves. The beaker draws one crystal mark per 4 g of crystals (up to 63 marks for 250 g), so the pile now grows with the crystal mass instead of stopping at 32 g. Marks that are new since the last step grow from the bottom of the beaker. Drop in a seed crystal now shows a dark seed falling to the bottom, the crystals growing from it, and a status line that says how many grams crystallized out of the supersaturated solution; the Dissolved (g) readout, the graph point and the Data table show the new dissolved mass on the curve. Unchecking Cool gently still settles the beaker the same way but does not show a seed. Reduced motion shows the finished pile with no seed or growth animation. The model in `chem.js`, the serial dilution flow (Use as stock in Dilute, Use this as the new stock), the Challenges and the Lab check questions are unchanged.
 

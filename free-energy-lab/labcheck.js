@@ -92,7 +92,7 @@
   // The language links reload the page, so the check is built once, in the page language. The Lab check strings
   // have their own Spanish table (data.js check.es), so its Check button says Comprobar while the lab's say Verificar.
   var es = i18n && i18n.lang === "es", table = data.check.es;
-  var text = function (s) { return es && Object.hasOwn(table, s) ? table[s] : i18n ? i18n.text(s) : s; }, labels = {};
+  var text = function (s) { return es && Object.prototype.hasOwnProperty.call(table, s) ? table[s] : i18n ? i18n.text(s) : s; }, labels = {};
   Object.keys(data.check.labels).forEach(function (key) { labels[key] = text(data.check.labels[key]); });
   runner.create(root, {
     mount: mount, labels: labels, activity: "FRLC", version: document.querySelector('meta[name="zsa-version"]').content,

@@ -8,7 +8,7 @@ var fs = require("fs");
 var path = require("path");
 
 var ROOT = path.join(__dirname, "..", "..");
-var SKIP = ["node_modules", ".git", "tests", ".github", "test-results", "playwright-report"];
+var SKIP = ["node_modules", ".git", "tests", ".github", "test-results", "playwright-report", "_site"];
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap(function (e) {
     if (SKIP.indexOf(e.name) >= 0) return [];

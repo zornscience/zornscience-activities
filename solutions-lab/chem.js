@@ -34,7 +34,7 @@
     return rounded.toFixed(places);
   }
   function make(id,mass,flask,waterInstead) {
-    if(!Object.hasOwn(SOLUTES,id)||!finite(mass,.01,250)||!Object.hasOwn(FLASKS,flask))throw new RangeError("Invalid solution");
+    if(!Object.prototype.hasOwnProperty.call(SOLUTES,id)||!finite(mass,.01,250)||!Object.prototype.hasOwnProperty.call(FLASKS,flask))throw new RangeError("Invalid solution");
     if(waterInstead&&flask!==1000)throw new RangeError("Water demo needs the 1000 mL flask");
     var n=mass/SOLUTES[id].mass;
     // Illustrative apparent molar volume, 20 mL/mol. Not a measured density model.
@@ -44,14 +44,14 @@
       displayed:sig(concentration,digits),flask:flask,waterInstead:!!waterInstead};
   }
   function dilute(stock,v1,v2,v1Digits,v2Digits) {
-    if(!stock||!Object.hasOwn(SOLUTES,stock.id)||!Number.isFinite(stock.molarity)||stock.molarity<=0||!finite(v1,.1,1000)||!finite(v2,v1+.001,1000))throw new RangeError("Invalid dilution");
+    if(!stock||!Object.prototype.hasOwnProperty.call(SOLUTES,stock.id)||!Number.isFinite(stock.molarity)||stock.molarity<=0||!finite(v1,.1,1000)||!finite(v2,v1+.001,1000))throw new RangeError("Invalid dilution");
     var moles=stock.molarity*v1/1000, m2=moles/(v2/1000);
     var digits=Math.min(stock.digits||3,v1Digits||3,v2Digits||3);
     return {id:stock.id,m1:stock.molarity,molarity:m2,v1:v1,v2:v2,volume:v2/1000,moles:moles,
       before:moles,after:moles,water:v2-v1,digits:digits,m1Digits:stock.digits||3,v1Digits:v1Digits||3,v2Digits:v2Digits||3,displayed:sig(m2,digits)};
   }
   function solubility(id,temp) {
-    if(!Object.hasOwn(CURVES,id)||!finite(temp,0,100))throw new RangeError("Invalid curve point");
+    if(!Object.prototype.hasOwnProperty.call(CURVES,id)||!finite(temp,0,100))throw new RangeError("Invalid curve point");
     var i=Math.min(9,Math.floor(temp/10)), f=(temp-i*10)/10;
     return CURVES[id][i]+(CURVES[id][i+1]-CURVES[id][i])*f;
   }
@@ -86,7 +86,7 @@
   function parameters(search) {
     var p=new URLSearchParams(search),mode=["make","dilute","solubility","challenge"].includes(p.get("mode"))?p.get("mode"):"make";
     var allowed=mode==="solubility"?CURVES:SOLUTES, fallback=mode==="solubility"?"kno3":"nacl";
-    var id=Object.hasOwn(allowed,p.get("solute"))?p.get("solute"):fallback;
+    var id=Object.prototype.hasOwnProperty.call(allowed,p.get("solute"))?p.get("solute"):fallback;
     var flask=Number(p.get("flask")), valid=mode==="dilute"?[50,100,250,500]:[50,100,250,500,1000];
     if(!valid.includes(flask))flask=mode==="dilute"?100:250;
     var stock=Number(p.get("stock")),temp=Number(p.get("temp"));

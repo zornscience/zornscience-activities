@@ -299,6 +299,7 @@
       zBelow: "Below 1: attractions matter more than the particles' own volume here.",
       zNear: "Close to 1: this gas behaves almost ideally here.",
       condensed: "Below {tc} K, {gas} can condense. In the van der Waals model {pct} of it is liquid at this volume, so the pressure stays at the model's vapor pressure. (The model does not include freezing.)",
+      belowTriple: "Real {gas} cannot be liquid below its triple point ({tp} K): it would be solid. The liquid here is only the van der Waals model's prediction.",
       modelNote: "Real gas numbers come from the van der Waals equation. The animation only illustrates: the dots are drawn with the share of the volume the molecules take up, and lines join dots close enough to attract.",
       // Notes under the controls
       heldNote: {
@@ -328,6 +329,7 @@
       canvasLabel: "Container with a piston at {V} L holding {what} at {T} K.",
       canvasDots: "{count} {gas} dots",
       canvasLiquid: " Some has condensed into liquid on the floor.",
+      canvasLiquidModel: " In the model some has condensed into liquid on the floor; real {gas} would be solid at this temperature.",
       // Units
       atm: "atm", kpa: "kPa", L: "L", K: "K", mol: "mol", ms: "m/s",
       // Graphs

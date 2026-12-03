@@ -7,7 +7,7 @@
   const exact=n=>n.toFixed(1).replace(/^-/, '−');
   const $=id=>document.getElementById(id),t=(s,v)=>{let text=I.text(s,v||{});if(I.lang==='es')text=text.replace(/\(graphite\)/g,'(grafito)').replace(/\(diamond\)/g,'(diamante)');return text;},f=(n,d)=>M.format(n,d||3),modes=['diagram','process','heating','stoich','bonds','formation','hess'];
   const params=new URLSearchParams(location.search);let chem=params.get('course')==='chem',course=chem?'chem':'ap',unit=chem?'kJ':'kJ/molrxn';
-  const own=(o,k)=>Object.hasOwn(o,k),valid=(v,min,max,fallback)=>{const n=M.parse(v);return Number.isFinite(n)&&n>=min&&n<=max?n:fallback;};
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),valid=(v,min,max,fallback)=>{const n=M.parse(v);return Number.isFinite(n)&&n>=min&&n<=max?n:fallback;};
   let mode=modes.includes(params.get('mode'))?params.get('mode'):'diagram',r=valid(params.get('r'),0,300,120),p=valid(params.get('p'),0,300,180),peak=valid(params.get('peak'),0,300,250),catalyst=params.get('catalyst')==='1';
   if(peak<Math.max(r,p))peak=250>=Math.max(r,p)?250:300;
   let mass=valid(params.get('mass'),1,100,15),start=valid(params.get('start'),-20,120,-20),end=valid(params.get('end'),-20,120,120);

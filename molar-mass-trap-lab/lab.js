@@ -175,13 +175,13 @@
     while (walker.nextNode()) {
       const node = walker.currentNode;
       const value = node.textContent.trim();
-      if (Object.hasOwn(copy.es, value) && !node.parentElement.closest("noscript")) {
+      if (Object.prototype.hasOwnProperty.call(copy.es, value) && !node.parentElement.closest("noscript")) {
         strings.push(() => setText(node, t(value)));
       }
     }
     for (const node of root.querySelectorAll("[aria-label]")) {
       const value = node.getAttribute("aria-label");
-      if (Object.hasOwn(copy.es, value)) strings.push(() => node.setAttribute("aria-label", t(value)));
+      if (Object.prototype.hasOwnProperty.call(copy.es, value)) strings.push(() => node.setAttribute("aria-label", t(value)));
     }
     return () => strings.forEach((translate) => translate());
   }
