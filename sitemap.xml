@@ -421,6 +421,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/free-energy-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/gas-discharge-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/gas-discharge-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/gas-discharge-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/gas-discharge-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/gas-discharge-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/gas-discharge-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/gas-discharge-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/gas-discharge-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/gas-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/gas-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/gas-lab/?lang=es"/>

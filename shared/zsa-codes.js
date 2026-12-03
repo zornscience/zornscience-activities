@@ -213,7 +213,12 @@
     {id:46, prefix:"CCLC", slug:"reaction-energy-lab", setting:"Cooling curve Lab check", name:"Reaction Energy", maxItems:5,
       stats:[["lauric", "Lauric acid freezing point"], ["labels", "Label the segments"], ["plateau", "Energy on the flat segment"],
         ["dip", "Supercooling"], ["mass", "Twice the mass"]],
-      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]}
+      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]},
+    // The Gas Discharge Tube Lab prefix is GDLC (gas discharge plus LC); GLC is the Gas Laws and KMT Lab check.
+    {id:48, prefix:"GDLC", slug:"gas-discharge-lab", setting:"Lab check", name:"Gas Discharge Tube Lab", maxItems:5,
+      stats:[["neon", "Why neon glows red-orange"], ["unknownA", "Identify Unknown A"], ["unknownB", "Identify Unknown B"],
+        ["energy", "Energy of a photon"], ["drop", "The biggest drop"]],
+      totals:[["neon"], ["unknownA"], ["unknownB"], ["energy"], ["drop"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
