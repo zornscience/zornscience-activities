@@ -33,6 +33,7 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Iodine Clock Lab, Lab check: https://activities.zornscience.org/iodine-clock-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
    - pH & Buffer Lab, Lab check: https://activities.zornscience.org/ph-buffer-lab/?check=1 (five questions answered while using the pH Explorer, Buffer Builder, Stress Test and Challenges; the code comes from the Lab check section below the tab panels)
    - Reaction Energy Lab, Lab check: https://activities.zornscience.org/reaction-energy-lab/?check=1 (five questions answered while using the lab; Set up the lab always switches to the Chemistry course; the code comes from the Lab check section below the Data table)
+   - Reaction Energy Lab, Cooling curve Lab check: https://activities.zornscience.org/reaction-energy-lab/?mode=cooling&check=1 (five questions answered while using the Cooling curve mode with water and lauric acid; nothing is typed; the code starts with CCLC and comes from the Lab check section below the Data table)
    - Equilibrium Constant, Lab check: https://activities.zornscience.org/equilibrium-k-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
    - Free Energy Lab, Lab check: https://activities.zornscience.org/free-energy-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
    - Beer's Law Spectrophotometer Lab, Lab check: https://activities.zornscience.org/beers-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section above the spectrophotometer)
@@ -85,6 +86,7 @@ Example codes, one per activity (each checks as Valid):
 | Iodine Clock Lab, Lab check | `IOLC-03EV-SG00-2K0H-VT9` | Iodine Clock (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
 | pH & Buffer Lab, Lab check | `PBLC-0378-SG02-2F0H-X95` | pH & Buffer Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Reaction Energy Lab, Lab check | `RLC-0378-SG02-2F0H-WQE` | Reaction Energy (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Reaction Energy Lab, Cooling curve Lab check | `CCLC-0378-SG02-2K8S-0E0N-9` | Reaction Energy (Cooling curve Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Equilibrium Constant, Lab check | `EKLC-0378-SG02-2F0H-Y54` | Equilibrium Constant (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Free Energy Lab, Lab check | `FRLC-03EV-SG00-2K8H-Z11` | Free Energy Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
 | Beer's Law Spectrophotometer Lab, Lab check | `BLC-0378-SG02-2F0H-000G-1` | Beer's Law Spectrophotometer (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |

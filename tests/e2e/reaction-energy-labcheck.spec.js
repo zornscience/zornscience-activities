@@ -49,7 +49,7 @@ async function open(page, query, opts = {}) {
   });
   if (opts.reduced) await page.emulateMedia({reducedMotion: "reduce"});
   await page.goto("/reaction-energy-lab/" + query);
-  await expect(page.locator(".zsa-labcheck summary")).toBeVisible();
+  await expect(page.locator("#zsa-re-check .zsa-labcheck summary")).toBeVisible();
   page.__problems = problems;
   return problems;
 }
@@ -63,7 +63,8 @@ async function axe(page, label) {
   const found = await page.evaluate(() => window.axe.run(document, {runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]}}));
   expect(found.violations.map(v => label + ": " + v.id + " " + v.nodes.slice(0, 4).map(n => n.target.join(" ")).join(", "))).toEqual([]);
 }
-const lc = page => page.locator(".zsa-labcheck");
+// The page has two Lab checks (RLC and, for the Cooling curve mode, CCLC); these tests use the RLC one.
+const lc = page => page.locator("#zsa-re-check .zsa-labcheck");
 const T = es => es ? {check: "Comprobar", next: "Siguiente", setup: "Preparar el laboratorio", show: "Muéstrame", restart: "Empezar de nuevo",
   correct: "Correcto.", retry: "Inténtalo de nuevo.", shown: "Respuesta mostrada.", q: "Pregunta", of: "de", title: "Comprobación del laboratorio",
   total: v => "q total = " + v + " kJ", calculator: "Calculadora de tramos", rightHess: "La reacción objetivo y ΔH son correctos.", score: n => n + " de 5 correctas al primer intento."}
@@ -178,7 +179,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Reaction Energy");
     expect(d.activity.id).toBe(28);
-    expect(d.version).toBe("1.2");
+    expect(d.version).toBe("1.3");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({warm: 0, steam: 1, hess: 0, bonds: 1, koh: 1});
     expect(d.show).toBe(1);
     expect(await page.locator("#zsa-re-check").count()).toBe(1);
@@ -251,7 +252,7 @@ for (const lang of ["en", "es"]) {
     const es = lang === "es", t = T(es);
     await open(page, es ? "?lang=es" : "");
     expect(await page.locator("#zsa-re-check").count()).toBe(1);
-    expect(await page.locator(".zsa-labcheck").count()).toBe(1);
+    expect(await page.locator("#zsa-re-check .zsa-labcheck").count()).toBe(1);
     await expect(lc(page)).not.toHaveAttribute("open", "");
     await expect(lc(page).locator("summary")).toHaveText(t.title + t.q + " 1 " + t.of + " 5");
     await expect(lc(page).locator(".zsa-labcheck-body")).toBeEmpty();

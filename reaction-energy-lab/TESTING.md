@@ -1,6 +1,12 @@
 # Reaction Energy Lab verification
 
-Version: 1.2.1
+Version: 1.3.0
+
+## Cooling curve mode and its Lab check (1.3.0)
+
+- `node --test tests/unit/reaction-energy-cooling.test.js`: the cooling model for both substances, all three masses and both supercooling settings (readings every 20 s; the liquid falls, the flat segment holds at exactly the freezing point, the solid falls toward the bath; the flat segment lasts 60 s per gram, a little less with supercooling; the dip is one reading below the freezing point, followed by the freezing point), Newton's law worked here for the first readings, the segment label check, every CCLC choice resolved from the model in English and Spanish, Spanish for every string the mode prints, and the CCLC registry entry (id 46) with all 32 first-try patterns through the teacher checker.
+- `npx playwright test tests/e2e/reaction-energy-cooling.spec.js`: in English and Spanish, the mode plays to the end, tapping on the graph and on the buttons cycles the labels, Check marks each segment, the Data table and Copy data hold the readings and labels, supercooling draws the dip, settings survive a reload, the page fits at 360 px with no axe violations and no missing Spanish, and the whole Cooling curve Lab check is answered by using the mode and gives a CCLC code the teacher checker reads as valid.
+- The RLC Lab check and the other modes are unchanged; their tests pass with only the version and the second Lab check mount updated.
 
 ## Lab check (1.2.0)
 

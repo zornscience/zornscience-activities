@@ -7,9 +7,24 @@
   "use strict";
   // A setup temperature as the lab's inputs hold it, with the lab's minus sign: -10 is "−10".
   function temp(n) { return String(n).replace(/^-/, "−"); }
+  // The Cooling curve Lab check (CCLC): every number from model.cooling for the question's setup, as the lab prints it
+  // (temperatures to 0.1 °C with the lab's minus sign; the flat segment's length to the nearest 10 s, as in the line
+  // "The temperature held at ... for about ... s."). The mass question doubles the setup's mass.
+  function flatSeconds(c) { return String(Math.round(c.flat / 10) * 10); }
+  function coolValues(q, model, format) {
+    var s = q.setup, one = format.one, c = model.cooling(s.substance, s.mass, !!s.supercool), v = {};
+    v.mass = String(s.mass); v.start = one(c.start); v.bath = one(c.bath); v.fp = one(c.freezing); v.end = one(c.endReading);
+    if (c.dip) { v.dip = one(c.dip.temp); v.avg = one((c.dip.temp + c.freezing) / 2); }
+    if (q.id === "mass") {
+      var twice = model.cooling(s.substance, s.mass * 2, !!s.supercool);
+      v.mass2 = String(s.mass * 2); v.d1 = flatSeconds(c); v.d2 = flatSeconds(twice); v.dh = String(Math.round(c.flat / 20) * 10);
+    }
+    return v;
+  }
   // q is one question from data.js. model is chem.js; format is {sig, kJ, one} from lab.js.
   function values(q, model, format) {
     var s = q.setup, sig = format.sig, kJ = format.kJ, one = format.one, v = {};
+    if (s.mode === "cooling") return coolValues(q, model, format);
     if (s.mode === "heating") {
       var h = model.heating(s.mass, s.start, s.end, s.startPhase || "auto", s.endPhase || "auto", s.course);
       var seg = function (letter) { var row = h.rows.filter(function (r) { return r.segment === letter; })[0]; return row ? row.q : 0; };
@@ -67,7 +82,7 @@
       choices: q.choices.map(function (c) { return [c[0], fill(tr(c[1]), slots), c[2]]; }),
       feedback: feedback, explanation: fill(tr(q.explanation), slots)};
   }
-  if (typeof module === "object" && module.exports) module.exports = {values: values, resolve: resolve, words: words, temp: temp};
+  if (typeof module === "object" && module.exports) module.exports = {values: values, resolve: resolve, words: words, temp: temp, coolValues: coolValues};
   if (typeof document === "undefined") return;
   var root = document.querySelector('[data-zsa-activity="reaction-energy-lab"]');
   if (!root) return;
@@ -77,15 +92,25 @@
   root.dispatchEvent(new CustomEvent("zsa:request-labcheck", {detail: {receive: function (api) { runner = api; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-data", {detail: {receive: function (value) { data = value; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
-  var mount = root.querySelector("#zsa-re-check");
-  if (!model || !lab || !runner || !data || !mount) return;
+  var mount = root.querySelector("#zsa-re-check"), coolMount = root.querySelector("#zsa-re-cool-check");
+  if (!model || !lab || !runner || !data || !mount || !coolMount) return;
   // The language links reload the page, so the check is built once, in the page language.
   var text = function (s) { return i18n ? i18n.text(s) : s; }, labels = {};
   Object.keys(data.check.labels).forEach(function (key) { labels[key] = text(data.check.labels[key]); });
+  // ?check=1 opens the Lab check for the mode the page opens in: the RLC one, or the Cooling curve one with ?mode=cooling.
+  var params = new URLSearchParams(location.search), version = document.querySelector('meta[name="zsa-version"]').content;
+  var coolPage = params.get("mode") === "cooling", wanted = params.get("check") === "1";
   runner.create(root, {
-    mount: mount, labels: labels, activity: "RLC", version: document.querySelector('meta[name="zsa-version"]').content,
-    open: new URLSearchParams(location.search).get("check") === "1",
+    mount: mount, labels: labels, activity: "RLC", version: version,
+    open: wanted && !coolPage,
     questions: data.check.questions.map(function (q) { return resolve(q, model, lab.format, text); }),
+    setup: function (q) { lab.setup(q.setup); }
+  });
+  // The Cooling curve check (CCLC, registry id 46) has its own questions and code; lab.js shows only the one for the mode.
+  runner.create(root, {
+    mount: coolMount, labels: labels, activity: "CCLC", version: version,
+    open: wanted && coolPage,
+    questions: data.coolCheck.questions.map(function (q) { return resolve(q, model, lab.format, text); }),
     setup: function (q) { lab.setup(q.setup); }
   });
 }());

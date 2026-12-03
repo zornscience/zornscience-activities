@@ -263,6 +263,101 @@
   "Hot plate: adding 500 J/s": "Parrilla: agrega 500 J/s",
   "Cold plate: removing 500 J/s": "Placa de enfriamiento: retira 500 J/s",
   "Flask of water at {temp} °C. {phase}.": "Matraz con agua a {temp} °C. {phase}.",
+  // Cooling curve mode
+  "Cooling curve": "Curva de enfriamiento",
+  "Water": "Agua",
+  "Lauric acid": "Ácido láurico",
+  "Supercooling dip": "Bajada por sobreenfriamiento",
+  "The water starts at {start} °C in an ice and salt bath at {bath} °C.": "El agua empieza a {start} °C en un baño de hielo y sal a {bath} °C.",
+  "The lauric acid starts as a liquid at {start} °C in a beaker of water at {bath} °C.": "El ácido láurico empieza como líquido a {start} °C en un vaso de precipitados con agua a {bath} °C.",
+  "The thermometer takes a reading every {step} s.": "El termómetro toma una lectura cada {step} s.",
+  "Skip to the end": "Saltar al final",
+  "The dip is supercooling. The liquid cools below its freezing point, then warms back up when the first crystals form. The dip is not one of the labeled segments.": "La bajada es sobreenfriamiento. El líquido se enfría por debajo de su punto de congelación y luego vuelve a calentarse cuando se forman los primeros cristales. La bajada no es uno de los tramos que etiquetas.",
+  "Label the segments": "Etiqueta los tramos",
+  "Play the run. Then tap each segment, on the graph or with these buttons. Each tap gives the next label: kinetic energy changing, potential energy changing, no label.": "Inicia el ensayo. Luego toca cada tramo, en la gráfica o con estos botones. Cada toque da la siguiente etiqueta: cambia la energía cinética, cambia la energía potencial, sin etiqueta.",
+  "Not labeled": "Sin etiqueta",
+  "Kinetic energy changing": "Cambia la energía cinética",
+  "Potential energy changing": "Cambia la energía potencial",
+  "KE": "E. cinética",
+  "PE": "E. potencial",
+  "Label all three segments first.": "Primero etiqueta los tres tramos.",
+  "Segment {segment}: {status}": "Tramo {segment}: {status}",
+  "Right.": "Correcto.",
+  "Not yet.": "Todavía no.",
+  "Correct. The sloped segments show kinetic energy changing. The flat segment shows potential energy changing.": "Correcto. En los tramos inclinados cambia la energía cinética. En el tramo plano cambia la energía potencial.",
+  "{correct} of 3 labels are right. Temperature follows average kinetic energy. Where the temperature falls, KE changes. Where it holds flat, PE changes.": "{correct} de 3 etiquetas son correctas. La temperatura sigue a la energía cinética promedio. Donde la temperatura baja, cambia la energía cinética. Donde se mantiene plana, cambia la energía potencial.",
+  "Time: {time} s. Temperature: {temp} °C.": "Tiempo: {time} s. Temperatura: {temp} °C.",
+  "The temperature held at {fp} °C for about {flat} s.": "La temperatura se mantuvo en {fp} °C durante unos {flat} s.",
+  "Time (s)": "Tiempo (s)",
+  "Your label": "Tu etiqueta",
+  "Supercooling": "Sobreenfriamiento",
+  // Cooling curve Lab check (CCLC): titles, questions, choices, feedback and explanations
+  "Lauric acid freezing point": "Punto de congelación del ácido láurico",
+  "The Cooling curve is set to {mass} g of liquid lauric acid at {start} °C in a beaker of water at {bath} °C. Play the run. At what temperature does the curve stay flat?":
+    "La curva de enfriamiento está preparada con {mass} g de ácido láurico líquido a {start} °C en un vaso de precipitados con agua a {bath} °C. Inicia el ensayo. ¿A qué temperatura se mantiene plana la curva?",
+  "That is the starting temperature. The liquid cools from there before it starts to freeze.":
+    "Esa es la temperatura inicial. El líquido se enfría desde ahí antes de empezar a congelarse.",
+  "That is the water in the beaker. The solid cools toward it after freezing is over.":
+    "Esa es la temperatura del agua del vaso de precipitados. El sólido se enfría hacia ella cuando termina la congelación.",
+  "That is the last reading, after the solid has cooled. Look for the flat segment in the middle of the curve.":
+    "Esa es la última lectura, cuando el sólido ya se enfrió. Busca el tramo plano en medio de la curva.",
+  "The curve holds flat at {fp} °C while the lauric acid freezes. A pure substance freezes at one temperature, so that reading is its freezing point.":
+    "La curva se mantiene plana en {fp} °C mientras el ácido láurico se congela. Una sustancia pura se congela a una sola temperatura, así que esa lectura es su punto de congelación.",
+  "Play the run, then tap segments A, B and C to label them and press Check. Which labels does the lab accept?":
+    "Inicia el ensayo, luego toca los tramos A, B y C para etiquetarlos y presiona Comprobar. ¿Qué etiquetas acepta el laboratorio?",
+  "A and C: kinetic energy changing. B: potential energy changing.": "A y C: cambia la energía cinética. B: cambia la energía potencial.",
+  "A and C: potential energy changing. B: kinetic energy changing.": "A y C: cambia la energía potencial. B: cambia la energía cinética.",
+  "A, B and C: kinetic energy changing.": "A, B y C: cambia la energía cinética.",
+  "A: kinetic energy changing. B and C: potential energy changing.": "A: cambia la energía cinética. B y C: cambia la energía potencial.",
+  "Temperature tracks average kinetic energy. On A and C the temperature falls, so KE changes. On B it holds flat, so KE stays the same.":
+    "La temperatura sigue a la energía cinética promedio. En A y C la temperatura baja, así que cambia la energía cinética. En B se mantiene plana, así que la energía cinética no cambia.",
+  "On B the temperature does not change, so the kinetic energy does not change. Energy still leaves: the potential energy drops as the particles lock into the solid.":
+    "En B la temperatura no cambia, así que la energía cinética no cambia. Aun así sale energía: la energía potencial baja cuando las partículas se acomodan en el sólido.",
+  "C slopes down. Freezing is over and the solid is cooling, so its kinetic energy changes.":
+    "C es un tramo inclinado. La congelación ya terminó y el sólido se está enfriando, así que cambia su energía cinética.",
+  "On the sloped segments there is one phase and the temperature falls, so the particles slow down: kinetic energy changes. On the flat segment the water freezes at {fp} °C. The temperature holds, so the potential energy changes.":
+    "En los tramos inclinados hay una sola fase y la temperatura baja, así que las partículas se mueven más despacio: cambia la energía cinética. En el tramo plano el agua se congela a {fp} °C. La temperatura se mantiene, así que cambia la energía potencial.",
+  "Energy on the flat segment": "La energía en el tramo plano",
+  "Look at the flat segment B. Energy keeps leaving the lauric acid, but the temperature holds at {fp} °C. What happens to the particles there?":
+    "Observa el tramo plano B. El ácido láurico sigue perdiendo energía, pero la temperatura se mantiene en {fp} °C. ¿Qué les pasa a las partículas ahí?",
+  "Their average kinetic energy stays the same. Their potential energy decreases as they lock into the solid.":
+    "Su energía cinética promedio se mantiene igual. Su energía potencial disminuye cuando se acomodan en el sólido.",
+  "Their kinetic energy decreases, so they move more slowly.": "Su energía cinética disminuye, así que se mueven más despacio.",
+  "Their potential energy increases as they move apart.": "Su energía potencial aumenta cuando se separan.",
+  "Nothing changes, because no energy leaves while the temperature is constant.": "No cambia nada, porque no sale energía mientras la temperatura es constante.",
+  "Temperature measures average kinetic energy. The temperature holds at {fp} °C, so the kinetic energy does not change on B.":
+    "La temperatura mide la energía cinética promedio. La temperatura se mantiene en {fp} °C, así que la energía cinética no cambia en B.",
+  "That describes melting. Freezing is the reverse: the particles move closer and settle into the solid, so potential energy decreases.":
+    "Eso describe la fusión. La congelación es lo contrario: las partículas se acercan y se acomodan en el sólido, así que la energía potencial disminuye.",
+  "The bath keeps taking energy away the whole time. On B that energy comes from potential energy as the solid forms.":
+    "El baño sigue quitando energía todo el tiempo. En B esa energía sale de la energía potencial mientras se forma el sólido.",
+  "On B the liquid and the solid are both there. The bath keeps removing energy, but the temperature holds at {fp} °C, so the kinetic energy stays the same. The energy comes from potential energy as the particles lock into the solid.":
+    "En B hay líquido y sólido al mismo tiempo. El baño sigue quitando energía, pero la temperatura se mantiene en {fp} °C, así que la energía cinética no cambia. La energía sale de la energía potencial cuando las partículas se acomodan en el sólido.",
+  "Supercooling is on. The water curve dips to {dip} °C, then jumps back up and levels off. What is the freezing point of water from this curve?":
+    "La bajada por sobreenfriamiento está activada. La curva del agua baja hasta {dip} °C, luego sube de golpe y se nivela. Según esta curva, ¿cuál es el punto de congelación del agua?",
+  "That is the bottom of the dip, before any ice formed. The freezing point is where the curve levels off after the dip.":
+    "Ese es el fondo de la bajada, antes de que se formara hielo. El punto de congelación es donde la curva se nivela después de la bajada.",
+  "That is the last reading. The ice is still cooling toward the bath there.":
+    "Esa es la última lectura. Ahí el hielo todavía se está enfriando hacia la temperatura del baño.",
+  "Do not average the dip and the flat segment. Read the flat segment by itself.":
+    "No promedies la bajada y el tramo plano. Lee solo el tramo plano.",
+  "The liquid cooled below its freezing point to {dip} °C before the first crystals formed. Freezing released energy, so the temperature jumped back up to {fp} °C and held there. That flat reading is the freezing point.":
+    "El líquido se enfrió por debajo de su punto de congelación hasta {dip} °C antes de que se formaran los primeros cristales. La congelación liberó energía, así que la temperatura subió de golpe a {fp} °C y se mantuvo ahí. Esa lectura plana es el punto de congelación.",
+  "Twice the mass": "El doble de masa",
+  "With {mass} g, play the run: the flat segment lasts about {d1} s. Now choose {mass2} g and play it again. How long does the flat segment last, and why?":
+    "Con {mass} g, inicia el ensayo: el tramo plano dura unos {d1} s. Ahora elige {mass2} g e inícialo otra vez. ¿Cuánto dura el tramo plano y por qué?",
+  "About {d2} s. Twice the mass has to lose twice the energy to freeze.": "Unos {d2} s. El doble de masa tiene que perder el doble de energía para congelarse.",
+  "About {d1} s. The freezing point does not depend on the mass.": "Unos {d1} s. El punto de congelación no depende de la masa.",
+  "About {d2} s. More mass freezes at a higher temperature.": "Unos {d2} s. Más masa se congela a una temperatura más alta.",
+  "About {dh} s. More mass cools faster.": "Unos {dh} s. Más masa se enfría más rápido.",
+  "The freezing point stays the same, but the flat segment does not. More mass takes longer to freeze.":
+    "El punto de congelación es el mismo, pero el tramo plano no. Más masa tarda más en congelarse.",
+  "The time is right, but the reason is not. The flat segment is at {fp} °C for both masses.":
+    "El tiempo es correcto, pero la razón no. El tramo plano está en {fp} °C con las dos masas.",
+  "More mass holds more energy, so it takes longer, not shorter, to freeze.":
+    "Más masa tiene más energía que perder, así que tarda más en congelarse, no menos.",
+  "The freezing point stays {fp} °C. The bath removes energy at the same rate, and {mass2} g has twice as many particles to lock into the solid, so the flat segment lasts about {d2} s, twice as long.":
+    "El punto de congelación sigue en {fp} °C. El baño quita energía al mismo ritmo, y {mass2} g tiene el doble de partículas que acomodar en el sólido, así que el tramo plano dura unos {d2} s, el doble.",
   // Lab check: the shared labels, word for word as in the other lab checks
   "Lab check": "Comprobación del laboratorio",
   "Question {current} of {total}": "Pregunta {current} de {total}",
@@ -418,11 +513,66 @@
         explanation:"ΔT = {end} − {start} = {dT} °C. The water is the surroundings and it warmed, so energy flowed from the KOH system to the water. The process is exothermic."}
     ]
   };
-  if(typeof module==='object'&&module.exports)module.exports={copy,check};
+  // The Cooling curve Lab check (CCLC, registry id 46): the same labels and runner, its own questions and code. Its setup
+  // is mode 'cooling' with the substance, the mass (5, 10 or 20 g) and supercooling on or off; Set up the lab starts the
+  // run at 0 s with no labels, so the student plays it and taps the labels. Every {slot} comes from M.cooling.
+  const coolCheck={
+    questions:[
+      {id:"lauric",title:"Lauric acid freezing point",setup:{mode:"cooling",substance:"lauric",mass:10,supercool:false},
+        question:"The Cooling curve is set to {mass} g of liquid lauric acid at {start} °C in a beaker of water at {bath} °C. Play the run. At what temperature does the curve stay flat?",
+        choices:[["right","{fp} °C",null],["start","{start} °C","start"],["bath","{bath} °C","bath"],["end","{end} °C","end"]],
+        feedback:{
+          start:"That is the starting temperature. The liquid cools from there before it starts to freeze.",
+          bath:"That is the water in the beaker. The solid cools toward it after freezing is over.",
+          end:"That is the last reading, after the solid has cooled. Look for the flat segment in the middle of the curve."
+        },
+        explanation:"The curve holds flat at {fp} °C while the lauric acid freezes. A pure substance freezes at one temperature, so that reading is its freezing point."},
+      {id:"labels",title:"Label the segments",setup:{mode:"cooling",substance:"water",mass:10,supercool:false},
+        question:"Play the run, then tap segments A, B and C to label them and press Check. Which labels does the lab accept?",
+        choices:[["right","A and C: kinetic energy changing. B: potential energy changing.",null],["swap","A and C: potential energy changing. B: kinetic energy changing.","swap"],
+          ["allKE","A, B and C: kinetic energy changing.","allKE"],["solidPE","A: kinetic energy changing. B and C: potential energy changing.","solidPE"]],
+        feedback:{
+          swap:"Temperature tracks average kinetic energy. On A and C the temperature falls, so KE changes. On B it holds flat, so KE stays the same.",
+          allKE:"On B the temperature does not change, so the kinetic energy does not change. Energy still leaves: the potential energy drops as the particles lock into the solid.",
+          solidPE:"C slopes down. Freezing is over and the solid is cooling, so its kinetic energy changes."
+        },
+        explanation:"On the sloped segments there is one phase and the temperature falls, so the particles slow down: kinetic energy changes. On the flat segment the water freezes at {fp} °C. The temperature holds, so the potential energy changes."},
+      {id:"plateau",title:"Energy on the flat segment",setup:{mode:"cooling",substance:"lauric",mass:10,supercool:false},
+        question:"Look at the flat segment B. Energy keeps leaving the lauric acid, but the temperature holds at {fp} °C. What happens to the particles there?",
+        choices:[["right","Their average kinetic energy stays the same. Their potential energy decreases as they lock into the solid.",null],["slow","Their kinetic energy decreases, so they move more slowly.","slow"],
+          ["apart","Their potential energy increases as they move apart.","apart"],["none","Nothing changes, because no energy leaves while the temperature is constant.","none"]],
+        feedback:{
+          slow:"Temperature measures average kinetic energy. The temperature holds at {fp} °C, so the kinetic energy does not change on B.",
+          apart:"That describes melting. Freezing is the reverse: the particles move closer and settle into the solid, so potential energy decreases.",
+          none:"The bath keeps taking energy away the whole time. On B that energy comes from potential energy as the solid forms."
+        },
+        explanation:"On B the liquid and the solid are both there. The bath keeps removing energy, but the temperature holds at {fp} °C, so the kinetic energy stays the same. The energy comes from potential energy as the particles lock into the solid."},
+      {id:"dip",title:"Supercooling",setup:{mode:"cooling",substance:"water",mass:10,supercool:true},
+        question:"Supercooling is on. The water curve dips to {dip} °C, then jumps back up and levels off. What is the freezing point of water from this curve?",
+        choices:[["right","{fp} °C",null],["dip","{dip} °C","dip"],["end","{end} °C","end"],["avg","{avg} °C","avg"]],
+        feedback:{
+          dip:"That is the bottom of the dip, before any ice formed. The freezing point is where the curve levels off after the dip.",
+          end:"That is the last reading. The ice is still cooling toward the bath there.",
+          avg:"Do not average the dip and the flat segment. Read the flat segment by itself."
+        },
+        explanation:"The liquid cooled below its freezing point to {dip} °C before the first crystals formed. Freezing released energy, so the temperature jumped back up to {fp} °C and held there. That flat reading is the freezing point."},
+      {id:"mass",title:"Twice the mass",setup:{mode:"cooling",substance:"lauric",mass:10,supercool:false},
+        question:"With {mass} g, play the run: the flat segment lasts about {d1} s. Now choose {mass2} g and play it again. How long does the flat segment last, and why?",
+        choices:[["right","About {d2} s. Twice the mass has to lose twice the energy to freeze.",null],["same","About {d1} s. The freezing point does not depend on the mass.","same"],
+          ["hotter","About {d2} s. More mass freezes at a higher temperature.","hotter"],["half","About {dh} s. More mass cools faster.","half"]],
+        feedback:{
+          same:"The freezing point stays the same, but the flat segment does not. More mass takes longer to freeze.",
+          hotter:"The time is right, but the reason is not. The flat segment is at {fp} °C for both masses.",
+          half:"More mass holds more energy, so it takes longer, not shorter, to freeze."
+        },
+        explanation:"The freezing point stays {fp} °C. The bath removes energy at the same rate, and {mass2} g has twice as many particles to lock into the solid, so the flat segment lasts about {d2} s, twice as long."}
+    ]
+  };
+  if(typeof module==='object'&&module.exports)module.exports={copy,check,coolCheck};
   if(typeof document==='undefined')return;
   const root=document.querySelector('[data-zsa-activity="reaction-energy-lab"]');
   if(!root)return;
-  root.addEventListener('zsa:request-data',e=>e.detail.receive({check}));
+  root.addEventListener('zsa:request-data',e=>e.detail.receive({check,coolCheck}));
   let I;
   root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:api=>{I=api;}}}));
   if(I)I.configure(copy);

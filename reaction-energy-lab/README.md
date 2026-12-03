@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.2.1
+Version: 1.3.0
+
+Version 1.3.0 adds a Cooling curve mode, next to Heating curve (`?mode=cooling`). A pure liquid, water or lauric acid, cools in a bath: temperature against time, a reading every 20 s, a flat freezing segment, then the solid cooling. The curve code comes from the Freezing Point Depression Lab (`freezing-point-lab/model.js`, `curve()`): Newton's law of cooling toward the bath, and an optional supercooling dip that is held at one reading before the curve jumps back up to the freezing point. Two changes for a pure substance: the flat segment does not drift, and it lasts as long as the bath takes to carry away the heat of fusion at a steady rate, 60 s per gram (5 g, 10 g or 20 g give 300 s, 600 s or 1200 s; with supercooling a little less, because the jump back up uses some heat of fusion). Water starts at 20.0 °C in an ice and salt bath at −10.0 °C and freezes at 0.0 °C; lauric acid starts at 70.0 °C in water at 20.0 °C and freezes at 43.8 °C. The student plays the run (Play, Reset, Skip to the end and a time slider; with reduced motion Play shows the whole run), then labels segments A, B and C by tapping them on the graph or with the three segment buttons: each tap gives the next label, kinetic energy changing, potential energy changing, no label. Check marks each segment right or not yet. The supercooling dip is marked but not labeled, because the jump back up is both at once (crystals form, so PE drops, while the temperature rises). Nothing is typed. The Data table (Copy data, Download CSV) holds the readings shown so far with each reading's segment and the student's label. The mode has its own Lab check, the Cooling curve Lab check (prefix `CCLC`, registry id 46 in `shared/zsa-codes.js`; `?mode=cooling&check=1` opens it): five questions (lauric acid's freezing point, the segment labels, energy on the flat segment, reading the freezing point past a supercooling dip, twice the mass), filled from `chem.js` (`M.cooling`) by `labcheck.js`. The RLC Lab check, its five questions and the codes already earned are unchanged; the page shows only the check for the mode it is in. New Spanish terms are in `../SPANISH_TERMS.md`. The rest of the lab is unchanged.
 
 Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
@@ -24,9 +26,9 @@ AP Chemistry 6.1, 6.2, 6.5, 6.6, 6.7, 6.8 and 6.9. Chemistry: PE Diagrams, Heati
 
 | File | Purpose |
 | --- | --- |
-| index.html | CSP, version, shared header, dialogs, seven tab panels, exports and footer |
+| index.html | CSP, version, shared header, dialogs, eight tab panels, exports, the two Lab check mounts and footer |
 | chem.js | DOM-independent lesson constants, calculations, misconception checks, formatting and safe lesson URLs |
-| data.js | Complete Mexican Spanish dictionary configured through shared zsa-i18n, and the Lab check questions (`check`, `zsa:request-data` event) |
+| data.js | Complete Mexican Spanish dictionary configured through shared zsa-i18n, and the Lab check questions (`check` and the Cooling curve `coolCheck`, `zsa:request-data` event) |
 | labcheck.js | Lab check: fills the questions from `chem.js` and the lab's number formats, then runs them with `../shared/zsa-labcheck.js` |
 | lab.js | Controls, SVG diagrams, particles, challenges, tables, keyboard navigation, local exports and the Lab check setup (`zsa-re:request-lab` event) |
 | bench.js | The reaction pathway ball, the bond model and the flask (`zsa-re:request-bench` event) |
@@ -37,6 +39,8 @@ AP Chemistry 6.1, 6.2, 6.5, 6.6, 6.7, 6.8 and 6.9. Chemistry: PE Diagrams, Heati
 | ../tests/e2e/reaction-energy-lab.spec.js | Workflows, misconceptions, accessibility, export, settings and screenshots |
 | ../tests/unit/reaction-energy-labcheck.test.js | Lab check numbers from the model, Spanish, the RLC registry entry and the setup hook |
 | ../tests/e2e/reaction-energy-labcheck.spec.js | The whole Lab check answered in the browser in English and Spanish, layout and axe |
+| ../tests/unit/reaction-energy-cooling.test.js | Cooling curve model, segment labels, the CCLC questions, Spanish and registry entry |
+| ../tests/e2e/reaction-energy-cooling.spec.js | Cooling curve mode and its Lab check in the browser in English and Spanish, tapping, export, phone layout and axe |
 | ../SPANISH_TERMS.md | Activity vocabulary additions |
 
 The shared files are reused without changes; the Lab check also loads `../shared/zsa-codes.js`, `../shared/zsa-labcheck.js` and `../shared/zsa-labcheck.css`. `chem.js` exports CommonJS for tests. In the browser, dispatch `zsa-re:request-model` on the activity root with `detail.receive(api)` to receive the same API. No global model is created.
@@ -47,7 +51,7 @@ All parameters combine. Unknown modes and identifiers, nonfinite numbers, and va
 
 | Parameter | Values and default |
 | --- | --- |
-| mode | diagram (default), process, heating, stoich, bonds, formation, hess |
+| mode | diagram (default), process, heating, cooling, stoich, bonds, formation, hess |
 | rxn, process | koh (default), coldpack, condensation, frost, ch4 |
 | rxn, stoich | ch4 (default), h2, nh3 |
 | rxn, bonds | hcl (default), ch4, nh3 |
@@ -59,6 +63,9 @@ All parameters combine. Unknown modes and identifiers, nonfinite numbers, and va
 | start, end | Heating temperatures, −20 to 120 °C; defaults −20 and 120 |
 | startPhase, endPhase | auto (default), ice, liquid, steam. Incompatible phases reset to auto. |
 | course | chem uses kJ, PE diagram, J/g phase heats and Chemistry formation wording. Default AP uses kJ/mol<sub>rxn</sub> and molar phase heats. |
+| substance | Cooling curve: water (default) or lauric |
+| coolMass | Cooling curve sample: 5, 10 (default) or 20 g |
+| supercool | 1 adds the supercooling dip to the cooling curve; default off |
 | lang | es selects Mexican Spanish; default English |
 | from | Safe lesson URL. The back link follows the selected language, preserving query and fragment. |
 | embed | 1 uses the shared embedded layout and hides site chrome |
