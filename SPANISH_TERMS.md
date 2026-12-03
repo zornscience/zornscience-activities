@@ -4323,7 +4323,7 @@ Source check (November 30, 2026): sources were found through web search and read
 
 ## Crucible Oxide Lab (crucible-oxide-lab 1.0.0)
 
-Mexican Spanish, tú. All strings are in crucible-oxide-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: crisol, balanza, mechero Bunsen, masa constante (from secado hasta masa constante), relación molar, fórmula empírica, compuesto binario (in the lesson title), ensayo. Lesson titles from the live Spanish pages: Compuestos binarios, Fórmulas empíricas, Análisis gravimétrico. The steps follow the live Empirical Formulas lesson ("Divide entre el menor", "la relación más simple en números enteros"). "ion" has no accent.
+Mexican Spanish, tú. All strings are in crucible-oxide-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: balanza, mechero Bunsen, masa constante (from secado hasta masa constante), relación molar, fórmula empírica, ensayo, and since Style Kit v1.76 triángulo de porcelana. crisol and desecador are not in the Style Kit glossary; they are the standard names, used as in the Gravimetric Analysis Lab. Lesson titles from the live Spanish pages: Compuestos binarios, Fórmulas empíricas, Análisis gravimétrico. The steps follow the live Empirical Formulas lesson ("Divide entre el menor", "la relación más simple en números enteros"). "ion" has no accent.
 
 Source check (December 2, 2026): sources were found through web search (IPN CECyT 11 práctica 8 y 9 on the combustion of magnesium; the SEP Nueva Escuela Mexicana ficha on oxides; UNAM CCH practice guides; the Cosmos México catalog and the EC-350 school chemistry kit; Reasol and Jalmek reagent listings; Lifeder; OpenStax Química 2e). Search snippets were read, not whole pages, so the items marked "limited check" rest on one or two sources.
 
@@ -4331,7 +4331,7 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | --- | --- | --- | --- |
 | Crucible Oxide Lab (title) | Laboratorio de óxidos en el crisol | Noun-phrase title (Style Kit section 5); the worksheet title will be "Laboratorio virtual de óxidos en el crisol" | limited check |
 | crucible lid | tapa del crisol | EC-350 school kit lists "tapa para crisol"; "tapa" alone once the crucible is named | |
-| clay triangle (pipe-clay triangle) | triángulo de porcelana | Cosmos México catalog and the EC-350 kit ("triángulo de porcelana"). Settled December 2, 2026: both labs say triángulo de porcelana (gravimetric-lab 1.2.1 changed from triángulo de arcilla) | |
+| clay triangle (pipe-clay triangle) | triángulo de porcelana | Cosmos México catalog and the EC-350 kit ("triángulo de porcelana"). Settled December 2, 2026: both labs say triángulo de porcelana (gravimetric-lab 1.2.1 changed from triángulo de arcilla); in the Style Kit glossary since v1.76 | |
 | crucible tongs | pinzas para crisol | IPN CECyT 11 práctica 8 y 9; SEP Nueva Escuela Mexicana ficha; UNAM CCH | |
 | magnesium ribbon | cinta de magnesio | IPN CECyT 11; SEP; UNAM CCH | |
 | tin granules | granalla de estaño | Cosmos México ("Estaño granalla"), Reasol, Jalmek | |
