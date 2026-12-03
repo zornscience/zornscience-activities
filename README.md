@@ -1,8 +1,15 @@
 # ZornScience Activities
 
-Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking. The activities make no outside requests, with one opt-in exception: in ACT Practice, a student who enters a class code and PIN saves progress and scores (under that code, with no name) to the practice history on zornscience.org (see [wordpress/zornscience-act-history/README.md](wordpress/zornscience-act-history/README.md)). Each activity works offline after one online visit: the browser keeps a copy of the site's files in its cache storage on the device, and nothing about the student is stored (see [Offline use](#offline-use)).
+ZornScience Activities are interactive high school labs and practice for zornscience.org lessons. They run on plain HTML, CSS, and JavaScript, with English and Mexican Spanish where available.
 
-A full round ends with a completion code that students paste into Google Classroom; teachers check codes at `/check/`. See [TEACHERS.md](TEACHERS.md) for teachers and [shared/README.md](shared/README.md#completion-codes) for the code format.
+- **Open the activities** at [activities.zornscience.org](https://activities.zornscience.org/).
+- **Run the tests** with Node 22 and PHP CLI. Run `npm ci`, `npx playwright install chromium`, and `npm test`. See [TESTING.md](TESTING.md) for PHP extensions and individual test commands.
+- **Add an activity** by starting with the closest example or the shared starter. See [Adding an activity](#adding-an-activity).
+- **Reuse the materials** under [CC BY-NC-SA 4.0](#license).
+
+Most activities work with no account or tracking. The browser caches the site files for [offline use](#offline-use). ACT Practice has an optional history feature on zornscience.org that stores scores and progress under a practice code and PIN, without asking for a name. See the [ACT Practice History guide](wordpress/zornscience-act-history/README.md).
+
+Some activities give students a completion code to paste into Google Classroom. Teachers check codes at [the code checker](https://activities.zornscience.org/check/). See [TEACHERS.md](TEACHERS.md) and the [completion code format](shared/README.md#completion-codes).
 
 ## Layout
 
@@ -73,7 +80,7 @@ qs-ratios-and-proportions-practice/  Ratios and Proportions Practice, v1.2.0 (ge
 qs-percents-practice/  Percents Practice, v1.2.0 (generated sets: percents and decimals, percent of a whole, percent composition, percent yield; advisory significant figures; English and Mexican Spanish)
 qs-percent-error-and-percent-change-practice/  Percent Error and Percent Change Practice, v1.2.0 (generated sets: percent error, signed percent change, setups and signs; advisory significant figures; English and Mexican Spanish)
 qs-reading-formulas-practice/  Reading Formulas Practice, v1.2.0 (generated sets: symbols and subscripts, formulas in words, Δ as final minus initial, one-step substitution; English and Mexican Spanish)
-qs-rearranging-equations-practice/  Rearranging Equations Practice, v1.3.0 (generated sets: solving for one variable (multiple choice or a typed equation), the first step, rearranging then calculating; English and Mexican Spanish)
+qs-rearranging-equations-practice/  Rearranging Equations Practice, v1.3.1 (generated sets: solving for one variable (multiple choice or a typed equation), the first step, rearranging then calculating; English and Mexican Spanish)
 qs-substituting-with-units-practice/  Substituting with Units Practice, v1.2.0 (generated sets: units that cancel, choosing the setup, answers with units, converting before substituting; units required; English and Mexican Spanish)
 qs-direct-and-inverse-relationships-practice/  Direct and Inverse Relationships Practice, v1.2.0 (generated sets: identifying relationships from tables and graph shapes, changing x, the constant from the ratio and product tests, predictions; English and Mexican Spanish)
 qs-exponents-and-logarithms-practice/  Exponents and Logarithms Practice, v1.2.0 (generated sets: exponent rules, scientific notation, logs of powers of ten, pH and [H+] with scored precision; English and Mexican Spanish)
@@ -83,7 +90,7 @@ atwood-machine/           The Atwood Machine, v1.2.1 (ideal pulley, adjustable m
 physics-graphing-lab/      Physics Graphing Lab, v1.1.3 (a cart with linked position, velocity and acceleration graphs; English and Mexican Spanish)
 collision-carts/           Collision Carts, v1.2.1 (two carts on a track, elastic and inelastic collisions, live velocity and momentum vectors; optional Lab check with a CLC completion code; English and Mexican Spanish)
 ph-buffer-lab/             pH & Buffer Lab, v1.2.1 (a universal indicator beaker with ions on a log scale, drop by drop additions to water and a buffer side by side; pH exploration, buffer design, capacity experiments and challenges; English and Mexican Spanish)
-titration-lab/             Virtual Titration Simulator, v1.3.0 (burette, indicators and a live pH curve for strong and weak acids and bases, and a Redox mode that titrates iron(II) with permanganate; English and Mexican Spanish)
+titration-lab/             Virtual Titration Simulator, v1.3.1 (burette, indicators and a live pH curve for strong and weak acids and bases, and a Redox mode that titrates iron(II) with permanganate; English and Mexican Spanish)
 kinetics-lab/              Kinetics and Collision Theory Sandbox, v1.2.1 (colliding particles, temperature, concentration, activation energy and a catalyst, with a live concentration graph)
 redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.3 (manual phase-by-phase balancing in acidic and basic media; English and Mexican Spanish)
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)
@@ -101,7 +108,7 @@ freezing-point-lab/        Freezing Point Depression Lab, v1.0.0 (cool pure wate
 mixture-sorting-lab/       Mixture Sorting Lab, v1.0.0 (six unknown mixtures, two solutions, two colloids and two suspensions: let each stand, filter it and shine a light through it, sort it by particle size, then coagulate milk with vinegar; English and Mexican Spanish)
 isotope-lab/               Isotope Sorting Lab, v1.1.0 (weigh about 100 atoms of a made-up element, sort them into three isotope bins, then percent abundance and the weighted average step by step, bigger samples and reflection; English and Mexican Spanish)
 metals-reactivity-lab/     Metals Reactivity Lab, v1.0.0 (time lithium, sodium and potassium in water and sodium, magnesium and aluminum in water and acid; compare Bohr models, effective nuclear charge and atomic radius; two claim, evidence and reasoning builders on Coulomb's law; a Lab check with a completion code (MRLC); English and Mexican Spanish)
-crucible-oxide-lab/        Crucible Oxide Lab, v1.0.0 (two modes: burn magnesium ribbon once for the formula of an ionic compound, or heat magnesium or tin to constant mass for an empirical formula; oxygen by difference, mole ratio and formula checks, an optional lid error with white smoke, and a Lab check with a completion code (COLC); English and Mexican Spanish)
+crucible-oxide-lab/        Crucible Oxide Lab, v1.0.1 (two modes: burn magnesium ribbon once for the formula of an ionic compound, or heat magnesium or tin to constant mass for an empirical formula; oxygen by difference, mole ratio and formula checks, an optional lid error with white smoke, and a Lab check with a completion code (COLC); English and Mexican Spanish)
 metals-lab/                Metals, Nonmetals & Metalloids Lab, v1.2.0 (classify three unknown solids from physical and chemical evidence; English and Mexican Spanish)
 iodine-clock-lab/          Iodine Clock Lab, v1.2.1 (concentration and temperature trials with a timed blue endpoint and a 20-second challenge; English and Mexican Spanish)
 fruit-fly-genetics-lab/    Genetics Lab: Crossing Fruit Flies, v1.1.1 (grade 9 Biology, Punnett squares by drag, tap or keyboard, seeded offspring at 8, 40 and 200, F1 to F2, test crosses on mystery parents, check questions, optional dihybrid, tab-separated data copy; English and Mexican Spanish)
@@ -147,15 +154,15 @@ package.json               test tooling only; the site has no dependencies
 
 1. Repository settings, Pages, Build and deployment: Source **GitHub Actions**. `.github/workflows/deploy.yml` then publishes the site on every push to `main` (it can also be run by hand from the Actions tab). It first runs the unit and browser tests on that exact revision (`test.yml`, called as a job) and publishes nothing if they fail. It then runs `node tools/build-site.js`, which copies only the site into `_site`: the landing page, every top-level folder with an `index.html` (except `claude/`, `docs/`, `templates/`, `tests/`, `tools/` and `wordpress/`), `shared/`, and only the file types pages load (HTML, CSS, JavaScript, images, fonts and their licenses, `robots.txt`, `sitemap.xml`, `CNAME`). Folders named `tools/` or `screenshots/`, Markdown notes (README, TESTING, TEACHER_NOTES), PDFs and CSV files are never published. The build fails, and nothing is published, if a page or style sheet refers to a file that would not be published, or a sitemap page is missing. `node tools/smoke-site.js _site` then checks the built folder in Chromium (the catalog and each of its links, an activity inside a lesson frame, and a question bank loaded on demand) before it is published. `node tools/build-site.js --list` shows what would go out. `node tools/build-site.js <folder>` builds into another folder, but only an empty one or one an earlier build made (it leaves a `.zsa-site-build` marker), and never the repository, a folder that contains it, or a folder inside it other than `_site`.
    Do not deploy straight from the branch (`main`, `/ (root)`): that publishes everything in the repository, including tests, tools, teacher notes and the lab check briefs in `claude/`. The lab check answer keys (`*-key*.pdf`) are kept out of the repository altogether (`.gitignore`, and `tests/unit/site-build.test.js` fails if one is tracked).
-2. Optional custom domain: add a `CNAME` file containing `activities.zornscience.org` only after the DNS record exists (see below). Without it, the site is served at `https://<username>.github.io/zornscience-activities/`.
-3. DNS for the custom domain: one CNAME record, host `activities`, value `<username>.github.io`. Then turn on "Enforce HTTPS" in Pages settings.
+2. In Pages settings, the custom domain is `activities.zornscience.org` and **Enforce HTTPS** is on. The tracked `CNAME` records the same hostname. With an Actions deployment, GitHub uses the domain configured in Pages settings.
+3. The DNS CNAME for host `activities` should point to `zornscience.github.io`.
 
 ## Offline use
 
 The site is an installable web app that works offline. Every page loads `shared/zsa-offline.js`, which registers the service worker `sw.js` at the site root. The worker is cache first and works in bundles (`tools/build-offline.js`):
 
-- **shared**: the shared engine, styles, Inter font and favicon (332 KB), stored on any visit.
-- **home**: the landing page (103 KB), also stored on any visit, because the installed app opens on it.
+- **shared**: the shared engine, styles, Inter font and favicon (348 KB), stored on any visit.
+- **home**: the landing page (105 KB), also stored on any visit, because the installed app opens on it.
 - **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
 
 Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
@@ -187,11 +194,11 @@ Every family shares the same page rules: [Activity headers](shared/README.md#act
 
 ## Tests
 
-`npm ci && npm test` runs the unit and browser tests; `npm run parity` compares behavior with `origin/main`. GitHub Actions runs both on every pull request. See [TESTING.md](TESTING.md).
+`npm test` runs the unit and browser tests. `npm run parity` compares behavior with `origin/main`. On pull requests, GitHub Actions runs the unit and browser tests and compares behavior with the pull request's base branch, unless the pull request is labeled `behavior-change` when the workflow starts. See [TESTING.md](TESTING.md).
 
-## Embedding later (advanced WordPress hosting only)
+## Embedding in WordPress lessons
 
-Simple WordPress.com hosting strips iframes, so lessons link to activities. If the site moves to plugin-capable hosting, an activity can sit inline:
+Where the WordPress site allows iframes, use `?embed=1` to put an activity inline with a lesson. Add a descriptive frame title and listen for `zsa:resize` to match the frame height to the activity.
 
 ```html
 <iframe id="zsa-frame-ict" title="Predicting Ion Charge Trainer" src="https://activities.zornscience.org/ion-charge-trainer/?embed=1" style="width:100%;border:0;height:900px" loading="lazy"></iframe>
@@ -204,4 +211,8 @@ window.addEventListener("message", function (e) {
 </script>
 ```
 
-Licensed CC BY-NC-SA 4.0. Inter font: SIL Open Font License 1.1.
+## License
+
+ZornScience's original materials are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE), except where a file or folder carries a separate license. When sharing or adapting them, credit “ZornScience Activities by Nick Zorn,” link to the original activity and the [license](https://creativecommons.org/licenses/by-nc-sa/4.0/), and say what you changed.
+
+Inter and Atkinson Hyperlegible fonts have their own SIL Open Font License 1.1 notices. See the source license notices for third-party data and the license headers in the WordPress plugins.

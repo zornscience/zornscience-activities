@@ -50,7 +50,7 @@
     "In Mode 2, each heating turns more of the metal into oxide, so the mass rises until the reaction is complete. After that, a reading may still differ by 0.001 g, like a real balance. Two readings in a row that agree within 0.002 g mean constant mass.":
       "En el modo 2, cada calentamiento convierte más metal en óxido, así que la masa sube hasta que la reacción termina. Después de eso, una lectura todavía puede variar 0.001 g, como en una balanza real. Dos lecturas seguidas que coinciden dentro de 0.002 g significan masa constante.",
     "Tin melts in the crucible and turns slowly into white tin(IV) oxide, SnO₂. It does not burn with a flame, so it makes no smoke. Lifting the lid too long only changes magnesium runs: white smoke of magnesium oxide escapes and carries product away.":
-      "El estaño se funde en el crisol y se convierte poco a poco en óxido de estaño(IV) blanco, SnO₂. No arde con flama, así que no hace humo. Levantar la tapa demasiado tiempo solo cambia los ensayos con magnesio: se escapa humo blanco de óxido de magnesio que se lleva parte del producto.",
+      "El estaño se funde en el crisol y se convierte poco a poco en óxido de estaño(IV) blanco, SnO₂. No arde con llama, así que no hace humo. Levantar la tapa demasiado tiempo solo cambia los ensayos con magnesio: se escapa humo blanco de óxido de magnesio que se lleva parte del producto.",
     "Heating and cooling take a few seconds here instead of many minutes. Each run comes from a run number (a seed), so the same run number always gives the same masses.":
       "Aquí calentar y enfriar toma unos segundos en lugar de muchos minutos. Cada ensayo sale de un número de ensayo (una semilla), así que el mismo número de ensayo siempre da las mismas masas.",
 
@@ -116,7 +116,7 @@
     "The oxygen comes from the air. Lifting the lid a little lets air in, and keeping it mostly on keeps the white smoke of magnesium oxide in the crucible.":
       "El oxígeno viene del aire. Levantar un poco la tapa deja entrar aire, y dejarla puesta casi todo el tiempo mantiene el humo blanco de óxido de magnesio dentro del crisol.",
     "Tin melts and slowly turns into white tin(IV) oxide. It does not burn with a flame, so it takes several heatings.":
-      "El estaño se funde y poco a poco se convierte en óxido de estaño(IV) blanco. No arde con flama, así que necesita varios calentamientos.",
+      "El estaño se funde y poco a poco se convierte en óxido de estaño(IV) blanco. No arde con llama, así que necesita varios calentamientos.",
     "Each heating lets more of the metal react, until all of it has turned into oxide.":
       "Cada calentamiento deja que reaccione más metal, hasta que todo se convierte en óxido.",
     "You have only one reading after heating. Heat, cool and weigh again, then compare two readings in a row.":

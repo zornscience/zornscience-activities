@@ -50,7 +50,7 @@
       if (!section.isConnected) return false;
       var done = result();
       if (done) return done.code && !done.copied ? "code" : false;
-      return entries.some(function (e) { return e.tries > 0; });
+      return entries.some(function (e) { return e.tries > 0 || (!e.done && !!e.draft); });
     });
     var signature = questions.map(function (q) { return q.id; }).join("|");
     function remember() { kept[options.activity] = {signature: signature, entries: entries, index: index, completion: completion}; }
@@ -103,8 +103,11 @@
       order.forEach(function (choice, i) {
         var label = node("label", "zsa-labcheck-choice"), radio = node("input");
         radio.type = "radio"; radio.name = options.activity + "-question"; radio.value = String(i); radio.disabled = e.done;
-        radio.checked = e.done && choice[0] === e.choice;
-        radio.addEventListener("change", function () { selected = choice; check.disabled = false; });
+        radio.checked = e.done ? choice[0] === e.choice : !!e.draft && choice[0] === e.draft;
+        if (radio.checked && !e.done) selected = choice;
+        // The unsubmitted choice is kept with its question, so rebuilding the panel (another question, closing the
+        // details, a language switch in place) does not lose it.
+        radio.addEventListener("change", function () { selected = choice; e.draft = choice[0]; check.disabled = false; });
         label.append(radio, node("span", "", choice[1]));
         if (e.done && choice[2] === null) label.appendChild(node("strong", "", ui.correctChoice));
         field.appendChild(label);
@@ -114,7 +117,7 @@
       feedback.setAttribute("role", "status"); feedback.setAttribute("aria-atomic", "true");
       var check = button(ui.check, function () {
         if (!selected || e.done) return;
-        e.tries++; e.choice = selected[0];
+        e.tries++; e.choice = selected[0]; e.draft = null;
         if (selected[2] === null) {
           e.done = true; e.kind = "correct"; render(true, true); announceAnswer(e);
         } else {
@@ -122,7 +125,7 @@
           show.hidden = e.tries < 2;
         }
       });
-      check.disabled = true; check.hidden = e.done;
+      check.disabled = !selected; check.hidden = e.done;
       var show = button(ui.show, function () {
         if (e.done || e.tries < 2) return;
         e.done = true; e.shown = true; e.choice = q.choices.filter(function (c) { return c[2] === null; })[0][0];

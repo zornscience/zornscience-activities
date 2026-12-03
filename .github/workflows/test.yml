@@ -9,7 +9,12 @@ on:
 permissions:
   contents: read
 
-# Actions are pinned to commit SHAs (tag shown in the comment). Update them on purpose, not automatically.
+# Keep only the latest test run for each pull request. Give each deployment's reusable test run its own group.
+concurrency:
+  group: zsa-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Actions are pinned to commit SHAs (tag shown in the comment). Review Dependabot proposals before merging.
 # The runner image is pinned too: ubuntu-latest moved to Ubuntu 26.04, which Playwright 1.56.1 cannot install Chromium on
 # ("Playwright does not support chromium on ubuntu26.04-x64"). Move to a newer image together with a Playwright upgrade.
 
