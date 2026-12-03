@@ -207,7 +207,13 @@
     {id:45, prefix:"TRLC", slug:"titration-lab", setting:"Redox Lab check", name:"Virtual Titration Simulator", maxItems:5,
       stats:[["volume", "Volume at the redox endpoint"], ["fade", "Why the purple fades"], ["endpoint", "The first lasting pale pink"],
         ["moles", "Moles of iron(II) from the 5 to 1 ratio"], ["unknown", "Finding an unknown iron(II) concentration"]],
-      totals:[["volume"], ["fade"], ["endpoint"], ["moles"], ["unknown"]], items:[0, 1, 2, 3, 4]}
+      totals:[["volume"], ["fade"], ["endpoint"], ["moles"], ["unknown"]], items:[0, 1, 2, 3, 4]},
+    // The Cooling curve mode of the Reaction Energy Lab has its own Lab check, so the five RLC questions and the codes
+    // already earned are unchanged. CCLC is cooling curve plus LC. Same slug as RLC, like TLC and TRLC.
+    {id:46, prefix:"CCLC", slug:"reaction-energy-lab", setting:"Cooling curve Lab check", name:"Reaction Energy", maxItems:5,
+      stats:[["lauric", "Lauric acid freezing point"], ["labels", "Label the segments"], ["plateau", "Energy on the flat segment"],
+        ["dip", "Supercooling"], ["mass", "Twice the mass"]],
+      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

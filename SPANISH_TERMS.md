@@ -4375,3 +4375,28 @@ Source check (December 3, 2026): found through web search. The Universidad Nacio
 | mmol | mmol | Symbol, not translated (the labs already use it) | |
 | Mn²⁺ nearly colorless | Mn²⁺ casi incoloro | UNCA ("casi incoloro, rosa muy pálido") | |
 | Redox Lab check (TRLC) | Comprobación del laboratorio redox | Same pattern as the other Lab check labels | |
+
+## Reaction Energy Lab, Cooling curve mode (reaction-energy-lab 1.3.0)
+
+Mexican Spanish, tú. All strings are in reaction-energy-lab/data.js. From the Style Kit glossary (section 6): curva de enfriamiento, tramo plano, tramo inclinado, sobreenfriamiento, energía cinética, energía potencial, baño de hielo y sal, la bajada (the supercooling dip), ensayo (a run), punto de congelación, vaso de precipitados. The lab's existing words are kept: Tramo, Iniciar, Pausar, Reiniciar, Avance del tiempo (%), Comprobar, Tabla de datos. The rest below are new.
+
+Source check (December 3, 2026): found through web search. Universidad Industrial de Santander thesis on lauric acid from palm kernel oil ("ácido láurico"); UNAM Facultad de Química, Propiedades coligativas practice guide (amyd.quimica.unam.mx), which builds a "curva de enfriamiento" of temperature against time and reads the freezing temperature where it holds constant; Lifeder ("ácido láurico", melts near 43 °C).
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| lauric acid | ácido láurico | UIS thesis; Lifeder; standard name (IUPAC: ácido dodecanoico) | limited check |
+| Cooling curve (tab) | Curva de enfriamiento | Style Kit glossary | |
+| Supercooling dip (checkbox) | Bajada por sobreenfriamiento | Style Kit glossary (la bajada; sobreenfriamiento) | |
+| Label the segments | Etiqueta los tramos | Style Kit glossary (tramo); plain wording | |
+| Kinetic energy changing / Potential energy changing | Cambia la energía cinética / Cambia la energía potencial | Glossary terms; plain wording | |
+| KE / PE (short labels on the graph) | E. cinética / E. potencial | The lab's Spanish spells out energía cinética and energía potencial; shortened only on the graph | limited check |
+| Not labeled | Sin etiqueta | Plain wording | |
+| tap (a segment) | toca (un tramo) | Plain wording | |
+| Skip to the end | Saltar al final | Same as the Freezing Point Depression Lab | |
+| Right. / Not yet. (per segment after Check) | Correcto. / Todavía no. | Plain wording; todavía no as the lab's "not yet" | |
+| Your label (Data table column) | Tu etiqueta | Plain wording | |
+| a beaker of water at 20.0 °C | un vaso de precipitados con agua a 20.0 °C | Glossary (vaso de precipitados) | |
+| lock into the solid (particles) | se acomodan en el sólido | Plain wording | limited check |
+| jumps back up (the temperature after the dip) | sube de golpe | Plain wording | |
+| Cooling curve Lab check (CCLC) | Comprobación del laboratorio (same label as the RLC check) | Shared Lab check labels word for word | |
+| Lab check titles: Lauric acid freezing point, Energy on the flat segment, Twice the mass | Punto de congelación del ácido láurico, La energía en el tramo plano, El doble de masa | Noun-phrase titles (Style Kit section 5) | |

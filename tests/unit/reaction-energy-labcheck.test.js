@@ -137,7 +137,7 @@ test("the RLC entry is id 28 and all 32 first-try patterns with Show me counts r
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 13);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.1");
+  assert.equal(version, "1.3.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -147,7 +147,7 @@ test("the RLC entry is id 28 and all 32 first-try patterns with Show me counts r
       assert.match(code, /^RLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{3}$/);
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "RLC"); assert.equal(d.activity.id, 28); assert.equal(d.activity.name, "Reaction Energy");
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.2"); assert.equal(d.date, "2026-11-30");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.3"); assert.equal(d.date, "2026-11-30");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }
@@ -180,20 +180,22 @@ test("the lab hands the check a setup that only sets the lab, and its number for
   // The hook is registered before the lab's first render, and the adapter asks for nothing else from the lab.
   assert.ok(lab.indexOf("zsa-re:request-lab") < lab.lastIndexOf("sync();render();\n}());"));
   assert.match(adapter, /activity: "RLC"/);
-  assert.match(adapter, /open: new URLSearchParams\(location\.search\)\.get\("check"\) === "1"/);
+  // ?check=1 opens the RLC check unless the page opens in the Cooling curve mode, which has its own check (CCLC).
+  assert.match(adapter, /wanted = params\.get\("check"\) === "1"/);
+  assert.match(adapter, /open: wanted && !coolPage/);
   assert.doesNotMatch(adapter, /7\.83|56\.5|226\.8|808|802|13\.5|34\.5|2260|334|innerHTML|Math\.random|window\./, "no answer or constant written in the adapter");
   assert.equal(lc.temp(-10), "−10");
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.1" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.3\.0" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "chem.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("lab.js") && at("chem.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
   assert.doesNotMatch(html, /\?v=1\.1\.1/);
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.1">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.3\.0">/);
   assert.equal((html.match(/id="zsa-re-check"/g) || []).length, 1);
-  assert.match(html, /aria-label="Experiment data" tabindex="0"><\/div><\/section>\n<div class="labcheck-mount" id="zsa-re-check"><\/div>\n<p class="zsa-sr-only" id="live"/);
+  assert.match(html, /aria-label="Experiment data" tabindex="0"><\/div><\/section>\n<div class="labcheck-mount" id="zsa-re-check"><\/div>\n<div class="labcheck-mount" id="zsa-re-cool-check" hidden><\/div>\n<p class="zsa-sr-only" id="live"/);
   // The lab's ids with "check" in them are made by lab.js; none is the mount, and the Lab check CSS never uses the
   // lab's checkbox class .zsa-re-check.
   for (const id of ["check-diagram", "check-sketch", "check-stoich", "check-bonds", "check-heating", "check-sum-", "check-formation", "check-hess", "check-unknown"]) assert.ok(lab.includes("'" + id), id);

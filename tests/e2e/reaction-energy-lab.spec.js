@@ -2,7 +2,7 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const path=require('node:path');
-const modes=['diagram','process','heating','stoich','bonds','formation','hess'];
+const modes=['diagram','process','heating','cooling','stoich','bonds','formation','hess'];
 const base='/reaction-energy-lab/';
 test.use({reducedMotion:'reduce'});
 test('diagram values, catalyst, read and sketch misconceptions',async({page})=>{

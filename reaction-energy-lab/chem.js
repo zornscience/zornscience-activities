@@ -54,6 +54,36 @@
     if(b<a)rows.reverse();let cumulative=0;rows.forEach(row=>{row.before=cumulative;cumulative+=row.q;row.after=cumulative;});return {rows,total:(b-a)*mass,mass,start,end,course,startIndex:a<=bounds[1]?0:a>=bounds[4]?4:2};
   }
   function particleState(h,fraction){const q=h.total*Math.max(0,Math.min(1,fraction));let row=h.rows.find(row=>Math.abs(q)<=Math.abs(row.after)+1e-9)||h.rows[h.rows.length-1];if(!row)return {temperature:h.start,index:h.startIndex,fraction:0,q};const f=(q-row.before)/row.q;return {temperature:row.start+(row.end-row.start)*f,index:row.index,fraction:Math.max(0,Math.min(1,f)),q};}
+  // Cooling curve mode: a pure liquid cools in a bath, freezes on a flat segment, then the solid cools. The readings come
+  // from the curve() of ../freezing-point-lab/model.js (Newton's law of cooling toward the bath, a reading every
+  // COOL_STEP s, and supercooling as a dip that is held at one reading before the curve jumps back up to the freezing
+  // point at the next). Two changes for a pure substance: the flat segment does not drift, and it lasts as long as the
+  // bath takes to carry away the heat of fusion at the steady rate k(Tf - Tbath). k is set so that each gram takes
+  // COOL_FLAT_PER_GRAM seconds to freeze, so 10 g holds flat for 600 s and twice the mass holds twice as long. With
+  // supercooling, the jump back up uses heat of fusion (cLiquid × dip depth per gram), so the flat segment is a little
+  // shorter. Heat capacities for lauric acid are approximate; the lab shows no heat capacity, only the readings.
+  const COOL_STEP=20,COOL_FLAT_PER_GRAM=60,COOL_MASSES=[5,10,20];
+  const COOLING={
+    water:{name:'Water',freezing:0,start:20,bath:-10,endGap:2,cLiquid:4.18,cSolid:2.06,fus:334,supercool:2},
+    lauric:{name:'Lauric acid',freezing:43.8,start:70,bath:20,endGap:5,cLiquid:2.3,cSolid:2,fus:181,supercool:1.5}
+  };
+  const COOL_ANSWER={A:'ke',B:'pe',C:'ke'};
+  function reading(n){const r=Math.round((n+Number.EPSILON*Math.sign(n))*10)/10;return r===0?0:r;}
+  function cooling(id,mass,supercool){const s=COOLING[id];if(!s||!Object.prototype.hasOwnProperty.call(COOLING,id))throw new RangeError('Unknown substance');if(!COOL_MASSES.includes(mass))throw new RangeError('Mass must be 5, 10 or 20 g');
+    const k=s.fus/(COOL_FLAT_PER_GRAM*(s.freezing-s.bath)),rl=k/(mass*s.cLiquid),rs=k/(mass*s.cSolid),liquid=t=>s.bath+(s.start-s.bath)*Math.exp(-rl*t),at=temp=>Math.log((s.start-s.bath)/(temp-s.bath))/rl;
+    let dip=null,flatStart,flat;
+    if(supercool){dip=Math.ceil(at(s.freezing-s.supercool)/COOL_STEP-1e-9)*COOL_STEP;flatStart=dip+COOL_STEP;flat=COOL_FLAT_PER_GRAM*mass*(1-s.cLiquid*s.supercool/s.fus);}
+    else{flatStart=at(s.freezing);flat=COOL_FLAT_PER_GRAM*mass;}
+    const flatEnd=flatStart+flat,end=Math.ceil((flatEnd+Math.log((s.freezing-s.bath)/s.endGap)/rs)/COOL_STEP-1e-9)*COOL_STEP,points=[];
+    for(let t=0;t<=end;t+=COOL_STEP){let temp,segment;
+      if(dip!==null&&t===dip){temp=s.freezing-s.supercool;segment='A';}
+      else if(t<flatStart){temp=liquid(t);segment='A';}
+      else if(t<=flatEnd+1e-9){temp=s.freezing;segment='B';}
+      else{temp=s.bath+(s.freezing-s.bath)*Math.exp(-rs*(t-flatEnd));segment='C';}
+      temp=reading(temp);points.push({t,temp,segment,phase:segment==='A'?(temp<s.freezing?'supercooled':'liquid'):segment==='B'?'freezing':'solid'});}
+    return {id,mass,supercool:!!supercool,step:COOL_STEP,start:reading(s.start),bath:reading(s.bath),freezing:reading(s.freezing),dip:dip===null?null:{t:dip,temp:reading(s.freezing-s.supercool)},flatStart,flatEnd,flat,end,points,endReading:points[points.length-1].temp};}
+  // The student's labels: {A, B, C}, each 'ke', 'pe' or ''. Sloped segments (one phase) change KE; the flat segment changes PE.
+  function checkCooling(labels){labels=labels||{};const rows={};Object.keys(COOL_ANSWER).forEach(k=>{rows[k]=labels[k]===COOL_ANSWER[k];});return {rows,correct:Object.keys(rows).filter(k=>rows[k]).length,complete:Object.keys(COOL_ANSWER).every(k=>labels[k]==='ke'||labels[k]==='pe'),all:Object.keys(rows).every(k=>rows[k])};}
   function stoichiometry(id,species,mass){const r=STOICH[id];if(!r||!Number.isInteger(species)||!r.species[species])throw new RangeError('Unknown reaction or species');finite(mass,0,100000);const mol=mass/r.mm[species],molrxn=mol/r.coeff[species];return {mol,molrxn,q:molrxn*r.dh,forgotCoefficient:mol*r.dh,digits:id==='nh3'?2:3};}
   function stoichMistake(value,s){return !matches(value,s.q,s.digits)&&matches(value,s.forgotCoefficient,s.digits)?'coefficient':null;}
   function bondSum(counts){return Object.keys(counts).reduce((sum,key)=>sum+BONDS[key]*counts[key],0);}
@@ -70,7 +100,7 @@
   function matches(v,n,digits){v=parse(v);return Number.isFinite(v)&&(v===Number(n.toPrecision(digits||3))||Math.abs(v-n)<=Math.max(.051,Math.abs(n)*.00005));}
   function niceScale(max){max=max>0?max:1;const raw=max/5,power=10**Math.floor(Math.log10(raw)),step=(raw/power<=1?1:raw/power<=2?2:raw/power<=5?5:10)*power,top=Math.ceil(max/step)*step,ticks=[];for(let n=0;n<=Math.round(top/step);n++)ticks.push(Number((n*step).toPrecision(12)));return {max:top,step,ticks};}
   function lessonURL(value,lang){try{const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='zornscience.org'||u.port||u.username||u.password)return null;const path=u.pathname.replace(/^\/es(?=\/|$)/,'')||'/';u.pathname=lang==='es'?'/es'+path:path;return u.href;}catch(_){return null;}}
-  const api={BONDS,STOICH,BOND_RXNS,HF,FORMATION,HESS,PROCESSES,diagram,sketch,diagramMistake,surroundings,constants,energyAt,heating,particleState,stoichiometry,stoichMistake,bonds,bondSum,checkBonds,formation,combine,sameNet,hessMistake,equation,format,parse,matches,niceScale,lessonURL};
+  const api={BONDS,STOICH,BOND_RXNS,HF,FORMATION,HESS,PROCESSES,diagram,sketch,diagramMistake,surroundings,constants,energyAt,heating,particleState,COOL_STEP,COOL_FLAT_PER_GRAM,COOL_MASSES,COOLING,COOL_ANSWER,cooling,checkCooling,stoichiometry,stoichMistake,bonds,bondSum,checkBonds,formation,combine,sameNet,hessMistake,equation,format,parse,matches,niceScale,lessonURL};
   if(typeof module==='object'&&module.exports)module.exports=api;
   if(typeof document!=='undefined'){const root=document.querySelector('[data-zsa-activity="reaction-energy-lab"]');if(root)root.addEventListener('zsa-re:request-model',e=>e.detail.receive(api));}
 }());
