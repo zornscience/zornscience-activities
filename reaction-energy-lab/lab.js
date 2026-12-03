@@ -17,7 +17,7 @@
   let substance=own(M.COOLING,params.get('substance'))?params.get('substance'):'water',coolMass=M.COOL_MASSES.includes(Number(params.get('coolMass')))?Number(params.get('coolMass')):10,supercool=params.get('supercool')==='1',coolTime=0,coolLabels={A:'',B:'',C:''};
   const defaults={process:'koh',stoich:'ch4',bonds:'hcl',formation:'caco3',hess:'co'},collections={process:M.PROCESSES,stoich:M.STOICH,bonds:M.BOND_RXNS,formation:M.FORMATION,hess:M.HESS},chosen={...defaults};
   Object.keys(collections).forEach(key=>{const id=params.get(key==='hess'?'set':'rxn');if(own(collections[key],id))chosen[key]=id;});
-  let exportRows=[],timer=null,progress=0;
+  let exportRows=[],timer=null,progress=0,flushCooling=null;
   const source=M.lessonURL(params.get('from'),I.lang),lesson=source||M.lessonURL(chem?'https://zornscience.org/science/chemistry/':'https://zornscience.org/science/ap-chemistry/',I.lang);
   $('back').href=lesson;if(I.lang==='es')root.querySelector('[data-zsa-header-brand]').href='https://zornscience.org/es/';
   if(chem){$('tab-diagram').textContent=t('PE diagram');$('tab-formation').textContent=t('Heat of Formation Calculations');}
@@ -94,10 +94,10 @@
   // graph or with the buttons under it. Each tap goes to the next label: KE changing, PE changing, none. The supercooling
   // dip is drawn but not labeled. Nothing is typed. The Data table holds the readings shown so far and the labels.
   function coolingMode(host){const [left,right]=grid(host,'Sample','Cooling curve'),c=M.cooling(substance,coolMass,supercool),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,names={'':'Not labeled',ke:'Kinetic energy changing',pe:'Potential energy changing'},next={'':'ke',ke:'pe',pe:''};
-    function rerender(){stop();coolTime=0;coolLabels={A:'',B:'',C:''};sync();render();}
-    select(left,'Substance',[['water','Water'],['lauric','Lauric acid']],substance,'cool-substance',v=>{substance=v;rerender();});
-    const massLabel=add(left,'label',t('Mass (g)')),massPick=add(left,'select');massLabel.htmlFor='cool-mass';massPick.id='cool-mass';M.COOL_MASSES.forEach(m=>{add(massPick,'option',String(m)).value=String(m);});massPick.value=String(coolMass);massPick.onchange=()=>{coolMass=Number(massPick.value);rerender();};
-    check(left,'Supercooling dip',supercool,'cool-supercool',v=>{supercool=v;rerender();});
+    function rerender(id){stop();coolTime=0;coolLabels={A:'',B:'',C:''};sync();render();const again=id&&$(id);if(again)again.focus({preventScroll:true});}
+    select(left,'Substance',[['water','Water'],['lauric','Lauric acid']],substance,'cool-substance',v=>{substance=v;rerender('cool-substance');});
+    const massLabel=add(left,'label',t('Mass (g)')),massPick=add(left,'select');massLabel.htmlFor='cool-mass';massPick.id='cool-mass';M.COOL_MASSES.forEach(m=>{add(massPick,'option',String(m)).value=String(m);});massPick.value=String(coolMass);massPick.onchange=()=>{coolMass=Number(massPick.value);rerender('cool-mass');};
+    check(left,'Supercooling dip',supercool,'cool-supercool',v=>{supercool=v;rerender('cool-supercool');});
     para(left,substance==='water'?'The water starts at {start} °C in an ice and salt bath at {bath} °C.':'The lauric acid starts as a liquid at {start} °C in a beaker of water at {bath} °C.',{start:exact(c.start),bath:exact(c.bath)});para(left,'The thermometer takes a reading every {step} s.',{step:c.step});
     const actions=add(left,'div',undefined,'zsa-re-actions'),play=button(actions,'Play',()=>{if(timer){stop();play.textContent=t('Play');update(true);return;}if(coolTime>=c.end)coolTime=0;if(reduced){coolTime=c.end;update(true);return;}play.textContent=t('Pause');let last=performance.now();timer=setInterval(()=>{const now=performance.now();coolTime=Math.min(c.end,coolTime+c.end/12*(now-last)/1000);last=now;if(coolTime>=c.end){stop();play.textContent=t('Play');update(true);}else update(false);},100);},'cool-play');
     button(actions,'Reset',()=>{stop();coolTime=0;play.textContent=t('Play');update(true);},'cool-reset');button(actions,'Skip to the end',()=>{stop();coolTime=c.end;play.textContent=t('Play');update(true);},'cool-skip');
@@ -115,6 +115,7 @@
       const done=coolTime>=c.end;summary.hidden=!done;summary.textContent=done?t('The temperature held at {fp} °C for about {flat} s.',{fp:exact(c.freezing),flat:Math.round(c.flat/10)*10}):'';
       ['A','B','C'].forEach(k=>{const b=segButtons[k];b.disabled=!drawn(pts,k);b.textContent=t('Segment')+' '+k+': '+t(names[coolLabels[k]]);b.setAttribute('aria-pressed',String(!!coolLabels[k]));});
       if(full)data(['Time (s)','Temperature (°C)','Segment','Your label'],pts.map(p=>[p.t,exact(p.temp),p.segment,coolLabels[p.segment]?t(names[coolLabels[p.segment]]):'']),pts.map(p=>[p.t,p.temp,p.segment,coolLabels[p.segment]?t(names[coolLabels[p.segment]]):'']));}
+    flushCooling=()=>update(true);
     update(true);
   }
   // The cooling graph: the readings shown so far, a wide invisible stroke over each segment to tap, the letter and the
@@ -162,9 +163,9 @@
   function stop(){if(timer){clearInterval(timer);timer=null;if(activeBench&&activeBench.idle)activeBench.idle();}}
   function render(){stop();if(activeBench){activeBench.destroy();activeBench=null;}modes.forEach(id=>{const active=id===mode;$('tab-'+id).setAttribute('aria-selected',String(active));$('tab-'+id).tabIndex=active?0:-1;$('panel-'+id).hidden=!active;$('panel-'+id).replaceChildren();});$('zsa-re-check').hidden=mode==='cooling';$('data-table').classList.toggle('zsa-re-long',mode==='cooling');$('zsa-re-cool-check').hidden=mode!=='cooling';({diagram:diagramMode,process:processMode,heating:heatingMode,cooling:coolingMode,stoich:stoichMode,bonds:bondsMode,formation:formationMode,hess:hessMode})[mode]($('panel-'+mode));mathMarkup(root);announce();}
   modes.forEach((id,i)=>{const tab=$('tab-'+id);tab.onclick=()=>{mode=id;progress=0;sync();render();};tab.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(i+1)%modes.length;else if(e.key==='ArrowLeft')next=(i+modes.length-1)%modes.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=modes.length-1;else return;e.preventDefault();$('tab-'+modes[next]).click();$('tab-'+modes[next]).focus();};});
-  $('copy-data').onclick=()=>{const value=exportRows.map(row=>row.join('\t')).join('\n');function fallback(){const box=$('copy-fallback');box.hidden=false;box.value=value;box.focus();box.select();$('export-status').textContent=t('Data selected. Copy with Ctrl+C or Command+C.');}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>{$('export-status').textContent=t('Data copied.');},fallback);else fallback();};
-  $('download-data').onclick=()=>{const csv=exportRows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='reaction-energy-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('export-status').textContent=t('CSV downloaded.');};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='heating'||mode==='cooling')){stop();['play','cool-play'].forEach(id=>{if($(id))$(id).textContent=t('Play');});}});window.addEventListener('pagehide',stop);
+  $('copy-data').onclick=()=>{if(mode==='cooling'&&flushCooling)flushCooling();const value=exportRows.map(row=>row.join('\t')).join('\n');function fallback(){const box=$('copy-fallback');box.hidden=false;box.value=value;box.focus();box.select();$('export-status').textContent=t('Data selected. Copy with Ctrl+C or Command+C.');}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(()=>{$('export-status').textContent=t('Data copied.');},fallback);else fallback();};
+  $('download-data').onclick=()=>{if(mode==='cooling'&&flushCooling)flushCooling();const csv=exportRows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download='reaction-energy-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('export-status').textContent=t('CSV downloaded.');};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='heating'||mode==='cooling')){stop();['play','cool-play'].forEach(id=>{if($(id))$(id).textContent=t('Play');});if(mode==='cooling'&&flushCooling)flushCooling();}});window.addEventListener('pagehide',stop);
   // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): a setup that only sets the lab, and the number formats
   // on the screen. s = {course: 'chem' | 'ap', mode: 'heating' | 'cooling' | 'bonds' | 'process' | 'hess', rxn: the reaction or set id
   // (bonds, process, hess), mass, start, end, startPhase, endPhase (heating)}. Hess multipliers and reversals, bond tallies
