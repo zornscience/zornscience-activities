@@ -141,3 +141,10 @@
   .zsa-ti-bench,.zsa-ti-graphcard,.zsa-ti-feedback,.zsa-ti-keypoints {break-inside:avoid;}
   .zsa-ti-reflection {grid-template-columns:1fr;}
 }
+
+/* Redox mode: no pH curve, so the bench has the row to itself. The burette and drops hold permanganate (purple). */
+.zsa-ti-redox .zsa-ti-lab {grid-template-columns:minmax(0,1fr);max-width:520px;}
+.zsa-ti-redox .zsa-ti-titrant {fill:#c084d6;}
+.zsa-ti-redox .zsa-ti-stream {stroke:#a855c4;}
+.zsa-ti-redox .zsa-ti-dropshape {fill:#a855c4;stroke:#7b1f86;}
+#zsa-ti-swirl[aria-pressed="true"] {background:var(--zsa-navy);border-color:var(--zsa-navy);color:var(--zsa-white);}

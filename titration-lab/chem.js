@@ -260,11 +260,120 @@
     return [t("Titrant added (mL),pH")].concat(points.map(function (p) { return plain(p[0], 2) + "," + plain(p[1], 2); })).join("\n") + "\n";
   }
 
+  // ---------- Redox mode: iron(II) titrated with potassium permanganate ----------
+  // The flask holds Fe²⁺ (iron(II) sulfate) acidified with sulfuric acid; the burette holds KMnO₄. Permanganate is its
+  // own indicator: MnO₄⁻ is purple and Mn²⁺ is nearly colorless, so each drop turns purple and fades while Fe²⁺
+  // remains, and the first drop of excess MnO₄⁻ leaves a pale pink that lasts. MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ +
+  // 5 Fe³⁺ + 4 H₂O, so n(Fe²⁺) = 5 × n(MnO₄⁻). Moles are in mmol (M × mL). A redox titration is {analyte, ca, va,
+  // titrant, ct} like an acid-base one, with analyte "fe2" and titrant "mno4".
+  var REDOX = {
+    RATIO: 5,
+    ANALYTE: {id: "fe2", name: t("Iron(II) sulfate"), lower: t("iron(II) sulfate"), formula: "FeSO₄", ion: "Fe²⁺"},
+    TITRANT: {id: "mno4", name: t("Potassium permanganate"), lower: t("potassium permanganate"), formula: "KMnO₄", ion: "MnO₄⁻"},
+    CONCENTRATIONS: [0.05, 0.1],
+    TITRANT_CONCENTRATIONS: [0.01, 0.02],
+    VOLUMES: [10, 20, 25],
+    // An unknown Fe²⁺ concentration is drawn from this range (M), to the nearest 0.001 M. With the 25 mL flask and
+    // 0.0100 M KMnO₄ the largest takes 50 mL, the whole burette.
+    UNKNOWN: {min: 0.04, max: 0.1},
+    // The excess MnO₄⁻ (M, in the flask) where a pale pink first shows and lasts, where it is plainly pink and where
+    // it is purple. A drop of 0.0200 M KMnO₄ in about 50 mL is 2 × 10⁻⁵ M, a pale pink.
+    PINK_AT: 1.0e-5, PINK: 5.0e-5, PURPLE: 3.0e-4
+  };
+  // Time constants (s) for a drop's purple to fade: stirred by swirling, or left alone. Near the endpoint there is
+  // less Fe²⁺ to react with, so each drop takes longer (up to 5 times as long, as a real titration slows down). Past
+  // equivalence there is no Fe²⁺ left, so the extra MnO₄⁻ only has to mix in and its flash fades at the plain rate.
+  var FADE = {swirled: 0.5, still: 1.8, slowdown: 4};
+  var PALE_YELLOW_AT = 0.1;
+
+  function redoxEquivalence(t2) { return t2.ca * t2.va / (REDOX.RATIO * t2.ct); }
+  // Unreacted MnO₄⁻ (M) in the flask after v mL: none until the Fe²⁺ is gone, then what has gone in since.
+  function redoxExcess(t2, v) {
+    var veq = redoxEquivalence(t2);
+    return v <= veq ? 0 : t2.ct * (v - veq) / (t2.va + v);
+  }
+  // The volume (mL) where the excess first reaches PINK_AT: the pale pink that lasts. A little past equivalence.
+  function redoxEndpoint(t2) {
+    return (t2.ct * redoxEquivalence(t2) + REDOX.PINK_AT * t2.va) / (t2.ct - REDOX.PINK_AT);
+  }
+  // The purple of fresh drops left after dt seconds (1 = just added, 0 = gone): an exponential fade, slower near the
+  // endpoint and when the flask is not swirled. After equivalence nothing fades: the excess stays as the pink color.
+  function redoxFadeTime(t2, v, swirled) {
+    var veq = redoxEquivalence(t2), f = v > veq ? 0 : v / veq;
+    return (swirled ? FADE.swirled : FADE.still) * (1 + FADE.slowdown * Math.pow(f, 6));
+  }
+  function redoxFade(t2, v, swirled, flash, dt) {
+    var out = flash * Math.exp(-dt / redoxFadeTime(t2, v, swirled));
+    return out < 0.005 ? 0 : out;
+  }
+  // The flask's color after v mL with flash of fresh purple. base is the color it will settle to (what a pale pink that
+  // lasts or its absence looks like), name is what is on screen and baseName leaves out the fading flash.
+  var REDOX_COLORS = {clear: "#eef6fb", yellow: "#f3e9b4", pale: "#f6c6df", pink: "#e06bb5", purple: "#8a1c8c", flash: "#7b2593"};
+  function redoxColor(t2, v, flash) {
+    var veq = redoxEquivalence(t2), x = redoxExcess(t2, v), base, baseName;
+    if (x >= REDOX.PINK_AT) {
+      base = mix(REDOX_COLORS.pale, REDOX_COLORS.purple, Math.min(1, Math.max(0, (x - REDOX.PINK_AT) / (REDOX.PURPLE - REDOX.PINK_AT))));
+      baseName = t(x < REDOX.PINK ? "pale pink" : x < REDOX.PURPLE ? "pink" : "purple");
+    } else {
+      var progress = Math.min(1, v / veq);
+      base = mix(REDOX_COLORS.clear, REDOX_COLORS.yellow, progress);
+      baseName = t(progress < PALE_YELLOW_AT ? "colorless" : "pale yellow");
+    }
+    var name = flash >= 0.6 ? t("purple") : flash >= 0.1 ? t("fading purple") : baseName;
+    return {color: flash >= 0.02 ? mix(base, REDOX_COLORS.flash, Math.min(0.9, flash)) : base, name: name, baseName: baseName,
+      excess: x, pink: x >= REDOX.PINK_AT};
+  }
+  // The points a teacher would mark: equivalence volume, the moles on each side and the concentration of the Fe²⁺.
+  function redoxKeyPoints(t2) {
+    var veq = redoxEquivalence(t2), nMn = t2.ct * veq;
+    return {veq: veq, endpoint: redoxEndpoint(t2), nMn: nMn, nFe: nMn * REDOX.RATIO, conc: t2.ca};
+  }
+  function redoxReaction() { return "MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O"; }
+  function redoxQuestions(t2, unknown) {
+    var out = [
+      {id: "veq", label: t("Volume of KMnO₄ at the endpoint"), unit: "mL"},
+      {id: "nmn", label: t("Moles of MnO₄⁻ added"), unit: "mmol"},
+      {id: "nfe", label: t("Moles of Fe²⁺ in the flask"), unit: "mmol"}
+    ];
+    if (unknown) out.push({id: "conc", label: t("Concentration of the iron(II) sulfate"), unit: "M"});
+    return out;
+  }
+  // The student's analysis, as check() is for acid-base. Moles are in mmol, within 3% (the volume within 2% or 0.20 mL).
+  function redoxCheck(t2, unknown, answers) {
+    var kp = redoxKeyPoints(t2);
+    return redoxQuestions(t2, unknown).map(function (q) {
+      var n = answers[q.id], ok, hint;
+      if (n === null || n === undefined || !Number.isFinite(n)) return {id: q.id, ok: false, blank: true, text: t("{label}: enter a value.", {label: q.label})};
+      if (q.id === "veq") {
+        ok = Math.abs(n - kp.veq) <= Math.max(0.2, 0.02 * kp.veq);
+        hint = t("Go one drop at a time near the end and swirl. The endpoint is the first pale pink that lasts. Read Titrant added at that moment.");
+      } else if (q.id === "nmn") {
+        ok = Math.abs(n - kp.nMn) <= 0.03 * kp.nMn;
+        hint = t("Moles of MnO₄⁻ = {ct} M × the endpoint volume in mL, which gives mmol.", {ct: fmt(t2.ct, 4)});
+      } else if (q.id === "nfe") {
+        ok = Math.abs(n - kp.nFe) <= 0.03 * kp.nFe;
+        hint = t("The balanced equation has 5 Fe²⁺ for every 1 MnO₄⁻. Multiply the moles of MnO₄⁻ by 5.");
+      } else {
+        ok = Math.abs(n - t2.ca) <= 0.03 * t2.ca;
+        hint = t("Concentration = mmol of Fe²⁺ ÷ the volume of the iron(II) sulfate solution, {va} mL.", {va: fmt(t2.va)});
+      }
+      return {id: q.id, ok: ok, blank: false, text: ok ? t("{label}: ✓ Correct, within the precision of the endpoint.", {label: q.label}) : t("{label}: Not yet. {hint}", {label: q.label, hint: hint})};
+    });
+  }
+  // A short explanation of what the flask did, for Show key points.
+  function redoxInsight(t2) {
+    var kp = redoxKeyPoints(t2);
+    return t("Each drop of purple MnO₄⁻ reacts with Fe²⁺ and becomes nearly colorless Mn²⁺, so the purple fades while Fe²⁺ remains. At {v} mL all of the Fe²⁺ has reacted, and the next drop of MnO₄⁻ has nothing to react with, so a pale pink stays. Permanganate is its own indicator, so no other indicator is needed. The balanced equation shows 5 mol of Fe²⁺ for each 1 mol of MnO₄⁻.", {v: fmt(kp.veq)});
+  }
+
   var api = {
     KW: KW, DROP: DROP, BURETTE: BURETTE, FLOWS: FLOWS, LOG_STEP: LOG_STEP, SPECIES: SPECIES, ANALYTES: ANALYTES,
     TITRANTS: TITRANTS, CONCENTRATIONS: CONCENTRATIONS, VOLUMES: VOLUMES, UNKNOWN: UNKNOWN, INDICATORS: INDICATORS,
     species: species, indicator: indicator, pKa: pKa, parts: parts, equivalence: equivalence, pH: pH, volumeAt: volumeAt,
     keyPoints: keyPoints, color: color, judgeIndicator: judgeIndicator, questions: questions, check: check,
+    REDOX: REDOX, redoxEquivalence: redoxEquivalence, redoxExcess: redoxExcess, redoxEndpoint: redoxEndpoint, redoxFadeTime: redoxFadeTime,
+    redoxFade: redoxFade, redoxColor: redoxColor, redoxKeyPoints: redoxKeyPoints, redoxReaction: redoxReaction, redoxQuestions: redoxQuestions,
+    redoxCheck: redoxCheck, redoxInsight: redoxInsight,
     reaction: reaction, indicatorText: indicatorText, insight: insight, describe: describe, steepest: steepest, fmt: fmt, plain: plain, csv: csv
   };
   if (typeof document !== "undefined") {

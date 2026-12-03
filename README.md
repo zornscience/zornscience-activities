@@ -83,7 +83,7 @@ atwood-machine/           The Atwood Machine, v1.2.1 (ideal pulley, adjustable m
 physics-graphing-lab/      Physics Graphing Lab, v1.1.3 (a cart with linked position, velocity and acceleration graphs; English and Mexican Spanish)
 collision-carts/           Collision Carts, v1.2.1 (two carts on a track, elastic and inelastic collisions, live velocity and momentum vectors; optional Lab check with a CLC completion code; English and Mexican Spanish)
 ph-buffer-lab/             pH & Buffer Lab, v1.1.0 (a universal indicator beaker with ions on a log scale, drop by drop additions to water and a buffer side by side; pH exploration, buffer design, capacity experiments and challenges; English and Mexican Spanish)
-titration-lab/             Virtual Titration Simulator, v1.1.3 (burette, indicators and a live pH curve for strong and weak acids and bases)
+titration-lab/             Virtual Titration Simulator, v1.3.0 (burette, indicators and a live pH curve for strong and weak acids and bases, and a Redox mode that titrates iron(II) with permanganate; English and Mexican Spanish)
 kinetics-lab/              Kinetics and Collision Theory Sandbox, v1.2.1 (colliding particles, temperature, concentration, activation energy and a catalyst, with a live concentration graph)
 redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.2 (manual phase-by-phase balancing in acidic and basic media; English and Mexican Spanish)
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)

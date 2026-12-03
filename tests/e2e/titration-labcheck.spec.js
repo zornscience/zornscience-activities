@@ -183,7 +183,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Virtual Titration Simulator");
     expect(d.activity.id).toBe(38);
-    expect(d.version).toBe("1.2");
+    expect(d.version).toBe("1.3");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({volume: 0, weak: 1, eqph: 0, indicator: 1, unknown: 1});
     expect(d.show).toBe(1);
     // The lab's own Check my answers still works on the Lab check's sample, and its key points confirm the unknown.
