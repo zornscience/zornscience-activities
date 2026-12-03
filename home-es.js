@@ -143,7 +143,7 @@
   "Virtual lab benches for gases, solutions, acids and bases, and reaction rates.": "Mesas de laboratorio virtuales para gases, soluciones, ácidos y bases, y velocidades de reacción.",
   "Chemical bonding": "Enlace químico",
   "Chemical Bonding Lab": "Laboratorio de enlace químico",
-  "Investigate four unknown solids with realistic lab equipment. Compare appearance, conductivity, melting, solubility in water and cyclohexane, and malleability to infer bonding types.": "Investiga cuatro sólidos desconocidos con equipo de laboratorio realista. Compara su apariencia, conductividad, fusión, solubilidad en agua y en ciclohexano, y maleabilidad para deducir los tipos de enlace.",
+  "Investigate five unknown solids with realistic lab equipment. Compare appearance, conductivity, melting points, solubility in water and cyclohexane, and malleability to name the bonding type.": "Investiga cinco sólidos desconocidos con equipo de laboratorio realista. Compara su apariencia, conductividad, puntos de fusión, solubilidad en agua y en ciclohexano, y maleabilidad para nombrar el tipo de enlace.",
   "Intermolecular forces": "Fuerzas intermoleculares",
   "The Molar Mass Trap Lab": "Laboratorio virtual de la trampa de la masa molar",
   "Compare how four liquids spread on wax paper, time a falling steel shot, and see which pairs form layers. Use the evidence to explain the results.": "Compara cómo se extienden cuatro líquidos sobre papel encerado, mide la caída de un perdigón de acero y observa qué pares forman capas. Usa la evidencia para explicar los resultados.",

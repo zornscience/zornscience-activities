@@ -1,8 +1,8 @@
 // Chemical Bonding Lab check: fills every {slot} in the question data (data.js check) from the lab's own model
 // (model.js, reached through lab.js and its zsa-bd:request-lab event), then hands the questions to the shared runner
 // (../shared/zsa-labcheck.js). No answer is written here: the tester and meter words are the samples' own, the water
-// results come from whether each sample dissolves and its meter reading, and the unknown that is still solid at the
-// plate limit comes from model.state(), the same thresholds the foil boat uses.
+// results come from whether each sample dissolves and its meter reading, and the melting question's unknowns come from
+// model.points (the readout) and model.state() (the same thresholds the foil boat uses).
 (function () {
   "use strict";
   function fill(template, slots) {
@@ -12,18 +12,23 @@
   // already in the page language).
   function values(model, text, water) {
     var s = model.samples, m = model.melt, v = {open: text("OPEN")};
-    [1, 2, 3, 4].forEach(function (n) {
+    [1, 2, 3, 4, 5].forEach(function (n) {
       var reading = text(s[n].conductivity);
       v["solid" + n] = text(s[n].solid);
       v["liquid" + n] = reading;
       v["water" + n] = fill(s[n].dissolved ? water.all : water.none, {reading: reading});
       v["part" + n] = fill(water.part, {reading: reading});
     });
-    // After the plate reaches its limit: the one unknown still solid, and the one that melted, decomposed or vaporized.
-    [["still", "solid"], ["melted", "melted"], ["decomposed", "decomposed"], ["vaporized", "vaporized"]].forEach(function (pair) {
-      var found = [1, 2, 3, 4].filter(function (n) { return model.state(n, m.plate) === pair[1]; });
+    // After the plate reaches its limit: the one unknown that melted, the one that decomposed and the one that vaporized,
+    // then the unknown with the highest melting point and the other unknown that is still an unchanged solid.
+    [["melted", "melted"], ["decomposed", "decomposed"], ["vaporized", "vaporized"]].forEach(function (pair) {
+      var found = [1, 2, 3, 4, 5].filter(function (n) { return model.state(n, m.plate) === pair[1]; });
       if (found.length === 1) v[pair[0]] = String(found[0]);
     });
+    var all = [1, 2, 3, 4, 5], high = all.reduce(function (best, n) { return model.points[n].mp > model.points[best].mp ? n : best; });
+    var unchanged = all.filter(function (n) { return model.state(n, m.plate) === "solid" && n !== high; });
+    v.high = String(high); v.highMp = String(model.points[high].mp);
+    if (unchanged.length === 1) { v.ionic = String(unchanged[0]); v.ionicMp = String(model.points[unchanged[0]].mp); }
     v.plate = String(m.plate); v.tin = String(m.tinMelts); v.lactose = String(m.lactoseBrowns); v.iodine = String(m.iodineMelts);
     return v;
   }
