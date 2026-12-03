@@ -73,7 +73,7 @@ Tab-separated rows that paste into a document, a worksheet or a spreadsheet: act
 
 ## Language
 
-All strings are in `data.js` (English key, Mexican Spanish value). `lab.js` remembers the English of the static text, then configures `zsa-i18n.js`, so the EN / ES links switch the language in place and keep the run, the progress and the Lab check answers. `?lang=es` opens in Spanish. Terms follow the Style Kit glossary (balanza, mechero Bunsen, masa constante, relación molar, fórmula empírica, and triángulo de porcelana since Style Kit v1.76); crisol and desecador, which the glossary does not list, are used as in the Gravimetric Analysis Lab. New terms (tapa del crisol, triángulo de porcelana, pinzas para crisol, cinta de magnesio, granalla de estaño, lijar, humo blanco, óxido de estaño(IV), oxígeno por diferencia, calentar hasta masa constante) are in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
+All strings are in `data.js` (English key, Mexican Spanish value). `lab.js` remembers the English of the static text, then configures `zsa-i18n.js`, so the EN / ES links switch the language in place and keep the run, the progress and the Lab check answers. `?lang=es` opens in Spanish. Terms follow the Style Kit glossary (balanza, mechero Bunsen, masa constante, relación molar, fórmula empírica); the lab's own terms were added to it in Style Kit v1.76 (triángulo de porcelana) and v1.77 (the rest). New terms (tapa del crisol, triángulo de porcelana, pinzas para crisol, cinta de magnesio, granalla de estaño, lijar, humo blanco, óxido de estaño(IV), oxígeno por diferencia, calentar hasta masa constante) are in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
 
 ## Links and embedding
 
