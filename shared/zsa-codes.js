@@ -213,7 +213,12 @@
     {id:46, prefix:"CCLC", slug:"reaction-energy-lab", setting:"Cooling curve Lab check", name:"Reaction Energy", maxItems:5,
       stats:[["lauric", "Lauric acid freezing point"], ["labels", "Label the segments"], ["plateau", "Energy on the flat segment"],
         ["dip", "Supercooling"], ["mass", "Twice the mass"]],
-      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]}
+      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]},
+    // The Properties of Liquids Lab prefix is LPLC (liquid properties plus LC); LLC is the Limiting Reactant Visualizer.
+    {id:49, prefix:"LPLC", slug:"liquid-properties-lab", setting:"Lab check", name:"Properties of Liquids Lab", maxItems:5,
+      stats:[["penny", "Water and acetone on the penny"], ["evap", "Evaporation of water and acetone"], ["mix", "Like dissolves like"],
+        ["series", "Order of the alcohols"], ["size", "Why 1-butanol is slowest"]],
+      totals:[["penny"], ["evap"], ["mix"], ["series"], ["size"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

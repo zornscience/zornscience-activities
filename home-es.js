@@ -152,6 +152,8 @@
   "Solutions and freezing point": "Soluciones y punto de congelación",
   "Formulas of oxides": "Fórmulas de los óxidos",
   "Crucible Oxide Lab": "Laboratorio de óxidos en el crisol",
+  "Properties of Liquids Lab": "Laboratorio de propiedades de los líquidos",
+  "Count drops on a penny, measure evaporation with a temperature probe and mix four liquids with water. Then test a series of alcohols and explain each result with intermolecular forces.": "Cuenta gotas sobre una moneda, mide la evaporación con un sensor de temperatura y mezcla cuatro líquidos con agua. Luego prueba una serie de alcoholes y explica cada resultado con las fuerzas intermoleculares.",
   "Burn magnesium ribbon in a crucible, or heat magnesium or tin to constant mass. Find the oxygen gained by difference and use mole ratios to work out the formula of each oxide.": "Quema cinta de magnesio en un crisol, o calienta magnesio o estaño hasta masa constante. Encuentra por diferencia el oxígeno que ganó y usa relaciones molares para obtener la fórmula de cada óxido.",
   "Solutions, colloids and suspensions": "Soluciones, coloides y suspensiones",
   "Mixture Sorting Lab": "Laboratorio de clasificación de mezclas",

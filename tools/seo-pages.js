@@ -217,6 +217,10 @@ module.exports = {
     en: "Burn magnesium or heat tin in a crucible to constant mass, find the oxygen by difference and work out the formula of the oxide in this Chemistry lab.",
     es: "Quema magnesio o calienta estaño en un crisol hasta masa constante, halla el oxígeno por diferencia y obtén la fórmula del óxido en este laboratorio."
   },
+  "liquid-properties-lab": {
+    en: "Count drops on a penny, time evaporation with a temperature probe and mix liquids with water, then explain the results with intermolecular forces.",
+    es: "Cuenta gotas sobre una moneda, mide la evaporación con un sensor de temperatura y mezcla líquidos con agua; luego explica los resultados con las FIM."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."
