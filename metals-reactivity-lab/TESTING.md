@@ -27,6 +27,7 @@ Run from the repository root: `node --test tests/unit/metals-reactivity-lab.test
 Every test fails on a console error or warning, a page error, a CSP violation, or any text sent to the translator without Spanish.
 
 - All four parts start to finish in English and in Spanish on seed 1234, with mistakes: sodium is not put in acid, a wrong Zeff answer in each check, a wrong pull in the period builder; the times reach the table, the live region, the evidence sentences and Copy my data (with the clipboard).
+- The explanation notes switch language with the page (they are stored as keys), and word bank picks alone make Try a new run ask first.
 - Evidence waits for the trials, and the reasoning note names the first wrong blank.
 - Normal motion: the button waits and says Timing. Please wait., the flame is drawn and named in the scene title, and the stopwatch ends at the lab time.
 - New run asks first once there is work; the language switches in place and keeps the run and the trials; the back link follows the language.
@@ -43,4 +44,4 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 ## Latest results (December 3, 2026)
 
 - Unit: the full suite (`npm run test:unit`) after the card counts were updated, 1,203 tests, all passing; the 14 new tests pass.
-- Browser: the 21 new tests pass in Chromium; the landing page, i18n, About, activity header, lab accessibility, SEO, offline and embed specs (630 tests) pass with the new lab.
+- Browser: the 22 new tests pass in Chromium; the landing page, i18n, About, activity header, lab accessibility, SEO, offline and embed specs (630 tests) pass with the new lab.

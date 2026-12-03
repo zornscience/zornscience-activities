@@ -193,7 +193,8 @@
       button(t("Keep this run"), null, {"data-zsa-key": "new-no"}, side, () => { confirmNew = false; drawBar(); bar.querySelector('[data-zsa-key="new"]').focus(); });
     } else {
       button(t("Try a new run"), "refresh", {"data-zsa-key": "new"}, side, () => {
-        if (!done.size && !checks.zgroup.value && !checks.zperiod.value) { startNew(); return; }
+        const picked = Object.keys(cer.group.picks).length || Object.keys(cer.period.picks).length;
+        if (!done.size && !checks.zgroup.value && !checks.zperiod.value && !picked) { startNew(); return; }
         confirmNew = true; drawBar();
         bar.querySelector('[data-zsa-key="new-yes"]').focus();
       });
@@ -624,22 +625,22 @@
     const spec = cerSpec(which), picks = cer[which].picks, res = {};
     const missing = names => names.some(n => !picks[n]);
     // Claim
-    if (missing(["dir"])) res.claim = {ok: false, text: t("Choose a word for your claim.")};
-    else res.claim = picks.dir === spec.claim.right.dir ? {ok: true} : {ok: false, text: t("Look at your times. A shorter time means a faster, more reactive metal.")};
+    if (missing(["dir"])) res.claim = {ok: false, text: w("Choose a word for your claim.")};
+    else res.claim = picks.dir === spec.claim.right.dir ? {ok: true} : {ok: false, text: w("Look at your times. A shorter time means a faster, more reactive metal.")};
     // Evidence
     const ev = spec.evidence, names = Object.keys(ev.blanks);
-    if (!ev.needs.every(k => done.has(k))) res.evidence = {ok: false, text: which === "group" ? t("Run all three trials in part 1 first, then choose from your results.") : t("Run all five trials in part 2 first, then choose from your results.")};
-    else if (missing(names)) res.evidence = {ok: false, text: t("Fill every blank in the evidence.")};
+    if (!ev.needs.every(k => done.has(k))) res.evidence = {ok: false, text: which === "group" ? w("Run all three trials in part 1 first, then choose from your results.") : w("Run all five trials in part 2 first, then choose from your results.")};
+    else if (missing(names)) res.evidence = {ok: false, text: w("Fill every blank in the evidence.")};
     else {
       const right = ev.right();
-      res.evidence = names.every(n => picks[n] === right[n]) ? {ok: true} : {ok: false, text: t("Check your Reaction results table: which time is the shortest, and which is the longest?")};
+      res.evidence = names.every(n => picks[n] === right[n]) ? {ok: true} : {ok: false, text: w("Check your Reaction results table: which time is the shortest, and which is the longest?")};
     }
     // Reasoning: the note names the first blank that is off.
     const re = spec.reasoning, rnames = Object.keys(re.blanks);
-    if (missing(rnames)) res.reasoning = {ok: false, text: t("Fill every blank in the reasoning.")};
+    if (missing(rnames)) res.reasoning = {ok: false, text: w("Fill every blank in the reasoning.")};
     else {
       const off = rnames.find(n => picks[n] !== re.right[n]);
-      res.reasoning = !off ? {ok: true} : {ok: false, text: t(REASON_NOTES[which][off])};
+      res.reasoning = !off ? {ok: true} : {ok: false, text: REASON_NOTES[which][off]};
     }
     res.all = res.claim.ok && res.evidence.ok && res.reasoning.ok;
     return res;
@@ -663,7 +664,7 @@
       if (res[section]) {
         el("span", {class: "zsa-mr-cer-mark zsa-mr-cer-mark--" + (res[section].ok ? "good" : "retry"), "aria-hidden": "true"}, p, res[section].ok ? " ✓" : " ↻");
         el("span", {class: "zsa-sr-only"}, p, " " + t(res[section].ok ? "(correct)" : "(try again)"));
-        if (res[section].text) el("p", {class: "zsa-mr-cer-note"}, sec, res[section].text);
+        if (res[section].text) el("p", {class: "zsa-mr-cer-note"}, sec, t(res[section].text));
       }
       Object.keys(spec[section].blanks).forEach(name => {
         const options = spec[section].blanks[name].map(([v, text]) => [v, label(v, text)]);

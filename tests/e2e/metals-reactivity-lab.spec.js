@@ -146,6 +146,23 @@ test("evidence waits for the trials, and the reasoning note names the first wron
   await finish(page);
 });
 
+test("explanation notes follow a language switch, and word bank picks alone ask before a new run", async ({page}) => {
+  await open(page, "?seed=1234");
+  await key(page, "part:4").click();
+  await bank(page, "group", {dir: "decreases", zeff: "+19"});
+  const notes = page.locator(".zsa-mr-builder").first().locator(".zsa-mr-cer-note");
+  await expect(notes.nth(0)).toHaveText("Look at your times. A shorter time means a faster, more reactive metal.");
+  await page.getByRole("link", {name: /ES/}).first().click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  await expect(notes.nth(0)).toHaveText(ES["Look at your times. A shorter time means a faster, more reactive metal."]);
+  await expect(notes.nth(1)).toHaveText(ES["Run all three trials in part 1 first, then choose from your results."]);
+  await expect(notes.nth(2)).toHaveText(ES["Fill every blank in the reasoning."]);
+  await key(page, "new").click();
+  await expect(page.locator("#zsa-mr-confirm")).toBeVisible();
+  await expect(page).toHaveURL(/seed=1234/);
+  await finish(page);
+});
+
 test("a trial plays with normal motion: the stopwatch runs, the button waits, and the beaker is described", async ({page}) => {
   await open(page, "?seed=1234", {motion: true});
   await key(page, "metal:k").click();
