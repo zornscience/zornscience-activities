@@ -920,7 +920,11 @@
       return rankedVoices[0] || null;
     }
 
+    // Each request to speak takes a number. A deferred request (waiting for voices to load) only speaks while it is
+    // still the latest one and Read aloud is still on.
+    var speakRequest = 0;
     function stopSpeaking() {
+      speakRequest++;
       if (canSpeak) synth.cancel();
     }
 
@@ -955,10 +959,11 @@
       }
       // Voices load late in some browsers. Wait briefly so the first reply
       // doesn't fall back to the default robotic voice.
-      var done = false;
+      var done = false, mine = ++speakRequest;
       function go() {
         if (done) return;
         done = true;
+        if (!speakOn || mine !== speakRequest) return;
         loadVoices();
         speakNow(text);
       }

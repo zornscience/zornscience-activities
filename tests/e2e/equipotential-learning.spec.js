@@ -11,3 +11,12 @@ test('distance and equipotential tasks remain explorable and custom edits clear 
 test('exploration controls precede apparatus on phones and overlays run without errors',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/equipotential-lab/');const inquiry=await page.locator('.inquiry').boundingBox(),bench=await page.locator('.field-bench').boundingBox();expect(inquiry.y).toBeLessThan(bench.y);await page.locator('#investigation').selectOption('along');await page.locator('#reveal').click();await page.locator('#probe').focus();await page.keyboard.press('ArrowRight');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('Reveal moves keyboard focus to the explanation', async ({page}) => {
+  await page.goto('/equipotential-lab/');
+  await page.locator('#investigation').selectOption('along');
+  await page.locator('#reveal').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#explanation')).toBeVisible();
+  await expect(page.locator('#explanation')).toBeFocused();
+});

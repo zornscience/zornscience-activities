@@ -1009,3 +1009,32 @@ test("prototype: the ?lesson= path from a lesson link goes with each question, o
   await expect.poll(() => calls.length).toBe(n + 1);
   expect(Object.keys(calls[n]).sort()).toEqual(["eligibility", "lang", "messages"]);
 });
+
+test("read aloud: turning it off before the voices load keeps the deferred reply silent", async ({page, problems}) => {
+  void problems;
+  await page.addInitScript(() => {
+    window.__spoken = [];
+    var listeners = [];
+    window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    Object.defineProperty(window, "speechSynthesis", {configurable: true, value: {
+      getVoices: () => [],
+      speak: (u) => { window.__spoken.push(u.text); },
+      cancel: () => {},
+      addEventListener: (type, fn) => { if (type === "voiceschanged") listeners.push(fn); }
+    }});
+    window.__voicesChanged = () => listeners.slice().forEach((fn) => fn());
+  });
+  await openTutor(page, {});
+  var speak = page.locator("[data-zst-speak]");
+  await expect(speak).toBeVisible();
+  await speak.click();
+  await expect(speak).toHaveAttribute("aria-pressed", "true");
+  await speak.click();
+  await expect(speak).toHaveAttribute("aria-pressed", "false");
+  await page.evaluate(() => window.__voicesChanged());
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__spoken.length)).toBe(0);
+  // Turned back on, it can speak again.
+  await speak.click();
+  await expect.poll(() => page.evaluate(() => window.__spoken.length), {timeout: 4000}).toBeGreaterThan(0);
+});
