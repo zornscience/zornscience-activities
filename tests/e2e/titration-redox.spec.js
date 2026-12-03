@@ -30,7 +30,7 @@ async function open(page, query, opts = {}) {
     const instrument = `strings = copy.es || {};
     var originalText = api.text;
     api.text = function (text, values) {
-      var bare = text.replace(/\\{\\w+\\}/g, "").replace(/\\b(pH|pKa|mL)\\b/g, "");
+      var bare = text.replace(/\\{\\w+\\}/g, "").replace(/\\b(pH|pKa|mL|mmol)\\b/g, "");
       if (/[A-Za-z]{2}/.test(bare) && !Object.hasOwn(strings, text) && !/^(ZornScience$|CC BY-NC-SA 4\\.0$|About this activity$|Related lessons$|Titrate strong and weak |Titrations$|Chemistry$|8\\.5 Acid-Base Titrations$|AP Chemistry$)/.test(text)) window.__tiMissing.push(text);
       return originalText(text, values);
     };`;
@@ -184,13 +184,19 @@ for (const lang of ["en", "es"]) {
     await expect(page.locator("#zsa-ti-ca")).toHaveValue("unknown");
     await expect(page.locator("#zsa-ti-ca option:checked")).toHaveText(t.unknown);
     await expect(page.locator("[data-question='conc']")).toBeVisible();
-    // The sample is hidden, in range and has a veq that fits the burette; read it from the model through the key points.
-    await btn(page, t.keys).click();
-    const ca = parseFloat((await keyRow(page, t.conc).textContent()));
+    // The sample is hidden: a throwaway page with the same seeded random reads it from the key points after an endpoint.
+    const probe = await page.context().newPage();
+    await probe.addInitScript(() => { let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
+    await open(probe, t.q, {clock: true});
+    await rush(probe, t, 30);
+    await dropsToPink(probe, t);
+    await btn(probe, t.endpoint).click();
+    await btn(probe, t.keys).click();
+    const ca = parseFloat(await keyRow(probe, t.conc).textContent());
+    await probe.close();
     expect(ca).toBeGreaterThanOrEqual(M.REDOX.UNKNOWN.min);
     expect(ca).toBeLessThanOrEqual(M.REDOX.UNKNOWN.max);
     const veq = M.redoxEquivalence({ca, va: 25, ct: 0.02});
-    await btn(page, t.keys).click();
     await rush(page, t, veq - 0.5);
     expect(await vol(page)).toBeLessThan(veq);
     const end = await dropsToPink(page, t);
