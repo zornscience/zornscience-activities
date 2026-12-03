@@ -213,7 +213,13 @@
     {id:46, prefix:"CCLC", slug:"reaction-energy-lab", setting:"Cooling curve Lab check", name:"Reaction Energy", maxItems:5,
       stats:[["lauric", "Lauric acid freezing point"], ["labels", "Label the segments"], ["plateau", "Energy on the flat segment"],
         ["dip", "Supercooling"], ["mass", "Twice the mass"]],
-      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]}
+      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]},
+    // The Stoichiometry Yield Lab prefix is SYLC (stoichiometry yield plus LC); SLC is the Snell's Law lab check. Ids 47
+    // to 49 are taken by labs in other pull requests (Metals Reactivity MRLC, Ion Ratio IRLC, Properties of Liquids LPLC).
+    {id:50, prefix:"SYLC", slug:"stoichiometry-yield-lab", setting:"Lab check", name:"Stoichiometry Yield Lab", maxItems:5,
+      stats:[["limiting", "Find the limiting reactant"], ["theoretical", "Theoretical yield"], ["evidence", "Evidence in the beaker"],
+        ["percent", "Percent yield at constant mass"], ["wet", "Over 100%"]],
+      totals:[["limiting"], ["theoretical"], ["evidence"], ["percent"], ["wet"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

@@ -1021,6 +1021,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/stoichiometry-coach/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/stoichiometry-yield-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/stoichiometry-yield-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/stoichiometry-yield-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/stoichiometry-yield-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/stoichiometry-yield-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/stoichiometry-yield-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/stoichiometry-yield-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/stoichiometry-yield-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/titration-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/titration-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/titration-lab/?lang=es"/>
