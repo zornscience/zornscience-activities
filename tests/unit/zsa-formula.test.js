@@ -30,6 +30,15 @@ test("different equations stay wrong, in the forms students really type", () => 
   ["t = v/d", "t = dv", "t = d - v", "t = d/v + 1", "t = d/(v+1)", "t = d"].forEach((raw) => assert.equal(verdict(DVT, raw), "wrong", raw));
 });
 
+test("boundary points: a rearrangement that is 0/0 when the velocities are equal or opposite is wrong (2B-04)", () => {
+  const ACC = question("a", [V("a"), V("vf"), V("vi"), V("t")], "(vf-vi)/t");
+  // vf = 3, vi = -3, t = 2: the key gives 3 and these give 0/0.
+  ["a = (vf*vf - vi*vi)/((vf + vi)*t)", "a = (vf - vi)*(vf + vi)/((vf + vi)*t)"].forEach((raw) => assert.equal(verdict(ACC, raw), "wrong", raw));
+  ["a = (vf - vi)/t", "a = vf/t - vi/t", "(vf - vi)/t = a", "a = (vf - vi)*(1/t)"].forEach((raw) => assert.equal(verdict(ACC, raw), "correct", raw));
+  // Where the key itself has no value (v = 0 in d/v), a form that also has none there is still right.
+  ["t = d*v/v/v", "t = 2d/(2v)"].forEach((raw) => assert.equal(verdict(DVT, raw), "correct", raw));
+});
+
 test("a known mistake gets its own note, other mistakes get the general one", () => {
   assert.deepEqual(F.judge(DVT, "t = v/d").notes, [{en: "upside down", es: "al revés"}]);
   assert.deepEqual(F.judge(DVT, "t = v/d ÷ 1").notes, [{en: "upside down", es: "al revés"}]);

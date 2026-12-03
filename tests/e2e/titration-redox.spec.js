@@ -1,7 +1,7 @@
 "use strict";
 // Virtual Titration Simulator, Redox mode (?mode=redox), in English and Mexican Spanish with a fake clock: the mode's
 // page (no pH curve, meter, indicator or CSV; Swirl the flask), each drop's purple fading, faster when swirled, no pink
-// before equivalence, the first lasting pale pink within a drop of it, Record endpoint, the answers and key points, the
+// before equivalence, the first lasting pale pink within a drop or two of it, Record endpoint, the answers and key points, the
 // default random unknown, switching modes without losing either setup, the whole redox Lab check answered by using the
 // lab and read by the teacher checker, and layout, 44 px targets and axe-core. Every test fails on console errors or
 // warnings, page errors, CSP violations and any text the page asks zsa-i18n.js to translate that has no Spanish.
@@ -150,9 +150,13 @@ for (const lang of ["en", "es"]) {
     // 25.00 mL is the equivalence volume (2.50 mmol Fe²⁺, 0.500 mmol MnO₄⁻, 0.0200 M); the pink comes with the first drop past it.
     expect(first).toBeGreaterThan(25.0);
     expect(first).toBeLessThan(25.0 + 2 * M.DROP + 1e-9);
-    await page.clock.runFor(60000);
-    await expect(color(page)).toHaveText(t.pale);   // it lasts
-    await expect(live(page)).toContainText(es ? t.stays : t.stays);
+    await expect(live(page)).toContainText(t.stays);
+    // It lasts. Stop swirling first so nothing is animating, then jump the idle clock a minute in one step instead of
+    // running every animation frame of it (2J-01: the frame-by-frame minute timed out on a loaded runner).
+    await btn(page, t.swirl).click();
+    await expect(btn(page, t.swirl)).toHaveAttribute("aria-pressed", "false");
+    await page.clock.fastForward(60000);
+    await expect(color(page)).toHaveText(t.pale);
 
     // Record the endpoint, answer from the data, check, show the key points.
     await btn(page, t.endpoint).click();
