@@ -15,7 +15,7 @@
   // The real volume is worked out with the ideal gas molar volume (22.414 L/mol at 273.15 K and 760 mmHg), then nudged
   // by up to 1.5% (the gas not quite at the water temperature, a reading between the lines, a little hydrogen that
   // dissolves), and read to 0.1 mL. Students use 273 K and 24.31 g/mol, as in the lessons, so their molar volume comes
-  // out 22.0 to 22.8 L/mol. Optional error: the tube is not filled to the very top, so an air bubble of 2.0 to 3.5 mL
+  // out 22.0 to 22.9 L/mol. Optional error: the tube is not filled to the very top, so an air bubble of 2.0 to 3.5 mL
   // stays in it and adds to the gas read, and the molar volume comes out high.
 
   const MG = 24.31;              // g/mol, as in the lessons
@@ -79,13 +79,15 @@
   }
 
   // The calculation from the readings, as a student with a calculator would do it, and the numbers the common
-  // mistakes give (the wrong choices in the checks).
+  // mistakes give (the wrong choices in the checks). Each step is carried forward as the page shows it (moles to three
+  // significant figures, pressure and volume at STP to 0.1), so the molar volume is exactly what a student gets from
+  // the values on the screen and the worksheet.
   function results(run) {
     const grams = run.mass / 10000, mL = run.volume / 10, liters = mL / 1000;
-    const molH2 = grams / MG;
+    const molH2 = Number((grams / MG).toPrecision(3));
     const tK = run.temp + STD_T;
-    const pH2 = run.bar - run.vapor;
-    const stpmL = mL * (pH2 / STD_P) * (STD_T / tK);
+    const pH2 = Math.round((run.bar - run.vapor) * 10) / 10;
+    const stpmL = Math.round(mL * (pH2 / STD_P) * (STD_T / tK) * 10) / 10;
     const stpL = stpmL / 1000;
     const molar = stpL / molH2;
     return {grams, mL, liters, molH2, tK, pH2, stpmL, stpL, molar,

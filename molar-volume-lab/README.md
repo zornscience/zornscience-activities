@@ -4,8 +4,8 @@ Version: 1.0.0
 
 Chemistry virtual lab for Unit 6 (Stoichiometry), 1-Step Conversions, also listed under AP Chemistry 3.4 Ideal Gas Law. Students react a weighed piece of magnesium ribbon with hydrochloric acid in a gas measuring tube turned upside down in water, read the volume of hydrogen collected, the water temperature, the barometer and the water vapor pressure, then correct the gas to STP and compare its molar volume with 22.4 L/mol. Master To Do row 39 (lab gap: the guide's learning event for molar volume).
 
-- Normal run: the tube is filled to the very top. The molar volume comes out 22.0 to 22.8 L/mol, within 2% of 22.4 L/mol.
-- Optional error: Leave an air bubble in the tube. The water stops a little short of the top, 2.0 to 3.5 mL of air stays in the tube and is read as hydrogen, and the molar volume comes out high (23.1 to 25.3 L/mol). Students choose why and explain it in their own words on the worksheet.
+- Normal run: the tube is filled to the very top. The molar volume comes out 22.0 to 22.9 L/mol, within about 2% of 22.4 L/mol.
+- Optional error: Leave an air bubble in the tube. The water stops a little short of the top, 2.0 to 3.5 mL of air stays in the tube and is read as hydrogen, and the molar volume comes out high (23.0 to 25.4 L/mol). Students choose why and explain it in their own words on the worksheet.
 
 On-level Chemistry has no gas laws unit, so the correction to STP is scaffolded: the page gives each formula in words, and every calculation is a choice check. Answers are chosen, never typed. A Lab check (`?check=1`) gives a completion code (MVLC). English and Mexican Spanish. No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
@@ -42,7 +42,7 @@ Each run (`?seed=NUMBER`, normalized to an unsigned 32-bit integer; without one,
 - A small error of −1.5% to +1.5% on the volume (the gas not quite at the water temperature, a reading between the marks, a little hydrogen dissolving).
 - For the error run, the air bubble: 2.0 to 3.5 mL.
 
-The true volume is worked out with the ideal gas molar volume (22.414 L/mol at 273.15 K), then the small error is applied and the volume is read to 0.1 mL. Students use 273 K and 24.31 g/mol, as in the lessons. Over 20,000 seeds the volume read is 30.1 to 45.4 mL, and up to 48.7 mL with the air bubble (the tube holds 50 mL), the molar volume 22.05 to 22.79 L/mol, and the error run 23.11 to 25.27 L/mol. For every seed the right answer and the three common mistakes in each check are four different numbers as shown.
+The true volume is worked out with the ideal gas molar volume (22.414 L/mol at 273.15 K), then the small error is applied and the volume is read to 0.1 mL. Students use 273 K and 24.31 g/mol, as in the lessons. Over 20,000 seeds the volume read is 30.1 to 45.4 mL, and up to 48.7 mL with the air bubble (the tube holds 50 mL), the molar volume as shown 22.0 to 22.9 L/mol, and the error run 23.0 to 25.4 L/mol. Each step is carried forward as the page shows it (moles to three significant figures, pressure and volume at STP to 0.1), so the molar volume and its choices are exactly what a student gets from the values on the screen. For every seed the right answer and the three common mistakes in each check are four different numbers as shown.
 
 ## What students do
 

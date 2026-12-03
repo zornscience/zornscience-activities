@@ -27,14 +27,14 @@ test("MVLC values match TEACHER_NOTES.md", () => {
   assert.deepEqual(labels("moles"), {right: "0.00146 mol", h2: "0.0176 mol", times: "0.863 mol", double: "0.00292 mol"});
   assert.deepEqual(labels("pressure"), {right: "731.3 mmHg", barometer: "750.0 mmHg", added: "768.7 mmHg", standard: "741.3 mmHg"});
   assert.deepEqual(labels("stp"), {right: "32.9 mL", noVapor: "33.7 mL", celsius: "460.3 mL", flipped: "38.1 mL"});
-  assert.deepEqual(labels("molar"), {right: "22.5 L/mol", room: "25.2 L/mol", milliliters: "22517 L/mol", flipped: "0.0444 L/mol"});
+  assert.deepEqual(labels("molar"), {right: "22.5 L/mol", room: "25.2 L/mol", milliliters: "22534 L/mol", flipped: "0.0444 L/mol"});
   assert.equal(resolved("pressure").explanation, "The gas is hydrogen plus water vapor. 750 mmHg − 18.7 mmHg (the water vapor pressure at 21 °C) = 731.3 mmHg.");
   assert.equal(resolved("stp").explanation, "21 °C + 273 = 294 K. 36.8 mL × (731.3 mmHg ÷ 760 mmHg) × (273 K ÷ 294 K) = 32.9 mL.");
-  assert.match(resolved("bubble").question, /comes out about 23\.9 L\/mol instead of 22\.4 L\/mol/);
+  assert.match(resolved("bubble").question, /comes out about 23\.8 L\/mol instead of 22\.4 L\/mol/);
   const notes = read("molar-volume-lab/TEACHER_NOTES.md");
   for (const s of ["0.00146 mol (0.0355 g ÷ 24.31 g/mol)", "731.3 mmHg (750 − 18.7)", "32.9 mL (36.8 × 731.3/760 × 273/294)",
-    "22.5 L/mol (0.0329 L ÷ 0.00146 mol)", "molar volume about 23.9 L/mol", "0.0176, 0.863, 0.00292 mol", "750.0, 768.7, 741.3 mmHg",
-    "33.7, 460.3, 38.1 mL", "25.2, 22517, 0.0444 L/mol"]) assert.ok(notes.includes(s), s);
+    "22.5 L/mol (0.0329 L ÷ 0.00146 mol)", "molar volume about 23.8 L/mol", "0.0176, 0.863, 0.00292 mol", "750.0, 768.7, 741.3 mmHg",
+    "33.7, 460.3, 38.1 mL", "25.2, 22534, 0.0444 L/mol"]) assert.ok(notes.includes(s), s);
 });
 
 // The readings of the run worked out here with the constants written out, not with the model's own results().
@@ -45,12 +45,14 @@ test("the right answers agree with the readings of the run", () => {
   assert.equal(slots.mol, mol.toPrecision(3));
   assert.equal(slots.p, p.toFixed(1));
   assert.equal(slots.stp, stp.toFixed(1));
-  assert.equal(slots.molar, (stp / 1000 / mol).toFixed(1));
+  // Each step goes on with the value as shown: 0.00146 mol and 32.9 mL.
+  const molShown = Number(mol.toPrecision(3)), stpShown = Number(stp.toFixed(1));
+  assert.equal(slots.molar, (stpShown / 1000 / molShown).toFixed(1));
   // A student who rounds each step gets the same molar volume.
   assert.equal((Number(slots.stpL) / Number(slots.mol)).toFixed(1), slots.molar);
   // The air bubble run's molar volume is clearly high.
   const b = m.generate(check.seed, {bubble: true});
-  const airMolar = b.volume / 10 / 1000 * (p / 760) * (273 / 294) / mol;
+  const airMolar = Number((b.volume / 10 * (p / 760) * (273 / 294)).toFixed(1)) / 1000 / molShown;
   assert.equal(slots.airMolar, airMolar.toFixed(1));
   assert.ok(airMolar > 23);
 });

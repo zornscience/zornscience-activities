@@ -7,7 +7,7 @@ Run from the repository root: `node --test tests/unit/molar-volume-lab.test.js t
 ## Unit tests (tests/unit/molar-volume-lab.test.js)
 
 - 4,000 seeds with and without the air bubble: the mass, temperature, barometer, water vapor pressure and hydrogen of a seed are the same in both; every reading is in range and in whole steps (0.0001 g, 1 °C, 1 mmHg, 0.1 mL); the air bubble is 2.0 to 3.5 mL; the gas always fits in the 50 mL tube.
-- The molar volume, worked out from the readings alone with 24.31 g/mol, 760 mmHg and 273 K written out: 22.0 to 22.85 L/mol in the normal run and 23.0 to 25.5 L/mol with the air bubble. In every check the right value and the three common mistakes are four different numbers as shown.
+- The molar volume, worked out from the readings alone with 24.31 g/mol, 760 mmHg and 273 K written out and each step rounded as the page shows it: 21.9 to 22.95 L/mol in the normal run and 22.9 to 25.5 L/mol with the air bubble. From the values as shown, a student always gets the lab's answer. In every check the right value and the three common mistakes are four different numbers as shown.
 - Each common mistake is the calculation its feedback names (H₂'s molar mass, multiplying, doubling; the barometer alone, adding the vapor, 760 mmHg; no vapor correction, °C, the ratio upside down; the room volume, milliliters, moles ÷ liters).
 - The worksheet run (seed 1234) matches the table in `TEACHER_NOTES.md`, with and without the air bubble.
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network.

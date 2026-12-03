@@ -125,8 +125,8 @@ for (const lang of ["en", "es"]) {
     expect(BUBBLE.volume).toBe(390);
     await expect(page.locator("#zsa-mv-bench table")).toContainText("39.0 mL");
     for (const id of ["moles", "pressure", "stp", "molar"]) await labCheck(page, id);
-    await expect(page.locator("#zsa-mv-fb-molar")).toContainText("23.9 L/mol");
-    await expect(lc(page).locator("legend")).toContainText("23.9 L/mol");
+    await expect(page.locator("#zsa-mv-fb-molar")).toContainText("23.8 L/mol");
+    await expect(lc(page).locator("legend")).toContainText("23.8 L/mol");
     await answer(page, es, es ? ES[BUBBLE_RIGHT] : BUBBLE_RIGHT, true);
 
     // The score and the code: question 3 was wrong first, the other four right.

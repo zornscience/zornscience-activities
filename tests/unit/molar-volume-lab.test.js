@@ -13,12 +13,13 @@ const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
-// The molar volume a careful student gets from the readings with a calculator.
+// The molar volume a careful student gets from the readings with a calculator, carrying each step as the page shows
+// it: moles to three significant figures, pressure and volume at STP to 0.1.
 function molarFrom(run) {
-  const mol = run.mass / 10000 / 24.31;
-  const pH2 = run.bar - run.vapor;
-  const stpL = run.volume / 10 / 1000 * (pH2 / 760) * (273 / (run.temp + 273));
-  return stpL / mol;
+  const mol = Number((run.mass / 10000 / 24.31).toPrecision(3));
+  const pH2 = Number((run.bar - run.vapor).toFixed(1));
+  const stpmL = Number((run.volume / 10 * (pH2 / 760) * (273 / (run.temp + 273))).toFixed(1));
+  return stpmL / 1000 / mol;
 }
 
 test("molar volume: every run is valid over 4,000 seeds, with and without the air bubble", () => {
@@ -48,8 +49,13 @@ test("molar volume: the results come out as the chemistry says, from the reading
       range[key] = [Math.min(range[key][0], molar), Math.max(range[key][1], molar)];
     }
   }
-  assert.ok(range.normal[0] > 22.0 && range.normal[1] < 22.85, "normal " + range.normal);
-  assert.ok(range.bubble[0] > 23.0 && range.bubble[1] < 25.5, "bubble " + range.bubble);
+  assert.ok(range.normal[0] > 21.9 && range.normal[1] < 22.95, "normal " + range.normal);
+  assert.ok(range.bubble[0] > 22.9 && range.bubble[1] < 25.5, "bubble " + range.bubble);
+  // The answer as shown is the one a student gets from the moles and the volume at STP as shown (no rounding drift).
+  for (const seed of SEEDS) {
+    const w = m.results(m.generate(seed));
+    assert.equal(m.fmt.molar(Number(m.fmt.stp(w.stpmL)) / 1000 / Number(m.fmt.moles(w.molH2))), m.fmt.molar(w.molar), "seed " + seed);
+  }
   // In every check the right value and the three mistakes look different as shown.
   const f = m.fmt;
   const format = {moles: f.moles, pressure: f.mmHg, stp: f.stp, molar: f.molar};
@@ -67,12 +73,12 @@ test("molar volume: the mistakes are the ones the feedback names", () => {
   const r = m.generate(1234), w = m.results(r), k = w.mistakes, g = r.mass / 10000, tK = r.temp + 273, mL = r.volume / 10;
   assert.ok(Math.abs(k.moles.h2 - g / 2.02) < 1e-12);
   assert.ok(Math.abs(k.moles.times - g * 24.31) < 1e-12);
-  assert.ok(Math.abs(k.moles.double - 2 * g / 24.31) < 1e-12);
+  assert.ok(Math.abs(k.moles.double - 2 * w.molH2) < 1e-12);
   assert.deepEqual([k.pressure.barometer, k.pressure.added, k.pressure.standard], [r.bar, r.bar + r.vapor, 760 - r.vapor]);
   assert.ok(Math.abs(k.stp.noVapor - mL * r.bar / 760 * 273 / tK) < 1e-9);
-  assert.ok(Math.abs(k.stp.celsius - mL * (r.bar - r.vapor) / 760 * 273 / r.temp) < 1e-9);
-  assert.ok(Math.abs(k.stp.flipped - mL * (r.bar - r.vapor) / 760 * tK / 273) < 1e-9);
-  assert.ok(Math.abs(k.molar.room - mL / 1000 / (g / 24.31)) < 1e-9);
+  assert.ok(Math.abs(k.stp.celsius - mL * w.pH2 / 760 * 273 / r.temp) < 1e-9);
+  assert.ok(Math.abs(k.stp.flipped - mL * w.pH2 / 760 * tK / 273) < 1e-9);
+  assert.ok(Math.abs(k.molar.room - mL / 1000 / w.molH2) < 1e-9);
   assert.ok(Math.abs(k.molar.milliliters - w.molar * 1000) < 1e-6);
   assert.ok(Math.abs(k.molar.flipped - 1 / w.molar) < 1e-12);
   assert.equal(m.fmt.percent(m.percentError(22.68)), "1.3");

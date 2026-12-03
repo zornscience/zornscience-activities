@@ -90,7 +90,7 @@ for (const lang of ["en", "es"]) {
     for (const v of ["0.0308 g", "32.3 mL", "23 °C", "756 mmHg", "21.1 mmHg"]) await expect(page.locator("#zsa-mv-bench table")).toContainText(v);
 
     // Moles: the choices are the right value and three mistakes, smallest first. Pick one, two mistakes, the work.
-    await expect(page.locator(".zsa-mv-choices").first().locator(".zsa-mv-choice")).toHaveText(["0.00127 mol", "0.00253 mol", "0.0152 mol", "0.749 mol"]);
+    await expect(page.locator(".zsa-mv-choices").first().locator(".zsa-mv-choice")).toHaveText(["0.00127 mol", "0.00254 mol", "0.0152 mol", "0.749 mol"]);
     await check(page, "moles");
     await expect(page.locator("#zsa-mv-fb-moles")).toContainText(t("Pick one answer."));
     await check(page, "moles", "h2");
@@ -115,7 +115,7 @@ for (const lang of ["en", "es"]) {
     await expect(page.locator("#zsa-mv-fb-stp")).toContainText("23 °C + 273 = 296 K");
     await check(page, "stp", "right");
     // Molar volume: milliliters, then right.
-    await expect(page.locator(".zsa-mv-choices").nth(3).locator(".zsa-mv-choice")).toHaveText(["0.0440 L/mol", "22.7 L/mol", "25.5 L/mol", "22736 L/mol"]);
+    await expect(page.locator(".zsa-mv-choices").nth(3).locator(".zsa-mv-choice")).toHaveText(["0.0441 L/mol", "22.7 L/mol", "25.4 L/mol", "22677 L/mol"]);
     await check(page, "molar", "milliliters");
     await expect(page.locator("#zsa-mv-fb-molar")).toContainText("28.8 mL = 0.0288 L");
     await check(page, "molar", "right");
