@@ -1,0 +1,121 @@
+/* Crucible Oxide Lab. Classes are zsa-cox-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A lab bench holds the balance, the crucible on a clay triangle over a Bunsen burner, a desiccator and the sample. The
+   crucible's place, lid and contents are also told in words (the drawing's title and the balance display), and
+   feedback has ✓ or ↻ and words, so nothing relies on color or the picture alone. Text contrast is at least 4.5:1
+   (checked by axe in the tests). */
+.zsa-cox {--zsa-max-width:1200px; --cox-ink:#0f2540; --cox-bench:#e4ebef; --cox-line:#cbd5e1; --cox-teal:#0d6466;
+  --cox-green:#166534; --cox-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-cox) {background:#eef2f5;}
+.zsa-cox [hidden] {display:none!important;}
+.zsa-cox h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-cox h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-cox p {margin:8px 0;}
+.zsa-cox-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-cox .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-cox .zsa-btn--primary {background:var(--cox-teal); border-color:var(--cox-teal);}
+.zsa-cox .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-cox .zsa-cox-busy {background:#475569; border-color:#475569; cursor:progress;}
+.zsa-cox .zsa-cox-busy:hover {background:#475569;}
+.zsa-cox-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-cox-small {font-size:15px; color:#475569;}
+.zsa-cox-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cox-teal); margin:0 0 2px;}
+
+/* Run bar: run number, mode, metal and the lid error */
+.zsa-cox-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--cox-line); border-radius:14px; padding:12px 14px;}
+.zsa-cox-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-cox .zsa-cox-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--cox-ink); font-variant-numeric:tabular-nums;}
+.zsa-cox .zsa-cox-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-cox-toggle {display:flex; flex-wrap:wrap; gap:6px;}
+.zsa-cox .zsa-cox-togglebtn {background:white; color:var(--cox-ink); border:2px solid #7d93ad;}
+.zsa-cox .zsa-cox-togglebtn:hover {background:#f1f6fc;}
+.zsa-cox .zsa-cox-togglebtn[aria-pressed="true"] {background:var(--cox-ink); border-color:var(--cox-ink); color:white;}
+.zsa-cox-options {display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; flex:1 1 100%;}
+.zsa-cox-error {display:flex; align-items:center; gap:10px; min-height:48px; padding:4px 10px; border:2px dashed var(--cox-amber); border-radius:10px; cursor:pointer; color:#7c2d12; font-weight:600;}
+.zsa-cox-error input {width:22px; height:22px; flex:0 0 22px; margin:0; accent-color:var(--cox-amber);}
+.zsa-cox .zsa-cox-optnote {margin:0;}
+.zsa-cox-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-cox .zsa-cox-confirm {margin:0; font-size:15px; font-weight:600; color:var(--cox-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: where the student is (not buttons; the procedure runs in order) */
+.zsa-cox-tracknav {margin:0 0 14px;}
+.zsa-cox-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-cox-trackstep {position:relative; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--cox-line); border-radius:12px; background:white; color:var(--cox-ink); font-size:15px; line-height:1.2;}
+.zsa-cox-trackstep[aria-current="step"] {background:var(--cox-ink); border-color:var(--cox-ink); color:white;}
+.zsa-cox-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-cox-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--cox-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-cox-trackdone .zsa-cox-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:640px) { .zsa-cox-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-cox-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-cox-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-cox-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-cox-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+@media (max-width:979px) { .zsa-cox-layout--task-first .zsa-cox-taskcard {order:-1;} }
+
+/* The bench */
+.zsa-cox-bench {min-width:0; background:var(--cox-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--cox-ink);}
+.zsa-cox .zsa-cox-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-cox-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--cox-line); border-radius:14px; padding:8px;}
+.zsa-cox-scene {display:block; width:100%; height:auto; border-radius:10px;}
+.zsa-cox-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
+.zsa-cox-readout {font-size:19px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; fill:#86efac;}
+.zsa-cox-glow {animation:zsa-cox-pulse .7s ease-in-out infinite alternate;}
+.zsa-cox-flame {animation:zsa-cox-flicker .25s ease-in-out infinite alternate; transform-origin:500px 291px;}
+.zsa-cox-smoke {animation:zsa-cox-rise 1.4s ease-out infinite;}
+@keyframes zsa-cox-pulse {from {opacity:.75;} to {opacity:1;}}
+@keyframes zsa-cox-flicker {from {transform:scaleY(.94);} to {transform:scaleY(1.04);}}
+@keyframes zsa-cox-rise {from {transform:translateY(8px); opacity:.6;} to {transform:translateY(-6px); opacity:1;}}
+@media (prefers-reduced-motion:reduce) { .zsa-cox-glow, .zsa-cox-flame, .zsa-cox-smoke {animation:none;} }
+.zsa-cox-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
+.zsa-cox .zsa-cox-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
+.zsa-cox .zsa-cox-display {margin:0; font-size:36px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
+.zsa-cox-unit {font-size:22px;}
+.zsa-cox .zsa-cox-meternote {margin:0; color:#d1fae5;}
+
+/* Tables */
+.zsa-cox-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--cox-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-cox-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-cox-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--cox-ink);}
+.zsa-cox-table th, .zsa-cox-table td {padding:6px 8px; border-top:1px solid var(--cox-line); text-align:right; vertical-align:middle;}
+.zsa-cox-table th[scope="row"], .zsa-cox-table thead th:first-child, .zsa-cox-table td[colspan] {text-align:left;}
+.zsa-cox-table th[scope="row"] {font-weight:600;}
+.zsa-cox-table thead th {background:#f1f5f9; color:var(--cox-ink); font-size:14px;}
+
+/* Task card */
+.zsa-cox-taskcard {background:white; border:1px solid var(--cox-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-cox-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-cox .zsa-cox-next {font-weight:650; color:var(--cox-ink);}
+.zsa-cox-steps {margin:8px 0; padding:8px 12px 8px 32px; border-left:4px solid var(--cox-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--cox-ink);}
+.zsa-cox-steps li {margin:4px 0;}
+.zsa-cox-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--cox-line); border-radius:12px;}
+.zsa-cox-choices legend {font-weight:650; color:var(--cox-ink); padding:0 4px;}
+.zsa-cox-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-cox-choice:hover {background:#f1f6fc;}
+.zsa-cox-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--cox-teal);}
+.zsa-cox-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-cox-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-cox-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-cox-mark {font-weight:800;}
+.zsa-cox .zsa-cox-work {padding:8px 12px; border-radius:10px; background:#f1f5f9; border:1px solid var(--cox-line); font-variant-numeric:tabular-nums;}
+.zsa-cox-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--cox-line);}
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-cox-data {margin-top:18px; padding:10px 12px; border:1px solid var(--cox-line); border-radius:12px; background:#f8fafc;}
+.zsa-cox-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-cox-datatable th, .zsa-cox-datatable td {padding:4px 6px; border-top:1px solid var(--cox-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-cox-datatable th {width:42%; color:var(--cox-ink);}
+.zsa-cox-copystatus {font-size:15px; color:var(--cox-green); min-height:1.4em;}
+/* Lab check (?check=1) */
+.zsa-cox-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-cox > .zsa-cox-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--cox-line); border-radius:12px;}
+.zsa-cox-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--cox-ink);}
+@media (max-width:480px) {
+  .zsa-cox {padding-left:10px; padding-right:10px;}
+  .zsa-cox-bench {padding:10px;}
+  .zsa-cox-taskcard {padding:12px;}
+  .zsa-cox .zsa-cox-display {font-size:30px;}
+  .zsa-cox-table th, .zsa-cox-table td {padding:5px 5px;}
+  .zsa-cox-barside {margin-left:0;}
+}

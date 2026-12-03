@@ -1,4 +1,6 @@
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 changes one Spanish term: the clay triangle is now "triángulo de porcelana", as in the Crucible Oxide Lab and in Mexican school catalogs (it was "triángulo de arcilla"). It appears in the equipment list and the drying step. The science, the Lab check and its codes are unchanged.
 
 Version 1.2.0 adds the Lab check: five questions a student answers while doing the lab, with feedback on each wrong choice, Show me and a `GRLC` completion code. It is closed by default; `?check=1` opens it (see Lab check below). The lab's numbers now live in one file, `model.js`, which `lab.js` reads; the procedure, the balance readings and every string a student sees outside the Lab check are unchanged.
 
