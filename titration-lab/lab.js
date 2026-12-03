@@ -549,7 +549,12 @@
     var p = pHnow(), c = colorNow();
     endpoint = {v: added, pH: p, name: c.name, indicator: setup.indicator};
     var text = t(noColor() ? "Endpoint recorded at {v} mL (pH {pH})." : "Endpoint recorded at {v} mL (pH {pH}, {color}).", {v: M.fmt(added), pH: M.fmt(p), color: endpoint.name});
-    if (redox) text = t(c.pink ? "Endpoint recorded at {v} mL ({color})." : "Endpoint recorded at {v} mL ({color}). The endpoint is the first pale pink that lasts, so check the color again.", {v: M.fmt(added), color: c.name});
+    // Redox: the reading is kept, with a different note for a drop still fading, no lasting pink yet, a pale pink that
+    // lasts (the endpoint) and a settled pink or purple (past it) (2A-03).
+    if (redox) text = t(c.fresh ? "Endpoint recorded at {v} mL ({color}). A drop is still fading, so wait for the color to settle and check it again." :
+      !c.pink ? "Endpoint recorded at {v} mL ({color}). The endpoint is the first pale pink that lasts, so check the color again." :
+      c.over ? "Endpoint recorded at {v} mL ({color}). That is past the endpoint: the first pale pink that lasts came earlier. Start over and go one drop at a time near the end." :
+      "Endpoint recorded at {v} mL ({color}).", {v: M.fmt(added), color: c.name});
     $("endpoint-text").textContent = text;
     redraw();
     announce(text);
