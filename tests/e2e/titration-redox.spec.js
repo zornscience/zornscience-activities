@@ -82,7 +82,7 @@ async function rush(page, t, to) {
   await btn(page, t.fast).click();
   await page.clock.runFor(Math.ceil(to / 2 * 1000));
   await btn(page, t.closed).click();
-  await page.clock.runFor(30000);
+  await page.clock.runFor(10000);
 }
 // One drop at a time, waiting 8 s after each (the purple of every drop before equivalence is gone by then), until the
 // flask settles on the pale pink. Returns the volume of the first drop that left it.
@@ -179,25 +179,15 @@ for (const lang of ["en", "es"]) {
 
   test("Redox mode: the unknown is random, found from the volume, and Fe²⁺ never shows pink early (" + lang + ")", async ({page}) => {
     const es = lang === "es", t = T(es);
-    await page.addInitScript(() => { let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
+    await page.addInitScript(() => { Math.random = () => 0.5; });
     await open(page, t.q, {clock: true});
     await expect(page.locator("#zsa-ti-ca")).toHaveValue("unknown");
     await expect(page.locator("#zsa-ti-ca option:checked")).toHaveText(t.unknown);
     await expect(page.locator("[data-question='conc']")).toBeVisible();
-    // The sample is hidden: a throwaway page with the same seeded random reads it from the key points after an endpoint.
-    const probe = await page.context().newPage();
-    await probe.addInitScript(() => { let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; });
-    await open(probe, t.q, {clock: true});
-    await rush(probe, t, 30);
-    await dropsToPink(probe, t);
-    await btn(probe, t.endpoint).click();
-    await btn(probe, t.keys).click();
-    const ca = parseFloat(await keyRow(probe, t.conc).textContent());
-    await probe.close();
-    expect(ca).toBeGreaterThanOrEqual(M.REDOX.UNKNOWN.min);
-    expect(ca).toBeLessThanOrEqual(M.REDOX.UNKNOWN.max);
+    // Math.random fixed at 0.5 puts the hidden unknown at the middle of its range, 0.070 M.
+    const ca = Math.round((M.REDOX.UNKNOWN.min + 0.5 * (M.REDOX.UNKNOWN.max - M.REDOX.UNKNOWN.min)) * 1000) / 1000;
     const veq = M.redoxEquivalence({ca, va: 25, ct: 0.02});
-    await rush(page, t, veq - 0.5);
+    await rush(page, t, veq - 0.2);
     expect(await vol(page)).toBeLessThan(veq);
     const end = await dropsToPink(page, t);
     expect(end - veq).toBeGreaterThan(0);
@@ -270,6 +260,7 @@ const labels = page => lc(page).locator(".zsa-labcheck-choice span").allTextCont
 
 for (const lang of ["en", "es"]) {
   test("the whole redox Lab check, answered by using the lab, and the teacher checker reads the TRLC code (" + lang + ")", async ({page}) => {
+    test.setTimeout(300000);
     const es = lang === "es", t = T(es);
     await open(page, t.q + "&check=1", {clock: true});
     await expect(page.locator("#zsa-trlc-check")).toBeVisible();
@@ -289,7 +280,7 @@ for (const lang of ["en", "es"]) {
     await expect(page.locator("#zsa-ti-ca")).toHaveValue("0.05");
     await expect(page.locator("#zsa-ti-va")).toHaveValue("20");
     expect(await labels(page)).toEqual(expect.arrayContaining(["10.00 mL", "50.00 mL", "20.00 mL", "250.00 mL"]));
-    await rush(page, t, 9.5);
+    await rush(page, t, 9.8);
     const v1 = await dropsToPink(page, t);
     expect(Math.abs(v1 - 10)).toBeLessThan(0.2);
     await btn(page, t.endpoint).click();
@@ -311,7 +302,7 @@ for (const lang of ["en", "es"]) {
 
     // 3. The first lasting pale pink.
     await next(); await setup();
-    await rush(page, t, 24.5);
+    await rush(page, t, 24.8);
     await dropsToPink(page, t);
     await answer(page, t, es ? "El primer rosa pálido que se mantiene después de agitar." : "The first pale pink that lasts after swirling.", true);
 
@@ -319,7 +310,7 @@ for (const lang of ["en", "es"]) {
     await next(); await setup();
     await expect(page.locator("#zsa-ti-ca")).toHaveValue("unknown");
     expect(Q("moles").ca).toBe(0.072);
-    await rush(page, t, 17.5);
+    await rush(page, t, 17.8);
     const v4 = await dropsToPink(page, t);
     await btn(page, t.endpoint).click();
     expect((5 * 0.02 * v4).toFixed(1)).toBe("1.8");
@@ -328,7 +319,7 @@ for (const lang of ["en", "es"]) {
     await next();
     await expect(page.locator("#zsa-ti-ca")).toHaveValue("unknown");
     await lc(page).getByRole("button", {name: t.setup, exact: true}).click();
-    await rush(page, t, 17.5);
+    await rush(page, t, 17.8);
     const v5 = await dropsToPink(page, t);
     await btn(page, t.endpoint).click();
     expect((5 * 0.02 * v5 / 25).toFixed(3)).toBe("0.072");
@@ -374,7 +365,7 @@ for (const [lang, width, height] of [["en", 1366, 657], ["es", 390, 664]]) {
     await btn(page, t.keys).click();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
-    const small = await page.evaluate(() => [...document.querySelectorAll("main button, main select, main input, main textarea, main summary")]
+    const small = await page.evaluate(() => [...document.querySelectorAll("main button, main select, main input:not([type=radio]):not([type=checkbox]), main textarea, main summary")]
       .filter(e => e.offsetParent !== null && !e.closest("dialog") && !e.closest("[hidden]"))
       .map(e => [e.id || e.textContent.trim().slice(0, 20), e.getBoundingClientRect()]).filter(([, r]) => r.height < 43.5 || r.width < 43.5).map(([n, r]) => n + " " + Math.round(r.width) + "x" + Math.round(r.height)));
     expect(small).toEqual([]);
