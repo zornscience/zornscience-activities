@@ -11,7 +11,7 @@ var {loadData} = require("../support/load-data");
 var ROOT = path.join(__dirname, "..", "..");
 var FAR = 8191; // a "today" after every encodable day
 // Payload characters per activity: the code is the prefix, the payload and 2 check characters in groups of 4.
-var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13, BLC: 15, FLLC: 15, GALC: 15, KLC: 15, LLC: 15, SOLC: 15, TLC: 15, MMLC: 15, NSLC: 15, COLC: 15, TRLC: 15, CCLC: 15};
+var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13, BLC: 15, FLLC: 15, GALC: 15, KLC: 15, LLC: 15, SOLC: 15, TLC: 15, MMLC: 15, NSLC: 15, COLC: 15, TRLC: 15, CCLC: 15, MRLC: 15};
 var RETIRED = ["ionic-formula-builder"];
 var SYMBOL = "[0-9A-HJKMNP-TV-Z]";
 function shape(spec) {
@@ -131,7 +131,8 @@ test("the registry matches the activities and their round summaries", function (
     [43, "NSLC", "nuclear-stability"],
     [44, "COLC", "crucible-oxide-lab"],
     [45, "TRLC", "titration-lab"],
-    [46, "CCLC", "reaction-energy-lab"]
+    [46, "CCLC", "reaction-energy-lab"],
+    [47, "MRLC", "metals-reactivity-lab"]
   ]);
 });
 
@@ -181,7 +182,7 @@ test("the example codes in the docs check as valid", function () {
       prefixes.add(d.activity.prefix);
     });
   });
-  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "BLC", "CALC", "CCLC", "CHLC", "CLC", "COLC", "EKLC", "ELLC", "EQLC", "FLLC", "FRLC", "GALC", "GAS", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "ISLC", "KLC", "LLC", "LVA", "LVB", "MLC", "MMLC", "NLC", "NSLC", "PBLC", "PLC", "PRLC", "PTR", "RLC", "SLC", "SOLC", "STLC", "TLC", "TRLC"]);
+  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "BLC", "CALC", "CCLC", "CHLC", "CLC", "COLC", "EKLC", "ELLC", "EQLC", "FLLC", "FRLC", "GALC", "GAS", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "ISLC", "KLC", "LLC", "LVA", "LVB", "MLC", "MMLC", "MRLC", "NLC", "NSLC", "PBLC", "PLC", "PRLC", "PTR", "RLC", "SLC", "SOLC", "STLC", "TLC", "TRLC"]);
 });
 
 // The new activities' codes: the fields a full round gives, read back exactly; the setting of the Lewis builder.
