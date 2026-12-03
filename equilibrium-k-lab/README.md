@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
 Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `EKLC`, registry id 30 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the Data table and the lab works as before. Set up the lab uses the Chemistry wording (plain K, RICE) and puts the question's tab, reaction, K, starting mixture and view in the controls through the `zsa-ek:request-lab` event in `lab.js`, which also hands over the readout format; it clears any run, stress, heating or prediction but does not press Run or any stress button. The student then presses Run, Add 0.050 M or Heat +25 K and reads the readout or the last Data table row. `labcheck.js` works every number from the lab's own model (`chem.js`, through `zsa-ek:request-model`) and prints it the way the readout does, so no answer is written in the code. The questions: Q for an N₂O₄ and NO₂ mixture, Q after adding Cl₂ to the PCl₅ equilibrium, [HI] at equilibrium from H₂ and I₂, K after Heat +25 K for N₂O₄, and [B] for A ⇌ B with K = 0.0100. English and Mexican Spanish. The chemistry, tabs and the other modes are unchanged.
 

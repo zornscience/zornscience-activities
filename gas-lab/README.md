@@ -1,5 +1,7 @@
 # Gas Laws and KMT Lab
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 says when real gas mode shows liquid below the gas's triple point (CO₂ below 216.58 K, Xe below 161.40 K, Kr below 115.78 K; NIST): real gas cannot be liquid there, so the condensation note adds that it would be solid and the liquid is only the van der Waals model's prediction, in English and Mexican Spanish, and the drawing's accessible description says the same. The model, pressures, graphs, investigations, Lab check and completion codes are unchanged.
 
 Version 1.2.2 makes the lab lighter and steadier. The model and the container drawing now pause while the container (with its gauge and buttons) and the Speeds tab are both scrolled fully out of view, and pick up again, without a jump, when either is back; Play stays on, so nothing else changes. A window resize redraws the container once instead of twice. On a slow connection the page used to jump as the scripts arrived and filled the gas rows, the gauge, the readouts and the graph: `gas-lab.css` now holds that space until `lab.js` has drawn the lab (it sets `data-zsa-gl-ready` on the root) and until `charts.js` has drawn the graph. Measured on slow 4G with a 4x CPU slowdown, the layout shift score on a phone drops from 0.55 to 0.09 in Spanish and from 0.20 to 0.01 in English (what is left in Spanish is the shared header growing when its words are translated), and off screen the lab uses almost no main thread time instead of about 220 ms per second. The physics, readouts, graphs, investigations, Lab check and completion codes are unchanged.
 
@@ -95,7 +97,7 @@ The van der Waals values were entered from memory of that standard table and cou
 - **R values**: 0.08206 and 8.314, as on the AP reference sheet.
 - **Each dot is 1/200 mol**, and the mixture can hold up to 2.00 mol of each of three gases (6.00 mol in all).
 - **Speed normalization**: the dots' kinetic energy is set to exactly (3/2)RT after the speeds are drawn, so the gauge averages to nRT/V even with 20 dots.
-- **Real gas mode** uses 0.25 to 2.50 L (drawn at 4 times the scale) and shows the van der Waals model's condensation below the critical temperature. It does not model freezing (CO₂ at 1 atm would be solid below 195 K).
+- **Real gas mode** uses 0.25 to 2.50 L (drawn at 4 times the scale) and shows the van der Waals model's condensation below the critical temperature. It does not model freezing (CO₂ at 1 atm would be solid below 195 K). Below a gas's triple point (CO₂ 216.58 K, Xe 161.40 K, Kr 115.78 K; the others are below the 100 K floor) real liquid cannot exist, so when the model condenses there the condensation note and the drawing's description add that real gas would be solid and the liquid is only the model's prediction.
 - **Hold pressure** places the piston by the ideal gas law rather than simulating a moving piston.
 - **Investigation wording** (data.js), especially "Kinetic energy is proportional to the kelvin temperature" and the statement that attractions soften the hits on the walls.
 - **Round**: 6 investigations, at least 2 gas laws, 1 kinetic molecular theory, 1 speed distribution and 1 mixture or real gas task.

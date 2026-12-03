@@ -1222,7 +1222,7 @@ test("redox-coach opens in Mexican Spanish and translates every step, feedback, 
   await expect(feedback).toHaveText("Junta las especies del mismo elemento que cambia. Si el número de oxidación aumenta, hay oxidación.");
   await noEnglish(page);
   await page.getByRole("button", {name:"Seleccionar el reactivo MnO4-", exact:true}).click();
-  await expect(feedback).toHaveText("Seleccionaste MnO4-. Elige un destino.");
+  await expect(feedback).toHaveText("Seleccionaste MnO₄⁻. Elige un destino.");
   await page.getByRole("button", {name:"Colocar la especie seleccionada en los reactivos de la reducción", exact:true}).click();
   await page.getByRole("button", {name:"Seleccionar el reactivo Fe2+", exact:true}).click();
   await page.getByRole("button", {name:"Colocar la especie seleccionada en los reactivos de la oxidación", exact:true}).click();
@@ -1284,7 +1284,7 @@ test("redox-coach opens in Mexican Spanish and translates every step, feedback, 
   await expect(feedback).toHaveText("Seleccionaste un término. Elige su pareja.");
   await expect(page.locator("#zsa-rx-stage")).toContainText("Seleccionaste un término. Elige su pareja o selecciónalo otra vez para quitar la selección.");
   await page.getByRole("button", {name:"5 e- a la derecha", exact:true}).click();
-  await expect(feedback).toHaveText("Cancelaste 5 e- de cada lado. Lo que sobra se queda en la ecuación.");
+  await expect(feedback).toHaveText("Cancelaste 5 e⁻ de cada lado. Lo que sobra se queda en la ecuación.");
   await check();
   await expect(heading).toHaveText("¡Lo lograste! Balanceaste la reacción.");
   await expect(feedback).toHaveText("Todo está correcto. ¡Balanceaste la reacción!");

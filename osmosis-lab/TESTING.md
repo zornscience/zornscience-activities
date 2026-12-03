@@ -1,6 +1,6 @@
 # Testing
 
-Version: 1.1.1
+Version: 1.1.2
 
 No build step. From the repository root:
 

@@ -1,6 +1,6 @@
 # Molar Mass Trap Lab checks
 
-Version: 1.3.0
+Version: 1.3.1
 
 Version 1.1.0 removed the on-screen notebook, predictions, debrief, notebook files and printout. Students record data on the printed lab worksheet. The shot station's stopwatch is a digital, event-timed display with no manual mode. The same version added the intro screen, the automatic wax settle, tilt-only shot trials with clickable rack tubes, and free choice of liquids in the mixing rack with a fixed 1.0 mL pipette and a 10 s real-time stand. Version 1.2.0 returned 1-octanol to the worksheet's 0.5 mL portion, labeled the intro's molar mass bars, drew mineral oil as a whole molecule with a repeating unit, moved **Start the lab** to the top of the intro, gave the intro its own getting-started instructions, replaced the wax and mixing counters with mini stopwatches, and made the fifth inversion set the tube upright on its own. Version 1.2.1 added a fixed upright height ruler with a dashed guide to the eye-level view, and made the wax and mixing settles redraw every frame. In 1.1.0 and 1.2.0 they redrew once per displayed second, which was 12 and 6 updates per second after the settles were compressed. Version 1.2.2 enlarged the eye-level view 2× with a 0 to 4 mm height ruler, and made each redraw write only changed attributes. A MutationObserver count fell from about 53 to 11 writes per frame during the wax settle and from about 7 to 3 during the shot fall. Version 1.3.0 added the Lab check (`?check=1`, prefix `MMLC`, registry id 42). The checks below describe the current build.
 

@@ -24,5 +24,13 @@
   }
   window.addEventListener("load", report);
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(report).observe(root);
+  else {
+    // Older browsers without ResizeObserver: measure again after a window resize or a change inside the activity (a
+    // lab check opening, a result appearing), at most every 100 ms, so an animation does not measure every frame.
+    var timer = null;
+    var soon = function () { if (timer === null) timer = setTimeout(function () { timer = null; report(); }, 100); };
+    window.addEventListener("resize", soon);
+    if (typeof MutationObserver !== "undefined") new MutationObserver(soon).observe(root, {subtree:true, childList:true, attributes:true, characterData:true});
+  }
   report();
 }());

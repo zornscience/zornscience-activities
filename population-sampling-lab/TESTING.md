@@ -1,6 +1,6 @@
 # Population Sampling Lab testing
 
-Version: 1.4.0
+Version: 1.4.1
 
 Run from the repository root:
 

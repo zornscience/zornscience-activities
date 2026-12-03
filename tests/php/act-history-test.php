@@ -387,6 +387,15 @@ check( 200 === status( $r ) && true === $r->data['saved'] && true === $r->data['
 check( $before + 1 === count( zsa_act_attempts( $code ) ) && $before + 1 === (int) zsa_act_find_code( $code )['attempts'], 'and recorded once' );
 check( 201 === status( save_to( $code, $pin, array_merge( $good, array( 'id' => 'resTwice567' ) ) ) ) && $before + 2 === count( zsa_act_attempts( $code ) ), 'another id is another attempt' );
 check( 400 === status( save_to( $code, $pin, array_merge( $good, array( 'id' => 'r!' ) ) ) ), 'refuses a bad result id' );
+// Saves for one code run one at a time under a named lock, so an overlapping retry cannot add a second row. While
+// another save holds it (and keeps it past the wait), this one is 503, a retryable answer, and records nothing.
+$save_lock = 'zsa_act_sv_' . substr( hash( 'sha256', $code ), 0, 32 );
+$GLOBALS['zsa_locks'][ $save_lock ] = true;
+$r = save_to( $code, $pin, array_merge( $good, array( 'id' => 'resLocked99' ) ) );
+check( 503 === status( $r ) && 'zsa_act_saving' === $r->code && $before + 2 === count( zsa_act_attempts( $code ) ) && $before + 2 === (int) zsa_act_find_code( $code )['attempts'], 'a save while another holds the code is 503 and records nothing' );
+unset( $GLOBALS['zsa_locks'][ $save_lock ] );
+$r = save_to( $code, $pin, array_merge( $good, array( 'id' => 'resTwice567' ) ) );
+check( 200 === status( $r ) && true === $r->data['again'] && array() === $GLOBALS['zsa_locks'], 'after it, a retry is found as saved, and the lock is released (also on an early answer)' );
 check( 201 === status( save_to( $code, $pin, $good ) ) && $before + 3 === count( zsa_act_attempts( $code ) ), 'a result without an id (an older page) saves as before' );
 // Leave the code's attempts as they were for the checks that follow.
 $GLOBALS['wpdb']->query( "DELETE FROM wp_zsa_act_attempts WHERE code = '$code' AND id IN (SELECT id FROM wp_zsa_act_attempts WHERE code = '$code' ORDER BY id DESC LIMIT 3)" );

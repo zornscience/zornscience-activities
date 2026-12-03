@@ -157,6 +157,10 @@ function browser(opts) {
   function fakeFetch(request) {
     var url = new URL(request.url || request);
     net.requests.push(url.href);
+    if (net.delay) return net.delay().then(function () { return answer(url); });
+    return answer(url);
+  }
+  function answer(url) {
     if (!net.online) return Promise.reject(new TypeError("Failed to fetch"));
     if (url.origin + "/" !== ORIGIN) return Promise.resolve(new Response("elsewhere"));
     var file = decodeURIComponent(url.pathname.slice(1));
@@ -353,7 +357,7 @@ test("an update refreshes the bundles this browser kept, then removes their old 
 test("an update that cannot refresh a lab keeps the old copy for offline use", async function () {
   var b = browser({pages: []});
   var old = "zsa-offline-pendulum-lab-0123456789abcdef";
-  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")]]));
+  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")], [ORIGIN + "zsa-offline-complete", new Response("")]]));
   b.net.body["pendulum-lab/lab.js"] = "mid-deploy";
   await b.install(); await b.activate();
   assert.ok(b.stores.has(old), "kept");
@@ -365,25 +369,75 @@ test("an update that cannot refresh a lab keeps the old copy for offline use", a
   assert.ok(marked(b, "pendulum-lab")); assert.ok(!b.stores.has(old));
 });
 
-// Audit finding J-02: the test above checks only the old page's HTML. The kept copy is useful offline only if the
-// old page's own scripts and its shared files load too. Today they do not (audit finding H-01: the old lab.js request
-// goes to the network and then reads only this release's caches), so this runs as a todo: it reports without failing
-// the suite. When H-01 is fixed, remove the todo option so it guards the fix.
-test("an update that cannot refresh a lab keeps a working old copy: its page, its scripts and its shared files", {todo: "fails until audit finding H-01 is fixed"}, async function () {
+// Audit findings H-01 and J-01: the kept old copy is useful offline only if the old page's own scripts and its own
+// shared files load too, from the release it was stored with, not this release's shared files. Its marker names the
+// old shared bundle, which stays while the old copy needs it.
+test("an update that cannot refresh a lab keeps a working old copy: its page, its scripts and its shared files", async function () {
   var b = browser({pages: []});
-  var old = "zsa-offline-pendulum-lab-0123456789abcdef", oldVersion = "0.0.1", page = "pendulum-lab/?lang=es";
+  var oldHash = "0123456789abcdef", oldShared = "fedcba9876543210";
+  var old = "zsa-offline-pendulum-lab-" + oldHash, sharedOld = "zsa-offline-shared-" + oldShared, oldVersion = "0.0.1", page = "pendulum-lab/?lang=es";
   b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")],
-    [ORIGIN + "pendulum-lab/lab.js", new Response("old lab script")], [ORIGIN + "zsa-offline-complete", new Response("")]]));
+    [ORIGIN + "pendulum-lab/lab.js", new Response("old lab script")], [ORIGIN + "zsa-offline-complete", new Response(oldShared)]]));
+  b.stores.set(sharedOld, new Map([[ORIGIN + "shared/zsa-base.css", new Response("old shared style")],
+    [ORIGIN + "shared/zsa-i18n.js", new Response("old shared script")], [ORIGIN + "zsa-offline-complete", new Response(oldShared)]]));
   b.net.body["pendulum-lab/lab.js"] = "mid-deploy";
   await b.install(); await b.activate();
-  assert.ok(b.stores.has(old), "kept");
+  assert.ok(b.stores.has(old), "the old lab is kept");
+  assert.ok(b.stores.has(sharedOld), "and so is the old shared bundle it needs");
+  assert.ok(marked(b, "shared"), "this release's shared bundle is stored as well");
   b.net.online = false;
   assert.equal(await (await b.request(page, "navigate")).text(), "old page");
   var script = await b.request("pendulum-lab/lab.js?v=" + oldVersion, "no-cors", page);
   assert.ok(!script.error, "the old page's lab.js loads offline: " + (script.error && script.error.message));
   assert.equal(await script.text(), "old lab script");
-  var shared = await b.request("shared/zsa-base.css?v=" + oldVersion, "no-cors", page);
-  assert.ok(!shared.error, "the old page's shared style sheet loads offline: " + (shared.error && shared.error.message));
+  var css = await b.request("shared/zsa-base.css?v=" + oldVersion, "no-cors", page);
+  assert.ok(!css.error, "the old page's shared style sheet loads offline: " + (css.error && css.error.message));
+  assert.equal(await css.text(), "old shared style", "from its own release, not this one");
+  // Even with a ?v= this release also uses, the old page gets its own release's shared script.
+  var known = table.shared.vers["shared/zsa-i18n.js"][0];
+  assert.equal(await (await b.request("shared/zsa-i18n.js?v=" + known, "no-cors", page)).text(), "old shared script");
+  // A file the old shared bundle never had comes from this release's copy rather than failing.
+  var font = await b.request("shared/fonts/InterVariable.woff2", "no-cors", page);
+  assert.equal(Buffer.from(await font.arrayBuffer()).compare(fs.readFileSync(path.join(ROOT, "shared/fonts/InterVariable.woff2"))), 0);
+  // Another lab stored whole for this release still gets this release's shared files.
+  b.net.online = true;
+  await b.request("hookes-law-lab/", "navigate");
+  b.net.online = false;
+  assert.equal(await (await b.request("shared/zsa-base.css?v=" + table.shared.vers["shared/zsa-base.css"][0], "no-cors", "hookes-law-lab/")).text(), read("shared/zsa-base.css"));
+  // Back online and fixed: the lab's next visit stores its new version, drops its old copy and the old shared bundle.
+  b.net.online = true; delete b.net.body["pendulum-lab/lab.js"];
+  await b.request("pendulum-lab/", "navigate");
+  assert.ok(marked(b, "pendulum-lab"));
+  assert.ok(!b.stores.has(old), "the old lab copy is gone");
+  assert.ok(!b.stores.has(sharedOld), "the old shared bundle is gone once nothing needs it");
+});
+
+test("an old shared bundle no kept copy names is removed, and an older empty marker pins nothing", async function () {
+  var b = browser({pages: []});
+  var old = "zsa-offline-pendulum-lab-0123456789abcdef", sharedOld = "zsa-offline-shared-fedcba9876543210";
+  // A copy stored before markers named their release: it is kept, but it cannot say which shared bundle it needs.
+  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")], [ORIGIN + "zsa-offline-complete", new Response("")]]));
+  b.stores.set(sharedOld, new Map([[ORIGIN + "shared/zsa-base.css", new Response("old shared style")], [ORIGIN + "zsa-offline-complete", new Response("")]]));
+  b.net.body["pendulum-lab/lab.js"] = "mid-deploy";
+  await b.install(); await b.activate();
+  assert.ok(b.stores.has(old));
+  assert.ok(!b.stores.has(sharedOld), "an old shared bundle nothing names goes on activate");
+  // A whole bundle carried over unchanged gets this release's shared hash in its marker.
+  assert.equal(await b.stores.get(cacheName("home")).get(ORIGIN + "zsa-offline-complete").clone().text(), table.shared.hash);
+});
+
+test("a bundle downloads a few files at a time, and one bad file stores nothing", async function () {
+  var b = browser({pages: []});
+  var inFlight = 0, most = 0;
+  b.net.delay = function () { inFlight++; most = Math.max(most, inFlight); return new Promise(function (r) { setTimeout(r, 1); }).then(function () { inFlight--; }); };
+  await b.install(); await b.activate();
+  await b.message("zsa-offline:store", "act/");
+  assert.ok(marked(b, "act"));
+  assert.ok(most > 1 && most <= 4, "at most four downloads at once (" + most + ")");
+  var file = Object.keys(table["act-question-generator"].files)[0];
+  b.net.body[file] = "// not this version";
+  await b.message("zsa-offline:store", "act-question-generator/");
+  assert.ok(!b.stores.has(cacheName("act-question-generator")), "no partial bundle");
 });
 
 test("in the repository (no table) the worker stores nothing and has no fetch listener, so the browser skips it", async function () {
@@ -406,8 +460,10 @@ test("the page script registers the worker at the site root, asks it to store th
     var listeners = [], shown = [];
     function element(tag) {
       var el = {tag: tag, children: [], attrs: {}, style: {}, listeners: {}, textContent: "",
-        setAttribute: function (k, v) { el.attrs[k] = v; }, appendChild: function (c) { el.children.push(c); c.parent = el; },
-        addEventListener: function (type, fn) { el.listeners[type] = fn; }, remove: function () { el.removed = true; }};
+        setAttribute: function (k, v) { el.attrs[k] = v; }, removeAttribute: function (k) { delete el.attrs[k]; },
+        appendChild: function (c) { el.children.push(c); c.parent = el; },
+        addEventListener: function (type, fn) { el.listeners[type] = fn; }, focus: function () { doc.activeElement = el; },
+        remove: function () { el.removed = true; if (el.parent) el.parent.children.splice(el.parent.children.indexOf(el), 1); }};
       return el;
     }
     doc.createElement = function (tag) { return element(tag); };
@@ -450,8 +506,32 @@ test("the page script registers the worker at the site root, asks it to store th
   assert.equal(box.attrs["data-state"], "failed");
   var retry = box.children.find(function (c) { return c.tag === "button"; });
   assert.ok(retry, "a retry button");
+  // Audit finding F-01: a keyboard user on Try again keeps focus on the same button while it saves and after a second
+  // failure; a click while saving asks nothing more.
+  retry.focus();
   retry.listeners.click();
   assert.deepEqual(failed.posted, ["zsa-offline:store", "zsa-offline:store"]);
+  assert.equal(retry.attrs["aria-disabled"], "true", "marked busy, not removed, while it saves");
+  assert.ok(!retry.removed && box.children.indexOf(retry) >= 0);
+  assert.equal(box.children[0].textContent, "Saving…");
+  retry.listeners.click();
+  assert.equal(failed.posted.length, 2, "no second request while one is pending");
+  failed.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: false}}); });
+  assert.equal(failed.shown.length, 1, "the same note");
+  assert.strictEqual(box.children.find(function (c) { return c.tag === "button"; }), retry, "the same button after a second failure");
+  assert.equal(retry.attrs["aria-disabled"], undefined);
+  assert.equal(failed.doc.activeElement, retry, "focus stays on it");
+  retry.listeners.click();
+  assert.equal(failed.posted.length, 3);
+  // The retry works while the button has focus: focus moves to the note, which now says so and stays until left.
+  failed.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: true}}); });
+  assert.ok(retry.removed);
+  assert.equal(failed.doc.activeElement, box);
+  assert.equal(box.tabIndex, -1);
+  assert.equal(box.children[0].textContent, "Ready offline");
+  assert.ok(!box.removed, "still shown while it has focus");
+  box.listeners.blur();
+  assert.ok(box.removed, "gone once focus leaves it");
   var good = run("es-MX");
   good.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: true}}); });
   assert.equal(good.shown[0].attrs["data-state"], "ready");

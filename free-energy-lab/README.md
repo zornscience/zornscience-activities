@@ -1,6 +1,8 @@
 # Free Energy Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
 Version 1.2.0 adds the Lab check. With `?check=1` a five-question Lab check opens below the Data table (entropy change from tables, Gibbs energy at 298 K, the crossover temperature, a catalyst and the barrier, from Gibbs energy to K) and gives a completion code (FRLC, registry id 31). Without `?check=1` it is a closed Lab check section and the rest of the lab is unchanged. English and Mexican Spanish. See "Lab check" below.
 

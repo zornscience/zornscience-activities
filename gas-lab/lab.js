@@ -317,7 +317,8 @@
       $("real-terms").textContent = "";
       $("real-why").textContent = ui.zBelow;
       condensed.hidden = false;
-      condensed.textContent = fill(ui.condensed, {tc: Math.round(real.Tc), gas: gasName(state.gases[0].gas), pct: Math.round(real.liquid * 100) + "%"});
+      condensed.textContent = fill(ui.condensed, {tc: Math.round(real.Tc), gas: gasName(state.gases[0].gas), pct: Math.round(real.liquid * 100) + "%"}) +
+        (real.belowTriple ? " " + fill(ui.belowTriple, {gas: gasName(state.gases[0].gas), tp: real.Ttriple.toFixed(1)}) : "");
     } else {
       condensed.hidden = true;
       $("real-terms").textContent = fill(ui.volumeEffect, {v: (real.volumeTerm - 1).toFixed(3)}) + ". " + fill(ui.attractionEffect, {v: real.attractionTerm.toFixed(3)}) + ".";
@@ -330,7 +331,10 @@
       return fill(ui.canvasDots, {count: sim.counts[i], gas: gasName(g.gas)}) + (mix ? " (" + ui.shapes[slotOf(i)] + ")" : "");
     });
     var text = fill(ui.canvasLabel, {V: state.V.toFixed(2).replace(/0$/, ""), what: what.join(", "), T: Math.round(state.T)});
-    if (sim.liquidCount) text += ui.canvasLiquid;
+    if (sim.liquidCount) {
+      var tp = state.mode === "real" ? phys.TRIPLE_T[state.gases[0].gas] : undefined;
+      text += tp !== undefined && state.T < tp ? fill(ui.canvasLiquidModel, {gas: gasName(state.gases[0].gas)}) : ui.canvasLiquid;
+    }
     canvas.setAttribute("aria-label", text);
   }
 

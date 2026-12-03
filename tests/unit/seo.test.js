@@ -14,7 +14,7 @@ function page(slug) { return read(path.join(slug, "index.html")); }
 // and the starter template (not published).
 var REDIRECTS = ["act-science", "ionic-formula-builder"];
 var folders = fs.readdirSync(ROOT, {withFileTypes: true}).filter(function (e) {
-  return e.isDirectory() && !/^(node_modules|templates|tests|test-results|\.)/.test(e.name) && fs.existsSync(path.join(ROOT, e.name, "index.html"));
+  return e.isDirectory() && !/^(node_modules|templates|tests|test-results|_site|\.)/.test(e.name) && fs.existsSync(path.join(ROOT, e.name, "index.html"));
 }).map(function (e) { return e.name; });
 
 test("every published page has an entry, and the pages, sitemap.xml and robots.txt are up to date", function () {

@@ -29,7 +29,7 @@
   if (!root) return;
   var lang = language(location.search), strings = {};
   api.lang = lang;
-  api.text = function (text, values) { return fill(lang === "es" && Object.hasOwn(strings, text) ? strings[text] : text, values || {}); };
+  api.text = function (text, values) { return fill(lang === "es" && Object.prototype.hasOwnProperty.call(strings, text) ? strings[text] : text, values || {}); };
   api.localize = function localize(value) {
     if (typeof value === "string") return api.text(value);
     if (Array.isArray(value)) return value.map(localize);

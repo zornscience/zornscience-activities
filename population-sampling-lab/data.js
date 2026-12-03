@@ -326,13 +326,13 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const value = node.textContent.trim();
-    if (Object.hasOwn(es, value) && !node.parentElement.closest("[data-zsa-about], noscript")) {
+    if (Object.prototype.hasOwnProperty.call(es, value) && !node.parentElement.closest("[data-zsa-about], noscript")) {
       staticCopy.push(() => { node.textContent = i18n.text(value); });
     }
   }
   for (const node of root.querySelectorAll("[aria-label]")) {
     const value = node.getAttribute("aria-label");
-    if (Object.hasOwn(es, value)) staticCopy.push(() => { node.setAttribute("aria-label", i18n.text(value)); });
+    if (Object.prototype.hasOwnProperty.call(es, value)) staticCopy.push(() => { node.setAttribute("aria-label", i18n.text(value)); });
   }
   content.translateStatic = () => staticCopy.forEach(translate => translate());
   if (i18n) i18n.configure({title: "Population Sampling Lab", es});

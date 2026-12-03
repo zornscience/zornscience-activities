@@ -270,3 +270,19 @@ test("the calibration constant is the same for every state in a mode", function 
   assert.deepEqual(m.counts, [100, 250]);
   assert.equal(m.n, 350);
 });
+
+test("below its triple point a condensed real gas is flagged as a model prediction (real CO2, Kr and Xe would be solid)", function () {
+  // CO2 at 100 K, 1 mol in 1 L: the van der Waals model condenses almost all of it, but CO2 has no liquid below 216.58 K.
+  var cold = phys.vdw("CO2", 1, 100, 1);
+  assert.equal(cold.condensed, true);
+  assert.equal(cold.belowTriple, true);
+  assert.equal(cold.Ttriple, 216.58);
+  // Above the triple point and below the critical point, the liquid is real liquid.
+  var warm = phys.vdw("CO2", 2, 250, 0.25);
+  assert.equal(warm.condensed, true);
+  assert.equal(warm.belowTriple, false);
+  // Xe at 200 K is above its triple point (161.40 K).
+  assert.equal(phys.vdw("Xe", 1, 200, 1).belowTriple, false);
+  assert.equal(phys.vdw("Xe", 1, 120, 1).belowTriple, true);
+  assert.equal(phys.TRIPLE_T.He, undefined);
+});

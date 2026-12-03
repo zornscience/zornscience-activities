@@ -1,6 +1,8 @@
 # Redox Half-Reaction Balancer Coach
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 writes formulas in two feedback lines the way the equation tiles draw them: selecting a tile says "MnO₄⁻ selected" and cancelling says "Cancelled 2 H₂O from each side", in English and Spanish, instead of the internal names MnO4- and H2O. The buttons' accessible names are unchanged.
 
 Version 1.2.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 

@@ -16,6 +16,10 @@
 //   Updates: a deploy changes this file's table, so the browser installs the new worker on the next online visit.
 //   It refreshes each bundle this browser has kept, then takes over and removes the old caches; the page open at
 //   that moment was already read from the old cache, so an update shows from the next visit (the cost of cache first).
+//   Old releases: a bundle whose refresh failed keeps its old cache, so its lab still opens offline. Its marker names
+//   the shared bundle of the release it belongs to, and that old shared cache is kept as long as such an old copy
+//   needs it, so the old page loads its own old scripts and its own old shared files, never a mix of two releases.
+//   Once the lab is refreshed, its old copy goes, and so does the old shared cache when nothing else needs it.
 // In the repository the table is null and the worker does nothing: it has no fetch listener, so the browser sends
 // every request straight to the network without waking it (the browser tests rely on this, so page.route sees every
 // request). tools/build-site.js writes the table into the published copy. The worker sends no cookies and never touches another origin (the ACT history calls to
@@ -27,7 +31,8 @@
   var NAME = /^zsa-offline-(.+)-([0-9a-f]{16})$/;
   var scope = new URL(self.registration.scope);
   var marker = new URL("zsa-offline-complete", scope).href; // stored last, so a bundle with it is whole
-  var index = {}, pending = {}, complete = {};
+  var index = {}, pending = {}, complete = {}, stamped = {};
+  var LIMIT = 4; // downloads in flight at once while a bundle is stored, so a slow connection is not flooded
   if (BUNDLES) Object.keys(BUNDLES).forEach(function (name) {
     Object.keys(BUNDLES[name].files).forEach(function (file) { (index[file] = index[file] || []).push(name); });
   });
@@ -62,15 +67,68 @@
       return has && caches.open(cn).then(function (cache) { return cache.match(marker); }).then(Boolean);
     }).then(function (ok) { if (ok) complete[name] = true; return ok; });
   }
-  // Older caches of a bundle (another hash), and caches of bundles the site no longer has.
+  // The marker's text: the hash of the shared bundle of the release that stored (or last confirmed) the bundle. An old
+  // copy kept after a failed refresh finds its own shared files by it. A marker from before this was written is empty.
+  function release() { return BUNDLES.shared.hash; }
+  // The shared hash a whole cache's marker names: "" when the cache is not whole or its marker is an older empty one.
+  function releaseOf(cn) {
+    return caches.has(cn).then(function (has) {
+      return has ? caches.open(cn).then(function (cache) { return cache.match(marker); }) : undefined;
+    }).then(function (hit) { return hit ? hit.text() : ""; }).then(function (text) { return /^[0-9a-f]{16}$/.test(text) ? text : ""; }, function () { return ""; });
+  }
+  // Whether a cache, of any release, is whole (has its marker).
+  function wholeCache(cn) {
+    return caches.has(cn).then(function (has) {
+      return has && caches.open(cn).then(function (cache) { return cache.match(marker); }).then(Boolean);
+    });
+  }
+  // Older caches of a bundle (another hash), and caches of bundles the site no longer has. keep(name) says whether a
+  // bundle's old caches may go (its new cache is whole). An old shared cache is different: it stays while a kept old
+  // copy of another bundle names it in its marker (that old page still needs its own shared files), and it goes,
+  // whatever keep says, once nothing names it and this release's shared cache is whole.
   function stale(keep) {
     return caches.keys().then(function (names) {
-      return Promise.all(names.map(function (cn) {
+      var drop = {}, pinned = {};
+      names.forEach(function (cn) {
         var m = cn.match(NAME);
-        if (!m || (BUNDLES[m[1]] && (m[2] === BUNDLES[m[1]].hash || !keep(m[1])))) return null;
-        return caches.delete(cn);
-      }));
+        if (!m || m[1] === "shared" || (BUNDLES[m[1]] && m[2] === BUNDLES[m[1]].hash)) return;
+        if (!BUNDLES[m[1]] || keep(m[1])) drop[cn] = true;
+      });
+      // The old copies that stay, and the shared release each one needs.
+      var kept = names.filter(function (cn) {
+        var m = cn.match(NAME);
+        return m && m[1] !== "shared" && BUNDLES[m[1]] && m[2] !== BUNDLES[m[1]].hash && !drop[cn];
+      });
+      return Promise.all(kept.map(function (cn) { return releaseOf(cn).then(function (h) { if (h) pinned[h] = true; }); })).then(function () {
+        return whole("shared");
+      }).then(function (sharedWhole) {
+        names.forEach(function (cn) {
+          var m = cn.match(NAME);
+          if (m && m[1] === "shared" && m[2] !== BUNDLES.shared.hash && !pinned[m[2]] && (sharedWhole || keep("shared"))) drop[cn] = true;
+        });
+        return Promise.all(Object.keys(drop).map(function (cn) { return caches.delete(cn); }));
+      });
     });
+  }
+
+  // Runs task on every item with at most LIMIT running at once, in order of start. Resolves with the results in the
+  // items' order; the first failure rejects, and no further task starts after it.
+  function pool(items, task) {
+    var results = new Array(items.length), next = 0, failed = false;
+    function run() {
+      if (failed || next >= items.length) return Promise.resolve();
+      var i = next++;
+      return task(items[i]).then(function (r) { results[i] = r; return run(); }, function (error) { failed = true; throw error; });
+    }
+    var runners = [];
+    for (var k = 0; k < Math.min(LIMIT, items.length); k++) runners.push(run());
+    return Promise.all(runners).then(function () { return results; });
+  }
+  // Writes this release's shared hash into a whole bundle's marker, once per worker.
+  function stamp(name) {
+    if (stamped[name]) return Promise.resolve();
+    stamped[name] = true;
+    return caches.open(cacheName(name)).then(function (cache) { return cache.put(marker, new Response(release())); }).then(null, function () {});
   }
 
   // Stores a bundle (once at a time). Resolves true when the bundle is whole, false when it could not be stored
@@ -82,8 +140,10 @@
     if (pending[name]) return pending[name];
     var cn = cacheName(name), files = BUNDLES[name].files;
     pending[name] = whole(name).then(function (done) {
-      if (done) return true;
-      return Promise.all(Object.keys(files).map(function (file) {
+      // Already whole (an unchanged bundle carried over from an earlier release): its marker now names this release's
+      // shared bundle, so if a later refresh fails, the copy kept is matched with the shared files it last ran with.
+      if (done) return stamp(name).then(function () { return true; });
+      return pool(Object.keys(files), function (file) {
         return fetch(new Request(address(file), {cache: "reload", credentials: "omit"})).then(function (res) {
           if (!res.ok || res.redirected) throw new Error(file + ": " + res.status);
           return res.clone().arrayBuffer().then(function (body) { return crypto.subtle.digest("SHA-256", body); }).then(function (digest) {
@@ -91,13 +151,13 @@
             return [file, res];
           });
         });
-      })).then(function (got) {
+      }).then(function (got) {
         return caches.open(cn).then(function (cache) {
           return Promise.all(got.map(function (g) { return cache.put(address(g[0]), g[1]); }))
-            .then(function () { return cache.put(marker, new Response("")); });
+            .then(function () { return cache.put(marker, new Response(release())); });
         });
       }).then(function () {
-        complete[name] = true;
+        complete[name] = true; stamped[name] = true;
         return true;
       }, function () {
         return caches.delete(cn).then(function () { return false; });
@@ -189,6 +249,49 @@
     }, Promise.resolve(undefined));
   }
 
+  // A file from any whole cache of this site, of any release: the fallback when the network fails. page is the file of
+  // the page that asked (or that is being opened), or null. A page whose bundle is not stored whole for this release
+  // but has an older whole copy kept (its refresh failed) is of that older release: its files come first from that
+  // copy and then from the shared cache its marker names, so it never runs old page code on this release's shared
+  // files. Then this release's stored copy, then any other whole cache (an older version is better than nothing).
+  function fallback(file, page) {
+    var name = page !== null && page !== undefined && BUNDLES[bundleOf(page)] ? bundleOf(page) : null;
+    var first = name ? whole(name).then(function (ours) {
+      if (ours) return [];
+      return caches.keys().then(function (names) {
+        var old = names.filter(function (cn) { var m = cn.match(NAME); return m && m[1] === name && m[2] !== BUNDLES[name].hash; });
+        return old.reduce(function (found, cn) {
+          return found.then(function (list) {
+            if (list.length) return list;
+            return releaseOf(cn).then(function (h) {
+              return wholeCache(cn).then(function (ok) { return ok ? (h ? [cn, PREFIX + "shared-" + h] : [cn]) : []; });
+            });
+          });
+        }, Promise.resolve([]));
+      });
+    }) : Promise.resolve([]);
+    function from(cn) {
+      return wholeCache(cn).then(function (ok) { return ok ? caches.open(cn).then(function (c) { return c.match(address(file)); }) : undefined; });
+    }
+    return first.then(function (list) {
+      return list.reduce(function (found, cn) { return found.then(function (hit) { return hit || from(cn); }); }, Promise.resolve(undefined));
+    }).then(function (hit) {
+      return hit || cached(file);
+    }).then(function (hit) {
+      if (hit) return hit;
+      return caches.keys().then(function (names) {
+        return names.filter(function (cn) { return NAME.test(cn); }).reduce(function (found, cn) {
+          return found.then(function (h) { return h || from(cn); });
+        }, Promise.resolve(undefined));
+      });
+    });
+  }
+  // The file of the page a request came from, or null when the worker cannot place it.
+  function pageOf(clientId) {
+    if (!clientId || !self.clients.get) return Promise.resolve(null);
+    return self.clients.get(clientId).then(function (client) { return client && client.url ? fileOf(client.url) : null; }, function () { return null; });
+  }
+
   if (BUNDLES) self.addEventListener("fetch", function (event) {
     var request = event.request;
     if (request.method !== "GET") return;
@@ -202,12 +305,12 @@
     }
     if (!index[file]) return;
     var asked = request.mode === "navigate" ? null : new URL(request.url).searchParams.get("v"), known = asked === null ? null : versionsOf(file);
-    // Not this release's copy: take it from the network, and use the stored one only when there is no connection.
-    function network() {
-      return fetch(request).catch(function (error) {
-        return cached(file).then(function (hit) { if (hit) return hit; throw error; });
-      });
+    // Offline, a stored copy is better than nothing: the one of the asking page's own release first (see fallback).
+    function rescue(error) {
+      return pageOf(event.clientId).then(function (page) { return fallback(file, page); }).then(function (hit) { if (hit) return hit; throw error; });
     }
+    // Not this release's copy: take it from the network, and use a stored one only when there is no connection.
+    function network() { return fetch(request).catch(rescue); }
     if (known && known.indexOf(asked) < 0) {
       event.respondWith(network());
       return;
@@ -215,19 +318,15 @@
     if (request.mode !== "navigate") {
       event.respondWith(pageStored(event.clientId).then(function (ours) {
         if (!ours) return network();
-        return cached(file).then(function (hit) {
-          return hit || fetch(request).catch(function (error) {
-            return caches.match(address(file)).then(function (old) { if (old) return old; throw error; });
-          });
-        });
+        return cached(file).then(function (hit) { return hit || fetch(request).catch(rescue); });
       }));
       return;
     }
     event.respondWith(cached(file).then(function (hit) {
       if (hit) return hit;
       return fetch(request).catch(function (error) {
-        // Offline, and this version is not stored: an older version is better than nothing.
-        return caches.match(address(file)).then(function (old) { if (old) return old; throw error; });
+        // Offline, and this version is not stored: an older whole copy of the page is better than nothing.
+        return fallback(file, file).then(function (old) { if (old) return old; throw error; });
       });
     }));
     // Opening a page stores its bundle (with shared and home) for next time, after the page has its answer.

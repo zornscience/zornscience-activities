@@ -20,7 +20,7 @@
 
   function t(key, values) {
     const table = data.I18N[lang];
-    let text = Object.hasOwn(table, key) ? table[key] : data.I18N.en[key];
+    let text = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : data.I18N.en[key];
     if (text === undefined) { console.error("fruit-fly-genetics-lab: missing text " + key); text = key; }
     return text.replace(/\{(\w+)\}/g, (match, name) => values && values[name] !== undefined ? String(values[name]) : match);
   }

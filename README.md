@@ -1,6 +1,6 @@
 # ZornScience Activities
 
-Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking, no outside requests. Each activity works offline after one online visit (see [Offline use](#offline-use)).
+Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking. The activities make no outside requests, with one opt-in exception: in ACT Practice, a student who enters a class code and PIN saves progress and scores (under that code, with no name) to the practice history on zornscience.org (see [wordpress/zornscience-act-history/README.md](wordpress/zornscience-act-history/README.md)). Each activity works offline after one online visit: the browser keeps a copy of the site's files in its cache storage on the device, and nothing about the student is stored (see [Offline use](#offline-use)).
 
 A full round ends with a completion code that students paste into Google Classroom; teachers check codes at `/check/`. See [TEACHERS.md](TEACHERS.md) for teachers and [shared/README.md](shared/README.md#completion-codes) for the code format.
 
@@ -39,21 +39,21 @@ ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction familie
 periodic-table/            Periodic Table reference, v1.3.3 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.2.4 (questions built from the periodic table's data; comparison cards and the trend drawn on the table)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
-act/                       ACT Practice, v1.11.5 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
-act-question-generator/    Standalone ACT question generator, v1.2.4 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
+act/                       ACT Practice, v1.11.7 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
+act-question-generator/    Standalone ACT question generator, v1.2.6 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
 wordpress/zornscience-act-history/  WordPress plugin for zornscience.org that stores ACT Practice scores under anonymous practice codes (not part of the static site)
 wordpress/zornscience-language/  WordPress plugin for zornscience.org that connects the Spanish pages under /es/ to their English twins: language toggle, Spanish menus and links, hreflang (not part of the static site)
 wordpress/zornscience-seo-head/  WordPress plugin for zornscience.org: VideoObject, the home page Organization and WebSite graph, a WebPage node on /es/, and a hreflang fallback (not part of the static site)
 wordpress/zornscience-learning-resource/  WordPress plugin for zornscience.org: LearningResource structured data and a By Nick Zorn byline on lessons, units and labs (not part of the static site)
 wordpress/zornscience-tutor/  WordPress plugin for zornscience.org: the tutor at /tutor/ (chemistry, physics, and biology; English and Spanish; photos; voice typing). Source imported from the handoff of the version running on the site (not part of the static site)
-test-policy-checker/       Test Policy Checker, v1.0.2 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
+test-policy-checker/       Test Policy Checker, v1.0.3 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.0.1 (compare up to 4 colleges: sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
 scientific-calculator/     Scientific Calculator Practice, v1.2.10 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
-virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.7 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
+virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.9 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
-polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.2 (English and Mexican Spanish)
-gas-lab/                   Gas Laws and KMT Lab, v1.2.2 (particle simulation, graphs and investigations)
+polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.3 (English and Mexican Spanish)
+gas-lab/                   Gas Laws and KMT Lab, v1.2.3 (particle simulation, graphs and investigations)
 stoichiometry-coach/       Stoichiometry Coach, v1.1.2 (conversion factor setups with unit cancellation)
 apchem-unit1-practice/     AP Chemistry Unit 1 Practice, v1.2.0 (48 original questions across topics 1.1 to 1.8, instant feedback, topic scores; English and Mexican Spanish)
 apchem-unit2-practice/     AP Chemistry Unit 2 Practice, v1.2.0 (42 original questions across topics 2.1 to 2.7, instant feedback, topic scores; English and Mexican Spanish)
@@ -82,50 +82,50 @@ qs-vectors-practice/  Vectors Practice, v1.2.0 (generated sets: scalars and vect
 atwood-machine/           The Atwood Machine, v1.2.1 (ideal pulley, adjustable masses and live vectors; optional Lab check with an ALC completion code; English and Mexican Spanish)
 physics-graphing-lab/      Physics Graphing Lab, v1.1.3 (a cart with linked position, velocity and acceleration graphs; English and Mexican Spanish)
 collision-carts/           Collision Carts, v1.2.1 (two carts on a track, elastic and inelastic collisions, live velocity and momentum vectors; optional Lab check with a CLC completion code; English and Mexican Spanish)
-ph-buffer-lab/             pH & Buffer Lab, v1.1.0 (a universal indicator beaker with ions on a log scale, drop by drop additions to water and a buffer side by side; pH exploration, buffer design, capacity experiments and challenges; English and Mexican Spanish)
+ph-buffer-lab/             pH & Buffer Lab, v1.2.1 (a universal indicator beaker with ions on a log scale, drop by drop additions to water and a buffer side by side; pH exploration, buffer design, capacity experiments and challenges; English and Mexican Spanish)
 titration-lab/             Virtual Titration Simulator, v1.3.0 (burette, indicators and a live pH curve for strong and weak acids and bases, and a Redox mode that titrates iron(II) with permanganate; English and Mexican Spanish)
 kinetics-lab/              Kinetics and Collision Theory Sandbox, v1.2.1 (colliding particles, temperature, concentration, activation energy and a catalyst, with a live concentration graph)
-redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.2 (manual phase-by-phase balancing in acidic and basic media; English and Mexican Spanish)
+redox-coach/              Redox Half-Reaction Balancer Coach, v1.2.3 (manual phase-by-phase balancing in acidic and basic media; English and Mexican Spanish)
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)
 projectile-lab/             Projectile Motion Vector Lab, v1.2.1 (a cannon with live velocity, component and acceleration vectors, snapshots and a velocity components graph; English and Mexican Spanish)
 circuit-builder/           Circuit Builder, v1.1.5 (drag batteries, wires, resistors, switches and bulbs onto a board; a multimeter probes voltage and current, and bulbs glow by their power; English and Mexican Spanish)
 beers-law-lab/             Beer's Law Spectrophotometer Lab, v1.2.1 (zero with a blank, measure standards for a calibration curve, then calculate the concentration of a random unknown)
 equilibrium-lab/          Equilibrium Sandbox, v1.4.2 (Le Chatelier stresses, Kc/Qc and live concentration graphs)
-calorimetry-lab/          Calorimetry & Enthalpy Lab, v1.3.3 (heated-metal and neutralization calorimetry)
-reaction-energy-lab/      Reaction Energy Lab, v1.1.1 (a ball that rides the energy diagram, bonds breaking and forming, a flask with a thermometer on the heating curve; energy diagrams, phase changes, reaction enthalpy, bonds, formation and Hess; English and Mexican Spanish)
-free-energy-lab/          Free Energy Lab, v1.1.0 (a phase chamber from solid to gas with temperature, a shaded ΔG versus T chart and a ΔG° to K mixture view; entropy, Gibbs free energy, temperature, K, kinetic control, dissolving and coupling; English and Mexican Spanish)
+calorimetry-lab/          Calorimetry & Enthalpy Lab, v1.4.0 (heated-metal and neutralization calorimetry)
+reaction-energy-lab/      Reaction Energy Lab, v1.2.1 (a ball that rides the energy diagram, bonds breaking and forming, a flask with a thermometer on the heating curve; energy diagrams, phase changes, reaction enthalpy, bonds, formation and Hess; English and Mexican Spanish)
+free-energy-lab/          Free Energy Lab, v1.2.1 (a phase chamber from solid to gas with temperature, a shaded ΔG versus T chart and a ΔG° to K mixture view; entropy, Gibbs free energy, temperature, K, kinetic control, dissolving and coupling; English and Mexican Spanish)
 chemical-bonding-lab/      Chemical Bonding Lab, v1.3.0 (five unknown solids tested for appearance, conductivity, melting and melting point, solubility and malleability; English and Mexican Spanish)
-molar-mass-trap-lab/       The Molar Mass Trap Lab, v1.2.2 (wax paper, steel shot and five mixtures, with data recorded on the lab worksheet; English and Mexican Spanish)
-nuclear-stability/         Nuclear Stability Model, v1.0.0 (add and remove protons and neutrons; stable, radioactive or a new element; band of stability chart for Z = 1 to 20; six challenges; English and Mexican Spanish)
+molar-mass-trap-lab/       The Molar Mass Trap Lab, v1.3.1 (wax paper, steel shot and five mixtures, with data recorded on the lab worksheet; English and Mexican Spanish)
+nuclear-stability/         Nuclear Stability Model, v1.1.0 (add and remove protons and neutrons; stable, radioactive or a new element; band of stability chart for Z = 1 to 20; six challenges; English and Mexican Spanish)
 freezing-point-lab/        Freezing Point Depression Lab, v1.0.0 (cool pure water and the same moles of sucrose, NaCl and CaCl2 in an ice and salt bath, read each freezing point from a cooling curve with supercooling, find each drop and the particles per formula unit, and conclude that the drop follows the number of dissolved particles; English and Mexican Spanish)
 mixture-sorting-lab/       Mixture Sorting Lab, v1.0.0 (six unknown mixtures, two solutions, two colloids and two suspensions: let each stand, filter it and shine a light through it, sort it by particle size, then coagulate milk with vinegar; English and Mexican Spanish)
-isotope-lab/               Isotope Sorting Lab, v1.0.0 (weigh about 100 atoms of a made-up element, sort them into three isotope bins, then percent abundance and the weighted average step by step, bigger samples and reflection; English and Mexican Spanish)
+isotope-lab/               Isotope Sorting Lab, v1.1.0 (weigh about 100 atoms of a made-up element, sort them into three isotope bins, then percent abundance and the weighted average step by step, bigger samples and reflection; English and Mexican Spanish)
 crucible-oxide-lab/        Crucible Oxide Lab, v1.0.0 (two modes: burn magnesium ribbon once for the formula of an ionic compound, or heat magnesium or tin to constant mass for an empirical formula; oxygen by difference, mole ratio and formula checks, an optional lid error with white smoke, and a Lab check with a completion code (COLC); English and Mexican Spanish)
-metals-lab/                Metals, Nonmetals & Metalloids Lab, v1.1.4 (classify three unknown solids from physical and chemical evidence; English and Mexican Spanish)
+metals-lab/                Metals, Nonmetals & Metalloids Lab, v1.2.0 (classify three unknown solids from physical and chemical evidence; English and Mexican Spanish)
 iodine-clock-lab/          Iodine Clock Lab, v1.2.1 (concentration and temperature trials with a timed blue endpoint and a 20-second challenge; English and Mexican Spanish)
-fruit-fly-genetics-lab/    Genetics Lab: Crossing Fruit Flies, v1.0.1 (grade 9 Biology, Punnett squares by drag, tap or keyboard, seeded offspring at 8, 40 and 200, F1 to F2, test crosses on mystery parents, check questions, optional dihybrid, tab-separated data copy; Spanish written, toggle off until proofread)
-osmosis-lab/               Osmosis: Potato Cores in Sucrose Solutions, v1.1.1 (grade 9 Biology, seeded masses and noise, blotting, three trials, graphing to the isotonic point, membrane zoom and tab-separated data copy; Spanish written, toggle off until proofread)
-population-sampling-lab/   Population Sampling Lab, v1.0.0 (grade 9 Biology, seeded quadrats, mark and recapture, sampling bias and worksheet tables; English and Mexican Spanish)
-enzyme-lab/                Enzyme Activity Lab, v1.0.1 (grade 9 Biology, catalase fair tests of temperature or pH, ruler measurement, graphing an optimum, active site zoom; Spanish drafted, hidden until proofread)
+fruit-fly-genetics-lab/    Genetics Lab: Crossing Fruit Flies, v1.1.1 (grade 9 Biology, Punnett squares by drag, tap or keyboard, seeded offspring at 8, 40 and 200, F1 to F2, test crosses on mystery parents, check questions, optional dihybrid, tab-separated data copy; English and Mexican Spanish)
+osmosis-lab/               Osmosis: Potato Cores in Sucrose Solutions, v1.1.2 (grade 9 Biology, seeded masses and noise, blotting, three trials, graphing to the isotonic point, membrane zoom and tab-separated data copy; English and Mexican Spanish)
+population-sampling-lab/   Population Sampling Lab, v1.4.1 (grade 9 Biology, seeded quadrats, mark and recapture, sampling bias and worksheet tables; English and Mexican Spanish)
+enzyme-lab/                Enzyme Activity Lab, v1.1.1 (grade 9 Biology, catalase fair tests of temperature or pH, ruler measurement, graphing an optimum, active site zoom; English and Mexican Spanish)
 mitosis-lab/               Mitosis Detective: Inside an Onion Root Tip, v1.0.2 (grade 9 Biology, root zones, a focusing microscope, seeded cell tallies, percents to minutes, cycle wheel and copied data; English, Mexican Spanish written but hidden until proofread)
 btb-carbon-cycle-lab/      BTB Carbon Cycle Lab, v1.0.1 (grade 9 Biology, spinach and bromothymol blue in light, dark and control tubes over 24 hours; English and Mexican Spanish)
 alka-seltzer-reaction-lab/ The Alka-Seltzer Reaction, v1.0.0 (grade 9 Biology, three tablet preparations, manual timing and BTB observations recorded on the lab worksheet; English and Mexican Spanish)
-natural-selection-lab/     Natural Selection Lab, v1.0.0 (grade 9 Biology, beetle generations, camouflage, environmental change and variation; English and Mexican Spanish)
+natural-selection-lab/     Natural Selection Lab, v1.1.0 (grade 9 Biology, beetle generations, camouflage, environmental change and variation; English and Mexican Spanish)
 leaf-disk-lab/             Leaf Disk Lab, v1.1.1 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; English and Mexican Spanish)
-yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.0.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; Mexican Spanish written, hidden until proofread)
+yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.1.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; English and Mexican Spanish)
 net-ionic-lab/             Net Ionic Reactions Lab, v1.2.1 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
 flame-test-lab/            Virtual Flame Test Lab, v1.2.1 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
-gravimetric-lab/           Gravimetric Analysis, v1.1.3 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
-electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.4.3 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)
-equilibrium-k-lab/         Equilibrium Constant Lab, v1.1.0 (a reaction vessel whose particles convert as the run plays, a Q versus K balance, K expressions, Q versus K, ICE and RICE tables, K rules, Ksp and the common-ion effect; English and Mexican Spanish)
-solutions-lab/             Solutions Lab, v1.2.0 (make solutions in a volumetric flask, serial dilutions and solubility curves with supersaturation and a seed crystal; English and Mexican Spanish)
+gravimetric-lab/           Gravimetric Analysis, v1.2.1 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
+electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.5.1 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)
+equilibrium-k-lab/         Equilibrium Constant Lab, v1.2.1 (a reaction vessel whose particles convert as the run plays, a Q versus K balance, K expressions, Q versus K, ICE and RICE tables, K rules, Ksp and the common-ion effect; English and Mexican Spanish)
+solutions-lab/             Solutions Lab, v1.2.1 (make solutions in a volumetric flask, serial dilutions and solubility curves with supersaturation and a seed crystal; English and Mexican Spanish)
 faraday-lab/               Faraday’s Law · Magnet Drop, v1.2.4 (realistic tube apparatus, free-fall comparison, eddy currents, induced fields, pause and slow motion; no data recording; English and Mexican Spanish)
 equipotential-lab/         Equipotential & Electric Field Mapping, v1.2.3 (point charges, a voltage probe, equipotential lines and field vectors; English and Mexican Spanish)
 standing-waves-lab/        Standing Waves on a String, v1.2.1 (oscillator harmonics, string tension, strobe and ruler for node spacing; English and Mexican Spanish)
-snells-law-lab/            Snell’s Law & Refraction, v1.1.3 (laser through optical blocks, snapping protractor and total internal reflection; English and Mexican Spanish)
+snells-law-lab/            Snell’s Law & Refraction, v1.2.0 (laser through optical blocks, snapping protractor and total internal reflection; English and Mexican Spanish)
 hookes-law-lab/            Hooke’s Law & Harmonic Motion, v1.3.2 (slotted masses on a spring, ruler extension and a live position graph; optional Lab check with an HLC completion code; English and Mexican Spanish)
 pendulum-lab/              The Simple Pendulum, v1.3.1 (mass, length and gravity on Earth, the Moon and Jupiter, with energy exchange; optional Lab check with a PLC completion code; English and Mexican Spanish)
-inclined-plane/            Inclined Plane & Friction, v1.2.2 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
+inclined-plane/            Inclined Plane & Friction, v1.2.4 (raise a ramp until the block slips, static and kinetic friction, live free body diagram; optional Lab check with an ILC completion code; English and Mexican Spanish)
 equilibrium-thermo-lab/   Compatibility chooser with a card for each of the two standalone labs, v1.2.0 (English and Mexican Spanish)
 check/                     completion code checker for teachers, v1.2.16 (linked under "For teachers")
 TEACHERS.md                assigning activities in Google Classroom and checking completion codes
@@ -164,7 +164,8 @@ How it stays correct:
 - `tools/build-site.js` writes the bundle table (each file's SHA-256 start, and a hash per bundle) into the published `sw.js`, so nothing is kept up to date by hand. In the repository the table is `null` and the worker does nothing.
 - A download that does not match its sum is not stored, so a deploy still spreading never leaves a mixed version in the cache.
 - A page and the files it loads are of one release. A page's files (its own and the shared ones) come from the cache only when that page's bundle is stored whole for the worker's release; a page that came from the network, perhaps from a deploy newer than the worker, gets its files from the network too (and the stored copy only offline). The worker also sends a `?v=` its release never uses to the network, but that alone misses most deploys: `?v=` is each activity's own version, so a shared file is asked for with many values and an activity's next version is usually one of them.
-- A deploy changes `sw.js`, so the browser installs the new worker on the next online visit. It refreshes each bundle the browser had kept (only changed bundles download again) and then removes the old caches. Cache first means the page open at that moment came from the old cache, so a change shows from the following visit.
+- A deploy changes `sw.js`, so the browser installs the new worker on the next online visit. It refreshes each bundle the browser had kept (only changed bundles download again, at most four files at a time) and then removes the old caches. Cache first means the page open at that moment came from the old cache, so a change shows from the following visit.
+- A bundle whose refresh fails keeps its old copy, so that lab still opens offline. Each bundle's completion marker names the shared bundle of its release, and that old shared bundle is kept while such an old copy needs it, so the old page loads its own scripts and its own shared files, never a mix of two releases. When the lab is next stored, its old copy and the old shared bundle go.
 - The worker never touches another origin, so the ACT practice history calls to zornscience.org pass straight through.
 - A page shown in a frame (embedded in a zornscience.org lesson, `?embed=1`) does not register the worker: it could only work offline if the host page did, and browsers keep a framed site's storage separate.
 
@@ -172,7 +173,16 @@ To turn offline use off, publish an `sw.js` whose install calls `self.registrati
 
 ## Adding an activity
 
-Every activity runs on the shared engine in `shared/zsa-engine.js`. A new activity is a folder named with the activity slug, holding a data file, a small script with its steps and misconception rules, a stylesheet for its strip, and README.md and TESTING.md. Start from `templates/starter/` and follow [shared/README.md](shared/README.md). Classes specific to an activity are prefixed `zsa-<code>-`; shared classes are `zsa-`. Changes to `shared/` affect every activity and need the full test suite and the parity check. Bump the version in the activity's meta tag and asset query strings on every change. Every activity page also needs an entry in `tools/about-data.js` (its intro and related lessons); then run `node tools/build-about.js` (see [shared/README.md](shared/README.md#about-this-activity)). It also needs an entry in `tools/seo-pages.js` (an English description and, if it has Spanish, a Mexican Spanish one, each 110 to 160 characters); then run `node tools/build-seo.js`, which writes its canonical and hreflang links and adds it to `sitemap.xml`.
+A new activity is a folder named with the activity slug, with its own README.md and TESTING.md. Activities come in four families, each with its own shared code; start from the one that matches:
+
+| Family | Examples | Shared code | Start from |
+| --- | --- | --- | --- |
+| Step trainers | `ion-charge-trainer`, `lewis-vsepr`, `periodic-trends` | `shared/zsa-engine.js` (steps, misconception rules, rounds, completion codes), `zsa-track.js` | `templates/starter/` and [shared/README.md](shared/README.md#making-a-new-activity) |
+| Question-set practice | `apchem-unit1-practice` to `apchem-unit9-practice`, the `qs-*-practice` sets | `shared/zsa-practice.js` and `zsa-practice-model.js` (a bank in `data.js`, or a `generate` function for generated sets); `node tools/build-practice.js` writes the start cards | [Question-set practice engine](shared/README.md#question-set-practice-engine) |
+| Virtual labs | `pendulum-lab`, `titration-lab`, `gas-lab`, the seeded Biology labs | each lab's own `lab.js` and model, with `zsa-lab-a11y.css`, `zsa-labcheck.js` for a Lab check, and `zsa-labkit.js` for the seeded Biology labs' shared pieces | the nearest existing lab, and [Reusable lab checks](shared/README.md#reusable-lab-checks) |
+| Tools and references | `periodic-table`, `scientific-calculator`, `check`, `act` | their own scripts, with `zsa-i18n.js`, `zsa-header.js` and `zsa-embed.js` | the nearest existing tool |
+
+Every family shares the same page rules: [Activity headers](shared/README.md#activity-headers), [Activity languages](shared/README.md#activity-languages) (English and Mexican Spanish, registered in `shared/zsa-locales.js`), the [House rules](shared/README.md#house-rules), the offline script and manifest link (`node tools/build-offline.js`), and `zsa-embed.js` for lesson frames. Classes specific to an activity are prefixed `zsa-<code>-`; shared classes are `zsa-`. Changes to `shared/` affect every activity and need the full test suite and the parity check. Bump the version in the activity's meta tag and asset query strings on every change. Every activity page also needs an entry in `tools/about-data.js` (its intro and related lessons); then run `node tools/build-about.js` (see [shared/README.md](shared/README.md#about-this-activity)). It also needs an entry in `tools/seo-pages.js` (an English description and, if it has Spanish, a Mexican Spanish one, each 110 to 160 characters); then run `node tools/build-seo.js`, which writes its canonical and hreflang links and adds it to `sitemap.xml`.
 
 ## Tests
 

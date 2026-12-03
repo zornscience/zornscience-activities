@@ -16,7 +16,7 @@
     "act-question-generator": "en"
   };
   function slug(href) { return String(href).replace(/[?#].*$/, "").replace(/^\.?\//, "").replace(/\/+$/, ""); }
-  function status(href) { return Object.hasOwn(NOT_PUBLISHED, slug(href)) ? NOT_PUBLISHED[slug(href)] : "es"; }
+  function status(href) { return Object.prototype.hasOwnProperty.call(NOT_PUBLISHED, slug(href)) ? NOT_PUBLISHED[slug(href)] : "es"; }
   // Link for the Spanish page of an activity, or the plain link when there is no published Spanish.
   function link(href, lang) {
     if (lang !== "es" || status(href) !== "es") return href;

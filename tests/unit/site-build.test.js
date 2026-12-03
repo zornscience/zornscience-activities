@@ -22,9 +22,11 @@ test("answer keys, briefs, notes, tests, tools, plugins and build inputs are not
   assert.deepEqual(leaks, []);
 });
 
-test("no lab check answer key is tracked anywhere in the repository", function () {
-  // The keys were removed from the whole history on Nov 30, 2026, because the repository is public. A key added again,
-  // or brought back by merging a branch made before the rewrite, fails here.
+test("no answer key PDF (a file named *-key*.pdf) is tracked anywhere in the repository", function () {
+  // The key PDFs were removed from the whole history on Nov 30, 2026, because the repository is public. A key PDF added
+  // again, or brought back by merging a branch made before the rewrite, fails here. This checks file names only: the
+  // Markdown lab check briefs in claude/ still name each keyed choice (audit finding D-01), and nothing here reads
+  // file contents.
   var tracked = require("child_process").execFileSync("git", ["ls-files", "-z"], {cwd: path.join(__dirname, "../.."), encoding: "utf8"})
     .split("\0").filter(Boolean);
   assert.deepEqual(tracked.filter(function (f) { return /-key[^/]*\.pdf$/i.test(f); }), []);

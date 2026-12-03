@@ -168,6 +168,8 @@ for (const lang of ["en", "es"]) {
     await expect(lc(page).locator(".zsa-labcheck-completion")).toContainText(t.score(3));
     const code = await lc(page).locator(".zsa-labcheck-code").inputValue();
     expect(code).toMatch(/^BLC-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]$/);
+    // Audit finding F-02: the field's description spells the code one character at a time for a screen reader.
+    await expect(lc(page).locator(".zsa-labcheck-code")).toHaveAccessibleDescription(codes.spoken(code));
     const d = codes.decode(code, 8191);
     expect(d.status).toBe("valid");
     expect(d.activity.id).toBe(32);

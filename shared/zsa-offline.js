@@ -23,14 +23,25 @@
   }
   // The worker says whether this page's bundle is whole. "Ready offline" shows for a few seconds; a failed save stays,
   // with a button to try again, because a student who opened the lab once expects it to work without a connection.
+  // Keyboard focus is never dropped: the Try again button is one element for as long as the note shows a failure,
+  // marked aria-disabled (still focusable) while the worker tries again, so a second failure leaves focus where it
+  // was. When a retry succeeds while the button has focus, focus moves to the note itself (it now says "Ready
+  // offline"), and the note stays until focus leaves it, rather than vanishing from under the student.
   var NOTE_CSS = [
     ".zsa-offline-note { position: fixed; left: 12px; bottom: 12px; z-index: 2147483000; max-width: min(92vw, 360px); padding: 8px 12px; border: 1px solid #14213d; border-radius: 8px; background: #fff; color: #14213d; font: 14px/1.4 system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }",
+    ".zsa-offline-note:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }",
     ".zsa-offline-note button { margin-left: 10px; padding: 4px 10px; border: 1px solid #14213d; border-radius: 6px; background: #fff; color: #14213d; font: inherit; cursor: pointer; }",
+    ".zsa-offline-note button[aria-disabled=\"true\"] { opacity: .6; cursor: progress; }",
     ".zsa-offline-note button:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }",
     "@media print { .zsa-offline-note { display: none; } }"
   ].join("\n");
-  var note = null, hideTimer = 0, worker = null, styled = false;
+  var note = null, text = null, retry = null, saving = false, hideTimer = 0, worker = null, styled = false;
   function es() { return /^es\b/.test(document.documentElement.lang); }
+  function hide() {
+    clearTimeout(hideTimer);
+    if (note) note.remove();
+    note = text = retry = null; saving = false;
+  }
   function say(ok) {
     clearTimeout(hideTimer);
     if (!note) {
@@ -46,20 +57,41 @@
           styled = true;
         } catch (e) { /* a browser without constructed stylesheets shows the note unstyled */ }
       }
+      text = document.createElement("span");
+      note.appendChild(text);
       document.body.appendChild(note);
     }
-    note.textContent = "";
+    saving = false;
     note.setAttribute("data-state", ok ? "ready" : "failed");
-    var text = document.createElement("span");
     text.textContent = ok ? (es() ? "Listo sin conexión" : "Ready offline")
       : (es() ? "No se pudo guardar esta página para usarla sin conexión." : "This page could not be saved for offline use.");
-    note.appendChild(text);
-    if (ok) { hideTimer = setTimeout(function () { if (note) { note.remove(); note = null; } }, 5000); return; }
-    var retry = document.createElement("button");
-    retry.type = "button";
+    if (ok) {
+      var focused = retry !== null && document.activeElement === retry;
+      if (retry) { retry.remove(); retry = null; }
+      if (focused && note.focus) {
+        var shown = note;
+        note.tabIndex = -1;
+        note.addEventListener("blur", function () { if (note === shown) hide(); });
+        note.focus();
+        return;
+      }
+      hideTimer = setTimeout(hide, 5000);
+      return;
+    }
+    if (!retry) {
+      retry = document.createElement("button");
+      retry.type = "button";
+      retry.addEventListener("click", function () {
+        if (!worker || saving) return;
+        saving = true;
+        retry.setAttribute("aria-disabled", "true");
+        text.textContent = es() ? "Guardando…" : "Saving…";
+        worker.postMessage("zsa-offline:store");
+      });
+      note.appendChild(retry);
+    }
+    retry.removeAttribute("aria-disabled");
     retry.textContent = es() ? "Reintentar" : "Try again";
-    retry.addEventListener("click", function () { if (worker) { text.textContent = es() ? "Guardando…" : "Saving…"; retry.remove(); worker.postMessage("zsa-offline:store"); } });
-    note.appendChild(retry);
   }
   navigator.serviceWorker.addEventListener("message", function (event) {
     if (event.data && event.data.type === "zsa-offline:status" && document.body) say(!!event.data.ok);

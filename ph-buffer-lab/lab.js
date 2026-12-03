@@ -19,13 +19,13 @@
   function concentration(id){var c=cval(id);$(id).setAttribute('aria-valuetext',sci(c)+' M');$(id+'-value').textContent=sci(c)+' M';return c;}
   var params=new URLSearchParams(location.search), modes=['explore','buffer','stress','challenge'];
   var mode=modes.indexOf(params.get('mode'))>=0?params.get('mode'):'explore';
-  var pair=Object.hasOwn(M.PAIRS,params.get('pair'))?params.get('pair'):'acetate';
+  var pair=Object.prototype.hasOwnProperty.call(M.PAIRS,params.get('pair'))?params.get('pair'):'acetate';
   var acidML=0,baseML=0,points=[];
   var soluteTypes={'strong-acid':'strong acid','strong-base':'strong base','weak-acid':'weak acid','weak-base':'weak base'};
   Object.keys(M.SOLUTES).forEach(function(id){var s=M.SOLUTES[id];option($('solute'),id,t('{name}, {formula} ({kind})',{name:t(s.name),formula:s.formula,kind:t(soluteTypes[s.type])}));});
   ['builder-pair','stress-pair','challenge-pair'].forEach(function(el){Object.keys(M.PAIRS).forEach(function(id){var p=M.PAIRS[id];option($(el),id,p.acid+' / '+p.base+' (pKa '+f(p.pKa)+')');});$(el).value=pair;});
   M.INDICATORS.forEach(function(ind){option($('indicator'),ind.id,t(ind.name));$('indicator-list').appendChild(node('li',t('{name}: pKa {pKa}, {acid} to {base}.',{name:t(ind.name),pKa:f(ind.pKa),acid:t(ind.acid),base:t(ind.base)})));});
-  if(Object.hasOwn(M.SOLUTES,params.get('solute')))$('solute').value=params.get('solute');
+  if(Object.prototype.hasOwnProperty.call(M.SOLUTES,params.get('solute')))$('solute').value=params.get('solute');
   function preset(name,id,min,max){var v=Number(params.get(name));if(params.has(name)&&Number.isFinite(v)&&v>=min&&v<=max)$(id).value=Math.log10(v);}
   preset('concentration','concentration',1e-7,1);preset('ha','ha',.001,1);preset('a','a',.001,1);preset('capacity','capacity',.01,1);
   if(params.get('method')==='1')$('method-toggle').checked=true;
