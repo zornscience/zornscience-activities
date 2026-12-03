@@ -8,7 +8,8 @@
   // line spectrum on a scale from 400 to 700 nm. The lines are the brightest visible lines of each gas, rounded to the
   // nearest nanometer, and match the Chemistry lesson Emission Spectra: hydrogen 410, 434, 486, 656; helium 447, 471,
   // 492, 502, 588, 668; mercury 405, 436, 546, 577, 579; sodium the yellow pair near 589 (drawn as a pair, read as
-  // 589). Neon has many red and orange lines; the nine brightest that are at least 5 nm apart are kept.
+  // 589). Neon has dozens of visible lines; nine strong ones at least 5 nm apart are kept (all are strong Ne I lines in the NIST
+  // Handbook of Basic Atomic Spectroscopic Data, rounded; 633 stands for the 632.8 and 633.4 nm pair).
   // Unknown A is one of the five gases. Unknown B is a mix of two of the other four, so knowing A does not give B away.
   //
   // Light equations as in the lesson: c = λν and E = hν, with c = 2.998 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s, and every

@@ -132,7 +132,7 @@ test("the registry matches the activities and their round summaries", function (
     [44, "COLC", "crucible-oxide-lab"],
     [45, "TRLC", "titration-lab"],
     [46, "CCLC", "reaction-energy-lab"],
-    [48, "GDLC", "gas-discharge-lab"]
+    [52, "GDLC", "gas-discharge-lab"]
   ]);
 });
 

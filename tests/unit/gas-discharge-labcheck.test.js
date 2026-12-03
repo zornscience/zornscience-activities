@@ -1,5 +1,5 @@
 // The Gas Discharge Tube Lab check (gas-discharge-lab/labcheck.js): every gas, line and energy, resolved from the lab's
-// model and checked against run 2026; the question data; the GDLC registry entry (id 48) and every first-try pattern;
+// model and checked against run 2026; the question data; the GDLC registry entry (id 52) and every first-try pattern;
 // the lab's wiring; and Spanish.
 "use strict";
 const test = require("node:test"), assert = require("node:assert/strict");
@@ -121,12 +121,12 @@ test("Spanish has every Lab check string, with the same {slots}; the shared labe
   for (const s of Object.values(check.labels)) assert.equal(ES[s], calorimetry.copy.es[s], s);
 });
 
-test("the GDLC entry is id 48 and all 32 first-try patterns with Show me counts round-trip through the teacher checker", () => {
+test("the GDLC entry is id 52 and all 32 first-try patterns with Show me counts round-trip through the teacher checker", () => {
   const spec = codes.activity("GDLC");
-  assert.equal(spec.id, 48); assert.equal(spec.slug, "gas-discharge-lab"); assert.equal(spec.setting, "Lab check");
+  assert.equal(spec.id, 52); assert.equal(spec.slug, "gas-discharge-lab"); assert.equal(spec.setting, "Lab check");
   assert.equal(spec.name, "Gas Discharge Tube Lab"); assert.equal(spec.maxItems, 5);
   assert.equal(codes.activity("gas-discharge-lab").prefix, "GDLC");
-  assert.equal(codes.activity(48).prefix, "GDLC");
+  assert.equal(codes.activity(52).prefix, "GDLC");
   assert.deepEqual(spec.stats, check.questions.map(x => [x.id, x.title]));
   assert.deepEqual(spec.totals, check.questions.map(x => [x.id]));
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
@@ -141,7 +141,7 @@ test("the GDLC entry is id 48 and all 32 first-try patterns with Show me counts 
       const code = codes.encode({activity: "GDLC", version, day: 336, items: 5, totals, results, show, hints: 0});
       assert.match(code, /^GDLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
-      assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "GDLC"); assert.equal(d.activity.id, 48);
+      assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "GDLC"); assert.equal(d.activity.id, 52);
       assert.equal(d.activity.name, "Gas Discharge Tube Lab");
       assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.0"); assert.equal(d.date, "2026-12-03");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
@@ -151,20 +151,21 @@ test("the GDLC entry is id 48 and all 32 first-try patterns with Show me counts 
   const all = {neon: 1, unknownA: 1, unknownB: 1, energy: 1, drop: 1};
   const example = codes.encode({activity: "gas-discharge-lab", version: "1.0.0", day: 336, items: 5, totals: all,
     results: Object.assign({}, all, {unknownB: 0}), show: 1, hints: 0});
-  assert.equal(example, "GDLC-0378-SG02-2M01-0G0K-Y");
+  assert.equal(example, "GDLC-0378-SG02-2M01-0M0F-M");
   for (const f of ["TEACHERS.md", "shared/README.md", "gas-discharge-lab/README.md"]) assert.ok(read(f).includes("`" + example + "`"), f);
   assert.match(read("TEACHERS.md"), /https:\/\/activities\.zornscience\.org\/gas-discharge-lab\/\?check=1/);
-  assert.match(read("claude/lab-check-code-format-brief.md"), /\| 48 \| GDLC \| Gas Discharge Tube Lab \| built/);
+  assert.match(read("claude/lab-check-code-format-brief.md"), /\| 52 \| GDLC \| Gas Discharge Tube Lab \| built/);
 });
 
 test("GDLC is a new prefix: not in use, not reserved by a brief, and not the start of another or started by one", () => {
   const reserved = fs.readdirSync("claude").filter(f => f.endsWith("brief.md"))
     .flatMap(f => [...read("claude/" + f).matchAll(/prefix:"([A-Z]{2,4})"/g)].map(x => x[1]));
-  // MRLC (id 47) is the Metals Reactivity Lab in its own open pull request.
-  const others = new Set(codes.ACTIVITIES.filter(a => a.prefix !== "GDLC").map(a => a.prefix).concat(reserved, ["MRLC"]));
+  // Ids 47 to 51 and these prefixes are claimed by the open lab pull requests (Metals Reactivity, Ion Ratio, Properties
+  // of Liquids, Stoichiometry Yield and Molar Volume), so GDLC takes id 52.
+  const others = new Set(codes.ACTIVITIES.filter(a => a.prefix !== "GDLC").map(a => a.prefix).concat(reserved, ["MRLC", "IRLC", "LPLC", "SYLC", "MVLC"]));
   assert.ok(others.size > 30);
   for (const p of others) assert.ok(p !== "GDLC" && p.indexOf("GDLC") !== 0 && "GDLC".indexOf(p) !== 0, p);
-  assert.ok(!codes.ACTIVITIES.some(a => a.id === 48 && a.prefix !== "GDLC"));
+  assert.ok(!codes.ACTIVITIES.some(a => a.id === 52 && a.prefix !== "GDLC"));
   // Codes made before GDLC was registered read the same.
   assert.equal(codes.decode("COLC-0378-SG02-2KG1-0C0V-5", 8191).activity.id, 44);
   assert.equal(codes.decode("CCLC-0378-SG02-2K8S-0E0N-9", 8191).activity.id, 46);

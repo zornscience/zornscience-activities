@@ -22,7 +22,7 @@ Run from the repository root: `node --test tests/unit/gas-discharge-lab.test.js 
 - The Lab check uses run 2026 (Unknown A neon, Unknown B hydrogen and mercury), not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model, with arithmetic worked in the test and with `TEACHER_NOTES.md`.
 - 600 runs: every slot fills, every wrong pair holds a gas with a line Unknown B does not have, and the choices stay different.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice, no unfilled slot and no feedback that names the answer, in English and Spanish; Spanish never ends a pair with "y hidrógeno".
-- The GDLC registry entry (id 48, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `GDLC-0378-SG02-2M01-0G0K-Y` is pinned, and GDLC is a new prefix that no other code (MRLC included) starts with or is started by.
+- The GDLC registry entry (id 52, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `GDLC-0378-SG02-2M01-0M0F-M` is pinned, and GDLC is a new prefix that no other code (the open lab PRs' MRLC, IRLC, LPLC, SYLC and MVLC included) starts with or is started by.
 - The lab hands the check its model and a setup that only opens a part, gas or tube with the power off; the adapter writes no answer, seed or random number.
 
 ## Browser tests (tests/e2e/gas-discharge-lab.spec.js)

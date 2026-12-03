@@ -43,8 +43,8 @@
     "Lab progress": "Avance del laboratorio",
     "Lab bench": "Mesa de laboratorio",
     "About this model": "Acerca de este modelo",
-    "Each tube shows only the brightest lines between 400 and 700 nm, rounded to the nearest nanometer. Neon has many more faint lines than the nine shown here.":
-      "Cada tubo muestra solo las líneas más brillantes entre 400 y 700 nm, redondeadas al nanómetro más cercano. El neón tiene muchas más líneas tenues que las nueve que se muestran aquí.",
+    "Each tube shows only some of its strong lines between 400 and 700 nm, rounded to the nearest nanometer. Neon has many more lines than the nine shown here.":
+      "Cada tubo muestra solo algunas de sus líneas intensas entre 400 y 700 nm, redondeadas al nanómetro más cercano. El neón tiene muchas más líneas que las nueve que se muestran aquí.",
     "Sodium's yellow light is really two lines very close together, at 589.0 and 589.6 nm. A classroom spectroscope shows them as one line, so the lab reads it as 589 nm.":
       "La luz amarilla del sodio en realidad son dos líneas muy juntas, en 589.0 y 589.6 nm. Un espectroscopio escolar las muestra como una sola línea, así que el laboratorio la lee como 589 nm.",
     "A real spectroscope scale is harder to read than this marker, and its readings can be off by a few nanometers. Real tubes of hydrogen can also show faint lines from other gases.":

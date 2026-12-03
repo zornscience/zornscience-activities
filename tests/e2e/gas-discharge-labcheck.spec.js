@@ -113,7 +113,7 @@ for (const lang of ["en", "es"]) {
     const d = codes.decode(code, 8191);
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Gas Discharge Tube Lab");
-    expect(d.activity.id).toBe(48);
+    expect(d.activity.id).toBe(52);
     expect(d.version).toBe("1.0");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({neon: 1, unknownA: 1, unknownB: 0, energy: 1, drop: 1});
     expect(d.show).toBe(0);

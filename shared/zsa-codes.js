@@ -215,7 +215,7 @@
         ["dip", "Supercooling"], ["mass", "Twice the mass"]],
       totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]},
     // The Gas Discharge Tube Lab prefix is GDLC (gas discharge plus LC); GLC is the Gas Laws and KMT Lab check.
-    {id:48, prefix:"GDLC", slug:"gas-discharge-lab", setting:"Lab check", name:"Gas Discharge Tube Lab", maxItems:5,
+    {id:52, prefix:"GDLC", slug:"gas-discharge-lab", setting:"Lab check", name:"Gas Discharge Tube Lab", maxItems:5,
       stats:[["neon", "Why neon glows red-orange"], ["unknownA", "Identify Unknown A"], ["unknownB", "Identify Unknown B"],
         ["energy", "Energy of a photon"], ["drop", "The biggest drop"]],
       totals:[["neon"], ["unknownA"], ["unknownB"], ["energy"], ["drop"]], items:[0, 1, 2, 3, 4]}

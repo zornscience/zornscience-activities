@@ -101,7 +101,7 @@ Example codes, one per activity (each checks as Valid):
 | Molar Mass Trap Lab, Lab check | `MMLC-0378-SG02-2K8S-0A02-R` | Molar Mass Trap Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Nuclear Stability Model, Lab check | `NSLC-03EV-SG02-2K89-0B0V-K` | Nuclear Stability Model (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Crucible Oxide Lab, Lab check | `COLC-0378-SG02-2KG1-0C0V-5` | Crucible Oxide Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
-| Gas Discharge Tube Lab, Lab check | `GDLC-0378-SG02-2M01-0G0K-Y` | Gas Discharge Tube Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Gas Discharge Tube Lab, Lab check | `GDLC-0378-SG02-2M01-0M0F-M` | Gas Discharge Tube Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 

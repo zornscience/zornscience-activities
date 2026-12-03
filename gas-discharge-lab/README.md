@@ -33,7 +33,7 @@ The lines are the brightest visible lines of each gas, rounded to the nearest na
 | --- | --- | --- |
 | Hydrogen | pink-purple | 410, 434, 486, 656 |
 | Helium | pale pinkish orange | 447, 471, 492, 502, 588, 668 |
-| Neon | bright red-orange | 540, 585, 594, 607, 614, 633, 640, 651, 693 (the nine brightest that are at least 5 nm apart) |
+| Neon | bright red-orange | 540, 585, 594, 607, 614, 633, 640, 651, 693 (nine strong lines at least 5 nm apart, from the NIST Handbook of Basic Atomic Spectroscopic Data) |
 | Mercury | pale blue-violet | 405, 436, 546, 577, 579 |
 | Sodium | yellow-orange | 589 (drawn as a close pair, read as one line) |
 
@@ -52,7 +52,7 @@ The light equations follow the lesson: c = λν and E = hν with c = 2.998 × 10
 
 ## Lab check
 
-`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: why neon glows red-orange, Unknown A, Unknown B, the energy of a photon of Unknown A's brightest line and the biggest drop in hydrogen. Set up the lab opens the question's part, gas or tube with the power off, without recording a line or filling in anything. Finishing all five gives a completion code with the prefix GDLC (registry id 48, for example `GDLC-0378-SG02-2M01-0G0K-Y`: 4 of 5 right on the first try, question 3 shown, December 3, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: why neon glows red-orange, Unknown A, Unknown B, the energy of a photon of Unknown A's brightest line and the biggest drop in hydrogen. Set up the lab opens the question's part, gas or tube with the power off, without recording a line or filling in anything. Finishing all five gives a completion code with the prefix GDLC (registry id 52, for example `GDLC-0378-SG02-2M01-0M0F-M`: 4 of 5 right on the first try, question 3 shown, December 3, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 
