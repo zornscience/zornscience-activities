@@ -325,8 +325,8 @@ for (const lang of ["en", "es"]) {
     expect((5 * 0.02 * v5 / 25).toFixed(3)).toBe("0.072");
     await answer(page, t, "0.072 M", true);
 
-    // 4 of 5 on the first try (question 1 missed once, question 4 missed once, the others right): score 3.
-    await expect(lc(page).locator(".zsa-labcheck-completion")).toContainText(t.score(3));
+    // First-try score 2: questions 1, 2 and 4 were missed once, 3 and 5 were right.
+    await expect(lc(page).locator(".zsa-labcheck-completion")).toContainText(t.score(2));
     const code = await lc(page).locator(".zsa-labcheck-code").inputValue();
     expect(code).toMatch(/^TRLC-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]$/);
     const d = codes.decode(code, 8191);
@@ -369,6 +369,7 @@ for (const [lang, width, height] of [["en", 1366, 657], ["es", 390, 664]]) {
       .filter(e => e.offsetParent !== null && !e.closest("dialog") && !e.closest("[hidden]"))
       .map(e => [e.id || e.textContent.trim().slice(0, 20), e.getBoundingClientRect()]).filter(([, r]) => r.height < 43.5 || r.width < 43.5).map(([n, r]) => n + " " + Math.round(r.width) + "x" + Math.round(r.height)));
     expect(small).toEqual([]);
+    await page.clock.resume();   // axe-core waits on timers, which the paused fake clock never fires
     await axe(page, "redox " + lang);
     await finish(page);
   });
