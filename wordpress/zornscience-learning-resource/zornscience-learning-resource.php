@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Learning Resource
  * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline on lesson, unit and lab pages that links to About.
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LR_VERSION', '1.3.1' );
+define( 'ZS_LR_VERSION', '1.3.2' );
 
 /* -------------------------------------------------------------------------
  * Fixed identifiers. The Person @id must match the Person on the About page.
@@ -214,6 +214,23 @@ function zs_lr_modified_ts( $post_id, $kind = '' ) {
 	return $ts ? (int) $ts : 0;
 }
 
+/*
+ * The date written to dateModified in the markup. It is the visible date
+ * (zs_last_reviewed, or on lesson pages the page's modified date) when there is
+ * one. Otherwise, on unit and lab pages, it is the page's own modified time, the
+ * same value Jetpack's Article markup carries, so the two never disagree. The
+ * visible "Updated" line on unit and lab pages is unchanged: it still needs
+ * zs_last_reviewed.
+ */
+function zs_lr_schema_modified_ts( $post_id, $kind = '' ) {
+	$ts = zs_lr_modified_ts( $post_id, $kind );
+	if ( $ts ) {
+		return $ts;
+	}
+	$modified = get_post_modified_time( 'U', true, $post_id );
+	return $modified ? (int) $modified : 0;
+}
+
 function zs_lr_published_ts( $post_id ) {
 	$ts = get_post_time( 'U', true, $post_id );
 	return $ts ? (int) $ts : 0;
@@ -293,8 +310,7 @@ function zs_lr_build_schema( $ctx, $facts ) {
 	if ( $facts['modified'] ) {
 		$data['dateModified'] = gmdate( 'c', $facts['modified'] );
 	} elseif ( $facts['published'] ) {
-		// Unit and lab pages with no zs_last_reviewed date: use the publish date, so every
-		// page has a dateModified. Their visible byline still shows "Updated" only with a reviewed date.
+		// Only when WordPress gives no modified time at all: use the publish date.
 		$data['dateModified'] = gmdate( 'c', $facts['published'] );
 	}
 
@@ -308,7 +324,7 @@ function zs_lr_facts( $ctx ) {
 		'title'       => wp_strip_all_tags( get_the_title( $post_id ) ),
 		'description' => zs_lr_description( $post_id ),
 		'published'   => zs_lr_published_ts( $post_id ),
-		'modified'    => zs_lr_modified_ts( $post_id, $ctx['kind'] ),
+		'modified'    => zs_lr_schema_modified_ts( $post_id, $ctx['kind'] ),
 	);
 }
 

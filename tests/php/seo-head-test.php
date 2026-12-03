@@ -21,7 +21,11 @@ function wp_get_document_title() { return 'ZornScience en español | Lecciones y
 function get_the_title( $p ) { return $p->post_title; }
 function get_permalink( $p ) { return 'https://zornscience.org' . $p->path; }
 function get_post_time( $f, $g, $p ) { return '2026-10-25T18:35:57+00:00'; }
-function get_post_meta( $id, $k, $s ) { return 'es' === $GLOBALS['page']->lang ? 'Lecciones, videos y laboratorios gratuitos.' : 'Free lessons and labs.'; }
+function get_post_meta( $id, $k, $s ) {
+	if ( 'zs_last_reviewed' === $k ) { return $GLOBALS['reviewed'] ?? ''; }
+	return 'es' === $GLOBALS['page']->lang ? 'Lecciones, videos y laboratorios gratuitos.' : 'Free lessons and labs.';
+}
+function get_post_modified_time( $f, $g, $id ) { return 'Y-m-d' === $f ? '2026-12-02' : '1796176718'; }
 function has_excerpt( $p ) { return false; }
 function get_the_excerpt( $p ) { return ''; }
 function is_singular() { return true; }
@@ -114,6 +118,13 @@ switch ( $case ) {
 		$d = zs_lr_build_schema( $ctx, $facts );
 		check( gmdate( 'c', 1795000000 ) === $d['dateModified'], 'reviewed date wins' );
 		check( 'LearningResource' === $d['@type'], 'still a LearningResource' );
+		// Where the date comes from (zs_lr_schema_modified_ts): reviewed date, else the page's modified time.
+		unset( $GLOBALS['reviewed'] );
+		check( 1796176718 === zs_lr_schema_modified_ts( 1, 'lab' ), 'lab with no reviewed date: the modified time' );
+		check( 1796176718 === zs_lr_schema_modified_ts( 1, 'unit' ), 'unit with no reviewed date: the modified time' );
+		check( 0 === zs_lr_modified_ts( 1, 'lab' ), 'the visible date on a lab still needs a reviewed date' );
+		$GLOBALS['reviewed'] = '2026-11-14';
+		check( strtotime( '2026-11-14 12:00:00 UTC' ) === zs_lr_schema_modified_ts( 1, 'lab' ), 'a reviewed date wins over the modified time' );
 		break;
 }
 echo "OK $n\n";
