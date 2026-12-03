@@ -44,5 +44,5 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 
 ## Latest results (December 3, 2026)
 
-- Unit: the full suite (`npm run test:unit`) after the card counts were updated, 1,207 tests. Four failed on the first run (three site build tests that read the list of tracked files before the new files were staged, and one assertion in the new test); after staging and the fix, those and the related suites (60 tests) pass. The 18 new tests pass.
+- Unit: the full suite (`npm run test:unit`) on the latest main with the card counts updated, 1,208 tests, all passing; the 18 new tests pass.
 - Browser: the 20 new tests pass in Chromium; the About, activity header, lab accessibility, SEO, offline, i18n and accessibility specs (635 tests) pass with the new lab.
