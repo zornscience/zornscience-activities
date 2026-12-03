@@ -354,6 +354,18 @@ test("an update refreshes the bundles this browser kept, then removes their old 
   assert.ok(b.stores.has("someone-else"), "caches the worker did not make stay");
 });
 
+test("an update that refreshes several kept labs still downloads at most four files at once in the whole worker", async function () {
+  var b = browser({pages: []});
+  ["pendulum-lab", "hookes-law-lab", "act", "act-question-generator", "gas-laws"].forEach(function (name) {
+    if (table[name]) b.stores.set("zsa-offline-" + name + "-0123456789abcdef", new Map([[ORIGIN + name + "/index.html", new Response("old page")]]));
+  });
+  var inFlight = 0, most = 0;
+  b.net.delay = function () { inFlight++; most = Math.max(most, inFlight); return new Promise(function (r) { setTimeout(r, 1); }).then(function () { inFlight--; }); };
+  await b.install();
+  assert.ok(most > 1 && most <= 4, "at most four downloads at once across every bundle (" + most + ")");
+  assert.ok(marked(b, "pendulum-lab"), "the kept labs are still refreshed");
+});
+
 test("an update that cannot refresh a lab keeps the old copy for offline use", async function () {
   var b = browser({pages: []});
   var old = "zsa-offline-pendulum-lab-0123456789abcdef";

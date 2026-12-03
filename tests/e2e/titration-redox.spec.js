@@ -374,3 +374,77 @@ for (const [lang, width, height] of [["en", 1366, 657], ["es", 390, 664]]) {
     await finish(page);
   });
 }
+
+// ---------- Codex review 2: a mode round trip, the reflection per mode, and the language link ----------
+for (const lang of ["en", "es"]) {
+  test("a mode round trip keeps the same redox unknown and each mode's reflection (" + lang + ")", async ({page}) => {
+    const es = lang === "es", t = T(es);
+    // Every draw is different, so a redraw on re-entry shows up as a changed concentration.
+    await page.addInitScript(() => { let n = 0; Math.random = () => { n += 0.137; return n % 1; }; });
+    await open(page, t.q);
+    await btn(page, t.keys).click();
+    const before = await page.locator("#zsa-ti-keypoints").textContent();
+    await page.locator("#zsa-ti-reflection").fill("redox notes");
+    await page.locator("#zsa-ti-mode").selectOption("acidbase");
+    await expect(page.locator("#zsa-ti-reflection")).toHaveValue("");
+    await page.locator("#zsa-ti-reflection").fill("acid-base notes");
+    await page.locator("#zsa-ti-mode").selectOption("redox");
+    await expect(page.locator("#zsa-ti-reflection")).toHaveValue("redox notes");
+    await expect(page.locator("#zsa-ti-print-reflection")).toHaveText("redox notes");
+    await btn(page, t.keys).click();
+    expect(await page.locator("#zsa-ti-keypoints").textContent()).toBe(before);
+    await page.locator("#zsa-ti-mode").selectOption("acidbase");
+    await expect(page.locator("#zsa-ti-reflection")).toHaveValue("acid-base notes");
+    await finish(page);
+  });
+
+  test("the language link keeps the mode and asks before it drops a titration (" + lang + ")", async ({page}) => {
+    const es = lang === "es";
+    await open(page, es ? "?lang=es" : "");
+    await page.locator("#zsa-ti-mode").selectOption("redox");
+    expect(new URL(page.url()).searchParams.get("mode")).toBe("redox");
+    await page.locator("#zsa-ti-drop").click();
+    const link = page.locator("nav.zsa-languages a[lang='" + (es ? "en" : "es-MX") + "']");
+    await link.click();
+    await expect(page.locator("dialog[open]")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.get("mode")).toBe("redox");
+    await finish(page);
+  });
+}
+
+test("an unsubmitted Lab check choice survives a rebuild of the panel and counts as work at risk", async ({page}) => {
+  const t = T(false);
+  await open(page, t.q + "&check=1");
+  const radios = lc(page).locator(".zsa-labcheck-choice input");
+  await radios.nth(1).check();
+  const picked = await lc(page).locator(".zsa-labcheck-choice").nth(1).locator("span").textContent();
+  // Close and reopen the panel: it is rebuilt, and the choice is still there with Check enabled.
+  await lc(page).locator("summary").click();
+  await lc(page).locator("summary").click();
+  await expect(lc(page).locator(".zsa-labcheck-choice input:checked")).toHaveCount(1);
+  await expect(lc(page).locator(".zsa-labcheck-choice").filter({has: page.locator("input:checked")}).locator("span")).toHaveText(picked);
+  await expect(lc(page).getByRole("button", {name: t.check, exact: true})).toBeEnabled();
+  // A language link now asks before it reloads.
+  await page.locator("nav.zsa-languages a[lang='es-MX']").click();
+  await expect(page.locator("dialog[open]")).toHaveCount(1);
+  await finish(page);
+});
+
+for (const mode of ["acid-base", "redox"]) {
+  test("with reduced motion one drop leaves no animation frames running once the apparatus settles (" + mode + ")", async ({page}) => {
+    await page.addInitScript(() => {
+      window.__frames = 0;
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = fn => raf(t => { window.__frames++; fn(t); });
+    });
+    await open(page, mode === "redox" ? "?mode=redox" : "", {reduced: true});
+    await page.locator("#zsa-ti-drop").click();
+    await page.waitForTimeout(12000);
+    const before = await page.evaluate(() => window.__frames);
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => window.__frames) - before).toBeLessThanOrEqual(1);
+    await finish(page);
+  });
+}
