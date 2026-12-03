@@ -2,6 +2,8 @@ node_modules/
 test-results/
 playwright-report/
 _site/
+/_site.building-*/
+/parity-report/
 # Lab check answer keys stay out of this public repository (they were removed from its history on Nov 30, 2026).
 # Keep them in private storage. tests/unit/site-build.test.js fails if one is tracked.
 claude/*-key*.pdf
