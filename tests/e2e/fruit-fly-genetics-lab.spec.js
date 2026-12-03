@@ -194,7 +194,7 @@ test("fruit-fly-genetics-lab: the whole lab by tapping, with the copied data", a
   expect(lines.filter(l => l.includes("\t")).length).toBeGreaterThan(20);
   await expect(page.getByRole("button", {name: /^Step 9: Copy my data \(done\)/})).toBeVisible();
   expect(requests.every(u => u.startsWith("http://127.0.0.1:"))).toBe(true);
-  requests.filter(u => /\.(js|css|png)\?/.test(u)).forEach(u => expect(u).toMatch(/\?v=1\.1\.0$/));
+  requests.filter(u => /\.(js|css|png)\?/.test(u)).forEach(u => expect(u).toMatch(/\?v=1\.1\.1$/));
   expect(problems).toEqual([]);
 });
 
