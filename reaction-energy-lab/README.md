@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
 Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab (ice warmed through melting, steam condensing, Hess's law with reverse and multiply, bond enthalpies for methane, and dissolving KOH), with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `RLC`, registry id 28 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the Data table and the lab works as before. Set up the lab switches to the question's mode and settings through the `zsa-re:request-lab` event in `lab.js`, which also hands over the lab's number formats; it always sets the Chemistry course (per-gram constants and kJ), because the lesson links open the lab in the AP course. For that, the course in `lab.js` is now a `let` instead of a `const`; a page loaded with or without `?course=chem` behaves as before until Set up the lab is pressed. The setup never presses Check, Start process or a Hess control, leaves the bond tallies, the prediction and the Hess multipliers and reversals at their fresh values, and never uses the Energy diagram or Stoichiometry modes, so the answers that wait for Check stay hidden. `labcheck.js` fills every number in the questions from `chem.js` (through `zsa-re:request-model`) for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-reaction-energy-lab-check.pdf` and `claude/chem-reaction-energy-lab-check-key.pdf`. The rest of the lab, its science and its own Check buttons are unchanged.
 

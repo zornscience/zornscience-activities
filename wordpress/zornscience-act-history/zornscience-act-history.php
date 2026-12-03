@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.6.2
+ * Version: 1.6.3
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.6.2' );
+define( 'ZSA_ACT_VERSION', '1.6.3' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -780,34 +780,51 @@ function zsa_act_rest_save( $request ) {
 	if ( null !== $id && ! zsa_act_token_ok( $id ) ) {
 		return new WP_Error( 'zsa_act_invalid', 'Expected a result id of 8 to 32 letters and digits.', array( 'status' => 400 ) );
 	}
-	if ( null !== $id && $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t['attempts']} WHERE code = %s AND client_id = %s", $code, $id ) ) ) {
-		return zsa_act_response( array( 'saved' => true, 'again' => true ), 200 );
+	// One save per code at a time: a MySQL named lock, so a retry that overlaps the first try (a slow answer, then a
+	// resend) waits for it and then finds its id, and two saves near the limit cannot both pass the count. The
+	// duplicate check, the limit, the insert and the count all happen under the lock. Released when done (or when the
+	// connection drops). Without GET_LOCK (null) the save goes on as before.
+	$lock_name = 'zsa_act_sv_' . substr( hash( 'sha256', $code ), 0, 32 );
+	$lock      = zsa_act_db_lock( $lock_name, 5 );
+	if ( false === $lock ) {
+		return new WP_Error( 'zsa_act_saving', 'Another save for this code is still in progress. Try again in a few seconds.', array( 'status' => 503 ) );
 	}
-	if ( (int) $row['attempts'] >= ZSA_ACT_MAX_ATTEMPTS ) {
-		return new WP_Error( 'zsa_act_full', 'This code has reached its limit of saved attempts.', array( 'status' => 409 ) );
+	try {
+		if ( null !== $id && $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t['attempts']} WHERE code = %s AND client_id = %s", $code, $id ) ) ) {
+			return zsa_act_response( array( 'saved' => true, 'again' => true ), 200 );
+		}
+		// The count as it is now, under the lock: the row read before it may be out of date.
+		$used = (int) $wpdb->get_var( $wpdb->prepare( "SELECT attempts FROM {$t['codes']} WHERE code = %s", $code ) );
+		if ( $used >= ZSA_ACT_MAX_ATTEMPTS ) {
+			return new WP_Error( 'zsa_act_full', 'This code has reached its limit of saved attempts.', array( 'status' => 409 ) );
+		}
+		$attempt = zsa_act_validate_attempt( $params );
+		if ( is_wp_error( $attempt ) ) {
+			return $attempt;
+		}
+		$now = zsa_act_now();
+		$wpdb->insert(
+			$t['attempts'],
+			array_merge(
+				array(
+					'code'       => $code,
+					'created_at' => $now,
+				),
+				$attempt,
+				null === $id ? array() : array( 'client_id' => $id )
+			)
+		);
+		$id = (int) $wpdb->insert_id;
+		if ( ! $id ) {
+			return new WP_Error( 'zsa_act_db', 'Could not save. Try again.', array( 'status' => 500 ) );
+		}
+		$wpdb->query( $wpdb->prepare( "UPDATE {$t['codes']} SET attempts = attempts + 1, last_used = %s WHERE code = %s", $now, $code ) );
+		return zsa_act_response( array( 'saved' => true ), 201 );
+	} finally {
+		if ( $lock ) {
+			zsa_act_db_unlock( $lock_name );
+		}
 	}
-	$attempt = zsa_act_validate_attempt( $params );
-	if ( is_wp_error( $attempt ) ) {
-		return $attempt;
-	}
-	$now = zsa_act_now();
-	$wpdb->insert(
-		$t['attempts'],
-		array_merge(
-			array(
-				'code'       => $code,
-				'created_at' => $now,
-			),
-			$attempt,
-			null === $id ? array() : array( 'client_id' => $id )
-		)
-	);
-	$id = (int) $wpdb->insert_id;
-	if ( ! $id ) {
-		return new WP_Error( 'zsa_act_db', 'Could not save. Try again.', array( 'status' => 500 ) );
-	}
-	$wpdb->query( $wpdb->prepare( "UPDATE {$t['codes']} SET attempts = attempts + 1, last_used = %s WHERE code = %s", $now, $code ) );
-	return zsa_act_response( array( 'saved' => true ), 201 );
 }
 
 /**
@@ -953,12 +970,13 @@ function zsa_act_rest_class_list( $request ) {
 }
 
 /**
- * Takes the MySQL named lock $name without waiting. Returns true when taken, false when another request holds it, and
- * null when the database cannot say (GET_LOCK unavailable), in which case the request goes on without the lock.
+ * Takes the MySQL named lock $name, waiting up to $wait seconds (by default not at all). Returns true when taken, false
+ * when another request still holds it, and null when the database cannot say (GET_LOCK unavailable), in which case the
+ * request goes on without the lock.
  */
-function zsa_act_db_lock( $name ) {
+function zsa_act_db_lock( $name, $wait = 0 ) {
 	global $wpdb;
-	$got = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $name ) );
+	$got = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $name, (int) $wait ) );
 	return null === $got || false === $got ? null : '1' === (string) $got;
 }
 
@@ -1088,7 +1106,7 @@ function zsa_act_class_pdf( $rows, $class_name, $date, $retention_days ) {
 	$head_h = 22;
 	$class  = trim( (string) $class_name );
 	$legal  = 'Practice tool by ZornScience. ACT is a registered trademark of ACT Education Corp. This tool is not affiliated with or endorsed by ACT.';
-	$how    = 'How students use these: go to activities.zornscience.org/act, choose a practice, select "Yes, I have a code and PIN," and type the code and PIN on their row. Their scores are saved under that code, and View my history shows them. Each student should keep their code and PIN private. A code that is not used for ' . zsa_act_retention_words( $retention_days ) . ' is deleted with its scores. The PINs cannot be looked up later, so keep this list somewhere safe.';
+	$how    = 'How students use these: go to activities.zornscience.org/act, choose a practice, select "Yes, I have a code and PIN," and type the code and PIN on their row. Their scores are saved under that code, and View my history shows them. Each student should keep their code and PIN private. A code that is not used for ' . zsa_act_retention_words( $retention_days ) . ' is deleted with its scores. Keep this list somewhere safe. If it is lost, a site administrator can look up a PIN.';
 
 	$text = function ( $font, $size, $x, $y, $str, $color ) {
 		return sprintf( "BT %s rg /%s %s Tf %.2F %.2F Td (%s) Tj ET\n", $color, $font, $size, $x, $y, zsa_act_pdf_text( $str ) );

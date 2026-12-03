@@ -102,6 +102,7 @@
   "Container with a piston at {V} L holding {what} at {T} K.": "Recipiente con un pistón en {V} L que contiene {what} a {T} K.",
   "{count} {gas} dots": "{count} puntos de {gas}",
   " Some has condensed into liquid on the floor.": " Una parte se condensó en líquido en el fondo.",
+  " In the model some has condensed into liquid on the floor; real {gas} would be solid at this temperature.": " En el modelo, una parte se condensó en líquido en el fondo; el {gas} real sería sólido a esta temperatura.",
   "circles": "círculos",
   "squares": "cuadrados",
   "triangles": "triángulos",
@@ -166,6 +167,7 @@
   "Below 1: attractions matter more than the particles' own volume here.": "Menor que 1: aquí las atracciones importan más que el volumen propio de las partículas.",
   "Close to 1: this gas behaves almost ideally here.": "Cerca de 1: aquí este gas se comporta casi como un gas ideal.",
   "Below {tc} K, {gas} can condense. In the van der Waals model {pct} of it is liquid at this volume, so the pressure stays at the model's vapor pressure. (The model does not include freezing.)": "Por debajo de {tc} K, el {gas} puede condensarse. En el modelo de van der Waals, el {pct} es líquido a este volumen, así que la presión se queda en la presión de vapor del modelo. (El modelo no incluye la congelación.)",
+  "Real {gas} cannot be liquid below its triple point ({tp} K): it would be solid. The liquid here is only the van der Waals model's prediction.": "El {gas} real no puede ser líquido por debajo de su punto triple ({tp} K): sería sólido. El líquido que se muestra aquí es solo la predicción del modelo de van der Waals.",
   "Real gas numbers come from the van der Waals equation. The animation only illustrates: the dots are drawn with the share of the volume the molecules take up, and lines join dots close enough to attract.": "Los valores del gas real vienen de la ecuación de van der Waals. La animación solo es una ilustración: los puntos se dibujan con la fracción del volumen que ocupan las moléculas, y las líneas unen los puntos que están lo bastante cerca para atraerse.",
   "Dots move about 8,000 times slower than real molecules (about 12,000 times in real gas mode), all slowed by the same factor. Speeds are shown in real m/s.": "Los puntos se mueven unas 8,000 veces más lento que las moléculas reales (unas 12,000 veces en el modo de gas real), todos frenados por el mismo factor. La rapidez se muestra en m/s reales.",
   // Live announcements

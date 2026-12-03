@@ -117,6 +117,17 @@
     });
   }
 
+  // A formula as text, written the way the equation tiles draw it: digits in the core as subscripts and the charge as a
+  // superscript (MnO4- becomes MnO₄⁻). Feedback sentences use it so they show the same notation as the tiles; the
+  // catalog keys (MnO4-, H2O) stay the internal names.
+  const SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function formulaText(catalog, f) {
+    const item = catalog[f];
+    if (!item) return f;
+    const size = Math.abs(item.charge || 0);
+    return item.core.replace(/\d/g, d => SUB[d]) + (item.charge ? (size === 1 ? "" : String(size).replace(/\d/g, d => SUP[d])) + (item.charge > 0 ? "⁺" : "⁻") : "");
+  }
+
   function create(index = 0) {
     const problem = clone(typeof index === "number" ? PROBLEMS[index] : index), catalog = {};
     [...problem.reactants, ...problem.products, {formula: "H2O", charge: 0}, {formula: "H+", charge: 1}, {formula: "OH-", charge: -1}].forEach(item => {
@@ -171,7 +182,7 @@
     if (p.side === side || p.f !== f) return {ok: false, message: t("Choose the SAME species on OPPOSITE sides.")};
     const n = Math.min(count(s.combined.left, f), count(s.combined.right, f));
     add(s.combined.left, f, -n); add(s.combined.right, f, -n); s.selected = null; s.cancelled = {f, n};
-    return {ok: true, changed: true, message: t("Cancelled {n} {formula} from each side. Any remainder stays in the equation.", {n, formula: f})};
+    return {ok: true, changed: true, message: t("Cancelled {n} {formula} from each side. Any remainder stays in the equation.", {n, formula: formulaText(s.catalog, f)})};
   }
 
   // One full sentence per element and half-reaction type, so each language keeps its own word order.
@@ -245,7 +256,7 @@
     return {ok: true, message: t("This reaction is complete.")};
   }
 
-  const api = {t, PROBLEMS, clone, core, atoms, create, count, add, totals, mismatch, conserved, common, scale, normalize, assign, addHelper, validMultiplier, select, check};
+  const api = {t, PROBLEMS, clone, core, atoms, formulaText, create, count, add, totals, mismatch, conserved, common, scale, normalize, assign, addHelper, validMultiplier, select, check};
   if (typeof document !== "undefined") {
     const root = document.querySelector('[data-zsa-activity="redox-coach"]');
     if (root) root.addEventListener("zsa-rx:request-model", event => event.detail.receive(api));

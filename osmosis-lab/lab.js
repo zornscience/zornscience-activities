@@ -732,7 +732,7 @@
     h => svg("path", {d: "M0 0L-11 18H11Z", class: "zsa-os-mark-head"}, h));
     // Data points the student places, one per concentration with data.
     data.forEach(p => {
-      const placed = Object.hasOwn(g.points, p.i), y = placed ? g.points[p.i] : 0;
+      const placed = Object.prototype.hasOwnProperty.call(g.points, p.i), y = placed ? g.points[p.i] : 0;
       handle(node, "point", {"data-index": p.i, transform: "translate(" + gx(p.x) + " " + gy(y) + ")", "aria-label": s("graph.pointLabel", {c: conc(p.x)}), "aria-orientation": "vertical",
         "aria-valuemin": String(G.yMin), "aria-valuemax": String(G.yMax), "aria-valuenow": y.toFixed(1),
         "aria-valuetext": placed ? s("graph.valuePct", {value: signed(y)}) : s("graph.notPlaced")},
@@ -746,7 +746,7 @@
   }
   function pointFeedback(p) {
     const g = state.graph;
-    if (!Object.hasOwn(g.points, p.i)) return {text: s("fb.pointNot", {c: conc(p.x)}), icon: "○"};
+    if (!Object.prototype.hasOwnProperty.call(g.points, p.i)) return {text: s("fb.pointNot", {c: conc(p.x)}), icon: "○"};
     const r = model.ratePoint(g.points[p.i], p.y);
     if (r.rating === "on") return {text: s("fb.pointOn", {c: conc(p.x)}), icon: "✓"};
     return {text: s(r.direction === "up" ? "fb.pointUp" : "fb.pointDown", {c: conc(p.x)}), icon: r.direction === "up" ? "↑" : "↓"};
@@ -801,11 +801,11 @@
     if (!h) return;
     const kind = h.getAttribute("data-handle"), index = Number(h.getAttribute("data-index"));
     const g = state.graph, mark = kind === "mark";
-    const now = mark ? g.mark : kind === "point" ? (Object.hasOwn(g.points, index) ? g.points[index] : 0) : g[kind];
+    const now = mark ? g.mark : kind === "point" ? (Object.prototype.hasOwnProperty.call(g.points, index) ? g.points[index] : 0) : g[kind];
     const step = mark ? 0.01 : 0.5, big = mark ? 0.1 : 5;
     const keys = {ArrowUp: step, ArrowRight: step, ArrowDown: -step, ArrowLeft: -step, PageUp: big, PageDown: -big};
     let next = null;
-    if (Object.hasOwn(keys, event.key)) next = now + keys[event.key];
+    if (Object.prototype.hasOwnProperty.call(keys, event.key)) next = now + keys[event.key];
     else if (event.key === "Home") next = mark ? 0 : G.yMin;
     else if (event.key === "End") next = mark ? 1 : G.yMax;
     if (next === null) return;

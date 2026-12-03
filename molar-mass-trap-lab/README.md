@@ -1,8 +1,10 @@
 # The Molar Mass Trap Lab
 
-Version: 1.3.0
+Version: 1.3.1
 
 A virtual investigation for Chemistry and Honors Chemistry Unit 4. It opens with an intro screen that shows the four liquids, then has the wax-paper investigation, the steel shot race and the five-tube mixing rack. Students record their data, predictions and debrief on the printed lab worksheet, so the simulation uses the full width of the page. The steel shot stopwatch times each fall automatically.
+
+Version 1.3.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
 Version 1.3.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `MMLC`, registry id 42 in `shared/zsa-codes.js`, an extended id, so its codes are two characters longer). `?check=1` opens it; without it the Lab check is a closed section below the bench and the lab works as before. Set up the lab opens the bench, starts all three stations fresh as Start fresh does, and selects the question's station and its liquid or tube, through the `zsa-mmt:request-lab` event in `lab.js`, which also hands over the model and the Read edges and Stopwatch formats and the Read layers descriptions. The student still adds the drops, tilts the tube, or fills, stoppers and inverts the tube, then reads Read edges, the upright ruler, the Stopwatch or Read layers. `labcheck.js` fills every number and layer description from `model.js` and the lab's own readout text, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. A language switch rebuilds the Lab check in the new language and starts its answers over. There are no printed Lab check sheets for this lab; the questions and verified readouts are in `claude/molar-mass-trap-check-questions-brief.md`. The rest of the lab is unchanged.
 

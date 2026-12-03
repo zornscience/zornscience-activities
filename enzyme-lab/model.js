@@ -75,7 +75,7 @@
     return t;
   }
   function rateConstant(input, s, source = "liver") {
-    if (!Object.hasOwn(SOURCES, source)) throw new RangeError("source");
+    if (!Object.prototype.hasOwnProperty.call(SOURCES, source)) throw new RangeError("source");
     const t = tube(input);
     return RATE_PER_ML * t.extract * SOURCES[source] * activity(t, s);
   }

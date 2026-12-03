@@ -137,7 +137,7 @@ test("the RLC entry is id 28 and all 32 first-try patterns with Show me counts r
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 13);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.0");
+  assert.equal(version, "1.2.1");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -186,12 +186,12 @@ test("the lab hands the check a setup that only sets the lab, and its number for
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.0" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.1" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "chem.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("lab.js") && at("chem.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
   assert.doesNotMatch(html, /\?v=1\.1\.1/);
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.0">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.1">/);
   assert.equal((html.match(/id="zsa-re-check"/g) || []).length, 1);
   assert.match(html, /aria-label="Experiment data" tabindex="0"><\/div><\/section>\n<div class="labcheck-mount" id="zsa-re-check"><\/div>\n<p class="zsa-sr-only" id="live"/);
   // The lab's ids with "check" in them are made by lab.js; none is the mount, and the Lab check CSS never uses the

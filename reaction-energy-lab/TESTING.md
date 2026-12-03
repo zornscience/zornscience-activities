@@ -1,6 +1,6 @@
 # Reaction Energy Lab verification
 
-Version: 1.2.0
+Version: 1.2.1
 
 ## Lab check (1.2.0)
 

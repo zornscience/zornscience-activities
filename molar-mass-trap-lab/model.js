@@ -256,7 +256,7 @@
 
   // Students choose any liquid for each of the two portions.
   function pourMixAliquot(tube, code, now) {
-    if (!Object.hasOwn(liquids, code) || mixStage(tube, now) !== "fill-ready") return false;
+    if (!Object.prototype.hasOwnProperty.call(liquids, code) || mixStage(tube, now) !== "fill-ready") return false;
     tube.disposed = false;
     tube.motion = {kind: "pouring", start: now, end: now + mixing.pourMs, portion: {code, ml: mixing.portionMl[code]}};
     return true;

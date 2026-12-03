@@ -30,6 +30,10 @@
     CO2: {M:44.009, a:3.640, b:0.04267}
   };
   var GAS_IDS = ["He", "Ne", "Ar", "Kr", "Xe", "N2", "O2", "CO2"];
+  // Triple point temperatures (K), NIST Chemistry WebBook. Below its triple point a real substance has no liquid: what
+  // condenses is solid. The van der Waals model has no solid phase, so below these temperatures its "liquid" is only a
+  // model prediction (vdw() sets belowTriple, and the page says so). Helium has no triple point with its vapor.
+  var TRIPLE_T = {Ne:24.56, Ar:83.81, Kr:115.78, Xe:161.40, N2:63.15, O2:54.36, CO2:216.58};
 
   // Control ranges. Real gas mode allows smaller volumes (higher pressures), drawn at 4 times the scale.
   var RANGES = {
@@ -169,6 +173,8 @@
     if (sat && Vr > sat.Vl && Vr < sat.Vg) {
       out.condensed = true;
       out.liquid = (sat.Vg - Vr) / (sat.Vg - sat.Vl);
+      out.belowTriple = TRIPLE_T[gas] !== undefined && T < TRIPLE_T[gas];
+      if (out.belowTriple) out.Ttriple = TRIPLE_T[gas];
       out.P = sat.P * c.P;
     } else {
       out.P = n * R_ATM * T / (V - n * b) - a * n * n / (V * V);
@@ -514,7 +520,7 @@
 
   var api = {
     R_ATM:R_ATM, R_SI:R_SI, KPA_PER_ATM:KPA_PER_ATM, BAR_PER_ATM:BAR_PER_ATM, ZERO_C:ZERO_C, N_A:N_A,
-    DOTS_PER_MOL:DOTS_PER_MOL, SCALE:SCALE, GASES:GASES, GAS_IDS:GAS_IDS, RANGES:RANGES,
+    DOTS_PER_MOL:DOTS_PER_MOL, SCALE:SCALE, GASES:GASES, GAS_IDS:GAS_IDS, TRIPLE_T:TRIPLE_T, RANGES:RANGES,
     kelvinToCelsius:kelvinToCelsius, celsiusToKelvin:celsiusToKelvin, atmToKpa:atmToKpa, kpaToAtm:kpaToAtm, aAtm:aAtm,
     idealP:idealP, idealV:idealV, idealT:idealT, idealN:idealN,
     vmp:vmp, vavg:vavg, vrms:vrms, keMolar:keMolar, keMolecule:keMolecule, mbPdf:mbPdf, mbCdf:mbCdf, erf:erf,

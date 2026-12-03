@@ -15,7 +15,7 @@ const put=(id,text)=>{const n=$(id);if(n.textContent!==text)n.textContent=text;}
 function svg(tag,attrs,text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,x])=>n.setAttribute(k,x));if(text)n.textContent=text;return n;}
 for(let i=0;i<=120;i+=2){const x=-700+i/120*650;$('ruler').append(svg('path',{d:`M${x} 0v${i%10===0?-10:-5}`,stroke:'#54412e','stroke-width':1}));if(i%20===0)$('ruler').append(svg('text',{x,y:12,fill:'#3d3023','font-size':8,'text-anchor':'middle'},String(i)));}
 for(let a=0;a<=50;a+=5){let r=a*Math.PI/180;$('protractor').append(svg('path',{d:`M${870-82*Math.cos(r)} ${470-82*Math.sin(r)}L${870-(a%10===0?72:77)*Math.cos(r)} ${470-(a%10===0?72:77)*Math.sin(r)}`,stroke:'#c4d7df','stroke-width':1}));}
-function setup(){theta=Number($('angle').value);mass=Number($('mass').value);s=v=t=0;moving=ended=false;draw();}
+function setup(){theta=Number($('angle').value);mass=Number($('mass').value);s=v=t=0;moving=ended=false;draw();wake();}
 function arrow(x,y,dx,dy,color,label,dashed){let len=Math.hypot(dx,dy);if(len<2)return;const ex=x+dx,ey=y+dy,ux=dx/len,uy=dy/len;const g=svg('g',{});g.append(svg('path',{d:`M${x} ${y}L${ex} ${ey}`,stroke:color,'stroke-width':dashed?2:4,'stroke-dasharray':dashed?'6 5':'none'}));g.append(svg('path',{d:`M${ex} ${ey}L${ex-ux*11-uy*5} ${ey-uy*11+ux*5}L${ex-ux*11+uy*5} ${ey-uy*11-ux*5}Z`,fill:color}));g.append(svg('text',{x:ex+(dx<0?-8:8),y:ey+(dy>0?20:-9),fill:color,'font-size':14,'font-weight':600,'text-anchor':dx<0?'end':'start','paint-order':'stroke',stroke:'#173143','stroke-width':4,'stroke-linejoin':'round'},label));$('vectors').append(g);}
 function draw(){const r=theta*Math.PI/180,c=Math.cos(r),sn=Math.sin(r),[mus,muk]=surfaces[$('surface').value],weight=mass*G,N=weight*c,down=weight*sn,f=moving?muk*N:down,a=moving&&!ended?G*(sn-muk*c):0;
 put('angle-value',fixed1(theta)+'°');put('mass-value',fixed2(mass)+' kg');put('scale-angle',fixed1(theta)+'°');$('ramp').setAttribute('transform',`translate(870 470) rotate(${theta})`);const pos=-700+s/1.2*650;$('block').setAttribute('transform',`translate(${pos} -5)`);$('weights').removeAttribute('hidden');$('weights').setAttribute('visibility',mass>.5?'visible':'hidden');$('support').setAttribute('d',`M${870-650*c} 480V${470-650*sn+12}`);
@@ -24,9 +24,13 @@ put('accel',fixed2(ended?0:a)+' m/s²');put('speed',fixed2(v)+' m/s');put('dista
 $('vectors').replaceChildren();if(!$('forces').checked||ended)return;const x=870+pos*c+30*sn,y=470+pos*sn-30*c,scale=6;
 arrow(x,y,N*sn*scale,-N*c*scale,'#74e5e6',`N ${fixed2(N)} N`);arrow(x,y,0,weight*scale,'#ff9aa5',`mg ${fixed2(weight)} N`);arrow(x,y,-f*c*scale,-f*sn*scale,'#ffd081',`${moving?'fₖ':'fₛ'} ${fixed2(f)} N`);
 if($('components').checked){arrow(x,y,down*c*scale,down*sn*scale,'#bac5ff','mg sin θ',true);arrow(x,y,-N*sn*scale,N*c*scale,'#bac5ff','mg cos θ',true);}}
-// The frame loop only redraws while the block moves (or starts to); setup() and the controls redraw everything else.
-function tick(now){const dt=Math.min((now-last)/1000,.04)*($('slow').checked?.25:1);last=now;let changed=false;if(!paused&&!ended){const r=theta*Math.PI/180,[mus,muk]=surfaces[$('surface').value];if(!moving&&Math.sin(r)>mus*Math.cos(r)+1e-10)moving=true;if(moving){changed=true;const a=G*(Math.sin(r)-muk*Math.cos(r));s+=v*dt+.5*a*dt*dt;v+=a*dt;t+=dt;if(s>=1.2){s=1.2;v=0;ended=true;}}}if(changed)draw();requestAnimationFrame(tick);}
-function setPaused(p){paused=p;$('pause').textContent=tr(paused?'Resume':'Pause');$('pause').setAttribute('aria-pressed',String(paused));}
+// The frame loop runs only while the block slides. wake() (from setup() and Resume) asks for one frame, which starts
+// the block if gravity beats static friction; at rest, paused or at the end stop no frame is asked for, so an idle lab
+// costs nothing. setup() and the controls redraw everything else.
+let frameId=0;
+function wake(){if(!frameId&&!paused&&!ended){last=performance.now();frameId=requestAnimationFrame(tick);}}
+function tick(now){frameId=0;const dt=Math.max(0,Math.min((now-last)/1000,.04))*($('slow').checked?.25:1);last=now;let changed=false;if(!paused&&!ended){const r=theta*Math.PI/180,[mus,muk]=surfaces[$('surface').value];if(!moving&&Math.sin(r)>mus*Math.cos(r)+1e-10)moving=true;if(moving){changed=true;const a=G*(Math.sin(r)-muk*Math.cos(r));s+=v*dt+.5*a*dt*dt;v+=a*dt;t+=dt;if(s>=1.2){s=1.2;v=0;ended=true;}}}if(changed)draw();if(moving&&!paused&&!ended)frameId=requestAnimationFrame(tick);}
+function setPaused(p){paused=p;$('pause').textContent=tr(paused?'Resume':'Pause');$('pause').setAttribute('aria-pressed',String(paused));wake();}
 // Only after the lab check's question 4 setup does the mass slider clear a Pause, so the heavier block slides again.
 $('mass').addEventListener('input',()=>{if(massResumes&&paused)setPaused(false);});
 ['angle','mass','surface'].forEach(id=>$(id).addEventListener('input',setup));['forces','components','slow'].forEach(id=>$(id).addEventListener('change',draw));$('reset').addEventListener('click',setup);$('pause').addEventListener('click',()=>setPaused(!paused));// The lab check (labcheck.js) reaches the lab through this one-use event, never a global. setup() puts the controls in a
@@ -38,5 +42,5 @@ $('mass').addEventListener('input',()=>{if(massResumes&&paused)setPaused(false);
 // table, g its 9.81 m/s², and format its readout formatters.
 function labSetup(q){$('angle').value=String(q.angle);$('surface').value=q.surface;$('mass').value=String(q.mass);$('slow').checked=!!q.slow;$('forces').checked=true;$('components').checked=true;massResumes=!!q.massResumes;paused=false;$('pause').textContent=tr('Pause');$('pause').setAttribute('aria-pressed','false');setup();}
 if(root)root.addEventListener('zsa-ip:request-lab',e=>e.detail.receive({setup:labSetup,surfaces,g:G,format:{fixed2,fixed1}}));
-document.addEventListener('visibilitychange',()=>{last=performance.now();});setup();requestAnimationFrame(tick);
+document.addEventListener('visibilitychange',()=>{last=performance.now();});setup();
 }());

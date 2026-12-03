@@ -92,3 +92,11 @@ test("basic flow requires equal hydroxide, same-side merging and partial water c
   assert.ok(M.conserved(s.combined, s.catalog));
   assert.equal(M.totals(s.combined.left, s.catalog).charge, -8);
 });
+
+test("feedback writes formulas the way the tiles draw them, not as their internal names", () => {
+  const s = M.create(0);
+  assert.equal(M.formulaText(s.catalog, "MnO4-"), "MnO₄⁻");
+  assert.equal(M.formulaText(s.catalog, "Fe3+"), "Fe³⁺");
+  assert.equal(M.formulaText(s.catalog, "H2O"), "H₂O");
+  assert.equal(M.formulaText(s.catalog, "e-"), "e⁻");
+});

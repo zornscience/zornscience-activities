@@ -1,6 +1,6 @@
 # Population Sampling Lab
 
-Version: 1.4.0
+Version: 1.4.1
 
 Standalone Grade 9 Biology activity for the Population Sampling lesson. This is an illustrative teaching model, not real field data. It uses only its own files and the shared site chrome. There are no runtime dependencies on other activity folders, remote resources, accounts, saved answers, completion codes, or runtime requests.
 
@@ -48,6 +48,7 @@ Native radios and selects work with the keyboard. Instructions uses a native mod
 
 ## Changelog
 
+- 1.4.1: Works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 - 1.4.0 adds the bilingual Ladybug Quadrat Lab as a worksheet companion.
 - 1.3.0: Removed the Quick Check tab; checks belong on the teacher's worksheet.
 - 1.2.0: Removed the in-page worksheet card and copy button. Meadow grid now looks like grass, with dark green stripes for habitat squares and tan squares once counted.

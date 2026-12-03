@@ -147,7 +147,7 @@
         node.addEventListener("focus", () => { cellFocus = index; cells.forEach((n, i) => { n.tabIndex = i === index ? 0 : -1; }); });
         node.addEventListener("keydown", event => {
           const moves = {ArrowRight: col < 9 ? index + 1 : index, ArrowLeft: col > 0 ? index - 1 : index, ArrowDown: row < 9 ? index + 10 : index, ArrowUp: row > 0 ? index - 10 : index, Home: row * 10, End: row * 10 + 9};
-          if (Object.hasOwn(moves, event.key)) { event.preventDefault(); cells[moves[event.key]].focus(); }
+          if (Object.prototype.hasOwnProperty.call(moves, event.key)) { event.preventDefault(); cells[moves[event.key]].focus(); }
         });
         cells.push(node);
       }
@@ -383,7 +383,7 @@
     tab.addEventListener("keydown", event => {
       const count = tabNames.length;
       const next = {ArrowLeft: (index + count - 1) % count, ArrowRight: (index + 1) % count, Home: 0, End: count - 1};
-      if (!Object.hasOwn(next, event.key)) return;
+      if (!Object.prototype.hasOwnProperty.call(next, event.key)) return;
       event.preventDefault();
       tab.tabIndex = -1;
       const target = $("tab-" + tabNames[next[event.key]]);

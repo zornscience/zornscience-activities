@@ -1,6 +1,8 @@
 # pH & Buffer Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
 Version 1.2.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `PBLC`, registry id 29 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the tab panels and the lab works as before. Set up the lab opens the question's tab and puts its settings in the controls (through the `zsa-pb:request-lab` event in `lab.js`, which also hands over the model and the lab's pH format): the pH Explorer with 0.10 M acetic acid or 0.010 M Ba(OH)₂, the Buffer Builder with NH₄⁺ / NH₃ at 0.10 and 0.010 M, a fresh Stress Test with the 0.020 M acetate buffer, or Pick the indicator at equivalence point pH 9.20 with no feedback showing. It never adds acid or base or picks an indicator; the student does that and reads the lab. `labcheck.js` fills every number in the questions from `chem.js` for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-ph-buffer-lab-check.pdf` and `claude/chem-ph-buffer-lab-check-key.pdf`. The rest of the lab, its science and its Challenges are unchanged.
 

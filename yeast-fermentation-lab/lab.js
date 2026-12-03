@@ -21,7 +21,7 @@
 
   // ---------- Words ----------
   function t(key, values) {
-    let text = Object.hasOwn(strings, key) ? strings[key] : data.en[key];
+    let text = Object.prototype.hasOwnProperty.call(strings, key) ? strings[key] : data.en[key];
     if (text === undefined) text = key;
     text = text.replace(/\{(\w+)\}/g, (match, name) => (values && values[name] !== undefined ? String(values[name]) : match));
     // A number never wraps away from its unit.
@@ -638,7 +638,7 @@
     }
     function keys(event, value, step, big, low, high) {
       const map = {ArrowUp: step, ArrowRight: step, ArrowDown: -step, ArrowLeft: -step, PageUp: big, PageDown: -big};
-      if (Object.hasOwn(map, event.key)) return Math.max(low, Math.min(high, value + map[event.key]));
+      if (Object.prototype.hasOwnProperty.call(map, event.key)) return Math.max(low, Math.min(high, value + map[event.key]));
       if (event.key === "Home") return low;
       if (event.key === "End") return high;
       return null;
