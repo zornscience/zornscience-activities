@@ -1,6 +1,8 @@
 # Chemical Bonding Lab
 
-Version: 1.2.0
+Version: 1.3.0
+
+Version 1.3.0 adds Unknown 5, a network covalent solid (silicon dioxide, SiO2, as quartz): glassy white grains that stay solid at the 300 °C plate limit, are insoluble in water and cyclohexane, and do not conduct as a solid or in water. The Melting behavior station also gets a **Read melting points** button that shows a table of the melting point of every unknown from a high-temperature readout (the hot plate stops at 300 °C): 232 °C (Unknown 1), 661 °C (2), 203 °C with decomposition (3), 114 °C (4) and 1710 °C (5), so students can name the bonding type (metallic, ionic, molecular, network covalent) from data. The foil boat holds five portions, the sample buttons wrap to three across in the narrow desktop column, and the instructions and model note say five and explain that melting a network covalent solid does break covalent bonds. In the Lab check, question 3 (`melt`) now asks which unknown has the highest melting point, because two unknowns (2 and 5) are still solid at 300 °C; its id, title and position are unchanged, so the CHLC registry entry and every existing completion code stay valid. The other four questions are unchanged.
 
 Version 1.2.0 adds the Lab check. With `?check=1` a five-question Lab check opens below the bench, one question per test (solid conductivity, in water, melting, in cyclohexane, malleability), and gives a completion code (CHLC, registry id 23). Without `?check=1` it is a closed Lab check section and the rest of the lab is unchanged. The samples table and the hot plate temperatures moved from `lab.js` into a new `model.js`, so the lab and the check read one copy; nothing on screen changes. See "Lab check" below.
 
@@ -12,7 +14,7 @@ Version 1.1.2 adds an "About this activity" section above the footer: a short in
 
 Version 1.1.1 keeps each sample's icon and caption inside its button on screens narrower than 360 px, in every language: the four samples form a 2 x 2 grid there. Layout at 360 px and wider is unchanged.
 
-A static, browser-local simulation of the six tests in the supplied U3 & U4 Summative Lab: Chemical Bonding. Students operate equipment and compare four anonymous solids. Open investigation has no student response fields, data tables, scores or saved observations. Only the Lab check (`?check=1`) has answer choices and issues a completion code, kept in memory on the page. There are no accounts, storage, or network requests. The only text fields are the read-only activity sharing link and the Lab check's read-only completion code.
+A static, browser-local simulation of the six tests in the supplied U3 & U4 Summative Lab: Chemical Bonding. Students operate equipment and compare five anonymous solids. Open investigation has no student response fields, data tables, scores or saved observations. Only the Lab check (`?check=1`) has answer choices and issues a completion code, kept in memory on the page. There are no accounts, storage, or network requests. The only text fields are the read-only activity sharing link and the Lab check's read-only completion code.
 
 The compact header, Inter typeface, ZornScience logo, navy apparatus scene, glass and steel finishes, and green controls follow the Metals, Nonmetals & Metalloids lab. Instructions and Share open keyboard-accessible native dialogs. Supports small screens, reduced motion, and the site's shared embedding helper.
 
@@ -26,12 +28,13 @@ The source worksheet does not specify the identities or order of the actual unkn
 | 2 | Sodium iodide, NaI | White crystals; no solid conductivity; soluble in water with high liquid conductivity; insoluble in cyclohexane; brittle; remains solid at the plate limit of 300 °C (reference melting point 661 °C) |
 | 3 | Lactose, C12H22O11 | Pale granules; no solid conductivity; soluble in water without appreciable conductivity; insoluble in cyclohexane; brittle; softens and decomposes near the worksheet's 203 °C reference |
 | 4 | Iodine, I2 | Dark reflective crystals; no solid conductivity; slightly water soluble with yellow-brown liquid and residual solid; violet cyclohexane solution; brittle; sublimation on warming, melting about 114 °C, vaporization near 184 °C |
+| 5 | Silicon dioxide, SiO2 (quartz), a network covalent solid | Colorless to white glassy grains; no solid conductivity; insoluble in water (liquid conductivity none) and in cyclohexane; very hard and brittle; unchanged at the 300 °C plate limit (literature melting point about 1710 °C, above any school hot plate) |
 
 Conductivity is qualitative: none, low, medium, high, very high. This set yields none/high/very high; intermediate categories are not artificially assigned. The water probe measures only the liquid above any residual solid, so an insoluble metal does not make the liquid conductive. Small iodine hydrolysis effects and instrument noise are omitted. Solvent endpoints are illustrative, not measured kinetic curves. Molecular melting concerns intermolecular attractions rather than breaking covalent bonds within molecules.
 
 ## Operation
 
-Appearance uses a movable light. Conductivity uses two direct-contact probes. The foil boat compares all four at once, heats at about 20 °C per real second to 300 °C, then requires switching off, lifting with tongs, cooling, and disposal. Lactose browning persists during cooling. Vaporized iodine is not restored on cooling. Water preparation uses a balance (0.10 g), a graduated cylinder (50.0 mL), a beaker, glass stirring rod, and rinsable conductivity probe. Cyclohexane uses a 5.0 mL cylinder, spatula-tip solid, test tube, and coffee stirrer, with a five-minute observation at 30x speed and an optional clock advance. Malleability uses a porcelain mortar/pestle for Unknown 1 and a scoopula for the others.
+Appearance uses a movable light. Conductivity uses two direct-contact probes. The foil boat compares all five at once, heats at about 20 °C per real second to 300 °C, then requires switching off, lifting with tongs, cooling, and disposal. Lactose browning persists during cooling. Vaporized iodine is not restored on cooling. Water preparation uses a balance (0.10 g), a graduated cylinder (50.0 mL), a beaker, glass stirring rod, and rinsable conductivity probe. Cyclohexane uses a 5.0 mL cylinder, spatula-tip solid, test tube, and coffee stirrer, with a five-minute observation at 30x speed and an optional clock advance. Malleability uses a porcelain mortar/pestle for Unknown 1 and a scoopula for the others.
 
 Changing station or unknown discards the current illustrative test and cancels its animation. Reset repeats with fresh portions. No lab report or worksheet instructions are implemented as input forms.
 
@@ -39,7 +42,7 @@ Changing station or unknown discards the current illustrative test and cancels i
 
 | File | Role |
 | --- | --- |
-| `model.js` | The four samples (appearance, tester and meter words, water and cyclohexane results, pressing) and the hot plate temperatures (plate 300 °C; tin melts 232 °C, lactose browns 203 °C, iodine melts 114 °C and vaporizes 184 °C, sublimation from 80 °C), with `state(n, peak)` for what a portion has done. No DOM. Reaches `lab.js` through the `zsa-bd:request-model` event and Node through `module.exports`. |
+| `model.js` | The five samples (appearance, tester and meter words, water and cyclohexane results, pressing) their melting points (`points`, in °C, for the readout: 232, 661, 203 with decomposition, 114, 1710) and the hot plate temperatures (plate 300 °C; tin melts 232 °C, lactose browns 203 °C, iodine melts 114 °C and vaporizes 184 °C, sublimation from 80 °C), with `state(n, peak)` for what a portion has done. No DOM. Reaches `lab.js` through the `zsa-bd:request-model` event and Node through `module.exports`. |
 | `data.js` | Every student string, English keys with their Mexican Spanish, and the Lab check questions. Answers `zsa:request-data` with the localized check. |
 | `lab.js` | The bench, the six stations and the dialogs. Answers the Lab check's `zsa-bd:request-lab` event with the model and a setup. |
 | `labcheck.js` | The Lab check: fills every slot in the questions from the model and hands them to `../shared/zsa-labcheck.js`. |
@@ -52,11 +55,11 @@ Changing station or unknown discards the current illustrative test and cancels i
 | --- | --- | --- | --- | --- |
 | 1 | `solid` Solid conductivity | Unknown 2, Solid conductivity | NONE (`samples[2].solid`) | HIGH (its water reading), VERY HIGH (the metal), OPEN (probes lifted) |
 | 2 | `water` Dissolving and conducting | Unknown 3, In water | dissolves completely, conductivity NONE | dissolves with HIGH (Unknown 2), stays at the bottom, only a small part dissolves (Unknown 4) |
-| 3 | `melt` Melting at 300 °C | Melting behavior | Unknown 2, the only one `state(n, 300)` leaves solid | Unknowns 1 (melts 232 °C), 3 (browns 203 °C), 4 (melts 114 °C, vaporizes) |
+| 3 | `melt` Melting at 300 °C | Melting behavior, then Read melting points | Unknown 5, the highest melting point in the readout (1710 °C) | Unknown 2 (the other unknown still solid at 300 °C, 661 °C), Unknown 1 (232 °C), Unknown 4 (114 °C, the lowest) |
 | 4 | `solvent` Like dissolves like | Unknown 4, In cyclohexane | dissolves, violet liquid | stays and clear (Unknowns 2 and 3), dissolves and clear, stays with yellow-brown liquid (its water result) |
 | 5 | `press` Malleable or brittle | Unknown 1, Malleability | flattens into a thin piece | fractures (Unknown 2), crumbles (Unknown 3), nothing happens |
 
-The tester and meter words, the water results, which unknown is still solid and every temperature come from `model.js` through `labcheck.js`, so no answer is written in the page. The explanations after each answer name the bonding and, for Unknowns 3 and 4, the representative substance, as the printed answer key does. The page language is set at load (the EN / ES links reload the page), so the check is built once in that language. Example code: `CHLC-03EV-SG00-2K0H-QYJ` (4 of 5 first try, question 2 wrong first, November 29, 2026). The student sheet and key are `claude/chem-chemical-bonding-lab-check.pdf` and `claude/chem-chemical-bonding-lab-check-key.pdf`.
+The tester and meter words, the water results, which unknown has the highest melting point and every temperature come from `model.js` through `labcheck.js`, so no answer is written in the page. The explanations after each answer name the bonding and, for Unknowns 3 and 4, the representative substance, as the printed answer key does. The page language is set at load (the EN / ES links reload the page), so the check is built once in that language. Example code: `CHLC-03EV-SG00-2K0H-QYJ` (4 of 5 first try, question 2 wrong first, November 29, 2026). The student sheet and key are `claude/chem-chemical-bonding-lab-check.pdf` and `claude/chem-chemical-bonding-lab-check-key.pdf`.
 
 ## Mexican Spanish
 

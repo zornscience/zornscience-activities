@@ -7,15 +7,15 @@
   if (root) root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
   function t(text, values) { return i18n ? i18n.text(text, values) : text.replace(/\{(\w+)\}/g, function (m, k) { return values && values[k] !== undefined ? values[k] : m; }); }
   var selected = 1, station = "appearance", phase = 0, busy = false, timer = null;
-  var elapsed = 0, temp = 25, peakTemp = 25, heating = false, lifted = false, light = 50;
+  var elapsed = 0, temp = 25, peakTemp = 25, heating = false, lifted = false, light = 50, showPoints = false;
   // The samples and temperatures come from model.js, so the lab and its Lab check (labcheck.js) share one copy.
   var model;
   if (root) root.dispatchEvent(new CustomEvent("zsa-bd:request-model", {detail:{receive:function (api) { model = api; }}}));
-  var samples = model.samples, melt = model.melt, target = melt.plate;
+  var samples = model.samples, melt = model.melt, points = model.points, target = melt.plate;
   var stations = {
     appearance: ["Appearance", "WATCH GLASS / INSPECTION LIGHT", "Sweep the light across the solid. Look for color, texture, and luster."],
     solid: ["Solid conductivity", "DIRECT-CONTACT CONDUCTIVITY TESTER", "Lower both probes so they touch the same solid and complete the test circuit."],
-    melting: ["Melting behavior", "ALUMINUM FOIL BOAT / HOT PLATE / TONGS", "Load a small fresh portion of each unknown into a different corner of the foil boat."],
+    melting: ["Melting behavior", "ALUMINUM FOIL BOAT / HOT PLATE / TONGS", "Load a small fresh portion of each unknown into a different part of the foil boat."],
     water: ["In water", "BALANCE / GRADUATED CYLINDER / BEAKER", "Weigh 0.10 g of the selected unknown, then measure 50.0 mL of deionized water."],
     cyclohexane: ["In cyclohexane", "GRADUATED CYLINDER / TEST TUBE / STIRRER", "Measure 5.0 mL of cyclohexane. This station is separate from the hot plate."],
     malleability: ["Malleability", "MORTAR & PESTLE / SCOOPULA", "Apply pressure to a fresh solid. Does it change shape or break into fragments?"]
@@ -23,10 +23,10 @@
   function say(text) { $("observation").textContent = text; }
   function stop() { clearInterval(timer); timer = null; busy = false; }
   function reset() {
-    stop(); phase = 0; elapsed = 0; temp = 25; peakTemp = 25; heating = false; lifted = false;
+    stop(); phase = 0; elapsed = 0; temp = 25; peakTemp = 25; heating = false; lifted = false; showPoints = false;
     $("station-title").textContent = t(stations[station][0]);
     $("equipment").textContent = t(stations[station][1]);
-    $("sample-badge").textContent = station === "melting" ? t("ALL FOUR UNKNOWNS") : t("UNKNOWN {n}", {n:selected});
+    $("sample-badge").textContent = station === "melting" ? t("ALL FIVE UNKNOWNS") : t("UNKNOWN {n}", {n:selected});
     document.querySelectorAll("[data-sample]").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.sample) === selected)); });
     document.querySelectorAll("[data-station]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.station === station)); });
     say(t(stations[station][2])); render();
@@ -56,7 +56,7 @@
     var s = '<ellipse cx="450" cy="379" rx="259" ry="27" fill="url(#shadow)"/><rect x="220" y="275" width="460" height="100" rx="16" fill="#ccd7dc" stroke="#718895" stroke-width="2"/><rect x="238" y="259" width="424" height="27" rx="8" fill="#101d26" stroke="#536978"/><rect x="251" y="301" width="118" height="48" rx="5" fill="#20372e"/>' + label(Math.round(temp) + " °C", 310, 333, "lcd") + '<circle cx="617" cy="326" r="22" fill="#243c4b" stroke="#81949e" stroke-width="3"/><path d="M617 326v-15" stroke="#dce7ed" stroke-width="3"/><circle cx="404" cy="324" r="6" fill="' + (temp > 50 ? "#e78759" : "#647780") + '"/>' + label(temp > 50 ? "HOT" : "PLATE", 449, 329, "svg-dark");
     s += '<g transform="translate(0 ' + (boatY - 245) + ')"><path d="M275 160 595 160 648 239 246 239Z" fill="url(#steel)" stroke="#e1edf2" stroke-width="2"/><path d="m246 239 15 16 370 0 17-16M275 160l-7-14 334 0-7 14" fill="#8298a3" stroke="#dce9ec"/><path d="m284 169 21 54 301 0-22-54Z" fill="#c2cfd4" stroke="#e3eef2"/><path d="m285 172 22 12-10 28 31 7M575 172l18 20-8 25M345 169l28 10 15-8M483 224l21-8 33 7" fill="none" stroke="#8ca0ac"/>';
     if (phase > 0) {
-      [[1,350,180],[2,530,180],[3,350,220],[4,530,220]].forEach(function (a) {
+      [[1,350,180],[2,530,180],[3,350,220],[4,530,220],[5,440,200]].forEach(function (a) {
         var n=a[0], x=a[1], y=a[2];
         s += label(String(n), x - 47, y + 5, "svg-dark");
         if (n === 4 && peakTemp >= melt.iodineVaporizes) s += label("VAPORIZED", x, y + 3, "svg-dark");
@@ -136,7 +136,7 @@
   }
   function render() {
     var scene={appearance:appearanceScene,solid:solidScene,melting:heatingScene,water:waterScene,cyclohexane:cycloScene,malleability:malleabilityScene};
-    draw(scene[station]());$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
+    draw(scene[station]());$("scene-title").textContent=station==="melting"?t("{station}, all five unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
     $("scene-desc").textContent=t("{equipment}. {observation}",{equipment:t(stations[station][1]),observation:$("observation").textContent});
     $("scene-status").textContent=t(busy?"Equipment in use":station==="melting"?(heating?"Hot plate on":lifted?"Boat cooling away from hot plate":"Hot plate off"):phase?"Test in progress":"Fresh solid • Room temperature");
     $("scene-detail").textContent=station==="melting"?Math.round(temp)+" °C":station==="cyclohexane" && phase>=3?t("30× simulated time"):"25 °C";
@@ -152,20 +152,41 @@
     else solventControls();
   }
   function meltingObservation() {
-    if(temp<melt.iodineSublimes) return t("All four portions remain solid as the foil boat warms.");
+    if(temp<melt.iodineSublimes) return t("All five portions remain solid as the foil boat warms.");
     if(temp<melt.iodineMelts) return t("Unknown 4 gives off faint violet vapor as some of the solid sublimes. The other portions remain solid.");
-    if(temp<melt.iodineVaporizes) return t("Unknown 4 forms a dark liquid near 114 °C and gives off violet vapor. Unknowns 1, 2, and 3 remain solid.");
-    if(temp<melt.lactoseBrowns) return t("Unknown 4 has vaporized as heating passes about 184 °C. Unknowns 1, 2, and 3 remain solid.");
-    if(temp<melt.tinMelts) return t("Unknown 3 softens and browns near 203 °C; decomposition accompanies the change. Unknown 4 melted first and has now vaporized. Unknowns 1 and 2 remain solid.");
-    return t("Unknown 1 melts near 232 °C into a shiny liquid. Unknown 2 remains solid up to 300 °C. Unknown 3 has browned and decomposed; Unknown 4 melted first and then vaporized. The foil stays solid.");
+    if(temp<melt.iodineVaporizes) return t("Unknown 4 forms a dark liquid near 114 °C and gives off violet vapor. Unknowns 1, 2, 3, and 5 remain solid.");
+    if(temp<melt.lactoseBrowns) return t("Unknown 4 has vaporized as heating passes about 184 °C. Unknowns 1, 2, 3, and 5 remain solid.");
+    if(temp<melt.tinMelts) return t("Unknown 3 softens and browns near 203 °C; decomposition accompanies the change. Unknown 4 melted first and has now vaporized. Unknowns 1, 2, and 5 remain solid.");
+    return t("Unknown 1 melts near 232 °C into a shiny liquid. Unknowns 2 and 5 remain solid up to 300 °C. Unknown 3 has browned and decomposed; Unknown 4 melted first and then vaporized. The foil stays solid.");
+  }
+    // The melting point readout: a table of every unknown's melting point from a high-temperature readout, because the hot
+  // plate stops at 300 °C. The button is at the bench from the start, so the data can be read before, during or after heating.
+  function pointsButton() {
+    return [t(showPoints?"Hide melting points":"Read melting points"),function(){
+      showPoints=!showPoints;
+      say(showPoints?t("Melting point readout: Unknown 1, {mp1} °C. Unknown 2, {mp2} °C. Unknown 3, {mp3} °C, and it decomposes. Unknown 4, {mp4} °C. Unknown 5, {mp5} °C.",{mp1:points[1].mp,mp2:points[2].mp,mp3:points[3].mp,mp4:points[4].mp,mp5:points[5].mp}):t("The melting point readout is hidden."));
+      render();
+    },false,false];
+  }
+  function pointsTable() {
+    var table=document.createElement("table"),caption=document.createElement("caption"),head=document.createElement("thead"),body=document.createElement("tbody");
+    table.className="mp-table";caption.textContent=t("Melting points of the five unknowns");table.appendChild(caption);
+    var hr=head.insertRow();[t("Unknown"),t("Melting point")].forEach(function(h){var th=document.createElement("th");th.scope="col";th.textContent=h;hr.appendChild(th);});
+    [1,2,3,4,5].forEach(function(n){
+      var row=body.insertRow(),th=document.createElement("th"),td=row.insertCell();th.scope="row";th.textContent=String(n);row.insertBefore(th,td);
+      td.textContent=points[n].mp+" °C"+(points[n].decomposes?" ("+t("decomposes")+")":"");
+    });
+    table.append(head,body);$("interaction").appendChild(table);
+    note(t("A high-temperature readout: the hot plate stops at 300 °C. Use the melting points with the other tests to name the bonding."));
   }
   function meltingControls() {
-    if(phase===0) { actions([[t("Load all four portions"),function(){phase=1;say(t("Four fresh portions are in separate corners of the foil boat. Numbers identify the unknowns."));render();},false,true]]);return; }
+    if(phase===0) { actions([[t("Load all five portions"),function(){phase=1;say(t("Five fresh portions are in separate parts of the foil boat. Numbers identify the unknowns."));render();},false,true],pointsButton()]);if(showPoints)pointsTable();return; }
     if(!lifted) {
-      actions([[t(heating?"Switch off hot plate":"Switch on hot plate"),function(){if(heating){stop();heating=false;say(t("Heating stopped. The boat and hot plate are still hot. Lift the boat with the tongs to cool it."));render();}else{heating=true;say(meltingObservation());timer=setInterval(function(){temp=Math.min(target,temp+2);peakTemp=Math.max(peakTemp,temp);say(meltingObservation());draw(heatingScene());$("scene-detail").textContent=Math.round(temp)+" °C";if(temp>=target){stop();heating=false;say(t("{observation} The plate is switched off; the boat remains hot.",{observation:meltingObservation()}));render();}},100);render();}},temp>=target,true],[t("Lift boat with tongs"),function(){stop();heating=false;lifted=true;say(t("The hot foil boat is lifted with beaker tongs. Let it cool before disposal."));render();timer=setInterval(function(){temp=Math.max(25,temp-5);draw(heatingScene());$("scene-detail").textContent=Math.round(temp)+" °C";if(temp<=25){stop();say(t("The foil boat has cooled to room temperature. Dispose of the used foil boat to finish this test."));render();}},100);},heating,false]]);
+      actions([[t(heating?"Switch off hot plate":"Switch on hot plate"),function(){if(heating){stop();heating=false;say(t("Heating stopped. The boat and hot plate are still hot. Lift the boat with the tongs to cool it."));render();}else{heating=true;say(meltingObservation());timer=setInterval(function(){temp=Math.min(target,temp+2);peakTemp=Math.max(peakTemp,temp);say(meltingObservation());draw(heatingScene());$("scene-detail").textContent=Math.round(temp)+" °C";if(temp>=target){stop();heating=false;say(t("{observation} The plate is switched off; the boat remains hot.",{observation:meltingObservation()}));render();}},100);render();}},temp>=target,true],[t("Lift boat with tongs"),function(){stop();heating=false;lifted=true;say(t("The hot foil boat is lifted with beaker tongs. Let it cool before disposal."));render();timer=setInterval(function(){temp=Math.max(25,temp-5);draw(heatingScene());$("scene-detail").textContent=Math.round(temp)+" °C";if(temp<=25){stop();say(t("The foil boat has cooled to room temperature. Dispose of the used foil boat to finish this test."));render();}},100);},heating,false],pointsButton()]);
+      if(showPoints)pointsTable();
       note(t("Accelerated heating: about 20 °C per real second. Plate limit: 300 °C. The display models sample temperature."));
     } else {
-      actions([[t("Dispose of cooled boat"),function(){reset();say(t("The cooled foil boat has been discarded. Load fresh portions to repeat the comparison."));},temp>25,true]]);note(t(temp>25?"Cooling with the heat switched off. Use tongs while the equipment is hot.":"Ready for disposal. Fresh portions are used if you repeat the test."));
+      actions([[t("Dispose of cooled boat"),function(){reset();say(t("The cooled foil boat has been discarded. Load fresh portions to repeat the comparison."));},temp>25,true],pointsButton()]);if(showPoints)pointsTable();note(t(temp>25?"Cooling with the heat switched off. Use tongs while the equipment is hot.":"Ready for disposal. Fresh portions are used if you repeat the test."));
     }
   }
   function waterControls() {
