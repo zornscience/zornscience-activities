@@ -75,6 +75,9 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 
 == Changelog ==
 
+= 1.9.4 (read aloud) =
+* Turning Read aloud off now also cancels a reply that was waiting for voices to load, so the tutor no longer speaks it afterward. Nothing else changes.
+
 = 1.9.3 (wording) =
 * Settings and this readme call it the tutor, not the bot ("Uncheck to pause the tutor instantly", "the hidden instructions the tutor follows"). Option keys, saved settings and the upgrade of the old "ZornScience Bot" defaults are unchanged.
 * Tutor behavior, instructions, limits, and age handling are unchanged.
