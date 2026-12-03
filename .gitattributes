@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff2 binary
+
+# Checked-in output of the repository's generators.
+/periodic-table/data.js linguist-generated=true
+/periodic-trends/data.js linguist-generated=true
+/test-policy-checker/data.js linguist-generated=true
+/test-policy-checker/map.js linguist-generated=true
+/act-question-generator/bank-*.js linguist-generated=true
+/robots.txt linguist-generated=true
+/sitemap.xml linguist-generated=true
+
+/claude/** linguist-documentation=true
+/.github/screenshots/** linguist-documentation=true

@@ -1,0 +1,27 @@
+name: Translation issue
+description: Report missing, unclear, or incorrect wording in English or Mexican Spanish.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Never include student names or personal information,
+        including in screenshots.
+  - type: input
+    id: activity
+    attributes:
+      label: Activity URL
+      description: Leave the language parameter in the URL if present.
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: What wording needs attention?
+      description: Give the language, where the text appears, and what it says now.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: If you have a suggestion, include it here. Use a decimal point in Spanish.

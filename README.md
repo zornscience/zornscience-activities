@@ -1,8 +1,15 @@
 # ZornScience Activities
 
-Static, self-contained practice activities for zornscience.org lessons. Plain HTML, CSS, and JavaScript. No build step, no accounts, no tracking. The activities make no outside requests, with one opt-in exception: in ACT Practice, a student who enters a class code and PIN saves progress and scores (under that code, with no name) to the practice history on zornscience.org (see [wordpress/zornscience-act-history/README.md](wordpress/zornscience-act-history/README.md)). Each activity works offline after one online visit: the browser keeps a copy of the site's files in its cache storage on the device, and nothing about the student is stored (see [Offline use](#offline-use)).
+ZornScience Activities are interactive high school labs and practice for zornscience.org lessons. They run on plain HTML, CSS, and JavaScript, with English and Mexican Spanish where available.
 
-A full round ends with a completion code that students paste into Google Classroom; teachers check codes at `/check/`. See [TEACHERS.md](TEACHERS.md) for teachers and [shared/README.md](shared/README.md#completion-codes) for the code format.
+- **Open the activities** at [activities.zornscience.org](https://activities.zornscience.org/).
+- **Run the tests** with Node 22 and PHP CLI. Run `npm ci`, `npx playwright install chromium`, and `npm test`. See [TESTING.md](TESTING.md) for PHP extensions and individual test commands.
+- **Add an activity** by starting with the closest example or the shared starter. See [Adding an activity](#adding-an-activity).
+- **Reuse the materials** under [CC BY-NC-SA 4.0](#license).
+
+Most activities work with no account or tracking. The browser caches the site files for [offline use](#offline-use). ACT Practice has an optional history feature on zornscience.org that stores scores and progress under a practice code and PIN, without asking for a name. See the [ACT Practice History guide](wordpress/zornscience-act-history/README.md).
+
+Some activities give students a completion code to paste into Google Classroom. Teachers check codes at [the code checker](https://activities.zornscience.org/check/). See [TEACHERS.md](TEACHERS.md) and the [completion code format](shared/README.md#completion-codes).
 
 ## Layout
 
@@ -146,15 +153,15 @@ package.json               test tooling only; the site has no dependencies
 
 1. Repository settings, Pages, Build and deployment: Source **GitHub Actions**. `.github/workflows/deploy.yml` then publishes the site on every push to `main` (it can also be run by hand from the Actions tab). It first runs the unit and browser tests on that exact revision (`test.yml`, called as a job) and publishes nothing if they fail. It then runs `node tools/build-site.js`, which copies only the site into `_site`: the landing page, every top-level folder with an `index.html` (except `claude/`, `docs/`, `templates/`, `tests/`, `tools/` and `wordpress/`), `shared/`, and only the file types pages load (HTML, CSS, JavaScript, images, fonts and their licenses, `robots.txt`, `sitemap.xml`, `CNAME`). Folders named `tools/` or `screenshots/`, Markdown notes (README, TESTING, TEACHER_NOTES), PDFs and CSV files are never published. The build fails, and nothing is published, if a page or style sheet refers to a file that would not be published, or a sitemap page is missing. `node tools/smoke-site.js _site` then checks the built folder in Chromium (the catalog and each of its links, an activity inside a lesson frame, and a question bank loaded on demand) before it is published. `node tools/build-site.js --list` shows what would go out. `node tools/build-site.js <folder>` builds into another folder, but only an empty one or one an earlier build made (it leaves a `.zsa-site-build` marker), and never the repository, a folder that contains it, or a folder inside it other than `_site`.
    Do not deploy straight from the branch (`main`, `/ (root)`): that publishes everything in the repository, including tests, tools, teacher notes and the lab check briefs in `claude/`. The lab check answer keys (`*-key*.pdf`) are kept out of the repository altogether (`.gitignore`, and `tests/unit/site-build.test.js` fails if one is tracked).
-2. Optional custom domain: add a `CNAME` file containing `activities.zornscience.org` only after the DNS record exists (see below). Without it, the site is served at `https://<username>.github.io/zornscience-activities/`.
-3. DNS for the custom domain: one CNAME record, host `activities`, value `<username>.github.io`. Then turn on "Enforce HTTPS" in Pages settings.
+2. In Pages settings, the custom domain is `activities.zornscience.org` and **Enforce HTTPS** is on. The tracked `CNAME` records the same hostname. With an Actions deployment, GitHub uses the domain configured in Pages settings.
+3. The DNS CNAME for host `activities` should point to `zornscience.github.io`.
 
 ## Offline use
 
 The site is an installable web app that works offline. Every page loads `shared/zsa-offline.js`, which registers the service worker `sw.js` at the site root. The worker is cache first and works in bundles (`tools/build-offline.js`):
 
-- **shared**: the shared engine, styles, Inter font and favicon (332 KB), stored on any visit.
-- **home**: the landing page (103 KB), also stored on any visit, because the installed app opens on it.
+- **shared**: the shared engine, styles, Inter font and favicon (348 KB), stored on any visit.
+- **home**: the landing page (105 KB), also stored on any visit, because the installed app opens on it.
 - **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
 
 Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
@@ -186,11 +193,11 @@ Every family shares the same page rules: [Activity headers](shared/README.md#act
 
 ## Tests
 
-`npm ci && npm test` runs the unit and browser tests; `npm run parity` compares behavior with `origin/main`. GitHub Actions runs both on every pull request. See [TESTING.md](TESTING.md).
+`npm test` runs the unit and browser tests. `npm run parity` compares behavior with `origin/main`. On pull requests, GitHub Actions runs the unit and browser tests and compares behavior with the pull request's base branch, unless the pull request is labeled `behavior-change` when the workflow starts. See [TESTING.md](TESTING.md).
 
-## Embedding later (advanced WordPress hosting only)
+## Embedding in WordPress lessons
 
-Simple WordPress.com hosting strips iframes, so lessons link to activities. If the site moves to plugin-capable hosting, an activity can sit inline:
+Where the WordPress site allows iframes, use `?embed=1` to put an activity inline with a lesson. Add a descriptive frame title and listen for `zsa:resize` to match the frame height to the activity.
 
 ```html
 <iframe id="zsa-frame-ict" title="Predicting Ion Charge Trainer" src="https://activities.zornscience.org/ion-charge-trainer/?embed=1" style="width:100%;border:0;height:900px" loading="lazy"></iframe>
@@ -203,4 +210,8 @@ window.addEventListener("message", function (e) {
 </script>
 ```
 
-Licensed CC BY-NC-SA 4.0. Inter font: SIL Open Font License 1.1.
+## License
+
+ZornScience's original materials are licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE), except where a file or folder carries a separate license. When sharing or adapting them, credit “ZornScience Activities by Nick Zorn,” link to the original activity and the [license](https://creativecommons.org/licenses/by-nc-sa/4.0/), and say what you changed.
+
+Inter and Atkinson Hyperlegible fonts have their own SIL Open Font License 1.1 notices. See the source license notices for third-party data and the license headers in the WordPress plugins.

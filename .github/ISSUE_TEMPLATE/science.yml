@@ -1,0 +1,28 @@
+name: Science or answer correction
+description: Report a science error, calculation error, or wrong accepted answer.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Never include student names or personal information,
+        including in screenshots. Keep private Lab check answers out of public posts.
+  - type: input
+    id: activity
+    attributes:
+      label: Activity URL
+      description: Include the language and mode if they matter.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should the activity say or accept?
+      description: Identify the question or step and explain the correction.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or calculation
+      description: If you can, give a source with a page or section, or show your calculation.
