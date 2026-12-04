@@ -1,6 +1,6 @@
 # Molar Volume of Hydrogen Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/molar-volume-lab.test.js tests/unit/molar-volume-labcheck.test.js` and `npx playwright test tests/e2e/molar-volume-lab.spec.js tests/e2e/molar-volume-labcheck.spec.js`.
 
