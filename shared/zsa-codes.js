@@ -218,7 +218,12 @@
     {id:47, prefix:"MRLC", slug:"metals-reactivity-lab", setting:"Lab check", name:"Metals Reactivity Lab", maxItems:5,
       stats:[["group", "Down group 1"], ["pink", "Why the water turns pink"], ["acid", "Magnesium and aluminum in acid"],
         ["distance", "Why potassium reacts fastest"], ["charge", "Why aluminum reacts slowest"]],
-      totals:[["group"], ["pink"], ["acid"], ["distance"], ["charge"]], items:[0, 1, 2, 3, 4]}
+      totals:[["group"], ["pink"], ["acid"], ["distance"], ["charge"]], items:[0, 1, 2, 3, 4]},
+    // The Ion Ratio Lab prefix is IRLC (ion ratio plus LC); ICT is the Ion Charge Trainer.
+    {id:48, prefix:"IRLC", slug:"ion-ratio-lab", setting:"Lab check", name:"Ion Ratio Lab", maxItems:5,
+      stats:[["mgcl", "Magnesium and chlorine"], ["mgn", "Magnesium and nitrogen"], ["cao", "Calcium oxide cutouts"],
+        ["alo", "Aluminum oxide cutouts"], ["zero", "Why the charges add to zero"]],
+      totals:[["mgcl"], ["mgn"], ["cao"], ["alo"], ["zero"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

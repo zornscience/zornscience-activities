@@ -4429,3 +4429,26 @@ Source check (December 3, 2026): found through web search. Universidad Industria
 | jumps back up (the temperature after the dip) | sube de golpe | Plain wording | |
 | Cooling curve Lab check (CCLC) | Comprobación del laboratorio (same label as the RLC check) | Shared Lab check labels word for word | |
 | Lab check titles: Lauric acid freezing point, Energy on the flat segment, Twice the mass | Punto de congelación del ácido láurico, La energía en el tramo plano, El doble de masa | Noun-phrase titles (Style Kit section 5) | |
+
+## Ion Ratio Lab (ion-ratio-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in ion-ratio-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: estructura de Lewis, electrones de valencia, catión, anión, ion (no accent), enlace iónico, enlace covalente, unidad fórmula, subíndice, red cristalina, octeto, relación (ratio), banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Estructuras de Lewis. Element names are lowercase with the article in sentences (el magnesio) and capitalized at the start of a button or table cell; ion names follow the lesson (ion de sodio, ion cloruro, ion óxido, ion nitruro). The table below is in the Style Kit glossary too, since v1.85.
+
+Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Química, unidad 3) on zornscience.org was read in full, and its words come first: diagramas de puntos de Lewis, lugares abiertos, ceder and pasar electrones, transferencia de electrones, corchetes, electrones perdidos / ganados. Other sources were found through web search (OpenStax Química 2e sections 2.6 and 7.1; SEP Nueva Escuela Mexicana material on ionic bonding, "ceder electrones", "se une un ion de calcio con dos iones de flúor"; UNAM CCH notes, "ion cloruro", "ion sodio"; the ACS Spanish activity with foam-sphere ion models). Search results gave titles and snippets, not whole pages, so the items marked "limited check" rest on plain wording.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Ion Ratio Lab (title) | Laboratorio de la relación de iones | Noun-phrase title (Style Kit section 5) with the glossary's ratio = relación. Differed: proporción (the live lesson, "proporción 1:1"; OpenStax Química 2e 2.6, "en la proporción de un ion Na+ por cada ion Cl-") | |
+| smallest whole-number ratio | la relación más pequeña de números enteros | Already used in the Ionic Reaction Builder and the Lewis builder in this repository; glossary relación. Differed: la proporción más sencilla (OpenStax 2.6), cociente más sencillo (OpenStax 7.1), relación entera más sencilla (AP Chemistry Unit 1 practice here) | |
+| give (valence electrons), lose / gain | ceder; perder / ganar; pasar (move one electron) | The live lesson ("Pasa los electrones", "ceden"); SEP Nueva Escuela Mexicana ("ceder electrones") | |
+| open spot (in the octet) | lugar abierto | The live lesson ("lugares abiertos") | |
+| sodium ion, chloride ion (and the other ions) | ion de sodio, ion cloruro; ion de calcio, ion de aluminio; ion óxido, ion nitruro, ion fosfuro, ion sulfuro, ion fluoruro, ion bromuro, ion yoduro | The live lesson; SEP Nueva Escuela Mexicana ("ion de calcio"); UNAM CCH ("ion cloruro"). Differed: ion sodio without de (UNAM CCH) | |
+| paper cutout (of an ion) | recorte (de papel) | Plain wording; Mexican classroom use for a paper cutout | limited check |
+| tab (on a cation cutout) | pestaña | Plain wording (RAE pestaña: a narrow strip that sticks out) | limited check |
+| notch (in an anion cutout) | muesca | Plain wording (RAE muesca: a hollow cut to fit another piece) | limited check |
+| the edges fit; check the fit | los bordes encajan; comprobar si encajan | Plain wording (RAE encajar) | limited check |
+| tabs sticking out; empty notches | pestañas que sobresalen; muescas vacías | Plain wording | limited check |
+| Lewis dot diagram | diagrama de puntos de Lewis | The live lesson; estructura de Lewis is in the glossary | |
+| Gave 2 / Gained 2 (atom captions) | Cedió 2 / Ganó 2 | Plain wording | |
+| Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
+| Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
