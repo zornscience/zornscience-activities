@@ -92,7 +92,11 @@
         var range = document.createRange();
         range.selectNodeContents(table);
         var selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-        status.textContent = t("The data is selected. Press Ctrl+C, or Command+C on a Mac, to copy it.");
+        // Try the browser's own copy command on the selection first, so a phone or tablet (no Ctrl+C) still gets the data;
+        // the Ctrl+C instruction is shown only when that fails too.
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (err) { copied = false; }
+        status.textContent = copied ? t("Copied. Paste it into your worksheet or document.") : t("The data is selected. Press Ctrl+C, or Command+C on a Mac, to copy it.");
       }
       if (!navigator.clipboard || !navigator.clipboard.writeText) { select(); return; }
       navigator.clipboard.writeText(text).then(function () {

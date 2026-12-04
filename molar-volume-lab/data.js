@@ -194,6 +194,9 @@
     "Volume at STP = volume collected × (pressure of the hydrogen ÷ 760 mmHg) × (273 K ÷ temperature in K). Temperature in K = °C + 273.":
       "Volumen a TPE = volumen recolectado × (presión del hidrógeno ÷ 760 mmHg) × (273 K ÷ temperatura en K). Temperatura en K = °C + 273.",
     "Molar volume = volume at STP in liters ÷ moles of hydrogen.": "Volumen molar = volumen a TPE en litros ÷ moles de hidrógeno.",
+    "This run has an air bubble. The steps still treat all of the dry gas as hydrogen, so the pressure and the molar volume you find are apparent values.":
+      "Este ensayo tiene una burbuja de aire. Los pasos siguen tratando todo el gas seco como si fuera hidrógeno, así que la presión y el volumen molar que obtienes son valores aparentes.",
+    "My pressure of the dry gas (assumed to be all hydrogen)": "Mi presión del gas seco (se supone que es todo hidrógeno)",
     "How many moles of hydrogen did your magnesium make?": "¿Cuántos moles de hidrógeno produjo tu magnesio?",
     "What is the pressure of the dry hydrogen?": "¿Cuál es la presión del hidrógeno seco?",
     "What volume would your hydrogen take up at STP (0 °C and 760 mmHg)?": "¿Qué volumen ocuparía tu hidrógeno a TPE (0 °C y 760 mmHg)?",

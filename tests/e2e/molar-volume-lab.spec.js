@@ -22,7 +22,7 @@ async function open(page, query, opts = {}) {
     window.__mvMissing = [];
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
-  if (opts.noClipboard) await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", {value: undefined}); });
+  if (opts.noClipboard) await page.addInitScript((noCopy) => { Object.defineProperty(navigator, "clipboard", {value: undefined}); if (noCopy) document.execCommand = () => false; }, opts.noCopyCommand !== false);
   await page.route("**/shared/zsa-i18n.js*", route => {
     const source = fs.readFileSync(path.join(ROOT, "shared/zsa-i18n.js"), "utf8");
     const instrument = `strings = copy.es || {};
@@ -236,6 +236,18 @@ test("new run asks first once there is work, and the copy fallback selects the t
   for (const id of ["moles", "pressure", "stp", "molar"]) await check(page, id, "right");
   await key(page, "copy").click();
   await expect(page.locator("#zsa-mv-copystatus")).toContainText("The data is selected.");
+  expect(await page.evaluate(() => getSelection().toString())).toContain("Molar Volume of Hydrogen Lab");
+  await finish(page);
+});
+
+test("without the Clipboard API, the browser's own copy command is tried first, so a phone still gets the data", async ({page}) => {
+  await page.addInitScript(() => { window.__copyCommands = 0; document.execCommand = (name) => { if (name === "copy") window.__copyCommands++; return true; }; });
+  await open(page, "", {noClipboard: true, noCopyCommand: false});
+  await act(page, 12);
+  for (const id of ["moles", "pressure", "stp", "molar"]) await check(page, id, "right");
+  await key(page, "copy").click();
+  await expect(page.locator("#zsa-mv-copystatus")).toContainText("Copied.");
+  expect(await page.evaluate(() => window.__copyCommands)).toBe(1);
   expect(await page.evaluate(() => getSelection().toString())).toContain("Molar Volume of Hydrogen Lab");
   await finish(page);
 });

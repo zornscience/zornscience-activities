@@ -15,7 +15,7 @@ async function open(page, query = "", opts = {}) {
   page.on("pageerror", e => problems.push("page error: " + e.message));
   page.on("request", r => requests.push(r.url()));
   await page.addInitScript(() => document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective)));
-  if (opts.noClipboard) await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", {value: undefined}); });
+  if (opts.noClipboard) await page.addInitScript((noCopy) => { Object.defineProperty(navigator, "clipboard", {value: undefined}); if (noCopy) document.execCommand = () => false; }, opts.noCopyCommand !== false);
   await page.goto(URL + query);
   await expect(page.locator("#zsa-ff-step-title")).toHaveText(opts.title || en["step.hook"]);
   return {problems, requests};

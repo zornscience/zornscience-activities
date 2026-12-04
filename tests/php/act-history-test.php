@@ -252,10 +252,26 @@ $bad = array(
 	'extra key'     => array( 'v' => 1, 'section' => array(), 'name' => 'Sam' ),
 	'too big'       => array( 'v' => 1, 'section' => array( 'units' => array_fill( 0, 3000, 'm-linear-12' ) ) ),
 );
+$sec = $mid['section'];
+$bad['free text in a section']    = array( 'v' => 1, 'section' => $sec + array( 'note' => 'Sam Smith, period 3' ) );
+$bad['free text as an answer']    = array( 'v' => 1, 'section' => array_merge( $sec, array( 'answers' => array( '1' => 'Sam Smith' ) ) ) );
+$bad['an object as a unit']       = array( 'v' => 1, 'section' => array_merge( $sec, array( 'units' => array( array( 'name' => 'Sam' ) ) ) ) );
+$bad['a spaced text as a unit']   = array( 'v' => 1, 'section' => array_merge( $sec, array( 'units' => array( 'Sam Smith, period 3' ) ) ) );
+$bad['an unknown mode']           = array( 'v' => 1, 'section' => array_merge( $sec, array( 'mode' => 'Sam' ) ) );
+$bad['a full with an extra key']  = array( 'v' => 1, 'full' => array( 'keys' => array( 'math' ), 'sets' => array( 'math' => array( 'm-linear-1' ) ), 'done' => array(), 'next' => 1, 'name' => 'Sam' ) );
+$bad['a done section with text']  = array( 'v' => 1, 'full' => array( 'keys' => array( 'math' ), 'sets' => array( 'math' => array( 'm-linear-1' ) ), 'done' => array( $sec + array( 'note' => 'x' ) ), 'next' => 1 ) );
 foreach ( $bad as $why => $p ) {
 	check( 400 === status( progress_to( $code, $pin, $p ) ), "refuses progress: $why" );
 }
 check( 400 === status( zsa_act_rest_progress( new Fake_Request( array( 'code' => $code ), array( 'pin' => $pin ) ) ) ), 'refuses a body with no progress' );
+// A full ACT between sections, with a finished section and a pending result, is stored as sent (allowlisted fields only).
+$full = array( 'v' => 1, 'full' => array( 'keys' => array( 'english', 'math' ), 'withScience' => false, 'sets' => array( 'english' => array( 'e-1', 'e-2' ), 'math' => array( 'm-linear-1' ) ),
+	'done' => array( $sec ), 'next' => 1, 'section' => null ) );
+check( 200 === status( progress_to( $code, $pin, $full ) ), 'a full ACT in progress saves' );
+$kept_full = open_code( $code, $pin )->data['progress'];
+unset( $kept_full['saved'] );
+check( $full === $kept_full, 'a full ACT in progress is returned as saved' );
+progress_to( $code, $pin, $mid );
 $kept = open_code( $code, $pin )->data['progress'];
 unset( $kept['saved'] );
 check( $mid === $kept, 'refused saves leave the saved progress alone' );

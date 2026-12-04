@@ -642,6 +642,7 @@
     el("li", {}, steps, t("Pressure of the dry hydrogen = barometric pressure − water vapor pressure."));
     el("li", {}, steps, t("Volume at STP = volume collected × (pressure of the hydrogen ÷ 760 mmHg) × (273 K ÷ temperature in K). Temperature in K = °C + 273."));
     el("li", {}, steps, t("Molar volume = volume at STP in liters ÷ moles of hydrogen."));
+    if (run.bubble) el("p", {class: "zsa-mv-work"}, task, t("This run has an air bubble. The steps still treat all of the dry gas as hydrogen, so the pressure and the molar volume you find are apparent values."));
     for (let i = 0; i < CHECKS.length; i++) {
       const id = CHECKS[i], next = CHECKS[i + 1] || (run.bubble ? "why" : null);
       const right = choiceSet(task, {id, answer: st.answers[id], right: "right", legend: legend(id), choices: choices(id, w),
@@ -683,7 +684,7 @@
     ];
     readings().forEach(k => rows.push([readingLabel(k), readingValue(k)]));
     rows.push([t("My moles of hydrogen"), ok(a.moles) ? v.mol + " mol" : blank(null)]);
-    rows.push([t("My pressure of the dry hydrogen"), ok(a.pressure) ? v.p + " mmHg" : blank(null)]);
+    rows.push([t(run.bubble ? "My pressure of the dry gas (assumed to be all hydrogen)" : "My pressure of the dry hydrogen"), ok(a.pressure) ? v.p + " mmHg" : blank(null)]);
     rows.push([t("My volume at STP"), ok(a.stp) ? v.stp + " mL" : blank(null)]);
     rows.push([t("My molar volume"), ok(a.molar) ? v.molar + " L/mol" : blank(null)]);
     rows.push([t("Percent error"), ok(a.molar) ? v.pct + "%" : blank(null)]);

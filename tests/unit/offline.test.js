@@ -501,10 +501,13 @@ test("the page script registers the worker at the site root, asks it to store th
     var nav = opts.noWorker ? {} : {serviceWorker: {
       addEventListener: function (type, fn) { if (type === "message") listeners.push(fn); },
       register: function (url, o) { registered.push([url, o.scope]); return opts.reject ? Promise.reject(new Error("blocked")) : Promise.resolve(); },
+      controller: opts.controller || null,
       ready: Promise.resolve({active: {postMessage: function (m) { posted.push(m); }}})}};
     var win = {};
     win.self = win; win.top = opts.framed ? {} : win;
-    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL, window: win, setTimeout: setTimeout, clearTimeout: clearTimeout,
+    var fake = opts.timers ? {setTimeout: function (fn, ms) { opts.timers.push({fn: fn, ms: ms, cleared: false}); return opts.timers.length; },
+      clearTimeout: function (id) { if (opts.timers[id - 1]) opts.timers[id - 1].cleared = true; }} : {setTimeout: setTimeout, clearTimeout: clearTimeout};
+    var ctx = vm.createContext({document: doc, navigator: nav, URL: URL, window: win, setTimeout: fake.setTimeout, clearTimeout: fake.clearTimeout,
       MutationObserver: function (fn) { this.observe = function () { observers.push(fn); }; }});
     vm.runInContext(src, ctx);
     return {registered: registered, link: link, doc: doc, observers: observers, posted: posted, listeners: listeners, shown: shown};
@@ -561,6 +564,28 @@ test("the page script registers the worker at the site root, asks it to store th
   assert.ok(!box.removed, "still shown while it has focus");
   box.listeners.blur();
   assert.ok(box.removed, "gone once focus leaves it");
+  // Retry (3J-01): it asks the worker that controls the page now, not the one the page started with; a worker that
+  // never answers gives up after 60 seconds, which puts the Try again button back; an answer cancels that wait.
+  var timers = [], newer = {posted: [], postMessage: function (m) { newer.posted.push(m); }};
+  var silent = run("en", {controller: newer, timers: timers});
+  await new Promise(function (resolve) { setTimeout(resolve, 0); });
+  silent.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: false}}); });
+  var sbox = silent.shown[0], sretry = sbox.children.find(function (c) { return c.tag === "button"; });
+  var before = silent.posted.length;
+  sretry.listeners.click();
+  assert.deepEqual(newer.posted, ["zsa-offline:store"], "the page's current controller is asked");
+  assert.equal(silent.posted.length, before, "not the worker it started with");
+  var wait = timers.filter(function (t) { return t.ms === 60000; }).pop();
+  assert.ok(wait && !wait.cleared, "a 60 second wait is running");
+  assert.equal(sretry.attrs["aria-disabled"], "true");
+  wait.fn();
+  assert.equal(sretry.attrs["aria-disabled"], undefined, "silence puts Try again back");
+  assert.equal(sbox.attrs["data-state"], "failed");
+  sretry.listeners.click();
+  var wait2 = timers.filter(function (t) { return t.ms === 60000; }).pop();
+  assert.ok(wait2 !== wait && !wait2.cleared);
+  silent.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: true}}); });
+  assert.equal(sbox.attrs["data-state"], "ready", "an answer ends the retry");
   var good = run("es-MX");
   good.listeners.forEach(function (fn) { fn({data: {type: "zsa-offline:status", ok: true}}); });
   assert.equal(good.shown[0].attrs["data-state"], "ready");

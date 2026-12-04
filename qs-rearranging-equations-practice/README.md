@@ -1,6 +1,6 @@
 # Rearranging Equations Practice
 
-Version: 1.3.1
+Version: 1.3.2
 
 Generated practice for the Quantitative Skills lesson [Rearranging Equations](https://zornscience.org/science/quantitative-skills/equations/rearranging-equations/). Every set is new. Three skills: solving for one variable, the first step, and rearranging, then calculating. A skill gives 8 questions (Solve mixes multiple choice and typed equations); Mixed review gives 12, four of each. English: `/qs-rearranging-equations-practice/`. Mexican Spanish: `/qs-rearranging-equations-practice/?lang=es`.
 
@@ -66,6 +66,8 @@ Rearrangements are chosen from four written formulas or typed as an equation (So
 Runs on the shared question-set engine (`../shared/zsa-practice.js`) with the generated-bank options described in `../shared/README.md`. Native controls only. Spanish follows the live lesson "Despeje de ecuaciones" and the Style Kit: despejar ("despeja m"), reacomodar, dejar sola la variable, sustituir, operación opuesta, en ambos lados, orden inverso, deshacer, balanza, denominador, el atajo del triángulo, dividir entre. New wording is in `../SPANISH_TERMS.md`.
 
 ## Changelog
+
+1.3.2: The boundary check also tries each pair of letters at zero together, so a typed form that is 0/0 when both velocities are zero (for example a = (vf - vi)*(vf*vf + vi*vi)/(t*(vf*vf + vi*vi))) is no longer marked correct.
 
 1.3.1: Typed equations are also checked at boundary values (each letter at zero, two letters equal or opposite, all letters negative) wherever the answer has a value, so a rearrangement such as a = (vf² − vi²)/((vf + vi)t), which has no value when vf = −vi, is no longer marked right (Codex review 2, 2B-04, in `shared/zsa-formula.js`).
 
