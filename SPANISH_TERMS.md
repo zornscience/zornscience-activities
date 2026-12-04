@@ -4479,3 +4479,28 @@ Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a l
 | cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
 | Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
 | Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
+## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.
+
+Source check (December 3, 2026): UNAM Facultad de Química, Química General I, práctica 14 (a yield practice: "embudo", "papel filtro", "seca en la estufa", "hasta que su masa sea constante", "rendimiento"); UNAM CCH Naucalpan, Química III lab manual ("limadura de hierro", "embudo de vidrio", "papel filtro", "piseta"); Revista Eureka sobre Enseñanza y Divulgación de las Ciencias, an aluminum and copper(II) chloride classroom practice ("papel de aluminio", "embudo y papel de filtro", the copper as a "sólido rojizo"). Pages were read in full through a fetch tool, except where marked limited check.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Stoichiometry Yield Lab (title) | Laboratorio de estequiometría y rendimiento | Noun-phrase title (Style Kit section 5); the worksheet title will be "Laboratorio virtual de estequiometría y rendimiento" | limited check |
+| copper(II) chloride | cloruro de cobre(II) | Stock-system name as in the lessons and the glossary (sulfato de cobre(II), ion de cobre(II)) | |
+| iron filings | limadura de hierro | UNAM CCH Naucalpan Química III manual | |
+| aluminum foil | papel aluminio | Already in this file (charola de papel aluminio; the BTB Carbon Cycle Lab); Revista Eureka (Spain) says "papel de aluminio", Mexican usage drops the "de" | |
+| funnel | embudo | UNAM QGI práctica 14; UNAM CCH; Revista Eureka | |
+| drying oven | horno de secado | Same as the Gravimetric Analysis Lab, for consistency. UNAM QGI práctica 14 says "estufa" | |
+| stirring rod | varilla de agitación | Same as the Gravimetric Analysis Lab | |
+| drying (one round of drying); after drying 2 | secado; después del secado 2 | From the glossary's secado hasta masa constante, as calentamiento in the Crucible Oxide Lab | |
+| Dry and weigh again | Secar y pesar otra vez | Plain wording, as Calentar, enfriar y pesar otra vez | |
+| leftover (metal) | (metal) sobrante | Live Spanish lesson Reactivo limitante y en exceso | |
+| pale green (solution) | verde pálido | Same pattern as rosa pálido and amarillo pálido in this file | |
+| red-brown (copper) | café rojizo | Already in this file (rust-brown = café rojizo); Revista Eureka says "rojizo" | |
+| fizz (aluminum in the solution, leftover metal in acid) | burbujear | Plain wording | limited check |
+| Weigh the copper after one short drying (error to explain) | Pesar el cobre después de un secado corto (error para explicar) | Plain wording, as the Crucible Oxide Lab error | |
+| anhydrous / dihydrate | anhidro / dihidrato | Standard IUPAC-based nomenclature | |
+| Limiting reactant and percent yield (landing page topic) | Reactivo limitante y rendimiento porcentual | Glossary terms | |
+| Lab check titles: Find the limiting reactant, Theoretical yield, Evidence in the beaker, Percent yield at constant mass, Over 100% | Encuentra el reactivo limitante, Rendimiento teórico, Evidencia en el vaso de precipitados, Rendimiento porcentual a masa constante, Mayor que 100% | Glossary terms; noun-phrase titles | |

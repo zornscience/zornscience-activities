@@ -228,7 +228,12 @@
     {id:49, prefix:"LPLC", slug:"liquid-properties-lab", setting:"Lab check", name:"Properties of Liquids Lab", maxItems:5,
       stats:[["penny", "Water and acetone on the penny"], ["evap", "Evaporation of water and acetone"], ["mix", "Like dissolves like"],
         ["series", "Order of the alcohols"], ["size", "Why 1-butanol is slowest"]],
-      totals:[["penny"], ["evap"], ["mix"], ["series"], ["size"]], items:[0, 1, 2, 3, 4]}
+      totals:[["penny"], ["evap"], ["mix"], ["series"], ["size"]], items:[0, 1, 2, 3, 4]},
+    // The Stoichiometry Yield Lab prefix is SYLC (stoichiometry yield plus LC); SLC is the Snell's Law lab check.
+    {id:50, prefix:"SYLC", slug:"stoichiometry-yield-lab", setting:"Lab check", name:"Stoichiometry Yield Lab", maxItems:5,
+      stats:[["limiting", "Find the limiting reactant"], ["theoretical", "Theoretical yield"], ["evidence", "Evidence in the beaker"],
+        ["percent", "Percent yield at constant mass"], ["wet", "Over 100%"]],
+      totals:[["limiting"], ["theoretical"], ["evidence"], ["percent"], ["wet"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
