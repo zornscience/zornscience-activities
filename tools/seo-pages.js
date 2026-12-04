@@ -217,6 +217,10 @@ module.exports = {
     en: "Burn magnesium or heat tin in a crucible to constant mass, find the oxygen by difference and work out the formula of the oxide in this Chemistry lab.",
     es: "Quema magnesio o calienta estaño en un crisol hasta masa constante, halla el oxígeno por diferencia y obtén la fórmula del óxido en este laboratorio."
   },
+  "metals-reactivity-lab": {
+    en: "Time how fast lithium, sodium, potassium, magnesium and aluminum react, then explain the trends with Coulomb's law in this Chemistry virtual lab.",
+    es: "Mide cuánto tardan en reaccionar el litio, el sodio, el potasio, el magnesio y el aluminio, y explica las tendencias con la ley de Coulomb."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."

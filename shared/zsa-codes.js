@@ -213,7 +213,12 @@
     {id:46, prefix:"CCLC", slug:"reaction-energy-lab", setting:"Cooling curve Lab check", name:"Reaction Energy", maxItems:5,
       stats:[["lauric", "Lauric acid freezing point"], ["labels", "Label the segments"], ["plateau", "Energy on the flat segment"],
         ["dip", "Supercooling"], ["mass", "Twice the mass"]],
-      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]}
+      totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]},
+    // The Metals Reactivity Lab prefix is MRLC (metals reactivity plus LC); MLC is the Metals lab check.
+    {id:47, prefix:"MRLC", slug:"metals-reactivity-lab", setting:"Lab check", name:"Metals Reactivity Lab", maxItems:5,
+      stats:[["group", "Down group 1"], ["pink", "Why the water turns pink"], ["acid", "Magnesium and aluminum in acid"],
+        ["distance", "Why potassium reacts fastest"], ["charge", "Why aluminum reacts slowest"]],
+      totals:[["group"], ["pink"], ["acid"], ["distance"], ["charge"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

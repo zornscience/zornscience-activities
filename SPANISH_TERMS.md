@@ -4354,6 +4354,35 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
 
+## Metals Reactivity Lab (metals-reactivity-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in metals-reactivity-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: carga nuclear efectiva and its symbol Zeff (eff as a true subscript on the page; the Lab check writes the words out), electrones internos, electrones de valencia, electrones externos, nivel de energía, radio atómico, primera energía de ionización, ley de Coulomb, modelo de Bohr, grupo, periodo (no accent), fenolftaleína, ácido clorhídrico, hidróxido, vaso de precipitados, cronómetro, charola, lentes de seguridad, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson titles from the live Spanish pages: Tendencias periódicas (periodos), Tendencias periódicas (grupos). Metal names are lowercase with the article in sentences (el sodio) and capitalized in buttons and tables. The table below is in the Style Kit glossary too, since v1.83.
+
+Source check (December 3, 2026): the live Spanish lesson Tendencias periódicas (grupos) on zornscience.org was read in full, and the words it uses for the trials and the pull come first. Other sources were found through web search (the SEP Nueva Escuela Mexicana resource "Reactividad de los elementos alcalinos"; StudySmarter "Reactividad de los metales"; OpenStax Química 2e section 18.1 Periodicidad; LibreTexts Español "Carga nuclear efectiva" and CK-12 6.9 "Hidrógeno y metales alcalinos"; UNAM "Propiedades periódicas de los elementos" notes; UNAM CCH Manual de experimentos Química 3; the ACS Spanish guide "Seguridad en laboratorios académicos"; Universitat de València "Tema 2 Metales Grupo 1"; the Virtual Flame Test Lab already in this file). Search results gave titles and links, not whole pages, so the items marked "limited check" rest on plain wording or one or two sources.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Metals Reactivity Lab (title) | Laboratorio de reactividad de los metales | Noun-phrase title (Style Kit section 5); "Reactividad de los metales" (StudySmarter), "Reactividad de los elementos alcalinos" (SEP Nueva Escuela Mexicana). The worksheet title will be "Laboratorio virtual de reactividad de los metales" | |
+| reactivity, more reactive | reactividad, más reactivo | SEP Nueva Escuela Mexicana; StudySmarter; OpenStax Química 2e 18.1; serie de actividad is already in the glossary. Differed: none found | |
+| trial (one metal in one liquid) | prueba; to test = probar | Plain wording. The glossary's trial = ensayo is kept for a repeat of a measurement; here ensayo already means the run (número de ensayo), so a single metal drop is a prueba to keep the two apart | limited check |
+| safety screen (safety shield) | pantalla de seguridad | ACS Spanish lab safety guide and Spanish school safety sheets (Junta de Andalucía) use pantalla for a protective screen; differed: pantalla protectora, escudo de seguridad (catalogs) | limited check |
+| react completely, time to react completely | reaccionar por completo, tiempo para reaccionar por completo | Plain wording | |
+| fizzes, bubbles | burbujea, burbujas; hydrogen gas = gas hidrógeno | The live Spanish lesson Tendencias periódicas (grupos) ("burbujea lentamente", "las burbujas son gas hidrógeno"); the Net Ionic Reactions Lab also says burbujas | |
+| melts into a shiny ball | se derrite en una bolita brillante | The live Spanish lesson Tendencias periódicas (grupos): "se derrite en una bolita". Differed: se funde (UV Tema 2 Metales Grupo 1 and other Spain sources) | |
+| zips around on the surface | corre por la superficie | The live Spanish lesson Tendencias periódicas (grupos). Differed: se desplaza por la superficie (estudyando, Spain sources) | |
+| hisses | sisea (sisear) | RAE sisear; plain wording | limited check |
+| crackles | chisporrotea (chisporrotear) | RAE chisporrotear (to throw sparks again and again); plain wording | limited check |
+| pops (at the end) | truena (tronar) | Mexican everyday use of tronar for a small bang | limited check |
+| lilac flame | llama lila | As in the Virtual Flame Test Lab (Llama de color lila pálido) | |
+| floats, sinks to the bottom | flota, se hunde hasta el fondo | Plain wording | |
+| oxide layer (on aluminum) | capa de óxido; capa delgada de óxido de aluminio | Already used in the Net Ionic Reactions Lab (capa de óxido de la superficie) | |
+| pull (of the nucleus on an electron) | jalón; a stronger / weaker pull = un jalón más fuerte / más débil; the nucleus pulls = el núcleo jala | The live Spanish lesson Tendencias periódicas (grupos) ("jalón más débil", "jalón fuerte"); jalón is already in the glossary (v1.79). Differed: atracción (OpenStax Química 2e, LibreTexts Español) | |
+| outer energy level | nivel de energía externo | From nivel de energía and electrones externos in the glossary | |
+| energy to remove all the valence electrons | energía para quitar todos los electrones de valencia | Plain wording from energía de ionización | limited check |
+| holds its electrons more tightly | sujeta sus electrones con más fuerza | The live Spanish lesson Tendencias periódicas (grupos) ("sujetan sus electrones de valencia con menos fuerza") | |
+| Down a group / Across a period (part names) | Hacia abajo en un grupo / A lo largo de un periodo | The live Spanish lesson Tendencias periódicas (grupos) uses both ("Reactividad de los metales hacia abajo en un grupo", "disminuye a lo largo de un periodo") | |
+| Periodic trends (landing page topic) | Tendencias periódicas | Live lesson titles | |
+
 ## Virtual Titration Simulator, Redox mode (titration-lab 1.3.0)
 
 Mexican Spanish, tú. All strings are in titration-lab/data.js. The user supplied titulación, punto final, permanganato de potasio and sulfato de hierro(II); the rest below are new.
