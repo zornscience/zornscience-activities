@@ -339,6 +339,14 @@ for (const lang of ["en", "es"]) {
     expect(d.activity.id).toBe(45);
     expect(d.version).toBe("1.3");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({volume: 0, fade: 0, endpoint: 1, moles: 0, unknown: 1});
+    // Copying only part of the code does not make it safe: the language link still warns that the code would be lost.
+    // Start over first, so the only thing at risk is the completion code.
+    await page.locator("#zsa-ti-restart").click();
+    await lc(page).locator(".zsa-labcheck-code").evaluate(input => { input.focus(); input.setSelectionRange(0, 4); input.dispatchEvent(new ClipboardEvent("copy", {bubbles: true})); });
+    await page.locator("nav.zsa-languages a[lang='" + (es ? "en" : "es-MX") + "']").click();
+    await expect(page.locator("dialog[open]")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
     await finish(page);
   });
 }
@@ -414,6 +422,19 @@ for (const lang of ["en", "es"]) {
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     expect(new URL(page.url()).searchParams.get("mode")).toBe("redox");
+    await finish(page);
+  });
+
+  test("the language link also asks after a setup-only change (" + lang + ")", async ({page}) => {
+    const es = lang === "es";
+    await open(page, es ? "?lang=es" : "");
+    await page.locator("#zsa-ti-mode").selectOption("redox");
+    const link = page.locator("nav.zsa-languages a[lang='" + (es ? "en" : "es-MX") + "']");
+    await page.locator("#zsa-ti-va").selectOption("10");
+    await link.click();
+    await expect(page.locator("dialog[open]")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
     await finish(page);
   });
 }

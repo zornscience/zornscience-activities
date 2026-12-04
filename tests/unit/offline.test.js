@@ -165,6 +165,7 @@ function browser(opts) {
     if (url.origin + "/" !== ORIGIN) return Promise.resolve(new Response("elsewhere"));
     var file = decodeURIComponent(url.pathname.slice(1));
     if (file === "" || file.slice(-1) === "/") file += "index.html";
+    if (net.status && net.status[file]) return Promise.resolve(new Response("status " + net.status[file], {status: net.status[file]}));
     if (Object.prototype.hasOwnProperty.call(net.body, file)) return Promise.resolve(new Response(net.body[file]));
     if (published.indexOf(file) < 0) return Promise.resolve(new Response("Not found", {status: 404}));
     return Promise.resolve(new Response(fs.readFileSync(path.join(ROOT, file))));
@@ -379,6 +380,22 @@ test("an update that cannot refresh a lab keeps the old copy for offline use", a
   b.net.online = true; delete b.net.body["pendulum-lab/lab.js"];
   await b.request("pendulum-lab/", "navigate");
   assert.ok(marked(b, "pendulum-lab")); assert.ok(!b.stores.has(old));
+});
+
+test("a temporary server error (5xx) on a lab page opens the kept old copy; a 404 or a missing copy shows the server's answer", async function () {
+  var b = browser({pages: []});
+  var old = "zsa-offline-pendulum-lab-0123456789abcdef";
+  b.stores.set(old, new Map([[ORIGIN + "pendulum-lab/index.html", new Response("old page")], [ORIGIN + "zsa-offline-complete", new Response("")]]));
+  b.net.body["pendulum-lab/lab.js"] = "mid-deploy";
+  await b.install(); await b.activate();
+  b.net.status = {"pendulum-lab/index.html": 503};
+  assert.equal(await (await b.request("pendulum-lab/", "navigate")).text(), "old page", "503 falls back to the kept copy");
+  b.net.status = {"pendulum-lab/index.html": 404};
+  var gone = await b.request("pendulum-lab/", "navigate");
+  assert.equal(gone.status, 404, "a 404 is not replaced");
+  b.net.status = {"hookes-law-lab/index.html": 503};
+  var none = await b.request("hookes-law-lab/", "navigate");
+  assert.equal(none.status, 503, "no stored copy: the server's own answer is shown");
 });
 
 // Audit findings H-01 and J-01: the kept old copy is useful offline only if the old page's own scripts and its own
