@@ -200,7 +200,24 @@
     if (tree.b) names(tree.b, into);
     return into;
   }
-  // Do two expressions agree at every sample point where both are defined (and at least some are)?
+  // Boundary points (2B-04): the sample points use positive, different values, so a rearrangement that divides by
+  // (vf + vi) or (vf - vi) passes them all and still fails at a reversal of direction or no change. These add, from the
+  // first sample, each letter at zero, each pair of letters equal and opposite and equal, and every letter negated.
+  function edges(all) {
+    var base = points(all, 1)[0], out = [];
+    function copy() { var v = {}; all.forEach(function (n) { v[n] = base[n]; }); return v; }
+    all.forEach(function (n) { var v = copy(); v[n] = frac(0n, 1n); out.push(v); });
+    all.forEach(function (n, i) {
+      all.slice(i + 1).forEach(function (m) {
+        var opp = copy(); opp[m] = {n: -base[n].n, d: base[n].d}; out.push(opp);
+        var eq = copy(); eq[m] = base[n]; out.push(eq);
+      });
+    });
+    var neg = copy(); all.forEach(function (n) { neg[n] = {n: -base[n].n, d: base[n].d}; }); out.push(neg);
+    return out;
+  }
+  // Do two expressions agree at every sample point where both are defined (and at least some are)? At the boundary
+  // points the key (b) sets the domain: where the key has a value, the other expression must have the same value.
   function agree(a, b, variables) {
     var all = variables.map(function (v) { return v.name; }), defined = 0;
     return points(all, 14).every(function (values) {
@@ -209,7 +226,12 @@
       if (!x || !y) return false;
       defined++;
       return same(x, y);
-    }) && defined > 0;
+    }) && defined > 0 && edges(all).every(function (values) {
+      var y = evaluate(b, values);
+      if (!y) return true;
+      var x = evaluate(a, values);
+      return !!x && same(x, y);
+    });
   }
   function lone(tree, name) { return tree.name === name; }
 

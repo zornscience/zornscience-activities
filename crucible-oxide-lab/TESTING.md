@@ -1,6 +1,6 @@
 # Crucible Oxide Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js tests/unit/crucible-oxide-labcheck.test.js` and `npx playwright test tests/e2e/crucible-oxide-lab.spec.js tests/e2e/crucible-oxide-labcheck.spec.js`.
 
