@@ -60,6 +60,7 @@ scientific-calculator/     Scientific Calculator Practice, v1.2.10 (independent 
 virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.9 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.3 (English and Mexican Spanish)
+gas-discharge-lab/         Gas Discharge Tube Lab, v1.0.0 (five known gases in discharge tubes with a spectroscope and a marker; identify two seeded unknown tubes from their lines, find the energy of one photon with c = λν and E = hν, hydrogen's drops to n = 2, a claim, evidence and reasoning builder, and a Lab check with a completion code (GDLC); English and Mexican Spanish)
 gas-lab/                   Gas Laws and KMT Lab, v1.2.3 (particle simulation, graphs and investigations)
 stoichiometry-coach/       Stoichiometry Coach, v1.1.2 (conversion factor setups with unit cancellation)
 apchem-unit1-practice/     AP Chemistry Unit 1 Practice, v1.2.0 (48 original questions across topics 1.1 to 1.8, instant feedback, topic scores; English and Mexican Spanish)

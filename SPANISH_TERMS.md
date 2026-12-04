@@ -4525,3 +4525,25 @@ Source check (December 3, 2026): sources were found through web search and read 
 | upside down, tap the tube, close-up | boca abajo, dar golpecitos al tubo, vista de cerca | Plain wording | |
 | Collect the hydrogen / Read the conditions / Find the molar volume (part names) | Recolectar el hidrógeno / Leer las condiciones / Encontrar el volumen molar | Plain wording | |
 | Molar volume (landing page topic) | Volumen molar | Style Kit glossary | |
+## Gas Discharge Tube Lab (gas-discharge-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in gas-discharge-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: tubo de descarga, espectroscopio, espectro de líneas, línea brillante, espectro de emisión, longitud de onda, frecuencia, fotón, constante de Planck, velocidad de la luz, nivel de energía, caída, diferencia de energía, vapor de mercurio, Desconocido X (here Desconocido A and Desconocido B), escala, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). The lesson title Espectros de emisión is from the live Spanish page. Gas names are lowercase in sentences (el tubo de hidrógeno) and capitalized in buttons and tables. Una línea is feminine, so the color words that describe a line agree with it (una línea roja, amarilla, roja oscura). Unknown B's claim is two sentences ("contiene neón. También contiene sodio.") so it never reads "y hidrógeno", and the Lab check sorts each pair so hydrogen comes first. The table below is in the Style Kit glossary too, since v1.88.
+
+Source check (December 3, 2026): the UTM (Universidad Tecnológica de la Mixteca, Oaxaca) Laboratorio de Física practice "Espectros de emisión" and two 3B Scientific Spanish manuals (Aparato de red para tubos espectrales 1000683/1000684 and experiment UE5020100 Espectros de líneas) were read in full. Search results gave titles only for the other pages, and the UNAM Fundamentos de espectroscopía manual has no spectral tube practice, so it is not counted. Items marked "limited check" rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Gas Discharge Tube Lab (title) | Laboratorio de tubos de descarga | Noun-phrase title (Style Kit section 5) from tubo de descarga in the glossary. The worksheet title will be "Laboratorio virtual de tubos de descarga" | |
+| (high-voltage) power supply | fuente de alimentación (de alto voltaje) | UTM Espectros de emisión ("Fuente de alimentación para lámpara espectral"); 3B Scientific 1000683/1000684 ("fuente de alimentación de los tubos espectrales"); 3B Scientific UE5020100 ("Fuente de alimentación de tubos espectrales"). Differed: fuente de poder (common in Mexico for a computer or DC supply, used by UNAM for a DC source, not for spectral tubes); aparato de red (3B product title, Spain) | |
+| tube holder | soporte | 3B Scientific 1000683/1000684 ("soporte de contacto por muelle", "se inserta el tubo en soporte inferior"). Differed: montura (UTM, for a lamp mount), base (3B UE5020100) | limited check |
+| marker (on the wavelength scale) | marcador; Marker position = Posición del marcador | Plain wording; none of the three manuals has an on-screen marker. Differed: cursor (software use) | limited check |
+| record a line, Record this line | registrar una línea, Registrar esta línea | 3B Scientific UE5020100 ("Registro del espectro de líneas"); plain wording. Differed: grabar (UTM, for recording software data), anotar (used here for writing lines into the reference table) | limited check |
+| turn on / turn off the power supply | encender / apagar la fuente de alimentación | UTM ("Conecte y encienda la fuente"); plain wording | |
+| Unknown A, Unknown B | Desconocido A, Desconocido B | Desconocido X in the glossary (v1.62) | |
+| Reference spectra | Espectros de referencia | Plain wording from espectro in the glossary | |
+| glow (the tube's color) | color del brillo; the tube glows = el tubo brilla | Plain wording | limited check |
+| line color words | violeta, azul violeta, azul verde, roja, azul, azul claro, cian, verde, amarilla, naranja, roja oscura (feminine, for una línea) | Plain wording; agreement with línea | limited check |
+| glow color words | rosa morado, naranja rosado pálido, rojo anaranjado brillante, azul violeta pálido, amarillo anaranjado | Plain wording; describes el color del brillo | limited check |
+| Previous line / Next line | Línea anterior / Línea siguiente | Plain wording | |
+| Known gases / Identify the unknowns / Energy of a line / Explain it (part names) | Gases conocidos / Identifica los desconocidos / Energía de una línea / Explícalo | Plain wording | |
+| Emission spectra (landing page topic) | Espectros de emisión | Live lesson title | |

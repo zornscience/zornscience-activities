@@ -165,6 +165,10 @@ module.exports = {
     en: "Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.",
     es: "Predice cambios de entropía, explora la energía libre de Gibbs y la temperatura, relaciona ΔG° con K y compara el control cinético y las reacciones acopladas."
   },
+  "gas-discharge-lab": {
+    en: "Turn on hydrogen, helium, neon, mercury and sodium discharge tubes, read their line spectra and identify two unknown gases in this Chemistry virtual lab.",
+    es: "Enciende tubos de descarga de hidrógeno, helio, neón, mercurio y sodio, lee sus espectros de líneas e identifica dos gases desconocidos."
+  },
   "gas-lab": {
     en: "Move a piston, heat and add gas, and watch particles hit the walls. Graph the gas laws, compare speed distributions, and test real gases.",
     es: "Mueve un pistón, calienta y agrega gas, y observa cómo las partículas chocan con las paredes. Grafica las leyes de los gases y prueba gases reales."

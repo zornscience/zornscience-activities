@@ -47,6 +47,7 @@ const labs = {
   "equipotential-lab":"Líneas equipotenciales y mapeo de campos eléctricos",
   "faraday-lab":"Ley de Faraday · Caída del imán",
   "flame-test-lab":"Laboratorio virtual de prueba de llama",
+  "gas-discharge-lab":"Laboratorio de tubos de descarga",
   "gas-lab":"Laboratorio de leyes de los gases y TCM",
   "gravimetric-lab":"Análisis gravimétrico",
   "hookes-law-lab":"Ley de Hooke y movimiento armónico",
@@ -3209,9 +3210,9 @@ for (const lang of ["en", "es"]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
-    expect(await cards.count()).toBe(93);
-    // Every card has exactly one language badge: 90 with Spanish, 3 without (Mitosis Detective awaiting review and the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(90);
+    expect(await cards.count()).toBe(94);
+    // Every card has exactly one language badge: 91 with Spanish, 3 without (Mitosis Detective awaiting review and the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(91);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(3);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";
