@@ -127,8 +127,12 @@
     var values = {va: M.fmt(setup.va), ca: M.fmt(setup.ca, 3), analyte: a.lower, ct: M.fmt(setup.ct, 3), titrant: b.lower, indicator: M.indicator(setup.indicator).lower};
     return t(unknown ? "{va} mL of an unknown concentration of {analyte} with {ct} M {titrant}, {indicator}" : "{va} mL of {ca} M {analyte} with {ct} M {titrant}, {indicator}", values);
   }
+  // True once the student has changed any setup control: a language link reloads the page and the setup is not carried over,
+  // so the EN / ES links ask first even when nothing has been added yet.
+  var setupEdited = false;
   ["analyte", "ca", "va", "titrant", "ct", "indicator"].forEach(function (id) {
     $(id).addEventListener("change", function () {
+      setupEdited = true;
       var value = $(id).value;
       if (id === "analyte" || id === "titrant" || id === "indicator") setup[id] = value;
       else if (id === "ca") { unknown = value === "unknown"; if (unknown) drawUnknown(); else setup.ca = Number(value); }
@@ -658,7 +662,7 @@
   if (i18n && i18n.guard) i18n.guard(function () {
     var answered = Array.prototype.some.call(root.querySelectorAll("[data-question]"), function (input) { return input.value !== ""; });
     var other = kept[redox ? "acidbase" : "redox"];
-    return added > 0 || !!endpoint || answered || $("reflection").value.trim() !== "" || !!(other && other.reflection && other.reflection.trim() !== "");
+    return setupEdited || added > 0 || !!endpoint || answered || $("reflection").value.trim() !== "" || !!(other && other.reflection && other.reflection.trim() !== "");
   });
   window.addEventListener("beforeprint", function () { printSummary(); mirrorReflection(); });
   $("print").addEventListener("click", function () { printSummary(); mirrorReflection(); window.print(); });

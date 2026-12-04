@@ -28,6 +28,9 @@
   // (in memory only, like everything here). Feedback is kept as what happened, not as words, so it is shown in the
   // new language.
   var kept = {};
+  // The language guard each activity's current panel registered, so a panel rebuilt in place (a language switch) removes
+  // the old panel's guard instead of leaving its closure, and the detached panel it holds, registered for the page's life.
+  var guards = {};
   function create(root, options) {
     var ui = options.labels, questions = options.questions, codes;
     root.dispatchEvent(new CustomEvent("zsa:request-codes", {detail: {receive: function (api) { codes = api; }}}));
@@ -46,12 +49,15 @@
     // rebuilt in place keeps its answers and code (see kept), and the old panel, no longer on the page, no longer counts.
     var i18n;
     root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: function (api) { i18n = api; }}}));
-    if (i18n && i18n.guard) i18n.guard(function () {
-      if (!section.isConnected) return false;
-      var done = result();
-      if (done) return done.code && !done.copied ? "code" : false;
-      return entries.some(function (e) { return e.tries > 0 || (!e.done && !!e.draft); });
-    });
+    if (i18n && i18n.guard) {
+      if (guards[options.activity]) guards[options.activity]();
+      guards[options.activity] = i18n.guard(function () {
+        if (!section.isConnected) return false;
+        var done = result();
+        if (done) return done.code && !done.copied ? "code" : false;
+        return entries.some(function (e) { return e.tries > 0 || (!e.done && !!e.draft); });
+      });
+    }
     var signature = questions.map(function (q) { return q.id; }).join("|");
     function remember() { kept[options.activity] = {signature: signature, entries: entries, index: index, completion: completion}; }
     function reset() {
@@ -154,8 +160,11 @@
             spoken.id = options.activity + "-code-spoken"; input.setAttribute("aria-describedby", spoken.id);
           }
           input.addEventListener("focus", function () { input.select(); });
-          // Any copy from the field (Ctrl+C, Command+C, the context menu, or the browser copy command below) counts.
-          input.addEventListener("copy", function () { complete.copied = true; });
+          // Any copy of the whole field (Ctrl+C, Command+C, the context menu, or the browser copy command below) counts.
+          input.addEventListener("copy", function () {
+            // Only a copy of the whole code counts: copying a few characters leaves the code at risk.
+            if (input.selectionStart === 0 && input.selectionEnd === input.value.length) complete.copied = true;
+          });
           // Copy code uses the Clipboard API and falls back to selecting the code in its field (and the browser's own
           // copy command), with the result in words under the button and in the live region.
           var status = node("p", "zsa-labcheck-code-status"), row = node("div", "zsa-labcheck-code-row");

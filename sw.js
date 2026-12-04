@@ -339,10 +339,13 @@
     }
     event.respondWith(cached(file).then(function (hit) {
       if (hit) return hit;
-      return fetch(request).catch(function (error) {
-        // Offline, and this version is not stored: an older whole copy of the page is better than nothing.
-        return fallback(file, file).then(function (old) { if (old) return old; throw error; });
-      });
+      // Offline, and this version is not stored: an older whole copy of the page is better than nothing. The same goes for a
+      // temporary server error (HTTP 5xx, such as a gateway 503 during a deploy): the stored copy opens, and when there is
+      // none the server's own answer is shown as before. A 404 or other client error is never replaced.
+      function stored(answer, error) {
+        return fallback(file, file).then(function (old) { if (old) return old; if (error) throw error; return answer; });
+      }
+      return fetch(request).then(function (res) { return res.status >= 500 ? stored(res, null) : res; }, function (error) { return stored(null, error); });
     }));
     // Opening a page stores its bundle (with shared and home) for next time, after the page has its answer.
     if (request.mode === "navigate") event.waitUntil(visit(file));

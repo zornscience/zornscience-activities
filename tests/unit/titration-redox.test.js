@@ -204,7 +204,7 @@ test("the TRLC entry is id 45 and all 32 first-try patterns with Show me counts 
 test("the page wiring: both mounts, the mode menu, the redox check opens only with ?mode=redox&check=1, acid-base files untouched in behavior", () => {
   const html = read("titration-lab/index.html"), lab = read("titration-lab/lab.js"), adapter = read("titration-lab/labcheck.js");
   assert.equal((html.match(/id="zsa-trlc-check"/g) || []).length, 1);
-  assert.match(html, /<meta name="zsa-version" content="1\.3\.1">/);
+  assert.match(html, /<meta name="zsa-version" content="1\.3\.2">/);
   assert.match(html, /<select id="zsa-ti-mode"><\/select>/);
   assert.match(adapter, /activity: "TRLC"/);
   assert.match(adapter, /open: wanted && redoxPage/);

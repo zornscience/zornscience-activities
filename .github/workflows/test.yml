@@ -15,8 +15,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Actions are pinned to commit SHAs (tag shown in the comment). Review Dependabot proposals before merging.
-# The runner image is pinned too: ubuntu-latest moved to Ubuntu 26.04, which Playwright 1.56.1 cannot install Chromium on
-# ("Playwright does not support chromium on ubuntu26.04-x64"). Move to a newer image together with a Playwright upgrade.
+# The runner image is pinned too, so every run uses the same baseline (ubuntu-24.04 and Node 22). ubuntu-latest moved to
+# Ubuntu 26.04, which the Playwright 1.56.1 used at the time could not install Chromium on; the current Playwright lists
+# Ubuntu 26.04 dependencies, but the pin stays until a move to a newer image has been checked on its own.
 
 jobs:
   unit:
