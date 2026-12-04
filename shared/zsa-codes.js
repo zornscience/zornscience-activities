@@ -214,8 +214,12 @@
       stats:[["lauric", "Lauric acid freezing point"], ["labels", "Label the segments"], ["plateau", "Energy on the flat segment"],
         ["dip", "Supercooling"], ["mass", "Twice the mass"]],
       totals:[["lauric"], ["labels"], ["plateau"], ["dip"], ["mass"]], items:[0, 1, 2, 3, 4]},
-    // The Ion Ratio Lab prefix is IRLC (ion ratio plus LC); ICT is the Ion Charge Trainer. Id 47 is the Metals
-    // Reactivity Lab (MRLC, built in its own pull request).
+    // The Metals Reactivity Lab prefix is MRLC (metals reactivity plus LC); MLC is the Metals lab check.
+    {id:47, prefix:"MRLC", slug:"metals-reactivity-lab", setting:"Lab check", name:"Metals Reactivity Lab", maxItems:5,
+      stats:[["group", "Down group 1"], ["pink", "Why the water turns pink"], ["acid", "Magnesium and aluminum in acid"],
+        ["distance", "Why potassium reacts fastest"], ["charge", "Why aluminum reacts slowest"]],
+      totals:[["group"], ["pink"], ["acid"], ["distance"], ["charge"]], items:[0, 1, 2, 3, 4]},
+    // The Ion Ratio Lab prefix is IRLC (ion ratio plus LC); ICT is the Ion Charge Trainer.
     {id:48, prefix:"IRLC", slug:"ion-ratio-lab", setting:"Lab check", name:"Ion Ratio Lab", maxItems:5,
       stats:[["mgcl", "Magnesium and chlorine"], ["mgn", "Magnesium and nitrogen"], ["cao", "Calcium oxide cutouts"],
         ["alo", "Aluminum oxide cutouts"], ["zero", "Why the charges add to zero"]],

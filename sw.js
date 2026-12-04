@@ -113,12 +113,27 @@
 
   // Runs task on every item with at most LIMIT running at once, in order of start. Resolves with the results in the
   // items' order; the first failure rejects, and no further task starts after it.
+  // The limit is worker-wide: bundles stored at the same time (an update refreshing several saved activities) share
+  // the same LIMIT slots, so a slow connection is not flooded by one bundle per activity.
+  var active = 0, waiting = [];
+  function slot(task) {
+    return new Promise(function (resolve, reject) {
+      function start() {
+        active++;
+        task().then(resolve, reject).then(function () {
+          active--;
+          if (waiting.length) waiting.shift()();
+        });
+      }
+      if (active < LIMIT) start(); else waiting.push(start);
+    });
+  }
   function pool(items, task) {
     var results = new Array(items.length), next = 0, failed = false;
     function run() {
       if (failed || next >= items.length) return Promise.resolve();
       var i = next++;
-      return task(items[i]).then(function (r) { results[i] = r; return run(); }, function (error) { failed = true; throw error; });
+      return slot(function () { return task(items[i]); }).then(function (r) { results[i] = r; return run(); }, function (error) { failed = true; throw error; });
     }
     var runners = [];
     for (var k = 0; k < Math.min(LIMIT, items.length); k++) runners.push(run());

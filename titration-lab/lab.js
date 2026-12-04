@@ -53,7 +53,7 @@
   // setup, so switching back finds the other one as it was left. redox is true in the redox mode. swirling: the flask is
   // being swirled. flash: how much of the purple of the drops just added is still showing (1 = fresh, 0 = faded).
   var mode = "acidbase", redox = false, swirling = false, flash = 0;
-  var kept = {redox: {setup: {analyte: "fe2", ca: 0.1, va: 25, titrant: "mno4", ct: 0.02, indicator: "none"}, unknown: true}};
+  var kept = {redox: {setup: {analyte: "fe2", ca: 0.1, va: 25, titrant: "mno4", ct: 0.02, indicator: "none"}, unknown: true, fresh: true}};
   // added: titrant delivered in total (mL); refilled: the part of it from earlier fills, so the burette reading is
   // added − refilled. points: the logged [mL, pH] data. endpoint: {v, pH, name} or null.
   var added = 0, refilled = 0, flow = "closed", points = [], lastLog = 0, endpoint = null, shown = false, colorName = "";
@@ -227,7 +227,11 @@
       app.drop.setAttribute("cy", String(280 + f * (level - 284)));
       app.drop.setAttribute("visibility", f < 1 ? "visible" : "hidden");
       if (f >= 1) drop = null;
-    } else app.drop.setAttribute("visibility", "hidden");
+    } else {
+      app.drop.setAttribute("visibility", "hidden");
+      // With reduced motion no drop is drawn, so none is left pending to keep the animation loop running.
+      if (reduceMotion) drop = null;
+    }
     if (redox) {
       $("apparatus-desc").textContent = t(swirling ? "Burette reading {r} mL, stopcock {flow}. The flask holds {v} mL of {color} solution and is being swirled." : "Burette reading {r} mL, stopcock {flow}. The flask holds {v} mL of {color} solution.",
         {r: M.fmt(r), flow: flowName(), v: M.fmt(setup.va + added), color: c.name});
@@ -474,14 +478,23 @@
   var originalPlaceholder = $("reflection").placeholder;
   option($("mode"), "acidbase", t("Acid-base titration"));
   option($("mode"), "redox", t("Redox titration (iron(II) with permanganate)"));
-  // Changes the mode's state only: each mode keeps its own setup, and entering the redox mode draws a new unknown.
+  // Changes the mode's state only: each mode keeps its own setup, hidden unknown and reflection. A mode's unknown is drawn
+  // the first time it is entered; a round trip restores the same sample (a Lab check question may have fixed it).
   function enterMode(id) {
-    kept[mode] = {setup: setup, unknown: unknown};
+    kept[mode] = {setup: setup, unknown: unknown, reflection: $("reflection").value};
     mode = id;
     redox = id === "redox";
     setup = kept[id].setup;
     unknown = kept[id].unknown;
-    if (unknown) drawUnknown();
+    if (unknown && kept[id].fresh) { drawUnknown(); kept[id].fresh = false; }
+    $("reflection").value = kept[id].reflection || "";
+    mirrorReflection();
+    // Keep the mode in the address so a language link opens the same experiment (nothing the student entered is added).
+    try {
+      var u = new URL(window.location.href);
+      if (redox) u.searchParams.set("mode", "redox"); else u.searchParams.delete("mode");
+      window.history.replaceState(null, "", u.href);
+    } catch (err) { /* keep the address as it is */ }
   }
   // Shows the mode: what is hidden, the words that differ and the Lab check for it.
   function applyModeUI() {
@@ -536,7 +549,12 @@
     var p = pHnow(), c = colorNow();
     endpoint = {v: added, pH: p, name: c.name, indicator: setup.indicator};
     var text = t(noColor() ? "Endpoint recorded at {v} mL (pH {pH})." : "Endpoint recorded at {v} mL (pH {pH}, {color}).", {v: M.fmt(added), pH: M.fmt(p), color: endpoint.name});
-    if (redox) text = t(c.pink ? "Endpoint recorded at {v} mL ({color})." : "Endpoint recorded at {v} mL ({color}). The endpoint is the first pale pink that lasts, so check the color again.", {v: M.fmt(added), color: c.name});
+    // Redox: the reading is kept, with a different note for a drop still fading, no lasting pink yet, a pale pink that
+    // lasts (the endpoint) and a settled pink or purple (past it) (2A-03).
+    if (redox) text = t(c.fresh ? "Endpoint recorded at {v} mL ({color}). A drop is still fading, so wait for the color to settle and check it again." :
+      !c.pink ? "Endpoint recorded at {v} mL ({color}). The endpoint is the first pale pink that lasts, so check the color again." :
+      c.over ? "Endpoint recorded at {v} mL ({color}). That is past the endpoint: the first pale pink that lasts came earlier. Start over and go one drop at a time near the end." :
+      "Endpoint recorded at {v} mL ({color}).", {v: M.fmt(added), color: c.name});
     $("endpoint-text").textContent = text;
     redraw();
     announce(text);
@@ -636,6 +654,12 @@
   // A print copy of the reflection: a text area prints only its visible lines, a paragraph prints all of it.
   function mirrorReflection() { $("print-reflection").textContent = $("reflection").value; }
   $("reflection").addEventListener("input", mirrorReflection);
+  // The run lives only in memory, so the EN / ES links ask before a reload once there is work to lose.
+  if (i18n && i18n.guard) i18n.guard(function () {
+    var answered = Array.prototype.some.call(root.querySelectorAll("[data-question]"), function (input) { return input.value !== ""; });
+    var other = kept[redox ? "acidbase" : "redox"];
+    return added > 0 || !!endpoint || answered || $("reflection").value.trim() !== "" || !!(other && other.reflection && other.reflection.trim() !== "");
+  });
   window.addEventListener("beforeprint", function () { printSummary(); mirrorReflection(); });
   $("print").addEventListener("click", function () { printSummary(); mirrorReflection(); window.print(); });
 
