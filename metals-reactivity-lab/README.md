@@ -1,6 +1,6 @@
 # Metals Reactivity Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Chemistry virtual lab for Unit 2, Periodic Trends (Periods) and Periodic Trends (Groups). Students drop the same size piece of metal into water with phenolphthalein, or into 1.0 M hydrochloric acid, and time how long it takes to react completely. Then they compare the atoms and explain the two trends with effective nuclear charge and Coulomb's law. It fills the guide's summative lab for the unit: investigate the reactivity of metals to find periodic trends, with a claim, evidence and reasoning on Coulomb's law and effective nuclear charge.
 
@@ -81,4 +81,5 @@ Back to the lesson goes to Periodic Trends (Groups), or its `/es/` twin in Spani
 
 ## Changelog
 
+- 1.0.1: Spanish grammar fix in the group 1 pre-lab note: "forma un hidróxido metálico y gas hidrógeno" (was "e gas").
 - 1.0.0: First version. Seven trials in water and acid with seeded times, the atoms side by side with two Zeff checks, two claim, evidence and reasoning builders on Coulomb's law, Copy my data, the Lab check (MRLC), English and Mexican Spanish.
