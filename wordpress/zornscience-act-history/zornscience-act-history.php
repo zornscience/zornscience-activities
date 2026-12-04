@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.6.3
+ * Version: 1.6.4
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.6.3' );
+define( 'ZSA_ACT_VERSION', '1.6.4' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -597,6 +597,135 @@ function zsa_act_token_ok( $v ) {
 	return is_string( $v ) && 1 === preg_match( '/^[A-Za-z0-9]{8,32}$/', $v );
 }
 
+/** An identifier the page saves for a section, passage or question: letters, digits, dot, dash, underscore and colon. */
+function zsa_act_id_ok( $v ) {
+	return is_string( $v ) && 1 === preg_match( '/^[A-Za-z0-9._:-]{1,64}$/', $v );
+}
+
+/** A list (keys 0, 1, 2 ...) of at most $max items. */
+function zsa_act_list_ok( $v, $max ) {
+	if ( ! is_array( $v ) || count( $v ) > $max ) {
+		return false;
+	}
+	return ! $v || array_keys( $v ) === range( 0, count( $v ) - 1 );
+}
+
+/**
+ * One section in progress, rebuilt from the fields the page documents (see snapOf in act/act.js) and nothing else, or null
+ * when it is not that shape. Free text, nested objects and unknown keys never reach the database.
+ */
+function zsa_act_clean_snap( $s ) {
+	if ( ! is_array( $s ) || array_diff( array_keys( $s ), array( 'key', 'mode', 'units', 'answers', 'flags', 'cur', 'elapsed', 'warned', 'timeUp' ) ) ) {
+		return null;
+	}
+	foreach ( array( 'key', 'mode', 'units', 'answers', 'flags', 'cur', 'elapsed' ) as $need ) {
+		if ( ! array_key_exists( $need, $s ) ) {
+			return null;
+		}
+	}
+	if ( ! zsa_act_id_ok( $s['key'] ) || ! in_array( $s['mode'], array( 'one', 'mixed', 'full' ), true ) || ! zsa_act_list_ok( $s['units'], 200 ) ) {
+		return null;
+	}
+	foreach ( $s['units'] as $u ) {
+		if ( ! zsa_act_id_ok( $u ) ) {
+			return null;
+		}
+	}
+	if ( ! is_array( $s['answers'] ) || count( $s['answers'] ) > 300 ) {
+		return null;
+	}
+	foreach ( $s['answers'] as $n => $a ) {
+		if ( 1 !== preg_match( '/^[1-9][0-9]{0,3}$/', (string) $n ) || ! is_int( $a ) || $a < 0 || $a > 3 ) {
+			return null;
+		}
+	}
+	if ( ! zsa_act_list_ok( $s['flags'], 300 ) ) {
+		return null;
+	}
+	foreach ( $s['flags'] as $f ) {
+		if ( ! is_int( $f ) || $f < 1 || $f > 9999 ) {
+			return null;
+		}
+	}
+	if ( ! is_int( $s['cur'] ) || $s['cur'] < 0 || $s['cur'] > 9999 || ! ( is_int( $s['elapsed'] ) || is_float( $s['elapsed'] ) ) || $s['elapsed'] < 0 || $s['elapsed'] > 1000000 ) {
+		return null;
+	}
+	$out = array(
+		'key'     => $s['key'],
+		'mode'    => $s['mode'],
+		'units'   => $s['units'],
+		'answers' => $s['answers'],
+		'flags'   => $s['flags'],
+		'cur'     => $s['cur'],
+		'elapsed' => $s['elapsed'],
+	);
+	foreach ( array( 'warned', 'timeUp' ) as $flag ) {
+		if ( array_key_exists( $flag, $s ) ) {
+			if ( ! is_bool( $s[ $flag ] ) ) {
+				return null;
+			}
+			$out[ $flag ] = $s[ $flag ];
+		}
+	}
+	return $out;
+}
+
+/** The full ACT in progress ({keys, withScience, sets, done, next, section}), rebuilt from its documented fields, or null. */
+function zsa_act_clean_full( $f ) {
+	if ( ! is_array( $f ) || array_diff( array_keys( $f ), array( 'keys', 'withScience', 'sets', 'done', 'next', 'section' ) ) ) {
+		return null;
+	}
+	if ( ! isset( $f['keys'], $f['sets'], $f['done'], $f['next'] ) || ! zsa_act_list_ok( $f['keys'], 8 ) || ! $f['keys'] || ! is_array( $f['sets'] ) || count( $f['sets'] ) > 8 ) {
+		return null;
+	}
+	foreach ( $f['keys'] as $k ) {
+		if ( ! zsa_act_id_ok( $k ) ) {
+			return null;
+		}
+	}
+	$sets = array();
+	foreach ( $f['sets'] as $k => $ids ) {
+		if ( ! zsa_act_id_ok( (string) $k ) || ! zsa_act_list_ok( $ids, 200 ) ) {
+			return null;
+		}
+		foreach ( $ids as $id ) {
+			if ( ! zsa_act_id_ok( $id ) ) {
+				return null;
+			}
+		}
+		$sets[ $k ] = $ids;
+	}
+	if ( ! zsa_act_list_ok( $f['done'], 8 ) || ! is_int( $f['next'] ) || $f['next'] < 0 || $f['next'] > 16 ) {
+		return null;
+	}
+	$done = array();
+	foreach ( $f['done'] as $d ) {
+		$c = zsa_act_clean_snap( $d );
+		if ( null === $c ) {
+			return null;
+		}
+		$done[] = $c;
+	}
+	$out = array(
+		'keys'        => $f['keys'],
+		'withScience' => ! empty( $f['withScience'] ),
+		'sets'        => $sets,
+		'done'        => $done,
+		'next'        => $f['next'],
+	);
+	if ( array_key_exists( 'withScience', $f ) && ! is_bool( $f['withScience'] ) ) {
+		return null;
+	}
+	if ( array_key_exists( 'section', $f ) ) {
+		$c = null === $f['section'] ? null : zsa_act_clean_snap( $f['section'] );
+		if ( null !== $f['section'] && null === $c ) {
+			return null;
+		}
+		$out['section'] = $c;
+	}
+	return $out;
+}
+
 /**
  * POST /codes/{code}/progress with {pin, progress, session, seq}: saves the practice in progress (a JSON object from the
  * page, with "v": 1 and a "section" or "full" part), or clears it when progress is null. It holds only question and
@@ -644,6 +773,24 @@ function zsa_act_rest_progress( $request ) {
 				|| ! isset( $item['attempt'] ) || is_wp_error( zsa_act_validate_attempt( $item['attempt'] ) ) ) {
 				$ok = false;
 			}
+		}
+		// Only the documented fields are stored: each part is rebuilt from an allowlist, never kept as the page sent it.
+		if ( $ok ) {
+			$clean = array( 'v' => 1 );
+			foreach ( array( 'section' => 'zsa_act_clean_snap', 'full' => 'zsa_act_clean_full' ) as $part => $fn ) {
+				if ( isset( $progress[ $part ] ) ) {
+					$c = $fn( $progress[ $part ] );
+					if ( null === $c ) {
+						$ok = false;
+					} else {
+						$clean[ $part ] = $c;
+					}
+				}
+			}
+			if ( $ok && array_key_exists( 'pending', $progress ) ) {
+				$clean['pending'] = $progress['pending'];
+			}
+			$progress = $clean;
 		}
 		$json = $ok ? wp_json_encode( $progress ) : '';
 		if ( ! $ok || ! $json || strlen( $json ) > ZSA_ACT_PROGRESS_MAX ) {
