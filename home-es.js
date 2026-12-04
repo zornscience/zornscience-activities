@@ -158,6 +158,8 @@
   "Metals Reactivity Lab": "Laboratorio de reactividad de los metales",
   "Drop lithium, sodium, potassium, magnesium and aluminum into water or acid and time each reaction. Compare the atoms and explain the trends with effective nuclear charge and Coulomb's law.": "Echa litio, sodio, potasio, magnesio y aluminio en agua o en ácido y mide el tiempo de cada reacción. Compara los átomos y explica las tendencias con la carga nuclear efectiva y la ley de Coulomb.",
   "Crucible Oxide Lab": "Laboratorio de óxidos en el crisol",
+  "Properties of Liquids Lab": "Laboratorio de propiedades de los líquidos",
+  "Count drops on a penny, measure evaporation with a temperature probe and mix four liquids with water. Then test a series of alcohols and explain each result with intermolecular forces.": "Cuenta gotas sobre una moneda, mide la evaporación con un sensor de temperatura y mezcla cuatro líquidos con agua. Luego prueba una serie de alcoholes y explica cada resultado con las fuerzas intermoleculares.",
   "Burn magnesium ribbon in a crucible, or heat magnesium or tin to constant mass. Find the oxygen gained by difference and use mole ratios to work out the formula of each oxide.": "Quema cinta de magnesio en un crisol, o calienta magnesio o estaño hasta masa constante. Encuentra por diferencia el oxígeno que ganó y usa relaciones molares para obtener la fórmula de cada óxido.",
   "Solutions, colloids and suspensions": "Soluciones, coloides y suspensiones",
   "Mixture Sorting Lab": "Laboratorio de clasificación de mezclas",

@@ -4452,3 +4452,30 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Gave 2 / Gained 2 (atom captions) | Cedió 2 / Ganó 2 | Plain wording | |
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
+
+## Properties of Liquids Lab (liquid-properties-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
+
+Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a las fuerzas intermoleculares on zornscience.org was read in full, and its words come first ("caben tantas gotas sobre una moneda", puentes de hidrógeno, rapidez de evaporación). Other sources were found through web search: the ACS Spanish middle school chemistry chapter 5 lesson 2 activity sheet and lesson plan (water drops on a penny), the San Francisco Public Library science activity "Gotas encima de un centavo", the ICIQ outreach activity "Cúpula de agua", a U.S. Fish and Wildlife Service and 4-H bilingual water activity sheet, UNAM CCH "Identificación de grasas" lab notes, and IUPAC-based Spanish nomenclature for the alcohols. Search results gave titles and short excerpts, not always whole pages, so the items marked "limited check" rest on plain wording or one or two sources.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Properties of Liquids Lab (title) | Laboratorio de propiedades de los líquidos | Noun-phrase title (Style Kit section 5); "propiedades de los líquidos" is the usual chapter name in Mexican chemistry texts and in the lesson | |
+| dome (of water on a penny) | cúpula | ACS Spanish ch. 5 lesson 2 activity sheet and lesson plan, SFPL "Gotas encima de un centavo", ICIQ "Cúpula de agua", FWS and 4-H bilingual sheet. Differed: montículo (also in the ACS lesson plan) | |
+| spills (over the edge) | se derrama | ACS Spanish ch. 5 lesson 2, SFPL, ICIQ. Differed: se desborda (ACS, FWS sheet) | |
+| drops on a penny | gotas sobre una moneda | The live Spanish lesson ("caben tantas gotas sobre una moneda"); moneda for penny as in the ACS Spanish sheets (moneda de un centavo) | |
+| food coloring | colorante vegetal | Mexican everyday and school use. Differed: colorante alimentario (ICIQ, Spain) | limited check |
+| stopper the tube | tapa el tubo; stopper = tapón | Plain wording. The glossary's "stopper (end of track) = tope" is a different sense | limited check |
+| shake | agita (agitar) | UNAM CCH "Identificación de grasas" ("agita vigorosamente"); plain lab wording | |
+| one layer, two layers | una capa, dos capas | The live Spanish lesson and glossary (capa) | |
+| temperature drop, ΔT | descenso de temperatura | Follows the glossary pattern "descenso del punto de congelación" | |
+| start temperature, lowest temperature | temperatura inicial, temperatura más baja | Plain wording | |
+| temperature probe | sensor de temperatura; on the drawing and in sentences, sensor | Common in Mexican school lab guides for probeware (sensor de temperatura) | limited check |
+| filter paper | papel filtro | Glossary and earlier labs | |
+| The alcohol series | La serie de los alcoholes | Plain wording | |
+| methanol, ethanol, 1-propanol, 1-butanol | metanol, etanol, 1-propanol, 1-butanol | IUPAC-based Spanish nomenclature; etanol and 1-butanol are already in the glossary | |
+| acetone, isopropyl alcohol, mineral oil | acetona, alcohol isopropílico, aceite mineral | The live Spanish lesson | |
+| cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
+| Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
+| Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |

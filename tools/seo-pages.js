@@ -225,6 +225,10 @@ module.exports = {
     en: "Time how fast lithium, sodium, potassium, magnesium and aluminum react, then explain the trends with Coulomb's law in this Chemistry virtual lab.",
     es: "Mide cuánto tardan en reaccionar el litio, el sodio, el potasio, el magnesio y el aluminio, y explica las tendencias con la ley de Coulomb."
   },
+  "liquid-properties-lab": {
+    en: "Count drops on a penny, time evaporation with a temperature probe and mix liquids with water, then explain the results with intermolecular forces.",
+    es: "Cuenta gotas sobre una moneda, mide la evaporación con un sensor de temperatura y mezcla líquidos con agua; luego explica los resultados con las FIM."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."
