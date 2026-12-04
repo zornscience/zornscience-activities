@@ -217,9 +217,25 @@ module.exports = {
     en: "Cool pure water and sugar, salt and calcium chloride solutions, read each freezing point from a cooling curve, and connect the drop to dissolved particles.",
     es: "Enfría agua pura y soluciones de azúcar, sal y cloruro de calcio, lee cada punto de congelación y relaciona el descenso con las partículas disueltas."
   },
+  "ion-ratio-lab": {
+    en: "Move valence electrons and fit paper-cutout ions together to build neutral ionic compounds, then predict their formulas in this Chemistry virtual lab.",
+    es: "Pasa electrones de valencia y junta recortes de iones para armar compuestos iónicos neutros. Luego predice sus fórmulas en este laboratorio virtual de Química."
+  },
   "crucible-oxide-lab": {
     en: "Burn magnesium or heat tin in a crucible to constant mass, find the oxygen by difference and work out the formula of the oxide in this Chemistry lab.",
     es: "Quema magnesio o calienta estaño en un crisol hasta masa constante, halla el oxígeno por diferencia y obtén la fórmula del óxido en este laboratorio."
+  },
+  "metals-reactivity-lab": {
+    en: "Time how fast lithium, sodium, potassium, magnesium and aluminum react, then explain the trends with Coulomb's law in this Chemistry virtual lab.",
+    es: "Mide cuánto tardan en reaccionar el litio, el sodio, el potasio, el magnesio y el aluminio, y explica las tendencias con la ley de Coulomb."
+  },
+  "liquid-properties-lab": {
+    en: "Count drops on a penny, time evaporation with a temperature probe and mix liquids with water, then explain the results with intermolecular forces.",
+    es: "Cuenta gotas sobre una moneda, mide la evaporación con un sensor de temperatura y mezcla líquidos con agua; luego explica los resultados con las FIM."
+  },
+  "molar-volume-lab": {
+    en: "Collect hydrogen from magnesium over water, correct it to STP and compare its molar volume with 22.4 L/mol in this Chemistry virtual lab.",
+    es: "Recolecta sobre agua el hidrógeno del magnesio, corrígelo a TPE y compara su volumen molar con 22.4 L/mol en este laboratorio virtual."
   },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
@@ -368,6 +384,10 @@ module.exports = {
   "stoichiometry-coach": {
     en: "Build conversion factors, cancel units and solve stoichiometry problems from grams to moles to grams with guided feedback, from ZornScience.",
     es: "Construye factores de conversión, cancela unidades y resuelve problemas de estequiometría de gramos a moles a gramos con retroalimentación guiada."
+  },
+  "stoichiometry-yield-lab": {
+    en: "React copper(II) chloride with aluminum or iron, find the limiting reactant and theoretical yield, then dry the copper to constant mass for the percent yield.",
+    es: "Haz reaccionar cloruro de cobre(II) con aluminio o hierro, encuentra el reactivo limitante y el rendimiento teórico, y seca el cobre hasta masa constante."
   },
   "titration-lab": {
     en: "Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa.",

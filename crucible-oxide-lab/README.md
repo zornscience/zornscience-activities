@@ -1,6 +1,6 @@
 # Crucible Oxide Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Chemistry virtual lab with two modes, for Unit 3 (Binary Compounds) and Unit 6 (Empirical Formulas). Students heat a weighed metal in a crucible with a lid until it has combined with oxygen from the air, weigh the product, find the oxygen by difference and work out the formula of the oxide. Design notes: Dec 1 research brief, Topic 1, items 1 and 8.
 
@@ -81,4 +81,5 @@ Back to the lesson goes to Binary Compounds (Unit 3) in Mode 1 and Empirical For
 
 ## Changelog
 
+- 1.0.1: Spanish tin text says "No arde con llama" (it said flama; the Style Kit glossary uses llama).
 - 1.0.0: First version. Two modes (Mode 1 burns magnesium once; Mode 2 heats magnesium or tin to constant mass), the optional lid error with white smoke, seeded masses, choice checks for the mole ratio and the formula with feedback for each common mistake, Copy my data, the Lab check (COLC), English and Mexican Spanish.

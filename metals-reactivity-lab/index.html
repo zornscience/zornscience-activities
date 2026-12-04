@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.1"><title>Metals Reactivity Lab | ZornScience</title>
+<meta name="description" content="Time how fast lithium, sodium, potassium, magnesium and aluminum react, then explain the trends with Coulomb's law in this Chemistry virtual lab." data-zsa-es="Mide cuánto tardan en reaccionar el litio, el sodio, el potasio, el magnesio y el aluminio, y explica las tendencias con la ley de Coulomb.">
+<link rel="canonical" href="https://activities.zornscience.org/metals-reactivity-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/metals-reactivity-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/metals-reactivity-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/metals-reactivity-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.1" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.1">
+<link rel="stylesheet" href="lab.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.1">
+<script src="../shared/zsa-embed.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.1" defer></script>
+<script src="data.js?v=1.0.1" defer></script>
+<script src="model.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.1" defer></script>
+<script src="lab.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.1" defer></script>
+<script src="labcheck.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.1" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.1" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.1"></head><body><main class="zsa zsa-mr" data-zsa-activity="metals-reactivity-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Metals Reactivity Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Drop the same size piece of each metal into water with phenolphthalein, or into hydrochloric acid, and time how long it takes to react completely. Then use the atoms to explain the trends.</p>
+<ol>
+<li>Part 1: Test lithium, sodium and potassium in water. These metals are in group 1.</li>
+<li>Part 2: Test sodium, magnesium and aluminum in water, then magnesium and aluminum in acid. These metals are in period 3.</li>
+<li>Part 3: Compare the atoms. Find the effective nuclear charge and the size of each atom.</li>
+<li>Part 4: Build a claim, evidence and reasoning for each trend, using Coulomb's law.</li>
+<li>Copy your data into your worksheet.</li>
+</ol>
+<p>You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same times.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-mr-back" data-zsa-chrome href="https://zornscience.org/science/chemistry/unit-2-quantum/periodic-trends-groups/">Back to the lesson</a>
+<div class="zsa-mr-runbar" id="zsa-mr-runbar"></div>
+<nav class="zsa-mr-tracknav" aria-label="Lab progress"><ol class="zsa-mr-track" id="zsa-mr-track"></ol></nav>
+<div class="zsa-mr-layout">
+<section class="zsa-mr-bench" id="zsa-mr-bench" aria-label="Lab bench"></section>
+<section class="zsa-mr-taskcard" id="zsa-mr-task" aria-labelledby="zsa-mr-task-title"></section>
+</div>
+<div class="zsa-mr-checkmount" id="zsa-mr-check"></div>
+<p class="zsa-sr-only" id="zsa-mr-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-mr-model"><summary>About this model</summary>
+<p>The times are made up to show the real order of reactivity. The size of a real piece, its surface and the temperature of the water all change how long it takes.</p>
+<p>Each group 1 metal reacts with water to make a metal hydroxide and hydrogen gas. The hydroxide is a base, so the phenolphthalein turns pink.</p>
+<p>Magnesium reacts very slowly with cold water, and aluminum is protected by a thin layer of aluminum oxide, so both are compared in hydrochloric acid. Aluminum starts slowly in acid because the acid has to remove the oxide layer first. Group 1 metals are never put in acid, because the reaction is too violent.</p>
+<p>The effective nuclear charge is found with the simple model from the lessons: protons minus core electrons. The first ionization energy of aluminum is lower than that of magnesium, but aluminum has to lose three electrons held by a larger charge, so it takes far more energy in all. That is why it reacts more slowly.</p>
+<p>The animation is sped up. Each run comes from a run number (a seed), so the same run number always gives the same times.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="metals-reactivity-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Mide cuánto tardan el litio, el sodio, el potasio, el magnesio y el aluminio en reaccionar con agua o ácido. Compara los átomos y usa la carga nuclear efectiva y la ley de Coulomb para explicar las tendencias en un grupo y en un periodo.">Time how long lithium, sodium, potassium, magnesium and aluminum take to react with water or acid. Compare the atoms and use effective nuclear charge and Coulomb's law to explain the trends down a group and across a period.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-trends-periods"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/periodic-trends-periods/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/periodic-trends-periods/" data-zsa-es="Tendencias periódicas (periodos)">Periodic Trends (Periods)</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-trends-groups"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/periodic-trends-groups/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/periodic-trends-groups/" data-zsa-es="Tendencias periódicas (grupos)">Periodic Trends (Groups)</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>
