@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, "..", "..");
 
 const USERS = fs.readdirSync(ROOT).filter(d => fs.existsSync(path.join(ROOT, d, "index.html")) && /zsa-labkit\.js/.test(fs.readFileSync(path.join(ROOT, d, "index.html"), "utf8")));
 test("labkit: the labs that load it", () => {
-  assert.deepEqual(USERS.sort(), ["codon-lab", "crucible-oxide-lab", "freezing-point-lab", "isotope-lab", "liquid-properties-lab", "mixture-sorting-lab", "pedigree-lab"]);
+  assert.deepEqual(USERS.sort(), ["codon-lab", "crucible-oxide-lab", "freezing-point-lab", "ion-ratio-lab", "isotope-lab", "liquid-properties-lab", "metals-reactivity-lab", "mixture-sorting-lab", "pedigree-lab"]);
 });
 test("labkit: every lab that loads it has Mexican Spanish for each of its strings", () => {
   for (const lab of USERS) {
