@@ -202,7 +202,7 @@
   }
   // Boundary points (2B-04): the sample points use positive, different values, so a rearrangement that divides by
   // (vf + vi) or (vf - vi) passes them all and still fails at a reversal of direction or no change. These add, from the
-  // first sample, each letter at zero, each pair of letters equal and opposite and equal, and every letter negated.
+  // first sample, each letter at zero, each pair of letters equal and opposite, equal, and both at zero, and every letter negated.
   function edges(all) {
     var base = points(all, 1)[0], out = [];
     function copy() { var v = {}; all.forEach(function (n) { v[n] = base[n]; }); return v; }
@@ -211,6 +211,9 @@
       all.slice(i + 1).forEach(function (m) {
         var opp = copy(); opp[m] = {n: -base[n].n, d: base[n].d}; out.push(opp);
         var eq = copy(); eq[m] = base[n]; out.push(eq);
+        // Two letters at zero together (3B-01): a form that divides by (vf*vf + vi*vi) is fine at each zero alone but
+        // is 0/0 when both velocities are zero while the key (vf - vi)/t is simply 0.
+        var both = copy(); both[n] = frac(0n, 1n); both[m] = frac(0n, 1n); out.push(both);
       });
     });
     var neg = copy(); all.forEach(function (n) { neg[n] = {n: -base[n].n, d: base[n].d}; }); out.push(neg);

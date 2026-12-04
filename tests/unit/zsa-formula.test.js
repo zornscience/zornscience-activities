@@ -39,6 +39,13 @@ test("boundary points: a rearrangement that is 0/0 when the velocities are equal
   ["t = d*v/v/v", "t = 2d/(2v)"].forEach((raw) => assert.equal(verdict(DVT, raw), "correct", raw));
 });
 
+test("boundary points: a rearrangement that is 0/0 when two letters are both zero is wrong (3B-01)", () => {
+  const ACC = question("a", [V("a"), V("vf"), V("vi"), V("t")], "(vf-vi)/t");
+  // vf = 0, vi = 0, t = 2: the key gives 0 and this gives 0/0.
+  assert.equal(verdict(ACC, "a = (vf - vi)*(vf*vf + vi*vi)/(t*(vf*vf + vi*vi))"), "wrong");
+  ["a = (vf - vi)/t", "a = vf/t - vi/t", "a = (vf - vi)*(vf*vf + 1)/(t*(vf*vf + 1))"].forEach((raw) => assert.equal(verdict(ACC, raw), "correct", raw));
+});
+
 test("a known mistake gets its own note, other mistakes get the general one", () => {
   assert.deepEqual(F.judge(DVT, "t = v/d").notes, [{en: "upside down", es: "al revés"}]);
   assert.deepEqual(F.judge(DVT, "t = v/d ÷ 1").notes, [{en: "upside down", es: "al revés"}]);
