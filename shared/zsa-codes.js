@@ -233,7 +233,12 @@
     {id:50, prefix:"SYLC", slug:"stoichiometry-yield-lab", setting:"Lab check", name:"Stoichiometry Yield Lab", maxItems:5,
       stats:[["limiting", "Find the limiting reactant"], ["theoretical", "Theoretical yield"], ["evidence", "Evidence in the beaker"],
         ["percent", "Percent yield at constant mass"], ["wet", "Over 100%"]],
-      totals:[["limiting"], ["theoretical"], ["evidence"], ["percent"], ["wet"]], items:[0, 1, 2, 3, 4]}
+      totals:[["limiting"], ["theoretical"], ["evidence"], ["percent"], ["wet"]], items:[0, 1, 2, 3, 4]},
+    // The Molar Volume of Hydrogen Lab prefix is MVLC (molar volume plus LC).
+    {id:51, prefix:"MVLC", slug:"molar-volume-lab", setting:"Lab check", name:"Molar Volume of Hydrogen Lab", maxItems:5,
+      stats:[["moles", "Moles of hydrogen"], ["pressure", "Pressure of the dry hydrogen"], ["stp", "Volume at STP"],
+        ["molar", "Molar volume"], ["bubble", "An air bubble"]],
+      totals:[["moles"], ["pressure"], ["stp"], ["molar"], ["bubble"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

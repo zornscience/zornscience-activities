@@ -229,6 +229,10 @@ module.exports = {
     en: "Count drops on a penny, time evaporation with a temperature probe and mix liquids with water, then explain the results with intermolecular forces.",
     es: "Cuenta gotas sobre una moneda, mide la evaporación con un sensor de temperatura y mezcla líquidos con agua; luego explica los resultados con las FIM."
   },
+  "molar-volume-lab": {
+    en: "Collect hydrogen from magnesium over water, correct it to STP and compare its molar volume with 22.4 L/mol in this Chemistry virtual lab.",
+    es: "Recolecta sobre agua el hidrógeno del magnesio, corrígelo a TPE y compara su volumen molar con 22.4 L/mol en este laboratorio virtual."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."

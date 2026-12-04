@@ -39,7 +39,7 @@ test("index.html has the badges tools/build-home.js writes (run node tools/build
 
 test("every card ends its tag row with exactly one badge that matches shared/zsa-locales.js", () => {
   const cards = [...page.matchAll(/<li class="zsa-home-card">([\s\S]*?)<\/li>/g)].map(m => m[1]);
-  assert.equal(cards.length, 92);
+  assert.equal(cards.length, 93);
   const counts = {es: 0, review: 0, en: 0};
   cards.forEach(card => {
     const href = card.match(/<h3><a href="([^"]+)"/)[1];
@@ -48,7 +48,7 @@ test("every card ends its tag row with exactly one badge that matches shared/zsa
     assert.ok(card.includes(home.badge(href) + "</p>"), href + ": the badge closes the tag row");
     counts[locales.status(href)]++;
   });
-  assert.deepEqual(counts, {es: 89, review: 1, en: 2});
+  assert.deepEqual(counts, {es: 90, review: 1, en: 2});
   assert.equal(home.badge("gas-lab/"), '<span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span>');
   assert.equal(home.badge("act/"), '<span class="zsa-home-tag" data-zsa-locale="en"><span aria-hidden="true">English only</span><span class="zsa-sr-only">English only</span></span>');
 });

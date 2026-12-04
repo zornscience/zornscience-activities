@@ -4504,3 +4504,24 @@ Source check (December 3, 2026): UNAM Facultad de Química, Química General I, 
 | anhydrous / dihydrate | anhidro / dihidrato | Standard IUPAC-based nomenclature | |
 | Limiting reactant and percent yield (landing page topic) | Reactivo limitante y rendimiento porcentual | Glossary terms | |
 | Lab check titles: Find the limiting reactant, Theoretical yield, Evidence in the beaker, Percent yield at constant mass, Over 100% | Encuentra el reactivo limitante, Rendimiento teórico, Evidencia en el vaso de precipitados, Rendimiento porcentual a masa constante, Mayor que 100% | Glossary terms; noun-phrase titles | |
+## Molar Volume of Hydrogen Lab (molar-volume-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in molar-volume-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: volumen molar, TPE (never STP in Spanish), presión de vapor, ley de Dalton (de las presiones parciales), porcentaje de error, valor aceptado, cinta de magnesio, lijar, soporte universal, pinzas para bureta, menisco, vaso de precipitados, ácido clorhídrico, gas hidrógeno, burbujea, kelvin (lowercase), balanza, charola, lentes de seguridad, número de ensayo (semilla). Lesson title from the live Spanish page: Conversiones de 1 paso. The table below is in the Style Kit glossary too, since v1.84.
+
+Source check (December 3, 2026): sources were found through web search and read in part (UNAM Facultad de Química Práctica 4 on the molar volume of hydrogen; Universidad de Granada práctica 6.2; OpenStax Química 2e section 9.3, Recolección de gases sobre el agua; a UNAM Facultad de Ingeniería lab guide). Items marked "limited check" rest on one source or plain wording.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Molar Volume of Hydrogen Lab (title) | Laboratorio de volumen molar del hidrógeno | Noun-phrase title (Style Kit section 5); UNAM Facultad de Química Práctica 4 (volumen molar del hidrógeno) | |
+| gas measuring tube (eudiometer) | tubo graduado | Universidad de Granada. Differed: bureta de 50 mL sin llave (UNAM Facultad de Química); eudiómetro not found in school sources | |
+| copper wire cage | espiral de alambre de cobre | Universidad de Granada (alambre de cobre acabado en espiral) | limited check |
+| one-hole stopper | tapón con un orificio | Universidad de Granada | limited check |
+| collected over water | recolectado sobre agua | OpenStax Química 2e 9.3; UNAM Facultad de Ingeniería | |
+| barometric pressure, barometer | presión barométrica, barómetro | UNAM Facultad de Química; OpenStax Química 2e. Differed: presión atmosférica (Universidad de Granada, OpenStax, UNAM Facultad de Ingeniería); the lab says presión barométrica because students read it from the barometer | |
+| water vapor pressure | presión de vapor del agua | UNAM Facultad de Química; Universidad de Granada; OpenStax Química 2e; UNAM Facultad de Ingeniería | |
+| dry hydrogen | hidrógeno seco | UNAM Facultad de Química (H2 seco); OpenStax Química 2e (gas seco) | |
+| line up the water levels | igualar los niveles del agua | UNAM Facultad de Química; OpenStax Química 2e. Differed: enrasar (Universidad de Granada) | |
+| air bubble | burbuja de aire | UNAM Facultad de Química; Universidad de Granada | |
+| upside down, tap the tube, close-up | boca abajo, dar golpecitos al tubo, vista de cerca | Plain wording | |
+| Collect the hydrogen / Read the conditions / Find the molar volume (part names) | Recolectar el hidrógeno / Leer las condiciones / Encontrar el volumen molar | Plain wording | |
+| Molar volume (landing page topic) | Volumen molar | Style Kit glossary | |

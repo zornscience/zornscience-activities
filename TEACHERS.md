@@ -51,6 +51,7 @@ The checker runs in your browser. Nothing you paste is sent anywhere or saved.
    - Ion Ratio Lab, Lab check: https://activities.zornscience.org/ion-ratio-lab/?check=1 (five questions answered while moving electrons and fitting cutouts; Set up the lab only opens the part and pair and keeps the work already done; the code comes from the Lab check section below the bench)
    - Properties of Liquids Lab, Lab check: https://activities.zornscience.org/liquid-properties-lab/?check=1 (five questions answered while running the penny, evaporation, mixing and alcohol tests; Set up the lab only opens the part and liquid and keeps the trials already run; the code comes from the Lab check section below the bench)
    - Stoichiometry Yield Lab, Lab check: https://activities.zornscience.org/stoichiometry-yield-lab/?check=1 (five questions answered while doing the lab with both metals; Set up the lab only switches the metal and the drying error, and keeps the progress made with that metal; the code comes from the Lab check section below the bench)
+   - Molar Volume of Hydrogen Lab, Lab check: https://activities.zornscience.org/molar-volume-lab/?check=1 (five questions answered while collecting the hydrogen and working out the molar volume; Set up the lab only turns the air bubble error on or off and keeps the progress made in that run; the code comes from the Lab check section below the bench)
 3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
 
 A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
@@ -108,6 +109,7 @@ Example codes, one per activity (each checks as Valid):
 | Ion Ratio Lab, Lab check | `IRLC-0378-SG02-2M01-0G0B-2` | Ion Ratio Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Properties of Liquids Lab, Lab check | `LPLC-0378-SG02-2M01-0H0B-B` | Properties of Liquids Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Stoichiometry Yield Lab, Lab check | `SYLC-0378-SG02-2M01-0J03-X` | Stoichiometry Yield Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Molar Volume of Hydrogen Lab, Lab check | `MVLC-0378-SG02-2M01-0K0H-7` | Molar Volume of Hydrogen Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 
