@@ -565,6 +565,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/freezing-point-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/ion-ratio-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/ion-ratio-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/ion-ratio-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/ion-ratio-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/ion-ratio-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/ion-ratio-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/ion-ratio-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/ion-ratio-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/crucible-oxide-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/crucible-oxide-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/crucible-oxide-lab/?lang=es"/>
@@ -575,6 +587,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/crucible-oxide-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/crucible-oxide-lab/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/crucible-oxide-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/metals-reactivity-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/metals-reactivity-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/metals-reactivity-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/metals-reactivity-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/metals-reactivity-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/metals-reactivity-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/metals-reactivity-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/metals-reactivity-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/liquid-properties-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/liquid-properties-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/liquid-properties-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/liquid-properties-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/liquid-properties-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/liquid-properties-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/liquid-properties-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/liquid-properties-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/mixture-sorting-lab/</loc>

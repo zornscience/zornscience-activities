@@ -4354,6 +4354,35 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
 
+## Metals Reactivity Lab (metals-reactivity-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in metals-reactivity-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: carga nuclear efectiva and its symbol Zeff (eff as a true subscript on the page; the Lab check writes the words out), electrones internos, electrones de valencia, electrones externos, nivel de energía, radio atómico, primera energía de ionización, ley de Coulomb, modelo de Bohr, grupo, periodo (no accent), fenolftaleína, ácido clorhídrico, hidróxido, vaso de precipitados, cronómetro, charola, lentes de seguridad, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson titles from the live Spanish pages: Tendencias periódicas (periodos), Tendencias periódicas (grupos). Metal names are lowercase with the article in sentences (el sodio) and capitalized in buttons and tables. The table below is in the Style Kit glossary too, since v1.83.
+
+Source check (December 3, 2026): the live Spanish lesson Tendencias periódicas (grupos) on zornscience.org was read in full, and the words it uses for the trials and the pull come first. Other sources were found through web search (the SEP Nueva Escuela Mexicana resource "Reactividad de los elementos alcalinos"; StudySmarter "Reactividad de los metales"; OpenStax Química 2e section 18.1 Periodicidad; LibreTexts Español "Carga nuclear efectiva" and CK-12 6.9 "Hidrógeno y metales alcalinos"; UNAM "Propiedades periódicas de los elementos" notes; UNAM CCH Manual de experimentos Química 3; the ACS Spanish guide "Seguridad en laboratorios académicos"; Universitat de València "Tema 2 Metales Grupo 1"; the Virtual Flame Test Lab already in this file). Search results gave titles and links, not whole pages, so the items marked "limited check" rest on plain wording or one or two sources.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Metals Reactivity Lab (title) | Laboratorio de reactividad de los metales | Noun-phrase title (Style Kit section 5); "Reactividad de los metales" (StudySmarter), "Reactividad de los elementos alcalinos" (SEP Nueva Escuela Mexicana). The worksheet title will be "Laboratorio virtual de reactividad de los metales" | |
+| reactivity, more reactive | reactividad, más reactivo | SEP Nueva Escuela Mexicana; StudySmarter; OpenStax Química 2e 18.1; serie de actividad is already in the glossary. Differed: none found | |
+| trial (one metal in one liquid) | prueba; to test = probar | Plain wording. The glossary's trial = ensayo is kept for a repeat of a measurement; here ensayo already means the run (número de ensayo), so a single metal drop is a prueba to keep the two apart | limited check |
+| safety screen (safety shield) | pantalla de seguridad | ACS Spanish lab safety guide and Spanish school safety sheets (Junta de Andalucía) use pantalla for a protective screen; differed: pantalla protectora, escudo de seguridad (catalogs) | limited check |
+| react completely, time to react completely | reaccionar por completo, tiempo para reaccionar por completo | Plain wording | |
+| fizzes, bubbles | burbujea, burbujas; hydrogen gas = gas hidrógeno | The live Spanish lesson Tendencias periódicas (grupos) ("burbujea lentamente", "las burbujas son gas hidrógeno"); the Net Ionic Reactions Lab also says burbujas | |
+| melts into a shiny ball | se derrite en una bolita brillante | The live Spanish lesson Tendencias periódicas (grupos): "se derrite en una bolita". Differed: se funde (UV Tema 2 Metales Grupo 1 and other Spain sources) | |
+| zips around on the surface | corre por la superficie | The live Spanish lesson Tendencias periódicas (grupos). Differed: se desplaza por la superficie (estudyando, Spain sources) | |
+| hisses | sisea (sisear) | RAE sisear; plain wording | limited check |
+| crackles | chisporrotea (chisporrotear) | RAE chisporrotear (to throw sparks again and again); plain wording | limited check |
+| pops (at the end) | truena (tronar) | Mexican everyday use of tronar for a small bang | limited check |
+| lilac flame | llama lila | As in the Virtual Flame Test Lab (Llama de color lila pálido) | |
+| floats, sinks to the bottom | flota, se hunde hasta el fondo | Plain wording | |
+| oxide layer (on aluminum) | capa de óxido; capa delgada de óxido de aluminio | Already used in the Net Ionic Reactions Lab (capa de óxido de la superficie) | |
+| pull (of the nucleus on an electron) | jalón; a stronger / weaker pull = un jalón más fuerte / más débil; the nucleus pulls = el núcleo jala | The live Spanish lesson Tendencias periódicas (grupos) ("jalón más débil", "jalón fuerte"); jalón is already in the glossary (v1.79). Differed: atracción (OpenStax Química 2e, LibreTexts Español) | |
+| outer energy level | nivel de energía externo | From nivel de energía and electrones externos in the glossary | |
+| energy to remove all the valence electrons | energía para quitar todos los electrones de valencia | Plain wording from energía de ionización | limited check |
+| holds its electrons more tightly | sujeta sus electrones con más fuerza | The live Spanish lesson Tendencias periódicas (grupos) ("sujetan sus electrones de valencia con menos fuerza") | |
+| Down a group / Across a period (part names) | Hacia abajo en un grupo / A lo largo de un periodo | The live Spanish lesson Tendencias periódicas (grupos) uses both ("Reactividad de los metales hacia abajo en un grupo", "disminuye a lo largo de un periodo") | |
+| Periodic trends (landing page topic) | Tendencias periódicas | Live lesson titles | |
+
 ## Virtual Titration Simulator, Redox mode (titration-lab 1.3.0)
 
 Mexican Spanish, tú. All strings are in titration-lab/data.js. The user supplied titulación, punto final, permanganato de potasio and sulfato de hierro(II); the rest below are new.
@@ -4401,6 +4430,55 @@ Source check (December 3, 2026): found through web search. Universidad Industria
 | Cooling curve Lab check (CCLC) | Comprobación del laboratorio (same label as the RLC check) | Shared Lab check labels word for word | |
 | Lab check titles: Lauric acid freezing point, Energy on the flat segment, Twice the mass | Punto de congelación del ácido láurico, La energía en el tramo plano, El doble de masa | Noun-phrase titles (Style Kit section 5) | |
 
+## Ion Ratio Lab (ion-ratio-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in ion-ratio-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: estructura de Lewis, electrones de valencia, catión, anión, ion (no accent), enlace iónico, enlace covalente, unidad fórmula, subíndice, red cristalina, octeto, relación (ratio), banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Estructuras de Lewis. Element names are lowercase with the article in sentences (el magnesio) and capitalized at the start of a button or table cell; ion names follow the lesson (ion de sodio, ion cloruro, ion óxido, ion nitruro). The table below is in the Style Kit glossary too, since v1.85.
+
+Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Química, unidad 3) on zornscience.org was read in full, and its words come first: diagramas de puntos de Lewis, lugares abiertos, ceder and pasar electrones, transferencia de electrones, corchetes, electrones perdidos / ganados. Other sources were found through web search (OpenStax Química 2e sections 2.6 and 7.1; SEP Nueva Escuela Mexicana material on ionic bonding, "ceder electrones", "se une un ion de calcio con dos iones de flúor"; UNAM CCH notes, "ion cloruro", "ion sodio"; the ACS Spanish activity with foam-sphere ion models). Search results gave titles and snippets, not whole pages, so the items marked "limited check" rest on plain wording.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Ion Ratio Lab (title) | Laboratorio de la relación de iones | Noun-phrase title (Style Kit section 5) with the glossary's ratio = relación. Differed: proporción (the live lesson, "proporción 1:1"; OpenStax Química 2e 2.6, "en la proporción de un ion Na+ por cada ion Cl-") | |
+| smallest whole-number ratio | la relación más pequeña de números enteros | Already used in the Ionic Reaction Builder and the Lewis builder in this repository; glossary relación. Differed: la proporción más sencilla (OpenStax 2.6), cociente más sencillo (OpenStax 7.1), relación entera más sencilla (AP Chemistry Unit 1 practice here) | |
+| give (valence electrons), lose / gain | ceder; perder / ganar; pasar (move one electron) | The live lesson ("Pasa los electrones", "ceden"); SEP Nueva Escuela Mexicana ("ceder electrones") | |
+| open spot (in the octet) | lugar abierto | The live lesson ("lugares abiertos") | |
+| sodium ion, chloride ion (and the other ions) | ion de sodio, ion cloruro; ion de calcio, ion de aluminio; ion óxido, ion nitruro, ion fosfuro, ion sulfuro, ion fluoruro, ion bromuro, ion yoduro | The live lesson; SEP Nueva Escuela Mexicana ("ion de calcio"); UNAM CCH ("ion cloruro"). Differed: ion sodio without de (UNAM CCH) | |
+| paper cutout (of an ion) | recorte (de papel) | Plain wording; Mexican classroom use for a paper cutout | limited check |
+| tab (on a cation cutout) | pestaña | Plain wording (RAE pestaña: a narrow strip that sticks out) | limited check |
+| notch (in an anion cutout) | muesca | Plain wording (RAE muesca: a hollow cut to fit another piece) | limited check |
+| the edges fit; check the fit | los bordes encajan; comprobar si encajan | Plain wording (RAE encajar) | limited check |
+| tabs sticking out; empty notches | pestañas que sobresalen; muescas vacías | Plain wording | limited check |
+| Lewis dot diagram | diagrama de puntos de Lewis | The live lesson; estructura de Lewis is in the glossary | |
+| Gave 2 / Gained 2 (atom captions) | Cedió 2 / Ganó 2 | Plain wording | |
+| Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
+| Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
+
+## Properties of Liquids Lab (liquid-properties-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
+
+Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a las fuerzas intermoleculares on zornscience.org was read in full, and its words come first ("caben tantas gotas sobre una moneda", puentes de hidrógeno, rapidez de evaporación). Other sources were found through web search: the ACS Spanish middle school chemistry chapter 5 lesson 2 activity sheet and lesson plan (water drops on a penny), the San Francisco Public Library science activity "Gotas encima de un centavo", the ICIQ outreach activity "Cúpula de agua", a U.S. Fish and Wildlife Service and 4-H bilingual water activity sheet, UNAM CCH "Identificación de grasas" lab notes, and IUPAC-based Spanish nomenclature for the alcohols. Search results gave titles and short excerpts, not always whole pages, so the items marked "limited check" rest on plain wording or one or two sources.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Properties of Liquids Lab (title) | Laboratorio de propiedades de los líquidos | Noun-phrase title (Style Kit section 5); "propiedades de los líquidos" is the usual chapter name in Mexican chemistry texts and in the lesson | |
+| dome (of water on a penny) | cúpula | ACS Spanish ch. 5 lesson 2 activity sheet and lesson plan, SFPL "Gotas encima de un centavo", ICIQ "Cúpula de agua", FWS and 4-H bilingual sheet. Differed: montículo (also in the ACS lesson plan) | |
+| spills (over the edge) | se derrama | ACS Spanish ch. 5 lesson 2, SFPL, ICIQ. Differed: se desborda (ACS, FWS sheet) | |
+| drops on a penny | gotas sobre una moneda | The live Spanish lesson ("caben tantas gotas sobre una moneda"); moneda for penny as in the ACS Spanish sheets (moneda de un centavo) | |
+| food coloring | colorante vegetal | Mexican everyday and school use. Differed: colorante alimentario (ICIQ, Spain) | limited check |
+| stopper the tube | tapa el tubo; stopper = tapón | Plain wording. The glossary's "stopper (end of track) = tope" is a different sense | limited check |
+| shake | agita (agitar) | UNAM CCH "Identificación de grasas" ("agita vigorosamente"); plain lab wording | |
+| one layer, two layers | una capa, dos capas | The live Spanish lesson and glossary (capa) | |
+| temperature drop, ΔT | descenso de temperatura | Follows the glossary pattern "descenso del punto de congelación" | |
+| start temperature, lowest temperature | temperatura inicial, temperatura más baja | Plain wording | |
+| temperature probe | sensor de temperatura; on the drawing and in sentences, sensor | Common in Mexican school lab guides for probeware (sensor de temperatura) | limited check |
+| filter paper | papel filtro | Glossary and earlier labs | |
+| The alcohol series | La serie de los alcoholes | Plain wording | |
+| methanol, ethanol, 1-propanol, 1-butanol | metanol, etanol, 1-propanol, 1-butanol | IUPAC-based Spanish nomenclature; etanol and 1-butanol are already in the glossary | |
+| acetone, isopropyl alcohol, mineral oil | acetona, alcohol isopropílico, aceite mineral | The live Spanish lesson | |
+| cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
+| Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
+| Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
 ## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.

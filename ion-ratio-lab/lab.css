@@ -1,0 +1,165 @@
+/* Ion Ratio Lab. Classes are zsa-ir-. Load after zsa-base.css and zsa-lab-a11y.css.
+   Part 1 shows Lewis dot diagrams as buttons; part 2 and part 3 show paper cutouts with tabs and notches. The
+   atom's own electrons are solid dots and gained electrons are rings, a tab or notch with no partner is outlined in
+   a dashed box, every drawing is also told in words (button text, the drawing's title and the charge check), and
+   feedback has a check mark or a circle arrow and words, so nothing relies on color or the picture alone. Text
+   contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-ir {--zsa-max-width:1200px; --ir-ink:#0f2540; --ir-bench:#e4ebef; --ir-line:#cbd5e1; --ir-teal:#0d6466;
+  --ir-green:#166534; --ir-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-ir) {background:#eef2f5;}
+.zsa-ir [hidden] {display:none!important;}
+.zsa-ir h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-ir h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-ir p {margin:8px 0;}
+.zsa-ir-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-ir .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-ir .zsa-btn--primary {background:var(--ir-teal); border-color:var(--ir-teal);}
+.zsa-ir .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-ir-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-ir-small {font-size:15px; color:#475569;}
+.zsa-ir-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ir-teal); margin:0 0 2px;}
+
+/* Run bar: run number and a new run */
+.zsa-ir-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--ir-line); border-radius:14px; padding:12px 14px;}
+.zsa-ir-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-ir .zsa-ir-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--ir-ink); font-variant-numeric:tabular-nums;}
+.zsa-ir .zsa-ir-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-ir-toggle {display:flex; flex-wrap:wrap; gap:6px;}
+.zsa-ir .zsa-ir-togglebtn {background:white; color:var(--ir-ink); border:2px solid #7d93ad;}
+.zsa-ir .zsa-ir-togglebtn:hover {background:#f1f6fc;}
+.zsa-ir .zsa-ir-togglebtn[aria-pressed="true"] {background:var(--ir-ink); border-color:var(--ir-ink); color:white;}
+.zsa-ir-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-ir .zsa-ir-confirm {margin:0; font-size:15px; font-weight:600; color:var(--ir-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: four parts, each a button (the parts can be opened in any order) */
+.zsa-ir-tracknav {margin:0 0 14px;}
+.zsa-ir-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-ir-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--ir-line); border-radius:12px; background:white; color:var(--ir-ink); font-size:15px; line-height:1.2;}
+.zsa-ir-trackstep:hover {border-color:#7d93ad;}
+.zsa-ir-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ir-trackstep[aria-current="step"] {background:var(--ir-ink); border-color:var(--ir-ink); color:white;}
+.zsa-ir-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-ir-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--ir-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-ir-trackdone .zsa-ir-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:640px) { .zsa-ir-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-ir-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-ir-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-ir-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-ir-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-ir-bench {min-width:0; background:var(--ir-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--ir-ink);}
+.zsa-ir .zsa-ir-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-ir-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--ir-line); border-radius:14px; padding:8px;}
+
+/* Tables */
+.zsa-ir-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--ir-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-ir-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-ir-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--ir-ink);}
+.zsa-ir-table th, .zsa-ir-table td {padding:6px 8px; border-top:1px solid var(--ir-line); text-align:left; vertical-align:middle;}
+.zsa-ir-table td.zsa-ir-num {text-align:right; white-space:nowrap;}
+.zsa-ir-table tr.zsa-ir-notyet td {color:#64748b;}
+.zsa-ir-table th[scope="row"] {font-weight:600;}
+.zsa-ir-table thead th {background:#f1f5f9; color:var(--ir-ink); font-size:14px;}
+
+/* Task card */
+.zsa-ir-taskcard {background:white; border:1px solid var(--ir-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-ir-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ir-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--ir-line); border-radius:12px;}
+.zsa-ir-choices legend {font-weight:650; color:var(--ir-ink); padding:0 4px;}
+.zsa-ir-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-ir-choice:hover {background:#f1f6fc;}
+.zsa-ir-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--ir-teal);}
+.zsa-ir-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-ir-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-ir-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-ir-mark {font-weight:800;}
+.zsa-ir-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--ir-line);}
+.zsa-ir-togglebtn .zsa-ir-tick {margin-left:4px;}
+.zsa-ir-tick {display:inline-flex; width:20px; height:20px; border-radius:50%; background:var(--ir-green); color:white; align-items:center; justify-content:center;}
+.zsa-ir-tick .zsa-ir-icon {width:14px; height:14px; flex-basis:14px;}
+
+
+/* Part 4: claim, evidence and reasoning builders (word banks from shared/zsa-labkit.js) */
+.zsa-ir-builder {margin:14px 0; padding:12px 14px; border:1px solid var(--ir-line); border-radius:14px; background:#f8fafc;}
+.zsa-ir-cer {margin:10px 0; padding:10px 12px; border:1px solid var(--ir-line); border-radius:12px; background:white;}
+.zsa-ir .zsa-ir-cer-head {margin:0 0 6px;}
+.zsa-ir-cer-tag {display:inline-block; padding:2px 10px; border-radius:999px; background:var(--ir-ink); color:white; font-size:14px; letter-spacing:.02em;}
+.zsa-ir .zsa-ir-sentence {font-size:17px; font-weight:600; color:var(--ir-ink); background:#f8fafc; border:2px dashed #b6c3d1; border-radius:10px; padding:8px 12px; font-variant-numeric:tabular-nums;}
+.zsa-ir-cer-mark {font-weight:800;}
+.zsa-ir-cer-mark--good {color:var(--ir-green);}
+.zsa-ir-cer-mark--retry {color:#c2410c;}
+.zsa-ir .zsa-ir-cer-note {font-size:15px; color:#7c2d12; background:#fff7ed; border-radius:8px; padding:6px 10px;}
+.zsa-ir-bank {border:0; margin:10px 0 0; padding:0; min-width:0;}
+.zsa-ir-bank legend {font-size:15px; font-weight:650; color:var(--ir-ink); padding:0; margin-bottom:6px;}
+.zsa-ir-chips {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-ir-chip {display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 12px; border:2px solid #cfd8e3; border-radius:999px; background:white; cursor:pointer; font-size:15px; line-height:1.25;}
+.zsa-ir-chip:hover {border-color:#7b93ad;}
+.zsa-ir-chip:has(input:checked) {border-color:var(--ir-ink); background:#eaf1ff; box-shadow:inset 0 0 0 1px var(--ir-ink);}
+.zsa-ir-chip input {width:18px; height:18px; flex:0 0 18px; margin:0; accent-color:var(--ir-ink);}
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-ir-data {margin-top:18px; padding:10px 12px; border:1px solid var(--ir-line); border-radius:12px; background:#f8fafc;}
+.zsa-ir-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-ir-datatable th, .zsa-ir-datatable td {padding:4px 6px; border-top:1px solid var(--ir-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-ir-datatable th {width:42%; color:var(--ir-ink);}
+.zsa-ir-copystatus {font-size:15px; color:var(--ir-green); min-height:1.4em;}
+/* Part 1: Lewis dot diagrams. Each atom is a button: tap the metal atom that gives, then a nonmetal atom. */
+.zsa-ir-atomsbox {display:grid; gap:10px;}
+@media (min-width:640px) { .zsa-ir-atomsbox {grid-template-columns:1fr 1fr;} }
+.zsa-ir-atomgroup {background:white; border:1px solid var(--ir-line); border-radius:14px; padding:8px 10px;}
+.zsa-ir .zsa-ir-atomgroup h3 {font-size:16px; margin:0 0 6px;}
+.zsa-ir-atomrow {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-ir-atombtn {display:flex; flex-direction:column; align-items:center; gap:2px; width:118px; min-height:48px; padding:4px 4px 8px; font:inherit; cursor:pointer;
+  background:#f8fafc; color:var(--ir-ink); border:2px solid #9fb0c3; border-radius:12px;}
+.zsa-ir-atombtn:hover {border-color:#5b7390; background:#f1f6fc;}
+.zsa-ir-atombtn:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ir-atombtn--metal[aria-pressed="true"] {border-color:var(--ir-teal); box-shadow:inset 0 0 0 2px var(--ir-teal); background:#f0f9f9;}
+.zsa-ir-lewis {display:block; width:100%; height:auto;}
+.zsa-ir-lewissym {font-size:34px; font-weight:700; fill:var(--ir-ink);}
+.zsa-ir-lewischarge {font-size:20px; font-weight:700; fill:var(--ir-ink);}
+.zsa-ir-svgsup {font-size:20px;}
+.zsa-ir-dot {fill:var(--ir-ink);}
+.zsa-ir-gained {fill:white; stroke:#b91c1c; stroke-width:3;}
+.zsa-ir-bracket {fill:none; stroke:var(--ir-ink); stroke-width:2.5;}
+.zsa-ir-atomcap {font-size:14px; font-weight:650; font-variant-numeric:tabular-nums;}
+.zsa-ir-dotkey {display:flex; align-items:center; gap:8px;}
+.zsa-ir-keypic {width:60px; height:14px; flex:0 0 60px;}
+.zsa-ir-meter {display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0;}
+.zsa-ir .zsa-ir-metercell {flex:1 1 140px; margin:0; display:flex; flex-direction:column; gap:2px; background:white; border:1px solid var(--ir-line); border-radius:12px; padding:8px 12px;}
+.zsa-ir .zsa-ir-metercell--wide {flex-basis:100%;}
+.zsa-ir-meterlabel {font-size:14px; color:#475569;}
+.zsa-ir-meterval {font-size:26px; font-weight:700; color:var(--ir-ink); font-variant-numeric:tabular-nums;}
+/* Steppers: Remove one, the count, Add one */
+.zsa-ir-stepper {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0;}
+.zsa-ir-steplabel {flex:1 1 100%; font-weight:650; color:var(--ir-ink);}
+.zsa-ir-stepval {min-width:2.2em; text-align:center; font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ir-ink);}
+.zsa-ir .zsa-ir-stepbtn[aria-disabled="true"] {opacity:.55; cursor:not-allowed;}
+/* Parts 2 and 3: paper cutouts. Cations are teal with tabs underneath; anions are amber with notches on top. */
+.zsa-ir-cutouts {display:block; max-width:100%; height:auto; margin:0 auto;}
+.zsa-ir-piece path {stroke:#0f2540; stroke-width:2;}
+.zsa-ir-piece--cation path {fill:#99d5d2;}
+.zsa-ir-piece--anion path {fill:#fcd9a8;}
+.zsa-ir-piecetext {font-size:22px; font-weight:700; fill:#0f2540;}
+.zsa-ir-tabsign {font-size:16px; font-weight:800; fill:#0f2540;}
+.zsa-ir-gap {fill:none; stroke:#b91c1c; stroke-width:3; stroke-dasharray:8 6;}
+.zsa-ir-formula {font-size:18px; font-weight:650;}
+/* Part 3: the two elements */
+.zsa-ir-elements {display:grid; grid-template-columns:1fr 1fr; gap:10px; list-style:none; margin:0 0 10px; padding:0;}
+.zsa-ir-element {background:white; border:1px solid var(--ir-line); border-radius:14px; padding:8px 12px; text-align:center;}
+.zsa-ir .zsa-ir-elsym {margin:0; font-size:40px; font-weight:700; line-height:1.1; color:var(--ir-ink);}
+.zsa-ir .zsa-ir-elname {margin:0; font-weight:650;}
+/* Lab check (?check=1) */
+.zsa-ir-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-ir > .zsa-ir-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--ir-line); border-radius:12px;}
+.zsa-ir-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--ir-ink);}
+@media (max-width:480px) {
+  .zsa-ir {padding-left:10px; padding-right:10px;}
+  .zsa-ir-bench {padding:10px;}
+  .zsa-ir-taskcard {padding:12px;}
+  .zsa-ir-table th, .zsa-ir-table td {padding:5px 5px;}
+  .zsa-ir-barside {margin-left:0;}
+}

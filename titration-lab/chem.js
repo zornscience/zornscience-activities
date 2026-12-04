@@ -202,7 +202,8 @@
     if (!p.acid.strong && !p.base.strong) {
       return eq + t("Both the acid and the base are weak, so the pH changes gradually and the jump at equivalence is small. No indicator gives a sharp endpoint, which is why a weak acid is not titrated with a weak base.");
     }
-    if (a.strong && ttl.strong) return eq + t("A strong acid and a strong base react completely to make water and a neutral salt, so the equivalence point is at pH 7. The curve is flat at first, then rises almost vertically near equivalence.");
+    // The curve rises when acid is in the flask and falls when base is (2B-02).
+    if (a.strong && ttl.strong) return eq + t(p.acidIsAnalyte ? "A strong acid and a strong base react completely to make water and a neutral salt, so the equivalence point is at pH 7. The curve is flat at first, then rises almost vertically near equivalence." : "A strong acid and a strong base react completely to make water and a neutral salt, so the equivalence point is at pH 7. The curve is flat at first, then falls almost vertically near equivalence.");
     if (a.strong) {
       return eq + (p.acidIsAnalyte ?
         t(above ? "The titrant is weak, so its conjugate acid is in the flask at equivalence and the pH there is above 7. After equivalence the extra titrant forms a buffer, so the curve levels off sooner." : "The titrant is weak, so its conjugate acid is in the flask at equivalence and the pH there is below 7. After equivalence the extra titrant forms a buffer, so the curve levels off sooner.") :
@@ -321,7 +322,7 @@
     }
     var name = flash >= 0.6 ? t("purple") : flash >= 0.1 ? t("fading purple") : baseName;
     return {color: flash >= 0.02 ? mix(base, REDOX_COLORS.flash, Math.min(0.9, flash)) : base, name: name, baseName: baseName,
-      excess: x, pink: x >= REDOX.PINK_AT};
+      excess: x, pink: x >= REDOX.PINK_AT, over: x >= REDOX.PINK, fresh: name !== baseName};
   }
   // The points a teacher would mark: equivalence volume, the moles on each side and the concentration of the Fe²⁺.
   function redoxKeyPoints(t2) {
@@ -363,7 +364,7 @@
   // A short explanation of what the flask did, for Show key points.
   function redoxInsight(t2) {
     var kp = redoxKeyPoints(t2);
-    return t("Each drop of purple MnO₄⁻ reacts with Fe²⁺ and becomes nearly colorless Mn²⁺, so the purple fades while Fe²⁺ remains. At {v} mL all of the Fe²⁺ has reacted, and the next drop of MnO₄⁻ has nothing to react with, so a pale pink stays. Permanganate is its own indicator, so no other indicator is needed. The balanced equation shows 5 mol of Fe²⁺ for each 1 mol of MnO₄⁻.", {v: fmt(kp.veq)});
+    return t("Each drop of purple MnO₄⁻ reacts with Fe²⁺ and becomes nearly colorless Mn²⁺, so the purple fades while Fe²⁺ remains. At {v} mL all of the Fe²⁺ has reacted. After that, the extra MnO₄⁻ has nothing to react with, so within a drop or two a pale pink stays. That first lasting pale pink is the endpoint, here at about {endpoint} mL. Permanganate is its own indicator, so no other indicator is needed. The balanced equation shows 5 mol of Fe²⁺ for each 1 mol of MnO₄⁻.", {v: fmt(kp.veq), endpoint: fmt(kp.endpoint)});
   }
 
   var api = {
