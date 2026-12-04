@@ -1,6 +1,6 @@
 # Metals Reactivity Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/metals-reactivity-lab.test.js tests/unit/metals-reactivity-labcheck.test.js` and `npx playwright test tests/e2e/metals-reactivity-lab.spec.js tests/e2e/metals-reactivity-labcheck.spec.js`.
 
