@@ -19,7 +19,7 @@ async function open(page, query, opts = {}) {
     window.__clMissing = [];
     document.addEventListener("securitypolicyviolation", e => console.error("CSP " + e.violatedDirective));
   });
-  if (opts.noClipboard) await page.addInitScript(() => { Object.defineProperty(navigator, "clipboard", {value: undefined}); });
+  if (opts.noClipboard) await page.addInitScript((noCopy) => { Object.defineProperty(navigator, "clipboard", {value: undefined}); if (noCopy) document.execCommand = () => false; }, opts.noCopyCommand !== false);
   // Record any text the page asks to translate that has no Spanish. The About section has its own Spanish in
   // the page (tools/build-about.js), so its English is skipped here.
   await page.route("**/shared/zsa-i18n.js*", route => {
