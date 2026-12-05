@@ -312,41 +312,9 @@ test("results that do not fit an activity's layout give no code", function () {
   assert.ok(tweak({totals: {"0": 10, "1": 10, "2": 10, "3": 4}, results: {"0": 10, "1": 10, "2": 10, "3": 4}}));
 });
 
-// Every edit the check promises to catch: one character changed to any other, and two neighbors swapped.
-var SAMPLE = 250;
-var REPLACEMENTS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-";
-function same(a, b) {
-  var alias = {I: "1", L: "1", O: "0"};
-  return (alias[a] || a) === (alias[b] || b);
-}
-test("every single-character change and every adjacent swap is detected", function () {
-  var changes = 0, swaps = 0, harmless = 0;
-  codes.ACTIVITIES.forEach(function (spec, n) {
-    var rand = seeded(2000 + n);
-    for (var i = 0; i < SAMPLE; i++) {
-      var code = codes.encode(randomResult(spec, rand)), prefixEnd = spec.prefix.length;
-      for (var p = 0; p < code.length; p++) {
-        for (var c of REPLACEMENTS) {
-          if (c === code[p]) continue;
-          var edited = code.slice(0, p) + c + code.slice(p + 1);
-          var row = codes.checkText(edited, FAR)[0];
-          if (p > prefixEnd && same(c, code[p])) { assert.equal(row.result.code, code, "alias " + edited); harmless++; continue; }
-          assert.notEqual(row.result.status, "valid", code + " changed to " + edited);
-          changes++;
-        }
-        if (p + 1 < code.length && code[p] !== code[p + 1]) {
-          var swapped = code.slice(0, p) + code[p + 1] + code[p] + code.slice(p + 2);
-          var result = codes.checkText(swapped, FAR)[0].result;
-          // Moving a hyphen inside the payload leaves the same characters in the same order: the same code.
-          if ((code[p] === "-" || code[p + 1] === "-") && p > prefixEnd) { assert.equal(result.code, code, swapped); harmless++; continue; }
-          assert.notEqual(result.status, "valid", code + " swapped to " + swapped);
-          swaps++;
-        }
-      }
-    }
-  });
-  assert.ok(changes > 300000 && swaps > 6000, changes + " changes, " + swaps + " swaps, " + harmless + " harmless");
-});
+// Every single-character change and adjacent swap of a sample of codes is checked in codes-typos-a.test.js and
+// codes-typos-b.test.js (tests/support/code-typos.js), files of their own so each stays well inside the per-file test
+// timeout as the registry grows.
 
 test("random two-character edits are almost always caught", function () {
   var rand = seeded(3000), tried = 0, passed = 0;
