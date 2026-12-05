@@ -20,6 +20,10 @@ module.exports = {
     es: null,
     spanishPending: true
   },
+  "microscope-lab": {
+    en: "Focus a virtual microscope on onion, cheek, Elodea and bacteria cells, measure them, find their parts, then stop one organelle in a cell model.",
+    es: "Enfoca un microscopio virtual en células de cebolla, mejilla, elodea y bacterias, mídelas, halla sus partes y detén un organelo de una célula."
+  },
   "homeostasis-lab": {
     en: "Watch insulin, glucagon, shivering and sweating keep blood sugar and body temperature steady, then switch off a sensor and see homeostasis fail.",
     es: "Mira cómo la insulina, el glucagón, los escalofríos y el sudor mantienen estables el azúcar en la sangre y la temperatura, y apaga un receptor."

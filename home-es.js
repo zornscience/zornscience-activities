@@ -19,6 +19,9 @@
   "Molecules of life": "Moléculas de la vida",
   "Biomolecules Food Testing Lab": "Laboratorio de biomoléculas en los alimentos",
   "Test known samples for sugar, starch, protein and fat with four classic food tests. Then find the nutrients in three mystery foods and name each one.": "Haz pruebas de azúcar, almidón, proteína y grasa con muestras conocidas usando cuatro pruebas clásicas de alimentos. Luego encuentra los nutrientes de tres alimentos misteriosos y nombra cada uno.",
+  "Cells": "Células",
+  "Virtual Microscope and Cell Structure Lab": "Laboratorio de microscopio virtual y estructura celular",
+  "Focus a microscope on onion, cheek, Elodea and bacteria cells. Measure them, find their parts, then stop one organelle in a cell model.": "Enfoca un microscopio en células de cebolla, de mejilla, de elodea y bacterias. Mídelas, encuentra sus partes y luego detén un organelo en un modelo de célula.",
   "Homeostasis": "Homeostasis",
   "Homeostasis Feedback Loop Lab": "Laboratorio de homeostasis y retroalimentación",
   "Watch insulin, glucagon, shivering and sweating keep blood sugar and body temperature steady. Then switch off a sensor and see the loop fail.": "Observa cómo la insulina, el glucagón, los escalofríos y la sudoración mantienen estables el azúcar en la sangre y la temperatura corporal. Luego apaga un receptor y mira cómo falla el ciclo.",
@@ -31,7 +34,7 @@
   "Compare how long a whole tablet, four pieces and crushed powder take to disappear. Record your observations on your worksheet.": "Compara cuánto tardan en desaparecer una tableta entera, 4 trozos y una tableta triturada en polvo. Anota lo que observas en tu hoja de trabajo.",
   "Photosynthesis and respiration": "Fotosíntesis y respiración celular",
   "Leaf Disk Lab": "Laboratorio de discos de hoja",
-  "Explore biomolecules, homeostasis, photosynthesis, cell transport, cell division, populations and genetics with evidence from virtual experiments.": "Explora las biomoléculas, la homeostasis, la fotosíntesis, el transporte celular, la división celular, las poblaciones y la genética con evidencia de experimentos virtuales.",
+  "Explore cells, biomolecules, homeostasis, photosynthesis, cell transport, cell division, populations and genetics with evidence from virtual experiments.": "Explora las células, las biomoléculas, la homeostasis, la fotosíntesis, el transporte celular, la división celular, las poblaciones y la genética con evidencia de experimentos virtuales.",
   "Genetics": "Genética",
   // The genetics lab's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).
   "Genetics Lab: Crossing Fruit Flies": "Laboratorio de genética: cruzas de moscas de la fruta",
