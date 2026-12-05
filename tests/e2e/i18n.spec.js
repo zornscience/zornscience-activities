@@ -31,6 +31,7 @@ const labs = {
   "leaf-disk-lab":"Laboratorio de discos de hoja",
   "osmosis-lab":"Ósmosis: cilindros de papa en soluciones de sacarosa",
   "enzyme-lab":"Laboratorio de actividad enzimática",
+  "biomolecules-lab":"Laboratorio de biomoléculas en los alimentos",
   "fruit-fly-genetics-lab":"Laboratorio de genética: cruzas de moscas de la fruta",
   "yeast-fermentation-lab":"Alimenta a la levadura: fermentación y energía",
   "btb-carbon-cycle-lab":"Laboratorio del ciclo del carbono con azul de bromotimol",
@@ -3181,9 +3182,9 @@ for (const lang of ["en", "es"]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
-    expect(await cards.count()).toBe(94);
-    // Every card has exactly one language badge: 91 with Spanish, 3 without (Mitosis Detective awaiting review and the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(91);
+    expect(await cards.count()).toBe(95);
+    // Every card has exactly one language badge: 92 with Spanish, 3 without (Mitosis Detective awaiting review and the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(92);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(3);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";

@@ -54,6 +54,7 @@ Ids 16 to 31 stay with the first-group briefs that already name them. New ids, i
 | 50 | SYLC | Stoichiometry Yield Lab | built (stoichiometry-yield-lab 1.0.0; `SLC` is Snell's Law; ids 47 to 49 are Metals Reactivity, Ion Ratio and Properties of Liquids in other pull requests) |
 | 51 | MVLC | Molar Volume of Hydrogen Lab | built (molar-volume-lab 1.0.0) |
 | 52 | GDLC | Gas Discharge Tube Lab | built (gas-discharge-lab 1.0.0; `GLC` is the Gas Laws and KMT Lab check; ids 47 to 51 are claimed by the open Metals Reactivity, Ion Ratio, Properties of Liquids, Stoichiometry Yield and Molar Volume lab PRs) |
+| 53 | BMLC | Biomolecules Food Testing Lab | built (biomolecules-lab 1.0.0; `BLC` is the Beer's Law Lab check) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 

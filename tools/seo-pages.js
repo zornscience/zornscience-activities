@@ -20,6 +20,10 @@ module.exports = {
     es: null,
     spanishPending: true
   },
+  "biomolecules-lab": {
+    en: "Test known samples with Benedict's solution, iodine, biuret reagent and brown paper, then find the sugar, starch, protein and fat in three mystery foods.",
+    es: "Prueba muestras conocidas con reactivo de Benedict, lugol, reactivo de Biuret y papel estraza, y descubre los nutrientes de tres alimentos misteriosos."
+  },
   "enzyme-lab": {
     en: "Test what makes the enzyme catalase work best. Run a fair test of temperature or pH, measure foam, graph the optimum and see the active site denature.",
     es: "Prueba qué hace que la catalasa funcione mejor: haz una prueba justa de temperatura o pH, mide la espuma y grafica el óptimo en este laboratorio de biología."
