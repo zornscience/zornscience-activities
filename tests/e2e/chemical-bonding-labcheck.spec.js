@@ -31,7 +31,7 @@ async function open(page, query, opts = {}) {
     const instrument = `strings = copy.es || {};
     var originalText = api.text;
     api.text = function (text, values) {
-      if (/[A-Za-z]{2}/.test(text) && !/^[\\d.]+ mL$/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience|Idioma|About this activity|Related lessons|Test five unknown solids|Properties of Ionic Compounds$|Bond Properties$|2\\.1 Types of Chemical Bonds$|Chemistry$|AP Chemistry$|CC BY-NC-SA)/.test(text)) window.__bdMissing.push(text);
+      if (/[A-Za-z]{2}/.test(text) && !/^[\\d.]+ mL$/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience|Idioma|About this activity|Related lessons|Test four unknown solids|Properties of Ionic Compounds$|Bond Properties$|2\\.1 Types of Chemical Bonds$|Chemistry$|AP Chemistry$|CC BY-NC-SA)/.test(text)) window.__bdMissing.push(text);
       return originalText(text, values);
     };`;
     return route.fulfill({contentType: "text/javascript", body: source.replace("strings = copy.es || {};", instrument)});
@@ -56,21 +56,21 @@ const lcd = page => page.locator("#scene-content text.lcd");
 const T = es => es ? {check: "Comprobar", next: "Siguiente", setup: "Preparar el laboratorio", show: "Muéstrame", restart: "Empezar de nuevo",
   correct: "Correcto.", retry: "Inténtalo de nuevo.", shown: "Respuesta mostrada.", q: "Pregunta", of: "de",
   b: {touch: "Toca el sólido con las puntas", water: ["Pesa 0.10 g", "Mide 50.0 mL de agua", "Pasa al vaso de precipitados", "Agita con la varilla de vidrio", "Sumerge la sonda de conductividad"],
-    load: "Coloca las cinco porciones", on: "Enciende la parrilla", readMp: "Lee los puntos de fusión", cyclo: ["Mide 5.0 mL de ciclohexano", "Agrega el disolvente y una punta de espátula de sólido", "Agita e inicia la observación", "Adelanta a 5:00"],
+    load: "Coloca las cuatro porciones", on: "Enciende la parrilla", cyclo: ["Mide 5.0 mL de ciclohexano", "Agrega el disolvente y una punta de espátula de sólido", "Agita e inicia la observación", "Adelanta a 5:00"],
     pestle: "Presiona con el pistilo"},
   words: {open: "ABIERTO", none: "NULA"}, station: {solid: "Conductividad del sólido"}, badge2: "MUESTRA DESCONOCIDA 2",
-  dissolved: "Los gránulos pálidos se disuelven por completo", stillSolid: "Las muestras desconocidas 2 y 5 siguen sólidas hasta 300 °C", mpTable: "Puntos de fusión de las cinco muestras desconocidas", decomposes: "se descompone",
+  dissolved: "Los gránulos pálidos se disuelven por completo", stillSolid: "La muestra desconocida 2 sigue sólida hasta 300 °C",
   violet: "se disuelven y forman una solución violeta", flat: "El sólido se aplana en una pieza delgada",
-  labels: {water2: "Se disuelve por completo y la conductividad es ALTA", water3: "Se disuelve por completo y la conductividad es NULA", still: "Muestra desconocida 5",
+  labels: {water2: "Se disuelve por completo y la conductividad es ALTA", water3: "Se disuelve por completo y la conductividad es NULA", still: "Muestra desconocida 2",
     violet: "Los cristales se disuelven y el líquido se pone violeta", flat: "Se aplana en una pieza delgada"},
   score: "4 de 5 correctas al primer intento.", ionsFeedback: "Disolverse no siempre significa conducir."}
   : {check: "Check", next: "Next", setup: "Set up the lab", show: "Show me", restart: "Start over",
     correct: "Correct.", retry: "Try again.", shown: "Answer shown.", q: "Question", of: "of",
     b: {touch: "Touch probes to solid", water: ["Weigh 0.10 g", "Measure 50.0 mL water", "Transfer to beaker", "Stir with glass rod", "Immerse conductivity probe"],
-      load: "Load all five portions", on: "Switch on hot plate", readMp: "Read melting points", cyclo: ["Measure 5.0 mL cyclohexane", "Add solvent & spatula-tip solid", "Stir & start observation", "Advance to 5:00"],
+      load: "Load all four portions", on: "Switch on hot plate", cyclo: ["Measure 5.0 mL cyclohexane", "Add solvent & spatula-tip solid", "Stir & start observation", "Advance to 5:00"],
       pestle: "Press with pestle"},
     words: {open: "OPEN", none: "NONE"}, station: {solid: "Solid conductivity"}, badge2: "UNKNOWN 2",
-    dissolved: "The pale granules dissolve completely", stillSolid: "Unknowns 2 and 5 remain solid up to 300 °C", mpTable: "Melting points of the five unknowns", decomposes: "decomposes",
+    dissolved: "The pale granules dissolve completely", stillSolid: "Unknown 2 remains solid up to 300 °C",
     violet: "dissolve, producing a violet solution", flat: "The solid flattens into a thin piece",
     labels: {water2: Q[1].choices[1][1], water3: Q[1].choices[0][1], still: Q[2].choices[0][1], violet: Q[3].choices[0][1], flat: Q[4].choices[0][1]},
     score: "4 of 5 right on the first try.", ionsFeedback: "Dissolving does not always mean conducting."};
@@ -120,22 +120,13 @@ for (const lang of ["en", "es"]) {
     await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText(t.ionsFeedback);
     await answer(page, es, t.labels.water3, true);
 
-    // 3. All five on the hot plate up to 300 °C: Unknowns 2 and 5 are still solid. Read melting points: Unknown 5 is highest.
+    // 3. All four on the hot plate up to 300 °C: only Unknown 2 is still solid.
     await next(); await setup();
     await expect(page.locator('[data-station="melting"]')).toHaveAttribute("aria-pressed", "true");
     await bench(page, t.b.load).click();
     await bench(page, t.b.on).click();
     await expect(page.locator("#scene-detail")).toHaveText("300 °C", {timeout: 25000});
     await expect(page.locator("#observation")).toContainText(t.stillSolid);
-    await bench(page, t.b.readMp).click();
-    const table = page.locator("#interaction table");
-    await expect(table.locator("caption")).toHaveText(t.mpTable);
-    await expect(table.locator("tbody tr")).toHaveCount(5);
-    for (const n of [1, 2, 3, 4, 5]) {
-      const row = table.locator("tbody tr").nth(n - 1);
-      await expect(row.locator("th")).toHaveText(String(n));
-      await expect(row.locator("td")).toHaveText(model.points[n].mp + " °C" + (model.points[n].decomposes ? " (" + t.decomposes + ")" : ""));
-    }
     await answer(page, es, t.labels.still, true);
 
     // 4. Unknown 4 in cyclohexane, advanced to 5:00: a violet solution.
@@ -224,7 +215,7 @@ test("without ?check=1 the Lab check is closed and the lab works as before", asy
   await expect(lcd(page)).toHaveText(model.samples[1].solid);
   await expect(page.locator("#observation")).toHaveText("Solid conductivity: very high. Both probes are touching the solid.");
   await page.locator('[data-station="melting"]').click();
-  await bench(page, "Load all five portions").click();
+  await bench(page, "Load all four portions").click();
   await bench(page, "Switch on hot plate").click();
   await expect(page.locator("#observation")).toContainText("Unknown 4 gives off faint violet vapor", {timeout: 6000});
   await finish(page);
