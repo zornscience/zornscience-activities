@@ -1,0 +1,132 @@
+/* Energy Pyramid and Trophic Cascade Lab. Classes are zsa-ep-. Load after zsa-base.css and zsa-lab-a11y.css.
+   The bench holds the energy pyramid (or, in parts 3 and 4, the kelp forest or the rocky shore) and the results table.
+   Every value is also told in words (the picture's title, the results table and the data panel), a removed species
+   has a red cross as well as grey, predictions show an arrow and a word, and feedback has words, so nothing relies on
+   color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-ep {--zsa-max-width:1200px; --ep-ink:#0f2540; --ep-bench:#e4ebef; --ep-line:#cbd5e1; --ep-teal:#0d6466;
+  --ep-green:#166534; --ep-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-ep) {background:#eef2f5;}
+.zsa-ep [hidden] {display:none!important;}
+.zsa-ep h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-ep h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-ep p {margin:8px 0;}
+.zsa-ep-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-ep .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-ep .zsa-btn--primary {background:var(--ep-teal); border-color:var(--ep-teal);}
+.zsa-ep .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-ep .zsa-ep-busy {background:#475569; border-color:#475569; cursor:progress;}
+.zsa-ep .zsa-ep-busy:hover {background:#475569;}
+.zsa-ep-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-ep-small {font-size:15px; color:#475569;}
+.zsa-ep-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ep-teal); margin:0 0 2px;}
+
+/* Run bar: run number and the new-run confirm */
+.zsa-ep-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--ep-line); border-radius:14px; padding:12px 14px;}
+.zsa-ep-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-ep .zsa-ep-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--ep-ink); font-variant-numeric:tabular-nums;}
+.zsa-ep .zsa-ep-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-ep-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-ep .zsa-ep-confirm {margin:0; font-size:15px; font-weight:600; color:var(--ep-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: four parts, each a button (the parts can be opened in any order) */
+.zsa-ep-tracknav {margin:0 0 14px;}
+.zsa-ep-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-ep-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--ep-line); border-radius:12px; background:white; color:var(--ep-ink); font-size:15px; line-height:1.2;}
+.zsa-ep-trackstep:hover {border-color:#7d93ad;}
+.zsa-ep-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ep-trackstep[aria-current="step"] {background:var(--ep-ink); border-color:var(--ep-ink); color:white;}
+.zsa-ep-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-ep-trackitem {min-width:0;}
+.zsa-ep-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--ep-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-ep-trackdone .zsa-ep-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:480px) { .zsa-ep-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-ep-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-ep-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-ep-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-ep-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-ep-bench {min-width:0; background:var(--ep-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--ep-ink);}
+.zsa-ep .zsa-ep-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-ep-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--ep-line); border-radius:14px; padding:8px;}
+.zsa-ep-scene {display:block; width:100%; height:auto; border-radius:10px;}
+
+/* Tables */
+.zsa-ep-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--ep-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-ep-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-ep-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--ep-ink);}
+.zsa-ep-table th, .zsa-ep-table td {padding:6px 8px; border-top:1px solid var(--ep-line); text-align:left; vertical-align:middle;}
+.zsa-ep-table td.zsa-ep-num {text-align:right; white-space:nowrap;}
+.zsa-ep-table tr.zsa-ep-notyet td {color:#64748b;}
+.zsa-ep-table th[scope="row"] {font-weight:600;}
+.zsa-ep-table thead th {background:#f1f5f9; color:var(--ep-ink); font-size:14px;}
+
+/* Task card */
+.zsa-ep-taskcard {background:white; border:1px solid var(--ep-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-ep-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ep-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--ep-line);}
+.zsa-ep-observe {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--ep-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--ep-ink);}
+.zsa-ep .zsa-ep-observetitle {margin:0 0 4px; font-weight:650; font-variant-numeric:tabular-nums;}
+
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-ep-data {margin-top:18px; padding:10px 12px; border:1px solid var(--ep-line); border-radius:12px; background:#f8fafc;}
+.zsa-ep-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-ep-datatable th, .zsa-ep-datatable td {padding:4px 6px; border-top:1px solid var(--ep-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-ep-datatable th {width:42%; color:var(--ep-ink);}
+.zsa-ep-copystatus {font-size:15px; color:var(--ep-green); min-height:1.4em;}
+/* Lab check (?check=1) */
+.zsa-ep-checkmount:not(:empty) {margin:18px 0 0;}
+.zsa-ep-datawrap .zsa-ep-data {margin-top:18px;}
+/* About this model */
+.zsa-ep > .zsa-ep-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--ep-line); border-radius:12px;}
+.zsa-ep-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--ep-ink);}
+@media (max-width:480px) {
+  .zsa-ep {padding-left:10px; padding-right:10px;}
+  .zsa-ep-bench {padding:10px;}
+  .zsa-ep-taskcard {padding:12px;}
+  .zsa-ep-table th, .zsa-ep-table td {padding:5px 5px;}
+  .zsa-ep-barside {margin-left:0;}
+}
+
+
+/* Key terms bar: six words, each opens a short gloss with the word in the other language */
+.zsa-ep-terms {margin:0 0 12px; padding:10px 14px 12px; background:white; border:1px solid var(--ep-line); border-radius:14px;}
+.zsa-ep-termshead {display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--ep-ink);}
+.zsa-ep .zsa-ep-termshead h2 {font-size:18px; margin:0;}
+.zsa-ep .zsa-ep-termsnote {margin:0;}
+.zsa-ep-termlist {display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;}
+.zsa-ep .zsa-ep-term {min-height:44px; padding:6px 14px; border-radius:999px; background:white; color:var(--ep-ink); border:2px solid #7d93ad;}
+.zsa-ep .zsa-ep-term:hover {background:#f1f6fc;}
+.zsa-ep .zsa-ep-term[aria-expanded="true"] {background:var(--ep-ink); border-color:var(--ep-ink); color:white;}
+.zsa-ep-gloss {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--ep-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--ep-ink);}
+.zsa-ep .zsa-ep-gloss p {margin:0;}
+.zsa-ep-other {color:#334155;}
+
+/* Task card: how-to, rows and the 1-tap prediction */
+.zsa-ep .zsa-ep-variable {font-size:15px; color:#334155; padding:6px 10px; background:#f1f5f9; border-radius:8px;}
+.zsa-ep-badges {display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:12px 0; padding:0;}
+.zsa-ep-badge {display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; border:2px solid #7d93ad; color:#475569; background:white;}
+.zsa-ep-badge--done {background:var(--ep-green); border-color:var(--ep-green); color:white;}
+.zsa-ep-badge--now {background:var(--ep-teal); border-color:var(--ep-teal); color:white; box-shadow:0 0 0 3px #99d5d6;}
+.zsa-ep .zsa-ep-rowtitle {margin:16px 0 4px;}
+.zsa-ep-example-box {margin:10px 0; padding:8px 12px; border:2px dashed #7d93ad; border-radius:12px; background:#f8fafc;}
+.zsa-ep .zsa-ep-example-title {margin:0 0 4px; font-weight:700; color:var(--ep-ink);}
+.zsa-ep-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--ep-line); border-radius:12px;}
+.zsa-ep .zsa-ep-legend {margin:0 0 8px; font-weight:650; color:var(--ep-ink);}
+.zsa-ep-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-ep .zsa-ep-predbtn {flex:1 1 110px; justify-content:center; background:white; color:var(--ep-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-ep .zsa-ep-predbtn:hover {background:#f1f6fc;}
+.zsa-ep .zsa-ep-predbtn[aria-pressed="true"] {background:var(--ep-ink); border-color:var(--ep-ink); color:white;}
+.zsa-ep-arrow {font-size:22px; line-height:1;}
+.zsa-ep-observe--surprise {border-left-color:var(--ep-amber); background:#fff7ed;}
+.zsa-ep .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+
+/* The pyramid, kelp forest and rocky shore drawings */
+.zsa-ep-svgtext {font-size:17px; font-weight:650; fill:#0f2540;}
+.zsa-ep-svgsmall {font-size:15px; fill:#334155;}
+.zsa-ep-svglabel {font-size:14px; font-weight:650; fill:#0f2540;}
+.zsa-ep-svgstop {font-size:14px; font-weight:700; fill:#9a3412;}
