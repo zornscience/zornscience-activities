@@ -24,6 +24,7 @@
   // w() marks English kept in a table and translated later with t(), so the unit tests can find every string.
   const w = text => text;
   const params = new URLSearchParams(location.search);
+  const checking = params.get("check") === "1";
   const LESSON = "https://zornscience.org/science/biology/unit-1-matter-and-energy-in-ecosystems/energy-pyramids/";
   const ACTIVITY = "https://activities.zornscience.org/energy-pyramid-lab/";
 
@@ -150,7 +151,7 @@
       el("p", {class: "zsa-ep-confirm", id: "zsa-ep-confirm"}, side, t("A new run gives new ecosystems and clears your results. Start a new run?"));
       button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-ep-confirm"}, side, startNew);
       button(t("Keep this run"), null, {"data-zsa-key": "new-no"}, side, () => { confirmNew = false; drawBar(); focusKey("new"); });
-    } else {
+    } else if (!checking) {
       button(t("Try a new run"), "refresh", {"data-zsa-key": "new"}, side, askNew);
     }
   }
@@ -544,8 +545,10 @@
     const keep = active && wrap.contains(active) ? active.getAttribute("data-zsa-key") : null;
     wrap.replaceChildren();
     kit.dataPanel(wrap, {prefix: "zsa-ep", t, rows: dataRows(), button});
-    const more = el("div", {class: "zsa-ep-row"}, wrap);
-    button(t("Try a new run"), "refresh", {"data-zsa-key": "another"}, more, askNew);
+    if (!checking) {
+      const more = el("div", {class: "zsa-ep-row"}, wrap);
+      button(t("Try a new run"), "refresh", {"data-zsa-key": "another"}, more, askNew);
+    }
     if (keep) focusKey(keep);
   }
 
@@ -566,7 +569,6 @@
   // Every student gets the same run number, so the answers match the Lab check sheet. It is not the worksheet's (1234),
   // so the worksheet key does not give the Lab check answers away.
   const CHECK_SEED = data.check.seed;
-  const checking = params.get("check") === "1";
   // setup(q.setup) brings back the Lab check run number if another one is showing and opens the question's part. Rows
   // already run are kept. Focus stays on the Set up the lab button. No prediction or row is filled in.
   function labSetup(s) {
