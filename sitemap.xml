@@ -28,6 +28,18 @@
     <loc>https://activities.zornscience.org/mitosis-lab/</loc>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/meiosis-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/meiosis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/meiosis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/meiosis-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/meiosis-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/meiosis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/meiosis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/meiosis-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/energy-pyramid-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/energy-pyramid-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/energy-pyramid-lab/?lang=es"/>

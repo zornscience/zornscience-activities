@@ -18,6 +18,8 @@
   "Enzymes": "Enzimas",
   "Ecosystems": "Ecosistemas",
   "Energy Pyramid and Trophic Cascade Lab": "Laboratorio de pirámide de energía y cascada trófica",
+  "Meiosis and Crossing Over Lab": "Laboratorio de meiosis y entrecruzamiento",
+  "Follow one cell through meiosis and count its chromosomes. Then count the kinds of gametes, see how crossing over mixes alleles and watch nondisjunction.": "Sigue una célula durante la meiosis y cuenta sus cromosomas. Luego cuenta los tipos de gametos, mira cómo el entrecruzamiento mezcla los alelos y observa la no disyunción.",
   "Follow energy up a food chain with the 10 percent rule. Then remove sea otters and sea stars to see a trophic cascade and a keystone species.": "Sigue la energía hacia arriba en una cadena alimenticia con la regla del 10 por ciento. Luego quita las nutrias marinas y las estrellas de mar para ver una cascada trófica y una especie clave.",
   "Molecules of life": "Moléculas de la vida",
   "Biomolecules Food Testing Lab": "Laboratorio de biomoléculas en los alimentos",
@@ -37,7 +39,7 @@
   "Compare how long a whole tablet, four pieces and crushed powder take to disappear. Record your observations on your worksheet.": "Compara cuánto tardan en desaparecer una tableta entera, 4 trozos y una tableta triturada en polvo. Anota lo que observas en tu hoja de trabajo.",
   "Photosynthesis and respiration": "Fotosíntesis y respiración celular",
   "Leaf Disk Lab": "Laboratorio de discos de hoja",
-  "Explore ecosystems, cells, biomolecules, homeostasis, photosynthesis, cell transport, cell division, populations and genetics with evidence from virtual experiments.": "Explora los ecosistemas, las células, las biomoléculas, la homeostasis, la fotosíntesis, el transporte celular, la división celular, las poblaciones y la genética con evidencia de experimentos virtuales.",
+  "Explore ecosystems, cells, biomolecules, homeostasis, photosynthesis, cell transport, cell division, meiosis, populations and genetics with evidence from virtual experiments.": "Explora los ecosistemas, las células, las biomoléculas, la homeostasis, la fotosíntesis, el transporte celular, la división celular, la meiosis, las poblaciones y la genética con evidencia de experimentos virtuales.",
   "Genetics": "Genética",
   // The genetics lab's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).
   "Genetics Lab: Crossing Fruit Flies": "Laboratorio de genética: cruzas de moscas de la fruta",
