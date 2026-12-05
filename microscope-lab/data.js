@@ -80,7 +80,7 @@
     "number of onion cells across the field": "número de células de cebolla a lo ancho del campo",
     "length of one cell": "largo de una célula",
     "number of parts found": "número de partes encontradas",
-    "protein sent out per hour": "proteína enviada por hora",
+    "protein sent out per hour": "envío de proteína por hora",
     // Predictions and changes
     "More": "Más",
     "Same": "Igual",
