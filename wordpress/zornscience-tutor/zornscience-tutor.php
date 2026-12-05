@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.4
+ * Version:           1.9.5
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.4' );
+define( 'ZST_VERSION', '1.9.5' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -108,8 +108,9 @@ function zst_is_builtin_prompt( $text ) {
 	if ( '' === $n || zst_prompt_norm( zst_default_prompt() ) === $n ) {
 		return true;
 	}
-	// Built-in prompts from versions 1.0, 1.1, and 1.5 (chemistry and physics only).
-	$older = array( '2422d53521c4fe4750b991e03ef86d27', 'a5a2b5b0158f1139b114c4f6fead96a5', '85147c4d9bbbb25b4e1e67a01052cc0f' );
+	// Built-in prompts from versions 1.0, 1.1, and 1.5 (chemistry and physics only), and 1.9.4 (before the
+	// personal details and disclosure rules).
+	$older = array( '2422d53521c4fe4750b991e03ef86d27', 'a5a2b5b0158f1139b114c4f6fead96a5', '85147c4d9bbbb25b4e1e67a01052cc0f', 'f77681c4174962cedeccf77098c0b959' );
 	return in_array( md5( $n ), $older, true );
 }
 
