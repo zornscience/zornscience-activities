@@ -216,6 +216,23 @@ test("a new run asks first once there is work, and the language switches in plac
   await finish(page);
 });
 
+test("Part 5 feedback is translated again when the language switches", async ({page}) => {
+  await open(page, "?seed=1234");
+  await key(page, "part:5").click();
+  await key(page, "example").click();
+  for (let i = 1; i <= 3; i++) {
+    await key(page, "predict:" + model.foodDirection(RUN, i)).click();
+    await key(page, "run").click();
+  }
+  await key(page, "check-nut").click();
+  const english = t(false, "Look again at the {test} for {food}: {result}.", {test: tr(false, TEST.sugar).toLowerCase(), food: "Mystery food A", result: result(false, "applejuice", "sugar")});
+  await expect(page.locator("#zsa-bm-fb-nut")).toContainText(english);
+  await page.getByRole("link", {name: /ES/}).first().click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  await expect(page.locator("#zsa-bm-fb-nut")).toContainText(t(true, "Look again at the {test} for {food}: {result}.", {test: tr(true, TEST.sugar).toLowerCase(), food: tr(true, "Mystery food A"), result: result(true, "applejuice", "sugar")}));
+  await finish(page);
+});
+
 test("links: back to the lesson, a safe ?from= and an unsafe one", async ({page}) => {
   await open(page, "");
   await expect(page.locator("#zsa-bm-back")).toHaveAttribute("href", LESSON);

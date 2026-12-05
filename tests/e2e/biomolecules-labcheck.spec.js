@@ -169,6 +169,14 @@ test("the language switch rebuilds the Lab check in place and the lab keeps its 
   await finish(page);
 });
 
+test("in Lab check mode there is no Try a new run, so the questions always match the run", async ({page}) => {
+  await open(page, "?check=1");
+  await expect(key(page, "new")).toHaveCount(0);
+  await expect(key(page, "another")).toHaveCount(0);
+  await expect(page).toHaveURL(/seed=2026/);
+  await finish(page);
+});
+
 test("without ?check=1 there is no Lab check and the run is the student's own", async ({page}) => {
   await open(page, "?seed=1234");
   await expect(page).toHaveURL(/seed=1234/);
