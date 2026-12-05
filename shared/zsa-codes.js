@@ -248,7 +248,12 @@
     {id:53, prefix:"BMLC", slug:"biomolecules-lab", setting:"Lab check", name:"Biomolecules Food Testing Lab", maxItems:5,
       stats:[["control", "The water control"], ["sugar", "The most sugar"], ["starch", "Starch in the sugar test"],
         ["foodA", "Nutrients in Mystery food A"], ["foodB", "Name Mystery food B"]],
-      totals:[["control"], ["sugar"], ["starch"], ["foodA"], ["foodB"]], items:[0, 1, 2, 3, 4]}
+      totals:[["control"], ["sugar"], ["starch"], ["foodA"], ["foodB"]], items:[0, 1, 2, 3, 4]},
+    // The Homeostasis Feedback Loop Lab prefix is HFLC (homeostasis feedback plus LC); HLC is the Hooke's Law Lab check.
+    {id:54, prefix:"HFLC", slug:"homeostasis-lab", setting:"Lab check", name:"Homeostasis Feedback Loop Lab", maxItems:5,
+      stats:[["insulin", "Insulin after a meal"], ["glucagon", "Glucagon during exercise"], ["cold", "Staying warm in the cold"],
+        ["sugarOff", "Blood sugar sensor off"], ["tempOff", "Temperature sensor off"]],
+      totals:[["insulin"], ["glucagon"], ["cold"], ["sugarOff"], ["tempOff"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

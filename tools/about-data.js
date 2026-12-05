@@ -21,6 +21,8 @@ var LESSONS = {
   "bio-population-sampling": ["bio", "unit-2-populations/population-sampling/", "Population Sampling", "Muestreo de poblaciones (needs review)"],
   // Spanish titles are the official ones in Style Kit Appendix A.
   "bio-passive-transport": ["bio", "unit-6-cells-and-homeostasis/passive-transport/", "Passive Transport", "Transporte pasivo"],
+  "bio-organ-systems": ["bio", "unit-6-cells-and-homeostasis/organ-systems/", "Organ Systems", "Sistemas de órganos"],
+  "bio-stimulus-response": ["bio", "unit-6-cells-and-homeostasis/stimulus-and-response/", "Stimulus and Response", "Estímulo y respuesta"],
   "bio-enzymes": ["bio", "unit-5-molecules-of-life/enzymes/", "Enzymes", "Enzimas"],
   "bio-monomers": ["bio", "unit-5-molecules-of-life/monomers-and-polymers/", "Monomers and Polymers", "Monómeros y polímeros"],
   "bio-carbohydrates": ["bio", "unit-5-molecules-of-life/carbohydrates/", "Carbohydrates", "Carbohidratos"],
@@ -177,6 +179,9 @@ var ACTIVITIES = {
   "mitosis-lab": {lessons: ["bio-lessons"],
     en: "Find the part of an onion root where cells divide, then identify and tally cells in each phase of mitosis. Turn your counts into percents and minutes.",
     es: "Encuentra la parte de una raíz de cebolla donde se dividen las células, y luego identifica y cuenta las células en cada fase de la mitosis. Convierte tus conteos en porcentajes y minutos."},
+  "homeostasis-lab": {lessons: ["bio-organ-systems", "bio-stimulus-response"],
+    en: "Watch a volunteer's blood sugar after meals and exercise and body temperature in cold and hot rooms. See insulin, glucagon, shivering and sweating undo each change, then switch off a sensor and watch homeostasis fail.",
+    es: "Observa el azúcar en la sangre de un voluntario después de comer y de hacer ejercicio, y su temperatura corporal en cuartos fríos y calientes. Mira cómo la insulina, el glucagón, los escalofríos y la sudoración deshacen cada cambio, y luego apaga un receptor y mira cómo falla la homeostasis."},
   "biomolecules-lab": {lessons: ["bio-monomers", "bio-carbohydrates", "bio-lipids", "bio-proteins"],
     en: "Test known samples for simple sugar, starch, protein and fat with four classic food tests. Then use the same tests to find the nutrients in three mystery foods and name each food.",
     es: "Prueba muestras conocidas para buscar azúcar simple, almidón, proteína y grasa con cuatro pruebas clásicas de alimentos. Luego usa las mismas pruebas para encontrar los nutrientes de tres alimentos misteriosos y nombrar cada uno."},

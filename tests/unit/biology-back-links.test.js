@@ -20,6 +20,7 @@ var expected = {
   "osmosis-lab": ["unit-6-cells-and-homeostasis/passive-transport/", "zsa-os-back"],
   "enzyme-lab": ["unit-5-molecules-of-life/enzymes/", "zsa-ez-back"],
   "biomolecules-lab": ["unit-5-molecules-of-life/monomers-and-polymers/", "zsa-bm-back"],
+  "homeostasis-lab": ["unit-6-cells-and-homeostasis/organ-systems/", "zsa-hm-back"],
   "fruit-fly-genetics-lab": ["unit-10-heredity/punnett-squares/", "zsa-ff-back"],
   "pedigree-lab": ["unit-10-heredity/pedigrees/", "zsa-pd-back"],
   "codon-lab": ["unit-9-dna-and-gene-expression/mutations/", "zsa-cl-back"]

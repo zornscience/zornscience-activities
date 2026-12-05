@@ -4580,3 +4580,30 @@ Source check (December 5, 2026): the UNAM CCH Vallejo food-testing practice (Act
 | Row, Run the test, Run all four tests | Fila, Hacer la prueba, Hacer las cuatro pruebas (buttons use the infinitive) | Plain wording | |
 | Sugar test / Starch test / Protein test / Fat test | Prueba de azúcares / Prueba de almidón / Prueba de proteínas / Prueba de grasas | UNAM CCH (prueba de ... for each nutrient) | |
 | More / Same / Less / Fewer (predictions) | Más / Igual / Menos / Menos | Plain wording | |
+
+## Homeostasis Feedback Loop Lab (homeostasis-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in homeostasis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: homeostasis, retroalimentación negativa, estímulo, respuesta, glucosa, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Sistemas de órganos, Estímulo y respuesta) and the unit name Células y homeostasis are from the live Spanish pages. The table below is in the Style Kit glossary too.
+
+Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisiología (homeostasis practice: receptor, centro de control, efector); UNAM course slides on homeostatic control (insulina, glucagón, glucosa en sangre, retroalimentación negativa); UNAM DGB thesis repository (glucemia, homeostasis); IMSS bulletin (nivel de azúcar en la sangre, mg/dL); IPN repository (insulina producida en el páncreas, azúcar en la sangre); MedlinePlus en español (glucosa en la sangre, insulina); Estado de México and CDMX government health leaflets (golpe de calor, temperatura corporal); Kenhub en español and LibreTexts en español (OpenStax), used as tiebreakers. Items marked "limited check" rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Homeostasis Feedback Loop Lab (title) | Laboratorio de homeostasis y retroalimentación | Noun-phrase title (Style Kit section 5); both words from the glossary | |
+| sensor (in a feedback loop) | receptor | UNAM Facultad de Medicina (receptor, centro de control, efector); Coggle and LibreTexts Spanish diagrams. Differed: sensor (Kenhub en español) | |
+| blood sugar | azúcar en la sangre | IMSS; IPN; MedlinePlus; Mexican press (El Financiero). Differed: glucosa en sangre (UNAM slides, MedlinePlus), glucemia (UNAM DGB, technical) | |
+| normal range | rango normal | Mexican health press and leaflets (rango normal de glucosa); LibreTexts. Differed: valores normales (CDMX leaflet), rango óptimo (Kenhub) | |
+| insulin / glucagon | insulina / glucagón | UNAM slides; IPN; MedlinePlus. Differed: none | |
+| pancreas / liver | páncreas / hígado | UNAM; IPN; IMSS. Differed: none | |
+| shivering (strong) | escalofríos (fuertes); verb temblar | UNAM-hosted physiology notes; Mexican health pages (IMSS-based symptom lists). Differed: tiritar (Spain) | |
+| sweating (light, heavy) | sudoración (leve, abundante); verb sudar | UNAM-hosted physiology notes; Quirónsalud; Mexican health pages. Differed: transpiración (less common in school biology) | |
+| body temperature | temperatura corporal | Estado de México and CDMX government leaflets; UNAM. Differed: none | |
+| feedback loop | ciclo de retroalimentación | Kenhub en español; UNAM Facultad de Medicina (mecanismos de retroalimentación). Differed: bucle (LibreTexts translation), asa (medical texts) | limited check |
+| control center | centro de control | UNAM Facultad de Medicina. Differed: centro integrador (some physiology texts) | |
+| volunteer | voluntario | Plain wording | limited check |
+| meal (small, medium, large) | comida (pequeña, mediana, grande) | Plain Mexican usage | |
+| room (at 10 °C) | cuarto (a 10 °C) | Plain Mexican usage. Differed: habitación (Spain, formal) | |
+| Higher / Same / Lower; Warmer / Same / Cooler (predictions) | Más alto / Igual / Más bajo; Más alta / Igual / Más baja | Plain wording; alto agrees with nivel, alta with temperatura | |
+| a little / some / a lot / no change (hormone released) | poca cantidad / cantidad media / gran cantidad / sin cambio | Plain wording that needs no gender agreement with insulina or glucagón | limited check |
+| sensor on / off | receptor encendido / apagado | Plain wording | |
+| Body dashboard | Panel del cuerpo | Plain wording | limited check |

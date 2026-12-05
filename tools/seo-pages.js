@@ -20,6 +20,10 @@ module.exports = {
     es: null,
     spanishPending: true
   },
+  "homeostasis-lab": {
+    en: "Watch insulin, glucagon, shivering and sweating keep blood sugar and body temperature steady, then switch off a sensor and see homeostasis fail.",
+    es: "Mira cómo la insulina, el glucagón, los escalofríos y el sudor mantienen estables el azúcar en la sangre y la temperatura, y apaga un receptor."
+  },
   "biomolecules-lab": {
     en: "Test known samples with Benedict's solution, iodine, biuret reagent and brown paper, then find the sugar, starch, protein and fat in three mystery foods.",
     es: "Prueba muestras conocidas con reactivo de Benedict, lugol, reactivo de Biuret y papel estraza, y descubre los nutrientes de tres alimentos misteriosos."
