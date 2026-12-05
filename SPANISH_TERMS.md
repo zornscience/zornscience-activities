@@ -3642,31 +3642,31 @@ Mexican Spanish, tú, decimal points unchanged. Previously approved equivalents 
 | sand dollar | dólar de arena | needs review |
 | sampling plot | parcela de muestreo | needs review |
 
-## Mitosis Detective (mitosis-lab 1.0.0)
+## Mitosis Detective (mitosis-lab 1.1.0)
 
-Mexican Spanish, tú, decimal points unchanged. The Spanish is written but not yet proofread: the page shows it only with `?lang=es`, and `FLAGS.spanishToggle` in `mitosis-lab/data.js` keeps the EN / ES toggle off until a reviewer approves it.
+Mexican Spanish, tú, decimal points unchanged. Published December 5, 2026 (mitosis-lab 1.1.0): `FLAGS.spanishToggle` is on. The strings were checked against the Style Kit and Mexican sources (UNAM CCH mitosis practice and guides on the apical meristem of onion root, cofia, placa celular and the five phases; Universidad de Granada and UNAM biology notes). No wording changed. No native speaker has read them.
 
 | English | Mexican Spanish | Review |
 | --- | --- | --- |
-| Mitosis Detective: Inside an Onion Root Tip | Detective de la mitosis: dentro de la punta de una raíz de cebolla | needs review |
-| interphase, prophase, metaphase, anaphase, telophase | interfase, profase, metafase, anafase, telofase | needs review |
-| root cap | cofia | needs review |
-| meristem | meristemo | needs review |
-| elongation zone, mature zone | zona de elongación, zona de maduración | needs review |
-| root hairs | pelos radiculares | needs review |
-| sister chromatids | cromátidas hermanas | needs review |
-| cell plate | placa celular | needs review |
-| cell cycle | ciclo celular | needs review |
-| low power, high power | bajo aumento, alto aumento | needs review |
-| fine focus, auto focus | enfoque fino, enfoque automático | needs review |
-| objective lens | lente objetivo | needs review |
-| slide (move the slide) | portaobjetos | needs review |
-| field (field of view) | campo | needs review |
-| counting ring | anillo de conteo | needs review |
-| tally | conteo | needs review |
-| time card | tarjeta de tiempo | needs review |
-| sentence starter | inicio de oración | needs review |
-| Biology lessons (lesson link placeholder, shared with other Biology labs) | Lecciones de Biología | needs review |
+| Mitosis Detective: Inside an Onion Root Tip | Detective de la mitosis: dentro de la punta de una raíz de cebolla | checked Dec 5, 2026 |
+| interphase, prophase, metaphase, anaphase, telophase | interfase, profase, metafase, anafase, telofase | checked Dec 5, 2026 |
+| root cap | cofia | checked Dec 5, 2026 |
+| meristem | meristemo | checked Dec 5, 2026 |
+| elongation zone, mature zone | zona de elongación, zona de maduración | checked Dec 5, 2026 |
+| root hairs | pelos radiculares | checked Dec 5, 2026 |
+| sister chromatids | cromátidas hermanas | checked Dec 5, 2026 |
+| cell plate | placa celular | checked Dec 5, 2026 |
+| cell cycle | ciclo celular | checked Dec 5, 2026 |
+| low power, high power | bajo aumento, alto aumento | checked Dec 5, 2026 |
+| fine focus, auto focus | enfoque fino, enfoque automático | checked Dec 5, 2026 |
+| objective lens | lente objetivo | checked Dec 5, 2026 |
+| slide (move the slide) | portaobjetos | checked Dec 5, 2026 |
+| field (field of view) | campo | checked Dec 5, 2026 |
+| counting ring | anillo de conteo | checked Dec 5, 2026 |
+| tally | conteo | checked Dec 5, 2026 |
+| time card | tarjeta de tiempo | checked Dec 5, 2026 |
+| sentence starter | inicio de oración | checked Dec 5, 2026 |
+| Biology lessons (lesson link placeholder, shared with other Biology labs) | Lecciones de Biología | checked Dec 5, 2026 |
 
 ## Atwood Machine lab check (atwood-machine 1.2.0)
 
