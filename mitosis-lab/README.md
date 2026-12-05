@@ -1,6 +1,6 @@
 # Mitosis Detective: Inside an Onion Root Tip
 
-Version: 1.0.2
+Version: 1.1.0
 
 Grade 9 Biology virtual lab. Students find the part of an onion root where cells divide, focus a microscope, identify
 and tally cells in each phase of mitosis across three fields, turn counts into percents and minutes, answer five
@@ -65,20 +65,13 @@ to a few minutes more or less than 1,440, and the page says so. The wheel uses e
 quick looks. Without it, each visit and each Start over draws a seed from `crypto.getRandomValues`. `?tour=0` skips the
 tour; `?embed=1` uses the shared embed mode (no chrome, no tour); `?from=` accepts only an HTTPS zornscience.org lesson.
 
-## Spanish (written, not yet published)
+## Spanish (published)
 
-All Spanish strings are in `data.js`. They have not been proofread, so `FLAGS.spanishToggle` is `false`: the EN / ES
-toggle is removed from the page, `tools/seo-pages.js` lists the page as English only (`es: null, spanishPending: true`)
-and the Spanish landing page shows it in English, like the ACT activities (`SPANISH_PENDING` in `home.js`). `?lang=es`
-still shows the whole lab in Spanish so a reviewer can read it in place.
-
-Publishing the Spanish version:
-
-1. Set `FLAGS.spanishToggle` to `true` in `data.js`.
-2. In `tools/seo-pages.js`, give `mitosis-lab` a Spanish description (110 to 160 characters) and remove `spanishPending`.
-3. Remove `"mitosis-lab/"` from `SPANISH_PENDING` in `home.js`, add its Spanish title to the landing page map there, and
-   add the slug to the `labs` list in `tests/e2e/i18n.spec.js` (and take it out of that file's "(en inglés)" list).
-4. Update the test in `tests/unit/mitosis-lab.test.js` that pins the flag, run `node tools/build-seo.js`, bump the version.
+All Spanish strings are in `data.js` (`STRINGS`, `{id: {en, es}}`). They were proofread on December 5, 2026, so
+`FLAGS.spanishToggle` is `true`: the EN / ES toggle shows, `tools/seo-pages.js` has a Spanish description and hreflang
+tags, `shared/zsa-locales.js` no longer lists the lab, and the landing page card carries the EN / ES badge. Setting the
+flag back to `false` hides the toggle, but the card and search tags would then also need the old held-for-review
+entries restored in `shared/zsa-locales.js` and `tools/seo-pages.js` (`es: null, spanishPending: true`).
 
 ## Accessibility
 
@@ -102,6 +95,10 @@ the guide's autoplay (Previous and Next phase still step through). No flashing.
 
 ## Changelog
 
+- 1.1.0: The Spanish is published. It was proofread against the Style Kit glossary and Mexican sources (UNAM CCH mitosis
+  guides and practice for meristemo, cofia, interfase, profase, metafase, anafase, telofase, cromátidas hermanas and
+  placa celular), with no wording changes needed. `FLAGS.spanishToggle` is `true`, so the EN / ES toggle shows, the
+  landing page card and the search tags list the page with Spanish, and Spanish pages link `?lang=es`.
 - 1.0.2: The cycle wheel's marker animation, which laps every 16 seconds for as long as the analysis step is open,
   now pauses while the wheel is scrolled fully out of view and goes on from the same place when it is back. Measured
   at a 4x CPU slowdown, the page scrolled away from the wheel drops from about 340 ms of main thread work a second

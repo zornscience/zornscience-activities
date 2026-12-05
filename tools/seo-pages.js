@@ -16,9 +16,7 @@ module.exports = {
   },
   "mitosis-lab": {
     en: "Find dividing cells in an onion root tip under a virtual microscope. Tally the phases of mitosis and turn your counts into time in this Biology lab.",
-    // English only until the Spanish in mitosis-lab/data.js is proofread (FLAGS.spanishToggle).
-    es: null,
-    spanishPending: true
+    es: "Encuentra células en división en la punta de una raíz de cebolla con un microscopio virtual. Cuenta las fases de la mitosis y conviértelas en tiempo."
   },
   "meiosis-lab": {
     en: "Track chromosomes through meiosis, count the kinds of gametes, see how crossing over makes new allele combinations, and watch nondisjunction.",

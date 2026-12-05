@@ -2,10 +2,9 @@
   "use strict";
   // Every student-facing string in Mitosis Detective, in English (en) and Mexican Spanish (es), in this one object.
   // lab.js, cells.js and share.js never hold their own words; they look them up here by id.
-  // The Spanish is written but not yet proofread. Until it is, FLAGS.spanishToggle stays false: the EN / ES toggle
-  // is hidden and the site lists this lab as English only. ?lang=es still shows the Spanish so a reviewer can read it
-  // in place. To publish Spanish, see README.md ("Publishing the Spanish version").
-  const FLAGS = Object.freeze({spanishToggle: false});
+  // The Spanish was proofread and published on December 5, 2026: FLAGS.spanishToggle is true, so the EN / ES toggle
+  // shows and the site lists this lab with Spanish. Setting it to false hides the toggle again.
+  const FLAGS = Object.freeze({spanishToggle: true});
   const STRINGS = {
     // Page chrome (static markup in index.html, translated by shared/zsa-i18n.js)
     "app.title": {en: "Mitosis Detective: Inside an Onion Root Tip", es: "Detective de la mitosis: dentro de la punta de una raíz de cebolla"},
@@ -364,7 +363,7 @@
     const es = {};
     Object.keys(STRINGS).forEach(id => { es[STRINGS[id].en] = STRINGS[id].es; });
     i18n.configure({title: STRINGS["app.title"].en, es});
-    // No language toggle until the Spanish has been proofread (see FLAGS above).
+    // The language toggle shows only while FLAGS.spanishToggle is true (see FLAGS above).
     const toggle = root.querySelector(".zsa-languages");
     if (toggle && !FLAGS.spanishToggle) toggle.remove();
   }

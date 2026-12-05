@@ -26,6 +26,15 @@
   </url>
   <url>
     <loc>https://activities.zornscience.org/mitosis-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mitosis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mitosis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mitosis-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/mitosis-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mitosis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mitosis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mitosis-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/meiosis-lab/</loc>

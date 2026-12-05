@@ -12,25 +12,25 @@ const root = path.join(__dirname, "..", "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const cards = [...read("index.html").matchAll(/<li class="zsa-home-card">[\s\S]*?<h3><a href="([^"]+)"/g)].map(m => m[1].replace(/\/$/, ""));
 
-// The flag that keeps each reviewed-later activity's Spanish off.
-const FLAGS = {
-  "mitosis-lab": ["mitosis-lab/data.js", /FLAGS = Object\.freeze\(\{spanishToggle: false\}\)/]
-};
+// The flag that keeps each reviewed-later activity's Spanish off (none now: Mitosis Detective was published Dec 5, 2026).
+const FLAGS = {};
 
-// The flag that turns each published activity's EN / ES toggle on (the four Biology labs published Nov 28, 2026).
+// The flag that turns each published activity's EN / ES toggle on (the four Biology labs published Nov 28, 2026 and
+// Mitosis Detective, December 5, 2026).
 const PUBLISHED_FLAGS = {
   "osmosis-lab": ["osmosis-lab/data.js", /const SPANISH_READY = true;/],
   "enzyme-lab": ["enzyme-lab/i18n.js", /const SPANISH_ENABLED = true;/],
   "fruit-fly-genetics-lab": ["fruit-fly-genetics-lab/data.js", /const SPANISH_PUBLISHED = true;/],
-  "yeast-fermentation-lab": ["yeast-fermentation-lab/data.js", /spanishReady: true,/]
+  "yeast-fermentation-lab": ["yeast-fermentation-lab/data.js", /spanishReady: true,/],
+  "mitosis-lab": ["mitosis-lab/data.js", /FLAGS = Object\.freeze\(\{spanishToggle: true\}\)/]
 };
 
-test("the list covers the landing page: 99 cards, 96 with Spanish, 3 without", () => {
+test("the list covers the landing page: 99 cards, 97 with Spanish, 2 without", () => {
   assert.equal(cards.length, 99);
   assert.equal(new Set(cards).size, 99);
   Object.keys(locales.NOT_PUBLISHED).forEach(slug => assert.ok(cards.includes(slug), slug + " is on the landing page"));
-  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 96);
-  assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 3);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 97);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 2);
 });
 
 test("every activity with published Spanish loads the language module, and no other activity does", () => {
@@ -69,7 +69,7 @@ test("card links add lang=es only for published Spanish, in Spanish only", () =>
   assert.equal(locales.link("gas-lab/", "es"), "gas-lab/?lang=es");
   assert.equal(locales.link("gas-lab/", "en"), "gas-lab/");
   assert.equal(locales.link("gas-lab/?x=1", "es"), "gas-lab/?x=1&lang=es");
-  ["mitosis-lab/", "act/", "act-question-generator/"].forEach(href => {
+  ["act/", "act-question-generator/"].forEach(href => {
     assert.equal(locales.link(href, "es"), href, href);
     assert.equal(locales.status(href) === "es", false, href);
   });
