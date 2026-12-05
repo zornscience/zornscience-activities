@@ -4159,10 +4159,6 @@ Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, D
 
 shared labels word for word; lab words: muestra desconocida, conductímetro, puntas, sonda, NULA / ALTA / MUY ALTA / ABIERTO, parrilla, EN LA MESA, disolvente no polar, maleable, quebradizo, mar de electrones, lo semejante disuelve a lo semejante; "marca" for what the tester reads. New term: sólido iónico / sólido molecular (sources: UNAM Facultad de Química course material amyd.quimica.unam.mx; UNAM "13 Líquidos y sólidos" notes epaginapersonal.unam.mx; OpenStax Química 2e 10.5).
 
-### Chemical Bonding Lab, five unknowns and melting point readout (chemical-bonding-lab 1.3.0)
-
-Terms from the Style Kit glossary (section 6, v1.77): network covalent solid = sólido covalente de red; molecular / ionic / metallic solid = sólido molecular / iónico / metálico; brittle = quebradizo; melting point = punto de fusión; sublimation = sublimación. New lab words: Lee los puntos de fusión / Oculta los puntos de fusión (the readout button), Lectura del punto de fusión (the spoken readout), Puntos de fusión de las cinco muestras desconocidas (table caption), se descompone (decomposes), granos (the Unknown 5 grains), de aspecto vítreo (glassy), filosos (sharp, of fragments). Numbers keep the decimal point and no thousands separator (1710 °C). Not checked against an outside source: the new lab words only.
-
 ### Electrochemistry Cell Builder lab check (electrochemistry-lab 1.5.0)
 
 Shared labels as the Gas lab pilot. Lab words: Avanzar un paso, Iniciar la celda, vaso de precipitados, puente salino, potencial de reducción, fuente de poder, voltímetro, conteos de partículas, átomos de Zn perdidos / átomos de Ag depositados; Más de 0.46 V, magnitud de E°, sentido inverso. No new science terms.

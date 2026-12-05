@@ -121,8 +121,8 @@ module.exports = {
     es: null
   },
   "chemical-bonding-lab": {
-    en: "Investigate five unknown solids with realistic lab equipment. Compare conductivity, melting points, solubility and malleability to name the bonding.",
-    es: "Investiga cinco sólidos desconocidos con equipo realista. Compara conductividad, puntos de fusión, solubilidad y maleabilidad para nombrar el enlace."
+    en: "Investigate four unknown solids with realistic lab equipment. Compare conductivity, melting, solubility and malleability to explore chemical bonding.",
+    es: "Investiga cuatro sólidos desconocidos con equipo de laboratorio realista. Compara conductividad, fusión, solubilidad y maleabilidad para inferir el enlace."
   },
   "circuit-builder": {
     en: "Build circuits with batteries, wires, resistors, switches and bulbs, then probe voltage and current with a multimeter, from ZornScience.",

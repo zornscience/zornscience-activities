@@ -143,7 +143,7 @@
   "Virtual lab benches for gases, solutions, acids and bases, and reaction rates.": "Mesas de laboratorio virtuales para gases, soluciones, ácidos y bases, y velocidades de reacción.",
   "Chemical bonding": "Enlace químico",
   "Chemical Bonding Lab": "Laboratorio de enlace químico",
-  "Investigate five unknown solids with realistic lab equipment. Compare appearance, conductivity, melting points, solubility in water and cyclohexane, and malleability to name the bonding type.": "Investiga cinco sólidos desconocidos con equipo de laboratorio realista. Compara su apariencia, conductividad, puntos de fusión, solubilidad en agua y en ciclohexano, y maleabilidad para nombrar el tipo de enlace.",
+  "Investigate four unknown solids with realistic lab equipment. Compare appearance, conductivity, melting, solubility in water and cyclohexane, and malleability to infer bonding types.": "Investiga cuatro sólidos desconocidos con equipo de laboratorio realista. Compara su apariencia, conductividad, fusión, solubilidad en agua y en ciclohexano, y maleabilidad para deducir los tipos de enlace.",
   "Ionic formulas": "Fórmulas iónicas",
   "Ion Ratio Lab": "Laboratorio de la relación de iones",
   "Move valence electrons from metal atoms to nonmetal atoms and fit paper-cutout ions together until the charges add to zero. Then predict ionic formulas from the groups of the elements.": "Pasa electrones de valencia de átomos de metales a átomos de no metales y junta recortes de papel de iones hasta que las cargas sumen cero. Luego predice fórmulas iónicas a partir de los grupos de los elementos.",

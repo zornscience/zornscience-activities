@@ -792,42 +792,13 @@ test("chemical-bonding-lab opens in Mexican Spanish and translates every station
   await expect(page.locator("#observation")).toHaveText("El sólido se aplana en una pieza delgada en lugar de desmoronarse. Es maleable.", {timeout:5000});
   await noEnglish(page);
 
-  // Unknown 5 (network covalent): no solid or liquid conductivity, insoluble in water and cyclohexane, hard and brittle.
-  await page.locator('[data-sample="5"]').click();
-  await expect(page.locator("#sample-badge")).toHaveText("MUESTRA DESCONOCIDA 5");
-  await page.locator('[data-station="appearance"]').click();
-  await expect(page.locator("#observation")).toHaveText("Pasa la luz sobre el sólido. Observa el color, la textura y el brillo.");
-  await page.locator("#equipment-control").fill("80");
-  await expect(page.locator("#observation")).toHaveText("Granos incoloros a blancos, de aspecto vítreo, con bordes afilados y una superficie dura y transparente.");
-  await page.locator('[data-station="solid"]').click();
-  await page.getByRole("button", {name:"Toca el sólido con las puntas", exact:true}).click();
-  await expect(page.locator("#observation")).toHaveText("Conductividad del sólido: nula. Ambas puntas tocan el sólido.");
-  await page.locator('[data-station="water"]').click();
-  for (const name of ["Pesa 0.10 g", "Mide 50.0 mL de agua", "Pasa al vaso de precipitados", "Agita con la varilla de vidrio"]) await page.getByRole("button", {name, exact:true}).click();
-  await expect(page.locator("#observation")).toHaveText("Los granos se hunden y se quedan en el fondo. El agua sigue transparente.");
-  await page.getByRole("button", {name:"Sumerge la sonda de conductividad", exact:true}).click();
-  await expect(page.locator("#observation")).toContainText("Conductividad del líquido: nula.");
-  await page.locator('[data-station="cyclohexane"]').click();
-  for (const name of ["Mide 5.0 mL de ciclohexano", "Agrega el disolvente y una punta de espátula de sólido", "Agita e inicia la observación", "Adelanta a 5:00"]) await page.getByRole("button", {name, exact:true}).click();
-  await expect(page.locator("#observation")).toHaveText("Los granos no se disuelven. El disolvente sigue transparente. Observación después de cinco minutos simulados.");
-  await page.locator('[data-station="malleability"]').click();
-  await page.getByRole("button", {name:"Presiona con la espátula", exact:true}).click();
-  await expect(page.locator("#observation")).toHaveText("Los granos resisten la espátula y no se aplanan. Si se empuja con fuerza, unos cuantos se rompen en fragmentos filosos. El sólido es muy duro y quebradizo.", {timeout:5000});
-  await noEnglish(page);
-
-  // Melting: read the melting points, heat to 300 °C, lift, cool and dispose.
+  // Melting: heat to 300 °C, lift, cool and dispose.
   await page.locator('[data-station="melting"]').click();
-  await expect(page.locator("#sample-badge")).toHaveText("LAS CINCO MUESTRAS DESCONOCIDAS");
-  await page.getByRole("button", {name:"Coloca las cinco porciones", exact:true}).click();
-  await page.getByRole("button", {name:"Lee los puntos de fusión", exact:true}).click();
-  await expect(page.locator("#observation")).toHaveText("Lectura del punto de fusión: muestra desconocida 1, 232 °C. Muestra desconocida 2, 661 °C. Muestra desconocida 3, 203 °C, y se descompone. Muestra desconocida 4, 114 °C. Muestra desconocida 5, 1710 °C.");
-  await expect(page.locator("#interaction table caption")).toHaveText("Puntos de fusión de las cinco muestras desconocidas");
-  await expect(page.locator("#interaction table thead th")).toHaveText(["Desconocida", "Punto de fusión"]);
-  await expect(page.locator("#interaction table tbody tr")).toHaveText(["1232 °C", "2661 °C", "3203 °C (se descompone)", "4114 °C", "51710 °C"]);
-  await noEnglish(page);
+  await expect(page.locator("#sample-badge")).toHaveText("LAS CUATRO MUESTRAS DESCONOCIDAS");
+  await page.getByRole("button", {name:"Coloca las cuatro porciones", exact:true}).click();
   await page.getByRole("button", {name:"Enciende la parrilla", exact:true}).click();
   await expect(page.locator("#scene-detail")).toHaveText("300 °C", {timeout:20000});
-  await expect(page.locator("#observation")).toHaveText("La muestra desconocida 1 se funde cerca de 232 °C y forma un líquido brillante. Las muestras desconocidas 2 y 5 siguen sólidas hasta 300 °C. La muestra desconocida 3 se puso café y se descompuso; la muestra desconocida 4 se fundió primero y luego se vaporizó. El papel aluminio sigue sólido. La parrilla se apagó; la charola sigue caliente.");
+  await expect(page.locator("#observation")).toHaveText("La muestra desconocida 1 se funde cerca de 232 °C y forma un líquido brillante. La muestra desconocida 2 sigue sólida hasta 300 °C. La muestra desconocida 3 se puso café y se descompuso; la muestra desconocida 4 se fundió primero y luego se vaporizó. El papel aluminio sigue sólido. La parrilla se apagó; la charola sigue caliente.");
   await noEnglish(page);
   await page.getByRole("button", {name:"Levanta la charola con las pinzas", exact:true}).click();
   await expect(page.locator("#scene-status")).toHaveText("La charola se enfría lejos de la parrilla");
@@ -841,7 +812,7 @@ test("chemical-bonding-lab opens in Mexican Spanish and translates every station
 
   // Instructions and share dialogs.
   await page.getByRole("button", {name:"Instrucciones", exact:true}).click();
-  await expect(page.getByRole("dialog")).toContainText("Investigación de cinco sólidos desconocidos");
+  await expect(page.getByRole("dialog")).toContainText("Investigación de cuatro sólidos desconocidos");
   await noEnglish(page);
   await page.getByRole("button", {name:"Cerrar instrucciones", exact:true}).click();
   await page.getByRole("button", {name:"Compartir", exact:true}).click();
