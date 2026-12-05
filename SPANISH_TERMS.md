@@ -4633,3 +4633,23 @@ Source check (December 5, 2026): Universidad de Puerto Rico Mayagüez, El micros
 | wastes and old parts | desechos y partes viejas | Plain wording; the live Organelles lesson says desechos | |
 | Broken organelle (part title) | Organelo descompuesto | Plain wording; organelo from the lessons | limited check |
 | More / Bigger / Same / Fewer / Smaller / Less (predictions) | Más / Más grande / Igual / Menos / Más pequeña / Menos | Plain wording; pequeña agrees with célula | |
+
+## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in energy-pyramid-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 1 and Unit 3 lesson terms used as listed: nivel trófico, pirámide de energía, regla del 10 por ciento, productor, consumidor primario, secundario y terciario, depredadores del tope, cadena alimenticia, respiración celular, cascada trófica, especie clave, nutrias marinas, erizos de mar, kelp, páramos de erizos, estrellas de mar, mejillones, costa rocosa, pasto, saltamontes, ratones, serpientes. The lesson titles (Pirámides de energía, Productores, consumidores y redes alimenticias, Depredadores, presas y especies clave) are from the live Spanish pages. Spanish numbers have no thousands comma (10000 kcal), so the lab writes 10000 where the live lesson writes 10,000. Each prediction measure carries its own article ("¿cómo será la energía almacenada?"), so the question agrees with feminine and plural measures. The table below is in the Style Kit glossary too.
+
+Source check (December 5, 2026): the live ZornScience Spanish lessons (Pirámides de energía; Depredadores, presas y especies clave); HHMI BioInteractive Cascadas tróficas (guía del educador, which says bosques de algas pardas); WWF en español on sea otters and kelp (nutrias marinas, bosques de kelp); ECOticias on the Monterey urchin outbreak (bosques de algas, erizos); National Geographic en Español on Robert Paine (estrella de mar, especie clave); LibreTexts Español (CK-12 and Boundless) on trophic levels and ecological pyramids. Items marked "limited check" rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Energy Pyramid and Trophic Cascade Lab (title) | Laboratorio de pirámide de energía y cascada trófica | Noun-phrase title (Style Kit section 5); both terms from the live lessons | |
+| drought year | año de sequía | sequía is the RAE and general science word for drought; Normal year = Año normal | |
+| wet year | año lluvioso | Plain wording | limited check |
+| very dry year | año muy seco | Plain wording | limited check |
+| study area | área de estudio | Plain science usage in field ecology | limited check |
+| snails | caracoles | RAE; general Spanish science usage | |
+| seaweed | algas marinas; clumps of seaweed = matas de algas marinas | General usage (WWF en español, National Geographic en Español). Differed: algas alone (common shorthand) | |
+| kelp forest | bosque de kelp | Live lesson uses kelp; WWF en español says bosques de kelp. Differed: bosque de algas pardas (HHMI), bosque de algas (ECOticias), quelpo (rare) | |
+| kelp plants | plantas de kelp | Plain wording for grade 9 (kelp is a large alga, not a true plant) | limited check |
+| Mussels covered the rocks | Los mejillones cubrieron las rocas | mejillones from the live lesson; National Geographic en Español on Paine | |
+| kilocalories (kcal) | kilocalorías (kcal) | RAE; SI symbol unchanged | |
