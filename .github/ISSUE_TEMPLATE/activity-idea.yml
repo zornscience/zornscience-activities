@@ -1,0 +1,28 @@
+name: Activity idea
+description: Suggest a new lab, simulation, or practice activity.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Never include student names or personal information,
+        including in examples and attachments.
+  - type: input
+    id: topic
+    attributes:
+      label: Course and topic
+      placeholder: High school physics, conservation of momentum
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should students be able to do?
+      description: Describe the learning goal and what students would do in the activity.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Lesson or reference
+      description: If you have one, link to a public lesson or reference.

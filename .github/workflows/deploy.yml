@@ -1,0 +1,80 @@
+name: Deploy site
+
+# Publishes activities.zornscience.org. tools/build-site.js copies only the site (the landing page, the activity
+# folders, shared/ and the files the pages need) into _site, so answer keys, briefs, tests, docs, tools, the WordPress
+# plugins and notes stay in the repository and are never served. The build fails, and nothing is published, if a page
+# refers to a file that would not be published.
+#
+# Nothing is published unless the unit and browser tests (test.yml) pass on this exact revision, and a short browser
+# check of the built site (tools/smoke-site.js: the catalog and its links, an activity inside a lesson frame, and a
+# question bank loaded on demand) passes on the folder that would be published. A failed run leaves the site as it was.
+#
+# Needs Settings > Pages > Build and deployment > Source set to "GitHub Actions". The custom domain stays as it is.
+# Actions are pinned to commit SHAs (tag shown in the comment), as in test.yml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push waits for the running one instead of cancelling it partway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Tests
+    uses: ./.github/workflows/test.yml
+
+  build:
+    name: Build the site folder
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: node tools/build-site.js _site
+      - run: npm ci
+      # Ubuntu's package mirrors sometimes time out (a deploy failed on one on Dec 1, 2026), so the install is tried
+      # up to three times, 30 and then 60 seconds apart, before the job fails.
+      - name: Install Chromium for Playwright (retried)
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Installing Chromium failed (attempt $attempt of 3). Trying again in $((attempt * 30)) seconds."
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Installing Chromium failed 3 times."
+          exit 1
+      - name: Smoke check of the built site
+        run: node tools/smoke-site.js _site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

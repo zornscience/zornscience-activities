@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.1"><title>Codon Translator and Mutation Lab | ZornScience</title>
+<meta name="description" content="Transcribe a gene into mRNA, translate it codon by codon, then mutate the DNA and classify silent, missense, nonsense and frameshift changes." data-zsa-es="Transcribe un gen a ARNm, tradúcelo codón por codón y luego cambia el ADN para clasificar mutaciones silenciosas, de sentido erróneo y sin sentido.">
+<link rel="canonical" href="https://activities.zornscience.org/codon-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/codon-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/codon-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/codon-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.1" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.1">
+<link rel="stylesheet" href="lab.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.1">
+<script src="../shared/zsa-embed.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.1" defer></script>
+<script src="data.js?v=1.0.1" defer></script>
+<script src="model.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.1" defer></script>
+<script src="lab.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.1" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.1" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.1"></head><body><main class="zsa zsa-cl" data-zsa-activity="codon-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Codon Translator and Mutation Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Follow one gene from DNA to protein to trait. The gene makes a made-up glow protein.</p>
+<ol>
+<li>Transcribe. Tap the RNA base that pairs with each template base. U takes the place of T.</li>
+<li>Translate. Look up each codon on the codon chart and choose its amino acid.</li>
+<li>Mutate. Change the DNA, predict the kind of mutation and how many amino acids change, then see the new protein and the critter.</li>
+<li>Build your claim, evidence and reasoning with the word banks. Then copy your data into your worksheet.</li>
+</ol>
+<p>Keyboard: Tab moves between controls. Arrow keys move along the DNA. Enter or Space taps. In station 1 you can type A, U, G or C.</p>
+<p>Nothing is graded, saved or sent. The gene number lets your teacher open the same gene.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your gene and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-cl-back" data-zsa-chrome href="https://zornscience.org/science/biology/unit-9-dna-and-gene-expression/mutations/">Back to the lesson</a>
+<div class="zsa-cl-casebar" id="zsa-cl-casebar"></div>
+<nav class="zsa-cl-tracknav" aria-label="Lab progress"><ol class="zsa-cl-track" id="zsa-cl-track"></ol></nav>
+<section class="zsa-cl-stage" id="zsa-cl-stage" aria-labelledby="zsa-cl-stage-title"></section>
+<div class="zsa-cl-layout">
+<section class="zsa-cl-taskcard" id="zsa-cl-task" aria-labelledby="zsa-cl-task-title"></section>
+<aside class="zsa-cl-side" id="zsa-cl-side" aria-label="Codon chart and mutation history"></aside>
+</div>
+<p class="zsa-sr-only" id="zsa-cl-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-cl-model"><summary>About this model</summary>
+<p>The glow protein and the glow critter are made up. Real proteins are much longer, and real traits depend on many things.</p>
+<p>Each gene has 18 bases: a start codon, four codons for amino acids and a stop codon. The ribosome starts at the first base. If that codon is not AUG, no protein is made. It reads three bases at a time until a stop codon or the end of the message.</p>
+<p>The glow rule: the same chain glows brightly. One amino acid changed, added or missing, or a lost stop codon, glows dimly. No protein, a chain cut short by a new stop codon, or two or more changes do not glow.</p>
+<p>Each gene comes from a gene number (a seed). A computer check makes sure every gene can show silent, missense and nonsense changes, and that every challenge card has a change that works.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="codon-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Sigue un gen del ADN a la proteína y al rasgo. Transcríbelo a ARNm, traduce cada codón con el código genético y luego cambia el ADN para ver cómo las mutaciones silenciosas, de sentido erróneo, sin sentido y de cambio del marco de lectura cambian la proteína.">Follow one gene from DNA to protein to trait. Transcribe it into mRNA, translate each codon with the genetic code, then change the DNA and see how silent, missense, nonsense and frameshift mutations change the protein.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="bio-mutations"><a href="https://zornscience.org/science/biology/unit-9-dna-and-gene-expression/mutations/" data-zsa-es-href="https://zornscience.org/es/science/biology/unit-9-dna-and-gene-expression/mutations/" data-zsa-es="Mutaciones">Mutations</a><span data-zsa-lesson-course data-zsa-es="Biología">Biology</span></li><li data-zsa-lesson="bio-translation"><a href="https://zornscience.org/science/biology/unit-9-dna-and-gene-expression/translation/" data-zsa-es-href="https://zornscience.org/es/science/biology/unit-9-dna-and-gene-expression/translation/" data-zsa-es="Traducción">Translation</a><span data-zsa-lesson-course data-zsa-es="Biología">Biology</span></li><li data-zsa-lesson="bio-transcription"><a href="https://zornscience.org/science/biology/unit-9-dna-and-gene-expression/transcription/" data-zsa-es-href="https://zornscience.org/es/science/biology/unit-9-dna-and-gene-expression/transcription/" data-zsa-es="Transcripción">Transcription</a><span data-zsa-lesson-course data-zsa-es="Biología">Biology</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

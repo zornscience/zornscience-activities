@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.2.4">
+<title>Lewis Structure and VSEPR Builder | ZornScience</title>
+<meta name="description" content="Build Lewis structures step by step and predict molecular shape, bond angle and polarity with hints and feedback." data-zsa-es="Construye estructuras de Lewis paso a paso y predice la forma molecular, el ángulo de enlace y la polaridad con pistas y retroalimentación.">
+<link rel="canonical" href="https://activities.zornscience.org/lewis-vsepr/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/lewis-vsepr/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/lewis-vsepr/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/lewis-vsepr/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.2.4">
+<link rel="stylesheet" href="../shared/zsa-activity.css?v=1.2.4">
+<link rel="stylesheet" href="../shared/zsa-track.css?v=1.2.4">
+<link rel="stylesheet" href="builder.css?v=1.2.4">
+<script src="../shared/zsa-embed.js?v=1.2.4" defer></script>
+<script src="../shared/zsa-engine.js?v=1.2.4" defer></script>
+<script src="../shared/zsa-track.js?v=1.2.4" defer></script>
+<script src="../shared/zsa-codes.js?v=1.2.4" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.2.4" defer></script>
+<script src="data.js?v=1.2.4" defer></script>
+<script src="builder.js?v=1.2.4" defer></script>
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.2.4"><script src="../shared/zsa-header.js?v=1.2.4" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.2.4" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.2.4"></head>
+<body>
+<main class="zsa zsa-activity zsa-tracked zsa-lv" data-zsa-activity="lewis-vsepr">
+<header data-zsa-header class="zsa-header">
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Lewis Structure and VSEPR Builder</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div><button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button><button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></nav>
+</div>
+</header><dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title"><div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div><ol><li>Use the formula and periodic table to count valence electrons and build the Lewis structure step by step.</li><li>Choose the bonding, lone pairs, and molecular geometry. Use Hint and review the explanations when needed.</li><li>Practice options lets you choose a structure, start a new round, or switch to the AP setting. Finish a full mixed round for a completion code.</li></ol></dialog><dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title"><div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div><p>Share a fresh activity. Your answers and experiment data are not included.</p><label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div><a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p></dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. Enable it to practice.</p></noscript>
+<div class="zsa-layout zsa-lv-layout">
+<div class="zsa-lv-strip" id="zsa-lv-strip"></div>
+<section class="zsa-work" id="zsa-lv-work" aria-label="Lewis structure practice"></section>
+<section class="zsa-ref zsa-lv-ref" aria-label="Periodic table">
+<div class="zsa-table-wrap" id="zsa-lv-table-wrap">
+<div id="zsa-lv-table"></div>
+<div class="zsa-lv-table-foot">
+<p class="zsa-table-note" id="zsa-lv-table-note">Main groups, periods 1 to 5. Under each group number: valence electrons (He has 2).</p>
+<button class="zsa-btn zsa-lv-en-toggle" id="zsa-lv-en" type="button" aria-pressed="false">Show electronegativity</button>
+</div>
+</div>
+</section>
+</div>
+<p class="zsa-sr-only" id="zsa-lv-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-card zsa-modes" id="zsa-lv-options">
+<summary>Practice options</summary>
+<div class="zsa-modes-body">
+<p>Start a fresh mixed round or work on one structure. Starting again clears this round.</p>
+<div class="zsa-lv-option">
+<input type="checkbox" id="zsa-lv-ap" aria-describedby="zsa-lv-ap-note">
+<label for="zsa-lv-ap">AP: expanded octets and formal charge</label>
+</div>
+<p class="zsa-lv-option-note" id="zsa-lv-ap-note">Adds structures with more than 8 electrons around the center, and a step that picks the best structure by formal charge. Applies from the next round or chosen structure.</p>
+<button class="zsa-btn" id="zsa-lv-new" type="button">Start a new round</button>
+<div class="zsa-picker">
+<label for="zsa-lv-select">Choose a structure</label>
+<select id="zsa-lv-select"></select>
+<button class="zsa-btn" id="zsa-lv-pick" type="button">Practice this structure</button>
+</div>
+</div>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="lewis-vsepr" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Construye estructuras de Lewis paso a paso y luego predice la geometría, el ángulo de enlace y la polaridad de cada molécula. Las pistas y la retroalimentación te guían en cada paso.">Build Lewis structures step by step, then predict each molecule's shape, bond angle and polarity. Hints and feedback guide you at every step.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-lewis"><a href="https://zornscience.org/science/chemistry/unit-4-covalent-bonding/lewis-structures/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-4-covalent-bonding/lewis-structures/" data-zsa-es="Estructuras de Lewis">Lewis Structures</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-vsepr"><a href="https://zornscience.org/science/chemistry/unit-4-covalent-bonding/vsepr/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-4-covalent-bonding/vsepr/" data-zsa-es="VSEPR">VSEPR</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="ap-2.7"><a href="https://zornscience.org/science/ap-chemistry/unit-2-compound-structure-and-properties/2-7-vsepr-and-hybridization/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-2-compound-structure-and-properties/2-7-vsepr-and-hybridization/" data-zsa-es="2.7 VSEPR e hibridación">2.7 VSEPR and Hybridization</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a data-zsa-chrome class="zsa-back" id="zsa-lv-back" href="https://zornscience.org/science/chemistry/">← Back to the lesson</a></footer>
+</main>
+</body>
+</html>

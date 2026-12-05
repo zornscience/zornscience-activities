@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.1">
+<title>Sticker Price vs Your Price | ZornScience</title>
+<meta name="description" content="Compare up to four colleges: sticker price, grants and scholarships, net price and a four-year estimate. Loans shown apart. Nothing is saved." data-zsa-es="Compara hasta cuatro universidades: precio de lista, becas, precio neto y una estimación de cuatro años. Los préstamos van aparte. Nada se guarda.">
+<link rel="canonical" href="https://activities.zornscience.org/sticker-price-vs-your-price/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/sticker-price-vs-your-price/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/sticker-price-vs-your-price/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/sticker-price-vs-your-price/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.1">
+<link rel="stylesheet" href="sticker-price-vs-your-price.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.1">
+<script src="../shared/zsa-embed.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.1" defer></script>
+<script src="model.js?v=1.0.1" defer></script>
+<script src="copy.js?v=1.0.1" defer></script>
+<script src="sticker-price-vs-your-price.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.1" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.1" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.1"></head>
+<body>
+<main class="zsa zsa-spy" data-zsa-activity="sticker-price-vs-your-price">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Sticker Price vs Your Price</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>The page starts with three made-up colleges so you can see how it works. Press Start blank to enter your own, or change the example.</li>
+<li>Choose a college tab. Type its yearly costs, then its grants and scholarships from the aid offer or the Net Price Calculator.</li>
+<li>Mark each award as renewable (every year) or one-time (first year only).</li>
+<li>Type any loans and work-study too. They are shown apart, because they do not lower the price.</li>
+<li>Compare the net prices and four-year estimates at the top. Change the yearly cost increase to see how the four-year estimate changes.</li>
+<li>Nothing you type is saved or sent anywhere. Reloading or closing the page clears it.</li>
+</ol>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this tool</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a clean link to the tool. Your numbers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This tool needs JavaScript. Turn it on to compare colleges.</p></noscript>
+<p class="zsa-spy-tagline">See how grants and scholarships change what a college really costs.</p>
+<p class="zsa-panel zsa-spy-notice"><strong>Results are estimates.</strong> Nothing you type is saved or sent anywhere.</p>
+
+<section class="zsa-spy-section" id="zsa-spy-compare" aria-labelledby="zsa-spy-compare-title">
+<h2 id="zsa-spy-compare-title">Compare your colleges</h2>
+<p class="zsa-spy-lead" id="zsa-spy-lead"></p>
+<div class="zsa-spy-settings">
+<div class="zsa-spy-field zsa-spy-rate-field">
+<label for="zsa-spy-rate">Yearly cost increase for the four-year estimate</label>
+<div class="zsa-spy-input zsa-spy-input--percent"><input id="zsa-spy-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3" aria-describedby="zsa-spy-rate-hint"><span aria-hidden="true">%</span></div>
+<p class="zsa-spy-hint" id="zsa-spy-rate-hint">Costs often rise about 2% to 5% a year. Use 0 if the college promises a fixed price.</p>
+<p class="zsa-spy-error" id="zsa-spy-rate-error" hidden></p>
+</div>
+<ul class="zsa-spy-key" aria-label="Bar colors">
+<li><span class="zsa-spy-swatch zsa-spy-swatch--sticker" aria-hidden="true"></span>Sticker price</li>
+<li><span class="zsa-spy-swatch zsa-spy-swatch--net" aria-hidden="true"></span>Net price (what you pay)</li>
+</ul>
+</div>
+<p class="zsa-panel zsa-spy-insight" id="zsa-spy-insight" hidden></p>
+<ul class="zsa-spy-cards" id="zsa-spy-cards"></ul>
+</section>
+
+<section class="zsa-spy-section" id="zsa-spy-enter" aria-labelledby="zsa-spy-enter-title">
+<h2 id="zsa-spy-enter-title">Enter each college's numbers</h2>
+<p class="zsa-spy-hint">Use yearly amounts. If your aid offer lists amounts per semester, add them up for the whole year.</p>
+<div class="zsa-spy-tabbar">
+<div class="zsa-spy-tabs" id="zsa-spy-tabs" role="tablist" aria-label="Colleges"></div>
+<button class="zsa-btn" type="button" id="zsa-spy-add">Add a college</button>
+</div>
+<p class="zsa-spy-hint" id="zsa-spy-limit" hidden>You can compare up to 4 colleges.</p>
+<div class="zsa-spy-panel" id="zsa-spy-panel" role="tabpanel" tabindex="-1"></div>
+<div class="zsa-spy-actions">
+<button class="zsa-btn" type="button" id="zsa-spy-reset">Reset to the example</button>
+<button class="zsa-btn" type="button" id="zsa-spy-blank">Start blank</button>
+</div>
+<div class="zsa-spy-undo" id="zsa-spy-undo" hidden><p id="zsa-spy-undo-text"></p><button class="zsa-btn" type="button" id="zsa-spy-undo-button">Undo</button></div>
+</section>
+
+<section class="zsa-spy-section" id="zsa-spy-other" aria-labelledby="zsa-spy-other-title">
+<h2 id="zsa-spy-other-title">Money you still have to find or repay</h2>
+<div class="zsa-spy-why">
+<p><strong>Loans and work-study are not discounts, so they are not part of the net price.</strong></p>
+<ul>
+<li><strong>A loan</strong> is borrowed money. You or your parent pay it back later, with interest, so college ends up costing more, not less. A loan only changes when you pay.</li>
+<li><strong>Work-study</strong> is a part-time job. You earn it as a paycheck by working hours during the year. It is not taken off your bill, and you get it only if you find a job and work the hours.</li>
+</ul>
+<p>Below, each college's net price is split into what loans or work-study could cover and what is left to pay from savings, family help, or a job.</p>
+</div>
+<ul class="zsa-spy-other-list" id="zsa-spy-other-list"></ul>
+</section>
+
+<section class="zsa-spy-section" id="zsa-spy-official" aria-labelledby="zsa-spy-official-title">
+<h2 id="zsa-spy-official-title">Where to get official numbers</h2>
+<ul class="zsa-spy-sources">
+<li><strong>Each college's Net Price Calculator.</strong> Every college that takes federal student aid must post one on its website. Search the college's site for "net price calculator" and enter your family's information with a parent.</li>
+<li><strong>The College Scorecard.</strong> <a href="https://collegescorecard.ed.gov/" data-zsa-spy-external>collegescorecard.ed.gov</a> shows each college's average net price and how it changes with family income.</li>
+<li><strong>Your FAFSA and aid offer.</strong> File the FAFSA at <a href="https://studentaid.gov/h/apply-for-aid/fafsa" data-zsa-spy-external>studentaid.gov</a>. After you are admitted, each college sends a financial aid offer (award letter) with your real grants, scholarships, loans and work-study. Use those numbers here.</li>
+</ul>
+<p class="zsa-panel"><strong>These results are estimates, not offers.</strong> Costs, aid amounts and rules change every year, and renewable awards often have rules to keep them, such as a minimum GPA. Confirm every number with each college's financial aid office.</p>
+</section>
+<p class="zsa-sr-only" id="zsa-spy-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="sticker-price-vs-your-price" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Compara el precio de lista de hasta cuatro universidades con lo que de verdad pagarías después de las becas. Los préstamos y el estudio y trabajo se muestran aparte, porque no bajan el precio.">Compare up to four colleges' sticker prices with what you would really pay after grants and scholarships. Loans and work-study are shown apart, because they do not lower the price.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="ahs-paying"><a href="https://zornscience.org/students/after-high-school/paying-for-college/" data-zsa-es-href="https://zornscience.org/es/students/after-high-school/paying-for-college/" data-zsa-es="Ayuda financiera para la universidad">Paying for College</a><span data-zsa-lesson-course data-zsa-es="Estudiantes">Students</span></li><li data-zsa-lesson="ahs-hub"><a href="https://zornscience.org/students/after-high-school/" data-zsa-es-href="https://zornscience.org/es/students/after-high-school/" data-zsa-es="Después de la preparatoria">After High School</a><span data-zsa-lesson-course data-zsa-es="Estudiantes">Students</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><span>No account needed. Nothing you type leaves this page or is saved.</span><a href="../">All activities</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="zsa-back" id="zsa-spy-back" href="https://zornscience.org/students/after-high-school/paying-for-college/" hidden>← Back to the lesson</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+body{margin:0;background:#fff}.zsa-ek{max-width:1200px}.zsa-ek-tabs,.zsa-ek-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.zsa-ek-tabs [aria-selected=true]{background:var(--zsa-navy);color:#fff}.zsa-ek-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:20px}.zsa-ek .zsa-card{min-width:0}.zsa-ek h2{font-size:1.6rem;margin:0 0 16px}.zsa-ek h3{font-size:1.2rem}.zsa-ek label{display:block;margin:12px 0 5px;font-size:16px}.zsa-ek input[type=text],.zsa-ek input[type=number],.zsa-ek select,.zsa-ek textarea{width:100%;max-width:100%;padding:9px;border:1px solid #64748b;border-radius:8px;min-height:44px;background:white;color:#334155}.zsa-ek input[type=range]{width:100%;min-height:44px}.zsa-ek-note{font-size:16px;color:#475569}.zsa-ek-equation{font-size:1.15rem;color:#0b2a5b;overflow-wrap:anywhere}.zsa-ek-left-out{color:#475569;background:#f1f5f9;padding:4px}.zsa-ek-readout{background:#eef4ff;border-left:4px solid #1d4ed8;padding:12px;margin:12px 0;overflow-wrap:anywhere}.zsa-ek-scroll{overflow:auto;max-width:100%}.zsa-ek table{border-collapse:collapse;width:100%;font-size:16px}.zsa-ek th,.zsa-ek td{padding:9px;text-align:left;border-bottom:1px solid #cbd5e1;min-width:90px}.zsa-ek caption{text-align:left;color:#0b2a5b;padding:8px 0}.zsa-ek td input{min-width:90px}.zsa-ek svg{width:100%;display:block;height:auto}.zsa-ek svg text{font-family:var(--zsa-font);font-size:13px;fill:#334155}.zsa-ek .zsa-btn{white-space:normal;overflow-wrap:anywhere}.zsa-ek-rate{height:18px;background:#dbeafe;min-width:1px}.zsa-ek-rate.reverse{background:#7e22ce}.zsa-ek-bar-track{background:#f1f5f9;width:100%;height:18px}.zsa-ek-good{color:#166534}.zsa-ek-caution{color:#9a3412}.zsa-ek-check{display:flex!important;align-items:center;gap:8px}.zsa-ek-check input{min-width:20px;min-height:24px}.zsa-ek-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}.zsa-ek small{font-size:14px}.zsa-ek-status{min-height:2em}.zsa-ek fieldset{min-width:0;border:1px solid #cbd5e1;border-radius:8px;margin:16px 0;padding:12px}.zsa-ek :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}@media(max-width:760px){.zsa-ek-layout,.zsa-ek-compare{grid-template-columns:1fr}.zsa-ek-tabs .zsa-btn{flex:1 1 140px}.zsa-ek{padding:16px 12px}.zsa-ek .zsa-card{padding:12px}}@media(prefers-reduced-motion:reduce){.zsa-ek *{animation:none!important;transition:none!important}}
+
+.zsa-ek-tabs .zsa-btn[aria-selected=true]:hover{background:var(--zsa-navy);color:white}
+
+.zsa-ek-layout{align-items:start}.zsa-ek-scroll{max-height:420px}
+
+.zsa-ek-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0;font-size:16px}.zsa-ek-legend>span{display:inline-flex;align-items:center;gap:8px}.zsa-ek svg.zsa-ek-swatch{display:inline-block;width:32px;height:12px;flex:none}.zsa-ek-cell-expression,.zsa-ek-cell-value{display:block}.zsa-ek-cell-value{margin-top:6px;color:#475569}.zsa-ek-solve{border-top:1px solid #cbd5e1;margin-top:20px;padding-top:20px}.zsa-ek-shortcut{background:#eef4ff;padding:8px 12px;margin:16px 0;font-size:16px}.zsa-ek sub{font-size:.75em}
+
+/* Lab bench (1.1.0): the reaction vessel and the Q vs K balance, in the dark bench look of the other virtual labs. */
+.zsa-ek-bench{background:#183448;border:1px solid #274a60;border-radius:12px;overflow:hidden;margin:0 0 24px;color:#d5e5ee;box-shadow:inset 0 1px 0 #ffffff12}
+.zsa-ek-bench-top,.zsa-ek-bench-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:10px 16px}
+.zsa-ek-bench-top{background:#213e52;min-height:60px}
+.zsa-ek-bench-caption{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#c3d8e4}
+.zsa-ek .zsa-ek-bench-motion{background:#183448;color:#eef6fb;border-color:#7d9db0;padding:8px 14px;min-height:44px;font-size:15px}
+.zsa-ek .zsa-ek-bench-motion:hover:not(:disabled){background:#2b5068;color:#fff}
+.zsa-ek-bench-stage{display:flex;flex-wrap:wrap;background:radial-gradient(ellipse at 40% 45%,#25485f,#163246 72%)}
+.zsa-ek-bench figure{margin:0;padding:14px 16px;min-width:0}
+.zsa-ek-bench-vessel{flex:4 1 300px}
+.zsa-ek-bench-balance{flex:2 1 230px;border-left:1px solid #2f5269}
+.zsa-ek .zsa-ek-bench svg text{fill:#d5e5ee;font-size:14px}
+.zsa-ek .zsa-ek-bench svg .zsa-ek-bench-title{font-size:15px;font-weight:600;fill:#eef6fb}
+.zsa-ek .zsa-ek-bench svg .zsa-ek-bench-weight{font-size:16px;font-weight:700;fill:#0b1f2e}
+.zsa-ek .zsa-ek-bench svg .zsa-ek-bench-value{font-size:14px;font-weight:600;fill:#eef6fb}
+.zsa-ek .zsa-ek-bench svg .zsa-ek-bench-side{font-size:13px;fill:#c3d8e4}
+.zsa-ek .zsa-ek-bench svg .zsa-ek-bench-mystery{font-size:34px;font-weight:700;fill:#ffd27a}
+.zsa-ek .zsa-ek-bench svg .zsa-ek-bench-solid{font-size:13px;fill:#f0ebe0}
+.zsa-ek-bench-key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;font-size:15px;color:#e3eef4}
+.zsa-ek-bench-key li{display:inline-flex;align-items:center;gap:6px}
+.zsa-ek svg.zsa-ek-bench-mark{width:20px;height:20px;flex:none}
+.zsa-ek-bench-verdict{margin:6px 0 4px;font-size:16px;font-weight:600;color:#fff;min-height:1.5em}
+.zsa-ek-bench-note{margin:0;font-size:14px;color:#c3d8e4}
+.zsa-ek-bench-bottom{background:#122636;border-top:1px solid #395364;font-size:14px;color:#c3d8e4;min-height:44px}
+.zsa-ek-bench-status{color:#b8f0d2;font-weight:600}
+@media(max-width:560px){.zsa-ek-bench-balance{border-left:0;border-top:1px solid #2f5269}.zsa-ek-bench figure{padding:10px}.zsa-ek-bench-caption{font-size:12px}}
+@media(forced-colors:active){.zsa-ek-bench{border:1px solid CanvasText}}
+@media print{.zsa-ek-bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}.zsa-ek-bench-motion{display:none}}
+.zsa-ek .zsa-ek-bench-motion[hidden]{display:none}

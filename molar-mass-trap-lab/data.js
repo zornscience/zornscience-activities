@@ -1,0 +1,351 @@
+(function () {
+  "use strict";
+
+  const copy = {
+    title: "The Molar Mass Trap Lab",
+    es: {
+      "The Molar Mass Trap Lab": "Laboratorio virtual de la trampa de la masa molar",
+      "ZornScience home": "Inicio de ZornScience",
+      "Activity tools": "Herramientas de la actividad",
+      "Instructions": "Instrucciones",
+      "Share": "Compartir",
+      "Lab stations": "Estaciones del laboratorio",
+      "Test 1": "Prueba 1",
+      "Test 2": "Prueba 2",
+      "Test 3": "Prueba 3",
+      "Bead or spread?": "¿Gota alta o charco plano?",
+      "Steel shot race": "Carrera del perdigón de acero",
+      "Mix or layer?": "¿Se mezclan o forman capas?",
+      "Cohesion on wax paper": "Cohesión en papel encerado",
+      "Simulated dimensions": "Dimensiones simuladas",
+      "Add 3 drops of water to one spot in box W.": "Agrega 3 gotas de agua en el mismo punto de la casilla W.",
+      "Dropper bottles": "Frascos goteros",
+      "Water": "Agua",
+      "Glycerin": "Glicerina",
+      "Mineral oil": "Aceite mineral",
+      "Wax paper": "Papel encerado",
+      "Wax-paper square": "Cuadrado de papel encerado",
+      "A 15 cm by 15 cm square with a box for each liquid. The selected box is outlined.": "Un cuadrado de 15 cm por 15 cm con una casilla para cada líquido. La casilla seleccionada tiene un contorno.",
+      "Puddle close-up and millimeter ruler": "Acercamiento del charco y regla milimetrada",
+      "The top view uses the same scale as the ruler, which moves left and right. The eye-level view is enlarged 2 times, and its fixed upright ruler measures height in millimeters.": "La vista desde arriba usa la misma escala que la regla, que se mueve a la izquierda y a la derecha. La vista lateral está ampliada 2 veces, y su regla vertical fija mide la altura en milímetros.",
+      "Enlarged 2×": "Ampliada 2×",
+      "Top view": "Vista desde arriba",
+      "Eye-level view": "Vista lateral",
+      "Add a drop": "Agregar una gota",
+      "Reset sample": "Reiniciar muestra",
+      "Ruler position": "Posición de la regla",
+      "Drag the ruler or use the arrow keys on the slider.": "Arrastra la regla o usa las flechas del control deslizante.",
+      "Read edges": "Leer los bordes",
+      "Steel shot equipment": "Equipo de la prueba con perdigones",
+      "Mixing rack": "Gradilla de mezclas",
+      "Simulated mixtures": "Mezclas simuladas",
+      "Mixing tube close-up": "Acercamiento del tubo de mezcla",
+      "A test tube against a light and dark card, a graduated transfer pipette, and a labeled waste beaker. Use Read layers to describe what is in the tube.": "Un tubo de ensayo frente a una tarjeta clara y oscura, una pipeta de transferencia graduada y un vaso de precipitados para residuos. Usa Leer las capas para conocer lo que se ve en el tubo.",
+      "Surface": "Superficie",
+      "Mixture waste": "Residuos de mezclas",
+      "Graduated transfer pipettes": "Pipetas de transferencia graduadas",
+      "Liquid in pipette": "Líquido en la pipeta",
+      "Choose liquid": "Elige el líquido",
+      "Add stopper": "Poner el tapón",
+      "Gently invert": "Invertir con cuidado",
+      "Advance to 60 s": "Avanzar a 60 s",
+      "Read layers": "Leer las capas",
+      "Empty tube": "Vaciar el tubo",
+      "Pour into waste": "Verter en el vaso de residuos",
+      "Tube": "Tubo",
+      "Tube {number}": "Tubo {number}",
+      "Total in selected tube": "Volumen total en el tubo seleccionado",
+      "total": "en total",
+      "Completed inversions": "Inversiones realizadas",
+      "{count} / 5 inversions": "{count} / 5 inversiones",
+      "Settling time": "Tiempo de reposo",
+      "{volume} · Settling": "{volume} · En reposo",
+      "Gently invert the stoppered tube five times.": "Invierte con cuidado el tubo tapado cinco veces.",
+      "Watch the liquids move as you invert the tube.": "Observa cómo se mueven los líquidos al invertir el tubo.",
+      "Five inversions complete. The tube is going back upright in the rack.": "Ya completaste cinco inversiones. El tubo vuelve a quedar en vertical en la gradilla.",
+      "Let the tube stand for 60 s, or advance time.": "Deja reposar el tubo 60 s o adelanta el tiempo.",
+      "Count the layers below the curved surface. Record where the dye went.": "Cuenta las capas debajo de la superficie curva. Anota dónde quedó el colorante.",
+      "Tube {number} is empty. Its contents are in the waste beaker.": "El tubo {number} está vacío. Su contenido está en el vaso de residuos.",
+      "blue": "azul",
+      "red": "roja",
+      "clear": "transparente",
+      "Before inversion, a {upper} band sits above a {lower} band.": "Antes de invertir el tubo, hay una franja {upper} sobre una franja {lower}.",
+      "Streaks are visible in the tube. Read the settled layers after five inversions and 60 s upright.": "Se ven vetas en el tubo. Lee las capas después de cinco inversiones y 60 s de reposo en vertical.",
+      "The tint is becoming more even as the streaks fade.": "El color se vuelve más uniforme a medida que desaparecen las vetas.",
+      "The boundary between the bands is becoming clearer as the streaks fade.": "El límite entre las franjas se distingue mejor a medida que desaparecen las vetas.",
+      "One uniform blue-tinted layer.": "Una sola capa de color azul uniforme.",
+      "One uniform red-tinted layer.": "Una sola capa de color rojo uniforme.",
+      "Simulated times": "Tiempos simulados",
+      "Sealed tubes": "Tubos sellados",
+      "Sealed tube rack": "Gradilla de tubos sellados",
+      "Four matching tubes, labeled W, G, O and M, with equal fill heights and a small air gap.": "Cuatro tubos iguales, W, G, O y M, llenos a la misma altura y con un pequeño espacio de aire.",
+      "Close-up": "Acercamiento",
+      "Stopper": "Tapón",
+      "Bottom": "Fondo",
+      "Tilt tube": "Inclinar tubo",
+      "Turn upright": "Poner en vertical",
+      "Resume trial": "Reanudar ensayo",
+      "Replay fall": "Ver repetición",
+      "Reset tube": "Reiniciar tubo",
+      "Stopwatch": "Cronómetro",
+      "Stopwatch reading": "Lectura del cronómetro",
+      "Choose a sealed tube. Tilt it to move the shot to the stopper.": "Elige un tubo sellado. Inclínalo para llevar el perdigón al tapón.",
+      "The shot times are simulated for one set of sealed tubes at room temperature. The same shot and travel distance are used in each tube. Density and drag also affect the fall time.": "Los tiempos de caída son simulados para un juego de tubos sellados a temperatura ambiente. El tamaño del perdigón y la distancia que recorre son iguales en cada tubo. La densidad y el arrastre también afectan el tiempo de caída.",
+      "Timing": "En marcha",
+      "Paused": "En pausa",
+      "Trial paused. Resume when you are ready.": "El ensayo está en pausa. Reanúdalo cuando quieras.",
+      "The shot is moving toward the stopper.": "El perdigón se mueve hacia el tapón.",
+      "The shot is at the stopper. Turn the tube upright.": "El perdigón está junto al tapón. Pon el tubo en vertical.",
+      "Watch for the shot to leave the stopper.": "Observa cuándo sale el perdigón del tapón.",
+      "The shot left the stopper. The stopwatch is running.": "El perdigón salió del tapón. El cronómetro está en marcha.",
+      "Replay. The shot leaves the stopper. Watch for first contact.": "Repetición. El perdigón sale del tapón. Observa cuándo toca el fondo.",
+      "Replay complete. First contact came {seconds} s after departure.": "Repetición completa. El perdigón tocó el fondo {seconds} s después de salir del tapón.",
+      "Slow-motion replay. Watch for departure and first contact.": "Repetición en cámara lenta. Observa la salida y el primer contacto.",
+      "Slow-motion replay complete. The original fall took {seconds} s.": "Terminó la repetición en cámara lenta. La caída original duró {seconds} s.",
+      "Slow-motion replay complete. The original fall took less than 0.5 s.": "Terminó la repetición en cámara lenta. La caída original duró menos de 0.5 s.",
+      "Replay complete. First contact came less than 0.5 s after departure.": "Repetición completa. El perdigón tocó el fondo menos de 0.5 s después de salir del tapón.",
+      "Tilt the selected tube to bring the shot to the stopper.": "Inclina el tubo seleccionado para llevar el perdigón al tapón.",
+      "Add a stopper. Gently invert five times. The tube goes back upright on its own and the stopwatch starts.": "Pon el tapón. Invierte el tubo con cuidado cinco veces. El tubo vuelve solo a quedar en vertical y el cronómetro arranca.",
+      "Let it stand until the stopwatch reads 1:00, or advance time. Count the liquid layers below the curved surface. Use Read layers to hear or see the bands.": "Déjalo reposar hasta que el cronómetro marque 1:00 o adelanta el tiempo. Cuenta las capas de líquido debajo de la superficie curva. Usa Leer las capas para escuchar o leer la descripción.",
+      "Record the number of layers and where the dye went. Pour the mixture into the waste beaker and repeat with the other tubes.": "Anota cuántas capas hay y dónde quedó el colorante. Vierte la mezcla en el vaso de residuos y repite con los otros tubos.",
+      "No": "No",
+      "Liquid": "Líquido",
+      "Choose": "Elige",
+      "Steel shot": "Perdigón de acero",
+      "Start fresh": "Empezar de nuevo",
+      "About this simulation": "Acerca de esta simulación",
+      "Each sample uses about 0.15 mL on the same wax paper. The puddle dimensions are simulated. Wetting depends on cohesion within the liquid and adhesion to the wax. A diameter describes spreading on this surface.": "Cada muestra usa alrededor de 0.15 mL sobre el mismo papel encerado. Las dimensiones de los charcos son simuladas. La humectación depende de la cohesión dentro del líquido y de la adhesión a la cera. El diámetro indica cuánto se extiende el líquido en esta superficie.",
+      "All activities": "Todas las actividades",
+      "Wax-paper investigation": "Investigación con papel encerado",
+      "Close instructions": "Cerrar instrucciones",
+      "Choose W, G, O or M. Add three drops into one spot in its box.": "Elige W, G, O o M. Agrega tres gotas en el mismo punto de su casilla.",
+      "Move the ruler so its zero mark lines up with the left edge. Read the right edge in mm. Use Read edges to hear or see both readings.": "Mueve la regla hasta alinear el cero con el borde izquierdo. Lee el borde derecho en mm. Usa Leer los bordes para escuchar o ver las dos lecturas.",
+      "Read the height on the upright ruler in the eye-level view. The dashed line marks the top of the puddle.": "Lee la altura en la regla vertical de la vista lateral. La línea punteada marca la parte más alta del charco.",
+      "Share this activity": "Compartir esta actividad",
+      "Close share options": "Cerrar opciones para compartir",
+      "Each link opens a fresh lab bench.": "Cada enlace abre un laboratorio nuevo.",
+      "Activity link": "Enlace de la actividad",
+      "Copy link": "Copiar enlace",
+      "Link copied.": "Enlace copiado.",
+      "Select and copy the link using your device's copy command.": "Selecciona y copia el enlace con el comando de tu dispositivo.",
+      "Record the diameter and sketch the side view on your lab worksheet. Repeat for all four liquids.": "Anota el diámetro y dibuja la vista lateral en tu hoja de trabajo del laboratorio. Repite con los cuatro líquidos.",
+      "This resets all three stations and starts the lab over.": "Esto reinicia las tres estaciones y empieza el laboratorio de nuevo.",
+      "Reset all stations": "Reiniciar todas las estaciones",
+      "Starts when the shot leaves the stopper. Stops when it first touches the bottom.": "Arranca cuando el perdigón sale del tapón. Se detiene cuando toca el fondo por primera vez.",
+      "Turn the tube upright. The stopwatch starts when the shot leaves the stopper and stops when it first touches the bottom.": "Pon el tubo en vertical. El cronómetro arranca cuando el perdigón sale del tapón y se detiene cuando toca el fondo por primera vez.",
+      "Record two trials on your lab worksheet and find the average in seconds. A fall faster than 0.5 s reads less than 0.5 s.": "Anota dos ensayos en tu hoja de trabajo del laboratorio y calcula el promedio en segundos. Una caída de menos de 0.5 s se lee como menos de 0.5 s.",
+      "Intro": "Introducción",
+      "Meet the four liquids": "Conoce los cuatro líquidos",
+      "Water is the lightest molecule in this lab at 18 g/mol. Mineral oil molecules are more than 15 times heavier. If molar mass were all that mattered, water would lose every test. Find out where water wins, where it loses, and which intermolecular forces explain each result.": "El agua es la molécula más ligera de este laboratorio, con 18 g/mol. Las moléculas del aceite mineral son más de 15 veces más pesadas. Si solo importara la masa molar, el agua perdería en todas las pruebas. Descubre en qué gana el agua, en qué pierde y qué fuerzas intermoleculares explican cada resultado.",
+      "Tinted blue": "Teñida de azul",
+      "Tinted red": "Teñido de rojo",
+      "Clear": "Transparente",
+      "Formula": "Fórmula",
+      "Molar mass": "Masa molar",
+      "Mixture of long alkanes": "Mezcla de alcanos largos",
+      "to": "a",
+      "Roughly 300 g/mol or more": "Aproximadamente 300 g/mol o más",
+      "Each bar shows molar mass on the same scale. Mineral oil molecules are the heaviest, so its bar is full.": "Cada barra muestra la masa molar en la misma escala. Las moléculas del aceite mineral son las más pesadas, así que su barra está llena.",
+      "Test 1 checks how each liquid beads or spreads on wax paper. Test 2 times a steel shot falling through each liquid. Test 3 mixes pairs of liquids to see if they form layers.": "En la prueba 1 observas si cada líquido forma una gota alta o se extiende sobre el papel encerado. En la prueba 2 mides cuánto tarda un perdigón de acero en caer por cada líquido. En la prueba 3 mezclas pares de líquidos para ver si forman capas.",
+      "Start the lab": "Empezar el laboratorio",
+      "Lewis structure of water. An oxygen atom bonds to two hydrogen atoms and has two lone pairs.": "Estructura de Lewis del agua. Un átomo de oxígeno se une a dos átomos de hidrógeno y tiene dos pares libres.",
+      "Lewis structure of glycerin. A chain of three carbon atoms. Each carbon bonds to one OH group, and each oxygen has two lone pairs.": "Estructura de Lewis de la glicerina. Una cadena de tres átomos de carbono. Cada carbono se une a un grupo OH y cada oxígeno tiene dos pares libres.",
+      "Lewis structure of 1-octanol. A chain of eight carbon atoms with an OH group at one end. The oxygen has two lone pairs.": "Estructura de Lewis del 1-octanol. Una cadena de ocho átomos de carbono con un grupo OH en un extremo. El oxígeno tiene dos pares libres.",
+      "Lewis structure of a mineral oil molecule. A chain of carbon atoms, each bonded to hydrogen atoms, with a hydrogen atom at each end. The CH2 unit in brackets repeats n times, about 13 to 38, so each molecule has 15 to 40 carbon atoms.": "Estructura de Lewis de una molécula de aceite mineral. Una cadena de átomos de carbono, cada uno unido a átomos de hidrógeno, con un átomo de hidrógeno en cada extremo. La unidad CH2 entre corchetes se repite n veces, de 13 a 38 aproximadamente, así que cada molécula tiene de 15 a 40 átomos de carbono.",
+      "The puddle is settling for 30 s.": "El charco está reposando 30 s.",
+      "Watch the puddle settle until the stopwatch reads 0:30. Look from above and at eye level.": "Observa cómo reposa el charco hasta que el cronómetro marque 0:30. Míralo desde arriba y de lado.",
+      "The selected sealed tube in close-up. The stopper and bottom are marked.": "Acercamiento del tubo sellado. El tapón y el fondo están marcados.",
+      "The shot touched the bottom. Record the time on your lab worksheet, then tilt the tube for another trial.": "El perdigón tocó el fondo. Anota el tiempo en tu hoja de trabajo del laboratorio y luego inclina el tubo para otro ensayo.",
+      "Tilt the tube again to return the shot to the stopper for another trial.": "Vuelve a inclinar el tubo para regresar el perdigón al tapón y hacer otro ensayo.",
+      "The pipette adds 1.0 mL of each liquid, except 0.5 mL of 1-octanol.": "La pipeta agrega 1.0 mL de cada líquido, excepto 0.5 mL de 1-octanol.",
+      "Dispense liquid": "Agregar líquido",
+      "Choose a liquid for the pipette. Each tube takes two portions.": "Elige un líquido para la pipeta. Cada tubo lleva dos porciones.",
+      "The pipette is adding the liquid.": "La pipeta está agregando el líquido.",
+      "Both portions are in the tube. Add a stopper.": "Ya están las dos porciones en el tubo. Pon el tapón.",
+      "Empty": "Vacío",
+      "A {upper} band above a {lower} band.": "Una franja {upper} sobre una franja {lower}.",
+      "A smaller {upper} band above a {lower} band.": "Una franja {upper} más pequeña sobre una franja {lower}.",
+      "A {upper} band above a smaller {lower} band.": "Una franja {upper} sobre una franja {lower} más pequeña.",
+      "1-octanol: the pipette adds only 0.5 mL.": "1-octanol: la pipeta agrega solo 0.5 mL.",
+      "Stand time": "Tiempo de reposo",
+      "Getting started": "Para empezar",
+      "Compare the four liquids. Look at each Lewis structure and molar mass.": "Compara los cuatro líquidos. Observa la estructura de Lewis y la masa molar de cada uno.",
+      "Make your predictions on your lab worksheet.": "Escribe tus predicciones en tu hoja de trabajo del laboratorio.",
+      "Choose Start the lab to open the three tests. Use Intro to come back to this page.": "Elige Empezar el laboratorio para abrir las tres pruebas. Usa Introducción para volver a esta página.",
+      "The unit in brackets repeats about 13 to 38 times, so the chain has 15 to 40 carbons.": "La unidad entre corchetes se repite de 13 a 38 veces aproximadamente, así que la cadena tiene de 15 a 40 carbonos.",
+      "One uniform clear layer.": "Una sola capa transparente uniforme.",
+      "Choose any numbered tube. Use the pipette to add two liquids. It adds 1.0 mL of each liquid, except 0.5 mL of 1-octanol. Your lab worksheet lists the pairs to test.": "Elige cualquier tubo numerado. Usa la pipeta para agregar dos líquidos. Agrega 1.0 mL de cada líquido, excepto 0.5 mL de 1-octanol. Tu hoja de trabajo del laboratorio indica qué pares probar.",
+      "The mixing rack shows approximate layer volumes for any two liquids. The pipette adds 0.5 mL of 1-octanol, as on the lab worksheet, and 1.0 mL of the other liquids. The dyes help you see where the liquids went. Two visible layers can still contain a small amount of each other. Glycerin and 1-octanol are not paired in the classroom lab. The simulation shows them as two layers because they barely dissolve in each other.": "La gradilla de mezclas muestra volúmenes aproximados de las capas para cualquier par de líquidos. La pipeta agrega 0.5 mL de 1-octanol, como en la hoja de trabajo del laboratorio, y 1.0 mL de los demás líquidos. Los colorantes te ayudan a ver dónde quedó cada líquido. Dos capas visibles todavía pueden contener un poco del otro líquido. La glicerina y el 1-octanol no se combinan en el laboratorio del salón. La simulación los muestra en dos capas porque casi no se disuelven entre sí.",
+      "The clocks run faster than real time. The 30 s wax-paper settling takes about 2.5 s, and the 60 s mixing stand takes 10 s.": "Los relojes avanzan más rápido que el tiempo real. Los 30 s de reposo en el papel encerado duran unos 2.5 s, y los 60 s de reposo de la mezcla duran 10 s.",
+      "Start fresh?": "¿Empezar de nuevo?",
+      "Close restart dialog": "Cerrar el cuadro para empezar de nuevo",
+      "Cancel": "Cancelar",
+      "Add 3 drops to one spot in box {code}.": "Agrega 3 gotas en el mismo punto de la casilla {code}.",
+      "The drop is falling into box {code}.": "La gota está cayendo en la casilla {code}.",
+      "Align zero with the left edge. Read the right edge in mm. Read the height on the upright ruler and record the side view.": "Alinea el cero con el borde izquierdo. Lee el borde derecho en mm. Lee la altura en la regla vertical y registra la vista lateral.",
+      "{count} / 3 drops · {volume} mL": "{count} / 3 gotas · {volume} mL",
+      "Zero {distance} mm left of center": "Cero a {distance} mm a la izquierda del centro",
+      "Zero {distance} mm right of center": "Cero a {distance} mm a la derecha del centro",
+      "Zero at center": "Cero en el centro",
+      "Left edge {left} mm. Right edge {right} mm. Side-view height about {height} mm.": "Borde izquierdo {left} mm. Borde derecho {right} mm. Altura aproximada en la vista lateral {height} mm.",
+      // Lab check: the shared labels, word for word as in the other lab checks
+      "Lab check": "Comprobación del laboratorio",
+      "Question {current} of {total}": "Pregunta {current} de {total}",
+      "Set up the lab": "Preparar el laboratorio",
+      "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+      "Check": "Comprobar",
+      "Show me": "Muéstrame",
+      "Previous": "Anterior",
+      "Next": "Siguiente",
+      "Start over": "Empezar de nuevo",
+      "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+      "Correct answer": "Respuesta correcta",
+      "Correct. {explanation}": "Correcto. {explanation}",
+      "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+      "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+      "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+      "Completion code": "Código de finalización",
+      "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+      // Lab check, question 1
+      "Water on wax paper": "Agua en papel encerado",
+      "Press Add a drop 3 times for box W. When the Settling time reads 0:30, move the ruler so its zero lines up with the left edge of the puddle, then press Read edges. What is the diameter of the water puddle?":
+        "Presiona Agregar una gota 3 veces para la casilla W. Cuando el Tiempo de reposo marque 0:30, mueve la regla hasta alinear su cero con el borde izquierdo del charco y luego presiona Leer los bordes. ¿Cuál es el diámetro del charco de agua?",
+      "That is half the puddle, from the center to one edge. The diameter goes all the way across, from the left edge to the right edge.":
+        "Esa es la mitad del charco, del centro a un borde. El diámetro atraviesa todo el charco, del borde izquierdo al borde derecho.",
+      "That reading has the ruler's zero away from the left edge. Move the ruler until zero lines up with the left edge, then read the right edge.":
+        "En esa lectura el cero de la regla no está en el borde izquierdo. Mueve la regla hasta alinear el cero con el borde izquierdo y luego lee el borde derecho.",
+      "That is the height in the eye-level view. The diameter is the width across the top view.":
+        "Esa es la altura en la vista lateral. El diámetro es el ancho en la vista desde arriba.",
+      "With zero on the left edge, the right edge reads {right} mm, so the water puddle is {right} mm across and about {height} mm tall. Water molecules are small, but each one forms hydrogen bonds with its neighbors. This strong cohesion pulls the water into a tall bead on the wax.":
+        "Con el cero en el borde izquierdo, el borde derecho marca {right} mm, así que el charco de agua mide {right} mm de ancho y unos {height} mm de alto. Las moléculas de agua son pequeñas, pero cada una forma puentes de hidrógeno con sus vecinas. Esta cohesión fuerte junta el agua en una gota alta sobre la cera.",
+      // Lab check, question 2
+      "Mineral oil on wax paper": "Aceite mineral en papel encerado",
+      "Mineral oil molecules are more than 15 times heavier than water molecules. Add 3 drops to box M and wait until the Settling time reads 0:30. How tall is the puddle? Read the upright ruler in the eye-level view, or press Read edges.":
+        "Las moléculas del aceite mineral son más de 15 veces más pesadas que las del agua. Agrega 3 gotas en la casilla M y espera a que el Tiempo de reposo marque 0:30. ¿Qué altura tiene el charco? Lee la regla vertical de la vista lateral o presiona Leer los bordes.",
+      "The eye-level view is enlarged 2 times, so the drawing is twice as tall as the puddle. Read the upright ruler beside it, which shows real millimeters, or press Read edges.":
+        "La vista lateral está ampliada 2 veces, así que el dibujo es el doble de alto que el charco. Lee la regla vertical que está a su lado, que marca milímetros reales, o presiona Leer los bordes.",
+      "About {water} mm is the height of the water bead. Read the height of the mineral oil puddle in box M.":
+        "Unos {water} mm es la altura de la gota de agua. Lee la altura del charco de aceite mineral en la casilla M.",
+      "That is the width across the top view. The height is in the eye-level view.":
+        "Ese es el ancho en la vista desde arriba. La altura está en la vista lateral.",
+      "The mineral oil puddle is about {right} mm tall and {diameter} mm across, much flatter than the {water} mm water bead, even though its molecules are much heavier. Mineral oil molecules are nonpolar and attract each other only by London dispersion forces. They are also attracted to the nonpolar wax, so the oil spreads out. Molar mass alone does not predict cohesion.":
+        "El charco de aceite mineral mide unos {right} mm de alto y {diameter} mm de ancho, mucho más plano que la gota de agua de {water} mm, aunque sus moléculas son mucho más pesadas. Las moléculas del aceite mineral son no polares y se atraen solo por fuerzas de dispersión de London. También son atraídas por la cera, que es no polar, así que el aceite se extiende. La masa molar por sí sola no predice la cohesión.",
+      // Lab check, question 3
+      "The steel shot race": "La carrera del perdigón de acero",
+      "Time one fall in each tube: choose the tube, press Tilt tube, then Turn upright, and read the Stopwatch when the shot touches the bottom. Which tube has the longest fall time?":
+        "Mide una caída en cada tubo: elige el tubo, presiona Inclinar tubo y luego Poner en vertical, y lee el Cronómetro cuando el perdigón toque el fondo. ¿En qué tubo es más largo el tiempo de caída?",
+      "Mineral oil does have the heaviest molecules, but molar mass alone does not decide how fast the shot falls. Compare all four Stopwatch readings.":
+        "El aceite mineral sí tiene las moléculas más pesadas, pero la masa molar por sí sola no decide qué tan rápido cae el perdigón. Compara las cuatro lecturas del Cronómetro.",
+      "1-octanol molecules are heavier than glycerin and water molecules, but compare the Stopwatch readings, not the molar masses. Time the shot in every tube.":
+        "Las moléculas del 1-octanol son más pesadas que las de la glicerina y el agua, pero compara las lecturas del Cronómetro, no las masas molares. Mide la caída en todos los tubos.",
+      "That is the shortest time, the fastest fall. A liquid that holds the shot back more gives a longer time. Look for the largest Stopwatch reading.":
+        "Ese es el tiempo más corto, la caída más rápida. Un líquido que frena más al perdigón da un tiempo más largo. Busca la lectura más grande del Cronómetro.",
+      "The Stopwatch reads {G} in glycerin, {M} in mineral oil, {O} in 1-octanol and {W} in water. Glycerin has three O-H groups, so each molecule forms many hydrogen bonds with its neighbors. That makes glycerin very viscous, more viscous than mineral oil, whose molecules are about three times heavier but attract each other only by London dispersion forces.":
+        "El Cronómetro marca {G} en la glicerina, {M} en el aceite mineral, {O} en el 1-octanol y {W} en el agua. La glicerina tiene tres grupos O-H, así que cada molécula forma muchos puentes de hidrógeno con sus vecinas. Por eso la glicerina es muy viscosa, más viscosa que el aceite mineral, cuyas moléculas son unas tres veces más pesadas pero se atraen solo por fuerzas de dispersión de London.",
+      // Lab check, question 4
+      "Water and glycerin": "Agua y glicerina",
+      "In tube 1, choose W Water in the pipette and press Dispense liquid. Do the same with G Glycerin. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?":
+        "En el tubo 1, elige W Agua en la pipeta y presiona Agregar líquido. Haz lo mismo con G Glicerina. Presiona Poner el tapón, presiona Invertir con cuidado 5 veces y luego presiona Avanzar a 60 s. ¿Qué indica Leer las capas?",
+      "That is the reading before you invert the tube. Invert it 5 times and let it stand for 60 s, then press Read layers.":
+        "Esa es la lectura antes de invertir el tubo. Inviértelo 5 veces, déjalo reposar 60 s y luego presiona Leer las capas.",
+      "That reading comes before the tube has stood for 60 s. Press Advance to 60 s, or wait until the stopwatch reads 1:00, then press Read layers.":
+        "Esa lectura es de antes de que el tubo repose 60 s. Presiona Avanzar a 60 s o espera a que el cronómetro marque 1:00, y luego presiona Leer las capas.",
+      "That is how the two liquids sit when they are first added. Read the layers after 5 inversions and 60 s upright.":
+        "Así quedan los dos líquidos cuando apenas los agregas. Lee las capas después de 5 inversiones y 60 s de reposo en vertical.",
+      "Water and glycerin form one layer, and the blue dye spreads through all of it. Both liquids have O-H groups and form hydrogen bonds, so their molecules attract each other about as well as they attract their own kind. Like dissolves like.":
+        "El agua y la glicerina forman una sola capa, y el colorante azul se reparte en toda ella. Los dos líquidos tienen grupos O-H y forman puentes de hidrógeno, así que sus moléculas se atraen entre sí casi tanto como atraen a las de su mismo tipo. Lo semejante disuelve a lo semejante.",
+      // Lab check, question 5
+      "Water and 1-octanol": "Agua y 1-octanol",
+      "In tube 1, use the pipette to add W Water and O 1-octanol. It adds only 0.5 mL of 1-octanol. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?":
+        "En el tubo 1, usa la pipeta para agregar W Agua y O 1-octanol. La pipeta agrega solo 0.5 mL de 1-octanol. Presiona Poner el tapón, presiona Invertir con cuidado 5 veces y luego presiona Avanzar a 60 s. ¿Qué indica Leer las capas?",
+      "An O-H group alone does not decide whether two liquids mix. Invert the tube 5 times, advance to 60 s, then press Read layers.":
+        "Un grupo O-H por sí solo no decide si dos líquidos se mezclan. Invierte el tubo 5 veces, avanza a 60 s y luego presiona Leer las capas.",
+      "Heavier molecules do not make a liquid sink. The denser liquid sits below. Check which band Read layers names on top.":
+        "Que las moléculas sean más pesadas no hace que un líquido se hunda. El líquido más denso queda abajo. Revisa qué franja queda arriba según Leer las capas.",
+      "Look at the band sizes. The pipette adds 1.0 mL of water but only 0.5 mL of 1-octanol, so the bands are not the same size.":
+        "Fíjate en el tamaño de las franjas. La pipeta agrega 1.0 mL de agua, pero solo 0.5 mL de 1-octanol, así que las franjas no son del mismo tamaño.",
+      "Water and 1-octanol form two layers. Most of a 1-octanol molecule is a long nonpolar carbon chain, so it cannot join in water's hydrogen bonding, even with its one O-H group. The smaller clear 1-octanol band floats on the blue water because 1-octanol is less dense, even though its molecules are heavier.":
+        "El agua y el 1-octanol forman dos capas. Casi toda la molécula de 1-octanol es una cadena larga de carbonos, no polar, así que no puede unirse a los puentes de hidrógeno del agua, aunque tenga un grupo O-H. La franja transparente y más pequeña de 1-octanol flota sobre el agua azul porque el 1-octanol es menos denso, aunque sus moléculas son más pesadas."
+    }
+  };
+
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js) and the lab's
+  // own readouts: Read edges, the Stopwatch and Read layers. Nothing here is an answer. heaviest and alcohol name the
+  // liquids two wrong choices use (mineral oil has the heaviest molecules; 1-octanol is the heavier alcohol), and pair
+  // is the two liquids the student adds to the tube.
+  const check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "diameter", title: "Water on wax paper", setup: {station: "wax", liquid: "W"},
+        question: "Press Add a drop 3 times for box W. When the Settling time reads 0:30, move the ruler so its zero lines up with the left edge of the puddle, then press Read edges. What is the diameter of the water puddle?",
+        choices: [["right", "{right} mm", null], ["radius", "{radius} mm", "radius"], ["unaligned", "{unaligned} mm", "unaligned"], ["height", "{height} mm", "height"]],
+        feedback: {
+          radius: "That is half the puddle, from the center to one edge. The diameter goes all the way across, from the left edge to the right edge.",
+          unaligned: "That reading has the ruler's zero away from the left edge. Move the ruler until zero lines up with the left edge, then read the right edge.",
+          height: "That is the height in the eye-level view. The diameter is the width across the top view."
+        },
+        explanation: "With zero on the left edge, the right edge reads {right} mm, so the water puddle is {right} mm across and about {height} mm tall. Water molecules are small, but each one forms hydrogen bonds with its neighbors. This strong cohesion pulls the water into a tall bead on the wax."},
+      {id: "spread", title: "Mineral oil on wax paper", setup: {station: "wax", liquid: "M"},
+        question: "Mineral oil molecules are more than 15 times heavier than water molecules. Add 3 drops to box M and wait until the Settling time reads 0:30. How tall is the puddle? Read the upright ruler in the eye-level view, or press Read edges.",
+        choices: [["right", "{right} mm", null], ["double", "{double} mm", "double"], ["water", "{water} mm", "water"], ["diameter", "{diameter} mm", "diameter"]],
+        feedback: {
+          double: "The eye-level view is enlarged 2 times, so the drawing is twice as tall as the puddle. Read the upright ruler beside it, which shows real millimeters, or press Read edges.",
+          water: "About {water} mm is the height of the water bead. Read the height of the mineral oil puddle in box M.",
+          diameter: "That is the width across the top view. The height is in the eye-level view."
+        },
+        explanation: "The mineral oil puddle is about {right} mm tall and {diameter} mm across, much flatter than the {water} mm water bead, even though its molecules are much heavier. Mineral oil molecules are nonpolar and attract each other only by London dispersion forces. They are also attracted to the nonpolar wax, so the oil spreads out. Molar mass alone does not predict cohesion."},
+      {id: "race", title: "The steel shot race", setup: {station: "shot", liquid: "W"}, liquids: {heaviest: "M", alcohol: "O"},
+        question: "Time one fall in each tube: choose the tube, press Tilt tube, then Turn upright, and read the Stopwatch when the shot touches the bottom. Which tube has the longest fall time?",
+        choices: [["right", "{right}", null], ["heaviest", "{heaviest}", "heaviest"], ["alcohol", "{alcohol}", "alcohol"], ["fastest", "{fastest}", "fastest"]],
+        feedback: {
+          heaviest: "Mineral oil does have the heaviest molecules, but molar mass alone does not decide how fast the shot falls. Compare all four Stopwatch readings.",
+          alcohol: "1-octanol molecules are heavier than glycerin and water molecules, but compare the Stopwatch readings, not the molar masses. Time the shot in every tube.",
+          fastest: "That is the shortest time, the fastest fall. A liquid that holds the shot back more gives a longer time. Look for the largest Stopwatch reading."
+        },
+        explanation: "The Stopwatch reads {G} in glycerin, {M} in mineral oil, {O} in 1-octanol and {W} in water. Glycerin has three O-H groups, so each molecule forms many hydrogen bonds with its neighbors. That makes glycerin very viscous, more viscous than mineral oil, whose molecules are about three times heavier but attract each other only by London dispersion forces."},
+      {id: "mix", title: "Water and glycerin", setup: {station: "mixing", tube: 1}, pair: ["W", "G"],
+        question: "In tube 1, choose W Water in the pipette and press Dispense liquid. Do the same with G Glycerin. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?",
+        choices: [["right", "{right}", null], ["before", "{before}", "before"], ["early", "{early}", "early"], ["apart", "{apart}", "apart"]],
+        feedback: {
+          before: "That is the reading before you invert the tube. Invert it 5 times and let it stand for 60 s, then press Read layers.",
+          early: "That reading comes before the tube has stood for 60 s. Press Advance to 60 s, or wait until the stopwatch reads 1:00, then press Read layers.",
+          apart: "That is how the two liquids sit when they are first added. Read the layers after 5 inversions and 60 s upright."
+        },
+        explanation: "Water and glycerin form one layer, and the blue dye spreads through all of it. Both liquids have O-H groups and form hydrogen bonds, so their molecules attract each other about as well as they attract their own kind. Like dissolves like."},
+      {id: "layers", title: "Water and 1-octanol", setup: {station: "mixing", tube: 1}, pair: ["W", "O"],
+        question: "In tube 1, use the pipette to add W Water and O 1-octanol. It adds only 0.5 mL of 1-octanol. Press Add stopper, press Gently invert 5 times, then press Advance to 60 s. What does Read layers report?",
+        choices: [["right", "{right}", null], ["oneLayer", "{oneLayer}", "oneLayer"], ["sink", "{sink}", "sink"], ["equal", "{equal}", "equal"]],
+        feedback: {
+          oneLayer: "An O-H group alone does not decide whether two liquids mix. Invert the tube 5 times, advance to 60 s, then press Read layers.",
+          sink: "Heavier molecules do not make a liquid sink. The denser liquid sits below. Check which band Read layers names on top.",
+          equal: "Look at the band sizes. The pipette adds 1.0 mL of water but only 0.5 mL of 1-octanol, so the bands are not the same size."
+        },
+        explanation: "Water and 1-octanol form two layers. Most of a 1-octanol molecule is a long nonpolar carbon chain, so it cannot join in water's hydrogen bonding, even with its one O-H group. The smaller clear 1-octanol band floats on the blue water because 1-octanol is less dense, even though its molecules are heavier."}
+    ]
+  };
+
+  if (typeof module === "object" && module.exports) module.exports = {copy, check};
+  if (typeof document === "undefined") return;
+  const root = document.querySelector('[data-zsa-activity="molar-mass-trap-lab"]');
+  root.addEventListener("zsa:molar-mass-copy", (event) => event.detail(copy));
+  root.addEventListener("zsa:request-data", (event) => event.detail.receive({check}));
+}());

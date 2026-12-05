@@ -1,0 +1,28 @@
+name: Bug report
+description: Report an activity or page that does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Never include student names or personal information,
+        including in screenshots. Use invented data and leave out practice codes and PINs.
+  - type: input
+    id: activity
+    attributes:
+      label: Activity URL
+      description: Include the language and mode if they matter.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Tell me what you did, what happened, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Chromebook, Chrome 142

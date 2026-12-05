@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.3.2">
+<title>Virtual Titration Simulator | ZornScience</title>
+<meta name="description" content="Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa." data-zsa-es="Titula ácidos y bases fuertes y débiles con una bureta virtual e indicadores, y relaciona la curva de pH con el punto de equivalencia y el pKa.">
+<link rel="canonical" href="https://activities.zornscience.org/titration-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/titration-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/titration-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/titration-lab/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.3.2"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.3.2">
+<link rel="stylesheet" href="lab.css?v=1.3.2">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.3.2">
+<script src="../shared/zsa-embed.js?v=1.3.2" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.3.2" defer></script>
+<script src="data.js?v=1.3.2" defer></script>
+<script src="chem.js?v=1.3.2" defer></script>
+<script src="lab.js?v=1.3.2" defer></script>
+<script src="../shared/zsa-codes.js?v=1.3.2" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.3.2" defer></script>
+<script src="labcheck.js?v=1.3.2" defer></script>
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.3.2"><script src="../shared/zsa-header.js?v=1.3.2" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.3.2" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.3.2"></head>
+<body>
+<main class="zsa zsa-ti" data-zsa-activity="titration-lab">
+<header data-zsa-header class="zsa-ti-header">
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Virtual Titration Simulator</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div><button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button><button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div></nav>
+</div>
+</header><dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title"><div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div><p class="zsa-ti-lede">Choose an analyte, a titrant and an indicator. Open the stopcock, watch the pH curve grow, and find the equivalence point and the pKa from your own data.</p><ol><li>Choose an analyte, titrant, and indicator.</li><li>Add titrant with the stopcock while watching the solution and pH curve.</li><li>Find the equivalence point and, for a weak acid or base, use the curve to investigate pKa.</li></ol><p>In Redox mode, titrate acidified iron(II) sulfate with potassium permanganate. Swirl the flask, go one drop at a time near the end, and record the first pale pink that lasts.</p></dialog><dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title"><div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div><p>Share a fresh activity. Your answers and experiment data are not included.</p><label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div><a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p></dialog>
+<noscript><p class="zsa-panel">This simulator needs JavaScript. Enable it to run the titration and draw the curve. <span lang="es-MX">Este simulador necesita JavaScript. Actívalo para hacer la titulación y trazar la curva.</span></p></noscript>
+<div class="zsa-ti-toolbar">
+<p class="zsa-ti-small zsa-ti-toolbar-note" id="zsa-ti-toolbar-note">25 °C, monoprotic acids and bases. One drop is 0.05 mL.</p>
+<button class="zsa-btn zsa-ti-print" id="zsa-ti-print" type="button">Print lab</button>
+</div>
+<p class="zsa-ti-print-only" id="zsa-ti-print-summary"></p>
+<div class="zsa-ti-layout">
+<aside class="zsa-ti-side" aria-label="Titration setup">
+<section class="zsa-card zsa-ti-setup" aria-labelledby="zsa-ti-setup-title">
+<p class="zsa-eyebrow">1. Set up</p>
+<h2 id="zsa-ti-setup-title">Your titration</h2>
+<fieldset class="zsa-ti-group">
+<legend>Type of titration</legend>
+<label class="zsa-ti-field" for="zsa-ti-mode">Mode</label>
+<select id="zsa-ti-mode"></select>
+</fieldset>
+<fieldset class="zsa-ti-group">
+<legend>In the flask (analyte)</legend>
+<label class="zsa-ti-field" for="zsa-ti-analyte">Analyte</label>
+<select id="zsa-ti-analyte"></select>
+<label class="zsa-ti-field" for="zsa-ti-ca">Concentration</label>
+<select id="zsa-ti-ca"></select>
+<label class="zsa-ti-field" for="zsa-ti-va">Volume</label>
+<select id="zsa-ti-va"></select>
+<p class="zsa-ti-small" id="zsa-ti-acid-note" hidden></p>
+</fieldset>
+<fieldset class="zsa-ti-group">
+<legend>In the burette (titrant)</legend>
+<label class="zsa-ti-field" for="zsa-ti-titrant">Titrant</label>
+<select id="zsa-ti-titrant"></select>
+<label class="zsa-ti-field" for="zsa-ti-ct">Concentration</label>
+<select id="zsa-ti-ct"></select>
+</fieldset>
+<fieldset class="zsa-ti-group">
+<legend>Indicator</legend>
+<label class="zsa-ti-field" id="zsa-ti-indicator-label" for="zsa-ti-indicator">Indicator</label>
+<select id="zsa-ti-indicator" aria-describedby="zsa-ti-indicator-text"></select>
+<p class="zsa-ti-small" id="zsa-ti-indicator-text"></p>
+</fieldset>
+<p class="zsa-ti-small" id="zsa-ti-reaction"></p>
+<button class="zsa-btn zsa-ti-wide" id="zsa-ti-csv" type="button">Download titration data (CSV)</button>
+</section>
+</aside>
+<div class="zsa-ti-work">
+<div class="zsa-ti-lab">
+<section class="zsa-card zsa-ti-bench" aria-labelledby="zsa-ti-bench-title">
+<p class="zsa-eyebrow">2. Titrate</p>
+<h2 id="zsa-ti-bench-title">The bench</h2>
+<svg class="zsa-ti-apparatus" id="zsa-ti-apparatus" viewBox="0 0 240 380" role="img" aria-labelledby="zsa-ti-apparatus-desc"><title id="zsa-ti-apparatus-desc">Burette over a flask with a pH probe</title></svg>
+<dl class="zsa-ti-readouts">
+<div id="zsa-ti-ph-item"><dt>pH</dt><dd id="zsa-ti-ph-value"></dd></div>
+<div><dt>Titrant added</dt><dd id="zsa-ti-v-value"></dd></div>
+<div><dt>Burette reading</dt><dd id="zsa-ti-reading-value"></dd></div>
+<div><dt>Solution color</dt><dd id="zsa-ti-color-value"></dd></div>
+</dl>
+<div class="zsa-ti-stopcock" role="group" aria-labelledby="zsa-ti-stopcock-label">
+<p class="zsa-ti-field" id="zsa-ti-stopcock-label">Stopcock</p>
+<div class="zsa-ti-flows" id="zsa-ti-flows"></div>
+</div>
+<div class="zsa-ti-actions">
+<button class="zsa-btn zsa-btn--primary" id="zsa-ti-drop" type="button">Add one drop</button>
+<button class="zsa-btn" id="zsa-ti-swirl" type="button" aria-pressed="false" hidden>Swirl the flask</button>
+<button class="zsa-btn" id="zsa-ti-refill" type="button">Refill burette</button>
+<button class="zsa-btn" id="zsa-ti-restart" type="button">Start over</button>
+</div>
+<p class="zsa-ti-small zsa-ti-status" id="zsa-ti-status"></p>
+</section>
+<section class="zsa-card zsa-ti-graphcard" id="zsa-ti-graphcard" aria-labelledby="zsa-ti-graph-title">
+<p class="zsa-eyebrow">3. Watch the curve</p>
+<h2 id="zsa-ti-graph-title">pH curve</h2>
+<svg class="zsa-ti-graph" id="zsa-ti-graph" viewBox="0 0 640 340" role="img" aria-labelledby="zsa-ti-graph-desc" focusable="false"><title id="zsa-ti-graph-desc"></title></svg>
+<p class="zsa-ti-legend" aria-hidden="true"><span class="zsa-ti-key-data"></span>Your data <span class="zsa-ti-key-band"></span>Indicator range <span class="zsa-ti-key-end"></span>Your endpoint</p>
+<p class="zsa-ti-small">Go drop by drop near the steep part to see it clearly. The shaded band is where the indicator changes color.</p>
+</section>
+</div>
+<section class="zsa-card zsa-ti-analysis" aria-labelledby="zsa-ti-analysis-title">
+<p class="zsa-eyebrow" id="zsa-ti-analysis-eyebrow">4. Analyze</p>
+<h2 id="zsa-ti-analysis-title">Find the key points</h2>
+<div class="zsa-ti-analysis-grid">
+<div>
+<h3>The endpoint</h3>
+<p class="zsa-ti-small" id="zsa-ti-endpoint-help">When the indicator changes color and the color stays, record the endpoint.</p>
+<button class="zsa-btn" id="zsa-ti-endpoint" type="button">Record endpoint</button>
+<p class="zsa-ti-endpoint-text" id="zsa-ti-endpoint-text">No endpoint recorded yet.</p>
+</div>
+<div>
+<h3 id="zsa-ti-questions-title">From your curve</h3>
+<div id="zsa-ti-questions"></div>
+<div class="zsa-ti-actions">
+<button class="zsa-btn zsa-btn--primary" id="zsa-ti-check" type="button">Check my answers</button>
+<button class="zsa-btn" id="zsa-ti-show" type="button" aria-pressed="false">Show key points</button>
+</div>
+</div>
+</div>
+<div class="zsa-ti-feedback" id="zsa-ti-feedback" hidden></div>
+<div class="zsa-ti-keypoints" id="zsa-ti-keypoints" hidden></div>
+</section>
+<div class="labcheck-mount" id="zsa-tlc-check"></div>
+<div class="labcheck-mount" id="zsa-trlc-check" hidden></div>
+<section class="zsa-card zsa-ti-reflection" aria-labelledby="zsa-ti-reflect-title">
+<div>
+<p class="zsa-eyebrow" id="zsa-ti-reflect-eyebrow">5. Make sense of it</p>
+<h2 id="zsa-ti-reflect-title">What does the curve tell you?</h2>
+<p class="zsa-ti-small" id="zsa-ti-reflect-prompt">Try a strong acid, then a weak acid, with the same base. Then switch indicators and record the endpoint again.</p>
+</div>
+<div>
+<label class="zsa-ti-field" id="zsa-ti-reflection-label" for="zsa-ti-reflection">Explain using evidence from your curve.</label>
+<p class="zsa-ti-small" id="zsa-ti-reflection-help">Why is the curve steepest at the equivalence point? Why does the pH at the half-equivalence point equal the pKa? Which indicator worked, and why?</p>
+<textarea class="zsa-ti-textarea" id="zsa-ti-reflection" rows="5" placeholder="I notice... The curve shows... This means..." aria-describedby="zsa-ti-reflection-help zsa-ti-reflection-note"></textarea>
+<p class="zsa-ti-print-only zsa-ti-print-reflection" id="zsa-ti-print-reflection"></p>
+<p class="zsa-ti-small" id="zsa-ti-reflection-note">Your response stays in this tab. Print to keep a copy.</p>
+</div>
+</section>
+</div>
+</div>
+<p class="zsa-sr-only" id="zsa-ti-live" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="titration-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Titula ácidos y bases fuertes y débiles con una bureta virtual, un medidor de pH e indicadores. Interpreta la curva de pH para encontrar el punto de equivalencia y el pKa.">Titrate strong and weak acids and bases with a virtual burette, pH meter and indicators. Read the pH curve to find the equivalence point and the pKa.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-titrations"><a href="https://zornscience.org/science/chemistry/unit-7-solutions/titrations/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-7-solutions/titrations/" data-zsa-es="Titulaciones">Titrations</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="ap-8.5"><a href="https://zornscience.org/science/ap-chemistry/unit-8-acids-and-bases/8-5-acid-base-titrations/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-8-acids-and-bases/8-5-acid-base-titrations/" data-zsa-es="8.5 Titulaciones ácido-base">8.5 Acid-Base Titrations</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><span>Titrate. Graph. Explain. Nothing you enter leaves this tab.</span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a data-zsa-chrome class="zsa-back" id="zsa-ti-back" href="https://zornscience.org/science/ap-chemistry/">← Back to the lesson</a></footer>
+</main>
+</body>
+</html>

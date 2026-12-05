@@ -1,0 +1,6 @@
+* @zornscience
+
+# Review changes to deployment, WordPress integrations, and shared activity code carefully.
+/.github/workflows/ @zornscience
+/wordpress/ @zornscience
+/shared/ @zornscience

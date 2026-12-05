@@ -1,0 +1,142 @@
+name: Tests
+
+# Runs on every pull request, and as a step of deploy.yml: a push to main is tested by that workflow, on the exact
+# revision it is about to publish, so it is not also listed here (it would run the whole suite twice).
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# Keep only the latest test run for each pull request. Give each deployment's reusable test run its own group.
+concurrency:
+  group: zsa-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Actions are pinned to commit SHAs (tag shown in the comment). Review Dependabot proposals before merging.
+# The runner image is pinned too, so every run uses the same baseline (ubuntu-24.04 and Node 22). ubuntu-latest moved to
+# Ubuntu 26.04, which the Playwright 1.56.1 used at the time could not install Chromium on; the current Playwright lists
+# Ubuntu 26.04 dependencies, but the pin stays until a move to a newer image has been checked on its own.
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: PHP extensions needed by the plugin tests
+        run: |
+          for m in ctype iconv mbstring pdo pdo_sqlite; do
+            php -m | grep -ixq "$m" || { echo "Missing PHP extension: $m"; exit 1; }
+          done
+      - run: npm run test:unit
+
+  # The browser suite (over 1,800 tests) took 38 to 43 minutes in one job with 2 workers, close to the old 45-minute
+  # timeout. It now runs as 4 shards in parallel, each on its own runner with Playwright's default 2 workers, about
+  # 10 to 15 minutes each. Playwright splits the tests evenly by count (fullyParallel is on).
+  browser:
+    name: Browser tests (shard ${{ matrix.shard }} of 4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Ubuntu's package mirrors sometimes time out (a deploy failed on one on Dec 1, 2026), so the install is tried
+      # up to three times, 30 and then 60 seconds apart, before the job fails.
+      - name: Install Chromium for Playwright (retried)
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Installing Chromium failed (attempt $attempt of 3). Trying again in $((attempt * 30)) seconds."
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Installing Chromium failed 3 times."
+          exit 1
+      - run: npx playwright test --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-results-shard-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+
+  # One overall result, under the name the single job used to have, so a pull request still shows one check that
+  # passes only when the unit tests and every browser shard pass.
+  test:
+    name: Unit and browser tests
+    needs: [unit, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every unit and browser job passed
+        env:
+          UNIT: ${{ needs.unit.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          echo "Unit tests: $UNIT. Browser shards: $BROWSER."
+          test "$UNIT" = success && test "$BROWSER" = success
+
+  parity:
+    name: Behavior parity with the base branch
+    # Compares the pull request with its base branch in the browser. Add the label "behavior-change" to a pull
+    # request that changes behavior on purpose to skip it.
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'behavior-change')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Ubuntu's package mirrors sometimes time out (a deploy failed on one on Dec 1, 2026), so the install is tried
+      # up to three times, 30 and then 60 seconds apart, before the job fails.
+      - name: Install Chromium for Playwright (retried)
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Installing Chromium failed (attempt $attempt of 3). Trying again in $((attempt * 30)) seconds."
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Installing Chromium failed 3 times."
+          exit 1
+      # The base branch name reaches the script as data in an environment variable, never as part of the command
+      # line, so no character in a branch name is read by the shell (audit finding D-01).
+      - name: Compare with the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: npm run parity -- --base "origin/$BASE_REF" --out parity-report
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: parity-report
+          path: parity-report/
+          retention-days: 7

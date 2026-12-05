@@ -1,0 +1,225 @@
+/* Isotope Sorting Lab. Classes are zsa-iso-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A slate lab bench holds the sample tray, a digital balance and three isotope bins. Every atom looks the same on
+   purpose: only the balance tells isotopes apart. Every state has a shape or text cue as well as a color (wrong atoms
+   carry "!", feedback has ✓ or ↻ and words, the number line uses a triangle and a diamond). Text contrast is at least
+   4.5:1 (checked by axe in the tests). */
+.zsa-iso {--zsa-max-width:1200px; --iso-ink:#0f2540; --iso-bench:#24344a; --iso-bench-2:#2e4260; --iso-paper:#ffffff;
+  --iso-teal:#0d6466; --iso-amber:#9a3412; --iso-green:#166534; --iso-red:#b91c1c; --iso-line:#cbd5e1;
+  background:#eef2f7; color:#1e293b; font-size:17px;}
+body:has(.zsa-iso) {background:#eef2f7;}
+.zsa-iso [hidden] {display:none!important;}
+.zsa-iso h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-iso h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-iso h4 {font-size:16px; font-weight:650; margin:10px 0 4px; color:var(--iso-ink);}
+.zsa-iso p {margin:8px 0;}
+.zsa-iso-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-iso .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px;}
+.zsa-iso .zsa-btn--primary {background:var(--iso-teal); border-color:var(--iso-teal);}
+.zsa-iso .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-iso-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-iso-small {font-size:15px; color:#475569;}
+.zsa-iso-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--iso-teal); margin:0 0 2px;}
+
+/* Sample bar */
+.zsa-iso-samplebar {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--iso-line); border-radius:14px; padding:12px 14px;}
+.zsa-iso-barinfo {display:flex; align-items:center; gap:14px; min-width:0;}
+.zsa-iso-symbol {display:inline-flex; flex:0 0 64px; height:64px; align-items:center; justify-content:center; border:3px solid var(--iso-ink); border-radius:10px;
+  font-size:28px; font-weight:700; color:var(--iso-ink); background:#f8fafc;}
+.zsa-iso-elname {margin:0; font-size:22px;}
+.zsa-iso .zsa-iso-elname {font-size:22px; margin:0;}
+.zsa-iso-barmeta {margin:2px 0 0; font-size:15px; color:#475569; font-variant-numeric:tabular-nums;}
+.zsa-iso-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end;}
+.zsa-iso-confirm {margin:0; font-size:15px; font-weight:600; color:var(--iso-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track */
+.zsa-iso-tracknav {margin:0 0 14px;}
+.zsa-iso-track {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-iso .zsa-iso-trackstep {position:relative; width:100%; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--iso-line); border-radius:12px; background:white; color:var(--iso-ink); font:inherit; font-size:15px; text-align:left; line-height:1.2;}
+.zsa-iso-trackstep:hover {background:#f8fafc;}
+.zsa-iso-trackstep[aria-current="step"] {background:var(--iso-ink); border-color:var(--iso-ink); color:white;}
+.zsa-iso-trackstep[aria-disabled="true"] {border-style:dashed; color:#526072; background:#f1f5f9; cursor:not-allowed;}
+.zsa-iso-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-iso-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--iso-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-iso-trackdone .zsa-iso-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:820px) {
+  .zsa-iso-track {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media (max-width:420px) {
+  .zsa-iso-track {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .zsa-iso .zsa-iso-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;}
+  .zsa-iso-tracknum {flex-basis:24px; height:24px;}
+}
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-iso-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:960px) { .zsa-iso-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+@media (max-width:959px) { .zsa-iso-layout--task-first .zsa-iso-taskcard {order:-1;} }
+
+/* The bench */
+.zsa-iso-bench {min-width:0; background:var(--iso-bench); background-image:linear-gradient(180deg,#ffffff0a,transparent 60%); border-radius:16px; padding:14px;
+  color:#f1f5f9; box-shadow:0 10px 26px #0f254033;}
+.zsa-iso-bench h3 {color:white;}
+.zsa-iso-bench .zsa-iso-small {color:#d5deea;}
+/* Station: the balance and the three bin buttons. Sticky, so it stays in view while the student scrolls the tray. */
+.zsa-iso-station {display:grid; gap:10px; grid-template-columns:minmax(0,1fr); margin:-4px -4px 12px; padding:8px;
+  border-radius:12px; background:var(--iso-bench); box-shadow:0 6px 14px #0f254055;}
+.zsa-iso-station--sticky {position:sticky; top:0; z-index:5;}
+@media (min-width:560px) { .zsa-iso-station {grid-template-columns:minmax(236px,270px) minmax(0,1fr); align-items:stretch;} }
+.zsa-iso-put {background:var(--iso-bench-2); border-radius:12px; padding:8px 10px 10px; min-width:0;}
+.zsa-iso-putrow {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+
+/* Sample tray: a grid of identical atoms */
+.zsa-iso-tray {background:var(--iso-bench-2); border-radius:12px; padding:10px; min-width:0;}
+.zsa-iso-traygrid {display:grid; grid-template-columns:repeat(auto-fill,minmax(44px,1fr)); gap:2px; padding:6px; border-radius:10px;
+  background:#1b293b; border:2px solid #3b5274;}
+.zsa-iso-slot {display:block; width:100%; aspect-ratio:1; min-height:44px; border-radius:50%; background:radial-gradient(circle,#16222f 40%,transparent 42%);}
+.zsa-iso .zsa-iso-atom {display:flex; align-items:center; justify-content:center; width:100%; min-width:44px; min-height:44px; aspect-ratio:1; padding:0; margin:0;
+  border:0; border-radius:50%; background:transparent; cursor:grab; touch-action:none; color:inherit;}
+.zsa-iso-atom:hover .zsa-iso-atom-body {fill:#a5c4ec;}
+.zsa-iso-atomsvg {width:38px; height:38px; pointer-events:none;}
+.zsa-iso-atom-body {fill:#8fb3e3; stroke:#dbe8f8; stroke-width:2;}
+.zsa-iso-atom-shine {fill:#ffffff; opacity:.75;}
+.zsa-iso .zsa-iso-atom:focus-visible {outline:3px solid #fde68a; outline-offset:0;}
+.zsa-iso-ghost {position:fixed; z-index:20; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,#ffffff 0 18%,#8fb3e3 20% 100%); box-shadow:0 6px 16px #0008; border:2px solid #dbe8f8;}
+.zsa-iso-over {outline:3px dashed #fde68a; outline-offset:3px;}
+
+/* Balance */
+.zsa-iso-balance {background:var(--iso-bench-2); border-radius:12px; padding:8px 10px 10px; min-width:0;}
+.zsa-iso-scale {display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"pan display" "note note"; align-items:center; gap:6px 10px; padding:8px 10px; border-radius:14px;
+  background:linear-gradient(180deg,#e7edf5,#c9d4e2); color:var(--iso-ink); border:1px solid #a9b8cc;}
+.zsa-iso-pan {grid-area:pan; display:flex; align-items:flex-end; justify-content:center; width:60px; height:52px; border-radius:50% / 22%;
+  background:radial-gradient(ellipse at 50% 30%,#ffffff,#b8c4d4 70%); border:2px solid #8b9bb2; padding-bottom:6px;}
+.zsa-iso .zsa-iso-atom--pan {width:48px; height:48px; flex:0 0 48px; min-width:48px; animation:zsa-iso-drop .3s ease-out;}
+.zsa-iso-atom--pan .zsa-iso-atomsvg {width:42px; height:42px;}
+@keyframes zsa-iso-drop {from {transform:translateY(-18px); opacity:.2;} to {transform:none; opacity:1;}}
+.zsa-iso-display {grid-area:display; display:flex; align-items:baseline; justify-content:flex-end; gap:6px; min-width:0; padding:8px 12px; border-radius:8px; background:#0b1d12;
+  border:3px solid #4b5a6d; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#86efac; font-variant-numeric:tabular-nums;}
+.zsa-iso-readout {font-size:24px; font-weight:700; letter-spacing:.04em;}
+.zsa-iso-readout[data-settled="false"] {color:#4ade80; opacity:.75;}
+.zsa-iso-unit {font-size:16px;}
+.zsa-iso .zsa-iso-balnote {grid-area:note; color:#334155; text-align:center; margin:0; font-size:14px; line-height:1.3;}
+
+/* Bins */
+.zsa-iso-binsec {margin-top:4px;}
+.zsa-iso-bins {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+.zsa-iso-bin {display:flex; flex-direction:column; gap:6px; min-width:0; padding:8px; border-radius:12px; background:#dbe7f5; color:var(--iso-ink);
+  border:2px solid #9fb6d3; box-shadow:inset 0 -10px 18px #9fb6d355;}
+.zsa-iso-tray {margin-bottom:12px;}
+.zsa-iso-binhead {display:flex; flex-wrap:wrap; gap:0 8px; align-items:baseline; margin:0;}
+.zsa-iso .zsa-iso-binbtn {display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:0; width:100%; min-height:72px; padding:6px 8px; border-radius:9px;
+  border:2px solid var(--iso-ink); background:white; color:var(--iso-ink); font:inherit; text-align:left; line-height:1.2; cursor:pointer;}
+.zsa-iso-binbtn:hover {background:#f1f6fc;}
+.zsa-iso-binname {font-size:18px; font-weight:700;}
+.zsa-iso-binmass {font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.zsa-iso-binput {font-size:13px; color:#475569;}
+.zsa-iso-dots {display:flex; flex-direction:column; gap:3px; min-height:24px; padding:4px; border-radius:8px; background:#eef4fb;}
+/* Rows of 10 with a gap after 5, like a ten frame. */
+.zsa-iso-dotrow {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)) 3px repeat(5,minmax(0,1fr)); gap:2px;}
+.zsa-iso-dotrow > :nth-child(6) {grid-column:7;}
+.zsa-iso-dot {display:flex; align-items:center; justify-content:center; aspect-ratio:1; border-radius:50%; background:#5b86bf; border:1px solid #2b4f80;
+  font-size:10px; font-weight:800; color:white; line-height:1;}
+.zsa-iso-dot--wrong {background:#b91c1c; border-color:#7f1d1d; border-radius:2px;}
+.zsa-iso .zsa-iso-look {min-height:44px; padding:6px 8px; font-size:14px; width:100%;}
+.zsa-iso-inside {margin-top:8px;}
+.zsa-iso-inside:empty {display:none;}
+.zsa-iso-inside {background:white; color:var(--iso-ink); border-radius:12px; padding:4px 12px 10px;}
+.zsa-iso-bench .zsa-iso-inside .zsa-iso-small {color:#475569;}
+.zsa-iso-insidelist {display:grid; grid-template-columns:repeat(auto-fill,minmax(176px,1fr)); gap:6px; list-style:none; margin:6px 0 0; padding:0;}
+.zsa-iso .zsa-iso-inbin {display:flex; align-items:center; gap:6px; width:100%; min-height:44px; padding:6px 10px; border:1px solid #94a3b8; border-radius:8px;
+  background:#f8fafc; color:var(--iso-ink); font:inherit; font-size:15px; text-align:left; cursor:pointer; touch-action:none;}
+.zsa-iso-inbin:hover {background:#eef4fb;}
+.zsa-iso-inbin span {white-space:nowrap;}
+.zsa-iso-inbinmass {margin-left:auto; font-variant-numeric:tabular-nums;}
+.zsa-iso .zsa-iso-inbin--wrong {border:2px dashed var(--iso-red); background:#fef2f2;}
+.zsa-iso-flag {display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:4px; background:var(--iso-red); color:white; font-weight:800;}
+
+/* Task card */
+.zsa-iso-taskcard {background:white; border:1px solid var(--iso-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-iso-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-iso-steps {margin:8px 0; padding-left:22px;}
+.zsa-iso-steps li {margin:4px 0;}
+.zsa-iso-progress p {margin:6px 0 4px; font-weight:600; font-variant-numeric:tabular-nums;}
+.zsa-iso-progressbar {display:block; width:100%; height:10px;}
+.zsa-iso-progress-bg {fill:#e2e8f0;}
+.zsa-iso-progress-fill {fill:var(--iso-teal);}
+.zsa-iso-help {margin-top:10px; padding:8px 12px; border-radius:10px; background:#f1f5f9; border:1px solid var(--iso-line);}
+.zsa-iso-fb {display:flex; gap:8px; align-items:flex-start; margin:8px 0; padding:8px 10px; border-radius:8px; font-size:15px; line-height:1.4;}
+.zsa-iso-fb--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-iso-fb--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-iso-fbmark {font-weight:800; flex:0 0 auto;}
+.zsa-iso-formula {padding:10px 12px; border-left:4px solid var(--iso-teal); background:#f0f9f9; color:var(--iso-ink); font-weight:600; border-radius:0 8px 8px 0;}
+.zsa-iso-cards {display:grid; gap:10px;}
+@media (min-width:700px) and (max-width:959px) { .zsa-iso-cards {grid-template-columns:repeat(3,minmax(0,1fr));} }
+.zsa-iso-card {margin:0; padding:8px 12px 10px; border:1px solid var(--iso-line); border-radius:12px; min-width:0; background:#fbfdff;}
+.zsa-iso-card legend {display:flex; gap:10px; align-items:baseline; padding:0 6px;}
+.zsa-iso-cardname {font-weight:700; color:var(--iso-ink); font-size:17px;}
+.zsa-iso-cardmass {font-size:15px; color:#475569; font-variant-numeric:tabular-nums;}
+.zsa-iso-cardextra {font-size:15px; color:#334155; margin:0 0 4px;}
+.zsa-iso-field {display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:6px 0;}
+.zsa-iso-field label {flex:1 1 100%; font-size:15px; font-weight:600; color:var(--iso-ink);}
+.zsa-iso-input {width:9em; max-width:100%; min-height:44px; padding:6px 10px; border:2px solid #64748b; border-radius:8px; font-variant-numeric:tabular-nums; color:#0f172a; background:white;}
+.zsa-iso-input[aria-invalid="true"] {border-color:var(--iso-amber); border-style:dashed;}
+.zsa-iso-field .zsa-iso-fb {flex:1 1 100%; margin:2px 0;}
+.zsa-iso-unitlabel {font-size:15px; color:#334155;}
+.zsa-iso-total {margin-top:10px; padding:4px 12px; border-radius:12px; background:#f1f5f9; border:1px solid var(--iso-line);}
+.zsa-iso-work {font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-size:14px; background:#f8fafc; border:1px solid var(--iso-line);
+  border-radius:8px; padding:8px 10px; overflow-wrap:anywhere;}
+.zsa-iso-why {margin:10px 0; font-size:15px;}
+.zsa-iso-why summary, .zsa-iso-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:600; color:var(--iso-ink);}
+.zsa-iso-compare {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:8px 0;}
+.zsa-iso-compare div {padding:8px 10px; border:1px solid var(--iso-line); border-radius:10px; background:#f8fafc;}
+.zsa-iso-compare dt {font-size:14px; color:#475569;}
+.zsa-iso-compare dd {margin:0; font-size:20px; font-weight:700; color:var(--iso-ink); font-variant-numeric:tabular-nums;}
+.zsa-iso-figure {margin:10px 0;}
+.zsa-iso-numberline {display:block; width:100%; height:auto;}
+.zsa-iso-nl-axis {stroke:#334155; stroke-width:3;}
+.zsa-iso-nl-tick {stroke:#334155; stroke-width:3;}
+.zsa-iso-nl-label {font-size:16px; font-weight:700; fill:#0f2540;}
+.zsa-iso-nl-small {font-size:14px; fill:#334155;}
+.zsa-iso-nl-ptlabel {fill:#7c2d12;}
+.zsa-iso-nl-you {fill:#0d6466;}
+.zsa-iso-nl-pt {fill:#9a3412;}
+.zsa-iso-tablewrap {overflow-x:auto; margin:8px 0; border-radius:10px; border:1px solid var(--iso-line);}
+.zsa-iso-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-iso-table caption {text-align:left; font-weight:700; padding:8px 10px; color:var(--iso-ink);}
+.zsa-iso-table th, .zsa-iso-table td {padding:6px 8px; border-top:1px solid var(--iso-line); text-align:right;}
+.zsa-iso-table th[scope="row"], .zsa-iso-table thead th:first-child {text-align:left;}
+.zsa-iso-table thead th:not(:first-child):not(:last-child) {white-space:nowrap;}
+.zsa-iso-table thead th {background:#f1f5f9; color:var(--iso-ink); font-size:14px;}
+.zsa-iso-ptrow {background:#fff7ed;}
+.zsa-iso-question {margin:14px 0; padding:10px 12px; border:1px solid var(--iso-line); border-radius:12px; background:#fbfdff;}
+.zsa-iso-question h3 {font-size:17px;}
+.zsa-iso-question label {display:block;}
+.zsa-iso-area {width:100%; min-height:96px; padding:8px 10px; border:2px solid #64748b; border-radius:8px; font:inherit; font-size:16px; color:#0f172a; resize:vertical;}
+.zsa-iso-modelans:not(:empty) {margin-top:6px; padding:8px 12px; border-left:4px solid var(--iso-green); background:#f0fdf4; border-radius:0 8px 8px 0;}
+.zsa-iso-modeltag {font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--iso-green); margin:0;}
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-iso-data {margin-top:18px; padding:10px 12px; border:1px solid var(--iso-line); border-radius:12px; background:#f8fafc;}
+.zsa-iso-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-iso-datatable th, .zsa-iso-datatable td {padding:4px 6px; border-top:1px solid var(--iso-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-iso-datatable th {width:42%; color:var(--iso-ink);}
+.zsa-iso-copystatus {font-size:15px; color:var(--iso-green); min-height:1.4em;}
+/* About this model */
+.zsa-iso > .zsa-iso-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--iso-line); border-radius:12px;}
+/* Lab check (?check=1, ../shared/zsa-labcheck.css): below the bench and task card, above About this model. */
+.zsa-iso-checkmount {margin-top:18px; min-width:0;}
+.zsa-iso-checkmount:empty {display:none;}
+.zsa-iso-checkmount .zsa-labcheck {margin:0; background:white; border-color:var(--iso-line); border-radius:12px;}
+.zsa-iso-checkmount .zsa-labcheck h2 {font-size:1.15rem;}
+@media (max-width:480px) {
+  .zsa-iso {padding-left:10px; padding-right:10px;}
+  .zsa-iso-bench {padding:10px;}
+  .zsa-iso-bins {gap:5px;}
+  .zsa-iso-bin {padding:5px;}
+  .zsa-iso .zsa-iso-binbtn {padding:5px 6px; min-height:64px;}
+  .zsa-iso-putrow {gap:5px;}
+  .zsa-iso-station {margin:-2px -2px 10px; padding:6px;}
+  .zsa-iso-binname {font-size:16px;}
+  .zsa-iso-binmass, .zsa-iso-binput {font-size:13px;}
+  .zsa-iso .zsa-iso-look {font-size:13px; padding:4px;}
+  .zsa-iso-taskcard {padding:12px;}
+}
+@media (prefers-reduced-motion:reduce) { .zsa-iso .zsa-iso-atom--pan {animation:none;} }

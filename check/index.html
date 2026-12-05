@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.2.16">
+<title>Completion Code Checker | ZornScience</title>
+<meta name="description" content="Check the completion codes students paste into Google Classroom. Runs in your browser; nothing is sent anywhere.">
+<link rel="canonical" href="https://activities.zornscience.org/check/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.2.16">
+<link rel="stylesheet" href="check.css?v=1.2.16">
+<script src="../shared/zsa-codes.js?v=1.2.16" defer></script>
+<script src="check.js?v=1.2.16" defer></script>
+<link rel="manifest" href="../manifest.json">
+<script src="../shared/zsa-offline.js?v=1.2.16" defer></script>
+</head>
+<body>
+<main class="zsa zsa-chk" data-zsa-checker>
+<a class="zsa-back" href="../">← Practice activities</a>
+<p class="zsa-eyebrow">ZornScience · For teachers</p>
+<h1>Completion Code Checker</h1>
+<p>Paste the codes your students turned in. The check runs in this browser tab: nothing is sent anywhere or saved.</p>
+<noscript><p class="zsa-panel">The checker needs JavaScript. Enable it to check codes.</p></noscript>
+<div class="zsa-chk-form">
+<label class="zsa-chk-label" for="zsa-chk-input">Codes, one per line</label>
+<p class="zsa-chk-hint" id="zsa-chk-input-note">You can paste a column from a Google Classroom grades export or a spreadsheet. Other text on a line, such as a name, is ignored.</p>
+<textarea id="zsa-chk-input" rows="8" aria-describedby="zsa-chk-input-note" spellcheck="false" autocomplete="off" autocapitalize="characters"></textarea>
+<div class="zsa-chk-actions">
+<button class="zsa-btn zsa-btn--primary" id="zsa-chk-check" type="button">Check codes</button>
+<button class="zsa-btn" id="zsa-chk-clear" type="button">Clear</button>
+</div>
+<p class="zsa-chk-message" id="zsa-chk-message"></p>
+</div>
+<p class="zsa-sr-only" id="zsa-chk-live" aria-live="polite" aria-atomic="true"></p>
+<section class="zsa-chk-results" id="zsa-chk-results" aria-labelledby="zsa-chk-results-title" hidden>
+<h2 id="zsa-chk-results-title" tabindex="-1">Results</h2>
+<p class="zsa-chk-count" id="zsa-chk-count"></p>
+<div class="zsa-chk-scroll" id="zsa-chk-scroll" role="region" aria-labelledby="zsa-chk-caption" tabindex="0">
+<table class="zsa-chk-table" id="zsa-chk-table">
+<caption id="zsa-chk-caption">Checked codes, one row for each pasted line</caption>
+<thead><tr id="zsa-chk-head"></tr></thead>
+<tbody id="zsa-chk-body"></tbody>
+</table>
+</div>
+<div class="zsa-chk-actions">
+<button class="zsa-btn" id="zsa-chk-copy" type="button">Copy results</button>
+<p class="zsa-chk-status" id="zsa-chk-copy-status"></p>
+</div>
+<p class="zsa-chk-hint">Copy results gives one row per line, with a header row, ready to paste into Google Sheets.</p>
+</section>
+<section class="zsa-card zsa-chk-help" aria-labelledby="zsa-chk-help-title">
+<h2 id="zsa-chk-help-title">How completion codes work</h2>
+<h3>Assign an activity</h3>
+<p>In Google Classroom, make an assignment and add the activity's link:</p>
+<ul>
+<li>Predicting Ion Charge Trainer: <a href="../ion-charge-trainer/">https://activities.zornscience.org/ion-charge-trainer/</a></li>
+<li>Periodic Trends Practice: <a href="../periodic-trends/">https://activities.zornscience.org/periodic-trends/</a></li>
+<li>Lewis Structure and VSEPR Builder: <a href="../lewis-vsepr/">https://activities.zornscience.org/lewis-vsepr/</a>. For the AP setting, add <code>?set=ap</code> to the end of the link.</li>
+<li>Gas Laws and KMT Lab (Investigations tab): <a href="../gas-lab/">https://activities.zornscience.org/gas-lab/</a></li>
+<li>The Atwood Machine (Lab check): <a href="../atwood-machine/">https://activities.zornscience.org/atwood-machine/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>The Simple Pendulum (Lab check): <a href="../pendulum-lab/">https://activities.zornscience.org/pendulum-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Hooke’s Law &amp; Harmonic Motion (Lab check): <a href="../hookes-law-lab/">https://activities.zornscience.org/hookes-law-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Inclined Plane &amp; Friction (Lab check): <a href="../inclined-plane/">https://activities.zornscience.org/inclined-plane/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Collision Carts (Lab check): <a href="../collision-carts/">https://activities.zornscience.org/collision-carts/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Projectile Motion Vector Lab (Lab check): <a href="../projectile-lab/">https://activities.zornscience.org/projectile-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Snell’s Law &amp; Refraction (Lab check): <a href="../snells-law-lab/">https://activities.zornscience.org/snells-law-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Standing Waves on a String (Lab check): <a href="../standing-waves-lab/">https://activities.zornscience.org/standing-waves-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Isotope Sorting Lab (Lab check): <a href="../isotope-lab/">https://activities.zornscience.org/isotope-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check on its fixed sample. Students answer five questions while they work through the lab, and the checker shows the first-try score out of 5.</li>
+<li>Calorimetry &amp; Enthalpy Lab (Lab check): <a href="../calorimetry-lab/">https://activities.zornscience.org/calorimetry-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they run the lab, and the checker shows the first-try score out of 5.</li>
+<li>Gravimetric Analysis (Lab check): <a href="../gravimetric-lab/">https://activities.zornscience.org/gravimetric-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Metals, Nonmetals &amp; Metalloids (Lab check): <a href="../metals-lab/">https://activities.zornscience.org/metals-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Chemical Bonding Lab (Lab check): <a href="../chemical-bonding-lab/">https://activities.zornscience.org/chemical-bonding-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Electrochemistry Cell Builder (Lab check): <a href="../electrochemistry-lab/">https://activities.zornscience.org/electrochemistry-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Net Ionic Reactions Lab (Lab check): <a href="../net-ionic-lab/">https://activities.zornscience.org/net-ionic-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Equilibrium Sandbox (Lab check): <a href="../equilibrium-lab/">https://activities.zornscience.org/equilibrium-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Iodine Clock Lab (Lab check): <a href="../iodine-clock-lab/">https://activities.zornscience.org/iodine-clock-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>pH &amp; Buffer Lab (Lab check): <a href="../ph-buffer-lab/">https://activities.zornscience.org/ph-buffer-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Reaction Energy Lab (Lab check): <a href="../reaction-energy-lab/">https://activities.zornscience.org/reaction-energy-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Reaction Energy Lab (Cooling curve Lab check): <a href="../reaction-energy-lab/?mode=cooling">https://activities.zornscience.org/reaction-energy-lab/</a>. Add <code>?mode=cooling&amp;check=1</code> to the end of the link to open the Cooling curve Lab check. Students answer five questions while they use the Cooling curve mode, and the checker shows the first-try score out of 5.</li>
+<li>Equilibrium Constant (Lab check): <a href="../equilibrium-k-lab/">https://activities.zornscience.org/equilibrium-k-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Free Energy Lab (Lab check): <a href="../free-energy-lab/">https://activities.zornscience.org/free-energy-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Beer's Law Spectrophotometer Lab (Lab check): <a href="../beers-law-lab/">https://activities.zornscience.org/beers-law-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Virtual Flame Test Lab (Lab check): <a href="../flame-test-lab/">https://activities.zornscience.org/flame-test-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check with a fixed unknown sample. Students answer five questions while they test the samples, and the checker shows the first-try score out of 5.</li>
+<li>Gas Laws Sandbox (Lab check): <a href="../gas-laws/">https://activities.zornscience.org/gas-laws/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the sandbox, and the checker shows the first-try score out of 5.</li>
+<li>Kinetics and Collision Theory Sandbox (Lab check): <a href="../kinetics-lab/">https://activities.zornscience.org/kinetics-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Limiting Reactant Visualizer (Lab check): <a href="../limiting-reactant/">https://activities.zornscience.org/limiting-reactant/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the visualizer, and the checker shows the first-try score out of 5.</li>
+<li>Solutions Lab (Lab check): <a href="../solutions-lab/">https://activities.zornscience.org/solutions-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Virtual Titration Simulator (Lab check): <a href="../titration-lab/">https://activities.zornscience.org/titration-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they titrate, and the checker shows the first-try score out of 5.</li>
+<li>Virtual Titration Simulator (Redox Lab check): <a href="../titration-lab/?mode=redox">https://activities.zornscience.org/titration-lab/</a>. Add <code>?mode=redox&amp;check=1</code> to the end of the link to open the Redox Lab check. Students answer five questions while they titrate iron(II) with permanganate, and the checker shows the first-try score out of 5.</li>
+<li>Molar Mass Trap Lab (Lab check): <a href="../molar-mass-trap-lab/">https://activities.zornscience.org/molar-mass-trap-lab/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the lab, and the checker shows the first-try score out of 5.</li>
+<li>Nuclear Stability Model (Lab check): <a href="../nuclear-stability/">https://activities.zornscience.org/nuclear-stability/</a>. Add <code>?check=1</code> to the end of the link to open the Lab check. Students answer five questions while they use the model, and the checker shows the first-try score out of 5.</li>
+</ul>
+<p>Ask students to finish one full round and paste their code into the assignment as a private comment or a short answer.</p>
+<h3>What students do</h3>
+<p>Students open the link and play a full round. No login is needed. At the end of the round, the summary shows a completion code and a Copy code button. In a Lab check, the code and a Copy code button appear below the last question, after the first-try score. Practicing one item (an element, compound, question, structure or investigation), a round of one trend, and Practice my misses do not give a code.</p>
+<h3>Check the codes</h3>
+<p>Paste one code or many into the box above and choose Check codes. Each row shows the activity, the day the round was finished (Central time, from the student's device clock), the number of items, the first-try correct count for each step, and how many times the student used Show me and Hint. Show me uses of 63 or more, or hints of 127 or more, show as "63 or more" and "127 or more".</p>
+<ul>
+<li><strong>Valid</strong>: the code reads correctly. For the Lewis Structure and VSEPR Builder, the activity name ends with the setting the round was played with: "(Octet rule)" or "(AP setting)".</li>
+<li><strong>Typo or edited</strong>: a character is wrong, missing or swapped, or the code was changed by hand. Ask the student to copy it again.</li>
+<li><strong>Unknown activity</strong>: the code is well formed but comes from an activity this checker does not know. Reload this page to get the newest version.</li>
+<li><strong>Future date</strong>: the code is dated after today, usually because the device's clock is wrong.</li>
+<li><strong>No code found</strong>: the line has no code on it.</li>
+</ul>
+<h3>What a code can and cannot prove</h3>
+<p>A code shows that a full round with these results was finished on that day. It does not show who finished it: codes have no names, so a student could pass a code to a friend, and two students with the same results on the same day get the same code. The date comes from the device clock, which a student can change. The check characters catch typos and casual editing, but someone who reads the activity's source code could make a code by hand. Use codes as a record of practice, not as a test score.</p>
+</section>
+<footer class="zsa-footer"><span>ZornScience</span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></footer>
+</main>
+</body>
+</html>

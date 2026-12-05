@@ -1,0 +1,147 @@
+# Completion codes: a guide for teachers
+
+ZornScience activities have no logins and keep no records. To show that a student finished a round, the activity gives a short completion code at the end of a full round. The student pastes it into Google Classroom, and you check codes on the checker page:
+
+**Code checker:** https://activities.zornscience.org/check/
+
+The checker runs in your browser. Nothing you paste is sent anywhere or saved.
+
+## 1. Assign an activity in Google Classroom
+
+1. In Classroom, open Classwork, choose Create, then Assignment (or Question with a short answer).
+2. Add the activity's link with Add, then Link:
+   - Predicting Ion Charge Trainer: https://activities.zornscience.org/ion-charge-trainer/
+   - Periodic Trends Practice: https://activities.zornscience.org/periodic-trends/
+   - Lewis Structure and VSEPR Builder: https://activities.zornscience.org/lewis-vsepr/ (octet rule), or https://activities.zornscience.org/lewis-vsepr/?set=ap for the AP setting (expanded octets and formal charge)
+   - Gas Laws and KMT Lab: https://activities.zornscience.org/gas-lab/ (the code comes from the Investigations tab)
+   - The Atwood Machine, Lab check: https://activities.zornscience.org/atwood-machine/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the apparatus)
+   - The Simple Pendulum, Lab check: https://activities.zornscience.org/pendulum-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the apparatus)
+   - Hooke’s Law & Harmonic Motion, Lab check: https://activities.zornscience.org/hookes-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the apparatus)
+   - Inclined Plane & Friction, Lab check: https://activities.zornscience.org/inclined-plane/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the ramp and its legend)
+   - Collision Carts, Lab check: https://activities.zornscience.org/collision-carts/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the track and readouts)
+   - Projectile Motion Vector Lab, Lab check: https://activities.zornscience.org/projectile-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section between Flight results and Check your thinking)
+   - Snell’s Law & Refraction, Lab check: https://activities.zornscience.org/snells-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the optical bench and its readings)
+   - Standing Waves on a String, Lab check: https://activities.zornscience.org/standing-waves-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the apparatus and its readouts)
+   - Isotope Sorting Lab, Lab check: https://activities.zornscience.org/isotope-lab/?check=1 (five questions answered while working through steps 1 to 5 on one fixed sample, so every student has the same answers; the code comes from the Lab check section below the bench and task card. Its codes are two characters longer than the others.)
+   - Calorimetry & Enthalpy Lab, Lab check: https://activities.zornscience.org/calorimetry-lab/?check=1 (five questions answered while running the lab; the code comes from the Lab check section below the energy balance)
+   - Gravimetric Analysis, Lab check: https://activities.zornscience.org/gravimetric-lab/?check=1 (five questions answered while doing the lab; the code comes from the Lab check section below the bench and control card)
+   - Metals, Nonmetals & Metalloids, Lab check: https://activities.zornscience.org/metals-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - Chemical Bonding Lab, Lab check: https://activities.zornscience.org/chemical-bonding-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - Electrochemistry Cell Builder, Lab check: https://activities.zornscience.org/electrochemistry-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the cell)
+   - Net Ionic Reactions Lab, Lab check: https://activities.zornscience.org/net-ionic-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench and Reveal the chemistry)
+   - Equilibrium Sandbox, Lab check: https://activities.zornscience.org/equilibrium-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the explanation panel)
+   - Iodine Clock Lab, Lab check: https://activities.zornscience.org/iodine-clock-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the bench)
+   - pH & Buffer Lab, Lab check: https://activities.zornscience.org/ph-buffer-lab/?check=1 (five questions answered while using the pH Explorer, Buffer Builder, Stress Test and Challenges; the code comes from the Lab check section below the tab panels)
+   - Reaction Energy Lab, Lab check: https://activities.zornscience.org/reaction-energy-lab/?check=1 (five questions answered while using the lab; Set up the lab always switches to the Chemistry course; the code comes from the Lab check section below the Data table)
+   - Reaction Energy Lab, Cooling curve Lab check: https://activities.zornscience.org/reaction-energy-lab/?mode=cooling&check=1 (five questions answered while using the Cooling curve mode with water and lauric acid; nothing is typed; the code starts with CCLC and comes from the Lab check section below the Data table)
+   - Equilibrium Constant, Lab check: https://activities.zornscience.org/equilibrium-k-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Free Energy Lab, Lab check: https://activities.zornscience.org/free-energy-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Beer's Law Spectrophotometer Lab, Lab check: https://activities.zornscience.org/beers-law-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section above the spectrophotometer)
+   - Virtual Flame Test Lab, Lab check: https://activities.zornscience.org/flame-test-lab/?check=1 (five questions answered by clicking the sample bottles; Set up the lab fixes the unknown sample so every student has the same one; the code comes from the Lab check section below the sample tray)
+   - Gas Laws Sandbox, Lab check: https://activities.zornscience.org/gas-laws/?check=1 (five questions answered while using the sandbox; Set up the lab only picks the law and the starting state; the code comes from the Lab check section below the law panel)
+   - Kinetics and Collision Theory Sandbox, Lab check: https://activities.zornscience.org/kinetics-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the lab)
+   - Limiting Reactant Visualizer, Lab check: https://activities.zornscience.org/limiting-reactant/?check=1 (five questions answered while using the visualizer; the code comes from the Lab check section at the end of the page, below the reflection)
+   - Solutions Lab, Lab check: https://activities.zornscience.org/solutions-lab/?check=1 (five questions answered while using the lab; the code comes from the Lab check section below the Data table)
+   - Virtual Titration Simulator, Lab check: https://activities.zornscience.org/titration-lab/?check=1 (five questions answered while titrating; question 5 uses one fixed unknown, so every student has the same answers; the code comes from the Lab check section below Find the key points)
+   - Virtual Titration Simulator, Redox Lab check: https://activities.zornscience.org/titration-lab/?mode=redox&check=1 (five questions answered while titrating iron(II) with permanganate; questions 4 and 5 use one fixed unknown, so every student has the same answers; the code starts with TRLC and comes from the Lab check section below Find the key points)
+   - Molar Mass Trap Lab, Lab check: https://activities.zornscience.org/molar-mass-trap-lab/?check=1 (five questions answered while using the three stations; Set up the lab opens the bench and starts every station fresh; the code comes from the Lab check section below the bench)
+   - Nuclear Stability Model, Lab check: https://activities.zornscience.org/nuclear-stability/?check=1 (five questions answered while using the model; Set up the lab only puts a starting nucleus in and leaves the challenges alone; the code comes from the Lab check section below the model and challenges)
+   - Crucible Oxide Lab, Lab check: https://activities.zornscience.org/crucible-oxide-lab/?check=1 (five questions answered while doing both modes; Set up the lab only switches the mode, metal and lid error, and keeps the progress made in that mode; the code comes from the Lab check section below the bench)
+   - Metals Reactivity Lab, Lab check: https://activities.zornscience.org/metals-reactivity-lab/?check=1 (five questions answered while running the trials and comparing the atoms; Set up the lab only opens the part, metal, liquid or comparison and keeps the trials already run; the code comes from the Lab check section below the bench)
+   - Ion Ratio Lab, Lab check: https://activities.zornscience.org/ion-ratio-lab/?check=1 (five questions answered while moving electrons and fitting cutouts; Set up the lab only opens the part and pair and keeps the work already done; the code comes from the Lab check section below the bench)
+   - Properties of Liquids Lab, Lab check: https://activities.zornscience.org/liquid-properties-lab/?check=1 (five questions answered while running the penny, evaporation, mixing and alcohol tests; Set up the lab only opens the part and liquid and keeps the trials already run; the code comes from the Lab check section below the bench)
+   - Stoichiometry Yield Lab, Lab check: https://activities.zornscience.org/stoichiometry-yield-lab/?check=1 (five questions answered while doing the lab with both metals; Set up the lab only switches the metal and the drying error, and keeps the progress made with that metal; the code comes from the Lab check section below the bench)
+   - Molar Volume of Hydrogen Lab, Lab check: https://activities.zornscience.org/molar-volume-lab/?check=1 (five questions answered while collecting the hydrogen and working out the molar volume; Set up the lab only turns the air bubble error on or off and keeps the progress made in that run; the code comes from the Lab check section below the bench)
+   - Gas Discharge Tube Lab, Lab check: https://activities.zornscience.org/gas-discharge-lab/?check=1 (five questions answered while reading the known gases, identifying the two unknown tubes and finding the energy of a line; Set up the lab only opens the part, gas or tube with the power off and keeps the lines already recorded; the code comes from the Lab check section below the bench)
+3. In the instructions, ask students to finish one full round and paste their completion code. For an Assignment they can paste it as a private comment or in a Google Doc they turn in; for a Question they paste it as their answer.
+
+A sample instruction: "Open the link and finish one full round. At the end, select Copy code and paste the code here."
+
+## 2. What students do
+
+1. Open the link. No account is needed, and nothing they enter leaves the device.
+2. Play a full round, plus any review items the activity adds: 10 elements in the Ion Charge Trainer, 9 questions (all three trends) in Periodic Trends Practice, 6 structures in the Lewis Structure and VSEPR Builder, 6 investigations in the Gas Laws and KMT Lab (Investigations tab), all 5 questions in a Lab check. In a Lab check the code appears below the last question, beside the score in words ("4 of 5 right on the first try."), with a **Copy code** button next to it.
+3. On the round summary, under "Round complete" (in a Lab check, below the last question), select **Copy code** and paste the code into the assignment.
+
+Example codes, one per activity (each checks as Valid):
+
+| Activity | Example code | What the checker shows |
+|---|---|---|
+| Predicting Ion Charge Trainer | `ICT-K6QY-0C22-7S11-86` | Predicting Ion Charge Trainer, 10 items |
+| Ionic Formula Builder (retired; codes students already earned still check) | `IFB-1SEF-0M42-8092-5D` | Ionic Formula Builder, 10 items |
+| Periodic Trends Practice | `PTR-4TGG-8228-094M-T` | Periodic Trends Practice, 9 items |
+| Lewis Structure and VSEPR Builder, octet rule | `LVB-031A-S2DR-0822-8095-Q8` | Lewis Structure and VSEPR Builder (Octet rule), 6 items |
+| Lewis Structure and VSEPR Builder, AP setting | `LVA-0DCQ-HDMD-G822-8096-N5` | Lewis Structure and VSEPR Builder (AP setting), 6 items, with a Formal charge line |
+| Gas Laws and KMT Lab | `GAS-0TNG-C228-0136-A` | Gas Laws and KMT Lab, 6 items |
+| The Atwood Machine, Lab check | `ALC-03EV-SG02-2F0H-8A9` | The Atwood Machine (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| The Simple Pendulum, Lab check | `PLC-02R2-SG02-2F0S-9CD` | The Simple Pendulum (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Hooke’s Law & Harmonic Motion, Lab check | `HLC-0378-SG02-2F0S-AGV` | Hooke’s Law & Harmonic Motion (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Inclined Plane & Friction, Lab check | `ILC-0378-SG02-2F0H-B0Q` | Inclined Plane & Friction (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Collision Carts, Lab check | `CLC-02R2-SG02-2F0H-CRZ` | Collision Carts (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Projectile Motion Vector Lab, Lab check | `PRLC-0378-SG02-2F0H-DRT` | Projectile Motion Vector Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Snell’s Law & Refraction, Lab check | `SLC-0378-SG02-2F0H-ECX` | Snell’s Law & Refraction (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Standing Waves on a String, Lab check | `STLC-0378-SG02-2F0H-F6K` | Standing Waves on a String (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Isotope Sorting Lab, Lab check | `ISLC-0378-SG02-2F0H-090C-A` | Isotope Sorting Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Calorimetry & Enthalpy, Lab check | `CALC-0378-SG02-2F11-MQG` | Calorimetry & Enthalpy (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Gravimetric Analysis, Lab check | `GRLC-01SP-SG02-2F0H-NWC` | Gravimetric Analysis (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Metals, Nonmetals & Metalloids, Lab check | `MLC-0378-SG02-2F0H-P11` | Metals, Nonmetals & Metalloids (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Chemical Bonding Lab, Lab check | `CHLC-0378-SG02-2F0H-QRT` | Chemical Bonding Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Electrochemistry Cell Builder, Lab check | `ELLC-0378-SG02-2F19-SKK` | Electrochemistry Cell Builder (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Net Ionic Reactions Lab, Lab check | `NLC-0378-SG02-2F0H-R8K` | Net Ionic Reactions (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Equilibrium Sandbox, Lab check | `EQLC-0378-SG02-2F11-T55` | Equilibrium Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Iodine Clock Lab, Lab check | `IOLC-03EV-SG00-2K0H-VT9` | Iodine Clock (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
+| pH & Buffer Lab, Lab check | `PBLC-0378-SG02-2F0H-X95` | pH & Buffer Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Reaction Energy Lab, Lab check | `RLC-0378-SG02-2F0H-WQE` | Reaction Energy (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Reaction Energy Lab, Cooling curve Lab check | `CCLC-0378-SG02-2K8S-0E0N-9` | Reaction Energy (Cooling curve Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Equilibrium Constant, Lab check | `EKLC-0378-SG02-2F0H-Y54` | Equilibrium Constant (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Free Energy Lab, Lab check | `FRLC-03EV-SG00-2K8H-Z11` | Free Energy Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 0 |
+| Beer's Law Spectrophotometer Lab, Lab check | `BLC-0378-SG02-2F0H-000G-1` | Beer's Law Spectrophotometer (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Virtual Flame Test Lab, Lab check | `FLLC-0378-SG02-2F0H-010S-R` | Virtual Flame Test Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Gas Laws Sandbox, Lab check | `GALC-03EV-SG02-2K8H-020S-Z` | Gas Laws Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Kinetics and Collision Theory Sandbox, Lab check | `KLC-0378-SG02-2K0H-030K-V` | Kinetics and Collision Theory Sandbox (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Limiting Reactant Visualizer, Lab check | `LLC-01SP-SG02-2K8H-040K-K` | Limiting Reactant Visualizer (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Solutions Lab, Lab check | `SOLC-0378-SG02-2K09-0508-V` | Solutions Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Virtual Titration Simulator, Lab check | `TLC-0378-SG02-2F0H-060K-B` | Virtual Titration Simulator (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Virtual Titration Simulator, Redox Lab check | `TRLC-01SP-SG02-2K8S-0D0E-Y` | Virtual Titration Simulator (Redox Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Molar Mass Trap Lab, Lab check | `MMLC-0378-SG02-2K8S-0A02-R` | Molar Mass Trap Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Nuclear Stability Model, Lab check | `NSLC-03EV-SG02-2K89-0B0V-K` | Nuclear Stability Model (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Crucible Oxide Lab, Lab check | `COLC-0378-SG02-2KG1-0C0V-5` | Crucible Oxide Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Metals Reactivity Lab, Lab check | `MRLC-0378-SG02-2M01-0F05-H` | Metals Reactivity Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Ion Ratio Lab, Lab check | `IRLC-0378-SG02-2M01-0G0B-2` | Ion Ratio Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Properties of Liquids Lab, Lab check | `LPLC-0378-SG02-2M01-0H0B-B` | Properties of Liquids Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Stoichiometry Yield Lab, Lab check | `SYLC-0378-SG02-2M01-0J03-X` | Stoichiometry Yield Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Molar Volume of Hydrogen Lab, Lab check | `MVLC-0378-SG02-2M01-0K0H-7` | Molar Volume of Hydrogen Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Gas Discharge Tube Lab, Lab check | `GDLC-0378-SG02-2M01-0M0F-M` | Gas Discharge Tube Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+
+The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
+
+Only a full mixed round gives a code. Practicing one chosen element, compound, question, structure or investigation, a round of one trend in Periodic Trends Practice, and "Practice my misses" do not. A student who starts a new round before finishing gets no code for the unfinished one. Every full round gives a code; any of them can be turned in.
+
+If copying does not work on a device, the code is selected so the student can press Ctrl+C (Command+C on a Mac), or they can type it. Lowercase and missing hyphens are fine, and the letters I, L and O are read as 1, 1 and 0.
+
+**Without internet.** Each activity works offline, Lab check and completion code included, once it has been opened online on that device and browser. Before a day without internet (a field trip, a Chromebook going home), have students open each activity they will need once at school, in either language; both languages then work offline. An activity they never opened online will not load offline. Students paste their codes into Classroom when they are back online. The code checker also works offline once you have opened it online.
+
+## 3. Check the codes
+
+1. Open https://activities.zornscience.org/check/ (also linked under "For teachers" on the activities home page).
+2. Paste one code or many, one per line. You can paste a column copied from a Google Classroom grades export or from a spreadsheet. Other text on a line, such as a student's name, is ignored.
+3. Select **Check codes**. Each pasted line gets one row:
+   - the activity and its version (for the Lewis builder, with its setting: "(Octet rule)" or "(AP setting)")
+   - the date the round was finished (the calendar day in Central time, from the student's device clock)
+   - the number of items in the round
+   - the first-try correct count for each step, as the student's round summary showed it
+   - how many times the student used Show me and Hint in the round (review items included); very large numbers show as "63 or more" and "127 or more"
+   - a status: **Valid**, **Typo or edited** (a character is wrong, missing or swapped, or the code was changed by hand), **Unknown activity** (a well-formed code from an activity this checker does not know yet: reload the page), **Future date** (dated after today, usually a wrong device clock) or **No code found**
+4. Select **Copy results** and paste into Google Sheets. You get a header row and one row per pasted line, in the same order, so the rows line up with the column you pasted.
+
+## What a code can and cannot prove
+
+A code **can** show that a full round with these results was finished, in which activity and version, and on which day by the device's clock. Typos and casual edits, such as changing one character to raise a score, show up as "Typo or edited".
+
+A code **cannot** show:
+- **Who finished the round.** Codes contain no names. A student could pass a code to a friend, and two students with the same results on the same day get the same code, so matching codes are not proof of copying either.
+- **The real date.** The date comes from the device clock, which can be changed.
+- **That nobody forged it.** The check characters depend on a key that is in the activity's published code. Someone who reads that code could make a code by hand. The check stops mistakes and casual editing, not a determined student.
+- **How the student worked.** It does not say whether they had help or used notes.
+
+Use codes as a record that practice was done, not as a test score.
