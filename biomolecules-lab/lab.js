@@ -26,6 +26,7 @@
   // w() marks English kept in a table and translated later with t(), so the unit tests can find every string.
   const w = text => text;
   const params = new URLSearchParams(location.search);
+  const checking = params.get("check") === "1";
   const LESSON = "https://zornscience.org/science/biology/unit-5-molecules-of-life/monomers-and-polymers/";
   const ACTIVITY = "https://activities.zornscience.org/biomolecules-lab/";
 
@@ -148,7 +149,7 @@
       el("p", {class: "zsa-bm-confirm", id: "zsa-bm-confirm"}, side, t("A new run gives new mystery foods and clears your results. Start a new run?"));
       button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-bm-confirm"}, side, startNew);
       button(t("Keep this run"), null, {"data-zsa-key": "new-no"}, side, () => { confirmNew = false; drawBar(); focusKey("new"); });
-    } else {
+    } else if (!checking) {
       button(t("Try a new run"), "refresh", {"data-zsa-key": "new"}, side, () => {
         if (!anyWork()) { startNew(); return; }
         confirmNew = true; drawBar(); focusKey("new-yes");
@@ -565,13 +566,13 @@
     const row = el("div", {class: "zsa-bm-row", hidden: locked}, task);
     button(t("Check"), "check", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "check-nut"}, row, () => {
       const r = model.judgeNutrients(run, id, ans.picks);
-      ans.result = r.ok ? {ok: true, text: t("Right. {food} contains {list}.", {food: t(MYSTERY[id]), list: setLabel(model.nutrients(food), false)})}
-        : {ok: false, text: t("Look again at the {test} for {food}: {result}.", {test: testName(r.test).toLowerCase(), food: t(MYSTERY[id]), result: resultText(model.result(food, r.test))})};
+      ans.result = r.ok ? {ok: true, text: () => t("Right. {food} contains {list}.", {food: t(MYSTERY[id]), list: setLabel(model.nutrients(food), false)})}
+        : {ok: false, text: () => t("Look again at the {test} for {food}: {result}.", {test: testName(r.test).toLowerCase(), food: t(MYSTERY[id]), result: resultText(model.result(food, r.test))})};
       drawTask(); drawTrack(); drawData();
-      announce(ans.result.text);
+      announce(ans.result.text());
       if (!(ans.result.ok ? focusKey("name:" + choicesFor(id)[0][0]) : focusKey("check-nut"))) $("task-title").focus();
     });
-    if (ans.result) feedback(task, ans.result.ok, ans.result.text, "zsa-bm-fb-nut");
+    if (ans.result) feedback(task, ans.result.ok, ans.result.text(), "zsa-bm-fb-nut");
     if (locked) nameFood(task, id);
     if (partDone(5)) {
       nextPart(task, 0, t("All three mystery foods are named. Each test finds one kind of molecule, so the four results together show what a food is made of."));
@@ -596,19 +597,20 @@
     });
     const row = el("div", {class: "zsa-bm-row", hidden: locked}, task);
     button(t("Check"), "check", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "check-name"}, row, () => {
-      if (!ans.food) ans.foodResult = {ok: false, text: t("Pick one answer.")};
-      else if (ans.food === food) ans.foodResult = {ok: true, text: t("Right. {name} gives the same four results as {food}.", {name: sampleName(food), food: t(MYSTERY[id])})};
+      if (!ans.food) ans.foodResult = {ok: false, text: () => t("Pick one answer.")};
+      else if (ans.food === food) ans.foodResult = {ok: true, text: () => t("Right. {name} gives the same four results as {food}.", {name: sampleName(food), food: t(MYSTERY[id])})};
       else {
         const test = model.differs(ans.food, food);
-        ans.foodResult = {ok: false, text: t("{name}: {test}, {result}. {food}: {mine}.", {name: sampleName(ans.food), test: testName(test).toLowerCase(),
-          result: resultText(model.result(ans.food, test)), food: t(MYSTERY[id]), mine: resultText(model.result(food, test))})};
+        const wrong = ans.food;
+        ans.foodResult = {ok: false, text: () => t("{name}: {test}, {result}. {food}: {mine}.", {name: sampleName(wrong), test: testName(test).toLowerCase(),
+          result: resultText(model.result(wrong, test)), food: t(MYSTERY[id]), mine: resultText(model.result(food, test))})};
       }
       drawTask(); drawTrack(); drawData();
-      announce(ans.foodResult.text);
+      announce(ans.foodResult.text());
       const nextId = model.MYSTERY.find(x => !identified(x));
       if (!(ans.foodResult.ok ? focusKey(nextId ? "food:" + nextId : "copy") : focusKey("check-name"))) $("task-title").focus();
     });
-    if (ans.foodResult) feedback(task, ans.foodResult.ok, ans.foodResult.text, "zsa-bm-fb-name");
+    if (ans.foodResult) feedback(task, ans.foodResult.ok, ans.foodResult.text(), "zsa-bm-fb-name");
   }
   // A set of nutrients in words: "simple sugar and protein", "fat only", "none of the four nutrients".
   function setLabel(list, capital) {
@@ -648,11 +650,14 @@
     const keep = active && wrap.contains(active) ? active.getAttribute("data-zsa-key") : null;
     wrap.replaceChildren();
     kit.dataPanel(wrap, {prefix: "zsa-bm", t, rows: dataRows(), button});
-    const more = el("div", {class: "zsa-bm-row"}, wrap);
-    button(t("Try a new run"), "refresh", {"data-zsa-key": "another"}, more, () => {
-      if (!anyWork()) { startNew(); return; }
-      confirmNew = true; drawBar(); focusKey("new-yes");
-    });
+    // Lab check mode keeps the fixed run, so its questions and answers match what the student measures.
+    if (!checking) {
+      const more = el("div", {class: "zsa-bm-row"}, wrap);
+      button(t("Try a new run"), "refresh", {"data-zsa-key": "another"}, more, () => {
+        if (!anyWork()) { startNew(); return; }
+        confirmNew = true; drawBar(); focusKey("new-yes");
+      });
+    }
     if (keep) focusKey(keep);
   }
 
@@ -673,7 +678,6 @@
   // Every student gets the same run number, so the answers match the Lab check sheet. It is not the worksheet's (1234),
   // so the worksheet key does not give the Lab check answers away.
   const CHECK_SEED = data.check.seed;
-  const checking = params.get("check") === "1";
   // setup(q.setup) brings back the Lab check run number if another one is showing and opens the question's part (and
   // mystery food). Rows already run and answers already given are kept. Focus stays on the Set up the lab button. No
   // prediction, row or answer is filled in.
