@@ -75,6 +75,11 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 
 == Changelog ==
 
+= 1.9.5 (personal details and disclosures) =
+* Built-in prompt: the tutor leaves names, schools, addresses, phone numbers and similar details out of its replies, never uses a student's name, and asks for a copy of the problem without them when it needs one.
+* Built-in prompt: a disclosure of abuse, self-harm or immediate danger comes before every other rule. The tutor stops the lesson, answers calmly without counseling, points to a safe adult (a teacher or school counselor if home may not be safe), 988 and Childhelp in the US and the Linea de la Vida (800 911 2000) in Mexico for Spanish, and does not investigate, promise secrecy or claim to have told anyone. The student can go straight back to science afterward.
+* Nothing else changes. A site that saved the 1.9.4 built-in prompt picks up the new one automatically.
+
 = 1.9.4 (read aloud) =
 * Turning Read aloud off now also cancels a reply that was waiting for voices to load, so the tutor no longer speaks it afterward. Nothing else changes.
 
