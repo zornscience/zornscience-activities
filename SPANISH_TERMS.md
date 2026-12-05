@@ -4607,3 +4607,29 @@ Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisi
 | a little / some / a lot / no change (hormone released) | poca cantidad / cantidad media / gran cantidad / sin cambio | Plain wording that needs no gender agreement with insulina or glucagón | limited check |
 | sensor on / off | receptor encendido / apagado | Plain wording | |
 | Body dashboard | Panel del cuerpo | Plain wording | limited check |
+
+## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in microscope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: célula, núcleo, organelo, pared celular, membrana celular, cloroplasto, mitocondria, aparato de Golgi, lisosoma, retículo endoplasmático rugoso (RE rugoso), vesícula, procariota, eucariota, aumento (the lessons' fórmula de aumento), micrómetro (µm), ATP, lugol, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Teoría celular, Células procariotas y eucariotas, Organelos) are from the live Spanish pages. Spanish numbers have no thousands comma (4500 µm). The table below is in the Style Kit glossary too.
+
+Source check (December 5, 2026): Universidad de Puerto Rico Mayagüez, El microscopio y la célula vegetal (campo visual, objetivos 4X, 10X, 40X, magnificación total); Universidad Autónoma de Sinaloa DGEP, Manual de prácticas Organismos, estructuras y procesos I (tornillo macrométrico y micrométrico, campos microscópicos, portaobjetos); UAEH Preparatoria 3 microscopy practice and Mexican school practice reports (epidermis de cebolla, mucosa bucal, azul de metileno); a Spanish-language Elodea practice (hoja de elodea, cloroplastos, portaobjetos, cubreobjetos). Items marked "limited check" rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Virtual Microscope and Cell Structure Lab (title) | Laboratorio de microscopio virtual y estructura celular | Noun-phrase title (Style Kit section 5); estructura celular as in the Unit 6 lessons | |
+| magnification | aumento | Live lessons (fórmula de aumento); UAS manual (menor y mayor aumento). Differed: magnificación (UPR Mayagüez) | |
+| field of view | campo visual | UPR Mayagüez; UAS manual says campo microscópico. Differed: campo de visión (general usage) | |
+| focus knob | tornillo de enfoque | UAS manual and UNAM-style guides name the tornillo macrométrico and micrométrico; one knob here, so tornillo de enfoque. Differed: perilla (some catalogs) | limited check |
+| slide (the prepared sample) | muestra; Place the slide = Colocar la muestra | Plain wording for grade 9; manuals say preparación or portaobjetos for the glass. Differed: laminilla (some Mexican labs) | limited check |
+| in focus / out of focus | enfocado / desenfocado | Plain usage; manuals say enfocar | |
+| onion skin | epidermis de cebolla | UAEH practice; Mexican school practice reports. Differed: piel de cebolla (everyday) | |
+| cheek cells | células de la mejilla | Plain wording for grade 9. Differed: células de la mucosa bucal (university protocols) | limited check |
+| Elodea leaf | hoja de elodea | Spanish-language Elodea practices | |
+| yogurt bacteria | bacterias del yogur | yogur as in the Biomolecules lab (yogur descremado) and the RAE. Differed: yogurt (common Mexican spelling) | |
+| scale bar | barra de escala | Plain science usage | limited check |
+| stage (of a microscope) | platina | UAS manual (los de la platina) | |
+| packages of protein | paquetes de proteína | Plain wording | limited check |
+| stopped (organelle) | detenido, detenida | Plain wording; agrees with each organelle (lisosomas detenidos, mitocondrias detenidas) | |
+| wastes and old parts | desechos y partes viejas | Plain wording; the live Organelles lesson says desechos | |
+| Broken organelle (part title) | Organelo descompuesto | Plain wording; organelo from the lessons | limited check |
+| More / Bigger / Same / Fewer / Smaller / Less (predictions) | Más / Más grande / Igual / Menos / Más pequeña / Menos | Plain wording; pequeña agrees with célula | |
