@@ -4577,6 +4577,6 @@ Source check (December 5, 2026): the UNAM CCH Vallejo food-testing practice (Act
 | spot plate | placa de toque | Spanish lab catalogs | limited check |
 | test tube holder | pinzas para tubo de ensayo | Mexican lab equipment lists | |
 | Key terms | Términos clave | Plain wording | |
-| Row, Run the test, Run all four tests | Fila, Haz la prueba, Haz las cuatro pruebas | Plain wording | |
+| Row, Run the test, Run all four tests | Fila, Hacer la prueba, Hacer las cuatro pruebas (buttons use the infinitive) | Plain wording | |
 | Sugar test / Starch test / Protein test / Fat test | Prueba de azúcares / Prueba de almidón / Prueba de proteínas / Prueba de grasas | UNAM CCH (prueba de ... for each nutrient) | |
 | More / Same / Less / Fewer (predictions) | Más / Igual / Menos / Menos | Plain wording | |
