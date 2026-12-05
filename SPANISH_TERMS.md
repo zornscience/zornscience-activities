@@ -4653,3 +4653,22 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Pirámide
 | kelp plants | plantas de kelp | Plain wording for grade 9 (kelp is a large alga, not a true plant) | limited check |
 | Mussels covered the rocks | Los mejillones cubrieron las rocas | mejillones from the live lesson; National Geographic en Español on Paine | |
 | kilocalories (kcal) | kilocalorías (kcal) | RAE; SI symbol unchanged | |
+
+## Meiosis and Crossing Over Lab (meiosis-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in meiosis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 10 and Unit 7 lesson terms used as listed: meiosis I, meiosis II, mitosis, cromosoma, cromosomas homólogos, diploide, haploide, gameto, cigoto, óvulo, espermatozoide, progenitor, alelo, tétrada, entrecruzamiento, distribución independiente, fecundación, no disyunción, trisomía 21, reducción a la mitad, unidades de ADN. The lesson titles (Meiosis, Trastornos cromosómicos y cariotipos, Mitosis) are from the live Spanish pages. Each Spanish prediction measure carries its own article ("¿cómo será el número de tipos de gametos?"). The table below is in the Style Kit glossary too.
+
+Source check (December 5, 2026): the live ZornScience Spanish lessons (Meiosis; Trastornos cromosómicos y cariotipos: "no disyunción"); UNAM Facultad de Medicina (Revista de la Facultad de Medicina) on meiosis reducing the genetic information by half; a UNAM CCH meiosis guide (tétrada, entrecruzamiento) and its pipe-cleaner simulation; Universidad de Granada genetics notes (entrecruzamiento separates linked genes); Mexican university notes (Govea, Recombinación genética) on independent separation of homologs. Items marked "limited check" rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Meiosis and Crossing Over Lab (title) | Laboratorio de meiosis y entrecruzamiento | Noun-phrase title (Style Kit section 5); entrecruzamiento as in the live Meiosis lesson, UNAM CCH and Universidad de Granada. Differed: sobrecruzamiento and crossing over (some university texts) | |
+| copying (of the DNA, before meiosis) | copiado; Before copying = Antes del copiado | Live Meiosis lesson (Antes del copiado, Después del copiado). Differed: replicación or duplicación del ADN (university texts) | |
+| model cell | célula modelo | Plain wording | limited check |
+| new combination / old combinations (of alleles) | combinación nueva / combinaciones originales | Live lesson (nuevas combinaciones de alelos; los cromosomas originales). Differed: recombinantes and parentales (university genetics) | |
+| squares (on the model chromosome) | cuadros | Plain Mexican usage for the squares of a grid | limited check |
+| Meiosis tracker | seguimiento de la meiosis | Plain wording | limited check |
+| Halving the chromosomes (part title) | Reducción a la mitad de los cromosomas | Live lesson (Reducción a la mitad) | |
+| Error in meiosis I / II | Error en la meiosis I / II | Plain wording; no disyunción from the live Chromosomal Disorders lesson | |
+| wrong number (of chromosomes) | número incorrecto | Plain wording; the live lesson says "no tiene el número usual" | limited check |
+| from the mother / from the father | de la madre / del padre | Plain wording; progenitor in the lesson text | |

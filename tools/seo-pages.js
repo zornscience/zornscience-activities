@@ -20,6 +20,10 @@ module.exports = {
     es: null,
     spanishPending: true
   },
+  "meiosis-lab": {
+    en: "Track chromosomes through meiosis, count the kinds of gametes, see how crossing over makes new allele combinations, and watch nondisjunction.",
+    es: "Sigue los cromosomas en la meiosis, cuenta los tipos de gametos, mira cómo el entrecruzamiento crea combinaciones nuevas y observa la no disyunción."
+  },
   "energy-pyramid-lab": {
     en: "Follow energy up a food chain with the 10 percent rule, then remove sea otters and sea stars to see a trophic cascade and a keystone species.",
     es: "Sigue la energía en una cadena alimenticia con la regla del 10 por ciento y quita nutrias y estrellas de mar para ver una cascada trófica."
