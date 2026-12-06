@@ -42,8 +42,8 @@ Ids 16 to 31 stay with the first-group briefs that already name them. New ids, i
 | 36 | LLC | Limiting Reactant Lab | built (limiting-reactant 1.2.0) |
 | 37 | SOLC | Solutions Lab | built (solutions-lab 1.1.0; brief claude/solutions-check-questions-brief.md) |
 | 38 | TLC | Titration Lab | built (titration-lab 1.2.0; brief claude/titration-check-questions-brief.md) |
-| 39 | (choose in its brief) | Leaf Disk Lab | no brief yet |
-| 40 | (choose in its brief) | Population Sampling Lab | no brief yet |
+| 39 | LDLC | Leaf Disk Lab | built (leaf-disk-lab 1.2.0) |
+| 40 | PSLC | Population Sampling Lab | built (population-sampling-lab 1.5.0; `PLC` is the Simple Pendulum Lab check) |
 | 41 | ISLC | Isotope Sorting Lab | built (isotope-lab 1.1.0) |
 | 42 | MMLC | Molar Mass Trap Lab | built (molar-mass-trap-lab 1.3.0; `MLC` is the Metals lab check) |
 | 43 | NSLC | Nuclear Stability Model | built (nuclear-stability 1.1.0; brief `nuclear-stability-check-questions-brief.md`) |

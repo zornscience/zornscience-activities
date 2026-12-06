@@ -1,8 +1,8 @@
 # Population Sampling Lab
 
-Version: 1.4.1
+Version: 1.5.0
 
-Standalone Grade 9 Biology activity for the Population Sampling lesson. This is an illustrative teaching model, not real field data. It uses only its own files and the shared site chrome. There are no runtime dependencies on other activity folders, remote resources, accounts, saved answers, completion codes, or runtime requests.
+Standalone Grade 9 Biology activity for the Population Sampling lesson. This is an illustrative teaching model, not real field data. It uses only its own files and the shared site chrome. There are no runtime dependencies on other activity folders, remote resources, accounts, saved answers, or runtime requests. An optional Lab check (`?check=1`) gives a completion code (PSLC); nothing is stored.
 
 ## Ladybug Quadrat Lab
 
@@ -46,7 +46,21 @@ The meadow is a logical 10 by 10 ARIA grid with one roving Tab stop. Arrow keys 
 
 Native radios and selects work with the keyboard. Instructions uses a native modal dialog with Escape and focus return. Clipboard fallback is focusable and selectable. Reduced motion has immediate state changes, as does the default interface.
 
+## Lab check
+
+`?check=1` (add `&lang=es` for Spanish) opens a Lab check panel with five questions below the Population Sampling tab and
+uses run number 2026 for the whole visit (it overrides `?seed=`), so the meadow, the Random squares and every catch are the ones the
+questions quote. Each question has Set up the lab, which opens the investigation (and series) it needs without
+counting, catching or answering anything. The score counts first tries; Show me appears after two wrong tries. The
+completion code (PSLC, registry id 40) is two characters longer than older codes (see shared/README.md). `labcheck.js` fills
+each {slot} from `model.meadow()`, `model.randomQuadrat()` and `model.capture()`, `data.js` holds the questions and their
+Spanish, and `../shared/zsa-labcheck.js` runs them. A language switch rebuilds the check in place and keeps its answers.
+Without `?check=1` the lab looks as it always has. The Ladybug Quadrat Lab has no Lab check.
+
 ## Changelog
+
+- 1.5.0: Adds the Lab check (`?check=1`, completion code PSLC, registry id 40) in English and Mexican Spanish. The models and the
+  investigations are unchanged; `data.js` now also exports the check for tests.
 
 - 1.4.1: Works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 - 1.4.0 adds the bilingual Ladybug Quadrat Lab as a worksheet companion.

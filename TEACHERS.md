@@ -122,6 +122,8 @@ Example codes, one per activity (each checks as Valid):
 | Virtual Microscope and Cell Structure Lab, Lab check | `VMLC-02R2-SG02-2MG1-0Q05-6` | Virtual Microscope and Cell Structure Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Energy Pyramid and Trophic Cascade Lab, Lab check | `EPLC-02R2-SG02-2MG1-0R0W-Q` | Energy Pyramid and Trophic Cascade Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 | Meiosis and Crossing Over Lab, Lab check | `MELC-02R2-SG02-2MG1-0S0D-K` | Meiosis and Crossing Over Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Leaf Disk Lab, Lab check | `LDLC-02R2-SG02-2MRH-070P-9` | Leaf Disk Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
+| Population Sampling Lab, Lab check | `PSLC-02R2-SG02-2MS9-080G-2` | Population Sampling Lab (Lab check), 5 items, "4 of 5 right on the first try.", Show me uses 1 |
 
 The Lewis builder's code records whether the round was played with the octet rule or the AP setting, and the checker shows it after the activity name. The AP setting is the checkbox under Practice options (or the `?set=ap` link); it applies from the next round.
 

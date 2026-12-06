@@ -313,9 +313,124 @@
     "Keep this run": "Conservar esta serie",
     "Start fresh run": "Iniciar una nueva serie",
     "Fresh run": "Nueva serie",
-    "Worksheet stages": "Etapas de la hoja de trabajo"
+    "Worksheet stages": "Etapas de la hoja de trabajo",
+    "Lab check": "Comprobación del laboratorio",
+    "Check": "Comprobar",
+    "Question {current} of {total}": "Pregunta {current} de {total}",
+    "Set up the lab": "Preparar el laboratorio",
+    "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+    "Show me": "Muéstrame",
+    "Previous": "Anterior",
+    "Next": "Siguiente",
+    "Start over": "Empezar de nuevo",
+    "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+    "Correct answer": "Respuesta correcta",
+    "Correct. {explanation}": "Correcto. {explanation}",
+    "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+    "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+    "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+    "Completion code": "Código de finalización",
+    "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+    "Estimate the meadow": "Estimación del prado",
+    "Choose Random for How to pick squares, then count 3 squares. Use the counts to estimate the whole meadow of 100 squares. Which estimate do the counts give?": "Elige Al azar en Cómo elegir los cuadros y cuenta 3 cuadros. Usa los conteos para estimar todo el prado de 100 cuadros. ¿Qué estimación dan los conteos?",
+    "{count} plants": "{count} plantas",
+    "That is only the plants in the 3 squares you counted. Take the average per square, then multiply by 100 squares.": "Esas son solo las plantas de los 3 cuadros que contaste. Calcula el promedio por cuadro y luego multiplícalo por 100 cuadros.",
+    "{avg} is the average per square. Multiply it by the 100 squares in the meadow.": "{avg} es el promedio por cuadro. Multiplícalo por los 100 cuadros del prado.",
+    "Multiply the average by the 100 squares in the meadow, not by the 400 square meters.": "Multiplica el promedio por los 100 cuadros del prado, no por los 400 metros cuadrados.",
+    "The 3 squares have {c1}, {c2} and {c3} plants. The average is {avg} plants per square, and {avg} × 100 squares = {est} plants.": "Los 3 cuadros tienen {c1}, {c2} y {c3} plantas. El promedio es de {avg} plantas por cuadro, y {avg} × 100 cuadros = {est} plantas.",
+    "Your estimate of the meadow is {est} plants. The real total is {total} plants. How far off is the estimate, as a percent of the real total?": "Tu estimación del prado es de {est} plantas. El total real es de {total} plantas. ¿Qué tan lejos está la estimación, como porcentaje del total real?",
+    "Divide the difference by the real total, {total}, not by your estimate.": "Divide la diferencia entre el total real, {total}, no entre tu estimación.",
+    "{ratio}% is your estimate as a share of the real total. Off by uses the difference, {diff}, divided by the real total.": "{ratio}% es tu estimación como parte del total real. El error usa la diferencia, {diff}, dividida entre el total real.",
+    "{diff} is the difference in plants. Divide it by the real total, {total}, and multiply by 100 to get a percent.": "{diff} es la diferencia en plantas. Divídela entre el total real, {total}, y multiplica por 100 para obtener un porcentaje.",
+    "The difference is {diff} plants. {diff} ÷ {total} × 100 = {pct}%. The 3 squares caught few of the plants because the plants grow in clumps.": "La diferencia es de {diff} plantas. {diff} ÷ {total} × 100 = {pct}%. Los 3 cuadros incluyeron pocas plantas porque las plantas crecen en grupos.",
+    "Estimate the pond": "Estimación del estanque",
+    "In trial 1 of the small catches, you tag {M} fish. Your second catch has {C} fish and {R} are tagged. Which estimate of the whole pond do these numbers give?": "En el ensayo 1 de las capturas pequeñas, etiquetas {M} peces. Tu segunda captura tiene {C} peces y {R} están etiquetados. ¿Qué estimación de todo el estanque dan estos números?",
+    "{count} fish": "{count} peces",
+    "R goes on the bottom of the fraction: M × C ÷ R.": "R va abajo de la fracción: M × C ÷ R.",
+    "R divides. It does not multiply.": "R divide. No multiplica.",
+    "{mc} is M × C. Divide it by R, the tagged fish in the second catch.": "{mc} es M × C. Divídelo entre R, los peces etiquetados de la segunda captura.",
+    "Estimate = M × C ÷ R = {M} × {C} ÷ {R} = {e} fish.": "Estimación = M × C ÷ R = {M} × {C} ÷ {R} = {e} peces.",
+    "Small or large catches": "Capturas pequeñas o grandes",
+    "Five trials with small catches (20 fish) gave these estimates: {small}. Five trials with large catches (40 fish) gave these: {large}. Which catches gave estimates that are closer together?": "Cinco ensayos con capturas pequeñas (20 peces) dieron estas estimaciones: {small}. Cinco ensayos con capturas grandes (40 peces) dieron estas: {large}. ¿Qué capturas dieron estimaciones más cercanas entre sí?",
+    "The large catches. Their estimates range from {lmin} to {lmax}.": "Las capturas grandes. Sus estimaciones van de {lmin} a {lmax}.",
+    "The small catches. Their estimates range from {smin} to {smax}.": "Las capturas pequeñas. Sus estimaciones van de {smin} a {smax}.",
+    "Both are about the same.": "Las dos son casi iguales.",
+    "The small catches range from {smin} to {smax}, a wider spread than {lmin} to {lmax}.": "Las capturas pequeñas van de {smin} a {smax}, una dispersión mayor que la de {lmin} a {lmax}.",
+    "The small catches spread over {sr} and the large catches over {lr}.": "Las capturas pequeñas abarcan {sr} y las grandes abarcan {lr}.",
+    "A bigger catch recaptures more tagged fish, so one tagged fish more or less changes the estimate less. The large catches stay closer together.": "Una captura más grande recaptura más peces etiquetados, así que un pez etiquetado más o menos cambia menos la estimación. Las capturas grandes quedan más cerca entre sí.",
+    "Tags can fall off before the second catch. In 5 trials with the problem off, you recapture {offR} tagged fish in all. With the problem on, you recapture {onR}. What does the problem do to the estimates?": "Las etiquetas pueden caerse antes de la segunda captura. En 5 ensayos sin el problema, recapturas {offR} peces etiquetados en total. Con el problema, recapturas {onR}. ¿Qué efecto tiene el problema en las estimaciones?",
+    "The estimates are usually too high. Fewer tagged fish are recaptured, so R is smaller.": "Las estimaciones suelen salir demasiado altas. Se recapturan menos peces etiquetados, así que R es menor.",
+    "The estimates are usually too low. Fish that lose a tag are harder to catch.": "Las estimaciones suelen salir demasiado bajas. Los peces que pierden la etiqueta son más difíciles de capturar.",
+    "The estimates are about right. Tags that fall off do not matter.": "Las estimaciones salen casi correctas. Las etiquetas que se caen no importan.",
+    "R is on the bottom of M × C ÷ R. A smaller R makes the estimate bigger, not smaller.": "R está abajo en M × C ÷ R. Una R menor hace que la estimación sea mayor, no menor.",
+    "Only {onR} tagged fish were recaptured with the problem on, compared with {offR} with it off. That changes the estimate.": "Con el problema solo se recapturaron {onR} peces etiquetados, frente a {offR} sin él. Eso cambia la estimación.",
+    "When tags fall off, fewer tagged fish show up in the second catch ({onR} instead of {offR}). A smaller R makes M × C ÷ R bigger, so the estimates are usually too high.": "Cuando las etiquetas se caen, aparecen menos peces etiquetados en la segunda captura ({onR} en lugar de {offR}). Una R menor hace mayor M × C ÷ R, así que las estimaciones suelen salir demasiado altas."
   };
-  if (typeof module !== "undefined") module.exports = {content, es};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the model (model.js) for the Lab check run
+  // number, so no count, estimate or percent is written here. setup is the investigation (and series) the question
+  // needs. The question ids and titles are also the completion code's stat keys and labels (PSLC).
+  const check = Object.freeze({
+    seed: 2026,
+    labels: {
+      title: "Lab check", progress: "Question {current} of {total}", setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.", check: "Check", show: "Show me",
+      previous: "Previous", next: "Next", restart: "Start over", restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer", correct: "Correct. {explanation}", retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}", score: "{score} of {total} right on the first try.",
+      completion: "Completion code", codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "meadow", title: "Estimate the meadow", setup: {mode: "quadrat", method: "random"},
+        question: "Choose Random for How to pick squares, then count 3 squares. Use the counts to estimate the whole meadow of 100 squares. Which estimate do the counts give?",
+        choices: [["right", "{estL}", null], ["sum", "{sumL}", "sum"], ["avg", "{avgL}", "avg"], ["big", "{bigL}", "big"]],
+        feedback: {
+          sum: "That is only the plants in the 3 squares you counted. Take the average per square, then multiply by 100 squares.",
+          avg: "{avg} is the average per square. Multiply it by the 100 squares in the meadow.",
+          big: "Multiply the average by the 100 squares in the meadow, not by the 400 square meters."
+        },
+        explanation: "The 3 squares have {c1}, {c2} and {c3} plants. The average is {avg} plants per square, and {avg} × 100 squares = {est} plants."},
+      {id: "error", title: "Off by", setup: {mode: "quadrat", method: "random"},
+        question: "Your estimate of the meadow is {est} plants. The real total is {total} plants. How far off is the estimate, as a percent of the real total?",
+        choices: [["right", "{pct}%", null], ["est", "{estPct}%", "est"], ["ratio", "{ratio}%", "ratio"], ["diff", "{diff}%", "diff"]],
+        feedback: {
+          est: "Divide the difference by the real total, {total}, not by your estimate.",
+          ratio: "{ratio}% is your estimate as a share of the real total. Off by uses the difference, {diff}, divided by the real total.",
+          diff: "{diff} is the difference in plants. Divide it by the real total, {total}, and multiply by 100 to get a percent."
+        },
+        explanation: "The difference is {diff} plants. {diff} ÷ {total} × 100 = {pct}%. The 3 squares caught few of the plants because the plants grow in clumps."},
+      {id: "recap", title: "Estimate the pond", setup: {mode: "recapture", series: "small"},
+        question: "In trial 1 of the small catches, you tag {M} fish. Your second catch has {C} fish and {R} are tagged. Which estimate of the whole pond do these numbers give?",
+        choices: [["right", "{eL}", null], ["inv", "{invL}", "inv"], ["prod", "{prodL}", "prod"], ["mc", "{mcL}", "mc"]],
+        feedback: {
+          inv: "R goes on the bottom of the fraction: M × C ÷ R.",
+          prod: "R divides. It does not multiply.",
+          mc: "{mc} is M × C. Divide it by R, the tagged fish in the second catch."
+        },
+        explanation: "Estimate = M × C ÷ R = {M} × {C} ÷ {R} = {e} fish."},
+      {id: "spread", title: "Small or large catches", setup: {mode: "recapture", series: "large"},
+        question: "Five trials with small catches (20 fish) gave these estimates: {small}. Five trials with large catches (40 fish) gave these: {large}. Which catches gave estimates that are closer together?",
+        choices: [["right", "The large catches. Their estimates range from {lmin} to {lmax}.", null],
+          ["small", "The small catches. Their estimates range from {smin} to {smax}.", "small"],
+          ["same", "Both are about the same.", "same"]],
+        feedback: {
+          small: "The small catches range from {smin} to {smax}, a wider spread than {lmin} to {lmax}.",
+          same: "The small catches spread over {sr} and the large catches over {lr}."
+        },
+        explanation: "A bigger catch recaptures more tagged fish, so one tagged fish more or less changes the estimate less. The large catches stay closer together."},
+      {id: "wear", title: "Tags fall off", setup: {mode: "problems", problem: "wear"},
+        question: "Tags can fall off before the second catch. In 5 trials with the problem off, you recapture {offR} tagged fish in all. With the problem on, you recapture {onR}. What does the problem do to the estimates?",
+        choices: [["right", "The estimates are usually too high. Fewer tagged fish are recaptured, so R is smaller.", null],
+          ["low", "The estimates are usually too low. Fish that lose a tag are harder to catch.", "low"],
+          ["same", "The estimates are about right. Tags that fall off do not matter.", "same"]],
+        feedback: {
+          low: "R is on the bottom of M × C ÷ R. A smaller R makes the estimate bigger, not smaller.",
+          same: "Only {onR} tagged fish were recaptured with the problem on, compared with {offR} with it off. That changes the estimate."
+        },
+        explanation: "When tags fall off, fewer tagged fish show up in the second catch ({onR} instead of {offR}). A smaller R makes M × C ÷ R bigger, so the estimates are usually too high."}
+    ]
+  });
+  if (typeof module !== "undefined") module.exports = {content, es, check};
   if (typeof document === "undefined") return;
   const root = document.querySelector('[data-zsa-activity="population-sampling-lab"]');
   if (!root) return;
@@ -337,4 +452,6 @@
   content.translateStatic = () => staticCopy.forEach(translate => translate());
   if (i18n) i18n.configure({title: "Population Sampling Lab", es});
   root.addEventListener("population-sampling-content", event => event.detail.receive(content));
+  // The Lab check questions (labcheck.js) reach the page through this event.
+  root.addEventListener("population-sampling-check", event => event.detail.receive({check}));
 }());

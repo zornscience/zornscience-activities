@@ -1,11 +1,7 @@
 (function () {
   "use strict";
   // Full English sentence templates and their Mexican Spanish equivalents.
-  const root = document.querySelector('[data-zsa-activity="leaf-disk-lab"]');
-  if (!root) return;
-  let i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: api => { i18n = api; }}}));
-  if (i18n) i18n.configure({title: "Leaf Disk Lab", es: {
+  const es = {
     "Choose an investigation": "Elige una investigación",
     "Next investigation": "Siguiente investigación",
     "Experiment settings": "Ajustes del experimento",
@@ -152,6 +148,142 @@
     "Close instructions": "Cerrar instrucciones",
     "Pause": "Pausar",
     "Resume": "Reanudar",
-    "Investigation": "Investigación"
-}});
+    "Investigation": "Investigación",
+    "Lab check": "Comprobación del laboratorio",
+    "Check": "Comprobar",
+    "Question {current} of {total}": "Pregunta {current} de {total}",
+    "Set up the lab": "Preparar el laboratorio",
+    "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+    "Show me": "Muéstrame",
+    "Previous": "Anterior",
+    "Next": "Siguiente",
+    "Start over": "Empezar de nuevo",
+    "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+    "Correct answer": "Respuesta correcta",
+    "Correct. {explanation}": "Correcto. {explanation}",
+    "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+    "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+    "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+    "Completion code": "Código de finalización",
+    "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+    "Water or bicarbonate": "Agua o bicarbonato",
+    "Each time is the minutes until 5 of 10 disks float. Water only: {water}. 1% bicarbonate: {bic}. What does the bicarbonate give the leaf?": "Cada tiempo son los minutos hasta que floten 5 de los 10 discos. Agua sola: {water}. Bicarbonato al 1%: {bic}. ¿Qué le da el bicarbonato a la hoja?",
+    "Carbon dioxide, which the leaf uses in photosynthesis.": "Dióxido de carbono, que la hoja usa en la fotosíntesis.",
+    "Oxygen, so the disks float right away.": "Oxígeno, para que los discos floten de inmediato.",
+    "Extra light for the leaf.": "Luz adicional para la hoja.",
+    "Heat, so the water is warmer.": "Calor, para que el agua esté más caliente.",
+    "The leaf makes the oxygen by photosynthesis. The solution gives it carbon dioxide.": "La hoja produce el oxígeno por fotosíntesis. La solución le da dióxido de carbono.",
+    "Bicarbonate gives no light. The lamp was on in both trials.": "El bicarbonato no da luz. La lámpara estuvo encendida en los dos ensayos.",
+    "Both trials were at 25 °C.": "Los dos ensayos fueron a 25 °C.",
+    "Bicarbonate gives the leaf carbon dioxide. With water only, photosynthesis is too slow to build up the oxygen the disks need to float.": "El bicarbonato le da dióxido de carbono a la hoja. Con agua sola, la fotosíntesis es demasiado lenta para acumular el oxígeno que los discos necesitan para flotar.",
+    "Green light": "Luz verde",
+    "Each time is the minutes until 5 of 10 disks float, with the lamp at 20 cm. Red light: {red}. Blue light: {blue}. Green light: {green}. Why is green light so much slower?": "Cada tiempo son los minutos hasta que floten 5 de los 10 discos, con la lámpara a 20 cm. Luz roja: {red}. Luz azul: {blue}. Luz verde: {green}. ¿Por qué la luz verde es mucho más lenta?",
+    "A green leaf reflects much of the green light, so the leaf uses less of it.": "Una hoja verde refleja gran parte de la luz verde, así que la hoja usa menos.",
+    "Green light cannot be used for photosynthesis.": "La luz verde no se puede usar para la fotosíntesis.",
+    "The green lamp was farther from the leaf disks.": "La lámpara verde estaba más lejos de los discos de hoja.",
+    "The green lamp made the water too hot.": "La lámpara verde calentó demasiado el agua.",
+    "Disks did float in green light, at {green}. It is less effective, not useless.": "Los discos sí flotaron con luz verde, a los {green}. Es menos eficaz, pero no inútil.",
+    "Every color trial keeps the lamp at 20 cm.": "Todos los ensayos de color mantienen la lámpara a 20 cm.",
+    "The water stays at 25 °C in every color trial.": "El agua se mantiene a 25 °C en todos los ensayos de color.",
+    "Green light can support photosynthesis, but a green leaf reflects much of it. Red light took {red} and green light took {green}.": "La luz verde permite la fotosíntesis, pero una hoja verde refleja gran parte de ella. Con luz roja tardó {red} y con luz verde tardó {green}.",
+    "Each time is the minutes until 5 of 10 disks float, with white light. Lamp at 10 cm: {d10}. 20 cm: {d20}. 30 cm: {d30}. 40 cm: {d40}. What pattern do you see?": "Cada tiempo son los minutos hasta que floten 5 de los 10 discos, con luz blanca. Lámpara a 10 cm: {d10}. A 20 cm: {d20}. A 30 cm: {d30}. A 40 cm: {d40}. ¿Qué patrón ves?",
+    "The farther the lamp, the dimmer the light and the longer the wait.": "Cuanto más lejos está la lámpara, menos intensa es la luz y más larga es la espera.",
+    "The closer the lamp, the longer the wait.": "Cuanto más cerca está la lámpara, más larga es la espera.",
+    "The lamp distance makes no difference.": "La distancia de la lámpara no hace ninguna diferencia.",
+    "The 10 cm lamp was fastest, at {d10}.": "La lámpara a 10 cm fue la más rápida, con {d10}.",
+    "The times went from {d10} at 10 cm to {d40} at 40 cm.": "Los tiempos pasaron de {d10} a 10 cm a {d40} a 40 cm.",
+    "A closer lamp gives brighter light, so photosynthesis makes oxygen faster and the disks float sooner.": "Una lámpara más cercana da luz más intensa, así que la fotosíntesis produce oxígeno más rápido y los discos flotan antes.",
+    "The best temperature": "La mejor temperatura",
+    "Run all five water temperatures with white light at 20 cm. Which temperature makes 5 of 10 disks float fastest?": "Prueba las cinco temperaturas del agua con luz blanca a 20 cm. ¿Con qué temperatura flotan más rápido 5 de los 10 discos?",
+    "At {temp}: {time}. Another temperature gave a shorter time.": "A {temp}: {time}. Otra temperatura dio un tiempo más corto.",
+    "Lamp distance": "Distancia de la lámpara",
+    "{best} gave the shortest time, {bestTime}. Cold water slows photosynthesis too much and heat stops the enzymes, so hotter is not always faster.": "{best} dio el tiempo más corto, {bestTime}. El agua fría frena demasiado la fotosíntesis y el calor detiene las enzimas, así que más caliente no siempre es más rápido.",
+    "A fair test": "Un experimento justo",
+    "A student ran white light at 20 cm, 25 °C and 1% bicarbonate: {a}. Then the student changed the light to blue and the water to 35 °C: {b}. The student says, \"Blue light slows photosynthesis.\" Is that a fair conclusion?": "Un estudiante usó luz blanca a 20 cm, 25 °C y bicarbonato al 1%: {a}. Luego cambió la luz a azul y el agua a 35 °C: {b}. El estudiante dice: \"La luz azul frena la fotosíntesis\". ¿Es una conclusión justa?",
+    "No. Two conditions changed, so the test cannot show which one caused the longer time.": "No. Cambiaron dos condiciones, así que el experimento no puede mostrar cuál causó el tiempo más largo.",
+    "Yes. The time got longer, so blue light is slower.": "Sí. El tiempo aumentó, así que la luz azul es más lenta.",
+    "Yes. Blue light never works as well as white.": "Sí. La luz azul nunca funciona tan bien como la blanca.",
+    "No. The test needs more than ten disks.": "No. El experimento necesita más de diez discos.",
+    "Blue light alone, at 25 °C, took {b25}. White light at 35 °C took {w35}, so the warmer water explains most of the change.": "La luz azul sola, a 25 °C, tardó {b25}. La luz blanca a 35 °C tardó {w35}, así que el agua más caliente explica la mayor parte del cambio.",
+    "Blue light at 25 °C took {b25}, close to white at {a}.": "La luz azul a 25 °C tardó {b25}, cerca de la luz blanca con {a}.",
+    "Ten disks is enough for this lab. The problem is that two conditions changed.": "Diez discos son suficientes en este laboratorio. El problema es que cambiaron dos condiciones.",
+    "A fair test changes one condition at a time. Blue light alone took {b25} and the 35 °C water alone took {w35}, so the temperature caused most of the longer time.": "Un experimento justo cambia una sola condición a la vez. La luz azul sola tardó {b25} y el agua a 35 °C sola tardó {w35}, así que la temperatura causó la mayor parte del tiempo más largo."
+  };
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the model (model.js) for the Lab check run
+  // number, so no time or temperature is written here. setup is the investigation the question needs. The question ids
+  // and titles are also the completion code's stat keys and labels (LDLC).
+  const check = Object.freeze({
+    seed: 2026,
+    labels: {
+      title: "Lab check", progress: "Question {current} of {total}", setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.", check: "Check", show: "Show me",
+      previous: "Previous", next: "Next", restart: "Start over", restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer", correct: "Correct. {explanation}", retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}", score: "{score} of {total} right on the first try.",
+      completion: "Completion code", codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "bicarb", title: "Water or bicarbonate", setup: {mode: "why"},
+        question: "Each time is the minutes until 5 of 10 disks float. Water only: {water}. 1% bicarbonate: {bic}. What does the bicarbonate give the leaf?",
+        choices: [["right", "Carbon dioxide, which the leaf uses in photosynthesis.", null],
+          ["oxygen", "Oxygen, so the disks float right away.", "oxygen"],
+          ["light", "Extra light for the leaf.", "light"],
+          ["heat", "Heat, so the water is warmer.", "heat"]],
+        feedback: {
+          oxygen: "The leaf makes the oxygen by photosynthesis. The solution gives it carbon dioxide.",
+          light: "Bicarbonate gives no light. The lamp was on in both trials.",
+          heat: "Both trials were at 25 °C."
+        },
+        explanation: "Bicarbonate gives the leaf carbon dioxide. With water only, photosynthesis is too slow to build up the oxygen the disks need to float."},
+      {id: "green", title: "Green light", setup: {mode: "color"},
+        question: "Each time is the minutes until 5 of 10 disks float, with the lamp at 20 cm. Red light: {red}. Blue light: {blue}. Green light: {green}. Why is green light so much slower?",
+        choices: [["right", "A green leaf reflects much of the green light, so the leaf uses less of it.", null],
+          ["cannot", "Green light cannot be used for photosynthesis.", "cannot"],
+          ["far", "The green lamp was farther from the leaf disks.", "far"],
+          ["hot", "The green lamp made the water too hot.", "hot"]],
+        feedback: {
+          cannot: "Disks did float in green light, at {green}. It is less effective, not useless.",
+          far: "Every color trial keeps the lamp at 20 cm.",
+          hot: "The water stays at 25 °C in every color trial."
+        },
+        explanation: "Green light can support photosynthesis, but a green leaf reflects much of it. Red light took {red} and green light took {green}."},
+      {id: "distance", title: "Lamp distance", setup: {mode: "distance"},
+        question: "Each time is the minutes until 5 of 10 disks float, with white light. Lamp at 10 cm: {d10}. 20 cm: {d20}. 30 cm: {d30}. 40 cm: {d40}. What pattern do you see?",
+        choices: [["right", "The farther the lamp, the dimmer the light and the longer the wait.", null],
+          ["closer", "The closer the lamp, the longer the wait.", "closer"],
+          ["same", "The lamp distance makes no difference.", "same"]],
+        feedback: {
+          closer: "The 10 cm lamp was fastest, at {d10}.",
+          same: "The times went from {d10} at 10 cm to {d40} at 40 cm."
+        },
+        explanation: "A closer lamp gives brighter light, so photosynthesis makes oxygen faster and the disks float sooner."},
+      {id: "temp", title: "The best temperature", setup: {mode: "temperature"},
+        question: "Run all five water temperatures with white light at 20 cm. Which temperature makes 5 of 10 disks float fastest?",
+        choices: [["right", "{best}", null], ["w1", "{w1}", "w1"], ["w2", "{w2}", "w2"], ["w3", "{w3}", "w3"]],
+        feedback: {w1: "{w1Fb}", w2: "{w2Fb}", w3: "{w3Fb}"},
+        explanation: "{best} gave the shortest time, {bestTime}. Cold water slows photosynthesis too much and heat stops the enzymes, so hotter is not always faster."},
+      {id: "fair", title: "A fair test", setup: {mode: "own"},
+        question: "A student ran white light at 20 cm, 25 °C and 1% bicarbonate: {a}. Then the student changed the light to blue and the water to 35 °C: {b}. The student says, \"Blue light slows photosynthesis.\" Is that a fair conclusion?",
+        choices: [["right", "No. Two conditions changed, so the test cannot show which one caused the longer time.", null],
+          ["longer", "Yes. The time got longer, so blue light is slower.", "longer"],
+          ["never", "Yes. Blue light never works as well as white.", "never"],
+          ["ten", "No. The test needs more than ten disks.", "ten"]],
+        feedback: {
+          longer: "Blue light alone, at 25 °C, took {b25}. White light at 35 °C took {w35}, so the warmer water explains most of the change.",
+          never: "Blue light at 25 °C took {b25}, close to white at {a}.",
+          ten: "Ten disks is enough for this lab. The problem is that two conditions changed."
+        },
+        explanation: "A fair test changes one condition at a time. Blue light alone took {b25} and the 35 °C water alone took {w35}, so the temperature caused most of the longer time."}
+    ]
+  });
+  if (typeof module === "object" && module.exports) module.exports = {es, check};
+  if (typeof document === "undefined") return;
+  const root = document.querySelector('[data-zsa-activity="leaf-disk-lab"]');
+  if (!root) return;
+  let i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: api => { i18n = api; }}}));
+  if (i18n) i18n.configure({title: "Leaf Disk Lab", es});
+  // The Lab check questions (labcheck.js) reach the page through this event.
+  root.addEventListener("zsa-ld:request-data", event => event.detail.receive({check}));
 }());

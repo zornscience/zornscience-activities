@@ -1,9 +1,9 @@
 # Leaf Disk Lab
 
-Version: 1.1.1
+Version: 1.2.0
 
 Grade 9 Biology, floating spinach leaf disks as an indirect measure of net
-photosynthesis. No completion code. Plain HTML, classic deferred scripts, strict
+photosynthesis. The seven investigations have no completion code; an optional Lab check (`?check=1`) gives one (LDLC). Plain HTML, classic deferred scripts, strict
 IIFEs, no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
 ## Structure and privacy
@@ -102,7 +102,21 @@ automatically through lab.js. The i18n lab list also includes this activity.
 tests/support/activities.js is specific to the question engine and is not used
 by standalone labs; this lab has its own browser spec.
 
+## Lab check
+
+`?check=1` (add `&lang=es` for Spanish) opens a Lab check panel with five questions under the lab and uses run
+number 2026 for every trial, so the times in the questions are the times the lab shows for the same conditions
+(the same ten disk thresholds in every trial). Each question has Set up the lab, which opens the investigation it
+needs without running or answering anything. The score counts first tries; Show me appears after two wrong tries. The
+completion code (LDLC, registry id 39) is two characters longer than older codes (see shared/README.md). `labcheck.js`
+fills each {slot} from `model.trial()`, `data.js` holds the questions and their Spanish, and `../shared/zsa-labcheck.js`
+runs them. Without `?check=1` the lab looks as it always has. The language links reload the page, and ask first while
+Lab check answers are at risk.
+
 ## Changelog
+
+- 1.2.0: Adds the Lab check (`?check=1`, completion code LDLC, registry id 39) in English and Mexican Spanish. The
+  model and the seven investigations are unchanged; `data.js` now also exports its Spanish text and the check for tests.
 
 - 1.1.1: While a trial is paused the animation loop now stops (it used to repaint the
   unchanged scene 60 times a second) and Resume starts it again from the same minute.

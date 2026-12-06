@@ -9,8 +9,14 @@
   const t = (text, values) => i18n.text(text, values);
   const $ = id => root.querySelector("#zsa-ps-" + id);
   const params = new URLSearchParams(location.search);
+  // ?check=1 opens the Lab check (labcheck.js). The whole visit then uses the Lab check run number, so the meadow, the
+  // random squares and every catch are the ones the questions quote.
+  const checking = params.get("check") === "1";
+  let checkData;
+  root.dispatchEvent(new CustomEvent("population-sampling-check", {detail: {receive: api => { checkData = api; }}}));
+  const CHECK_SEED = checkData.check.seed;
   const value = model.seed(params.get("seed"));
-  const seed = value === null ? crypto.getRandomValues(new Uint32Array(1))[0] : value;
+  const seed = checking ? CHECK_SEED : value === null ? crypto.getRandomValues(new Uint32Array(1))[0] : value;
   const meadow = model.meadow(seed), N = model.pond(seed);
   const quad = Object.fromEntries(["chosen", "random"].map(key => [key, {samples: [], estimates: [], stage: 0}]));
   const catches = Object.fromEntries(["small", "large", "wear-off", "wear-on", "avoid-off", "avoid-on"].map(key => [key, {records: [], phase: 0, pending: null, M: key === "small" ? 20 : key === "large" ? 40 : 30, C: key === "small" ? 20 : key === "large" ? 40 : 30, best: null, prediction: null}]));
@@ -408,7 +414,19 @@
     ladybug?.render();
     updateLinks();
     root.dispatchEvent(new Event("population-sampling-share"));
+    // The Lab check (labcheck.js) builds its text once, so it rebuilds itself in the new language.
+    root.dispatchEvent(new Event("population-sampling-labcheck-language"));
   };
+  // The Lab check's Set up the lab button opens the investigation (and series) a question needs. Samples, catches and
+  // answers already given are kept. No sample, catch, prediction or estimate is filled in.
+  function labSetup(setup) {
+    mode = setup.mode;
+    if (setup.method) method = setup.method;
+    if (setup.series) series = setup.series;
+    if (setup.problem) problem = setup.problem;
+    renderModes();
+  }
+  root.addEventListener("population-sampling-labcheck-lab", event => event.detail.receive({model, setup: labSetup, seed: CHECK_SEED}));
   window.addEventListener("popstate", fromHistory);
   window.addEventListener("hashchange", fromHistory);
   renderModes();

@@ -189,7 +189,7 @@ test("leaf-disk-lab: safe lesson links, clean sharing, embed and local versioned
   for (const a of await page.locator("main a").all()) await expect(a).toHaveAttribute("target", "_top");
   expect(await $(page, "back").getAttribute("href")).toContain("https://zornscience.org/es/science/biology/");
   expect(requests.every(url => url.startsWith("http://127.0.0.1:"))).toBe(true);
-  requests.filter(url => /\.(js|css|png)\?/.test(url)).forEach(url => expect(url).toMatch(/\?v=1\.1\.1$/));
+  requests.filter(url => /\.(js|css|png)\?/.test(url)).forEach(url => expect(url).toMatch(/\?v=1\.2\.0$/));
   for (const value of ["https://evil.example/a", "http://zornscience.org/a", "https://zornscience.org.evil.example/a", "https://user@zornscience.org/a", "https://zornscience.org:444/a", "javascript:alert(1)"]) {
     await page.goto(URL + "&from=" + encodeURIComponent(value));
     await expect($(page, "back")).toHaveAttribute("href", "https://zornscience.org/science/biology/unit-8-photosynthesis-and-respiration/rates-of-photosynthesis/");

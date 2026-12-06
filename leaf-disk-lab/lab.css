@@ -78,3 +78,6 @@
   .zsa-ld #zsa-ld-table tbody th,.zsa-ld #zsa-ld-table td {display:block;width:100%;font-size:15px;padding:10px;border:0;}
   .zsa-ld #zsa-ld-table :is(th,td)[data-label]::before {content:attr(data-label);display:block;font-weight:600;color:var(--zsa-navy);margin-bottom:3px;}
 }
+
+/* Lab check (?check=1) */
+.zsa-ld-labcheck:not(:empty) {margin:18px 0 0;}
