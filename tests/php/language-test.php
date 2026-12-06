@@ -317,4 +317,13 @@ check( false !== strpos( $out, '<a href="https://activities.zornscience.org/?lan
 check( false !== strpos( $out, 'href="https://activities.zornscience.org/periodic-table/"' ), 'links to single activities unchanged' );
 check( false !== strpos( $out, '<p><a href="https://activities.zornscience.org/">Actividades</a></p>' ), 'catalog link in page content unchanged' );
 
+// Opt-out: hreflang="en" and zs-no-translate links keep their English target on Spanish pages.
+$optout = '<p><a href="https://zornscience.org/science/chemistry/unit-1-atomic-structure/ions/" hreflang="en">English</a> '
+	. '<a class="x zs-no-translate" href="/science/chemistry/unit-1-atomic-structure/ions/">English 2</a> '
+	. '<a href="/science/chemistry/unit-1-atomic-structure/ions/">Normal</a></p>';
+$out = zs_lang_rewrite_links( $optout, $map, 'zornscience.org', $home );
+check( false !== strpos( $out, 'href="https://zornscience.org/science/chemistry/unit-1-atomic-structure/ions/" hreflang="en"' ), 'hreflang=en link left alone' );
+check( false !== strpos( $out, 'zs-no-translate" href="/science/chemistry/unit-1-atomic-structure/ions/"' ), 'zs-no-translate link left alone' );
+check( false !== strpos( $out, 'href="/es/science/chemistry/unit-1-atomic-structure/ions/">Normal' ), 'normal link still localized' );
+
 echo "OK $checks\n";
