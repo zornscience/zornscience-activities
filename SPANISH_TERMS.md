@@ -4675,7 +4675,7 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Meiosis; 
 
 ## Leaf Disk Lab and Population Sampling Lab checks (leaf-disk-lab 1.2.0, population-sampling-lab 1.5.0)
 
-Mexican Spanish, tú. The Lab check strings are in leaf-disk-lab/data.js and population-sampling-lab/data.js; the shared Lab check labels match the other lab checks. Both labs keep their own existing terms (Leaf Disk: ensayo, discos, bicarbonato; Population Sampling: cuadro, etiquetados, captura, al azar, prado, estanque).
+Mexican Spanish, tú. The Lab check strings are in leaf-disk-lab/data.js and population-sampling-lab/data.js; the shared Lab check labels match the other lab checks. Both labs keep their own existing terms (Leaf Disk: ensayo, discos, bicarbonato; Population Sampling: cuadro, marcados, captura, al azar, prado, estanque; the lab now says marcar, marcados and marcas to match the Style Kit glossary).
 
 Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas guide (rango as a measure of dispersión, more spread = más disperso) and a study of dispersion measures in Mexican secundaria textbooks. No Mexican source for "fair test" in secundaria science turned up in search, so the wording follows the labs' existing "comparación justa".
 

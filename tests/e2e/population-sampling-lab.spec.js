@@ -116,7 +116,7 @@ for (const lang of ["en", "es"]) {
         for (let trial = 0; trial < 5; trial++) {
           await catchTrial(page);
           const r = model.capture(1, {M: 30, C: 30, trial, condition: setting === "on" ? problem : "off", stream: 100});
-          await expect($(page, "pond-result")).toContainText(r.R === 0 ? t("You tagged {M} fish. Your second catch had {C} fish, but none were tagged, so there is no estimate.").replace("{M}", "30").replace("{C}", "30") : (lang === "es" ? r.R + " estaban etiquetados" : r.R + " were tagged"));
+          await expect($(page, "pond-result")).toContainText(r.R === 0 ? t("You tagged {M} fish. Your second catch had {C} fish, but none were tagged, so there is no estimate.").replace("{M}", "30").replace("{C}", "30") : (lang === "es" ? r.R + " estaban marcados" : r.R + " were tagged"));
         }
         await expect(page.locator('input[name="prediction"]').first()).toBeDisabled();
         await guess(page, "best", 300);

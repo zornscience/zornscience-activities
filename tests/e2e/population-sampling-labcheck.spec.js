@@ -42,7 +42,7 @@ test.afterEach(async ({page}) => {
 const $ = (page, id) => page.locator("#zsa-ps-" + id);
 const lc = page => page.locator(".zsa-labcheck");
 const T = es => es ? {check: "Comprobar", next: "Siguiente", setup: "Preparar el laboratorio", show: "Muéstrame", restart: "Empezar de nuevo",
-  correct: "Correcto.", retry: "Inténtalo de nuevo.", shown: "Respuesta mostrada.", q: "Pregunta", of: "de", tagged: "estaban etiquetados"}
+  correct: "Correcto.", retry: "Inténtalo de nuevo.", shown: "Respuesta mostrada.", q: "Pregunta", of: "de", tagged: "estaban marcados"}
   : {check: "Check", next: "Next", setup: "Set up the lab", show: "Show me", restart: "Start over",
     correct: "Correct.", retry: "Try again.", shown: "Answer shown.", q: "Question", of: "of", tagged: "were tagged"};
 const textOf = es => s => (es && Object.hasOwn(ES, s) ? ES[s] : s);
