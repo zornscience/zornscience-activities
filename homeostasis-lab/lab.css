@@ -1,0 +1,152 @@
+/* Homeostasis Feedback Loop Lab. Classes are zsa-hm-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A body dashboard holds the feedback loop strip (change, sensor, response), a graph of every row run so far, and the
+   results table. Every value is also told in words (the graph's title, the results table and the data panel), lines
+   with the sensor off are dashed as well as colored, predictions show an arrow and a word, and feedback has a check
+   mark or a circle arrow and words, so nothing relies on color or the picture alone. Text contrast is at least 4.5:1
+   (checked by axe in the tests). */
+.zsa-hm {--zsa-max-width:1200px; --hm-ink:#0f2540; --hm-bench:#e4ebef; --hm-line:#cbd5e1; --hm-teal:#0d6466;
+  --hm-green:#166534; --hm-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-hm) {background:#eef2f5;}
+.zsa-hm [hidden] {display:none!important;}
+.zsa-hm h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-hm h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-hm p {margin:8px 0;}
+.zsa-hm-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-hm .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-hm .zsa-btn--primary {background:var(--hm-teal); border-color:var(--hm-teal);}
+.zsa-hm .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-hm .zsa-hm-busy {background:#475569; border-color:#475569; cursor:progress;}
+.zsa-hm .zsa-hm-busy:hover {background:#475569;}
+.zsa-hm-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-hm-small {font-size:15px; color:#475569;}
+.zsa-hm-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--hm-teal); margin:0 0 2px;}
+
+/* Run bar: run number and the new-run confirm */
+.zsa-hm-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--hm-line); border-radius:14px; padding:12px 14px;}
+.zsa-hm-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-hm .zsa-hm-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--hm-ink); font-variant-numeric:tabular-nums;}
+.zsa-hm .zsa-hm-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-hm-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-hm .zsa-hm-confirm {margin:0; font-size:15px; font-weight:600; color:var(--hm-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: five parts, each a button (the parts can be opened in any order) */
+.zsa-hm-tracknav {margin:0 0 14px;}
+.zsa-hm-track {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-hm-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--hm-line); border-radius:12px; background:white; color:var(--hm-ink); font-size:15px; line-height:1.2;}
+.zsa-hm-trackstep:hover {border-color:#7d93ad;}
+.zsa-hm-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-hm-trackstep[aria-current="step"] {background:var(--hm-ink); border-color:var(--hm-ink); color:white;}
+.zsa-hm-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-hm-trackitem {min-width:0;}
+.zsa-hm-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--hm-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-hm-trackdone .zsa-hm-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:760px) { .zsa-hm-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:480px) { .zsa-hm-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-hm-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-hm-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-hm-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-hm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-hm-bench {min-width:0; background:var(--hm-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--hm-ink);}
+.zsa-hm .zsa-hm-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-hm-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--hm-line); border-radius:14px; padding:8px;}
+.zsa-hm-scene {display:block; width:100%; height:auto; border-radius:10px;}
+
+/* Tables */
+.zsa-hm-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--hm-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-hm-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-hm-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--hm-ink);}
+.zsa-hm-table th, .zsa-hm-table td {padding:6px 8px; border-top:1px solid var(--hm-line); text-align:left; vertical-align:middle;}
+.zsa-hm-table td.zsa-hm-num {text-align:right; white-space:nowrap;}
+.zsa-hm-table tr.zsa-hm-notyet td {color:#64748b;}
+.zsa-hm-table th[scope="row"] {font-weight:600;}
+.zsa-hm-table thead th {background:#f1f5f9; color:var(--hm-ink); font-size:14px;}
+
+/* Task card */
+.zsa-hm-taskcard {background:white; border:1px solid var(--hm-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-hm-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-hm-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--hm-line);}
+.zsa-hm-observe {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--hm-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--hm-ink);}
+.zsa-hm .zsa-hm-observetitle {margin:0 0 4px; font-weight:650; font-variant-numeric:tabular-nums;}
+
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-hm-data {margin-top:18px; padding:10px 12px; border:1px solid var(--hm-line); border-radius:12px; background:#f8fafc;}
+.zsa-hm-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-hm-datatable th, .zsa-hm-datatable td {padding:4px 6px; border-top:1px solid var(--hm-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-hm-datatable th {width:42%; color:var(--hm-ink);}
+.zsa-hm-copystatus {font-size:15px; color:var(--hm-green); min-height:1.4em;}
+/* Lab check (?check=1) */
+.zsa-hm-checkmount:not(:empty) {margin:18px 0 0;}
+.zsa-hm-datawrap .zsa-hm-data {margin-top:18px;}
+/* About this model */
+.zsa-hm > .zsa-hm-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--hm-line); border-radius:12px;}
+.zsa-hm-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--hm-ink);}
+@media (max-width:480px) {
+  .zsa-hm {padding-left:10px; padding-right:10px;}
+  .zsa-hm-bench {padding:10px;}
+  .zsa-hm-taskcard {padding:12px;}
+  .zsa-hm-table th, .zsa-hm-table td {padding:5px 5px;}
+  .zsa-hm-barside {margin-left:0;}
+}
+
+
+/* Key terms bar: six words, each opens a short gloss with the word in the other language */
+.zsa-hm-terms {margin:0 0 12px; padding:10px 14px 12px; background:white; border:1px solid var(--hm-line); border-radius:14px;}
+.zsa-hm-termshead {display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--hm-ink);}
+.zsa-hm .zsa-hm-termshead h2 {font-size:18px; margin:0;}
+.zsa-hm .zsa-hm-termsnote {margin:0;}
+.zsa-hm-termlist {display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;}
+.zsa-hm .zsa-hm-term {min-height:44px; padding:6px 14px; border-radius:999px; background:white; color:var(--hm-ink); border:2px solid #7d93ad;}
+.zsa-hm .zsa-hm-term:hover {background:#f1f6fc;}
+.zsa-hm .zsa-hm-term[aria-expanded="true"] {background:var(--hm-ink); border-color:var(--hm-ink); color:white;}
+.zsa-hm-gloss {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--hm-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--hm-ink);}
+.zsa-hm .zsa-hm-gloss p {margin:0;}
+.zsa-hm-other {color:#334155;}
+
+/* The graph */
+.zsa-hm-svgsmall {font-size:16px; font-weight:650; fill:#1e293b;}
+.zsa-hm-svgtick {font-size:14px; fill:#334155;}
+.zsa-hm-svgkey {font-size:14px; font-weight:650; fill:#1e293b;}
+.zsa-hm-svgnum {font-size:15px; font-weight:700;}
+
+/* Feedback loop strip: change, sensor, response, each a card with an arrow between them */
+.zsa-hm-loop {margin:0 0 12px; padding:10px 12px; background:white; border:1px solid var(--hm-line); border-radius:14px;}
+.zsa-hm .zsa-hm-looptitle {margin:0 0 8px; font-weight:650; color:var(--hm-ink);}
+.zsa-hm-loopsteps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; list-style:none; margin:0; padding:0;}
+.zsa-hm-loopstep {position:relative; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border:2px solid var(--hm-teal); border-radius:12px; background:#f0f9f9; min-width:0; overflow-wrap:anywhere;}
+.zsa-hm-loopstep + .zsa-hm-loopstep::before {content:"→" / ""; position:absolute; left:-22px; top:50%; transform:translateY(-50%); font-size:20px; font-weight:700; color:var(--hm-ink);}
+.zsa-hm-loopstep--off {border-style:dashed; border-color:var(--hm-amber); background:#fff7ed;}
+.zsa-hm-looplabel {font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#334155;}
+.zsa-hm-loopvalue {font-size:16px; font-weight:650; color:var(--hm-ink);}
+.zsa-hm .zsa-hm-loopback {margin:8px 0 0; font-size:15px; color:var(--hm-green); font-weight:600;}
+.zsa-hm .zsa-hm-loopback--off {color:var(--hm-amber);}
+.zsa-hm-table td.zsa-hm-off {color:var(--hm-amber); font-weight:650;}
+@media (max-width:560px) {
+  .zsa-hm-loopsteps {grid-template-columns:1fr; gap:22px;}
+  .zsa-hm-loopstep + .zsa-hm-loopstep::before {content:"↓" / ""; left:50%; top:-20px; transform:translateX(-50%);}
+}
+
+
+/* Task card: reagent, how-to, rows and the 1-tap prediction */
+.zsa-hm .zsa-hm-variable {font-size:15px; color:#334155; padding:6px 10px; background:#f1f5f9; border-radius:8px;}
+.zsa-hm-badges {display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:12px 0; padding:0;}
+.zsa-hm-badge {display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; border:2px solid #7d93ad; color:#475569; background:white;}
+.zsa-hm-badge--done {background:var(--hm-green); border-color:var(--hm-green); color:white;}
+.zsa-hm-badge--now {background:var(--hm-teal); border-color:var(--hm-teal); color:white; box-shadow:0 0 0 3px #99d5d6;}
+.zsa-hm .zsa-hm-rowtitle {margin:16px 0 4px;}
+.zsa-hm-example-box {margin:10px 0; padding:8px 12px; border:2px dashed #7d93ad; border-radius:12px; background:#f8fafc;}
+.zsa-hm .zsa-hm-example-title {margin:0 0 4px; font-weight:700; color:var(--hm-ink);}
+.zsa-hm-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--hm-line); border-radius:12px;}
+.zsa-hm .zsa-hm-legend {margin:0 0 8px; font-weight:650; color:var(--hm-ink);}
+.zsa-hm-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-hm .zsa-hm-predbtn {flex:1 1 110px; justify-content:center; background:white; color:var(--hm-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-hm .zsa-hm-predbtn:hover {background:#f1f6fc;}
+.zsa-hm .zsa-hm-predbtn[aria-pressed="true"] {background:var(--hm-ink); border-color:var(--hm-ink); color:white;}
+.zsa-hm-arrow {font-size:22px; line-height:1;}
+.zsa-hm-observe--surprise {border-left-color:var(--hm-amber); background:#fff7ed;}
+.zsa-hm .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
