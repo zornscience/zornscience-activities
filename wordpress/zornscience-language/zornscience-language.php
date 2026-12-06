@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.7
+ * Version: 1.3.8
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.7' );
+define( 'ZS_LANG_VERSION', '1.3.8' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -362,6 +362,11 @@ function zs_lang_rewrite_links( $html, $map, $site_host, $home, $post_twins = ar
 			$attrs = $m[1];
 			$inner = $m[2];
 			if ( false !== strpos( $attrs, 'zs-lang-toggle' ) ) {
+				return $m[0];
+			}
+			// Opt-out: links marked hreflang="en" (or en-US etc.) or class "zs-no-translate" stay as written.
+			if ( preg_match( '/\shreflang\s*=\s*(["\'])en(?:-[A-Za-z]+)?\1/i', $attrs )
+				|| preg_match( '/\sclass\s*=\s*(["\'])[^"\']*\bzs-no-translate\b[^"\']*\1/i', $attrs ) ) {
 				return $m[0];
 			}
 			if ( ! preg_match( '/\shref\s*=\s*(["\'])(.*?)\1/is', $attrs, $hm ) ) {
