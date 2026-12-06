@@ -23,6 +23,7 @@ var expected = {
   "homeostasis-lab": ["unit-6-cells-and-homeostasis/organ-systems/", "zsa-hm-back"],
   "microscope-lab": ["unit-6-cells-and-homeostasis/prokaryotic-and-eukaryotic-cells/", "zsa-vm-back"],
   "energy-pyramid-lab": ["unit-1-matter-and-energy-in-ecosystems/energy-pyramids/", "zsa-ep-back"],
+  "meiosis-lab": ["unit-10-heredity/meiosis/", "zsa-ms-back"],
   "fruit-fly-genetics-lab": ["unit-10-heredity/punnett-squares/", "zsa-ff-back"],
   "pedigree-lab": ["unit-10-heredity/pedigrees/", "zsa-pd-back"],
   "codon-lab": ["unit-9-dna-and-gene-expression/mutations/", "zsa-cl-back"]
