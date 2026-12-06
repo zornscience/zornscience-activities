@@ -11,7 +11,7 @@ var {loadData} = require("../support/load-data");
 var ROOT = path.join(__dirname, "..", "..");
 var FAR = 8191; // a "today" after every encodable day
 // Payload characters per activity: the code is the prefix, the payload and 2 check characters in groups of 4.
-var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13, BLC: 15, FLLC: 15, GALC: 15, KLC: 15, LLC: 15, SOLC: 15, TLC: 15, MMLC: 15, NSLC: 15, COLC: 15, TRLC: 15, CCLC: 15, MRLC: 15, IRLC: 15, LPLC: 15, SYLC: 15, MVLC: 15, GDLC: 15};
+var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13, BLC: 15, FLLC: 15, GALC: 15, KLC: 15, LLC: 15, SOLC: 15, TLC: 15, MMLC: 15, NSLC: 15, COLC: 15, TRLC: 15, CCLC: 15, MRLC: 15, IRLC: 15, LPLC: 15, SYLC: 15, MVLC: 15, GDLC: 15, BMLC: 15};
 var RETIRED = ["ionic-formula-builder"];
 var SYMBOL = "[0-9A-HJKMNP-TV-Z]";
 function shape(spec) {
@@ -137,7 +137,8 @@ test("the registry matches the activities and their round summaries", function (
     [49, "LPLC", "liquid-properties-lab"],
     [50, "SYLC", "stoichiometry-yield-lab"],
     [51, "MVLC", "molar-volume-lab"],
-    [52, "GDLC", "gas-discharge-lab"]
+    [52, "GDLC", "gas-discharge-lab"],
+    [53, "BMLC", "biomolecules-lab"]
   ]);
 });
 
@@ -187,7 +188,7 @@ test("the example codes in the docs check as valid", function () {
       prefixes.add(d.activity.prefix);
     });
   });
-  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "BLC", "CALC", "CCLC", "CHLC", "CLC", "COLC", "EKLC", "ELLC", "EQLC", "FLLC", "FRLC", "GALC", "GAS", "GDLC", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "IRLC", "ISLC", "KLC", "LLC", "LPLC", "LVA", "LVB", "MLC", "MMLC", "MRLC", "MVLC", "NLC", "NSLC", "PBLC", "PLC", "PRLC", "PTR", "RLC", "SLC", "SOLC", "STLC", "SYLC", "TLC", "TRLC"]);
+  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "BLC", "BMLC", "CALC", "CCLC", "CHLC", "CLC", "COLC", "EKLC", "ELLC", "EQLC", "FLLC", "FRLC", "GALC", "GAS", "GDLC", "GRLC", "HLC", "ICT", "IFB", "ILC", "IOLC", "IRLC", "ISLC", "KLC", "LLC", "LPLC", "LVA", "LVB", "MLC", "MMLC", "MRLC", "MVLC", "NLC", "NSLC", "PBLC", "PLC", "PRLC", "PTR", "RLC", "SLC", "SOLC", "STLC", "SYLC", "TLC", "TRLC"]);
 });
 
 // The new activities' codes: the fields a full round gives, read back exactly; the setting of the Lewis builder.
@@ -311,41 +312,9 @@ test("results that do not fit an activity's layout give no code", function () {
   assert.ok(tweak({totals: {"0": 10, "1": 10, "2": 10, "3": 4}, results: {"0": 10, "1": 10, "2": 10, "3": 4}}));
 });
 
-// Every edit the check promises to catch: one character changed to any other, and two neighbors swapped.
-var SAMPLE = 250;
-var REPLACEMENTS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-";
-function same(a, b) {
-  var alias = {I: "1", L: "1", O: "0"};
-  return (alias[a] || a) === (alias[b] || b);
-}
-test("every single-character change and every adjacent swap is detected", function () {
-  var changes = 0, swaps = 0, harmless = 0;
-  codes.ACTIVITIES.forEach(function (spec, n) {
-    var rand = seeded(2000 + n);
-    for (var i = 0; i < SAMPLE; i++) {
-      var code = codes.encode(randomResult(spec, rand)), prefixEnd = spec.prefix.length;
-      for (var p = 0; p < code.length; p++) {
-        for (var c of REPLACEMENTS) {
-          if (c === code[p]) continue;
-          var edited = code.slice(0, p) + c + code.slice(p + 1);
-          var row = codes.checkText(edited, FAR)[0];
-          if (p > prefixEnd && same(c, code[p])) { assert.equal(row.result.code, code, "alias " + edited); harmless++; continue; }
-          assert.notEqual(row.result.status, "valid", code + " changed to " + edited);
-          changes++;
-        }
-        if (p + 1 < code.length && code[p] !== code[p + 1]) {
-          var swapped = code.slice(0, p) + code[p + 1] + code[p] + code.slice(p + 2);
-          var result = codes.checkText(swapped, FAR)[0].result;
-          // Moving a hyphen inside the payload leaves the same characters in the same order: the same code.
-          if ((code[p] === "-" || code[p + 1] === "-") && p > prefixEnd) { assert.equal(result.code, code, swapped); harmless++; continue; }
-          assert.notEqual(result.status, "valid", code + " swapped to " + swapped);
-          swaps++;
-        }
-      }
-    }
-  });
-  assert.ok(changes > 300000 && swaps > 6000, changes + " changes, " + swaps + " swaps, " + harmless + " harmless");
-});
+// Every single-character change and adjacent swap of a sample of codes is checked in codes-typos-a.test.js and
+// codes-typos-b.test.js (tests/support/code-typos.js), files of their own so each stays well inside the per-file test
+// timeout as the registry grows.
 
 test("random two-character edits are almost always caught", function () {
   var rand = seeded(3000), tried = 0, passed = 0;

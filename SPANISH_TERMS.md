@@ -4543,3 +4543,40 @@ Source check (December 3, 2026): the UTM (Universidad Tecnológica de la Mixteca
 | Previous line / Next line | Línea anterior / Línea siguiente | Plain wording | |
 | Known gases / Identify the unknowns / Energy of a line / Explain it (part names) | Gases conocidos / Identifica los desconocidos / Energía de una línea / Explícalo | Plain wording | |
 | Emission spectra (landing page topic) | Espectros de emisión | Live lesson title | |
+
+## Biomolecules Food Testing Lab (biomolecules-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in biomolecules-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 5 lesson terms used as listed: carbohidratos, azúcares simples, glucosa, almidón, lípidos, grasa, proteínas, clara de huevo, aceite vegetal, tubo de ensayo, gradilla, lentes de seguridad, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Monómeros y polímeros, Carbohidratos, Lípidos, Proteínas) and the unit name Moléculas de la vida are from the live Spanish pages. Color words are masculine, since they describe el color (azul, rojo ladrillo, café amarillento). The table below is in the Style Kit glossary too.
+
+Source check (December 5, 2026): the UNAM CCH Vallejo food-testing practice (Actividad 4, Nutrientes en los alimentos) and the CCH "Grasas" activity were found through search; their full pages and the UNICLA lab manual could not be opened from this environment (host blocked), so they count from their search excerpts only. Other sources: Universidad de Puerto Rico (UPR) and Universidad del Valle de Guatemala (UVG) biomolecule lab guides, IPN CECyT 11 practice sheets, Universidad Nacional del Litoral (UNL), Xunta de Galicia (Spain, used only as a tiebreaker), the Chile curriculum site and Universidad de Guadalajara. Items marked "limited check" rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Biomolecules Food Testing Lab (title) | Laboratorio de biomoléculas en los alimentos | Noun-phrase title (Style Kit section 5); biomoléculas from the Unit 5 lessons | |
+| Benedict's solution | reactivo de Benedict | UNAM CCH Vallejo Actividad 4; UPR; UVG. Differed: solución de Benedict (UNICLA) | |
+| iodine solution (Lugol's) | lugol; in the reagent name, Lugol (solución de yodo) | UNAM CCH; UNICLA; Spanish-language lab guides. Differed: solución de yodo alone (plain wording, kept in parentheses) | |
+| biuret reagent | reactivo de Biuret | UNAM CCH; Xunta de Galicia. Differed: solución de Biuret (UNICLA) | |
+| brown paper (fat test) | papel estraza | UNAM CCH "Grasas". Differed: papel Kraft (product name), papel filtro (Universidad de Guadalajara, a different method) | |
+| see-through (translucent) spot | mancha translúcida | UNAM CCH ("traslúcida"; the RAE accepts both spellings); UNL. Differed: none | |
+| hold up to the light | a contraluz | UNL. Differed: al trasluz (UNAM CCH; same meaning) | limited check |
+| hot-water bath | baño María | IPN CECyT 11; UPR. Differed: none | |
+| brick red | rojo ladrillo | UPR; several Benedict guides. Differed: none | |
+| orange | naranja | UNAM CCH ("precipitado naranja"). Differed: anaranjado (UPR) | |
+| yellow-brown (iodine, no starch) | café amarillento | Plain Mexican usage of café for brown. Differed: amarillo (Greek university guide in Spanish) | limited check |
+| blue-black | azul negro | Spanish lab guides ("azul-negro"). Differed: azul violeta (UNAM CCH) | |
+| light violet / purple (biuret) | violeta claro / morado | Xunta (violeta); UVG (morado). Differed: lavanda (an English guide) | |
+| negative / positive control | control negativo / control positivo | UPR; Chile curriculum site. Differed: none | |
+| indicator | indicador | Plain science usage; UPR | |
+| positive result | resultado positivo | UPR; plain wording | |
+| simple sugar | azúcar simple | Live lesson Carbohidratos (azúcares simples) | |
+| mystery food | alimento misterioso | Plain wording; the glossary keeps desconocido for an unknown sample, but a food reads better as misterioso for grade 9 | limited check |
+| gelatin (unflavored) | grenetina | Common Mexican word for unflavored gelatin. Differed: gelatina (Spain and the flavored dessert in Mexico) | limited check |
+| tortilla chips / peanuts | totopos / cacahuates | Mexican usage; UNAM CCH lists crema de cacahuate. Differed: maní (South America) | |
+| potato, banana, avocado, cooked beans | papa, plátano, aguacate, frijoles cocidos | Mexican usage; UNAM CCH (aguacate) | |
+| nonfat yogurt, melted butter, apple juice | yogur descremado, mantequilla derretida, jugo de manzana | Mexican usage | |
+| spot plate | placa de toque | Spanish lab catalogs | limited check |
+| test tube holder | pinzas para tubo de ensayo | Mexican lab equipment lists | |
+| Key terms | Términos clave | Plain wording | |
+| Row, Run the test, Run all four tests | Fila, Hacer la prueba, Hacer las cuatro pruebas (buttons use the infinitive) | Plain wording | |
+| Sugar test / Starch test / Protein test / Fat test | Prueba de azúcares / Prueba de almidón / Prueba de proteínas / Prueba de grasas | UNAM CCH (prueba de ... for each nutrient) | |
+| More / Same / Less / Fewer (predictions) | Más / Igual / Menos / Menos | Plain wording | |
