@@ -1,5 +1,7 @@
 # Circuit Builder
-Version: 1.1.5
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: `?check=1` (add `&lang=es` for Spanish) opens five multiple-choice questions under the lab, each with Set up the lab, feedback on every wrong choice, Show me after two wrong tries, and a completion code (`CILC`, registry id 17) that the teacher checker reads. Set up the lab loads the question's starting circuit and puts the multimeter in the question's mode, on the part (current) or with the probes across it (voltage), and clears the undo history; the student reads the meter. The six-question Check your thinking section is separate and unchanged. Every number in the questions comes from `model.js` (`preset`, `solve`, `amps`, `volts`) through `labcheck.js`; `data.js` holds the questions and their Mexican Spanish, and `../shared/zsa-labcheck.js` runs them. The questions match the printable Lab check sheet (`phys-circuits-lab-check.pdf` and its key). Without `?check=1` the lab looks and works as before.
 
 Version 1.1.5 stops the moving charge while the board is scrolled out of view. The dots used to keep moving off screen, asking for about 60 frames a second; now they wait where they are and go on when the board is back in view. A dot's position is written only when its rounded value changes. On screen the dots move exactly as before. A CSS animation was tried instead of the script and measured: the browser still restyles and repaints the dots every frame, so it saved nothing and would have restarted the dots on every change to the circuit. The model, drawing, readouts and wording are unchanged.
 
@@ -16,7 +18,7 @@ An electric circuits lab for Physics. Students drag batteries, wires, resistors,
 ## Assumptions and decisions
 - Built from a one-paragraph request, not a handoff. Built on the house conventions of the Projectile Motion Vector Lab: plain JavaScript in strict IIFEs, classic deferred scripts, no globals (the page reaches the model through a `zsa-cb:request-model` event), every element built with `createElement`, `createElementNS` and `textContent`, the shared Content Security Policy, tokens and Inter font, embed mode, and no storage, cookies or outside requests. Nothing in `shared/` changed.
 - Slug `circuit-builder`, class prefix `zsa-cb-`.
-- Not an engine activity, and no completion code: the lab has no round or score.
+- Not an engine activity. The lab itself has no round or score; the optional Lab check (`?check=1`) gives the completion code (`CILC`).
 - Built and browser-tested in Chromium by Claude. Real screen readers, Firefox, Safari, touch screens and school devices remain untested. See TESTING.md.
 
 ## Purpose
@@ -74,7 +76,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Conventional current** for the moving dots and the current direction, not electron flow.
 - **The ammeter reads a part without being wired in**, so students do not have to break the circuit to measure current. Wiring an ammeter in series is not modeled.
 - **Starting circuit**: One bulb, the reference for 100% brightness.
-- **No completion code** for now.
+- **Completion code** only from the Lab check (`?check=1`, `CILC`).
 
 ## Files
 | File | What it holds |

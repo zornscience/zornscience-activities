@@ -2,11 +2,6 @@
   "use strict";
   // Faraday's Law · Magnet Drop: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Symbols, equations, numbers, units and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="faraday-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Faraday’s Law · Magnet Drop", es:{
   // Header, instructions and share
   "Faraday’s Law · Magnet Drop": "Ley de Faraday · Caída del imán",
@@ -137,8 +132,137 @@
   "Faraday’s law: ε = −dΦB/dt. A falling magnet changes magnetic flux through conducting loops in the tube. Above the magnet, the induced field tends to maintain the decreasing flux; below it, the induced field opposes the increasing flux. Both effects produce an upward force on the falling magnet. Gravitational potential energy becomes thermal energy in the copper.": "Ley de Faraday: ε = −dΦB/dt. Un imán que cae cambia el flujo magnético a través de las espiras conductoras del tubo. Arriba del imán, el campo inducido tiende a mantener el flujo que disminuye; abajo, el campo inducido se opone al flujo que aumenta. Los dos efectos producen una fuerza hacia arriba sobre el imán que cae. La energía potencial gravitacional se convierte en energía térmica en el cobre.",
   "This qualitative model integrates gravity and a speed-dependent magnetic drag, F = −kv, with k proportional to magnet strength squared. Inside the tube, drag can balance weight and produce terminal speed. Slotted copper has much weaker residual braking; plastic and the free-fall comparison have none. Entry and exit effects are smoothed. Air resistance is omitted. The replay slider reconstructs the same drop at the selected time. Pausing freezes simulated time; visible currents in a paused frame represent that instant of motion, not a physically held magnet. Current loops, fields, poles, force arrows, tube wall thickness and magnet size are enlarged or simplified; the cutaway is a visualization and does not physically cut the tube. Strength changes magnetic moment only, with mass fixed. Values illustrate behavior rather than predict a particular commercial magnet.": "Este modelo cualitativo integra la gravedad y un arrastre magnético que depende de la rapidez, F = −kv, con k proporcional al cuadrado de la intensidad del imán. Dentro del tubo, el arrastre puede equilibrar el peso y producir una rapidez terminal. El cobre con ranura tiene un frenado residual mucho más débil; el plástico y la comparación en caída libre no tienen frenado. Los efectos de entrada y salida están suavizados. Se omite la resistencia del aire. El control de revisión reconstruye la misma caída en el tiempo elegido. Pausar detiene el tiempo simulado; las corrientes visibles en un cuadro en pausa representan ese instante del movimiento, no un imán sostenido físicamente. Las espiras de corriente, los campos, los polos, las flechas de fuerza, el grosor de la pared del tubo y el tamaño del imán están agrandados o simplificados; el corte es una visualización y no corta el tubo físicamente. La intensidad cambia solo el momento magnético, con la masa fija. Los valores ilustran el comportamiento y no predicen un imán comercial en particular.",
   "ZornScience · Explore. Observe. Explain.": "ZornScience · Explora. Observa. Explica.",
-  "Virtual lab · No data entry or saving": "Laboratorio virtual · Sin captura ni guardado de datos"
+  "Virtual lab · No data entry or saving": "Laboratorio virtual · Sin captura ni guardado de datos",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, questions and feedback
+  "Plastic tube": "Tubo de plástico",
+  "The tube is plastic and the magnet strength is 1.0×. Press Release magnets. What total time does the Inspect the drop readout show (the second number, after the slash)?": "El tubo es de plástico y la intensidad del imán es 1.0×. Presiona Soltar los imanes. ¿Qué tiempo total marca la lectura de Revisar la caída (el segundo número, después de la barra diagonal)?",
+  "That is the time for the intact copper tube. A magnet's field alone does not brake it. Check the tube material.": "Ese es el tiempo del tubo de cobre intacto. El campo de un imán por sí solo no lo frena. Revisa el material del tubo.",
+  "That is the time for the slotted copper tube. Plastic cannot carry any current, so nothing brakes the magnet.": "Ese es el tiempo del tubo de cobre con ranura. El plástico no puede conducir corriente, así que nada frena el imán.",
+  "That is what copper gives with the weakest magnet. Plastic is an insulator, so the magnet strength does not matter.": "Eso es lo que da el cobre con el imán más débil. El plástico es aislante, así que la intensidad del imán no importa.",
+  "Plastic is an insulator, so no eddy currents flow and nothing brakes the magnet. Both magnets fall freely and the total time is {free} s. The intact copper tube takes {cu} s.": "El plástico es aislante, así que no circulan corrientes parásitas y nada frena el imán. Los dos imanes caen libremente y el tiempo total es {free} s. El tubo de cobre intacto tarda {cu} s.",
+  "Copper tube": "Tubo de cobre",
+  "The tube is intact copper and the magnet strength is 1.0×. Press Release magnets. What total time does the Inspect the drop readout show?": "El tubo es de cobre intacto y la intensidad del imán es 1.0×. Presiona Soltar los imanes. ¿Qué tiempo total marca la lectura de Revisar la caída?",
+  "Copper is not magnetic, but it is a conductor. Eddy currents in the copper brake the magnet. Release the magnets and read the total time.": "El cobre no es magnético, pero es conductor. Las corrientes parásitas en el cobre frenan el imán. Suelta los imanes y lee el tiempo total.",
+  "There is one current loop above the magnet and one below it, but that does not double the time. Read the total time.": "Hay una espira de corriente arriba del imán y otra abajo, pero eso no duplica el tiempo. Lee el tiempo total.",
+  "The braking acts along the whole tube, not just at the ends. Read the total time.": "El frenado actúa a lo largo de todo el tubo, no solo en los extremos. Lee el tiempo total.",
+  "The falling magnet changes the flux through the copper and drives eddy currents. Their magnetic field opposes the change, so the force on the magnet points up and nearly balances its weight. The drop takes {cu} s instead of the free-fall {free} s.": "El imán que cae cambia el flujo a través del cobre y genera corrientes parásitas. Su campo magnético se opone al cambio, así que la fuerza sobre el imán apunta hacia arriba y casi equilibra su peso. La caída tarda {cu} s en vez de los {free} s de la caída libre.",
+  "Slotted copper tube": "Tubo de cobre con ranura",
+  "The copper tube has a lengthwise slot and the magnet strength is 1.0×. Press Release magnets. What total time does the Inspect the drop readout show?": "El tubo de cobre tiene una ranura a lo largo y la intensidad del imán es 1.0×. Presiona Soltar los imanes. ¿Qué tiempo total marca la lectura de Revisar la caída?",
+  "That is the intact copper tube. The slot breaks the large current loops, so the braking is much weaker.": "Ese es el tubo de cobre intacto. La ranura rompe las espiras de corriente grandes, así que el frenado es mucho más débil.",
+  "That is the free-fall time. Small local currents still flow in the slotted tube, so the magnet lands a little later. Compare to two decimals.": "Ese es el tiempo de la caída libre. En el tubo con ranura todavía circulan pequeñas corrientes locales, así que el imán llega un poco después. Compara con dos decimales.",
+  "The slot does much more than cut the braking in half. Read the total time.": "La ranura hace mucho más que reducir el frenado a la mitad. Lee el tiempo total.",
+  "The slot breaks the large circular current paths, so only small local currents remain. The braking is weak: the total time is {sl} s, just above the free-fall {free} s and far below the intact copper tube's {cu} s.": "La ranura rompe las trayectorias circulares grandes de la corriente, así que solo quedan pequeñas corrientes locales. El frenado es débil: el tiempo total es {sl} s, apenas más que los {free} s de la caída libre y mucho menos que los {cu} s del tubo de cobre intacto.",
+  "A stronger magnet": "Un imán más intenso",
+  "The tube is intact copper and the magnet strength is 1.5×. Press Release magnets. What total time does the Inspect the drop readout show?": "El tubo es de cobre intacto y la intensidad del imán es 1.5×. Presiona Soltar los imanes. ¿Qué tiempo total marca la lectura de Revisar la caída?",
+  "That is the time at strength 1.0×. A stronger magnet drives larger eddy currents.": "Ese es el tiempo con intensidad 1.0×. Un imán más intenso genera corrientes parásitas más grandes.",
+  "The braking grows with the square of the strength, not in step with it. Read the total time.": "El frenado crece con el cuadrado de la intensidad, no en proporción directa. Lee el tiempo total.",
+  "That is the time at the weakest setting, 0.5×. A stronger magnet is braked more, not less.": "Ese es el tiempo con el ajuste más débil, 0.5×. Un imán más intenso se frena más, no menos.",
+  "In the lab the braking grows with the square of the magnet strength, 1.5² = 2.25 times as much as at 1.0×. The terminal speed is lower, so the drop takes {st} s instead of {cu} s.": "En el laboratorio, el frenado crece con el cuadrado de la intensidad del imán: 1.5² = 2.25 veces más que con 1.0×. La rapidez terminal es menor, así que la caída tarda {st} s en vez de {cu} s.",
+  "The tube is intact copper, the magnet strength is 1.0×, and the poles are reversed, with S down. Press Release magnets. What total time does the Inspect the drop readout show?": "El tubo es de cobre intacto, la intensidad del imán es 1.0× y los polos están invertidos, con S abajo. Presiona Soltar los imanes. ¿Qué tiempo total marca la lectura de Revisar la caída?",
+  "Reversing the poles reverses the current and the induced field, but the force still opposes the fall. The braking does not disappear.": "Invertir los polos invierte la corriente y el campo inducido, pero la fuerza sigue oponiéndose a la caída. El frenado no desaparece.",
+  "Reversing the poles does not double the braking. It only reverses the directions of the current and the field.": "Invertir los polos no duplica el frenado. Solo invierte el sentido de la corriente y del campo.",
+  "That is the time with the weakest magnet. Reversing the poles does not change how strong the braking is.": "Ese es el tiempo con el imán más débil. Invertir los polos no cambia qué tan fuerte es el frenado.",
+  "Reversing the poles reverses the eddy current and the induced field, but the force still points up, against the fall. The drop takes {cu} s, the same as with N down.": "Invertir los polos invierte la corriente parásita y el campo inducido, pero la fuerza sigue apuntando hacia arriba, en contra de la caída. La caída tarda {cu} s, lo mismo que con N abajo."
 }};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is a total drop time from the lab's own model (physics.js fallTime and
+  // format), so no time is written here. setup is the tube, the magnet strength and the pole pointing down
+  // ({material, strength, poles}). The question ids and titles are also the completion code's stat keys and labels (FLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "plastic", title: "Plastic tube", setup: {material: "plastic", strength: 1, poles: "N"},
+        question: "The tube is plastic and the magnet strength is 1.0×. Press Release magnets. What total time does the Inspect the drop readout show (the second number, after the slash)?",
+        choices: [["right", "{free} s", null], ["copper", "{cu} s", "copper"], ["slot", "{sl} s", "slot"], ["weak", "{wk} s", "weak"]],
+        feedback: {
+          copper: "That is the time for the intact copper tube. A magnet's field alone does not brake it. Check the tube material.",
+          slot: "That is the time for the slotted copper tube. Plastic cannot carry any current, so nothing brakes the magnet.",
+          weak: "That is what copper gives with the weakest magnet. Plastic is an insulator, so the magnet strength does not matter."
+        },
+        explanation: "Plastic is an insulator, so no eddy currents flow and nothing brakes the magnet. Both magnets fall freely and the total time is {free} s. The intact copper tube takes {cu} s."},
+      {id: "copper", title: "Copper tube", setup: {material: "copper", strength: 1, poles: "N"},
+        question: "The tube is intact copper and the magnet strength is 1.0×. Press Release magnets. What total time does the Inspect the drop readout show?",
+        choices: [["right", "{cu} s", null], ["free", "{free} s", "free"], ["double", "{double} s", "double"], ["half", "{half} s", "half"]],
+        feedback: {
+          free: "Copper is not magnetic, but it is a conductor. Eddy currents in the copper brake the magnet. Release the magnets and read the total time.",
+          double: "There is one current loop above the magnet and one below it, but that does not double the time. Read the total time.",
+          half: "The braking acts along the whole tube, not just at the ends. Read the total time."
+        },
+        explanation: "The falling magnet changes the flux through the copper and drives eddy currents. Their magnetic field opposes the change, so the force on the magnet points up and nearly balances its weight. The drop takes {cu} s instead of the free-fall {free} s."},
+      {id: "slot", title: "Slotted copper tube", setup: {material: "slotted", strength: 1, poles: "N"},
+        question: "The copper tube has a lengthwise slot and the magnet strength is 1.0×. Press Release magnets. What total time does the Inspect the drop readout show?",
+        choices: [["right", "{sl} s", null], ["copper", "{cu} s", "copper"], ["free", "{free} s", "free"], ["mid", "{mid} s", "mid"]],
+        feedback: {
+          copper: "That is the intact copper tube. The slot breaks the large current loops, so the braking is much weaker.",
+          free: "That is the free-fall time. Small local currents still flow in the slotted tube, so the magnet lands a little later. Compare to two decimals.",
+          mid: "The slot does much more than cut the braking in half. Read the total time."
+        },
+        explanation: "The slot breaks the large circular current paths, so only small local currents remain. The braking is weak: the total time is {sl} s, just above the free-fall {free} s and far below the intact copper tube's {cu} s."},
+      {id: "strong", title: "A stronger magnet", setup: {material: "copper", strength: 1.5, poles: "N"},
+        question: "The tube is intact copper and the magnet strength is 1.5×. Press Release magnets. What total time does the Inspect the drop readout show?",
+        choices: [["right", "{st} s", null], ["same", "{cu} s", "same"], ["linear", "{lin} s", "linear"], ["weak", "{wk} s", "weak"]],
+        feedback: {
+          same: "That is the time at strength 1.0×. A stronger magnet drives larger eddy currents.",
+          linear: "The braking grows with the square of the strength, not in step with it. Read the total time.",
+          weak: "That is the time at the weakest setting, 0.5×. A stronger magnet is braked more, not less."
+        },
+        explanation: "In the lab the braking grows with the square of the magnet strength, 1.5² = 2.25 times as much as at 1.0×. The terminal speed is lower, so the drop takes {st} s instead of {cu} s."},
+      {id: "poles", title: "Reverse the poles", setup: {material: "copper", strength: 1, poles: "S"},
+        question: "The tube is intact copper, the magnet strength is 1.0×, and the poles are reversed, with S down. Press Release magnets. What total time does the Inspect the drop readout show?",
+        choices: [["right", "{cu} s", null], ["free", "{free} s", "free"], ["double", "{double} s", "double"], ["weak", "{wk} s", "weak"]],
+        feedback: {
+          free: "Reversing the poles reverses the current and the induced field, but the force still opposes the fall. The braking does not disappear.",
+          double: "Reversing the poles does not double the braking. It only reverses the directions of the current and the field.",
+          weak: "That is the time with the weakest magnet. Reversing the poles does not change how strong the braking is."
+        },
+        explanation: "Reversing the poles reverses the eddy current and the induced field, but the force still points up, against the fall. The drop takes {cu} s, the same as with N down."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="faraday-lab"]');
+  if (!root) return;
+  // The Lab check questions (labcheck.js) reach the page through this event.
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   // Paragraphs with a bold label or button name are one full template each, read before the static text is translated,
   // so Spanish keeps its own word order around the bold words.
   var rebuilt = [

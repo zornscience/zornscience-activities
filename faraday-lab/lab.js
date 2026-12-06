@@ -9,19 +9,13 @@ if(root)root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:a
 // Every sentence is one full template from data.js, filled with values, so each language keeps its word order.
 function tr(s,values){values=values||{};return i18n?i18n.text(s,values):s.replace(/\{(\w+)\}/g,(m,k)=>values[k]===undefined?m:values[k]);}
 let y=0,v=0,fy=0,fv=0,phase='ready',north=1,last=0,clock=0;
-const top=135,scale=350,end=1.13;
-function dragAt(pos){const k=$('material').value==='copper'?34:$('material').value==='slotted'?0.65:0;return k*Number($('strength').value)**2*Math.max(0,Math.min(1,(pos+.025)/.07,(1.025-pos)/.07));}
+const top=135,scale=350,end=FaradayModel.END;
+// The drop model is physics.js (FaradayModel), shared with the Lab check, for the tube and strength on the controls.
+function dragAt(pos){return FaradayModel.dragAt($('material').value,Number($('strength').value),pos);}
 let replayFrames=[], duration=0;
-function integrate(state,h){
-  let [pos,vel,free,freeVel]=state;
-  if(pos<end){vel+=h*(9.81-dragAt(pos)*vel);pos=Math.min(end,pos+h*vel);if(pos===end)vel=0;}
-  if(free<end){freeVel+=h*9.81;free=Math.min(end,free+h*freeVel);if(free===end)freeVel=0;}
-  return [pos,vel,free,freeVel];
-}
 function prepareReplay(){
-  let state=[0,0,0,0];replayFrames=[state];
-  for(let i=1;i<12000;i++){state=integrate(state,.002);replayFrames.push(state);if(state[0]===end&&state[2]===end)break;}
-  duration=(replayFrames.length-1)*.002;
+  replayFrames=FaradayModel.frames($('material').value,Number($('strength').value));
+  duration=(replayFrames.length-1)*FaradayModel.DT;
 }
 function sample(time){clock=Math.max(0,Math.min(duration,time));[y,v,fy,fv]=replayFrames[Math.min(replayFrames.length-1,Math.round(clock/.002))];}
 function describe(){
@@ -39,7 +33,7 @@ function setText(id,value){const el=$(id);if(el.textContent!==value)el.textConte
 function setAttr(el,name,value){if(el.getAttribute(name)!==value)el.setAttribute(name,value);}
 function updateReadout(){
   const position=String(duration?Math.round(clock/duration*1000):0);if($('replay').value!==position)$('replay').value=position;
-  setText('replay-time',phase==='ready'?tr('Ready'):clock.toFixed(2)+' s / '+duration.toFixed(2)+' s');
+  setText('replay-time',phase==='ready'?tr('Ready'):FaradayModel.format(clock)+' s / '+FaradayModel.format(duration)+' s');
   setAttr($('replay'),'aria-valuetext',phase==='ready'?tr('Release magnets first'):tr('{t} seconds into the drop',{t:clock.toFixed(2)}));
   const delta=y-(320-top)/scale, moving=phase!=='ready'&&phase!=='done'&&v>0&&y<1.05;
   let info;
@@ -148,4 +142,14 @@ narrow.addEventListener('change',()=>{size();draw();});
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{benchKey='';draw();});
 if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;wake();}).observe(document.querySelector('.workspace'));
 size();reset();
+// The Lab check's Set up the lab button (labcheck.js) sets the tube, the magnet strength and the pole pointing down,
+// as the controls do, and resets the drop. s = {material, strength, poles: "N" | "S"}. It releases nothing: the student
+// presses Release magnets and reads the Replay readout.
+function labSetup(s){
+  $('material').value=s.material;$('material').onchange();
+  $('strength').value=String(s.strength);$('strength').oninput();
+  if((north===1)!==(s.poles==='N'))$('flip').click();
+  reset();
+}
+if(root)root.addEventListener('zsa-fl:request-lab',e=>e.detail.receive({setup:labSetup}));
 }());

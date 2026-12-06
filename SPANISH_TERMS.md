@@ -4685,3 +4685,17 @@ Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas
 | spread (of estimates) | dispersión ("una dispersión mayor") | SEP Aprende en Casa secundaria Matemáticas; textbook study of medidas de dispersión | |
 | closer together | más cercanas entre sí | Plain wording | |
 | dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |
+
+## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.0, equipotential-lab 1.3.0, faraday-lab 1.3.0)
+
+Mexican Spanish, tú. The Lab check strings are in each lab's data.js; the shared Lab check labels match the other lab checks. Each lab keeps its own existing terms: Physics Graphing (control deslizante Tiempo, lectura de Posición / Velocidad / Tiempo, carrito), Circuit Builder (pila, foco, resistor, multímetro, modo Corriente / Voltaje, en serie, en paralelo, rama), Equipotential (punta, voltímetro, campo eléctrico, punto medio, Shift, flechas), Faraday (Soltar los imanes, Revisar la caída, cobre con ranura, corrientes parásitas, rapidez terminal, intensidad del imán).
+
+Source check (December 6, 2026): the RAE Diccionario panhispánico de dudas (barra) and the Unicode Spanish names for U+002F (barra, diagonal, inclinada); Lenovo, IONOS and Adobe Latin America help pages for the Shift key (Mayús).
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| the slash (in "0.00 s / 3.55 s") | la barra diagonal | RAE DPD (barra); Unicode Spanish names (diagonal, barra inclinada). Mexican usage says "diagonal"; "barra diagonal" is understood in both | |
+| Shift + Left Arrow (key press) | Shift + flecha izquierda | The lab's existing Spanish keyboard help says "Mantén presionada Shift"; Latin American keyboards usually print Shift or ⇧. Differed: Mayús (Lenovo, IONOS, Adobe and Microsoft help, mostly Spain) | |
+| the battery has to supply (current) | la pila tiene que suministrar | Plain wording; suministrar corriente is standard in Mexican physics texts | limited check |
+| a stronger magnet | un imán más intenso | Matches the lab's "intensidad del imán" | |
+| What does the meter show? / the readout show? | ¿Qué marca el medidor? / ¿Qué marca la lectura? | Plain wording, as in the other Lab checks | |

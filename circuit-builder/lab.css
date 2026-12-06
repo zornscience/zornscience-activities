@@ -187,3 +187,6 @@ html[lang="es-MX"] .zsa-cb-tool[aria-pressed="true"] {padding:5px 3px;}
   .zsa-cb-tablewrap {overflow:visible;}
   .zsa-cb-reflection {grid-template-columns:1fr;}
 }
+
+/* Lab check (?check=1) */
+.zsa-cb-labcheck:not(:empty) {margin:0 0 18px;}

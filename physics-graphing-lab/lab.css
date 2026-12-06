@@ -152,3 +152,6 @@
   .zsa-pg-graph,.zsa-pg-trackcard,.zsa-pg-feedback {break-inside:avoid;}
   .zsa-pg-reflection {grid-template-columns:1fr;}
 }
+
+/* Lab check (?check=1) */
+.zsa-pg-labcheck:not(:empty) {margin:0 0 18px;}

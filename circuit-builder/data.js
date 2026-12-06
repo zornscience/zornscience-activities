@@ -3,11 +3,6 @@
   // Circuit Builder: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Symbols, units, point names (A1 to G5), numbers and decimal points stay
   // exactly as written. model.js and lab.js fill these templates with values, so each language keeps its word order.
-  var root = document.querySelector('[data-zsa-activity="circuit-builder"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Circuit Builder", es:{
   // Header, instructions and share
   "Circuit Builder": "Constructor de circuitos",
@@ -300,7 +295,135 @@
   "Your response stays in this tab. Print to keep a copy.": "Tu respuesta se queda en esta pestaña. Imprímela para guardar una copia.",
   "Circuit: {circuit}. {insight} Multimeter: {meter}": "Circuito: {circuit}. {insight} Multímetro: {meter}",
   "Predict. Observe. Explain. Nothing you enter leaves this tab.": "Predice. Observa. Explica. Nada de lo que escribes sale de esta pestaña.",
-  "← Back to the lesson": "← Volver a la lección"
+  "← Back to the lesson": "← Volver a la lección",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, questions and feedback
+  "One 10 Ω bulb sits across a 6 V battery, and the meter is in Current mode on Battery 1. What does the meter show?": "Un foco de 10 Ω está conectado a una pila de 6 V, y el multímetro está en modo de corriente en la pila 1. ¿Qué marca el multímetro?",
+  "That is the current when two bulbs share the battery in series. Here there is only one bulb.": "Esa es la corriente cuando dos focos comparten la pila en serie. Aquí solo hay un foco.",
+  "That is the battery's current with two bulbs in parallel. Here there is only one bulb, so the battery has less to supply.": "Esa es la corriente de la pila con dos focos en paralelo. Aquí solo hay un foco, así que la pila tiene que suministrar menos.",
+  "That is the battery's voltage written as a current. Use I = V / R with the bulb's 10 Ω, or read the meter.": "Ese es el voltaje de la pila escrito como corriente. Usa I = V / R con los 10 Ω del foco, o lee el multímetro.",
+  "The bulb is 10 Ω and the battery is {battery}, so I = V / R = {battery} / 10 Ω = {one}. The battery and the bulb are in one loop, so the current through the battery is the current through the bulb.": "El foco es de 10 Ω y la pila es de {battery}, así que I = V / R = {battery} / 10 Ω = {one}. La pila y el foco están en un solo circuito cerrado, así que la corriente que pasa por la pila es la misma que pasa por el foco.",
+  "Two identical bulbs are in series on the 6 V battery, and the meter is on Bulb 1. What does the meter show? Then move the meter to Bulb 2.": "Dos focos idénticos están en serie con la pila de 6 V, y el multímetro está en el foco 1. ¿Qué marca el multímetro? Luego pasa el multímetro al foco 2.",
+  "That is the current with one bulb. A second bulb in the same loop adds resistance, so the current is smaller.": "Esa es la corriente con un foco. Un segundo foco en el mismo circuito agrega resistencia, así que la corriente es menor.",
+  "Current is not used up by the first bulb. In a series loop it is the same at every part. Put the meter on Bulb 2.": "El primer foco no gasta la corriente. En un circuito en serie, la corriente es la misma en cada pieza. Pon el multímetro en el foco 2.",
+  "That is the battery's current when the bulbs are in parallel. In series there is only one path, and it has more resistance.": "Esa es la corriente de la pila cuando los focos están en paralelo. En serie solo hay un camino, y tiene más resistencia.",
+  "Two 10 Ω bulbs in series add to 20 Ω, so I = {battery} / 20 Ω = {series}. There is only one path, so the current is the same through Bulb 1, Bulb 2 and the battery.": "Dos focos de 10 Ω en serie suman 20 Ω, así que I = {battery} / 20 Ω = {series}. Solo hay un camino, así que la corriente es la misma en el foco 1, el foco 2 y la pila.",
+  "A 10 Ω resistor and a 20 Ω resistor are in series on the 6 V battery, and the probes are across the 20 Ω resistor, R2. What does the meter show?": "Una resistencia de 10 Ω y una de 20 Ω están en serie con la pila de 6 V, y las puntas están en los extremos de la resistencia de 20 Ω, R2. ¿Qué marca el multímetro?",
+  "That is the battery's whole voltage. In series the resistors share it, so each one gets less.": "Ese es todo el voltaje de la pila. En serie, las resistencias se lo reparten, así que a cada una le toca menos.",
+  "That is the voltage across R1, the 10 Ω resistor. R2 has twice the resistance, so it gets the bigger share.": "Ese es el voltaje en R1, la resistencia de 10 Ω. R2 tiene el doble de resistencia, así que le toca la parte más grande.",
+  "The voltage would split equally only if the resistors were equal. R2 is 20 Ω and R1 is 10 Ω.": "El voltaje se repartiría en partes iguales solo si las resistencias fueran iguales. R2 es de 20 Ω y R1 es de 10 Ω.",
+  "The current is the same through both: I = {battery} / (10 Ω + 20 Ω) = {divider}. Across R2, V = IR = {divider} × 20 Ω = {r2}. R1 gets {r1}, and {r1} + {r2} = {battery}.": "La corriente es la misma en las dos: I = {battery} / (10 Ω + 20 Ω) = {divider}. En R2, V = IR = {divider} × 20 Ω = {r2}. A R1 le tocan {r1}, y {r1} + {r2} = {battery}.",
+  "Two identical bulbs are in parallel on the 6 V battery, and the meter is on Battery 1. What does the meter show?": "Dos focos idénticos están en paralelo con la pila de 6 V, y el multímetro está en la pila 1. ¿Qué marca el multímetro?",
+  "That is the current through one branch. The battery has to supply both branches.": "Esa es la corriente en una rama. La pila tiene que suministrar las dos ramas.",
+  "That is the current when the bulbs are in series. In parallel each bulb is across the full battery voltage and draws more.": "Esa es la corriente cuando los focos están en serie. En paralelo, cada foco recibe todo el voltaje de la pila y toma más corriente.",
+  "That is the battery's current with three bulbs. This circuit has two branches.": "Esa es la corriente de la pila con tres focos. Este circuito tiene dos ramas.",
+  "Each branch is a 10 Ω bulb across the full {battery}, so each draws {one}. The battery supplies both branches: {one} + {one} = {parallel}.": "Cada rama es un foco de 10 Ω con todos los {battery}, así que cada una toma {one}. La pila suministra las dos ramas: {one} + {one} = {parallel}.",
+  "Bulb 1 is in series with Bulbs 2 and 3, which are in parallel with each other. The meter is on Bulb 1. What does the meter show?": "El foco 1 está en serie con los focos 2 y 3, que están en paralelo entre sí. El multímetro está en el foco 1. ¿Qué marca el multímetro?",
+  "That is the current through Bulb 2, one of the two parallel branches. Bulb 1 carries the current for both of them.": "Esa es la corriente en el foco 2, una de las dos ramas en paralelo. Por el foco 1 pasa la corriente de las dos.",
+  "That is the current with one bulb on its own. Here the extra bulbs add resistance, so the current is smaller.": "Esa es la corriente con un solo foco. Aquí los otros focos agregan resistencia, así que la corriente es menor.",
+  "Bulb 1 carries the battery's whole current, which then splits. It does not carry double that.": "Por el foco 1 pasa toda la corriente de la pila, que luego se divide. No pasa el doble.",
+  "Bulbs 2 and 3 in parallel act like one 5 Ω load. With Bulb 1's 10 Ω in series, the total is 15 Ω, so I = {battery} / 15 Ω = {mixed} through Bulb 1 and the battery. It then splits evenly: {branch} through Bulb 2 and {branch} through Bulb 3.": "Los focos 2 y 3 en paralelo actúan como una sola carga de 5 Ω. Con los 10 Ω del foco 1 en serie, el total es 15 Ω, así que I = {battery} / 15 Ω = {mixed} en el foco 1 y en la pila. Luego se divide en partes iguales: {branch} en el foco 2 y {branch} en el foco 3."
 }};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). This is not the six-question Check your thinking section
+  // above: the Lab check has its own mount (#zsa-cb-labcheck) and opens only with ?check=1. Each choice is [value,
+  // label, feedback key]; the right choice has a null key. Every {slot} is filled in by labcheck.js by solving the
+  // same starting circuit with the lab's own model (model.js solve) and the meter's formats (amps, volts), so no
+  // answer is written here. setup is {preset, mode, part}: the starting circuit, the meter mode, and the part the
+  // meter is on (current) or across (voltage). The question ids and titles are also the completion code's stat keys
+  // and labels (CILC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "onebulb", title: "One bulb", setup: {preset: "one", mode: "current", part: "V1"},
+        question: "One 10 Ω bulb sits across a 6 V battery, and the meter is in Current mode on Battery 1. What does the meter show?",
+        choices: [["right", "{one}", null], ["series", "{series}", "series"], ["parallel", "{parallel}", "parallel"], ["volts", "{volts}", "volts"]],
+        feedback: {
+          series: "That is the current when two bulbs share the battery in series. Here there is only one bulb.",
+          parallel: "That is the battery's current with two bulbs in parallel. Here there is only one bulb, so the battery has less to supply.",
+          volts: "That is the battery's voltage written as a current. Use I = V / R with the bulb's 10 Ω, or read the meter."
+        },
+        explanation: "The bulb is 10 Ω and the battery is {battery}, so I = V / R = {battery} / 10 Ω = {one}. The battery and the bulb are in one loop, so the current through the battery is the current through the bulb."},
+      {id: "series", title: "Two bulbs in series", setup: {preset: "series2", mode: "current", part: "B1"},
+        question: "Two identical bulbs are in series on the 6 V battery, and the meter is on Bulb 1. What does the meter show? Then move the meter to Bulb 2.",
+        choices: [["right", "{series}", null], ["one", "{one}", "one"], ["half", "{half}", "half"], ["parallel", "{parallel}", "parallel"]],
+        feedback: {
+          one: "That is the current with one bulb. A second bulb in the same loop adds resistance, so the current is smaller.",
+          half: "Current is not used up by the first bulb. In a series loop it is the same at every part. Put the meter on Bulb 2.",
+          parallel: "That is the battery's current when the bulbs are in parallel. In series there is only one path, and it has more resistance."
+        },
+        explanation: "Two 10 Ω bulbs in series add to 20 Ω, so I = {battery} / 20 Ω = {series}. There is only one path, so the current is the same through Bulb 1, Bulb 2 and the battery."},
+      {id: "share", title: "Resistors share the voltage", setup: {preset: "divider", mode: "voltage", part: "R2"},
+        question: "A 10 Ω resistor and a 20 Ω resistor are in series on the 6 V battery, and the probes are across the 20 Ω resistor, R2. What does the meter show?",
+        choices: [["right", "{r2}", null], ["battery", "{battery}", "battery"], ["r1", "{r1}", "r1"], ["equal", "{equal}", "equal"]],
+        feedback: {
+          battery: "That is the battery's whole voltage. In series the resistors share it, so each one gets less.",
+          r1: "That is the voltage across R1, the 10 Ω resistor. R2 has twice the resistance, so it gets the bigger share.",
+          equal: "The voltage would split equally only if the resistors were equal. R2 is 20 Ω and R1 is 10 Ω."
+        },
+        explanation: "The current is the same through both: I = {battery} / (10 Ω + 20 Ω) = {divider}. Across R2, V = IR = {divider} × 20 Ω = {r2}. R1 gets {r1}, and {r1} + {r2} = {battery}."},
+      {id: "parallel", title: "Two bulbs in parallel", setup: {preset: "parallel2", mode: "current", part: "V1"},
+        question: "Two identical bulbs are in parallel on the 6 V battery, and the meter is on Battery 1. What does the meter show?",
+        choices: [["right", "{parallel}", null], ["one", "{one}", "one"], ["series", "{series}", "series"], ["three", "{three}", "three"]],
+        feedback: {
+          one: "That is the current through one branch. The battery has to supply both branches.",
+          series: "That is the current when the bulbs are in series. In parallel each bulb is across the full battery voltage and draws more.",
+          three: "That is the battery's current with three bulbs. This circuit has two branches."
+        },
+        explanation: "Each branch is a 10 Ω bulb across the full {battery}, so each draws {one}. The battery supplies both branches: {one} + {one} = {parallel}."},
+      {id: "mixed", title: "One bulb, then two in parallel", setup: {preset: "mixed", mode: "current", part: "B1"},
+        question: "Bulb 1 is in series with Bulbs 2 and 3, which are in parallel with each other. The meter is on Bulb 1. What does the meter show?",
+        choices: [["right", "{mixed}", null], ["branch", "{branch}", "branch"], ["one", "{one}", "one"], ["twice", "{twice}", "twice"]],
+        feedback: {
+          branch: "That is the current through Bulb 2, one of the two parallel branches. Bulb 1 carries the current for both of them.",
+          one: "That is the current with one bulb on its own. Here the extra bulbs add resistance, so the current is smaller.",
+          twice: "Bulb 1 carries the battery's whole current, which then splits. It does not carry double that."
+        },
+        explanation: "Bulbs 2 and 3 in parallel act like one 5 Ω load. With Bulb 1's 10 Ω in series, the total is 15 Ω, so I = {battery} / 15 Ω = {mixed} through Bulb 1 and the battery. It then splits evenly: {branch} through Bulb 2 and {branch} through Bulb 3."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="circuit-builder"]');
+  if (!root) return;
+  // The Lab check questions (labcheck.js) reach the page through this event.
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());

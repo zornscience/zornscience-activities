@@ -91,6 +91,25 @@
       stats:[["harmonic3", "Three loops"], ["wavelength", "Wavelength from the nodes"], ["speed", "The same speed"],
         ["tension", "More tension"], ["density", "A heavier cord"]],
       totals:[["harmonic3"], ["wavelength"], ["speed"], ["tension"], ["density"]], items:[0, 1, 2, 3, 4]},
+    // Ids 16 to 19 were named by the first-group briefs (claude/*-check-questions-brief.md) and built later.
+    // The Physics Graphing prefix is PHLC because PLC is the Simple Pendulum lab check.
+    {id:16, prefix:"PHLC", slug:"physics-graphing-lab", setting:"Lab check", name:"Physics Graphing Lab", maxItems:5,
+      stats:[["steady", "Steady velocity"], ["speedup", "Speeding up from rest"], ["turn", "Where the cart turns around"],
+        ["stop", "Slowing to a stop"], ["left", "Speeding up to the left"]],
+      totals:[["steady"], ["speedup"], ["turn"], ["stop"], ["left"]], items:[0, 1, 2, 3, 4]},
+    // The Circuit Builder prefix is CILC because CLC is the Collision Carts lab check.
+    {id:17, prefix:"CILC", slug:"circuit-builder", setting:"Lab check", name:"Circuit Builder", maxItems:5,
+      stats:[["onebulb", "One bulb"], ["series", "Two bulbs in series"], ["share", "Resistors share the voltage"],
+        ["parallel", "Two bulbs in parallel"], ["mixed", "One bulb, then two in parallel"]],
+      totals:[["onebulb"], ["series"], ["share"], ["parallel"], ["mixed"]], items:[0, 1, 2, 3, 4]},
+    {id:18, prefix:"ELC", slug:"equipotential-lab", setting:"Lab check", name:"Equipotential & Electric Field Mapping", maxItems:5,
+      stats:[["closer", "Closer to a charge"], ["field", "The field weakens faster"], ["dipole", "Zero voltage, but not zero field"],
+        ["like", "Zero field, but not zero voltage"], ["around", "Around a charge"]],
+      totals:[["closer"], ["field"], ["dipole"], ["like"], ["around"]], items:[0, 1, 2, 3, 4]},
+    {id:19, prefix:"FLC", slug:"faraday-lab", setting:"Lab check", name:"Faraday’s Law: Magnet Drop", maxItems:5,
+      stats:[["plastic", "Plastic tube"], ["copper", "Copper tube"], ["slot", "Slotted copper tube"],
+        ["strong", "A stronger magnet"], ["poles", "Reverse the poles"]],
+      totals:[["plastic"], ["copper"], ["slot"], ["strong"], ["poles"]], items:[0, 1, 2, 3, 4]},
     // The Calorimetry prefix is CALC because CLC is the Collision Carts lab check.
     {id:20, prefix:"CALC", slug:"calorimetry-lab", setting:"Lab check", name:"Calorimetry & Enthalpy", maxItems:5,
       stats:[["balance", "Heated copper in water"], ["sign", "The sign of the temperature change"], ["mass", "Double the metal mass"],

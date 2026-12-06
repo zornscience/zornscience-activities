@@ -3,11 +3,6 @@
   // Equipotential & Electric Field Mapping: every English string with its Mexican Spanish translation, for
   // ../shared/zsa-i18n.js. English is the default and the fallback. Symbols, numbers, units and decimal points
   // stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="equipotential-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Equipotential & Electric Field Mapping", es:{
   // Header, instructions and share
   "Equipotential & Electric Field Mapping": "Líneas equipotenciales y mapeo de campos eléctricos",
@@ -127,8 +122,139 @@
   "Configuration changed.": "Cambió la configuración.",
   "Lab reset to a dipole.": "El laboratorio se reinició con un dipolo.",
   "Predict first, explore with the probe, then reveal the explanation.": "Primero predice, explora con la punta y luego revela la explicación.",
-  "Map revealed. Keep moving the probe to test the explanation.": "Mapa revelado. Sigue moviendo la punta para poner a prueba la explicación."
+  "Map revealed. Keep moving the probe to test the explanation.": "Mapa revelado. Sigue moviendo la punta para poner a prueba la explicación.",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, questions and feedback
+  "Closer to a charge": "Más cerca de una carga",
+  "The probe starts 20 cm from a +0.10 nC charge. Select the probe, then press Shift + Left Arrow 5 times to move it to x = 40.0 cm. What does the voltmeter read?": "La punta empieza a 20 cm de una carga de +0.10 nC. Selecciona la punta y luego presiona Shift + flecha izquierda 5 veces para moverla a x = 40.0 cm. ¿Qué marca el voltímetro?",
+  "Voltage depends on 1/r, not 1/r². The 1/r² rule is for the field. Halving the distance doubles the voltage.": "El voltaje depende de 1/r, no de 1/r². La regla de 1/r² es para el campo. Si la distancia se reduce a la mitad, el voltaje se duplica.",
+  "Closer to a positive charge means a higher voltage, not a lower one. Compare the voltmeter before and after you move the probe.": "Más cerca de una carga positiva, el voltaje es mayor, no menor. Compara el voltímetro antes y después de mover la punta.",
+  "That is the reading at the start. Move the probe first, then read the voltmeter again.": "Esa es la lectura del inicio. Primero mueve la punta y luego vuelve a leer el voltímetro.",
+  "Voltage from a point charge depends on 1/r. At 20 cm the voltmeter reads {start} V. At 10 cm it reads {right} V, twice as much.": "El voltaje de una carga puntual depende de 1/r. A 20 cm, el voltímetro marca {start} V. A 10 cm marca {right} V, el doble.",
+  "The field weakens faster": "El campo se debilita más rápido",
+  "The probe starts 10 cm from a +0.10 nC charge. Select the probe, then press Shift + Right Arrow 5 times to move it to x = 50.0 cm. What does the electric field readout show?": "La punta empieza a 10 cm de una carga de +0.10 nC. Selecciona la punta y luego presiona Shift + flecha derecha 5 veces para moverla a x = 50.0 cm. ¿Qué marca la lectura del campo eléctrico?",
+  "That would be right if the field depended on 1/r. It depends on 1/r², so doubling the distance does more than halve it.": "Eso sería correcto si el campo dependiera de 1/r. Depende de 1/r², así que duplicar la distancia lo reduce a menos de la mitad.",
+  "That is the reading at the start. Move the probe to x = 50.0 cm first, then read the Electric field line.": "Esa es la lectura del inicio. Primero mueve la punta a x = 50.0 cm y luego lee la línea Campo eléctrico.",
+  "The field gets weaker as you move away from a charge. Check whether your reading went up or down.": "El campo se debilita cuando te alejas de una carga. Revisa si tu lectura subió o bajó.",
+  "The field depends on 1/r². Doubling the distance cuts it to one quarter, from {same} V/m to {right} V/m. The voltage only falls to half, from {vNear} V to {vFar} V.": "El campo depende de 1/r². Al duplicar la distancia, baja a la cuarta parte, de {same} V/m a {right} V/m. El voltaje solo baja a la mitad, de {vNear} V a {vFar} V.",
+  "Zero voltage, but not zero field": "Voltaje cero, pero campo distinto de cero",
+  "A +0.10 nC charge is at x = 20.0 cm and a −0.10 nC charge at x = 40.0 cm. Select the probe, then press Shift + Up Arrow 4 times to move it to the midpoint, x = 30.0 cm, y = 20.0 cm. What does the electric field readout show?": "Hay una carga de +0.10 nC en x = 20.0 cm y una de −0.10 nC en x = 40.0 cm. Selecciona la punta y luego presiona Shift + flecha arriba 4 veces para moverla al punto medio, x = 30.0 cm, y = 20.0 cm. ¿Qué marca la lectura del campo eléctrico?",
+  "The voltage is zero at the midpoint, but the field is not. Voltage and field are different quantities. Read the Electric field line.": "El voltaje es cero en el punto medio, pero el campo no. El voltaje y el campo son magnitudes distintas. Lee la línea Campo eléctrico.",
+  "That is the field from one charge. The other charge adds to it, because both fields point from + toward −.": "Ese es el campo de una sola carga. La otra carga se suma, porque los dos campos apuntan de + hacia −.",
+  "That number is the voltage one charge makes at the midpoint. The field is a different quantity. Read the Electric field line.": "Ese número es el voltaje que produce una carga en el punto medio. El campo es una magnitud distinta. Lee la línea Campo eléctrico.",
+  "The two voltages cancel, +{volt} V and −{volt} V, so the voltmeter reads {v} V. The fields do not cancel. Both point from + toward −, so they add: {one} + {one} = {right} V/m.": "Los dos voltajes se cancelan, +{volt} V y −{volt} V, así que el voltímetro marca {v} V. Los campos no se cancelan. Los dos apuntan de + hacia −, así que se suman: {one} + {one} = {right} V/m.",
+  "Zero field, but not zero voltage": "Campo cero, pero voltaje distinto de cero",
+  "Two +0.10 nC charges are at x = 20.0 cm and x = 40.0 cm. Select the probe, then press Shift + Up Arrow 4 times to move it to the midpoint, x = 30.0 cm, y = 20.0 cm. What does the voltmeter read?": "Hay dos cargas de +0.10 nC en x = 20.0 cm y x = 40.0 cm. Selecciona la punta y luego presiona Shift + flecha arriba 4 veces para moverla al punto medio, x = 30.0 cm, y = 20.0 cm. ¿Qué marca el voltímetro?",
+  "The field is zero at the midpoint, but the voltage is not. Both charges are positive, so their voltages add.": "El campo es cero en el punto medio, pero el voltaje no. Las dos cargas son positivas, así que sus voltajes se suman.",
+  "That is the voltage from one charge. The other charge adds to it.": "Ese es el voltaje de una sola carga. La otra carga se suma.",
+  "That uses 20 cm, the distance between the charges. Each charge is only 10 cm from the midpoint.": "Eso usa 20 cm, la distancia entre las cargas. Cada carga está a solo 10 cm del punto medio.",
+  "The fields are equal and opposite, so the field readout is {e} V/m. Voltage has no direction. Each charge adds {one} V, so the total is {right} V.": "Los campos son iguales y opuestos, así que la lectura del campo es {e} V/m. El voltaje no tiene dirección. Cada carga suma {one} V, así que el total es {right} V.",
+  "Around a charge": "Alrededor de una carga",
+  "The probe starts 14 cm to the right of a +0.10 nC charge. Select the probe, then press Shift + Left Arrow 7 times and Shift + Up Arrow 7 times to move it to x = 30.0 cm, y = 34.0 cm. What does the voltmeter read?": "La punta empieza 14 cm a la derecha de una carga de +0.10 nC. Selecciona la punta y luego presiona Shift + flecha izquierda 7 veces y Shift + flecha arriba 7 veces para moverla a x = 30.0 cm, y = 34.0 cm. ¿Qué marca el voltímetro?",
+  "Voltage does not depend on the direction from the charge. Read the voltmeter at the new position.": "El voltaje no depende de la dirección respecto a la carga. Lee el voltímetro en la nueva posición.",
+  "That uses the 28 cm the probe traveled. Voltage depends on the distance from the charge, not on the path.": "Eso usa los 28 cm que recorrió la punta. El voltaje depende de la distancia a la carga, no del camino.",
+  "That uses the straight line between the two probe positions. Use the distance from the probe to the charge.": "Eso usa la línea recta entre las dos posiciones de la punta. Usa la distancia de la punta a la carga.",
+  "Both points are {d} cm from the charge, and voltage depends only on that distance, so the voltmeter still reads {right} V. All points {d} cm from a single charge are on one equipotential circle.": "Los dos puntos están a {d} cm de la carga, y el voltaje solo depende de esa distancia, así que el voltímetro sigue marcando {right} V. Todos los puntos a {d} cm de una sola carga están en un mismo círculo equipotencial."
 }};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (model.js sample and
+  // format), so no reading is written here. setup is the starting setup and where the probe starts, in the position
+  // readout's centimeters ({preset, probe: {x, y}}). The question ids and titles are also the completion code's stat
+  // keys and labels (ELC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "closer", title: "Closer to a charge", setup: {preset: "single", probe: {x: 50, y: 20}},
+        question: "The probe starts 20 cm from a +0.10 nC charge. Select the probe, then press Shift + Left Arrow 5 times to move it to x = 40.0 cm. What does the voltmeter read?",
+        choices: [["right", "{right} V", null], ["squared", "{squared} V", "squared"], ["falls", "{falls} V", "falls"], ["same", "{start} V", "same"]],
+        feedback: {
+          squared: "Voltage depends on 1/r, not 1/r². The 1/r² rule is for the field. Halving the distance doubles the voltage.",
+          falls: "Closer to a positive charge means a higher voltage, not a lower one. Compare the voltmeter before and after you move the probe.",
+          same: "That is the reading at the start. Move the probe first, then read the voltmeter again."
+        },
+        explanation: "Voltage from a point charge depends on 1/r. At 20 cm the voltmeter reads {start} V. At 10 cm it reads {right} V, twice as much."},
+      {id: "field", title: "The field weakens faster", setup: {preset: "single", probe: {x: 40, y: 20}},
+        question: "The probe starts 10 cm from a +0.10 nC charge. Select the probe, then press Shift + Right Arrow 5 times to move it to x = 50.0 cm. What does the electric field readout show?",
+        choices: [["right", "{right} V/m", null], ["half", "{half} V/m", "half"], ["same", "{same} V/m", "same"], ["grows", "{grows} V/m", "grows"]],
+        feedback: {
+          half: "That would be right if the field depended on 1/r. It depends on 1/r², so doubling the distance does more than halve it.",
+          same: "That is the reading at the start. Move the probe to x = 50.0 cm first, then read the Electric field line.",
+          grows: "The field gets weaker as you move away from a charge. Check whether your reading went up or down."
+        },
+        explanation: "The field depends on 1/r². Doubling the distance cuts it to one quarter, from {same} V/m to {right} V/m. The voltage only falls to half, from {vNear} V to {vFar} V."},
+      {id: "dipole", title: "Zero voltage, but not zero field", setup: {preset: "dipole", probe: {x: 30, y: 12}},
+        question: "A +0.10 nC charge is at x = 20.0 cm and a −0.10 nC charge at x = 40.0 cm. Select the probe, then press Shift + Up Arrow 4 times to move it to the midpoint, x = 30.0 cm, y = 20.0 cm. What does the electric field readout show?",
+        choices: [["right", "{right} V/m", null], ["zero", "{zero} V/m", "zero"], ["one", "{one} V/m", "one"], ["volt", "{volt} V/m", "volt"]],
+        feedback: {
+          zero: "The voltage is zero at the midpoint, but the field is not. Voltage and field are different quantities. Read the Electric field line.",
+          one: "That is the field from one charge. The other charge adds to it, because both fields point from + toward −.",
+          volt: "That number is the voltage one charge makes at the midpoint. The field is a different quantity. Read the Electric field line."
+        },
+        explanation: "The two voltages cancel, +{volt} V and −{volt} V, so the voltmeter reads {v} V. The fields do not cancel. Both point from + toward −, so they add: {one} + {one} = {right} V/m."},
+      {id: "like", title: "Zero field, but not zero voltage", setup: {preset: "like", probe: {x: 30, y: 12}},
+        question: "Two +0.10 nC charges are at x = 20.0 cm and x = 40.0 cm. Select the probe, then press Shift + Up Arrow 4 times to move it to the midpoint, x = 30.0 cm, y = 20.0 cm. What does the voltmeter read?",
+        choices: [["right", "{right} V", null], ["zero", "{zero} V", "zero"], ["one", "{one} V", "one"], ["twenty", "{twenty} V", "twenty"]],
+        feedback: {
+          zero: "The field is zero at the midpoint, but the voltage is not. Both charges are positive, so their voltages add.",
+          one: "That is the voltage from one charge. The other charge adds to it.",
+          twenty: "That uses 20 cm, the distance between the charges. Each charge is only 10 cm from the midpoint."
+        },
+        explanation: "The fields are equal and opposite, so the field readout is {e} V/m. Voltage has no direction. Each charge adds {one} V, so the total is {right} V."},
+      {id: "around", title: "Around a charge", setup: {preset: "single", probe: {x: 44, y: 20}},
+        question: "The probe starts 14 cm to the right of a +0.10 nC charge. Select the probe, then press Shift + Left Arrow 7 times and Shift + Up Arrow 7 times to move it to x = 30.0 cm, y = 34.0 cm. What does the voltmeter read?",
+        choices: [["right", "{right} V", null], ["zero", "{zero} V", "zero"], ["path", "{path} V", "path"], ["straight", "{straight} V", "straight"]],
+        feedback: {
+          zero: "Voltage does not depend on the direction from the charge. Read the voltmeter at the new position.",
+          path: "That uses the 28 cm the probe traveled. Voltage depends on the distance from the charge, not on the path.",
+          straight: "That uses the straight line between the two probe positions. Use the distance from the probe to the charge."
+        },
+        explanation: "Both points are {d} cm from the charge, and voltage depends only on that distance, so the voltmeter still reads {right} V. All points {d} cm from a single charge are on one equipotential circle."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="equipotential-lab"]');
+  if (!root) return;
+  // The Lab check questions (labcheck.js) reach the page through this event.
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
   // The opening instruction holds the bold section name inside one sentence. Rebuild it from one full template,
   // so Spanish keeps its own word order around that name.

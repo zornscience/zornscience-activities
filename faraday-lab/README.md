@@ -1,6 +1,8 @@
 # Faraday’s Law · Magnet Drop
 
-Version: 1.2.4
+Version: 1.3.0
+
+Version 1.3.0 adds a Lab check: `?check=1` (add `&lang=es` for Spanish) opens five multiple-choice questions under the lab, each with Set up the lab, feedback on every wrong choice, Show me after two wrong tries, and a completion code (`FLC`, registry id 19) that the teacher checker reads. Set up the lab sets the tube, the magnet strength and the pole pointing down and resets the drop; the student presses Release magnets and reads the total time. Every number in the questions comes from the new `physics.js` (`FaradayModel.fallTime`; the drop model moved there from `lab.js` unchanged, so the lab and the check share one copy) through `labcheck.js`; `data.js` holds the questions and their Mexican Spanish, and `../shared/zsa-labcheck.js` runs them. The questions match the printable Lab check sheet (`phys-faraday-lab-check.pdf` and its key). Without `?check=1` the lab looks and works as before.
 
 Version 1.2.4 makes the magnet drop lighter on slower computers. The stand, ruler and tube are painted once into an offscreen layer and copied in each frame, instead of resizing the canvas and redrawing the whole bench with about seven fresh gradients every frame; the canvas is resized only when the compact layout starts or ends. Readouts and the canvas's spoken description are written only when their words change. The animation loop now runs only while the magnets fall and the bench is on screen, so a page at rest or scrolled away asks for no frames; a drop scrolled out of view waits where it is, and its first frame back (or after Release or Resume) starts the clock, as after a hidden tab. The ruler numbers are repainted once the Inter font has loaded. The drawing, physics and wording are unchanged.
 

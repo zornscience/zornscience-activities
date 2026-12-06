@@ -454,4 +454,16 @@
   showSettings();
   if (params.get("mode") === "predict") setMode("predict");
   else restart();
+
+  // ---------- Lab check ----------
+  // The Lab check's Set up the lab button (labcheck.js) loads a built-in scenario in Explore mode, as the Scenario menu
+  // does, with the Time slider back at 0. It moves no slider and fills in nothing: the student drags the Time slider.
+  function labSetup(setup) {
+    var sc = M.SCENARIOS.filter(function (s) { return s.id === setup.scenario; })[0];
+    if (!sc) return;
+    scenario = sc.id; x0 = sc.x0; v0 = sc.v0; a = sc.a;
+    showSettings();
+    setMode("explore");
+  }
+  root.addEventListener("zsa-pg:request-lab", function (event) { event.detail.receive({setup: labSetup}); });
 }());

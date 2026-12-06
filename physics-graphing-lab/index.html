@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.1.3">
+<meta name="zsa-version" content="1.2.0">
 <title>Physics Graphing Lab | ZornScience</title>
 <meta name="description" content="Predict, observe and explain one-dimensional motion with a moving cart and linked position, velocity and acceleration graphs, from ZornScience." data-zsa-es="Predice, observa y explica el movimiento en una dimensión con un carrito y gráficas enlazadas de posición, velocidad y aceleración, de ZornScience.">
 <link rel="canonical" href="https://activities.zornscience.org/physics-graphing-lab/">
@@ -12,14 +12,18 @@
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/physics-graphing-lab/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/physics-graphing-lab/">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.1.3"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.1.3">
-<link rel="stylesheet" href="lab.css?v=1.1.3">
-<script src="../shared/zsa-embed.js?v=1.1.3" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.1.3" defer></script>
-<script src="data.js?v=1.1.3" defer></script>
-<script src="physics.js?v=1.1.3" defer></script>
-<script src="lab.js?v=1.1.3" defer></script>
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.1.3"><script src="../shared/zsa-header.js?v=1.1.3" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.1.3" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.1.3"></head>
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.2.0"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.2.0">
+<link rel="stylesheet" href="lab.css?v=1.2.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.0">
+<script src="../shared/zsa-embed.js?v=1.2.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.2.0" defer></script>
+<script src="data.js?v=1.2.0" defer></script>
+<script src="physics.js?v=1.2.0" defer></script>
+<script src="lab.js?v=1.2.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.2.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.2.0" defer></script>
+<script src="labcheck.js?v=1.2.0" defer></script>
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.2.0"><script src="../shared/zsa-header.js?v=1.2.0" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.2.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.2.0"></head>
 <body>
 <main class="zsa zsa-pg" data-zsa-activity="physics-graphing-lab">
 <header data-zsa-header class="zsa-pg-header">
@@ -85,6 +89,7 @@
 <div class="zsa-pg-scrub"><label for="zsa-pg-time">Time</label><input class="zsa-pg-range" id="zsa-pg-time" type="range" min="0" max="10" step="0.1" value="0"></div>
 </div>
 </section>
+<div class="zsa-pg-labcheck" id="zsa-pg-labcheck"></div>
 <section class="zsa-pg-predictbar" id="zsa-pg-predictbar" aria-labelledby="zsa-pg-predict-title" hidden>
 <h2 id="zsa-pg-predict-title">Predict before you reveal</h2>
 <p>Drag across each graph to sketch a prediction, or enter values with the keyboard below the graphs.</p>

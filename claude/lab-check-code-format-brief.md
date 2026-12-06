@@ -31,7 +31,7 @@ Requirements: every code for ids 1 to 31 keeps working unchanged, nothing about 
 
 ## Id assignments
 
-Ids 16 to 31 stay with the first-group briefs that already name them. New ids, in To Do row 167 order:
+Ids 16 to 31 stay with the first-group briefs that already name them. Ids 16 to 19 (PHLC Physics Graphing, CILC Circuit Builder, ELC Equipotential, FLC Faraday) were built Dec 6, 2026 (To Do row 137), so every id from 1 to 31 is now in use. New ids, in To Do row 167 order:
 
 | Id | Prefix | Lab | Status |
 | --- | --- | --- | --- |
