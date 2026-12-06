@@ -424,16 +424,16 @@ for (const size of [{width: 1366, height: 768}, {width: 360, height: 640}]) {
   });
 }
 
-test("mitosis: Spanish is written but hidden behind its flag, and ?lang=es previews it", async ({page}) => {
+test("mitosis: Spanish is published, the EN / ES toggle shows, and ?lang=es opens the whole lab in Spanish", async ({page}) => {
   await page.setViewportSize({width: 1366, height: 768});
   await open(page);
-  await expect(page.getByRole("link", {name: "ES Español"})).toBeHidden();
+  await expect(page.getByRole("link", {name: "ES Español"})).toBeVisible();
   await open(page, "&lang=es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
   await expect(page).toHaveTitle(es("app.title") + " | ZornScience");
   await expect(page.getByRole("heading", {level: 1})).toHaveText(es("app.title"));
-  // The toggle exists for the shared header but stays hidden until FLAGS.spanishToggle is true.
-  await expect(page.getByRole("link", {name: "ES Español"})).toBeHidden();
+  // The toggle stays on while FLAGS.spanishToggle is true, with English one tap away.
+  await expect(page.getByRole("link", {name: "EN English"})).toBeVisible();
   await expect(page.locator("#zsa-mt-back")).toHaveAttribute("href", "https://zornscience.org/es/science/biology/unit-7-cell-division/mitosis/");
   const english = /\b(Next|Back|Cell guide|Start over|Predict|Sample|Microscope|Analyze|Check|Copy|Interphase|Prophase|Metaphase|Anaphase|Telophase|Field|Focus|Sharp|Blurry|Instructions|Share|Tip|Day|cells?|the|your)\b/;
   const visibleText = () => page.locator("main").evaluate(main => {

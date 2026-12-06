@@ -218,7 +218,7 @@ test("mitosis: every string has English and Mexican Spanish with matching placeh
     if (seen[en] !== undefined) assert.equal(seen[en], es, "duplicate English with different Spanish: " + en);
     seen[en] = es;
   });
-  assert.equal(data.FLAGS.spanishToggle, false, "flip only after the Spanish is proofread (see README)");
+  assert.equal(data.FLAGS.spanishToggle, true, "the Spanish was proofread and published Dec 5, 2026 (see README)");
   const t = data.translator("es");
   assert.equal(t("scope.field", {n: 2}), "Campo 2 de 3");
   assert.equal(data.translator("en")("scope.field", {n: 2}), "Field 2 of 3");

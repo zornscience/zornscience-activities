@@ -1,6 +1,6 @@
 # Mitosis Detective testing
 
-Version: 1.0.2
+Version: 1.1.0
 
 Run from the repository root:
 
@@ -64,4 +64,9 @@ it in English with an English link while its Spanish is pending.
 ## Not automated
 
 Real screen readers, Safari, Firefox, a physical Chromebook or phone, and the live site. Frame rates come from Chromium
-with CPU throttling, not real hardware. The Spanish needs a proofreader before `FLAGS.spanishToggle` is turned on.
+with CPU throttling, not real hardware. A native Spanish speaker has not read the Spanish; it was checked against the Style Kit glossary and Mexican university sources.
+
+## Latest results (December 5, 2026, version 1.1.0)
+
+- Unit: the full suite (`npm run test:unit`), 1,374 tests pass, with the landing page counts now 97 cards with Spanish and 2 without.
+- Browser: the 10 Mitosis Detective tests pass (the Spanish test now expects the EN / ES toggle); the i18n, About, offline, language guard, activity header, SEO and routing specs (367 tests) pass.

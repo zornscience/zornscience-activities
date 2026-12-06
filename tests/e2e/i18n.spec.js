@@ -30,6 +30,7 @@ const labs = {
   "codon-lab":"Laboratorio de traducción de codones y mutaciones",
   "leaf-disk-lab":"Laboratorio de discos de hoja",
   "osmosis-lab":"Ósmosis: cilindros de papa en soluciones de sacarosa",
+  "mitosis-lab":"Detective de la mitosis: dentro de la punta de una raíz de cebolla",
   "enzyme-lab":"Laboratorio de actividad enzimática",
   "biomolecules-lab":"Laboratorio de biomoléculas en los alimentos",
   "homeostasis-lab":"Laboratorio de homeostasis y retroalimentación",
@@ -3085,11 +3086,10 @@ test("landing page opens in Mexican Spanish with Spanish activity names and link
     await expect(link).toHaveAttribute("lang", "en");
     await expect(link.locator('span[lang="es-MX"]')).toHaveText("(en inglés)");
   }
-  // Mitosis Detective's Spanish awaits proofreading (shared/zsa-locales.js): Spanish title, English page.
+  // Mitosis Detective's Spanish was published Dec 5, 2026: Spanish title, opens in Spanish, no "(en inglés)" notice.
   const mitosis = "Detective de la mitosis: dentro de la punta de una raíz de cebolla";
-  await expect(page.locator(".zsa-home-card h3").filter({has:page.getByRole("link", {name:mitosis + " (en inglés)", exact:true})})).toHaveText(mitosis + " (en inglés)");
-  await expect(page.getByRole("link", {name:mitosis + " (en inglés)", exact:true})).toHaveAttribute("href", "mitosis-lab/");
-  await expect(page.getByRole("link", {name:mitosis + " (en inglés)", exact:true})).not.toHaveAttribute("lang", "en");
+  await expect(page.getByRole("link", {name:mitosis, exact:true})).toHaveAttribute("href", "mitosis-lab/?lang=es");
+  await expect(page.getByRole("link", {name:mitosis + " (en inglés)", exact:true})).toHaveCount(0);
   await expect(page.getByRole("link", {name:"Revisar códigos de finalización (en inglés)", exact:true})).toBeVisible();
   const text = (await pageText(page, null)).replace(/ACT Practice|ACT Question Generator/g, "");
   expect(text).not.toMatch(english);
@@ -3187,16 +3187,16 @@ for (const lang of ["en", "es"]) {
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
     expect(await cards.count()).toBe(99);
-    // Every card has exactly one language badge: 96 with Spanish, 3 without (Mitosis Detective awaiting review and the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(96);
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(3);
+    // Every card has exactly one language badge: 97 with Spanish, 2 without (the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(97);
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(2);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";
     const only = lang === "es" ? "Solo en inglés" : "English only";
     await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]').first()).toContainText("EN / ES");
     await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]').first().locator(".zsa-sr-only")).toHaveText(full);
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="review"]').first()).toContainText(only);
-    // Where each card goes: Spanish ones to ?lang=es in Spanish, and the three without Spanish never do.
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="en"]').first()).toContainText(only);
+    // Where each card goes: Spanish ones to ?lang=es in Spanish, and the two without Spanish never do.
     const hrefs = await cards.evaluateAll(list => list.map(c => { const a = c.querySelector("h3 a"); return [a.getAttribute("href"), c.querySelector("[data-zsa-locale]").getAttribute("data-zsa-locale"), a.getAttribute("lang"), a.textContent]; }));
     for (const [href, status, aLang, text] of hrefs) {
       if (status === "es") expect(href, text).toBe(lang === "es" ? href.replace(/\?lang=es$/, "") + "?lang=es" : href.replace(/\?lang=es$/, ""));
@@ -3205,15 +3205,10 @@ for (const lang of ["en", "es"]) {
       else expect(text, href).not.toMatch(/\(en inglés\)/);
       if (status === "es" || href !== "act/" && href !== "act-question-generator/") expect(aLang, href).toBeNull();
     }
-    // The four Biology labs published Nov 28, 2026 carry the EN / ES badge. Mitosis Detective still awaits review, so its card says English only in both languages.
-    for (const slug of ["osmosis-lab/", "enzyme-lab/", "fruit-fly-genetics-lab/", "yeast-fermentation-lab/"]) {
+    // The four Biology labs published Nov 28, 2026 and Mitosis Detective (Dec 5, 2026) carry the EN / ES badge.
+    for (const slug of ["osmosis-lab/", "enzyme-lab/", "fruit-fly-genetics-lab/", "yeast-fermentation-lab/", "mitosis-lab/"]) {
       const card = cards.filter({has:page.locator('h3 a[href^="' + slug + '"]')});
       await expect(card.locator("[data-zsa-locale]")).toHaveAttribute("data-zsa-locale", "es");
-    }
-    for (const slug of ["mitosis-lab/"]) {
-      const card = cards.filter({has:page.locator('h3 a[href="' + slug + '"]')});
-      await expect(card.locator("[data-zsa-locale]")).toHaveAttribute("data-zsa-locale", "review");
-      await expect(card.locator(".zsa-home-tag").last()).toContainText(only);
     }
     // The Osmosis card says "estimate", not "find", the concentration with no net movement of water.
     const osmosis = cards.filter({has:page.locator('h3 a[href^="osmosis-lab/"]')});

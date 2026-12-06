@@ -11,7 +11,6 @@
 (function () {
   "use strict";
   var NOT_PUBLISHED = {
-    "mitosis-lab": "review",
     "act": "en",
     "act-question-generator": "en"
   };
