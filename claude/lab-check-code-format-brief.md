@@ -57,6 +57,7 @@ Ids 16 to 31 stay with the first-group briefs that already name them. New ids, i
 | 53 | BMLC | Biomolecules Food Testing Lab | built (biomolecules-lab 1.0.0; `BLC` is the Beer's Law Lab check) |
 | 54 | HFLC | Homeostasis Feedback Loop Lab | built (homeostasis-lab 1.0.0; `HLC` is the Hooke's Law Lab check; id 53 is the Biomolecules lab in an earlier pull request) |
 | 55 | VMLC | Virtual Microscope and Cell Structure Lab | built (microscope-lab 1.0.0; ids 53 and 54 are the Biomolecules and Homeostasis labs in earlier pull requests) |
+| 56 | EPLC | Energy Pyramid and Trophic Cascade Lab | built (energy-pyramid-lab 1.0.0; ids 53 to 55 are the Biomolecules, Homeostasis and Microscope labs in earlier pull requests) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 

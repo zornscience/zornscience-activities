@@ -20,6 +20,10 @@ module.exports = {
     es: null,
     spanishPending: true
   },
+  "energy-pyramid-lab": {
+    en: "Follow energy up a food chain with the 10 percent rule, then remove sea otters and sea stars to see a trophic cascade and a keystone species.",
+    es: "Sigue la energía en una cadena alimenticia con la regla del 10 por ciento y quita nutrias y estrellas de mar para ver una cascada trófica."
+  },
   "microscope-lab": {
     en: "Focus a virtual microscope on onion, cheek, Elodea and bacteria cells, measure them, find their parts, then stop one organelle in a cell model.",
     es: "Enfoca un microscopio virtual en células de cebolla, mejilla, elodea y bacterias, mídelas, halla sus partes y detén un organelo de una célula."

@@ -258,7 +258,12 @@
     {id:55, prefix:"VMLC", slug:"microscope-lab", setting:"Lab check", name:"Virtual Microscope and Cell Structure Lab", maxItems:5,
       stats:[["power", "Fewer cells at higher power"], ["fit", "Bacteria across a cheek cell"], ["prokaryote", "Find the prokaryote"],
         ["plant", "Plant or animal"], ["mito", "Mitochondria stopped"]],
-      totals:[["power"], ["fit"], ["prokaryote"], ["plant"], ["mito"]], items:[0, 1, 2, 3, 4]}
+      totals:[["power"], ["fit"], ["prokaryote"], ["plant"], ["mito"]], items:[0, 1, 2, 3, 4]},
+    // The Energy Pyramid and Trophic Cascade Lab prefix is EPLC (energy pyramid plus LC).
+    {id:56, prefix:"EPLC", slug:"energy-pyramid-lab", setting:"Lab check", name:"Energy Pyramid and Trophic Cascade Lab", maxItems:5,
+      stats:[["tenpct", "The 10 percent rule"], ["heat", "Where the energy goes"], ["drought", "A drought year"],
+        ["cascade", "Trophic cascade"], ["keystone", "Keystone species"]],
+      totals:[["tenpct"], ["heat"], ["drought"], ["cascade"], ["keystone"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
