@@ -4672,3 +4672,16 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Meiosis; 
 | Error in meiosis I / II | Error en la meiosis I / II | Plain wording; no disyunción from the live Chromosomal Disorders lesson | |
 | wrong number (of chromosomes) | número incorrecto | Plain wording; the live lesson says "no tiene el número usual" | limited check |
 | from the mother / from the father | de la madre / del padre | Plain wording; progenitor in the lesson text | |
+
+## Leaf Disk Lab and Population Sampling Lab checks (leaf-disk-lab 1.2.0, population-sampling-lab 1.5.0)
+
+Mexican Spanish, tú. The Lab check strings are in leaf-disk-lab/data.js and population-sampling-lab/data.js; the shared Lab check labels match the other lab checks. Both labs keep their own existing terms (Leaf Disk: ensayo, discos, bicarbonato; Population Sampling: cuadro, marcados, captura, al azar, prado, estanque; the lab now says marcar, marcados and marcas to match the Style Kit glossary).
+
+Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas guide (rango as a measure of dispersión, more spread = más disperso) and a study of dispersion measures in Mexican secundaria textbooks. No Mexican source for "fair test" in secundaria science turned up in search, so the wording follows the labs' existing "comparación justa".
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| a fair test (question title) | Un experimento justo | The Leaf Disk Lab already says "comparación justa"; no source found for another term | limited check |
+| spread (of estimates) | dispersión ("una dispersión mayor") | SEP Aprende en Casa secundaria Matemáticas; textbook study of medidas de dispersión | |
+| closer together | más cercanas entre sí | Plain wording | |
+| dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |

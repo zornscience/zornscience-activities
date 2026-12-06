@@ -23,6 +23,21 @@ link gives the same disk thresholds in every trial. Without a seed, discuss
 variation between ten-disk samples. A fixed seed is helpful for comparing only
 the independent variable; different seeds are helpful for discussing repeats.
 
+## Lab check (`?check=1`)
+
+Assign `https://activities.zornscience.org/leaf-disk-lab/?check=1` (add `&lang=es` for Spanish). Every student gets run
+number 2026, which gives every trial the same ten disk thresholds, so the answers below match what the lab shows. The
+score counts first tries; Show me appears after two wrong tries and counts as not first-try correct. The completion
+code starts with LDLC.
+
+| Question | Setup | Answer |
+| --- | --- | --- |
+| 1. Water or bicarbonate | Why bicarbonate | Carbon dioxide, which the leaf uses in photosynthesis (water only: none by 45 min; 1% bicarbonate: 8.2 min) |
+| 2. Green light | 1. Light color | A green leaf reflects much of the green light (red 8.6 min, blue 9.7 min, green 33.7 min) |
+| 3. Lamp distance | 2. Light brightness | The farther the lamp, the dimmer the light and the longer the wait (5.7, 8.2, 12.5 and 19.1 min at 10, 20, 30 and 40 cm) |
+| 4. The best temperature | 3. Temperature | 25 °C, 8.2 min (15 °C 27.1 min, 35 °C 33.7 min, 45 °C none by 45 min) |
+| 5. A fair test | Design your own test | No. Two conditions changed (blue light and 35 °C gave 41.3 min; blue alone 9.7 min, 35 °C alone 33.7 min) |
+
 ## Misconceptions
 
 | Idea to challenge | Observation and explanation |

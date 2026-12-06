@@ -9,6 +9,12 @@
   const params = new URLSearchParams(location.search);
   const seedText = params.get("seed");
   const pinnedSeed = seedText !== null && seedText.trim() !== "" && Number.isFinite(Number(seedText)) ? Number(seedText) : null;
+  // ?check=1 opens the Lab check (labcheck.js). Every trial then uses the Lab check run number, so the times the
+  // questions quote are the times the lab shows for the same conditions.
+  const checking = params.get("check") === "1";
+  let checkData;
+  root.dispatchEvent(new CustomEvent("zsa-ld:request-data", {detail: {receive: api => { checkData = api; }}}));
+  const CHECK_SEED = checkData.check.seed;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const modes = ["meet", "why", "color", "distance", "temperature", "own", "check"];
   const titles = {meet: "Meet the lab", why: "Why bicarbonate", color: "1. Light color", distance: "2. Light brightness", temperature: "3. Temperature", own: "Design your own test", check: "Check your understanding"};
@@ -57,6 +63,7 @@
     return record.fiveTime === null ? t("none by 45 min") : t("{time} min", {time: record.fiveTime.toFixed(1)});
   }
   function seed() {
+    if (checking) return CHECK_SEED;
     if (pinnedSeed !== null) return pinnedSeed;
     return crypto.getRandomValues(new Uint32Array(1))[0];
   }
@@ -432,5 +439,9 @@
   } else if (i18n.lang === "es") {
     $("back").href = $("back").href.replace("zornscience.org/", "zornscience.org/es/");
   }
+  // The Lab check's Set up the lab button opens the investigation a question needs. A trial in progress is kept: asking
+  // for the investigation already showing changes nothing. No prediction, trial or answer is filled in.
+  function labSetup(setup) { if (setup.mode !== mode) chooseMode(setup.mode); }
+  root.addEventListener("zsa-ld:request-lab", event => event.detail.receive({model, setup: labSetup, seed: CHECK_SEED}));
   buildScene(); chooseMode("meet");
 }());

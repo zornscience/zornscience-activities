@@ -1,6 +1,6 @@
 # Population Sampling Lab testing
 
-Version: 1.4.1
+Version: 1.5.0
 
 Run from the repository root:
 
@@ -25,3 +25,10 @@ The shared lab accessibility spec discovers this activity automatically through 
 This file describes coverage, not a claim that a command ran. Actual command results, environment preparation, failures and reruns are recorded in the PR evidence report.
 
 Not tested manually: real screen readers, Safari, Firefox, a physical Chromebook or phone, and the live published page. Spanish terms marked needs review await a teacher's review. The `/es/` lesson page is unpublished.
+
+## Lab check (1.5.0)
+
+Run `node --test tests/unit/population-sampling-labcheck.test.js` and `npx playwright test tests/e2e/population-sampling-labcheck.spec.js`.
+The unit test checks every resolved question against the models at run 2026 and TEACHER_NOTES.md, the PSLC registry entry (id 40)
+and the wiring, and that every Lab check string has Mexican Spanish with the same placeholders. The browser test answers the
+whole check while doing the lab, in English and Spanish, switches language in place, and decodes the code.

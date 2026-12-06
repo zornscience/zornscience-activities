@@ -183,6 +183,16 @@
       stats:[["volume", "Volume at the endpoint"], ["weak", "A weak acid's starting pH"], ["eqph", "pH at the equivalence point"],
         ["indicator", "Choosing an indicator"], ["unknown", "Finding an unknown concentration"]],
       totals:[["volume"], ["weak"], ["eqph"], ["indicator"], ["unknown"]], items:[0, 1, 2, 3, 4]},
+    // The Leaf Disk Lab prefix is LDLC (leaf disk plus LC).
+    {id:39, prefix:"LDLC", slug:"leaf-disk-lab", setting:"Lab check", name:"Leaf Disk Lab", maxItems:5,
+      stats:[["bicarb", "Water or bicarbonate"], ["green", "Green light"], ["distance", "Lamp distance"],
+        ["temp", "The best temperature"], ["fair", "A fair test"]],
+      totals:[["bicarb"], ["green"], ["distance"], ["temp"], ["fair"]], items:[0, 1, 2, 3, 4]},
+    // The Population Sampling Lab prefix is PSLC (population sampling plus LC; PLC is the Simple Pendulum and PTR Periodic Trends).
+    {id:40, prefix:"PSLC", slug:"population-sampling-lab", setting:"Lab check", name:"Population Sampling Lab", maxItems:5,
+      stats:[["meadow", "Estimate the meadow"], ["error", "Off by"], ["recap", "Estimate the pond"],
+        ["spread", "Small or large catches"], ["wear", "Tags fall off"]],
+      totals:[["meadow"], ["error"], ["recap"], ["spread"], ["wear"]], items:[0, 1, 2, 3, 4]},
     {id:41, prefix:"ISLC", slug:"isotope-lab", setting:"Lab check", name:"Isotope Sorting Lab", maxItems:5,
       stats:[["isotope", "Which isotope is it?"], ["count", "Count one bin"], ["percent", "The rarest isotope"],
         ["average", "Average atomic mass"], ["sample", "Why bigger samples land closer"]],

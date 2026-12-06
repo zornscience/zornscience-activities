@@ -53,3 +53,6 @@
   background: var(--zsa-navy);
   border-color: var(--zsa-navy);
 }
+
+/* Lab check (?check=1) */
+.zsa-ps-labcheck:not(:empty) {margin:18px 0 0;}

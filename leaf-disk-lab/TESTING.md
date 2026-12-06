@@ -1,6 +1,6 @@
 # Validation
 
-Version: 1.1.1
+Version: 1.2.0
 
 Run npm ci, npm run test:unit, and the relevant Playwright specs. This activity
 has no production build step. Regenerate registrations with node tools/build-seo.js
@@ -125,3 +125,10 @@ worksheet workflow, compact navigation, on-demand graphs and reset behavior.
 The model remains byte-for-byte unchanged. Both language flows and every
 investigation are checked at 320, 390 and 1366 px. Prior version results above
 are historical, not validation of this redesign.
+
+## Lab check (1.2.0)
+
+Run `node --test tests/unit/leaf-disk-labcheck.test.js` and `npx playwright test tests/e2e/leaf-disk-labcheck.spec.js`. The unit
+test checks every resolved question against the model at run 2026 and TEACHER_NOTES.md, the LDLC registry entry (id 39) and
+the wiring, and that every Lab check string has Mexican Spanish with the same placeholders. The browser test answers the whole
+check while doing the lab, in English and Spanish, and decodes the code.
