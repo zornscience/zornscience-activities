@@ -253,7 +253,12 @@
     {id:54, prefix:"HFLC", slug:"homeostasis-lab", setting:"Lab check", name:"Homeostasis Feedback Loop Lab", maxItems:5,
       stats:[["insulin", "Insulin after a meal"], ["glucagon", "Glucagon during exercise"], ["cold", "Staying warm in the cold"],
         ["sugarOff", "Blood sugar sensor off"], ["tempOff", "Temperature sensor off"]],
-      totals:[["insulin"], ["glucagon"], ["cold"], ["sugarOff"], ["tempOff"]], items:[0, 1, 2, 3, 4]}
+      totals:[["insulin"], ["glucagon"], ["cold"], ["sugarOff"], ["tempOff"]], items:[0, 1, 2, 3, 4]},
+    // The Virtual Microscope and Cell Structure Lab prefix is VMLC (virtual microscope plus LC).
+    {id:55, prefix:"VMLC", slug:"microscope-lab", setting:"Lab check", name:"Virtual Microscope and Cell Structure Lab", maxItems:5,
+      stats:[["power", "Fewer cells at higher power"], ["fit", "Bacteria across a cheek cell"], ["prokaryote", "Find the prokaryote"],
+        ["plant", "Plant or animal"], ["mito", "Mitochondria stopped"]],
+      totals:[["power"], ["fit"], ["prokaryote"], ["plant"], ["mito"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

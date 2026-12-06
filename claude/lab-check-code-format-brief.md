@@ -56,6 +56,7 @@ Ids 16 to 31 stay with the first-group briefs that already name them. New ids, i
 | 52 | GDLC | Gas Discharge Tube Lab | built (gas-discharge-lab 1.0.0; `GLC` is the Gas Laws and KMT Lab check; ids 47 to 51 are claimed by the open Metals Reactivity, Ion Ratio, Properties of Liquids, Stoichiometry Yield and Molar Volume lab PRs) |
 | 53 | BMLC | Biomolecules Food Testing Lab | built (biomolecules-lab 1.0.0; `BLC` is the Beer's Law Lab check) |
 | 54 | HFLC | Homeostasis Feedback Loop Lab | built (homeostasis-lab 1.0.0; `HLC` is the Hooke's Law Lab check; id 53 is the Biomolecules lab in an earlier pull request) |
+| 55 | VMLC | Virtual Microscope and Cell Structure Lab | built (microscope-lab 1.0.0; ids 53 and 54 are the Biomolecules and Homeostasis labs in earlier pull requests) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 

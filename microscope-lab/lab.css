@@ -1,0 +1,144 @@
+/* Virtual Microscope and Cell Structure Lab. Classes are zsa-vm-. Load after zsa-base.css and zsa-lab-a11y.css.
+   The bench holds the microscope view (or, in Part 4, the cell model), the focus knob and the results table. Every
+   value is also told in words (the picture's title, the results table and the data panel), a stopped organelle is
+   grey with a cross and the word "stopped" as well as a color, predictions show an arrow and a word, and feedback has
+   words, so nothing relies on color or the picture alone. Text contrast is at least 4.5:1
+   (checked by axe in the tests). */
+.zsa-vm {--zsa-max-width:1200px; --vm-ink:#0f2540; --vm-bench:#e4ebef; --vm-line:#cbd5e1; --vm-teal:#0d6466;
+  --vm-green:#166534; --vm-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-vm) {background:#eef2f5;}
+.zsa-vm [hidden] {display:none!important;}
+.zsa-vm h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-vm h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-vm p {margin:8px 0;}
+.zsa-vm-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-vm .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-vm .zsa-btn--primary {background:var(--vm-teal); border-color:var(--vm-teal);}
+.zsa-vm .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-vm .zsa-vm-busy {background:#475569; border-color:#475569; cursor:progress;}
+.zsa-vm .zsa-vm-busy:hover {background:#475569;}
+.zsa-vm-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-vm-small {font-size:15px; color:#475569;}
+.zsa-vm-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--vm-teal); margin:0 0 2px;}
+
+/* Run bar: run number and the new-run confirm */
+.zsa-vm-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--vm-line); border-radius:14px; padding:12px 14px;}
+.zsa-vm-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-vm .zsa-vm-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--vm-ink); font-variant-numeric:tabular-nums;}
+.zsa-vm .zsa-vm-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-vm-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-vm .zsa-vm-confirm {margin:0; font-size:15px; font-weight:600; color:var(--vm-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: four parts, each a button (the parts can be opened in any order) */
+.zsa-vm-tracknav {margin:0 0 14px;}
+.zsa-vm-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-vm-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--vm-line); border-radius:12px; background:white; color:var(--vm-ink); font-size:15px; line-height:1.2;}
+.zsa-vm-trackstep:hover {border-color:#7d93ad;}
+.zsa-vm-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-vm-trackstep[aria-current="step"] {background:var(--vm-ink); border-color:var(--vm-ink); color:white;}
+.zsa-vm-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-vm-trackitem {min-width:0;}
+.zsa-vm-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--vm-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-vm-trackdone .zsa-vm-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:480px) { .zsa-vm-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-vm-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-vm-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-vm-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-vm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-vm-bench {min-width:0; background:var(--vm-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--vm-ink);}
+.zsa-vm .zsa-vm-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-vm-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--vm-line); border-radius:14px; padding:8px;}
+.zsa-vm-scene {display:block; width:100%; height:auto; border-radius:10px;}
+
+/* Tables */
+.zsa-vm-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--vm-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-vm-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-vm-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--vm-ink);}
+.zsa-vm-table th, .zsa-vm-table td {padding:6px 8px; border-top:1px solid var(--vm-line); text-align:left; vertical-align:middle;}
+.zsa-vm-table td.zsa-vm-num {text-align:right; white-space:nowrap;}
+.zsa-vm-table tr.zsa-vm-notyet td {color:#64748b;}
+.zsa-vm-table th[scope="row"] {font-weight:600;}
+.zsa-vm-table thead th {background:#f1f5f9; color:var(--vm-ink); font-size:14px;}
+
+/* Task card */
+.zsa-vm-taskcard {background:white; border:1px solid var(--vm-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-vm-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-vm-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--vm-line);}
+.zsa-vm-observe {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--vm-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--vm-ink);}
+.zsa-vm .zsa-vm-observetitle {margin:0 0 4px; font-weight:650; font-variant-numeric:tabular-nums;}
+
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-vm-data {margin-top:18px; padding:10px 12px; border:1px solid var(--vm-line); border-radius:12px; background:#f8fafc;}
+.zsa-vm-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-vm-datatable th, .zsa-vm-datatable td {padding:4px 6px; border-top:1px solid var(--vm-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-vm-datatable th {width:42%; color:var(--vm-ink);}
+.zsa-vm-copystatus {font-size:15px; color:var(--vm-green); min-height:1.4em;}
+/* Lab check (?check=1) */
+.zsa-vm-checkmount:not(:empty) {margin:18px 0 0;}
+.zsa-vm-datawrap .zsa-vm-data {margin-top:18px;}
+/* About this model */
+.zsa-vm > .zsa-vm-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--vm-line); border-radius:12px;}
+.zsa-vm-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--vm-ink);}
+@media (max-width:480px) {
+  .zsa-vm {padding-left:10px; padding-right:10px;}
+  .zsa-vm-bench {padding:10px;}
+  .zsa-vm-taskcard {padding:12px;}
+  .zsa-vm-table th, .zsa-vm-table td {padding:5px 5px;}
+  .zsa-vm-barside {margin-left:0;}
+}
+
+
+/* Key terms bar: six words, each opens a short gloss with the word in the other language */
+.zsa-vm-terms {margin:0 0 12px; padding:10px 14px 12px; background:white; border:1px solid var(--vm-line); border-radius:14px;}
+.zsa-vm-termshead {display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--vm-ink);}
+.zsa-vm .zsa-vm-termshead h2 {font-size:18px; margin:0;}
+.zsa-vm .zsa-vm-termsnote {margin:0;}
+.zsa-vm-termlist {display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0;}
+.zsa-vm .zsa-vm-term {min-height:44px; padding:6px 14px; border-radius:999px; background:white; color:var(--vm-ink); border:2px solid #7d93ad;}
+.zsa-vm .zsa-vm-term:hover {background:#f1f6fc;}
+.zsa-vm .zsa-vm-term[aria-expanded="true"] {background:var(--vm-ink); border-color:var(--vm-ink); color:white;}
+.zsa-vm-gloss {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--vm-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--vm-ink);}
+.zsa-vm .zsa-vm-gloss p {margin:0;}
+.zsa-vm-other {color:#334155;}
+
+/* Task card: reagent, how-to, rows and the 1-tap prediction */
+.zsa-vm .zsa-vm-variable {font-size:15px; color:#334155; padding:6px 10px; background:#f1f5f9; border-radius:8px;}
+.zsa-vm-badges {display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:12px 0; padding:0;}
+.zsa-vm-badge {display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; border:2px solid #7d93ad; color:#475569; background:white;}
+.zsa-vm-badge--done {background:var(--vm-green); border-color:var(--vm-green); color:white;}
+.zsa-vm-badge--now {background:var(--vm-teal); border-color:var(--vm-teal); color:white; box-shadow:0 0 0 3px #99d5d6;}
+.zsa-vm .zsa-vm-rowtitle {margin:16px 0 4px;}
+.zsa-vm-example-box {margin:10px 0; padding:8px 12px; border:2px dashed #7d93ad; border-radius:12px; background:#f8fafc;}
+.zsa-vm .zsa-vm-example-title {margin:0 0 4px; font-weight:700; color:var(--vm-ink);}
+.zsa-vm-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--vm-line); border-radius:12px;}
+.zsa-vm .zsa-vm-legend {margin:0 0 8px; font-weight:650; color:var(--vm-ink);}
+.zsa-vm-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-vm .zsa-vm-predbtn {flex:1 1 110px; justify-content:center; background:white; color:var(--vm-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-vm .zsa-vm-predbtn:hover {background:#f1f6fc;}
+.zsa-vm .zsa-vm-predbtn[aria-pressed="true"] {background:var(--vm-ink); border-color:var(--vm-ink); color:white;}
+.zsa-vm-arrow {font-size:22px; line-height:1;}
+.zsa-vm-observe--surprise {border-left-color:var(--vm-amber); background:#fff7ed;}
+.zsa-vm .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+
+/* The microscope view and the cell model */
+.zsa-vm-svgtext {font-size:17px; font-weight:650; fill:#0f2540;}
+.zsa-vm-svgsmall {font-size:15px; fill:#334155;}
+.zsa-vm-svglabel {font-size:14px; font-weight:650; fill:#0f2540;}
+.zsa-vm-svgstop {font-size:14px; font-weight:700; fill:#9a3412;}
+.zsa-vm-svgsharp {font-size:16px; font-weight:700; fill:#166534;}
+.zsa-vm-svgblur {font-size:16px; font-weight:700; fill:#9a3412;}
+/* Focus knob */
+.zsa-vm-focus {display:grid; gap:6px; margin:4px 4px 2px; padding:8px 12px; background:#f8fafc; border:1px solid var(--vm-line); border-radius:12px;}
+.zsa-vm-focus label {font-weight:650; color:var(--vm-ink);}
+.zsa-vm-focus input[type="range"] {width:100%; min-height:44px; accent-color:var(--vm-teal); cursor:pointer;}
+.zsa-vm-focus input[type="range"]:disabled {cursor:not-allowed; opacity:.6;}
+.zsa-vm-focus input[type="range"]:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-vm .zsa-vm-focusstate {margin:0; font-size:15px; font-weight:650; color:var(--vm-amber);}
+.zsa-vm .zsa-vm-focusstate--sharp {color:var(--vm-green);}
+.zsa-vm-table td.zsa-vm-off {color:var(--vm-amber); font-weight:650;}
