@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: ZornScience Learning Resource
- * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline on lesson, unit and lab pages that links to About.
- * Version: 1.3.2
+ * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline under the title of lesson pages that links to About.
+ * Version: 1.3.3
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LR_VERSION', '1.3.2' );
+define( 'ZS_LR_VERSION', '1.3.3' );
 
 /* -------------------------------------------------------------------------
  * Fixed identifiers. The Person @id must match the Person on the About page.
@@ -92,7 +92,7 @@ function zs_lr_context_for_path( $path ) {
 				'kind'   => 'unit',
 				'lang'   => $lang,
 				'course' => $courses[ $segs[1] ],
-				'byline' => true,
+				'byline' => false,
 			);
 		}
 		if ( in_array( $segs[3], zs_lr_skip_slugs(), true ) ) {
@@ -113,7 +113,7 @@ function zs_lr_context_for_path( $path ) {
 			'kind'   => 'lab',
 			'lang'   => $lang,
 			'course' => '',
-			'byline' => true,
+			'byline' => false,
 		);
 	}
 	if ( 'teaching' === $segs[0] && 'virtual-labs' === $segs[1] && in_array( $segs[2], array( 'chemistry', 'physics' ), true ) ) {
@@ -121,7 +121,7 @@ function zs_lr_context_for_path( $path ) {
 			'kind'   => 'virtual-labs',
 			'lang'   => $lang,
 			'course' => 'chemistry' === $segs[2] ? 'Chemistry' : 'Physics',
-			'byline' => true,
+			'byline' => false,
 		);
 	}
 	return null;
@@ -344,8 +344,8 @@ add_action( 'wp_head', 'zs_lr_print_schema', 30 );
 
 /* -------------------------------------------------------------------------
  * The visible byline: "By Nick Zorn" (linked to About) and the updated date.
- * Shown on unit overview and lab pages only; lesson pages get the markup but
- * no visible line. It goes right after the first <h1> inside the page
+ * Shown on lesson pages only (v1.3.3); unit overviews, labs and lab
+ * collections get the structured data but no visible line. It goes right after the first <h1> inside the page
  * content, or at the top of the content when the content has no <h1>.
  * ---------------------------------------------------------------------- */
 function zs_lr_byline_html( $ctx, $modified_ts ) {
