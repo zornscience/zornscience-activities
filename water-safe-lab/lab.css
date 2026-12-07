@@ -1,0 +1,113 @@
+/* Is This Water Safe? Copper Dilution Lab. Classes are zsa-ws-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A lab bench holds the copper(II) sulfate stock, the volumetric flasks, the four standards, the colorimeter and the
+   four tap water samples. The flasks, the purple color and the colorimeter display are also told in words (the
+   drawing's title, the Last reading display, the Calibration and Data tables), and feedback has ✓ or ↻ and words, so
+   nothing relies on color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-ws {--zsa-max-width:1200px; --ws-ink:#0f2540; --ws-bench:#e4ebef; --ws-line:#cbd5e1; --ws-teal:#0d6466;
+  --ws-green:#166534; --ws-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-ws) {background:#eef2f5;}
+.zsa-ws [hidden] {display:none!important;}
+.zsa-ws h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-ws h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-ws p {margin:8px 0;}
+.zsa-ws-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-ws .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-ws .zsa-btn--primary {background:var(--ws-teal); border-color:var(--ws-teal);}
+.zsa-ws .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-ws .zsa-ws-busy {background:#475569; border-color:#475569; cursor:progress;}
+.zsa-ws .zsa-ws-busy:hover {background:#475569;}
+.zsa-ws-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-ws-small {font-size:15px; color:#475569;}
+.zsa-ws-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ws-teal); margin:0 0 2px;}
+
+/* Run bar: run number and Try a new run */
+.zsa-ws-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--ws-line); border-radius:14px; padding:12px 14px;}
+.zsa-ws-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-ws .zsa-ws-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--ws-ink); font-variant-numeric:tabular-nums;}
+.zsa-ws .zsa-ws-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-ws-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-ws .zsa-ws-confirm {margin:0; font-size:15px; font-weight:600; color:var(--ws-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: where the student is (not buttons; the procedure runs in order) */
+.zsa-ws-tracknav {margin:0 0 14px;}
+.zsa-ws-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-ws-trackstep {position:relative; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--ws-line); border-radius:12px; background:white; color:var(--ws-ink); font-size:15px; line-height:1.2;}
+.zsa-ws-trackstep[aria-current="step"] {background:var(--ws-ink); border-color:var(--ws-ink); color:white;}
+.zsa-ws-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-ws-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--ws-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-ws-trackdone .zsa-ws-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:640px) { .zsa-ws-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-ws-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-ws-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-ws-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-ws-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+@media (max-width:979px) { .zsa-ws-layout--task-first .zsa-ws-taskcard {order:-1;} }
+
+/* The bench */
+.zsa-ws-bench {min-width:0; background:var(--ws-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--ws-ink);}
+.zsa-ws .zsa-ws-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-ws-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--ws-line); border-radius:14px; padding:8px;}
+.zsa-ws-scene {display:block; width:100%; height:auto; border-radius:10px;}
+.zsa-ws-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
+.zsa-ws-readout {font-size:17px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; fill:#86efac;}
+.zsa-ws-tiny {font-size:13px; font-weight:600; fill:#1e293b;}
+.zsa-ws-bottlelabel {font-size:22px; font-weight:700; fill:#0f2540;}
+.zsa-ws-tinylight {font-size:15px; font-weight:650; fill:#e2e8f0;}
+@media (prefers-reduced-motion:reduce) { .zsa-ws-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
+.zsa-ws .zsa-ws-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
+.zsa-ws .zsa-ws-display {margin:0; font-size:28px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
+.zsa-ws .zsa-ws-meternote {margin:0; color:#d1fae5;}
+
+/* Tables */
+.zsa-ws-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--ws-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-ws-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-ws-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--ws-ink);}
+.zsa-ws-table th, .zsa-ws-table td {padding:6px 8px; border-top:1px solid var(--ws-line); text-align:right; vertical-align:middle;}
+.zsa-ws-table th[scope="row"], .zsa-ws-table thead th:first-child, .zsa-ws-table td[colspan] {text-align:left;}
+.zsa-ws-table th[scope="row"] {font-weight:600;}
+.zsa-ws-table thead th {background:#f1f5f9; color:var(--ws-ink); font-size:14px;}
+
+/* Task card */
+.zsa-ws-taskcard {background:white; border:1px solid var(--ws-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-ws-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ws .zsa-ws-next {font-weight:650; color:var(--ws-ink);}
+.zsa-ws-steps {margin:8px 0; padding:8px 12px 8px 32px; border-left:4px solid var(--ws-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--ws-ink);}
+.zsa-ws-steps li {margin:4px 0;}
+.zsa-ws-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--ws-line); border-radius:12px;}
+.zsa-ws-choices legend {font-weight:650; color:var(--ws-ink); padding:0 4px;}
+.zsa-ws-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-ws-choice:hover {background:#f1f6fc;}
+.zsa-ws-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--ws-teal);}
+.zsa-ws-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-ws-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-ws-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-ws-mark {font-weight:800;}
+.zsa-ws .zsa-ws-work {padding:8px 12px; border-radius:10px; background:#f1f5f9; border:1px solid var(--ws-line); font-variant-numeric:tabular-nums;}
+.zsa-ws-tapset legend {font-variant-numeric:tabular-nums;}
+.zsa-ws-tapset {display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center;}
+.zsa-ws-tapset legend {flex:1 1 100%;}
+.zsa-ws-frames {margin:8px 0; padding-left:22px;}
+.zsa-ws-frames li {margin:6px 0;}
+.zsa-ws-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--ws-line);}
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-ws-data {margin-top:18px; padding:10px 12px; border:1px solid var(--ws-line); border-radius:12px; background:#f8fafc;}
+.zsa-ws-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-ws-datatable th, .zsa-ws-datatable td {padding:4px 6px; border-top:1px solid var(--ws-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-ws-datatable th {width:42%; color:var(--ws-ink);}
+.zsa-ws-copystatus {font-size:15px; color:var(--ws-green); min-height:1.4em;}
+/* Lab check (?check=1) */
+.zsa-ws-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-ws > .zsa-ws-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--ws-line); border-radius:12px;}
+.zsa-ws-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--ws-ink);}
+@media (max-width:480px) {
+  .zsa-ws {padding-left:10px; padding-right:10px;}
+  .zsa-ws-bench {padding:10px;}
+  .zsa-ws-taskcard {padding:12px;}
+  .zsa-ws .zsa-ws-display {font-size:24px;}
+  .zsa-ws-table th, .zsa-ws-table td {padding:5px 5px;}
+  .zsa-ws-barside {margin-left:0;}
+}

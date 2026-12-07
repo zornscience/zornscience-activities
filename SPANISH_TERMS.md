@@ -4699,3 +4699,23 @@ Source check (December 6, 2026): the RAE Diccionario panhispánico de dudas (bar
 | the battery has to supply (current) | la pila tiene que suministrar | Plain wording; suministrar corriente is standard in Mexican physics texts | limited check |
 | a stronger magnet | un imán más intenso | Matches the lab's "intensidad del imán" | |
 | What does the meter show? / the readout show? | ¿Qué marca el medidor? / ¿Qué marca la lectura? | Plain wording, as in the other Lab checks | |
+
+## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in water-safe-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: solución concentrada (stock solution, not solución madre), matraz aforado, línea de aforo, pipeta volumétrica, solución estándar and estándares (not solución patrón), colorímetro, absorbancia, curva de calibración, alícuota, sulfato de cobre(II), agua destilada, menisco, vaso de precipitados, masa molar, número de ensayo. The Solutions Lab and the Beer's Law Lab already use línea de aforo, estándar, agua destilada and marcar for a reading, and this lab matches them.
+
+Source check (December 7, 2026): the US EPA Spanish fact sheet on the Lead and Copper Rule Improvements and the Washington State Department of Health Spanish public notices for the Lead and Copper Rule (nivel de acción, 1.3 mg/L); Expansión (Mexico City) and Profeco coverage on drinking water (agua de la llave); Hanna Instruments Spanish product sheets for copper photometers (método del bicinconinato, color púrpura) and a Hanna Spanish photometer manual (a reading above the range means dilute the sample and measure again); Wikipedia and Lifeder on the dilution factor and the alícuota. Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Is This Water Safe? Copper Dilution Lab (title) | ¿Es segura esta agua? Laboratorio de dilución de cobre | A question plus a noun phrase; no infinitive or "Cómo" (Style Kit section 5) | |
+| action level (for copper) | nivel de acción | EPA Spanish LCRI fact sheet; Washington DOH Spanish Lead and Copper notices. Differed: Mexican norms (NOM-127-SSA1) say límite permisible for their own limits | |
+| tap (faucet); tap water | llave; agua de la llave | Expansión and Profeco coverage (agua de la llave); Mexican usage. Differed: grifo (Spain, and once in Expansión) | |
+| dilution factor | factor de dilución | Wikipedia (ratio of aliquot volume to final volume) and Spanish lab manuals | limited check |
+| Over range (colorimeter display) | fuera de rango (display: Fuera de rango) | Hanna Spanish photometer manual (dilute the sample and measure again when a reading is above the range) | limited check |
+| color reagent (bicinchoninate) | reactivo de color (bicinconinato) | Hanna Spanish copper reagent sheets (método del bicinconinato, color púrpura) | |
+| water quality technician | técnico de calidad del agua | Plain wording | limited check |
+| above the limit / below the limit | por encima del límite / por debajo del límite | Plain wording; matches "está por encima" in the other labs | |
+| safe (to drink) | segura (para beber) | Plain wording; agrees with agua | |
+| calibrate the colorimeter; Calibrated | calibra el colorímetro; Calibrado | Beer's Law Lab (curva de calibración) | |
+| sentence frames | inicios de oración | Plain wording | limited check |

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Is This Water Safe? Copper Dilution Lab | ZornScience</title>
+<meta name="description" content="Turn the copper limit into mol/L, make standards by dilution, test four taps and use the dilution factor to decide which water is safe." data-zsa-es="Convierte a mol/L el límite de cobre, prepara estándares por dilución, analiza cuatro llaves y usa el factor de dilución para decidir qué agua es segura.">
+<link rel="canonical" href="https://activities.zornscience.org/water-safe-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/water-safe-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/water-safe-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/water-safe-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.0" defer></script>
+<script src="labcheck.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-ws" data-zsa-activity="water-safe-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Is This Water Safe? Copper Dilution Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>You are a water quality technician. Find out which of four taps in a town have too much copper in their water.</p>
+<ol>
+<li>Part 1: Change the action level for copper, 1.3 mg/L, to mol/L.</li>
+<li>Part 2: Dilute a stock solution in two steps to make four standards, and calibrate the colorimeter with them.</li>
+<li>Part 3: Test each tap. Dilute any sample that reads Over range, and test it again.</li>
+<li>Part 4: Use the dilution factor to find the copper in the tap water, then decide which taps are safe.</li>
+<li>Copy your data into your worksheet and write your claim, evidence and reasoning.</li>
+</ol>
+<p>Nothing is graded, saved or sent. The run number lets your teacher open the same numbers.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-ws-back" data-zsa-chrome href="https://zornscience.org/science/chemistry/unit-7-solutions/dilutions/">Back to the lesson</a>
+<div class="zsa-ws-runbar" id="zsa-ws-runbar"></div>
+<nav class="zsa-ws-tracknav" aria-label="Lab progress"><ol class="zsa-ws-track" id="zsa-ws-track"></ol></nav>
+<div class="zsa-ws-layout">
+<section class="zsa-ws-bench" id="zsa-ws-bench" aria-label="Lab bench"></section>
+<section class="zsa-ws-taskcard" id="zsa-ws-task" aria-labelledby="zsa-ws-task-title"></section>
+</div>
+<div class="zsa-ws-checkmount" id="zsa-ws-check"></div>
+<p class="zsa-sr-only" id="zsa-ws-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-ws-model"><summary>About this model</summary>
+<p>The limit is the action level for copper in drinking water set by the US Environmental Protection Agency: 1.3 mg/L. If more than a few homes in a town are above it, the water system has to act, for example by making the water less corrosive to copper pipes.</p>
+<p>Copper ions are almost colorless at these concentrations, so water test kits add a color reagent (bicinchoninate) that turns copper purple. The absorbance of the purple color is proportional to the concentration (Beer's law), so the colorimeter is calibrated with standards and reads only up to the top standard.</p>
+<p>The four taps get four different results in every run: one is safe, one is above the limit, one is far above it, and one is above it but looks safe if you forget the dilution factor. Which tap is which changes with the run number (a seed), so the same run number always gives the same taps.</p>
+<p>For dilute water, 1 mg/L is the same as 1 ppm (part per million), because 1 L of water has a mass of about 1 kg. That shortcut works only for water.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="water-safe-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Trabaja como técnico de calidad del agua. Convierte a mol/L el límite federal de cobre, prepara estándares para el colorímetro por dilución, analiza cuatro llaves, diluye las muestras que marcan fuera de rango y usa el factor de dilución para decidir qué llaves son seguras.">Act as a water quality technician. Change the federal copper limit to mol/L, make colorimeter standards by dilution, test four taps, dilute the samples that read over range and use the dilution factor to decide which taps are safe.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-dilutions"><a href="https://zornscience.org/science/chemistry/unit-7-solutions/dilutions/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-7-solutions/dilutions/" data-zsa-es="Diluciones">Dilutions</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-molarity"><a href="https://zornscience.org/science/chemistry/unit-7-solutions/molarity-calculations/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-7-solutions/molarity-calculations/" data-zsa-es="Cálculos de molaridad">Molarity Calculations</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-beers-law"><a href="https://zornscience.org/science/chemistry/unit-7-solutions/beers-law/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-7-solutions/beers-law/" data-zsa-es="Ley de Beer">Beer's Law</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

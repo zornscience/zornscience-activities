@@ -24,6 +24,7 @@ const labs = {
   "liquid-properties-lab":"Laboratorio de propiedades de los líquidos",
   "stoichiometry-yield-lab":"Laboratorio de estequiometría y rendimiento",
   "molar-volume-lab":"Laboratorio de volumen molar del hidrógeno",
+  "water-safe-lab":"¿Es segura esta agua? Laboratorio de dilución de cobre",
   "freezing-point-lab":"Laboratorio de descenso del punto de congelación",
   "mixture-sorting-lab":"Laboratorio de clasificación de mezclas",
   "nuclear-stability":"Modelo de estabilidad nuclear",
