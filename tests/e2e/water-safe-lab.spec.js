@@ -223,6 +223,11 @@ test("the language switches in place and keeps the run, the readings and the ans
   await expect(page.locator("h1")).toHaveText(ES["Is This Water Safe? Copper Dilution Lab"]);
   await expect(page.locator("#zsa-ws-fb-step1")).toContainText(ES["That makes the solution more concentrated. Adding water dilutes it, so multiply by 10.00 mL ÷ 100.0 mL, which is less than 1."]);
   await expect(page.locator("#zsa-ws-task-title")).toHaveText(ES["Make the standards"]);
+  // The longer Spanish shelf labels stay inside the drawing and do not run into each other.
+  const boxes = await page.locator(".zsa-ws-scene .zsa-ws-svglabel").evaluateAll(list => list.map(n => { const b = n.getBBox(); return [b.x, b.x + b.width]; }));
+  expect(boxes.length).toBe(3);
+  boxes.forEach(([left, right]) => { expect(left).toBeGreaterThanOrEqual(0); expect(right).toBeLessThanOrEqual(1000); });
+  expect(boxes[0][1]).toBeLessThan(boxes[1][0]);
   expect(new URL(page.url()).searchParams.get("seed")).toBe(String(SEED));
   await expect(page.locator("#zsa-ws-back")).toHaveAttribute("href", "https://zornscience.org/es/" + LESSON);
   await page.getByRole("link", {name: "EN English"}).click();

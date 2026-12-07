@@ -1,6 +1,6 @@
 # Is This Water Safe? Copper Dilution Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Chemistry virtual lab for Unit 7 (Solutions), Dilutions, also listed under Molarity Calculations and Beer's Law. Students act as a water quality technician. A town has four taps whose water may have too much copper. Students change the federal action level for copper (1.3 mg/L) to mol/L, make colorimeter standards from a 0.0100 M copper(II) sulfate stock solution in two dilution steps (M₁V₁ = M₂V₂), calibrate the colorimeter, test the four taps, dilute the samples that read Over range, multiply by the dilution factor and decide which taps are safe. Master To Do row 144 (one scenario lab, "Is this water safe?", molarity and dilution).
 
@@ -80,4 +80,5 @@ Back to the lesson goes to Dilutions, or its `/es/` twin in Spanish. `?from=` ac
 
 ## Changelog
 
+- 1.0.1: The Stock label on the bench starts at the left edge, so the longer Spanish label (Solución concentrada) is no longer cut off. If a wide font would push it into the Standards label, the label is squeezed to fit.
 - 1.0.0: First version. The limit, two-step standards, the calibrated colorimeter, four seeded taps with one trap, dilution of over range samples, the dilution factor, the verdict, claim, evidence and reasoning frames, Copy my data, the Lab check (WSLC); English and Mexican Spanish.

@@ -1,6 +1,6 @@
 # Is This Water Safe? Copper Dilution Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/water-safe-lab.test.js tests/unit/water-safe-labcheck.test.js` and `npx playwright test tests/e2e/water-safe-lab.spec.js tests/e2e/water-safe-labcheck.spec.js`.
 
