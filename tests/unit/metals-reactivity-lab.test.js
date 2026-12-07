@@ -166,7 +166,7 @@ test("metals reactivity: no dashes in the lab's files and the page is wired like
   // No typed answer boxes: only buttons and radios.
   assert.doesNotMatch(lab, /type: "text"|"textarea"|inputmode|type: "checkbox"/);
   assert.match(read("index.html"), /<a href="metals-reactivity-lab\/">Metals Reactivity Lab<\/a>/);
-  assert.match(read("index.html"), /Chemistry labs <span class="zsa-home-count">31<\/span>/);
+  assert.match(read("index.html"), /Chemistry labs <span class="zsa-home-count">32<\/span>/);
   assert.ok(Object.hasOwn(require("../../tools/seo-pages.js"), "metals-reactivity-lab"));
   assert.equal(require("../../shared/zsa-codes.js").activity("metals-reactivity-lab").prefix, "MRLC");
 });
