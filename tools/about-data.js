@@ -448,7 +448,7 @@ var ACTIVITIES = {
     es: "Haz reaccionar cloruro de cobre(II) con papel aluminio o con limadura de hierro. Encuentra el reactivo limitante y el rendimiento teórico, y luego filtra y seca el cobre hasta masa constante y calcula el rendimiento porcentual."},
   "sticker-price-vs-your-price": {lessons: ["ahs-paying", "ahs-hub"],
     en: "Compare up to four colleges' sticker prices with what you would really pay after grants and scholarships. Loans and work-study are shown apart, because they do not lower the price.",
-    es: "Compara el precio de lista de hasta cuatro universidades con lo que de verdad pagarías después de las becas. Los préstamos y el estudio y trabajo se muestran aparte, porque no bajan el precio."},
+    es: "Compara el precio de lista de hasta cuatro universidades con lo que de verdad pagarías después de las becas y subvenciones. Los préstamos y el dinero del Programa Federal de Estudio y Trabajo se muestran aparte, porque no bajan el precio."},
   "test-policy-checker": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Find the ACT and SAT policy of every public four-year university in the United States for fall 2027. Each school links to the admissions page that was checked.",
     es: "Consulta la política del ACT y el SAT de cada universidad pública de cuatro años de Estados Unidos para el otoño de 2027. Cada universidad tiene un enlace a la página de admisiones que se revisó."},

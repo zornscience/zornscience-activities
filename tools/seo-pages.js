@@ -289,7 +289,7 @@ module.exports = {
   },
   "sticker-price-vs-your-price": {
     en: "Compare up to four colleges: sticker price, grants and scholarships, net price and a four-year estimate. Loans shown apart. Nothing is saved.",
-    es: "Compara hasta cuatro universidades: precio de lista, becas, precio neto y una estimación de cuatro años. Los préstamos van aparte. Nada se guarda."
+    es: "Compara hasta cuatro universidades: precio de lista, becas y subvenciones, precio neto y estimación a cuatro años. Los préstamos van aparte. Nada se guarda."
   },
   "test-policy-checker": {
     en: "See the ACT and SAT policy of every public four-year university for fall 2027 on a US map, with links to each school's own admissions page.",
