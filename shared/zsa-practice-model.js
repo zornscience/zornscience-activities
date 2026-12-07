@@ -10,7 +10,11 @@
   }
   function makeSet(bank, topic, random) {
     return shuffle(bank.filter(function (q) { return topic === "mixed" || q.topic === topic; }), random).map(function (q) {
-      return {question:q, order:q.type === "mc" ? shuffle(q.choices.map(function (_, i) { return i; }), random) : []};
+      // A question with a reason step (q.reasons, the second tier) also gets its reasons in a new order. Only those
+      // questions draw more random numbers, so every other bank shuffles exactly as before.
+      var item = {question:q, order:q.type === "mc" ? shuffle(q.choices.map(function (_, i) { return i; }), random) : []};
+      if (q.type === "mc" && q.reasons) item.reasonOrder = shuffle(q.reasons.choices.map(function (_, i) { return i; }), random);
+      return item;
     });
   }
   // Fixed AP banks. The number is read the way the generated sets read it (shared below): a true minus or a dash pasted
@@ -409,7 +413,21 @@
     "You were very sure, but this answer is wrong. A sure answer that is wrong usually means a mixed-up idea, so read the steps closely.":"Tenías mucha seguridad, pero esta respuesta es incorrecta. Cuando una respuesta con mucha seguridad es incorrecta, casi siempre hay una idea confundida, así que lee los pasos con atención.",
     "Correct, but you were guessing. Read the steps so you know it next time.":"Es correcta, pero estabas adivinando. Lee los pasos para que la próxima vez lo sepas.",
     "Wrong but very sure: {n}. Start your review with these. They are marked below.":"Incorrectas con mucha seguridad: {n}. Empieza tu repaso con estas. Están marcadas abajo.",
-    "Every answer you were very sure of was correct.":"Todas las respuestas en las que tenías mucha seguridad fueron correctas."
+    "Every answer you were very sure of was correct.":"Todas las respuestas en las que tenías mucha seguridad fueron correctas.",
+    // The reason step (engine 1.3), the second tier on questions whose bank gives q.reasons. "Razón" is the plain word a
+    // Mexican student hears for "reason"; the AP sets' "razón molar" (ratio) never appears on the same screen.
+    "Why? Pick the reason for your answer.":"¿Por qué? Elige la razón de tu respuesta.",
+    "Your answer is locked in. Now pick the reason.":"Tu respuesta ya quedó fijada. Ahora elige la razón.",
+    "Pick a reason first.":"Primero elige una razón.",
+    "Your reason is right too.":"Tu razón también es correcta.",
+    "Right answer, but not the right reason.":"La respuesta es correcta, pero la razón no.",
+    "Your reason is right, so use it to check the answer choices again.":"Tu razón es correcta, así que úsala para revisar otra vez las opciones de respuesta.",
+    "Correct reason: ":"Razón correcta: ",
+    "Answer and reason":"Respuesta y razón",
+    "Right answer and right reason":"Respuesta y razón correctas",
+    "Right answer, wrong reason: {n}. A right answer for a wrong reason can fail on the next question, so review these too. They are marked below.":"Respuesta correcta con razón incorrecta: {n}. Una respuesta correcta con una razón incorrecta puede fallar en la siguiente pregunta, así que repasa estas también. Están marcadas abajo.",
+    "Every right answer also had the right reason.":"Todas tus respuestas correctas también tuvieron la razón correcta.",
+    "Wrong reason":"Razón incorrecta"
   };
   Object.keys(engineEs).forEach(function (key) { interfaceEs[key] = engineEs[key]; });
 

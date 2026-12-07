@@ -282,6 +282,7 @@
       return number + (q.unit === "count" || q.unit === "ratio" ? "" : " " + unitName(q.unit));
     }
     function correctAnswer(q) { return chemistry(node("p", undefined, "zsa-practice-answer"), t("Correct answer: ") + answerText(q)); }
+    function correctReason(q) { return chemistry(node("p", undefined, "zsa-practice-answer zsa-practice-reason-answer"), t("Correct reason: ") + local(q.reasons.choices[q.reasons.answer].text)); }
     // Splits after . ! or ? and the spaces that follow, before a capital, ¿, ¡ or (. The punctuation is captured and
     // joined back instead of using a lookbehind, which Safari before 16.4 (iPads that stop at iPadOS 15) cannot parse.
     function sentencesOf(text) {
@@ -372,6 +373,24 @@
     sureSummary.setAttribute("aria-labelledby", prefix + "-sure-title"); sureSummary.hidden = true;
     $("breakdown").parentNode.insertBefore(sureSummary, $("breakdown").nextSibling);
 
+    // Why? The second tier of a two-tier question (engine 1.3). A multiple-choice question whose bank gives q.reasons
+    // ({choices:[{text, why}], answer}) asks for a reason once its answer is locked in and before any verdict, so the
+    // reasons cannot give the answer away. The point still comes from the answer alone, so a score means the same in
+    // every set; the reason is kept with the answer in memory for this set only (nothing is stored or sent) and reported
+    // beside the score. Questions without reasons, and banks without any, work exactly as before.
+    var reason = node("fieldset", undefined, "zsa-practice-reason"); reason.id = prefix + "-reason"; reason.hidden = true;
+    reason.appendChild(node("legend", t("Why? Pick the reason for your answer."), "zsa-practice-reason-question"));
+    var reasonHint = node("p", t("Your answer is locked in. Now pick the reason."), "zsa-practice-small zsa-practice-reason-hint");
+    reasonHint.id = prefix + "-reason-hint"; reason.setAttribute("aria-describedby", reasonHint.id); reason.appendChild(reasonHint);
+    var reasonOptions = node("div", undefined, "zsa-practice-options zsa-practice-reason-options"); reasonOptions.id = prefix + "-reason-options";
+    reason.appendChild(reasonOptions);
+    $("choices").parentNode.insertBefore(reason, $("choices").nextSibling);
+    // True while the reason step is showing: the answer is locked and Check now checks both.
+    var asking = false;
+    var reasonSummary = node("section", undefined, "zsa-practice-reason-summary"); reasonSummary.id = prefix + "-reason-summary";
+    reasonSummary.setAttribute("aria-labelledby", prefix + "-reason-title"); reasonSummary.hidden = true;
+    sureSummary.parentNode.insertBefore(reasonSummary, sureSummary.nextSibling);
+
     // The set lives only in memory, so the EN / ES links ask before reloading while a set is under way and has an
     // answer: one already checked, or one typed or chosen and not yet checked (zsa-i18n.js). Once the results show,
     // nothing is lost.
@@ -428,6 +447,16 @@
       $("options").replaceChildren();
       sure.disabled = false;
       sure.querySelectorAll("input").forEach(function (input) { input.checked = false; });
+      asking = false; reason.hidden = true; reason.disabled = false; reasonOptions.replaceChildren();
+      if (q.type === "mc" && q.reasons) {
+        (item.reasonOrder || q.reasons.choices.map(function (_, i) { return i; })).forEach(function (reasonIndex, displayIndex) {
+          var input = node("input"); input.type = "radio"; input.name = prefix + "-reason"; input.value = String(reasonIndex);
+          input.id = prefix + "-reason-" + displayIndex;
+          var label = node("label", undefined, "zsa-practice-option zsa-practice-reason-option"); label.htmlFor = input.id;
+          label.appendChild(input); label.appendChild(chemistry(node("span"), local(q.reasons.choices[reasonIndex].text)));
+          reasonOptions.appendChild(label);
+        });
+      }
       if ($("formula")) {
         // The typed-equation block exists only on pages with a formula bank; its hint names the letters to use.
         $("formula").hidden = q.type !== "formula";
@@ -462,11 +491,21 @@
     $("answer").addEventListener("submit", function (event) {
       event.preventDefault();
       if (answered) return;
-      var q = set[index].question, result, chosenChoice;
+      var q = set[index].question, result, chosenChoice, chosenReason, reasonRight = null;
       $("error").textContent = "";
       if (q.type === "mc") {
         chosenChoice = $("options").querySelector("input:checked");
         if (!chosenChoice) { $("error").textContent = t("Select an answer first."); $("options").querySelector("input").focus(); return; }
+        if (q.reasons && !asking) {
+          // First Check: lock the answer and show the reasons. Nothing is scored or shown as right or wrong yet.
+          asking = true; $("choices").disabled = true; reason.hidden = false;
+          reasonOptions.querySelector("input").focus(); return;
+        }
+        if (q.reasons) {
+          chosenReason = reasonOptions.querySelector("input:checked");
+          if (!chosenReason) { $("error").textContent = t("Pick a reason first."); reasonOptions.querySelector("input").focus(); return; }
+          reasonRight = Number(chosenReason.value) === q.reasons.answer;
+        }
         result = {correct:Number(chosenChoice.value) === q.answer};
       } else if (q.type === "formula") {
         $("equation").removeAttribute("aria-invalid");
@@ -493,8 +532,8 @@
         }
       }
       var level = sureLevel();
-      answered = true; records.push({question:q, correct:result.correct, sure:level});
-      sure.disabled = true;
+      answered = true; records.push({question:q, correct:result.correct, sure:level, reason:reasonRight === null ? "" : reasonRight ? "right" : "wrong"});
+      sure.disabled = true; reason.disabled = true; asking = false;
       streak = result.correct ? streak + 1 : 0; best = Math.max(best, streak);
       $("check").disabled = true; $("choices").disabled = true; $("value").disabled = true; $("unit").disabled = true;
       if ($("equation")) $("equation").disabled = true;
@@ -504,7 +543,7 @@
       feedback.className = "zsa-panel zsa-practice-feedback " + state;
       var verdict = node("p", undefined, "zsa-practice-verdict");
       verdict.appendChild(icon(result.correct ? "check" : "cross", "zsa-practice-verdict-icon"));
-      verdict.appendChild(node("span", t(message)));
+      verdict.appendChild(node("span", result.correct && reasonRight === false ? t("Right answer, but not the right reason.") : t(message)));
       feedback.appendChild(verdict);
       if (streak >= 2) feedback.appendChild(node("p", t("{n} correct in a row.", {n:streak}), "zsa-practice-streak-note"));
       if (level === "very" && !result.correct) feedback.appendChild(node("p", t("You were very sure, but this answer is wrong. A sure answer that is wrong usually means a mixed-up idea, so read the steps closely."), "zsa-practice-sure-note"));
@@ -515,6 +554,15 @@
           if (Number(input.value) === q.answer) input.parentNode.classList.add("is-correct");
           else if (input.checked) input.parentNode.classList.add("is-wrong");
         });
+        if (q.reasons) {
+          // The reason's own feedback: a wrong reason names the mixed-up idea; a right one says so.
+          if (reasonRight) feedback.appendChild(node("p", t(result.correct ? "Your reason is right too." : "Your reason is right, so use it to check the answer choices again."), "zsa-practice-reason-note"));
+          else feedback.appendChild(chemistry(node("p", undefined, "zsa-practice-reason-note"), local(q.reasons.choices[Number(chosenReason.value)].why)));
+          reasonOptions.querySelectorAll("input").forEach(function (input) {
+            if (Number(input.value) === q.reasons.answer) input.parentNode.classList.add("is-correct");
+            else if (input.checked) input.parentNode.classList.add("is-wrong");
+          });
+        }
       } else if (q.type === "formula") {
         $("formula").classList.add(state);
         result.notes.forEach(function (note) { feedback.appendChild(chemistry(node("p"), local(note))); });
@@ -530,8 +578,9 @@
         if (!result.precisionOK && !q.precision.exact) feedback.appendChild(node("p", q.precision.sf ? t("Use {n} significant figures in your final answer.", {n:q.precision.sf}) : t("Round your final answer to {n} decimal places.", {n:q.precision.decimals})));
       }
       feedback.appendChild(correctAnswer(q));
-      // The steps open by themselves after a miss and stay one select away after a right answer.
-      feedback.appendChild(stepsPanel(q, !result.correct, feedback));
+      if (q.reasons) feedback.appendChild(correctReason(q));
+      // The steps open by themselves after a miss (or a wrong reason) and stay one select away after a right answer.
+      feedback.appendChild(stepsPanel(q, !result.correct || reasonRight === false, feedback));
       feedback.hidden = false;
       var questionCard = $("question").closest(".zsa-card");
       if (questionCard) questionCard.classList.add(state);
@@ -592,6 +641,26 @@
       if (veryWrong) sureSummary.appendChild(node("p", t("Wrong but very sure: {n}. Start your review with these. They are marked below.", {n:veryWrong}), "zsa-practice-sure-callout"));
       else if (very.length) sureSummary.appendChild(node("p", t("Every answer you were very sure of was correct."), "zsa-practice-sure-good"));
     }
+    // How the reason step went, for the questions that had one: a bar for right answer and right reason, then a line for
+    // right answers given for a wrong reason (the misses a one-tier question cannot see).
+    function reasonResults() {
+      reasonSummary.replaceChildren();
+      var asked = records.filter(function (r) { return r.reason; });
+      reasonSummary.hidden = !asked.length;
+      if (!asked.length) return;
+      var title = node("h3", t("Answer and reason")); title.id = prefix + "-reason-title";
+      reasonSummary.appendChild(title);
+      var both = asked.filter(function (r) { return r.correct && r.reason === "right"; }).length;
+      var list = node("ul", undefined, "zsa-practice-breakdown zsa-practice-reason-list"), li = node("li");
+      li.appendChild(node("span", t("Right answer and right reason"), "zsa-practice-breakdown-name"));
+      li.appendChild(node("span", ": ", "zsa-sr-only"));
+      li.appendChild(bar(both, asked.length));
+      li.appendChild(node("span", both + "/" + asked.length, "zsa-practice-breakdown-score"));
+      list.appendChild(li); reasonSummary.appendChild(list);
+      var lucky = asked.filter(function (r) { return r.correct && r.reason === "wrong"; }).length;
+      if (lucky) reasonSummary.appendChild(node("p", t("Right answer, wrong reason: {n}. A right answer for a wrong reason can fail on the next question, so review these too. They are marked below.", {n:lucky}), "zsa-practice-sure-callout zsa-practice-reason-callout"));
+      else if (both) reasonSummary.appendChild(node("p", t("Every right answer also had the right reason."), "zsa-practice-sure-good zsa-practice-reason-good"));
+    }
     function finish() {
       show("results");
       var score = correctCount(), percent = Math.round(score / set.length * 100);
@@ -611,11 +680,15 @@
         $("breakdown").appendChild(li);
       });
       sureResults();
+      reasonResults();
       $("review").replaceChildren();
-      // Wrong answers given with "Very sure" come first in the review list, marked.
+      // Wrong answers given with "Very sure" come first in the review list, marked. Right answers given for a wrong
+      // reason come last, marked, and Practice my misses asks them again too.
       var wrong = records.filter(function (r) { return !r.correct; });
       var confident = wrong.filter(function (r) { return r.sure === "very"; });
-      missed = confident.concat(wrong.filter(function (r) { return r.sure !== "very"; })).map(function (r) { return r.question; });
+      var lucky = records.filter(function (r) { return r.correct && r.reason === "wrong"; });
+      var firstLucky = wrong.length;
+      missed = confident.concat(wrong.filter(function (r) { return r.sure !== "very"; }), lucky).map(function (r) { return r.question; });
       $("misses").hidden = !missed.length;
       $("misses").classList.toggle("zsa-btn--primary", !!missed.length);
       $("retry").classList.toggle("zsa-btn--primary", !missed.length);
@@ -627,14 +700,15 @@
           var summary = node("summary");
           summary.appendChild(icon("cross", "zsa-practice-icon zsa-practice-review-mark"));
           var prompt = chemistry(node("span", undefined, "zsa-practice-review-prompt"), local(q.prompt));
-          if (i < confident.length) {
+          if (i < confident.length || i >= firstLucky) {
             prompt.insertBefore(document.createTextNode(" "), prompt.firstChild);
-            prompt.insertBefore(node("span", t("Very sure"), "zsa-practice-sure-badge"), prompt.firstChild);
+            prompt.insertBefore(node("span", t(i < confident.length ? "Very sure" : "Wrong reason"), "zsa-practice-sure-badge" + (i < confident.length ? "" : " zsa-practice-reason-badge")), prompt.firstChild);
           }
           summary.appendChild(prompt);
           details.appendChild(summary);
           var body = node("div", undefined, "zsa-practice-review-body");
           body.appendChild(correctAnswer(q));
+          if (q.reasons) body.appendChild(correctReason(q));
           body.appendChild(node("p", t("Show the steps"), "zsa-practice-review-steps-title"));
           body.appendChild(steps(q));
           details.appendChild(body);
