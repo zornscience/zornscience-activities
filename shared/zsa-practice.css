@@ -108,6 +108,13 @@ body:has(.zsa-practice) {background:#edf2f7;}
 .zsa-practice .zsa-practice-sure-callout {border-color:var(--zp-red-line); border-left-color:var(--zp-red); background:var(--zp-red-soft);}
 .zsa-practice .zsa-practice-sure-good {border-color:var(--zp-mint-line); border-left-color:var(--zp-teal); background:var(--zp-mint);}
 .zsa-practice .zsa-practice-sure-badge {display:inline-block; margin-right:2px; padding:0 8px; border:1px solid var(--zp-red-line); border-radius:999px; background:var(--zp-red-soft); color:var(--zp-red-ink); font-size:13px; font-weight:700; vertical-align:1px; white-space:nowrap;}
+/* Why? The reason step (engine 1.3): after the answer is locked, the reasons appear under it as the same option cards. */
+.zsa-practice .zsa-practice-reason {margin:18px 0 0; padding:14px 0 0; border-top:1px solid var(--zp-line);}
+.zsa-practice .zsa-practice-reason legend {float:left; width:100%; margin:0 0 4px; padding:0; color:var(--zsa-navy); font-weight:600; font-size:16px;}
+.zsa-practice .zsa-practice-reason-hint {clear:both; margin:0 0 10px;}
+.zsa-practice .zsa-practice-reason-note {padding:8px 12px; border:1px solid var(--zp-line); border-radius:9px; background:#fff; color:var(--zsa-navy); font-size:16px;}
+.zsa-practice .zsa-practice-reason-summary {margin-top:24px;}
+.zsa-practice .zsa-practice-reason-summary .zsa-practice-breakdown-score {white-space:nowrap;}
 
 /* Feedback: a check or a cross, the bank's own messages unchanged, the answer briefly highlighted, then the steps. */
 .zsa-practice .zsa-practice-feedback {margin:20px 0; padding:16px 18px; border:1px solid; border-left-width:4px; border-radius:12px; animation:zp-rise .35s ease-out;}

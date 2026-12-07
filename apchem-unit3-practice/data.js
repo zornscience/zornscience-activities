@@ -506,6 +506,110 @@
     "For the same chemical system, the calibration slope is εb. Match wavelength and path length and work within the calibrated linear range.",
     "Para el mismo sistema químico, la pendiente de calibración es εb. Mantén iguales la longitud de onda y la longitud de trayectoria y trabaja dentro del intervalo lineal calibrado.");
 
+  // Why? The reason step (the second tier, engine 1.3) on multiple-choice questions about well-documented mixed-up
+  // ideas. The key is first (the engine shuffles). Each wrong reason is a common mixed-up idea with feedback that names
+  // it, and some of them lead to the right answer, so a right answer given for a wrong reason is caught.
+  function reasons(id, choices) {
+    var q = questions.find(function (item) { return item.id === id; });
+    q.reasons = {choices:choices, answer:0};
+  }
+  reasons("3.1-5", [
+    o("Methane has only dispersion forces. Water forms more hydrogen bonds per molecule than ammonia, and its O−H bonds are more polar.", "El metano solo tiene fuerzas de dispersión. El agua forma más puentes de hidrógeno por molécula que el amoniaco, y sus enlaces O−H son más polares.", "", ""),
+    o("Boiling breaks the covalent bonds inside each molecule, and O−H bonds are the strongest.", "La ebullición rompe los enlaces covalentes dentro de cada molécula, y los enlaces O−H son los más fuertes.",
+      "Boiling separates whole molecules. The covalent bonds inside each molecule stay intact; only the attractions between molecules are overcome.", "La ebullición separa moléculas completas. Los enlaces covalentes dentro de cada molécula quedan intactos; solo se vencen las atracciones entre moléculas."),
+    o("The heavier molecule always has the higher boiling point.", "La molécula más pesada siempre tiene el mayor punto de ebullición.",
+      "The three molar masses are almost equal (16, 17 and 18 g/mol), so mass cannot explain the large gaps between their boiling points. Hydrogen bonding does.", "Las tres masas molares son casi iguales (16, 17 y 18 g/mol), así que la masa no explica las grandes diferencias entre sus puntos de ebullición. Los puentes de hidrógeno sí."),
+    o("The molecule with more H atoms forms more hydrogen bonds.", "La molécula con más átomos de H forma más puentes de hidrógeno.",
+      "Only H bonded directly to N, O or F can hydrogen bond. The H atoms in methane are bonded to C, so methane forms no hydrogen bonds.", "Solo el H unido directamente a N, O o F puede formar puentes de hidrógeno. Los H del metano están unidos a C, así que el metano no forma puentes de hidrógeno.")]);
+  reasons("3.3-3", [
+    o("The temperature is constant, so average kinetic energy is constant. The absorbed energy overcomes attractions between particles.", "La temperatura es constante, así que la energía cinética promedio también. La energía absorbida vence atracciones entre partículas.", "", ""),
+    o("Absorbed heat always raises the temperature of a substance.", "El calor absorbido siempre eleva la temperatura de una sustancia.",
+      "During a phase change, the absorbed heat goes into separating particles, so the temperature holds steady until all of the solid melts.", "Durante un cambio de fase, el calor absorbido se usa para separar partículas, así que la temperatura se mantiene hasta que todo el sólido se funde."),
+    o("The particles themselves get bigger as they absorb heat.", "Las partículas mismas se hacen más grandes al absorber calor.",
+      "Particles do not swell when heated. Energy changes how the particles move and how far apart they are, not their size.", "Las partículas no se hinchan al calentarse. La energía cambia cómo se mueven y qué tan separadas están, no su tamaño."),
+    o("The heat makes the particles move faster, and that is what melts the solid.", "El calor hace que las partículas se muevan más rápido, y eso funde el sólido.",
+      "Faster particles would mean a higher temperature, but the temperature stays constant while the solid melts. The energy is stored as potential energy instead.", "Partículas más rápidas significarían una temperatura mayor, pero la temperatura no cambia mientras el sólido se funde. En cambio, la energía se almacena como energía potencial.")]);
+  reasons("3.3-4", [
+    o("Vaporizing overcomes the attractions between water molecules. The covalent bonds inside each molecule stay intact.", "La vaporización vence las atracciones entre moléculas de agua. Los enlaces covalentes dentro de cada molécula quedan intactos.", "", ""),
+    o("The bubbles in boiling water are hydrogen gas and oxygen gas released from the molecules.", "Las burbujas del agua hirviendo son gas hidrógeno y gas oxígeno que salen de las moléculas.",
+      "The bubbles are water vapor: whole H<sub>2</sub>O molecules in the gas state. Making H<sub>2</sub> and O<sub>2</sub> from water is a chemical reaction, and boiling is not one.", "Las burbujas son vapor de agua: moléculas completas de H<sub>2</sub>O en estado gaseoso. Formar H<sub>2</sub> y O<sub>2</sub> a partir de agua es una reacción química, y la ebullición no lo es."),
+    o("Heated molecules swell, so the gas takes up more space.", "Las moléculas calentadas se hinchan, así que el gas ocupa más espacio.",
+      "Molecules keep their size. A gas takes up more space because the same molecules are much farther apart.", "Las moléculas conservan su tamaño. Un gas ocupa más espacio porque las mismas moléculas están mucho más separadas."),
+    o("The space between the gas molecules fills with air.", "El espacio entre las moléculas del gas se llena de aire.",
+      "The space between gas molecules is empty. Air is made of molecules too, so it is not what fills the gaps.", "El espacio entre las moléculas de un gas está vacío. El aire también está formado por moléculas, así que no es lo que llena esos huecos.")]);
+  reasons("3.4-6", [
+    o("With n and V fixed, pressure is proportional to kelvin temperature. Faster particles hit the walls harder and more often.", "Con n y V fijos, la presión es proporcional a la temperatura en kelvin. Las partículas más rápidas chocan con las paredes con más fuerza y con más frecuencia.", "", ""),
+    o("Heated gas particles expand and press on the walls.", "Las partículas del gas se expanden al calentarse y empujan las paredes.",
+      "Gas particles do not get bigger when heated. Pressure rises because faster particles collide with the walls harder and more often.", "Las partículas de un gas no se hacen más grandes al calentarse. La presión sube porque las partículas más rápidas chocan con las paredes con más fuerza y con más frecuencia."),
+    o("Hot gas particles repel each other more strongly and push outward.", "Las partículas calientes del gas se repelen con más fuerza y empujan hacia afuera.",
+      "Pressure comes from particles colliding with the walls, not from particles pushing each other apart. Ideal gas particles have no forces between them.", "La presión viene de los choques de las partículas con las paredes, no de que las partículas se empujen entre sí. Las partículas de un gas ideal no tienen fuerzas entre ellas."),
+    o("Pressure depends only on how much gas is inside.", "La presión depende solo de cuánto gas hay adentro.",
+      "The amount of gas matters, and so does temperature. With n and V fixed, P = nRT/V rises as T rises.", "La cantidad de gas importa, y la temperatura también. Con n y V fijos, P = nRT/V aumenta cuando T aumenta.")]);
+  reasons("3.5-1", [
+    o("Average kinetic energy depends only on kelvin temperature, not on particle mass.", "La energía cinética promedio depende solo de la temperatura en kelvin, no de la masa de las partículas.", "", ""),
+    o("Lighter He atoms move faster, so they carry more energy.", "Los átomos de He, más ligeros, se mueven más rápido, así que tienen más energía.",
+      "He atoms do move faster, but kinetic energy, ½mv<sup>2</sup>, also depends on mass. The higher speed exactly makes up for the smaller mass.", "Los átomos de He sí se mueven más rápido, pero la energía cinética, ½mv<sup>2</sup>, también depende de la masa. La mayor rapidez compensa exactamente la menor masa."),
+    o("Heavier Xe atoms hit harder, so they carry more energy.", "Los átomos de Xe, más pesados, chocan con más fuerza, así que tienen más energía.",
+      "Xe atoms are heavier but slower. At the same temperature the two effects balance, so the average kinetic energy is the same.", "Los átomos de Xe son más pesados, pero más lentos. A la misma temperatura los dos efectos se equilibran, así que la energía cinética promedio es la misma."),
+    o("Both are noble gases, so their atoms move at the same speed.", "Ambos son gases nobles, así que sus átomos se mueven con la misma rapidez.",
+      "Equal temperature does not mean equal speed. He atoms move much faster than Xe atoms; only their average kinetic energy is the same.", "Igual temperatura no significa igual rapidez. Los átomos de He se mueven mucho más rápido que los de Xe; solo su energía cinética promedio es la misma.")]);
+  reasons("3.5-2", [
+    o("Heating raises the average kinetic energy, so more particles move at high speeds. The number of particles, and so the area under the curve, stays the same.", "Calentar eleva la energía cinética promedio, así que más partículas se mueven a rapideces altas. El número de partículas, y por eso el área bajo la curva, sigue igual.", "", ""),
+    o("Every particle speeds up by the same amount, so the curve slides right without changing shape.", "Cada partícula aumenta su rapidez en la misma cantidad, así que la curva se recorre a la derecha sin cambiar de forma.",
+      "Collisions keep the speeds spread out. Heating widens the range of speeds, so the peak gets lower and broader as it moves right.", "Las colisiones mantienen las rapideces repartidas. Calentar amplía el intervalo de rapideces, así que el máximo se vuelve más bajo y ancho al moverse a la derecha."),
+    o("Some particles are used up when the gas is heated, so the peak drops.", "Algunas partículas se gastan cuando el gas se calienta, así que el máximo baja.",
+      "Heating does not destroy particles. The peak is lower only because the same particles are spread over a wider range of speeds.", "Calentar no destruye partículas. El máximo es más bajo solo porque las mismas partículas se reparten en un intervalo más amplio de rapideces."),
+    o("More particles move at the most likely speed, so the peak rises.", "Más partículas se mueven a la rapidez más probable, así que el máximo sube.",
+      "At a higher temperature the speeds spread over a wider range, so fewer particles share any one speed and the peak gets lower.", "A mayor temperatura las rapideces se reparten en un intervalo más amplio, así que menos partículas comparten una misma rapidez y el máximo baja.")]);
+  reasons("3.6-1", [
+    o("High pressure crowds the particles, so their own volume matters. Low temperature slows them, so attractions matter more.", "La presión alta acerca mucho las partículas, así que su propio volumen importa. La temperatura baja las hace más lentas, así que las atracciones importan más.", "", ""),
+    o("At high pressure, the particles are squeezed smaller.", "A presión alta, las partículas se comprimen y se hacen más pequeñas.",
+      "Particles keep their size. At high pressure they are closer together, so the space they fill is a bigger share of the container.", "Las partículas conservan su tamaño. A presión alta están más cerca unas de otras, así que el espacio que ocupan es una parte mayor del recipiente."),
+    o("Fast particles at high temperature collide harder, and hard collisions break the ideal model.", "Las partículas rápidas a temperatura alta chocan con más fuerza, y los choques fuertes rompen el modelo ideal.",
+      "Hard, fast collisions fit the ideal model well. Fast particles spend little time near each other, so attractions matter less.", "Los choques rápidos y fuertes encajan bien en el modelo ideal. Las partículas rápidas pasan poco tiempo cerca unas de otras, así que las atracciones importan menos."),
+    o("Cold particles stop moving, so they no longer follow the gas laws.", "Las partículas frías dejan de moverse, así que ya no siguen las leyes de los gases.",
+      "Gas particles keep moving at any temperature above absolute zero. Low temperature matters because attractions affect slower particles more.", "Las partículas de un gas siguen moviéndose a cualquier temperatura por encima del cero absoluto. La temperatura baja importa porque las atracciones afectan más a las partículas lentas.")]);
+  reasons("3.6-3", [
+    o("Real particles take up space, so the free volume they move through is less than V. They reach the walls more often than the ideal model predicts.", "Las partículas reales ocupan espacio, así que el volumen libre en que se mueven es menor que V. Llegan a las paredes con más frecuencia de lo que predice el modelo ideal.", "", ""),
+    o("At high pressure the particles are squeezed smaller, so they hit the walls less often.", "A presión alta, las partículas se comprimen y se hacen más pequeñas, así que chocan menos con las paredes.",
+      "Particles do not shrink under pressure. Their fixed size becomes a bigger share of the container, which leaves less free space.", "Las partículas no se encogen con la presión. Su tamaño fijo se vuelve una parte mayor del recipiente, lo que deja menos espacio libre."),
+    o("The ideal gas law already accounts for particle volume.", "La ley de los gases ideales ya toma en cuenta el volumen de las partículas.",
+      "The ideal gas law treats particles as points with no volume. That is exactly the assumption that fails at very high pressure.", "La ley de los gases ideales trata a las partículas como puntos sin volumen. Esa es justamente la suposición que falla a presión muy alta."),
+    o("Attractions between crowded particles pull them away from the walls.", "Las atracciones entre partículas muy juntas las alejan de las paredes.",
+      "Attractions do lower pressure, but this question says excluded volume dominates. Less free space means more frequent wall collisions, so pressure is higher.", "Las atracciones sí bajan la presión, pero esta pregunta dice que domina el volumen excluido. Menos espacio libre significa choques más frecuentes con las paredes, así que la presión es mayor.")]);
+  reasons("3.7-6", [
+    o("Adding water adds solvent only. The same solute particles spread through a larger volume.", "Añadir agua solo añade disolvente. Las mismas partículas de soluto se reparten en un volumen mayor.", "", ""),
+    o("Some solute particles break down when water is added, which is why the solution gets weaker.", "Algunas partículas de soluto se descomponen al añadir agua, y por eso la solución se vuelve menos concentrada.",
+      "No solute is destroyed or removed. The solution gets weaker because the same number of particles is spread through more volume.", "No se destruye ni se retira soluto. La solución se vuelve menos concentrada porque el mismo número de partículas se reparte en más volumen."),
+    o("The solute is still the same substance, so its concentration does not change.", "El soluto sigue siendo la misma sustancia, así que su concentración no cambia.",
+      "Molarity is moles per liter. The moles stay the same, but the liters increase, so the molarity decreases.", "La molaridad es moles por litro. Los moles siguen iguales, pero los litros aumentan, así que la molaridad disminuye."),
+    o("The added water dissolves more of the solute, making new solute particles.", "El agua añadida disuelve más soluto y forma nuevas partículas de soluto.",
+      "The solute was already fully dissolved. Adding water adds no new solute particles; it only adds solvent.", "El soluto ya estaba disuelto por completo. Añadir agua no agrega partículas de soluto nuevas; solo agrega disolvente.")]);
+  reasons("3.8-4", [
+    o("Sucrose is a molecular nonelectrolyte. Water surrounds whole sucrose molecules without breaking any bonds inside them.", "La sacarosa es un no electrolito molecular. El agua rodea moléculas completas de sacarosa sin romper ningún enlace dentro de ellas.", "", ""),
+    o("Everything that dissolves in water splits into ions.", "Todo lo que se disuelve en agua se separa en iones.",
+      "Ionic compounds and acids form ions in water. Sucrose is a molecular nonelectrolyte, so its molecules stay whole and neutral.", "Los compuestos iónicos y los ácidos forman iones en agua. La sacarosa es un no electrolito molecular, así que sus moléculas quedan completas y neutras."),
+    o("Dissolved sucrose disappears because it can no longer be seen.", "La sacarosa disuelta desaparece porque ya no se puede ver.",
+      "The sucrose is still there; its molecules are too small to see. The solution has more mass than the water alone, and evaporating the water leaves the sucrose behind.", "La sacarosa sigue ahí; sus moléculas son demasiado pequeñas para verse. La solución tiene más masa que el agua sola, y al evaporar el agua queda la sacarosa."),
+    o("Water breaks the covalent bonds in sucrose and frees its atoms.", "El agua rompe los enlaces covalentes de la sacarosa y libera sus átomos.",
+      "Dissolving overcomes attractions between sucrose molecules, not the covalent bonds inside them. Breaking those bonds would be a chemical reaction.", "Disolver vence las atracciones entre moléculas de sacarosa, no los enlaces covalentes dentro de ellas. Romper esos enlaces sería una reacción química.")]);
+  reasons("3.10-5", [
+    o("Dissolving this gas releases heat, so warming shifts the equilibrium toward undissolved gas. Faster gas molecules also escape the liquid more easily.", "Disolver este gas libera calor, así que calentar desplaza el equilibrio hacia el gas sin disolver. Además, las moléculas de gas más rápidas escapan del líquido con más facilidad.", "", ""),
+    o("Heat always helps things dissolve, like sugar in hot tea.", "El calor siempre ayuda a disolver, como el azúcar en té caliente.",
+      "That trend holds for many solids, not for gases. Warm soda goes flat faster because gases are less soluble when warm.", "Esa tendencia se cumple para muchos sólidos, no para los gases. Un refresco tibio se queda sin gas más rápido porque los gases son menos solubles en caliente."),
+    o("Heating breaks the gas molecules apart, so less gas is left to dissolve.", "Calentar rompe las moléculas del gas, así que queda menos gas para disolverse.",
+      "Warming water does not break the covalent bonds in gas molecules. The molecules stay whole and leave the liquid.", "Calentar el agua no rompe los enlaces covalentes de las moléculas del gas. Las moléculas quedan completas y salen del líquido."),
+    o("Hot water molecules get bigger and leave no room for the gas.", "Las moléculas de agua caliente se hacen más grandes y no dejan espacio para el gas.",
+      "Water molecules do not grow when heated. The gas leaves because faster gas molecules escape the attractions that hold them in solution.", "Las moléculas de agua no crecen al calentarse. El gas sale porque las moléculas de gas más rápidas escapan de las atracciones que las mantienen en la solución.")]);
+  reasons("3.12-5", [
+    o("Photon energy is inversely proportional to wavelength (E = hc/λ), so half the wavelength gives twice the energy.", "La energía de un fotón es inversamente proporcional a la longitud de onda (E = hc/λ), así que la mitad de la longitud de onda da el doble de energía.", "", ""),
+    o("A longer wave is bigger, so it carries more energy.", "Una onda más larga es más grande, así que lleva más energía.",
+      "For light, a photon's energy depends on its frequency. A shorter wavelength means a higher frequency, so the photon has more energy.", "En la luz, la energía de un fotón depende de su frecuencia. Una longitud de onda menor significa una frecuencia mayor, así que el fotón tiene más energía."),
+    o("A shorter wave travels faster, so it has more energy.", "Una onda más corta viaja más rápido, así que tiene más energía.",
+      "All light travels at the same speed, c, in a vacuum. The energy rises because the frequency rises, not the speed.", "Toda la luz viaja con la misma rapidez, c, en el vacío. La energía aumenta porque aumenta la frecuencia, no la rapidez."),
+    o("A photon's energy depends on how bright the light is, not on its wavelength.", "La energía de un fotón depende de qué tan brillante es la luz, no de su longitud de onda.",
+      "Brightness depends on how many photons arrive. The energy of each photon depends on its frequency and wavelength.", "El brillo depende de cuántos fotones llegan. La energía de cada fotón depende de su frecuencia y su longitud de onda.")]);
+
   questions.forEach(function (q) { if (q.id === "3.5-2") q.curve = true; });
 
   var units = [
@@ -531,6 +635,7 @@
     "Choose a topic, then start. Mixed review includes all thirteen topics.":"Elige un tema y comienza. El repaso mixto incluye los trece temas.",
     "Select one answer, or enter a number and choose its unit. For a count, choose count; for a ratio, choose no units.":"Selecciona una respuesta o escribe un número y elige su unidad. Para un conteo, elige cantidad; para una relación, elige sin unidades.",
     "Submit once per question. Read the explanation, then continue. Your score counts correct answers; a significant figure note does not remove a point.":"Envía una respuesta por pregunta. Lee la explicación y continúa. Tu puntaje cuenta las respuestas correctas; una nota sobre cifras significativas no quita un punto.",
+    "Some multiple-choice questions then ask Why? Pick the reason for your answer before you see the result. Your score counts the answer; the results show how many reasons were right too.":"Algunas preguntas de opción múltiple después preguntan ¿Por qué? Elige la razón de tu respuesta antes de ver el resultado. Tu puntaje cuenta la respuesta; los resultados también muestran cuántas razones fueron correctas.",
     "At the end, Try again shuffles the questions and answer choices, Practice my misses repeats only the questions you missed, and Choose a topic goes back to the topic cards.":"Al terminar, Intentar de nuevo cambia el orden de las preguntas y las opciones, Practicar mis errores repite solo las preguntas que fallaste y Elegir un tema regresa a las tarjetas de temas.",
     "Reference":"Consulta",
     "Scientific notation: you may type 1.51e23 in the number field.":"Notación científica: puedes escribir 1.51e23 en el campo numérico.",
