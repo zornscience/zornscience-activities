@@ -56,7 +56,7 @@ body:has(.zsa-ws) {background:#eef2f5;}
 .zsa-ws-tiny {font-size:13px; font-weight:600; fill:#1e293b;}
 .zsa-ws-bottlelabel {font-size:22px; font-weight:700; fill:#0f2540;}
 .zsa-ws-tinylight {font-size:15px; font-weight:650; fill:#e2e8f0;}
-@media (prefers-reduced-motion:reduce) { .zsa-ws-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
+.zsa-ws-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
 .zsa-ws .zsa-ws-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
 .zsa-ws .zsa-ws-display {margin:0; font-size:28px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
 .zsa-ws .zsa-ws-meternote {margin:0; color:#d1fae5;}

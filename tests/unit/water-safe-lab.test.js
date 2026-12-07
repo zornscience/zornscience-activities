@@ -166,6 +166,14 @@ test("water safe: no dashes in the lab's files and the page is wired like the ot
   for (const f of ["index.html", "lab.js", "data.js", "model.js", "labcheck.js", "lab.css", "README.md", "TESTING.md", "TEACHER_NOTES.md"]) {
     assert.doesNotMatch(read("water-safe-lab/" + f), /[—–]/, f);
   }
+  // Every block in lab.css closes, so no rule is caught inside a media query by mistake.
+  let depth = 0;
+  for (const c of read("water-safe-lab/lab.css").replace(/\/\*[\s\S]*?\*\//g, "")) {
+    if (c === "{") depth++;
+    if (c === "}") { depth--; assert.ok(depth >= 0, "lab.css closes a block it never opened"); }
+  }
+  assert.equal(depth, 0, "lab.css leaves a block open");
+  assert.match(read("water-safe-lab/lab.css"), /^\.zsa-ws-meter \{/m, "the reading display style is not inside a media query");
   const html = read("water-safe-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
