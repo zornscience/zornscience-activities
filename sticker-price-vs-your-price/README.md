@@ -1,6 +1,6 @@
 # Sticker Price vs Your Price
 
-Version: 1.0.1
+Version: 1.0.2
 
 See how grants and scholarships change what a college really costs. For high school students (mainly AVID 11 and 12) and their families comparing college offers. English and Mexican Spanish (`?lang=es`).
 
@@ -49,5 +49,6 @@ Everything runs in the browser. Nothing is stored (no cookies or browser storage
 
 ## Changelog
 
+- 1.0.2: Spanish follows Style Kit v1.69: subvención for grants, beca for scholarships, becas y subvenciones for both, ayuda for an award of either kind, Programa Federal de Estudio y Trabajo at first use, and Subvención MAP de Illinois. No English or layout change.
 - 1.0.1: An amount that cannot be read (such as "12,5OO" with a letter O) no longer counts as $0 in the comparison. Its college is marked "Results incomplete" beside the comparison, with the field to fix and a button to go there, and is left out of the lowest price badges and the lead sentence until it is fixed. A yearly increase that cannot be read hides the four-year outputs instead of using 3%.
 - 1.0.0: First version.

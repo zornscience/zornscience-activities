@@ -169,7 +169,7 @@ test("an amount that cannot be read leaves its college out of the ranking, in En
   // Spanish, switched in place: the same message, the typed text kept.
   await page.getByRole("link", {name: "ES Español"}).click();
   var privEs = card(page, "Universidad Privada de Ejemplo");
-  await expect(privEs).toContainText("Resultados incompletos. Para verlos, corrige: Colegiatura y De la universidad (ayuda institucional), beca 2.");
+  await expect(privEs).toContainText("Resultados incompletos. Para verlos, corrige: Colegiatura y De la universidad (ayuda institucional), ayuda 2.");
   await expect(privEs.getByRole("button", {name: "Ir a Colegiatura"})).toBeVisible();
   await expect(lead).toContainText("Sin comparar hasta que corrijas una cantidad: Universidad Privada de Ejemplo.");
   await expect(page.getByLabel("Colegiatura", {exact: true})).toHaveValue("49,OOO");
@@ -274,7 +274,7 @@ test("Spanish: interface, example and money in Mexican Spanish, and switching la
   await expect(page.locator("#zsa-spy-lead")).toHaveText("Precio neto más bajo por año: Universidad de Ejemplo de Otro Estado, con $19,600.");
   await expect(card(page, "Universidad Estatal de Ejemplo").getByText("Estimación de cuatro años más baja")).toBeVisible();
   await expect(page.getByLabel("Colegiatura", {exact: true})).toHaveValue("12,800");
-  await expect(page.getByRole("group", {name: "Becas estatales, beca 1"}).getByLabel("Nombre de la beca (opcional)")).toHaveValue("Beca MAP de Illinois");
+  await expect(page.getByRole("group", {name: "Subvenciones estatales, ayuda 1"}).getByLabel("Nombre de la ayuda (opcional)")).toHaveValue("Subvención MAP de Illinois");
   await expect(page.getByRole("link", {name: "collegescorecard.ed.gov"}).locator("xpath=following-sibling::span[1]")).toHaveText(" (en inglés)");
   // No English left outside names, links, and the brand.
   var text = await page.locator("main").evaluate((m) => {

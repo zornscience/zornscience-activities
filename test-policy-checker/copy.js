@@ -52,7 +52,7 @@
     "Every first-year applicant sends a test score the college accepts, such as the ACT or SAT.": "Todos los solicitantes de primer año envían un resultado de un examen que la universidad acepta, como el ACT o el SAT.",
     "You choose whether to send a score. If you send one, the college looks at it.": "Tú decides si envías un resultado. Si lo envías, la universidad lo toma en cuenta.",
     "The college does not look at ACT or SAT scores for admission, even if you send them.": "La universidad no toma en cuenta el ACT ni el SAT para la admisión, aunque los envíes.",
-    "A score is one way to qualify. A GPA or class rank can qualify you without one.": "Un resultado es una forma de calificar. Tu promedio o tu lugar en la clase pueden darte la admisión sin él.",
+    "A score is one way to qualify. A GPA or class rank can qualify you without one.": "Un resultado es una forma de calificar. Tu promedio o tu rango de clase pueden darte la admisión sin él.",
     "Whether you need a score depends on your GPA, your program or the kind of applicant you are.": "Si necesitas un resultado depende de tu promedio, de tu programa o de tu tipo de solicitud.",
     "We could not confirm this policy on the college's own page. Check its admissions page.": "No pudimos confirmar esta política en la página de la universidad. Revisa su página de admisiones.",
     "This university admits transfer students only, not first-year students.": "Esta universidad solo admite estudiantes de transferencia, no estudiantes de primer año.",
