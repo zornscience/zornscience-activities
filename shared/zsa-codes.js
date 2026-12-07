@@ -297,7 +297,12 @@
     {id:57, prefix:"MELC", slug:"meiosis-lab", setting:"Lab check", name:"Meiosis and Crossing Over Lab", maxItems:5,
       stats:[["halve", "Chromosomes after meiosis"], ["when", "When the number is halved"], ["assort", "Kinds of gametes"],
         ["crossing", "Crossing over"], ["nondis", "Nondisjunction"]],
-      totals:[["halve"], ["when"], ["assort"], ["crossing"], ["nondis"]], items:[0, 1, 2, 3, 4]}
+      totals:[["halve"], ["when"], ["assort"], ["crossing"], ["nondis"]], items:[0, 1, 2, 3, 4]},
+    // The Is This Water Safe? Copper Dilution Lab prefix is WSLC (water safe plus LC).
+    {id:58, prefix:"WSLC", slug:"water-safe-lab", setting:"Lab check", name:"Is This Water Safe? Copper Dilution Lab", maxItems:5,
+      stats:[["limit", "The limit in mol/L"], ["step1", "The first dilution"], ["pipet", "Why a volumetric pipet"],
+        ["trap", "The tap that looks safe"], ["verdict", "Taps above the limit"]],
+      totals:[["limit"], ["step1"], ["pipet"], ["trap"], ["verdict"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

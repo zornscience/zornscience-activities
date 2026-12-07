@@ -217,3 +217,54 @@ test("backlinks validate exact origin and select the lesson language", () => {
   }
 });
 
+
+// The reason step (engine 1.3): 12 multiple-choice questions carry a second tier of four reasons, key first.
+test("the 12 reason sets are complete, paired, original-language and only on multiple-choice questions", () => {
+  const withReasons = bank.questions.filter(q => q.reasons);
+  assert.deepEqual(withReasons.map(q => q.id), ["3.1-5", "3.3-3", "3.3-4", "3.4-6", "3.5-1", "3.5-2", "3.6-1", "3.6-3", "3.7-6", "3.8-4", "3.10-5", "3.12-5"]);
+  const seen = new Set();
+  for (const q of withReasons) {
+    assert.equal(q.type, "mc", q.id);
+    assert.equal(q.reasons.answer, 0, q.id + " key first");
+    assert.equal(q.reasons.choices.length, 4, q.id);
+    q.reasons.choices.forEach((c, i) => {
+      for (const lang of ["en", "es"]) {
+        assert.ok(c.text[lang].length > 20, q.id + " reason " + i + " " + lang);
+        assert.ok(!/[—–]/.test(c.text[lang] + c.why[lang]), q.id + " has a dash");
+        assert.ok(!seen.has(c.text[lang]), q.id + " repeats a reason: " + c.text[lang]);
+        seen.add(c.text[lang]);
+      }
+      assert.notEqual(c.text.en, c.text.es, q.id + " reason " + i + " translated");
+      if (i === 0) assert.deepEqual(c.why, {en:"", es:""}, q.id + " key has no why");
+      else {
+        assert.ok(c.why.en.length > 30 && c.why.es.length > 30, q.id + " reason " + i + " feedback");
+        assert.notEqual(c.why.en, c.why.es, q.id + " reason " + i + " feedback translated");
+      }
+      // Same formulas and numbers in both languages.
+      const marks = s => (s.match(/<su[bp]>[^<]*<\/su[bp]>|\d+(?:\.\d+)?|[A-Z][a-z]?(?=<sub>|\b)/g) || []).filter(m => /\d|</.test(m)).join(" ");
+      assert.equal(marks(c.text.es), marks(c.text.en), q.id + " reason " + i + " notation");
+      assert.equal(marks(c.why.es), marks(c.why.en), q.id + " reason " + i + " feedback notation");
+    });
+  }
+  // Spanish voice: tú, never usted or vosotros.
+  const spanish = withReasons.flatMap(q => q.reasons.choices.flatMap(c => [c.text.es, c.why.es])).join(" ");
+  assert.ok(!/\b(usted|vosotros|ustedes)\b/i.test(spanish));
+});
+
+test("makeSet shuffles a question's reasons and leaves banks without reasons as before", () => {
+  let seed = 7;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const set = M.makeSet(bank.questions, "3.5", random);
+  for (const item of set) {
+    if (item.question.reasons) assert.deepEqual([...item.reasonOrder].sort(), [0, 1, 2, 3], item.question.id);
+    else assert.equal(item.reasonOrder, undefined, item.question.id);
+  }
+  // A bank with no reasons draws the same random numbers as before, so its order is unchanged.
+  const plain = bank.questions.map(q => Object.assign({}, q, {reasons:undefined}));
+  const draws = [];
+  const counting = () => { draws.push(1); return 0.5; };
+  M.makeSet(plain, "3.5", counting);
+  const mc = plain.filter(q => q.topic === "3.5" && q.type === "mc").length;
+  const n = plain.filter(q => q.topic === "3.5").length;
+  assert.equal(draws.length, (n - 1) + mc * 3);
+});

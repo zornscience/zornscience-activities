@@ -1,6 +1,8 @@
 # AP Chemistry Unit 3 Practice
 
-Version: 1.2.0
+Version: 1.3.0
+
+Version 1.3.0: Twelve multiple-choice questions now have a second tier, a reason step. After the student picks an answer and selects Check, the answer locks with no verdict yet and "Why? Pick the reason for your answer." shows four reasons (in Spanish "¿Por qué? Elige la razón de tu respuesta."). One is right; the other three are well-documented mixed-up ideas about particles, gases and solutions, and some of them lead to the right answer, so a right answer for a wrong reason is caught. The second Check gives the usual verdict and feedback plus the reason's own feedback and the correct reason. The point still comes from the answer alone, so scores and topic bars mean what they did. The results add "Answer and reason" (how many reason questions had both right, and how many had a right answer with a wrong reason); those questions are listed last in the review with a "Wrong reason" badge and Practice my misses asks them again. The reasons are kept in memory for the current set only and are never stored or sent. The questions are 3.1-5, 3.3-3, 3.3-4, 3.4-6, 3.5-1, 3.5-2, 3.6-1, 3.6-3, 3.7-6, 3.8-4, 3.10-5 and 3.12-5; their ids, answers, choices, feedback and explanations are unchanged. The Instructions add one line about the step.
 
 Version 1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the topic bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
@@ -14,12 +16,12 @@ Version 1.0.3 adds search engine tags to the page head: a canonical link to the 
 
 Version 1.0.2 adds an "About this activity" section above the footer: a short intro and links to the related zornscience.org lessons, in English and Mexican Spanish, from `shared/zsa-about.js`. It is hidden when the activity is embedded in a lesson.
 
-Original bilingual ZornScience practice for AP Chemistry CED Unit 3. Thirteen topics contain six original questions each, 78 total: 51 multiple-choice and 27 numeric entry. Every topic has both formats. Mixed review includes all 78. All wrong choices have individual misconception feedback. Every answer was worked before question authoring and recorded in `TESTING.md`.
+Original bilingual ZornScience practice for AP Chemistry CED Unit 3. Thirteen topics contain six original questions each, 78 total: 51 multiple-choice and 27 numeric entry. Every topic has both formats. Mixed review includes all 78. All wrong choices have individual misconception feedback. Twelve multiple-choice questions on well-documented mixed-up ideas also ask for a reason (see Version 1.3.0 and "Reason step" below). Every answer was worked before question authoring and recorded in `TESTING.md`.
 
 ## Files and shared practice engine
 
 - `index.html`: unit page, accessible inline SVG, reference panel, header dialogs, language controls, and footer.
-- `data.js`: unchanged bilingual questions, topic titles, units, explanations, and authored translations.
+- `data.js`: bilingual questions, topic titles, units, explanations, authored translations, and the 12 reason sets (`reasons(id, [...])`, key first).
 - `diagrams.css`: only scoped Unit 3 SVG styles.
 - `README.md` and `TESTING.md`: unit documentation and the complete worked answer audit.
 
@@ -28,6 +30,10 @@ The common model, session, interface text, rendering, scoring, results, retries,
 The topic helper uses the complete ID before the question separator so topics 3.10 through 3.13 stay distinct. Units must match the requested output unit. Automatic conversion of an alternative unit is not performed.
 
 No runtime dependencies, storage, accounts, data collection or network requests. State stays in the tab and is discarded on reload. CSP blocks connections. All scripts and assets are local. No WordPress or zornscience.org changes.
+
+## Reason step
+
+Each reason set is four `{text, why}` pairs in English and Mexican Spanish with the key first (`answer: 0`; the engine shuffles). The key states the science; each wrong reason is a common mixed-up idea and its `why` says what is wrong with it. The mixed-up ideas come from the research brief of December 1, 2026 (Topic 6: boiling breaks bonds inside molecules, particles swell when heated, gas particles repel each other, dissolved or diluted solute disappears) and from the unit's own wrong-choice feedback (heavier always boils higher, more H atoms means more hydrogen bonds, heat always raises temperature, every particle speeds up equally, heat always helps things dissolve, a longer wave carries more energy). The wording is original; no concept-inventory item is used. Questions whose choices already contain the reason ("He, because its atoms have less mass") or ask "Why" in the question are left as one-tier questions.
 
 ## Language and routing
 

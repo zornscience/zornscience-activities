@@ -1,6 +1,6 @@
 # AP Chemistry Unit 3 Practice checks
 
-Version: 1.2.0
+Version: 1.3.0
 
 ## Answer audit, worked before authoring the question bank
 
@@ -120,3 +120,26 @@ The full repository parity check also passes: 11 scenarios, 3,723 states and 3,2
 Version 1.1.0: `tests/e2e/practice-ui.spec.js` checks the shared engine's start cards (one radio per topic plus Mixed review, arrow keys, names and descriptions), the progress pips and the spoken position, the streak, the Show the steps panel (closed after a right answer, open after a miss, the explanation unchanged), the results ring and bars, Practice my misses, Try again and Choose a topic, reduced motion, embed mode and Spanish. The other browser tests choose topics through the cards.
 
 Version 1.2.0: `tests/e2e/practice-ui.spec.js` checks the optional confidence rating: three named radios in a fieldset between the answer and Check, none chosen on each new question, answers still checked without a rating, the rating locked after Check, the Very sure and Guessing notes, the "How sure you were" bars and the Very sure badge and order in the review list, in English and Spanish, with no storage. `tests/unit/practice-engine.test.js` checks that its words have Mexican Spanish.
+
+Version 1.3.0: the reason step (second tier) on 12 multiple-choice questions.
+
+Reason audit, worked before writing the reasons. The key states the science; each wrong reason is a documented mixed-up idea, marked (R) when it leads to the right answer, so it catches a right answer given for a wrong reason.
+
+Question | Key reason | Wrong reasons
+--- | --- | ---
+3.1-5 | Methane has only dispersion; water forms more hydrogen bonds per molecule than ammonia, with more polar O−H bonds | Boiling breaks covalent bonds, O−H strongest (R); heavier always boils higher (R: 16, 17, 18 g/mol); more H atoms means more hydrogen bonds
+3.3-3 | Constant temperature means constant average kinetic energy; the energy overcomes attractions | Heat always raises temperature; particles get bigger; particles speed up and that melts the solid
+3.3-4 | Attractions between molecules are overcome; bonds inside stay intact | Bubbles are H<sub>2</sub> and O<sub>2</sub>; molecules swell; air fills the space between molecules
+3.4-6 | P ∝ T (kelvin) at fixed n and V; faster particles hit the walls harder and more often | Particles expand (R); hot particles repel each other more (R); pressure depends only on amount
+3.5-1 | Average kinetic energy depends only on kelvin temperature | Faster He has more; heavier Xe has more; noble gases move at the same speed (R)
+3.5-2 | Higher average kinetic energy spreads speeds upward; same particles, same area | Every particle speeds up equally; particles are used up (R for "lower peak"); more particles at the most likely speed
+3.6-1 | High pressure makes particle volume matter; low temperature makes attractions matter | Particles squeezed smaller; hard collisions at high temperature break the model; cold particles stop moving (R)
+3.6-3 | Particles take up space, so free volume is less than V and wall collisions are more frequent | Particles squeezed smaller; the ideal gas law already includes particle volume; attractions pull particles off the walls
+3.7-6 | Water adds solvent only; the same solute particles spread out | Solute particles break down (R for "weaker"); same substance so same concentration; water makes new solute particles
+3.8-4 | Molecular nonelectrolyte; water surrounds whole molecules | Everything that dissolves forms ions; dissolved sucrose disappears; water breaks covalent bonds
+3.10-5 | Exothermic dissolving: warming favors undissolved gas; faster molecules escape | Heat always helps dissolving; heat breaks gas molecules (R); hot water molecules get bigger (R)
+3.12-5 | E = hc/λ, so half the wavelength gives twice the energy | A longer wave carries more energy; a shorter wave travels faster (R); energy depends on brightness
+
+`tests/unit/apchem-unit3-practice.test.js` checks the 12 sets (ids, four reasons, key first with no feedback, paired and translated text and feedback, matching formulas and numbers, no dashes, no repeated reason, no usted or vosotros) and that `M.makeSet` shuffles reasons only for questions that have them. `tests/e2e/apchem-unit3-practice.spec.js` checks the step in English and Spanish at 320 px: the answer locks on the first Check with no verdict and the pip still current, the legend, the hint as the fieldset's description, focus on the first reason, the reasons' names, "Pick a reason first.", a right answer with a wrong reason (verdict, the reason's feedback, Correct reason, the marks, the open steps, the point counted), a wrong answer with the right reason, the "Answer and reason" results with the callout, the review order and the "Wrong reason" badge, Practice my misses answered by keyboard alone, the "Every right answer also had the right reason." line, axe in every state, no sideways scrolling and no storage; a topic without reason questions shows no reason summary. The other Unit 3 browser tests and `tests/e2e/practice-ui.spec.js` answer the reason step where it appears.
+
+Results on December 7, 2026: unit tests 1,415 of 1,415 pass. Browser tests for every practice page (`practice-ui`, `practice-engine`, `qs-practice`, `qs-formula` and the nine `apchem-unit*-practice` specs): 279 of 279 pass. `node tools/build-practice.js --check`, `node tools/build-about.js --check` and `node tools/build-seo.js --check` pass. The full browser suite and the parity check were not run for this change; no lab or trainer file changed.
