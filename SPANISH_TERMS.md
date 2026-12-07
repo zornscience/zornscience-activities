@@ -4258,6 +4258,34 @@ Correct, but you were guessing. Read the steps so you know it next time. | Es co
 Wrong but very sure: {n}. Start your review with these. They are marked below. | Incorrectas con mucha seguridad: {n}. Empieza tu repaso con estas. Están marcadas abajo.
 Every answer you were very sure of was correct. | Todas las respuestas en las que tenías mucha seguridad fueron correctas.
 
+## Reason step in the question-set practice engine (shared/zsa-practice.js 1.3)
+
+The second tier of the two-tier questions: on a multiple-choice question whose bank gives `q.reasons`, the student picks a reason after the answer is locked. First used by AP Chemistry Unit 3 Practice 1.3.0 (12 questions). The words are in `M.engineEs` (`shared/zsa-practice-model.js`). "Razón" is the everyday word for reason; the AP sets use "razón molar" for mole ratio, but the two never share a screen and "¿Por qué?" sets the meaning. Spanish two-tier research uses "justificación" for the second tier (Eureka, Universidad de Cádiz) and "doble escalón" for the format (UNAM master's thesis on chemical equilibrium, 2023); "justificación" reads as a written defense to a high school student, so the interface keeps "razón". Interface wording, no science term.
+
+English | Mexican Spanish
+--- | ---
+Why? Pick the reason for your answer. | ¿Por qué? Elige la razón de tu respuesta.
+Your answer is locked in. Now pick the reason. | Tu respuesta ya quedó fijada. Ahora elige la razón.
+Pick a reason first. | Primero elige una razón.
+Your reason is right too. | Tu razón también es correcta.
+Right answer, but not the right reason. | La respuesta es correcta, pero la razón no.
+Your reason is right, so use it to check the answer choices again. | Tu razón es correcta, así que úsala para revisar otra vez las opciones de respuesta.
+Correct reason: | Razón correcta:
+Answer and reason (results heading) | Respuesta y razón
+Right answer and right reason | Respuesta y razón correctas
+Right answer, wrong reason: {n}. A right answer for a wrong reason can fail on the next question, so review these too. They are marked below. | Respuesta correcta con razón incorrecta: {n}. Una respuesta correcta con una razón incorrecta puede fallar en la siguiente pregunta, así que repasa estas también. Están marcadas abajo.
+Every right answer also had the right reason. | Todas tus respuestas correctas también tuvieron la razón correcta.
+Wrong reason (review badge) | Razón incorrecta
+
+AP Chemistry Unit 3 reasons (apchem-unit3-practice 1.3.0). Science terms reuse the unit's own Spanish and the Style Kit glossary: fuerzas de dispersión, puentes de hidrógeno, energía cinética promedio, rapidez, temperatura en kelvin, volumen excluido, no electrolito, gas hidrógeno, longitud de onda, frecuencia, brillo. New wording:
+
+English | Mexican Spanish | Notes
+--- | --- | ---
+free volume (of a real gas) | volumen libre | Agreeing: UNAM Facultad de Química class notes on real gases (Clase 10A, V − nb as "volumen libre"), Universidad de Guanajuato digital class 11 on the van der Waals equation, LibreTexts Español (gases reales). No source used another term.
+swell (particles) | hincharse | Plain wording for the "particles get bigger" mixed-up idea.
+absolute zero | cero absoluto | Standard (RAE, OpenStax Química 2e).
+soda goes flat | un refresco se queda sin gas | Everyday Mexican wording; "refresco" is the Mexican word for soda.
+
 ## Language switch confirmation (shared/zsa-i18n.js)
 
 The question the EN / ES links ask before a reload would lose answers in a practice set, a trainer round or a Lab check, or the completion code of a finished Lab check that has not been copied. It is written in the language the student is reading, so the Spanish line asks about switching to English. The words are in `LEAVE` in `shared/zsa-i18n.js`. Quedarme follows the tú form of the rest of the interface. Código de finalización is the shared Lab check term. Interface wording, no science term, so no outside glossary check.

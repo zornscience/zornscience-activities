@@ -261,7 +261,7 @@ The engine draws the interface in the bench labs' style (white 14 px cards with 
 
 ### Confidence rating (engine 1.2)
 
-Every question-set page gets an optional "How sure are you?" row from the engine, with no page or data change: a `<fieldset id="PREFIX-sure" class="zsa-practice-sure">` inserted in the answer form just before `#PREFIX-error`, with a legend ("How sure are you?" and an "Optional" tag) and three real radios named `PREFIX-sure` (values `guess`, `fair`, `very`; labels Guessing, Fairly sure, Very sure). It is the first tier of the two-tier question work; a second tier (choosing a reason) will be added set by set with its own data.
+Every question-set page gets an optional "How sure are you?" row from the engine, with no page or data change: a `<fieldset id="PREFIX-sure" class="zsa-practice-sure">` inserted in the answer form just before `#PREFIX-error`, with a legend ("How sure are you?" and an "Optional" tag) and three real radios named `PREFIX-sure` (values `guess`, `fair`, `very`; labels Guessing, Fairly sure, Very sure). It is the first tier of the two-tier question work; the second tier (choosing a reason) is the reason step below, added set by set with its own data.
 
 - **Optional.** Check works with or without a rating, so answering, scoring and every existing test path are unchanged. Each new question starts with no rating; Check locks the fieldset and keeps the chosen pill shown.
 - **In memory only.** The rating is stored with the answer in the set's `records` (`{question, correct, sure}`) and is gone when the set ends or the page closes. Nothing is stored or sent.
@@ -269,6 +269,18 @@ Every question-set page gets an optional "How sure are you?" row from the engine
 - **Results.** `#PREFIX-sure-summary` (created by the engine after `#PREFIX-breakdown`, labelled by its "How sure you were" heading) shows one bar per rating the student used with "n of total correct", then either "Wrong but very sure: n. Start your review with these." or, when every Very sure answer was right, a line saying so. It is hidden when no question was rated. In the review list, wrong Very sure questions come first with a "Very sure" badge in their summary. Practice my misses still shuffles the missed questions.
 - **Words.** In `M.engineEs`, gender-neutral in Spanish (see `SPANISH_TERMS.md`).
 - **Tests.** `tests/e2e/practice-ui.spec.js` covers the group, its names and order, the notes, the locking, the results and badge, the keyboard, axe, 44 px targets, no storage, and a set with no ratings.
+
+### Reason step (engine 1.3)
+
+The second tier of the two-tier questions. A multiple-choice question in a fixed bank may carry `reasons: {choices:[{text:{en, es}, why:{en, es}}], answer}` (key first, `answer: 0`, like the choices; `why` is empty for the key). Banks without it, and every other question, behave exactly as before. AP Chemistry Unit 3 is the first bank with reasons (12 questions); the rest get them set by set.
+
+- **Flow.** The engine inserts `<fieldset id="PREFIX-reason" class="zsa-practice-reason" hidden>` right after `#PREFIX-choices`, with the legend "Why? Pick the reason for your answer.", a hint ("Your answer is locked in. Now pick the reason.") as its description, and `#PREFIX-reason-options`: one `zsa-practice-option` label per reason around a real radio named `PREFIX-reason` (value = the reason's index in the bank, order from `item.reasonOrder`). The first Check, with an answer chosen, disables `#PREFIX-choices`, shows the fieldset and moves focus to its first radio; nothing is scored and no verdict shows. The second Check asks for a reason ("Pick a reason first.") and then scores. The confidence rating stays open through both steps.
+- **Scoring.** The point is the answer's alone, so scores, pips and topic bars mean the same in every set. The record adds `reason: "right" | "wrong"` (`""` for a question without reasons).
+- **Feedback.** A right answer with a wrong reason shows "Right answer, but not the right reason." as its verdict (still the check and the correct state). A wrong reason adds its `why`; a right reason adds "Your reason is right too." or, after a wrong answer, "Your reason is right, so use it to check the answer choices again." The correct answer is followed by "Correct reason: ...", the reasons are marked like the choices, and the steps open by themselves after a wrong answer or a wrong reason.
+- **Results.** `#PREFIX-reason-summary` (after the confidence summary, labelled by "Answer and reason") shows one bar, "Right answer and right reason" n/total, then "Right answer, wrong reason: n. ..." or "Every right answer also had the right reason." It is hidden when the set had no reason question. Right answers with a wrong reason come last in the review list with a "Wrong reason" badge and the correct reason, and Practice my misses asks them again.
+- **Shuffling.** `M.makeSet` adds `reasonOrder` only to questions with reasons, so a bank without them draws exactly the same random numbers as before.
+- **Words.** In `M.engineEs` (see `SPANISH_TERMS.md`). Nothing is stored or sent.
+- **Tests.** `tests/e2e/apchem-unit3-practice.spec.js` covers the lock, the hint and focus, the missing-reason error, both mixed outcomes, the marks, the results, the badge and order, Practice my misses, the keyboard, axe at 320 px, Spanish and no storage; `tests/unit/apchem-unit3-practice.test.js` checks the 12 reason sets and the shuffling.
 
 ### Generated question sets (Quantitative Skills)
 

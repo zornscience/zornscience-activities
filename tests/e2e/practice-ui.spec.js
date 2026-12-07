@@ -65,6 +65,11 @@ function helpers(pg, a) {
       await el("value").fill(right ? q.display : "999999"); await el("unit").selectOption(q.unit);
     }
     await el("check").click();
+    // A question with a reason step (engine 1.3) locks the answer on the first Check; the reason is checked with the second.
+    if (q.type === "mc" && q.reasons) {
+      await el("reason").locator('input[value="' + (right ? q.reasons.answer : (q.reasons.answer + 1) % q.reasons.choices.length) + '"]').check();
+      await el("check").click();
+    }
     return q;
   }
   const pips = () => el("progress").locator(":scope > *").evaluateAll(nodes => nodes.map(n => n.getAttribute("data-state")));
