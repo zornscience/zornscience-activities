@@ -255,6 +255,10 @@ module.exports = {
     en: "Collect hydrogen from magnesium over water, correct it to STP and compare its molar volume with 22.4 L/mol in this Chemistry virtual lab.",
     es: "Recolecta sobre agua el hidrógeno del magnesio, corrígelo a TPE y compara su volumen molar con 22.4 L/mol en este laboratorio virtual."
   },
+  "water-safe-lab": {
+    en: "Turn the copper limit into mol/L, make standards by dilution, test four taps and use the dilution factor to decide which water is safe.",
+    es: "Convierte a mol/L el límite de cobre, prepara estándares por dilución, analiza cuatro llaves y usa el factor de dilución para decidir qué agua es segura."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."
