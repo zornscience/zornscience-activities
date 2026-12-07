@@ -80,5 +80,5 @@ Back to the lesson goes to Dilutions, or its `/es/` twin in Spanish. `?from=` ac
 
 ## Changelog
 
-- 1.0.1: The Stock label on the bench starts at the left edge, so the longer Spanish label (Solución concentrada) is no longer cut off.
+- 1.0.1: The Stock label on the bench starts at the left edge, so the longer Spanish label (Solución concentrada) is no longer cut off. If a wide font would push it into the Standards label, the label is squeezed to fit.
 - 1.0.0: First version. The limit, two-step standards, the calibrated colorimeter, four seeded taps with one trap, dilution of over range samples, the dilution factor, the verdict, claim, evidence and reasoning frames, Copy my data, the Lab check (WSLC); English and Mexican Spanish.

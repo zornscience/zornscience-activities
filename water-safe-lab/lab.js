@@ -385,9 +385,18 @@
 
     // Labels
     const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-ws-svglabel", "aria-hidden": "true"}, pic, text);
-    label(12, t("Stock"), "start");
-    label(334, t("Standards"));
+    const stockLabel = label(12, t("Stock"), "start");
+    const stdLabel = label(334, t("Standards"));
     label(992, t("Tap water"), "end");
+    // Long translations and wide fonts can make the stock label run into the standards label: squeeze it to fit.
+    try {
+      const a = stockLabel.getBBox(), b = stdLabel.getBBox();
+      const room = b.x - 16 - a.x;
+      if (room > 0 && a.width > room) {
+        stockLabel.setAttribute("textLength", String(Math.floor(room)));
+        stockLabel.setAttribute("lengthAdjust", "spacingAndGlyphs");
+      }
+    } catch (e) { /* not rendered yet */ }
 
     // The last reading, in words for everyone (the drawing's display is hidden from screen readers).
     const meterBox = el("div", {class: "zsa-ws-meter"}, box);
