@@ -385,7 +385,7 @@
 
     // Labels
     const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-ws-svglabel", "aria-hidden": "true"}, pic, text);
-    label(110, t("Stock"));
+    label(12, t("Stock"), "start");
     label(334, t("Standards"));
     label(992, t("Tap water"), "end");
 
