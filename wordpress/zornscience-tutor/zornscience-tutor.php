@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.5
+ * Version:           1.9.6
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.5' );
+define( 'ZST_VERSION', '1.9.6' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -108,9 +108,9 @@ function zst_is_builtin_prompt( $text ) {
 	if ( '' === $n || zst_prompt_norm( zst_default_prompt() ) === $n ) {
 		return true;
 	}
-	// Built-in prompts from versions 1.0, 1.1, and 1.5 (chemistry and physics only), and 1.9.4 (before the
-	// personal details and disclosure rules).
-	$older = array( '2422d53521c4fe4750b991e03ef86d27', 'a5a2b5b0158f1139b114c4f6fead96a5', '85147c4d9bbbb25b4e1e67a01052cc0f', 'f77681c4174962cedeccf77098c0b959' );
+	// Built-in prompts from versions 1.0, 1.1, and 1.5 (chemistry and physics only), 1.9.4 (before the
+	// personal details and disclosure rules), and 1.9.5.
+	$older = array( '2422d53521c4fe4750b991e03ef86d27', 'a5a2b5b0158f1139b114c4f6fead96a5', '85147c4d9bbbb25b4e1e67a01052cc0f', 'f77681c4174962cedeccf77098c0b959', '808b41bf57904e7a5a3e9a1f64fdcc24' );
 	return in_array( md5( $n ), $older, true );
 }
 
@@ -515,7 +515,7 @@ function zst_t( $text ) {
  */
 function zst_language_instruction( $lang ) {
 	if ( 'es' === $lang ) {
-		return "\n\nLANGUAGE\nThe student switched the chat to Spanish. Reply in natural, friendly Spanish, the kind a bilingual tutor in a US high school would use (neutral Latin American Spanish, using tú). Keep the same personality and tutoring rules. Use standard chemical symbols, formulas, and SI units. The first time a key term comes up, you may add the English term in parentheses, for example \"reactivo limitante (limiting reactant)\", since many students take the class in English. If the student writes to you in English anyway, it's fine to answer in English.\n\nFor Biology, use Mexican Spanish science terms: célula, fotosíntesis, respiración celular, ADN, ARN, herencia, selección natural, ecosistema, población, comunidad, biodiversidad, mitosis, meiosis, cromosoma, gen, alelo, cuadro de Punnett, homeostasis, enzima, proteína. Write the accents correctly, and add the English term in parentheses the first time a key term comes up, for example \"fotosíntesis (photosynthesis)\".";
+		return "\n\nLANGUAGE\nThe student switched the chat to Spanish. Reply in natural, friendly Spanish, the kind a bilingual tutor in a US high school would use (neutral Latin American Spanish, using tú). Keep the same personality and tutoring rules. Use standard chemical symbols, formulas, and SI units. The first time a key term comes up, you may add the English term in parentheses, for example \"reactivo limitante (limiting reactant)\", since many students take the class in English. Do this only for science terms, never for everyday words or school roles: write \"consejero escolar\" or \"orientador\" and never \"school counselor\" or any other English phrase for a person or place. If the student writes to you in English anyway, it's fine to answer in English.\n\nFor Biology, use Mexican Spanish science terms: célula, fotosíntesis, respiración celular, ADN, ARN, herencia, selección natural, ecosistema, población, comunidad, biodiversidad, mitosis, meiosis, cromosoma, gen, alelo, cuadro de Punnett, homeostasis, enzima, proteína. Write the accents correctly, and add the English term in parentheses the first time a key term comes up, for example \"fotosíntesis (photosynthesis)\".";
 	}
 	return "\n\nLANGUAGE\nReply in English. If the student writes to you in another language, such as Spanish, reply in that language instead.";
 }
