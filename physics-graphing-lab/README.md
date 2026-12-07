@@ -1,5 +1,7 @@
 # Physics Graphing Lab
-Version: 1.1.3
+Version: 1.2.0
+
+Version 1.2.0 adds a Lab check: `?check=1` (add `&lang=es` for Spanish) opens five multiple-choice questions under the lab, each with Set up the lab, feedback on every wrong choice, Show me after two wrong tries, and a completion code (`PHLC`, registry id 16) that the teacher checker reads. Set up the lab loads the question's starting scenario in Explore mode with the Time slider at 0; the student drags the Time slider and reads the readouts. Every number in the questions comes from `physics.js` (`stateAt`, `turnTime`, `fmt`) through `labcheck.js`; `data.js` holds the questions and their Mexican Spanish, and `../shared/zsa-labcheck.js` runs them. The questions match the printable Lab check sheet (`phys-motion-graphs-lab-check.pdf` and its key). Without `?check=1` the lab looks and works as before.
 
 Version 1.1.3 improves keyboard and screen reader access. Every focusable element, including summaries, text areas and custom controls, now shows the same visible focus ring (`shared/zsa-lab-a11y.css`), a blue ring with a white gap that reads on light and dark panels and in high contrast mode. `tests/e2e/labs-a11y.spec.js` now checks this lab in English and Mexican Spanish with axe-core, the Tab order, a visible focus indicator on every stop, names and states of custom controls, and text alternatives for drawings. The science, scoring and any completion code are unchanged.
 
@@ -11,7 +13,7 @@ A lab for one-dimensional motion with constant acceleration. A cart moves along 
 
 ## Assumptions and departures
 - Ported from the Physics Graphing Lab handoff (a standalone HTML, CSS and ES module build). The scientific model, the slider ranges, the six scenarios, the linked graphs and animated cart, predictions by sketch or keyboard, the comparison feedback, the insight text, the reflection, printing and CSV export are kept. The page was rebuilt on the house conventions: plain JavaScript in strict IIFEs, classic deferred scripts, no globals, every element built with `createElement`, `createElementNS` and `textContent` (no `innerHTML`), the shared Content Security Policy, the shared tokens and Inter font from `shared/zsa-base.css` (the handoff's Google Fonts, own colors and "Zs" header are gone), embed mode, and no storage, cookies or outside requests. The private ChatGPT review URL is not used anywhere. Nothing in `shared/` changed.
-- Not an engine activity, and no completion code: the lab has no round or score. A code could be added later by registering the activity in `shared/zsa-codes.js`.
+- Not an engine activity. The lab itself has no round or score; the optional Lab check (`?check=1`) gives the completion code (`PHLC`).
 - Changes from the handoff, all found in review or browser testing:
   - **One animation loop.** In the handoff, each press of Run motion asked for a new frame without checking for one already pending, so pressing Run motion and Pause several times between two frames left several loops running together (7 after 12 quick presses, measured in Chromium). They shared one timestamp, so the cart kept real time, but every loop redrew the track and all three graphs on every frame. The pending frame is now tracked: Pause, Reset, the scrubber and every setting change cancel it, and Play only asks for a frame when none is pending. A frame advances at most 0.1 s, so a stalled or hidden tab does not jump ahead. The browser tests check that 12 quick presses leave one callback per frame, and with a fake clock that one second moves the cart one second.
   - **Predictions off the scale.** In the handoff a typed value outside the graph's range was drawn outside the plot, over the labels or out of sight. Now a typed value outside the scale stretches it (to nice ticks) and a note says so; a value beyond twice the largest the sliders can reach (240 m, 30 m/s, 2 m/s²) is drawn at the edge with an arrowhead and listed in a note ("Off the scale: 500 m/s at 6 s. Shown at the edge."). Drawing on a graph never stretches it. The model line stays inside the plot either way, and the feedback still measures error against the model's own span, as in the handoff.
@@ -87,7 +89,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Default back link**: the Velocity-Time Graphs lesson, where position, velocity and acceleration graphs meet. Lessons can set their own with `?from=`.
 - **Scales in Predict mode** come from the model, as in the handoff, so the axis numbers hint at the answer (for example, a velocity axis that goes below zero). Fixed axes from the slider ranges would hide that but make most graphs very flat. Kept as the handoff had it.
 - **Changing a setting clears predictions**, as in the handoff.
-- **No completion code** for now.
+- **Completion code** only from the Lab check (`?check=1`, `PHLC`).
 
 ## Files
 | File | What it holds |

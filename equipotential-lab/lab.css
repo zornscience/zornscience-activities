@@ -56,3 +56,6 @@ body:has(.metals){background:#edf2f7}.metals{--zsa-max-width:1400px;--zsa-navy:#
 @media(max-width:720px){.field-controls{display:contents}.field-controls .inquiry{order:-2}.field-controls .control-card{margin:0}.field-workspace{gap:14px}.inquiry #explanation{font-size:13px}.metals .field-charge{width:40px;height:40px;min-height:40px;min-width:40px;line-height:34px}.metals .field-charge:after{content:'';position:absolute;inset:-3px;border-radius:50%}.metals .inquiry select{font-size:14px}.metals .map-key{font-size:11px}}
 
 .field-bench{align-self:start}.board-legend{flex-wrap:wrap}.probe-info p{display:block!important}
+
+/* Lab check (?check=1) */
+.eq-labcheck:not(:empty) {margin:18px 0 0;}

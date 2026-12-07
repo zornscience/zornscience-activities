@@ -862,4 +862,18 @@
   setTool("select");
   buildBoard();
   update();
+
+  // ---------- Lab check ----------
+  // The Lab check's Set up the lab button (labcheck.js) loads a starting circuit as the Circuit menu does, puts the
+  // meter in the question's mode, on the part (current) or with the probes across it (voltage, red on the higher end),
+  // and clears the undo history. It answers nothing: the student reads the meter.
+  function labSetup(setup) {
+    load(setup.preset);
+    setMode(setup.mode);
+    if (setup.mode === "current") meter.part = setup.part;
+    else probesAcross(M.byId(parts, setup.part));
+    history = [];
+    update();
+  }
+  root.addEventListener("zsa-cb:request-lab", function (event) { event.detail.receive({setup: labSetup}); });
 }());

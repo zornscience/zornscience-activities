@@ -15,5 +15,7 @@
     if(name==='empty')return [];
     return [c(20,20,.1),c(40,20,-.1)];
   }
-  const api={sample,preset};if(typeof module==='object'&&module.exports)module.exports=api;else self.FieldModel=api;
+  // The readouts' formats: the voltmeter (two decimals, never -0.00) and the field line (one decimal, V/m).
+  const format={voltage:v=>(Math.abs(v)<.005?0:v).toFixed(2),field:(ex,ey)=>Math.hypot(ex,ey).toFixed(1)};
+  const api={sample,preset,format};if(typeof module==='object'&&module.exports)module.exports=api;else self.FieldModel=api;
 }());

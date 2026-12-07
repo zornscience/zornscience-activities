@@ -1,5 +1,5 @@
 # Verification record
-Version: 1.1.5
+Version: 1.2.0
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
 
@@ -41,3 +41,7 @@ PASS means the check was run on version 1.0.0 as committed and passed. Browser c
 Real screen readers (NVDA, VoiceOver, ChromeVox), Firefox, Safari, touch screens (dragging was tested with a mouse), Chromebooks and phones, printing to paper (print media was emulated), and the live site.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
+
+## Lab check (1.2.0)
+
+Run `node --test tests/unit/circuit-builder-labcheck.test.js` and `npx playwright test tests/e2e/circuit-builder-labcheck.spec.js`. The unit test checks every resolved question against the lab's model and the values on the printed Lab check sheet, the CILC registry entry (id 17) and every first-try pattern, the wiring, and that every Lab check string has Mexican Spanish with the same placeholders. The browser test answers the whole check by using the lab, in English and Spanish, and decodes the code.

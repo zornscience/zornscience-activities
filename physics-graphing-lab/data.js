@@ -2,11 +2,6 @@
   "use strict";
   // Physics Graphing Lab: every English string with its Mexican Spanish translation, for ../shared/zsa-i18n.js.
   // English is the default and the fallback. Symbols, units, numbers and decimal points stay exactly as written.
-  var root = document.querySelector('[data-zsa-activity="physics-graphing-lab"]');
-  if (!root) return;
-  var i18n;
-  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
-  if (!i18n) return;
   var copy = {title:"Physics Graphing Lab", es:{
   // Header, instructions and share
   "Physics Graphing Lab": "Laboratorio de gráficas de física",
@@ -155,7 +150,137 @@
   "Time (s),Position (m),Velocity (m/s),Acceleration (m/s^2)": "Tiempo (s),Posición (m),Velocidad (m/s),Aceleración (m/s^2)",
   "Motion data downloaded as zornscience-motion-data.csv: time, position, velocity and acceleration every 0.1 s.": "Datos del movimiento descargados como zornscience-motion-data.csv: tiempo, posición, velocidad y aceleración cada 0.1 s.",
   "Predict. Observe. Explain. Nothing you enter leaves this tab.": "Predice. Observa. Explica. Nada de lo que escribes sale de esta pestaña.",
-  "← Back to the lesson": "← Volver a la lección"
+  "← Back to the lesson": "← Volver a la lección",
+  // Lab check: the shared labels, word for word as in the other lab checks
+  "Lab check": "Comprobación del laboratorio",
+  "Question {current} of {total}": "Pregunta {current} de {total}",
+  "Set up the lab": "Preparar el laboratorio",
+  "The lab is set up. Follow the question and use the lab controls.": "El laboratorio está listo. Sigue la pregunta y usa los controles del laboratorio.",
+  "Check": "Comprobar",
+  "Show me": "Muéstrame",
+  "Previous": "Anterior",
+  "Next": "Siguiente",
+  "Start over": "Empezar de nuevo",
+  "Lab check started over. All answers are cleared.": "La comprobación del laboratorio empezó de nuevo. Se borraron todas las respuestas.",
+  "Correct answer": "Respuesta correcta",
+  "Correct. {explanation}": "Correcto. {explanation}",
+  "{feedback} Try again.": "{feedback} Inténtalo de nuevo.",
+  "Answer shown. {explanation}": "Respuesta mostrada. {explanation}",
+  "{score} of {total} right on the first try.": "{score} de {total} correctas al primer intento.",
+  "Completion code": "Código de finalización",
+  "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
+  // Lab check, questions and feedback
+  "Steady velocity": "Velocidad constante",
+  "The cart cruises to the right at a steady velocity. Drag the Time slider to 4.00 s. What does the Position readout show?": "El carrito avanza a la derecha con velocidad constante. Arrastra el control deslizante Tiempo hasta 4.00 s. ¿Qué marca la lectura de Posición?",
+  "That number is the velocity, in m/s. Position is in meters, and with a steady velocity it grows by that amount every second.": "Ese número es la velocidad, en m/s. La posición está en metros y, con velocidad constante, aumenta esa cantidad cada segundo.",
+  "With a steady velocity, position grows by the full velocity each second, not half of it. Use x = x₀ + vt.": "Con velocidad constante, la posición aumenta la velocidad completa cada segundo, no la mitad. Usa x = x₀ + vt.",
+  "Time is not squared when the velocity is steady. The squared time only appears when the velocity changes.": "El tiempo no se eleva al cuadrado cuando la velocidad es constante. El tiempo al cuadrado solo aparece cuando la velocidad cambia.",
+  "With a steady velocity, position changes by the same amount every second: x = x₀ + vt = {x0} + {v0} × {t} = {x} m. The position graph is a straight line with a slope of {v0} m/s.": "Con velocidad constante, la posición cambia la misma cantidad cada segundo: x = x₀ + vt = {x0} + {v0} × {t} = {x} m. La gráfica de posición es una línea recta con una pendiente de {v0} m/s.",
+  "Speeding up from rest": "Cada vez más rápido desde el reposo",
+  "The cart starts at rest and speeds up to the right. Drag the Time slider to 5.00 s. What does the Velocity readout show?": "El carrito empieza en reposo y va cada vez más rápido hacia la derecha. Arrastra el control deslizante Tiempo hasta 5.00 s. ¿Qué marca la lectura de Velocidad?",
+  "That is the acceleration. Velocity grows by that much every second, so after 5 s it is larger.": "Esa es la aceleración. La velocidad aumenta esa cantidad cada segundo, así que después de 5 s es mayor.",
+  "That number is the Position readout, in meters. The question asks for the Velocity readout, in m/s.": "Ese número es la lectura de Posición, en metros. La pregunta pide la lectura de Velocidad, en m/s.",
+  "Velocity is v = v₀ + at, with no ½. The ½ belongs to the position equation, x = x₀ + v₀t + ½at².": "La velocidad es v = v₀ + at, sin ½. El ½ pertenece a la ecuación de la posición, x = x₀ + v₀t + ½at².",
+  "The cart speeds up steadily: v = v₀ + at = {v0} + {a} × {t} = {v} m/s. The velocity graph is a straight line with a slope of {a} m/s², the acceleration.": "El carrito va cada vez más rápido de manera constante: v = v₀ + at = {v0} + {a} × {t} = {v} m/s. La gráfica de velocidad es una línea recta con una pendiente de {a} m/s², la aceleración.",
+  "Where the cart turns around": "Dónde cambia de sentido el carrito",
+  "The cart moves right, stops, and then reverses. Drag the Time slider until the Velocity readout shows 0.00 m/s. What does the Time readout show?": "El carrito se mueve a la derecha, se detiene y luego cambia de sentido. Arrastra el control deslizante Tiempo hasta que la lectura de Velocidad marque 0.00 m/s. ¿Qué marca la lectura de Tiempo?",
+  "That is half of the right time. The velocity falls by the same amount every second, so use v₀ + at = 0 and watch the readout.": "Esa es la mitad del tiempo correcto. La velocidad baja la misma cantidad cada segundo, así que usa v₀ + at = 0 y observa la lectura.",
+  "At the end of the run the cart has already reversed and is moving left. The velocity reads zero earlier.": "Al final de la corrida, el carrito ya cambió de sentido y se mueve a la izquierda. La velocidad marca cero antes.",
+  "That number is where the cart is at the turn, in meters. The question asks for a time, in seconds.": "Ese número es dónde está el carrito cuando cambia de sentido, en metros. La pregunta pide un tiempo, en segundos.",
+  "The velocity reaches zero when v₀ + at = 0, so t = −v₀ / a = −{v0} / ({a}) = {turn} s. At that moment the cart is at {xTurn} m, its farthest point to the right. After that the velocity is negative and the cart moves left.": "La velocidad llega a cero cuando v₀ + at = 0, así que t = −v₀ / a = −{v0} / ({a}) = {turn} s. En ese momento el carrito está en {xTurn} m, su punto más lejano a la derecha. Después, la velocidad es negativa y el carrito se mueve a la izquierda.",
+  "Slowing to a stop": "Frenado hasta detenerse",
+  "The cart slows down as it moves right. Drag the Time slider to 10.00 s. What does the Velocity readout show?": "El carrito frena mientras se mueve a la derecha. Arrastra el control deslizante Tiempo hasta 10.00 s. ¿Qué marca la lectura de Velocidad?",
+  "That is the acceleration. It stays the same, but the velocity keeps changing by that much every second.": "Esa es la aceleración. No cambia, pero la velocidad sigue cambiando esa cantidad cada segundo.",
+  "That is the starting velocity. The cart has been slowing for 10 s, so the velocity has changed.": "Esa es la velocidad inicial. El carrito lleva 10 s frenando, así que la velocidad cambió.",
+  "The cart loses {aAbs} m/s every second: v = v₀ + at = {v0} + ({a}) × {t} = {v} m/s. It comes to rest at {t} s, at x = {x} m, where the position graph has become flat.": "El carrito pierde {aAbs} m/s cada segundo: v = v₀ + at = {v0} + ({a}) × {t} = {v} m/s. Llega al reposo a los {t} s, en x = {x} m, donde la gráfica de posición ya se volvió horizontal.",
+  "Speeding up to the left": "Cada vez más rápido a la izquierda",
+  "The cart moves left and gets faster. Drag the Time slider to 6.00 s. What does the Position readout show?": "El carrito se mueve a la izquierda y va cada vez más rápido. Arrastra el control deslizante Tiempo hasta 6.00 s. ¿Qué marca la lectura de Posición?",
+  "Check the sign. The cart passed 0 m and is now to the left of it, so the position is negative.": "Revisa el signo. El carrito pasó por 0 m y ahora está a la izquierda, así que la posición es negativa.",
+  "That leaves out the acceleration. The cart also speeds up, so add the ½at² term: x = x₀ + v₀t + ½at².": "Eso deja fuera la aceleración. El carrito también va cada vez más rápido, así que suma el término ½at²: x = x₀ + v₀t + ½at².",
+  "That number is the Velocity readout, in m/s. The question asks for the Position readout, in meters.": "Ese número es la lectura de Velocidad, en m/s. La pregunta pide la lectura de Posición, en metros.",
+  "x = x₀ + v₀t + ½at² = {x0} + ({v0})({t}) + ½({a})({t})² = {x} m. The cart started at {x0} m, moved left, and passed through 0 m, so it is now to the left of the origin.": "x = x₀ + v₀t + ½at² = {x0} + ({v0})({t}) + ½({a})({t})² = {x} m. El carrito empezó en {x0} m, se movió a la izquierda y pasó por 0 m, así que ahora está a la izquierda del origen."
 }};
+  // Lab check (labcheck.js and ../shared/zsa-labcheck.js). Each choice is [value, label, feedback key]; the right
+  // choice has a null key. Every {slot} is filled in by labcheck.js from the lab's own model (physics.js stateAt,
+  // turnTime and fmt), so no answer is written here. setup is the starting scenario a question needs; Set up the lab
+  // loads it in Explore mode with the Time slider at 0, and the student moves the slider. The question ids and titles
+  // are also the completion code's stat keys and labels (PHLC).
+  var check = {
+    labels: {
+      title: "Lab check",
+      progress: "Question {current} of {total}",
+      setupButton: "Set up the lab",
+      setupDone: "The lab is set up. Follow the question and use the lab controls.",
+      check: "Check",
+      show: "Show me",
+      previous: "Previous",
+      next: "Next",
+      restart: "Start over",
+      restarted: "Lab check started over. All answers are cleared.",
+      correctChoice: "Correct answer",
+      correct: "Correct. {explanation}",
+      retry: "{feedback} Try again.",
+      shown: "Answer shown. {explanation}",
+      score: "{score} of {total} right on the first try.",
+      completion: "Completion code",
+      codeNote: "Paste this code into your Google Classroom assignment."
+    },
+    questions: [
+      {id: "steady", title: "Steady velocity", setup: {scenario: "cruise"}, time: 4,
+        question: "The cart cruises to the right at a steady velocity. Drag the Time slider to 4.00 s. What does the Position readout show?",
+        choices: [["right", "{x} m", null], ["velocity", "{v0} m", "velocity"], ["half", "{half} m", "half"], ["squared", "{sq} m", "squared"]],
+        feedback: {
+          velocity: "That number is the velocity, in m/s. Position is in meters, and with a steady velocity it grows by that amount every second.",
+          half: "With a steady velocity, position grows by the full velocity each second, not half of it. Use x = x₀ + vt.",
+          squared: "Time is not squared when the velocity is steady. The squared time only appears when the velocity changes."
+        },
+        explanation: "With a steady velocity, position changes by the same amount every second: x = x₀ + vt = {x0} + {v0} × {t} = {x} m. The position graph is a straight line with a slope of {v0} m/s."},
+      {id: "speedup", title: "Speeding up from rest", setup: {scenario: "speed"}, time: 5,
+        question: "The cart starts at rest and speeds up to the right. Drag the Time slider to 5.00 s. What does the Velocity readout show?",
+        choices: [["right", "{v} m/s", null], ["accel", "{a} m/s", "accel"], ["position", "{x} m/s", "position"], ["halfV", "{halfV} m/s", "halfV"]],
+        feedback: {
+          accel: "That is the acceleration. Velocity grows by that much every second, so after 5 s it is larger.",
+          position: "That number is the Position readout, in meters. The question asks for the Velocity readout, in m/s.",
+          halfV: "Velocity is v = v₀ + at, with no ½. The ½ belongs to the position equation, x = x₀ + v₀t + ½at²."
+        },
+        explanation: "The cart speeds up steadily: v = v₀ + at = {v0} + {a} × {t} = {v} m/s. The velocity graph is a straight line with a slope of {a} m/s², the acceleration."},
+      {id: "turn", title: "Where the cart turns around", setup: {scenario: "turn"}, time: 0,
+        question: "The cart moves right, stops, and then reverses. Drag the Time slider until the Velocity readout shows 0.00 m/s. What does the Time readout show?",
+        choices: [["right", "{turn} s", null], ["half", "{halfTurn} s", "half"], ["end", "{end} s", "end"], ["position", "{xTurn} s", "position"]],
+        feedback: {
+          half: "That is half of the right time. The velocity falls by the same amount every second, so use v₀ + at = 0 and watch the readout.",
+          end: "At the end of the run the cart has already reversed and is moving left. The velocity reads zero earlier.",
+          position: "That number is where the cart is at the turn, in meters. The question asks for a time, in seconds."
+        },
+        explanation: "The velocity reaches zero when v₀ + at = 0, so t = −v₀ / a = −{v0} / ({a}) = {turn} s. At that moment the cart is at {xTurn} m, its farthest point to the right. After that the velocity is negative and the cart moves left."},
+      {id: "stop", title: "Slowing to a stop", setup: {scenario: "stop"}, time: 10,
+        question: "The cart slows down as it moves right. Drag the Time slider to 10.00 s. What does the Velocity readout show?",
+        choices: [["right", "{v} m/s", null], ["accel", "{a} m/s", "accel"], ["position", "{x} m/s", "position"], ["start", "{v0} m/s", "start"]],
+        feedback: {
+          accel: "That is the acceleration. It stays the same, but the velocity keeps changing by that much every second.",
+          position: "That number is the Position readout, in meters. The question asks for the Velocity readout, in m/s.",
+          start: "That is the starting velocity. The cart has been slowing for 10 s, so the velocity has changed."
+        },
+        explanation: "The cart loses {aAbs} m/s every second: v = v₀ + at = {v0} + ({a}) × {t} = {v} m/s. It comes to rest at {t} s, at x = {x} m, where the position graph has become flat."},
+      {id: "left", title: "Speeding up to the left", setup: {scenario: "left"}, time: 6,
+        question: "The cart moves left and gets faster. Drag the Time slider to 6.00 s. What does the Position readout show?",
+        choices: [["right", "{x} m", null], ["sign", "{xAbs} m", "sign"], ["noA", "{noA} m", "noA"], ["velocity", "{v} m", "velocity"]],
+        feedback: {
+          sign: "Check the sign. The cart passed 0 m and is now to the left of it, so the position is negative.",
+          noA: "That leaves out the acceleration. The cart also speeds up, so add the ½at² term: x = x₀ + v₀t + ½at².",
+          velocity: "That number is the Velocity readout, in m/s. The question asks for the Position readout, in meters."
+        },
+        explanation: "x = x₀ + v₀t + ½at² = {x0} + ({v0})({t}) + ½({a})({t})² = {x} m. The cart started at {x0} m, moved left, and passed through 0 m, so it is now to the left of the origin."}
+    ]
+  };
+  if (typeof module === "object" && module.exports) module.exports = {copy: copy, check: check};
+  if (typeof document === "undefined") return;
+  var root = document.querySelector('[data-zsa-activity="physics-graphing-lab"]');
+  if (!root) return;
+  // The Lab check questions (labcheck.js) reach the page through this event.
+  root.addEventListener("zsa:request-data", function (event) { event.detail.receive({check: check}); });
+  var i18n;
+  root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  if (!i18n) return;
   i18n.configure(copy);
 }());
