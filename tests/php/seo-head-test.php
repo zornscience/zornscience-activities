@@ -52,7 +52,7 @@ switch ( $case ) {
 		$g    = blocks( $html )[0]['@graph'];
 		check( 'Organization' === $g[0]['@type'] && 'WebSite' === $g[1]['@type'], 'graph holds Organization and WebSite' );
 		check( 'https://zornscience.org/#organization' === $g[0]['@id'], 'organization id kept' );
-		foreach ( array( 'https://www.instagram.com/zornscience', 'https://www.youtube.com/@ZornScience', 'https://github.com/zornscience' ) as $u ) {
+		foreach ( array( 'https://www.instagram.com/zornscience', 'https://www.youtube.com/@ZornScience', 'https://www.facebook.com/profile.php?id=61596944203703', 'https://github.com/zornscience' ) as $u ) {
 			check( in_array( $u, $g[0]['sameAs'], true ), "sameAs has $u" );
 		}
 		check( 'https://zornscience.org/about/#nick-zorn' === $g[0]['founder']['@id'] && 'Nick Zorn' === $g[0]['founder']['name'], 'founder links to the About person' );
