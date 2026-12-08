@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0">
+<title>Deadline Decoder | ZornScience</title>
+<meta name="description" content="Decode Early Action, Early Decision, Regular, rolling and priority deadlines. See which are binding and what to do by when. Nothing is saved." data-zsa-es="Decodifica las fechas de Acción Temprana, Decisión Temprana, Regular y admisión continua. Mira cuáles son vinculantes y qué hacer y para cuándo. Nada se guarda.">
+<link rel="canonical" href="https://activities.zornscience.org/deadline-decoder/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/deadline-decoder/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/deadline-decoder/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/deadline-decoder/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="deadline-decoder.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="copy.js?v=1.0.0" defer></script>
+<script src="deadline-decoder.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head>
+<body>
+<main class="zsa zsa-dd" data-zsa-activity="deadline-decoder">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Deadline Decoder</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>The page starts with three made-up colleges so you can see how it works. Press Start blank to enter your own, or change the example.</li>
+<li>Check today's date. It is filled in for you, and you can change it.</li>
+<li>For each college, choose the kind of deadline and type the dates you know. Leave a date blank if you do not know it yet.</li>
+<li>Read what the deadline means and whether it is binding. Binding means you must enroll if you are admitted.</li>
+<li>Follow the list of what to do by when. Steps marked Suggested are our own advice, not a college deadline.</li>
+<li>Nothing you type is saved or sent anywhere. Reloading or closing the page clears it.</li>
+</ol>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this tool</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a clean link to the tool. Your dates are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This tool needs JavaScript. Turn it on to decode your deadlines.</p></noscript>
+<p class="zsa-dd-tagline">Find out what each college deadline means and what to do by when.</p>
+<p class="zsa-panel zsa-dd-notice"><strong>Colleges set their own rules.</strong> Use this tool to learn the words, then confirm every date and rule with each college. Nothing you type is saved or sent anywhere.</p>
+
+<section class="zsa-dd-section" id="zsa-dd-plan" aria-labelledby="zsa-dd-plan-title">
+<h2 id="zsa-dd-plan-title">What to do by when</h2>
+<p class="zsa-dd-lead" id="zsa-dd-lead"></p>
+<div class="zsa-dd-field zsa-dd-today-field">
+<label for="zsa-dd-today">Today's date</label>
+<input id="zsa-dd-today" type="date" aria-describedby="zsa-dd-today-hint">
+<p class="zsa-dd-hint" id="zsa-dd-today-hint">It is filled in for you. Change it to see your plan on another day.</p>
+<p class="zsa-dd-error" id="zsa-dd-today-error" hidden></p>
+</div>
+<ul class="zsa-dd-notes" id="zsa-dd-notes" aria-label="Things to check"></ul>
+<ol class="zsa-dd-timeline" id="zsa-dd-timeline"></ol>
+</section>
+
+<section class="zsa-dd-section" id="zsa-dd-enter" aria-labelledby="zsa-dd-enter-title">
+<h2 id="zsa-dd-enter-title">Enter your colleges' deadlines</h2>
+<p class="zsa-dd-hint">Add up to 6 colleges. Pick the kind of deadline, then type the dates you know. Look for them on each college's admissions page.</p>
+<ul class="zsa-dd-cards" id="zsa-dd-cards"></ul>
+<div class="zsa-dd-actions">
+<button class="zsa-btn" type="button" id="zsa-dd-add">Add a college</button>
+<button class="zsa-btn" type="button" id="zsa-dd-reset">Reset to the example</button>
+<button class="zsa-btn" type="button" id="zsa-dd-blank">Start blank</button>
+</div>
+<p class="zsa-dd-hint" id="zsa-dd-limit" hidden>You can decode up to 6 colleges.</p>
+<div class="zsa-dd-undo" id="zsa-dd-undo" hidden><p id="zsa-dd-undo-text"></p><button class="zsa-btn" type="button" id="zsa-dd-undo-button">Undo</button></div>
+</section>
+
+<section class="zsa-dd-section" id="zsa-dd-guide" aria-labelledby="zsa-dd-guide-title">
+<h2 id="zsa-dd-guide-title">Binding or not binding?</h2>
+<p class="zsa-dd-hint">Only Early Decision and Early Decision II are binding. Every other kind lets you say no. Open a kind to read what it means.</p>
+<div class="zsa-dd-guide" id="zsa-dd-guide-list"></div>
+</section>
+
+<section class="zsa-dd-section" id="zsa-dd-check" aria-labelledby="zsa-dd-check-title">
+<h2 id="zsa-dd-check-title">Before you commit</h2>
+<ul class="zsa-dd-sources">
+<li><strong>Check each date on the college's own admissions page.</strong> Dates and rules change from year to year, and colleges use different words for the same idea.</li>
+<li><strong>Use the Net Price Calculator before any binding choice.</strong> Every college that takes federal student aid must post one on its website. A binding promise is easier to keep when the price is no surprise.</li>
+<li><strong>Tell your counselor early.</strong> Your counselor sends your transcript and often must sign forms. Give them plenty of notice before each deadline.</li>
+</ul>
+<p class="zsa-panel"><strong>This tool is a guide, not advice from a college.</strong> If a date or rule here does not match what a college says, follow the college.</p>
+</section>
+<p class="zsa-sr-only" id="zsa-dd-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="deadline-decoder" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Aprende qué significan Acción Temprana, Decisión Temprana, Decisión Regular, admisión continua y las fechas límite de prioridad, cuáles son vinculantes y qué hacer y para cuándo. Nada de lo que escribes se guarda.">Learn what Early Action, Early Decision, Regular Decision, rolling admission and priority deadlines mean, which ones are binding, and what to do by when. Nothing you type is saved.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="ahs-four-year"><a href="https://zornscience.org/students/after-high-school/four-year-colleges/" data-zsa-es-href="https://zornscience.org/es/students/after-high-school/four-year-colleges/" data-zsa-es="Universidades de cuatro años">Four-Year Colleges</a><span data-zsa-lesson-course data-zsa-es="Estudiantes">Students</span></li><li data-zsa-lesson="ahs-hub"><a href="https://zornscience.org/students/after-high-school/" data-zsa-es-href="https://zornscience.org/es/students/after-high-school/" data-zsa-es="Después de la preparatoria">After High School</a><span data-zsa-lesson-course data-zsa-es="Estudiantes">Students</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><span>No account needed. Nothing you type leaves this page or is saved.</span><a href="../">All activities</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="zsa-back" id="zsa-dd-back" href="https://zornscience.org/students/after-high-school/" hidden>← Back to the lesson</a></footer>
+</main>
+</body>
+</html>
