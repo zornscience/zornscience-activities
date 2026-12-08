@@ -1,0 +1,151 @@
+/* Building Elements Lab. Classes are zsa-be-. Load after zsa-base.css and zsa-lab-a11y.css.
+   The bench holds the nucleus (protons and neutrons with + and − buttons), the element tile with its facts, and an
+   orbital filling diagram of 1s to 4p in filling order. Every box is a button whose name says its sublevel and its
+   electrons, the nucleus drawing has a title with the counts, and the configuration is written out in words, so
+   nothing relies on color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-be {--zsa-max-width:1200px; --be-ink:#1e1b4b; --be-bench:#eceefa; --be-line:#cbd5e1; --be-teal:#4338ca;
+  --be-green:#166534; --be-amber:#9a3412; --be-proton:#dc2626; --be-neutron:#94a3b8; background:#f1f2f8; color:#1e293b; font-size:17px;}
+body:has(.zsa-be) {background:#f1f2f8;}
+.zsa-be [hidden] {display:none!important;}
+.zsa-be h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-be h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-be p {margin:8px 0;}
+.zsa-be-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-be .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-be .zsa-btn--primary {background:var(--be-teal); border-color:var(--be-teal);}
+.zsa-be .zsa-btn--primary:hover:not(:disabled) {background:#3730a3;}
+.zsa-be .zsa-btn[aria-pressed="true"] {background:var(--be-ink); border-color:var(--be-ink); color:white;}
+.zsa-be-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-be-small {font-size:15px; color:#475569;}
+.zsa-be-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--be-teal); margin:0 0 2px;}
+
+/* Run bar: run number and Try a new run */
+.zsa-be-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--be-line); border-radius:14px; padding:12px 14px;}
+.zsa-be-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-be .zsa-be-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--be-ink); font-variant-numeric:tabular-nums;}
+.zsa-be .zsa-be-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-be-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-be .zsa-be-confirm {margin:0; font-size:15px; font-weight:600; color:var(--be-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: where the student is (not buttons; the procedure runs in order) */
+.zsa-be-tracknav {margin:0 0 14px;}
+.zsa-be-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-be-trackstep {position:relative; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--be-line); border-radius:12px; background:white; color:var(--be-ink); font-size:15px; line-height:1.2;}
+.zsa-be-trackstep[aria-current="step"] {background:var(--be-ink); border-color:var(--be-ink); color:white;}
+.zsa-be-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-be-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--be-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-be-trackdone .zsa-be-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:640px) { .zsa-be-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-be-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-be-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-be-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-be-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+@media (max-width:979px) { .zsa-be-layout--task-first .zsa-be-taskcard {order:-1;} }
+
+/* The bench: nucleus and element tile on top, the orbital diagram under them */
+.zsa-be-bench {min-width:0; background:var(--be-bench); border:1px solid #c7cbe8; border-radius:16px; padding:14px; color:var(--be-ink);}
+.zsa-be .zsa-be-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-be-top {display:grid; gap:12px; grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+@media (max-width:560px) { .zsa-be-top {grid-template-columns:minmax(0,1fr);} }
+.zsa-be-nucleusbox, .zsa-be-readouts {background:white; border:1px solid var(--be-line); border-radius:14px; padding:10px; min-width:0;}
+.zsa-be-nucleus {display:block; width:100%; max-width:220px; height:auto; margin:0 auto;}
+.zsa-be-proton {fill:var(--be-proton); stroke:#7f1d1d; stroke-width:1;}
+.zsa-be-neutron {fill:var(--be-neutron); stroke:#334155; stroke-width:1;}
+.zsa-be-empty {font-size:16px; font-weight:600; fill:#475569;}
+.zsa-be .zsa-be-legend {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; margin:6px 0; font-size:15px;}
+.zsa-be-dot {display:inline-block; width:14px; height:14px; border-radius:50%; border:1px solid #334155;}
+.zsa-be-dot--p {background:var(--be-proton); border-color:#7f1d1d;}
+.zsa-be-dot--n {background:var(--be-neutron); margin-left:8px;}
+.zsa-be-steppers {display:grid; gap:8px; margin-top:4px;}
+.zsa-be-stepper {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; padding-top:6px; border-top:1px solid #e2e8f0;}
+.zsa-be-stepname {font-size:15px; font-weight:650;}
+.zsa-be-steprow {display:flex; align-items:center; gap:6px;}
+.zsa-be .zsa-be-stepbtn {min-width:48px; padding:6px 10px; font-size:22px; font-weight:700; justify-content:center;}
+.zsa-be-stepvalue {min-width:2.2em; text-align:center; font-size:22px; font-weight:700; font-variant-numeric:tabular-nums;}
+.zsa-be-readouts {display:grid; gap:8px; align-content:start; grid-template-columns:auto minmax(0,1fr); align-items:start;}
+@media (max-width:360px) { .zsa-be-readouts {grid-template-columns:minmax(0,1fr);} }
+.zsa-be-tile {display:grid; justify-items:center; align-content:center; width:112px; min-height:124px; padding:6px; border:3px solid var(--be-ink); border-radius:10px; background:#eef2ff; text-align:center;}
+.zsa-be-tilez {font-size:16px; font-weight:700; min-height:1.2em; justify-self:start; font-variant-numeric:tabular-nums;}
+.zsa-be-tilesym {font-size:44px; font-weight:750; line-height:1;}
+.zsa-be-tilename {font-size:14px; font-weight:600; overflow-wrap:anywhere;}
+.zsa-be-facts {margin:0; display:grid; gap:2px; font-size:15px;}
+.zsa-be-facts div {display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid #e2e8f0; padding:3px 0;}
+.zsa-be-facts dt {font-weight:600;}
+.zsa-be-facts dd {margin:0; text-align:right; font-variant-numeric:tabular-nums;}
+/* Orbital filling diagram: each box is one orbital (a button); each arrow is one electron */
+.zsa-be-diagram {margin:12px 0 0; background:white; border:1px solid var(--be-line); border-radius:14px; padding:10px 12px;}
+.zsa-be .zsa-be-energy {margin:0 0 8px;}
+.zsa-be-sublevels {display:flex; flex-wrap:wrap; gap:12px 14px; align-items:flex-start;}
+.zsa-be-sublevel {display:grid; justify-items:center; gap:3px;}
+.zsa-be-boxes {display:flex;}
+.zsa-be-box {display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; margin:0 0 0 -2px; padding:0;
+  border:2px solid var(--be-ink); border-radius:0; background:white; color:var(--be-ink); font:700 22px/1 system-ui,sans-serif; cursor:pointer;}
+.zsa-be-box:first-child {margin-left:0; border-radius:6px 0 0 6px;}
+.zsa-be-box:last-child {border-radius:0 6px 6px 0;}
+.zsa-be-box:only-child {border-radius:6px;}
+.zsa-be-box:hover:not(:disabled) {background:#e0e7ff;}
+.zsa-be-box:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px; position:relative; z-index:1;}
+.zsa-be-box:disabled {cursor:default;}
+.zsa-be-box--core {background:#e2e8f0; color:#334155; border-color:#64748b;}
+.zsa-be-arrows {letter-spacing:-.05em; pointer-events:none;}
+.zsa-be-sublabel {font-size:15px; font-weight:700; color:var(--be-ink);}
+.zsa-be-config {margin:12px 0 0; background:white; border:1px solid var(--be-line); border-radius:14px; padding:8px 12px;}
+.zsa-be .zsa-be-configlabel {margin:0; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#475569;}
+.zsa-be .zsa-be-configtext {margin:2px 0; font-size:22px; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;}
+.zsa-be .zsa-be-status {margin:4px 0 0; font-size:15px; color:#334155;}
+.zsa-be-actions {margin:10px 0 0;}
+@media (max-width:420px) { .zsa-be-box {width:44px; height:44px; font-size:20px;} .zsa-be-sublevels {gap:10px;} }
+
+/* Tables */
+.zsa-be-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--be-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-be-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-be-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--be-ink);}
+.zsa-be-table th, .zsa-be-table td {padding:6px 8px; border-top:1px solid var(--be-line); text-align:right; vertical-align:middle;}
+.zsa-be-table th[scope="row"], .zsa-be-table thead th:first-child, .zsa-be-table td[colspan] {text-align:left;}
+.zsa-be-table th[scope="row"] {font-weight:600;}
+.zsa-be-table thead th {background:#f1f5f9; color:var(--be-ink); font-size:14px;}
+
+/* Task card */
+.zsa-be-taskcard {background:white; border:1px solid var(--be-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-be-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-be .zsa-be-next {font-weight:650; color:var(--be-ink);}
+.zsa-be-steps {margin:8px 0; padding:8px 12px 8px 32px; border-left:4px solid var(--be-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--be-ink);}
+.zsa-be-steps li {margin:4px 0;}
+.zsa-be-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--be-line); border-radius:12px;}
+.zsa-be-choices legend {font-weight:650; color:var(--be-ink); padding:0 4px;}
+.zsa-be-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-be-choice:hover {background:#f1f6fc;}
+.zsa-be-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--be-teal);}
+.zsa-be-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-be-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-be-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-be-mark {font-weight:800;}
+.zsa-be .zsa-be-work {padding:8px 12px; border-radius:10px; background:#f1f5f9; border:1px solid var(--be-line); font-variant-numeric:tabular-nums;}
+.zsa-be-choices--row {display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center;}
+.zsa-be-choices--row legend {flex:1 1 100%;}
+.zsa-be-rules {margin:8px 0; padding-left:22px;}
+.zsa-be-rules li {margin:4px 0;}
+.zsa-be-frames {margin:8px 0; padding-left:22px;}
+.zsa-be-frames li {margin:6px 0;}
+.zsa-be-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--be-line);}
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-be-data {margin-top:18px; padding:10px 12px; border:1px solid var(--be-line); border-radius:12px; background:#f8fafc;}
+.zsa-be-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-be-datatable th, .zsa-be-datatable td {padding:4px 6px; border-top:1px solid var(--be-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-be-datatable th {width:42%; color:var(--be-ink);}
+.zsa-be-copystatus {font-size:15px; color:var(--be-green); min-height:1.4em;}
+/* Lab check (?check=1) */
+.zsa-be-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-be > .zsa-be-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--be-line); border-radius:12px;}
+.zsa-be-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--be-ink);}
+@media (max-width:480px) {
+  .zsa-be {padding-left:10px; padding-right:10px;}
+  .zsa-be-bench {padding:10px;}
+  .zsa-be-taskcard {padding:12px;}
+  .zsa-be-table th, .zsa-be-table td {padding:5px 5px;}
+  .zsa-be-barside {margin-left:0;}
+}

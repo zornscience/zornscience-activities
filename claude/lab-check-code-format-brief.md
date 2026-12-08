@@ -60,6 +60,7 @@ Ids 16 to 31 stay with the first-group briefs that already name them. Ids 16 to 
 | 56 | EPLC | Energy Pyramid and Trophic Cascade Lab | built (energy-pyramid-lab 1.0.0; ids 53 to 55 are the Biomolecules, Homeostasis and Microscope labs in earlier pull requests) |
 | 57 | MELC | Meiosis and Crossing Over Lab | built (meiosis-lab 1.0.0; ids 53 to 56 are the Biomolecules, Homeostasis, Microscope and Energy Pyramid labs in earlier pull requests) |
 | 58 | WSLC | Is This Water Safe? Copper Dilution Lab | built (water-safe-lab 1.0.0) |
+| 60 | BELC | Building Elements Lab | built (building-elements-lab 1.0.0; id 59 is the Photoelectric Effect Lab in another pull request) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 
