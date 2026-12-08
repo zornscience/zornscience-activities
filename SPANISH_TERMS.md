@@ -4747,3 +4747,23 @@ Source check (December 7, 2026): the US EPA Spanish fact sheet on the Lead and C
 | safe (to drink) | segura (para beber) | Plain wording; agrees with agua | |
 | calibrate the colorimeter; Calibrated | calibra el colorímetro; Calibrado | Beer's Law Lab (curva de calibración) | |
 | sentence frames | inicios de oración | Plain wording | limited check |
+
+## Video Analysis Lab (video-analysis-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in video-analysis-lab/data.js; the header and Share strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: regla de un metro (Pendulum Lab), cuadro and cámara lenta (Collision Carts: "avanza un cuadro o usa la cámara lenta"), aceleración, velocidad, gráfica, pendiente. Axis letters (x, y, t) and the unit symbols stay as they are.
+
+Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame rates ("frecuencia de cuadros", cámara lenta); Android Developers es-419 (cámara lenta); Platzi ("velocidad de cuadros", "cuadros por segundo"); Tecnológico de Monterrey edutools ("dividir el video en cuadros"); the Spanish help for the Tracker video analysis program as quoted in Spanish-language physics teaching pages (calibrar, vara de calibración, origen de coordenadas); Universidad de Buenos Aires physics lab guides (ajuste lineal, ajuste por cuadrados mínimos); Artlist Spanish blog (cámara lenta, desenfoque de movimiento). Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Video Analysis Lab (title) | Laboratorio de análisis de video | Style Kit section 5 title pattern; "video" without accent is standard in Mexico (RAE accepts both; vídeo is Spain) | |
+| frame (of a video) | cuadro | Apple Soporte es-LA, Platzi, Tec de Monterrey edutools, Collision Carts ("avanza un cuadro"). Differed: fotograma (LibreTexts español, Spain usage) | |
+| frames per second | cuadros por segundo | Apple Soporte es-LA (frecuencia de cuadros), Platzi. Differed: fotogramas por segundo (Spain) | |
+| slow motion | cámara lenta | Apple Soporte es-LA, Android Developers es-419, Artlist, Collision Carts | |
+| set the scale (calibrate) | calibrar la escala (heading: Calibración de la escala) | Tracker Spanish help as quoted in teaching pages (calibrar); Beer's Law Lab (calibración). Differed: Universidad de Oviedo guide calls the ruler "vara de calibración" | |
+| origin (x = 0, y = 0) | origen | Tracker Spanish help (origen de coordenadas); standard math usage | |
+| straight line fit; parabola fit | ajuste lineal (shown as Línea recta (lineal)); ajuste cuadrático (shown as Parábola (cuadrático)) | UBA physics lab guides (ajuste lineal); ajuste cuadrático follows the same pattern | ajuste cuadrático: limited check |
+| crosshair | cruz | Plain wording; mira (gun sight) avoided for a school page | limited check |
+| motion blur | desenfoque | Artlist (desenfoque de movimiento); Apple Soporte es-LA | |
+| yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
+| Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |

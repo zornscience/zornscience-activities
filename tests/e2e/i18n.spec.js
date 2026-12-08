@@ -25,6 +25,7 @@ const labs = {
   "stoichiometry-yield-lab":"Laboratorio de estequiometría y rendimiento",
   "molar-volume-lab":"Laboratorio de volumen molar del hidrógeno",
   "water-safe-lab":"¿Es segura esta agua? Laboratorio de dilución de cobre",
+  "video-analysis-lab":"Laboratorio de análisis de video",
   "freezing-point-lab":"Laboratorio de descenso del punto de congelación",
   "mixture-sorting-lab":"Laboratorio de clasificación de mezclas",
   "nuclear-stability":"Modelo de estabilidad nuclear",
@@ -3187,9 +3188,9 @@ for (const lang of ["en", "es"]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
-    expect(await cards.count()).toBe(100);
-    // Every card has exactly one language badge: 98 with Spanish, 2 without (the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(98);
+    expect(await cards.count()).toBe(101);
+    // Every card has exactly one language badge: 99 with Spanish, 2 without (the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(99);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(2);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";

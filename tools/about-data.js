@@ -131,6 +131,7 @@ var LESSONS = {
   "phys-position-graphs": ["phys", "unit-1-linear-motion/position-time-graphs/", "Position-Time Graphs", "Gráficas de posición contra tiempo"],
   "phys-velocity-graphs": ["phys", "unit-1-linear-motion/velocity-time-graphs/", "Velocity-Time Graphs", "Gráficas de velocidad contra tiempo"],
   "phys-acceleration": ["phys", "unit-1-linear-motion/acceleration/", "Acceleration", "Aceleración"],
+  "phys-kinematic-equations": ["phys", "unit-1-linear-motion/kinematic-equations/", "Kinematic Equations", "Ecuaciones cinemáticas"],
   "phys-types-of-forces": ["phys", "unit-2-forces-and-newtons-laws/types-of-forces/", "Types of Forces", "Tipos de fuerzas"],
   "phys-free-body": ["phys", "unit-2-forces-and-newtons-laws/free-body-diagrams/", "Free-Body Diagrams", "Diagramas de cuerpo libre"],
   "phys-net-force": ["phys", "unit-2-forces-and-newtons-laws/net-force/", "Net Force", "Fuerza neta"],
@@ -458,6 +459,9 @@ var ACTIVITIES = {
   "titration-lab": {lessons: ["chem-titrations", "ap-8.5"],
     en: "Titrate strong and weak acids and bases with a virtual burette, pH meter and indicators. Read the pH curve to find the equivalence point and the pKa.",
     es: "Titula ácidos y bases fuertes y débiles con una bureta virtual, un medidor de pH e indicadores. Interpreta la curva de pH para encontrar el punto de equivalencia y el pKa."},
+  "video-analysis-lab": {lessons: ["phys-kinematic-equations", "phys-acceleration", "phys-horizontal-projectiles"],
+    en: "Mark a ball frame by frame in a video of a falling ball or a ball rolling off a table. Set the scale with a ruler, then fit the graphs to measure its velocity and the acceleration due to gravity.",
+    es: "Marca una pelota cuadro por cuadro en un video de una pelota que cae o que sale rodando de una mesa. Calibra la escala con una regla y luego ajusta las gráficas para medir su velocidad y la aceleración de la gravedad."},
   "virtual-lab-graphing": {lessons: ["qs-reading-graphs", "qs-slope"],
     en: "Enter your lab data to make a scatter plot with a line of best fit. Label the axes, find the slope, and download the graph for your lab report.",
     es: "Ingresa tus datos de laboratorio para hacer una gráfica de dispersión con una línea de mejor ajuste. Rotula los ejes, encuentra la pendiente y descarga la gráfica para tu reporte de laboratorio."}

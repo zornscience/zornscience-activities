@@ -55,7 +55,10 @@ test("pages have one CSP, no inline scripts or styles, and only the expected out
   var csp = null;
   // ACT Practice may connect to its practice history plugin on zornscience.org and nowhere else (approved by Nick).
   var CODES_CSP = "default-src 'self'; img-src 'self' data:; connect-src https://zornscience.org; object-src 'none'; base-uri 'none'; form-action 'none'";
-  var exceptions = {"act/index.html": CODES_CSP};
+  // The Video Analysis Lab plays a video the student opens from their own device. The browser gives the page a blob:
+  // address for that file, so media-src allows blob: and nothing else (the practice clips are images). Nothing is fetched.
+  var VIDEO_CSP = "default-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+  var exceptions = {"act/index.html": CODES_CSP, "video-analysis-lab/index.html": VIDEO_CSP};
   pages.forEach(function (f) {
     var html = read(f);
     var m = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);

@@ -415,6 +415,10 @@ module.exports = {
     en: "Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa.",
     es: "Titula ácidos y bases fuertes y débiles con una bureta virtual e indicadores, y relaciona la curva de pH con el punto de equivalencia y el pKa."
   },
+  "video-analysis-lab": {
+    en: "Mark a ball frame by frame in a falling-ball or rolling-ball video, set the scale with a ruler, and fit the graphs to measure g and velocity.",
+    es: "Marca una pelota cuadro por cuadro en un video de caída libre o de un proyectil, calibra la escala con una regla y ajusta las gráficas para medir g."
+  },
   "virtual-lab-graphing": {
     en: "Turn your lab data into a scatter plot with a line of best fit. Label axes, explore slope, and download a graph for your lab write-up.",
     es: "Convierte tus datos de laboratorio en una gráfica de dispersión con línea de mejor ajuste. Rotula los ejes, explora la pendiente y descarga tu gráfica."
