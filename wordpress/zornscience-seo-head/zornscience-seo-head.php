@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience SEO Head
  * Description: Adds VideoObject structured data for YouTube lesson videos, the site-wide Organization and WebSite structured data on the home page, a WebPage node on the Spanish home page, and en, es, and x-default hreflang links as a fallback when the ZornScience Language plugin is not active.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: ZornScience
  * Requires PHP: 7.4
  */
@@ -275,6 +275,7 @@ function zs_seo_same_as() {
 		array(
 			'https://www.instagram.com/zornscience',
 			'https://www.youtube.com/@ZornScience',
+			'https://www.facebook.com/profile.php?id=61596944203703',
 			'https://github.com/zornscience',
 		)
 	);
