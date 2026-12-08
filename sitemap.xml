@@ -730,6 +730,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/water-safe-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/building-elements-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/building-elements-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/building-elements-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/building-elements-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/building-elements-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/building-elements-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/building-elements-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/building-elements-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/mixture-sorting-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mixture-sorting-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mixture-sorting-lab/?lang=es"/>

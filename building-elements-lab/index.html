@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Building Elements Lab | ZornScience</title>
+<meta name="description" content="Build atoms from hydrogen to krypton, fill orbital diagrams with the Aufbau principle and Hund's rule, and write electron configurations and noble gas notation." data-zsa-es="Construye átomos del hidrógeno al kriptón, llena diagramas de orbitales con el principio de Aufbau y la regla de Hund y escribe configuraciones electrónicas.">
+<link rel="canonical" href="https://activities.zornscience.org/building-elements-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/building-elements-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/building-elements-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/building-elements-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.0" defer></script>
+<script src="labcheck.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-be" data-zsa-activity="building-elements-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Building Elements Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Build atoms from protons, neutrons and electrons, then fill their orbital filling diagrams and write their electron configurations.</p>
+<ol>
+<li>Part 1: Build a nucleus with the right number of protons and neutrons, and see what one more neutron or one more proton does.</li>
+<li>Part 2: Fill the orbital filling diagrams of two atoms with the Aufbau principle, the Pauli exclusion principle and Hund's rule.</li>
+<li>Part 3: Fill a third diagram that reaches 4s and 3d, and choose the full electron configurations.</li>
+<li>Part 4: Choose the noble gas notation, and explain why chromium is an exception.</li>
+<li>Copy your data into your worksheet and write your claim, evidence and reasoning.</li>
+</ol>
+<p>Free build lets you build any atom from hydrogen to krypton. Nothing is graded, saved or sent. The run number lets your teacher open the same atoms.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-be-back" data-zsa-chrome href="https://zornscience.org/science/chemistry/unit-2-quantum/orbital-filling-diagrams/">Back to the lesson</a>
+<div class="zsa-be-runbar" id="zsa-be-runbar"></div>
+<nav class="zsa-be-tracknav" aria-label="Lab progress"><ol class="zsa-be-track" id="zsa-be-track"></ol></nav>
+<div class="zsa-be-layout">
+<section class="zsa-be-bench" id="zsa-be-bench" aria-label="Atom builder"></section>
+<section class="zsa-be-taskcard" id="zsa-be-task" aria-labelledby="zsa-be-task-title"></section>
+</div>
+<div class="zsa-be-checkmount" id="zsa-be-check"></div>
+<p class="zsa-sr-only" id="zsa-be-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-be-model"><summary>About this model</summary>
+<p>You build each atom from its parts: protons and neutrons in the nucleus, electrons in the orbitals. The atoms here go from hydrogen (1) to krypton (36), so the sublevels go from 1s to 4p. Each nucleus uses the most common isotope of the element.</p>
+<p>Electrons fill the sublevels in the order of the diagonal rule: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p. 4s is a little lower in energy than 3d, so it fills first. Each box holds at most 2 electrons with opposite spins, and a sublevel gets one electron in each box, all pointing up, before any box gets a second one.</p>
+<p>Chromium and copper are the two atoms in this range that do not follow the filling order. Their measured ground states are [Ar] 4s¹ 3d⁵ and [Ar] 4s¹ 3d¹⁰, because a half-filled or filled d sublevel is extra stable and 4s and 3d are very close in energy.</p>
+<p>The three atoms change with the run number (a seed), so the same run number always gives the same atoms.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="building-elements-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Construye átomos del hidrógeno al kriptón con protones y neutrones, llena sus diagramas de llenado de orbitales con el principio de Aufbau y la regla de Hund, y escribe cada configuración electrónica y su notación de gas noble.">Build atoms from hydrogen to krypton with protons and neutrons, fill their orbital filling diagrams with the Aufbau principle and Hund's rule, and write each electron configuration and its noble gas notation.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-orbital-filling"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/orbital-filling-diagrams/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/orbital-filling-diagrams/" data-zsa-es="Diagramas de llenado de orbitales">Orbital Filling Diagrams</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-models-atom"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/models-of-the-atom/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/models-of-the-atom/" data-zsa-es="Modelos del átomo">Models of the Atom</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-shorthand"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/shorthand-notation/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/shorthand-notation/" data-zsa-es="Notación abreviada">Shorthand Notation</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-noble-gas"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/noble-gas-notation/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/noble-gas-notation/" data-zsa-es="Notación de gas noble">Noble Gas Notation</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="chem-ions-exceptions"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/ions-and-exceptions/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/ions-and-exceptions/" data-zsa-es="Iones y excepciones">Ions and Exceptions</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

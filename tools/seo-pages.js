@@ -263,6 +263,10 @@ module.exports = {
     en: "Turn the copper limit into mol/L, make standards by dilution, test four taps and use the dilution factor to decide which water is safe.",
     es: "Convierte a mol/L el límite de cobre, prepara estándares por dilución, analiza cuatro llaves y usa el factor de dilución para decidir qué agua es segura."
   },
+  "building-elements-lab": {
+    en: "Build atoms from hydrogen to krypton, fill orbital diagrams with the Aufbau principle and Hund's rule, and write electron configurations and noble gas notation.",
+    es: "Construye átomos del hidrógeno al kriptón, llena diagramas de orbitales con el principio de Aufbau y la regla de Hund y escribe configuraciones electrónicas."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."
