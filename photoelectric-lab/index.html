@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Photoelectric Effect Lab | ZornScience</title>
+<meta name="description" content="Shine light on metal plates, find the threshold frequency of an unknown metal and the kinetic energy of its electrons in this Chemistry virtual lab." data-zsa-es="Haz brillar luz sobre placas de metal y encuentra la frecuencia umbral de un metal desconocido y la energía cinética de sus electrones.">
+<link rel="canonical" href="https://activities.zornscience.org/photoelectric-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/photoelectric-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/photoelectric-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/photoelectric-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.0" defer></script>
+<script src="labcheck.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-pe" data-zsa-activity="photoelectric-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Photoelectric Effect Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Shine light on a metal plate in a vacuum tube and watch for electrons. Find out what brightness and color each do, find the threshold of an unknown metal, then find the energy of its electrons.</p>
+<ol>
+<li>Part 1: Shine bright red, dim violet and bright violet light on potassium and record each trial.</li>
+<li>Part 2: Find the longest wavelength that frees electrons from Metal X. Work out its threshold frequency and name the metal.</li>
+<li>Part 3: Find the kinetic energy of each electron for one wavelength, then try a wavelength past the threshold.</li>
+<li>Part 4: Build a claim, evidence and reasoning for why bright light can fail to free electrons.</li>
+<li>Copy your data into your worksheet.</li>
+</ol>
+<p>You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same Metal X.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-pe-back" data-zsa-chrome href="https://zornscience.org/science/chemistry/unit-2-quantum/photoelectric-effect/">Back to the lesson</a>
+<div class="zsa-pe-runbar" id="zsa-pe-runbar"></div>
+<nav class="zsa-pe-tracknav" aria-label="Lab progress"><ol class="zsa-pe-track" id="zsa-pe-track"></ol></nav>
+<div class="zsa-pe-layout">
+<section class="zsa-pe-bench" id="zsa-pe-bench" aria-label="Lab bench"></section>
+<section class="zsa-pe-taskcard" id="zsa-pe-task" aria-labelledby="zsa-pe-task-title"></section>
+</div>
+<div class="zsa-pe-checkmount" id="zsa-pe-check"></div>
+<p class="zsa-sr-only" id="zsa-pe-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-pe-model"><summary>About this model</summary>
+<p>Each metal's threshold wavelength comes from its work function in the CRC Handbook of Chemistry and Physics, rounded to the nearest nanometer. Real surfaces vary, so other tables list slightly different values.</p>
+<p>The counter is scaled: it shows 200 electrons per second for each brightness level. In a real phototube, the number also depends on the wavelength and the metal.</p>
+<p>In this model, every photon above the threshold frees one electron, and every electron leaves with the same kinetic energy. In a real metal, most photons free no electron, and the electrons leave with a spread of energies up to KE = hν − hν₀.</p>
+<p>Each run comes from a run number (a seed), so the same run number always gives the same Metal X.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="photoelectric-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Haz brillar luz de cualquier color y brillo sobre una placa de metal y observa si salen electrones. Encuentra la frecuencia umbral de un metal desconocido, identifícalo y calcula la energía cinética de sus electrones con KE = h(ν − ν₀).">Shine light of any color and brightness on a metal plate and watch for electrons. Find the threshold frequency of an unknown metal, identify it and find the kinetic energy of its electrons with KE = h(ν − ν₀).</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="chem-photoelectric"><a href="https://zornscience.org/science/chemistry/unit-2-quantum/photoelectric-effect/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-2-quantum/photoelectric-effect/" data-zsa-es="Efecto fotoeléctrico">Photoelectric Effect</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li><li data-zsa-lesson="phys-photoelectric"><a href="https://zornscience.org/science/physics/unit-9-waves/the-photoelectric-effect/" data-zsa-es-href="https://zornscience.org/es/science/physics/unit-9-waves/the-photoelectric-effect/" data-zsa-es="El efecto fotoeléctrico">The Photoelectric Effect</a><span data-zsa-lesson-course data-zsa-es="Física">Physics</span></li><li data-zsa-lesson="ap-3.12"><a href="https://zornscience.org/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-12-properties-of-photons/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-12-properties-of-photons/" data-zsa-es="3.12 Propiedades de los fotones">3.12 Properties of Photons</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

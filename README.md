@@ -60,6 +60,7 @@ scientific-calculator/     Scientific Calculator Practice, v1.2.10 (independent 
 virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.9 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.1 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.2.3 (English and Mexican Spanish)
+photoelectric-lab/         Photoelectric Effect Lab, v1.0.0 (shine light of any wavelength and brightness on a potassium plate in a phototube and watch the electron counter and speed bar; find the threshold wavelength of a seeded Metal X to 1 nm, change it to the threshold frequency and identify the metal from a table, find the kinetic energy of its electrons with KE = h(ν − ν₀), show that bright light past the threshold frees none, a claim, evidence and reasoning builder, and a Lab check with a completion code (PELC); English and Mexican Spanish)
 gas-discharge-lab/         Gas Discharge Tube Lab, v1.0.0 (five known gases in discharge tubes with a spectroscope and a marker; identify two seeded unknown tubes from their lines, find the energy of one photon with c = λν and E = hν, hydrogen's drops to n = 2, a claim, evidence and reasoning builder, and a Lab check with a completion code (GDLC); English and Mexican Spanish)
 gas-lab/                   Gas Laws and KMT Lab, v1.2.3 (particle simulation, graphs and investigations)
 stoichiometry-coach/       Stoichiometry Coach, v1.1.2 (conversion factor setups with unit cancellation)
