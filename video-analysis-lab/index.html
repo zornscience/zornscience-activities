@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Video Analysis Lab | ZornScience</title>
+<meta name="description" content="Mark a ball frame by frame in a falling-ball or rolling-ball video, set the scale with a ruler, and fit the graphs to measure g and velocity." data-zsa-es="Marca una pelota cuadro por cuadro en un video de caída libre o de un proyectil, calibra la escala con una regla y ajusta las gráficas para medir g.">
+<link rel="canonical" href="https://activities.zornscience.org/video-analysis-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/video-analysis-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/video-analysis-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/video-analysis-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-va" data-zsa-activity="video-analysis-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Video Analysis Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Measure motion from a video, the way physicists and engineers do: mark where the ball is in each frame, then let the graphs tell you its velocity and acceleration.</p>
+<ol>
+<li>Pick a video: a falling ball, a ball rolling off a table, or your own video.</li>
+<li>Set the scale: drag both ends of the yellow ruler to the ends of the meter stick in the video.</li>
+<li>Set the origin: drag the cross to where you want x = 0 and y = 0.</li>
+<li>Mark the ball: click or tap its center in each frame while it is in the air. The video moves ahead on its own.</li>
+<li>Read the graphs: the straight line fit gives a velocity, and the parabola fit gives an acceleration.</li>
+<li>Copy your data into your worksheet or a spreadsheet and answer the questions under Make sense of it.</li>
+</ol>
+<p>Nothing is graded, saved or sent. Your own video stays on your device.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your marks and your own video are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-va-back" data-zsa-chrome href="https://zornscience.org/science/physics/unit-1-linear-motion/kinematic-equations/">Back to the lesson</a>
+<section class="zsa-va-pick" aria-labelledby="zsa-va-pick-title">
+<p class="zsa-va-eyebrow">Step 1</p>
+<h2 id="zsa-va-pick-title">Pick a video</h2>
+<div class="zsa-va-choices" role="radiogroup" aria-labelledby="zsa-va-pick-title">
+<label class="zsa-va-choice"><input type="radio" name="zsa-va-clip" value="drop" checked><span><strong>Falling ball</strong><span class="zsa-va-small">Practice clip, 60 frames per second</span></span></label>
+<label class="zsa-va-choice"><input type="radio" name="zsa-va-clip" value="projectile"><span><strong>Ball rolling off a table</strong><span class="zsa-va-small">Practice clip, 60 frames per second</span></span></label>
+<label class="zsa-va-choice"><input type="radio" name="zsa-va-clip" value="own"><span><strong>Your own video</strong><span class="zsa-va-small">Film a ball next to a meter stick</span></span></label>
+</div>
+<div class="zsa-va-own" id="zsa-va-own" hidden>
+<div class="zsa-va-field"><label for="zsa-va-file">Video file</label><input id="zsa-va-file" type="file" accept="video/*" aria-describedby="zsa-va-file-note"></div>
+<div class="zsa-va-field"><label for="zsa-va-fps">Frame rate of the file</label><select id="zsa-va-fps"></select></div>
+<div class="zsa-va-field"><label for="zsa-va-slow">Speed</label><select id="zsa-va-slow"></select></div>
+<p class="zsa-va-small" id="zsa-va-file-note">Your video stays on this device. Nothing is uploaded. Most phones film at 30 frames per second. A slow motion video filmed at 240 frames per second and played back at 30 is 8 times slower.</p>
+</div>
+</section>
+<div class="zsa-va-layout">
+<section class="zsa-va-stagecard" aria-labelledby="zsa-va-stage-title">
+<h2 class="zsa-sr-only" id="zsa-va-stage-title">Video</h2>
+<div class="zsa-va-stage" id="zsa-va-stage">
+<canvas class="zsa-va-canvas" id="zsa-va-canvas" width="300" height="400" aria-hidden="true"></canvas>
+<svg class="zsa-va-overlay" id="zsa-va-overlay" viewBox="0 0 300 400" tabindex="0" role="application" aria-label="Video frame. Use the arrow keys to move the crosshair and press Enter to mark the ball." aria-describedby="zsa-va-frame-read"></svg>
+<p class="zsa-va-empty" id="zsa-va-empty" hidden>Choose a video file to start.</p>
+</div>
+<div class="zsa-va-frames">
+<button class="zsa-btn" id="zsa-va-prev" type="button" aria-label="Previous frame"><span aria-hidden="true">◀</span></button>
+<label class="zsa-sr-only" for="zsa-va-slider">Frame</label>
+<input class="zsa-va-slider" id="zsa-va-slider" type="range" min="0" max="42" step="1" value="0">
+<button class="zsa-btn" id="zsa-va-next" type="button" aria-label="Next frame"><span aria-hidden="true">▶</span></button>
+</div>
+<p class="zsa-va-frameread" id="zsa-va-frame-read"></p>
+</section>
+<section class="zsa-va-tools" aria-label="Analysis steps">
+<div class="zsa-va-step">
+<p class="zsa-va-eyebrow">Step 2</p>
+<h2>Set the scale</h2>
+<p>Drag both ends of the yellow ruler to the ends of the meter stick in the video. Then enter the real length between them.</p>
+<div class="zsa-va-field zsa-va-inline"><label for="zsa-va-length">Ruler length (m)</label><input id="zsa-va-length" type="number" min="0.01" max="100" step="0.01" value="1.00" inputmode="decimal"></div>
+<p class="zsa-va-small" id="zsa-va-scale-read"></p>
+</div>
+<div class="zsa-va-step">
+<p class="zsa-va-eyebrow">Step 3</p>
+<h2>Set the origin</h2>
+<p>Drag the cross to where you want x = 0 and y = 0. Right and up are positive.</p>
+</div>
+<div class="zsa-va-step">
+<p class="zsa-va-eyebrow">Step 4</p>
+<h2>Mark the ball</h2>
+<p>Click or tap the center of the ball in each frame while it is in the air. The video moves ahead on its own.</p>
+<div class="zsa-va-field zsa-va-inline"><label for="zsa-va-advance">After each mark, move ahead</label><select id="zsa-va-advance"></select></div>
+<p class="zsa-va-warn" id="zsa-va-warn" role="status"></p>
+<div class="zsa-va-row">
+<button class="zsa-btn" id="zsa-va-undo" type="button">Undo last mark</button>
+<button class="zsa-btn" id="zsa-va-clear" type="button">Clear all marks</button>
+</div>
+<details class="zsa-va-keys"><summary>Keyboard and screen reader help</summary>
+<p>Tab to the video and move the crosshair with the arrow keys (hold Shift for bigger steps). Press Enter or Space to mark the ball. Page Up and Page Down change the frame. The ruler ends and the origin are buttons after the video: move them with the arrow keys. Every mark is also in the data table below.</p>
+</details>
+</div>
+</section>
+</div>
+<section class="zsa-va-results" aria-labelledby="zsa-va-results-title">
+<p class="zsa-va-eyebrow">Step 5</p>
+<h2 id="zsa-va-results-title">Data and graphs</h2>
+<div class="zsa-va-resultgrid">
+<div class="zsa-va-tablewrap">
+<table class="zsa-va-table" id="zsa-va-table">
+<caption>Marked positions</caption>
+<thead><tr><th scope="col">Frame</th><th scope="col">t (s)</th><th scope="col">x (m)</th><th scope="col">y (m)</th><th scope="col"><span class="zsa-sr-only">Remove</span></th></tr></thead>
+<tbody id="zsa-va-tbody"></tbody>
+</table>
+<p class="zsa-va-small" id="zsa-va-none">No marks yet.</p>
+<div class="zsa-va-row">
+<button class="zsa-btn zsa-btn--primary" id="zsa-va-copy" type="button">Copy data</button>
+<button class="zsa-btn" id="zsa-va-csv" type="button">Download CSV</button>
+</div>
+<p class="zsa-va-small" id="zsa-va-copy-status" role="status"></p>
+</div>
+<div class="zsa-va-graphs" id="zsa-va-graphs"></div>
+</div>
+</section>
+<section class="zsa-va-think" aria-labelledby="zsa-va-think-title">
+<h2 id="zsa-va-think-title">Make sense of it</h2>
+<ol>
+<li>Falling ball: what shape is the y versus t graph? What acceleration does the parabola fit give? Find the percent error from 9.80 m/s².</li>
+<li>Ball rolling off a table: what shape is the x versus t graph after the ball leaves the table? What does that tell you about its horizontal velocity?</li>
+<li>Compare the vertical acceleration of the two balls. Does moving sideways change how fast a ball falls?</li>
+<li>Name two things that limit how well you can measure from a video, and how you could make each one smaller.</li>
+</ol>
+</section>
+<p class="zsa-sr-only" id="zsa-va-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-va-model"><summary>About the videos and the math</summary>
+<p>The two practice clips were made on a computer, not filmed. The ball follows the motion equations exactly, with g = 9.80 m/s² and no air resistance, at 60 frames per second, with a little blur and grain like a real camera. A careful analysis gets close to 9.80 m/s², but your clicks, the ruler and the blur add small errors, just as in a real video.</p>
+<p>Time comes from the frame number: t = frame ÷ frames per second, divided again by the slow motion factor. The scale comes from the ruler: meters per pixel = ruler length ÷ the ruler's length in pixels.</p>
+<p>The straight line fit is x = mt + b, so the slope m is the velocity. The parabola fit is y = At² + Bt + C. Compare it with y = ½at² + v₀t + y₀: A = ½a, so the acceleration is a = 2A.</p>
+<p>For your own video: hold the camera still and square to the motion, put a meter stick in the same plane as the ball, use bright light so the ball is not blurred, and film in slow motion if you can.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="video-analysis-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Marca una pelota cuadro por cuadro en un video de una pelota que cae o que sale rodando de una mesa. Calibra la escala con una regla y luego ajusta las gráficas para medir su velocidad y la aceleración de la gravedad.">Mark a ball frame by frame in a video of a falling ball or a ball rolling off a table. Set the scale with a ruler, then fit the graphs to measure its velocity and the acceleration due to gravity.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="phys-kinematic-equations"><a href="https://zornscience.org/science/physics/unit-1-linear-motion/kinematic-equations/" data-zsa-es-href="https://zornscience.org/es/science/physics/unit-1-linear-motion/kinematic-equations/" data-zsa-es="Ecuaciones cinemáticas">Kinematic Equations</a><span data-zsa-lesson-course data-zsa-es="Física">Physics</span></li><li data-zsa-lesson="phys-acceleration"><a href="https://zornscience.org/science/physics/unit-1-linear-motion/acceleration/" data-zsa-es-href="https://zornscience.org/es/science/physics/unit-1-linear-motion/acceleration/" data-zsa-es="Aceleración">Acceleration</a><span data-zsa-lesson-course data-zsa-es="Física">Physics</span></li><li data-zsa-lesson="phys-horizontal-projectiles"><a href="https://zornscience.org/science/physics/unit-3-2d-dynamics/horizontal-projectiles/" data-zsa-es-href="https://zornscience.org/es/science/physics/unit-3-2d-dynamics/horizontal-projectiles/" data-zsa-es="Proyectiles horizontales">Horizontal Projectiles</a><span data-zsa-lesson-course data-zsa-es="Física">Physics</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

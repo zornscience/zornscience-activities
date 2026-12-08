@@ -1222,6 +1222,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/titration-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/video-analysis-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/video-analysis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/video-analysis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/video-analysis-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/video-analysis-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/video-analysis-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/video-analysis-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/video-analysis-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/virtual-lab-graphing/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/virtual-lab-graphing/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/virtual-lab-graphing/?lang=es"/>
