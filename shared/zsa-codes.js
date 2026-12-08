@@ -302,7 +302,17 @@
     {id:58, prefix:"WSLC", slug:"water-safe-lab", setting:"Lab check", name:"Is This Water Safe? Copper Dilution Lab", maxItems:5,
       stats:[["limit", "The limit in mol/L"], ["step1", "The first dilution"], ["pipet", "Why a volumetric pipet"],
         ["trap", "The tap that looks safe"], ["verdict", "Taps above the limit"]],
-      totals:[["limit"], ["step1"], ["pipet"], ["trap"], ["verdict"]], items:[0, 1, 2, 3, 4]}
+      totals:[["limit"], ["step1"], ["pipet"], ["trap"], ["verdict"]], items:[0, 1, 2, 3, 4]},
+    // The Photoelectric Effect Lab prefix is PELC (photoelectric plus LC; PLC is the Simple Pendulum).
+    {id:59, prefix:"PELC", slug:"photoelectric-lab", setting:"Lab check", name:"Photoelectric Effect Lab", maxItems:5,
+      stats:[["bright", "A brighter lamp"], ["threshold", "Threshold frequency of Metal X"], ["metal", "Identify Metal X"],
+        ["kinetic", "Kinetic energy of an electron"], ["below", "Bright light past the threshold"]],
+      totals:[["bright"], ["threshold"], ["metal"], ["kinetic"], ["below"]], items:[0, 1, 2, 3, 4]},
+    // The Building Elements Lab prefix is BELC (building elements plus LC).
+    {id:60, prefix:"BELC", slug:"building-elements-lab", setting:"Lab check", name:"Building Elements Lab", maxItems:5,
+      stats:[["isotope", "One more neutron"], ["hund", "Which rule is broken"], ["config", "The full configuration"],
+        ["noble", "Noble gas notation"], ["exception", "Chromium's exception"]],
+      totals:[["isotope"], ["hund"], ["config"], ["noble"], ["exception"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

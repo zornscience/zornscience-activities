@@ -4748,6 +4748,48 @@ Source check (December 7, 2026): the US EPA Spanish fact sheet on the Lead and C
 | calibrate the colorimeter; Calibrated | calibra el colorímetro; Calibrado | Beer's Law Lab (curva de calibración) | |
 | sentence frames | inicios de oración | Plain wording | limited check |
 
+## Photoelectric Effect Lab (photoelectric-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
+
+Source check (December 8, 2026): the live ZornScience lessons; a UNAM teaching page on the photoelectric effect (paginaspersonales.unam.mx, función de trabajo, frecuencia umbral, longitud de onda umbral); the UNAM Facultad de Ingeniería infographic on the photoelectric effect; OpenStax Física universitaria volumen 3, section 6.2 (función de trabajo, tubo de vidrio al vacío); the Universidad Carlos III de Madrid lab guide (función de trabajo); a PhET virtual lab guide in Spanish (longitud de onda umbral, frecuencia umbral, función trabajo); an Universidad Anáhuac (Mexico) article and La Web de Física lab guide (tubo fotoeléctrico); the Universidad Complutense lab guide (fotocélula) and the 3B Scientific Spanish manual (célula fotoeléctrica). Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Photoelectric Effect Lab (title) | Laboratorio del efecto fotoeléctrico | Glossary efecto fotoeléctrico; noun phrase like the other lab titles | |
+| threshold frequency (ν₀) | frecuencia umbral | Live Química and Física lessons; UNAM teaching page; PhET Spanish guide | |
+| threshold wavelength | longitud de onda umbral | UNAM teaching page; PhET Spanish guide; Spain PAU problem sets. Differed: OpenStax says frecuencia de corte for the frequency | |
+| work function | función de trabajo | UNAM teaching page; OpenStax Física universitaria; UC3M lab guide. Differed: función trabajo (PhET Spanish guide), trabajo de extracción (Spain) | |
+| phototube | tubo fotoeléctrico | Universidad Anáhuac article; La Web de Física lab guide. Differed: fotocélula (Complutense), célula fotoeléctrica (3B Scientific), fototubo (Spanish Wikipedia) | |
+| vacuum tube (glass) | tubo (de vidrio) al vacío | OpenStax Física universitaria (tubo de vidrio al vacío) | |
+| electron counter | contador de electrones | Plain wording (contador, as for the Geiger counter) | limited check |
+| metal plate | placa de metal | Live Química lesson | |
+| brightness (of the lamp); dim; bright | brillo; tenue; brillante | Live Química and Física lessons (brillo, with intensidad); plain wording for tenue | |
+| electron speed: very low, low, medium, high | rapidez de los electrones: muy baja, baja, media, alta | Glossary rapidez; feminine adjectives agree with rapidez | |
+| Metal X (unknown metal) | Metal X | Same pattern as Desconocido A in the Gas Discharge Tube Lab; a label, not translated | |
+| ultraviolet, invisible | ultravioleta, invisible | Live lessons (luz ultravioleta) | |
+
+## Building Elements Lab (building-elements-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in building-elements-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: átomo, núcleo, protón, neutrón, electrón, número atómico, número de masa, isótopo, ion (no accent), gases nobles, nivel de energía, diagrama de llenado de orbitales, notación abreviada, notación de gas noble, configuración electrónica, orbital atómico, principio de Aufbau, estado fundamental, notación con guion (nitrógeno-14), metal de transición, número de ensayo. Element names match the Periodic Table activity (periodic-table/data.js). Configurations, symbols and numbers stay as written.
+
+Source check (December 8, 2026): Universidad Autónoma del Estado de Hidalgo, Química Inorgánica slides for its preparatoria (subnivel, principio de exclusión de Pauli, regla de Hund, electrones desapareados); Lifeder, Regla de Hund (regla de Hund, máxima multiplicidad, electrones desapareados, espín); Kiddle en español, Regla de Hund and Principio de Aufbau; Wikipedia en español, Anexo: Configuraciones electrónicas (the chromium and copper exceptions, 4s¹ 3d⁵). Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Building Elements Lab (title) | Laboratorio de construcción de elementos | A noun phrase, like the other lab titles (Style Kit section 5) | |
+| sublevel | subnivel | UAEH Química Inorgánica; Lifeder; the live Spanish lesson Diagramas de llenado de orbitales | |
+| Hund's rule | regla de Hund | UAEH; Lifeder; Kiddle. Lifeder also gives principio de máxima multiplicidad as another name | |
+| Pauli exclusion principle | principio de exclusión de Pauli | UAEH; Lifeder; Kiddle | |
+| unpaired / paired electrons | electrones desapareados / apareados | UAEH; Lifeder (magnetic properties count the electrones desapareados) | |
+| spin (up, opposite) | espín (hacia arriba, opuesto) | Lifeder (espín, espines paralelos); Kiddle. RAE spelling espín; spin (English spelling) also appears in some sources | |
+| box (one orbital in the diagram) | casilla | Style Kit already uses casilla for a box of a Punnett square; Spanish orbital diagram material calls them casillas | limited check |
+| arrow (one electron) | flecha | Plain wording; Spanish orbital diagram material | |
+| half-filled (sublevel) | semilleno (subnivel 3d semilleno) | Spanish chemistry exam questions on chromium's exception; Wikipedia en español lists the exceptions. Differed: medio lleno in a few translated pages | limited check |
+| superscript | superíndice | RAE; plain wording | |
+| free build | construcción libre | Plain wording | limited check |
+| exception (to the filling order) | excepción | Wikipedia en español Anexo: Configuraciones electrónicas; the live Spanish lesson Iones y excepciones | |
+
 ## Video Analysis Lab (video-analysis-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in video-analysis-lab/data.js; the header and Share strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: regla de un metro (Pendulum Lab), cuadro and cámara lenta (Collision Carts: "avanza un cuadro o usa la cámara lenta"), aceleración, velocidad, gráfica, pendiente. Axis letters (x, y, t) and the unit symbols stay as they are.

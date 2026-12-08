@@ -187,6 +187,10 @@ module.exports = {
     en: "Turn on hydrogen, helium, neon, mercury and sodium discharge tubes, read their line spectra and identify two unknown gases in this Chemistry virtual lab.",
     es: "Enciende tubos de descarga de hidrógeno, helio, neón, mercurio y sodio, lee sus espectros de líneas e identifica dos gases desconocidos."
   },
+  "photoelectric-lab": {
+    en: "Shine light on metal plates, find the threshold frequency of an unknown metal and the kinetic energy of its electrons in this Chemistry virtual lab.",
+    es: "Haz brillar luz sobre placas de metal y encuentra la frecuencia umbral de un metal desconocido y la energía cinética de sus electrones."
+  },
   "gas-lab": {
     en: "Move a piston, heat and add gas, and watch particles hit the walls. Graph the gas laws, compare speed distributions, and test real gases.",
     es: "Mueve un pistón, calienta y agrega gas, y observa cómo las partículas chocan con las paredes. Grafica las leyes de los gases y prueba gases reales."
@@ -259,6 +263,10 @@ module.exports = {
     en: "Turn the copper limit into mol/L, make standards by dilution, test four taps and use the dilution factor to decide which water is safe.",
     es: "Convierte a mol/L el límite de cobre, prepara estándares por dilución, analiza cuatro llaves y usa el factor de dilución para decidir qué agua es segura."
   },
+  "building-elements-lab": {
+    en: "Build atoms from hydrogen to krypton, fill orbital diagrams with the Aufbau principle and Hund's rule, and write electron configurations and noble gas notation.",
+    es: "Construye átomos del hidrógeno al kriptón, llena diagramas de orbitales con el principio de Aufbau y la regla de Hund y escribe configuraciones electrónicas."
+  },
   "mixture-sorting-lab": {
     en: "Let six unknown mixtures stand, filter them and shine a light through them, then sort them into solutions, colloids and suspensions.",
     es: "Deja reposar seis mezclas desconocidas, fíltralas y haz pasar un haz de luz; luego clasifícalas en soluciones, coloides y suspensiones."
@@ -294,6 +302,10 @@ module.exports = {
   "sticker-price-vs-your-price": {
     en: "Compare up to four colleges: sticker price, grants and scholarships, net price and a four-year estimate. Loans shown apart. Nothing is saved.",
     es: "Compara hasta cuatro universidades: precio de lista, becas y subvenciones, precio neto y estimación a cuatro años. Los préstamos van aparte. Nada se guarda."
+  },
+  "deadline-decoder": {
+    en: "Decode Early Action, Early Decision, Regular, rolling and priority deadlines. See which are binding and what to do by when. Nothing is saved.",
+    es: "Decodifica las fechas de Acción Temprana, Decisión Temprana, Regular y admisión continua. Mira cuáles son vinculantes y qué hacer y para cuándo. Nada se guarda."
   },
   "test-policy-checker": {
     en: "See the ACT and SAT policy of every public four-year university for fall 2027 on a US map, with links to each school's own admissions page.",
