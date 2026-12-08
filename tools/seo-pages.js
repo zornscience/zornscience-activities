@@ -187,6 +187,10 @@ module.exports = {
     en: "Turn on hydrogen, helium, neon, mercury and sodium discharge tubes, read their line spectra and identify two unknown gases in this Chemistry virtual lab.",
     es: "Enciende tubos de descarga de hidrógeno, helio, neón, mercurio y sodio, lee sus espectros de líneas e identifica dos gases desconocidos."
   },
+  "photoelectric-lab": {
+    en: "Shine light on metal plates, find the threshold frequency of an unknown metal and the kinetic energy of its electrons in this Chemistry virtual lab.",
+    es: "Haz brillar luz sobre placas de metal y encuentra la frecuencia umbral de un metal desconocido y la energía cinética de sus electrones."
+  },
   "gas-lab": {
     en: "Move a piston, heat and add gas, and watch particles hit the walls. Graph the gas laws, compare speed distributions, and test real gases.",
     es: "Mueve un pistón, calienta y agrega gas, y observa cómo las partículas chocan con las paredes. Grafica las leyes de los gases y prueba gases reales."

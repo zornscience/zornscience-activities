@@ -303,8 +303,12 @@
       stats:[["limit", "The limit in mol/L"], ["step1", "The first dilution"], ["pipet", "Why a volumetric pipet"],
         ["trap", "The tap that looks safe"], ["verdict", "Taps above the limit"]],
       totals:[["limit"], ["step1"], ["pipet"], ["trap"], ["verdict"]], items:[0, 1, 2, 3, 4]},
-    // The Building Elements Lab prefix is BELC (building elements plus LC). Id 59 is the Photoelectric Effect Lab in
-    // another pull request.
+    // The Photoelectric Effect Lab prefix is PELC (photoelectric plus LC; PLC is the Simple Pendulum).
+    {id:59, prefix:"PELC", slug:"photoelectric-lab", setting:"Lab check", name:"Photoelectric Effect Lab", maxItems:5,
+      stats:[["bright", "A brighter lamp"], ["threshold", "Threshold frequency of Metal X"], ["metal", "Identify Metal X"],
+        ["kinetic", "Kinetic energy of an electron"], ["below", "Bright light past the threshold"]],
+      totals:[["bright"], ["threshold"], ["metal"], ["kinetic"], ["below"]], items:[0, 1, 2, 3, 4]},
+    // The Building Elements Lab prefix is BELC (building elements plus LC).
     {id:60, prefix:"BELC", slug:"building-elements-lab", setting:"Lab check", name:"Building Elements Lab", maxItems:5,
       stats:[["isotope", "One more neutron"], ["hund", "Which rule is broken"], ["config", "The full configuration"],
         ["noble", "Noble gas notation"], ["exception", "Chromium's exception"]],
