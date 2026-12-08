@@ -850,6 +850,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/sticker-price-vs-your-price/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/deadline-decoder/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/deadline-decoder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/deadline-decoder/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/deadline-decoder/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/deadline-decoder/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/deadline-decoder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/deadline-decoder/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/deadline-decoder/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/test-policy-checker/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/test-policy-checker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/test-policy-checker/?lang=es"/>

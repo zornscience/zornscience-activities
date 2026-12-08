@@ -1,0 +1,72 @@
+/* Deadline Decoder. Site colors: navy headings, sky panels, white background. Binding is never shown by color alone:
+   every badge has its words, and past steps say "ago". */
+.zsa-dd {max-width:1200px; --dd-muted:#475569; --dd-binding:#9a3412; --dd-ok:#15803d; --dd-limit:#854d0e;}
+.zsa-dd .zsa-dd-tagline {font-size:clamp(1.1rem,1rem + .4vw,1.3rem); color:var(--zsa-navy); margin:0 0 12px;}
+.zsa-dd .zsa-dd-notice {margin:0 0 8px; color:var(--zsa-navy);}
+.zsa-dd-section {margin:36px 0 0;}
+.zsa-dd-section > h2 {font-size:clamp(1.5rem,1.3rem + .7vw,2rem); margin:0 0 12px;}
+.zsa-dd h3 {font-size:1.2rem; font-weight:600; margin:0 0 8px; overflow-wrap:anywhere;}
+.zsa-dd p {margin:0 0 10px;}
+.zsa-dd-lead {font-size:1.1rem; font-weight:600; color:var(--zsa-navy);}
+.zsa-dd-hint {font-size:var(--zsa-text-sm); color:var(--dd-muted); line-height:1.5;}
+.zsa-dd .zsa-dd-error {font-size:var(--zsa-text-sm); color:var(--zsa-error); font-weight:600; margin:4px 0 0;}
+.zsa-dd .zsa-dd-error[hidden] {display:none;}
+
+/* Fields */
+.zsa-dd-field {display:flex; flex-direction:column; gap:4px; min-width:0;}
+.zsa-dd-field label {font-size:var(--zsa-text-sm); font-weight:600; color:var(--zsa-navy); line-height:1.35;}
+.zsa-dd-field > p {margin:0;}
+.zsa-dd-field input, .zsa-dd-field select {min-height:var(--zsa-tap); width:100%; border:1px solid var(--zsa-border-strong); border-radius:var(--zsa-radius); padding:8px 12px; font-size:16px; color:var(--zsa-slate); background:white; box-sizing:border-box;}
+.zsa-dd-field input:focus, .zsa-dd-field select:focus {border-color:var(--zsa-blue); box-shadow:0 0 0 1px var(--zsa-blue);}
+.zsa-dd-field input[aria-invalid="true"] {border:2px solid var(--zsa-error);}
+.zsa-dd-today-field {max-width:260px; margin:0 0 16px;}
+
+/* Plan */
+.zsa-dd-notes {list-style:none; margin:0 0 16px; padding:0; display:grid; gap:10px;}
+.zsa-dd-notes[hidden] {display:none;}
+.zsa-dd .zsa-dd-insight {border-left:5px solid #b45309; background:#fff8e1; border-color:#f3dfa3; border-left-color:#b45309; color:#5b3a06; margin:0;}
+.zsa-dd-timeline {list-style:none; margin:0; padding:0; display:grid; gap:10px;}
+.zsa-dd-step {border:1px solid var(--zsa-border); border-left:5px solid var(--zsa-navy); border-radius:var(--zsa-radius-lg); padding:12px 16px; background:white;}
+.zsa-dd-step.is-suggested {border-left-style:dashed; background:#fbfdff;}
+.zsa-dd-step.is-past {background:#f4f6f9; color:var(--dd-muted);}
+.zsa-dd-step.is-past .zsa-dd-date {color:var(--dd-muted);}
+.zsa-dd-when {display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0 0 4px;}
+.zsa-dd-date {font-size:1.1rem; font-weight:700; color:var(--zsa-navy);}
+.zsa-dd-away {font-size:var(--zsa-text-sm); font-weight:600;}
+.zsa-dd-tag {display:inline-block; border:1.5px solid var(--zsa-navy); border-radius:var(--zsa-radius-pill); padding:0 10px; font-size:14px; font-weight:700; line-height:1.6; color:var(--zsa-navy); background:white;}
+.zsa-dd .zsa-dd-who {font-size:var(--zsa-text-sm); font-weight:600; margin:0 0 2px; overflow-wrap:anywhere;}
+.zsa-dd .zsa-dd-what {margin:0;}
+.zsa-dd-empty {color:var(--dd-muted);}
+
+/* Enter */
+.zsa-dd-cards {list-style:none; margin:12px 0 0; padding:0; display:grid; gap:16px;}
+.zsa-dd-card {border:2px solid var(--zsa-navy); border-radius:var(--zsa-radius-lg); padding:16px; background:white; min-width:0;}
+.zsa-dd-grid {display:grid; gap:12px 16px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); align-items:start;}
+.zsa-dd-result {margin:16px 0 0; border-top:1px solid var(--zsa-border); padding-top:12px;}
+.zsa-dd-kindline {display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;}
+.zsa-dd-kindnote {font-size:var(--zsa-text-sm); color:var(--dd-muted);}
+.zsa-dd-badge {display:inline-block; border-radius:var(--zsa-radius-pill); padding:2px 12px; font-size:14px; font-weight:700; line-height:1.5; background:white;}
+.zsa-dd-badge--binding {border:2px solid var(--dd-binding); color:var(--dd-binding);}
+.zsa-dd-badge--nonbinding {border:2px solid var(--dd-ok); color:var(--dd-ok);}
+.zsa-dd-badge--limited {border:2px solid var(--dd-limit); color:var(--dd-limit);}
+.zsa-dd-watch {margin:0 0 10px; padding-left:1.25rem; font-size:var(--zsa-text-sm); line-height:1.55;}
+.zsa-dd-watch li {margin:4px 0;}
+.zsa-dd .zsa-dd-warn {border-left:5px solid #b45309; background:#fff8e1; color:#5b3a06; border-radius:var(--zsa-radius); padding:10px 12px; font-size:var(--zsa-text-sm); line-height:1.5; margin:0 0 8px;}
+.zsa-dd .zsa-dd-remove {margin:12px 0 0; padding:8px 14px;}
+.zsa-dd-actions {display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 0;}
+.zsa-dd-undo {display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:12px 0 0; padding:8px 12px; background:var(--zsa-sky); border:1px solid var(--zsa-border); border-radius:var(--zsa-radius);}
+.zsa-dd-undo[hidden] {display:none;}
+.zsa-dd-undo p {margin:0; font-size:var(--zsa-text-sm);}
+
+/* Guide */
+.zsa-dd-guide {display:grid; gap:10px;}
+.zsa-dd-kind {border:1px solid var(--zsa-border); border-radius:var(--zsa-radius-lg); padding:0 16px; background:white;}
+.zsa-dd-kind[open] {padding-bottom:12px;}
+.zsa-dd-kind summary {min-height:var(--zsa-tap); display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; cursor:pointer; font-weight:600; color:var(--zsa-navy);}
+.zsa-dd-kind summary:focus-visible {outline:var(--zsa-focus-ring); outline-offset:var(--zsa-focus-offset);}
+.zsa-dd-kind-name {font-size:1.05rem;}
+
+/* Before you commit */
+.zsa-dd-sources {margin:0 0 16px; padding-left:1.25rem; line-height:1.55;}
+.zsa-dd-sources li {margin:0 0 10px;}
+@media (max-width:480px) {.zsa-dd-card {padding:12px;} .zsa-dd-step {padding:10px 12px;}}

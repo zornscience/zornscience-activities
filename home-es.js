@@ -297,6 +297,8 @@
   "Learn a familiar scientific calculator keypad with fractions, powers, roots, trigonometry and six guided exercises. Build calculator confidence before test day.": "Aprende las teclas de una calculadora científica conocida con fracciones, potencias, raíces, trigonometría y seis ejercicios guiados. Gana confianza con la calculadora antes del día del examen.",
   "College planning": "Planeación universitaria",
   "Test Policy Checker": "Verificador de políticas de exámenes",
+  "Deadline Decoder": "Decodificador de fechas límite",
+  "Pick Early Action, Early Decision, Regular, rolling or a priority deadline. See if it is binding and get a plan of what to do by when.": "Elige Acción Temprana, Decisión Temprana, Regular, admisión continua o una fecha límite de prioridad. Mira si es vinculante y obtén un plan de qué hacer y para cuándo.",
   "Sticker Price vs Your Price": "Precio de lista frente a tu precio",
   "Compare up to four colleges side by side. See how grants and scholarships turn each sticker price into the price you would really pay, with a four-year estimate.": "Compara hasta cuatro universidades lado a lado. Mira cómo las becas convierten cada precio de lista en el precio que de verdad pagarías, con una estimación de cuatro años.",
   "Choose a state on the map to see whether each public four-year university wants an ACT or SAT score for fall 2027, with a link to its admissions page.": "Elige un estado en el mapa para ver si cada universidad pública de cuatro años pide un resultado del ACT o el SAT para el otoño de 2027, con un enlace a su página de admisiones.",
