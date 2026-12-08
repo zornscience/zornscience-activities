@@ -224,8 +224,8 @@
       "El neón está en un periodo anterior, y [Ne] representa solo 10 electrones. Usa el argón, el gas noble justo antes del {x}.",
     "Krypton comes after {x}, so it cannot be the core. Use argon, the noble gas just before it.":
       "El kriptón viene después del {x}, así que no puede ir entre corchetes. Usa el argón, el gas noble justo antes.",
-    "Right. Moving one electron from 4s into 3d gives a half-filled 3d sublevel with 6 unpaired electrons. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰.":
-      "Correcto. Al pasar un electrón de 4s a 3d queda un subnivel 3d semilleno con 6 electrones desapareados. El cobre hace lo mismo para llenar 3d: [Ar] 4s¹ 3d¹⁰.",
+    "Right. Moving one electron from 4s into 3d gives a half-filled 3d sublevel, one electron in each of its 5 boxes, so chromium has 6 unpaired electrons: 5 in 3d and 1 in 4s. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰.":
+      "Correcto. Al pasar un electrón de 4s a 3d queda un subnivel 3d semilleno, con un electrón en cada una de sus 5 casillas, así que el cromo tiene 6 electrones desapareados: 5 en 3d y 1 en 4s. El cobre hace lo mismo para llenar 3d: [Ar] 4s¹ 3d¹⁰.",
     "4s fills before 3d from potassium to zinc. The two are very close in energy, and for chromium a half-filled 3d wins.":
       "4s se llena antes que 3d del potasio al zinc. Los dos tienen energías muy parecidas, y en el cromo gana un 3d semilleno.",
     "It still has 24 electrons for its 24 protons, so it is a neutral atom. One electron moved from 4s to 3d.":
@@ -374,8 +374,8 @@
     // Lab check, question 5
     "Chromium's exception": "La excepción del cromo",
     "Chromium's measured configuration is [Ar] 4s¹ 3d⁵, not [Ar] 4s² 3d⁴. Why?": "La configuración medida del cromo es [Ar] 4s¹ 3d⁵, no [Ar] 4s² 3d⁴. ¿Por qué?",
-    "Moving one electron from 4s into 3d gives a half-filled 3d sublevel with 6 unpaired electrons. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰.":
-      "Al pasar un electrón de 4s a 3d queda un subnivel 3d semilleno con 6 electrones desapareados. El cobre hace lo mismo para llenar 3d: [Ar] 4s¹ 3d¹⁰."
+    "Moving one electron from 4s into 3d gives a half-filled 3d sublevel, one electron in each of its 5 boxes, so chromium has 6 unpaired electrons: 5 in 3d and 1 in 4s. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰.":
+      "Al pasar un electrón de 4s a 3d queda un subnivel 3d semilleno, con un electrón en cada una de sus 5 casillas, así que el cromo tiene 6 electrones desapareados: 5 en 3d y 1 en 4s. El cobre hace lo mismo para llenar 3d: [Ar] 4s¹ 3d¹⁰."
   };
   const copy = Object.freeze({title: "Building Elements Lab", es: Object.freeze(es)});
 
@@ -456,7 +456,7 @@
           ion: "It still has 24 electrons for its 24 protons, so it is a neutral atom. One electron moved from 4s to 3d.",
           hund: "Hund's rule puts one electron in each box before pairing. It does not say the boxes must be full. In [Ar] 4s¹ 3d⁵ each 3d box has one electron."
         },
-        explanation: "Moving one electron from 4s into 3d gives a half-filled 3d sublevel with 6 unpaired electrons. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰."}
+        explanation: "Moving one electron from 4s into 3d gives a half-filled 3d sublevel, one electron in each of its 5 boxes, so chromium has 6 unpaired electrons: 5 in 3d and 1 in 4s. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰."}
     ]
   });
   const api = Object.freeze({copy, check});

@@ -194,7 +194,10 @@
     if (!v.p && !e) return t("Add a proton to start an atom.");
     if (!e) return t("No electrons yet. Tap the boxes to add them.");
     const counts = model.countsOf(v.boxes);
-    const exception = Object.keys(model.EXCEPTIONS).find(z => model.EXCEPTIONS[z].every((k, i) => k === counts[i]));
+    // Only the measured diagram itself (each box as in the ground state) counts as the exception, so a 3d with pairs
+    // beside empty boxes still gets the Hund's rule note.
+    const exception = Object.keys(model.EXCEPTIONS).find(z => model.EXCEPTIONS[z].every((k, i) => k === counts[i])
+      && model.diagramOf(model.EXCEPTIONS[z]).every((k, i) => k === v.boxes[i]));
     if (exception) return Number(exception) === CR
       ? t("This is chromium's measured ground state, an exception: a half-filled 3d sublevel is extra stable.")
       : t("This is copper's measured ground state, an exception: a filled 3d sublevel is extra stable.");
@@ -508,7 +511,7 @@
       if (key === "small") return t("Neon is in an earlier row, and [Ne] stands for only 10 electrons. Use argon, the noble gas just before {x}.", v);
       return t("Krypton comes after {x}, so it cannot be the core. Use argon, the noble gas just before it.", v);
     }
-    if (key === "right") return t("Right. Moving one electron from 4s into 3d gives a half-filled 3d sublevel with 6 unpaired electrons. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰.");
+    if (key === "right") return t("Right. Moving one electron from 4s into 3d gives a half-filled 3d sublevel, one electron in each of its 5 boxes, so chromium has 6 unpaired electrons: 5 in 3d and 1 in 4s. Copper does the same to fill 3d: [Ar] 4s¹ 3d¹⁰.");
     if (key === "higher") return t("4s fills before 3d from potassium to zinc. The two are very close in energy, and for chromium a half-filled 3d wins.");
     if (key === "ion") return t("It still has 24 electrons for its 24 protons, so it is a neutral atom. One electron moved from 4s to 3d.");
     return t("Hund's rule puts one electron in each box before pairing. It does not say the boxes must be full. In [Ar] 4s¹ 3d⁵ each 3d box has one electron.");

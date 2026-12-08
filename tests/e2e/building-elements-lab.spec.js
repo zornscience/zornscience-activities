@@ -214,6 +214,19 @@ test("free build: any atom, ions, rule breaks, chromium's measured state, and ba
   const cr = model.diagramOf(model.ground(24));
   for (let i = 0; i < cr.length; i++) await clicks(page, "box:" + i, cr[i]);
   await expect(key(page, "status")).toHaveText("This is chromium's measured ground state, an exception: a half-filled 3d sublevel is extra stable.");
+  // The same sublevel totals with 3d drawn as two pairs and an empty box are not the exception.
+  const d3 = model.START[6];
+  await clicks(page, "box:" + d3, 1);
+  await clicks(page, "box:" + (d3 + 1), 1);
+  await clicks(page, "box:" + (d3 + 3), 2);
+  await clicks(page, "box:" + (d3 + 4), 2);
+  await expect(key(page, "config")).toHaveText("1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵");
+  await expect(key(page, "status")).not.toContainText("measured ground state");
+  await clicks(page, "box:" + d3, 2);
+  await clicks(page, "box:" + (d3 + 1), 2);
+  await clicks(page, "box:" + (d3 + 3), 1);
+  await clicks(page, "box:" + (d3 + 4), 1);
+  await expect(key(page, "status")).toHaveText("This is chromium's measured ground state, an exception: a half-filled 3d sublevel is extra stable.");
   await expect(key(page, "p-more")).toBeEnabled();
   await key(page, "free-back").click();
   await expect(key(page, "free")).toHaveAttribute("aria-pressed", "false");
