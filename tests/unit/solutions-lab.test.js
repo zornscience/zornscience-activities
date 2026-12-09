@@ -3,14 +3,14 @@ var test=require("node:test"),assert=require("node:assert/strict");
 var M=require("../../solutions-lab/chem");
 function close(a,b,tolerance){assert.ok(Math.abs(a-b)<(tolerance||1e-10),a+" ≈ "+b);}
 test("Solutions Lab: class atomic masses match every molar mass",function(){
-  assert.deepEqual(M.ATOMS,{H:1.01,C:12.01,N:14.01,O:16,Na:22.99,S:32.07,Cl:35.45,K:39.10,Cu:63.55});
+  assert.deepEqual(M.ATOMS,{H:1.01,C:12.01,N:14.01,O:16,Na:22.99,S:32.06,Cl:35.45,K:39.10,Cu:63.55});
   Object.values(M.SOLUTES).forEach(function(s){close(Object.keys(s.atoms).reduce(function(sum,a){return sum+s.atoms[a]*M.ATOMS[a];},0),s.mass);});
 });
 test("Solutions Lab: required preparation results and displayed significant figures",function(){
   var a=M.make("nacl",14.61,250),b=M.make("kno3",5.06,100),c=M.make("cuso4",6.24,250);
   close(a.molarity,1);assert.equal(a.displayed,"1.000");
   close(b.molarity,5.06/101.11/.1);assert.equal(b.displayed,"0.500");assert.equal(b.digits,3);
-  close(c.molarity,6.24/249.72/.25);assert.equal(c.displayed,"0.100");assert.equal(c.digits,3);
+  close(c.molarity,6.24/249.71/.25);assert.equal(c.displayed,"0.100");assert.equal(c.digits,3);
   assert.equal(M.make("nacl",1.46,250).displayed,"0.0999");
   assert.ok(M.checkChallenge(M.challenges()[0],M.make("nacl",1.46,250)));
   assert.ok(M.checkChallenge(M.challenges()[1],M.make("cuso4",1.25,100)));

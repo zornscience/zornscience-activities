@@ -1,12 +1,12 @@
 // Solutions Lab: ideal solutions at 25 °C and the lesson's solubility curves.
 (function () {
   "use strict";
-  var ATOMS = {H:1.01,C:12.01,N:14.01,O:16.00,Na:22.99,S:32.07,Cl:35.45,K:39.10,Cu:63.55};
+  var ATOMS = {H:1.01,C:12.01,N:14.01,O:16.00,Na:22.99,S:32.06,Cl:35.45,K:39.10,Cu:63.55};
   var SOLUTES = {
     nacl:{formula:"NaCl",mass:58.44,atoms:{Na:1,Cl:1},name:"Sodium chloride",electrolyte:"strong electrolyte",bulb:"bright"},
     kno3:{formula:"KNO₃",mass:101.11,atoms:{K:1,N:1,O:3},name:"Potassium nitrate",electrolyte:"strong electrolyte",bulb:"bright"},
     kcl:{formula:"KCl",mass:74.55,atoms:{K:1,Cl:1},name:"Potassium chloride",electrolyte:"strong electrolyte",bulb:"bright"},
-    cuso4:{formula:"CuSO₄·5H₂O",mass:249.72,atoms:{Cu:1,S:1,O:9,H:10},name:"Copper(II) sulfate pentahydrate",electrolyte:"strong electrolyte",bulb:"bright"},
+    cuso4:{formula:"CuSO₄·5H₂O",mass:249.71,atoms:{Cu:1,S:1,O:9,H:10},name:"Copper(II) sulfate pentahydrate",electrolyte:"strong electrolyte",bulb:"bright"},
     sucrose:{formula:"C₁₂H₂₂O₁₁",mass:342.34,atoms:{C:12,H:22,O:11},name:"Sucrose",electrolyte:"nonelectrolyte",bulb:"off"}
   };
   var FLASKS = {50:"50.00",100:"100.0",250:"250.0",500:"500.0",1000:"1000."};

@@ -62,7 +62,7 @@ function equation(html) {
   return {reactants: left, products: right, all: left.concat(right), balanced: [...els].every(el => l[el] === r[el])};
 }
 // Atomic masses: the lesson's values for H, C, N and O, and two-decimal values from a periodic table for the rest.
-const ATOMIC = {H: "1.01", C: "12.01", N: "14.01", O: "16.00", Na: "22.99", Mg: "24.31", Al: "26.98", S: "32.07",
+const ATOMIC = {H: "1.01", C: "12.01", N: "14.01", O: "16.00", Na: "22.99", Mg: "24.31", Al: "26.98", S: "32.06",
   Cl: "35.45", K: "39.10", Ca: "40.08", Fe: "55.85", Cu: "63.55"};
 function molarMass(formula) {
   const a = atoms(formula);
