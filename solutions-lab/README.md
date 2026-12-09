@@ -83,8 +83,8 @@ Lesson presets:
 
 Ideal behavior at 25 °C. The mass range is 0.01 to 250.00 g, measured to 0.01 g.
 The class atomic masses are H 1.01, C 12.01, N 14.01, O 16.00, Na 22.99,
-S 32.07, Cl 35.45, K 39.10, Cu 63.55. The resulting molar masses are exactly
-58.44, 101.11, 74.55, 249.72, and 342.34 g/mol for the five listed solutes.
+S 32.06, Cl 35.45, K 39.10, Cu 63.55. The resulting molar masses are exactly
+58.44, 101.11, 74.55, 249.71, and 342.34 g/mol for the five listed solutes.
 The hydrate work includes all nine O and ten H atoms.
 
 `molarity (M) = moles of solute ÷ liters of solution`.

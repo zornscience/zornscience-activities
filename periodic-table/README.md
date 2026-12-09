@@ -39,7 +39,7 @@ A reference students can open from any lesson or activity that shows a table, an
 | Data | Source | License |
 |---|---|---|
 | Every value below, as compiled | mendeleev 1.3.0 Python package (Lukasz Mentel), `tools/sources/mendeleev-1.3.0.json` | MIT (`tools/sources/LICENSE-mendeleev.txt`) |
-| Atomic masses | IUPAC/CIAAW standard atomic weights, via mendeleev | Facts; redistributed under mendeleev's MIT license |
+| Atomic masses | IUPAC/CIAAW standard atomic weights, via mendeleev, with the 2024 CIAAW revisions for Zr (91.222), Gd (157.249) and Lu (174.96669) applied in `tools/build-data.js` (the snapshot has the 2021 values; the two-decimal display is the same) | Facts; redistributed under mendeleev's MIT license |
 | Atomic radius | Single-bond covalent radii, P. Pyykkö and M. Atsumi, Chem. Eur. J. 15 (2009) 186, via mendeleev | Facts; MIT via mendeleev |
 | Electronegativity | Pauling scale, CRC Handbook of Chemistry and Physics (95th ed.), via mendeleev | Facts; MIT via mendeleev |
 | First ionization energy | NIST Atomic Spectra Database (US government), via mendeleev, converted from eV with 1 eV = 96.485 kJ/mol | US government work; MIT via mendeleev |

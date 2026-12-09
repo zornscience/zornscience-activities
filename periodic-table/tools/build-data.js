@@ -10,6 +10,13 @@ var SOURCE = path.join(__dirname, "sources", "mendeleev-1.3.0.json");
 var TARGET = path.join(__dirname, "..", "data.js");
 var src = JSON.parse(fs.readFileSync(SOURCE, "utf8"));
 
+// CIAAW's 2024 revisions (released October 2024), applied over the mendeleev 1.3.0 snapshot, which still carries
+// the 2021 values: zirconium 91.224 -> 91.222, gadolinium 157.25 -> 157.249, lutetium 174.9668 -> 174.96669. At the
+// two decimal places shown, only the stored value changes (91.22, 157.25 and 174.97 either way). Source of record:
+// https://ciaaw.org/atomic-weights.htm
+var CIAAW_2024 = { Zr: 91.222, Gd: 157.249, Lu: 174.96669 };
+src.forEach(function (e) { if (CIAAW_2024[e.symbol] !== undefined) e.atomicWeight = CIAAW_2024[e.symbol]; });
+
 // ---------- Classification (decisions for the teacher are listed in README.md) ----------
 // The lesson's metalloids. Everything else is a metal unless it is listed as a nonmetal.
 var METALLOIDS = ["B", "Si", "Ge", "As", "Sb", "Te"];
