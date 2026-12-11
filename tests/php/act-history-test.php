@@ -78,6 +78,15 @@ class Fake_Request implements ArrayAccess {
 	function offsetUnset( $k ): void { unset( $this->params[ $k ] ); }
 }
 
+// Runs, once, what a test set to happen in another request at this moment.
+function zsa_run_hook( $key, $arg ) {
+	if ( isset( $GLOBALS[ $key ] ) && is_callable( $GLOBALS[ $key ] ) ) {
+		$f = $GLOBALS[ $key ];
+		unset( $GLOBALS[ $key ] );
+		$f( $arg );
+	}
+}
+
 // $wpdb on SQLite. prepare() handles %s and %d the way WordPress does for these queries.
 class Fake_Wpdb {
 	public $prefix = 'wp_'; public $insert_id = 0; public $pdo;
@@ -88,7 +97,9 @@ class Fake_Wpdb {
 		// MySQL's named locks, as one connection sees another's: GET_LOCK(name, 0) is 1 when taken and 0 when someone
 		// else holds it ($GLOBALS['zsa_locks'] stands for the other connections).
 		$GLOBALS['zsa_locks'] = array();
-		$this->pdo->sqliteCreateFunction( 'GET_LOCK', function ( $name ) { if ( isset( $GLOBALS['zsa_locks'][ $name ] ) ) { return 0; } $GLOBALS['zsa_locks'][ $name ] = true; return 1; }, 2 );
+		// $GLOBALS['zsa_on_lock'], when set, runs once just before a lock is asked for, as another request would in
+		// that moment (it is cleared first, so what it runs can take locks too).
+		$this->pdo->sqliteCreateFunction( 'GET_LOCK', function ( $name ) { zsa_run_hook( 'zsa_on_lock', $name ); if ( isset( $GLOBALS['zsa_locks'][ $name ] ) ) { return 0; } $GLOBALS['zsa_locks'][ $name ] = true; return 1; }, 2 );
 		$this->pdo->sqliteCreateFunction( 'RELEASE_LOCK', function ( $name ) { $had = isset( $GLOBALS['zsa_locks'][ $name ] ); unset( $GLOBALS['zsa_locks'][ $name ] ); return $had ? 1 : 0; }, 1 );
 	}
 	function prepare( $sql, ...$args ) {
@@ -107,6 +118,8 @@ class Fake_Wpdb {
 	// Like wpdb, a failed statement returns false.
 	function query( $sql ) { try { return $this->pdo->exec( $sql ); } catch ( PDOException $e ) { return false; } }
 	function insert( $table, $data, $formats = null ) {
+		// A save paused just before its insert: $GLOBALS['zsa_before_insert'] runs once here, as another request would.
+		if ( 'wp_zsa_act_attempts' === $table ) { zsa_run_hook( 'zsa_before_insert', $data['code'] ); }
 		$cols = array_keys( $data );
 		$st = $this->pdo->prepare( "INSERT INTO $table (" . implode( ',', $cols ) . ') VALUES (' . implode( ',', array_fill( 0, count( $cols ), '?' ) ) . ')' );
 		try { $st->execute( array_values( $data ) ); } catch ( PDOException $e ) { return false; }
@@ -768,7 +781,72 @@ check( 403 === status( open_code( 'ABCDEF', '0000' ) ), 'a code without a PIN do
 $code = zsa_act_rest_new_code( new Fake_Request( array() ) )->data['code'];
 
 // Delete on request
-check( zsa_act_delete_code( $code ) && null === zsa_act_find_code( $code ) && 0 === count( zsa_act_attempts( $code ) ), 'delete removes the code and its scores' );
+check( true === zsa_act_delete_code( $code ) && null === zsa_act_find_code( $code ) && 0 === count( zsa_act_attempts( $code ) ), 'delete removes the code and its scores' );
+check( false === zsa_act_delete_code( $code ) && array() === $GLOBALS['zsa_locks'], 'deleting a code that is gone deletes nothing, and the lock is released' );
+
+// A delete and a save of the same code cannot interleave (Codex review 2, 2E-01): a delete takes the code's save lock,
+// and a save re-reads the code under it, so no score is ever left behind with no code.
+reset_limits();
+function orphan_rows() { return (int) $GLOBALS['wpdb']->get_var( 'SELECT COUNT(*) FROM wp_zsa_act_attempts WHERE code NOT IN (SELECT code FROM wp_zsa_act_codes)' ); }
+check( 0 === orphan_rows() && array( 'scores' => 0, 'codes' => 0 ) === zsa_act_orphans(), 'no scores without a code to begin with' );
+// 1. The save is paused after its checks, just before its insert, and the delete arrives then: the delete waits for
+//    the lock (here: is told the code is busy) and deletes nothing; the save finishes; the delete, tried again,
+//    removes the code with the new score.
+$race = zsa_act_rest_new_code( new Fake_Request( array() ) )->data;
+$during = null;
+$GLOBALS['zsa_before_insert'] = function () use ( $race, &$during ) { $during = zsa_act_delete_code( $race['code'] ); };
+$r = save_to( $race['code'], $race['pin'], $good );
+check( 'busy' === $during, 'a delete during a paused save waits for it (busy) and deletes nothing' );
+check( 201 === status( $r ) && 1 === count( zsa_act_attempts( $race['code'] ) ) && 1 === (int) zsa_act_find_code( $race['code'] )['attempts'], 'the paused save then finishes, with its code' );
+check( true === zsa_act_delete_code( $race['code'] ) && null === zsa_act_find_code( $race['code'] ) && 0 === orphan_rows(), 'the delete tried again removes the code and the new score: nothing is left behind' );
+check( array() === $GLOBALS['zsa_locks'], 'every lock is released' );
+// 2. The delete lands after the save checked the PIN but before it took the lock: the save re-reads the code under the
+//    lock, finds it gone, and records nothing (the answer an unknown code gets).
+reset_limits();
+$race = zsa_act_rest_new_code( new Fake_Request( array() ) )->data;
+$GLOBALS['zsa_on_lock'] = function ( $name ) use ( $race ) { if ( zsa_act_code_lock( $race['code'] ) === $name ) { zsa_act_delete_code( $race['code'] ); } };
+$r = save_to( $race['code'], $race['pin'], $good );
+check( 403 === status( $r ) && 'zsa_act_mismatch' === $r->code, 'a save whose code was deleted after its PIN check is refused' );
+check( null === zsa_act_find_code( $race['code'] ) && 0 === orphan_rows() && array() === $GLOBALS['zsa_locks'], 'and leaves no score behind' );
+// 3. The daily purge uses the same rule. A code that turns active while the purge waits for it is kept.
+reset_limits();
+$race = zsa_act_rest_new_code( new Fake_Request( array() ) )->data;
+$GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET last_used = '$year' WHERE code = '{$race['code']}'" );
+check( in_array( $race['code'], zsa_act_inactive_codes(), true ), 'the test code is inactive' );
+$purged = null;
+$GLOBALS['zsa_before_insert'] = function () use ( &$purged ) { $purged = zsa_act_cleanup(); };
+check( 201 === status( save_to( $race['code'], $race['pin'], $good ) ) && 0 === $purged, 'a purge during a paused save skips that code' );
+check( null !== zsa_act_find_code( $race['code'] ) && 1 === count( zsa_act_attempts( $race['code'] ) ) && 0 === zsa_act_cleanup(), 'the save made the code active, so the next purge keeps it with its score' );
+$GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET last_used = '$year' WHERE code = '{$race['code']}'" );
+$GLOBALS['zsa_on_lock'] = function () use ( $race ) { $GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET last_used = '" . zsa_act_now() . "' WHERE code = '{$race['code']}'" ); };
+check( 0 === zsa_act_cleanup() && null !== zsa_act_find_code( $race['code'] ), 'a code used again between the purge list and its lock is kept (checked again under the lock)' );
+$GLOBALS['wpdb']->query( "UPDATE wp_zsa_act_codes SET last_used = '$year' WHERE code = '{$race['code']}'" );
+check( 1 === zsa_act_cleanup() && null === zsa_act_find_code( $race['code'] ) && 0 === orphan_rows(), 'an inactive code is purged with its scores' );
+// 4. Delete all codes and scores: each code under its lock; one that a save holds past the wait is kept and named.
+reset_limits();
+$a = zsa_act_rest_new_code( new Fake_Request( array() ) )->data;
+$b = zsa_act_rest_new_code( new Fake_Request( array() ) )->data;
+save_to( $a['code'], $a['pin'], $good );
+save_to( $b['code'], $b['pin'], $good );
+$GLOBALS['zsa_locks'][ zsa_act_code_lock( $b['code'] ) ] = true;
+$html = admin_page( array( 'zsa_act_action' => 'purge_all', 'confirm' => 'DELETE' ) );
+check( false !== strpos( $html, 'codes were saving a score just then and were kept' ) && null === zsa_act_find_code( $a['code'] ) && null !== zsa_act_find_code( $b['code'] ) && 1 === count( zsa_act_attempts( $b['code'] ) ), 'delete all keeps a code a save is holding, and says so' );
+unset( $GLOBALS['zsa_locks'][ zsa_act_code_lock( $b['code'] ) ] );
+$html = admin_page( array( 'zsa_act_action' => 'purge_all', 'confirm' => 'DELETE' ) );
+check( false !== strpos( $html, 'All 1 codes were deleted' ) && 0 === code_count() && 0 === orphan_rows(), 'then deletes it' );
+// 5. Scores left with no code by older versions: the admin page counts them and can delete them; delete all does too.
+$GLOBALS['wpdb']->query( "INSERT INTO wp_zsa_act_attempts (code, created_at, section, mode, questions, correct, score) VALUES ('GHJKLM', '2026-11-01 00:00:00', 'math', 'full', 45, 30, 24), ('GHJKLM', '2026-11-02 00:00:00', 'math', 'full', 45, 31, 25), ('NPQRST', '2026-11-03 00:00:00', 'english', 'full', 50, 40, 26)" );
+check( array( 'scores' => 3, 'codes' => 2 ) === zsa_act_orphans(), 'scores with no code are counted, with their codes' );
+$html = admin_page( array() );
+check( false !== strpos( $html, 'Scores with no code' ) && false !== strpos( $html, '3 saved scores (under 2 codes) have no code' ), 'the admin page shows them' );
+$html = admin_page( array( 'zsa_act_action' => 'orphans' ) );
+check( false !== strpos( $html, '3 saved scores with no code were deleted.' ) && 0 === orphan_rows() && false === strpos( $html, 'Scores with no code' ), 'and deletes them on request, then hides the section' );
+reset_limits();
+$keep = zsa_act_rest_new_code( new Fake_Request( array() ) )->data;
+save_to( $keep['code'], $keep['pin'], $good );
+check( 0 === zsa_act_delete_orphans() && 1 === count( zsa_act_attempts( $keep['code'] ) ), 'scores that have their code are never touched' );
+zsa_act_delete_code( $keep['code'] );
+reset_limits();
 
 // Nothing personal is stored: the plugin's own CREATE TABLE statements have only these columns, and the test
 // tables above match them.
