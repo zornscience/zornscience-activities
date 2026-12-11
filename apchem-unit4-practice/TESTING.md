@@ -1,6 +1,6 @@
 # AP Chemistry Unit 4 Practice checks
 
-Version: 1.2.0
+Version: 1.3.0
 
 ## Answer audit, worked before authoring the question bank
 
@@ -82,3 +82,28 @@ ZornScience. CC BY-NC-SA 4.0.
 Version 1.1.0: `tests/e2e/practice-ui.spec.js` checks the shared engine's start cards (one radio per topic plus Mixed review, arrow keys, names and descriptions), the progress pips and the spoken position, the streak, the Show the steps panel (closed after a right answer, open after a miss, the explanation unchanged), the results ring and bars, Practice my misses, Try again and Choose a topic, reduced motion, embed mode and Spanish. The other browser tests choose topics through the cards.
 
 Version 1.2.0: `tests/e2e/practice-ui.spec.js` checks the optional confidence rating: three named radios in a fieldset between the answer and Check, none chosen on each new question, answers still checked without a rating, the rating locked after Check, the Very sure and Guessing notes, the "How sure you were" bars and the Very sure badge and order in the review list, in English and Spanish, with no storage. `tests/unit/practice-engine.test.js` checks that its words have Mexican Spanish.
+
+Version 1.3.0: the reason step (second tier) on 12 multiple-choice questions.
+
+Reason audit, worked before writing the reasons. The key states the science; each wrong reason is a documented mixed-up idea, marked (R) when it leads to the right answer, so it catches a right answer given for a wrong reason.
+
+Question | Key reason | Wrong reasons
+--- | --- | ---
+4.1-3 | No atoms enter or leave; the reaction only rearranges them | A rigid container's fixed volume fixes the mass (R); mass holds only if no heat leaves (R); the gas is too light to measure (R)
+4.1-4 | Atoms are rearranged, never created or destroyed | Molecules keep their identity; coefficient sums must match; bonds must match because energy is conserved
+4.1-5 | The new solid shows a new substance; the warming shows energy moved into the solution | Breaking bonds releases energy (R); any warming means a reaction (R); the solid holds stored heat (R)
+4.2-1 | Only Ca<sup>2+</sup> and CO<sub>3</sub><sup>2−</sup> change; Na<sup>+</sup> and Cl<sup>−</sup> stay dissolved | Every ion belongs in the net equation; Na<sup>+</sup> and Cl<sup>−</sup> pair up as NaCl; the charges are +1 and −1
+4.2-5 | Every ion stays dissolved and cancels as a spectator ion | Mixing always makes new compounds; Na<sup>+</sup> and K<sup>+</sup> repel (R); dilute solutions have too few ions (R)
+4.3-1 | 4 H<sub>2</sub> need only 2 O<sub>2</sub>; H<sub>2</sub> runs out and 1 O<sub>2</sub> is left | The smaller count is limiting; all 7 molecules become product; leftover O<sub>2</sub> splits into O atoms
+4.5-1 | Coefficients 3 and 2: every 3 mol H<sub>2</sub> forms 2 mol NH<sub>3</sub> | Coefficients are grams; one H<sub>2</sub> per NH<sub>3</sub>; the subscript 3 goes on top
+4.7-1 | Ions join as an insoluble solid; no oxidation number changes and no H<sup>+</sup> moves | Every ion swap is a precipitation (R); calcium gains electrons; NaCl is the solid (R)
+4.7-2 | HCl gives H<sup>+</sup> to OH<sup>−</sup>; no electrons move | Any H compound is an acid and any OH compound a base (R); any reaction that makes water is acid-base (R); oxygen takes electrons from chlorine
+4.8-3 | NH<sub>4</sub><sup>+</sup> and NH<sub>3</sub> differ by exactly one H<sup>+</sup> | Reacting acid and base form a pair; opposite charges form a pair; same elements always form a pair (R)
+4.9-1 | Zn loses 2 electrons (0 to +2); Cu<sup>2+</sup> gains them | No oxygen means no redox; gaining positive charge means gaining electrons; Cu<sup>2+</sup> is reduced because it lost electrons (R)
+4.9-4 | Reduction gains electrons; 1 electron takes +3 to +2 so both sides total +2 | Reduction means losing electrons; electrons equal the final charge; only atoms must balance (R)
+
+Sources for the mixed-up ideas: the chemistry misconception research of November 29, 2026 (bond breaking releases energy; coefficients used as mass ratios by about 40% of 16 to 17 year olds and reactant amounts added on limiting reactant items, RSC "Beyond Appearances"; any compound with H gives H<sup>+</sup> and any with OH gives OH<sup>−</sup>, 29% of grade 9 students, Hoe and Subramaniam, CERP) and the unit's own wrong-choice feedback. The wording is original; no concept-inventory item is used.
+
+`tests/unit/apchem-unit4-practice.test.js` checks the 12 sets (ids, four reasons, key first with no feedback, paired and translated text and feedback, matching formulas and numbers, no dashes, no repeated reason, no usted or vosotros) and that `M.makeSet` shuffles reasons only for questions that have them. `tests/e2e/apchem-unit4-practice.spec.js` checks the step in English and Spanish at 320 px on topic 4.7: the answer locks on the first Check with no verdict and the pip still current, the legend, the hint as the fieldset's description, focus on the first reason, the reasons' names, "Pick a reason first.", a right answer with a wrong reason (4.7-1), a wrong answer with the right reason (4.7-2), the "Answer and reason" results, the review order and the "Wrong reason" badge, Practice my misses answered by keyboard alone, axe in every state, no sideways scrolling and no storage; topic 4.6, which has no reason questions, shows no reason summary. The other Unit 4 browser tests answer the reason step where it appears.
+
+Results on December 11, 2026: `node --test tests/unit/apchem-unit4-practice.test.js` 8 of 8 pass; the full unit suite is in the pull request. The browser tests run in the pull request's checks.

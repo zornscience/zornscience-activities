@@ -1,6 +1,8 @@
 # AP Chemistry Unit 4 Practice
 
-Version: 1.2.0
+Version: 1.3.0
+
+Version 1.3.0: Twelve multiple-choice questions now have a second tier, a reason step, the same one AP Chemistry Unit 3 has. After the student picks an answer and selects Check, the answer locks with no verdict yet and "Why? Pick the reason for your answer." shows four reasons (in Spanish "¿Por qué? Elige la razón de tu respuesta."). One is right; the other three are well-documented mixed-up ideas about conservation of mass, energy in reactions, ions in solution, limiting reactants, mole ratios, acids and bases, and redox, and some of them lead to the right answer, so a right answer for a wrong reason is caught. The second Check gives the usual verdict and feedback plus the reason's own feedback and the correct reason. The point still comes from the answer alone, so scores and topic bars mean what they did. The results add "Answer and reason", and right answers with a wrong reason are listed last in the review with a "Wrong reason" badge; Practice my misses asks them again. The reasons are kept in memory for the current set only and are never stored or sent. The questions are 4.1-3, 4.1-4, 4.1-5, 4.2-1, 4.2-5, 4.3-1, 4.5-1, 4.7-1, 4.7-2, 4.8-3, 4.9-1 and 4.9-4; their ids, answers, choices, feedback and explanations are unchanged. The Instructions add one line about the step.
 
 Version 1.0.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -29,6 +31,10 @@ Topic | MC | Numeric | Coverage and common misconceptions
 4.9 Oxidation-Reduction (Redox) Reactions | 4 | 2 | Oxidation numbers, oxidation/reduction, oxidizing/reducing agents, balanced half-reaction, electrons transferred
 
 The 4.3-1 inline SVG shows the initial particle model, with different sizes and fill patterns for H and O. Its title, description, labels and model caption are translated. The prompt gives all counts in words, so interpreting a picture is not required. The engine's `data-zsa-practice-visual="particles"` flag shows it only for that question. Model counts are exact. The models assume complete reaction and omit solvent where stated. Acid-base and redox are analyzed separately; bubbles alone do not establish redox.
+
+## Reason step
+
+Each reason set is four `{text, why}` pairs in English and Mexican Spanish with the key first (`answer: 0`; the engine shuffles). The key states the science; each wrong reason is a common mixed-up idea and its `why` says what is wrong with it. The mixed-up ideas come from the chemistry misconception research of November 29, 2026 (breaking bonds releases energy; coefficients read as mass ratios, about 40% of 16 to 17 year olds; adding reactant amounts on limiting reactant problems; any compound with H gives H<sup>+</sup> and any with OH gives OH<sup>−</sup>, 29% of grade 9 students) and from the unit's own wrong-choice feedback (gases have no mass, the smaller count is always limiting, subscripts in the mole ratio, Ca<sup>+</sup> and CO<sub>3</sub><sup>−</sup> charges, any reaction that makes water is acid-base, oxidation needs oxygen, reduction means losing electrons, spectator ions in the net equation). The wording is original; no concept-inventory item is used. The other 24 multiple-choice questions stay one-tier because their answers already state the reason ("A physical change because the chemical composition stays the same", "Zn changes from 0 to +2 and Cu changes from +2 to 0") or name parts rather than make a claim to explain, so all of 4.4 and 4.6 stay one-tier.
 
 ## Language, scoring and keyboard
 

@@ -231,6 +231,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "No atoms enter or leave the sealed container, and the reaction only rearranges the atoms that are already there.",
+              "es": "Ningún átomo entra ni sale del recipiente sellado, y la reacción solo reorganiza los átomos que ya estaban ahí."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "The container is rigid, so its fixed volume keeps the mass fixed.",
+              "es": "El recipiente es rígido, así que su volumen fijo mantiene fija la masa."
+            },
+            "why": {
+              "en": "Volume does not set mass. A sealed bag that can stretch also keeps the same mass, because no matter crosses its walls.",
+              "es": "El volumen no determina la masa. Una bolsa sellada que se puede estirar también conserva la misma masa, porque ninguna materia atraviesa sus paredes."
+            }
+          },
+          {
+            "text": {
+              "en": "Mass stays the same only as long as no heat leaves the container.",
+              "es": "La masa solo se mantiene igual mientras no salga calor del recipiente."
+            },
+            "why": {
+              "en": "Heat is energy, not matter. Heat can flow in or out and the balance still reads the same mass, because no atoms leave.",
+              "es": "El calor es energía, no materia. El calor puede entrar o salir y la balanza marca la misma masa, porque ningún átomo sale."
+            }
+          },
+          {
+            "text": {
+              "en": "The gas that forms weighs so little that any change is too small to measure.",
+              "es": "El gas que se forma pesa tan poco que cualquier cambio es demasiado pequeño para medirlo."
+            },
+            "why": {
+              "en": "Gas does have measurable mass. The total stays the same because every atom is still inside, not because the gas is light.",
+              "es": "El gas sí tiene una masa que se puede medir. El total no cambia porque cada átomo sigue adentro, no porque el gas sea ligero."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "No matter enters or leaves. Chemical reactions conserve the atoms and total mass of a closed system.",
         "es": "No entra ni sale materia. Las reacciones químicas conservan los átomos y la masa total de un sistema cerrado."
@@ -287,6 +332,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "In a chemical reaction, atoms are rearranged into new substances but never created or destroyed.",
+              "es": "En una reacción química, los átomos se reorganizan en sustancias nuevas, pero nunca se crean ni se destruyen."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Each molecule keeps its identity during a reaction, so the molecules just move to the other side.",
+              "es": "Cada molécula conserva su identidad durante una reacción, así que las moléculas solo pasan al otro lado."
+            },
+            "why": {
+              "en": "Bonds break and new molecules form, so molecules do not keep their identity. Only the atoms carry through, which is why the number of molecules can change.",
+              "es": "Los enlaces se rompen y se forman moléculas nuevas, así que las moléculas no conservan su identidad. Solo los átomos se mantienen, y por eso el número de moléculas puede cambiar."
+            }
+          },
+          {
+            "text": {
+              "en": "The coefficients on each side must add up to the same total.",
+              "es": "Los coeficientes de cada lado deben sumar el mismo total."
+            },
+            "why": {
+              "en": "Coefficient sums often differ, as in 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O, where 3 units of reactant make 2 units of product and every atom is still counted.",
+              "es": "Las sumas de coeficientes suelen ser diferentes, como en 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O, donde 3 unidades de reactivo forman 2 unidades de producto y cada átomo sigue contado."
+            }
+          },
+          {
+            "text": {
+              "en": "Energy must be conserved, so the bonds on each side must match.",
+              "es": "La energía se conserva, así que los enlaces de cada lado deben coincidir."
+            },
+            "why": {
+              "en": "Energy is conserved, but bonds do change: a reaction breaks some bonds and forms different ones. The atoms are what must match.",
+              "es": "La energía se conserva, pero los enlaces sí cambian: una reacción rompe algunos enlaces y forma otros diferentes. Lo que debe coincidir son los átomos."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "Coefficients count conserved atoms. For ionic equations, total charge must also balance.",
         "es": "Los coeficientes cuentan los átomos conservados. En las ecuaciones iónicas, la carga total también debe estar balanceada."
@@ -343,6 +433,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "The new solid shows that a new substance formed, and the warming shows that energy moved from the reacting particles into the solution.",
+              "es": "El sólido nuevo muestra que se formó una sustancia nueva, y el calentamiento muestra que la energía pasó de las partículas que reaccionaron a la solución."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Breaking the old bonds released energy, and that energy warmed the solution.",
+              "es": "Al romperse los enlaces anteriores se liberó energía, y esa energía calentó la solución."
+            },
+            "why": {
+              "en": "Breaking a bond always takes energy. Energy is released when new attractions form, and here more was released than was taken.",
+              "es": "Romper un enlace siempre requiere energía. La energía se libera cuando se forman atracciones nuevas, y aquí se liberó más de la que se usó."
+            }
+          },
+          {
+            "text": {
+              "en": "Any warming means a reaction, because temperature cannot change in a physical process.",
+              "es": "Cualquier calentamiento indica una reacción, porque la temperatura no puede cambiar en un proceso físico."
+            },
+            "why": {
+              "en": "Physical changes can also warm a solution, for example when some solids dissolve or a vapor condenses. The new solid is the evidence of a new substance.",
+              "es": "Los cambios físicos también pueden calentar una solución, por ejemplo cuando se disuelven algunos sólidos o se condensa un vapor. El sólido nuevo es la evidencia de una sustancia nueva."
+            }
+          },
+          {
+            "text": {
+              "en": "The solid that formed holds heat, and that stored heat makes the cup warmer.",
+              "es": "El sólido que se formó contiene calor, y ese calor guardado hace que el vaso se caliente."
+            },
+            "why": {
+              "en": "Substances do not hold a store of heat. The temperature rose because energy was transferred to the solution as the particles reacted.",
+              "es": "Las sustancias no guardan una reserva de calor. La temperatura subió porque se transfirió energía a la solución cuando las partículas reaccionaron."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "The new solid supports formation of a new substance. The warming supports an exothermic process under the stated conditions.",
         "es": "El sólido nuevo apoya la formación de una sustancia nueva. El calentamiento apoya un proceso exotérmico en las condiciones indicadas."
@@ -419,6 +554,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "Ca<sup>2+</sup> and CO<sub>3</sub><sup>2−</sup> are the only ions that change, joining as a solid, while Na<sup>+</sup> and Cl<sup>−</sup> stay dissolved.",
+              "es": "Ca<sup>2+</sup> y CO<sub>3</sub><sup>2−</sup> son los únicos iones que cambian, pues se unen en un sólido, mientras que Na<sup>+</sup> y Cl<sup>−</sup> siguen disueltos."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Every ion in the mixture belongs in the net ionic equation, because every ion is in the beaker.",
+              "es": "Todos los iones de la mezcla van en la ecuación iónica neta, porque todos están en el vaso de precipitados."
+            },
+            "why": {
+              "en": "Spectator ions are in the beaker, but they do not change. A net ionic equation shows only the particles that react.",
+              "es": "Los iones espectadores están en el vaso, pero no cambian. Una ecuación iónica neta muestra solo las partículas que reaccionan."
+            }
+          },
+          {
+            "text": {
+              "en": "Na<sup>+</sup> and Cl<sup>−</sup> pair up as NaCl when the solutions mix, so they belong in the equation.",
+              "es": "Na<sup>+</sup> y Cl<sup>−</sup> se juntan como NaCl al mezclar las soluciones, así que van en la ecuación."
+            },
+            "why": {
+              "en": "NaCl is soluble, so Na<sup>+</sup> and Cl<sup>−</sup> stay apart in the water and are spectator ions.",
+              "es": "NaCl es soluble, así que Na<sup>+</sup> y Cl<sup>−</sup> siguen separados en el agua y son iones espectadores."
+            }
+          },
+          {
+            "text": {
+              "en": "The calcium and carbonate charges are +1 and −1, so the ions combine one to one.",
+              "es": "Las cargas del calcio y del carbonato son +1 y −1, así que los iones se combinan uno a uno."
+            },
+            "why": {
+              "en": "Calcium is in group 2 and forms Ca<sup>2+</sup>, and carbonate is CO<sub>3</sub><sup>2−</sup>. They combine one to one because both charges have a size of 2.",
+              "es": "El calcio está en el grupo 2 y forma Ca<sup>2+</sup>, y el carbonato es CO<sub>3</sub><sup>2−</sup>. Se combinan uno a uno porque ambas cargas tienen un tamaño de 2."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "Carbonates other than those of Group 1 and ammonium are generally insoluble. Remove the unchanged sodium and chloride ions to obtain the net ionic equation.",
         "es": "Los carbonatos distintos de los del grupo 1 y del amonio suelen ser insolubles. Elimina los iones sodio y cloruro que no cambian para obtener la ecuación iónica neta."
@@ -643,6 +823,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "Every ion stays dissolved and unchanged, so all of them cancel as spectator ions.",
+              "es": "Todos los iones siguen disueltos y sin cambios, así que todos se cancelan como iones espectadores."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Mixing two solutions always makes new compounds, because the ions trade places.",
+              "es": "Mezclar dos soluciones siempre forma compuestos nuevos, porque los iones intercambian lugares."
+            },
+            "why": {
+              "en": "Ions only form a new compound here if one combination is insoluble. Every possible salt is soluble, so the ions just mix.",
+              "es": "Aquí los iones solo forman un compuesto nuevo si alguna combinación es insoluble. Todas las sales posibles son solubles, así que los iones solo se mezclan."
+            }
+          },
+          {
+            "text": {
+              "en": "Na<sup>+</sup> and K<sup>+</sup> are both positive, so they repel and nothing can happen.",
+              "es": "Na<sup>+</sup> y K<sup>+</sup> son positivos, así que se repelen y no puede pasar nada."
+            },
+            "why": {
+              "en": "Like charges do repel, but that is not the reason. Nothing happens because no combination of these ions forms a solid, a gas or water.",
+              "es": "Las cargas iguales sí se repelen, pero esa no es la razón. No pasa nada porque ninguna combinación de estos iones forma un sólido, un gas o agua."
+            }
+          },
+          {
+            "text": {
+              "en": "The solutions are dilute, so there are too few ions to react.",
+              "es": "Las soluciones están diluidas, así que hay muy pocos iones para reaccionar."
+            },
+            "why": {
+              "en": "Dilution can slow a reaction, but it does not stop ions from forming a solid if a solid can form. These ions have no insoluble combination.",
+              "es": "Diluir puede hacer más lenta una reacción, pero no impide que los iones formen un sólido si se puede formar. Estos iones no tienen ninguna combinación insoluble."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "All ions remain dissolved and unchanged. The complete ionic equation cancels entirely, leaving no net ionic equation.",
         "es": "Todos los iones permanecen disueltos y sin cambios. La ecuación iónica completa se cancela por completo y no queda una ecuación iónica neta."
@@ -719,6 +944,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "4 H<sub>2</sub> need only 2 O<sub>2</sub>, so the H<sub>2</sub> runs out first and 1 O<sub>2</sub> is left over.",
+              "es": "4 H<sub>2</sub> solo necesitan 2 O<sub>2</sub>, así que el H<sub>2</sub> se acaba primero y sobra 1 O<sub>2</sub>."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "O<sub>2</sub> is limiting because there are fewer O<sub>2</sub> molecules than H<sub>2</sub> molecules.",
+              "es": "O<sub>2</sub> es el reactivo limitante porque hay menos moléculas de O<sub>2</sub> que de H<sub>2</sub>."
+            },
+            "why": {
+              "en": "The smaller count is not always limiting. Each O<sub>2</sub> needs 2 H<sub>2</sub>, so 3 O<sub>2</sub> would need 6 H<sub>2</sub>, and only 4 are present.",
+              "es": "La cantidad menor no siempre es la limitante. Cada O<sub>2</sub> necesita 2 H<sub>2</sub>, así que 3 O<sub>2</sub> necesitarían 6 H<sub>2</sub>, y solo hay 4."
+            }
+          },
+          {
+            "text": {
+              "en": "All 7 reactant molecules turn into product, so nothing is left over.",
+              "es": "Las 7 moléculas de reactivo se convierten en producto, así que no sobra nada."
+            },
+            "why": {
+              "en": "Reactants do not all become product when the amounts are not in the 2 to 1 ratio of the equation. The extra O<sub>2</sub> stays unreacted.",
+              "es": "Los reactivos no se convierten todos en producto cuando las cantidades no están en la razón de 2 a 1 de la ecuación. El O<sub>2</sub> extra no reacciona."
+            }
+          },
+          {
+            "text": {
+              "en": "Leftover oxygen breaks apart into single O atoms once the H<sub>2</sub> is used up.",
+              "es": "El oxígeno que sobra se separa en átomos de O sueltos cuando se acaba el H<sub>2</sub>."
+            },
+            "why": {
+              "en": "Unreacted O<sub>2</sub> stays as O<sub>2</sub> molecules. A single free O atom would also leave the atoms unbalanced.",
+              "es": "El O<sub>2</sub> que no reacciona sigue como moléculas de O<sub>2</sub>. Un solo átomo de O suelto, además, dejaría los átomos sin balancear."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "H<sub>2</sub> is the limiting reactant. Four H<sub>2</sub> consume two O<sub>2</sub> and make four water molecules. One O<sub>2</sub> remains.",
         "es": "H<sub>2</sub> es el reactivo limitante. Cuatro H<sub>2</sub> consumen dos O<sub>2</sub> y forman cuatro moléculas de agua. Queda un O<sub>2</sub>."
@@ -1284,6 +1554,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "The coefficients 3 and 2 say that every 3 mol of H<sub>2</sub> consumed forms 2 mol of NH<sub>3</sub>.",
+              "es": "Los coeficientes 3 y 2 indican que por cada 3 mol de H<sub>2</sub> que se consumen se forman 2 mol de NH<sub>3</sub>."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "The coefficients give a ratio of grams, so 3 g of H<sub>2</sub> forms 2 g of NH<sub>3</sub>.",
+              "es": "Los coeficientes dan una razón en gramos, así que 3 g de H<sub>2</sub> forman 2 g de NH<sub>3</sub>."
+            },
+            "why": {
+              "en": "Coefficients count moles, not grams. To use grams, first convert them to moles with each substance's molar mass.",
+              "es": "Los coeficientes cuentan moles, no gramos. Para usar gramos, primero conviértelos a moles con la masa molar de cada sustancia."
+            }
+          },
+          {
+            "text": {
+              "en": "The ratio is 1 to 1 because each H<sub>2</sub> molecule ends up in one NH<sub>3</sub> molecule.",
+              "es": "La razón es 1 a 1 porque cada molécula de H<sub>2</sub> termina en una molécula de NH<sub>3</sub>."
+            },
+            "why": {
+              "en": "The H atoms from 3 H<sub>2</sub> spread over 2 NH<sub>3</sub>, so the mole ratio comes from the coefficients, not from matching one molecule to one molecule.",
+              "es": "Los átomos de H de 3 H<sub>2</sub> se reparten en 2 NH<sub>3</sub>, así que la razón molar viene de los coeficientes, no de emparejar una molécula con otra."
+            }
+          },
+          {
+            "text": {
+              "en": "NH<sub>3</sub> has 3 H atoms, so the subscript 3 goes on top of the ratio.",
+              "es": "NH<sub>3</sub> tiene 3 átomos de H, así que el subíndice 3 va arriba en la razón molar."
+            },
+            "why": {
+              "en": "Subscripts count atoms inside one molecule. The mole ratio between two substances comes only from their coefficients.",
+              "es": "Los subíndices cuentan átomos dentro de una molécula. La razón molar entre dos sustancias viene solo de sus coeficientes."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "Stoichiometry uses balanced coefficients as a mole ratio. Put the desired NH<sub>3</sub> in the numerator so mol H<sub>2</sub> cancels.",
         "es": "La estequiometría usa los coeficientes balanceados como razón molar. Coloca NH<sub>3</sub>, la sustancia deseada, en el numerador para cancelar mol de H<sub>2</sub>."
@@ -1632,6 +1947,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "Ca<sup>2+</sup> and CO<sub>3</sub><sup>2−</sup> from the two solutions join as an insoluble solid, while no oxidation number changes and no H<sup>+</sup> moves.",
+              "es": "Ca<sup>2+</sup> y CO<sub>3</sub><sup>2−</sup> de las dos soluciones se unen en un sólido insoluble, mientras que ningún número de oxidación cambia y ningún H<sup>+</sup> se transfiere."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Any reaction in which two compounds swap ions is a precipitation reaction.",
+              "es": "Cualquier reacción en la que dos compuestos intercambian iones es una reacción de precipitación."
+            },
+            "why": {
+              "en": "Swapping ions makes a precipitate only when one new pair is insoluble. HCl and NaOH swap ions too, but they make water, not a solid.",
+              "es": "Intercambiar iones forma un precipitado solo cuando una pareja nueva es insoluble. HCl y NaOH también intercambian iones, pero forman agua, no un sólido."
+            }
+          },
+          {
+            "text": {
+              "en": "Calcium goes from an ion to a solid, so it gains electrons and is reduced.",
+              "es": "El calcio pasa de ion a sólido, así que gana electrones y se reduce."
+            },
+            "why": {
+              "en": "Calcium is still Ca<sup>2+</sup> inside CaCO<sub>3</sub>. Joining a solid does not change an ion's charge or oxidation number.",
+              "es": "El calcio sigue siendo Ca<sup>2+</sup> dentro de CaCO<sub>3</sub>. Unirse a un sólido no cambia la carga ni el número de oxidación de un ion."
+            }
+          },
+          {
+            "text": {
+              "en": "Na<sup>+</sup> and Cl<sup>−</sup> form NaCl, and NaCl is the solid that makes this a precipitation.",
+              "es": "Na<sup>+</sup> y Cl<sup>−</sup> forman NaCl, y NaCl es el sólido que convierte esto en una precipitación."
+            },
+            "why": {
+              "en": "NaCl is soluble and stays as dissolved ions. The solid here is CaCO<sub>3</sub>.",
+              "es": "NaCl es soluble y se queda como iones disueltos. Aquí el sólido es CaCO<sub>3</sub>."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "Dissolved ions combine to form insoluble CaCO<sub>3</sub>. No oxidation numbers change and no proton is transferred.",
         "es": "Los iones disueltos se combinan para formar CaCO<sub>3</sub> insoluble. No cambian números de oxidación ni se transfiere un protón."
@@ -1688,6 +2048,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "HCl gives an H<sup>+</sup> to OH<sup>−</sup>, which accepts it and forms H<sub>2</sub>O, and no electrons move.",
+              "es": "HCl le da un H<sup>+</sup> al OH<sup>−</sup>, que lo acepta y forma H<sub>2</sub>O, y no se transfieren electrones."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Any compound with H is an acid and any compound with OH is a base, so they must neutralize.",
+              "es": "Cualquier compuesto con H es un ácido y cualquier compuesto con OH es una base, así que deben neutralizarse."
+            },
+            "why": {
+              "en": "The formula alone does not decide it. CH<sub>4</sub> has H and is not an acid, and CH<sub>3</sub>OH has OH and is not a base. Here HCl donates H<sup>+</sup> and OH<sup>−</sup> accepts it.",
+              "es": "La fórmula por sí sola no lo decide. CH<sub>4</sub> tiene H y no es un ácido, y CH<sub>3</sub>OH tiene OH y no es una base. Aquí HCl dona H<sup>+</sup> y OH<sup>−</sup> lo acepta."
+            }
+          },
+          {
+            "text": {
+              "en": "Water forms, and any reaction that makes water is an acid-base reaction.",
+              "es": "Se forma agua, y cualquier reacción que forma agua es una reacción ácido-base."
+            },
+            "why": {
+              "en": "Burning methane also makes water, and it is a redox reaction. What makes this one acid-base is the transfer of H<sup>+</sup>.",
+              "es": "La combustión del metano también forma agua, y es una reacción redox. Lo que hace que esta sea ácido-base es la transferencia de H<sup>+</sup>."
+            }
+          },
+          {
+            "text": {
+              "en": "Oxygen in OH<sup>−</sup> takes electrons from the chlorine, so it is a redox reaction.",
+              "es": "El oxígeno del OH<sup>−</sup> le quita electrones al cloro, así que es una reacción redox."
+            },
+            "why": {
+              "en": "No oxidation number changes: H stays +1, O stays −2, Cl stays −1 and Na stays +1.",
+              "es": "Ningún número de oxidación cambia: H sigue en +1, O sigue en −2, Cl sigue en −1 y Na sigue en +1."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "The acid supplies a proton that hydroxide accepts to form water. This is neutralization without electron transfer.",
         "es": "El ácido aporta un protón que el hidróxido acepta para formar agua. Es una neutralización sin transferencia de electrones."
@@ -2044,6 +2449,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "NH<sub>4</sub><sup>+</sup> and NH<sub>3</sub> differ by exactly one H<sup>+</sup>, so one becomes the other by losing or gaining a proton.",
+              "es": "NH<sub>4</sub><sup>+</sup> y NH<sub>3</sub> se diferencian en exactamente un H<sup>+</sup>, así que uno se convierte en el otro al perder o ganar un protón."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "An acid and a base that react together, like HCl and NaOH, form a conjugate pair.",
+              "es": "Un ácido y una base que reaccionan entre sí, como HCl y NaOH, forman un par conjugado."
+            },
+            "why": {
+              "en": "HCl and NaOH are both reactants on the same side. A conjugate pair is one particle before and after it gains or loses a single H<sup>+</sup>.",
+              "es": "HCl y NaOH son reactivos del mismo lado. Un par conjugado es una misma partícula antes y después de ganar o perder un solo H<sup>+</sup>."
+            }
+          },
+          {
+            "text": {
+              "en": "Na<sup>+</sup> and Cl<sup>−</sup> have opposite charges, and opposite charges make a conjugate pair.",
+              "es": "Na<sup>+</sup> y Cl<sup>−</sup> tienen cargas opuestas, y las cargas opuestas forman un par conjugado."
+            },
+            "why": {
+              "en": "Opposite charges attract, but these ions differ by much more than an H<sup>+</sup>. They are different elements, so neither can become the other.",
+              "es": "Las cargas opuestas se atraen, pero estos iones difieren en mucho más que un H<sup>+</sup>. Son elementos distintos, así que ninguno se puede convertir en el otro."
+            }
+          },
+          {
+            "text": {
+              "en": "Both contain nitrogen and hydrogen, and two particles made of the same elements always form a conjugate pair.",
+              "es": "Los dos contienen nitrógeno e hidrógeno, y dos partículas formadas por los mismos elementos siempre forman un par conjugado."
+            },
+            "why": {
+              "en": "Sharing elements is not enough. H<sub>2</sub>O and O<sub>2</sub> both contain O but do not differ by a single H<sup>+</sup>. NH<sub>4</sub><sup>+</sup> and NH<sub>3</sub> differ by exactly one.",
+              "es": "Compartir elementos no basta. H<sub>2</sub>O y O<sub>2</sub> contienen O, pero no se diferencian en un solo H<sup>+</sup>. NH<sub>4</sub><sup>+</sup> y NH<sub>3</sub> se diferencian en exactamente uno."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "NH<sub>4</sub><sup>+</sup> loses one H<sup>+</sup> to give NH<sub>3</sub>. A conjugate acid has one more proton and a charge one unit higher than its base.",
         "es": "NH<sub>4</sub><sup>+</sup> pierde un H<sup>+</sup> para dar NH<sub>3</sub>. Un ácido conjugado tiene un protón más y una carga una unidad mayor que su base."
@@ -2232,6 +2682,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "Zn loses 2 electrons as its oxidation number rises from 0 to +2, and Cu<sup>2+</sup> gains those 2 electrons.",
+              "es": "Zn pierde 2 electrones al subir su número de oxidación de 0 a +2, y Cu<sup>2+</sup> gana esos 2 electrones."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "No oxygen is present, so neither species can really be oxidized or reduced.",
+              "es": "No hay oxígeno, así que ninguna especie se puede oxidar ni reducir en realidad."
+            },
+            "why": {
+              "en": "Oxidation means losing electrons, and it does not need oxygen. Zn goes from 0 to +2 with no O atoms involved.",
+              "es": "Oxidarse significa perder electrones, y no requiere oxígeno. Zn pasa de 0 a +2 sin que participe ningún átomo de O."
+            }
+          },
+          {
+            "text": {
+              "en": "Zn ends with a positive charge, and gaining positive charge means gaining electrons, so Zn is reduced.",
+              "es": "Zn termina con carga positiva, y ganar carga positiva significa ganar electrones, así que Zn se reduce."
+            },
+            "why": {
+              "en": "Electrons are negative. Losing 2 electrons is what makes Zn positive, and losing electrons is oxidation.",
+              "es": "Los electrones son negativos. Perder 2 electrones es lo que hace positivo a Zn, y perder electrones es oxidación."
+            }
+          },
+          {
+            "text": {
+              "en": "Cu<sup>2+</sup> is reduced because its charge gets smaller, which means it lost electrons.",
+              "es": "Cu<sup>2+</sup> se reduce porque su carga disminuye, lo que significa que perdió electrones."
+            },
+            "why": {
+              "en": "The charge does get smaller, but because Cu<sup>2+</sup> gains 2 electrons. Reduction is gaining electrons.",
+              "es": "La carga sí disminuye, pero porque Cu<sup>2+</sup> gana 2 electrones. Reducirse es ganar electrones."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "Zn loses two electrons as its oxidation number rises from 0 to +2. Cu<sup>2+</sup> gains two electrons as its oxidation number falls from +2 to 0.",
         "es": "Zn pierde dos electrones cuando su número de oxidación aumenta de 0 a +2. Cu<sup>2+</sup> gana dos electrones cuando su número de oxidación disminuye de +2 a 0."
@@ -2400,6 +2895,51 @@
         }
       ],
       "answer": 0,
+      "reasons": {
+        "choices": [
+          {
+            "text": {
+              "en": "Reduction is a gain of electrons, and 1 electron changes the charge from +3 to +2, so both sides total +2.",
+              "es": "La reducción es una ganancia de electrones, y 1 electrón cambia la carga de +3 a +2, así que ambos lados suman +2."
+            },
+            "why": {
+              "en": "",
+              "es": ""
+            }
+          },
+          {
+            "text": {
+              "en": "Reduction means losing electrons, so the electron belongs on the product side.",
+              "es": "Reducirse significa perder electrones, así que el electrón va del lado de los productos."
+            },
+            "why": {
+              "en": "Reduction is gaining electrons, so the electron goes on the reactant side. Losing electrons is oxidation.",
+              "es": "Reducirse es ganar electrones, así que el electrón va del lado de los reactivos. Perder electrones es oxidación."
+            }
+          },
+          {
+            "text": {
+              "en": "Each iron ion takes as many electrons as its final charge, so Fe<sup>2+</sup> takes 2.",
+              "es": "Cada ion de hierro toma tantos electrones como su carga final, así que Fe<sup>2+</sup> toma 2."
+            },
+            "why": {
+              "en": "Count the change, not the final charge. Going from +3 to +2 is a change of 1, so 1 electron balances the charge.",
+              "es": "Cuenta el cambio, no la carga final. Pasar de +3 a +2 es un cambio de 1, así que 1 electrón balancea la carga."
+            }
+          },
+          {
+            "text": {
+              "en": "Only the atoms need to balance, and there is 1 Fe on each side.",
+              "es": "Solo los átomos tienen que estar balanceados, y hay 1 Fe de cada lado."
+            },
+            "why": {
+              "en": "Atoms balance in several of the choices. A half-reaction also needs the charge to balance, which is why exactly 1 electron is added on the left.",
+              "es": "Los átomos están balanceados en varias de las opciones. Una semirreacción también necesita que la carga esté balanceada, y por eso se agrega exactamente 1 electrón a la izquierda."
+            }
+          }
+        ],
+        "answer": 0
+      },
       "explanation": {
         "en": "Reduction is electron gain. The charge sum on the left is +3 − 1 = +2, matching Fe<sup>2+</sup> on the right.",
         "es": "La reducción es ganancia de electrones. La suma de cargas a la izquierda es +3 − 1 = +2, igual a Fe<sup>2+</sup> a la derecha."
@@ -2530,6 +3070,7 @@
       "No timer. Use scratch paper and a calculator. All the atomic masses you need are below.": "Sin límite de tiempo. Usa papel y calculadora. Todas las masas atómicas que necesitas están abajo.",
       "Select one answer, or enter a number and choose its unit. For a count, choose count; for a ratio, choose no units.": "Selecciona una respuesta o escribe un número y elige su unidad. Para un conteo, elige cantidad; para una relación, elige sin unidades.",
       "Submit once per question. Read the explanation, then continue. Your score counts correct answers; a significant figure note does not remove a point.": "Envía una respuesta por pregunta. Lee la explicación y continúa. Tu puntaje cuenta las respuestas correctas; una nota sobre cifras significativas no quita un punto.",
+      "Some multiple-choice questions then ask Why? Pick the reason for your answer before you see the result. Your score counts the answer; the results show how many reasons were right too.": "Algunas preguntas de opción múltiple después preguntan ¿Por qué? Elige la razón de tu respuesta antes de ver el resultado. Tu puntaje cuenta la respuesta; los resultados también muestran cuántas razones fueron correctas.",
       "At the end, Try again shuffles the questions and answer choices, Practice my misses repeats only the questions you missed, and Choose a topic goes back to the topic cards.": "Al terminar, Intentar de nuevo cambia el orden de las preguntas y las opciones, Practicar mis errores repite solo las preguntas que fallaste y Elegir un tema regresa a las tarjetas de temas.",
       "Reference": "Consulta",
       "Atomic masses (g/mol)": "Masas atómicas (g/mol)",
