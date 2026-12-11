@@ -4,7 +4,9 @@
 // (an award of either kind), colegiatura, cuotas, vivienda, Programa Federal de Estudio y Trabajo at first use, then estudio y
 // trabajo, calculadora de precio neto, oferta de ayuda. New terms (ayuda gratuita, renovable, de una sola vez, becas
 // externas, ayuda institucional, libros y materiales) are recorded with their sources in the Style Kit glossary.
-// Amounts are US dollars written $21,500 in both languages (the Style Kit keeps the decimal point).
+// Amounts are US dollars written $21,500 in both languages (the Style Kit keeps the decimal point). The published-costs
+// terms of 1.1.0 (costos publicados, del distrito, residente de Illinois, vivir en el campus, hora crédito, cargos de los
+// préstamos federales) are in the Style Kit glossary (v1.124).
 (function () {
   "use strict";
   var root = document.querySelector('[data-zsa-activity="sticker-price-vs-your-price"]');
@@ -27,8 +29,8 @@
     "Email": "Correo electrónico",
     "Link copied.": "Enlace copiado.",
     "Link selected. Copy it with Ctrl+C or Command+C.": "Enlace seleccionado. Cópialo con Ctrl+C o Comando+C.",
-    "The page starts with three made-up colleges so you can see how it works. Press Start blank to enter your own, or change the example.": "La página empieza con tres universidades inventadas para que veas cómo funciona. Presiona Empezar en blanco para escribir las tuyas, o cambia el ejemplo.",
-    "Choose a college tab. Type its yearly costs, then its grants and scholarships from the aid offer or the Net Price Calculator.": "Elige la pestaña de una universidad. Escribe sus costos por año y luego sus becas y subvenciones, de la oferta de ayuda o de la calculadora de precio neto.",
+    "The page starts with three made-up colleges so you can see how it works. Press Start with real colleges to see four Illinois colleges' published costs, or Start blank to enter your own.": "La página empieza con tres universidades inventadas para que veas cómo funciona. Presiona Empezar con universidades reales para ver los costos publicados de cuatro universidades de Illinois, o Empezar en blanco para escribir las tuyas.",
+    "Choose a college tab. Type its yearly costs, or fill them in from a real college's published costs. Then type its grants and scholarships from the aid offer or the Net Price Calculator. When your aid offer comes, use its numbers.": "Elige la pestaña de una universidad. Escribe sus costos por año o llénalos con los costos publicados de una universidad real. Luego escribe sus becas y subvenciones, de la oferta de ayuda o de la calculadora de precio neto. Cuando llegue tu oferta de ayuda, usa sus cifras.",
     "Mark each award as renewable (every year) or one-time (first year only).": "Marca cada ayuda como renovable (cada año) o de una sola vez (solo el primer año).",
     "Type any loans and work-study too. They are shown apart, because they do not lower the price.": "Escribe también los préstamos y el dinero del Programa Federal de Estudio y Trabajo. Se muestran aparte, porque no bajan el precio.",
     "Compare the net prices and four-year estimates at the top. Change the yearly cost increase to see how the four-year estimate changes.": "Compara arriba los precios netos y las estimaciones de cuatro años. Cambia el aumento anual de los costos para ver cómo cambia la estimación de cuatro años.",
@@ -126,6 +128,30 @@
     "Undo": "Deshacer",
     "The example is back. Your numbers were cleared.": "Volvió el ejemplo. Se borraron tus cifras.",
     "Started blank. The colleges were cleared.": "Empezaste en blanco. Se borraron las universidades.",
+    // Real colleges' published costs (1.1.0). College names stay in English (proper names). Terms in the Style Kit glossary.
+    "Start with real colleges": "Empezar con universidades reales",
+    "Started with {n} real colleges' published costs. Your numbers were cleared.": "Empezaste con los costos publicados de {n} universidades reales. Se borraron tus cifras.",
+    "Start from a real college's published costs": "Empieza con los costos publicados de una universidad real",
+    "Choose a college": "Elige una universidad",
+    "Fill in costs": "Llenar los costos",
+    "Fills in only the costs, from the college's own {year} cost of attendance. Your aid, loans and work-study stay.": "Solo llena los costos, con el costo de asistencia {year} que publica la universidad. Tu ayuda, tus préstamos y tu estudio y trabajo no cambian.",
+    "Choose a college first.": "Primero elige una universidad.",
+    "Filled in the published costs for {name}.": "Se llenaron los costos publicados de {name}.",
+    "These are {name}'s published {year} costs.": "Estos son los costos publicados de {name} para {year}.",
+    "Started from {name}'s published {year} costs, then changed.": "Empezaste con los costos publicados de {name} para {year} y luego los cambiaste.",
+    "For an in-district student living with family.": "Para un estudiante del distrito que vive con su familia.",
+    "For an Illinois resident living on campus.": "Para un estudiante residente de Illinois que vive en el campus.",
+    "Checked {date}.": "Revisado el {date}.",
+    "Tuition and fees are worked out from the college's rates per credit hour, for 30 credit hours a year.": "La colegiatura y las cuotas se calcularon con las tarifas por hora crédito de la universidad, para 30 horas crédito al año.",
+    "The college gives housing and food as one amount, so it is all under Housing and Food is $0.": "La universidad da la vivienda y la comida en una sola cantidad, así que todo va en Vivienda y Comida queda en $0.",
+    "The college counts transportation in its other expenses, so Personal expenses includes it and Transportation is $0.": "La universidad cuenta el transporte dentro de sus otros gastos, así que Gastos personales lo incluye y Transporte queda en $0.",
+    "Some programs, such as engineering or nursing, cost more.": "Algunos programas, como ingeniería o enfermería, cuestan más.",
+    "Left out: federal loan fees ({amount}), which you pay only if you borrow.": "No se incluyen los cargos de los préstamos federales ({amount}), que pagas solo si pides un préstamo.",
+    "When your aid offer comes, use its numbers instead.": "Cuando llegue tu oferta de ayuda, usa sus cifras.",
+    "Source:": "Fuente:",
+    "{name} cost of attendance": "Costo de asistencia de {name}",
+    "Published {year} costs, checked {date}.": "Costos publicados para {year}, revisados el {date}.",
+    "Started from published {year} costs, then changed.": "Empezó con los costos publicados para {year} y luego se cambiaron.",
     "Type a dollar amount, like 12,500.": "Escribe una cantidad en dólares, como 12,500.",
     "Amounts cannot be negative.": "Las cantidades no pueden ser negativas.",
     "That is more than $1,000,000. Check the amount.": "Es más de $1,000,000. Revisa la cantidad.",

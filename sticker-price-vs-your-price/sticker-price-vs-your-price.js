@@ -63,6 +63,21 @@
   var ERROR = {invalid: "Type a dollar amount, like 12,500.", negative: "Amounts cannot be negative.",
     large: "That is more than $1,000,000. Check the amount."};
   var RATE_ERROR = {invalid: "Type a percent, like 3.", large: "Use a number from 0 to 15."};
+  // Real colleges' published costs (model.PUBLISHED): who the college priced, and what its page shows about the numbers.
+  var WHO = {"district-family": "For an in-district student living with family.", "resident-campus": "For an Illinois resident living on campus."};
+  var NOTE = {
+    perCredit: "Tuition and fees are worked out from the college's rates per credit hour, for 30 credit hours a year.",
+    housingFood: "The college gives housing and food as one amount, so it is all under Housing and Food is $0.",
+    otherInPersonal: "The college counts transportation in its other expenses, so Personal expenses includes it and Transportation is $0.",
+    programs: "Some programs, such as engineering or nursing, cost more."
+  };
+  var MONTHS = {en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]};
+  // "2026-12-11" as December 11, 2026 or 11 de diciembre de 2026.
+  function dateText(iso) {
+    var p = iso.split("-"), month = MONTHS[lang()][Number(p[1]) - 1], day = Number(p[2]);
+    return lang() === "es" ? day + " de " + month + " de " + p[0] : month + " " + day + ", " + p[0];
+  }
 
   // ---------- State: only in memory ----------
   // rate is the last yearly increase that could be read; while rateRaw holds text that cannot be read, the four-year
@@ -228,11 +243,13 @@
     mini.id = "zsa-spy-mini";
     panel.appendChild(mini);
     renderMini();
+    panel.appendChild(publishedBlock(c));
 
     // Costs
     var costs = node("fieldset", "zsa-spy-group");
     costs.appendChild(node("legend", "", t("Sticker price: costs per year")));
     costs.appendChild(node("p", "zsa-spy-hint", t("Use the college's cost of attendance. If a cost is missing from the offer, add your own estimate so the colleges compare fairly.")));
+    if (c.source && model.publishedInfo(c.source)) costs.appendChild(sourceNote(c));
     var grid = node("div", "zsa-spy-grid");
     model.COSTS.forEach(function (k) { grid.appendChild(field("cost-" + k, t(COST_LABEL[k]), c.costs[k], c.raw["cost-" + k])); });
     costs.appendChild(grid);
@@ -267,6 +284,105 @@
       update(true);
     });
     panel.appendChild(remove);
+  }
+
+  // ---------- Real colleges' published costs ----------
+  function publishedBlock(c) {
+    var box = node("div", "zsa-spy-published");
+    var wrap = node("div", "zsa-spy-field");
+    var label = node("label", "", t("Start from a real college's published costs"));
+    label.htmlFor = "zsa-spy-pick";
+    wrap.appendChild(label);
+    var row = node("div", "zsa-spy-pickrow");
+    var pick = node("select");
+    pick.id = "zsa-spy-pick";
+    var none = node("option", "", t("Choose a college"));
+    none.value = "";
+    pick.appendChild(none);
+    model.PUBLISHED.forEach(function (p) {
+      var opt = node("option", "", p.name);
+      opt.value = p.key;
+      pick.appendChild(opt);
+    });
+    pick.value = c.source && model.publishedInfo(c.source) ? c.source : "";
+    row.appendChild(pick);
+    var fillButton = node("button", "zsa-btn", t("Fill in costs"));
+    fillButton.type = "button";
+    fillButton.id = "zsa-spy-fill";
+    row.appendChild(fillButton);
+    wrap.appendChild(row);
+    var hint = node("p", "zsa-spy-hint", t("Fills in only the costs, from the college's own {year} cost of attendance. Your aid, loans and work-study stay.",
+      {year: model.PUBLISHED[0].year}));
+    hint.id = "zsa-spy-pick-hint";
+    wrap.appendChild(hint);
+    var error = node("p", "zsa-spy-error");
+    error.id = "zsa-spy-pick-error";
+    error.hidden = true;
+    wrap.appendChild(error);
+    pick.setAttribute("aria-describedby", hint.id);
+    pick.addEventListener("change", function () { error.hidden = true; pick.removeAttribute("aria-invalid"); pick.setAttribute("aria-describedby", hint.id); });
+    fillButton.addEventListener("click", function () {
+      if (!pick.value) {
+        error.textContent = t("Choose a college first.");
+        error.hidden = false;
+        pick.setAttribute("aria-invalid", "true");
+        pick.setAttribute("aria-describedby", hint.id + " " + error.id);
+        pick.focus();
+        return;
+      }
+      fillPublished(pick.value);
+    });
+    box.appendChild(wrap);
+    return box;
+  }
+  // A college keeps the name the student typed; a blank, example or other real college's name becomes the real one.
+  function renameable(name) {
+    var n = name.trim();
+    if (!n) return true;
+    var english = exampleStrings();
+    for (var k = 0; k < english.length; k++) if (n === english[k] || n === copy.es[english[k]]) return true;
+    return model.PUBLISHED.some(function (p) { return p.name === n; });
+  }
+  function fillPublished(key) {
+    var p = model.publishedInfo(key), c = colleges[current], fresh = model.published(key);
+    if (!p) return;
+    remember(t("Filled in the published costs for {name}.", {name: p.name}));
+    model.COSTS.forEach(function (k) { c.costs[k] = fresh.costs[k]; delete c.raw["cost-" + k]; });
+    if (renameable(c.name)) c.name = p.name;
+    c.source = key;
+    c.edited = false;
+    renderTabs();
+    renderPanel();
+    update(true);
+    $("fill").focus();
+  }
+  function sourceText(c) {
+    var p = model.publishedInfo(c.source);
+    var first = c.edited
+      ? t("Started from {name}'s published {year} costs, then changed.", {name: p.name, year: p.year})
+      : t("These are {name}'s published {year} costs.", {name: p.name, year: p.year});
+    return first + " " + t(WHO[p.who]) + " " + t("Checked {date}.", {date: dateText(p.checked)});
+  }
+  function sourceNote(c) {
+    var p = model.publishedInfo(c.source);
+    var box = node("div", "zsa-spy-source");
+    var text = node("p", "", sourceText(c));
+    text.id = "zsa-spy-source-text";
+    box.appendChild(text);
+    var list = node("ul");
+    p.notes.forEach(function (n) { list.appendChild(node("li", "", t(NOTE[n]))); });
+    if (p.loanFees) list.appendChild(node("li", "", t("Left out: federal loan fees ({amount}), which you pay only if you borrow.", {amount: money(p.loanFees)})));
+    list.appendChild(node("li", "", t("When your aid offer comes, use its numbers instead.")));
+    box.appendChild(list);
+    var where = node("p");
+    var link = node("a", "", t("{name} cost of attendance", {name: p.name}));
+    link.href = p.source;
+    link.setAttribute("data-zsa-spy-external", "");
+    where.appendChild(document.createTextNode(t("Source:") + " "));
+    where.appendChild(link);
+    box.appendChild(where);
+    externalNote(link);
+    return box;
   }
 
   function groupBlock(c, g) {
@@ -358,6 +474,11 @@
     if (!spot) return;
     if (read.error) { c.raw[key] = e.target.value; spot.obj[spot.prop] = 0; }
     else { delete c.raw[key]; spot.obj[spot.prop] = read.value; }
+    if (key.indexOf("cost-") === 0 && c.source && !c.edited) {
+      c.edited = true;
+      var sourceLine = $("source-text");
+      if (sourceLine) sourceLine.textContent = sourceText(c);
+    }
     showError(e.target, read.error);
     update(false);
   });
@@ -410,6 +531,13 @@
     remember(t("The example is back. Your numbers were cleared."));
     loadExample();
     rate = model.DEFAULT_RATE; rateRaw = null; rateInput.value = String(rate); showError(rateInput, null);
+    select(0, false);
+    update(true);
+    $("undo-button").focus();
+  });
+  $("real").addEventListener("click", function () {
+    remember(t("Started with {n} real colleges' published costs. Your numbers were cleared.", {n: model.PUBLISHED.length}));
+    colleges = prepare(model.PUBLISHED.map(function (p) { return model.published(p.key); }));
     select(0, false);
     update(true);
     $("undo-button").focus();
@@ -525,6 +653,10 @@
       card.appendChild(dl);
       if (s.oneTime > 0) card.appendChild(node("p", "zsa-spy-note", t("Includes {amount} of one-time aid that does not come back after year 1.", {amount: money(s.oneTime)})));
       if (s.overCovered) card.appendChild(node("p", "zsa-spy-note", t("Gift aid is more than the sticker price. Ask the college how it handles the extra.")));
+      var p = colleges[i].source && model.publishedInfo(colleges[i].source);
+      if (p) card.appendChild(node("p", "zsa-spy-note", colleges[i].edited
+        ? t("Started from published {year} costs, then changed.", {year: p.year})
+        : t("Published {year} costs, checked {date}.", {year: p.year, date: dateText(p.checked)})));
       if (s.fourNet !== null) card.appendChild(yearTable(s, i));
       list.appendChild(card);
     });
