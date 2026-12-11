@@ -250,6 +250,11 @@ const reasonWords = {
     good:"Todas tus respuestas correctas también tuvieron la razón correcta.", badge:"Razón incorrecta", total:"5 de 6 correctas (83%).", allTotal:"2 de 2 correctas (100%)."}
 };
 const strip = text => text.replace(/<\/?su[bp]>/g, "");
+// The accessible name the engine gives a line of chemistry: each word with a subscript, charge or arrow is an image named
+// by its spoken form ("H sub 2 O"), and the rest is plain text, as chemistry() builds it in shared/zsa-practice.js.
+const M = require("../../shared/zsa-practice-model.js");
+const accessibleName = (text, lang) => (String(text).match(/(?:<su[bp]>[^<]*<\/su[bp]>|\S)+|\s+/g) || [])
+  .map(word => M.spoken(word, lang) || strip(word)).join("").replace(/\s+/g, " ").trim();
 
 for (const lang of ["en", "es"]) {
   test("reason step: locks the answer, asks why, scores the answer, and reviews a right answer with a wrong reason in " + lang, async ({page, problems}) => {
@@ -277,7 +282,7 @@ for (const lang of ["en", "es"]) {
       const radios = el(page, "reason").locator('input[type="radio"]');
       await expect(radios).toHaveCount(4);
       await expect(radios.first()).toBeFocused();
-      for (let r = 0; r < 4; r++) await expect(el(page, "reason").locator('input[value="' + r + '"]')).toHaveAccessibleName(strip(q.reasons.choices[r].text[lang]));
+      for (let r = 0; r < 4; r++) await expect(el(page, "reason").locator('input[value="' + r + '"]')).toHaveAccessibleName(accessibleName(q.reasons.choices[r].text[lang], lang));
       // No verdict yet: the pip for this question is still current.
       expect(await el(page, "progress").locator(":scope > *").nth(i).getAttribute("data-state")).toBe("current");
       await el(page, "check").click();
