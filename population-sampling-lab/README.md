@@ -32,7 +32,25 @@ Each catch advances by clicks: catch the first batch, tag and release them (fish
 
 `?seed=NUMBER` normalizes finite numeric values to unsigned 32-bit integers, including zero. Missing, blank and nonnumeric seeds use one `crypto.getRandomValues` draw per visit. That visit seed supplies all model operations. No seed or settings appear in Share. English is the default. `?lang=es` selects Mexican Spanish. Before the ladybug tab is opened, the Population Sampling language controls start a fresh visit.
 
-See TEACHER_NOTES.md for pure Node signatures, stream assignments, reproducible keys for seeds 1 to 6, comparison caveats and worksheet numbering. Model functions have no mutable shared random state.
+Model functions have no mutable shared random state. TEACHER_NOTES.md has the guided teacher path, comparison caveats and worksheet numbering; the reproducible keys are kept out of this public repository.
+
+### Pure model API
+
+`const m = require("./population-sampling-lab/model.js");`
+
+| Function | Result |
+| --- | --- |
+| `seed(value)` | Unsigned 32-bit integer for finite numeric input, otherwise null. |
+| `random(seed, stream=0, index=0)` | New independent deterministic generator returning values from zero inclusive to one exclusive. |
+| `meadow(seed)` | `{total, clusters, counts, plants}`. Plants have x, y in meters and cell index 0 to 99. |
+| `pond(seed)` | Fixed true fish population for the visit. |
+| `randomQuadrat(seed, usedCellIndices, index=0)` | Uniform unused cell, or null if all 100 have been used. Does not mutate used cells. |
+| `quadratEstimate(counts)` | Mean count times 100, or null for no counts. |
+| `estimate(M, C, R)` | Rounded mark and recapture estimate, or null for R zero. |
+| `percentError(guess, truth)` | Absolute whole percent error, or null for an undefined guess. |
+| `capture(seed, {M=20, C=20, trial=0, condition="off", stream=0})` | `{M,C,R,first,marked,second,estimate,condition,trial}`. Fish IDs are zero-based. Choices are 20, 30 or 40. Conditions are off, wear, avoid. |
+
+Pass normalized seeds to model operations. The browser takes one cryptographic seed only if the query has no valid seed. Streams 1, 2 and 3 isolate meadow, pond and quadrat locations. Capture uses streams 10+stream, 30+stream and 50+stream for the first catch, mark survival and second catch. Trial indices start at zero within each series. Investigation 2 uses stream 0; Investigation 3 uses stream 100. Off and on comparisons share first catches and random numbers, while mark survival or weights change the result.
 
 ## Links and embedding
 

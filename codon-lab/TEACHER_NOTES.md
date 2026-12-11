@@ -2,18 +2,9 @@
 
 Open any gene with `https://activities.zornscience.org/codon-lab/?seed=SEED&level=LEVEL` (add `&lang=es` for Spanish). The gene number on the page and in Copy my data is the seed. These genes are fixed by version 1.0.0 of the generator; a later version may give different genes for the same seed.
 
-## Genes to try
+## Answer keys
 
-Bases are numbered 1 to 18 on the coding strand. "Changed" is the number of amino acids students should predict.
-
-| Level | Seed | Coding strand | Chain | Examples (change: new chain, changed, glow) |
-| --- | --- | --- | --- | --- |
-| 1 | 21 | ATG GAG ATC GTG CCT TAG | Met-Glu-Ile-Val-Pro | Silent: base 6 G to A (same chain, 0, bright). Missense: base 4 G to A (Met-Lys-Ile-Val-Pro, 1, dim). Nonsense: base 4 G to T (Met, 4, none) |
-| 1 | 5 | ATG TAT CGT TTA CCC TGA | Met-Tyr-Arg-Leu-Pro | Silent: base 6 T to C. Missense: base 4 T to A (Asn for Tyr). Nonsense: base 6 T to A (TAT to TAA, Met only). Stop lost: base 16 T to C (one extra amino acid, dim) |
-| 2 | 8 | ATG GCG GAT TGG CTA TAG | Met-Ala-Asp-Trp-Leu | Frameshift with an early stop: insert T after base 6 (Met-Ala, 3, none). In-frame: insert AAA after base 3 (Met-Lys-Ala-Asp-Trp-Leu, 1, dim). In-frame deletion: delete bases 4 to 6 (Met-Asp-Trp-Leu, 1, dim) |
-| 2 | 44 | ATG AAG ATT ACC GTC TGA | Met-Lys-Ile-Thr-Val | Frameshift: insert T after base 3 (Met, then UAA: 4, none). Deleting base 18 keeps every amino acid but loses the stop codon (frameshift, 0, dim) |
-| 3 | 15 | ATG GCG ATT TGT CCT TAA | Met-Ala-Ile-Cys-Pro | Cards: Make the critter glow dimly (base 4 G to A), Shift the reading frame so the chain ends early (insert A after base 10: Met-Ala-Ile), Make a missense mutation (base 4 G to A) |
-| 3 | 31 | ATG TGT GCT TGG GTG TGA | Met-Cys-Ala-Trp-Val | Cards: Make the chain longer (base 16 T to A: stop lost), Make a missense mutation (base 4 T to A), Add one amino acid without shifting the reading frame (insert three bases between two codons) |
+The answer keys for this lab (worked worksheet runs, Lab check answers and other runs to try) are kept out of this public repository so students cannot look them up. Teachers can request them through https://zornscience.org/contact/.
 
 ## Classroom notes
 

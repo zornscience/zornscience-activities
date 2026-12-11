@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../photoelectric-lab/model.js");
 const data = require("../../photoelectric-lab/data.js");
 const lc = require("../../photoelectric-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -102,20 +103,20 @@ test("photoelectric: over 4,000 seeds every run is a fair one", () => {
   assert.deepEqual(m.identify(m.generate(1234), "na"), {ok: false, nu0: m.nu0("na")});
 });
 
-test("photoelectric: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("photoelectric-lab/TEACHER_NOTES.md");
+test("photoelectric: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("photoelectric-lab");
   for (const s of ["Metal X is cesium, part 3 uses 410 nm and the long wavelength is 690 nm", "| Bright red, 650 nm, brightness 5 | 0 | no electrons |",
     "| Dim violet, 400 nm, brightness 1 | 200 | low |", "| Bright violet, 400 nm, brightness 5 | 1000 | low |",
     "| 579 nm in meters | 5.79 × 10⁻⁷ m | 5.79 × 10⁻⁹, 5.79 × 10⁻¹¹, 5.79 × 10¹¹ m |",
     "| ν₀ = c ÷ λ | 5.18 × 10¹⁴ s⁻¹ | 1.93 × 10⁻¹⁵ (λ ÷ c), 1.74 × 10² (c × λ), 5.18 × 10⁵ s⁻¹ (λ in nm) |",
     "| ν = c ÷ λ | 7.31 × 10¹⁴ s⁻¹ | 1.37 × 10⁻¹⁵, 1.23 × 10², 7.31 × 10⁵ s⁻¹ |",
     "| hν | 4.84 × 10⁻¹⁹ J | 9.06 × 10⁻⁴⁹ (h ÷ ν), 2.72 × 10⁻⁴⁰ (h × λ), 4.84 × 10⁻²⁸ J (from nm) |",
-    "1.41 × 10⁻¹⁹ J (ν − ν₀ = 2.13 × 10¹⁴ s⁻¹)", "ν = 4.34 × 10¹⁴ s⁻¹ is below ν₀"]) assert.ok(notes.includes(s), s);
+    "1.41 × 10⁻¹⁹ J (ν − ν₀ = 2.13 × 10¹⁴ s⁻¹)", "ν = 4.34 × 10¹⁴ s⁻¹ is below ν₀"]) assert.ok(keyHas(notes, s), s);
   for (const [seed, row] of [[4, "| 4 | Calcium | 432 nm | 310 nm | 1.81 × 10⁻¹⁹ J | 480 nm |"], [42, "| 42 | Barium | 492 nm | 350 nm | 1.64 × 10⁻¹⁹ J | 600 nm |"],
     [2026, "| 2026 | Sodium | 525 nm | 340 nm | 2.06 × 10⁻¹⁹ J | 610 nm |"]]) {
     const r = m.generate(seed);
     assert.ok(row.includes(" " + r.test + " nm") && row.includes(" " + r.long + " nm") && row.includes(m.kinetic(r.metal, r.test).text.right), String(seed));
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
 });
 

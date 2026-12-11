@@ -8,6 +8,7 @@ const m = require("../../molar-volume-lab/model.js");
 const data = require("../../molar-volume-lab/data.js");
 const lc = require("../../molar-volume-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("molar-volume-lab/lab.js");
 const ID = 51, EXAMPLE = "MVLC-0378-SG02-2M01-0K0H-7";
@@ -23,7 +24,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("molar-volume-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("MVLC values match TEACHER_NOTES.md", () => {
+test("MVLC values match the answer key", () => {
   assert.deepEqual(labels("moles"), {right: "0.00146 mol", h2: "0.0176 mol", times: "0.863 mol", double: "0.00292 mol"});
   assert.deepEqual(labels("pressure"), {right: "731.3 mmHg", barometer: "750.0 mmHg", added: "768.7 mmHg", standard: "741.3 mmHg"});
   assert.deepEqual(labels("stp"), {right: "32.9 mL", noVapor: "33.7 mL", celsius: "460.3 mL", flipped: "38.1 mL"});
@@ -31,10 +32,10 @@ test("MVLC values match TEACHER_NOTES.md", () => {
   assert.equal(resolved("pressure").explanation, "The gas is hydrogen plus water vapor. 750 mmHg − 18.7 mmHg (the water vapor pressure at 21 °C) = 731.3 mmHg.");
   assert.equal(resolved("stp").explanation, "21 °C + 273 = 294 K. 36.8 mL × (731.3 mmHg ÷ 760 mmHg) × (273 K ÷ 294 K) = 32.9 mL.");
   assert.match(resolved("bubble").question, /comes out about 23\.8 L\/mol instead of 22\.4 L\/mol/);
-  const notes = read("molar-volume-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("molar-volume-lab");
   for (const s of ["0.00146 mol (0.0355 g ÷ 24.31 g/mol)", "731.3 mmHg (750 − 18.7)", "32.9 mL (36.8 × 731.3/760 × 273/294)",
     "22.5 L/mol (0.0329 L ÷ 0.00146 mol)", "molar volume about 23.8 L/mol", "0.0176, 0.863, 0.00292 mol", "750.0, 768.7, 741.3 mmHg",
-    "33.7, 460.3, 38.1 mL", "25.2, 22534, 0.0444 L/mol"]) assert.ok(notes.includes(s), s);
+    "33.7, 460.3, 38.1 mL", "25.2, 22534, 0.0444 L/mol"]) assert.ok(keyHas(notes, s), s);
 });
 
 // The readings of the run worked out here with the constants written out, not with the model's own results().

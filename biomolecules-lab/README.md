@@ -23,7 +23,7 @@ The parts can be opened in any order. Answers are chosen, never typed. A Lab che
 | `lab.js` | The run bar, the key terms bar, the five-part track, the bench drawings (test tube rack, hot-water bath, brown paper, spot plate), the results tables, the worked examples, the predictions, the mystery food checks and Copy my data. Answers the Lab check's `zsa-bm:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-bm-`. |
-| `TEACHER_NOTES.md` | The known samples and their colors, the worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
@@ -43,7 +43,7 @@ Each run (`?seed=NUMBER`, normalized to an unsigned 32-bit integer; without one,
 
 ## Lab check
 
-`?check=1` opens run 2026 and a Lab check panel with five questions below Copy my data: why water is tested, which color shows the most sugar, why starch stays blue in the sugar test, the nutrients in Mystery food A and which food Mystery food B could be. Set up the lab opens the question's part (and mystery food) without running a row or filling in anything. Finishing all five gives a completion code with the prefix BMLC (registry id 53, for example `BMLC-02R2-SG02-2MG1-0N0S-2`: 4 of 5 right on the first try, question 4 shown, December 5, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 and a Lab check panel with five questions below Copy my data: why water is tested, which color shows the most sugar, why starch stays blue in the sugar test, the nutrients in Mystery food A and which food Mystery food B could be. Set up the lab opens the question's part (and mystery food) without running a row or filling in anything. Finishing all five gives a completion code with the prefix BMLC (registry id 53, for example `BMLC-02R2-SG02-2MG1-0N0S-2`: 4 of 5 right on the first try, question 4 shown, December 5, 2026) to paste into Google Classroom. The answers are kept out of this public repository (`TEACHER_NOTES.md` says how teachers can get them), and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 

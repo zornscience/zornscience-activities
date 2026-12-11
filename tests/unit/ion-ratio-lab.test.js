@@ -8,6 +8,7 @@ const path = require("node:path");
 const m = require("../../ion-ratio-lab/model.js");
 const data = require("../../ion-ratio-lab/data.js");
 const lc = require("../../ion-ratio-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -86,16 +87,16 @@ test("ion ratio: every round has six different compounds, each ratio shape, no m
   }
 });
 
-test("ion ratio: the worksheet run (seed 1234) and the Lab check run (2026) match TEACHER_NOTES.md", () => {
-  const notes = read("ion-ratio-lab/TEACHER_NOTES.md");
+test("ion ratio: the worksheet run (seed 1234) and the Lab check run (2026) match the answer key", () => {
+  const notes = teacherKey("ion-ratio-lab");
   assert.deepEqual(m.generate(1234).round.map(m.answer), ["MgBr₂", "KF", "Li₃P", "CaI₂", "Na₃P", "Ca₃P₂"]);
   m.generate(1234).round.forEach((p, i) => {
     const r = m.ratio(p);
-    assert.ok(notes.includes("| " + (i + 1) + " | ") && notes.includes("| " + m.answer(p) + " | " + m.chargeCheck(p, r.m, r.x) + " |"), p);
+    assert.ok(keyHas(notes, "| " + (i + 1) + " | ") && keyHas(notes, "| " + m.answer(p) + " | " + m.chargeCheck(p, r.m, r.x) + " |"), p);
   });
   assert.deepEqual(m.generate(2026).round.map(m.answer), ["Ca₃P₂", "CaS", "MgF₂", "Li₂S", "KI", "AlI₃"]);
-  assert.ok(notes.includes("(Ca₃P₂, CaS, MgF₂, Li₂S, KI, AlI₃)"));
-  for (const pair of m.ELECTRON_PAIRS.concat(m.CUTOUT_PAIRS)) assert.ok(notes.includes("| " + m.answer(pair) + " | "), pair);
+  assert.ok(keyHas(notes, "(Ca₃P₂, CaS, MgF₂, Li₂S, KI, AlI₃)"));
+  for (const pair of m.ELECTRON_PAIRS.concat(m.CUTOUT_PAIRS)) assert.ok(keyHas(notes, "| " + m.answer(pair) + " | "), pair);
 });
 
 test("ion ratio: seeds repeat exactly and the model uses no randomness of its own", () => {

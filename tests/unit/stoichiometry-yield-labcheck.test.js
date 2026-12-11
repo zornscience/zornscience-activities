@@ -8,6 +8,7 @@ const m = require("../../stoichiometry-yield-lab/model.js");
 const data = require("../../stoichiometry-yield-lab/data.js");
 const lc = require("../../stoichiometry-yield-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("stoichiometry-yield-lab/lab.js");
 const check = data.check, en = s => s, es = s => Object.hasOwn(data.copy.es, s) ? data.copy.es[s] : s;
@@ -22,7 +23,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("stoichiometry-yield-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("SYLC values match TEACHER_NOTES.md", () => {
+test("SYLC values match the answer key", () => {
   assert.equal(labels("limiting").right, "Aluminum. It can make only 0.0123 mol of copper, less than the 0.0172 mol the copper(II) chloride can make.");
   assert.equal(labels("limiting").mass, "Aluminum, because its mass (0.221 g) is smaller than the mass of the copper(II) chloride (2.308 g).");
   assert.deepEqual(labels("theoretical"), {right: "0.781 g", excess: "1.091 g", molar: "1.652 g", same: "0.221 g"});
@@ -31,10 +32,10 @@ test("SYLC values match TEACHER_NOTES.md", () => {
   assert.match(resolved("wet").question, /comes out 110\.4%/);
   assert.match(resolved("wet").explanation, /this run gives 91\.1%/);
   assert.match(resolved("evidence").explanation, /0\.0217 mol of copper and the iron 0\.0344 mol/);
-  const notes = read("stoichiometry-yield-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("stoichiometry-yield-lab");
   for (const s of ["0.221 g ÷ 26.98 g/mol × 3/2 = 0.0123 mol Cu", "0.0172 mol from 2.308 g", "0.781 g (0.0123 mol × 63.55 g/mol)",
     "91.5% (2.063 g − 0.800 g = 1.263 g; 1.263 g ÷ 1.381 g × 100%)", "(110.4%; dried to constant mass the same run gives 91.1%)",
-    "(0.0217 mol Cu from CuCl₂, 0.0344 mol from iron)"]) assert.ok(notes.includes(s), s);
+    "(0.0217 mol Cu from CuCl₂, 0.0344 mol from iron)"]) assert.ok(keyHas(notes, s), s);
 });
 
 // The masses of the run worked out here with the molar masses and coefficients written out, not with the model's own

@@ -7,6 +7,7 @@ const m = require("../../leaf-disk-lab/model.js");
 const data = require("../../leaf-disk-lab/data.js");
 const lc = require("../../leaf-disk-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("leaf-disk-lab/lab.js");
 const check = data.check, ES = data.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -20,7 +21,7 @@ test("the Lab check run is seed 2026", () => {
   assert.match(read("leaf-disk-lab/TEACHER_NOTES.md"), /run\s+number 2026/);
 });
 
-test("LDLC values match run 2026 and TEACHER_NOTES.md", () => {
+test("LDLC values match run 2026 and the answer key", () => {
   const v = lc.values(m, check.seed);
   assert.deepEqual(v, {water: "none by 45 min", bic: "8.2 min", red: "8.6 min", blue: "9.7 min", green: "33.7 min",
     d10: "5.7 min", d20: "8.2 min", d30: "12.5 min", d40: "19.1 min", best: "25 °C", bestTime: "8.2 min",
@@ -32,8 +33,8 @@ test("LDLC values match run 2026 and TEACHER_NOTES.md", () => {
   assert.equal(right("bicarb"), "Carbon dioxide, which the leaf uses in photosynthesis.");
   assert.equal(right("temp"), "25 °C");
   assert.equal(right("fair"), "No. Two conditions changed, so the test cannot show which one caused the longer time.");
-  const notes = read("leaf-disk-lab/TEACHER_NOTES.md");
-  for (const s of ["| 1. Water or bicarbonate |", "(red 8.6 min, blue 9.7 min, green 33.7 min)", "5.7, 8.2, 12.5 and 19.1 min", "| 4. The best temperature | 3. Temperature | 25 °C, 8.2 min", "blue light and 35 °C gave 41.3 min; blue alone 9.7 min, 35 °C alone 33.7 min"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("leaf-disk-lab");
+  for (const s of ["| 1. Water or bicarbonate |", "(red 8.6 min, blue 9.7 min, green 33.7 min)", "5.7, 8.2, 12.5 and 19.1 min", "| 4. The best temperature | 3. Temperature | 25 °C, 8.2 min", "blue light and 35 °C gave 41.3 min; blue alone 9.7 min, 35 °C alone 33.7 min"]) assert.ok(keyHas(notes, s), s);
 });
 
 test("the claims the questions make are true in the model", () => {

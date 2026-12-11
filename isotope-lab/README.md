@@ -15,7 +15,7 @@ It replaces the unpublished Penny Isotope Lab (two isotopes, 30 pennies) from th
 | `lab.js` | The sample bar, progress track, bench (balance, bin buttons, sample tray, bins), the six steps, the number line, the bigger-sample table and Copy my data. Answers the Lab check's `zsa-iso:request-lab` event. |
 | `labcheck.js` | The Lab check (`?check=1`): fills the question data in `data.js` from `model.js` for the Lab check sample and hands it to the shared runner. |
 | `lab.css` | Styles, prefixed `zsa-iso-`. |
-| `TEACHER_NOTES.md` | The worksheet sample, other samples to try, and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch, shared with Pedigree Detective and the Codon Translator and Mutation Lab), `zsa-embed.js` (`?embed=1`), `zsa-about.js` (About this activity), and for the Lab check `zsa-labcheck.js`, `zsa-labcheck.css` and `zsa-codes.js` (completion codes).

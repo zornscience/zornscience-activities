@@ -9,6 +9,7 @@ const m = require("../../microscope-lab/model.js");
 const data = require("../../microscope-lab/data.js");
 const lc = require("../../microscope-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("microscope-lab/lab.js");
 const check = data.check, ES = data.copy.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -26,7 +27,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.notDeepEqual(m.generate(1234).size, m.generate(2026).size);
 });
 
-test("VMLC values match run 2026 and TEACHER_NOTES.md", () => {
+test("VMLC values match run 2026 and the answer key", () => {
   const run = m.generate(check.seed);
   assert.deepEqual([run.size.onion, run.size.cheek, run.size.elodea, run.size.bacteria, run.protein], [220, 55, 100, 3, 40]);
   assert.deepEqual(slots, {a40: "20", a100: "8", a400: "2", field100: "1800", onion: "220", cheek: "55", bact: "3", fit: "18", mult: "165", minus: "52",
@@ -37,11 +38,11 @@ test("VMLC values match run 2026 and TEACHER_NOTES.md", () => {
   assert.equal(right("plant"), "It has a cell wall and chloroplasts.");
   assert.deepEqual(labels("mito"), {right: "4", healthy: "40", zero: "0", half: "20"});
   assert.equal(resolved("fit").explanation, "A cheek cell is 55 µm across and a bacterium is 3 µm long. 55 ÷ 3 is about 18, so about 18 bacteria fit across one cheek cell.");
-  const notes = read("microscope-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("microscope-lab");
   for (const s of ["about 8 onion cells fit across the field at 100x", "55 ÷ 3 is about 18", "the yogurt bacteria, the only cells with no nucleus",
     "the Elodea cell has a cell wall and chloroplasts", "4 packages per hour. Wrong choices: 40 (healthy), 0 (Golgi apparatus stopped) and 20 (half).",
     "Run 2026: onion cell 220 µm, cheek cell 55 µm, Elodea cell 100 µm, bacterium 3 µm; healthy output 40 packages per hour."]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 

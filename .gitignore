@@ -9,3 +9,6 @@ _site/
 claude/*-key*.pdf
 *-key.pdf
 *-key-*.pdf
+# The answer keys from the labs' teacher notes live in the teachers-only Drive folder, not here. Save copies as
+# teacher-keys/<lab>.md to check them against the labs locally; tests/unit/site-build.test.js fails if one is tracked.
+/teacher-keys/

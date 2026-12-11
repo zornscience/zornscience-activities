@@ -8,6 +8,7 @@ const m = require("../../crucible-oxide-lab/model.js");
 const data = require("../../crucible-oxide-lab/data.js");
 const lc = require("../../crucible-oxide-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("crucible-oxide-lab/lab.js");
 const check = data.check, en = s => s, es = s => Object.hasOwn(data.copy.es, s) ? data.copy.es[s] : s;
@@ -22,7 +23,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("crucible-oxide-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("COLC values match TEACHER_NOTES.md", () => {
+test("COLC values match the answer key", () => {
   assert.deepEqual(labels("oxygen"), {right: "0.156 g", oxide: "0.393 g", metal: "0.237 g", reading: "28.036 g"});
   assert.deepEqual(labels("formula"), {right: "MgO", o2: "Mg₂O", grams: "Mg₃O₂", charge: "MgO₂"});
   assert.deepEqual(labels("constant"), {right: "28.461 g", first: "28.391 g", second: "28.433 g", start: "28.288 g"});
@@ -30,8 +31,8 @@ test("COLC values match TEACHER_NOTES.md", () => {
   assert.equal(resolved("oxygen").explanation, "The oxygen is the mass the magnesium gained: 28.036 g − 27.880 g = 0.156 g.");
   assert.equal(resolved("constant").explanation, "The readings after heating 3 and 4, 28.462 g and 28.461 g, agree within 0.002 g. The mass is constant, so all the tin has reacted. Use the last reading, 28.461 g.");
   assert.match(resolved("smoke").question, /comes out about 0\.81 instead of 1/);
-  const notes = read("crucible-oxide-lab/TEACHER_NOTES.md");
-  for (const s of ["0.156 g (28.036 g − 27.880 g)", "28.461 g (heatings 3 and 4: 28.462 g and 28.461 g)", "0.00543 mol Sn = 1.99", "ratio about 0.81"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("crucible-oxide-lab");
+  for (const s of ["0.156 g (28.036 g − 27.880 g)", "28.461 g (heatings 3 and 4: 28.462 g and 28.461 g)", "0.00543 mol Sn = 1.99", "ratio about 0.81"]) assert.ok(keyHas(notes, s), s);
 });
 
 // The masses of the run worked out here with the molar masses written out, not with the model's own results().

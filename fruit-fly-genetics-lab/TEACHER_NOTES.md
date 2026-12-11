@@ -1,5 +1,9 @@
 # Teacher notes: Genetics Lab: Crossing Fruit Flies
 
+## Answer keys
+
+The answer keys for this lab (worked worksheet runs, Lab check answers and other runs to try) are kept out of this public repository so students cannot look them up. Teachers can request them through https://zornscience.org/contact/.
+
 ## What students hand in
 
 The lab has no typed answers and no completion code. At the end, students press Copy my data and paste into your worksheet or document. Each paste starts with the lab seed. The data is tab-separated, so it also pastes into a spreadsheet as columns. It holds:
@@ -9,25 +13,6 @@ The lab has no typed answers and no completion code. At the end, students press 
 - The three mystery flies: trait, dominant and recessive offspring counts, the student's answer and the real genotype (shown only once they have solved it).
 - The optional two-trait cross, if they did it.
 - Three conclusion sentence starters.
-
-## Seeds and answer keys
-
-Open the lab with `?seed=NUMBER` to see exactly what a student saw: the seed is the first line of their pasted data. The same seed always gives the same mystery flies and, for the same choices and the same number of presses of Raise again, the same offspring. The Share link never includes a seed.
-
-Mystery flies for the first six seeds:
-
-| Seed | Mystery flies |
-| --- | --- |
-| 1 | A: RR, B: Rr, C: NN |
-| 2 | A: Nn, B: RR, C: Rr |
-| 3 | A: Rr, B: Rr, C: NN |
-| 4 | A: Nn, B: RR, C: RR |
-| 5 | A: Nn, B: Rr, C: NN |
-| 6 | A: NN, B: Nn, C: RR |
-
-Every seed gives at least one homozygous and one heterozygous fly and at least one fly of each trait.
-
-Check questions: 1 red eyes, 2 one in four (25%), 3 three to one, 4 Rr. Answer order on screen is mixed.
 
 ## Things to expect in class
 

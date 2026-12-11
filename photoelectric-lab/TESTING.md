@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/photoelectric-lab.test.js 
 - The physics: each threshold wavelength is 1239.84 eV·nm ÷ the work function, rounded to the nanometer; the table ν₀ values; light frees electrons exactly at and below λ₀; electrons per second are 200 × brightness; the kinetic energy and the speed words; ultraviolet below 380 nm.
 - The worked answers for seed 1234 (cesium at 410 nm) written out from c and h, each step from the rounded step before, and the common mistakes the feedback names.
 - 4,000 seeds: Metal X is cesium, sodium, barium or calcium, each about a quarter of the time; the part 3 wavelength frees electrons, keeps ν below 1.00 × 10¹⁵ s⁻¹ and ν − ν₀ at least 1.00 × 10¹⁴ s⁻¹, and gives the same 3-figure answer as hν − hν₀; the four kinetic energy choices are different; the long wavelength is 30 to 120 nm past λ₀ and frees no electrons.
-- The worksheet run (seed 1234) matches `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) matches the answer key (`teacher-keys/photoelectric-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network.
 - Every English string reached through t() or w(), the page and the Lab check has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - The glossary and new terms appear in the Spanish and in `SPANISH_TERMS.md`.
@@ -18,7 +18,7 @@ Run from the repository root: `node --test tests/unit/photoelectric-lab.test.js 
 ## Unit tests (tests/unit/photoelectric-labcheck.test.js)
 
 - The Lab check uses run 2026, not the worksheet's 1234.
-- Every choice label matches `TEACHER_NOTES.md`, and the right answers agree with run 2026 worked out in the test.
+- Every choice label matches the answer key, and the right answers agree with run 2026 worked out in the test.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish. Labels that are only a number and a unit are not looked up for Spanish.
 - The PELC registry entry (id 59) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code is pinned, and PELC is a new prefix that no other code starts with or is started by.
 - The lab hands the check its model and a setup that only brings back the Lab check run; the adapter writes no answer, seed or random number.

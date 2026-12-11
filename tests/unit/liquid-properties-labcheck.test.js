@@ -8,6 +8,7 @@ const m = require("../../liquid-properties-lab/model.js");
 const data = require("../../liquid-properties-lab/data.js");
 const lc = require("../../liquid-properties-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("liquid-properties-lab/lab.js");
 const check = data.check, en = s => s, es = s => Object.hasOwn(data.copy.es, s) ? data.copy.es[s] : s;
@@ -23,7 +24,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("liquid-properties-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("LPLC values match the run and TEACHER_NOTES.md", () => {
+test("LPLC values match the run and the answer key", () => {
   assert.deepEqual(slots, {waterDrops: "32", acetoneDrops: "15", water: "3.4" + C, acetone: "17.7" + C,
     methanol: "11.1" + C, ethanol: "8.1" + C, propanol: "5.2" + C, butanol: "2.1" + C});
   // The right answers agree with the run's own order and the molecule facts.
@@ -39,9 +40,9 @@ test("LPLC values match the run and TEACHER_NOTES.md", () => {
   assert.equal(right("size"), "It has the most electrons (42), so its London dispersion forces are the strongest.");
   assert.equal(m.LIQUIDS.butanol.electrons, "42");
   assert.equal(resolved("series").explanation, "Methanol cooled by 11.1" + C + ", ethanol by 8.1" + C + ", 1-propanol by 5.2" + C + " and 1-butanol by 2.1" + C + ". The biggest drop means the fastest evaporation.");
-  const notes = read("liquid-properties-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("liquid-properties-lab");
   for (const s of ["Water held more drops (32 to 15)", "Acetone (a drop of 17.7 °C; water 3.4 °C)", "Methanol, ethanol, 1-propanol, 1-butanol (11.1, 8.1, 5.2 and 2.1 °C)", "It has the most electrons (42)"]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 
