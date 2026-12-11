@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience ACT Practice History
  * Description: Saves ACT Practice scores under anonymous six-character practice codes, each with a four-digit PIN, so students can see how their scores change over time without making an account. Teachers can make a class set of codes and PINs on the ACT Practice page. Stores no names, emails, or IP addresses.
- * Version: 1.6.4
+ * Version: 1.6.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: ZornScience
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZSA_ACT_VERSION', '1.6.4' );
+define( 'ZSA_ACT_VERSION', '1.6.5' );
 define( 'ZSA_ACT_NS', 'zsa-act/v1' );
 // Code alphabet: capital letters and digits without look-alikes (no I, O, 0 or 1). 32 symbols, so 32^6, about a
 // billion, possible codes.
@@ -190,29 +190,93 @@ function zsa_act_deactivate() {
 	wp_clear_scheduled_hook( 'zsa_act_cleanup' );
 }
 
+/** The last-used date before which a code counts as inactive (a year ago by default). */
+function zsa_act_inactive_cutoff() {
+	$days = max( 30, (int) zsa_act_settings()['retention_days'] );
+	return gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+}
+
 /** Codes (with their PINs and scores) not used since the retention cutoff (a year by default). */
 function zsa_act_inactive_codes() {
 	global $wpdb;
-	$t      = zsa_act_tables();
-	$days   = max( 30, (int) zsa_act_settings()['retention_days'] );
-	$cutoff = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
-	return $wpdb->get_col( $wpdb->prepare( "SELECT code FROM {$t['codes']} WHERE last_used < %s", $cutoff ) );
+	$t = zsa_act_tables();
+	return $wpdb->get_col( $wpdb->prepare( "SELECT code FROM {$t['codes']} WHERE last_used < %s", zsa_act_inactive_cutoff() ) );
 }
 
-/** Deletes inactive codes, their PINs and their scores. Runs once a day, and from Delete inactive codes now. */
+/**
+ * Deletes inactive codes, their PINs and their scores. Runs once a day, and from Delete inactive codes now. Each code is
+ * deleted under its save lock and only if it is still inactive then, so a code a student is saving to right now is
+ * kept (its save makes it active again). Returns how many codes were deleted.
+ */
 function zsa_act_cleanup() {
-	$old = zsa_act_inactive_codes();
-	foreach ( $old as $code ) {
-		zsa_act_delete_code( $code );
+	$cutoff = zsa_act_inactive_cutoff();
+	$n      = 0;
+	foreach ( zsa_act_inactive_codes() as $code ) {
+		if ( true === zsa_act_delete_code( $code, $cutoff ) ) {
+			$n++;
+		}
 	}
-	return count( $old );
+	return $n;
 }
 
-function zsa_act_delete_code( $code ) {
+/** The name of a code's save lock (a MySQL named lock), shared by saving a score and deleting the code. */
+function zsa_act_code_lock( $code ) {
+	return 'zsa_act_sv_' . substr( hash( 'sha256', $code ), 0, 32 );
+}
+
+/**
+ * Deletes a code with its PIN and scores. It takes the code's save lock first, the one a save holds from its check that
+ * the code exists to its insert, so a save in flight finishes before the delete (and its score is deleted with the
+ * code), and a save that starts after it finds the code gone and records nothing. Without that lock a score saved
+ * between the two deletes was left with no code (Codex review 2, 2E-01).
+ *
+ * With $inactive_before (a date), the code is deleted only if it has still not been used since then, checked under the
+ * lock. Returns true when the code was deleted, false when there was no such code (or it is active again), and 'busy'
+ * when another request kept the lock past the wait, in which case nothing was deleted. Without GET_LOCK (null) it goes on
+ * without the lock, as a save does.
+ */
+function zsa_act_delete_code( $code, $inactive_before = null, $wait = 5 ) {
+	global $wpdb;
+	$t    = zsa_act_tables();
+	$name = zsa_act_code_lock( $code );
+	$lock = zsa_act_db_lock( $name, $wait );
+	if ( false === $lock ) {
+		return 'busy';
+	}
+	try {
+		if ( null !== $inactive_before ) {
+			$still = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM {$t['codes']} WHERE code = %s AND last_used < %s", $code, $inactive_before ) );
+			if ( ! $still ) {
+				return false;
+			}
+		}
+		// The code first, then its scores: a save re-reads the code under the lock before it inserts.
+		$gone = (bool) $wpdb->delete( $t['codes'], array( 'code' => $code ), array( '%s' ) );
+		$wpdb->delete( $t['attempts'], array( 'code' => $code ), array( '%s' ) );
+		return $gone;
+	} finally {
+		if ( $lock ) {
+			zsa_act_db_unlock( $name );
+		}
+	}
+}
+
+/** How many saved scores have no code (left by the race above before version 1.6.5), and under how many codes. */
+function zsa_act_orphans() {
+	global $wpdb;
+	$t   = zsa_act_tables();
+	$row = $wpdb->get_row( "SELECT COUNT(*) AS scores, COUNT(DISTINCT a.code) AS codes FROM {$t['attempts']} a LEFT JOIN {$t['codes']} c ON c.code = a.code WHERE c.code IS NULL", ARRAY_A );
+	return array(
+		'scores' => $row ? (int) $row['scores'] : 0,
+		'codes'  => $row ? (int) $row['codes'] : 0,
+	);
+}
+
+/** Deletes saved scores that have no code. Returns how many were deleted. */
+function zsa_act_delete_orphans() {
 	global $wpdb;
 	$t = zsa_act_tables();
-	$wpdb->delete( $t['attempts'], array( 'code' => $code ), array( '%s' ) );
-	return (bool) $wpdb->delete( $t['codes'], array( 'code' => $code ), array( '%s' ) );
+	return (int) $wpdb->query( "DELETE FROM {$t['attempts']} WHERE code NOT IN (SELECT code FROM {$t['codes']})" );
 }
 
 // ---------- Codes ----------
@@ -931,7 +995,7 @@ function zsa_act_rest_save( $request ) {
 	// resend) waits for it and then finds its id, and two saves near the limit cannot both pass the count. The
 	// duplicate check, the limit, the insert and the count all happen under the lock. Released when done (or when the
 	// connection drops). Without GET_LOCK (null) the save goes on as before.
-	$lock_name = 'zsa_act_sv_' . substr( hash( 'sha256', $code ), 0, 32 );
+	$lock_name = zsa_act_code_lock( $code );
 	$lock      = zsa_act_db_lock( $lock_name, 5 );
 	if ( false === $lock ) {
 		return new WP_Error( 'zsa_act_saving', 'Another save for this code is still in progress. Try again in a few seconds.', array( 'status' => 503 ) );
@@ -940,9 +1004,13 @@ function zsa_act_rest_save( $request ) {
 		if ( null !== $id && $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t['attempts']} WHERE code = %s AND client_id = %s", $code, $id ) ) ) {
 			return zsa_act_response( array( 'saved' => true, 'again' => true ), 200 );
 		}
-		// The count as it is now, under the lock: the row read before it may be out of date.
-		$used = (int) $wpdb->get_var( $wpdb->prepare( "SELECT attempts FROM {$t['codes']} WHERE code = %s", $code ) );
-		if ( $used >= ZSA_ACT_MAX_ATTEMPTS ) {
+		// The code as it is now, under the lock: the row read before it may be out of date. If the code was deleted in
+		// the meantime (a delete takes this lock too), the save records nothing, with the answer an unknown code gets.
+		$used = $wpdb->get_var( $wpdb->prepare( "SELECT attempts FROM {$t['codes']} WHERE code = %s", $code ) );
+		if ( null === $used || false === $used ) {
+			return new WP_Error( 'zsa_act_mismatch', 'That code and PIN do not match.', array( 'status' => 403 ) );
+		}
+		if ( (int) $used >= ZSA_ACT_MAX_ATTEMPTS ) {
 			return new WP_Error( 'zsa_act_full', 'This code has reached its limit of saved attempts.', array( 'status' => 409 ) );
 		}
 		$attempt = zsa_act_validate_attempt( $params );
@@ -1382,14 +1450,28 @@ function zsa_act_admin_menu() {
 	add_management_page( 'ACT Practice History', 'ACT Practice History', 'manage_options', 'zsa-act-history', 'zsa_act_admin_page' );
 }
 
-/** Deletes every code, PIN and score (the counts of codes issued are kept). Returns how many codes there were. */
+/**
+ * Deletes every code, PIN and score (the counts of codes issued are kept), each code under its save lock as a single
+ * delete is, then any score left with no code. Returns array( 'deleted' => codes deleted, 'busy' => codes kept because a
+ * save held them past the wait ).
+ */
 function zsa_act_delete_all() {
 	global $wpdb;
-	$t = zsa_act_tables();
-	$n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t['codes']}" );
-	$wpdb->query( "DELETE FROM {$t['attempts']}" );
-	$wpdb->query( "DELETE FROM {$t['codes']}" );
-	return $n;
+	$t    = zsa_act_tables();
+	$done = array(
+		'deleted' => 0,
+		'busy'    => 0,
+	);
+	foreach ( $wpdb->get_col( "SELECT code FROM {$t['codes']}" ) as $code ) {
+		$r = zsa_act_delete_code( $code, null, 2 );
+		if ( true === $r ) {
+			$done['deleted']++;
+		} elseif ( 'busy' === $r ) {
+			$done['busy']++;
+		}
+	}
+	zsa_act_delete_orphans();
+	return $done;
 }
 
 /** Saves the settings the admin page can change, each kept within its range. */
@@ -1426,10 +1508,16 @@ function zsa_act_admin_page() {
 		} elseif ( 'purge' === $action ) {
 			$n      = zsa_act_cleanup();
 			$notice = sprintf( '%d inactive codes were deleted, with their PINs and scores.', $n );
+		} elseif ( 'orphans' === $action ) {
+			$n      = zsa_act_delete_orphans();
+			$notice = sprintf( '%d saved scores with no code were deleted.', $n );
 		} elseif ( 'purge_all' === $action ) {
 			if ( isset( $request['confirm'] ) && 'DELETE' === trim( $request['confirm'] ) ) {
 				$n      = zsa_act_delete_all();
-				$notice = sprintf( 'All %d codes were deleted, with their PINs and scores.', $n );
+				$notice = sprintf( 'All %d codes were deleted, with their PINs and scores.', $n['deleted'] );
+				if ( $n['busy'] ) {
+					$notice = sprintf( '%d codes were deleted, with their PINs and scores. %d codes were saving a score just then and were kept; try again in a minute.', $n['deleted'], $n['busy'] );
+				}
 			} else {
 				$notice = 'Nothing was deleted. To delete everything, type DELETE in the box first.';
 			}
@@ -1439,8 +1527,9 @@ function zsa_act_admin_page() {
 			if ( ! $row ) {
 				$notice = 'No code like that was found.';
 			} elseif ( 'delete' === $action ) {
-				zsa_act_delete_code( $code );
-				$notice = 'Code ' . $code . ' and its scores were deleted.';
+				$notice = 'busy' === zsa_act_delete_code( $code )
+					? 'Code ' . $code . ' is saving a score right now, so nothing was deleted. Try again in a minute.'
+					: 'Code ' . $code . ' and its scores were deleted.';
 			} else {
 				if ( 'pin' === $action ) {
 					// A new PIN replaces the old one, for example if the old one was shared.
@@ -1477,6 +1566,7 @@ function zsa_act_admin_page() {
 	$recent   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t['attempts']} WHERE created_at >= %s", gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS ) ) );
 	$today    = zsa_act_made_recently();
 	$inactive = count( zsa_act_inactive_codes() );
+	$orphans  = zsa_act_orphans();
 	$date     = function ( $mysql ) {
 		return substr( $mysql, 0, 10 );
 	};
@@ -1542,6 +1632,15 @@ function zsa_act_admin_page() {
 			<?php wp_nonce_field( 'zsa_act_admin' ); ?>
 			<button class="button" name="zsa_act_action" value="purge" onclick="return confirm('Delete every inactive code, with its PIN and scores, now?');">Delete inactive codes now</button>
 		</form>
+
+		<?php if ( $orphans['scores'] ) : ?>
+			<h2>Scores with no code</h2>
+			<p><?php echo esc_html( sprintf( '%d saved scores (under %d codes) have no code. Before version 1.6.5 a score could be saved while its code was being deleted and be left behind. No one can open them, and the daily purge does not reach them.', $orphans['scores'], $orphans['codes'] ) ); ?></p>
+			<form method="post">
+				<?php wp_nonce_field( 'zsa_act_admin' ); ?>
+				<button class="button" name="zsa_act_action" value="orphans" onclick="return confirm('Delete the saved scores that have no code? This cannot be undone.');">Delete scores with no code</button>
+			</form>
+		<?php endif; ?>
 
 		<h2>Delete everything</h2>
 		<p>Deletes every code, PIN and saved score, for example at the end of a school year. This cannot be undone. Students' codes stop working, and the count of codes issued keeps its total.</p>

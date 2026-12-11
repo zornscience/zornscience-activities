@@ -29,3 +29,10 @@ test("codes, history, saving, validation, rate limits, allowed sites and cleanup
   var out = execFileSync("php", [path.join(ROOT, "tests", "php", "act-history-test.php")], {encoding: "utf8"});
   assert.match(out, /^OK \d+/);
 });
+
+// The save and delete race (Codex review 2, 2E-01) against a real MySQL or MariaDB server, two connections in two PHP
+// processes. Needs a scratch database it may empty: ZSA_RACE_DB=host:user:password:database (and PHP's mysqli).
+test("a delete, the purge and delete-all cannot leave a score without its code (real MySQL)", {skip: process.env.ZSA_RACE_DB ? false : "set ZSA_RACE_DB to run it"}, function () {
+  var out = execFileSync("php", [path.join(ROOT, "tests", "php", "act-history-mysql-race.php")], {encoding: "utf8"});
+  assert.match(out, /^OK \d+$/m);
+});
