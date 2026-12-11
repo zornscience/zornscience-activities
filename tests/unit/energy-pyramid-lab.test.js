@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../energy-pyramid-lab/model.js");
 const data = require("../../energy-pyramid-lab/data.js");
 const lc = require("../../energy-pyramid-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -67,8 +68,8 @@ test("energy pyramid: the 10 percent rule, the directions and the cascade hold f
   }
 });
 
-test("energy pyramid: the worksheet run, run 2026 and the other runs match TEACHER_NOTES.md", () => {
-  const notes = read("energy-pyramid-lab/TEACHER_NOTES.md");
+test("energy pyramid: the worksheet run, run 2026 and the other runs match the answer key", () => {
+  const notes = teacherKey("energy-pyramid-lab");
   const at = (run, n, key) => m.PARTS[n].map(tr => m.result(run, tr)[key]);
   const ws = m.generate(1234);
   assert.deepEqual([ws.grass, ws.urchins, ws.species, ws.count.snails, ws.count.seastars, ws.count.seaweed], [6000, 54, 18, 250, 2, 30]);
@@ -78,18 +79,18 @@ test("energy pyramid: the worksheet run, run 2026 and the other runs match TEACH
     ["3. Sea urchins", at(ws, 3, "urchins")], ["3. Kelp plants", at(ws, 3, "kelp")], ["4. Species left after 3 years", at(ws, 4, "species")]];
   for (const [label, values] of rows) {
     const row = "| " + label + " | " + values.join(" | ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   for (const seed of [1234, 2026, 1, 4, 5]) {
     const r = m.generate(seed);
     const row = "| " + seed + " | " + r.grass + " | " + at(r, 2, "mice").join(", ") + " | " + at(r, 3, "urchins").join(", ") + " | " +
       at(r, 3, "kelp").join(", ") + " | " + at(r, 4, "species").join(", ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   const word = {1: {down: "↓ Less"}, 2: {down: "↓ Less", up: "↑ More"}, 3: {up: "↑ More", down: "↓ Fewer"}, 4: {up: "↑ More", down: "↓ Fewer"}};
   for (const n of [1, 2, 3, 4]) {
     const text = "part " + n + " " + DIRS[n].map(d => word[n][d]).join(", ");
-    assert.ok(notes.includes(text), text);
+    assert.ok(keyHas(notes, text), text);
   }
 });
 

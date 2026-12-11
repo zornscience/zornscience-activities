@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/stoichiometry-yield-lab.te
 - 4,000 seeds for each metal and the drying error: one metal is limiting and the other is in excess in every run; the masses and readings are whole milligrams in range; the error never changes a seed's masses; before the copper is dry each reading falls by at least 0.004 g, so two readings can never agree too early; constant mass is the drying after the copper is dry; later readings stay within 0.001 g of the dry copper.
 - The limiting reactant, theoretical yield and percent yield worked out from the readings with the molar masses and coefficients written out agree with the model; the percent yield at constant mass is between 89% and 98% and the error run's between 102% and 130%; the theoretical yield choices are four numbers at least 10% apart (with the metal's molar mass in place of the "same mass" mistake when copper(II) chloride is limiting, where the two would be equal).
 - The stop check at seed 1234, iron: one reading, two that disagree (0.140 g and then 0.014 g apart), constant mass at drying 4, and any later stop.
-- The worksheet run (seed 1234) and the other runs (2026, 517) match the tables in `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) and the other runs (2026, 517) match the answer key (`teacher-keys/stoichiometry-yield-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage, network or innerHTML; the drawing's reaction progress uses up the limiting reactant.
 - Every English string reached through t() and the page has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -18,7 +18,7 @@ Run from the repository root: `node --test tests/unit/stoichiometry-yield-lab.te
 ## Unit tests (tests/unit/stoichiometry-yield-labcheck.test.js)
 
 - The Lab check uses run 2026, not the worksheet's 1234.
-- Every choice label matches `TEACHER_NOTES.md`, and the right answers agree with the masses of run 2026 worked out in the test with the molar masses written out (aluminum limiting, copper(II) chloride limiting with iron, the wet copper over 100%).
+- Every choice label matches the answer key, and the right answers agree with the masses of run 2026 worked out in the test with the molar masses written out (aluminum limiting, copper(II) chloride limiting with iron, the wet copper over 100%).
 - Each question has four choices (five for the percent yield), one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish.
 - The SYLC registry entry (id 50, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `SYLC-0378-SG02-2M01-0J03-X` is pinned, and SYLC is a new prefix that no other code (MRLC, IRLC and LPLC from other open pull requests included) starts with or is started by.
 - The lab hands the check its model and a setup that only changes the metal and the error; the adapter writes no answer, seed or random number.

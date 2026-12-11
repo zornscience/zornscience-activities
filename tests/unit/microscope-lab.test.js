@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../microscope-lab/model.js");
 const data = require("../../microscope-lab/data.js");
 const lc = require("../../microscope-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -66,8 +67,8 @@ test("microscope: the directions, cell parts and organelle effects match the bio
   }
 });
 
-test("microscope: the worksheet run, run 2026 and the other runs match TEACHER_NOTES.md", () => {
-  const notes = read("microscope-lab/TEACHER_NOTES.md");
+test("microscope: the worksheet run, run 2026 and the other runs match the answer key", () => {
+  const notes = teacherKey("microscope-lab");
   const at = (run, n, key) => m.PARTS[n].map(tr => m.result(run, tr)[key]);
   const ws = m.generate(1234);
   assert.deepEqual([ws.size.onion, ws.size.cheek, ws.size.elodea, ws.size.bacteria, ws.protein], [200, 65, 110, 4, 40]);
@@ -76,18 +77,18 @@ test("microscope: the worksheet run, run 2026 and the other runs match TEACHER_N
     ["4. Protein sent out (per hour)", at(ws, 4, "out")]];
   for (const [label, values] of rows) {
     const row = "| " + label + " | " + values.join(" | ") + " |" + (values.length === 3 ? " |" : "");
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   for (const seed of [1234, 2026, 1, 4, 5]) {
     const r = m.generate(seed), s = r.size;
     const row = "| " + seed + " | " + [s.onion, s.cheek, s.elodea, s.bacteria].join(", ") + " | " + at(r, 1, "across").join(", ") + " | " +
       at(r, 2, "across").join(", ") + " | " + at(r, 4, "out").join(", ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   const word = {1: {down: "↓ Fewer"}, 2: {down: "↓ Smaller", up: "↑ Bigger"}, 3: {up: "↑ More", down: "↓ Fewer"}, 4: {same: "→ Same", down: "↓ Less"}};
   for (const n of [1, 2, 3, 4]) {
     const text = "part " + n + " " + DIRS[n].map(d => word[n][d]).join(", ");
-    assert.ok(notes.includes(text), text);
+    assert.ok(keyHas(notes, text), text);
   }
 });
 

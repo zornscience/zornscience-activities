@@ -8,6 +8,7 @@ const m = require("../../homeostasis-lab/model.js");
 const data = require("../../homeostasis-lab/data.js");
 const lc = require("../../homeostasis-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("homeostasis-lab/lab.js");
 const check = data.check, ES = data.copy.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -25,7 +26,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.notDeepEqual([m.generate(1234).sugar, m.generate(1234).temp], [m.generate(2026).sugar, m.generate(2026).temp]);
 });
 
-test("HFLC values match run 2026 and TEACHER_NOTES.md", () => {
+test("HFLC values match run 2026 and the answer key", () => {
   const run = m.generate(check.seed);
   assert.deepEqual([run.sugar, run.temp], [90, 367]);
   assert.deepEqual(slots, {low90: "77", cold: "36.7", on3: "99", off3: "205", diff: "106", peakDiff: "90", hot: "39.2", chill: "34.7", base: "36.7"});
@@ -36,10 +37,10 @@ test("HFLC values match run 2026 and TEACHER_NOTES.md", () => {
   assert.deepEqual(labels("sugarOff"), {right: "106 mg/dL", peak: "90 mg/dL", value: "205 mg/dL", zero: "0 mg/dL"});
   assert.deepEqual(labels("tempOff"), {right: "It rose to 39.2 °C, because no signal turned on sweating.", stay: "It stayed at 36.7 °C, because sweating still turned on.",
     fell: "It fell to 34.7 °C, because shivering turned on.", shiver: "It rose to 39.2 °C, because the hot room turned on shivering."});
-  const notes = read("homeostasis-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("homeostasis-lab");
   for (const s of ["blood sugar fell only to 77 mg/dL", "stayed at 36.7 °C because of shivering", "99 mg/dL with the sensor on and 205 mg/dL with it off, so 106 mg/dL higher",
     "rose to 39.2 °C because no signal turned on sweating", "Run 2026: blood sugar 90 mg/dL and body temperature 36.7 °C at rest."]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 

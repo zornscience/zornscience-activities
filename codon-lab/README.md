@@ -14,7 +14,7 @@ There are no typed answers. Students tap, choose and copy. Written work goes on 
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish, the amino acid names and the bead colors. Reaches the page through the `codon-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The gene bar, progress track, the stage (strands, codons, RNA polymerase, ribosome, tRNA, beads), the three stations, the side-by-side chains, the glow critter, the codon chart, the history, the CER builder and the results. |
 | `lab.css` | Styles, prefixed `zsa-cl-`. |
-| `TEACHER_NOTES.md` | Genes to try, answers and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs, clean share link), `zsa-i18n.js` (language), `zsa-labkit.js` (word banks, sentence cards, Copy my data, the back link check, a fresh seed and the in-place language switch, shared with Pedigree Detective), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).

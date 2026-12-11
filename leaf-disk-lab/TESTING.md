@@ -129,6 +129,6 @@ are historical, not validation of this redesign.
 ## Lab check (1.2.0)
 
 Run `node --test tests/unit/leaf-disk-labcheck.test.js` and `npx playwright test tests/e2e/leaf-disk-labcheck.spec.js`. The unit
-test checks every resolved question against the model at run 2026 and TEACHER_NOTES.md, the LDLC registry entry (id 39) and
+test checks every resolved question against the model at run 2026 and the answer key (`teacher-keys/leaf-disk-lab.md`, kept out of this repository; skipped without it), the LDLC registry entry (id 39) and
 the wiring, and that every Lab check string has Mexican Spanish with the same placeholders. The browser test answers the whole
 check while doing the lab, in English and Spanish, and decodes the code.

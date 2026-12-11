@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../water-safe-lab/model.js");
 const data = require("../../water-safe-lab/data.js");
 const lc = require("../../water-safe-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -96,13 +97,13 @@ test("water safe: each check's right value and its three mistakes are four diffe
   assert.equal(f.units(1280), "1.28 × 10⁻⁴ M");
 });
 
-test("water safe: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("water-safe-lab/TEACHER_NOTES.md");
+test("water safe: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("water-safe-lab");
   const r = m.generate(1234), f = m.fmt;
   for (const x of r.taps) {
     const row = [x.tap, x.reading === null ? "Over range" : f.units(x.reading), x.diluted === null ? "" : f.units(x.diluted), f.units(x.conc),
       f.mgL(m.mgPerL(x.conc * m.UNIT)), x.role === "safe" ? "Safe" : "Above the limit"].join(" | ");
-    assert.ok(notes.includes("| " + row + " |"), row);
+    assert.ok(keyHas(notes, "| " + row + " |"), row);
   }
   assert.deepEqual(r.taps.map(x => x.role), ["trap", "over", "high", "safe"]);
 });

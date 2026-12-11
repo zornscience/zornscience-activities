@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../molar-volume-lab/model.js");
 const data = require("../../molar-volume-lab/data.js");
 const lc = require("../../molar-volume-lab/labcheck.js");
+const {teacherKey, keyHas, keyMatch} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -86,16 +87,16 @@ test("molar volume: the mistakes are the ones the feedback names", () => {
   assert.equal(m.fmt.molar(0.04403), "0.0440");
 });
 
-test("molar volume: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("molar-volume-lab/TEACHER_NOTES.md");
+test("molar volume: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("molar-volume-lab");
   const r = m.generate(1234), w = m.results(r), f = m.fmt;
   const row = ["Normal", f.grams(r.mass), f.mL(r.volume), r.temp, r.bar, f.mmHg(r.vapor), f.moles(w.molH2), f.mmHg(w.pH2), w.tK,
     f.stp(w.stpmL), f.molar(w.molar), f.percent(m.percentError(w.molar)) + "%"].join(" | ");
   assert.equal(row, "Normal | 0.0308 | 32.3 | 23 | 756 | 21.1 | 0.00127 | 734.9 | 296 | 28.8 | 22.7 | 1.3%");
-  assert.ok(notes.includes("| " + row + " |"), row);
+  assert.ok(keyHas(notes, "| " + row + " |"), row);
   const b = m.generate(1234, {bubble: true}), wb = m.results(b);
   assert.deepEqual([f.mL(b.volume), f.stp(wb.stpmL), f.molar(wb.molar), f.percent(m.percentError(wb.molar))], ["34.3", "30.6", "24.1", "7.6"]);
-  assert.match(notes, /\| Air bubble error \| 0\.0308 \| 34\.3 \|.*\| 30\.6 \| 24\.1 \| 7\.6% \|/);
+  keyMatch(notes, /\| Air bubble error \| 0\.0308 \| 34\.3 \|.*\| 30\.6 \| 24\.1 \| 7\.6% \|/);
 });
 
 test("molar volume: seeds repeat exactly and the model uses no randomness of its own", () => {

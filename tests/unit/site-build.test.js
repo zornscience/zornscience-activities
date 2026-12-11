@@ -32,6 +32,29 @@ test("no answer key PDF (a file named *-key*.pdf) is tracked anywhere in the rep
   assert.deepEqual(tracked.filter(function (f) { return /-key[^/]*\.pdf$/i.test(f); }), []);
 });
 
+test("no tracked TEACHER_NOTES.md holds an answer key, and no saved key is tracked", function (t) {
+  // Codex review 2, finding 2D-01: the repository is public, so the answer keys from the labs' teacher notes (worked
+  // worksheet runs, Lab check answers, other runs to try) moved to a teachers-only Drive folder on Dec 11, 2026. The
+  // notes keep a pointer and the classroom notes. A key pasted back, or a saved copy under teacher-keys/, fails here.
+  // The answers are still in the git history and in the unit tests, which check the labs' own values.
+  var root = path.join(__dirname, "../..");
+  var tracked = require("child_process").execFileSync("git", ["ls-files", "-z"], {cwd: root, encoding: "utf8"})
+    .split("\0").filter(Boolean);
+  assert.deepEqual(tracked.filter(function (f) { return /^teacher-keys\//.test(f); }), []);
+  var notes = tracked.filter(function (f) { return /(^|\/)TEACHER_NOTES\.md$/.test(f); });
+  assert.ok(notes.length >= 30, notes.length + " teacher notes");
+  var keyed = /^#+ .*(Other (runs|samples)|right predictions|The known (samples|gases)|Seeds and answer keys|Answer keys with|Check questions|Cases to try|Genes to try|Expected results|Computed guided runs|True populations|Quadrat keys|Catch keys|Knowledge check key|Misconceptions)/im;
+  notes.forEach(function (f) {
+    var text = fs.readFileSync(path.join(root, f), "utf8");
+    assert.doesNotMatch(text, /^\s*\|.*\|\s*$/m, f + " has a table");
+    assert.doesNotMatch(text, keyed, f + " has an answer key section");
+    assert.doesNotMatch(text, /^(Run|Seed) 2026:/m, f + " lists the Lab check run's answers");
+  });
+  var saved = fs.existsSync(path.join(root, "teacher-keys")) ? fs.readdirSync(path.join(root, "teacher-keys")).length : 0;
+  t.diagnostic(saved ? saved + " answer keys in teacher-keys/ were checked against their labs"
+    : "no teacher-keys/ folder, so the answer key checks in the lab tests were skipped");
+});
+
 test("the landing page, every activity in the sitemap and the shared files are published", function () {
   ["index.html", "home.js", "home-lang.js", "home-es.js", "home.css", "favicon.png", "robots.txt", "sitemap.xml", "CNAME",
     "shared/zsa-base.css", "shared/zsa-i18n.js", "shared/fonts/InterVariable.woff2", "shared/fonts/Inter-OFL.txt",

@@ -8,6 +8,7 @@ const m = require("../../building-elements-lab/model.js");
 const data = require("../../building-elements-lab/data.js");
 const lc = require("../../building-elements-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("building-elements-lab/lab.js");
 const ID = 60, EXAMPLE = "BELC-03EV-SG02-2N81-0W0R-T";
@@ -24,7 +25,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
 });
 
 // The run written out here: nitrogen-14, phosphorus-31, gallium-69.
-test("the right answers agree with the Lab check run and TEACHER_NOTES.md", () => {
+test("the right answers agree with the Lab check run and the answer key", () => {
   const r = m.generate(check.seed);
   assert.deepEqual([r.first.symbol, r.first.mass, r.second.symbol, r.third.symbol], ["N", 14, "P", "Ga"]);
   assert.deepEqual(labels("isotope"), {right: "Nitrogen-15, an isotope of nitrogen", element: "Oxygen-15, a different element",
@@ -35,9 +36,9 @@ test("the right answers agree with the Lab check run and TEACHER_NOTES.md", () =
   assert.deepEqual(labels("config"), {right: "1s² 2s² 2p⁶ 3s² 3p³", count: "1s² 2s² 2p⁶ 3s² 3p²", order: "1s² 2s² 2p⁶ 3p⁵", overfill: "1s² 2s² 2p⁸ 3p³"});
   assert.equal(resolved("config").feedback.count, "Those superscripts add up to 14 electrons, but phosphorus has 15.");
   assert.deepEqual(labels("noble"), {right: "[Ar] 4s² 3d¹⁰ 4p¹", double: "[Ar] 3s² 3p⁶ 4s² 3d¹⁰ 4p¹", small: "[Ne] 4s² 3d¹⁰ 4p¹", after: "[Kr] 4s² 3d¹⁰ 4p¹"});
-  const notes = read("building-elements-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("building-elements-lab");
   for (const s of ["Nitrogen-15, an isotope of nitrogen", "2p [↑↓] [↑] [ ]", "1s² 2s² 2p⁶ 3s² 3p³", "1s² 2s² 2p⁶ 3s² 3p²", "1s² 2s² 2p⁶ 3p⁵",
-    "1s² 2s² 2p⁸ 3p³", "[Ar] 4s² 3d¹⁰ 4p¹", "[Ar] 3s² 3p⁶ 4s² 3d¹⁰ 4p¹", "[Ne] 4s² 3d¹⁰ 4p¹", "[Kr] 4s² 3d¹⁰ 4p¹"]) assert.ok(notes.includes(s), s);
+    "1s² 2s² 2p⁸ 3p³", "[Ar] 4s² 3d¹⁰ 4p¹", "[Ar] 3s² 3p⁶ 4s² 3d¹⁰ 4p¹", "[Ne] 4s² 3d¹⁰ 4p¹", "[Kr] 4s² 3d¹⁰ 4p¹"]) assert.ok(keyHas(notes, s), s);
 });
 
 test("BELC questions: one right choice, four different values and labels, feedback for each wrong choice, every slot filled, in English and Spanish", () => {

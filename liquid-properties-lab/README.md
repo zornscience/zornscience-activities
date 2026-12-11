@@ -21,7 +21,7 @@ The parts can be opened in any order. Answers are chosen, never typed. A Lab che
 | `lab.js` | The run bar, the five-part track, the penny, probe and test tube drawings, the results tables, the table of molecules, the two checks, the two builders and Copy my data. Answers the Lab check's `zsa-lq:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-lq-`. |
-| `TEACHER_NOTES.md` | The worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (word banks, Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
@@ -61,7 +61,7 @@ Mineral oil is the honest exception to "London dispersion only means weak IMFs".
 
 ## Lab check
 
-`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: water and acetone on the penny, evaporation of water and acetone, like dissolves like, the order of the alcohols and why 1-butanol is slowest. Set up the lab opens the question's part and liquid without running a trial or filling in anything. Finishing all five gives a completion code with the prefix LPLC (registry id 49, for example `LPLC-0378-SG02-2M01-0H0B-B`: 4 of 5 right on the first try, question 3 shown, December 3, 2026) to paste into Google Classroom. The Lab check questions are not the in-lab checks, so the lab never hands out a code answer. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: water and acetone on the penny, evaporation of water and acetone, like dissolves like, the order of the alcohols and why 1-butanol is slowest. Set up the lab opens the question's part and liquid without running a trial or filling in anything. Finishing all five gives a completion code with the prefix LPLC (registry id 49, for example `LPLC-0378-SG02-2M01-0H0B-B`: 4 of 5 right on the first try, question 3 shown, December 3, 2026) to paste into Google Classroom. The Lab check questions are not the in-lab checks, so the lab never hands out a code answer. The answers are kept out of this public repository (`TEACHER_NOTES.md` says how teachers can get them), and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 

@@ -18,7 +18,7 @@ A Lab check (`?check=1`) gives a completion code (WSLC). English and Mexican Spa
 | `lab.js` | The run bar, progress track, bench drawing (stock, flasks, standards, colorimeter, tap samples), the last reading display, the Calibration and Data tables, the procedure with its checks, the verdict, the results table, the report frames and Copy my data. Answers the Lab check's `zsa-ws:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-ws-` (from the Molar Volume of Hydrogen Lab). |
-| `TEACHER_NOTES.md` | The worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
@@ -54,7 +54,7 @@ After two wrong tries at a check, the work is shown step by step. The procedure 
 
 ## Lab check
 
-`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: the limit in mol/L, the first dilution, why a volumetric pipet and not a beaker, the tap that looks safe (the trap, with and without the factor) and which taps are above the limit. Set up the lab brings back run 2026 without filling in anything. Finishing all five gives a completion code with the prefix WSLC (registry id 58, for example `WSLC-02R2-SG02-2N01-0T0H-4`: 4 of 5 right on the first try, question 4 shown, December 7, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: the limit in mol/L, the first dilution, why a volumetric pipet and not a beaker, the tap that looks safe (the trap, with and without the factor) and which taps are above the limit. Set up the lab brings back run 2026 without filling in anything. Finishing all five gives a completion code with the prefix WSLC (registry id 58, for example `WSLC-02R2-SG02-2N01-0T0H-4`: 4 of 5 right on the first try, question 4 shown, December 7, 2026) to paste into Google Classroom. The answers are kept out of this public repository (`TEACHER_NOTES.md` says how teachers can get them), and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 

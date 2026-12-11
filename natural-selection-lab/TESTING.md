@@ -50,7 +50,9 @@ lab list includes it. Shared about and SEO tests cover both registrations.
   block, canonical links, bilingual descriptions and sitemap registration.
 - Their `--check` forms detect stale output.
 - `node natural-selection-lab/tools/build-teacher-notes.js` computes all 42
-  guided run tables for seeds 1 to 6. Its `--check` form detects stale keys.
+  guided run tables for seeds 1 to 6 into the gitignored answer key,
+  `teacher-keys/natural-selection-lab.md`. Its `--check` form detects a stale key
+  and does nothing when the key is not there.
 - `git diff --check` checks whitespace.
 
 ## Execution evidence

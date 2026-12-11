@@ -8,7 +8,7 @@ Run from the repository root: `node --test tests/unit/homeostasis-lab.test.js te
 
 - The rows of each part, every row's direction (the same for every seed) and the responses match the physiology written out in the test, not taken from the model.
 - 4,000 seeds: resting values in their ranges; with the sensor on every value stays in the normal range and a large meal never peaks above 140 mg/dL; with the sensor off every changed row leaves the range and the no-meal row stays at rest; the graph curves pass through the table values.
-- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match the answer key (`teacher-keys/homeostasis-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit and lesson terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -17,7 +17,7 @@ Run from the repository root: `node --test tests/unit/homeostasis-lab.test.js te
 
 ## Unit tests (tests/unit/homeostasis-labcheck.test.js)
 
-- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with `TEACHER_NOTES.md`.
+- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with the answer key.
 - 600 runs: every slot fills and the choices stay different.
 - Each question has four choices, one right, with different labels, feedback for every wrong choice, no unfilled slot and no feedback that names the answer, in English and Spanish.
 - The HFLC registry entry (id 54, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `HFLC-02R2-SG02-2MG1-0P0K-2` is pinned, and HFLC is a new prefix that no other code starts with or is started by.

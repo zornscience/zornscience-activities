@@ -8,6 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const m = require("../../video-analysis-lab/model.js");
 const data = require("../../video-analysis-lab/data.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const truth = JSON.parse(read("video-analysis-lab/clips/truth.json"));
@@ -125,8 +126,8 @@ test("video analysis: marking the ball's true center gives g = 9.80 m/s² and a 
   assert.ok(Math.abs(m.evaluate(ay, p.leaveTable) - 0.88) < 0.01, String(m.evaluate(ay, p.leaveTable)));
   assert.ok(Math.abs(m.evaluate(vx, p.leaveTable)) < 0.01, String(m.evaluate(vx, p.leaveTable)));
   // The teacher notes give the same answers.
-  const notes = read("video-analysis-lab/TEACHER_NOTES.md");
-  for (const s of ["9.80 m/s²", "1.40 m/s", "60 frames per second"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("video-analysis-lab");
+  for (const s of ["9.80 m/s²", "1.40 m/s", "60 frames per second"]) assert.ok(keyHas(notes, s), s);
 });
 
 // ---- The page -----------------------------------------------------------------------------------------------------

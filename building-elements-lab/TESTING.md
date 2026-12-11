@@ -11,7 +11,7 @@ Run from the repository root: `node --test tests/unit/building-elements-lab.test
 - The diagram check: a right diagram, a pair in 2p with an empty box (Hund's rule), 2p before 2s is full and 3s before 2p is full (Aufbau principle), too few electrons, and 3d before 4s.
 - 4,000 seeds: one atom from each pool, protons + neutrons = mass number, chromium and copper never drawn, and every pool member appears.
 - In every check the right answer and the three common mistakes are four different labels, and each mistake is the one its feedback names (the wrong count, 3s or 4s or 3d left out with no sublevel overfilled, 2p⁸, 4d for 3d, the core written again, [Ne] or [Kr] as the core).
-- The worksheet run (seed 1234) and the other runs match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) and the other runs match the answer key (`teacher-keys/building-elements-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network.
 - Every English string reached through t(), the page and the Lab check has Mexican Spanish with the same placeholders (element names may change case, since Spanish writes them in lowercase mid-sentence), and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas. Spanish element names match the Periodic Table activity.
 - Style Kit terms appear in the Spanish (diagrama de llenado de orbitales, configuración electrónica, principio de Aufbau, estado fundamental), and the new terms are in `SPANISH_TERMS.md`.
@@ -20,7 +20,7 @@ Run from the repository root: `node --test tests/unit/building-elements-lab.test
 ## Unit tests (tests/unit/building-elements-labcheck.test.js)
 
 - The Lab check uses run 2026 (nitrogen-14, phosphorus-31, gallium-69), not the worksheet's 1234.
-- Every choice label matches `TEACHER_NOTES.md`, with the questions and feedback filled in from the run.
+- Every choice label matches the answer key, with the questions and feedback filled in from the run.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish. Labels that are only a configuration are not looked up for Spanish.
 - The BELC registry entry (id 60) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code is pinned, and BELC is a new prefix that no other code starts with or is started by.
 - The lab hands the check its model and a setup that only brings back the Lab check run; the adapter writes no answer, seed or random number.

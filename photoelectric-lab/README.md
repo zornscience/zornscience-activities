@@ -18,7 +18,7 @@ A Lab check (`?check=1`) gives a completion code (PELC). English and Mexican Spa
 | `lab.js` | The run bar, progress track, bench drawing (lamp, beam, phototube, electrons, counter), the readouts and speed bar, the lamp controls, the trial and threshold frequency tables, the four parts with their checks, the claim, evidence and reasoning builder and Copy my data. Answers the Lab check's `zsa-pe:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-pe-` (from the Gas Discharge Tube Lab). |
-| `TEACHER_NOTES.md` | The worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, word banks, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
@@ -61,7 +61,7 @@ The parts can be opened in any order. The lamp turns off when the part changes. 
 
 ## Lab check
 
-`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: a brighter lamp, the threshold frequency of Metal X, which metal Metal X is, the kinetic energy of an electron and bright light past the threshold. Set up the lab brings back run 2026 and opens the question's part with the lamp off, without filling in anything. Finishing all five gives a completion code with the prefix PELC (registry id 59, for example `PELC-02R2-SG02-2N81-0V0W-J`: 4 of 5 right on the first try, question 4 shown, December 8, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: a brighter lamp, the threshold frequency of Metal X, which metal Metal X is, the kinetic energy of an electron and bright light past the threshold. Set up the lab brings back run 2026 and opens the question's part with the lamp off, without filling in anything. Finishing all five gives a completion code with the prefix PELC (registry id 59, for example `PELC-02R2-SG02-2N81-0V0W-J`: 4 of 5 right on the first try, question 4 shown, December 8, 2026) to paste into Google Classroom. The answers are kept out of this public repository (`TEACHER_NOTES.md` says how teachers can get them), and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 

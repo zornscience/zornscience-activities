@@ -10,7 +10,7 @@ Run from the repository root: `node --test tests/unit/liquid-properties-lab.test
 - The cooling curve starts and ends near room temperature, reaches its lowest point at the time in the model and never goes below it; mineral oil barely moves.
 - The molecule facts: formulas, polarity, strongest IMF, electrons (from the formula) and boiling points, with the alcohols one CH₂ (8 electrons) apart. Mixing: acetone and isopropyl alcohol make one layer, mineral oil two.
 - The penny: the dome grows with each drop and spills only after the last drop the penny holds.
-- The worksheet run (seed 1234) and run 2026 match the tables in `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) and run 2026 match the answer key (`teacher-keys/liquid-properties-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit and lesson terms appear in the Spanish (FIM, puentes de hidrógeno, fuerzas de dispersión de London, lo semejante disuelve a lo semejante), and the new terms are in `SPANISH_TERMS.md`.

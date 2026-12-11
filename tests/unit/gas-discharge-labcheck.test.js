@@ -8,6 +8,7 @@ const m = require("../../gas-discharge-lab/model.js");
 const data = require("../../gas-discharge-lab/data.js");
 const lc = require("../../gas-discharge-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("gas-discharge-lab/lab.js");
 const check = data.check, ES = data.copy.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -25,7 +26,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.notDeepEqual(m.generate(1234), m.generate(2026));
 });
 
-test("GDLC values match run 2026 and TEACHER_NOTES.md", () => {
+test("GDLC values match run 2026 and the answer key", () => {
   const run = m.generate(check.seed);
   assert.equal(run.a, "ne"); assert.deepEqual(run.b, ["h", "hg"]);
   assert.equal(right("neon"), "Most of its bright lines are orange and red, so together they look red-orange.");
@@ -51,10 +52,10 @@ test("GDLC values match run 2026 and TEACHER_NOTES.md", () => {
   assert.equal(nu, 4.68e14);
   assert.equal((6.626e-34 * nu).toPrecision(3), "3.10e-19");
   assert.equal(Number(Object.keys(m.DROPS).find(nm => m.DROPS[nm] === Math.max(...Object.values(m.DROPS)))), 410);
-  const notes = read("gas-discharge-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("gas-discharge-lab");
   for (const s of ["| 2 | Identify Unknown A | Part 2, Unknown A | Neon |", "| 3 | Identify Unknown B | Part 2, Unknown B | Hydrogen and mercury |",
     "| 4 | Energy of a photon | Part 3 | 3.10 × 10⁻¹⁹ J (640 nm: λ = 6.40 × 10⁻⁷ m, ν = 4.68 × 10¹⁴ s⁻¹) |", "| 5 | The biggest drop | Part 3 | 410 nm, violet, from n = 6 |"]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 

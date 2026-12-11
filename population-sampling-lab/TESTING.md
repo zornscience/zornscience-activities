@@ -29,6 +29,6 @@ Not tested manually: real screen readers, Safari, Firefox, a physical Chromebook
 ## Lab check (1.5.0)
 
 Run `node --test tests/unit/population-sampling-labcheck.test.js` and `npx playwright test tests/e2e/population-sampling-labcheck.spec.js`.
-The unit test checks every resolved question against the models at run 2026 and TEACHER_NOTES.md, the PSLC registry entry (id 40)
+The unit test checks every resolved question against the models at run 2026 and the answer key (`teacher-keys/population-sampling-lab.md`, kept out of this repository; skipped without it), the PSLC registry entry (id 40)
 and the wiring, and that every Lab check string has Mexican Spanish with the same placeholders. The browser test answers the
 whole check while doing the lab, in English and Spanish, switches language in place, and decodes the code.

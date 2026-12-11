@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/molar-volume-lab.test.js t
 - 4,000 seeds with and without the air bubble: the mass, temperature, barometer, water vapor pressure and hydrogen of a seed are the same in both; every reading is in range and in whole steps (0.0001 g, 1 °C, 1 mmHg, 0.1 mL); the air bubble is 2.0 to 3.5 mL; the gas always fits in the 50 mL tube.
 - The molar volume, worked out from the readings alone with 24.31 g/mol, 760 mmHg and 273 K written out and each step rounded as the page shows it: 21.9 to 22.95 L/mol in the normal run and 22.9 to 25.5 L/mol with the air bubble. From the values as shown, a student always gets the lab's answer. In every check the right value and the three common mistakes are four different numbers as shown.
 - Each common mistake is the calculation its feedback names (H₂'s molar mass, multiplying, doubling; the barometer alone, adding the vapor, 760 mmHg; no vapor correction, °C, the ratio upside down; the room volume, milliliters, moles ÷ liters).
-- The worksheet run (seed 1234) matches the table in `TEACHER_NOTES.md`, with and without the air bubble.
+- The worksheet run (seed 1234) matches the answer key (`teacher-keys/molar-volume-lab.md`, kept out of this repository; skipped without it), with and without the air bubble.
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network.
 - Every English string reached through t() and the page has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit terms appear in the Spanish (TPE, never STP), and the new terms are in `SPANISH_TERMS.md`.
@@ -18,7 +18,7 @@ Run from the repository root: `node --test tests/unit/molar-volume-lab.test.js t
 ## Unit tests (tests/unit/molar-volume-labcheck.test.js)
 
 - The Lab check uses run 2026, not the worksheet's 1234.
-- Every choice label matches `TEACHER_NOTES.md`, and the right answers agree with the readings of run 2026 worked out in the test; a student who rounds each step gets the same molar volume.
+- Every choice label matches the answer key, and the right answers agree with the readings of run 2026 worked out in the test; a student who rounds each step gets the same molar volume.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish. Labels that are only a number and a unit are not looked up for Spanish.
 - The MVLC registry entry (id 51, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code is pinned, and MVLC is a new prefix that no other code starts with or is started by.
 - The lab hands the check its model and a setup that only turns the air bubble on or off; the adapter writes no answer, seed or random number.

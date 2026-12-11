@@ -20,7 +20,7 @@ A Lab check (`?check=1`) gives a completion code (BELC). English and Mexican Spa
 | `lab.js` | The run bar, progress track, nucleus drawing and its buttons, the element tile, the orbital filling diagram, the configuration line, the procedure with its checks, free build, the results table, the report frames and Copy my data. Answers the Lab check's `zsa-be:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-be-` (from the Is This Water Safe? lab). |
-| `TEACHER_NOTES.md` | The worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
@@ -54,7 +54,7 @@ After two wrong tries at a check, the work is shown step by step; after two wron
 
 ## Lab check
 
-`?check=1` opens run 2026 (nitrogen, phosphorus and gallium) and a Lab check panel with five questions below the bench: one more neutron, which rule a classmate's diagram breaks (Hund's rule, with Pauli and Aufbau as choices), phosphorus's full configuration, gallium's noble gas notation and chromium's exception. Set up the lab brings back run 2026 without filling in anything. Finishing all five gives a completion code with the prefix BELC (registry id 60, for example `BELC-03EV-SG02-2N81-0W0R-T`: 4 of 5 right on the first try, question 2 shown, December 8, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 (nitrogen, phosphorus and gallium) and a Lab check panel with five questions below the bench: one more neutron, which rule a classmate's diagram breaks, phosphorus's full configuration, gallium's noble gas notation and chromium's exception. Set up the lab brings back run 2026 without filling in anything. Finishing all five gives a completion code with the prefix BELC (registry id 60, for example `BELC-03EV-SG02-2N81-0W0R-T`: 4 of 5 right on the first try, question 2 shown, December 8, 2026) to paste into Google Classroom. The answers are kept out of this public repository (`TEACHER_NOTES.md` says how teachers can get them), and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 
