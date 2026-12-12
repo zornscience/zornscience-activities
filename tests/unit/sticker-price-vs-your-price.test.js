@@ -231,3 +231,48 @@ test("spy: every string the page uses has Mexican Spanish, with the same placeho
   texts.forEach(s => { if (!skip.has(s)) assert.ok(Object.hasOwn(es, s), "missing Spanish for page text: " + s); });
   for (const m of html.matchAll(/aria-label="([^"]+)"/g)) assert.ok(Object.hasOwn(es, m[1]), "missing Spanish for aria-label: " + m[1]);
 });
+
+test("spy: real colleges' published costs match each college's own page, with source and date", () => {
+  // Each college's published 2026-27 lines, as its own cost of attendance page shows them (checked 2026-12-11):
+  // JJC: tuition and fees $4,590 (30 credit hours at $118 + $35), housing and food $5,426, books $1,800,
+  //   transportation $2,070, personal $2,680, loan fees $52, total $16,618.
+  // NIU: tuition $11,010, fees $3,390, living expenses $15,046, books $632, transportation $2,160, personal $1,560,
+  //   loan fees $74, total $33,872.
+  // UIC: tuition $11,652, fees $5,068, housing and food $17,800, books $1,400, transportation $1,526, personal $4,500,
+  //   loan fees $70 (no printed total: $42,016 is the sum of its lines).
+  // UIUC: tuition $13,252, fees $5,182, food and housing $15,858, books $1,200, other $2,500, total $37,992.
+  const expected = {
+    jjc: {sticker: 16566, total: 16618, host: "jjc.edu", tuition: 3540, fees: 1050},
+    niu: {sticker: 33798, total: 33872, host: "niu.edu", tuition: 11010, fees: 3390},
+    uic: {sticker: 41946, total: 42016, host: "financialaid.uic.edu", tuition: 11652, fees: 5068},
+    uiuc: {sticker: 37992, total: 37992, host: "www.cost.illinois.edu", tuition: 13252, fees: 5182}
+  };
+  assert.deepEqual(model.PUBLISHED.map(p => p.key), ["jjc", "niu", "uic", "uiuc"]);
+  assert.ok(model.PUBLISHED.length <= model.MAX_COLLEGES, "Start with real colleges fits in the college limit");
+  model.PUBLISHED.forEach(p => {
+    const e = expected[p.key];
+    const c = model.published(p.key);
+    assert.equal(model.sticker(c), e.sticker, p.key + " sticker price");
+    assert.equal(model.sticker(c) + p.loanFees, p.total, p.key + " costs plus loan fees equal the college's total");
+    assert.equal(p.total, e.total, p.key + " total");
+    assert.equal(c.costs.tuition, e.tuition, p.key + " tuition");
+    assert.equal(c.costs.fees, e.fees, p.key + " fees");
+    assert.equal(c.costs.food, 0, p.key + " housing and food are one amount, under Housing");
+    assert.ok(p.notes.includes("housingFood"), p.key + " says so");
+    assert.equal(new URL(p.source).protocol, "https:");
+    assert.equal(new URL(p.source).hostname, e.host, p.key + " source is the college's own site");
+    assert.match(p.checked, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(p.year, /^\d{4}-\d{2}$/);
+    assert.ok(["district-family", "resident-campus"].includes(p.who));
+    assert.equal(c.name, p.name);
+    assert.equal(c.source, p.key);
+    assert.deepEqual(c.aid, [], p.key + " has no aid: aid comes from the student's own offer");
+    model.OTHER.forEach(k => assert.equal(c.other[k], 0));
+    assert.equal(model.summary(c, 3).net, e.sticker, p.key + " net price equals the sticker price until aid is typed");
+  });
+  assert.equal(model.published("nope"), null);
+  assert.equal(model.publishedInfo("nope"), null);
+  // A fresh copy each time: changing one never changes the data.
+  model.published("jjc").costs.tuition = 1;
+  assert.equal(model.published("jjc").costs.tuition, 3540);
+});

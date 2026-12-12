@@ -161,6 +161,48 @@
     ];
   }
 
+  // Real colleges' published costs, so a student can start from a real sticker price instead of a made-up one. Each
+  // amount is copied from the college's own 2026-27 cost of attendance page (source), checked on the date in checked.
+  // Only costs are filled: aid, loans and work-study come from the student's own aid offer. who is the student the
+  // college priced ("district-family": in-district, living with family; "resident-campus": Illinois resident living on
+  // campus). total is the college's own total; loanFees is the federal loan fee the college counts in it, left out here
+  // because it is paid only by a student who borrows (so the costs add up to total minus loanFees). notes name what
+  // the page shows about the numbers: "housingFood" (housing and food are one amount, typed under Housing),
+  // "otherInPersonal" (transportation is inside "other expenses", typed under Personal expenses), "perCredit" (tuition
+  // and fees are split from the per-credit rates), "programs" (some programs cost more). Update every year (README).
+  var PUBLISHED = [
+    {key: "jjc", name: "Joliet Junior College", year: "2026-27", checked: "2026-12-11", who: "district-family",
+      source: "https://jjc.edu/getting-started/pay-school",
+      // Tuition and fees $4,590 for 30 credit hours at $118 tuition + $35 fees per credit hour.
+      costs: {tuition: 3540, fees: 1050, housing: 5426, food: 0, books: 1800, transport: 2070, personal: 2680},
+      total: 16618, loanFees: 52, notes: ["perCredit", "housingFood"]},
+    {key: "niu", name: "Northern Illinois University", year: "2026-27", checked: "2026-12-11", who: "resident-campus",
+      source: "https://niu.edu/financial-aid/process/costs.shtml",
+      // Living expenses: on-campus housing with the Huskie Block 19 meal plan. Standard tuition (12 or more hours).
+      costs: {tuition: 11010, fees: 3390, housing: 15046, food: 0, books: 632, transport: 2160, personal: 1560},
+      total: 33872, loanFees: 74, notes: ["housingFood", "programs"]},
+    {key: "uic", name: "University of Illinois Chicago", year: "2026-27", checked: "2026-12-11", who: "resident-campus",
+      source: "https://financialaid.uic.edu/cost/cost-attendance-coa/",
+      // Incoming full-time undergraduates; the page prints no total, so total is the sum of its lines.
+      costs: {tuition: 11652, fees: 5068, housing: 17800, food: 0, books: 1400, transport: 1526, personal: 4500},
+      total: 42016, loanFees: 70, notes: ["housingFood", "programs"]},
+    {key: "uiuc", name: "University of Illinois Urbana-Champaign", year: "2026-27", checked: "2026-12-11", who: "resident-campus",
+      source: "https://www.cost.illinois.edu/Home/Cost/R/U/Compare/12/120268/120268",
+      // Base tuition for a new student starting in fall 2026 (12 hours); food and housing in a traditional hall.
+      costs: {tuition: 13252, fees: 5182, housing: 15858, food: 0, books: 1200, transport: 0, personal: 2500},
+      total: 37992, loanFees: 0, notes: ["housingFood", "otherInPersonal", "programs"]}
+  ];
+  function publishedInfo(key) { return PUBLISHED.filter(function (p) { return p.key === key; })[0] || null; }
+  // A college with that real college's published costs and no aid, loans or work-study (null for an unknown key).
+  function published(key) {
+    var p = publishedInfo(key);
+    if (!p) return null;
+    var c = blank(p.name);
+    COSTS.forEach(function (k) { c.costs[k] = p.costs[k]; });
+    c.source = p.key;
+    return c;
+  }
+
   // $21,500 style, the same in English and Mexican Spanish (comma for thousands, point for decimals).
   function money(n) {
     var s = String(Math.round(Math.abs(n))), out = "";
@@ -172,7 +214,8 @@
 
   var model = {COSTS: COSTS, GROUPS: GROUPS, OTHER: OTHER, MAX_COLLEGES: MAX_COLLEGES, MAX_AMOUNT: MAX_AMOUNT, MAX_RATE: MAX_RATE,
     DEFAULT_RATE: DEFAULT_RATE, YEARS: YEARS, parseMoney: parseMoney, parseRate: parseRate, blank: blank, sticker: sticker,
-    giftAid: giftAid, invalidFields: invalidFields, summary: summary, compare: compare, example: example, money: money, fieldText: fieldText};
+    giftAid: giftAid, invalidFields: invalidFields, summary: summary, compare: compare, example: example, PUBLISHED: PUBLISHED, published: published, publishedInfo: publishedInfo,
+    money: money, fieldText: fieldText};
   if (typeof module === "object" && module.exports) module.exports = model;
   if (typeof document === "undefined") return;
   var root = document.querySelector('[data-zsa-activity="sticker-price-vs-your-price"]');

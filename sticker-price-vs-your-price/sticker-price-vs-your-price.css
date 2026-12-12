@@ -97,6 +97,15 @@
 .zsa-spy-mini {margin:12px 0 0; padding:10px 12px; background:var(--zsa-sky); border:1px solid var(--zsa-border); border-radius:var(--zsa-radius); font-weight:600; color:var(--zsa-navy); font-size:var(--zsa-text-sm);}
 .zsa-spy .zsa-spy-remove {margin:16px 0 0;}
 .zsa-spy-actions {display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 0;}
+/* Real colleges' published costs: the picker in each college's panel and the source note above its costs. */
+.zsa-spy-published {margin:0 0 16px; padding:12px; border:1px solid var(--zsa-border); border-radius:var(--zsa-radius); background:var(--spy-track);}
+.zsa-spy-pickrow {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-spy-pickrow select {flex:1 1 220px; min-width:0; min-height:var(--zsa-tap); border:1px solid var(--zsa-border-strong); border-radius:var(--zsa-radius); padding:8px 12px; font-size:16px; color:var(--zsa-slate); background:white;}
+.zsa-spy-pickrow select[aria-invalid="true"] {border:2px solid var(--zsa-error);}
+.zsa-spy-source {margin:0 0 12px; padding:10px 12px; border-left:5px solid var(--spy-net); background:var(--spy-track); border-radius:var(--zsa-radius); font-size:var(--zsa-text-sm); line-height:1.5;}
+.zsa-spy .zsa-spy-source p {margin:0 0 6px;}
+.zsa-spy-source ul {margin:0 0 6px; padding-left:20px;}
+.zsa-spy-source a {overflow-wrap:anywhere;}
 .zsa-spy-undo {display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:12px 0 0; padding:8px 12px; background:var(--zsa-sky); border:1px solid var(--zsa-border); border-radius:var(--zsa-radius);}
 .zsa-spy-undo[hidden] {display:none;}
 .zsa-spy-undo p {margin:0; font-size:var(--zsa-text-sm);}

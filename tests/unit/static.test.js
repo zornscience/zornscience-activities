@@ -89,11 +89,15 @@ test("pages have one CSP, no inline scripts or styles, and only the expected out
   // (plain anchors the student opens; nothing is fetched).
   var priceFile = path.join("sticker-price-vs-your-price", "index.html");
   var priceLinks = new Set(["https://collegescorecard.ed.gov/", "https://studentaid.gov/h/apply-for-aid/fafsa"]);
+  // Its published costs cite each college's own cost of attendance page (https on the college's .edu site; the student
+  // opens it from the source note, nothing is fetched).
+  var priceData = path.join("sticker-price-vs-your-price", "model.js");
   pages.concat(siteJs).forEach(function (f) {
     (read(f).match(/https?:\/\/[^\s"'<>);]+/g) || []).forEach(function (url) {
       if (shareFiles.has(f) && shareLinks.has(url)) return;
       if (f === schoolData && schoolLink.test(url)) return;
       if (f === priceFile && priceLinks.has(url)) return;
+      if (f === priceData && /^https:\/\/([a-z0-9-]+\.)+edu\/[^\s"'<>]*$/i.test(url)) return;
       assert.match(url, allowed, f + " links to " + url);
     });
   });
