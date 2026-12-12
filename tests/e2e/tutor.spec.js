@@ -5,7 +5,7 @@
 // and retry, the draft kept; from 1.8.2 a deadline on requests that never settle and a Cancel button, checked by
 // moving the page clock), a language on each message (switching before, during and after a reply, old stored
 // history, reload), the transcript's name and keyboard scrolling, visible language names, and axe-core in both
-// languages. Selects by role, label and text. From 1.8.0 the chat sits behind an age screen: openTutor keeps a valid
+// languages, and read aloud (from 1.9.7 only voices on the device, never a remote voice). Selects by role, label and text. From 1.8.0 the chat sits behind an age screen: openTutor keeps a valid
 // pass in the browser unless a test asks for the screen (age: null), and the age screen tests are at the end.
 "use strict";
 var fs = require("fs");
@@ -1010,20 +1010,27 @@ test("prototype: the ?lesson= path from a lesson link goes with each question, o
   expect(Object.keys(calls[n]).sort()).toEqual(["eligibility", "lang", "messages"]);
 });
 
-test("read aloud: turning it off before the voices load keeps the deferred reply silent", async ({page, problems}) => {
-  void problems;
-  await page.addInitScript(() => {
+// A stand-in for the browser's speech synthesis. voices: what getVoices returns before window.__voicesChanged() runs;
+// later: what it returns after. window.__spoken lists {text, voice} for each utterance.
+async function fakeVoices(page, voices, later) {
+  await page.addInitScript((o) => {
     window.__spoken = [];
-    var listeners = [];
+    var listeners = [], list = o.voices;
     window.SpeechSynthesisUtterance = function (text) { this.text = text; };
     Object.defineProperty(window, "speechSynthesis", {configurable: true, value: {
-      getVoices: () => [],
-      speak: (u) => { window.__spoken.push(u.text); },
+      getVoices: () => list,
+      speak: (u) => { window.__spoken.push({text: u.text, voice: u.voice ? u.voice.name : null}); },
       cancel: () => {},
       addEventListener: (type, fn) => { if (type === "voiceschanged") listeners.push(fn); }
     }});
-    window.__voicesChanged = () => listeners.slice().forEach((fn) => fn());
-  });
+    window.__voicesChanged = () => { list = o.later || list; listeners.slice().forEach((fn) => fn()); };
+  }, {voices: voices, later: later || null});
+}
+function voice(name, lang, local) { return {name: name, lang: lang, localService: local, default: false}; }
+
+test("read aloud: turning it off before the voices load keeps the deferred reply silent", async ({page, problems}) => {
+  void problems;
+  await fakeVoices(page, [], [voice("Samantha", "en-US", true)]);
   await openTutor(page, {});
   var speak = page.locator("[data-zst-speak]");
   await expect(speak).toBeVisible();
@@ -1037,4 +1044,56 @@ test("read aloud: turning it off before the voices load keeps the deferred reply
   // Turned back on, it can speak again.
   await speak.click();
   await expect.poll(() => page.evaluate(() => window.__spoken.length), {timeout: 4000}).toBeGreaterThan(0);
+});
+
+test("read aloud: only voices on the device are listed and used, never a remote (cloud) voice, in both languages", async ({page, problems}) => {
+  void problems;
+  // The remote voices would rank first by name (Natural, Google) if they were allowed.
+  await fakeVoices(page, [
+    voice("Microsoft Aria Online (Natural) - English (United States)", "en-US", false),
+    voice("Google US English", "en-US", false),
+    voice("Samantha", "en-US", true),
+    voice("Daniel", "en-GB", true),
+    voice("Google español de Estados Unidos", "es-US", false),
+    voice("Paulina", "es-MX", true),
+    voice("Jorge", "es-ES", true),
+    voice("Unmarked", "en-US", undefined)
+  ]);
+  await openTutor(page, {});
+  await expect(page.locator("[data-zst-note]")).toContainText("Read aloud uses only voices built into this device, so replies are not sent anywhere to be spoken.");
+  var speak = page.locator("[data-zst-speak]");
+  await speak.click();
+  var menu = page.getByRole("combobox", {name: "Voice on this device"});
+  await expect(menu).toBeVisible();
+  expect(await menu.locator("option").allTextContents()).toEqual(["Samantha (best on this device)", "Daniel"]);
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__spoken.every((u) => u.voice === "Samantha"))).toBe(true);
+  // A voice chosen in the menu is used, and it is still a local one.
+  await menu.selectOption({label: "Daniel"});
+  await expect.poll(() => page.evaluate(() => window.__spoken.some((u) => u.voice === "Daniel"))).toBe(true);
+  // Spanish: the same rule, with the Spanish label and note.
+  await page.evaluate(() => { window.__spoken = []; });
+  await page.getByRole("button", {name: "Español", exact: true}).click();
+  await expect(page.locator("[data-zst-note]")).toContainText("Leer en voz alta usa solo voces que ya están en este dispositivo, así que las respuestas no se envían a ningún lugar para leerlas.");
+  var menuEs = page.getByRole("combobox", {name: "Voz de este dispositivo"});
+  await expect(menuEs).toBeVisible();
+  expect(await menuEs.locator("option").allTextContents()).toEqual(["Paulina (la mejor en este dispositivo)", "Jorge"]);
+  await ask(page, "Hola", "es");
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__spoken.every((u) => u.voice === "Paulina"))).toBe(true);
+});
+
+test("read aloud: a device with only remote voices speaks nothing and says why", async ({page, problems}) => {
+  void problems;
+  await fakeVoices(page, [voice("Google US English", "en-US", false), voice("Microsoft Guy Online (Natural)", "en-US", false)]);
+  await openTutor(page, {});
+  var speak = page.locator("[data-zst-speak]");
+  await speak.click();
+  await expect(speak).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("status").filter({hasText: "This device has no built-in voice for read aloud, so replies stay on the screen."})).toBeVisible();
+  await expect(page.locator("[data-zst-voicebar]")).toBeHidden();
+  await ask(page, "What is a mole?");
+  await expect(bubbleWith(page, "Start with the mole ratio")).toBeVisible();
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__spoken.length)).toBe(0);
 });

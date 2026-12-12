@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.6
+ * Version:           1.9.7
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.6' );
+define( 'ZST_VERSION', '1.9.7' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -1381,7 +1381,7 @@ function zst_response_headers( $response, $server, $request ) {
 // content before the wp_enqueue_scripts hook runs.
 add_action( 'init', 'zst_register_assets' );
 function zst_register_assets() {
-	$katex = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+	$katex = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/';
 	wp_register_style( 'zst-katex', $katex . 'katex.min.css', array(), null );
 	wp_register_script( 'zst-katex', $katex . 'katex.min.js', array(), null, true );
 	wp_register_script( 'zst-katex-mhchem', $katex . 'contrib/mhchem.min.js', array( 'zst-katex' ), null, true );
@@ -1397,9 +1397,9 @@ function zst_register_assets() {
  */
 function zst_sri_hashes() {
 	return array(
-		'zst-katex'        => 'sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg',
-		'zst-katex-mhchem' => 'sha384-ifpG+NlgMq0kvOSGqGQxW1mJKpjjMDmZdpKGq3tbvD3WPhyshCEEYClriK/wRVU0',
-		'zst-katex-css'    => 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+',
+		'zst-katex'        => 'sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE',
+		'zst-katex-mhchem' => 'sha384-fB8BH//9nBzROkMUsu/Dr35jWHIbnKesUo9rW0hfEgw8mZGnkAyBAjKX9F98OVuo',
+		'zst-katex-css'    => 'sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG',
 	);
 }
 
@@ -1484,7 +1484,7 @@ function zst_shortcode( $atts ) {
 			</div>
 		</div>
 		<div class="zst-voicebar" data-zst-voicebar hidden>
-			<label for="zst-voice" data-zst-i18n="voice">Voice</label>
+			<label for="zst-voice" data-zst-i18n="voice">Voice on this device</label>
 			<select id="zst-voice" data-zst-voice></select>
 		</div>
 		<?php if ( $gated ) : ?>

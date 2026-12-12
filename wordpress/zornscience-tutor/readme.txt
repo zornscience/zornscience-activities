@@ -25,6 +25,7 @@ A chemistry, physics, and biology tutor for students. It guides students with qu
 * Camera button: students attach a photo or screenshot of their work (or paste a screenshot). Photos are shrunk in the browser, only the newest one is sent, and nothing is saved on the server. Daily per-visitor photo limit in Settings.
 * Microphone button (voice typing): see the 1.6 notes below for how it works now.
 * Speaker button in the header: reads replies aloud, with equations turned into words.
+* Read aloud uses only voices built into the student's device (from 1.9.7). Cloud voices, such as Chrome's Google voices on a computer and Edge's online Natural voices, send the text they read to the voice provider, so the tutor never lists or uses them. The menu is labeled "Voice on this device" and the note under the chat says replies are not sent anywhere to be spoken. A device with no built-in voice for the language says so and stays silent.
 * Both can be switched off in Settings > ZornScience Tutor.
 
 == English and Spanish (1.3) ==
@@ -74,6 +75,10 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 * Nothing new is stored. Usage counts add up the tokens of every model call in a turn and still count one message.
 
 == Changelog ==
+
+= 1.9.7 (local voices and KaTeX 0.19.1) =
+* Read aloud lists and uses only voices that run on the device (the browser marks each voice local or remote). Remote cloud voices are left out, so a tutor reply is never sent to a voice provider. With no voice set, browsers fall back to a default voice that can be remote, so the tutor no longer speaks without one: on a device with no local voice it shows "This device has no built-in voice for read aloud, so replies stay on the screen." The menu label is now "Voice on this device" ("Voz de este dispositivo"), and the note under the chat adds one sentence about it in both languages.
+* KaTeX goes from 0.16.11 to 0.19.1, with new Subresource Integrity hashes for katex.min.js, katex.min.css and contrib/mhchem.min.js. 0.16.11 was inside two published advisory ranges (GHSA-cg87-wmx4-v546, fixed in 0.16.21, and GHSA-238p-pmpm-9mq7, fixed in 0.18.2); npm audit reports none for 0.19.1. Math is still rendered with trust off, strict set to ignore and errors shown as text. The tutor's styles use only the .katex and .katex-display classes, which 0.19.1 keeps.
 
 = 1.9.6 (disclosure follow-ups and Spanish wording) =
 * Spanish replies no longer put English phrases such as "school counselor" in parentheses.
