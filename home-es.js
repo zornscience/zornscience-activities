@@ -57,6 +57,8 @@
   "Float spinach leaf disks to compare light color, brightness, temperature and bicarbonate. Use your data to explain the rate of photosynthesis.": "Haz flotar discos de hoja de espinaca para comparar el color y la intensidad de la luz, la temperatura y el bicarbonato. Usa tus datos para explicar la tasa de fotosíntesis.",
   "Population Sampling Lab": "Laboratorio de muestreo de poblaciones",
   "Osmosis: Potato Cores in Sucrose Solutions": "Ósmosis: cilindros de papa en soluciones de sacarosa",
+  "Osmosis at Equilibrium Lab": "Laboratorio de ósmosis en equilibrio",
+  "Count the water molecules that cross a cell membrane in each time window. See why a cell stays the same size even though water never stops crossing.": "Cuenta las moléculas de agua que cruzan una membrana celular en cada intervalo de tiempo. Descubre por qué una célula se queda del mismo tamaño aunque el agua nunca deja de cruzar.",
   "Cell transport": "Transporte celular",
   "Weigh potato cores before and after a day in six sugar solutions. Graph the percent change in mass to estimate the concentration where there is no net movement of water.": "Pesa cilindros de papa antes y después de un día en seis soluciones de azúcar. Grafica el cambio porcentual de masa para estimar la concentración en la que no hay movimiento neto de agua.",
   // Feed the Yeast's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).

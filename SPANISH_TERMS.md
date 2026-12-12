@@ -4833,3 +4833,24 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | motion blur | desenfoque | Artlist (desenfoque de movimiento); Apple Soporte es-LA | |
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
+
+## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
+
+Source check (December 12, 2026): the live Spanish lesson Transporte pasivo (zornscience.org/es/science/biology/unit-6-cells-and-homeostasis/passive-transport/), which uses movimiento neto, "no hay movimiento neto de agua", se hincha, se encoge and says that at equilibrium the particles keep moving; Style Kit section 6 (ósmosis, equilibrio dinámico, hipotónica / isotónica / hipertónica, conteo, intervalo in "tiempo a la mitad del intervalo"). Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Osmosis at Equilibrium Lab (title) | Laboratorio de ósmosis en equilibrio | Style Kit section 5 title pattern; ósmosis and equilibrio from the glossary | |
+| net movement of water | movimiento neto de agua | Live lesson Transporte pasivo ("no hay movimiento neto de agua") | |
+| time window | intervalo de tiempo (Window 3 = Intervalo 3; Next window = Siguiente intervalo) | Style Kit (intervalo in tiempo a la mitad del intervalo); plain wording | limited check |
+| swell; shrink; stay the same size | hincharse; encogerse; quedarse del mismo tamaño | Live lesson Transporte pasivo (se hincha, se encoge) | |
+| crossings (of the membrane); cross in / out | cruces; entran / salen (table heads Entran (a la célula), Salen (de la célula)) | Plain wording | limited check |
+| net (in − out) | neto (entran − salen) | Plain wording; matches movimiento neto | |
+| cell volume (units) | volumen de la célula (unidades) | Plain wording | |
+| model cell | célula modelo | Plain wording | limited check |
+| same sugar outside | misma cantidad de azúcar afuera | Plain wording; avoids the masculine / feminine choice for azúcar (the potato core lab writes azúcar disuelta) | limited check |
+| at the same rate | al mismo ritmo | Plain wording; velocidad is kept for reaction rate in chemistry | limited check |
+| solid arrow; dashed arrow; dashed circle | flecha continua; flecha punteada; círculo punteado | Plain wording | |
+| Dynamic means moving. Equilibrium means balanced. | Dinámico quiere decir que hay movimiento. Equilibrio quiere decir que está balanceado. | Plain wording; balancear as in the live Chemistry pages (balanceo de ecuaciones) | limited check |

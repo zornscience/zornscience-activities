@@ -18,6 +18,8 @@ var expected = {
   "leaf-disk-lab": ["unit-8-photosynthesis-and-respiration/rates-of-photosynthesis/", "zsa-ld-back"],
   "population-sampling-lab": ["unit-2-populations/population-sampling/", "zsa-ps-back"],
   "osmosis-lab": ["unit-6-cells-and-homeostasis/passive-transport/", "zsa-os-back"],
+  // The Passive Transport lesson does not link this lab yet; its back link still goes to that lesson.
+  "osmosis-equilibrium-lab": ["unit-6-cells-and-homeostasis/passive-transport/", "zsa-oe-back"],
   "enzyme-lab": ["unit-5-molecules-of-life/enzymes/", "zsa-ez-back"],
   "biomolecules-lab": ["unit-5-molecules-of-life/monomers-and-polymers/", "zsa-bm-back"],
   "homeostasis-lab": ["unit-6-cells-and-homeostasis/organ-systems/", "zsa-hm-back"],

@@ -10,6 +10,10 @@ module.exports = {
     en: "Soak potato cores in sucrose solutions, weigh them, graph percent change in mass and find the isotonic point in this grade 9 Biology lab.",
     es: "Remoja cilindros de papa en soluciones de sacarosa, pésalos, grafica el cambio porcentual de masa y halla el punto isotónico en este laboratorio de biología."
   },
+  "osmosis-equilibrium-lab": {
+    en: "Count water molecules crossing a cell membrane in and out, and see why a cell stays the same size at equilibrium in this grade 9 Biology lab.",
+    es: "Cuenta las moléculas de agua que entran y salen de una célula y descubre por qué no cambia de tamaño en el equilibrio en este laboratorio de biología."
+  },
   "population-sampling-lab": {
     en: "Estimate hidden plant, fish and ladybug populations with quadrats and mark and recapture. Compare samples, sizes and bias in this Biology lab.",
     es: "Estima poblaciones ocultas de plantas, peces y catarinas con cuadrantes y captura y recaptura. Compara muestras, tamaños y sesgo en este laboratorio."
