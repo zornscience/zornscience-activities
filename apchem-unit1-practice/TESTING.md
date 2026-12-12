@@ -1,6 +1,6 @@
 # AP Chemistry Unit 1 Practice checks
 
-Version: 1.2.0
+Version: 1.2.1
 
 ## Original release automated checks (1.0.0)
 

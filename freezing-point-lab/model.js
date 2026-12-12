@@ -29,7 +29,7 @@
   // The samples, in lab order. particles: dissolved particles per formula unit. molarMass in g/mol.
   const SAMPLES = Object.freeze([
     Object.freeze({id: "water", particles: 0, molarMass: null, name: "Pure water", formula: "H2O"}),
-    Object.freeze({id: "sucrose", particles: 1, molarMass: 342.30, name: "Sugar (sucrose)", formula: "C12H22O11"}),
+    Object.freeze({id: "sucrose", particles: 1, molarMass: 342.34, name: "Sugar (sucrose)", formula: "C12H22O11"}),
     Object.freeze({id: "nacl", particles: 2, molarMass: 58.44, name: "Table salt (sodium chloride)", formula: "NaCl"}),
     Object.freeze({id: "cacl2", particles: 3, molarMass: 110.98, name: "Calcium chloride", formula: "CaCl2"})
   ]);

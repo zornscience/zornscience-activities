@@ -25,8 +25,8 @@
 
   num("1.1-1", "How many moles are in 18.02 g of H<sub>2</sub>O?", "¿Cuántos moles hay en 18.02 g de H<sub>2</sub>O?",
     18.02 / 18.02, "1.000", "mol", {sf:4},
-    "M(H<sub>2</sub>O) = 2(1.01) + 16.00 = 18.02 g/mol. Divide: 18.02 g ÷ 18.02 g/mol = 1.000 mol.",
-    "M(H<sub>2</sub>O) = 2(1.01) + 16.00 = 18.02 g/mol. Divide: 18.02 g ÷ 18.02 g/mol = 1.000 mol.");
+    "M(H<sub>2</sub>O) = 2(1.008) + 16.00 = 18.02 g/mol. Divide: 18.02 g ÷ 18.02 g/mol = 1.000 mol.",
+    "M(H<sub>2</sub>O) = 2(1.008) + 16.00 = 18.02 g/mol. Divide: 18.02 g ÷ 18.02 g/mol = 1.000 mol.");
   num("1.1-2", "What mass is in 0.250 mol of CO<sub>2</sub>?", "¿Qué masa hay en 0.250 mol de CO<sub>2</sub>?",
     0.250 * 44.01, "11.0", "g", {sf:3},
     "M(CO<sub>2</sub>) = 12.01 + 2(16.00) = 44.01 g/mol. Multiply: 0.250 mol × 44.01 g/mol = 11.0025 g, or 11.0 g.",
@@ -37,11 +37,11 @@
     "Cada molécula tiene 2 átomos de N. 0.125 mol × 6.022 × 10<sup>23</sup> moléculas/mol × 2 átomos/molécula = 1.5055 × 10<sup>23</sup> átomos. Redondea a 1.51 × 10<sup>23</sup> átomos.");
   mc("1.1-4", "Separate 1.00 g samples of these pure gases are compared. Which sample contains the most molecules?", "Se comparan muestras separadas de 1.00 g de estos gases puros. ¿Cuál contiene más moléculas?", [
     o("CH<sub>4</sub>", "CH<sub>4</sub>", "", ""),
-    o("NH<sub>3</sub>", "NH<sub>3</sub>", "Its molar mass is 17.04 g/mol, higher than that of methane. Equal mass gives fewer molecules.", "Su masa molar es 17.04 g/mol, mayor que la del metano. Con la misma masa, tiene menos moléculas."),
+    o("NH<sub>3</sub>", "NH<sub>3</sub>", "Its molar mass is 17.03 g/mol, higher than that of methane. Equal mass gives fewer molecules.", "Su masa molar es 17.03 g/mol, mayor que la del metano. Con la misma masa, tiene menos moléculas."),
     o("H<sub>2</sub>O", "H<sub>2</sub>O", "Its molar mass is 18.02 g/mol. Counting atoms per molecule does not give the number of molecules in a gram.", "Su masa molar es 18.02 g/mol. Contar los átomos por molécula no da el número de moléculas en un gramo."),
     o("CO<sub>2</sub>", "CO<sub>2</sub>", "At 44.01 g/mol, this gas has the fewest moles and molecules per gram of these choices.", "Con 44.01 g/mol, este gas tiene la menor cantidad de moles y moléculas por gramo entre estas opciones.")],
-    "For equal masses, n = m/M. CH<sub>4</sub> has the smallest molar mass, 16.05 g/mol, so it has the most moles and molecules.",
-    "Para masas iguales, n = m/M. CH<sub>4</sub> tiene la menor masa molar, 16.05 g/mol, así que tiene más moles y moléculas.");
+    "For equal masses, n = m/M. CH<sub>4</sub> has the smallest molar mass, 16.04 g/mol, so it has the most moles and molecules.",
+    "Para masas iguales, n = m/M. CH<sub>4</sub> tiene la menor masa molar, 16.04 g/mol, así que tiene más moles y moléculas.");
   mc("1.1-5", "Which is the molar mass of Ca(NO<sub>3</sub>)<sub>2</sub>?", "¿Cuál es la masa molar de Ca(NO<sub>3</sub>)<sub>2</sub>?", [
     o("164.10 g/mol", "164.10 g/mol", "", ""),
     o("102.09 g/mol", "102.09 g/mol", "This counts only one nitrate group. The subscript outside the parentheses multiplies both N and O.", "Este valor cuenta solo un grupo nitrato. El subíndice fuera del paréntesis multiplica tanto N como O."),
@@ -102,13 +102,13 @@
     o("C<sub>2</sub>O", "C<sub>2</sub>O", "This requires twice as many C atoms as O atoms, inconsistent with the nearly equal mole amounts.", "Esta fórmula requiere el doble de átomos de C que de O, lo cual no coincide con las cantidades de moles casi iguales.")],
     "n(C) = 3.60/12.01 ≈ 0.300 mol; n(O) = 4.80/16.00 = 0.300 mol. Their simplest whole-number ratio is 1:1, giving CO.",
     "n(C) = 3.60/12.01 ≈ 0.300 mol; n(O) = 4.80/16.00 = 0.300 mol. Su relación entera más sencilla es 1:1, lo que da CO.");
-  mc("1.3-3", "A compound has empirical formula CH<sub>2</sub>O and molar mass 180.18 g/mol. What is its molecular formula?", "Un compuesto tiene fórmula empírica CH<sub>2</sub>O y masa molar de 180.18 g/mol. ¿Cuál es su fórmula molecular?", [
+  mc("1.3-3", "A compound has empirical formula CH<sub>2</sub>O and molar mass 180.16 g/mol. What is its molecular formula?", "Un compuesto tiene fórmula empírica CH<sub>2</sub>O y masa molar de 180.16 g/mol. ¿Cuál es su fórmula molecular?", [
     o("C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>", "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>", "", ""),
     o("CH<sub>2</sub>O", "CH<sub>2</sub>O", "This has molar mass 30.03 g/mol, only one sixth of the stated molecular molar mass.", "Esta fórmula tiene una masa molar de 30.03 g/mol, solo una sexta parte de la masa molar molecular indicada."),
     o("C<sub>6</sub>H<sub>2</sub>O", "C<sub>6</sub>H<sub>2</sub>O", "The multiplier must apply to every subscript, not just carbon.", "El multiplicador debe aplicarse a todos los subíndices, no solo al carbono."),
-    o("C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>", "C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>", "This is a valid multiple of the empirical formula, but its molar mass is only 90.09 g/mol.", "Esta fórmula es un múltiplo válido de la fórmula empírica, pero su masa molar es solo 90.09 g/mol.")],
-    "The empirical formula mass is 12.01 + 2(1.01) + 16.00 = 30.03 g/mol. The multiplier is 180.18/30.03 = 6. Multiply all subscripts by 6.",
-    "La masa de la fórmula empírica es 12.01 + 2(1.01) + 16.00 = 30.03 g/mol. El multiplicador es 180.18/30.03 = 6. Multiplica todos los subíndices por 6.");
+    o("C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>", "C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>", "This is a valid multiple of the empirical formula, but its molar mass is only 90.08 g/mol.", "Esta fórmula es un múltiplo válido de la fórmula empírica, pero su masa molar es solo 90.08 g/mol.")],
+    "The empirical formula mass is 12.01 + 2(1.008) + 16.00 = 30.03 g/mol. The multiplier is 180.16/30.03 = 6. Multiply all subscripts by 6.",
+    "La masa de la fórmula empírica es 12.01 + 2(1.008) + 16.00 = 30.03 g/mol. El multiplicador es 180.16/30.03 = 6. Multiplica todos los subíndices por 6.");
   num("1.3-4", "What mass of oxygen is contained in 0.100 mol of Al<sub>2</sub>O<sub>3</sub>?", "¿Qué masa de oxígeno contiene 0.100 mol de Al<sub>2</sub>O<sub>3</sub>?",
     0.100 * 3 * 16, "4.80", "g", {sf:3},
     "Each formula unit contains 3 O atoms. 0.100 mol × 3 × 16.00 g/mol = 4.80 g of oxygen. Do not use the molar mass of the entire compound.",

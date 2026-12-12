@@ -1,6 +1,6 @@
 # Freezing Point Depression Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Chemistry Unit 7 virtual lab for Characteristics of Solutions: "What makes a mixture a solution?" (NGSS HS-PS1-3). It fills the colligative properties gap in the Unit 7 labs (the district guide's Stage 3 freezing point lab): compare the freezing point of water with dissolved sugar and dissolved salt, and connect the drop to the number of dissolved particles. No Chemistry lesson covers colligative properties yet, so step 1 has a short background section. Four test tubes each hold 20.0 g of water; three also hold the same number of moles of sucrose, sodium chloride or calcium chloride. Students cool each tube in an ice and salt bath, read its freezing point from the cooling curve, find each drop from their own water reading, count the dissolved particles per formula unit, compare each drop with sugar's, choose a conclusion and answer four reflection questions. English and Mexican Spanish. No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
@@ -23,7 +23,7 @@ The freezing point drop is ΔT = i × Kf × m, with Kf = 1.86 °C·kg/mol for wa
 
 Each run (`?seed=NUMBER`, normalized to an unsigned 32-bit integer; without one, `crypto.getRandomValues` picks one and the page writes it into the address) picks:
 
-- The moles of each solute: 0.0080 to 0.0160 mol in steps of 0.0010 (0.40 to 0.80 mol/kg in 20.0 g of water). The masses follow from the molar masses (sucrose 342.30, NaCl 58.44, CaCl2 110.98 g/mol), so the sugar tube always has the most grams and the smallest drop.
+- The moles of each solute: 0.0080 to 0.0160 mol in steps of 0.0010 (0.40 to 0.80 mol/kg in 20.0 g of water). The masses follow from the molar masses (sucrose 342.34, NaCl 58.44, CaCl2 110.98 g/mol), so the sugar tube always has the most grams and the smallest drop.
 - A thermometer calibration offset from −0.3 to +0.3 °C. Pure water reads this offset, not 0.0 °C, which is why students measure pure water too and find each drop from their own water reading.
 - For each tube, a start temperature (20.0 to 21.5 °C) and a supercooling depth (0.5 to 1.2 °C).
 
@@ -77,4 +77,5 @@ Back to the lesson goes to Characteristics of Solutions (Chemistry Unit 7), or i
 
 ## Changelog
 
+- 1.0.1: Sucrose uses 342.34 g/mol, the value from the Chemistry two-decimal atomic masses (H 1.01) that the Solutions Lab already uses (it was 342.30). Sugar masses can change in the last digit; drops, particle counts and seeds are unchanged.
 - 1.0.0: First version. Seeded runs with four tubes (pure water, sucrose, NaCl, CaCl2), cooling curves with supercooling and a calibration offset, mistake-specific hints for reading freezing points, drops, particle counts, ratios and the conclusion, a bar graph, four reflection questions with sample answers, Copy my data, English and Mexican Spanish.
