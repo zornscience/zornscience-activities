@@ -265,6 +265,93 @@ test("up to four colleges, tabs by keyboard, remove, Reset, Start blank and Undo
   await expect(page.locator("#zsa-spy-live")).toHaveText(/^Lowest net price per year: /);
 });
 
+test("a real college's published costs fill in only the costs, cite the source and date, and can be undone", async ({page, problems}) => {
+  void problems;
+  await go(page);
+  await page.getByRole("button", {name: "Start blank"}).click();
+  // Aid typed first stays when the costs are filled.
+  await page.getByRole("button", {name: "Add an award to Federal grants"}).click();
+  await type(page, "Amount per year", "5000");
+  var pick = page.getByLabel("Start from a real college's published costs");
+  var fill = page.getByRole("button", {name: "Fill in costs"});
+  await expect(pick).toHaveAccessibleDescription(/Fills in only the costs, from the college's own 2026-27 cost of attendance\./);
+  // Nothing chosen: a message at the field, and focus goes there.
+  await fill.click();
+  await expect(page.getByText("Choose a college first.")).toBeVisible();
+  await expect(pick).toBeFocused();
+  await expect(pick).toHaveAttribute("aria-invalid", "true");
+  await pick.selectOption({label: "Joliet Junior College"});
+  await expect(page.getByText("Choose a college first.")).toBeHidden();
+  await fill.click();
+  await expect(fill).toBeFocused();
+  await expect(page.getByLabel("College name")).toHaveValue("Joliet Junior College");
+  await expect(page.getByRole("tab", {name: "Joliet Junior College"})).toHaveAttribute("aria-selected", "true");
+  for (var [label, value] of [["Tuition", "3,540"], ["Fees", "1,050"], ["Housing", "5,426"], ["Food", ""], ["Books and supplies", "1,800"],
+    ["Transportation", "2,070"], ["Personal expenses", "2,680"]]) await expect(page.getByLabel(label, {exact: true})).toHaveValue(value);
+  await expect(page.getByLabel("Amount per year")).toHaveValue("5,000");
+  var note = page.locator(".zsa-spy-source");
+  await expect(note.locator("#zsa-spy-source-text")).toHaveText("These are Joliet Junior College's published 2026-27 costs. For an in-district student living with family. Checked December 11, 2026.");
+  await expect(note.getByText("The college gives housing and food as one amount, so it is all under Housing and Food is $0.")).toBeVisible();
+  await expect(note.getByText("Left out: federal loan fees ($52), which you pay only if you borrow.")).toBeVisible();
+  await expect(note.getByText("When your aid offer comes, use its numbers instead.")).toBeVisible();
+  await expect(note.getByRole("link", {name: "Joliet Junior College cost of attendance"})).toHaveAttribute("href", "https://jjc.edu/getting-started/pay-school");
+  var jjc = card(page, "Joliet Junior College");
+  await expect(jjc.getByText("$16,566 a year")).toBeVisible();
+  await expect(fact(jjc, "Gift aid per year")).toHaveText("$5,000");
+  await expect(jjc.getByText("Published 2026-27 costs, checked December 11, 2026.")).toBeVisible();
+  await expect(page.locator("#zsa-spy-live")).toHaveText("Joliet Junior College: net price $11,566 a year. Add another college to compare.");
+  await audit(page, "en 1366 published");
+  // Undo returns the blank costs and name.
+  await expect(page.getByText("Filled in the published costs for Joliet Junior College.")).toBeVisible();
+  await page.getByRole("button", {name: "Undo"}).click();
+  await expect(page.getByLabel("Tuition", {exact: true})).toHaveValue("");
+  await expect(page.getByLabel("College name")).toHaveValue("");
+  await expect(page.locator(".zsa-spy-source")).toHaveCount(0);
+  // Fill again, then change a cost: the note and the card say it was changed. A name the student typed is kept.
+  await page.getByLabel("College name").fill("My JJC plan");
+  await page.getByLabel("Start from a real college's published costs").selectOption("niu");
+  await page.getByRole("button", {name: "Fill in costs"}).click();
+  await expect(page.getByLabel("College name")).toHaveValue("My JJC plan");
+  await expect(page.getByLabel("Tuition", {exact: true})).toHaveValue("11,010");
+  await type(page, "Housing", "9000");
+  await expect(page.locator("#zsa-spy-source-text")).toHaveText(/^Started from Northern Illinois University's published 2026-27 costs, then changed\. For an Illinois resident living on campus\./);
+  await expect(card(page, "My JJC plan").getByText("Started from published 2026-27 costs, then changed.")).toBeVisible();
+});
+
+test("Start with real colleges loads the four Illinois colleges' published costs, in English and Spanish", async ({page, problems}) => {
+  void problems;
+  await go(page);
+  await page.getByRole("button", {name: "Start with real colleges"}).click();
+  await expect(page.getByRole("tab")).toHaveCount(4);
+  await expect(page.getByRole("button", {name: "Undo"})).toBeFocused();
+  await expect(page.getByText("Started with 4 real colleges' published costs. Your numbers were cleared.")).toBeVisible();
+  await expect(page.getByRole("button", {name: "Add a college"})).toBeDisabled();
+  await expect(page.locator("#zsa-spy-lead")).toHaveText("Lowest net price per year: Joliet Junior College, at $16,566.");
+  for (var [name, price] of [["Joliet Junior College", "$16,566"], ["Northern Illinois University", "$33,798"],
+    ["University of Illinois Chicago", "$41,946"], ["University of Illinois Urbana-Champaign", "$37,992"]]) {
+    await expect(card(page, name).getByText(price + " a year").first()).toBeVisible();
+  }
+  await page.getByRole("tab", {name: "University of Illinois Urbana-Champaign"}).click();
+  await expect(page.getByLabel("Transportation", {exact: true})).toHaveValue("");
+  await expect(page.locator(".zsa-spy-source").getByText("The college counts transportation in its other expenses, so Personal expenses includes it and Transportation is $0.")).toBeVisible();
+  await expect(page.locator(".zsa-spy-source").getByText(/Left out: federal loan fees/)).toHaveCount(0);
+  await page.getByRole("button", {name: "Undo"}).click();
+  await expect(page.getByRole("tab", {name: "Example State University"})).toBeVisible();
+  // Spanish: the college names stay in English (proper names), everything else is in Spanish.
+  await go(page, "?lang=es");
+  await page.getByRole("button", {name: "Empezar con universidades reales"}).click();
+  await expect(page.locator("#zsa-spy-lead")).toHaveText("Precio neto más bajo por año: Joliet Junior College, con $16,566.");
+  await expect(page.locator("#zsa-spy-source-text")).toHaveText("Estos son los costos publicados de Joliet Junior College para 2026-27. Para un estudiante del distrito que vive con su familia. Revisado el 11 de diciembre de 2026.");
+  await expect(page.getByRole("link", {name: "Costo de asistencia de Joliet Junior College"}).locator("xpath=following-sibling::span[1]")).toHaveText(" (en inglés)");
+  await expect(card(page, "Joliet Junior College").getByText("Costos publicados para 2026-27, revisados el 11 de diciembre de 2026.")).toBeVisible();
+  await expect(page.getByLabel("Empieza con los costos publicados de una universidad real")).toHaveValue("jjc");
+  await audit(page, "es 1366 published");
+  // Switching language in place keeps the published colleges and turns the note into English.
+  await page.getByRole("link", {name: "EN English"}).click();
+  await expect(page.locator("#zsa-spy-source-text")).toHaveText(/Checked December 11, 2026\.$/);
+  await expect(page.getByRole("tab")).toHaveCount(4);
+});
+
 test("Spanish: interface, example and money in Mexican Spanish, and switching language keeps the numbers", async ({page, problems}) => {
   void problems;
   await go(page, "?lang=es");
