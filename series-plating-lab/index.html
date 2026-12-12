@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Series Plating Lab | ZornScience</title>
+<meta name="description" content="Run copper and silver plating cells in series, follow the same charge to moles and grams with Faraday's law, and compare the masses deposited." data-zsa-es="Pon a funcionar celdas de cobre y plata en serie, sigue la misma carga hasta moles y gramos con la ley de Faraday y compara las masas depositadas.">
+<link rel="canonical" href="https://activities.zornscience.org/series-plating-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/series-plating-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/series-plating-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/series-plating-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-sp" data-zsa-activity="series-plating-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Series Plating Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Two electrolytic cells are joined in series to one power supply. Cell 1 plates copper and cell 2 plates silver. Find out whether the same charge deposits the same mass.</p>
+<ol>
+<li>Part 1: Predict how the charge through the two cells compares, and which cathode gains more mass.</li>
+<li>Choose a current and a time on the lab bench, then run both cells.</li>
+<li>Part 2: Show the comparison one step at a time and find the first row where the two cells differ. Then check your predictions.</li>
+<li>Part 3: Save the run. Then save a second run with the same charge from a different current and time, and compare the masses.</li>
+<li>Part 4: Answer three questions, then copy your data into your worksheet.</li>
+</ol>
+<p>Nothing is graded, saved or sent.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your runs and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-sp-back" data-zsa-chrome href="https://zornscience.org/science/ap-chemistry/unit-9-thermodynamics-and-electrochemistry/9-11-electrolysis-and-faradays-law/">Back to the lesson</a>
+<div class="zsa-sp-layout">
+<div class="zsa-sp-side">
+<section class="zsa-sp-bench" id="zsa-sp-bench" aria-label="Lab bench"></section>
+<section class="zsa-sp-assume" aria-labelledby="zsa-sp-assume-title">
+<h2 id="zsa-sp-assume-title">What the model assumes</h2>
+<ul>
+<li>Each cell has enough metal ions for the whole run.</li>
+<li>The current stays constant for the whole time.</li>
+<li>The current efficiency is 100%: every electron that passes reduces a metal ion at a cathode, and nothing else is reduced.</li>
+</ul>
+</section>
+</div>
+<div class="zsa-sp-taskcard" id="zsa-sp-task"></div>
+</div>
+<p class="zsa-sr-only" id="zsa-sp-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-sp-model"><summary>About this model</summary>
+<p>The lab uses Faraday's law, as in the lesson: q = I × t with t in seconds, mol e⁻ = q ÷ F with F = 96,485 C/mol e⁻, mol metal = mol e⁻ ÷ electrons per ion, and mass = mol metal × molar mass.</p>
+<p>The molar masses are from the AP Chemistry periodic table: copper 63.55 g/mol and silver 107.87 g/mol.</p>
+<p>The current and the time have 3 significant figures, so the charge and the masses are given to 3. The steps in between are shown to 4, and each step uses the unrounded value before it.</p>
+<p>Each anode is a bar of the same metal as the ions in its cell, so it puts back the ions that the cathode uses up. Real cells lose some current to other reactions, so real deposits come out a little lighter.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="series-plating-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Pon a funcionar una celda de cobre y una de plata en serie con una sola fuente de poder. Sigue la misma carga desde la corriente y el tiempo hasta los moles y los gramos con la ley de Faraday, y encuentra dónde difieren por primera vez las dos celdas.">Run a copper cell and a silver cell in series on one power supply. Follow the same charge from current and time to moles and grams with Faraday's law, and find where the two cells first differ.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="ap-9.11"><a href="https://zornscience.org/science/ap-chemistry/unit-9-thermodynamics-and-electrochemistry/9-11-electrolysis-and-faradays-law/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-9-thermodynamics-and-electrochemistry/9-11-electrolysis-and-faradays-law/" data-zsa-es="9.11 Electrólisis y ley de Faraday">9.11 Electrolysis and Faraday's Law</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li><li data-zsa-lesson="ap-9.8"><a href="https://zornscience.org/science/ap-chemistry/unit-9-thermodynamics-and-electrochemistry/9-8-galvanic-voltaic-and-electrolytic-cells/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-9-thermodynamics-and-electrochemistry/9-8-galvanic-voltaic-and-electrolytic-cells/" data-zsa-es="9.8 Celdas galvánicas (voltaicas) y electrolíticas">9.8 Galvanic (Voltaic) and Electrolytic Cells</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>
