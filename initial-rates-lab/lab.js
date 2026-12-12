@@ -246,7 +246,7 @@
     else stepCase2(task);
     if (inside && keep) focusKey(keep);
   }
-  function redraw(key) { drawBench(); drawTask(key); drawTrack(); }
+  function redraw(key) { drawBench(); drawTask(key); drawTrack(); scrollables(); }
   // A set of radios. choices are [value, label]; the picked value goes to pick(value). Nothing redraws on a pick.
   function radios(parent, o) {
     const fs = el("fieldset", {class: "zsa-ir-choices"}, parent);
@@ -492,7 +492,21 @@
   }
 
   // ---- Whole page ----
-  function render() { drawBar(); drawTrack(); drawBench(); drawTask(); }
+  function render() { drawBar(); drawTrack(); drawBench(); drawTask(); scrollables(); }
+  // A table too wide for the screen scrolls inside its box; that box becomes a named, focusable region so keyboard
+  // users can scroll it too. Boxes that fit get no extra Tab stop.
+  function scrollables() {
+    root.querySelectorAll(".zsa-ir-tablewrap").forEach(wrap => {
+      const caption = wrap.querySelector("caption");
+      if (wrap.scrollWidth > wrap.clientWidth + 1) {
+        wrap.setAttribute("tabindex", "0"); wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", caption ? caption.textContent : "");
+      } else {
+        ["tabindex", "role", "aria-label"].forEach(a => wrap.removeAttribute(a));
+      }
+    });
+  }
+  let scrollFrame = 0;
+  addEventListener("resize", () => { cancelAnimationFrame(scrollFrame); scrollFrame = requestAnimationFrame(scrollables); });
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);

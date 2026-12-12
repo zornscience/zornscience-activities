@@ -32,7 +32,7 @@ body:has(.zsa-ir) {background:#eef2f5;}
 .zsa-ir-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
   border:2px solid var(--ir-line); border-radius:12px; background:white; color:var(--ir-ink); font-size:15px; line-height:1.2;}
 .zsa-ir-trackstep:hover {border-color:#7d93ad;}
-.zsa-ir-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ir-tablewrap:focus-visible, .zsa-ir-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-ir-trackstep[aria-current="step"] {background:var(--ir-ink); border-color:var(--ir-ink); color:white;}
 .zsa-ir-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
 .zsa-ir-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--ir-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
