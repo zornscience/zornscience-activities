@@ -171,6 +171,10 @@ module.exports = {
     es: "Elige un laboratorio de química de ZornScience: el Explorador del equilibrio o el Laboratorio de calorimetría y entalpía para la transferencia de calor.",
     sitemap: false
   },
+  "elevator-lab": {
+    en: "Ride an elevator on a bathroom scale. Predict each reading and find out whether velocity or acceleration sets it in this Physics virtual lab.",
+    es: "Viaja en un elevador sobre una báscula de baño. Predice cada lectura y descubre si la velocidad o la aceleración la determina en este laboratorio virtual."
+  },
   "equipotential-lab": {
     en: "Explore electric potential with movable point charges, a virtual voltmeter, smooth equipotential lines and electric field vectors.",
     es: "Explora el potencial eléctrico con cargas puntuales móviles, un voltímetro virtual, líneas equipotenciales suaves y vectores de campo eléctrico."

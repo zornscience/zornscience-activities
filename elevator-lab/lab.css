@@ -1,0 +1,117 @@
+/* Elevator Scale Lab. Classes are zsa-ev-. Load after zsa-base.css and zsa-lab-a11y.css.
+   The bench holds the ride choices, the prediction, a still drawing of the elevator, the arrow cards and the comparison
+   table. Every drawing is also told in words (the drawing's title, the card text and the table), the velocity arrow is
+   solid and the acceleration arrow is dashed, and feedback has a check mark or a circle arrow and words, so nothing
+   relies on color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-ev {--zsa-max-width:1200px; --ev-ink:#0f2540; --ev-bench:#e4ebef; --ev-line:#cbd5e1; --ev-teal:#0d6466;
+  --ev-green:#166534; --ev-amber:#9a3412; --ev-blue:#1d4ed8; --ev-purple:#6b21a8; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-ev) {background:#eef2f5;}
+.zsa-ev [hidden] {display:none!important;}
+.zsa-ev h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-ev h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-ev p {margin:8px 0;}
+.zsa-ev-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-ev .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-ev .zsa-btn--primary {background:var(--ev-teal); border-color:var(--ev-teal);}
+.zsa-ev .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-ev-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-ev-small {font-size:15px; color:#475569;}
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-ev-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-ev-layout {grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);} }
+
+/* The bench: ride choices and the prediction */
+.zsa-ev-bench {min-width:0; background:var(--ev-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--ev-ink);}
+.zsa-ev .zsa-ev-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-ev-picker {display:grid; gap:4px; background:white; border:1px solid var(--ev-line); border-radius:14px; padding:8px 12px 4px;}
+.zsa-ev .zsa-ev-legend {margin:6px 0 4px; font-weight:650; color:var(--ev-ink); font-size:15px;}
+.zsa-ev-togglerow {display:flex; flex-wrap:wrap; gap:6px;}
+.zsa-ev .zsa-ev-togglebtn {min-width:48px; background:white; color:var(--ev-ink); border:2px solid #7d93ad;}
+.zsa-ev .zsa-ev-togglebtn:hover {background:#f1f6fc;}
+.zsa-ev .zsa-ev-togglebtn[aria-pressed="true"] {background:var(--ev-ink); border-color:var(--ev-ink); color:white;}
+.zsa-ev .zsa-ev-ridetext {margin:8px 0 4px; font-weight:650;}
+.zsa-ev .zsa-ev-note {margin:4px 0; font-size:15px; color:#334155; min-height:1.3em;}
+
+/* The drawing, the arrow cards and the reading */
+.zsa-ev-scenebox {display:grid; gap:10px; margin:12px 0 0; background:white; border:1px solid var(--ev-line); border-radius:14px; padding:8px;}
+.zsa-ev-scene {display:block; width:100%; max-width:420px; height:auto; margin:0 auto; border-radius:10px;}
+.zsa-ev-shaft {fill:#dbe3ea;}
+.zsa-ev-cable {stroke:#475569; stroke-width:3; fill:none;}
+.zsa-ev-car {fill:#f8fafc; stroke:var(--ev-ink); stroke-width:3;}
+.zsa-ev-door {stroke:#94a3b8; stroke-width:2; fill:none;}
+.zsa-ev-floor {fill:#475569;}
+.zsa-ev-rider {fill:#fde68a; stroke:var(--ev-ink); stroke-width:3;}
+.zsa-ev-limbs {stroke:var(--ev-ink); stroke-width:6; stroke-linecap:round; fill:none;}
+.zsa-ev-scale {fill:#cbd5e1; stroke:var(--ev-ink); stroke-width:2;}
+.zsa-ev-display {fill:var(--ev-ink);}
+.zsa-ev-displaytext {font-size:13px; font-weight:700; fill:#f8fafc; font-variant-numeric:tabular-nums;}
+.zsa-ev-svglabel {font-size:20px; font-weight:700; font-style:italic; fill:var(--ev-ink);}
+.zsa-ev-varrow {stroke:var(--ev-blue);}
+.zsa-ev-varrow-head {fill:var(--ev-blue);}
+.zsa-ev-aarrow {stroke:var(--ev-purple);}
+.zsa-ev-aarrow-head {fill:var(--ev-purple);}
+.zsa-ev-farrow {stroke:var(--ev-teal);}
+.zsa-ev-farrow-head {fill:var(--ev-teal);}
+.zsa-ev-garrow {stroke:var(--ev-amber);}
+.zsa-ev-garrow-head {fill:var(--ev-amber);}
+.zsa-ev .zsa-ev-reading {margin:2px 4px; font-size:19px; font-weight:700; color:var(--ev-ink); font-variant-numeric:tabular-nums;}
+.zsa-ev-cards {display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+.zsa-ev-card {border:1px solid var(--ev-line); border-radius:12px; padding:8px 10px; background:#f8fafc; min-width:0;}
+.zsa-ev-card--f {grid-column:1 / -1;}
+.zsa-ev .zsa-ev-cardtitle {margin:0 0 4px; font-weight:700; color:var(--ev-ink);}
+.zsa-ev .zsa-ev-cardvalue {margin:4px 0; font-variant-numeric:tabular-nums;}
+.zsa-ev-mini {display:block; width:48px; height:80px; margin:2px 0;}
+.zsa-ev-fbd {display:block; width:160px; max-width:100%; height:auto; margin:2px 0;}
+.zsa-ev-box {fill:#fde68a; stroke:var(--ev-ink); stroke-width:2;}
+.zsa-ev-fbdtext {font-size:13px; font-weight:700; fill:var(--ev-ink); font-variant-numeric:tabular-nums;}
+.zsa-ev-fbdsub {font-size:10px;}
+.zsa-ev .zsa-ev-equation {margin:4px; font-size:16px; overflow-wrap:anywhere;}
+.zsa-ev-math {font-variant-numeric:tabular-nums; white-space:normal;}
+
+/* Tables */
+.zsa-ev-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--ev-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-ev-tablewrap:focus-visible {outline:3px solid var(--ev-blue); outline-offset:2px;}
+.zsa-ev-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-ev-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--ev-ink);}
+.zsa-ev-table th, .zsa-ev-table td {padding:6px 8px; border-top:1px solid var(--ev-line); text-align:left; vertical-align:middle;}
+.zsa-ev-table td.zsa-ev-num {white-space:nowrap;}
+.zsa-ev-table th[scope="row"] {font-weight:600;}
+.zsa-ev-table thead th {background:#f1f5f9; color:var(--ev-ink); font-size:14px;}
+
+/* Task card */
+.zsa-ev-taskcard {background:white; border:1px solid var(--ev-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-ev-taskcard h2:focus-visible, .zsa-ev-taskcard h3:focus-visible {outline:3px solid var(--ev-blue); outline-offset:2px;}
+.zsa-ev-stage {margin:14px 0 0; padding-top:10px; border-top:1px solid var(--ev-line);}
+.zsa-ev-stagemark {color:var(--ev-green); font-weight:800;}
+.zsa-ev .zsa-ev-hint {font-size:15px; color:#334155; background:#f1f5f9; border-radius:8px; padding:6px 10px;}
+.zsa-ev-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--ev-line); border-radius:12px; background:white;}
+.zsa-ev-choices legend {font-weight:650; color:var(--ev-ink); padding:0 4px;}
+.zsa-ev-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-ev-choice:hover {background:#f1f6fc;}
+.zsa-ev-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--ev-teal);}
+.zsa-ev-choice:has(input:disabled) {cursor:default;}
+.zsa-ev-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-ev-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-ev-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-ev-mark {font-weight:800;}
+.zsa-ev-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--ev-line);}
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-ev-data {margin-top:18px; padding:10px 12px; border:1px solid var(--ev-line); border-radius:12px; background:#f8fafc;}
+.zsa-ev-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-ev-datatable th, .zsa-ev-datatable td {padding:4px 6px; border-top:1px solid var(--ev-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-ev-datatable th {width:42%; color:var(--ev-ink);}
+.zsa-ev-copystatus {font-size:15px; color:var(--ev-green); min-height:1.4em;}
+
+/* About this model */
+.zsa-ev > .zsa-ev-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--ev-line); border-radius:12px;}
+.zsa-ev-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--ev-ink);}
+.zsa-ev .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+@media (max-width:480px) {
+  .zsa-ev {padding-left:10px; padding-right:10px;}
+  .zsa-ev-bench {padding:10px;}
+  .zsa-ev-taskcard {padding:12px;}
+  .zsa-ev-table th, .zsa-ev-table td {padding:5px 5px;}
+  .zsa-ev-table td.zsa-ev-num {white-space:normal;}
+}

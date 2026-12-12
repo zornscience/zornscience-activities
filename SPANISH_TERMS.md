@@ -4750,6 +4750,28 @@ Source check (December 7, 2026): the US EPA Spanish fact sheet on the Lead and C
 | calibrate the colorimeter; Calibrated | calibra el colorímetro; Calibrado | Beer's Law Lab (curva de calibración) | |
 | sentence frames | inicios de oración | Plain wording | limited check |
 
+## Elevator Scale Lab (elevator-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in elevator-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) and the header strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: velocidad, rapidez, aceleración, fuerza normal, peso, fuerza neta, diagrama de cuerpo libre, peso aparente, en reposo, hacia arriba, hacia abajo. Velocity and speed stay apart: velocidad is the signed vector, and a change in speed is aumenta su rapidez or disminuye su rapidez, as in the Physics Graphing Lab. The live Spanish lessons Segunda ley de Newton, Fuerza neta, Diagramas de cuerpo libre and Masa y peso (Física) and 2.5 Segunda ley de Newton and 2.6 Fuerza gravitacional (Física 1) were read and their words come first: báscula (Física 1: "Una báscula marca la fuerza normal", báscula de baño), elevador, peso aparente, fuerza normal. The scale's number is always the lectura de la báscula; peso aparente appears only in the final summary, after the reading is understood as the normal force. Balanza (a pan balance) and dinamómetro (a spring scale) are not used for the bathroom scale. F_N, F_g and F_net keep their subscripts.
+
+Source check (December 12, 2026): the live ZornScience lessons named above, in Spanish. Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Elevator Scale Lab (title) | Laboratorio del elevador y la báscula | Glossary báscula; noun phrase like the other lab titles | |
+| bathroom scale | báscula de baño | Live Física 1 lesson 2.6 ("¿Qué marca una báscula de baño?") | |
+| scale reading | lectura de la báscula | Live Física 1 lessons 2.5 and 2.6 ("Una báscula marca la fuerza normal"); lectura as for other instruments in this file | limited check |
+| apparent weight | peso aparente | Glossary; live Física 1 lesson 2.6 | |
+| elevator | elevador | Live Física 1 lessons 2.5 and 2.6 (Mexican usage; ascensor is used in Spain) | |
+| ride (one trip of the elevator) | recorrido | Plain wording | limited check |
+| going up; going down | sube; baja | Live Física 1 lessons 2.5 ("un elevador que sube aumentando su rapidez") and 2.6 ("un elevador que baja aumentando su rapidez") | |
+| speeds up; slows down; steady speed | aumenta su rapidez; disminuye su rapidez; rapidez constante | Physics Graphing Lab in this file; glossary rapidez | |
+| rider (the person on the scale) | pasajero | Plain wording | limited check |
+| comparison table; pin a ride to the table; clear the table | tabla de comparación; agregar un recorrido a la tabla; vaciar la tabla | Plain wording (agregar for "pin", so no new verb is needed) | limited check |
+| transfer (the final, reversed ride) | transferencia | Plain wording, as a section label | limited check |
+| lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
+| the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
+
 ## Photoelectric Effect Lab (photoelectric-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
