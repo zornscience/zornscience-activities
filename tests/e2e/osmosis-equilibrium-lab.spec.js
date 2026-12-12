@@ -85,7 +85,7 @@ for (const lang of ["en", "es"]) {
     await key(page, "go:2").click({force: true});
     await expect(live(page)).toHaveText(es ? "Primero termina el paso 1." : "Finish step 1 first.");
     // Next window does nothing before a prediction, and says why.
-    await key(page, "next-window").click();
+    await key(page, "next-window").click({force: true}); // aria-disabled, but still answers a click
     await expect(live(page)).toHaveText(es ? "Primero haz tu predicción." : "Make your prediction first.");
     await expect(page.locator("#zsa-oe-readout")).toContainText(es ? "Intervalo 0 de 6" : "Window 0 of 6");
     // Less sugar outside, one window at a time: the readout, table and drawing agree.

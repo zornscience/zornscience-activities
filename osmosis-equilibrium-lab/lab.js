@@ -466,13 +466,17 @@
     crossing: {both: w("keeps crossing the membrane both ways"), stops: w("stops crossing the membrane"), in: w("only moves into the cell")},
     net: {none: w("no net movement of water"), in: w("a net movement of water into the cell"), out: w("a net movement of water out of the cell")},
     totals: {equal: w("{tin} water molecules crossed in and {tout} crossed out"), zero: w("no water molecules crossed"), lower: w("{lin} water molecules crossed in and {lout} crossed out")},
-    volume: {start: "{v0}", lower: "{vl}", higher: "{vh}"},
+    volume: {start: "v0", lower: "vl", higher: "vh"}, // plain numbers, so word() reads them from cerValues() untranslated
     rate: {same: w("in and out at the same rate"), "faster-in": w("in faster than out"), one: w("in only one direction")},
     cancel: {cancel: w("cancel out"), stop: w("stop"), add: w("add up inside the cell")}
   };
   const BANK = {crossing: w("Word bank: what the water does"), net: w("Word bank: the net movement"), totals: w("Word bank: your counts"),
     volume: w("Word bank: the final volume"), rate: w("Word bank: how water crosses"), cancel: w("Word bank: what the crossings do")};
-  function word(name, value) { return value ? t(WORDS[name][value], cerValues()) : kit.BLANK; }
+  function word(name, value) {
+    if (!value) return kit.BLANK;
+    if (name === "volume") return String(cerValues()[WORDS.volume[value]]);
+    return t(WORDS[name][value], cerValues());
+  }
   function sentence(section) {
     const values = {};
     Object.keys(model.CER[section]).forEach(n => { values[n] = word(n, state.cer.picks[n]); });
