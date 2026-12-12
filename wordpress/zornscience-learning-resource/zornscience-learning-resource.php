@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Learning Resource
  * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline under the title of lesson pages that links to About.
- * Version: 1.3.3
+ * Version: 1.3.4
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LR_VERSION', '1.3.3' );
+define( 'ZS_LR_VERSION', '1.3.4' );
 
 /* -------------------------------------------------------------------------
  * Fixed identifiers. The Person @id must match the Person on the About page.
@@ -37,6 +37,7 @@ function zs_lr_courses() {
 		'physics'             => 'Physics',
 		'quantitative-skills' => 'Quantitative Skills',
 		'biology'             => 'Biology',
+		'physics-1'           => 'Physics 1',
 	);
 }
 
