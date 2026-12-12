@@ -65,6 +65,14 @@ The three engine trainers draw what each step means: the Ion Charge Trainer's Bo
 
 ## Making a new activity
 
+Before building a new virtual lab, check whether PhET (phet.colorado.edu) or ChemCollective (chemcollective.org) already covers the topic, and build only when at least one of these holds:
+
+- it gives a completion code and pairs with a ZornScience lesson;
+- it covers an AP or Illinois task that the free simulations do not;
+- no free simulation covers the topic.
+
+Write the result of the check (which simulations you looked at and which reason applies) in the new lab's `README.md`. The same check applies before a large new mode is added to an existing lab.
+
 1. Copy `templates/starter/` to a new folder named with the activity slug, such as `balancing-equations/`. Pick a three-letter code (`beq`) and replace `sta` and `starter` throughout: ids are `zsa-<code>-…`, activity classes are `zsa-<code>-…`, and `data-zsa-activity` is the slug.
 2. Put the items and every string a student sees in `data.js`. Text can hold `{slots}` filled with `zsa.fill`. `{Slot}` with a capital letter fills the slot with a capital first letter.
 3. In `activity.js`, write `step`, `classify` and the text hooks (below). Keep science and wording in the data file and logic in the script.
