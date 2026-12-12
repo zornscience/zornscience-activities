@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/osmosis-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/osmosis-equilibrium-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/osmosis-equilibrium-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/osmosis-equilibrium-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/osmosis-equilibrium-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/osmosis-equilibrium-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/osmosis-equilibrium-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/osmosis-equilibrium-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/osmosis-equilibrium-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/population-sampling-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/population-sampling-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/population-sampling-lab/?lang=es"/>
@@ -440,6 +452,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/equilibrium-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/equilibrium-lab/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/equilibrium-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/elevator-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/elevator-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/elevator-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/elevator-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/elevator-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/elevator-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/elevator-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/elevator-lab/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/equipotential-lab/</loc>

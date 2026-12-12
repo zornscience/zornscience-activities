@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, "..", "..");
 
 const USERS = fs.readdirSync(ROOT).filter(d => fs.existsSync(path.join(ROOT, d, "index.html")) && /zsa-labkit\.js/.test(fs.readFileSync(path.join(ROOT, d, "index.html"), "utf8")));
 test("labkit: the labs that load it", () => {
-  assert.deepEqual(USERS.sort(), ["biomolecules-lab", "building-elements-lab", "codon-lab", "crucible-oxide-lab", "energy-pyramid-lab", "freezing-point-lab", "gas-discharge-lab", "homeostasis-lab", "initial-rates-lab", "ion-ratio-lab", "isotope-lab", "liquid-properties-lab", "meiosis-lab", "metals-reactivity-lab", "microscope-lab", "mixture-sorting-lab", "molar-volume-lab", "pedigree-lab", "photoelectric-lab", "stoichiometry-yield-lab", "water-safe-lab"]);
+  assert.deepEqual(USERS.sort(), ["biomolecules-lab", "building-elements-lab", "codon-lab", "crucible-oxide-lab", "elevator-lab", "energy-pyramid-lab", "freezing-point-lab", "gas-discharge-lab", "homeostasis-lab", "initial-rates-lab", "ion-ratio-lab", "isotope-lab", "liquid-properties-lab", "meiosis-lab", "metals-reactivity-lab", "microscope-lab", "mixture-sorting-lab", "molar-volume-lab", "osmosis-equilibrium-lab", "pedigree-lab", "photoelectric-lab", "stoichiometry-yield-lab", "water-safe-lab"]);
 });
 test("labkit: every lab that loads it has Mexican Spanish for each of its strings", () => {
   for (const lab of USERS) {
