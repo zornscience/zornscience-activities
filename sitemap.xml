@@ -622,6 +622,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/kinetics-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/initial-rates-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/initial-rates-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/initial-rates-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/initial-rates-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/initial-rates-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/initial-rates-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/initial-rates-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/initial-rates-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/lewis-vsepr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/lewis-vsepr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/lewis-vsepr/?lang=es"/>

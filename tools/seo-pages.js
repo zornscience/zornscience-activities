@@ -227,6 +227,10 @@ module.exports = {
     en: "Watch particles collide in a box. Change temperature, concentration and activation energy, add a catalyst, and see the reaction rate respond.",
     es: "Observa cómo chocan las partículas en una caja. Cambia la temperatura, la concentración y la energía de activación, agrega un catalizador y ve la velocidad."
   },
+  "initial-rates-lab": {
+    en: "Plan initial-rate trials that tell two rate laws apart, then find reaction orders and the rate constant k with units in this Chemistry virtual lab.",
+    es: "Planea ensayos de velocidad inicial que distingan dos leyes de velocidad y encuentra los órdenes de reacción y la constante de velocidad k con sus unidades."
+  },
   "lewis-vsepr": {
     en: "Build Lewis structures step by step and predict molecular shape, bond angle and polarity with hints and feedback.",
     es: "Construye estructuras de Lewis paso a paso y predice la forma molecular, el ángulo de enlace y la polaridad con pistas y retroalimentación."

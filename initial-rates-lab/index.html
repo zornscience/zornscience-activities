@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Initial Rates Lab | ZornScience</title>
+<meta name="description" content="Plan initial-rate trials that tell two rate laws apart, then find reaction orders and the rate constant k with units in this Chemistry virtual lab." data-zsa-es="Planea ensayos de velocidad inicial que distingan dos leyes de velocidad y encuentra los órdenes de reacción y la constante de velocidad k con sus unidades.">
+<link rel="canonical" href="https://activities.zornscience.org/initial-rates-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/initial-rates-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/initial-rates-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/initial-rates-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-ir" data-zsa-activity="initial-rates-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Initial Rates Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Run trials of the reaction A + B → products at one constant temperature, and use the initial rates to find its rate law.</p>
+<ol>
+<li>Case 1: Two rate laws fit the first two trials. Plan a third trial that tells them apart, predict its rate under each law, then run it.</li>
+<li>Case 2: Plan trials for a new reaction. Find the order of reaction in each reactant, then the rate constant k with its units.</li>
+</ol>
+<p>You can open the cases in any order. Nothing is graded, saved or sent. The New reactions button changes the hidden rate laws.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your answers and results are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-ir-back" data-zsa-chrome href="https://zornscience.org/science/ap-chemistry/unit-5-kinetics/5-2-introduction-to-rate-law/">Back to the lesson</a>
+<div class="zsa-ir-runbar" id="zsa-ir-runbar"></div>
+<nav class="zsa-ir-tracknav" aria-label="Lab progress"><ol class="zsa-ir-track" id="zsa-ir-track"></ol></nav>
+<div class="zsa-ir-layout">
+<section class="zsa-ir-bench" id="zsa-ir-bench" aria-labelledby="zsa-ir-bench-title"></section>
+<section class="zsa-ir-taskcard" id="zsa-ir-task" aria-labelledby="zsa-ir-task-title"></section>
+</div>
+<p class="zsa-sr-only" id="zsa-ir-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-ir-model"><summary>About this model</summary>
+<p>Each trial's initial rate comes from a hidden rate law with an order of 0, 1 or 2 in each reactant. The temperature does not change, so the rate constant k is the same in every trial.</p>
+<p>The initial rate is the rate at the very start of a trial, before the concentrations change much.</p>
+<p>The rates are exact, with no measurement error. In a real lab, measured rates scatter, so the orders are rounded to the nearest whole number.</p>
+<p>The hidden rate laws come from a number in the page's address, so reloading the page keeps the same reactions.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="initial-rates-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Elige las concentraciones iniciales de cada ensayo y obtén su velocidad inicial de una ley de velocidad oculta. Planea un ensayo que distinga dos leyes de velocidad y luego encuentra los órdenes de reacción y la constante de velocidad k con sus unidades.">Choose the starting concentrations of each trial and get its initial rate from a hidden rate law. Plan a trial that tells two rate laws apart, then find the orders of reaction and the rate constant k with its units.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="ap-5.2"><a href="https://zornscience.org/science/ap-chemistry/unit-5-kinetics/5-2-introduction-to-rate-law/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-5-kinetics/5-2-introduction-to-rate-law/" data-zsa-es="5.2 Introducción a la ley de velocidad">5.2 Introduction to Rate Law</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li><li data-zsa-lesson="ap-5.3"><a href="https://zornscience.org/science/ap-chemistry/unit-5-kinetics/5-3-concentration-changes-over-time/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-5-kinetics/5-3-concentration-changes-over-time/" data-zsa-es="5.3 Cambios de concentración con el tiempo">5.3 Concentration Changes Over Time</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>
