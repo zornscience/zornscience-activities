@@ -396,7 +396,7 @@
       particleBox(s, 330, 45, 260, "Na⁺(aq) + Cl⁻(aq)", "gas", 12);
       p(
         h,
-        "The lattice separates into hydrated ions. Water orders around each ion. For NaCl, total entropy increases.",
+        "Three factors: the solid breaks up (ΔS > 0), the water makes room (ΔS > 0) and the ions are hydrated, which orders nearby water (ΔS < 0). For NaCl, total entropy increases.",
       );
       data(["Before", "After"], [["NaCl(s)", "Na⁺(aq) + Cl⁻(aq)"]]);
     } else {
@@ -1558,7 +1558,7 @@
     p(h, "Each water molecule has one red oxygen and two gray hydrogens.");
     p(
       h,
-      "Ion dispersal raises entropy; ordering of water can lower it. The total ΔS determines the result.",
+      "Breaking up the solid and making room in the water raise entropy; hydrating the ions orders nearby water and lowers it. The total ΔS determines the result.",
     );
   }
   function coupledMode() {

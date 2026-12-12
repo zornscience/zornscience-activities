@@ -117,8 +117,8 @@
       Particles: "Partículas",
       "At higher temperature, particles have a wider range of speeds. Cooling from 400 K to 300 K decreases entropy.":
         "A mayor temperatura, las partículas tienen un intervalo más amplio de rapideces. El enfriamiento de 400 K a 300 K disminuye la entropía.",
-      "The lattice separates into hydrated ions. Water orders around each ion. For NaCl, total entropy increases.":
-        "La red se separa en iones hidratados. El agua se ordena alrededor de cada ion. Para NaCl, la entropía total aumenta.",
+      "Three factors: the solid breaks up (ΔS > 0), the water makes room (ΔS > 0) and the ions are hydrated, which orders nearby water (ΔS < 0). For NaCl, total entropy increases.":
+        "Tres factores: el sólido se rompe (ΔS > 0), el agua hace espacio (ΔS > 0) y los iones se hidratan, lo que ordena el agua cercana (ΔS < 0). Para NaCl, la entropía total aumenta.",
       Before: "Antes",
       After: "Después",
       Reactants: "Reactivos",
@@ -273,8 +273,8 @@
       Cation: "Catión",
       "Red oxygen (δ−) faces the cation. Gray hydrogen (δ+) faces the anion. Dashed lines show ion-dipole attractions.":
         "El oxígeno rojo (δ−) apunta hacia el catión. El hidrógeno gris (δ+) apunta hacia el anión. Las líneas discontinuas muestran atracciones ion-dipolo.",
-      "Ion dispersal raises entropy; ordering of water can lower it. The total ΔS determines the result.":
-        "La dispersión de iones aumenta la entropía; el ordenamiento del agua puede disminuirla. La ΔS total determina el resultado.",
+      "Breaking up the solid and making room in the water raise entropy; hydrating the ions orders nearby water and lowers it. The total ΔS determines the result.":
+        "Romper el sólido y hacer espacio en el agua aumentan la entropía; hidratar los iones ordena el agua cercana y la disminuye. La ΔS total determina el resultado.",
       "Iron extraction": "Extracción de hierro",
       "Mercury extraction": "Extracción de mercurio",
       "Driving factor": "Factor impulsor",

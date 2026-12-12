@@ -1,6 +1,8 @@
 # Free Energy Lab
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 updates the dissolving explanations to the three-factor model used on the AP 9.6 lesson pages: the solid breaks up (ΔS > 0), the water makes room (ΔS > 0) and the ions are hydrated, which orders nearby water (ΔS < 0). English and Mexican Spanish, wording only. The chemistry, data, checks and Lab check are unchanged.
 
 Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 

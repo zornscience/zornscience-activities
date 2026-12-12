@@ -106,7 +106,7 @@ beers-law-lab/             Beer's Law Spectrophotometer Lab, v1.2.1 (zero with a
 equilibrium-lab/          Equilibrium Sandbox, v1.4.2 (Le Chatelier stresses, Kc/Qc and live concentration graphs)
 calorimetry-lab/          Calorimetry & Enthalpy Lab, v1.4.0 (heated-metal and neutralization calorimetry)
 reaction-energy-lab/      Reaction Energy Lab, v1.3.0 (a ball that rides the energy diagram, bonds breaking and forming, a flask with a thermometer on the heating curve, a cooling curve for water or lauric acid with tap-to-label segments; energy diagrams, phase changes, reaction enthalpy, bonds, formation and Hess; English and Mexican Spanish)
-free-energy-lab/          Free Energy Lab, v1.2.1 (a phase chamber from solid to gas with temperature, a shaded ΔG versus T chart and a ΔG° to K mixture view; entropy, Gibbs free energy, temperature, K, kinetic control, dissolving and coupling; English and Mexican Spanish)
+free-energy-lab/          Free Energy Lab, v1.2.2 (a phase chamber from solid to gas with temperature, a shaded ΔG versus T chart and a ΔG° to K mixture view; entropy, Gibbs free energy, temperature, K, kinetic control, dissolving and coupling; English and Mexican Spanish)
 chemical-bonding-lab/      Chemical Bonding Lab, v1.3.1 (four unknown solids tested for appearance, conductivity, melting, solubility and malleability; English and Mexican Spanish)
 molar-mass-trap-lab/       The Molar Mass Trap Lab, v1.3.1 (wax paper, steel shot and five mixtures, with data recorded on the lab worksheet; English and Mexican Spanish)
 nuclear-stability/         Nuclear Stability Model, v1.1.0 (add and remove protons and neutrons; stable, radioactive or a new element; band of stability chart for Z = 1 to 20; six challenges; English and Mexican Spanish)
