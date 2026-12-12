@@ -4854,3 +4854,30 @@ Source check (December 12, 2026): the live Spanish lesson Transporte pasivo (zor
 | at the same rate | al mismo ritmo | Plain wording; velocidad is kept for reaction rate in chemistry | limited check |
 | solid arrow; dashed arrow; dashed circle | flecha continua; flecha punteada; círculo punteado | Plain wording | |
 | Dynamic means moving. Equilibrium means balanced. | Dinámico quiere decir que hay movimiento. Equilibrio quiere decir que está balanceado. | Plain wording; balancear as in the live Chemistry pages (balanceo de ecuaciones) | limited check |
+
+## Initial Rates Lab (initial-rates-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in initial-rates-lab/data.js; the header strings, the share sentence and the shared lab kit strings (shared/zsa-labkit.js) match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: ley de velocidad, constante de velocidad, orden de reacción (orden cero, primer orden, segundo orden), orden global, velocidad inicial, velocidad de reacción (velocidad, not rapidez), ensayo, predicción, evidencia. The live Spanish lesson 5.2 Introducción a la ley de velocidad was read and its words come first: velocidad = k[A]^m[B]^n ("rate" inside a formula is velocidad), the table headings Ensayo and Velocidad inicial (M/s), se duplica, se triplica, la velocidad aumentó 4 veces, Segundo orden en A, Primer orden en B, de tercer orden global, orden cero, Despeja. Formulas, units (M, M/s, s⁻¹, M⁻¹ s⁻¹, M⁻² s⁻¹) and decimal points are unchanged. "Order" is the chemistry term throughout (el orden de reacción, masculine, as in the lesson), so the everyday meaning needs no note.
+
+Source check (December 12, 2026): the live ZornScience lessons 5.2 Introducción a la ley de velocidad and 5.3 Cambios de concentración con el tiempo; earlier entries in this file for se reduce a la mitad, constante (held constant), mantener constante and predicción. Items marked "limited check" rest on plain wording.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Initial Rates Lab (title) | Laboratorio de velocidades iniciales | Glossary velocidad inicial; noun phrase like the other lab titles | |
+| rate = k[A] (in a formula) | velocidad = k[A] | Live lesson 5.2 (velocidad = k[A]^m[B]^n) | |
+| Initial rate (M/s) (table heading) | Velocidad inicial (M/s) | Live lesson 5.2 table | |
+| Trial | Ensayo | Glossary; live lesson 5.2 table | |
+| held constant (table tag) | constante | Earlier entries "held (constant)" and "Hold constant" (Mantener constante) | |
+| Law 1, Law 2 (the two candidate laws) | Ley 1, Ley 2 (la ley 1 in a sentence) | Plain wording from ley de velocidad | limited check |
+| fits (a law fits the trials) | se ajusta | Plain wording | limited check |
+| tell apart | distinguir | Plain wording | limited check |
+| Double [A] only; Triple [A] only; Cut [B] in half only; Double both | Duplicar solo [A]; Triplicar solo [A]; Reducir solo [B] a la mitad; Duplicar las dos | Live lesson 5.2 (se duplica, se triplica); earlier entry se reduce a la mitad | |
+| doubles; triples; stays the same; is cut in half | se duplica; se triplica; no cambia; se reduce a la mitad | Live lesson 5.2; earlier entry | |
+| went up 4 times | aumentó 4 veces | Live lesson 5.2 (la velocidad aumentó 4 veces) | |
+| raised to the order | elevado al orden | Plain math wording (elevado a) | limited check |
+| drops out (a zero-order reactant) | desaparece de la ley de velocidad | Plain wording; the lesson shows [B]^0 = 1 | limited check |
+| Solve the rate law for k | Despeja k de la ley de velocidad | Live lesson 5.2 (Despeja) | |
+| predicted rate; measured rate | velocidad predicha; velocidad medida | Plain wording from predicción | limited check |
+| Run trial 3 (button) | Hacer el ensayo 3 | Plain wording; hacer ensayos as in other labs | limited check |
+| New reactions (button) | Reacciones nuevas | Plain wording | limited check |
+| Case 1, Case 2 | Caso 1, Caso 2 | Earlier entry case = caso | |

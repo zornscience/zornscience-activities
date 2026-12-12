@@ -251,6 +251,8 @@
   "AP Chemistry · Kinetics": "Química AP · Cinética",
   "Kinetics and Collision Theory Sandbox": "Simulador de cinética y teoría de colisiones",
   "Watch A and B bounce around a box and react only when they hit hard enough. Change the temperature, the concentration and the activation energy, add a catalyst, and see the concentration graph respond.": "Observa cómo A y B rebotan en una caja y reaccionan solo cuando chocan con suficiente fuerza. Cambia la temperatura, la concentración y la energía de activación, agrega un catalizador y ve cómo responde la gráfica de concentración.",
+  "Initial Rates Lab": "Laboratorio de velocidades iniciales",
+  "Two trials fit two different rate laws. Plan a trial that tells them apart, then find the orders and k for a new reaction.": "Dos ensayos se ajustan a dos leyes de velocidad distintas. Planea un ensayo que las distinga y luego encuentra los órdenes y k de una reacción nueva.",
   // Physics
   "Motion, forces, circuits and optics you can explore with virtual lab equipment.": "Movimiento, fuerzas, circuitos y óptica que puedes explorar con equipo de laboratorio virtual.",
   "Electromagnetic Induction": "Inducción electromagnética",
