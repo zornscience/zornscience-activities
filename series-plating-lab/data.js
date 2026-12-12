@@ -167,6 +167,8 @@
     "(same charge)": "(misma carga)",
     "Hint: double the current and halve the time, or halve the current and double the time.":
       "Pista: duplica la corriente y reduce el tiempo a la mitad, o reduce la corriente a la mitad y duplica el tiempo.",
+    "No other current and time passes {q}, the charge of {setting}. Clear the saved runs and start again from another setting, such as 1.00 A for 30.0 min.":
+      "Ninguna otra combinación de corriente y tiempo pasa {q}, la carga de {setting}. Borra las corridas guardadas y empieza de nuevo con otro ajuste, como 1.00 A durante 30.0 min.",
     "Runs {a} and {b} both passed {q}: {one}, and {two}.": "Por las corridas {a} y {b} pasaron {q}: {one}, y {two}.",
     "How do the masses in runs {a} and {b} compare?": "¿Cómo se comparan las masas de las corridas {a} y {b}?",
     "The run with the larger current deposits more of each metal.": "La corrida con la corriente más grande deposita más de cada metal.",

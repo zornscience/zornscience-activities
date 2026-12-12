@@ -192,6 +192,21 @@ test("the language switches in place and keeps the runs and answers", async ({pa
   await finish(page);
 });
 
+test("a saved run with no same-charge partner says so", async ({page}) => {
+  await open(page, "");
+  await key(page, "pcharge:same").check();
+  await key(page, "pmass:ag").check();
+  await key(page, "current:0.500").click();
+  await key(page, "time:15.0").click();
+  await key(page, "run").click();
+  await key(page, "all").click();
+  await key(page, "save").click();
+  await expect(page.locator("#zsa-sp-alone")).toContainText("No other current and time passes 4.50 × 10");
+  await expect(page.locator("#zsa-sp-alone")).toContainText("such as 1.00 A for 30.0 min");
+  await expect(page.locator(".zsa-sp-hint")).toHaveCount(1);
+  await finish(page);
+});
+
 test("links: back to the lesson, a safe ?from= and an unsafe one", async ({page}) => {
   await open(page, "");
   await expect(page.locator("#zsa-sp-back")).toHaveAttribute("href", "https://zornscience.org/" + LESSON);

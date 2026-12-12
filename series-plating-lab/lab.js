@@ -381,6 +381,8 @@
     }
     return null;
   }
+  // True when no other setting on the power supply passes the same charge as run r.
+  const alone = r => !model.pairs().some(([a, b]) => model.sameSetting(a, r) || model.sameSetting(b, r));
   function savedTable(parent) {
     const wrap = el("div", {class: "zsa-sp-tablewrap", tabindex: "0", role: "region", "aria-labelledby": "zsa-sp-saved-caption"}, parent);
     const table = el("table", {class: "zsa-sp-table", id: "zsa-sp-saved"}, wrap);
@@ -418,7 +420,12 @@
     savedTable(box);
     const match = pair();
     if (!match) {
-      if (saved.length) el("p", {class: "zsa-sp-hint"}, box, t("Hint: double the current and halve the time, or halve the current and double the time."));
+      // 0.500 A for 15.0 min and 2.00 A for 60.0 min have no partner: no other setting passes the same charge.
+      if (saved.length && saved.every(alone)) {
+        const r = saved[saved.length - 1];
+        el("p", {class: "zsa-sp-hint", id: "zsa-sp-alone"}, box, t("No other current and time passes {q}, the charge of {setting}. Clear the saved runs and start again from another setting, such as 1.00 A for 30.0 min.",
+          {q: chargeOf(r), setting: settingText(r.current, r.time)}));
+      } else if (saved.length) el("p", {class: "zsa-sp-hint"}, box, t("Hint: double the current and halve the time, or halve the current and double the time."));
       return;
     }
     const [a, b] = match.map(i => saved[i]);

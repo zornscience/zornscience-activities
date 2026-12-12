@@ -107,6 +107,12 @@ test("series plating: five pairs of settings pass the same charge, and the predi
     assert.equal(m.sameSetting(a, b), false);
   }
   assert.equal(m.sameCharge(m.run("1.00", "30.0"), m.run("1.00", "60.0")), false);
+  // Two settings have no partner, and part 3 tells the student so (lab.js, "No other current and time passes").
+  const paired = new Set(m.pairs().flat().map(r => r.current + "×" + r.time));
+  const alone = [];
+  m.CURRENTS.forEach(c => m.TIMES.forEach(tm => { if (!paired.has(c.text + "×" + tm.text)) alone.push(c.text + "×" + tm.text); }));
+  assert.deepEqual(alone, ["0.500×15.0", "2.00×60.0"]);
+  assert.match(read("series-plating-lab/lab.js"), /No other current and time passes \{q\}/);
   assert.deepEqual(["same", "cu", "ag"].map(v => m.judge("charge", v)), [true, false, false]);
   assert.deepEqual(["ag", "cu", "same"].map(v => m.judge("mass", v)), [true, false, false]);
   assert.throws(() => m.run("3.00", "30.0"));
