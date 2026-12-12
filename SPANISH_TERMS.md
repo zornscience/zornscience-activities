@@ -4881,3 +4881,25 @@ Source check (December 12, 2026): the live ZornScience lessons 5.2 Introducción
 | Run trial 3 (button) | Hacer el ensayo 3 | Plain wording; hacer ensayos as in other labs | limited check |
 | New reactions (button) | Reacciones nuevas | Plain wording | limited check |
 | Case 1, Case 2 | Caso 1, Caso 2 | Earlier entry case = caso | |
+
+## Series Plating Lab (series-plating-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in series-plating-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) and the header strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electrólisis, celda electrolítica, constante de Faraday, galvanoplastia, corriente, masa molar, semirreacción, ánodo, cátodo. The live Spanish lesson 9.11 Electrólisis y ley de Faraday was read and its words come first: ley de Faraday, carga, moles de electrones, semirreacción, fuente de poder, masa molar, galvanoplastia, se deposita. Words already in this file are reused: en serie, fuente de poder de CD, corrida, eficiencia de corriente.
+
+Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis y ley de Faraday and the Style Kit glossary only; no outside sources were read for this lab. Items marked "limited check" rest on plain wording or one kind of source. Nick may want to add the new terms below to the Style Kit glossary.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Series Plating Lab (title) | Laboratorio de galvanoplastia en serie | Glossary galvanoplastia; en serie as in the earlier entries in this file; noun phrase like the other lab titles | limited check |
+| electric charge (q, in C) | carga eléctrica | Live lesson (carga); spec asks to tell corriente (A) from carga eléctrica (C) | |
+| moles of electrons (mol e⁻) | moles de electrones | Live lesson (moles de electrones, mol de electrones) | |
+| electrons per metal ion | electrones por ion metálico | Plain wording; ion metálico as in the Electrochemistry Cell Builder | limited check |
+| reduction half-reaction | semirreacción de reducción | Glossary semirreacción; live lesson | |
+| mass deposited at the cathode | masa depositada en el cátodo | Live lesson (se deposita en el cátodo) | |
+| in series (cells, circuit) | en serie | Earlier entries in this file (series / parallel circuits) | |
+| DC power supply | fuente de poder de CD | Live lesson (fuente de poder); used in other labs in this file | |
+| current efficiency | eficiencia de corriente | Earlier entry in this file | |
+| run both cells (button) | poner a funcionar las dos celdas | Plain wording | limited check |
+| run; saved run | corrida; corrida guardada | corrida as in the earlier entries in this file | |
+| setting (current and time) | ajuste | Plain wording | limited check |
+| Same; Different (table column) | Igual; Diferente | Igual as in other labs | |

@@ -225,6 +225,8 @@
   "AP Chemistry · Electrochemistry": "Química AP · Electroquímica",
   "Galvanic & Electrolytic Cell Builder": "Constructor de celdas electroquímicas",
   "Build metal half-cells, connect a salt bridge and voltmeter, follow electron flow, and calculate standard cell potentials. Apply power to drive the reverse reaction.": "Construye semiceldas metálicas, conecta un puente salino y un voltímetro, sigue el flujo de electrones y calcula potenciales estándar de celda. Aplica energía eléctrica para impulsar la reacción inversa.",
+  "Series Plating Lab": "Laboratorio de galvanoplastia en serie",
+  "Run copper and silver plating cells in series. Follow the same charge from current and time to moles and grams, and find out why the masses differ.": "Pon a funcionar celdas de galvanoplastia de cobre y plata en serie. Sigue la misma carga desde la corriente y el tiempo hasta los moles y los gramos, y descubre por qué las masas son diferentes.",
   "Beer's Law": "Ley de Beer",
   "Beer's Law Spectrophotometer Lab": "Laboratorio de la ley de Beer con espectrofotómetro",
   "Zero a spectrophotometer, measure standards to build a calibration curve, then measure a random unknown and calculate its concentration from your line.": "Calibra a cero un espectrofotómetro, mide estándares para construir una curva de calibración y luego mide una muestra desconocida al azar y calcula su concentración con tu línea.",

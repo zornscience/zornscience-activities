@@ -216,7 +216,7 @@ test("liquid properties: no dashes in the lab's files and the page is wired like
   // No typed answer boxes: only buttons and radios.
   assert.doesNotMatch(lab, /type: "text"|"textarea"|inputmode|type: "checkbox"/);
   assert.match(read("index.html"), /<a href="liquid-properties-lab\/">Properties of Liquids Lab<\/a>/);
-  assert.match(read("index.html"), /Chemistry labs <span class="zsa-home-count">34<\/span>/);
+  assert.match(read("index.html"), /Chemistry labs <span class="zsa-home-count">35<\/span>/);
   assert.ok(Object.hasOwn(require("../../tools/seo-pages.js"), "liquid-properties-lab"));
   assert.equal(require("../../shared/zsa-codes.js").activity("liquid-properties-lab").prefix, "LPLC");
 });

@@ -158,6 +158,10 @@ module.exports = {
     en: "Build galvanic and electrolytic cells from metal half-cells, trace electron flow through the circuit, and calculate standard cell potentials.",
     es: "Construye celdas galvánicas y electrolíticas con semiceldas metálicas, sigue el flujo de electrones y calcula potenciales estándar de celda."
   },
+  "series-plating-lab": {
+    en: "Run copper and silver plating cells in series, follow the same charge to moles and grams with Faraday's law, and compare the masses deposited.",
+    es: "Pon a funcionar celdas de cobre y plata en serie, sigue la misma carga hasta moles y gramos con la ley de Faraday y compara las masas depositadas."
+  },
   "equilibrium-k-lab": {
     en: "Write K expressions, compare Q with K to predict the shift, solve ICE tables, and explore molar solubility and the common-ion effect with Ksp.",
     es: "Escribe expresiones de K, compara Q con K para predecir el desplazamiento, resuelve tablas ICE y explora la solubilidad molar y el ion común con Ksp."
