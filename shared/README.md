@@ -272,7 +272,7 @@ Every question-set page gets an optional "How sure are you?" row from the engine
 
 ### Reason step (engine 1.3)
 
-The second tier of the two-tier questions. A multiple-choice question in a fixed bank may carry `reasons: {choices:[{text:{en, es}, why:{en, es}}], answer}` (key first, `answer: 0`, like the choices; `why` is empty for the key). Banks without it, and every other question, behave exactly as before. AP Chemistry Unit 3 is the first bank with reasons (12 questions); the rest get them set by set.
+The second tier of the two-tier questions. A multiple-choice question in a fixed bank may carry `reasons: {choices:[{text:{en, es}, why:{en, es}}], answer}` (key first, `answer: 0`, like the choices; `why` is empty for the key). Banks without it, and every other question, behave exactly as before. AP Chemistry Unit 3 was the first bank with reasons (12 questions) and Unit 4 the second (12 questions); the rest get them set by set.
 
 - **Flow.** The engine inserts `<fieldset id="PREFIX-reason" class="zsa-practice-reason" hidden>` right after `#PREFIX-choices`, with the legend "Why? Pick the reason for your answer.", a hint ("Your answer is locked in. Now pick the reason.") as its description, and `#PREFIX-reason-options`: one `zsa-practice-option` label per reason around a real radio named `PREFIX-reason` (value = the reason's index in the bank, order from `item.reasonOrder`). The first Check, with an answer chosen, disables `#PREFIX-choices`, shows the fieldset and moves focus to its first radio; nothing is scored and no verdict shows. The second Check asks for a reason ("Pick a reason first.") and then scores. The confidence rating stays open through both steps.
 - **Scoring.** The point is the answer's alone, so scores, pips and topic bars mean the same in every set. The record adds `reason: "right" | "wrong"` (`""` for a question without reasons).
@@ -280,7 +280,7 @@ The second tier of the two-tier questions. A multiple-choice question in a fixed
 - **Results.** `#PREFIX-reason-summary` (after the confidence summary, labelled by "Answer and reason") shows one bar, "Right answer and right reason" n/total, then "Right answer, wrong reason: n. ..." or "Every right answer also had the right reason." It is hidden when the set had no reason question. Right answers with a wrong reason come last in the review list with a "Wrong reason" badge and the correct reason, and Practice my misses asks them again.
 - **Shuffling.** `M.makeSet` adds `reasonOrder` only to questions with reasons, so a bank without them draws exactly the same random numbers as before.
 - **Words.** In `M.engineEs` (see `SPANISH_TERMS.md`). Nothing is stored or sent.
-- **Tests.** `tests/e2e/apchem-unit3-practice.spec.js` covers the lock, the hint and focus, the missing-reason error, both mixed outcomes, the marks, the results, the badge and order, Practice my misses, the keyboard, axe at 320 px, Spanish and no storage; `tests/unit/apchem-unit3-practice.test.js` checks the 12 reason sets and the shuffling.
+- **Tests.** `tests/e2e/apchem-unit3-practice.spec.js` covers the lock, the hint and focus, the missing-reason error, both mixed outcomes, the marks, the results, the badge and order, Practice my misses, the keyboard, axe at 320 px, Spanish and no storage; `tests/unit/apchem-unit3-practice.test.js` checks the 12 reason sets and the shuffling. The Unit 4 spec and unit test check the same for its 12 sets.
 
 ### Generated question sets (Quantitative Skills)
 

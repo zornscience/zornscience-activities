@@ -4286,6 +4286,8 @@ swell (particles) | hincharse | Plain wording for the "particles get bigger" mix
 absolute zero | cero absoluto | Standard (RAE, OpenStax Química 2e).
 soda goes flat | un refresco se queda sin gas | Everyday Mexican wording; "refresco" is the Mexican word for soda.
 
+AP Chemistry Unit 4 reasons (apchem-unit4-practice 1.3.0). Every science term reuses the unit's own Spanish and the Style Kit glossary: ion espectador, ecuación iónica neta, reactivo limitante, razón molar, masa molar, subíndice, coeficiente, reacción de precipitación, par conjugado, protón, número de oxidación, semirreacción, combustión, vaso de precipitados. No new science term, so the Style Kit glossary is unchanged. Plain wording: "intercambian iones" (swap ions), "metano" (methane, already in this file), "los átomos se reorganizan" (atoms are rearranged). Where these reasons mean ratio, they say "razón molar" or give the numbers ("razón de 2 a 1", "razón en gramos"), so ratio is not read as the reason the step asks for.
+
 ## Language switch confirmation (shared/zsa-i18n.js)
 
 The question the EN / ES links ask before a reload would lose answers in a practice set, a trainer round or a Lab check, or the completion code of a finished Lab check that has not been copied. It is written in the language the student is reading, so the Spanish line asks about switching to English. The words are in `LEAVE` in `shared/zsa-i18n.js`. Quedarme follows the tú form of the rest of the interface. Código de finalización is the shared Lab check term. Interface wording, no science term, so no outside glossary check.
