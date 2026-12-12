@@ -277,6 +277,8 @@
   "Collide realistic dynamics carts on a low-friction track. Switch between elastic and inelastic collisions, adjust masses and velocities, and reveal live velocity and momentum vectors.": "Haz chocar carritos dinámicos realistas en un riel de baja fricción. Cambia entre choques elásticos e inelásticos, ajusta las masas y las velocidades, y muestra los vectores de velocidad y cantidad de movimiento en vivo.",
   "Newton’s Second Law": "Segunda ley de Newton",
   "The Atwood Machine": "La máquina de Atwood",
+  "Elevator Scale Lab": "Laboratorio del elevador y la báscula",
+  "Stand on a bathroom scale in an elevator. Predict each reading as the elevator speeds up, slows down or moves at a steady speed, and find out whether velocity or acceleration changes it.": "Párate sobre una báscula de baño en un elevador. Predice cada lectura cuando el elevador aumenta su rapidez, la disminuye o se mueve a rapidez constante, y descubre si la velocidad o la aceleración la cambia.",
   "Release two brass masses over an ideal pulley. Explore Newton’s second law with adjustable masses and live force and acceleration vectors.": "Suelta dos masas de latón sobre una polea ideal. Explora la segunda ley de Newton con masas ajustables y vectores de fuerza y aceleración en vivo.",
   "Linear Motion": "Movimiento lineal",
   "Video Analysis": "Análisis de video",

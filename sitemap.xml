@@ -442,6 +442,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/equilibrium-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/elevator-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/elevator-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/elevator-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/elevator-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/elevator-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/elevator-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/elevator-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/elevator-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/equipotential-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/equipotential-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/equipotential-lab/?lang=es"/>
