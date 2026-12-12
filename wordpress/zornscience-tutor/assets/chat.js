@@ -37,12 +37,13 @@
       exitFullscreen: 'Exit full screen',
       listeningPlaceholder: 'Listening...',
       send: 'Send',
-      voice: 'Voice',
+      voice: 'Voice on this device',
       language: 'Language',
       note: 'The ZornScience tutor is an AI program, not a person. Your message and recent messages from this chat are sent to Anthropic to generate a reply. Please leave out names, contact details, grades, and other private information, and crop names out of photos.',
       noteAfter: ' Your tutor can make mistakes, so double-check important work.',
       privacyLink: 'Read the privacy policy.',
       noteVoice: " Voice typing uses your browser's speech recognition. ZornScience does not record or save your voice.",
+      noteSpeak: ' Read aloud uses only voices built into this device, so replies are not sent anywhere to be spoken.',
       chips: [
         ['Stuck on stoichiometry', "I'm stuck on a stoichiometry problem. Can you help me get started?"],
         ["Explain Newton's 2nd law", "Can you explain Newton's second law in simple terms?"],
@@ -59,6 +60,7 @@
       speakOff: 'Read replies aloud',
       bestVoice: ' (best on this device)',
       voiceSample: "Hi! This is how I'll sound when I read my replies.",
+      noLocalVoice: 'This device has no built-in voice for read aloud, so replies stay on the screen.',
       photoReady: 'Photo ready to send',
       photoPreparing: 'Your photo is still being prepared. Send again in a moment.',
       photoPreparingLabel: 'Preparing photo…',
@@ -107,12 +109,13 @@
       exitFullscreen: 'Salir de pantalla completa',
       listeningPlaceholder: 'Escuchando...',
       send: 'Enviar',
-      voice: 'Voz',
+      voice: 'Voz de este dispositivo',
       language: 'Idioma',
       note: 'El tutor de ZornScience es un programa de inteligencia artificial (IA), no una persona. Tu mensaje y los mensajes recientes de este chat se envían a Anthropic para generar una respuesta. Por favor, no escribas nombres, datos de contacto, calificaciones ni otra información privada, y recorta los nombres de tus fotos.',
       noteAfter: ' Tu tutor puede equivocarse, así que revisa bien el trabajo importante.',
       privacyLink: 'Lee el aviso de privacidad.',
       noteVoice: ' Escribir con la voz usa el reconocimiento de voz de tu navegador. ZornScience no graba ni guarda tu voz.',
+      noteSpeak: ' Leer en voz alta usa solo voces que ya están en este dispositivo, así que las respuestas no se envían a ningún lugar para leerlas.',
       chips: [
         ['Ayuda con estequiometría', 'No me sale un problema de estequiometría. ¿Me ayudas a empezar?'],
         ['Explica la 2.ª ley de Newton', '¿Me puedes explicar la segunda ley de Newton de forma sencilla?'],
@@ -129,6 +132,7 @@
       speakOff: 'Leer las respuestas en voz alta',
       bestVoice: ' (la mejor en este dispositivo)',
       voiceSample: '¡Hola! Así voy a sonar cuando lea mis respuestas.',
+      noLocalVoice: 'Este dispositivo no tiene una voz integrada para leer en voz alta, así que las respuestas solo aparecen en la pantalla.',
       photoReady: 'Foto lista para enviar',
       photoPreparing: 'Tu foto todavía se está preparando. Envía de nuevo en un momento.',
       photoPreparingLabel: 'Preparando la foto…',
@@ -891,9 +895,14 @@
         .trim();
     }
 
+    // Only voices that run on this device. A remote voice (localService false), such as Chrome's Google voices on a
+    // computer or Edge's online Natural voices, sends the text it reads to the voice provider, so it is never listed
+    // or used. A voice that does not say it is local counts as remote.
+    function isLocalVoice(v) { return !!v && v.localService === true; }
+
     function loadVoices() {
       var prefix = lang === 'es' ? /^es/i : /^en/i;
-      var all = (synth.getVoices() || []).filter(function (v) { return prefix.test(v.lang); });
+      var all = (synth.getVoices() || []).filter(function (v) { return isLocalVoice(v) && prefix.test(v.lang); });
       rankedVoices = all
         .map(function (v) { return { v: v, s: voiceScore(v) }; })
         .filter(function (x) { return x.s > -50; })
@@ -934,18 +943,20 @@
       // Sentence-sized chunks avoid a Chrome bug that cuts off long speech.
       var chunks = spoken.match(/[^.!?\n]+[.!?]*|\n+/g) || [spoken];
       var voice = chosenVoice();
+      // With no voice set, the browser would pick its default voice, which can be a remote one. So without a voice
+      // on this device nothing is spoken, and the student is told why.
+      if (!voice) {
+        showMicStatus(T('noLocalVoice'), true);
+        return;
+      }
       chunks.forEach(function (c) {
         c = c.trim();
         if (!c) return;
         var u = new window.SpeechSynthesisUtterance(c);
-        if (voice) {
-          u.voice = voice;
-          u.lang = voice.lang;
-        } else {
-          u.lang = T('micLang');
-        }
+        u.voice = voice;
+        u.lang = voice.lang;
         // Natural voices sound best at normal speed; older voices a touch slower.
-        u.rate = voice && /natural|neural|premium|enhanced/i.test(voice.name) ? 1 : 0.95;
+        u.rate = /natural|neural|premium|enhanced/i.test(voice.name) ? 1 : 0.95;
         u.pitch = 1;
         synth.speak(u);
       });
@@ -1271,7 +1282,8 @@
           pa.textContent = T('privacyLink');
           note.appendChild(pa);
         }
-        note.appendChild(document.createTextNode(T('noteAfter') + (CFG.voice && Recognition ? T('noteVoice') : '')));
+        var speaks = CFG.voice && window.speechSynthesis && window.SpeechSynthesisUtterance;
+        note.appendChild(document.createTextNode(T('noteAfter') + (CFG.voice && Recognition ? T('noteVoice') : '') + (speaks ? T('noteSpeak') : '')));
       }
       input.placeholder = listening ? T('listeningPlaceholder') : idlePlaceholder();
       if (newBtn) {
