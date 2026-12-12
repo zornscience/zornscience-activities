@@ -202,7 +202,7 @@ test("series plating: no dashes in the lab's files and the page is wired like th
   // No typed answer boxes: only buttons and radios.
   assert.doesNotMatch(lab, /type: "text"|"textarea"|inputmode|type: "checkbox"|type: "range"|type: "number"/);
   assert.match(read("index.html"), /<a href="series-plating-lab\/">Series Plating Lab<\/a>/);
-  assert.match(read("index.html"), /Chemistry labs <span class="zsa-home-count">34<\/span>/);
+  assert.match(read("index.html"), /Chemistry labs <span class="zsa-home-count">35<\/span>/);
   assert.ok(read("home-es.js").includes('"Series Plating Lab": "Laboratorio de galvanoplastia en serie"'));
   assert.ok(Object.hasOwn(require("../../tools/seo-pages.js"), "series-plating-lab"));
   assert.ok(require("../../tools/about-data.js").activities.includes("series-plating-lab"));

@@ -1,0 +1,167 @@
+/* Osmosis at Equilibrium Lab. Classes are zsa-oe-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A lab bench holds the solution picker, the prediction, a close-up of the membrane next to the whole cell, and the
+   counter table. Water in and water out use different arrows (solid and dashed) as well as colors, every count is
+   written as text, and feedback has ✓ or ↻ and words, so nothing relies on color alone. Text contrast is at least
+   4.5:1 (checked by axe in the tests). Nothing moves on its own: the windows change only when a button is pressed. */
+.zsa-oe {--zsa-max-width:1200px; --oe-ink:#0f2540; --oe-bench:#e3eef7; --oe-line:#cbd5e1; --oe-teal:#0d6466;
+  --oe-green:#166534; --oe-amber:#9a3412; --oe-in:#1d4ed8; --oe-out:#9a3412; background:#eef2f7; color:#1e293b; font-size:17px;}
+body:has(.zsa-oe) {background:#eef2f7;}
+.zsa-oe [hidden] {display:none!important;}
+.zsa-oe h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-oe h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-oe p {margin:8px 0;}
+.zsa-oe-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-oe .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px;}
+.zsa-oe .zsa-btn--primary {background:var(--oe-teal); border-color:var(--oe-teal);}
+.zsa-oe .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-oe .zsa-btn[aria-disabled="true"] {cursor:not-allowed; border-style:dashed;}
+.zsa-oe-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-oe-small {font-size:15px; color:#475569;}
+.zsa-oe-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--oe-teal); margin:0 0 2px;}
+.zsa-oe-num {font-variant-numeric:tabular-nums;}
+
+/* Run bar */
+.zsa-oe-runbar {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--oe-line); border-radius:14px; padding:12px 14px;}
+.zsa-oe-barinfo {min-width:0;}
+.zsa-oe .zsa-oe-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--oe-ink); font-variant-numeric:tabular-nums;}
+.zsa-oe .zsa-oe-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-oe-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end;}
+.zsa-oe .zsa-oe-confirm {margin:0; font-size:15px; font-weight:600; color:var(--oe-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track */
+.zsa-oe-tracknav {margin:0 0 14px;}
+.zsa-oe-track {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-oe .zsa-oe-trackstep {position:relative; width:100%; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--oe-line); border-radius:12px; background:white; color:var(--oe-ink); font:inherit; font-size:15px; text-align:left; line-height:1.2; cursor:pointer;}
+.zsa-oe-trackstep:hover {background:#f8fafc;}
+.zsa-oe-trackstep[aria-current="step"] {background:var(--oe-ink); border-color:var(--oe-ink); color:white;}
+.zsa-oe-trackstep[aria-current="step"]:hover {background:var(--oe-ink);}
+.zsa-oe-trackstep[aria-disabled="true"] {border-style:dashed; color:#526072; background:#f1f5f9; cursor:not-allowed;}
+.zsa-oe-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-oe-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--oe-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-oe-trackdone .zsa-oe-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:420px) {
+  .zsa-oe .zsa-oe-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;}
+  .zsa-oe-tracknum {flex-basis:24px; height:24px;}
+}
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-oe-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-oe-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+@media (max-width:979px) { .zsa-oe-layout--task-first .zsa-oe-taskcard {order:-1;} }
+
+/* The bench */
+.zsa-oe-bench {min-width:0; background:var(--oe-bench); border:1px solid #b8cbe0; border-radius:16px; padding:14px; color:var(--oe-ink);}
+.zsa-oe .zsa-oe-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-oe-picker {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px;}
+@media (max-width:560px) { .zsa-oe-picker {grid-template-columns:minmax(0,1fr);} }
+.zsa-oe .zsa-oe-solution {display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:64px; padding:8px 10px; border:2px solid #7d93ad; border-radius:12px;
+  background:white; color:var(--oe-ink); font:inherit; font-size:15px; text-align:left; line-height:1.2; cursor:pointer; min-width:0;}
+.zsa-oe-solution:hover {background:#f1f6fc;}
+.zsa-oe .zsa-oe-solution[aria-pressed="true"] {border-color:var(--oe-ink); box-shadow:inset 0 0 0 2px var(--oe-ink); background:#f8fbff;}
+.zsa-oe-solname {font-weight:650; overflow-wrap:anywhere;}
+.zsa-oe-solsub {font-size:14px; color:#475569;}
+.zsa-oe-soldone {display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:650; color:var(--oe-green);}
+.zsa-oe-soldone .zsa-oe-icon {width:16px; height:16px; flex-basis:16px;}
+.zsa-oe-scene {background:white; border:1px solid var(--oe-line); border-radius:14px; padding:10px 12px;}
+.zsa-oe-figure {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px;}
+.zsa-oe-closeup {display:block; flex:1 1 300px; min-width:0; max-width:100%; height:auto;}
+.zsa-oe-wholecell {display:block; flex:0 1 170px; min-width:0; max-width:220px; height:auto;}
+.zsa-oe-figure--small .zsa-oe-wholecell {flex-basis:130px;}
+.zsa-oe-inside {fill:#fef9c3; stroke:#a16207; stroke-width:1.5;}
+.zsa-oe-outside {fill:#e0f2fe; stroke:#0369a1; stroke-width:1.5;}
+.zsa-oe-bead {fill:#f9a8d4; stroke:#9d174d; stroke-width:1.2;}
+.zsa-oe-sugar {fill:#fb923c; stroke:#7c2d12; stroke-width:1.5;}
+.zsa-oe-water {fill:#3b82f6; stroke:#1e3a8a; stroke-width:1.5;}
+.zsa-oe-arrow {fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.zsa-oe-arrow--in {stroke:var(--oe-in);}
+.zsa-oe-arrow--out {stroke:var(--oe-out); stroke-dasharray:10 6;}
+.zsa-oe-arrow--outhead {stroke:var(--oe-out);}
+.zsa-oe-startring {fill:none; stroke:#475569; stroke-width:2; stroke-dasharray:6 5;}
+.zsa-oe-cell {fill:#dcfce7; fill-opacity:.85; stroke:var(--oe-green); stroke-width:3;}
+.zsa-oe-svglabel {font-size:17px; font-weight:700; fill:var(--oe-ink);}
+.zsa-oe-svgsmall {font-size:15px; font-weight:600; fill:#334155;}
+.zsa-oe-svgcount {font-size:18px; font-weight:700; fill:#0f172a; paint-order:stroke; stroke:white; stroke-width:4px;}
+.zsa-oe-key {display:flex; flex-wrap:wrap; gap:4px 16px; list-style:none; margin:8px 0 0; padding:0; font-size:14px;}
+.zsa-oe-key li {display:flex; align-items:center; gap:6px;}
+.zsa-oe-keyicon {width:30px; height:20px; flex:0 0 30px;}
+.zsa-oe .zsa-oe-readout {margin:10px 0; padding:8px 12px; background:white; border:1px solid var(--oe-line); border-radius:10px; font-weight:600; font-variant-numeric:tabular-nums;}
+.zsa-oe-predict {background:white;}
+.zsa-oe-compare {margin-top:12px; padding:10px 12px; background:white; border:1px solid var(--oe-line); border-radius:14px;}
+.zsa-oe-compare h3:focus-visible, .zsa-oe-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+
+/* Tables */
+.zsa-oe-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-oe-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--oe-ink);}
+.zsa-oe-table th, .zsa-oe-table td {padding:6px 8px; border-top:1px solid var(--oe-line); text-align:right; vertical-align:middle;}
+.zsa-oe-table th[scope="row"], .zsa-oe-table thead th:first-child {text-align:left;}
+.zsa-oe-table thead th {background:#f1f5f9; color:var(--oe-ink); font-size:14px;}
+.zsa-oe-table td[colspan] {text-align:left; color:#526072; font-style:italic;}
+.zsa-oe-total th, .zsa-oe-total td {border-top:2px solid var(--oe-ink); font-weight:700;}
+.zsa-oe-tablewrap {overflow-x:auto; margin:10px 0; max-width:100%; background:white; border:1px solid var(--oe-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-oe-tablewrap:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+
+/* Task card */
+.zsa-oe-taskcard {background:white; border:1px solid var(--oe-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-oe-how {margin:6px 0; padding-left:22px;}
+.zsa-oe-how li {margin:4px 0;}
+.zsa-oe-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--oe-line); border-radius:12px;}
+.zsa-oe-choices legend {font-weight:650; color:var(--oe-ink); padding:0 4px;}
+.zsa-oe-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35;}
+.zsa-oe-choice:hover {background:#f1f6fc;}
+.zsa-oe-choice:has(input:disabled) {cursor:default;}
+.zsa-oe-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--oe-teal);}
+.zsa-oe-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-oe-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-oe-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-oe-mark {font-weight:800;}
+.zsa-oe-pair {display:grid; gap:12px; grid-template-columns:minmax(0,1fr); margin:10px 0;}
+@media (min-width:640px) and (max-width:979px) { .zsa-oe-pair {grid-template-columns:repeat(2,minmax(0,1fr));} }
+.zsa-oe-window {padding:10px 12px; border:1px solid var(--oe-line); border-radius:12px; background:#fbfdff;}
+.zsa-oe-counts {margin:6px 0 0; padding-left:20px; font-variant-numeric:tabular-nums;}
+.zsa-oe-counts li {margin:2px 0;}
+.zsa-oe-equilibrium {margin:12px 0; padding:8px 12px; border-left:4px solid var(--oe-teal); background:#f0f9f9; border-radius:0 10px 10px 0;}
+.zsa-oe-equilibrium h3 {margin:4px 0;}
+
+/* Claim, evidence and reasoning builder (word banks from shared/zsa-labkit.js) */
+.zsa-oe-builder {margin:12px 0;}
+.zsa-oe-cer {margin:10px 0; padding:10px 12px; border:1px solid var(--oe-line); border-radius:12px; background:white;}
+.zsa-oe .zsa-oe-cer-head {margin:0 0 6px;}
+.zsa-oe-cer-tag {display:inline-block; padding:2px 10px; border-radius:999px; background:var(--oe-ink); color:white; font-size:14px; letter-spacing:.02em;}
+.zsa-oe .zsa-oe-sentence {font-size:17px; line-height:1.5; color:var(--oe-ink);}
+.zsa-oe-cer-mark {font-weight:800;}
+.zsa-oe-cer-mark--good {color:var(--oe-green);}
+.zsa-oe-cer-mark--retry {color:#c2410c;}
+.zsa-oe .zsa-oe-cer-note {font-size:15px; color:#7c2d12; background:#fff7ed; border-radius:8px; padding:6px 10px;}
+.zsa-oe-bank {border:0; margin:10px 0 0; padding:0; min-width:0;}
+.zsa-oe-bank legend {font-size:15px; font-weight:650; color:var(--oe-ink); padding:0; margin-bottom:6px;}
+.zsa-oe-chips {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-oe-chip {display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 12px; border:2px solid #cfd8e3; border-radius:999px; background:white; cursor:pointer; font-size:15px; line-height:1.25;}
+.zsa-oe-chip:hover {border-color:#7b93ad;}
+.zsa-oe-chip:has(input:checked) {border-color:var(--oe-ink); background:#eaf1ff; box-shadow:inset 0 0 0 1px var(--oe-ink);}
+.zsa-oe-chip input {width:18px; height:18px; flex:0 0 18px; margin:0; accent-color:var(--oe-ink);}
+.zsa-oe-done {margin-top:14px;}
+.zsa-oe-followup {margin-top:16px; padding:10px 12px; border:1px solid var(--oe-line); border-radius:12px; background:#fbfdff;}
+.zsa-oe .zsa-oe-link {display:inline-flex; align-items:center; min-height:44px; font-weight:650;}
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-oe-data {margin-top:18px; padding:10px 12px; border:1px solid var(--oe-line); border-radius:12px; background:#f8fafc;}
+.zsa-oe-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-oe-datatable th, .zsa-oe-datatable td {padding:4px 6px; border-top:1px solid var(--oe-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-oe-datatable th {width:42%; color:var(--oe-ink);}
+.zsa-oe-copystatus {font-size:15px; color:var(--oe-green); min-height:1.4em;}
+
+/* About this model */
+.zsa-oe > .zsa-oe-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--oe-line); border-radius:12px;}
+.zsa-oe-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--oe-ink);}
+.zsa-oe-model summary::before {content:"\25B8"; font-size:14px;}
+.zsa-oe-model[open] summary::before {transform:rotate(90deg);}
+@media (prefers-reduced-motion:no-preference) { .zsa-oe-model summary::before {transition:transform .15s;} }
+@media (max-width:480px) {
+  .zsa-oe {padding-left:10px; padding-right:10px;}
+  .zsa-oe-bench {padding:10px;}
+  .zsa-oe-taskcard {padding:12px;}
+  .zsa-oe-table th, .zsa-oe-table td {padding:5px 5px;}
+  .zsa-oe-table {font-size:14px;}
+}

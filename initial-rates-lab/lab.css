@@ -1,0 +1,96 @@
+/* Initial Rates Lab. Classes are zsa-ir-. Load after zsa-base.css and zsa-lab-a11y.css.
+   The lab is a table of trials beside a task card. A concentration held at trial 1's value is shaded and also says
+   "held constant" in words, matches are marked with a sign and Yes or No, and feedback has a check mark or a circle
+   arrow and words, so nothing relies on color alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
+.zsa-ir {--zsa-max-width:1200px; --ir-ink:#0f2540; --ir-bench:#e4ebef; --ir-line:#cbd5e1; --ir-teal:#0d6466;
+  --ir-green:#166534; --ir-amber:#9a3412; background:#eef2f5; color:#1e293b; font-size:17px;}
+body:has(.zsa-ir) {background:#eef2f5;}
+.zsa-ir [hidden] {display:none!important;}
+.zsa-ir h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-ir h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-ir p {margin:8px 0;}
+.zsa-ir sup {font-size:.72em; line-height:0;}
+.zsa-ir-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-ir .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-ir .zsa-btn--primary {background:var(--ir-teal); border-color:var(--ir-teal);}
+.zsa-ir .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
+.zsa-ir-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-ir-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ir-teal); margin:0 0 2px;}
+
+/* Run bar: the reaction and New reactions */
+.zsa-ir-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:white; border:1px solid var(--ir-line); border-radius:14px; padding:12px 14px;}
+.zsa-ir-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-ir .zsa-ir-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--ir-ink);}
+.zsa-ir .zsa-ir-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-ir-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-ir .zsa-ir-confirm {margin:0; font-size:15px; font-weight:600; color:var(--ir-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: two cases, each a button (the cases can be opened in any order) */
+.zsa-ir-tracknav {margin:0 0 14px;}
+.zsa-ir-track {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-ir-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--ir-line); border-radius:12px; background:white; color:var(--ir-ink); font-size:15px; line-height:1.2;}
+.zsa-ir-trackstep:hover {border-color:#7d93ad;}
+.zsa-ir-tablewrap:focus-visible, .zsa-ir-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ir-trackstep[aria-current="step"] {background:var(--ir-ink); border-color:var(--ir-ink); color:white;}
+.zsa-ir-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-ir-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--ir-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-ir-trackdone .zsa-ir-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:420px) { .zsa-ir-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-ir-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: the evidence and the task card side by side on wide screens */
+.zsa-ir-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:980px) { .zsa-ir-layout {grid-template-columns:minmax(0,1fr) minmax(380px,1.1fr);} }
+
+/* The evidence: the trial table and the rate laws */
+.zsa-ir-bench {min-width:0; background:var(--ir-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--ir-ink);}
+.zsa-ir .zsa-ir-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-ir-laws {margin:12px 0 0; padding:10px 12px 10px 30px; background:white; border:1px solid var(--ir-line); border-radius:12px; font-weight:650; font-variant-numeric:tabular-nums;}
+.zsa-ir-laws li {margin:2px 0;}
+.zsa-ir .zsa-ir-note {margin:8px 0; font-size:15px; color:#334155;}
+
+/* Tables */
+.zsa-ir-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--ir-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-ir-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-ir-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--ir-ink);}
+.zsa-ir-table th, .zsa-ir-table td {padding:6px 8px; border-top:1px solid var(--ir-line); text-align:left; vertical-align:middle;}
+.zsa-ir-table td.zsa-ir-num {white-space:nowrap;}
+.zsa-ir-table th[scope="row"] {font-weight:600;}
+.zsa-ir-table thead th {background:#f1f5f9; color:var(--ir-ink); font-size:14px;}
+.zsa-ir-table tr.zsa-ir-new th, .zsa-ir-table tr.zsa-ir-new td {border-top:2px solid var(--ir-ink);}
+.zsa-ir-table td.zsa-ir-held {background:#e0f2f1; box-shadow:inset 3px 0 0 var(--ir-teal);}
+.zsa-ir-pill {display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; border:1px solid var(--ir-teal); background:white; color:#0a4a4c; font-size:12px; font-weight:700; white-space:nowrap;}
+.zsa-ir-table td.zsa-ir-yes {color:var(--ir-green); font-weight:700;}
+.zsa-ir-table td.zsa-ir-no {color:#7c2d12; font-weight:700;}
+
+/* Task card */
+.zsa-ir-taskcard {background:white; border:1px solid var(--ir-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-ir-taskcard h2:focus-visible, .zsa-ir-taskcard h3:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-ir-step {margin:16px 0 0; padding-top:10px; border-top:1px solid var(--ir-line);}
+.zsa-ir-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--ir-line); border-radius:12px; min-width:0;}
+.zsa-ir-choices legend {font-weight:650; color:var(--ir-ink); padding:0 4px;}
+.zsa-ir-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-ir-choice:hover {background:#f1f6fc;}
+.zsa-ir-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--ir-teal);}
+.zsa-ir-choice:has(input:disabled) {cursor:default; color:#475569;}
+.zsa-ir-choice:has(input:disabled):hover {background:none;}
+.zsa-ir-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-ir-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-ir-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-ir-mark {font-weight:800;}
+.zsa-ir .zsa-ir-law {font-size:18px; font-weight:650; color:var(--ir-ink); background:#f8fafc; border:1px solid var(--ir-line); border-radius:10px; padding:8px 12px; display:inline-block;}
+.zsa-ir-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--ir-line);}
+.zsa-ir .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+
+/* About this model */
+.zsa-ir > .zsa-ir-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--ir-line); border-radius:12px;}
+.zsa-ir-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--ir-ink);}
+@media (max-width:480px) {
+  .zsa-ir {padding-left:10px; padding-right:10px;}
+  .zsa-ir-bench {padding:10px;}
+  .zsa-ir-taskcard {padding:12px;}
+  .zsa-ir-table th, .zsa-ir-table td {padding:5px 5px;}
+  .zsa-ir-barside {margin-left:0;}
+  .zsa-ir-pill {display:block; width:max-content; margin:2px 0 0;}
+}

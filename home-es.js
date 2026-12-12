@@ -57,6 +57,8 @@
   "Float spinach leaf disks to compare light color, brightness, temperature and bicarbonate. Use your data to explain the rate of photosynthesis.": "Haz flotar discos de hoja de espinaca para comparar el color y la intensidad de la luz, la temperatura y el bicarbonato. Usa tus datos para explicar la tasa de fotosíntesis.",
   "Population Sampling Lab": "Laboratorio de muestreo de poblaciones",
   "Osmosis: Potato Cores in Sucrose Solutions": "Ósmosis: cilindros de papa en soluciones de sacarosa",
+  "Osmosis at Equilibrium Lab": "Laboratorio de ósmosis en equilibrio",
+  "Count the water molecules that cross a cell membrane in each time window. See why a cell stays the same size even though water never stops crossing.": "Cuenta las moléculas de agua que cruzan una membrana celular en cada intervalo de tiempo. Descubre por qué una célula se queda del mismo tamaño aunque el agua nunca deja de cruzar.",
   "Cell transport": "Transporte celular",
   "Weigh potato cores before and after a day in six sugar solutions. Graph the percent change in mass to estimate the concentration where there is no net movement of water.": "Pesa cilindros de papa antes y después de un día en seis soluciones de azúcar. Grafica el cambio porcentual de masa para estimar la concentración en la que no hay movimiento neto de agua.",
   // Feed the Yeast's Spanish is written but not yet proofread, so its card opens the English page (shared/zsa-locales.js).
@@ -251,6 +253,8 @@
   "AP Chemistry · Kinetics": "Química AP · Cinética",
   "Kinetics and Collision Theory Sandbox": "Simulador de cinética y teoría de colisiones",
   "Watch A and B bounce around a box and react only when they hit hard enough. Change the temperature, the concentration and the activation energy, add a catalyst, and see the concentration graph respond.": "Observa cómo A y B rebotan en una caja y reaccionan solo cuando chocan con suficiente fuerza. Cambia la temperatura, la concentración y la energía de activación, agrega un catalizador y ve cómo responde la gráfica de concentración.",
+  "Initial Rates Lab": "Laboratorio de velocidades iniciales",
+  "Two trials fit two different rate laws. Plan a trial that tells them apart, then find the orders and k for a new reaction.": "Dos ensayos se ajustan a dos leyes de velocidad distintas. Planea un ensayo que las distinga y luego encuentra los órdenes y k de una reacción nueva.",
   // Physics
   "Motion, forces, circuits and optics you can explore with virtual lab equipment.": "Movimiento, fuerzas, circuitos y óptica que puedes explorar con equipo de laboratorio virtual.",
   "Electromagnetic Induction": "Inducción electromagnética",
@@ -279,6 +283,8 @@
   "Collide realistic dynamics carts on a low-friction track. Switch between elastic and inelastic collisions, adjust masses and velocities, and reveal live velocity and momentum vectors.": "Haz chocar carritos dinámicos realistas en un riel de baja fricción. Cambia entre choques elásticos e inelásticos, ajusta las masas y las velocidades, y muestra los vectores de velocidad y cantidad de movimiento en vivo.",
   "Newton’s Second Law": "Segunda ley de Newton",
   "The Atwood Machine": "La máquina de Atwood",
+  "Elevator Scale Lab": "Laboratorio del elevador y la báscula",
+  "Stand on a bathroom scale in an elevator. Predict each reading as the elevator speeds up, slows down or moves at a steady speed, and find out whether velocity or acceleration changes it.": "Párate sobre una báscula de baño en un elevador. Predice cada lectura cuando el elevador aumenta su rapidez, la disminuye o se mueve a rapidez constante, y descubre si la velocidad o la aceleración la cambia.",
   "Release two brass masses over an ideal pulley. Explore Newton’s second law with adjustable masses and live force and acceleration vectors.": "Suelta dos masas de latón sobre una polea ideal. Explora la segunda ley de Newton con masas ajustables y vectores de fuerza y aceleración en vivo.",
   "Linear Motion": "Movimiento lineal",
   "Video Analysis": "Análisis de video",
