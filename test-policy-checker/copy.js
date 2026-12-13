@@ -76,6 +76,7 @@
     " (in English)": " (en inglés)",
     "Checked {date}": "Revisado el {date}",
     "This page covers fall 2027.": "Esta página cubre el ingreso en el otoño de 2027.",
+    "The admissions office confirmed this by email for fall 2027. The linked page does not state it.": "La oficina de admisiones lo confirmó por correo electrónico para el otoño de 2027. La página enlazada no lo indica.",
     "This page names fall 2026 only. Confirm the rule for fall 2027.": "Esta página solo menciona el otoño de 2026. Confirma la regla para el otoño de 2027.",
     "This page names an earlier year only. Confirm the rule for fall 2027.": "Esta página solo menciona un año anterior. Confirma la regla para el otoño de 2027.",
     "This page does not name a year.": "Esta página no menciona un año.",

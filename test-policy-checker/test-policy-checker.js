@@ -33,7 +33,7 @@
     unknown: "We could not confirm this policy on the college's own page. Check its admissions page.",
     none: "This university admits transfer students only, not first-year students."
   };
-  var CYCLE = {"2027": "This page covers fall 2027.", "2026": "This page names fall 2026 only. Confirm the rule for fall 2027.",
+  var CYCLE = {"2027": "This page covers fall 2027.", email2027: "The admissions office confirmed this by email for fall 2027. The linked page does not state it.", "2026": "This page names fall 2026 only. Confirm the rule for fall 2027.",
     old: "This page names an earlier year only. Confirm the rule for fall 2027.", "": "This page does not name a year."};
   var ONLY = {"act-named": "The page names only the ACT. Ask the college whether it takes the SAT.",
     "act-preferred": "The page prefers the ACT but also takes the SAT.", "act-required": "The page requires the ACT.",
