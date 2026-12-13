@@ -6,7 +6,7 @@ Run from the repository root: `node --test tests/unit/series-plating-lab.test.js
 
 ## Unit tests (tests/unit/series-plating-lab.test.js)
 
-- Faraday's law for all nine settings, with the expected numbers written out in the test (and in `TEACHER_NOTES.md`), the hand check for 1.00 A and 30.0 min from F, the molar masses and the electrons per ion.
+- Faraday's law for all nine settings, with the expected numbers written out in the test (and in the answer key, `teacher-keys/series-plating-lab.md`, kept out of this repository; skipped without it), the hand check for 1.00 A and 30.0 min from F, the molar masses and the electrons per ion.
 - For every setting, working each step from the shown 4-figure value gives the same 3-figure masses as the exact values.
 - The comparison table: the first row that differs is electrons per metal ion, the rows above it match and the rows below it differ; the half-reactions use a true minus and the charges come number first.
 - The five same-charge pairs and the ratio 3.39.

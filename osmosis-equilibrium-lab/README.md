@@ -12,7 +12,7 @@ Biology Unit 6 virtual lab for Passive Transport (grade 9, on-level). It targets
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish, and the feedback messages. Reaches the page through the `oe-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The run bar, progress track, bench (solution picker, prediction, membrane drawing, window buttons, counter table, comparison with the prediction), the three steps and Copy my data. |
 | `lab.css` | Styles, prefixed `zsa-oe-`. |
-| `TEACHER_NOTES.md` | The worksheet run, other runs to try, and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (word banks, Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).

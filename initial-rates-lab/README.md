@@ -20,7 +20,7 @@ There is no Lab check or completion code yet. One can be added later, like the o
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish. Reaches the page through the `zsa-ir:request-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The run bar (New reactions), the progress track, the evidence table, the two cases with their checks, and the in-place language switch. Exponents (10⁻³, [A]², M⁻¹ s⁻¹) are real `<sup>` elements built with the DOM. |
 | `lab.css` | Styles, prefixed `zsa-ir-` (from the Photoelectric Effect Lab). |
-| `TEACHER_NOTES.md` | Both cases worked out, one seed for each hidden law and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (the back link check, a fresh seed and the in-place language switch), `zsa-embed.js` (`?embed=1`), `zsa-offline.js` and `zsa-about.css` (About this activity, written by `tools/build-about.js`).

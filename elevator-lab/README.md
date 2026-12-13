@@ -18,7 +18,7 @@ English and Mexican Spanish. No login, no storage and no network calls. Plain HT
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish. Reaches the page through the `zsa-ev:request-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The ride choices, the prediction, the still drawing of the elevator, the velocity, acceleration and force cards, the comparison table, the two comparisons, the transfer case, the summary and Copy my data. |
 | `lab.css` | Styles, prefixed `zsa-ev-` (from the Photoelectric Effect Lab). |
-| `TEACHER_NOTES.md` | Every ride's numbers, the expected answers and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check and the in-place language switch), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).

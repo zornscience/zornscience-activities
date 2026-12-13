@@ -8,6 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const m = require("../../series-plating-lab/model.js");
 const data = require("../../series-plating-lab/data.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -54,14 +55,14 @@ test("series plating: the hand check for 1.00 A and 30.0 min", () => {
   assert.equal(run.seconds, 1800); assert.equal(run.charge, 1800);
   assert.ok(Math.abs(run.cells.cu.mass - 0.59279) < 1e-5);
   assert.ok(Math.abs(run.cells.ag.mass - 2.0124) < 1e-4);
-  const notes = read("series-plating-lab/TEACHER_NOTES.md");
-  for (const s of ["1800 ÷ 96,485 = 0.018656", "0.018656 ÷ 2 = 0.0093279 mol", "= 0.59279 g → 0.593 g", "= 2.0124 g → 2.01 g"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("series-plating-lab");
+  for (const s of ["1800 ÷ 96,485 = 0.018656", "0.018656 ÷ 2 = 0.0093279 mol", "= 0.59279 g → 0.593 g", "= 2.0124 g → 2.01 g"]) assert.ok(keyHas(notes, s), s);
   assert.ok(Math.abs(m.ratio(run) - m.RATIO) < 1e-12);
   assert.equal(r(m.RATIO, 3), 3.39);
 });
 
 test("series plating: every setting matches the hand-worked table and TEACHER_NOTES.md", () => {
-  const notes = read("series-plating-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("series-plating-lab");
   for (const [I, t, q, e, cu, gCu, gAg] of TABLE) {
     const run = m.run(I, t), tag = I + " A, " + t + " min";
     const charge = Number(I) * Number(t) * 60, molE = charge / F;
@@ -80,7 +81,7 @@ test("series plating: every setting matches the hand-worked table and TEACHER_NO
     assert.equal((r(r(molE, 4) / 2, 4) * CU).toPrecision(3), gCu, tag + " chained");
     assert.equal((r(molE, 4) * AG).toPrecision(3), gAg, tag + " chained");
     const qNotes = q.replace(" C", "");
-    assert.ok(notes.includes("| " + I + " A | " + t + " min | " + qNotes + " C | " + e + " | " + cu + " | " + gCu + " g | " + e + " | " + gAg + " g |"), tag);
+    assert.ok(keyHas(notes, "| " + I + " A | " + t + " min | " + qNotes + " C | " + e + " | " + cu + " | " + gCu + " g | " + e + " | " + gAg + " g |"), tag);
   }
 });
 
