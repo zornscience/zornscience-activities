@@ -19,7 +19,7 @@ Answers are chosen, never typed. A Lab check (`?check=1`) gives a completion cod
 | `lab.js` | The run bar (metal, the drying error, new run), progress track, bench drawing, balance display, readings table, the procedure, the four choice checks and Copy my data. Answers the Lab check's `zsa-sy:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-sy-`. |
-| `TEACHER_NOTES.md` | The worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.css` (About this activity, written by `tools/build-about.js`).
@@ -52,7 +52,7 @@ The procedure runs in order. Each metal and the error keep their own progress wh
 
 ## Lab check
 
-`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: find the limiting reactant and the theoretical yield (aluminum), evidence in the beaker and the percent yield at constant mass (iron), and over 100% (aluminum with the drying error). Set up the lab switches to the question's metal and error without filling in anything. Finishing all five gives a completion code with the prefix SYLC (registry id 50, for example `SYLC-0378-SG02-2M01-0J03-X`: 4 of 5 right on the first try, question 3 shown, December 3, 2026) to paste into Google Classroom. The answers are in `TEACHER_NOTES.md` and the teacher code table in `TEACHERS.md`.
+`?check=1` opens run 2026 and a Lab check panel with five questions below the bench: find the limiting reactant and the theoretical yield (aluminum), evidence in the beaker and the percent yield at constant mass (iron), and over 100% (aluminum with the drying error). Set up the lab switches to the question's metal and error without filling in anything. Finishing all five gives a completion code with the prefix SYLC (registry id 50, for example `SYLC-0378-SG02-2M01-0J03-X`: 4 of 5 right on the first try, question 3 shown, December 3, 2026) to paste into Google Classroom. The answers are kept out of this public repository (`TEACHER_NOTES.md` says how teachers can get them), and the teacher code table in `TEACHERS.md`.
 
 ## Accessibility
 

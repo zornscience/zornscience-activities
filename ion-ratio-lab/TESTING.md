@@ -10,7 +10,7 @@ Run from the repository root: `node --test tests/unit/ion-ratio-lab.test.js test
 - The electron bench: a move from an empty metal atom or into a full nonmetal atom is refused; a bench stuck with electrons or open spots says which atom to add; 3 Mg and 2 N balance with 6 electrons; 2 Na and 2 Cl balance but are not the smallest ratio.
 - Every formula question has four different choices, one right, and no wrong choice that is also neutral and reduced; the mistakes are named (swap, one of each, unreduced, double).
 - 4,000 seeds: six different compounds, one of each ratio shape, no metal more than twice, no Part 1 or Part 2 pair.
-- The worksheet run (seed 1234), run 2026 and the Parts 1 and 2 formulas match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and the Parts 1 and 2 formulas match the answer key (`teacher-keys/ion-ratio-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t(), tc() or w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas, no capitalized placeholders.
 - Style Kit and lesson terms appear in the Spanish (relación, not proporción, for ratio; ion without an accent), and the new terms are in `SPANISH_TERMS.md`.
@@ -18,7 +18,7 @@ Run from the repository root: `node --test tests/unit/ion-ratio-lab.test.js test
 
 ## Unit tests (tests/unit/ion-ratio-labcheck.test.js)
 
-- The Lab check uses run 2026, not the worksheet's 1234; its formulas come from the model and agree with the right answers, the charge checks in the feedback and `TEACHER_NOTES.md`.
+- The Lab check uses run 2026, not the worksheet's 1234; its formulas come from the model and agree with the right answers, the charge checks in the feedback and the answer key.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish.
 - The IRLC registry entry (id 48, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `IRLC-0378-SG02-2M01-0G0B-2` is pinned, and IRLC is a new prefix that no other code (MRLC included) starts with or is started by.
 - The lab hands the check its model and a setup that only opens a part and pair; the adapter writes no formula, seed or random number.

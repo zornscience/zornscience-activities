@@ -12,7 +12,7 @@ Chemistry Unit 7 virtual lab for Characteristics of Solutions: "What makes a mix
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish, the feedback messages and the reflection questions. Reaches the page through the `fpd-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The run bar, progress track, bench (tube picker, bath, thermometer, cooling curves, readings table), the five steps, the bar graph and Copy my data. |
 | `lab.css` | Styles, prefixed `zsa-fpd-`. |
-| `TEACHER_NOTES.md` | The worksheet run, other runs to try, and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).

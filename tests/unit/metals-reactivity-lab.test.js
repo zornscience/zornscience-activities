@@ -8,6 +8,7 @@ const path = require("node:path");
 const m = require("../../metals-reactivity-lab/model.js");
 const data = require("../../metals-reactivity-lab/data.js");
 const lc = require("../../metals-reactivity-lab/labcheck.js");
+const {teacherKey, keyHas, keyMatch} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -67,15 +68,15 @@ test("metals reactivity: what a trial looks like at each moment", () => {
   assert.equal(m.state(r, "mg", "acid", 10).pink, 0, "no indicator in the acid");
 });
 
-test("metals reactivity: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("metals-reactivity-lab/TEACHER_NOTES.md");
+test("metals reactivity: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("metals-reactivity-lab");
   const r = m.generate(1234);
   assert.deepEqual(r.times, {"li|water": 45, "na|water": 13.5, "k|water": 4.7, "mg|water": null, "al|water": null, "mg|acid": 35.7, "al|acid": 153.2});
   for (const s of ["| Lithium | Water | 45.0 s |", "| Sodium | Water | 13.5 s |", "| Potassium | Water | 4.7 s |", "| Magnesium | Acid | 35.7 s |", "| Aluminum | Acid | 153.2 s (bubbles start after about 43.5 s) |"]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
   assert.equal(r.delays["al|acid"], 43.5);
-  assert.match(notes, /\| 2026 \| 50\.4 \| 11\.5 \| 4\.2 \| 31\.4 \| 162\.1 \|/);
+  keyMatch(notes, /\| 2026 \| 50\.4 \| 11\.5 \| 4\.2 \| 31\.4 \| 162\.1 \|/);
   assert.deepEqual(m.generate(2026).times, {"li|water": 50.4, "na|water": 11.5, "k|water": 4.2, "mg|water": null, "al|water": null, "mg|acid": 31.4, "al|acid": 162.1});
 });
 

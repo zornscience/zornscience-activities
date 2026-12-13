@@ -8,7 +8,7 @@ Run from the repository root: `node --test tests/unit/energy-pyramid-lab.test.js
 
 - The rows of each part and every row's direction (the same for every seed) match the biology written out in the test, not taken from the model.
 - 4,000 seeds: the grass energy, urchins and species in their ranges; each level stores exactly a tenth of the level below and the other 90% is not passed on; the mice always get a hundredth of the grass in whole kcal; fewer otters mean more urchins and less kelp; only removing the sea stars halves the species and lets the mussels take over.
-- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match the answer key (`teacher-keys/energy-pyramid-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no comma inside a Spanish number. Each Spanish measure brings its own article.
 - Style Kit and lesson terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -17,7 +17,7 @@ Run from the repository root: `node --test tests/unit/energy-pyramid-lab.test.js
 
 ## Unit tests (tests/unit/energy-pyramid-labcheck.test.js)
 
-- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with `TEACHER_NOTES.md`, with a thousands comma in English only.
+- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with the answer key, with a thousands comma in English only.
 - 600 runs in both languages: every slot fills and the choices stay different.
 - Each question has four choices, one right, with different labels and feedback for every wrong choice, in English and Spanish.
 - The EPLC registry entry (id 56, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `EPLC-02R2-SG02-2MG1-0R0W-Q` is pinned, and EPLC is a new prefix.

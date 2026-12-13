@@ -22,7 +22,7 @@ The parts can be opened in any order. Nothing is typed. A Lab check (`?check=1`)
 | `lab.js` | The run bar, the key terms bar, the four-part track, the microscope view and focus knob, the cell model, the results tables, the worked examples, the predictions and Copy my data. Answers the Lab check's `zsa-vm:request-lab` event. |
 | `labcheck.js` | The Lab check adapter: fills the question slots from the model for run 2026 and hands them to `zsa-labcheck.js`. |
 | `lab.css` | Styles, prefixed `zsa-vm-`. |
-| `TEACHER_NOTES.md` | The rows and right predictions, the worksheet run, the Lab check answers, other runs to try and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check), `zsa-embed.js`, `zsa-offline.js` and `zsa-about.css`.

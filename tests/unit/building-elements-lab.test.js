@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../building-elements-lab/model.js");
 const data = require("../../building-elements-lab/data.js");
 const lc = require("../../building-elements-lab/labcheck.js");
+const {teacherKey, keyHas, keyMatch} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -127,20 +128,20 @@ test("building elements: each check's right answer and its three mistakes are fo
   assert.equal(m.secondConfig(19).mistakes.order, "1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹");
 });
 
-test("building elements: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("building-elements-lab/TEACHER_NOTES.md");
+test("building elements: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("building-elements-lab");
   const r = m.generate(1234);
   assert.deepEqual([r.first.symbol, r.second.symbol, r.third.symbol], ["B", "Cl", "Se"]);
   assert.deepEqual([r.first.neutrons, r.second.neutrons, r.third.neutrons], [6, 18, 46]);
-  assert.match(notes, /\| 1 \| Build the nucleus \| Boron-11: 5 protons, 6 neutrons \|/);
-  assert.ok(notes.includes("| Unpaired electrons in boron | 1 |"));
-  for (const s of [m.secondConfig(17).right, m.thirdConfig(34).right, m.thirdNoble(34).right]) assert.ok(notes.includes(s), s);
-  for (const s of Object.values(m.thirdNoble(34).mistakes)) assert.ok(notes.includes(s), s);
+  keyMatch(notes, /\| 1 \| Build the nucleus \| Boron-11: 5 protons, 6 neutrons \|/);
+  assert.ok(keyHas(notes, "| Unpaired electrons in boron | 1 |"));
+  for (const s of [m.secondConfig(17).right, m.thirdConfig(34).right, m.thirdNoble(34).right]) assert.ok(keyHas(notes, s), s);
+  for (const s of Object.values(m.thirdNoble(34).mistakes)) assert.ok(keyHas(notes, s), s);
   for (const [seed, a, b, c] of [[2026, "nitrogen-14", "phosphorus-31", "gallium-69"], [7, "boron-11", "aluminum-27", "bromine-79"],
     [42, "oxygen-16", "sulfur-32", "selenium-80"], [99, "carbon-12", "potassium-39", "zinc-64"]]) {
     const g = m.generate(seed), iso = x => x.name.toLowerCase() + "-" + x.mass;
     assert.deepEqual([iso(g.first), iso(g.second), iso(g.third)], [a, b, c], "seed " + seed);
-    assert.ok(notes.includes("| " + seed + " | " + a + " | " + b + " | " + c + " |"), "seed " + seed);
+    assert.ok(keyHas(notes, "| " + seed + " | " + a + " | " + b + " | " + c + " |"), "seed " + seed);
   }
 });
 

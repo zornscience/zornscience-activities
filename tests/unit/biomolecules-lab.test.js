@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../biomolecules-lab/model.js");
 const data = require("../../biomolecules-lab/data.js");
 const lc = require("../../biomolecules-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -70,9 +71,9 @@ test("biomolecules: each part has five rows starting with water, and the directi
     const pos = m.ROWS[t].slice(1).map(s => m.result(s, t).positive);
     assert.ok(pos.includes(true) && pos.includes(false), t);
   }
-  const notes = read("biomolecules-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("biomolecules-lab");
   const word = {up: "↑ More", same: "→ Same", down: "↓ Less"};
-  for (const t of m.TESTS) assert.ok(notes.includes(t + " test " + DIRS[t].map(d => word[d]).join(", ")), t);
+  for (const t of m.TESTS) assert.ok(keyHas(notes, t + " test " + DIRS[t].map(d => word[d]).join(", ")), t);
 });
 
 test("biomolecules: 4,000 runs give three different mystery foods, never milk, and every food occurs", () => {
@@ -122,8 +123,8 @@ test("biomolecules: no two foods share a set of nutrients, and judging names the
   }
 });
 
-test("biomolecules: the worksheet run, run 2026 and the other runs match TEACHER_NOTES.md", () => {
-  const notes = read("biomolecules-lab/TEACHER_NOTES.md");
+test("biomolecules: the worksheet run, run 2026 and the other runs match the answer key", () => {
+  const notes = teacherKey("biomolecules-lab");
   const ws = m.generate(1234);
   assert.deepEqual(ws.foods, {a: "applejuice", b: "beans", c: "banana"});
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -132,19 +133,19 @@ test("biomolecules: the worksheet run, run 2026 and the other runs match TEACHER
   for (const id of m.MYSTERY) {
     const food = ws.foods[id];
     const row = "| Mystery food " + id.toUpperCase() + " | " + m.TESTS.map(t => m.result(food, t).color).join(" | ") + " | " + setText(m.nutrients(food)) + " | " + NAME[food] + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   assert.deepEqual(m.generate(2026).foods, {a: "avocado", b: "yogurt", c: "beans"});
-  assert.ok(notes.includes("Run 2026: Mystery food A is avocado (fat only), Mystery food B is nonfat yogurt (simple sugar and protein) and Mystery food C is cooked beans (starch and protein)."));
+  assert.ok(keyHas(notes, "Run 2026: Mystery food A is avocado (fat only), Mystery food B is nonfat yogurt (simple sugar and protein) and Mystery food C is cooked beans (starch and protein)."));
   for (const seed of [1234, 2026, 1, 4, 5]) {
     const r = m.generate(seed);
     const cell = f => NAME[f] + " (" + m.nutrients(f).map(n => SHORT[n]).join(", ") + ")";
     const row = "| " + seed + " | " + m.MYSTERY.map(id => cell(r.foods[id])).join(" | ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   // The known rows and milk.
-  for (const t of m.TESTS) for (const s of m.ROWS[t]) assert.ok(notes.includes(m.result(s, t).color), s);
-  assert.ok(notes.includes("sugar test yellow, starch test yellow-brown, protein test light violet, fat test see-through spot"));
+  for (const t of m.TESTS) for (const s of m.ROWS[t]) assert.ok(keyHas(notes, m.result(s, t).color), s);
+  assert.ok(keyHas(notes, "sugar test yellow, starch test yellow-brown, protein test light violet, fat test see-through spot"));
   assert.deepEqual(m.TESTS.map(t => m.result("milk", t).color), ["yellow", "yellow-brown", "light violet", "see-through spot"]);
 });
 

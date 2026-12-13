@@ -28,4 +28,4 @@ English and Mexican Spanish. No login, no storage and no network calls. Plain HT
 
 The page's CSP is the site's with one exception: `media-src blob:`, so a video the student opens from the device can play. The exception is listed in `tests/unit/static.test.js`.
 
-See `TESTING.md` for the tests and `TEACHER_NOTES.md` for expected results and filming tips.
+See `TESTING.md` for the tests and `TEACHER_NOTES.md` for filming tips. The expected results are in the answer key, which is kept out of this public repository.

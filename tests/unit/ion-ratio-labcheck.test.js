@@ -7,6 +7,7 @@ const m = require("../../ion-ratio-lab/model.js");
 const data = require("../../ion-ratio-lab/data.js");
 const lc = require("../../ion-ratio-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("ion-ratio-lab/lab.js");
 const check = data.check, en = s => s, es = s => Object.hasOwn(data.copy.es, s) ? data.copy.es[s] : s;
@@ -21,7 +22,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("ion-ratio-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("IRLC values come from the model and agree with the right answers and TEACHER_NOTES.md", () => {
+test("IRLC values come from the model and agree with the right answers and the answer key", () => {
   assert.deepEqual(slots, {mgcl: "MgCl₂", mgn: "Mg₃N₂", cao: "CaO", alo: "Al₂O₃"});
   assert.equal(right("cao"), "CaO");
   assert.ok(right("mgcl").startsWith(String(m.ratio("mg-cl").x) + ","));
@@ -35,8 +36,8 @@ test("IRLC values come from the model and agree with the right answers and TEACH
     const c = m.chargeCheck(pair, mm, xx).replace(/^\(/, "(");
     assert.ok(all.includes(c), c);
   }
-  const notes = read("ion-ratio-lab/TEACHER_NOTES.md");
-  for (const s of ["(MgCl₂)", "(Mg₃N₂)", "| CaO (two of each fit too", "(Al₂O₃)"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("ion-ratio-lab");
+  for (const s of ["(MgCl₂)", "(Mg₃N₂)", "| CaO (two of each fit too", "(Al₂O₃)"]) assert.ok(keyHas(notes, s), s);
 });
 
 test("IRLC questions: one right choice, four different values and labels, feedback for each wrong choice, every slot filled, in English and Spanish", () => {

@@ -9,6 +9,7 @@ const m = require("../../meiosis-lab/model.js");
 const data = require("../../meiosis-lab/data.js");
 const lc = require("../../meiosis-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("meiosis-lab/lab.js");
 const check = data.check, ES = data.copy.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -26,7 +27,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.notDeepEqual(m.generate(1234), m.generate(2026));
 });
 
-test("MELC values match run 2026 and TEACHER_NOTES.md, the same in both languages", () => {
+test("MELC values match run 2026 and the answer key, the same in both languages", () => {
   const run = m.generate(check.seed);
   assert.equal(run.pairs, 3);
   assert.deepEqual(slotsEn, {diploid: "6", half: "3", double: "12", cells: "4", k3: "8", pairs3: "3", six: "6", nine: "9",
@@ -39,13 +40,13 @@ test("MELC values match run 2026 and TEACHER_NOTES.md, the same in both language
   assert.deepEqual(labels("nondis"), {right: "4", two: "2", one: "1", zero: "0"});
   assert.equal(resolved("halve").explanation, "The cell copies its DNA once and divides twice. Meiosis I cuts the number from 6 to 3, and meiosis II keeps it at 3. Each of the four cells is haploid.");
   assert.equal(resolved("nondis").explanation, "In meiosis I, both chromosomes of the pair went into the same cell. So two gametes have 4 chromosomes and two have 2. All 4 have the wrong number; each should have 3.");
-  const notes = read("meiosis-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("meiosis-lab");
   for (const s of ["Run 2026: 3 pairs (2n = 6); new combinations 8, 20, 40 and 2 out of 100.",
     "3. Wrong choices: 6 (before meiosis), 12 (double, the copied DNA idea) and 4 (the number of cells).",
     "8 for 3 pairs. Wrong choices: 6 (2 × 3), 3 (the pairs) and 9 (3 × 3).",
     "40 new combinations with the genes 40 squares apart. Wrong choices: 60 (the old combinations), 8 (Row 1) and 2 (Row 4).",
     "4 of the 4 gametes after an error in meiosis I (two with 4 chromosomes, two with 2)."]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 

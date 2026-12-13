@@ -98,8 +98,9 @@ or invalid seeds use one crypto.getRandomValues value per visit. Each run derive
 its own Mulberry32 stream from that visit seed, investigation number and run
 index using integer mixing. Streams consume no wall-clock or animation values.
 The selected settings affect survival, population size and draw consumption;
-changing the prediction does not affect the model. TEACHER_NOTES.md contains
-computed full guided run tables for seeds 1 to 6 and the generator command.
+changing the prediction does not affect the model. The computed guided run tables
+for seeds 1 to 6 are the answer key, which is kept out of this public repository
+(TEACHER_NOTES.md says how teachers can get it and how to regenerate it).
 
 ## Accessibility and links
 

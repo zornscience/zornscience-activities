@@ -8,6 +8,7 @@ const m = require("../../population-sampling-lab/model.js");
 const data = require("../../population-sampling-lab/data.js");
 const lc = require("../../population-sampling-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("population-sampling-lab/lab.js");
 const check = data.check, ES = data.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -21,7 +22,7 @@ test("the Lab check run is seed 2026", () => {
   assert.match(read("population-sampling-lab/TEACHER_NOTES.md"), /always opens run\s+2026/);
 });
 
-test("PSLC values match run 2026 and TEACHER_NOTES.md", () => {
+test("PSLC values match run 2026 and the answer key", () => {
   const meadow = m.meadow(2026);
   assert.equal(meadow.total, 634); assert.equal(m.pond(2026), 314);
   const v = lc.values(m, check.seed);
@@ -37,8 +38,8 @@ test("PSLC values match run 2026 and TEACHER_NOTES.md", () => {
   assert.equal(right("spread"), "The large catches. Their estimates range from 200 to 267.");
   assert.deepEqual([v.offR, v.onR], ["11", "9"]);
   assert.equal(right("wear"), "The estimates are usually too high. Fewer tagged fish are recaptured, so R is smaller.");
-  const notes = read("population-sampling-lab/TEACHER_NOTES.md");
-  for (const s of ["the meadow has 634 plants, the pond has 314 fish", "H9, A6 and C1", "| 1. Estimate the meadow | 1. Count the Plants, Random | 200 plants", "| 2. Off by | 1. Count the Plants | 68% (434 ÷ 634 × 100)", "small 133 to 400, large 200 to 267", "(11 with the problem off, 9 on)"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("population-sampling-lab");
+  for (const s of ["the meadow has 634 plants, the pond has 314 fish", "H9, A6 and C1", "| 1. Estimate the meadow | 1. Count the Plants, Random | 200 plants", "| 2. Off by | 1. Count the Plants | 68% (434 ÷ 634 × 100)", "small 133 to 400, large 200 to 267", "(11 with the problem off, 9 on)"]) assert.ok(keyHas(notes, s), s);
 });
 
 test("the claims the questions make are true in the models", () => {

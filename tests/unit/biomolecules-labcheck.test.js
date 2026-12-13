@@ -8,6 +8,7 @@ const m = require("../../biomolecules-lab/model.js");
 const data = require("../../biomolecules-lab/data.js");
 const lc = require("../../biomolecules-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("biomolecules-lab/lab.js");
 const check = data.check, ES = data.copy.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -25,7 +26,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.notDeepEqual(m.generate(1234).foods, m.generate(2026).foods);
 });
 
-test("BMLC values match run 2026 and TEACHER_NOTES.md", () => {
+test("BMLC values match run 2026 and the answer key", () => {
   const run = m.generate(check.seed);
   assert.deepEqual(run.foods, {a: "avocado", b: "yogurt", c: "beans"});
   assert.equal(right("control"), "It shows what a negative result looks like, so you can compare the other rows with it.");
@@ -45,10 +46,10 @@ test("BMLC values match run 2026 and TEACHER_NOTES.md", () => {
   assert.equal(resolved("foodB").feedback.f2, "Banana: starch test, dark blue (starch). Mystery food B: yellow-brown (no starch).");
   assert.equal(resolved("foodB").explanation, "Mystery food B contains simple sugar and protein. Nonfat yogurt gives the same four results.");
   assert.deepEqual(m.judgeNutrients(run, "a", ["fat"]), {ok: true});
-  const notes = read("biomolecules-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("biomolecules-lab");
   for (const s of ["| 2 | The most sugar | Part 1 | Brick red |", "| 4 | Nutrients in Mystery food A | Part 5, Mystery food A | Fat only |",
     "| 5 | Name Mystery food B | Part 5, Mystery food B | Nonfat yogurt (the other choices are potato, banana and tortilla chips) |"]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 

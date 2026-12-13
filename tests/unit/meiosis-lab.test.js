@@ -10,6 +10,7 @@ const path = require("node:path");
 const m = require("../../meiosis-lab/model.js");
 const data = require("../../meiosis-lab/data.js");
 const lc = require("../../meiosis-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -62,8 +63,8 @@ test("meiosis: halving, assortment, crossing over and nondisjunction hold for 4,
   }
 });
 
-test("meiosis: the worksheet run, run 2026 and the other runs match TEACHER_NOTES.md", () => {
-  const notes = read("meiosis-lab/TEACHER_NOTES.md");
+test("meiosis: the worksheet run, run 2026 and the other runs match the answer key", () => {
+  const notes = teacherKey("meiosis-lab");
   const at = (run, n, key) => m.PARTS[n].map(tr => m.result(run, tr)[key]);
   const ws = m.generate(1234);
   assert.equal(ws.pairs, 2);
@@ -72,17 +73,17 @@ test("meiosis: the worksheet run, run 2026 and the other runs match TEACHER_NOTE
     ["4. Chromosomes in each gamete", at(ws, 4, "gametes").map(g => g.join(", "))], ["4. Gametes with the wrong number", at(ws, 4, "wrong")]];
   for (const [label, values] of rows) {
     const row = "| " + label + " | " + values.join(" | ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   for (const seed of [1234, 2026, 1, 4, 5]) {
     const r = m.generate(seed);
     const row = "| " + seed + " | " + r.pairs + " (" + 2 * r.pairs + ") | " + at(r, 3, "recombinant").join(", ") + " | " + m.result(r, m.PARTS[4][2]).gametes.join(", ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   const word = {up: "↑ More", same: "→ Same", down: "↓ Fewer"};
   for (const n of [1, 2, 3, 4]) {
     const text = "part " + n + " " + DIRS[n].map(d => word[d]).join(", ");
-    assert.ok(notes.includes(text), text);
+    assert.ok(keyHas(notes, text), text);
   }
 });
 

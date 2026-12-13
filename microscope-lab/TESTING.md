@@ -8,7 +8,7 @@ Run from the repository root: `node --test tests/unit/microscope-lab.test.js tes
 
 - The rows of each part, every row's direction (the same for every seed) and the cell parts match the biology written out in the test, not taken from the model.
 - 4,000 seeds: cell lengths and protein output in their ranges, focus targets between 25 and 75, the knob sharp only within 5 of the target and blurry everywhere else.
-- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match the answer key (`teacher-keys/microscope-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no comma inside a Spanish number.
 - Style Kit and lesson terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -17,7 +17,7 @@ Run from the repository root: `node --test tests/unit/microscope-lab.test.js tes
 
 ## Unit tests (tests/unit/microscope-labcheck.test.js)
 
-- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with `TEACHER_NOTES.md`.
+- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with the answer key.
 - 600 runs: every slot fills and the choices stay different.
 - Each question has four choices, one right, with different labels and feedback for every wrong choice, in English and Spanish.
 - The VMLC registry entry (id 55, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `VMLC-02R2-SG02-2MG1-0Q05-6` is pinned, and VMLC is a new prefix.

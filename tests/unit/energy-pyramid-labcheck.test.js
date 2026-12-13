@@ -9,6 +9,7 @@ const m = require("../../energy-pyramid-lab/model.js");
 const data = require("../../energy-pyramid-lab/data.js");
 const lc = require("../../energy-pyramid-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("energy-pyramid-lab/lab.js");
 const check = data.check, ES = data.copy.es, en = s => s, es = s => Object.hasOwn(ES, s) ? ES[s] : s;
@@ -26,7 +27,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.notDeepEqual(m.generate(1234), m.generate(2026));
 });
 
-test("EPLC values match run 2026 and TEACHER_NOTES.md, with a thousands comma only in English", () => {
+test("EPLC values match run 2026 and the answer key, with a thousands comma only in English", () => {
   const run = m.generate(check.seed);
   assert.deepEqual([run.grass, run.urchins, run.species, run.count.snails, run.count.seastars, run.count.seaweed], [10000, 46, 17, 210, 2, 35]);
   assert.deepEqual(slotsEn, {grass: "10,000", hop: "1,000", mice: "100", snake: "10", ninety: "9,000", normalMice: "100", droughtMice: "50",
@@ -39,13 +40,13 @@ test("EPLC values match run 2026 and TEACHER_NOTES.md, with a thousands comma on
   assert.equal(right("cascade"), "More sea urchins survived, and they ate the kelp.");
   assert.equal(right("keystone"), "Sea stars");
   assert.equal(resolved("tenpct").explanation, "Each step up keeps about 10%. 10,000 kcal × 0.10 = 1,000 kcal for the grasshoppers, and 1,000 kcal × 0.10 = 100 kcal for the mice.");
-  const notes = read("energy-pyramid-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("energy-pyramid-lab");
   for (const s of ["100 kcal. Wrong choices: 1,000 kcal (the grasshoppers), 10 kcal (the snakes) and 9,000 kcal (the energy not passed on).",
     "50 kcal. Wrong choices: 100 kcal (the normal year), 200 kcal (double) and 500 kcal (the grasshoppers in the drought year).",
     "9 sea urchins and 23 kelp plants with 20 otters; 46 urchins and 8 kelp plants with none",
     "only 2 sea stars, but the shore drops from 17 to 9 species",
     "Run 2026: grass 10,000 kcal; 46 sea urchins with no otters; 17 species on the shore, with 210 snails, 2 sea stars and 35 clumps of seaweed."]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
 });
 

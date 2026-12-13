@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../crucible-oxide-lab/model.js");
 const data = require("../../crucible-oxide-lab/data.js");
 const lc = require("../../crucible-oxide-lab/labcheck.js");
+const {teacherKey, keyMatch} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -87,17 +88,17 @@ test("crucible: stopping is judged on the last two readings", () => {
   for (let n = 5; n <= m.MAX_HEATINGS; n++) assert.ok(m.judgeStop(r, n).ok);
 });
 
-test("crucible: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("crucible-oxide-lab/TEACHER_NOTES.md");
+test("crucible: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("crucible-oxide-lab");
   const one = m.generate(1234, {mode: 1});
   assert.deepEqual([one.empty, one.withMetal, one.heatings[0]], [24586, 24871, 25059]);
-  assert.match(notes, /\| Mode 1, magnesium \| 24\.586 \| 24\.871 \| 25\.059 \|/);
+  keyMatch(notes, /\| Mode 1, magnesium \| 24\.586 \| 24\.871 \| 25\.059 \|/);
   const tin = m.generate(1234, {mode: 2, metal: "sn"});
   assert.equal(m.results(tin, tin.heatings[3]).ratio.toFixed(2), "2.01");
-  assert.match(notes, /25\.536, 25\.588, 25\.623, 25\.624/);
+  keyMatch(notes, /25\.536, 25\.588, 25\.623, 25\.624/);
   const smoke = m.generate(1234, {mode: 2, metal: "mg", smoke: true});
   assert.equal(m.results(smoke, smoke.heatings[m.constantAt(smoke) - 1]).ratio.toFixed(2), "0.79");
-  assert.match(notes, /\| 0\.79 \|/);
+  keyMatch(notes, /\| 0\.79 \|/);
 });
 
 test("crucible: seeds repeat exactly and the model uses no randomness of its own", () => {

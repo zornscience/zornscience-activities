@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/water-safe-lab.test.js tes
 - The chemistry: 1.3 mg/L ÷ 63.55 g/mol is 2.0 × 10⁻⁵ M; 10.00 mL of 0.0100 M in 100.0 mL is 1.00 × 10⁻³ M; 1.00 to 4.00 mL of that in 100.0 mL are the four standards; absorbance is 7700 × concentration (0.077 to 0.308); the colorimeter's top is the top standard, 4.00 × 10⁻⁵ M; the dilution factor is 25.00 mL ÷ 5.00 mL = 5.00.
 - 4,000 seeds: every run has one safe tap, one over the limit on scale, one far above and one trap. The safe tap is below the limit, the on-scale tap reads above it, the far above and trap taps read Over range, and the trap's diluted reading is below the limit while the tap water is above it. Every reading is a whole step of 1 × 10⁻⁷ M, and every tap times 5.00 is exact to three figures.
 - In every check the right value and the three common mistakes are four different labels as shown, and each mistake is the calculation its feedback names (mg as g, multiplying by the molar mass, g/L as mol/L; the ratio upside down, adding the water, the water alone; the stock as M₁, upside down, the water alone; forgetting, dividing by or using 4.00 for the factor).
-- The worksheet run (seed 1234) matches the table in `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) matches the answer key (`teacher-keys/water-safe-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network.
 - Every English string reached through t(), the page and the Lab check has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit terms appear in the Spanish (solución concentrada, matraz aforado, pipeta volumétrica), and the new terms are in `SPANISH_TERMS.md`.
@@ -18,7 +18,7 @@ Run from the repository root: `node --test tests/unit/water-safe-lab.test.js tes
 ## Unit tests (tests/unit/water-safe-labcheck.test.js)
 
 - The Lab check uses run 2026, not the worksheet's 1234.
-- Every choice label matches `TEACHER_NOTES.md`, and the right answers agree with run 2026 worked out in the test.
+- Every choice label matches the answer key, and the right answers agree with run 2026 worked out in the test.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish. Labels that are only a number and a unit are not looked up for Spanish.
 - The WSLC registry entry (id 58) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code is pinned, and WSLC is a new prefix that no other code starts with or is started by.
 - The lab hands the check its model and a setup that only brings back the Lab check run; the adapter writes no answer, seed or random number.

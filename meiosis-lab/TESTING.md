@@ -8,7 +8,7 @@ Run from the repository root: `node --test tests/unit/meiosis-lab.test.js tests/
 
 - The rows of each part and every row's direction (the same for every seed) match the biology written out in the test, not taken from the model.
 - 4,000 seeds: 2 to 4 pairs; the chromosome number stays at 2n after copying, halves in meiosis I and stays at n in meiosis II, while the DNA goes 2, 4, 2, 1; 2^p kinds of gametes; new combinations within 2 of the distance, even, and adding up to 100 with the old ones; nondisjunction in meiosis I makes all four gametes wrong and in meiosis II two of them, with the chromosomes adding up to 4n.
-- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match the answer key (`teacher-keys/meiosis-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no comma inside a Spanish number. Each Spanish measure brings its own article.
 - Style Kit and lesson terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -17,7 +17,7 @@ Run from the repository root: `node --test tests/unit/meiosis-lab.test.js tests/
 
 ## Unit tests (tests/unit/meiosis-labcheck.test.js)
 
-- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with `TEACHER_NOTES.md`.
+- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with the answer key.
 - 600 runs in both languages: every slot fills and the choices stay different.
 - Each question has four choices, one right, with different labels and feedback for every wrong choice, in English and Spanish.
 - The MELC registry entry (id 57, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `MELC-02R2-SG02-2MG1-0S0D-K` is pinned, and MELC is a new prefix.

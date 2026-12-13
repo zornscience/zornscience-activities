@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/biomolecules-lab.test.js t
 - Every sample's level has a color and a meaning for each test; negatives are blue, yellow-brown, blue and no spot; the color scales go up in order; starch and egg white stay blue in the sugar test and glucose stays yellow-brown in the starch test.
 - Each part has five rows with water first, every row's direction matches the levels, and each part's directions include at least two different answers.
 - 4,000 seeds: three different mystery foods, never milk, all eight foods occur; no two foods share a set of nutrients; the right picks are judged right and every other set names a test that tells them apart; every other food offered differs by at least one test.
-- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match the answer key (`teacher-keys/biomolecules-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit and lesson terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -17,7 +17,7 @@ Run from the repository root: `node --test tests/unit/biomolecules-lab.test.js t
 
 ## Unit tests (tests/unit/biomolecules-labcheck.test.js)
 
-- The Lab check uses run 2026 (A avocado, B nonfat yogurt, C cooked beans), not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with `TEACHER_NOTES.md`.
+- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model and with the answer key.
 - 600 runs: every slot fills and the choices stay different.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice, no unfilled slot and no feedback that names the answer, in English and Spanish.
 - The BMLC registry entry (id 53, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `BMLC-02R2-SG02-2MG1-0N0S-2` is pinned, and BMLC is a new prefix that no other code starts with or is started by.

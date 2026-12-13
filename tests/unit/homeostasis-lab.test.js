@@ -10,6 +10,7 @@ const path = require("node:path");
 const m = require("../../homeostasis-lab/model.js");
 const data = require("../../homeostasis-lab/data.js");
 const lc = require("../../homeostasis-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -81,27 +82,27 @@ test("homeostasis: the graph curves pass through the values in the table", () =>
   }
 });
 
-test("homeostasis: the worksheet run, run 2026 and the other runs match TEACHER_NOTES.md", () => {
-  const notes = read("homeostasis-lab/TEACHER_NOTES.md");
+test("homeostasis: the worksheet run, run 2026 and the other runs match the answer key", () => {
+  const notes = teacherKey("homeostasis-lab");
   const ws = m.generate(1234), at = (run, n, key) => m.PARTS[n].map(tr => m.result(run, tr)[key]);
   assert.deepEqual([ws.sugar, ws.temp], [85, 370]);
-  assert.ok(notes.includes("Volunteer at rest: blood sugar 85 mg/dL, body temperature 37.0 °C."));
+  assert.ok(keyHas(notes, "Volunteer at rest: blood sugar 85 mg/dL, body temperature 37.0 °C."));
   const rows = [["1. Highest blood sugar (mg/dL)", at(ws, 1, "peak")], ["1. After 3 hours (mg/dL)", at(ws, 1, "after")],
     ["2. Lowest blood sugar (mg/dL)", at(ws, 2, "low")], ["3. Body temperature after 1 hour (°C)", at(ws, 3, "temp").map(m.degrees)],
     ["4. Highest blood sugar (mg/dL)", at(ws, 4, "peak")], ["4. After 3 hours (mg/dL)", at(ws, 4, "after")],
     ["4. In the normal range?", at(ws, 4, "inRange").map(x => x ? "Yes" : "No")],
     ["5. Body temperature after 1 hour (°C)", at(ws, 5, "temp").map(m.degrees)], ["5. In the normal range?", at(ws, 5, "inRange").map(x => x ? "Yes" : "No")]];
-  for (const [label, values] of rows) { const row = "| " + label + " | " + values.join(" | ") + " |"; assert.ok(notes.includes(row), row); }
+  for (const [label, values] of rows) { const row = "| " + label + " | " + values.join(" | ") + " |"; assert.ok(keyHas(notes, row), row); }
   assert.deepEqual(at(ws, 1, "peak"), [85, 100, 130, 115]);
   for (const seed of [1234, 2026, 1, 4, 5]) {
     const r = m.generate(seed);
     const row = "| " + seed + " | " + r.sugar + " | " + m.degrees(r.temp) + " | " + at(r, 4, "after").join(", ") + " | " + at(r, 5, "temp").map(m.degrees).join(", ") + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
   const word = {up: ["↑ Higher", "↑ Warmer"], same: ["→ Same", "→ Same"], down: ["↓ Lower", "↓ Cooler"]};
   for (const n of [1, 2, 3, 4, 5]) {
     const text = "part " + n + " " + DIRS[n].map(d => word[d][n === 3 || n === 5 ? 1 : 0]).join(", ");
-    assert.ok(notes.includes(text), text);
+    assert.ok(keyHas(notes, text), text);
   }
 });
 

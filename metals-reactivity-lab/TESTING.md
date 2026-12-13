@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/metals-reactivity-lab.test
 - 4,000 seeds: every time is in its range, in tenths of a second; potassium is always faster than sodium and sodium faster than lithium in water; only sodium finishes in water across period 3; magnesium is always faster than aluminum in acid; aluminum's slow start always ends well before it finishes.
 - The atom facts match the lessons (protons, core electrons, Zeff, outer energy level, atomic radius, first ionization energy and the energy to remove all the valence electrons), each atom is neutral, and group 1 metals are never put in acid.
 - What a trial looks like: sodium floats, melts and fizzes; potassium burns until it is gone; magnesium in water makes a few bubbles and a faint pink; aluminum in water does nothing; aluminum in acid waits for its oxide layer; acid has no indicator.
-- The worksheet run (seed 1234) and run 2026 match the tables in `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) and run 2026 match the answer key (`teacher-keys/metals-reactivity-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit and lesson terms appear in the Spanish (jalón, se derrite en una bolita, corre por la superficie, periodo without an accent), and the new terms are in `SPANISH_TERMS.md`.

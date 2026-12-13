@@ -8,6 +8,7 @@ const m = require("../../photoelectric-lab/model.js");
 const data = require("../../photoelectric-lab/data.js");
 const lc = require("../../photoelectric-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("photoelectric-lab/lab.js");
 const ID = 59, EXAMPLE = "PELC-02R2-SG02-2N81-0V0W-J";
@@ -23,7 +24,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("photoelectric-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("PELC values match TEACHER_NOTES.md", () => {
+test("PELC values match the answer key", () => {
   assert.deepEqual(labels("threshold"), {right: "5.71 × 10¹⁴ s⁻¹", flip: "1.75 × 10⁻¹⁵ s⁻¹", times: "1.57 × 10² s⁻¹", nm: "5.71 × 10⁵ s⁻¹"});
   assert.deepEqual(labels("metal"), {right: "Sodium", w1: "Cesium", w2: "Barium", w3: "Calcium"});
   assert.deepEqual(labels("kinetic"), {right: "2.06 × 10⁻¹⁹ J", forgot: "5.84 × 10⁻¹⁹ J", added: "9.63 × 10⁻¹⁹ J", swap: "−2.06 × 10⁻¹⁹ J"});
@@ -31,12 +32,12 @@ test("PELC values match TEACHER_NOTES.md", () => {
   assert.equal(resolved("metal").feedback.w1, "The threshold frequency of cesium is 5.18 × 10¹⁴ s⁻¹, not 5.71 × 10¹⁴ s⁻¹.");
   assert.equal(resolved("kinetic").question, "Go to part 3. Light of 340 nm shines on Metal X. What is the kinetic energy of each electron that comes out?");
   assert.equal(resolved("below").explanation, "At 610 nm, ν = 4.91 × 10¹⁴ s⁻¹, which is below ν₀ = 5.71 × 10¹⁴ s⁻¹. Each photon is too weak to free an electron, however many there are.");
-  const notes = read("photoelectric-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("photoelectric-lab");
   for (const s of ["Metal X is sodium (threshold 525 nm), part 3 uses 340 nm and the long wavelength is 610 nm",
     "5.71 × 10¹⁴ s⁻¹ (λ = 5.25 × 10⁻⁷ m)", "1.75 × 10⁻¹⁵, 1.57 × 10², 5.71 × 10⁵ s⁻¹",
     "Cesium (5.18 × 10¹⁴), Barium (6.09 × 10¹⁴), Calcium (6.94 × 10¹⁴ s⁻¹)",
     "2.06 × 10⁻¹⁹ J (ν = 8.82 × 10¹⁴ s⁻¹, ν − ν₀ = 3.11 × 10¹⁴ s⁻¹)", "5.84 × 10⁻¹⁹, 9.63 × 10⁻¹⁹, −2.06 × 10⁻¹⁹ J",
-    "4.91 × 10¹⁴ s⁻¹ is below ν₀"]) assert.ok(notes.includes(s), s);
+    "4.91 × 10¹⁴ s⁻¹ is below ν₀"]) assert.ok(keyHas(notes, s), s);
 });
 
 // The run worked out here with the constants written out, not with the model's own light() or kinetic().

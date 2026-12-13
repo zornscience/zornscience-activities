@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../stoichiometry-yield-lab/model.js");
 const data = require("../../stoichiometry-yield-lab/data.js");
 const lc = require("../../stoichiometry-yield-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 
@@ -86,14 +87,14 @@ test("stoichiometry yield: stopping is judged on the last two readings", () => {
   assert.equal(m.constantAt(run), 4);
 });
 
-test("stoichiometry yield: the worksheet run (seed 1234) matches TEACHER_NOTES.md", () => {
-  const notes = read("stoichiometry-yield-lab/TEACHER_NOTES.md");
+test("stoichiometry yield: the worksheet run (seed 1234) matches the answer key", () => {
+  const notes = teacherKey("stoichiometry-yield-lab");
   const row = (o, label) => {
     const run = m.generate(1234, o), final = o.wet ? run.dryings[0] : run.dryings[m.constantAt(run) - 1], hand = byHand(run, final);
     const readings = run.dryings.slice(0, o.wet ? 1 : m.constantAt(run)).map(m.g3).join(", ");
     const cells = [label, m.g3(run.cucl2), m.g3(run.metalMass), m.g3(run.paper), readings];
-    assert.ok(notes.includes("| " + cells.join(" | ") + " |"), label);
-    assert.ok(notes.includes(" | " + hand.theoretical.toFixed(3) + " | " + hand.actual.toFixed(3) + " | " + hand.percent.toFixed(1) + "% |"), label);
+    assert.ok(keyHas(notes, "| " + cells.join(" | ") + " |"), label);
+    assert.ok(keyHas(notes, " | " + hand.theoretical.toFixed(3) + " | " + hand.actual.toFixed(3) + " | " + hand.percent.toFixed(1) + "% |"), label);
   };
   row({metal: "al"}, "Aluminum foil");
   row({metal: "fe"}, "Iron filings");
@@ -105,7 +106,7 @@ test("stoichiometry yield: the worksheet run (seed 1234) matches TEACHER_NOTES.m
   for (const seed of [2026, 517]) for (const metal of ["al", "fe"]) {
     const run = m.generate(seed, {metal}), w = m.results(run, run.dryings[m.constantAt(run) - 1]);
     const wet = m.generate(seed, {metal, wet: true}), ww = m.results(wet, wet.dryings[0]);
-    assert.ok(notes.includes("| " + seed + " | " + (metal === "fe" ? "iron filings" : "aluminum foil") + " | " + m.g3(run.cucl2) + " | " + m.g3(run.metalMass) + " | " +
+    assert.ok(keyHas(notes, "| " + seed + " | " + (metal === "fe" ? "iron filings" : "aluminum foil") + " | " + m.g3(run.cucl2) + " | " + m.g3(run.metalMass) + " | " +
       (w.limiting === "cucl2" ? "copper(II) chloride" : metal === "fe" ? "iron" : "aluminum") + " | " + w.theoretical.toFixed(3) + " | " + w.percent.toFixed(1) + "% | " + ww.percent.toFixed(1) + "% |"), seed + metal);
   }
 });

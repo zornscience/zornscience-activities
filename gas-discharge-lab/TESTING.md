@@ -11,7 +11,7 @@ Run from the repository root: `node --test tests/unit/gas-discharge-lab.test.js 
 - For all 30 combinations: every wrong gas for Unknown A is ruled out by a line A does not have, no gas outside Unknown B has all its lines in B, and every pair but the right one is wrong.
 - The marker reads the nearest line within 1 nm (helium 588 and sodium 589 both kept; a tie goes to the shorter wavelength), and Next line and Previous line step through the lines and stop at the ends.
 - The light equations give the lesson's answers to 3 significant figures (656 nm: 6.56 × 10⁻⁷ m, 4.57 × 10¹⁴ s⁻¹, 3.03 × 10⁻¹⁹ J; 486 nm: 4.09 × 10⁻¹⁹ J), E = hν and E = hc ÷ λ agree, and the four choices of each step differ.
-- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234), run 2026 and every row of Other runs to try match the answer key (`teacher-keys/gas-discharge-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; no random numbers of its own, clock, storage, network or innerHTML.
 - Every English string reached through t() or marked with w() in `lab.js`, every static string in the page, every gas name and every Lab check string has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit and lesson terms appear in the Spanish, line color words agree with una línea, and the new terms are in `SPANISH_TERMS.md`.
@@ -19,7 +19,7 @@ Run from the repository root: `node --test tests/unit/gas-discharge-lab.test.js 
 
 ## Unit tests (tests/unit/gas-discharge-labcheck.test.js)
 
-- The Lab check uses run 2026 (Unknown A neon, Unknown B hydrogen and mercury), not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model, with arithmetic worked in the test and with `TEACHER_NOTES.md`.
+- The Lab check uses run 2026, not the worksheet's 1234, and every resolved choice, feedback and explanation agrees with the model, with arithmetic worked in the test and with the answer key.
 - 600 runs: every slot fills, every wrong pair holds a gas with a line Unknown B does not have, and the choices stay different.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice, no unfilled slot and no feedback that names the answer, in English and Spanish; Spanish never ends a pair with "y hidrógeno".
 - The GDLC registry entry (id 52, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `GDLC-0378-SG02-2M01-0M0F-M` is pinned, and GDLC is a new prefix that no other code (the open lab PRs' MRLC, IRLC, LPLC, SYLC and MVLC included) starts with or is started by.

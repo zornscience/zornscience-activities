@@ -8,6 +8,7 @@ const m = require("../../water-safe-lab/model.js");
 const data = require("../../water-safe-lab/data.js");
 const lc = require("../../water-safe-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("water-safe-lab/lab.js");
 const ID = 58, EXAMPLE = "WSLC-02R2-SG02-2N01-0T0H-4";
@@ -23,17 +24,17 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("water-safe-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("WSLC values match TEACHER_NOTES.md", () => {
+test("WSLC values match the answer key", () => {
   assert.deepEqual(labels("limit"), {right: "2.0 × 10⁻⁵ M", mg: "2.0 × 10⁻² M", times: "8.3 × 10⁻² M", grams: "1.3 × 10⁻³ M"});
   assert.deepEqual(labels("step1"), {right: "1.00 × 10⁻³ M", flipped: "1.00 × 10⁻¹ M", added: "9.09 × 10⁻⁴ M", water: "1.11 × 10⁻³ M"});
   assert.deepEqual(labels("trap"), {right: "6.80 × 10⁻⁵ M", forgot: "1.36 × 10⁻⁵ M", divided: "2.72 × 10⁻⁶ M", four: "5.44 × 10⁻⁵ M"});
   assert.deepEqual(labels("verdict"), {right: "Taps A, B and D", forgot: "Only taps A and D", overrange: "Only taps A and B, the ones that read Over range", all: "All four taps"});
   assert.match(resolved("trap").question, /^Test tap B\. It reads Over range.*It reads 1\.36 × 10⁻⁵ M\./);
   assert.equal(resolved("verdict").explanation, "Taps A, B and D are above 2.0 × 10⁻⁵ M once each diluted reading is multiplied by 5.00. Tap C, at 1.14 × 10⁻⁵ M, is safe.");
-  const notes = read("water-safe-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("water-safe-lab");
   for (const s of ["2.0 × 10⁻⁵ M (1.3 mg/L ÷ 1000 mg/g ÷ 63.55 g/mol)", "1.00 × 10⁻³ M (0.0100 M × 10.00 mL ÷ 100.0 mL)",
     "6.80 × 10⁻⁵ M (1.36 × 10⁻⁵ M × 5.00)", "Taps A, B and D", "2.0 × 10⁻², 8.3 × 10⁻², 1.3 × 10⁻³ M", "1.00 × 10⁻¹, 9.09 × 10⁻⁴, 1.11 × 10⁻³ M",
-    "1.36 × 10⁻⁵, 2.72 × 10⁻⁶, 5.44 × 10⁻⁵ M"]) assert.ok(notes.includes(s), s);
+    "1.36 × 10⁻⁵, 2.72 × 10⁻⁶, 5.44 × 10⁻⁵ M"]) assert.ok(keyHas(notes, s), s);
 });
 
 // The run worked out here with the constants written out, not with the model's own results().

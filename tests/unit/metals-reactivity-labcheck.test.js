@@ -8,6 +8,7 @@ const m = require("../../metals-reactivity-lab/model.js");
 const data = require("../../metals-reactivity-lab/data.js");
 const lc = require("../../metals-reactivity-lab/labcheck.js");
 const codes = require("../../shared/zsa-codes.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const read = f => fs.readFileSync(f, "utf8");
 const lab = read("metals-reactivity-lab/lab.js");
 const check = data.check, en = s => s, es = s => Object.hasOwn(data.copy.es, s) ? data.copy.es[s] : s;
@@ -22,7 +23,7 @@ test("the Lab check run is seed 2026, not the worksheet's 1234", () => {
   assert.match(read("metals-reactivity-lab/TEACHER_NOTES.md"), /always opens run 2026/);
 });
 
-test("MRLC values match the run and TEACHER_NOTES.md", () => {
+test("MRLC values match the run and the answer key", () => {
   assert.deepEqual(slots, {li: "50.4 s", na: "11.5 s", k: "4.2 s", mgAcid: "31.4 s", alAcid: "162.1 s"});
   // The right answers agree with the run's own order.
   const run = m.generate(check.seed);
@@ -34,8 +35,8 @@ test("MRLC values match the run and TEACHER_NOTES.md", () => {
   // The reasoning answers agree with the atom facts.
   assert.ok(m.GROUP.every(id => m.atom(id).zeff === 1) && m.atom("k").level === 4);
   assert.ok(m.atom("al").zeff === 3 && m.PERIOD.every(id => m.atom(id).core === 10 && m.atom(id).level === 3));
-  const notes = read("metals-reactivity-lab/TEACHER_NOTES.md");
-  for (const s of ["Potassium, sodium, lithium (K 4.2 s, Na 11.5 s, Li 50.4 s)", "Magnesium (31.4 s) is more reactive than aluminum (162.1 s)"]) assert.ok(notes.includes(s), s);
+  const notes = teacherKey("metals-reactivity-lab");
+  for (const s of ["Potassium, sodium, lithium (K 4.2 s, Na 11.5 s, Li 50.4 s)", "Magnesium (31.4 s) is more reactive than aluminum (162.1 s)"]) assert.ok(keyHas(notes, s), s);
 });
 
 test("MRLC questions: one right choice, four different values and labels, feedback for each wrong choice, every slot filled, in English and Spanish", () => {

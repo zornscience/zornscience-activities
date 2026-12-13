@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../liquid-properties-lab/model.js");
 const data = require("../../liquid-properties-lab/data.js");
 const lc = require("../../liquid-properties-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -99,8 +100,8 @@ test("liquid properties: the penny's dome grows with each drop and spills only a
   }
 });
 
-test("liquid properties: the worksheet run (seed 1234) and run 2026 match TEACHER_NOTES.md", () => {
-  const notes = read("liquid-properties-lab/TEACHER_NOTES.md");
+test("liquid properties: the worksheet run (seed 1234) and run 2026 match the answer key", () => {
+  const notes = teacherKey("liquid-properties-lab");
   assert.deepEqual(m.generate(1234), {seed: 1234, room: 21.1, drops: {water: 36, acetone: 16, ipa: 22, oil: 8},
     dt: {water: 3.2, acetone: 15.6, ipa: 8.1, oil: 0.1, methanol: 11.3, ethanol: 9.1, propanol: 4.7, butanol: 2.8}});
   assert.deepEqual(m.generate(2026), {seed: 2026, room: 21.9, drops: {water: 32, acetone: 15, ipa: 20, oil: 8},
@@ -109,7 +110,7 @@ test("liquid properties: the worksheet run (seed 1234) and run 2026 match TEACHE
     "| Water | 21.1 | 17.9 | 3.2 |", "| Acetone | 21.1 | 5.5 | 15.6 |", "| Isopropyl alcohol | 21.1 | 13.0 | 8.1 |", "| Mineral oil | 21.1 | 21.0 | 0.1 |",
     "| Methanol | 21.1 | 9.8 | 11.3 |", "| Ethanol | 21.1 | 12.0 | 9.1 |", "| 1-Propanol | 21.1 | 16.4 | 4.7 |", "| 1-Butanol | 21.1 | 18.3 | 2.8 |",
     "| 2026 | 21.9 | 32, 15, 20, 8 | 3.4, 17.7, 8.1, 0.1 | 11.1, 8.1, 5.2, 2.1 |", "| 1234 | 21.1 | 36, 16, 22, 8 | 3.2, 15.6, 8.1, 0.1 | 11.3, 9.1, 4.7, 2.8 |"]) {
-    assert.ok(notes.includes(s), s);
+    assert.ok(keyHas(notes, s), s);
   }
   const r = m.generate(1234);
   for (const [id, low] of Object.entries({water: 17.9, acetone: 5.5, ipa: 13, oil: 21, methanol: 9.8, ethanol: 12, propanol: 16.4, butanol: 18.3})) {

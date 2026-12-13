@@ -15,7 +15,7 @@ There are no typed answer boxes. Students tap, drag and choose; written work hap
 | `lab.js` | Steps, fly and vial drawings (original SVG), the Punnett square (drag, tap-to-place, keyboard), charts, tables and the copy panel. |
 | `share.js` | The shared Share panel: a clean link with no seed or answers. |
 | `lab.css` | Styles, prefixed `zsa-ff-`. |
-| `TEACHER_NOTES.md` | Seeds, answer keys and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 
 ## The traits
 

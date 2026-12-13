@@ -14,7 +14,7 @@ There are no typed answers. Students tap, choose and copy. Written work goes on 
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish, plus the family and trait names. Reaches the page through the `pedigree-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The case bar, progress track, SVG family tree, key, family list, the four steps, the Punnett reveal, the CER builder and the data panel. |
 | `lab.css` | Styles, prefixed `zsa-pd-`. |
-| `TEACHER_NOTES.md` | Seeds to try, answer notes and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs, clean share link), `zsa-i18n.js` (language), `zsa-labkit.js` (the word banks and sentence cards of the CER builder, the Copy my data panel and the back link check, shared with the Codon Translator and Mutation Lab), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity). There is no `share.js` copy: the shared header script handles sharing.

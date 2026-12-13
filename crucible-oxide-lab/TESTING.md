@@ -9,7 +9,7 @@ Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js
 - 4,000 seeds for each mode, metal and error: the crucible and lid, the metal mass and the readings are whole milligrams in range; the crucible and metal masses of a seed are the same in every mode; before the reaction is complete each reading rises by at least 0.004 g, so two readings can never agree too early; constant mass is the heating after the reaction completes; readings after that stay within 0.001 g of the reading at completion.
 - The mole ratios, worked out from the readings alone: Mode 1 between 0.99 and 1.01, Mode 2 magnesium between 0.98 and 1.02 and tin between 1.97 and 2.03 at constant mass, the error run between 0.70 and 0.90; the subscripts rule gives MgO and SnO₂; the right ratio and the three common mistakes (the mass ratio, oxygen as O₂, the whole product as oxygen) are four different numbers to two decimals.
 - The stop check at seed 1234, tin: one reading, two that disagree, constant mass at heating 4, and any later stop.
-- The worksheet run (seed 1234) matches the table in `TEACHER_NOTES.md`.
+- The worksheet run (seed 1234) matches the answer key (`teacher-keys/crucible-oxide-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network.
 - Every English string reached through t() and the page has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.
 - Style Kit terms appear in the Spanish, and the new terms are in `SPANISH_TERMS.md`.
@@ -18,7 +18,7 @@ Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js
 ## Unit tests (tests/unit/crucible-oxide-labcheck.test.js)
 
 - The Lab check uses run 2026, not the worksheet's 1234.
-- Every choice label matches `TEACHER_NOTES.md`, and the right answers agree with the masses of run 2026 worked out in the test with the molar masses written out.
+- Every choice label matches the answer key, and the right answers agree with the masses of run 2026 worked out in the test with the molar masses written out.
 - Each question has four choices, one right, with different values and labels, feedback for every wrong choice and no unfilled slot, in English and Spanish.
 - The COLC registry entry (id 44, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `COLC-0378-SG02-2KG1-0C0V-5` is pinned, and COLC is a new prefix that no other code starts with or is started by.
 - The lab hands the check its model and a setup that only changes the mode, metal and error; the adapter writes no answer, seed or random number.

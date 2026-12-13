@@ -9,6 +9,7 @@ const path = require("node:path");
 const m = require("../../gas-discharge-lab/model.js");
 const data = require("../../gas-discharge-lab/data.js");
 const lc = require("../../gas-discharge-lab/labcheck.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const SEEDS = Array.from({length: 4000}, (_, i) => i * 7919 + 13);
@@ -134,26 +135,26 @@ test("gas discharge: the light equations give the lesson's answers to 3 signific
   assert.equal(m.round3(4.5701e14), 4.57e14);
 });
 
-test("gas discharge: the worksheet run (seed 1234) and run 2026 match TEACHER_NOTES.md", () => {
-  const notes = read("gas-discharge-lab/TEACHER_NOTES.md");
+test("gas discharge: the worksheet run (seed 1234) and run 2026 match the answer key", () => {
+  const notes = teacherKey("gas-discharge-lab");
   const ws = m.generate(1234);
   assert.equal(ws.a, "h"); assert.deepEqual(ws.b.slice().sort(), ["na", "ne"]);
-  assert.ok(notes.includes("| Unknown A | 410, 434, 486, 656 | Hydrogen |"));
-  assert.ok(notes.includes("| Unknown B | " + m.wavelengths(ws, "b").join(", ") + " | Neon and sodium |"));
-  assert.ok(notes.includes("λ = 6.56 × 10⁻⁷ m, ν = c ÷ λ = 4.57 × 10¹⁴ s⁻¹ and E = hν = 3.03 × 10⁻¹⁹ J"));
-  assert.ok(notes.includes("Unknown B has " + m.wavelengths(ws, "b").length + " bright lines."));
+  assert.ok(keyHas(notes, "| Unknown A | 410, 434, 486, 656 | Hydrogen |"));
+  assert.ok(keyHas(notes, "| Unknown B | " + m.wavelengths(ws, "b").join(", ") + " | Neon and sodium |"));
+  assert.ok(keyHas(notes, "λ = 6.56 × 10⁻⁷ m, ν = c ÷ λ = 4.57 × 10¹⁴ s⁻¹ and E = hν = 3.03 × 10⁻¹⁹ J"));
+  assert.ok(keyHas(notes, "Unknown B has " + m.wavelengths(ws, "b").length + " bright lines."));
   const lc2026 = m.generate(2026);
   assert.equal(lc2026.a, "ne"); assert.deepEqual(lc2026.b.slice().sort(), ["h", "hg"]);
-  assert.ok(notes.includes("Unknown B is hydrogen and mercury (" + m.wavelengths(lc2026, "b").join(", ") + " nm)"));
+  assert.ok(keyHas(notes, "Unknown B is hydrogen and mercury (" + m.wavelengths(lc2026, "b").join(", ") + " nm)"));
   // Every row of Other runs to try.
   const NAME = {h: "Hydrogen", he: "Helium", ne: "Neon", hg: "Mercury", na: "Sodium"};
   for (const seed of [1234, 2026, 1, 4, 12]) {
     const r = m.generate(seed), b = r.b.slice().sort((x, y) => m.ORDER.indexOf(x) - m.ORDER.indexOf(y));
     const nm = m.brightest(r.a);
     const row = "| " + seed + " | " + NAME[r.a] + " | " + NAME[b[0]] + " and " + NAME[b[1]].toLowerCase() + " | " + nm + " nm | " + m.light(nm).energy.right + " |";
-    assert.ok(notes.includes(row), row);
+    assert.ok(keyHas(notes, row), row);
   }
-  for (const [id, nm] of Object.entries(LINES)) assert.ok(notes.includes(" | " + nm.join(", ")), id);
+  for (const [id, nm] of Object.entries(LINES)) assert.ok(keyHas(notes, " | " + nm.join(", ")), id);
 });
 
 test("gas discharge: seeds repeat exactly and the model uses no randomness of its own", () => {
