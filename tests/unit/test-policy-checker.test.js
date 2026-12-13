@@ -64,7 +64,7 @@ test("every row follows the research rules", function () {
       assert.equal(s[EXC], "", id + " has no exception while unconfirmed");
     } else assert.notEqual(s[POLICY], "unknown", id);
     if (s[POLICY] === "free") assert.equal(s[TESTS], "Not considered", id);
-    assert.ok(["2027", "2026", "old", ""].indexOf(s[CYCLE]) >= 0, id + " cycle");
+    assert.ok(["2027", "email2027", "2026", "old", ""].indexOf(s[CYCLE]) >= 0, id + " cycle");
   });
 });
 
