@@ -11,7 +11,7 @@
     "serve": "node tests/support/server.js"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "axe-core": "4.14.1"
   }
 }
