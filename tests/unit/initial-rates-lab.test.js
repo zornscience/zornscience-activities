@@ -8,6 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const m = require("../../initial-rates-lab/model.js");
 const data = require("../../initial-rates-lab/data.js");
+const {teacherKey, keyHas} = require("../support/teacher-key.js");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 // "7.5 × 10^−3" as a number.
@@ -128,12 +129,12 @@ test("initial rates: seeds repeat, every law comes up, and the teacher notes' se
   assert.ok(one.A > 2700 && one.B > 2700, JSON.stringify(one));
   assert.deepEqual(Object.keys(two).sort(), Object.keys(CASE2).sort());
   for (const n of Object.values(two)) assert.ok(n > 850 && n < 1150, JSON.stringify(two));
-  const notes = read("initial-rates-lab/TEACHER_NOTES.md");
+  const notes = teacherKey("initial-rates-lab");
   for (const [seed, law1, law2] of [[7, "A", "2,0"], [2, "B", "0,2"], [14, "A", "2,1"], [11, "B", "1,2"], [28, "A", "1,0"], [10, "B", "0,1"]]) {
     const g = m.generate(seed);
     assert.deepEqual([g.law1, g.law2.join()], [law1, law2], "seed " + seed);
     const sup = s => s.replace(/\^(−?\d)/g, (x, d) => d === "2" ? "²" : x);
-    assert.ok(notes.includes("| " + seed + " | rate = k[" + law1 + "] | rate = k" + sup(m.lawTerm(...g.law2)) + " |"), "seed " + seed);
+    assert.ok(keyHas(notes, "| " + seed + " | rate = k[" + law1 + "] | rate = k" + sup(m.lawTerm(...g.law2)) + " |"), "seed " + seed);
   }
   for (const f of ["model.js", "lab.js", "data.js"]) {
     assert.doesNotMatch(read("initial-rates-lab/" + f), /Math\.random|Date\.|new Date|localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/, f);

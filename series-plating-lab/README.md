@@ -18,7 +18,7 @@ English and Mexican Spanish. No login, no storage and no network calls. Plain HT
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish. Reaches the page through the `zsa-sp:request-data` event and is passed to the shared `zsa-i18n.js`. |
 | `lab.js` | The bench (circuit drawing, readouts, current and time buttons, Run both cells), the four parts with their questions, the step-by-step comparison table, the saved runs table and Copy my data. |
 | `lab.css` | Styles, prefixed `zsa-sp-` (from the Photoelectric Effect Lab). |
-| `TEACHER_NOTES.md` | Every setting with its numbers, the hand check, the answers and classroom notes. |
+| `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check and the in-place language switch), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
