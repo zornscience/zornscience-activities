@@ -6,3 +6,4 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 delete_option( 'zst_settings' );
 delete_option( 'zst_api_key' );
 delete_option( 'zst_usage_stats' );
+delete_option( 'zst_cap_alerts' );
