@@ -59,6 +59,8 @@
       },
       science: {
         count: 40, minutes: 40, natAvg: 19.6, benchmark: 23,
+        // Illinois state ACT Science performance levels (ISBE, approved August 13, 2025): Proficient 19 to 26, Above Proficient 27 to 36.
+        illinois: {proficient: 19, above: 27},
         // A full section: this many reviewed passages of each type, adding up to exactly 40 questions.
         mix: {"Data Representation": 3, "Research Summaries": 3, "Conflicting Viewpoints": 1}, mixedPassages: 3,
         // Approximate raw score (0 to 40) to scale score, modeled on a typical past ACT Science form.

@@ -1363,6 +1363,11 @@
     var raw = Math.round(pct * c.count), spread = Math.round(c.count * cfg.rangeShare), est = c.conv[raw];
     return {right: right, pct: pct, est: est, lo: c.conv[Math.max(0, raw - spread)], hi: c.conv[Math.min(c.count, raw + spread)], pr: c.rank ? c.rank[est] || 1 : null};
   }
+  // The Illinois state ACT performance level (ISBE) of a Science scale score, as the words shown on the page.
+  function illinoisLevel(C, score) {
+    return score >= C.illinois.above ? ui.illinoisAbove : score >= C.illinois.proficient ? ui.illinoisProf : ui.illinoisBelow;
+  }
+
   function aOrAn(n) { return /^(8|11|18)$/.test(String(n)) ? "An" : "A"; }
   function compare(v, avg) { return v > avg + 0.5 ? ui.above : v < avg - 0.5 ? ui.below : ui.about; }
 
@@ -1406,6 +1411,12 @@
       var txt = rich(node("p"), fill(single ? ui.estimateSingleText : ui.estimateText, tctx) + (e.pr ? fill(single ? ui.rankSingleText : ui.rankText, tctx) : ""));
       txt.appendChild(document.createTextNode(" " + fill(est >= C.benchmark ? ui.meetsBenchmark : ui.benchmarkIs, ctx)));
       box.appendChild(txt);
+      if (C.illinois) {
+        var il = C.illinois, ilLo = illinoisLevel(C, lo), ilHi = illinoisLevel(C, hi);
+        var ilText = fill(ui.illinoisNote, {proficient: il.proficient, proficientTop: il.above - 1, above: il.above}) + " " +
+          (single ? fill(ui.illinoisYour, {est: est, level: ilLo}) : ilLo === ilHi ? fill(ui.illinoisYourRange, {lo: lo, hi: hi, level: ilLo}) : fill(ui.illinoisYourSpan, {lo: lo, hi: hi, levelLo: ilLo, levelHi: ilHi}));
+        box.appendChild(node("p", null, ilText));
+      }
       box.appendChild(scaleSvg(lo, hi, est));
       var ranks = C.rank ? fill(single ? ui.ranksFull : ui.ranksMixed, {rankYear: cfg.rankYear}) : "";
       box.appendChild(node("p", "zsa-act-small", fill(single ? ui.disclaimerFull : ui.disclaimer, {ranks: ranks, full: C.count, count: all.length})));
@@ -1577,7 +1588,8 @@
       h.appendChild(node("span", "zsa-act-secscore-num", String(sc.e.est)));
       li.appendChild(meter(sc.e.est / 36));
       li.appendChild(node("p", "zsa-act-small", fill(ui.sectionScoreLine, {right: sc.e.right, count: sc.st.total, pr: pct(c.rank, sc.e.est),
-        bench: fill(sc.e.est >= c.benchmark ? ui.benchMet : ui.benchNotMet, {benchmark: c.benchmark})})));
+        bench: fill(sc.e.est >= c.benchmark ? ui.benchMet : ui.benchNotMet, {benchmark: c.benchmark}) +
+          (c.illinois ? " " + fill(ui.illinoisSection, {level: illinoisLevel(c, sc.e.est)}) : "")})));
       var b = li.appendChild(button(fill(ui.seeReport, {name: name}), "zsa-act-open", function () {
         S = sc.st;
         useSection(k);
