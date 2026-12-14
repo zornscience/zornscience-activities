@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.11.7
+Version: 1.12.0
+
+Version 1.12.0 shows the Illinois state ACT Science performance level next to an estimated Science score: Proficient is 19 to 26 and Above Proficient is 27 to 36 (Illinois State Board of Education, levels approved August 13, 2025). It appears in the Science score report (mixed practice and full section) and in each Science line of the full ACT report. The levels are in `config.js` (`science.illinois`); check them against ISBE's Science cut scores and score ranges each fall.
 
 Version 1.11.7 lets a retried class set request get the set that was already made. Each request to make a class set now carries a random id for the set the teacher means. A retry after a lost answer (a timeout or a dropped connection, after which the plugin may already have made the codes) sends the same id, and ACT Practice History 1.6.2 hands back that set instead of making and counting a second one; while the first request is still making codes, it answers that they are still being made, and the page says to wait a few seconds and try again. A refused request, or a changed count or class name, gets a new id. With an older plugin the id is ignored. It also fixes the score report of a section picked up with 0:00 left: its answers could not be opened (the page stopped with an error), because the section ended before its reader and question navigation were built; they are now built first, and only the clock and the first question wait.
 
