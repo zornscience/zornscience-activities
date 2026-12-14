@@ -209,6 +209,16 @@ A new activity is a folder named with the activity slug, with its own README.md 
 | Virtual labs | `pendulum-lab`, `titration-lab`, `gas-lab`, the seeded Biology labs | each lab's own `lab.js` and model, with `zsa-lab-a11y.css`, `zsa-labcheck.js` for a Lab check, and `zsa-labkit.js` for the seeded Biology labs' shared pieces | the nearest existing lab, and [Reusable lab checks](shared/README.md#reusable-lab-checks) |
 | Tools and references | `periodic-table`, `scientific-calculator`, `check`, `act` | their own scripts, with `zsa-i18n.js`, `zsa-header.js` and `zsa-embed.js` | the nearest existing tool |
 
+### Build gate for a new virtual lab
+
+Before building a new virtual lab (not a change to an existing one), check whether a free [PhET](https://phet.colorado.edu/) simulation or [ChemCollective](https://chemcollective.org/) virtual lab already covers the concept. Build only when the lab adds at least one of these:
+
+1. A completion code plus a pairing with a specific ZornScience lesson and worksheet, which neither PhET nor ChemCollective offers.
+2. Tasks aligned to AP Chemistry, AP Physics 1 or Illinois course standards that the free sim does not have.
+3. A topic that no free sim covers.
+
+If none applies, do not build. Link the free sim from the lesson with a short guided prompt instead. Link to PhET, do not embed or film it: sims published from March 29, 2026 are CC BY-NC, and older ones need the "PhET Interactive Simulations, University of Colorado Boulder" attribution line with the URL. Write the result of the check (which sims were looked at, which condition passes) in the pull request description or the To Do row before the build starts. The same rule is in Style Kit section 7.
+
 Every family shares the same page rules: [Activity headers](shared/README.md#activity-headers), [Activity languages](shared/README.md#activity-languages) (English and Mexican Spanish, registered in `shared/zsa-locales.js`), the [House rules](shared/README.md#house-rules), the offline script and manifest link (`node tools/build-offline.js`), and `zsa-embed.js` for lesson frames. Classes specific to an activity are prefixed `zsa-<code>-`; shared classes are `zsa-`. Changes to `shared/` affect every activity and need the full test suite and the parity check. Bump the version in the activity's meta tag and asset query strings on every change. Every activity page also needs an entry in `tools/about-data.js` (its intro and related lessons); then run `node tools/build-about.js` (see [shared/README.md](shared/README.md#about-this-activity)). It also needs an entry in `tools/seo-pages.js` (an English description and, if it has Spanish, a Mexican Spanish one, each 110 to 160 characters); then run `node tools/build-seo.js`, which writes its canonical and hreflang links and adds it to `sitemap.xml`.
 
 ## Tests
