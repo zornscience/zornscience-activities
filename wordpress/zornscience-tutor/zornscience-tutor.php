@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.7
+ * Version:           1.9.8
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.7' );
+define( 'ZST_VERSION', '1.9.8' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -75,6 +75,8 @@ function zst_defaults() {
 		'per_visitor_hour'   => 15,
 		'per_visitor_day'    => 50,
 		'site_daily_cap'     => 2000,
+		'cap_alert'          => 1,
+		'cap_alert_percent'  => 80,
 		'images_enabled'     => 1,
 		'images_per_day'     => 10,
 		'voice_enabled'      => 1,
@@ -194,6 +196,8 @@ function zst_handle_save_settings() {
 	$out['per_visitor_hour'] = max( 1, absint( $in['per_visitor_hour'] ?? $def['per_visitor_hour'] ) );
 	$out['per_visitor_day']  = max( 1, absint( $in['per_visitor_day'] ?? $def['per_visitor_day'] ) );
 	$out['site_daily_cap']   = max( 1, absint( $in['site_daily_cap'] ?? $def['site_daily_cap'] ) );
+	$out['cap_alert']        = empty( $in['cap_alert'] ) ? 0 : 1;
+	$out['cap_alert_percent'] = max( 1, min( 99, absint( $in['cap_alert_percent'] ?? $def['cap_alert_percent'] ) ) );
 	$out['images_enabled']   = empty( $in['images_enabled'] ) ? 0 : 1;
 	$out['images_per_day']   = max( 1, absint( $in['images_per_day'] ?? $def['images_per_day'] ) );
 	$out['voice_enabled']    = empty( $in['voice_enabled'] ) ? 0 : 1;
@@ -360,7 +364,10 @@ function zst_render_settings_page() {
 				<tr>
 					<th scope="row">Site-wide daily cap</th>
 					<td><input type="number" min="1" name="site_daily_cap" value="<?php echo esc_attr( $s['site_daily_cap'] ); ?>" class="small-text"> messages per day for all visitors combined
-					<p class="description">A safety net if someone gets around the per-visitor limits.</p></td>
+					<p class="description">A safety net if someone gets around the per-visitor limits.</p>
+					<label><input type="checkbox" name="cap_alert" value="1" <?php checked( $s['cap_alert'], 1 ); ?>> Email the site administrator when the cap is close and when it is reached</label><br>
+					Warn at <input type="number" min="1" max="99" name="cap_alert_percent" value="<?php echo esc_attr( $s['cap_alert_percent'] ); ?>" class="small-text">% of the cap
+					<p class="description">At most one warning and one "reached" email per day, sent to the address under Settings, General. The email has message counts only, nothing about students.</p></td>
 				</tr>
 				<tr>
 					<th scope="row">Photo uploads</th>
@@ -484,6 +491,7 @@ function zst_t( $text ) {
 		'You\'ve reached the limit for this hour. Take a few minutes to try the next step on your own, then come back. You\'ve got this!' => 'Llegaste al límite de esta hora. Tómate unos minutos para intentar el siguiente paso por tu cuenta y luego regresa. ¡Tú puedes!',
 		'You\'ve reached today\'s limit. Come back tomorrow, and keep practicing in the meantime!' => 'Llegaste al límite de hoy. Regresa mañana y sigue practicando mientras tanto.',
 		'That photo could not be read. Please try another one.' => 'No se pudo leer esa foto. Prueba con otra.',
+		'Photos are not available right now. Please type your question instead.' => 'Las fotos no están disponibles por ahora. Escribe tu pregunta, por favor.',
 		'That photo is too large. Please try a smaller one.' => 'Esa foto es demasiado grande. Prueba con una más pequeña.',
 		'Please upload a JPG, PNG, or WebP image.' => 'Sube una imagen JPG, PNG o WebP.',
 		'That photo size is not supported. Please try another one.' => 'Ese tamaño de foto no es compatible. Prueba con otra.',
@@ -681,6 +689,64 @@ function zst_limit_buckets( $settings ) {
 	);
 }
 
+/**
+ * Emails the site admin when the site-wide daily cap is near or reached.
+ * Counts only. Sends at most once per level per UTC day.
+ *
+ * @param int    $count Messages counted today.
+ * @param int    $cap   The site-wide cap.
+ * @param string $level 'near' or 'reached'.
+ */
+function zst_maybe_send_cap_alert( $count, $cap, $level, $settings ) {
+	if ( empty( $settings['cap_alert'] ) || $cap < 1 ) {
+		return false;
+	}
+	$today = gmdate( 'Ymd' );
+	$sent  = get_option( 'zst_cap_alerts', array() );
+	if ( ! is_array( $sent ) ) {
+		$sent = array();
+	}
+	if ( isset( $sent[ $level ] ) && $sent[ $level ] === $today ) {
+		return false;
+	}
+	// Mark first so a burst of requests sends one email.
+	$sent[ $level ] = $today;
+	update_option( 'zst_cap_alerts', $sent, false );
+
+	$to = get_option( 'admin_email' );
+	if ( ! is_email( $to ) ) {
+		return false;
+	}
+	$site = wp_specialchars_decode( get_option( 'blogname' ), ENT_QUOTES );
+	if ( 'reached' === $level ) {
+		$subject = sprintf( '[%s] Tutor daily cap reached', $site );
+		$body    = sprintf( "The tutor reached its site-wide daily cap of %d messages. It will tell students it is resting until tomorrow, and the count resets at midnight UTC.\n\n", $cap );
+	} else {
+		$subject = sprintf( '[%s] Tutor daily cap is near', $site );
+		$body    = sprintf( "The tutor has used %d of its %d site-wide messages today (%d%%). At the cap, students see a message that it is resting until tomorrow.\n\n", $count, $cap, (int) round( 100 * $count / $cap ) );
+	}
+	$body .= "If this looks like normal classroom use, you can raise the cap under Settings, ZornScience Tutor. If it looks like a script, lower the per-visitor limits or pause the tutor there.\n\nThis email has counts only. The tutor does not save student messages.\n";
+	return wp_mail( $to, $subject, $body );
+}
+
+/**
+ * Checks today's site-wide count against the alert thresholds.
+ */
+function zst_check_cap_alerts( $count, $settings ) {
+	$cap = (int) $settings['site_daily_cap'];
+	if ( empty( $settings['cap_alert'] ) || $cap < 1 ) {
+		return;
+	}
+	if ( $count >= $cap ) {
+		zst_maybe_send_cap_alert( $count, $cap, 'reached', $settings );
+		return;
+	}
+	$near = max( 1, (int) ceil( $cap * (int) $settings['cap_alert_percent'] / 100 ) );
+	if ( $count >= $near ) {
+		zst_maybe_send_cap_alert( $count, $cap, 'near', $settings );
+	}
+}
+
 function zst_limit_error( $bucket ) {
 	if ( 'site' === $bucket['msg'] ) {
 		$text = zst_t( "The tutor has helped a lot of students today and is resting until tomorrow. Try again then!" );
@@ -701,6 +767,9 @@ function zst_reserve_message( $settings ) {
 	$buckets = zst_limit_buckets( $settings );
 	foreach ( $buckets as $b ) {
 		if ( zst_counter_get( $b['key'] ) >= $b['limit'] ) {
+			if ( 'site' === $b['msg'] ) {
+				zst_check_cap_alerts( zst_counter_get( $b['key'] ), $settings );
+			}
 			return zst_limit_error( $b );
 		}
 	}
@@ -708,6 +777,9 @@ function zst_reserve_message( $settings ) {
 	foreach ( $buckets as $b ) {
 		$n      = zst_counter_add( $b['key'], 1, $b['ttl'] );
 		$done[] = $b;
+		if ( 'site' === $b['msg'] ) {
+			zst_check_cap_alerts( $n, $settings );
+		}
 		if ( $n > $b['limit'] ) {
 			foreach ( $done as $d ) {
 				zst_counter_add( $d['key'], -1, $d['ttl'] );
@@ -792,10 +864,9 @@ function zst_validate_image( $image ) {
 		return new WP_Error( 'zst_img', zst_t( 'That photo could not be read. Please try another one.' ) );
 	}
 	if ( null === $clean ) {
-		return array(
-			'media_type' => $info['mime'],
-			'data'       => base64_encode( $bin ),
-		);
+		// Without the GD library the photo cannot be cleaned, so it is not sent. The original could carry
+		// location tags or other hidden data.
+		return new WP_Error( 'zst_img', zst_t( 'Photos are not available right now. Please type your question instead.' ) );
 	}
 	return array(
 		'media_type' => 'image/jpeg',
@@ -1519,6 +1590,7 @@ function zst_shortcode( $atts ) {
 		<div class="zst-preview" data-zst-preview hidden></div>
 		<p class="zst-mic-status" data-zst-micstatus role="status" aria-live="polite" hidden></p>
 		<p class="zst-sr" data-zst-status role="status" aria-live="polite"></p>
+		<p class="zst-input-hint" data-zst-i18n="inputHint">Don't include your name or school.</p>
 		<form class="zst-form" data-zst-form>
 			<button type="button" class="zst-icon-btn zst-attach" data-zst-attach hidden title="Attach a photo of your work" aria-label="Attach a photo of your work"></button>
 			<input type="file" accept="image/*" data-zst-file hidden>
