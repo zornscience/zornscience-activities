@@ -491,6 +491,7 @@ function zst_t( $text ) {
 		'You\'ve reached the limit for this hour. Take a few minutes to try the next step on your own, then come back. You\'ve got this!' => 'Llegaste al límite de esta hora. Tómate unos minutos para intentar el siguiente paso por tu cuenta y luego regresa. ¡Tú puedes!',
 		'You\'ve reached today\'s limit. Come back tomorrow, and keep practicing in the meantime!' => 'Llegaste al límite de hoy. Regresa mañana y sigue practicando mientras tanto.',
 		'That photo could not be read. Please try another one.' => 'No se pudo leer esa foto. Prueba con otra.',
+		'Photos are not available right now. Please type your question instead.' => 'Las fotos no están disponibles por ahora. Escribe tu pregunta, por favor.',
 		'That photo is too large. Please try a smaller one.' => 'Esa foto es demasiado grande. Prueba con una más pequeña.',
 		'Please upload a JPG, PNG, or WebP image.' => 'Sube una imagen JPG, PNG o WebP.',
 		'That photo size is not supported. Please try another one.' => 'Ese tamaño de foto no es compatible. Prueba con otra.',
@@ -863,10 +864,9 @@ function zst_validate_image( $image ) {
 		return new WP_Error( 'zst_img', zst_t( 'That photo could not be read. Please try another one.' ) );
 	}
 	if ( null === $clean ) {
-		return array(
-			'media_type' => $info['mime'],
-			'data'       => base64_encode( $bin ),
-		);
+		// Without the GD library the photo cannot be cleaned, so it is not sent. The original could carry
+		// location tags or other hidden data.
+		return new WP_Error( 'zst_img', zst_t( 'Photos are not available right now. Please type your question instead.' ) );
 	}
 	return array(
 		'media_type' => 'image/jpeg',
@@ -1590,6 +1590,7 @@ function zst_shortcode( $atts ) {
 		<div class="zst-preview" data-zst-preview hidden></div>
 		<p class="zst-mic-status" data-zst-micstatus role="status" aria-live="polite" hidden></p>
 		<p class="zst-sr" data-zst-status role="status" aria-live="polite"></p>
+		<p class="zst-input-hint" data-zst-i18n="inputHint">Don't include your name or school.</p>
 		<form class="zst-form" data-zst-form>
 			<button type="button" class="zst-icon-btn zst-attach" data-zst-attach hidden title="Attach a photo of your work" aria-label="Attach a photo of your work"></button>
 			<input type="file" accept="image/*" data-zst-file hidden>

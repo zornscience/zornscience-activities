@@ -77,7 +77,8 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 == Changelog ==
 
 = 1.9.8 (daily cap alert email) =
-* The site administrator (Settings, General email) gets an email when the site-wide daily cap is near (80% by default, changeable) and when it is reached, at most once of each per day. The email has message counts only, no student data. A new checkbox and percent field sit under the cap in Settings, ZornScience Tutor. Nothing else changes.
+* The site administrator (Settings, General email) gets an email when the site-wide daily cap is near (80% by default, changeable) and when it is reached, at most once of each per day. The email has message counts only, no student data. A new checkbox and percent field sit under the cap in Settings, ZornScience Tutor. * A short line above the message box tells students "Don't include your name or school." (Spanish: "No escribas tu nombre ni el de tu escuela.").
+* Photos: the server already re-saves every photo as a plain JPEG, which drops EXIF and GPS tags. A new test checks this with a geotagged photo. If the server's GD library is ever missing, the photo is now refused instead of being sent as the original.
 
 = 1.9.7 (local voices and KaTeX 0.19.1) =
 * Read aloud lists and uses only voices that run on the device (the browser marks each voice local or remote). Remote cloud voices are left out, so a tutor reply is never sent to a voice provider. With no voice set, browsers fall back to a default voice that can be remote, so the tutor no longer speaks without one: on a device with no local voice it shows "This device has no built-in voice for read aloud, so replies stay on the screen." The menu label is now "Voice on this device" ("Voz de este dispositivo"), and the note under the chat adds one sentence about it in both languages.

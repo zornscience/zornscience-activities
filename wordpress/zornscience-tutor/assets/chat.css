@@ -225,6 +225,14 @@
 .zst-chat .zst-header :focus-visible { outline-color: #fff; }
 .zst-chat .zst-log:focus-visible { outline-offset: -3px; }
 
+.zst-chat .zst-input-hint {
+  margin: 0;
+  padding: 4px 16px 0;
+  font-size: 0.75em;
+  color: var(--zst-muted);
+  background: #fff;
+  text-align: center;
+}
 .zst-chat .zst-note {
   margin: 0;
   padding: 0 16px 10px;
