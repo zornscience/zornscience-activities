@@ -13,7 +13,8 @@ var COURSES = {
   p1: {en: "Physics 1", es: "Física 1", path: "/science/physics-1/"},
   qs: {en: "Quantitative Skills", es: "Habilidades cuantitativas", path: "/science/quantitative-skills/"},
   students: {en: "Students", es: "Estudiantes", path: "/students/"},
-  labs: {en: "Physical Labs", es: "Laboratorios presenciales", path: "/teaching/physical-labs/"}
+  labs: {en: "Physical Labs", es: "Laboratorios presenciales", path: "/teaching/physical-labs/"},
+  strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"}
 };
 // key: [course, path below the course, English title, Spanish title]
 var LESSONS = {
@@ -50,6 +51,7 @@ var LESSONS = {
   "act-prep": ["students", "act/", "ACT Prep", "Preparación para el ACT"],
   "ahs-four-year": ["students", "after-high-school/four-year-colleges/", "Four-Year Colleges", "Universidades de cuatro años"],
   "ahs-hub": ["students", "after-high-school/", "After High School", "Después de la preparatoria"],
+  "strategy-next-day-notes": ["strategies", "next-day-notes/", "Next-Day Notes", "Apuntes del día siguiente"],
   "ahs-paying": ["students", "after-high-school/paying-for-college/", "Paying for College", "Ayuda financiera para la universidad"],
   "ap-unit-1": ["ap", "unit-1-atomic-structure-and-properties/", "Unit 1: Atomic Structure and Properties", "Unidad 1: Estructura atómica y propiedades"],
   "ap-unit-2": ["ap", "unit-2-compound-structure-and-properties/", "Unit 2: Compound Structure and Properties", "Unidad 2: Estructura y propiedades de los compuestos"],
@@ -487,6 +489,9 @@ var ACTIVITIES = {
   "deadline-decoder": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Learn what Early Action, Early Decision, Regular Decision, rolling admission and priority deadlines mean, which ones are binding, and what to do by when. Nothing you type is saved.",
     es: "Aprende qué significan Acción Temprana, Decisión Temprana, Decisión Regular, admisión continua y las fechas límite de prioridad, cuáles son vinculantes y qué hacer y para cuándo. Nada de lo que escribes se guarda."},
+  "recall-check": {lessons: ["strategy-next-day-notes"],
+    en: "Close your notes and write what you remember from a lesson in two minutes. Then compare your own words with the lesson's Big Ideas and fix what you missed. Nothing you write is saved.",
+    es: "Cierra tus apuntes y escribe en dos minutos lo que recuerdas de una lección. Luego compara tus propias palabras con las ideas clave de la lección y corrige lo que se te olvidó. Nada de lo que escribes se guarda."},
   "test-policy-checker": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Find the ACT and SAT policy of every public four-year university in the United States for fall 2027. Each school links to the admissions page that was checked.",
     es: "Consulta la política del ACT y el SAT de cada universidad pública de cuatro años de Estados Unidos para el otoño de 2027. Cada universidad tiene un enlace a la página de admisiones que se revisó."},

@@ -910,6 +910,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/deadline-decoder/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/recall-check/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/recall-check/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/recall-check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/recall-check/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/recall-check/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/recall-check/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/recall-check/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/recall-check/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/test-policy-checker/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/test-policy-checker/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/test-policy-checker/?lang=es"/>
