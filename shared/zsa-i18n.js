@@ -151,7 +151,10 @@
         });
         dialog.append(title, text, actions);
         dialog.addEventListener("close", function () {
-          if (pending) pending.link.focus();
+          // The browser already returns focus to the link, and its close event arrives a moment later. Only put focus
+          // back when it was lost; a student who has already moved on to a field keeps that field.
+          var now = document.activeElement;
+          if (pending && (!now || now === document.body || dialog.contains(now))) pending.link.focus();
           pending = null;
         });
         root.appendChild(dialog);
