@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.9
+ * Version:           1.9.10
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.9' );
+define( 'ZST_VERSION', '1.9.10' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -1015,6 +1015,36 @@ function zst_lesson_link_script() {
 add_action( 'wp_footer', 'zst_lesson_link_script', 99 );
 
 /**
+ * One page-list entry (label and link) for a published page or post, or null when the page is left out: excluded
+ * slugs and the tutor page itself.
+ */
+function zst_site_entry_for_post( $item, $exclude ) {
+	if ( in_array( strtolower( $item->post_name ), $exclude, true ) ) {
+		return null;
+	}
+	if ( false !== strpos( (string) $item->post_content, '[zornscience_tutor' ) ) {
+		return null; // The tutor page itself.
+	}
+	$title = trim( wp_strip_all_tags( get_the_title( $item ) ) );
+	if ( '' === $title ) {
+		return null;
+	}
+	$trail = array();
+	if ( 'page' === $item->post_type ) {
+		foreach ( array_reverse( get_post_ancestors( $item ) ) as $ancestor_id ) {
+			$trail[] = trim( wp_strip_all_tags( get_the_title( $ancestor_id ) ) );
+		}
+	} else {
+		$trail[] = 'Lab Notes';
+	}
+	$trail[] = $title;
+	return array(
+		'label' => implode( ' > ', array_filter( $trail ) ),
+		'url'   => get_permalink( $item ),
+	);
+}
+
+/**
  * Published pages and posts the tutor may link to, as arrays of
  * ( label, url ). Cached until content changes.
  */
@@ -1041,29 +1071,10 @@ function zst_site_entries() {
 	);
 
 	foreach ( $items as $item ) {
-		if ( in_array( strtolower( $item->post_name ), $exclude, true ) ) {
-			continue;
+		$entry = zst_site_entry_for_post( $item, $exclude );
+		if ( $entry ) {
+			$entries[] = $entry;
 		}
-		if ( false !== strpos( (string) $item->post_content, '[zornscience_tutor' ) ) {
-			continue; // The tutor page itself.
-		}
-		$title = trim( wp_strip_all_tags( get_the_title( $item ) ) );
-		if ( '' === $title ) {
-			continue;
-		}
-		$trail = array();
-		if ( 'page' === $item->post_type ) {
-			foreach ( array_reverse( get_post_ancestors( $item ) ) as $ancestor_id ) {
-				$trail[] = trim( wp_strip_all_tags( get_the_title( $ancestor_id ) ) );
-			}
-		} else {
-			$trail[] = 'Lab Notes';
-		}
-		$trail[]   = $title;
-		$entries[] = array(
-			'label' => implode( ' > ', array_filter( $trail ) ),
-			'url'   => get_permalink( $item ),
-		);
 	}
 
 	usort(

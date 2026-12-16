@@ -51,7 +51,14 @@ function add_filter() {}
 function apply_filters( $t, $v ) { return $v; }
 function is_admin() { return false; }
 function is_singular() { return true; }
-function get_permalink() { return $GLOBALS['zst_permalink']; }
+function get_permalink( $p = null ) { return ( is_object( $p ) && isset( $p->link ) ) ? $p->link : $GLOBALS['zst_permalink']; }
+// Pages the site has but the (capped) page list does not: path => post object.
+$GLOBALS['zst_pages'] = array();
+function url_to_postid( $url ) { $k = untrailingslashit( strtolower( $url ) ); foreach ( $GLOBALS['zst_pages'] as $id => $pg ) { if ( untrailingslashit( strtolower( $pg->link ) ) === $k ) { return $id; } } return 0; }
+function get_post( $id ) { return $GLOBALS['zst_pages'][ $id ] ?? null; }
+function get_the_title( $p ) { return is_object( $p ) ? $p->post_title : ( $GLOBALS['zst_pages'][ $p ]->post_title ?? '' ); }
+function get_post_ancestors( $p ) { return $p->ancestors ?? array(); }
+function wp_strip_all_tags( $s ) { return strip_tags( (string) $s ); }
 function trailingslashit( $s ) { return rtrim( $s, '/' ) . '/'; }
 function add_shortcode() {}
 function wp_register_style() {}
@@ -211,6 +218,31 @@ if ( 'lesson' === $MODE ) {
 		chat( convo( array( 'Help' ) ), array( 'lesson' => $lesson ) );
 		check( false === strpos( system_text( $GLOBALS['zst_requests'][0] ), 'LESSON CONTEXT' ), 'lesson: ignored for ' . json_encode( $lesson ) );
 	}
+	// A lesson page that is not in the page list (the list holds at most 600 pages) is looked up directly.
+	function page( $link, $title, $extra = array() ) {
+		return (object) array_merge( array( 'link' => $link, 'post_title' => $title, 'post_type' => 'page', 'post_status' => 'publish', 'post_password' => '', 'post_name' => basename( rtrim( $link, '/' ) ), 'post_content' => 'Lesson text', 'ancestors' => array( 901 ) ), $extra );
+	}
+	$GLOBALS['zst_pages'] = array(
+		901  => page( 'https://zornscience.org/science/chemistry/unit-6/', 'Unit 6 Stoichiometry', array( 'ancestors' => array() ) ),
+		902  => page( 'https://zornscience.org/science/chemistry/unit-6/limiting-reactants/', 'Limiting and Excess Reactants' ),
+		903  => page( 'https://zornscience.org/science/chemistry/unit-6/draft-page/', 'Draft', array( 'post_status' => 'draft' ) ),
+		904  => page( 'https://zornscience.org/science/chemistry/unit-6/secret/', 'Secret', array( 'post_password' => 'pw' ) ),
+		905  => page( 'https://zornscience.org/science/chemistry/unit-6/ask/', 'Ask', array( 'post_content' => 'Hi [zornscience_tutor]' ) ),
+		906  => page( 'https://zornscience.org/science/chemistry/unit-6/a-post/', 'A post', array( 'post_type' => 'attachment' ) ),
+	);
+	reset_all();
+	chat( convo( array( 'Help' ) ), array( 'lesson' => '/science/chemistry/unit-6/limiting-reactants/' ) );
+	check( false !== strpos( system_text( $GLOBALS['zst_requests'][0] ), 'The student opened the tutor from this ZornScience page: Unit 6 Stoichiometry > Limiting and Excess Reactants (https://zornscience.org/science/chemistry/unit-6/limiting-reactants/)' ), 'lesson: a published page missing from the page list is looked up directly, with its parent in the title' );
+	foreach ( array( '/science/chemistry/unit-6/draft-page/', '/science/chemistry/unit-6/secret/', '/science/chemistry/unit-6/ask/', '/science/chemistry/unit-6/a-post/', '/science/chemistry/unit-6/nothing/' ) as $lesson ) {
+		reset_all();
+		chat( convo( array( 'Help' ) ), array( 'lesson' => $lesson ) );
+		check( false === strpos( system_text( $GLOBALS['zst_requests'][0] ), 'LESSON CONTEXT' ), 'lesson: not used for ' . $lesson );
+	}
+	reset_all( array( 'exclude_slugs' => 'limiting-reactants' ) );
+	chat( convo( array( 'Help' ) ), array( 'lesson' => '/science/chemistry/unit-6/limiting-reactants/' ) );
+	check( false === strpos( system_text( $GLOBALS['zst_requests'][0] ), 'LESSON CONTEXT' ), 'lesson: an excluded slug is not used' );
+	$GLOBALS['zst_pages'] = array();
+
 	reset_all( array( 'lesson_context' => 0 ) );
 	chat( convo( array( 'Help' ) ), array( 'lesson' => '/science/chemistry/unit-3/stoichiometry/' ) );
 	check( false === strpos( system_text( $GLOBALS['zst_requests'][0] ), 'LESSON CONTEXT' ), 'lesson: setting off means no lesson context' );
