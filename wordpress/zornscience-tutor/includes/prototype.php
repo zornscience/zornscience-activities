@@ -676,6 +676,20 @@ function zst_proto_lesson( $raw ) {
 			return $e;
 		}
 	}
+	// The page list holds at most 600 pages, and the site has more. Look the page up directly, with the same
+	// rules (published page, no password, not excluded, not the tutor page), so any lesson page works.
+	$id = function_exists( 'url_to_postid' ) ? (int) url_to_postid( home_url( $raw ) ) : 0;
+	if ( $id > 0 ) {
+		$post = get_post( $id );
+		if ( $post && 'page' === $post->post_type && 'publish' === $post->post_status && '' === (string) $post->post_password ) {
+			$settings = zst_get_settings();
+			$exclude  = array_filter( array_map( 'trim', explode( ',', strtolower( (string) $settings['exclude_slugs'] ) ) ) );
+			$entry    = zst_site_entry_for_post( $post, $exclude );
+			if ( $entry && untrailingslashit( strtolower( $entry['url'] ) ) === $target ) {
+				return $entry;
+			}
+		}
+	}
 	return null;
 }
 
