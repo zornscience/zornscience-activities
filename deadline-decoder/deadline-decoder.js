@@ -61,10 +61,10 @@
       "An early deadline means your application, recommendations and test scores (if the college wants them) must be ready sooner."],
     rea: ["Read the college's own rules about applying early to other colleges. They differ from college to college.",
       "You can still say no. Compare your offers before the reply deadline."],
-    ed: ["Use the college's Net Price Calculator and talk with your family first. Ask the college what happens if the aid is not enough.",
-      "You can apply Early Decision to only one college. Your counselor and a parent usually sign the agreement."],
+    ed: ["Use the college's Net Price Calculator and talk with your family first. Wait for the aid award, and ask the college how its release procedure works if the aid is not enough.",
+      "You can apply Early Decision to only one college. Your counselor and a parent usually sign the agreement, so read your own college agreement before you sign. Do not count on being released."],
     ed2: ["If you are admitted, you must enroll and withdraw your other applications.",
-      "Use the college's Net Price Calculator and talk with your family first. Ask the college what happens if the aid is not enough."],
+      "Use the college's Net Price Calculator and talk with your family first. Wait for the aid award, and ask the college how its release procedure works if the aid is not enough. Do not count on being released."],
     regular: ["You usually have until the reply deadline to decide. Many colleges use May 1.",
       "Financial aid and scholarship deadlines can come before the application deadline. Check both."],
     rolling: ["Apply early. Seats, scholarships and housing can run out.",
@@ -92,6 +92,7 @@
     applyRolling: "Submit your application. The sooner the better.",
     aid: "Submit the FAFSA and the college's aid forms.",
     hear: "The college sends its decision.",
+    afford: "Compare the aid award with your net price before you reply. If it is not enough, ask how the college's release procedure works and read your own college agreement.",
     replyBinding: "Confirm that you will enroll, pay the deposit and withdraw your other applications.",
     reply: "Tell the college yes or no. Pay the deposit at the college you choose."
   };
