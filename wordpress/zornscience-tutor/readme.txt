@@ -74,7 +74,18 @@ Nothing in this section runs unless wp-config.php has define( 'ZST_PROTOTYPE', t
 * The photo and reminder notes go to the model as a mid-conversation system message, which students cannot type into and which leaves the cached prompt unchanged.
 * Nothing new is stored. Usage counts add up the tokens of every model call in a turn and still count one message.
 
+== Lesson context (1.9.9) ==
+
+* A student who opens the tutor from a lesson page does not have to say which unit they are on. On pages under /science/ and /es/science/ and the virtual labs (/teaching/virtual-labs/ and the Spanish twin), the Tutor links (the header button, the menu, the footer) become /tutor/?lesson=/the/lesson/path/ (or /es/tutor/...). The path is that page's own public address, written by the server, never anything the student typed. Nothing about the student is added.
+* The tutor uses the path only if it matches a published page in its page list. The model sees only that page's title and link, in the same second instruction block as the language note, so the cached prompt is unchanged.
+* The address of the tutor page still has the canonical /tutor/. The path is in the address bar and in the site's normal page statistics, like any link, and it names a lesson, not a person.
+* Settings > ZornScience Tutor > Lesson context turns it off (on by default). Off, the links stay plain /tutor/ and the server ignores ?lesson=.
+* The same ?lesson= handling still works inside the prototype (above) when ZST_PROTOTYPE is set.
+
 == Changelog ==
+
+= 1.9.9 (lesson context) =
+* Tutor links on lesson pages carry the lesson page's own address, and the tutor uses its title so students do not retype their unit. New setting, on by default. See "Lesson context (1.9.9)".
 
 = 1.9.8 (daily cap alert email) =
 * The site administrator (Settings, General email) gets an email when the site-wide daily cap is near (80% by default, changeable) and when it is reached, at most once of each per day. The email has message counts only, no student data. A new checkbox and percent field sit under the cap in Settings, ZornScience Tutor. * A short line above the message box tells students "Don't include your name or school." (Spanish: "No escribas tu nombre ni el de tu escuela.").

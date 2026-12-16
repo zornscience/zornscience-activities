@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ZornScience Tutor
  * Description:       A chemistry, physics, and biology tutor for students. Guides students with questions instead of giving answers. Supports photos of student work and voice typing. Use the [zornscience_tutor] shortcode on any page.
- * Version:           1.9.8
+ * Version:           1.9.9
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            ZornScience
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZST_VERSION', '1.9.8' );
+define( 'ZST_VERSION', '1.9.9' );
 define( 'ZST_FILE', __FILE__ );
 define( 'ZST_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ZST_URL', plugin_dir_url( __FILE__ ) );
@@ -77,6 +77,7 @@ function zst_defaults() {
 		'site_daily_cap'     => 2000,
 		'cap_alert'          => 1,
 		'cap_alert_percent'  => 80,
+		'lesson_context'     => 1,
 		'images_enabled'     => 1,
 		'images_per_day'     => 10,
 		'voice_enabled'      => 1,
@@ -198,6 +199,7 @@ function zst_handle_save_settings() {
 	$out['site_daily_cap']   = max( 1, absint( $in['site_daily_cap'] ?? $def['site_daily_cap'] ) );
 	$out['cap_alert']        = empty( $in['cap_alert'] ) ? 0 : 1;
 	$out['cap_alert_percent'] = max( 1, min( 99, absint( $in['cap_alert_percent'] ?? $def['cap_alert_percent'] ) ) );
+	$out['lesson_context']   = empty( $in['lesson_context'] ) ? 0 : 1;
 	$out['images_enabled']   = empty( $in['images_enabled'] ) ? 0 : 1;
 	$out['images_per_day']   = max( 1, absint( $in['images_per_day'] ?? $def['images_per_day'] ) );
 	$out['voice_enabled']    = empty( $in['voice_enabled'] ) ? 0 : 1;
@@ -368,6 +370,13 @@ function zst_render_settings_page() {
 					<label><input type="checkbox" name="cap_alert" value="1" <?php checked( $s['cap_alert'], 1 ); ?>> Email the site administrator when the cap is close and when it is reached</label><br>
 					Warn at <input type="number" min="1" max="99" name="cap_alert_percent" value="<?php echo esc_attr( $s['cap_alert_percent'] ); ?>" class="small-text">% of the cap
 					<p class="description">At most one warning and one "reached" email per day, sent to the address under Settings, General. The email has message counts only, nothing about students.</p></td>
+				</tr>
+				<tr>
+					<th scope="row">Lesson context</th>
+					<td>
+						<label><input type="checkbox" name="lesson_context" value="1" <?php checked( $s['lesson_context'], 1 ); ?>> When a student opens the tutor from a lesson page, tell the tutor which lesson it was</label>
+						<p class="description">The Tutor links on lesson pages (the header button and menu link on /science/ pages and virtual labs) carry the lesson page's address, for example /tutor/?lesson=/science/chemistry/unit-6-stoichiometry/. The tutor uses it only if it matches a published page on this site, and the model sees only that page's title and link, so the student does not have to say which unit they are on. The address is a public lesson page, never anything the student typed, and nothing about the student is added. Turn this off and the links go back to plain /tutor/.</p>
+					</td>
 				</tr>
 				<tr>
 					<th scope="row">Photo uploads</th>
@@ -952,6 +961,59 @@ function zst_call_claude( $messages, $settings ) {
  * ZornScience page list (so the tutor can link to lessons)
  * ---------------------------------------------------------------------- */
 
+/* -------------------------------------------------------------------------
+ * Lesson context (1.9.9)
+ * A lesson page's Tutor link carries ?lesson=/the/lesson/path/ so the student does not have to say which unit
+ * they are on. The path is a public page address. The server uses it only if it matches a published page in the
+ * tutor's page list, and the model sees only that page's own title and link, never the text the visitor sent.
+ * ---------------------------------------------------------------------- */
+
+/** The note added to the model's request for a lesson link, or '' when the path is not a published page. */
+function zst_lesson_note( $raw ) {
+	$lesson = zst_proto_lesson( $raw );
+	if ( ! $lesson ) {
+		return '';
+	}
+	return "\n\nLESSON CONTEXT\nThe student opened the tutor from this ZornScience page: " . $lesson['label'] . ' (' . $lesson['url'] . '). '
+		. 'Assume the question is about this lesson unless the student says otherwise, and do not ask which unit or lesson they are on. The page list and link rules are unchanged.';
+}
+
+/** Site paths whose pages pass their address on in the Tutor link. */
+function zst_lesson_link_prefixes() {
+	return apply_filters( 'zst_lesson_link_prefixes', array( '/science/', '/es/science/', '/teaching/virtual-labs/', '/es/teaching/virtual-labs/' ) );
+}
+
+/**
+ * On a lesson page, adds ?lesson=<this page's path> to every link to /tutor/ or /es/tutor/ (the header button, the
+ * menu, the footer). Nothing else is added: the path is the page's own public address, set by the server.
+ */
+function zst_lesson_link_script() {
+	if ( is_admin() || ! is_singular( 'page' ) ) {
+		return;
+	}
+	$s = zst_get_settings();
+	if ( empty( $s['lesson_context'] ) || empty( $s['enabled'] ) ) {
+		return;
+	}
+	$path = (string) wp_parse_url( get_permalink(), PHP_URL_PATH );
+	$path = trailingslashit( strtolower( $path ) );
+	if ( ! preg_match( '#^/[a-z0-9/_-]*$#', $path ) || strlen( $path ) > 200 ) {
+		return;
+	}
+	$ok = false;
+	foreach ( zst_lesson_link_prefixes() as $prefix ) {
+		if ( 0 === strpos( $path, $prefix ) ) {
+			$ok = true;
+			break;
+		}
+	}
+	if ( ! $ok ) {
+		return;
+	}
+	echo "<script>(function(){var p=" . wp_json_encode( $path ) . ";var a=document.querySelectorAll('a[href]');for(var i=0;i<a.length;i++){var u;try{u=new URL(a[i].getAttribute('href'),location.href);}catch(e){continue;}if(u.host!==location.host||!/^(\\/es)?\\/tutor\\/?$/.test(u.pathname)||u.search)continue;u.searchParams.set('lesson',p);a[i].setAttribute('href',u.pathname+u.search);}})();</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+add_action( 'wp_footer', 'zst_lesson_link_script', 99 );
+
 /**
  * Published pages and posts the tutor may link to, as arrays of
  * ( label, url ). Cached until content changes.
@@ -1323,6 +1385,8 @@ function zst_rest_chat( WP_REST_Request $request ) {
 	$proto                      = zst_proto_enabled();
 	if ( $proto ) {
 		$settings = zst_proto_settings( $settings, $params );
+	} elseif ( ! empty( $settings['lesson_context'] ) ) {
+		$settings['system_extra'] .= zst_lesson_note( $params['lesson'] ?? null );
 	}
 
 	if ( empty( $settings['enabled'] ) || '' === zst_api_key() ) {
@@ -1526,8 +1590,8 @@ function zst_shortcode( $atts ) {
 		'lessonsUrl'   => esc_url_raw( home_url( '/science/' ) ),
 		'lessonsUrlEs' => esc_url_raw( home_url( '/es/students/' ) ),
 	);
-	// Prototype only: the browser passes ?lesson=/path/ from the tutor page's address on to the server.
-	if ( zst_proto_enabled() ) {
+	// Lesson context (1.9.9): the browser passes ?lesson=/path/ from the tutor page's address on to the server.
+	if ( zst_proto_enabled() || ! empty( $s['lesson_context'] ) ) {
 		$config['lessonContext'] = true;
 	}
 	$gated = ! empty( $s['age_gate'] );

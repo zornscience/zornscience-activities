@@ -1,6 +1,6 @@
 <?php
 // Prints the ZornScience Tutor shortcode's markup for the browser tests (tests/e2e/tutor.spec.js), so they run the
-// plugin's real HTML and not a copy. WordPress is replaced by small stand-ins. Usage: php tutor-markup.php [origin] [en|es|-] [nogate|-] [proto]
+// plugin's real HTML and not a copy. WordPress is replaced by small stand-ins. Usage: php tutor-markup.php [origin] [en|es|-] [nogate|-] [proto|-] [nolesson]
 define( 'ABSPATH', __DIR__ . '/' );
 $GLOBALS['zst_origin'] = isset( $argv[1] ) ? rtrim( $argv[1], '/' ) : 'http://127.0.0.1:4173';
 
@@ -16,7 +16,20 @@ function wp_register_script() {}
 function wp_enqueue_style() {}
 function wp_enqueue_script() {}
 // Third argument "nogate" prints the widget with "Require age screen" turned off.
-function get_option( $k, $d = false ) { return ( 'zst_settings' === $k && isset( $GLOBALS['argv'][3] ) && 'nogate' === $GLOBALS['argv'][3] ) ? array( 'age_gate' => 0 ) : $d; }
+function get_option( $k, $d = false ) {
+	if ( 'zst_settings' !== $k ) {
+		return $d;
+	}
+	$o = array();
+	if ( isset( $GLOBALS['argv'][3] ) && 'nogate' === $GLOBALS['argv'][3] ) {
+		$o['age_gate'] = 0;
+	}
+	// Fifth argument "nolesson": the Lesson context setting is switched off.
+	if ( isset( $GLOBALS['argv'][5] ) && 'nolesson' === $GLOBALS['argv'][5] ) {
+		$o['lesson_context'] = 0;
+	}
+	return $o ? $o : $d;
+}
 function wp_parse_args( $a, $d ) { return array_merge( $d, $a ); }
 function rest_url( $p ) { return $GLOBALS['zst_origin'] . '/wp-json/' . $p; }
 function home_url( $p = '' ) { return $GLOBALS['zst_origin'] . $p; }

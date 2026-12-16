@@ -16,7 +16,7 @@
   var CHAT_TIMEOUT_MS = 75 * 1000;
   var AGE_TIMEOUT_MS = 20 * 1000;
 
-  // Prototype only (the server sets lessonContext): a lesson page links to the tutor as /tutor/?lesson=/its/path/.
+  // Lesson context (the server sets lessonContext): a lesson page links to the tutor as /tutor/?lesson=/its/path/.
   // Only a plain site path is passed on, and the server uses it only if it matches a published page.
   function lessonPath() {
     var p = null;
