@@ -156,6 +156,40 @@ test("practice in Spanish: a choice selected but not checked asks before switchi
   await expect(u1(page, "score")).toHaveText("0 de 48 correctas");
 });
 
+// The dialog's close event can arrive after a student has already moved on. It must not pull focus back to the link,
+// or the next keystroke (here the Delete that clears the y value) goes to the link instead of the field.
+test("graphing: a late dialog close does not take focus from the field the student moved to", async ({page, problems}) => {
+  void problems;
+  // Hold the dialog's close handlers until focus reaches the y field, the worst moment for them to run.
+  await page.addInitScript(() => {
+    const add = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (type, fn, opts) {
+      if (type === "close" && this instanceof HTMLDialogElement) {
+        const real = fn, self = this;
+        fn = function (e) {
+          const h = ev => {
+            if (/^y value/.test((ev.target.getAttribute && ev.target.getAttribute("aria-label")) || "")) {
+              document.removeEventListener("focusin", h, true);
+              setTimeout(() => real.call(self, e), 0);
+            }
+          };
+          document.addEventListener("focusin", h, true);
+        };
+      }
+      return add.call(this, type, fn, opts);
+    };
+  });
+  await page.goto("/virtual-lab-graphing/");
+  await page.getByRole("textbox", {name: "x value, row 1", exact: true}).fill("1");
+  await page.getByRole("textbox", {name: "y value, row 1", exact: true}).fill("2");
+  await ES(page).click();
+  await expect(dialog(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(ES(page)).toBeFocused();
+  await page.getByRole("textbox", {name: "y value, row 1", exact: true}).fill("");
+  await expect(page.locator("#zsa-vlg-pointcount")).toHaveText("0 points");
+});
+
 // Virtual Lab Graphing keeps its table only in the tab. Switching language once reset it with no warning.
 test("graphing: entered data asks before switching, and the question names the data", async ({page, problems}) => {
   void problems;
