@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0">
+<title>Recall Check | ZornScience</title>
+<meta name="description" content="A two minute Recall Check for the end of a lesson: write what you remember, compare it with the Big Ideas and fix what you missed. Nothing is saved." data-zsa-es="Un repaso de dos minutos al final de la lección: escribe lo que recuerdas, compáralo con las ideas clave y corrige lo que se te olvidó. Nada se guarda.">
+<link rel="canonical" href="https://activities.zornscience.org/recall-check/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/recall-check/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/recall-check/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/recall-check/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="recall-check.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="copy.js?v=1.0.0" defer></script>
+<script src="recall-check.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head>
+<body>
+<main class="zsa zsa-rc" data-zsa-activity="recall-check">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Recall Check</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>Close your notes and the lesson page.</li>
+<li>Press Start 2 minutes, or skip the timer, and write what you remember in your own words.</li>
+<li>Open the lesson's Big Ideas and read each one. Mark whether you wrote it, wrote part of it, or missed it.</li>
+<li>In step 3, write what you missed in your own words.</li>
+<li>Nothing you write is saved or sent anywhere. Closing or reloading the page clears it. Press Copy my writing first if you want to keep it.</li>
+</ol>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this tool</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a clean link to the tool. Your writing is not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This tool needs JavaScript. Turn it on to use the Recall Check.</p></noscript>
+<p class="zsa-rc-tagline">Two minutes to write what you remember, then check it against the Big Ideas.</p>
+<p class="zsa-panel zsa-rc-notice"><strong>This is optional.</strong> Use it at the end of a lesson if you want to see what stuck. What you write stays in this page. It is not saved or sent anywhere, and it is cleared when you close or reload the page.</p>
+
+<section class="zsa-rc-section" id="zsa-rc-write" aria-labelledby="zsa-rc-write-title">
+<h2 id="zsa-rc-write-title">1. Write what you remember</h2>
+<p class="zsa-rc-hint">Close your notes and the lesson. Write what you remember in your own words. Ideas matter more than perfect sentences.</p>
+<div class="zsa-rc-timer">
+<div class="zsa-rc-clockbox">
+<p class="zsa-rc-clock-label" id="zsa-rc-clock-label">Time left</p>
+<p class="zsa-rc-clock" id="zsa-rc-clock" role="timer" aria-labelledby="zsa-rc-clock-label" aria-live="off">2:00</p>
+</div>
+<div class="zsa-rc-actions">
+<button class="zsa-btn zsa-btn--primary" type="button" id="zsa-rc-start">Start 2 minutes</button>
+<button class="zsa-btn" type="button" id="zsa-rc-reset">Reset timer</button>
+</div>
+</div>
+<p class="zsa-rc-hint">The timer is optional. You can write without it.</p>
+<div class="zsa-rc-field">
+<label for="zsa-rc-recall">What I remember</label>
+<textarea id="zsa-rc-recall" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="zsa-rc-count"></textarea>
+<p class="zsa-rc-hint" id="zsa-rc-count">0 words</p>
+</div>
+<div class="zsa-rc-actions"><button class="zsa-btn" type="button" id="zsa-rc-done">I'm done, go to step 2</button></div>
+</section>
+
+<section class="zsa-rc-section" id="zsa-rc-compare" aria-labelledby="zsa-rc-compare-title">
+<h2 id="zsa-rc-compare-title" tabindex="-1">2. Compare with the Big Ideas</h2>
+<p class="zsa-rc-hint">Open the lesson's Big Ideas section and read each one. Then mark how well your own words covered it. Answer honestly. A missed idea is the most useful thing you can find.</p>
+<p class="zsa-rc-open"><a id="zsa-rc-open" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the Big Ideas (opens in a new tab)</a><span id="zsa-rc-noopen">Go to your lesson page and find the Big Ideas section near the bottom.</span></p>
+<ul class="zsa-rc-ideas" id="zsa-rc-ideas"></ul>
+<div class="zsa-rc-actions">
+<button class="zsa-btn" type="button" id="zsa-rc-add">Add a Big Idea</button>
+<button class="zsa-btn" type="button" id="zsa-rc-remove">Remove the last one</button>
+</div>
+<p class="zsa-rc-hint">You can compare up to 6 Big Ideas.</p>
+<p class="zsa-panel zsa-rc-result" id="zsa-rc-result"></p>
+</section>
+
+<section class="zsa-rc-section" id="zsa-rc-fix" aria-labelledby="zsa-rc-fix-title">
+<h2 id="zsa-rc-fix-title">3. Fix it now</h2>
+<p class="zsa-rc-hint">In your own words, write what you missed. Fixing a gap right away helps it stick.</p>
+<div class="zsa-rc-field">
+<label for="zsa-rc-fixes">What I missed</label>
+<textarea id="zsa-rc-fixes" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+</div>
+<div class="zsa-rc-actions">
+<button class="zsa-btn zsa-btn--primary" type="button" id="zsa-rc-copy">Copy my writing</button>
+<button class="zsa-btn" type="button" id="zsa-rc-clear">Start over</button>
+</div>
+<p class="zsa-rc-hint" id="zsa-rc-copy-status" role="status" aria-live="polite"></p>
+<div class="zsa-rc-undo" id="zsa-rc-undo" hidden><p id="zsa-rc-undo-text"></p><button class="zsa-btn" type="button" id="zsa-rc-undo-button">Undo</button></div>
+</section>
+<p class="zsa-sr-only" id="zsa-rc-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="recall-check" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Cierra tus apuntes y escribe en dos minutos lo que recuerdas de una lección. Luego compara tus propias palabras con las ideas clave de la lección y corrige lo que se te olvidó. Nada de lo que escribes se guarda.">Close your notes and write what you remember from a lesson in two minutes. Then compare your own words with the lesson's Big Ideas and fix what you missed. Nothing you write is saved.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="strategy-next-day-notes"><a href="https://zornscience.org/teaching/classroom-strategies/next-day-notes/" data-zsa-es-href="https://zornscience.org/es/teaching/classroom-strategies/next-day-notes/" data-zsa-es="Apuntes del día siguiente">Next-Day Notes</a><span data-zsa-lesson-course data-zsa-es="Estrategias para el aula">Classroom Strategies</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><span>No account needed. Nothing you write leaves this page or is saved.</span><a href="../">All activities</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="zsa-back" id="zsa-rc-back" href="https://zornscience.org/" hidden>← Back to the lesson</a></footer>
+</main>
+</body>
+</html>

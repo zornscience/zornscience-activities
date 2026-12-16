@@ -3194,9 +3194,9 @@ for (const lang of ["en", "es"]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
-    expect(await cards.count()).toBe(108);
-    // Every card has exactly one language badge: 106 with Spanish, 2 without (the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(106);
+    expect(await cards.count()).toBe(109);
+    // Every card has exactly one language badge: 107 with Spanish, 2 without (the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(107);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(2);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";

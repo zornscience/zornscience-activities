@@ -323,6 +323,10 @@ module.exports = {
     en: "Decode Early Action, Early Decision, Regular, rolling and priority deadlines. See which are binding and what to do by when. Nothing is saved.",
     es: "Decodifica las fechas de Acción Temprana, Decisión Temprana, Regular y admisión continua. Mira cuáles son vinculantes y qué hacer y para cuándo. Nada se guarda."
   },
+  "recall-check": {
+    en: "A two minute Recall Check for the end of a lesson: write what you remember, compare it with the Big Ideas and fix what you missed. Nothing is saved.",
+    es: "Un repaso de dos minutos al final de la lección: escribe lo que recuerdas, compáralo con las ideas clave y corrige lo que se te olvidó. Nada se guarda."
+  },
   "test-policy-checker": {
     en: "See the ACT and SAT policy of every public four-year university for fall 2027 on a US map, with links to each school's own admissions page.",
     es: "Consulta en un mapa la política del ACT y el SAT de cada universidad pública de cuatro años para el otoño de 2027, con enlaces a cada universidad."

@@ -1,0 +1,41 @@
+/* Recall Check. Site colors: navy headings, sky panels, white background. Nothing here depends on color alone:
+   the timer shows its numbers and every Big Idea choice has its words. */
+.zsa-rc {max-width:900px; --rc-muted:#475569;}
+.zsa-rc .zsa-rc-tagline {font-size:clamp(1.1rem,1rem + .4vw,1.3rem); color:var(--zsa-navy); margin:0 0 12px;}
+.zsa-rc .zsa-rc-notice {margin:0 0 8px; color:var(--zsa-navy);}
+.zsa-rc-section {margin:32px 0 0;}
+.zsa-rc-section > h2 {font-size:clamp(1.5rem,1.3rem + .7vw,2rem); margin:0 0 12px;}
+.zsa-rc p {margin:0 0 10px;}
+.zsa-rc .zsa-rc-hint {font-size:var(--zsa-text-sm); color:var(--rc-muted); line-height:1.5;}
+.zsa-rc-actions {display:flex; flex-wrap:wrap; gap:12px; margin:0 0 12px;}
+
+/* Timer */
+.zsa-rc-timer {display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin:0 0 4px;}
+.zsa-rc-clockbox {border:2px solid var(--zsa-navy); border-radius:var(--zsa-radius-lg); padding:8px 20px; text-align:center; min-width:150px; background:white;}
+.zsa-rc .zsa-rc-clock-label {font-size:var(--zsa-text-sm); font-weight:600; color:var(--zsa-navy); margin:0; line-height:1.4;}
+.zsa-rc .zsa-rc-clock {font-size:2.5rem; font-weight:700; color:var(--zsa-navy); margin:0; line-height:1.2; font-variant-numeric:tabular-nums;}
+.zsa-rc-timer .zsa-rc-actions {margin:0;}
+
+/* Text boxes */
+.zsa-rc-field {display:flex; flex-direction:column; gap:4px; margin:8px 0 12px;}
+.zsa-rc-field label {font-size:var(--zsa-text-sm); font-weight:600; color:var(--zsa-navy);}
+.zsa-rc-field textarea {width:100%; box-sizing:border-box; border:1px solid var(--zsa-border-strong); border-radius:var(--zsa-radius); padding:12px; font:inherit; font-size:16px; line-height:1.5; color:var(--zsa-slate); background:white; resize:vertical; min-height:120px;}
+.zsa-rc-field textarea:focus {border-color:var(--zsa-blue); box-shadow:0 0 0 1px var(--zsa-blue);}
+.zsa-rc-field .zsa-rc-hint {margin:0;}
+
+/* Big Ideas */
+.zsa-rc-open a {display:inline-block; min-height:var(--zsa-tap); line-height:var(--zsa-tap); font-weight:600;}
+.zsa-rc-open [hidden] {display:none;}
+.zsa-rc-ideas {list-style:none; margin:12px 0; padding:0; display:grid; gap:12px;}
+.zsa-rc-set {border:1px solid var(--zsa-border); border-radius:var(--zsa-radius-lg); padding:8px 16px 12px; margin:0; min-width:0;}
+.zsa-rc-set legend {font-weight:600; color:var(--zsa-navy); padding:0 6px;}
+.zsa-rc-choices {display:flex; flex-wrap:wrap; gap:4px 20px;}
+.zsa-rc-choice {display:inline-flex; align-items:center; gap:8px; min-height:var(--zsa-tap); cursor:pointer; font-size:var(--zsa-text-sm);}
+.zsa-rc-choice input {width:22px; height:22px; margin:0; flex:none;}
+.zsa-rc .zsa-rc-result {margin:12px 0 0; color:var(--zsa-navy); font-weight:600;}
+
+/* Undo */
+.zsa-rc-undo {display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; border:1px solid var(--zsa-border); border-radius:var(--zsa-radius); padding:8px 16px; background:var(--zsa-sky);}
+.zsa-rc-undo[hidden] {display:none;}
+.zsa-rc-undo p {margin:0;}
+.zsa-rc-actions [disabled], .zsa-rc .zsa-btn:disabled {opacity:.55; cursor:default;}

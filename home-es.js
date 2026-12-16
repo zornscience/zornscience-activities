@@ -125,6 +125,7 @@
   "1,200 questions": "1,200 preguntas",
   "Lab tool": "Herramienta de laboratorio",
   "Your own data": "Tus propios datos",
+  "Your own writing": "Lo que tú escribes",
   // Atoms, ions and bonding
   "Atoms, ions and bonding": "Átomos, iones y enlaces",
   "Start with the periodic table, then predict ion charges and build Lewis structures.": "Empieza con la tabla periódica y luego predice las cargas de los iones y construye estructuras de Lewis.",
@@ -308,6 +309,9 @@
   "Learn a familiar scientific calculator keypad with fractions, powers, roots, trigonometry and six guided exercises. Build calculator confidence before test day.": "Aprende las teclas de una calculadora científica conocida con fracciones, potencias, raíces, trigonometría y seis ejercicios guiados. Gana confianza con la calculadora antes del día del examen.",
   "College planning": "Planeación universitaria",
   "Test Policy Checker": "Verificador de políticas de exámenes",
+  "Study skills": "Habilidades de estudio",
+  "Recall Check": "Recuerda lo aprendido",
+  "Close your notes and write what you remember in two minutes. Compare it with the Big Ideas and fix what you missed. Optional, and nothing is saved.": "Cierra tus apuntes y escribe en dos minutos lo que recuerdas. Compáralo con las ideas clave y corrige lo que se te olvidó. Es opcional y nada se guarda.",
   "Deadline Decoder": "Decodificador de fechas límite",
   "Pick Early Action, Early Decision, Regular, rolling or a priority deadline. See if it is binding and get a plan of what to do by when.": "Elige Acción Temprana, Decisión Temprana, Regular, admisión continua o una fecha límite de prioridad. Mira si es vinculante y obtén un plan de qué hacer y para cuándo.",
   "Sticker Price vs Your Price": "Precio de lista frente a tu precio",
