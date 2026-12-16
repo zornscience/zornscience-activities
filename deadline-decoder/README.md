@@ -1,6 +1,6 @@
 # Deadline Decoder
 
-Version: 1.0.0
+Version: 1.1.0
 
 Learn what Early Action, Restrictive Early Action, Early Decision, Early Decision II, Regular Decision, rolling admission and priority deadlines mean, which ones are binding, and what to do by when. For high school students (mainly AVID 11 and 12) and their families. English and Mexican Spanish (`?lang=es`).
 
@@ -18,7 +18,7 @@ Linked from zornscience.org: Students > After High School > Deadline Decoder (En
 ## The rules (model.js)
 
 - Binding: Early Decision and Early Decision II. Not binding: Early Action, Regular Decision, rolling admission and priority deadline. Not binding with limits: Restrictive Early Action (it limits applying early to other colleges).
-- Steps for one college: the application (or priority) deadline, the aid deadline, the decision date and the reply deadline, as typed. Two steps are our own advice and are marked Suggested: ask the counselor to send the transcript and ask for recommendation letters (21 days before the application deadline), and, for binding kinds, check the price and talk with the family (28 days before).
+- Steps for one college: the application (or priority) deadline, the aid deadline, the decision date and the reply deadline, as typed. Our own advice is marked Suggested: ask the counselor to send the transcript and ask for recommendation letters (21 days before the application deadline), and, for binding kinds, check the price and talk with the family (28 days before) and compare the aid award with the net price before replying (on the decision date, or 7 days before the reply deadline when there is no decision date).
 - The next deadline is the first typed (not suggested) date that is today or later.
 - Warnings for one college: decision date before the application deadline, reply deadline before the decision date (or before the application deadline when there is no decision date), and an application deadline that has passed.
 - Warnings across colleges: more than one Early Decision (or Early Decision II) college, Early Decision with Early Decision II (a second chance, use only if not admitted in the first round), and Restrictive Early Action together with another early kind.
@@ -45,4 +45,5 @@ Everything runs in the browser. Nothing is stored (no cookies or browser storage
 
 ## Changelog
 
+- 1.1.0: Early Decision affordability step. For Early Decision and Early Decision II, the plan adds a Suggested step to compare the aid award with the net price and ask about the college's release procedure (on the decision date, or 7 days before the reply deadline when there is no decision date), the guide and "Before you commit" list say to wait for the aid award, read your own college agreement and not count on being released, and the Spanish follows the Four-Year Colleges pages (Style Kit v1.143).
 - 1.0.0: First version.

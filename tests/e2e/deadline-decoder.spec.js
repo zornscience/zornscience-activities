@@ -42,7 +42,8 @@ test("the made-up example explains itself on first load", async ({page, problems
   expect(texts).toEqual(sorted);
   await expect(steps(page).first()).toHaveClass(/is-past/);
   await expect(steps(page).filter({hasText: "Suggested"}).first()).toBeVisible();
-  await expect(steps(page).filter({hasText: "Dec 15, 2026"}).locator(".zsa-dd-away")).toHaveText("in 7 days");
+  await expect(steps(page).filter({hasText: "Dec 15, 2026"}).locator(".zsa-dd-away")).toHaveText(["in 7 days", "in 7 days"]);
+  await expect(steps(page).filter({hasText: "Compare the aid award"})).toContainText("Suggested");
   await audit(page, "example");
 });
 
@@ -61,10 +62,11 @@ test("choosing a kind and typing dates changes the plan", async ({page, problems
   await fillDate(card, "Deadline to confirm and pay the deposit", "2027-01-30");
   await expect(page.locator("#zsa-dd-lead")).toHaveText("Next deadline: Maple University. Submit your application on Dec 20, 2026 (in 12 days).");
   // Suggested steps come 28 and 21 days before the application: Nov 22 and Nov 29 (both past).
-  await expect(steps(page)).toHaveCount(4);
+  await expect(steps(page)).toHaveCount(5);
   await expect(steps(page).nth(0)).toContainText("Nov 22, 2026");
   await expect(steps(page).nth(0)).toContainText("Check the price and talk with your family");
-  await expect(steps(page).nth(3)).toContainText("Confirm that you will enroll, pay the deposit and withdraw your other applications.");
+  await expect(steps(page).nth(3)).toContainText("Compare the aid award with your net price before you reply.");
+  await expect(steps(page).nth(4)).toContainText("Confirm that you will enroll, pay the deposit and withdraw your other applications.");
   // A not binding kind drops the price check and the deposit wording.
   await card.getByLabel("Kind of deadline").selectOption("regular");
   await expect(card.locator(".zsa-dd-badge")).toHaveText("Not binding");

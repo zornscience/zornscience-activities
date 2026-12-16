@@ -16,8 +16,8 @@
   };
   var TYPE_LIST = ["ea", "rea", "ed", "ed2", "regular", "rolling", "priority"];
   var FIELDS = ["apply", "aid", "hear", "reply"];
-  var MAX_ENTRIES = 6, PREP_DAYS = 21, CHECK_DAYS = 28;
-  var STEP_ORDER = {check: 0, prep: 1, apply: 2, aid: 3, hear: 4, reply: 5};
+  var MAX_ENTRIES = 6, PREP_DAYS = 21, CHECK_DAYS = 28, AFFORD_DAYS = 7;
+  var STEP_ORDER = {check: 0, prep: 1, apply: 2, aid: 3, hear: 4, afford: 5, reply: 6};
 
   // Whole days since 1970-01-01 for a civil date, and back. Integer arithmetic only, so no clock or time zone is used.
   function dayNumber(y, m, d) {
@@ -99,6 +99,9 @@
     if (d.aid) add("aid", d.aid, false);
     if (d.hear) add("hear", d.hear, false);
     if (d.reply) add("reply", d.reply, false);
+    // Binding kinds: the aid award comes with the decision, so the affordability check falls on the decision date (or
+    // AFFORD_DAYS before the reply deadline when no decision date was typed), before the student says yes.
+    if (type.kind === "binding" && (d.hear || d.reply)) add("afford", d.hear || addDays(d.reply, -AFFORD_DAYS), true);
     steps.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : STEP_ORDER[a.key] - STEP_ORDER[b.key]; });
     if (d.apply && d.hear && d.hear < d.apply) warnings.push({code: "hear-before-apply"});
     if (d.hear && d.reply && d.reply < d.hear) warnings.push({code: "reply-before-hear"});
@@ -142,7 +145,7 @@
     ];
   }
 
-  var model = {TYPES: TYPES, TYPE_LIST: TYPE_LIST, FIELDS: FIELDS, MAX_ENTRIES: MAX_ENTRIES, PREP_DAYS: PREP_DAYS, CHECK_DAYS: CHECK_DAYS,
+  var model = {TYPES: TYPES, TYPE_LIST: TYPE_LIST, FIELDS: FIELDS, MAX_ENTRIES: MAX_ENTRIES, PREP_DAYS: PREP_DAYS, CHECK_DAYS: CHECK_DAYS, AFFORD_DAYS: AFFORD_DAYS,
     parseDate: parseDate, daysBetween: daysBetween, addDays: addDays, formatDate: formatDate, when: when, blank: blank,
     plan: plan, summary: summary, example: example};
   if (typeof module === "object" && module.exports) module.exports = model;

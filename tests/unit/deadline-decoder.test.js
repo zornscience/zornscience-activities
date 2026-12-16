@@ -72,10 +72,14 @@ test("dd: a plan lists the steps in date order, with our own advice marked sugge
   const p = model.plan(entry("ed", {apply: "2026-11-01", aid: "2026-11-15", hear: "2026-12-15", reply: "2027-01-05"}), "2026-10-20");
   assert.deepEqual(p.steps.map((s) => [s.key, s.date, s.suggested, s.days]), [
     ["check", "2026-10-04", true, -16], ["prep", "2026-10-11", true, -9], ["apply", "2026-11-01", false, 12],
-    ["aid", "2026-11-15", false, 26], ["hear", "2026-12-15", false, 56], ["reply", "2027-01-05", false, 77]]);
+    ["aid", "2026-11-15", false, 26], ["hear", "2026-12-15", false, 56], ["afford", "2026-12-15", true, 56], ["reply", "2027-01-05", false, 77]]);
   assert.equal(p.kind, "binding");
   assert.deepEqual(p.warnings, []);
-  // A not binding kind has no price check step.
+  // Without a decision date, the affordability step falls 7 days before the reply deadline; with neither date there is none.
+  assert.deepEqual(model.plan(entry("ed2", {reply: "2027-01-05"}), "2026-10-20").steps.map((s) => [s.key, s.date]), [["afford", "2026-12-29"], ["reply", "2027-01-05"]]);
+  assert.deepEqual(model.plan(entry("ed", {apply: "2026-11-01"}), "2026-10-20").steps.map((s) => s.key), ["check", "prep", "apply"]);
+  // A not binding kind has no price check step and no affordability step.
+  assert.deepEqual(model.plan(entry("ea", {apply: "2026-11-15", hear: "2027-01-31", reply: "2027-05-01"}), "2026-10-20").steps.map((s) => s.key), ["prep", "apply", "hear", "reply"]);
   const q = model.plan(entry("ea", {apply: "2026-11-15"}), "2026-10-20");
   assert.deepEqual(q.steps.map((s) => s.key), ["prep", "apply"]);
   // No application date: only the dates that were typed.
@@ -109,7 +113,7 @@ test("dd: the merged timeline sorts by date, then by step, then by college, and 
     entry("ed", {apply: "2026-11-01", reply: "2027-01-05"}, "A"),
     entry("ea", {apply: "2026-11-01", reply: "2027-05-01"}, "B")];
   const s = model.summary(list, "2026-10-15");
-  assert.deepEqual(s.timeline.map((x) => x.entry + x.key), ["0check", "0prep", "1prep", "0apply", "1apply", "0reply", "1reply"]);
+  assert.deepEqual(s.timeline.map((x) => x.entry + x.key), ["0check", "0prep", "1prep", "0apply", "1apply", "0afford", "0reply", "1reply"]);
   // Today is Oct 15: the Oct 4 and Oct 11 suggestions are past, and the next real deadline is A's application on Nov 1.
   assert.equal(s.next.key, "apply");
   assert.equal(s.next.entry, 0);
@@ -191,7 +195,7 @@ test("dd: every string the page uses has Mexican Spanish, with the same placehol
   for (const m of js.matchAll(/\bt\("((?:[^"\\]|\\.)*)"/g)) used.add(JSON.parse('"' + m[1] + '"'));
   for (const m of js.matchAll(/:\s*"([A-Z][^"]+)"/g)) used.add(m[1]);
   for (const m of js.matchAll(/^\s+"[a-z-]+":\s*"([^"]+)"/gm)) used.add(m[1]);
-  for (const m of js.matchAll(/\n\s+(?:ea|rea|ed|ed2|regular|rolling|priority|check|prep|apply|aid|hear|reply):\s*"([^"]+)"/g)) used.add(m[1]);
+  for (const m of js.matchAll(/\n\s+(?:ea|rea|ed|ed2|regular|rolling|priority|check|prep|apply|aid|hear|afford|reply):\s*"([^"]+)"/g)) used.add(m[1]);
   for (const m of js.matchAll(/^\s+(?:ea|rea|ed|ed2|regular|rolling|priority): \["([^"]+)",\s*"([^"]+)"\]/gm)) { used.add(m[1]); used.add(m[2]); }
   for (const m of js.matchAll(/^\s+(?:ea|rea|ed|ed2|regular|rolling|priority): \["([^"]+)",$/gm)) used.add(m[1]);
   for (const m of js.matchAll(/^\s+"([^"]+)"\],?$/gm)) used.add(m[1]);
@@ -219,4 +223,8 @@ test("dd: Spanish for the Early Decision family follows the Style Kit and keeps 
   assert.match(es["Rolling admission"], /^Admisión continua/);
   assert.equal(es["Binding"], "Vinculante");
   assert.equal(es["Not binding"], "No vinculante");
+  // The Early Decision affordability step uses the Style Kit v1.143 wording from the Four-Year Colleges page.
+  const afford = es["Compare the aid award with your net price before you reply. If it is not enough, ask how the college's release procedure works and read your own college agreement."];
+  assert.match(afford, /procedimiento para liberarte del compromiso/);
+  assert.match(afford, /acuerdo de tu universidad/);
 });
