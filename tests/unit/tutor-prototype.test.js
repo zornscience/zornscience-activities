@@ -28,12 +28,14 @@ test("prototype on: tools, arithmetic, answer leaks, photo read-back, Socratic r
   assert.match(execFileSync("php", [RUN, "on"], {encoding: "utf8"}), /^OK \d+/);
 });
 
-test("the widget's config carries lessonContext only when the prototype is on", function () {
-  var off = execFileSync("php", [MARKUP, "http://127.0.0.1:4173"], {encoding: "utf8"});
-  var on = execFileSync("php", [MARKUP, "http://127.0.0.1:4173", "-", "-", "proto"], {encoding: "utf8"});
+test("the widget's config carries lessonContext when the Lesson context setting or the prototype is on, and only then", function () {
+  var off = execFileSync("php", [MARKUP, "http://127.0.0.1:4173", "-", "-", "-", "nolesson"], {encoding: "utf8"});
+  var def = execFileSync("php", [MARKUP, "http://127.0.0.1:4173"], {encoding: "utf8"});
+  var protoOnly = execFileSync("php", [MARKUP, "http://127.0.0.1:4173", "-", "-", "proto", "nolesson"], {encoding: "utf8"});
   assert.equal(off.indexOf("lessonContext"), -1);
-  assert.match(on, /&quot;lessonContext&quot;:true/);
-  assert.equal(on.replace(/,&quot;lessonContext&quot;:true/, ""), off, "nothing else in the markup changes");
+  assert.match(def, /&quot;lessonContext&quot;:true/);
+  assert.match(protoOnly, /&quot;lessonContext&quot;:true/);
+  assert.equal(def.replace(/,&quot;lessonContext&quot;:true/, ""), off.replace(/(<th[^>]*>Lesson context<\/th>)?/, ""), "nothing else in the markup changes");
 });
 
 test("molar_mass uses exactly the masses on the ZornScience Interactive Periodic Table", function () {
@@ -50,4 +52,8 @@ test("no em dash in the prototype or its tests", function () {
   for (var f of [PROTO, RUN, __filename, path.join(PLUGIN, "assets", "chat.js"), path.join(PLUGIN, "readme.txt")]) {
     assert.equal(fs.readFileSync(f, "utf8").indexOf("\u2014"), -1, f);
   }
+});
+
+test("lesson context (1.9.9), prototype off: a lesson link adds the page title note, bad paths are ignored, the link script adds only the page's own path", function () {
+  assert.match(execFileSync("php", [RUN, "lesson"], {encoding: "utf8"}), /^OK \d+/);
 });
