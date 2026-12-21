@@ -199,6 +199,10 @@ module.exports = {
     en: "Turn on hydrogen, helium, neon, mercury and sodium discharge tubes, read their line spectra and identify two unknown gases in this Chemistry virtual lab.",
     es: "Enciende tubos de descarga de hidrógeno, helio, neón, mercurio y sodio, lee sus espectros de líneas e identifica dos gases desconocidos."
   },
+  "fluid-flow-lab": {
+    en: "Time dye in a narrowing pipe, read standpipes and drain a tank to test continuity, Bernoulli's equation and Torricelli's theorem in this Physics virtual lab.",
+    es: "Mide el colorante en una tubería que se angosta, lee los tubos manométricos y vacía un tanque para probar continuidad, Bernoulli y Torricelli."
+  },
   "photoelectric-lab": {
     en: "Shine light on metal plates, find the threshold frequency of an unknown metal and the kinetic energy of its electrons in this Chemistry virtual lab.",
     es: "Haz brillar luz sobre placas de metal y encuentra la frecuencia umbral de un metal desconocido y la energía cinética de sus electrones."
