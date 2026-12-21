@@ -327,7 +327,12 @@
     {id:63, prefix:"WELC", slug:"work-energy-lab", setting:"Lab check", name:"Work and Energy Lab", maxItems:5,
       stats:[["spring", "Spring constant"], ["thermal", "Thermal energy"], ["friction", "Coefficient of kinetic friction"],
         ["power", "Motor X's power"], ["work", "Work done by the spring"]],
-      totals:[["spring"], ["thermal"], ["friction"], ["power"], ["work"]], items:[0, 1, 2, 3, 4]}
+      totals:[["spring"], ["thermal"], ["friction"], ["power"], ["work"]], items:[0, 1, 2, 3, 4]},
+    // The Circular Motion and Gravity Lab prefix is CGLC (circular motion and gravity plus LC; CLC is Collision Carts, and no other prefix starts with CG).
+    {id:64, prefix:"CGLC", slug:"circular-gravity-lab", setting:"Lab check", name:"Circular Motion and Gravity Lab", maxItems:5,
+      stats:[["puck", "Puck X's mass"], ["speed", "Speed at the top"], ["cart", "Cart X's mass"],
+        ["planet", "Planet X's mass"], ["kepler", "Period at twice the radius"]],
+      totals:[["puck"], ["speed"], ["cart"], ["planet"], ["kepler"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
