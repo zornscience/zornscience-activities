@@ -332,7 +332,12 @@
     {id:64, prefix:"CGLC", slug:"circular-gravity-lab", setting:"Lab check", name:"Circular Motion and Gravity Lab", maxItems:5,
       stats:[["puck", "Puck X's mass"], ["speed", "Speed at the top"], ["cart", "Cart X's mass"],
         ["planet", "Planet X's mass"], ["kepler", "Period at twice the radius"]],
-      totals:[["puck"], ["speed"], ["cart"], ["planet"], ["kepler"]], items:[0, 1, 2, 3, 4]}
+      totals:[["puck"], ["speed"], ["cart"], ["planet"], ["kepler"]], items:[0, 1, 2, 3, 4]},
+    // The Hardy-Weinberg Lab prefix is HWLC (Hardy-Weinberg plus LC; HLC and HFLC do not start it, and no other prefix starts with HW).
+    {id:65, prefix:"HWLC", slug:"hardy-weinberg-lab", setting:"Lab check", name:"Hardy-Weinberg Lab", maxItems:5,
+      stats:[["patchp", "Allele frequency in a new patch"], ["patchpink", "Expected pink plants"], ["garden", "Pink seedlings"],
+        ["chi", "Chi-square for Field C"], ["conclude", "Field C's conclusion"]],
+      totals:[["patchp"], ["patchpink"], ["garden"], ["chi"], ["conclude"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

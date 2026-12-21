@@ -4772,6 +4772,29 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
+
+Source check (December 21, 2026): Redalyc, a pollination study of Echeveria in Morelos (autopolinización, polinización cruzada, embolsado de flores); CICTAMEX (Estado de México) chirimoya pollination report on core.ac.uk (autopolinización); CONICET, a Prosopis breeding study (flores que se embolsaron para impedir la visita de polinizadores); Universidad de Guanajuato, Verano de la Ciencia germination manual (plántula, charola); hydroenv.com.mx (Mexican hydroponics supplier) germination guide and a Querétaro moringa nursery study (charola de germinación, plántulas); a Redalyc study of a protected area in Coahuila and a Spanish vegetation-methods text on core.ac.uk (parcelas de muestreo), and a UTN (Ecuador) quadrat protocol (cuadrantes); the NHGRI Spanish glossary on genome.gov and Khan Academy's Genética clásica in LibreTexts Español (un alelo de cada progenitor). Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Hardy-Weinberg Lab (title) | Laboratorio de Hardy-Weinberg | Style Kit section 5 title pattern; live lesson 7.5 (Equilibrio de Hardy-Weinberg) | |
+| self-pollination; pollinate itself | autopolinización; polinizarse a sí misma | Redalyc (Echeveria, Morelos), CICTAMEX chirimoya report, CONICET Prosopis study. Differed: autofecundación (used in genetics texts for selfing in general; autopolinización is the plant word in the Mexican pages) | |
+| seedling | plántula | Universidad de Guanajuato manual, hydroenv.com.mx guide, Querétaro moringa study. Differed: plantón (Spain, for a larger transplant) | |
+| seed packet | sobre de semillas | Plain wording used by Mexican seed sellers | limited check |
+| mesh bag (pollination bag) | bolsa de malla | CONICET (embolsaron); malla from the glossary (malla mosquitera). Differed: bolsa de polinización (technical catalogs) | limited check |
+| founders; founder plants | plantas fundadoras | efecto fundador in the glossary; plain wording | limited check |
+| patch (of the meadow) | parcela | Redalyc Coahuila inventory and core.ac.uk vegetation-methods text (parcelas de muestreo); cuadrante kept for the quadrat frame (UTN protocol and the glossary) | |
+| survey bar (the bar that sweeps the quadrat) | barra de conteo | Plain wording | limited check |
+| tally (counter) | contador | Plain wording | limited check |
+| Meadow X | Prado X | prado from the glossary; same label pattern as Metal X and Planeta X | |
+| gene pool | acervo génico | Live lesson 7.4. Differed: reservorio génico (an Argentine spreadsheet simulation and a UAB course page), pool génico (anglicism) | |
+| pink share (share of RW plants) | fracción de rosas | Plain wording; fracción as in the lesson's genotype fractions | limited check |
+| parent (of a seedling) | progenitor | NHGRI Spanish glossary (uno de cada progenitor) and Khan Academy Genética clásica in LibreTexts Español. Differed: padre (everyday word, also used in Punnett-square pages) | |
+| bead (in the gene-pool jar) | cuenta | Plain wording | limited check |
+
 ## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in circular-gravity-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: movimiento circular, aceleración centrípeta, fuerza centrípeta, periodo (never período), tensión, fuerza normal, peso, masa colgante, carrito, rampa, pista, fotocompuerta, sensor de rapidez, cronómetro, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 2.6, 2.9 and 6.6 of Physics 1 were read and their words come first: rizo (lesson 2.9, never lazo or bucle), fuerza gravitacional (lesson 2.6), órbita circular and satélite (lessons 2.9 and 6.6), and the gravity of the planet giving the centripetal force (la gravedad aporta la fuerza centrípeta, lesson 6.6).

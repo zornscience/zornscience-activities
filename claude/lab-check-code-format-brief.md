@@ -66,6 +66,7 @@ Ids 16 to 31 stay with the first-group briefs that already name them. Ids 16 to 
 | 62 | TQLC | Torque and Rotation Lab | built (torque-rotation-lab 1.0.0) |
 | 63 | WELC | Work and Energy Lab | built (work-energy-lab 1.0.0) |
 | 64 | CGLC | Circular Motion and Gravity Lab | built (circular-gravity-lab 1.0.0) |
+| 65 | HWLC | Hardy-Weinberg Lab | built (hardy-weinberg-lab 1.0.0) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 

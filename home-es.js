@@ -66,6 +66,9 @@
   "Feed the Yeast: Fermentation and Energy": "Alimenta a la levadura: fermentación y energía",
   "Feed yeast four foods and measure the gas in balloons. Fix an unfair setup, graph where more sugar stops helping, and zoom inside a yeast cell.": "Alimenta a la levadura con cuatro alimentos y mide el gas en globos. Corrige un montaje injusto, grafica dónde más azúcar deja de ayudar y observa el interior de una célula de levadura.",
   "Populations": "Poblaciones",
+  "Population genetics": "Genética de poblaciones",
+  "Hardy-Weinberg Lab": "Laboratorio de Hardy-Weinberg",
+  "Count red, pink and white flowers to find allele frequencies, watch a garden reach equilibrium, break one condition at a time and test three fields with chi-square.": "Cuenta flores rojas, rosas y blancas para encontrar las frecuencias alélicas, observa cómo un jardín llega al equilibrio, rompe una condición a la vez y pon a prueba tres campos con chi cuadrada.",
   "Open the Ladybug Quadrat Lab": "Abrir el laboratorio de muestreo de catarinas con cuadrantes",
   "Estimate hidden plant and fish populations with quadrats and mark and recapture. Compare sample sizes, random placement and sampling bias. A second tab uses ladybug quadrats to estimate a whole container.": "Estima poblaciones ocultas de plantas y peces con cuadrantes y captura y recaptura. Compara tamaños de muestra, colocación al azar y sesgo de muestreo. Una segunda pestaña usa cuadrantes con catarinas para estimar la población de un recipiente.",
   // Header and navigation
