@@ -312,7 +312,12 @@
     {id:60, prefix:"BELC", slug:"building-elements-lab", setting:"Lab check", name:"Building Elements Lab", maxItems:5,
       stats:[["isotope", "One more neutron"], ["hund", "Which rule is broken"], ["config", "The full configuration"],
         ["noble", "Noble gas notation"], ["exception", "Chromium's exception"]],
-      totals:[["isotope"], ["hund"], ["config"], ["noble"], ["exception"]], items:[0, 1, 2, 3, 4]}
+      totals:[["isotope"], ["hund"], ["config"], ["noble"], ["exception"]], items:[0, 1, 2, 3, 4]},
+    // The Fluid Flow Lab prefix is FFLC (fluid flow plus LC; FLC is the Faraday lab check, FLLC the Flame Test Lab).
+    {id:61, prefix:"FFLC", slug:"fluid-flow-lab", setting:"Lab check", name:"Fluid Flow Lab", maxItems:5,
+      stats:[["throat", "Speed in the narrow section"], ["pipex", "Size of Pipe X"], ["pressure", "Pressure difference"],
+        ["exit", "Exit speed from the tank"], ["slope", "Slope of the graph"]],
+      totals:[["throat"], ["pipex"], ["pressure"], ["exit"], ["slope"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

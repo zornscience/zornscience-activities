@@ -4772,6 +4772,27 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Fluid Flow Lab (fluid-flow-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in fluid-flow-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: gasto (volume flow rate, Q), ecuación de continuidad, ecuación de Bernoulli, teorema de Torricelli, fluido ideal, bomba, pendiente, línea de mejor ajuste, cronómetro, colorante, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 8.4 Los fluidos y las leyes de conservación was read and its words come first: tubería, sección angosta, rapidez, orificio, tanque.
+
+Source check (December 21, 2026): Universidad Veracruzana, Laboratorio de Termofluidos, prácticas 3 (Bernoulli) and N3 (tubo Venturi; tabla piezométrica, manómetros, bomba, banco hidráulico); Universidad de Guadalajara, Centro Universitario de los Lagos, manual FME-03 Bernoulli (tubo de Venturi, ocho tubos manométricos); Universidad Distrital (Colombia), Guía Teorema de Bernoulli (tubos manométricos, alturas piezométricas); UAEH, Principio de Bernoulli (tubo Venturi); UNAM FES Acatlán, Hidráulica de tuberías; Universidad Nacional de Colombia thesis on a fotocompuerta for PhysicsSensor and Universidad Autónoma del Caribe paper (fotocompuertas, fotopuertas); Pontificia Universidad Católica de Chile guide (fotocelda); Walmart México, Truper, Rotoplas and Home Depot México product pages (válvula de flotador, for tinacos); the Dlubal RWIND Spanish manual (partículas trazadoras, líneas de corriente). Items marked "limited check" rest on plain wording or one kind of source. The Mexican lab pages (uaa.mx, lagos.udg.mx) could not be opened from the build environment, so their wording was read from search results.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Fluid Flow Lab (title) | Laboratorio de flujo de fluidos | Style Kit section 5 title pattern | |
+| standpipe (open vertical tube that shows the pressure) | tubo manométrico | UdeG FME-03 (tubos manométricos); Universidad Distrital (tubos manométricos, alturas piezométricas). Differed: tubo piezométrico (Venezuelan article), tabla piezométrica (UV, for the board of tubes) | |
+| light gate (photogate) | fotocompuerta | Universidad Nacional de Colombia thesis; Universidad Autónoma del Caribe (fotocompuertas). Differed: fotocelda (PUC Chile), fotopuerta (same Caribe paper), sensor (IB Argentina). No Mexican page found | limited check |
+| speed gate (reads the jet's speed) | sensor de rapidez | Plain wording with the glossary's rapidez | limited check |
+| narrow section (of the pipe) | sección angosta | Live Spanish lesson 8.4 | |
+| wide pipe | tubería ancha | Live lesson (tubería); plain wording | |
+| jet (of water) | chorro | Universidad de Sonora and UIS teaching pages on Torricelli (chorro de agua) | |
+| float valve | válvula de flotador | Walmart México, Truper, Rotoplas, Home Depot México (válvula de flotador para tinaco) | |
+| tracer specks | partículas trazadoras | Dlubal RWIND Spanish manual; CONICET paper (trazador) | limited check |
+| dye (pulse of) | colorante (pulso de colorante) | Glossary colorante vegetal; plain wording | |
+| Pipe X (unknown narrow section) | Tubería X | Same pattern as Metal X; a label | |
+| slow motion | cámara lenta | Video Analysis Lab and Collision Carts | |
+
 ## Photoelectric Effect Lab (photoelectric-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
