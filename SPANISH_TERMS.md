@@ -4772,6 +4772,29 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Torque and Rotation Lab (torque-rotation-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
+
+Source check (December 21, 2026): Universidad Complutense de Madrid, práctica 26 (carrete, masa colgante, momento de inercia); Universitat de València, demostración 137 (husillo, masa colgante, cilindro macizo); UNAM, práctica 2 Equilibrio rotacional (punto de apoyo fijo o pivote, nivel de mano); Universidad de Salamanca repository (nivel de burbuja); OpenStax Física universitaria volumen 1, capítulo 11 (esfera hueca, rodar sin deslizar); an Overleaf Spanish article on moments of inertia (cilindro sólido, esfera hueca); Universidad de Cantabria, práctica Inercia (masas móviles); Universidad de Granada rolling applet (rodadura, aro, esfera); Universidad de Sonora lab manual (masa colgante). Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language university sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Torque and Rotation Lab (title) | Laboratorio de torca y rotación | Style Kit section 5 title pattern; glossary torca | |
+| pivot | pivote | Live lesson 5.5; UNAM práctica 2 (punto de apoyo fijo o pivote) | |
+| spool (on the rotor's axle) | carrete | UCM práctica 26. Differed: husillo (Universitat de València) | |
+| hanging mass | masa colgante | UCM práctica 26; Universitat de València demo 137; Universidad de Sonora manual. The glossary has peso colgante for the Atwood machine, where the force is meant | |
+| sliding masses (on the rotor's arm) | masas móviles | Universidad de Cantabria práctica Inercia. Differed: masas deslizantes (plain wording) | limited check |
+| hollow sphere | esfera hueca | OpenStax Física universitaria vol. 1, ch. 11; Overleaf article | |
+| solid cylinder | cilindro sólido | Overleaf article; same pattern as the live lesson's esfera sólida and disco sólido. Differed: cilindro macizo (Universitat de València) | |
+| bubble level | nivel de burbuja | Universidad de Salamanca repository. Differed: nivel de mano (UNAM práctica 2) | limited check |
+| stop (that the tipped stick rests on) | tope | Plain wording (mechanical stop) | limited check |
+| rotor | rotor | Same word in Spanish; plain wording | |
+| setup A, setup B | montaje A, montaje B | Plain wording for a lab arrangement | |
+| race (down the ramp) | carrera | Plain wording | |
+| sealed can (Object X) | lata sellada | Plain wording | |
+| Mass X, Object X | Masa X, Objeto X | Same pattern as Metal X and Tubería X; labels | |
+
 ## Fluid Flow Lab (fluid-flow-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in fluid-flow-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: gasto (volume flow rate, Q), ecuación de continuidad, ecuación de Bernoulli, teorema de Torricelli, fluido ideal, bomba, pendiente, línea de mejor ajuste, cronómetro, colorante, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 8.4 Los fluidos y las leyes de conservación was read and its words come first: tubería, sección angosta, rapidez, orificio, tanque.

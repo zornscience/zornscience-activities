@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Torque and Rotation Lab | ZornScience</title>
+<meta name="description" content="Balance a meter stick, spin a rotor with a falling mass and race rolling objects to test torque, τ = Iα and rolling energy in this Physics virtual lab." data-zsa-es="Equilibra una regla de un metro, gira un rotor con una masa que cae y haz rodar objetos para probar torca, τ = Iα y energía al rodar.">
+<link rel="canonical" href="https://activities.zornscience.org/torque-rotation-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/torque-rotation-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/torque-rotation-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/torque-rotation-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.0" defer></script>
+<script src="labcheck.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-tq" data-zsa-activity="torque-rotation-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Torque and Rotation Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Balance a meter stick on a pivot, spin a rotor with a falling mass and race rolling objects down a ramp.</p>
+<ol>
+<li>Part 1: Balance the meter stick to find Mass X, then move the pivot and find the mass of the stick itself.</li>
+<li>Part 2: Time a falling mass that spins a rotor, work out a, α and τ, and find the rotor's rotational inertia from a graph.</li>
+<li>Part 3: Race a solid sphere, a solid cylinder, a hoop and Object X, graph v² against h and find what Object X is.</li>
+<li>Part 4: Build a claim, evidence and reasoning for why the hoop reaches the bottom last.</li>
+<li>Copy your data into your worksheet.</li>
+</ol>
+<p>You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same Mass X and Object X.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-tq-back" data-zsa-chrome href="https://zornscience.org/science/physics-1/unit-5-torque-and-rotational-dynamics/5-5-rotational-equilibrium-and-newtons-first-law-in-rotational-form/">Back to the lesson</a>
+<div class="zsa-tq-runbar" id="zsa-tq-runbar"></div>
+<nav class="zsa-tq-tracknav" aria-label="Lab progress"><ol class="zsa-tq-track" id="zsa-tq-track"></ol></nav>
+<div class="zsa-tq-layout">
+<section class="zsa-tq-bench" id="zsa-tq-bench" aria-label="Lab bench"></section>
+<section class="zsa-tq-taskcard" id="zsa-tq-task" aria-labelledby="zsa-tq-task-title"></section>
+</div>
+<div class="zsa-tq-checkmount" id="zsa-tq-check"></div>
+<p class="zsa-sr-only" id="zsa-tq-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-tq-model"><summary>About this model</summary>
+<p>The meter stick is uniform, so its weight acts at its center, the 50 cm mark. The pivot has no friction, and g = 9.8 m/s², as on the lesson's equation sheet.</p>
+<p>Out of balance, the stick tips until it rests on a stop. On the screen it swings a little before it settles, so a change is easy to see.</p>
+<p>The rotor's axle and the pulley have no friction, and the string does not stretch. The timer reads the fall time with a small reading error, at most 0.5%, so the points scatter a little around the line.</p>
+<p>The objects roll without slipping and without rolling friction. The speed gate reads with a small error, at most 1%. The race plays at real speed.</p>
+<p>Each run comes from a run number (a seed), so the same run number always gives the same Mass X, meter stick, rotor and Object X.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="torque-rotation-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Equilibra una regla de un metro sobre un pivote para encontrar una masa desconocida y la masa de la propia regla. Haz girar un rotor con una masa que cae, grafica α contra τ para encontrar su inercia rotacional y pon a competir una esfera, un cilindro, un aro y una lata misteriosa en una rampa.">Balance a meter stick on a pivot to find an unknown mass and the stick's own mass. Spin a rotor with a falling mass, graph α against τ to find its rotational inertia, and race a sphere, a cylinder, a hoop and a mystery can down a ramp.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="p1-5.5"><a href="https://zornscience.org/science/physics-1/unit-5-torque-and-rotational-dynamics/5-5-rotational-equilibrium-and-newtons-first-law-in-rotational-form/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-5-torque-and-rotational-dynamics/5-5-rotational-equilibrium-and-newtons-first-law-in-rotational-form/" data-zsa-es="5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional">5.5 Rotational Equilibrium and Newton's First Law in Rotational Form</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li><li data-zsa-lesson="p1-5.4"><a href="https://zornscience.org/science/physics-1/unit-5-torque-and-rotational-dynamics/5-4-rotational-inertia/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-5-torque-and-rotational-dynamics/5-4-rotational-inertia/" data-zsa-es="5.4 Inercia rotacional">5.4 Rotational Inertia</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li><li data-zsa-lesson="p1-5.6"><a href="https://zornscience.org/science/physics-1/unit-5-torque-and-rotational-dynamics/5-6-newtons-second-law-in-rotational-form/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-5-torque-and-rotational-dynamics/5-6-newtons-second-law-in-rotational-form/" data-zsa-es="5.6 La segunda ley de Newton en forma rotacional">5.6 Newton's Second Law in Rotational Form</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li><li data-zsa-lesson="p1-6.5"><a href="https://zornscience.org/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-5-rolling/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-5-rolling/" data-zsa-es="6.5 Rodamiento">6.5 Rolling</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

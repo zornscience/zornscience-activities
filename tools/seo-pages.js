@@ -203,6 +203,10 @@ module.exports = {
     en: "Time dye in a narrowing pipe, read standpipes and drain a tank to test continuity, Bernoulli's equation and Torricelli's theorem in this Physics virtual lab.",
     es: "Mide el colorante en una tubería que se angosta, lee los tubos manométricos y vacía un tanque para probar continuidad, Bernoulli y Torricelli."
   },
+  "torque-rotation-lab": {
+    en: "Balance a meter stick, spin a rotor with a falling mass and race rolling objects to test torque, τ = Iα and rolling energy in this Physics virtual lab.",
+    es: "Equilibra una regla de un metro, gira un rotor con una masa que cae y haz rodar objetos para probar torca, τ = Iα y energía al rodar."
+  },
   "photoelectric-lab": {
     en: "Shine light on metal plates, find the threshold frequency of an unknown metal and the kinetic energy of its electrons in this Chemistry virtual lab.",
     es: "Haz brillar luz sobre placas de metal y encuentra la frecuencia umbral de un metal desconocido y la energía cinética de sus electrones."

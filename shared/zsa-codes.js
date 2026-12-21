@@ -317,7 +317,12 @@
     {id:61, prefix:"FFLC", slug:"fluid-flow-lab", setting:"Lab check", name:"Fluid Flow Lab", maxItems:5,
       stats:[["throat", "Speed in the narrow section"], ["pipex", "Size of Pipe X"], ["pressure", "Pressure difference"],
         ["exit", "Exit speed from the tank"], ["slope", "Slope of the graph"]],
-      totals:[["throat"], ["pipex"], ["pressure"], ["exit"], ["slope"]], items:[0, 1, 2, 3, 4]}
+      totals:[["throat"], ["pipex"], ["pressure"], ["exit"], ["slope"]], items:[0, 1, 2, 3, 4]},
+    // The Torque and Rotation Lab prefix is TQLC (torque plus LC; TLC is the titration lab check, TRLC its Redox mode).
+    {id:62, prefix:"TQLC", slug:"torque-rotation-lab", setting:"Lab check", name:"Torque and Rotation Lab", maxItems:5,
+      stats:[["massx", "Mass X"], ["stick", "Mass of the meter stick"], ["alpha", "Angular acceleration"],
+        ["inertia", "Rotational inertia"], ["objectx", "Identify Object X"]],
+      totals:[["massx"], ["stick"], ["alpha"], ["inertia"], ["objectx"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
