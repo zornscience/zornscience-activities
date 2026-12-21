@@ -322,7 +322,12 @@
     {id:62, prefix:"TQLC", slug:"torque-rotation-lab", setting:"Lab check", name:"Torque and Rotation Lab", maxItems:5,
       stats:[["massx", "Mass X"], ["stick", "Mass of the meter stick"], ["alpha", "Angular acceleration"],
         ["inertia", "Rotational inertia"], ["objectx", "Identify Object X"]],
-      totals:[["massx"], ["stick"], ["alpha"], ["inertia"], ["objectx"]], items:[0, 1, 2, 3, 4]}
+      totals:[["massx"], ["stick"], ["alpha"], ["inertia"], ["objectx"]], items:[0, 1, 2, 3, 4]},
+    // The Work and Energy Lab prefix is WELC (work and energy plus LC; no other prefix starts with WE).
+    {id:63, prefix:"WELC", slug:"work-energy-lab", setting:"Lab check", name:"Work and Energy Lab", maxItems:5,
+      stats:[["spring", "Spring constant"], ["thermal", "Thermal energy"], ["friction", "Coefficient of kinetic friction"],
+        ["power", "Motor X's power"], ["work", "Work done by the spring"]],
+      totals:[["spring"], ["thermal"], ["friction"], ["power"], ["work"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

@@ -4772,6 +4772,29 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Work and Energy Lab (work-energy-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in work-energy-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: energía cinética, trabajo, energía potencial gravitacional, energía potencial elástica, constante del resorte, energía térmica, energía mecánica, fricción cinética, potencia, gráfica de barras de energía, sistema, carrito, carga, cronómetro, fotocompuerta, sensor de rapidez, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 3.1 to 3.5 of Physics 1 were read and their words come first: trabajo externo and fricción cinética from lesson 3.4, and the subscript tér (ΔE_tér = f_k d in lesson 3.4). Coeficiente de fricción cinética follows the glossary's fricción cinética.
+
+Source check (December 21, 2026): Universidad Tecnológica de la Mixteca (UTM), práctica Fricción cinética (bloque de madera con gancho, fotopuerta); Pontificia Universidad Católica de Chile, guía Conservación de la energía (resorte, carro, riel; energía potencial de un resorte convertida en energía cinética); Currículum Nacional de Chile, 2.º medio OA 11 (carrito unido a un resorte, compresión); Universidad Michoacana, Laboratorio de Física II (riel, energía cinética y potencial); the Real Academia Española DLE (lija); Honeywell México, Cosmos (Mexican supplier directory), RS Components and Electrónica Embajadores catalogs (interruptor de fin de carrera, final de carrera); Acomee (Mexican Allen-Bradley catalog, interruptor de límite). Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Work and Energy Lab (title) | Laboratorio de trabajo y energía | Style Kit section 5 title pattern; live Unit 3 title (trabajo, energía) | |
+| spring launcher | lanzador de resorte | Live lesson 3.4 (resorte); PUC Chile guide (resorte, carro); Currículum Nacional de Chile (carrito unido a un resorte). Glossary resorte, never muelle | limited check |
+| push (how far the spring is pushed in), x | compresión, x | Currículum Nacional de Chile (compresión o estiramiento); live lesson 3.3 | |
+| sandpaper strip | tira de lija | DLE lija; plain wording. Differed: papel de lija (Spain and some catalogs); lija alone is the usual Mexican word | limited check |
+| block (that slides) | bloque | UTM práctica Fricción cinética (bloque de madera); live lesson 3.2 | |
+| marker (that shows the highest point) | marcador | Plain wording | limited check |
+| release height, H | altura de salida | Plain wording; matches salida in the Collision Carts and Fluid Flow labs | limited check |
+| smooth ramp; level track | rampa lisa; pista horizontal | Live lesson 6.5 (rampa); plain wording (lisa for frictionless surfaces, as in the Fluid Flow notes) | |
+| stop switch (at the top of the tower) | interruptor de fin de carrera (on the drawing, the short noun form Fin de carrera) | Honeywell México, Cosmos (México), RS Components, Electrónica Embajadores (interruptor de fin de carrera, final de carrera). Differed: interruptor de límite (Acomee, México; listed as a synonym by Electrónica Embajadores) | |
+| tower (that holds Motor X) | torre | Plain wording | limited check |
+| square (one unit of a bar chart) | cuadro | Plain wording, as in squared paper (papel cuadriculado) | limited check |
+| Motor X | Motor X | Same pattern as Metal X and Tubería X; a label | |
+| launch; slide; lift (bench names) | lanzamiento; deslizamiento; elevación | Plain wording | |
+| thermal energy (subscript) | ΔE_tér | Live lesson 3.4; glossary energía térmica | |
+
 ## Torque and Rotation Lab (torque-rotation-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
