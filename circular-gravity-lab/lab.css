@@ -1,0 +1,178 @@
+/* Circular Motion and Gravity Lab. Classes are zsa-cg-. Load after zsa-base.css and zsa-lab-a11y.css.
+   Three benches drawn as animated scenes: Puck X on an air table with velocity and net force arrows, Cart X going
+   around a vertical loop with weight and normal force arrows and live energy bars, and a satellite orbiting Planet X.
+   Part 4 shows four force pictures whose arrows appear when an answer is right. What a scene shows is also told in
+   words (its title and the readouts), the tables repeat every trial, graphs and arrows are labeled by symbol and
+   marker shape as well as color, and feedback has a check mark or a circle arrow and words, so nothing relies on
+   color, motion or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). Physics 1 purple. */
+.zsa-cg {--zsa-max-width:1240px; --cg-ink:#2e1065; --cg-bench:#ede9f7; --cg-line:#d4cce8; --cg-blue:#5b21b6; --cg-deep:#3b0764;
+  --cg-green:#166534; --cg-amber:#9a3412; background:#f3f0fa; color:#1e293b; font-size:17px;}
+body:has(.zsa-cg) {background:#f3f0fa;}
+.zsa-cg [hidden] {display:none!important;}
+.zsa-cg h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-cg h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-cg p {margin:8px 0;}
+.zsa-cg-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-cg .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-cg .zsa-btn--primary {background:var(--cg-blue); border-color:var(--cg-blue);}
+.zsa-cg .zsa-btn--primary:hover:not(:disabled) {background:var(--cg-deep);}
+.zsa-cg .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-cg-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-cg-small {font-size:15px; color:#475569;}
+.zsa-cg .zsa-cg-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--cg-blue); margin:0 0 2px;}
+
+/* Run bar: run number and a new run */
+.zsa-cg-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:linear-gradient(100deg,#ffffff 0%,#f6f2fd 100%); border:1px solid var(--cg-line); border-radius:14px; padding:12px 14px;}
+.zsa-cg-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-cg .zsa-cg-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--cg-ink); font-variant-numeric:tabular-nums;}
+.zsa-cg .zsa-cg-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-cg-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-cg .zsa-cg-confirm {margin:0; font-size:15px; font-weight:600; color:var(--cg-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: five parts, each a button (the parts can be opened in any order) */
+.zsa-cg-tracknav {margin:0 0 14px;}
+.zsa-cg-track {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-cg-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--cg-line); border-radius:12px; background:white; color:var(--cg-ink); font-size:15px; line-height:1.2;}
+.zsa-cg-trackstep:hover {border-color:#8b7bb3;}
+.zsa-cg-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-cg-trackstep[aria-current="step"] {background:var(--cg-ink); border-color:var(--cg-ink); color:white;}
+.zsa-cg-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-cg-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--cg-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-cg-trackdone .zsa-cg-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:760px) { .zsa-cg-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:480px) { .zsa-cg-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-cg-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-cg-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-cg-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:1020px) { .zsa-cg-layout {grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-cg-bench {min-width:0; background:var(--cg-bench); border:1px solid #c9bfe0; border-radius:16px; padding:14px; color:var(--cg-ink);}
+.zsa-cg .zsa-cg-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-cg-scenebox {display:grid; gap:10px; background:#170f30; border:1px solid #342659; border-radius:14px; padding:8px; color:#e2e8f0;
+  box-shadow:0 10px 26px #2e106533;}
+.zsa-cg-scene {display:block; width:100%; height:auto; border-radius:10px;}
+.zsa-cg-svgtiny {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-cg-svgsmall {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-cg-svglabel {font-size:16px; font-weight:650; font-family:var(--zsa-font);}
+.zsa-cg-lcd {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+.zsa-cg-lcdsmall {font-size:17px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+.zsa-cg-readouts {display:grid; gap:4px; padding:4px 8px;}
+.zsa-cg .zsa-cg-readout {margin:0; font-weight:600; font-size:16px; font-variant-numeric:tabular-nums; min-height:1.4em; color:#e2e8f0;}
+.zsa-cg-controls {display:grid; gap:6px; padding:8px 10px 10px; background:#221641; border-radius:10px;}
+.zsa-cg-controls .zsa-cg-row {margin:6px 0 0;}
+.zsa-cg-toggle {display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.zsa-cg .zsa-cg-legend {flex:1 1 100%; margin:4px 0 2px; font-weight:650; font-size:15px;}
+.zsa-cg-controls .zsa-cg-legend {color:#cbd5e1;}
+.zsa-cg .zsa-cg-togglebtn {min-width:56px; background:white; color:var(--cg-ink); border:2px solid #8b7bb3; font-variant-numeric:tabular-nums;}
+.zsa-cg .zsa-cg-togglebtn:hover:not(:disabled) {background:#f3eefc;}
+.zsa-cg .zsa-cg-togglebtn[aria-pressed="true"] {background:#a78bfa; border-color:#c4b5fd; color:#1e0b45; box-shadow:0 0 0 2px #170f30, 0 0 0 4px #a78bfa;}
+.zsa-cg .zsa-cg-xbtn {border-style:dashed;}
+.zsa-cg-controls .zsa-btn--primary {background:#7c3aed; border-color:#a78bfa;}
+.zsa-cg-graph .zsa-cg-togglebtn[aria-pressed="true"] {background:var(--cg-ink); border-color:var(--cg-ink); color:white; box-shadow:none;}
+
+/* Scene text: symbols under the energy bars, text on the light graph and chart panels */
+.zsa-cg-svgsym {font-size:15px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-cg-svgsymink {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-cg-svgsmallink {font-size:16px; font-weight:700; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-cg-svglabelink {font-size:17px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-cg-svgaxis {font-size:13px; font-weight:600; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-cg-svgtinyb {font-size:10px; font-weight:800; font-family:var(--zsa-font);}
+/* Slow motion toggle in the run bar */
+.zsa-cg .zsa-cg-slow[aria-pressed="true"] {background:var(--cg-ink); border-color:var(--cg-ink); color:white;}
+/* Part 4: the picture buttons */
+.zsa-cg-chartpick {display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
+.zsa-cg-taskcard .zsa-cg-togglebtn[aria-pressed="true"] {background:var(--cg-ink); border-color:var(--cg-ink); color:white; box-shadow:none;}
+.zsa-cg-svgruler {font-size:13px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-cg-tablenote {margin:4px 0 6px;}
+/* Graph legend: marker shape, name and the best-fit slope */
+.zsa-cg-legendlist {display:flex; flex-wrap:wrap; gap:6px 18px; list-style:none; margin:8px 0 0; padding:0; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-cg-legendlist li {display:inline-flex; align-items:center; gap:6px;}
+
+/* Tables */
+.zsa-cg-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--cg-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-cg-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-cg-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--cg-ink);}
+.zsa-cg-table th, .zsa-cg-table td {padding:6px 8px; border-top:1px solid var(--cg-line); text-align:left; vertical-align:middle;}
+.zsa-cg-table td.zsa-cg-num {white-space:nowrap;}
+.zsa-cg-table th[scope="row"] {font-weight:600;}
+.zsa-cg-table thead th {background:#f1ecfa; color:var(--cg-ink); font-size:14px; white-space:nowrap;}
+
+/* The graph */
+.zsa-cg-graph {margin:12px 0 0; padding:10px 12px; background:white; border:1px solid var(--cg-line); border-radius:12px;}
+.zsa-cg-plot {display:block; width:100%; max-width:620px; height:auto; margin:10px 0 0;}
+.zsa-cg-axis {font-size:14px; fill:#334155; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-cg-axislabel {font-size:15px; font-weight:650; fill:#2e1065; font-family:var(--zsa-font);}
+
+/* Task card */
+.zsa-cg-taskcard {background:white; border:1px solid var(--cg-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #2e10650f;}
+.zsa-cg-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-cg-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--cg-line); border-radius:12px; min-width:0;}
+.zsa-cg-choices legend {font-weight:650; color:var(--cg-ink); padding:0 4px;}
+.zsa-cg-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-cg-choice:hover {background:#f3eefc;}
+.zsa-cg-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--cg-blue);}
+.zsa-cg-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-cg-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-cg-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-cg-mark {font-weight:800;}
+.zsa-cg-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--cg-line);}
+.zsa-cg .zsa-cg-note {margin:4px 0; font-size:15px; color:#334155; min-height:1.3em;}
+.zsa-cg .zsa-cg-preset {background:white; color:var(--cg-ink); border:2px solid #8b7bb3;}
+.zsa-cg .zsa-cg-preset:hover:not(:disabled) {background:#f3eefc;}
+.zsa-cg-known {display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0; padding:8px 12px; list-style:none; background:#f1ecfa; border-radius:10px; font-variant-numeric:tabular-nums;}
+.zsa-cg-xcard {margin:16px 0 6px; padding:12px 14px; border:2px dashed #a491d6; border-radius:14px; background:linear-gradient(180deg,#f7f3fe 0%,#ffffff 70%);}
+
+/* Part 5: claim, evidence and reasoning builders (word banks from shared/zsa-labkit.js) */
+.zsa-cg-builder {margin:14px 0; padding:12px 14px; border:1px solid var(--cg-line); border-radius:14px; background:#f8fafc;}
+.zsa-cg-cer {margin:10px 0; padding:10px 12px; border:1px solid var(--cg-line); border-radius:12px; background:white;}
+.zsa-cg .zsa-cg-cer-head {margin:0 0 6px;}
+.zsa-cg-cer-tag {display:inline-block; padding:2px 10px; border-radius:999px; background:var(--cg-ink); color:white; font-size:14px; letter-spacing:.02em;}
+.zsa-cg .zsa-cg-sentence {font-size:17px; font-weight:600; color:var(--cg-ink); background:#f8fafc; border:2px dashed #b6c3d1; border-radius:10px; padding:8px 12px; font-variant-numeric:tabular-nums;}
+.zsa-cg-cer-mark {font-weight:800;}
+.zsa-cg-cer-mark--good {color:var(--cg-green);}
+.zsa-cg-cer-mark--retry {color:#c2410c;}
+.zsa-cg .zsa-cg-cer-note {font-size:15px; color:#7c2d12; background:#fff7ed; border-radius:8px; padding:6px 10px;}
+.zsa-cg-bank {border:0; margin:10px 0 0; padding:0; min-width:0;}
+.zsa-cg-bank legend {font-size:15px; font-weight:650; color:var(--cg-ink); padding:0; margin-bottom:6px;}
+.zsa-cg-chips {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-cg-chip {display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 12px; border:2px solid #cfd8e3; border-radius:999px; background:white; cursor:pointer; font-size:15px; line-height:1.25; font-variant-numeric:tabular-nums;}
+.zsa-cg-chip:hover {border-color:#8b7bb3;}
+.zsa-cg-chip:has(input:checked) {border-color:var(--cg-ink); background:#f1eafd; box-shadow:inset 0 0 0 1px var(--cg-ink);}
+.zsa-cg-chip input {width:18px; height:18px; flex:0 0 18px; margin:0; accent-color:var(--cg-ink);}
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-cg-data {margin-top:18px; padding:10px 12px; border:1px solid var(--cg-line); border-radius:12px; background:#f8fafc;}
+.zsa-cg-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-cg-datatable th, .zsa-cg-datatable td {padding:4px 6px; border-top:1px solid var(--cg-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-cg-datatable th {width:42%; color:var(--cg-ink);}
+.zsa-cg-copystatus {font-size:15px; color:var(--cg-green); min-height:1.4em;}
+
+/* Lab check (?check=1) */
+.zsa-cg-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-cg > .zsa-cg-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--cg-line); border-radius:12px;}
+.zsa-cg-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--cg-ink);}
+
+@media (max-width:480px) {
+  .zsa-cg {padding-left:10px; padding-right:10px;}
+  .zsa-cg-bench {padding:10px;}
+  .zsa-cg-scenebox {padding:4px;}
+  .zsa-cg-taskcard {padding:12px;}
+  .zsa-cg-table th, .zsa-cg-table td {padding:5px 5px;}
+  .zsa-cg-barside {margin-left:0;}
+  .zsa-cg .zsa-cg-togglebtn {min-width:52px; padding:8px 10px;}
+}
+/* On a phone the 760-wide scene is drawn at half size, so its words are set larger. */
+@media (max-width:640px) {
+  .zsa-cg-svgtiny {font-size:19px;}
+  .zsa-cg-svgsmall, .zsa-cg-svglabel {font-size:21px;}
+  .zsa-cg-lcdsmall {font-size:22px;}
+  .zsa-cg-lcd {font-size:26px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .zsa-cg * {transition:none!important; animation:none!important;}
+}
