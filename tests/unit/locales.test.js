@@ -25,11 +25,11 @@ const PUBLISHED_FLAGS = {
   "mitosis-lab": ["mitosis-lab/data.js", /FLAGS = Object\.freeze\(\{spanishToggle: true\}\)/]
 };
 
-test("the list covers the landing page: 113 cards, 111 with Spanish, 2 without", () => {
-  assert.equal(cards.length, 113);
-  assert.equal(new Set(cards).size, 113);
+test("the list covers the landing page: 114 cards, 112 with Spanish, 2 without", () => {
+  assert.equal(cards.length, 114);
+  assert.equal(new Set(cards).size, 114);
   Object.keys(locales.NOT_PUBLISHED).forEach(slug => assert.ok(cards.includes(slug), slug + " is on the landing page"));
-  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 111);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 112);
   assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 2);
 });
 
