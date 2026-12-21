@@ -1,0 +1,188 @@
+/* Work and Energy Lab. Classes are zsa-we-. Load after zsa-base.css and zsa-lab-a11y.css.
+   Three benches drawn as animated scenes with live energy bars: a spring launcher and a cart, a block on two ramps
+   with a sandpaper strip, and Motor X lifting a load beside a growing graph of U_g against time. Part 4 draws energy
+   bar charts with − and + buttons for each bar. What a scene shows is also told in words (its title and the
+   readouts), the tables repeat every trial, graphs and bars are labeled by symbol and marker shape as well as color,
+   and feedback has a check mark or a circle arrow and words, so nothing relies on color, motion or the picture alone.
+   Text contrast is at least 4.5:1 (checked by axe in the tests). Physics 1 purple. */
+.zsa-we {--zsa-max-width:1240px; --we-ink:#2e1065; --we-bench:#ede9f7; --we-line:#d4cce8; --we-blue:#5b21b6; --we-deep:#3b0764;
+  --we-green:#166534; --we-amber:#9a3412; background:#f3f0fa; color:#1e293b; font-size:17px;}
+body:has(.zsa-we) {background:#f3f0fa;}
+.zsa-we [hidden] {display:none!important;}
+.zsa-we h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-we h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-we p {margin:8px 0;}
+.zsa-we-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-we .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-we .zsa-btn--primary {background:var(--we-blue); border-color:var(--we-blue);}
+.zsa-we .zsa-btn--primary:hover:not(:disabled) {background:var(--we-deep);}
+.zsa-we .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-we-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-we-small {font-size:15px; color:#475569;}
+.zsa-we .zsa-we-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--we-blue); margin:0 0 2px;}
+
+/* Run bar: run number and a new run */
+.zsa-we-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:linear-gradient(100deg,#ffffff 0%,#f6f2fd 100%); border:1px solid var(--we-line); border-radius:14px; padding:12px 14px;}
+.zsa-we-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-we .zsa-we-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--we-ink); font-variant-numeric:tabular-nums;}
+.zsa-we .zsa-we-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-we-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-we .zsa-we-confirm {margin:0; font-size:15px; font-weight:600; color:var(--we-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: five parts, each a button (the parts can be opened in any order) */
+.zsa-we-tracknav {margin:0 0 14px;}
+.zsa-we-track {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-we-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--we-line); border-radius:12px; background:white; color:var(--we-ink); font-size:15px; line-height:1.2;}
+.zsa-we-trackstep:hover {border-color:#8b7bb3;}
+.zsa-we-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-we-trackstep[aria-current="step"] {background:var(--we-ink); border-color:var(--we-ink); color:white;}
+.zsa-we-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-we-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--we-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-we-trackdone .zsa-we-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:760px) { .zsa-we-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:480px) { .zsa-we-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-we-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-we-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-we-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:1020px) { .zsa-we-layout {grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-we-bench {min-width:0; background:var(--we-bench); border:1px solid #c9bfe0; border-radius:16px; padding:14px; color:var(--we-ink);}
+.zsa-we .zsa-we-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-we-scenebox {display:grid; gap:10px; background:#170f30; border:1px solid #342659; border-radius:14px; padding:8px; color:#e2e8f0;
+  box-shadow:0 10px 26px #2e106533;}
+.zsa-we-scene {display:block; width:100%; height:auto; border-radius:10px;}
+.zsa-we-svgtiny {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-we-svgsmall {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-we-svglabel {font-size:16px; font-weight:650; font-family:var(--zsa-font);}
+.zsa-we-lcd {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+.zsa-we-lcdsmall {font-size:17px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+.zsa-we-readouts {display:grid; gap:4px; padding:4px 8px;}
+.zsa-we .zsa-we-readout {margin:0; font-weight:600; font-size:16px; font-variant-numeric:tabular-nums; min-height:1.4em; color:#e2e8f0;}
+.zsa-we-controls {display:grid; gap:6px; padding:8px 10px 10px; background:#221641; border-radius:10px;}
+.zsa-we-controls .zsa-we-row {margin:6px 0 0;}
+.zsa-we-toggle {display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.zsa-we .zsa-we-legend {flex:1 1 100%; margin:4px 0 2px; font-weight:650; font-size:15px;}
+.zsa-we-controls .zsa-we-legend {color:#cbd5e1;}
+.zsa-we .zsa-we-togglebtn {min-width:56px; background:white; color:var(--we-ink); border:2px solid #8b7bb3; font-variant-numeric:tabular-nums;}
+.zsa-we .zsa-we-togglebtn:hover:not(:disabled) {background:#f3eefc;}
+.zsa-we .zsa-we-togglebtn[aria-pressed="true"] {background:#a78bfa; border-color:#c4b5fd; color:#1e0b45; box-shadow:0 0 0 2px #170f30, 0 0 0 4px #a78bfa;}
+.zsa-we .zsa-we-xbtn {border-style:dashed;}
+.zsa-we-controls .zsa-btn--primary {background:#7c3aed; border-color:#a78bfa;}
+.zsa-we-graph .zsa-we-togglebtn[aria-pressed="true"] {background:var(--we-ink); border-color:var(--we-ink); color:white; box-shadow:none;}
+
+/* Scene text: symbols under the energy bars, text on the light graph and chart panels */
+.zsa-we-svgsym {font-size:15px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-we-svgsymink {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-we-svgsmallink {font-size:16px; font-weight:700; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-we-svglabelink {font-size:17px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-we-svgaxis {font-size:13px; font-weight:600; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-we-svgtinyb {font-size:10px; font-weight:800; font-family:var(--zsa-font);}
+/* Slow motion toggle in the run bar */
+.zsa-we .zsa-we-slow[aria-pressed="true"] {background:var(--we-ink); border-color:var(--we-ink); color:white;}
+/* Part 4: the bar chart panel and its steppers */
+.zsa-we-chartbox {background:#e0e7ff; border-color:#a5b4fc;}
+.zsa-we-chart {border:1px solid #c7d2fe;}
+.zsa-we-barcontrols {background:#ffffff; color:var(--we-ink);}
+.zsa-we-barcontrols .zsa-we-legend {color:var(--we-ink);}
+.zsa-we-stepgrid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
+@media (max-width:560px) { .zsa-we-stepgrid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+.zsa-we-stepper {display:grid; grid-template-columns:48px 1fr 48px; grid-template-rows:auto auto; align-items:center; gap:2px 4px; padding:6px; border:1px solid var(--we-line); border-radius:10px; background:#f8fafc;}
+.zsa-we .zsa-we-stepname {grid-column:1 / -1; margin:0; text-align:center; font-weight:700; font-size:15px; color:var(--we-ink);}
+.zsa-we .zsa-we-stepbtn {min-width:48px; min-height:44px; padding:4px; font-size:22px; font-weight:700; background:white; color:var(--we-ink); border:2px solid #8b7bb3; justify-content:center;}
+.zsa-we-stepval {text-align:center; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--we-ink);}
+.zsa-we-chartpick {display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
+.zsa-we-taskcard .zsa-we-togglebtn[aria-pressed="true"] {background:var(--we-ink); border-color:var(--we-ink); color:white; box-shadow:none;}
+.zsa-we-svgruler {font-size:13px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-we-tablenote {margin:4px 0 6px;}
+/* Graph legend: marker shape, name and the best-fit slope */
+.zsa-we-legendlist {display:flex; flex-wrap:wrap; gap:6px 18px; list-style:none; margin:8px 0 0; padding:0; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-we-legendlist li {display:inline-flex; align-items:center; gap:6px;}
+
+/* Tables */
+.zsa-we-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--we-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-we-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-we-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--we-ink);}
+.zsa-we-table th, .zsa-we-table td {padding:6px 8px; border-top:1px solid var(--we-line); text-align:left; vertical-align:middle;}
+.zsa-we-table td.zsa-we-num {white-space:nowrap;}
+.zsa-we-table th[scope="row"] {font-weight:600;}
+.zsa-we-table thead th {background:#f1ecfa; color:var(--we-ink); font-size:14px; white-space:nowrap;}
+
+/* The graph */
+.zsa-we-graph {margin:12px 0 0; padding:10px 12px; background:white; border:1px solid var(--we-line); border-radius:12px;}
+.zsa-we-plot {display:block; width:100%; max-width:620px; height:auto; margin:10px 0 0;}
+.zsa-we-axis {font-size:14px; fill:#334155; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-we-axislabel {font-size:15px; font-weight:650; fill:#2e1065; font-family:var(--zsa-font);}
+
+/* Task card */
+.zsa-we-taskcard {background:white; border:1px solid var(--we-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #2e10650f;}
+.zsa-we-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-we-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--we-line); border-radius:12px; min-width:0;}
+.zsa-we-choices legend {font-weight:650; color:var(--we-ink); padding:0 4px;}
+.zsa-we-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-we-choice:hover {background:#f3eefc;}
+.zsa-we-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--we-blue);}
+.zsa-we-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-we-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-we-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-we-mark {font-weight:800;}
+.zsa-we-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--we-line);}
+.zsa-we .zsa-we-note {margin:4px 0; font-size:15px; color:#334155; min-height:1.3em;}
+.zsa-we .zsa-we-preset {background:white; color:var(--we-ink); border:2px solid #8b7bb3;}
+.zsa-we .zsa-we-preset:hover:not(:disabled) {background:#f3eefc;}
+.zsa-we-known {display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0; padding:8px 12px; list-style:none; background:#f1ecfa; border-radius:10px; font-variant-numeric:tabular-nums;}
+.zsa-we-xcard {margin:16px 0 6px; padding:12px 14px; border:2px dashed #a491d6; border-radius:14px; background:linear-gradient(180deg,#f7f3fe 0%,#ffffff 70%);}
+
+/* Part 4: claim, evidence and reasoning builders (word banks from shared/zsa-labkit.js) */
+.zsa-we-builder {margin:14px 0; padding:12px 14px; border:1px solid var(--we-line); border-radius:14px; background:#f8fafc;}
+.zsa-we-cer {margin:10px 0; padding:10px 12px; border:1px solid var(--we-line); border-radius:12px; background:white;}
+.zsa-we .zsa-we-cer-head {margin:0 0 6px;}
+.zsa-we-cer-tag {display:inline-block; padding:2px 10px; border-radius:999px; background:var(--we-ink); color:white; font-size:14px; letter-spacing:.02em;}
+.zsa-we .zsa-we-sentence {font-size:17px; font-weight:600; color:var(--we-ink); background:#f8fafc; border:2px dashed #b6c3d1; border-radius:10px; padding:8px 12px; font-variant-numeric:tabular-nums;}
+.zsa-we-cer-mark {font-weight:800;}
+.zsa-we-cer-mark--good {color:var(--we-green);}
+.zsa-we-cer-mark--retry {color:#c2410c;}
+.zsa-we .zsa-we-cer-note {font-size:15px; color:#7c2d12; background:#fff7ed; border-radius:8px; padding:6px 10px;}
+.zsa-we-bank {border:0; margin:10px 0 0; padding:0; min-width:0;}
+.zsa-we-bank legend {font-size:15px; font-weight:650; color:var(--we-ink); padding:0; margin-bottom:6px;}
+.zsa-we-chips {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-we-chip {display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 12px; border:2px solid #cfd8e3; border-radius:999px; background:white; cursor:pointer; font-size:15px; line-height:1.25; font-variant-numeric:tabular-nums;}
+.zsa-we-chip:hover {border-color:#8b7bb3;}
+.zsa-we-chip:has(input:checked) {border-color:var(--we-ink); background:#f1eafd; box-shadow:inset 0 0 0 1px var(--we-ink);}
+.zsa-we-chip input {width:18px; height:18px; flex:0 0 18px; margin:0; accent-color:var(--we-ink);}
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-we-data {margin-top:18px; padding:10px 12px; border:1px solid var(--we-line); border-radius:12px; background:#f8fafc;}
+.zsa-we-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-we-datatable th, .zsa-we-datatable td {padding:4px 6px; border-top:1px solid var(--we-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-we-datatable th {width:42%; color:var(--we-ink);}
+.zsa-we-copystatus {font-size:15px; color:var(--we-green); min-height:1.4em;}
+
+/* Lab check (?check=1) */
+.zsa-we-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-we > .zsa-we-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--we-line); border-radius:12px;}
+.zsa-we-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--we-ink);}
+
+@media (max-width:480px) {
+  .zsa-we {padding-left:10px; padding-right:10px;}
+  .zsa-we-bench {padding:10px;}
+  .zsa-we-scenebox {padding:4px;}
+  .zsa-we-taskcard {padding:12px;}
+  .zsa-we-table th, .zsa-we-table td {padding:5px 5px;}
+  .zsa-we-barside {margin-left:0;}
+  .zsa-we .zsa-we-togglebtn {min-width:52px; padding:8px 10px;}
+}
+/* On a phone the 760-wide scene is drawn at half size, so its words are set larger. */
+@media (max-width:640px) {
+  .zsa-we-svgtiny {font-size:19px;}
+  .zsa-we-svgsmall, .zsa-we-svglabel {font-size:21px;}
+  .zsa-we-lcdsmall {font-size:22px;}
+  .zsa-we-lcd {font-size:26px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .zsa-we * {transition:none!important; animation:none!important;}
+}
