@@ -1,5 +1,7 @@
 # Gas Laws Sandbox
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 sends the ZornScience links in the header and the footer to the Spanish home page (zornscience.org/es/) when the lab is in Spanish. The lab itself is unchanged.
 
 Version 1.2.1 stops the particle animation loop when it has nothing to do. Before, it redrew the chamber and every particle 60 times a second even while paused. Now the loop runs only while the particles move and the chamber is in view: when paused, the still picture is drawn when something changes (a control, the language, a resize), and when the chamber is scrolled fully out of view nothing is drawn until it is back. The canvas and its context are looked up once, and expired wall flashes are removed in place. Measured at a 4x CPU slowdown, paused or off screen main thread work drops from about 145 ms per second to almost none. The model, readouts, graph, Lab check and completion code are unchanged.
 

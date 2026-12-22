@@ -189,7 +189,7 @@ module.exports = {
   },
   "flame-test-lab": {
     en: "Explore the flame colors of eight metal salts and a mystery sample in the ZornScience virtual flame test lab, then identify the unknown metal.",
-    es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de llama e identifica el metal."
+    es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de la llama e identifica el metal."
   },
   "free-energy-lab": {
     en: "Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.",

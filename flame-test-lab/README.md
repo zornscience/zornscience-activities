@@ -1,6 +1,8 @@
 # Virtual Flame Test Lab
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 says "prueba de la llama" in Spanish, the Style Kit glossary term, instead of "prueba de llama" (title, About text and the Explain card). Nothing else changed.
 
 Version 1.2.1 removes a second Inter `@font-face` rule from `lab.css`. It had no `font-display`, so it overrode the shared rule in `shared/zsa-base.css` for regular-weight text and the browser could hide that text for up to 3 seconds while the font loaded. The shared rule (same font file, `font-display: swap`) now applies everywhere; screenshots are identical.
 

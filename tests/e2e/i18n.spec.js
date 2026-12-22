@@ -56,7 +56,7 @@ const labs = {
   "equilibrium-thermo-lab":"Selección de un laboratorio de química",
   "equipotential-lab":"Líneas equipotenciales y mapeo de campos eléctricos",
   "faraday-lab":"Ley de Faraday · Caída del imán",
-  "flame-test-lab":"Laboratorio virtual de prueba de llama",
+  "flame-test-lab":"Laboratorio virtual de prueba de la llama",
   "gas-discharge-lab":"Laboratorio de tubos de descarga",
   "photoelectric-lab":"Laboratorio del efecto fotoeléctrico",
   "fluid-flow-lab":"Laboratorio de flujo de fluidos",
@@ -503,7 +503,7 @@ test("flame-test-lab opens in Mexican Spanish and translates every state", async
   page.on("pageerror", e => errors.push(e.message));
   await page.goto("/flame-test-lab/?lang=es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
-  await expect(page).toHaveTitle("Laboratorio virtual de prueba de llama | ZornScience");
+  await expect(page).toHaveTitle("Laboratorio virtual de prueba de la llama | ZornScience");
   await expect(page.getByRole("link", {name:"ES Español", exact:true})).toHaveAttribute("aria-current", "true");
   await noEnglish(page);
   await expect(page.locator("#observation")).toHaveText("Una llama azul y limpia. ¿Todo listo para explorar?");
@@ -531,7 +531,7 @@ test("flame-test-lab opens in Mexican Spanish and translates every state", async
   await page.getByRole("button", {name:"Cerrar instrucciones"}).click();
   await page.getByRole("button", {name:"Compartir actividad"}).click();
   await expect(page.locator("#zsa-th-share-url")).toHaveValue("https://activities.zornscience.org/flame-test-lab/?lang=es");
-  await expect(page.locator("#zsa-th-share-email")).toHaveAttribute("href", /Laboratorio%20virtual%20de%20prueba%20de%20llama%20%7C%20ZornScience.*lang%3Des/);
+  await expect(page.locator("#zsa-th-share-email")).toHaveAttribute("href", /Laboratorio%20virtual%20de%20prueba%20de%20la%20llama%20%7C%20ZornScience.*lang%3Des/);
   await noEnglish(page);
   expect(errors).toEqual([]);
 });

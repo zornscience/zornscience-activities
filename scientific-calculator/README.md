@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.10
+Version: 1.2.11
+
+Version 1.2.11 fixes four results. A sum that overflows (10^400+1) shows DOMAIN / OVERFLOW instead of 0. sin, cos and tan count an angle as exact (sin 180° = 0, tan 90° undefined) only to within floating-point rounding, so tan(89.9999999999°) is a large number instead of DOMAIN and sin(180.0000000001°) is a tiny number instead of 0. ►DMS rounds the seconds before splitting, so 12.99999999999 reads 13°0′0″ instead of 12°59′60″. ENG display works from the E form, so 5E-324 reads 4.940656458e-324 instead of Infinitye-324. The header ZornScience link goes to the Spanish home in Spanish.
 
 Version 1.2.10 makes the keyboard shortcuts work only while the calculator has focus, so outside it the arrow keys scroll the page and typing changes nothing (WCAG 2.1.4). A click or tap anywhere on the calculator, Tab to one of its keys, or fullscreen gives it focus; a press on a key still leaves Enter as the calculator's ENTER. Starting a guided exercise no longer animates the scroll when the device asks for reduced motion.
 
