@@ -68,6 +68,8 @@
   "Populations": "Poblaciones",
   "Population genetics": "Genética de poblaciones",
   "Hardy-Weinberg Lab": "Laboratorio de Hardy-Weinberg",
+  "Water Potential and Transpiration Lab": "Laboratorio de potencial hídrico y transpiración",
+  "Weigh dialysis bags in sucrose and salt, count plasmolyzed onion cells, time a transpiring shoot with a fan, a lamp or a plastic bag and count stomata on both sides of a leaf.": "Pesa bolsas de diálisis en sacarosa y sal, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama con un ventilador, una lámpara o una bolsa de plástico y cuenta los estomas de las dos caras de una hoja.",
   "Count red, pink and white flowers to find allele frequencies, watch a garden reach equilibrium, break one condition at a time and test three fields with chi-square.": "Cuenta flores rojas, rosas y blancas para encontrar las frecuencias alélicas, observa cómo un jardín llega al equilibrio, rompe una condición a la vez y pon a prueba tres campos con chi cuadrada.",
   "Open the Ladybug Quadrat Lab": "Abrir el laboratorio de muestreo de catarinas con cuadrantes",
   "Estimate hidden plant and fish populations with quadrats and mark and recapture. Compare sample sizes, random placement and sampling bias. A second tab uses ladybug quadrats to estimate a whole container.": "Estima poblaciones ocultas de plantas y peces con cuadrantes y captura y recaptura. Compara tamaños de muestra, colocación al azar y sesgo de muestreo. Una segunda pestaña usa cuadrantes con catarinas para estimar la población de un recipiente.",
