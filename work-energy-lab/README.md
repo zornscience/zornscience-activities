@@ -1,6 +1,6 @@
 # Work and Energy Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Physics 1 virtual lab for Unit 3 (Work, Energy and Power), 3.4 Conservation of Energy, also listed under 3.1 Translational Kinetic Energy, 3.2 Work, 3.3 Potential Energy and 3.5 Power. Three animated benches, each with live energy bars. A spring launcher pushes a cart along a level track past a speed gate; students find the cart's kinetic energy and the spring constant, then find k again from the slope of v² against x². A 0.500 kg block slides down a smooth ramp, across a strip of sandpaper and up a second ramp, and a marker shows how high it climbs; students find the thermal energy, the friction force and its work, then μ from the slope of h against d. Motor X lifts loads past two light gates on a tower while a graph of U_g against time grows; students find the speed and the power, then Motor X's power from the slope of v against 1/m. Then four energy bar charts (the launch with two different systems, the hill run and the lift) and a claim, evidence and reasoning builder on why the block does not climb back to its starting height. Master To Do row 244, candidate 2 (work and energy lab).
 
@@ -75,4 +75,5 @@ Back to the lesson goes to 3.4 Conservation of Energy, or its `/es/` twin in Spa
 
 ## Changelog
 
+- 1.0.1: Display fixes: the hill height label, the timer and graph on the lift bench, the bar chart balance line, and the Lab check power question now agree with the lab (5.00 W). The README says up to 15 launch trials, as the code does.
 - 1.0.0: First version. A spring launcher with K, k and the slope of v² against x², a block sliding over sandpaper with ΔE_th, f, friction's work and μ from the slope of h against d, Motor X lifting loads with v, P and the slope of v against 1/m, four energy bar charts with a choice of system, the claim, evidence and reasoning builder, Copy my data, the Lab check (WELC); English and Mexican Spanish.
