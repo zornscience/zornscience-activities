@@ -4772,6 +4772,31 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Water Potential and Transpiration Lab (water-potential-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in water-potential-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: vaso de precipitados, balanza, portaobjetos, campo visual (as in the Virtual Microscope lab), microscopio, sacarosa, solución (never disolución for a solution), unidad fórmula, células guardianas, xilema, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 2.7 of AP® Biology was read and its words come first: potencial hídrico, potencial osmótico for ΨS, potencial de presión for ΨP, bares, constante de ionización, turgente and plasmólisis; transpiración and estomas as in the live Unit 2 and Unit 8 lessons.
+
+Source check (December 21, 2026): LibreTexts Español, Observación de ósmosis, and a Universidad Politécnica de Cartagena (UPCT) osmosis practice (tubo de diálisis); EcuRed, Estoma, the Universidad de Vigo plant atlas (Atlas de histología vegetal y animal) and Kiddle Spanish (células oclusivas); Spanish Wikipedia, Potómetro, and a Spanish translation of a WJEC transpiration practical (potómetro, vaselina, burbuja); Revista Fitotecnia Mexicana and Redalyc stomata studies, and a US patent in Spanish (impresión con esmalte de uñas transparente, densidad estomática en estomas/mm², área foliar); Universidad Nacional de La Plata (UNLP) plasmolysis practice (cebolla morada, antocianinas en la vacuola, plasmólisis); mclibre, Xunta de Galicia and Universidad Autónoma de Chiapas plasmolysis pages (célula plasmolizada, turgente, flácida); the Real Academia Española dictionary (vaselina, envés, haz). Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Water Potential and Transpiration Lab (title) | Laboratorio de potencial hídrico y transpiración | Style Kit section 5 title pattern; live lesson 2.7 (potencial hídrico) | |
+| dialysis tubing; dialysis bag | tubo de diálisis; bolsa de diálisis | LibreTexts Español (Observación de ósmosis), UPCT practice; bolsa de diálisis in translated school lab handouts. Differed: membrana de diálisis (catalogs) | |
+| potometer | potómetro | Spanish Wikipedia, WJEC practical in Spanish; a Portuguese source uses the same pipette setup | |
+| petroleum jelly | vaselina | RAE dictionary, WJEC practical in Spanish. Differed: petrolato (pharmacy and catalog name) | |
+| clear nail polish; leaf peel (nail polish impression) | esmalte de uñas transparente; impresión | Revista Fitotecnia Mexicana, Redalyc stomata studies, US patent in Spanish. Differed: esmalte incoloro (some university guides); réplica (research papers) | |
+| stomatal density (stomata per mm²) | densidad estomática (estomas por mm²) | Revista Fitotecnia Mexicana, Redalyc stomata studies | |
+| guard cells | células guardianas | Style Kit glossary (as on the live Biology lesson 6.10), kept for consistency. Differed: células oclusivas (EcuRed, Estoma; Universidad de Vigo atlas; Kiddle), células guarda (a translated UK guide) | |
+| red onion | cebolla morada | UNLP plasmolysis practice (antocianinas en la vacuola); the usual Mexican name. Differed: cebolla roja (Spain) | |
+| plasmolyzed; firm (turgid); limp (flaccid) | plasmolizada; turgente; flácida | Live lesson 2.7 (turgente, plasmólisis); UNLP, mclibre, Xunta de Galicia, Universidad Autónoma de Chiapas | |
+| lower surface; upper surface (of a leaf) | envés (cara inferior); haz (cara superior) | RAE dictionary; standard botany usage. The lab adds the plain words in parentheses on the buttons | limited check |
+| leaf area | área foliar | Revista Fitotecnia Mexicana, Redalyc studies | |
+| cell sap | savia celular | Plain botany wording; UNLP practice (contenido de la vacuola) | limited check |
+| fan; lamp; plastic bag | ventilador; lámpara; bolsa de plástico | Plain wording; WJEC practical in Spanish (ventilador) | limited check |
+| bubble (in the pipette); pipette reading | burbuja; lectura de la pipeta | WJEC practical in Spanish; plain wording | limited check |
+| shoot (leafy shoot) | rama con hojas | Plain wording used in the potometer pages | limited check |
+| net movement of water | movimiento neto de agua | Live lesson 2.7 wording (movimiento neto) | |
+
 ## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
