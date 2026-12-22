@@ -186,6 +186,7 @@
     if (run.halfAt !== null && !halfTold) {
       halfTold = true;
       announce(t("Half of A has reacted at {t} s.", {t: fmt(run.halfAt, 1)}));
+      showStatus();
     }
     if (run.doneAt !== null) {
       playing = false;
@@ -266,14 +267,19 @@
     put("pct-value", r.collisions ? M.percent(r.successes / r.collisions) : t("none yet"));
     put("rate-value", fmt(r.rate, 3) + " M/s");
   }
-  function show() {
-    $("play").textContent = playing ? t("Pause") : t("Play");
+  // The line under the buttons. It keeps the time when half of A had reacted, running or paused, because the
+  // worksheet asks for it.
+  function showStatus() {
     var status;
     if (run.doneAt !== null) status = run.nA === 0 ? t("All of A has reacted at {t} s. Press Play for a new run.", {t: fmt(run.doneAt, 1)}) : t("The run stopped at 10 minutes. Press Play for a new run.");
     else if (playing) status = run.halfAt !== null ? t("Running. Half of A had reacted at {t} s.", {t: fmt(run.halfAt, 1)}) : t("Running.");
     else if (reduceMotion && run.t === 0) status = t("Paused because your device asks for less motion. Press Play to run.");
-    else status = t("Paused.");
+    else status = t("Paused.") + (run.halfAt !== null ? " " + t("Half of A had reacted at {t} s.", {t: fmt(run.halfAt, 1)}) : "");
     $("status").textContent = status;
+  }
+  function show() {
+    $("play").textContent = playing ? t("Pause") : t("Play");
+    showStatus();
     drawBox();
     describeBox();
     showReadouts();
