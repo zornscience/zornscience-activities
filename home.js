@@ -35,7 +35,7 @@
       var cut = href.indexOf("#"), path = cut < 0 ? href : href.slice(0, cut);
       a.setAttribute("href", path + (path.indexOf("?") >= 0 ? "&" : "?") + "lang=es" + (cut < 0 ? "" : href.slice(cut)));
     });
-    if (spanish && failed) { fallback(); show(); return; }
+    if (spanish && failed) { fallback(); find(false); show(); return; }
     if (spanish) root.querySelectorAll(".zsa-home-card").forEach(function (card) {
       if (status(card) === "es") return;
       // This activity opens in English. The words " (en inglés)" are inside the link, so they are read before the
@@ -46,7 +46,66 @@
       note.textContent = " (en inglés)";
       a.appendChild(note);
     });
+    find(spanish);
     show();
+  }
+  // Search and "Pick your class": the controls are in index.html, hidden until this script is running, so a page
+  // without scripts never shows controls that do nothing. Matching ignores case and accents and runs on the words as
+  // shown, so a Spanish page is searched in Spanish. Nothing is saved.
+  //   Classes come from each card's section; the AP Chemistry unit practice in Test prep also counts as Chemistry,
+  //   and the lab graphing tool belongs to every science class.
+  // Card pictures: tools/build-home.js leaves each address in data-src. Offline the cards show no pictures (a picture
+  // is stored only with its own activity, and a failed request would be an error), and a picture that fails to load
+  // is taken out, so a card never shows an empty frame.
+  function pictures() {
+    if (navigator.onLine === false) return;
+    root.querySelectorAll("img.zsa-home-thumb[data-src]").forEach(function (img) {
+      img.addEventListener("error", function () { img.remove(); });
+      img.src = img.getAttribute("data-src");
+      img.removeAttribute("data-src");
+    });
+  }
+  pictures();
+  var CLASSES = {chemistry: ["chemistry"], reactions: ["chemistry"], labs: ["chemistry"], biology: ["biology"], physics: ["physics"],
+    "test-prep": ["test-prep"], "quantitative-skills": ["math"], "lab-tools": ["chemistry", "biology", "physics"]};
+  function plain(text) { return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function find(spanish) {
+    var box = root.querySelector(".zsa-home-find");
+    var search = document.getElementById("zsa-home-search"), pick = document.getElementById("zsa-home-class");
+    var results = root.querySelector(".zsa-home-results"), none = root.querySelector(".zsa-home-none");
+    if (!box || !search || !pick || box.getAttribute("data-ready")) return;
+    box.setAttribute("data-ready", "");
+    var sections = Array.from(root.querySelectorAll(".zsa-home-section"));
+    var cards = [];
+    sections.forEach(function (section) {
+      section.querySelectorAll(".zsa-home-card").forEach(function (card) {
+        var link = card.querySelector("h3 a"), href = link ? link.getAttribute("href") : "";
+        var classes = (CLASSES[section.id] || []).slice();
+        if (/^apchem-/.test(href) && classes.indexOf("chemistry") < 0) classes.push("chemistry");
+        cards.push({card: card, section: section, classes: classes, text: plain(card.textContent)});
+      });
+    });
+    var chips = Array.from(root.querySelectorAll(".zsa-home-nav li"));
+    function run() {
+      var words = plain(search.value).split(/\s+/).filter(Boolean), cls = pick.value, shown = 0, filtered = !!(words.length || cls);
+      var open = {};
+      cards.forEach(function (c) {
+        var ok = (!cls || c.classes.indexOf(cls) >= 0) && words.every(function (w) { return c.text.indexOf(w) >= 0; });
+        c.card.hidden = !ok;
+        if (ok) { shown++; open[c.section.id] = true; }
+      });
+      sections.forEach(function (section) { section.hidden = !open[section.id]; });
+      chips.forEach(function (li) { var a = li.querySelector("a"); li.hidden = !open[(a.getAttribute("href") || "").slice(1)]; });
+      none.hidden = shown > 0;
+      results.textContent = !filtered ? "" : spanish ? (shown === 1 ? "1 actividad" : shown + " actividades")
+        : (shown === 1 ? "1 activity" : shown + " activities");
+    }
+    var timer = 0;
+    search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 150); });
+    search.addEventListener("search", run);
+    pick.addEventListener("change", run);
+    box.hidden = false;
+    run();
   }
   // The words are English, so the page says so (a screen reader would otherwise read them with a Spanish voice), with a
   // short Spanish notice that says why. The activity links keep lang=es, so each one still opens in Spanish.

@@ -121,7 +121,8 @@ test("page uses Unit 1 markup and shared assets without local engine files", () 
   assert.match(html, /data-zsa-activity="apchem-unit4-practice" data-zsa-practice="zsa-u4"/);
   const scripts = [...html.matchAll(/<script src="([^?]+)[^"]*" defer>/g)].map(m => m[1]);
   assert.deepEqual(scripts, ["../shared/zsa-embed.js", "../shared/zsa-i18n.js", "data.js", "../shared/zsa-practice-model.js", "../shared/zsa-practice.js", "../shared/zsa-header.js", "../shared/zsa-offline.js"]);
-  assert.deepEqual(fs.readdirSync("apchem-unit4-practice").sort(), ["README.md","TESTING.md","data.js","diagrams.css","index.html"]);
+  // thumb.webp is the landing page picture (tools/build-thumbs.js), not part of the page.
+  assert.deepEqual(fs.readdirSync("apchem-unit4-practice").filter(f => f !== "thumb.webp").sort(), ["README.md","TESTING.md","data.js","diagrams.css","index.html"]);
   assert.match(html, /data-zsa-practice-visual="particles" hidden/);
   assert.deepEqual(bank.questions.filter(q => q.particles).map(q => q.id), ["4.3-1"]);
   assert.match(html, /role="img" aria-labelledby="zsa-u4-particles-title" aria-describedby="zsa-u4-particles-desc"/);

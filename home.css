@@ -59,3 +59,18 @@
    flashes and nothing moves when the translation lands. If that never happens, the page shows itself after 3 s. */
 .zsa-home-wait .zsa-home {visibility:hidden;animation:zsa-home-show 0s 3s forwards;}
 @keyframes zsa-home-show {to {visibility:visible;}}
+
+/* Card pictures (tools/build-thumbs.js): the activity's first screen, edge to edge at the top of the card. */
+.zsa-home-thumb {display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16 / 10;margin:-16px -20px 12px;object-fit:cover;object-position:top;border-bottom:1px solid var(--zsa-border);border-radius:calc(var(--zsa-radius-lg) - 2px) calc(var(--zsa-radius-lg) - 2px) 0 0;background:var(--zsa-sky);}
+
+/* Search and Pick your class (home.js shows them once it runs). */
+.zsa-home-find {display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:20px 0 4px;padding:14px 16px;border:1px solid var(--zsa-border-strong);border-radius:var(--zsa-radius-lg);background:var(--zsa-sky);}
+.zsa-home-find[hidden] {display:none;}
+.zsa-home-field {display:flex;flex-direction:column;gap:4px;flex:1 1 220px;min-width:0;}
+.zsa-home-field label {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--zsa-navy);}
+.zsa-home-field input,.zsa-home-field select {box-sizing:border-box;width:100%;min-height:var(--zsa-tap);padding:8px 12px;font-size:16px;border:1px solid #64748b;border-radius:var(--zsa-radius);background:var(--zsa-white);color:var(--zsa-navy);}
+.zsa-home-results {flex-basis:100%;margin:0;font-size:var(--zsa-text-sm);font-weight:600;color:var(--zsa-navy);}
+.zsa-home-none {margin:24px 0;padding:14px 16px;border:1px dashed var(--zsa-border-strong);border-radius:var(--zsa-radius-lg);}
+.zsa-home-thumb:not([src]) {display:none;}
+.zsa-home-card[hidden],.zsa-home-section[hidden],.zsa-home-nav li[hidden],.zsa-home-none[hidden] {display:none;}
+@media (max-width:600px) { .zsa-home-thumb {aspect-ratio:2 / 1;} }
