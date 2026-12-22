@@ -219,6 +219,10 @@ module.exports = {
     en: "Soak dialysis bags, count plasmolyzed onion cells, time a transpiring shoot and count stomata to test water potential in this Biology virtual lab.",
     es: "Remoja bolsas de diálisis, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama y cuenta estomas para probar el potencial hídrico."
   },
+  "population-growth-lab": {
+    en: "Grow duckweed and yeast, follow a deer herd to carrying capacity and sort density-dependent factors in this Biology virtual lab on population growth.",
+    es: "Haz crecer lenteja de agua y levadura, sigue una manada de venados hasta la capacidad de carga y clasifica los factores dependientes de la densidad."
+  },
   "gel-electrophoresis-lab": {
     en: "Run a DNA gel, size fragments with a standard curve, map a plasmid's restriction sites and match a DNA fingerprint in this Biology virtual lab.",
     es: "Corre un gel de ADN, mide fragmentos con una curva estándar, haz el mapa de restricción de un plásmido y compara perfiles de ADN."

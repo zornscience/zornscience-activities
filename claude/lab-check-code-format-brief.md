@@ -69,6 +69,7 @@ Ids 16 to 31 stay with the first-group briefs that already name them. Ids 16 to 
 | 65 | HWLC | Hardy-Weinberg Lab | built (hardy-weinberg-lab 1.0.0) |
 | 66 | WPLC | Water Potential and Transpiration Lab | built (water-potential-lab 1.0.0) |
 | 67 | GELC | Gel Electrophoresis and Restriction Mapping Lab | built (gel-electrophoresis-lab 1.0.0) |
+| 68 | PGLC | Population Growth Lab | built (population-growth-lab 1.0.0) |
 
 A brief that uses one of these ids replaces its "`id: <next id>`" placeholder with the id above. A new prefix must be 2 to 4 capital letters, must not be in use, must not start another prefix, and must not be started by one (so a code typed without hyphens still finds its activity). Leave gaps for ids whose labs have not shipped; never reuse an id.
 

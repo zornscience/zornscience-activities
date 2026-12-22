@@ -4772,6 +4772,31 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Population Growth Lab (population-growth-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in population-growth-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: levadura, microscopio, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 8.3 and 8.4 of AP® Biology were read and their words come first: capacidad de carga, crecimiento exponencial y logístico, curva en forma de J y en forma de S, tasa de crecimiento per cápita, tasa máxima de crecimiento per cápita, densidad de población, factores dependientes e independientes de la densidad, retroalimentación negativa, aglomerada, heladas fuertes, inundaciones, eventos abióticos, venados, manada, caldo and rebasar K. Lenteja de agua for duckweed is the site's word (the Road Salt and Duckweed lab). The symbols r_max, N, K and dN/dt stay as written; the page shows r_max with a subscript, and the plain text notes and the Lab check write rmax.
+
+Source check (December 22, 2026): Universidad Nacional de Colombia (Revista Colombiana de Biotecnología, Lemna minuta: frondas, tiempo de duplicación); Uniminuto (Lemna minor, lenteja de agua, número de frondas, modelo logístico); Revista Mexicana de Ciencias Pecuarias on SciELO México and FAO AGRIS (lenteja de agua); Chile's Currículum Nacional (lentejas de agua, crecimiento exponencial); Universidad de Valencia, Universitat Politècnica de València and Lifeder (cámara de Neubauer, diluciones al décimo); Algor Education and Sigma-Aldrich in Spanish (hemocitómetro); Universidad Libre de Colombia (caldo nutritivo, Saccharomyces cerevisiae); two UNAM theses (matraces con agitación orbital, cultivo de levaduras); LibreTexts Español, OpenStax Biología and Kimball Biología (factores dependientes de la densidad: depredación, enfermedades; factores independientes: congelaciones, inundaciones); LibreTexts Español, Omni Calculator and UNICEN (tiempo de duplicación). Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Population Growth Lab (title) | Laboratorio de crecimiento de poblaciones | Style Kit section 5 title pattern; live lesson 8.3 (crecimiento de la población) | |
+| duckweed | lenteja de agua | The site's Road Salt and Duckweed lab; Uniminuto, SciELO México, FAO AGRIS, Currículum Nacional (Chile) | |
+| frond (of duckweed) | fronda | UNAL (Lemna minuta), Uniminuto (Lemna minor) | |
+| hemocytometer | hemocitómetro; first mention hemocitómetro (cámara de Neubauer) | Algor Education, Sigma-Aldrich (hemocitómetro). Differed: cámara de Neubauer (Universidad de Valencia, UPV, Lifeder); the lab's grid and 0.000004 mL squares are a Neubauer ruling, so the first mention gives both | |
+| square (of the hemocytometer grid) | cuadro | Universidad de Carabobo guide via search (25 cuadros). Differed: cuadrado (UV, USP) | limited check |
+| 1 in 10 dilution | dilución 1 en 10 | Plain wording that follows the English. Differed: 1:10 or al décimo (UPV, Universidad Libre); the colon ratio is avoided so it is not read as a time | limited check |
+| flask; shaker | matraz; agitador | UNAM theses (matraces, agitación orbital) | |
+| broth | caldo | Live lesson 8.4; Universidad Libre (caldo nutritivo) | |
+| starvation | inanición | Real Academia Española (inanición); plain wording. No source found that names it as a separate factor; OpenStax Spanish lists competencia por recursos | limited check |
+| hard winter | invierno crudo | Plain wording. Hard freeze stays helada fuerte as in live lesson 8.4 | limited check |
+| hard freeze; flood | helada fuerte; inundación | Live lesson 8.4; Kimball Biología on LibreTexts Español (congelaciones, inundaciones) | |
+| wolves | lobos | Plain wording | |
+| doubling time | tiempo de duplicación | UNAL, LibreTexts Español (Ciencias Ambientales), Omni Calculator, UNICEN | |
+| Crowding (part name) | Aglomeración | Live lesson 8.4 (aglomerada); noun form of the same word | limited check |
+| deer; herd | venados; manada | Live lesson 8.4 | |
+| Island A; Island deer | Isla A; Venados de la isla | Plain wording, as with Planeta X and Plásmido X | |
+
 ## Gel Electrophoresis and Restriction Mapping Lab (gel-electrophoresis-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in gel-electrophoresis-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electroforesis en gel, escalera de ADN (marcador de peso molecular), solución amortiguadora (never buffer or tampón), enzima de restricción, plásmido, repeticiones cortas en tándem, perfil de ADN (the glossary's word for a DNA profile, used for the DNA fingerprint), escala logarítmica, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 6.8 of AP® Biology was read and its words come first (pozos for the wells, carga negativa por los fosfatos). In Spanish the ladder lane is labeled M (marcador) instead of L.
