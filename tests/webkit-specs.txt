@@ -1,13 +1,12 @@
 # Browser test files run on WebKit (Safari's engine) by .github/workflows/webkit.yml, one path per line.
 # Pull requests run every file on Chromium. This list holds the files that passed in full on WebKit in the first
-# run (Dec 22 2026, 87 of 193 files, 821 tests), so a red WebKit run means something new broke in Safari.
+# run (Dec 22 2026, 85 of 193 files, 816 tests), so a red WebKit run means something new broke in Safari.
 # Most files left out fail for reasons in the tests, not the site: they grant the clipboard-write permission or open
 # a CDP session (both Chromium only), or count WebKit's "internal error" on manifest.json as a console error. The
 # offline tests need Chromium's service worker tooling. To Do row 360 tracks sorting those out; add a file here once
-# it passes on WebKit (ZSA_BROWSER=webkit npx playwright test <file>).
+# every one of its tests passes on WebKit (ZSA_BROWSER=webkit npx playwright test <file>). The first run's shard 1 timed
+# out, so files it only partly ran (apchem-unit1-practice, elevator-lab) are left out until checked.
 tests/e2e/a11y.spec.js
-tests/e2e/apchem-unit1-practice.spec.js
-tests/e2e/elevator-lab.spec.js
 tests/e2e/energy-pyramid-labcheck.spec.js
 tests/e2e/enzyme-lab.spec.js
 tests/e2e/equilibrium-k-lab.spec.js
