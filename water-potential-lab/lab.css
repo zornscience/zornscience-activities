@@ -1,0 +1,175 @@
+/* Water Potential and Transpiration Lab. Classes are zsa-wp-. Load after zsa-base.css and zsa-lab-a11y.css.
+   Four benches drawn as animated scenes: dialysis bags that swell or shrink on balances, a microscope field of red onion
+   cells that plasmolyze, a potometer whose bubble moves as a leafy shoot transpires, and a nail polish peel whose
+   stomata are counted. What a scene shows is also told in words (its title and the readouts), the tables repeat every
+   value, solutions are named in words, lines are told apart by dash pattern as well as color, and feedback has a check
+   mark or a circle arrow and words, so nothing relies on color, motion or the picture alone. Text contrast is at least
+   4.5:1 (checked by axe in the tests). AP® Biology teal. */
+.zsa-wp {--zsa-max-width:1240px; --wp-ink:#063b31; --wp-bench:#e3f2ed; --wp-line:#c5e0d6; --wp-blue:#0f6e56; --wp-deep:#064e3b;
+  --wp-green:#166534; --wp-amber:#9a3412; background:#eef7f3; color:#1e293b; font-size:17px;}
+body:has(.zsa-wp) {background:#eef7f3;}
+.zsa-wp [hidden] {display:none!important;}
+.zsa-wp h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-wp h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-wp p {margin:8px 0;}
+.zsa-wp-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-wp .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-wp .zsa-btn--primary {background:var(--wp-blue); border-color:var(--wp-blue);}
+.zsa-wp .zsa-btn--primary:hover:not(:disabled) {background:var(--wp-deep);}
+.zsa-wp .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-wp-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-wp-small {font-size:15px; color:#475569;}
+.zsa-wp .zsa-wp-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--wp-blue); margin:0 0 2px;}
+
+/* Run bar: run number and a new run */
+.zsa-wp-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:linear-gradient(100deg,#ffffff 0%,#effaf5 100%); border:1px solid var(--wp-line); border-radius:14px; padding:12px 14px;}
+.zsa-wp-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-wp .zsa-wp-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--wp-ink); font-variant-numeric:tabular-nums;}
+.zsa-wp .zsa-wp-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-wp-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-wp .zsa-wp-confirm {margin:0; font-size:15px; font-weight:600; color:var(--wp-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: five parts, each a button (the parts can be opened in any order) */
+.zsa-wp-tracknav {margin:0 0 14px;}
+.zsa-wp-track {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-wp-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--wp-line); border-radius:12px; background:white; color:var(--wp-ink); font-size:15px; line-height:1.2;}
+.zsa-wp-trackstep:hover {border-color:#5f9e89;}
+.zsa-wp-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-wp-trackstep[aria-current="step"] {background:var(--wp-ink); border-color:var(--wp-ink); color:white;}
+.zsa-wp-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-wp-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--wp-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-wp-trackdone .zsa-wp-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:760px) { .zsa-wp-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:480px) { .zsa-wp-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-wp-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-wp-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-wp-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:1020px) { .zsa-wp-layout {grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-wp-bench {min-width:0; background:var(--wp-bench); border:1px solid #b4d6c9; border-radius:16px; padding:14px; color:var(--wp-ink);}
+.zsa-wp .zsa-wp-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-wp-scenebox {display:grid; gap:10px; background:#0b2e27; border:1px solid #1d5446; border-radius:14px; padding:8px; color:#e2e8f0;
+  box-shadow:0 10px 26px #063b3133;}
+.zsa-wp-scene {display:block; width:100%; height:auto; border-radius:10px;}
+.zsa-wp-svgtiny {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-wp-svgsmall {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-wp-svglabel {font-size:16px; font-weight:650; font-family:var(--zsa-font);}
+.zsa-wp-lcd {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+.zsa-wp-lcdsmall {font-size:17px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+.zsa-wp-readouts {display:grid; gap:4px; padding:4px 8px;}
+.zsa-wp .zsa-wp-readout {margin:0; font-weight:600; font-size:16px; font-variant-numeric:tabular-nums; min-height:1.4em; color:#e2e8f0;}
+.zsa-wp-controls {display:grid; gap:6px; padding:8px 10px 10px; background:#123f35; border-radius:10px;}
+.zsa-wp-controls .zsa-wp-row {margin:6px 0 0;}
+.zsa-wp-toggle {display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.zsa-wp .zsa-wp-legend {flex:1 1 100%; margin:4px 0 2px; font-weight:650; font-size:15px;}
+.zsa-wp-controls .zsa-wp-legend {color:#cbd5e1;}
+.zsa-wp .zsa-wp-togglebtn {min-width:56px; background:white; color:var(--wp-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
+.zsa-wp .zsa-wp-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
+.zsa-wp .zsa-wp-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
+.zsa-wp-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-wp-graph .zsa-wp-togglebtn[aria-pressed="true"] {background:var(--wp-ink); border-color:var(--wp-ink); color:white; box-shadow:none;}
+
+/* Slow motion toggle in the run bar */
+.zsa-wp .zsa-wp-slow[aria-pressed="true"] {background:var(--wp-ink); border-color:var(--wp-ink); color:white;}
+.zsa-wp-tablenote {margin:4px 0 6px;}
+/* Graph legend: marker shape, name and the best-fit slope */
+.zsa-wp-legendlist {display:flex; flex-wrap:wrap; gap:6px 18px; list-style:none; margin:8px 0 0; padding:0; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-wp-legendlist li {display:inline-flex; align-items:center; gap:6px;}
+
+/* Tables */
+.zsa-wp-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--wp-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-wp-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-wp-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--wp-ink);}
+.zsa-wp-table th, .zsa-wp-table td {padding:6px 8px; border-top:1px solid var(--wp-line); text-align:left; vertical-align:middle;}
+.zsa-wp-table td.zsa-wp-num {white-space:nowrap;}
+.zsa-wp-table th[scope="row"] {font-weight:600;}
+.zsa-wp-table thead th {background:#e6f4ee; color:var(--wp-ink); font-size:14px; white-space:nowrap;}
+
+/* The graph */
+.zsa-wp-graph {margin:12px 0 0; padding:10px 12px; background:white; border:1px solid var(--wp-line); border-radius:12px;}
+.zsa-wp-plot {display:block; width:100%; max-width:620px; height:auto; margin:10px 0 0;}
+.zsa-wp-axis {font-size:14px; fill:#334155; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-wp-axislabel {font-size:15px; font-weight:650; fill:#063b31; font-family:var(--zsa-font);}
+
+/* Task card */
+.zsa-wp-taskcard {background:white; border:1px solid var(--wp-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #063b310f;}
+.zsa-wp-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-wp-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--wp-line); border-radius:12px; min-width:0;}
+.zsa-wp-choices legend {font-weight:650; color:var(--wp-ink); padding:0 4px;}
+.zsa-wp-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-wp-choice:hover {background:#e8f5ef;}
+.zsa-wp-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--wp-blue);}
+.zsa-wp-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-wp-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-wp-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-wp-mark {font-weight:800;}
+.zsa-wp-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--wp-line);}
+.zsa-wp .zsa-wp-note {margin:4px 0; font-size:15px; color:#334155; min-height:1.3em;}
+.zsa-wp .zsa-wp-preset {background:white; color:var(--wp-ink); border:2px solid #5f9e89;}
+.zsa-wp .zsa-wp-preset:hover:not(:disabled) {background:#e8f5ef;}
+.zsa-wp-known {display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0; padding:8px 12px; list-style:none; background:#e6f4ee; border-radius:10px; font-variant-numeric:tabular-nums;}
+.zsa-wp-xcard {margin:16px 0 6px; padding:12px 14px; border:2px dashed #74b8a2; border-radius:14px; background:linear-gradient(180deg,#f1faf6 0%,#ffffff 70%);}
+
+/* Part 5: claim, evidence and reasoning builders (word banks from shared/zsa-labkit.js) */
+.zsa-wp-builder {margin:14px 0; padding:12px 14px; border:1px solid var(--wp-line); border-radius:14px; background:#f8fafc;}
+.zsa-wp-cer {margin:10px 0; padding:10px 12px; border:1px solid var(--wp-line); border-radius:12px; background:white;}
+.zsa-wp .zsa-wp-cer-head {margin:0 0 6px;}
+.zsa-wp-cer-tag {display:inline-block; padding:2px 10px; border-radius:999px; background:var(--wp-ink); color:white; font-size:14px; letter-spacing:.02em;}
+.zsa-wp .zsa-wp-sentence {font-size:17px; font-weight:600; color:var(--wp-ink); background:#f8fafc; border:2px dashed #b6c3d1; border-radius:10px; padding:8px 12px; font-variant-numeric:tabular-nums;}
+.zsa-wp-cer-mark {font-weight:800;}
+.zsa-wp-cer-mark--good {color:var(--wp-green);}
+.zsa-wp-cer-mark--retry {color:#c2410c;}
+.zsa-wp .zsa-wp-cer-note {font-size:15px; color:#7c2d12; background:#fff7ed; border-radius:8px; padding:6px 10px;}
+.zsa-wp-bank {border:0; margin:10px 0 0; padding:0; min-width:0;}
+.zsa-wp-bank legend {font-size:15px; font-weight:650; color:var(--wp-ink); padding:0; margin-bottom:6px;}
+.zsa-wp-chips {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-wp-chip {display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 12px; border:2px solid #cfd8e3; border-radius:999px; background:white; cursor:pointer; font-size:15px; line-height:1.25; font-variant-numeric:tabular-nums;}
+.zsa-wp-chip:hover {border-color:#5f9e89;}
+.zsa-wp-chip:has(input:checked) {border-color:var(--wp-ink); background:#e6f6f0; box-shadow:inset 0 0 0 1px var(--wp-ink);}
+.zsa-wp-chip input {width:18px; height:18px; flex:0 0 18px; margin:0; accent-color:var(--wp-ink);}
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-wp-data {margin-top:18px; padding:10px 12px; border:1px solid var(--wp-line); border-radius:12px; background:#f8fafc;}
+.zsa-wp-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-wp-datatable th, .zsa-wp-datatable td {padding:4px 6px; border-top:1px solid var(--wp-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-wp-datatable th {width:42%; color:var(--wp-ink);}
+.zsa-wp-copystatus {font-size:15px; color:var(--wp-green); min-height:1.4em;}
+
+/* Lab check (?check=1) */
+.zsa-wp-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-wp > .zsa-wp-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--wp-line); border-radius:12px;}
+.zsa-wp-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--wp-ink);}
+
+@media (max-width:480px) {
+  .zsa-wp {padding-left:10px; padding-right:10px;}
+  .zsa-wp-bench {padding:10px;}
+  .zsa-wp-scenebox {padding:4px;}
+  .zsa-wp-taskcard {padding:12px;}
+  .zsa-wp-table th, .zsa-wp-table td {padding:5px 5px;}
+  .zsa-wp-barside {margin-left:0;}
+  .zsa-wp .zsa-wp-togglebtn {min-width:52px; padding:8px 10px;}
+}
+/* On a phone the 760-wide scene is drawn at half size, so its words are set larger. */
+@media (max-width:640px) {
+  .zsa-wp-table thead th {white-space:normal;}
+  .zsa-wp-svgtiny {font-size:19px;}
+  .zsa-wp-svgsmall, .zsa-wp-svglabel {font-size:21px;}
+  .zsa-wp-lcdsmall {font-size:22px;}
+  .zsa-wp-lcd {font-size:26px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .zsa-wp * {transition:none!important; animation:none!important;}
+}
+
+/* The four bags' solutions, in words under the scene */
+.zsa-wp-baglist {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px 12px; list-style:none; margin:0 0 6px; padding:0; font-size:15px; color:#e2e8f0; font-variant-numeric:tabular-nums;}
+.zsa-wp-baglist li {display:grid; gap:1px; padding:6px 8px; border:1px solid #1d5446; border-radius:8px; background:#123f35;}
+.zsa-wp-baglist strong {color:#ffffff;}
+@media (max-width:640px) { .zsa-wp-baglist {grid-template-columns:repeat(2,minmax(0,1fr));} }
+.zsa-wp-pkey {display:flex; flex-wrap:wrap; gap:4px 16px; list-style:none; margin:0; padding:0; font-size:15px; color:#e2e8f0;}
+.zsa-wp-pkey li {display:inline-flex; align-items:center; gap:6px;}
