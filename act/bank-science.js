@@ -381,7 +381,7 @@
       topic: "Earth and space science",
       status: "reviewed",
       body: [
-        {kind: "text", html: "Air pressure is the force of the air pressing on a surface. It decreases with <em>altitude</em> (height above sea level) because there is less air above. Figure 1 shows the average air pressure at different altitudes, in kilopascals (kPa)."},
+        {kind: "text", html: "Air pressure is the force of the air pressing on each unit of area of a surface. It decreases with <em>altitude</em> (height above sea level) because there is less air above. Figure 1 shows the average air pressure at different altitudes, in kilopascals (kPa)."},
         {kind: "lineChart", caption: "Figure 1", xLabel: "Altitude (km)", yLabel: "Air pressure (kPa)", x: [0, 1, 2, 3, 4, 5, 6], yMax: 110, yStep: 10,
           series: [
             {name: "Air pressure", values: [101, 90, 80, 70, 62, 54, 47]}
@@ -475,7 +475,7 @@
           ]},
         {kind: "text", html: "In more trials, the students used a string 1.0 m long and changed either the mass of the bob or the angle from which it was released (Table 1)."},
         {kind: "table", caption: "Table 1", headers: ["Bob mass (g)", "Release angle", "Period (s)"],
-          rows: [[50, "10°", 2.01], [100, "10°", 2.01], [200, "10°", 2.01], [100, "20°", 2.03], [100, "40°", 2.07]]}
+          rows: [[50, "10°", 2.01], [100, "10°", 2.01], [200, "10°", 2.01], [100, "20°", 2.02], [100, "40°", 2.07]]}
       ],
       questions: [
         {skill: "data", difficulty: 1,

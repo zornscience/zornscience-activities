@@ -198,7 +198,7 @@
       shown = {pH: pH, volume: volume};
     }
     function update(o) {
-      titleNode.textContent = t("Volume {v} mL, pH {pH}. Universal indicator is {color}.", {v: o.volume.toFixed(1), pH: o.pH.toFixed(2), color: t(colorName(o.pH))});
+      titleNode.textContent = t("Volume {v} mL, pH {pH}. Universal indicator is {color}.", {v: o.volume.toFixed(1), pH: o.pHText, color: t(colorName(o.pH))});
       volumeText.textContent = o.volume.toFixed(1) + " mL";
       // A redraw of the same state (for example after a resize) lets a running drop animation finish.
       var same = target && target.pH === o.pH && target.volume === o.volume;

@@ -1663,7 +1663,7 @@ test("inclined-plane opens in Mexican Spanish and translates the ramp, the force
   await expect(page.getByLabel("Superficie de contacto")).toHaveValue("wood");
   await expect(page.locator("#coefficients")).toHaveText("Madera sobre madera: μₛ = 0.45, μₖ = 0.30. Ángulo crítico: 24.2°. g = 9.81 m/s².");
   await expect(page.locator("#vectors")).toContainText("fₛ 1.68 N");
-  await expect(page.locator("#vectors")).toContainText("mg sin θ");
+  await expect(page.locator("#vectors")).toContainText("mg sen θ");
   await expect(page.getByRole("img", {name:"Bloque de madera sobre una rampa de laboratorio ajustable"})).toBeVisible();
   await expect(page.locator(".readings")).toContainText("ACELERACIÓN");
   await expect(page.locator(".legend")).toHaveText(/● Fuerza normal\s*● Peso\s*● Fricción\s*┄ Componentes de la gravedad/);
@@ -1756,11 +1756,11 @@ test("pendulum-lab opens in Mexican Spanish and translates comparisons, the swin
   await page.getByRole("button", {name:"Duplicar la masa", exact:true}).click();
   await expect(page.locator("#challenge")).toHaveText("Contorno punteado: montaje original en la Tierra (0.60 m, 100 g, 15°). Esfera de latón: tu montaje modificado. Los dos empiezan al mismo tiempo.");
   await expect(page.locator("#comparison-result")).toHaveText("Solo cambia la masa: 100 g → 200 g. La longitud, la gravedad y el ángulo son iguales. Predice: ¿la esfera más pesada oscilará más rápido?");
-  await expect(page.locator("#energy-scale")).toHaveText(/^Misma escala para los dos montajes\. Total de la referencia punteada: 0\.020 J\. Total de la esfera de latón: 0\.040 J\.$/);
+  await expect(page.locator("#energy-scale")).toHaveText(/^Misma escala para los dos montajes\. Total de la referencia discontinua: 0\.020 J\. Total de la esfera de latón: 0\.040 J\.$/);
   await noEnglish(page);
   await page.getByRole("button", {name:"Avanzar +0.05 s", exact:true}).click();
   await expect(page.locator("#status")).toHaveText("Se avanzaron 0.05 segundos de tiempo de simulación.");
-  await expect(page.locator("#comparison-result")).toHaveText("Mismo periodo, el doble de energía. La referencia punteada y la esfera de latón se mueven juntas: la masa adicional aumenta tanto la inercia como la fuerza de gravedad.");
+  await expect(page.locator("#comparison-result")).toHaveText("Mismo periodo, el doble de energía. La referencia discontinua y la esfera de latón se mueven juntas: la masa adicional aumenta tanto la inercia como la fuerza de gravedad.");
   await expect(page.locator("#state")).toHaveText("EN PAUSA");
   await expect(page.locator("#release")).toHaveText("▶ Reanudar");
   await expect(page.locator("#cycle-phase")).toHaveText("Ida: hacia el lado opuesto");
@@ -2487,7 +2487,7 @@ test("snells-law-lab opens in Mexican Spanish and translates both blocks, materi
   await expect(page.locator("#bench-title")).toHaveText("El banco de reflexión interna");
   await expect(page.locator("#geometry-label")).toHaveText("BLOQUE SEMICIRCULAR");
   await expect(page.locator("#explanation")).toHaveText("Más allá del ángulo crítico, toda la luz se refleja de vuelta hacia el medio incidente. Ningún haz cruza la superficie plana. La cara curva da una entrada radial sin desviación inicial.");
-  await expect(page.locator("#equation-values")).toHaveText(/^La transmisión requeriría sin θ₂ = 1\.061 > 1\. No existe un ángulo refractado real: hay reflexión interna total\.$/);
+  await expect(page.locator("#equation-values")).toHaveText(/^La transmisión requeriría sen θ₂ = 1\.061 > 1\. No existe un ángulo refractado real: hay reflexión interna total\.$/);
   await expect(page.locator("#critical-note")).toHaveText("A 41.8°, el rayo transmitido corre a lo largo de la superficie.");
   await noEnglish(page);
   await page.getByRole("button", {name:"Ir al ángulo crítico", exact:true}).click();
@@ -2495,7 +2495,7 @@ test("snells-law-lab opens in Mexican Spanish and translates both blocks, materi
   await expect(page.locator("#explanation")).toContainText("En el ángulo crítico, el rayo transmitido roza la superficie.");
   await page.getByRole("button", {name:"Justo por debajo", exact:true}).click();
   await expect(page.locator("#explanation")).toContainText("Justo por debajo del ángulo crítico, todavía se transmite algo de luz.");
-  await expect(page.locator("#equation-values")).toHaveText(/^1\.500 × sin\(41\.3°\) = 1\.000 × sin\(\d+\.\d°\)\. Ambos lados ≈ 0\.\d{4} \(con ángulos sin redondear\)\.$/);
+  await expect(page.locator("#equation-values")).toHaveText(/^1\.500 × sen\(41\.3°\) = 1\.000 × sen\(\d+\.\d°\)\. Ambos lados ≈ 0\.\d{4} \(con ángulos sin redondear\)\.$/);
   await page.getByRole("button", {name:"Justo por encima", exact:true}).click();
   await expect(page.locator("#scene-state")).toHaveText("REFLEXIÓN INTERNA TOTAL");
   await noEnglish(page);

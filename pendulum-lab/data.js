@@ -48,7 +48,7 @@
   "Only mass changes: 100 g → 200 g. Length, gravity and angle match. Predict: will the heavier bob swing faster?": "Solo cambia la masa: 100 g → 200 g. La longitud, la gravedad y el ángulo son iguales. Predice: ¿la esfera más pesada oscilará más rápido?",
   "Only length changes: 0.60 m → 1.20 m. Mass, gravity and angle match. Predict: will doubling length double the period?": "Solo cambia la longitud: 0.60 m → 1.20 m. La masa, la gravedad y el ángulo son iguales. Predice: ¿duplicar la longitud duplicará el periodo?",
   "Only gravity changes: Earth → Moon. Mass, length and angle match. Predict: which pendulum will return first?": "Solo cambia la gravedad: Tierra → Luna. La masa, la longitud y el ángulo son iguales. Predice: ¿qué péndulo regresará primero?",
-  "Same period, twice the energy. The dashed reference and brass bob stay together: extra mass increases both inertia and gravitational force.": "Mismo periodo, el doble de energía. La referencia punteada y la esfera de latón se mueven juntas: la masa adicional aumenta tanto la inercia como la fuerza de gravedad.",
+  "Same period, twice the energy. The dashed reference and brass bob stay together: extra mass increases both inertia and gravitational force.": "Mismo periodo, el doble de energía. La referencia discontinua y la esfera de latón se mueven juntas: la masa adicional aumenta tanto la inercia como la fuerza de gravedad.",
   "Twice the length gives √2 ≈ 1.41 times the period. The longer brass pendulum takes longer to return.": "El doble de longitud da √2 ≈ 1.41 veces el periodo. El péndulo de latón más largo tarda más en regresar.",
   "The brass bob on the Moon has about 2.46 times Earth’s period. Weaker gravity gives a weaker restoring effect.": "La esfera de latón en la Luna tiene un periodo de aproximadamente 2.46 veces el de la Tierra. Una gravedad más débil produce un efecto restaurador más débil.",
   // Apparatus settings
@@ -93,7 +93,7 @@
   "Release the bob to follow the energy transfer.": "Suelta la esfera para seguir la transferencia de energía.",
   "Both bars use the same joule scale.": "Las dos barras usan la misma escala en joules.",
   "Both bars use the same joule scale. Total mechanical energy stays constant.": "Las dos barras usan la misma escala en joules. La energía mecánica total se mantiene constante.",
-  "Same scale for both setups. Dashed reference total: {reference} J. Brass bob total: {total} J.": "Misma escala para los dos montajes. Total de la referencia punteada: {reference} J. Total de la esfera de latón: {total} J.",
+  "Same scale for both setups. Dashed reference total: {reference} J. Brass bob total: {total} J.": "Misma escala para los dos montajes. Total de la referencia discontinua: {reference} J. Total de la esfera de latón: {total} J.",
   "Zero gravity: no gravitational potential energy and no motion from rest.": "Gravedad cero: no hay energía potencial gravitacional ni movimiento desde el reposo.",
   "At rest at the bottom: both energies are zero.": "En reposo en la parte más baja: las dos energías son cero.",
   "At a turning point: greatest height and potential energy; speed reaches zero.": "En un punto de retorno: la altura y la energía potencial son máximas; la rapidez llega a cero.",
@@ -136,7 +136,7 @@
   "Length is measured from the pivot to the center of the bob. Watch how long a full return trip takes.": "La longitud se mide desde el pivote hasta el centro de la esfera. Observa cuánto tarda un viaje completo de ida y vuelta.",
   "The model period includes the release angle. The small-angle formula is a close approximation at 15° or less. Try a larger angle and compare.": "El periodo del modelo incluye el ángulo de liberación. La fórmula para ángulos pequeños es una buena aproximación a 15° o menos. Prueba un ángulo mayor y compara.",
   "About this model": "Acerca de este modelo",
-  "Motion follows θ″ = −(g/L)sin θ using a fixed-step fourth-order Runge-Kutta integrator. The period uses the complete elliptic integral. At exactly zero amplitude there is no oscillation; the small-angle period is the limiting prediction. The stand is an ideal, anchored support in every environment.": "El movimiento sigue θ″ = −(g/L)sin θ con un integrador de Runge-Kutta de cuarto orden y paso fijo. El periodo usa la integral elíptica completa. Con una amplitud exactamente de cero no hay oscilación; el periodo para ángulos pequeños es la predicción límite. El soporte es ideal y está fijo en todos los entornos.",
+  "Motion follows θ″ = −(g/L)sin θ using a fixed-step fourth-order Runge-Kutta integrator. The period uses the complete elliptic integral. At exactly zero amplitude there is no oscillation; the small-angle period is the limiting prediction. The stand is an ideal, anchored support in every environment.": "El movimiento sigue θ″ = −(g/L)sen θ con un integrador de Runge-Kutta de cuarto orden y paso fijo. El periodo usa la integral elíptica completa. Con una amplitud exactamente de cero no hay oscilación; el periodo para ángulos pequeños es la predicción límite. El soporte es ideal y está fijo en todos los entornos.",
   // Lab check: the shared labels, as in the Gas Laws and KMT Lab
   "Lab check": "Comprobación del laboratorio",
   "Question {current} of {total}": "Pregunta {current} de {total}",

@@ -3,7 +3,9 @@ Buildless ZornScience simulation. Open index.html through a static web server.
 Adjust mass, pivot-to-center length, release angle, gravity and playback speed. Live energy bars and period predictions; no data recording or storage. An optional Lab check gives a completion code (see below).
 Physics: fixed-step RK4 for the full nonlinear pendulum; actual period computed by arithmetic-geometric mean. Zero gravity releases from rest with no motion.
 
-Version: 1.3.1
+Version: 1.3.2
+
+Version 1.3.2: In Spanish, the sine is now written sen everywhere in the lab, as in the Spanish lessons (some lines and formulas said sin), and dashed lines are "discontinua", the Style Kit word.
 
 Version 1.3.1 makes the swing lighter on slower computers. The energy sentences, the total, the oscillation count, the phase note and the comparison result are translated and written only when their words change, instead of every frame, and the drawing, energy bars and other readouts are written only when they change. The animation loop runs only while the bob swings and the workspace is on screen, so a lab at rest, paused or scrolled away asks for no frames; a swing scrolled out of view waits where it is, and its first frame back (or after Release or Resume) starts the clock, as after a hidden tab. The physics, readouts, drawing, wording and completion codes are unchanged.
 

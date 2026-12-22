@@ -1,6 +1,6 @@
 # Series Plating Lab: teacher notes
 
-Version: 1.0.0
+Version: 1.0.1
 
 Lesson: AP Chemistry 9.11 Electrolysis and Faraday's Law. Two idealized plating cells in series on one DC power supply: cell 1 is copper (Cu²⁺(aq) + 2e⁻ → Cu(s)) and cell 2 is silver (Ag⁺(aq) + e⁻ → Ag(s)). F = 96,485 C/mol e⁻; Cu 63.55 g/mol, Ag 107.87 g/mol.
 

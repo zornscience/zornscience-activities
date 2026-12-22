@@ -1,6 +1,8 @@
 # pH & Buffer Lab
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 shows the pH of a 1 M strong acid and the pOH of a 1 M strong base as 0.00 (it was -0.00). The model did not change.
 
 Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 

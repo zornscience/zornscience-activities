@@ -473,7 +473,7 @@ var ACTIVITIES = {
     es: "Usa la escalera de prefijos de mega a nano: aprende qué significa cada prefijo, cuenta los lugares entre peldaños y convierte entre unidades. Cada serie tiene números nuevos, y cada respuesta recibe retroalimentación al instante."},
   "qs-percent-error-and-percent-change-practice": {lessons: ["qs-percent-error-and-percent-change"],
     en: "Find percent error from measured and accepted values, and percent change with its sign. Check which value goes on the bottom and what a sign means.",
-    es: "Encuentra el porcentaje de error a partir de valores medidos y aceptados, y el cambio porcentual con su signo. Comprueba qué valor va abajo y qué significa un signo."},
+    es: "Encuentra el error porcentual a partir de valores medidos y aceptados, y el cambio porcentual con su signo. Comprueba qué valor va abajo y qué significa un signo."},
   "qs-percents-practice": {lessons: ["qs-percents"],
     en: "Change percents to decimals and back, find a percent or a part of a whole, and work out percent composition and percent yield. Every set has new numbers.",
     es: "Cambia porcentajes a decimales y viceversa, encuentra un porcentaje o una parte de un total, y calcula la composición porcentual y el rendimiento porcentual. Cada serie tiene números nuevos."},

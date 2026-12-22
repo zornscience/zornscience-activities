@@ -197,7 +197,7 @@ advice, not scored | una sugerencia y no cuentan en la puntuación
 
 ## Percent Error and Percent Change Practice (1.0.0)
 
-The live Spanish lesson is titled Error porcentual y cambio porcentual and says error porcentual. The title is kept where the lesson is named; activity text uses the Style Kit lab term porcentaje de error. Lesson terms used: valor aceptado, valor medido (never experimental), valor absoluto, nuevo, original, aumento, disminución. Additional wording:
+The live Spanish lesson is titled Error porcentual y cambio porcentual and says error porcentual, and the activity text and the Molar Volume lab use the same term (unified December 22, 2026).
 
 English | Mexican Spanish
 --- | ---
@@ -4542,7 +4542,7 @@ Source check (December 3, 2026): UNAM Facultad de Química, Química General I, 
 | Lab check titles: Find the limiting reactant, Theoretical yield, Evidence in the beaker, Percent yield at constant mass, Over 100% | Encuentra el reactivo limitante, Rendimiento teórico, Evidencia en el vaso de precipitados, Rendimiento porcentual a masa constante, Mayor que 100% | Glossary terms; noun-phrase titles | |
 ## Molar Volume of Hydrogen Lab (molar-volume-lab 1.0.0)
 
-Mexican Spanish, tú. All strings are in molar-volume-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: volumen molar, TPE (never STP in Spanish), presión de vapor, ley de Dalton (de las presiones parciales), porcentaje de error, valor aceptado, cinta de magnesio, lijar, soporte universal, pinzas para bureta, menisco, vaso de precipitados, ácido clorhídrico, gas hidrógeno, burbujea, kelvin (lowercase), balanza, charola, lentes de seguridad, número de ensayo (semilla). Lesson title from the live Spanish page: Conversiones de 1 paso. The table below is in the Style Kit glossary too, since v1.84.
+Mexican Spanish, tú. All strings are in molar-volume-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: volumen molar, TPE (never STP in Spanish), presión de vapor, ley de Dalton (de las presiones parciales), error porcentual, valor aceptado, cinta de magnesio, lijar, soporte universal, pinzas para bureta, menisco, vaso de precipitados, ácido clorhídrico, gas hidrógeno, burbujea, kelvin (lowercase), balanza, charola, lentes de seguridad, número de ensayo (semilla). Lesson title from the live Spanish page: Conversiones de 1 paso. The table below is in the Style Kit glossary too, since v1.84.
 
 Source check (December 3, 2026): sources were found through web search and read in part (UNAM Facultad de Química Práctica 4 on the molar volume of hydrogen; Universidad de Granada práctica 6.2; OpenStax Química 2e section 9.3, Recolección de gases sobre el agua; a UNAM Facultad de Ingeniería lab guide). Items marked "limited check" rest on one source or plain wording.
 

@@ -80,13 +80,13 @@
       return {type:"numeric", answer:frac(x), precision:P, unit:"%", accept:PCT, check:{sf:"advice", unit:"optional"},
         display:answer + " %", answerText:p(show(answer) + "%", show(answer) + "%"),
         traps:trapsFor(x, P, [[M.mul(M.div(d, m), "100"), p("The accepted value goes on the bottom, not the measured value.", "El valor aceptado va abajo, no el valor medido.")],
-          [M.mul(M.div(m, a), "100"), p("Subtract first. Percent error divides the difference by the accepted value.", "Primero resta. El porcentaje de error divide la diferencia entre el valor aceptado.")],
+          [M.mul(M.div(m, a), "100"), p("Subtract first. Percent error divides the difference by the accepted value.", "Primero resta. El error porcentual divide la diferencia entre el valor aceptado.")],
           [M.div(d, a), NO100],
-          [M.neg(x), p("Percent error uses the absolute value, so it is never negative.", "El porcentaje de error usa el valor absoluto, así que nunca es negativo.")]]),
+          [M.neg(x), p("Percent error uses the absolute value, so it is never negative.", "El error porcentual usa el valor absoluto, así que nunca es negativo.")]]),
         instruction:fill(p("Round to {n}.", "Redondea a {n}."), {n:figs(n)}),
-        prompt:errorPrompt(c, m, a, p("What is the percent error?", "¿Cuál es el porcentaje de error?")),
+        prompt:errorPrompt(c, m, a, p("What is the percent error?", "¿Cuál es el error porcentual?")),
         explanation:join([fill(p("Percent error = |measured − accepted| ÷ accepted × 100 = |{m} − {a}| ÷ {a} × 100 = {d} ÷ {a} × 100 {calc}%.",
-          "Porcentaje de error = |valor medido − valor aceptado| ÷ valor aceptado × 100 = |{m} − {a}| ÷ {a} × 100 = {d} ÷ {a} × 100 {calc}%."),
+          "Error porcentual = |valor medido − valor aceptado| ÷ valor aceptado × 100 = |{m} − {a}| ÷ {a} × 100 = {d} ÷ {a} × 100 {calc}%."),
           {m:show(m), a:show(a), d:show(d), calc:equals(x)}),
           keeps(d, sfOf(d), a, sfOf(a), show(answer), true)])};
     }
@@ -146,12 +146,12 @@
       if (params[0] === "e") {
         var c = ERRORS[params[1]], m = params[2], a = params[3], M_ = show(m), A_ = show(a), q = errorQuestion([params[1], m, a]);
         var key = "|" + M_ + " − " + A_ + "| ÷ " + A_ + " × 100", signed = M.cmp(m, a) > 0 ? "(" + A_ + " − " + M_ + ") ÷ " + A_ + " × 100" : "(" + M_ + " − " + A_ + ") ÷ " + A_ + " × 100";
-        return {type:"mc", answer:0, prompt:errorPrompt(c, m, a, p("Which calculation gives the percent error?", "¿Qué cálculo da el porcentaje de error?")),
+        return {type:"mc", answer:0, prompt:errorPrompt(c, m, a, p("Which calculation gives the percent error?", "¿Qué cálculo da el error porcentual?")),
           choices:[
             {text:p(key, key), why:p("", "")},
             {text:p("|" + M_ + " − " + A_ + "| ÷ " + M_ + " × 100", "|" + M_ + " − " + A_ + "| ÷ " + M_ + " × 100"), why:p("This divides by the measured value. The accepted value always goes on the bottom.", "Esto divide entre el valor medido. El valor aceptado siempre va abajo.")},
-            {text:p(M_ + " ÷ " + A_ + " × 100", M_ + " ÷ " + A_ + " × 100"), why:p("This skips the subtraction. Percent error divides the difference by the accepted value.", "Esto omite la resta. El porcentaje de error divide la diferencia entre el valor aceptado.")},
-            {text:p(signed, signed), why:p("Without the absolute value, this gives a negative number. Percent error is never negative.", "Sin el valor absoluto, esto da un número negativo. El porcentaje de error nunca es negativo.")}
+            {text:p(M_ + " ÷ " + A_ + " × 100", M_ + " ÷ " + A_ + " × 100"), why:p("This skips the subtraction. Percent error divides the difference by the accepted value.", "Esto omite la resta. El error porcentual divide la diferencia entre el valor aceptado.")},
+            {text:p(signed, signed), why:p("Without the absolute value, this gives a negative number. Percent error is never negative.", "Sin el valor absoluto, esto da un número negativo. El error porcentual nunca es negativo.")}
           ],
           explanation:fill(p("The accepted value, {a}, goes on the bottom, and the absolute value keeps the answer positive: {key} {calc}%.", "El valor aceptado, {a}, va abajo, y el valor absoluto hace que la respuesta sea positiva: {key} {calc}%."),
             {a:A_, key:key, calc:equals(M.exact(q.answer))})};
@@ -214,14 +214,14 @@
             p("A decrease gives a negative percent change, because new minus original is negative.", "Una disminución da un cambio porcentual negativo, porque nuevo menos original es negativo.")},
           {text:sentence(!k.up, !k.up), why:fill(k.up ? p("The new value, {n}, is larger than the original, {o}, so {q} increased.", "El valor nuevo, {n}, es mayor que el original, {o}, así que {q} aumentó.") :
             p("The new value, {n}, is smaller than the original, {o}, so {q} decreased.", "El valor nuevo, {n}, es menor que el original, {o}, así que {q} disminuyó."), {n:N, o:O, q:q})},
-          {text:p("It cannot be found without an accepted value.", "No se puede saber sin un valor aceptado."), why:p("Percent change needs only the original and new values. An accepted value is for percent error.", "El cambio porcentual solo necesita los valores original y nuevo. El valor aceptado es para el porcentaje de error.")}
+          {text:p("It cannot be found without an accepted value.", "No se puede saber sin un valor aceptado."), why:p("Percent change needs only the original and new values. An accepted value is for percent error.", "El cambio porcentual solo necesita los valores original y nuevo. El valor aceptado es para el error porcentual.")}
         ],
         explanation:fill(p("New minus original is {n} − {o} = {d}, so the percent change is {sign} and {q} {verb}.", "Nuevo menos original es {n} − {o} = {d}, así que el cambio porcentual es {sign} y {q} {verb}."),
           {n:show(k.nw), o:show(k.o), d:show(k.d), q:q, sign:k.up ? p("positive", "positivo") : p("negative", "negativo"), verb:k.up ? p("increased", "aumentó") : p("decreased", "disminuyó")})};
     }
 
     var topics = [
-      {id:"error", title:p("Percent error", "Porcentaje de error")},
+      {id:"error", title:p("Percent error", "Error porcentual")},
       {id:"change", title:p("Percent change", "Cambio porcentual")},
       {id:"setup", title:p("Setups and signs", "Planteamientos y signos")}
     ];
@@ -247,10 +247,10 @@
         "The line under each question says how many significant figures to keep. They are advice here, not scored.":"La línea debajo de cada pregunta indica cuántas cifras significativas debes conservar. Aquí son una sugerencia y no cuentan en la puntuación.",
         "Submit once per question and read the feedback. New numbers gives you a new set, and Practice my misses repeats the questions you missed.":"Envía una respuesta por pregunta y lee la retroalimentación. Números nuevos te da una serie nueva y Practicar mis errores repite las preguntas que fallaste.",
         "Type a number such as 4.1, +35 or -25.0.":"Escribe un número como 4.1, +35 o -25.0.",
-        "Reference":"Consulta", "Percent error and percent change":"Porcentaje de error y cambio porcentual",
-        "Percent error = |measured − accepted| ÷ accepted × 100.":"Porcentaje de error = |valor medido − valor aceptado| ÷ valor aceptado × 100.",
+        "Reference":"Consulta", "Percent error and percent change":"Error porcentual y cambio porcentual",
+        "Percent error = |measured − accepted| ÷ accepted × 100.":"Error porcentual = |valor medido − valor aceptado| ÷ valor aceptado × 100.",
         "The accepted value is the true value scientists agree on. It always goes on the bottom.":"El valor aceptado es el valor verdadero en el que coinciden los científicos. Siempre va abajo.",
-        "The absolute value bars make percent error positive. It is never negative.":"Las barras de valor absoluto hacen que el porcentaje de error sea positivo. Nunca es negativo.",
+        "The absolute value bars make percent error positive. It is never negative.":"Las barras de valor absoluto hacen que el error porcentual sea positivo. Nunca es negativo.",
         "Percent change = (new − original) ÷ original × 100. The original value always goes on the bottom.":"Cambio porcentual = (nuevo − original) ÷ original × 100. El valor original siempre va abajo.",
         "Keep the sign: positive means an increase (+35%), negative means a decrease (−25.0%). Always subtract new minus original.":"Conserva el signo: positivo significa un aumento (+35%) y negativo significa una disminución (−25.0%). Siempre resta nuevo menos original.",
         "Practice for the Percent Error and Percent Change lesson in Quantitative Skills. Original ZornScience questions.":"Práctica para la lección Error porcentual y cambio porcentual de Habilidades cuantitativas. Preguntas originales de ZornScience."

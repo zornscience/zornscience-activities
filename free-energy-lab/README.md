@@ -1,6 +1,8 @@
 # Free Energy Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 redraws the Particle view. The solid and the liquid rest on the floor of the box, the liquid is as close together as the solid but out of order, and no two gas particles overlap. Before, both floated in mid box and some liquid and gas particles were drawn on top of each other.
 
 Version 1.2.2 updates the dissolving explanations to the three-factor model used on the AP 9.6 lesson pages: the solid breaks up (ΔS > 0), the water makes room (ΔS > 0) and the ions are hydrated, which orders nearby water (ΔS < 0). English and Mexican Spanish, wording only. The chemistry, data, checks and Lab check are unchanged.
 
