@@ -1,10 +1,10 @@
 # AP Chemistry Unit 3 Practice checks
 
-Version: 1.3.0
+Version: 1.3.1
 
 ## Answer audit, worked before authoring the question bank
 
-Each row records an independently solved answer. All 78 questions are original. The scope follows College Board CED topics 3.1 to 3.13. Synthetic particle counts and curves are explicitly models. Every numeric gas temperature is in kelvin. Constants: R = 0.08206 L·atm/(mol·K) or 8.314 J/(mol·K), h = 6.626 × 10<sup>−34</sup> J·s, c = 3.00 × 10<sup>8</sup> m/s, N = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>. Atomic masses match Unit 1: H 1.01, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.31, Al 26.98, S 32.06, Cl 35.45, K 39.10, Ca 40.08, Fe 55.85, in g/mol.
+Each row records an independently solved answer. All 78 questions are original. The scope follows College Board CED topics 3.1 to 3.13. Synthetic particle counts and curves are explicitly models. Every numeric gas temperature is in kelvin. Constants: R = 0.08206 L·atm/(mol·K) or 8.314 J/(mol·K), h = 6.626 × 10<sup>−34</sup> J·s, c = 3.00 × 10<sup>8</sup> m/s, N = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>. Atomic masses match Unit 1: H 1.008, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.31, Al 26.98, S 32.06, Cl 35.45, K 39.10, Ca 40.08, Fe 55.85, in g/mol.
 
 Question | Worked reasoning or calculation | Answer
 --- | --- | ---

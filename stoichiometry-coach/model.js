@@ -20,14 +20,14 @@
     return text.replace(/\{(\w+)\}/g, function (m, k) { return values[k] === undefined ? m : values[k]; });
   }
 
-  // Molar masses (g/mol) from IUPAC standard atomic weights (H 1.008, N 14.007, O 15.999, Al 26.982, K 39.098,
-  // Cl 35.453, Ca 40.078, C 12.011), summed and rounded to three decimal places. Coefficients are exact.
+  // Molar masses (g/mol) from the two-decimal atomic masses in the Chemistry lessons and the Interactive Periodic
+  // Table (H 1.01, C 12.01, N 14.01, O 16.00, Al 26.98, Cl 35.45, K 39.10, Ca 40.08). Coefficients are exact.
   var REACTIONS = [
-    {id: "h2o", equation: "2 H₂ + O₂ → 2 H₂O", from: "H₂", to: "H₂O", mf: 2.016, mt: 18.015, cf: 2, ct: 2, context: "Hydrogen reacts with excess oxygen."},
-    {id: "nh3", equation: "N₂ + 3 H₂ → 2 NH₃", from: "N₂", to: "NH₃", mf: 28.014, mt: 17.031, cf: 1, ct: 2, context: "Nitrogen reacts with excess hydrogen."},
-    {id: "kclo3", equation: "2 KClO₃ → 2 KCl + 3 O₂", from: "KClO₃", to: "O₂", mf: 122.548, mt: 31.998, cf: 2, ct: 3, context: "Potassium chlorate decomposes completely."},
-    {id: "caco3", equation: "CaCO₃ → CaO + CO₂", from: "CaCO₃", to: "CO₂", mf: 100.086, mt: 44.009, cf: 1, ct: 1, context: "Calcium carbonate decomposes completely."},
-    {id: "al2o3", equation: "4 Al + 3 O₂ → 2 Al₂O₃", from: "Al", to: "Al₂O₃", mf: 26.982, mt: 101.961, cf: 4, ct: 2, context: "Aluminum reacts with excess oxygen."}
+    {id: "h2o", equation: "2 H₂ + O₂ → 2 H₂O", from: "H₂", to: "H₂O", mf: 2.02, mt: 18.02, cf: 2, ct: 2, context: "Hydrogen reacts with excess oxygen."},
+    {id: "nh3", equation: "N₂ + 3 H₂ → 2 NH₃", from: "N₂", to: "NH₃", mf: 28.02, mt: 17.04, cf: 1, ct: 2, context: "Nitrogen reacts with excess hydrogen."},
+    {id: "kclo3", equation: "2 KClO₃ → 2 KCl + 3 O₂", from: "KClO₃", to: "O₂", mf: 122.55, mt: 32.00, cf: 2, ct: 3, context: "Potassium chlorate decomposes completely."},
+    {id: "caco3", equation: "CaCO₃ → CaO + CO₂", from: "CaCO₃", to: "CO₂", mf: 100.09, mt: 44.01, cf: 1, ct: 1, context: "Calcium carbonate decomposes completely."},
+    {id: "al2o3", equation: "4 Al + 3 O₂ → 2 Al₂O₃", from: "Al", to: "Al₂O₃", mf: 26.98, mt: 101.96, cf: 4, ct: 2, context: "Aluminum reacts with excess oxygen."}
   ];
   // Starting values, each with three significant figures.
   var VALUES = [1.25, 2.40, 3.60, 4.50, 6.25, 8.40, 12.5, 15.0, 24.0];
@@ -42,6 +42,9 @@
   function unit(u, s) { return u + " " + s; }
   // A number as students write it with three significant figures (no exponent for the values these problems give).
   function three(x) { return Number(x).toPrecision(3); }
+  // A number in a conversion factor: molar masses always show two decimal places (32.00), coefficients none.
+  function mass(x) { return x.toFixed(2); }
+  function shown(x, u) { return u.indexOf("g ") === 0 ? mass(x) : String(x); }
 
   function makeProblem(type, index, value) {
     var r = REACTIONS[index];
@@ -76,7 +79,7 @@
       var id = chain[i], f = factor(p, id), message = "";
       if (!f) return {valid: false, complete: false, steps: steps, value: value, unit: u, message: t("Choose a factor from this problem.")};
       if (f.du !== u) message = t("You have {unit}. Put {unit} in the denominator of the next factor so it cancels.", {unit: u});
-      else if (id === "bad-mass") message = t("Check the molar mass: {from} has a molar mass of {mass} g/mol. Units can cancel even when a number is wrong.", {from: p.r.from, mass: p.r.mf});
+      else if (id === "bad-mass") message = t("Check the molar mass: {from} has a molar mass of {mass} g/mol. Units can cancel even when a number is wrong.", {from: p.r.from, mass: mass(p.r.mf)});
       else if (id === "bad-ratio") message = t("Check the numbers in the mole ratio. They come from the coefficients in the balanced equation, not from the subscripts in a formula. Units can cancel even when a number is wrong.");
       steps.push({valid: !message, message: message});
       if (message) return {valid: false, complete: false, steps: steps, value: value, unit: u, message: message};
@@ -132,10 +135,10 @@
     if (!status.valid) return status.message;
     if (status.complete) return t("Multiply the given value by every numerator and divide by every denominator. Round only once, to three significant figures.");
     var id = p.expected[chain.length], message;
-    if (id === "mass-in") message = t("Start with grams of {from}. Use its molar mass ({mass} g/mol), with grams in the denominator.", {from: p.r.from, mass: p.r.mf});
+    if (id === "mass-in") message = t("Start with grams of {from}. Use its molar mass ({mass} g/mol), with grams in the denominator.", {from: p.r.from, mass: mass(p.r.mf)});
     else if (id === "ratio") message = t("Use the balanced equation: {cf} mol {from} corresponds to {ct} mol {to}. Put the substance you have in the denominator.", {cf: p.r.cf, from: p.r.from, ct: p.r.ct, to: p.r.to});
-    else message = t("You have moles of {to}. Multiply by its molar mass ({mass} g/mol) with grams on top.", {to: p.r.to, mass: p.r.mt});
-    if (count > 1) { var f = factor(p, id); message = t("{hint} The next factor is {factor}.", {hint: message, factor: f.n + " " + f.nu + " / " + f.d + " " + f.du}); }
+    else message = t("You have moles of {to}. Multiply by its molar mass ({mass} g/mol) with grams on top.", {to: p.r.to, mass: mass(p.r.mt)});
+    if (count > 1) { var f = factor(p, id); message = t("{hint} The next factor is {factor}.", {hint: message, factor: shown(f.n, f.nu) + " " + f.nu + " / " + shown(f.d, f.du) + " " + f.du}); }
     return message;
   }
   function solutionSteps(p) {
@@ -148,7 +151,7 @@
 
   var api = {
     REACTIONS: REACTIONS, VALUES: VALUES, TYPES: TYPES, BANK_ORDER: BANK_ORDER,
-    unit: unit, three: three, makeProblem: makeProblem, factor: factor, inspect: inspect,
+    unit: unit, three: three, mass: mass, shown: shown, makeProblem: makeProblem, factor: factor, inspect: inspect,
     t: t, parse: parse, sigFigs: sigFigs, checkAnswer: checkAnswer, question: question, context: context, hint: hint, solutionSteps: solutionSteps
   };
   if (typeof document !== "undefined") {

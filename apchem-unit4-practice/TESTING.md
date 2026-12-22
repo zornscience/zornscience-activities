@@ -1,10 +1,10 @@
 # AP Chemistry Unit 4 Practice checks
 
-Version: 1.3.0
+Version: 1.3.1
 
 ## Answer audit, worked before authoring the question bank
 
-Original aligned practice for College Board CED topics 4.1 to 4.9. These are not official exam questions. The following solutions were established before writing the prompts, choices and translations. All atomic masses in g/mol match Units 1 to 3: H 1.01, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.31, Al 26.98, S 32.06, Cl 35.45, K 39.10, Ca 40.08, Fe 55.85. Particle pictures are models, with solvent omitted where stated.
+Original aligned practice for College Board CED topics 4.1 to 4.9. These are not official exam questions. The following solutions were established before writing the prompts, choices and translations. All atomic masses in g/mol match Units 1 to 3: H 1.008, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.31, Al 26.98, S 32.06, Cl 35.45, K 39.10, Ca 40.08, Fe 55.85. Particle pictures are models, with solvent omitted where stated.
 
 Question | Worked reasoning or calculation | Answer
 --- | --- | ---
