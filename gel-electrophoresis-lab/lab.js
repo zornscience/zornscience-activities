@@ -669,7 +669,7 @@
     if (showMap) run.plasmid.bam.forEach(p => site(p, String(p), "#1d4ed8"));
     caption(pic, CX, CY - 4, showL ? bp(L) : t("? bp"), {class: "zsa-ge-svgsmall", fill: "#0f172a"}, 12);
     caption(pic, CX, CY + 22, showMap ? t("BamHI: blue") : t("BamHI sites: ?"), {fill: "#334155"}, 14);
-    caption(pic, CX, 420, t("Clockwise from EcoRI at 0"), {fill: "#334155"}, 18);
+    caption(pic, CX, 420, t("Clockwise from EcoRI at 0"), {fill: "#334155"}, 22);
     const g = gelPic(pic, defs, prefix, {x: 380, y: 14, w: 370, h: 442, lanes: lanes3(), wells: "neg", view: digested ? "stained" : "run", f: digested ? 1 : 0, labels: digested, labelX: 370, labelInk: "#1e293b"});
     if (!digested) {
       caption(pic, 330, 200, t("Three tubes of Plasmid X, each cut with its enzymes for 1 hour at 37 °C."), {fill: "#0f172a"}, 13);
