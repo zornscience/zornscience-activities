@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0">
+<title>Cosmology Model | ZornScience</title>
+<meta name="description" content="Model the scale factor of the universe with the Friedmann equation. Change matter, radiation and dark energy to see its age and future. Nothing is saved." data-zsa-es="Modela el factor de escala del universo con la ecuación de Friedmann. Cambia materia, radiación y energía oscura y mira su edad y su futuro. Nada se guarda.">
+<link rel="canonical" href="https://activities.zornscience.org/cosmology-model/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/cosmology-model/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/cosmology-model/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/cosmology-model/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="cosmology-model.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="copy.js?v=1.0.0" defer></script>
+<script src="cosmology-model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head>
+<body>
+<main class="zsa zsa-cm" data-zsa-activity="cosmology-model">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Cosmology Model</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>Press one of the starting points, or type your own densities. The model runs again as soon as you change a number.</li>
+<li>Read the age of the universe. The model runs backward from today until the scale factor reaches 0, the Big Bang.</li>
+<li>Look at the graph. Time 0 is today, negative times are the past and positive times are the future.</li>
+<li>Move the time slider to read the scale factor at any moment, or open the table for the same numbers.</li>
+<li>Turn on the comparison to see the same universe with no dark energy.</li>
+<li>Nothing you type is saved or sent anywhere. Reloading or closing the page clears it.</li>
+</ol>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this tool</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a clean link to the tool. Your numbers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This tool needs JavaScript. Turn it on to run the model.</p></noscript>
+<p class="zsa-cm-tagline">How old is the universe, and what happens next? Change what it is made of and find out.</p>
+<p class="zsa-panel zsa-cm-notice"><strong>This is a simple model, not a measurement.</strong> It uses one equation and four numbers. Real cosmologists use more careful models and data from telescopes. Nothing you type is saved or sent anywhere.</p>
+
+<section class="zsa-cm-section" id="zsa-cm-run" aria-labelledby="zsa-cm-run-title">
+<h2 id="zsa-cm-run-title">Run the model</h2>
+<p class="zsa-cm-lead" id="zsa-cm-lead"></p>
+<ul class="zsa-cm-notes" id="zsa-cm-notes" aria-label="Things to know"></ul>
+<div class="zsa-cm-plotbox">
+<canvas id="zsa-cm-plot" role="img" aria-labelledby="zsa-cm-plot-label" width="960" height="480"></canvas>
+<p class="zsa-sr-only" id="zsa-cm-plot-label"></p>
+<ul class="zsa-cm-legend" id="zsa-cm-legend"></ul>
+</div>
+<div class="zsa-cm-field zsa-cm-slider">
+<label for="zsa-cm-time">Look at a moment in time</label>
+<input id="zsa-cm-time" type="range" min="-14" max="14" step="0.1" value="0" aria-describedby="zsa-cm-time-out">
+<p class="zsa-cm-readout" id="zsa-cm-time-out"></p>
+</div>
+<details class="zsa-cm-table">
+<summary>Show the numbers as a table</summary>
+<table id="zsa-cm-table">
+<caption>Scale factor at evenly spaced times</caption>
+<thead><tr><th scope="col">Time (billions of years, 0 = today)</th><th scope="col">Scale factor a</th></tr></thead>
+<tbody id="zsa-cm-table-body"></tbody>
+</table>
+</details>
+</section>
+
+<section class="zsa-cm-section" id="zsa-cm-enter" aria-labelledby="zsa-cm-enter-title">
+<h2 id="zsa-cm-enter-title">Choose the universe</h2>
+<p class="zsa-cm-hint">Start from a made-up setting, then change any number. Each density parameter says what share of today's energy density is in that form.</p>
+<div class="zsa-cm-presets" role="group" aria-labelledby="zsa-cm-presets-title">
+<p class="zsa-cm-label" id="zsa-cm-presets-title">Starting points</p>
+<div class="zsa-cm-presetrow" id="zsa-cm-presetrow"></div>
+<p class="zsa-cm-hint" id="zsa-cm-preset-note"></p>
+</div>
+<div class="zsa-cm-grid">
+<div class="zsa-cm-field"><label for="zsa-cm-d">Hubble parameter (no units)</label>
+<input id="zsa-cm-d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="zsa-cm-d-hint">
+<p class="zsa-cm-hint" id="zsa-cm-d-hint">The expansion rate today is 100 times this number, in kilometers per second per megaparsec.</p>
+<p class="zsa-cm-error" id="zsa-cm-d-error" hidden></p></div>
+<div class="zsa-cm-field"><label for="zsa-cm-Or">Radiation density (Ωr)</label>
+<input id="zsa-cm-Or" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="zsa-cm-Or-hint">
+<p class="zsa-cm-hint" id="zsa-cm-Or-hint">Light and other fast particles. Tiny today.</p>
+<p class="zsa-cm-error" id="zsa-cm-Or-error" hidden></p></div>
+<div class="zsa-cm-field"><label for="zsa-cm-Om">Matter density (Ωm)</label>
+<input id="zsa-cm-Om" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="zsa-cm-Om-hint">
+<p class="zsa-cm-hint" id="zsa-cm-Om-hint">Ordinary matter plus dark matter. Gravity slows the expansion.</p>
+<p class="zsa-cm-error" id="zsa-cm-Om-error" hidden></p></div>
+<div class="zsa-cm-field"><label for="zsa-cm-OL">Dark energy density (ΩΛ)</label>
+<input id="zsa-cm-OL" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="zsa-cm-OL-hint">
+<p class="zsa-cm-hint" id="zsa-cm-OL-hint">The cosmological constant. It speeds the expansion up.</p>
+<p class="zsa-cm-error" id="zsa-cm-OL-error" hidden></p></div>
+<div class="zsa-cm-field"><label for="zsa-cm-h">Step size (billions of years)</label>
+<select id="zsa-cm-h" aria-describedby="zsa-cm-h-hint"></select>
+<p class="zsa-cm-hint" id="zsa-cm-h-hint">Smaller steps are more accurate. 0.01 or smaller is reliable.</p></div>
+<div class="zsa-cm-field"><label for="zsa-cm-future">How far to run forward</label>
+<select id="zsa-cm-future"></select>
+<p class="zsa-cm-hint">Billions of years after today.</p></div>
+</div>
+<p class="zsa-cm-curv" id="zsa-cm-curv"></p>
+<div class="zsa-cm-check"><input id="zsa-cm-compare" type="checkbox"><label for="zsa-cm-compare">Also show the same universe with no dark energy (ΩΛ = 0)</label></div>
+</section>
+
+<section class="zsa-cm-section" id="zsa-cm-about" aria-labelledby="zsa-cm-about-title">
+<h2 id="zsa-cm-about-title">How the model works</h2>
+<p>The Friedmann equation says how fast the scale factor a grows. The scale factor is 1 today and 0 at the Big Bang. A universe with a = 2 is twice as large as today.</p>
+<p class="zsa-cm-equation" id="zsa-cm-equation">da/dt = a × H0 × √( Ωr a⁻⁴ + Ωm a⁻³ + ΩΛ + Ωk a⁻² )</p>
+<p>Radiation thins out the fastest as space grows, then matter, then curvature. Dark energy does not thin out at all, so it takes over as the universe gets large. Ωk is whatever is left so that all four add up to 1.</p>
+<p>The model solves the equation in small steps with fourth-order Runge-Kutta. It starts from today and steps backward until a reaches 0, which gives the age of the universe, and steps forward to predict the future.</p>
+<details class="zsa-cm-details" id="zsa-cm-study">
+<summary>Does the step size change the answer?</summary>
+<p>Press the button to find the age with five step sizes, using the numbers above.</p>
+<button class="zsa-btn" type="button" id="zsa-cm-study-run">Run the step size check</button>
+<table id="zsa-cm-study-table" hidden>
+<caption>Age of the universe for each step size</caption>
+<thead><tr><th scope="col">Step size</th><th scope="col">Age (billions of years)</th></tr></thead>
+<tbody id="zsa-cm-study-body"></tbody>
+</table>
+<p class="zsa-cm-hint" id="zsa-cm-study-note" hidden></p>
+</details>
+<details class="zsa-cm-details" id="zsa-cm-paper">
+<summary>How it compares with the research paper</summary>
+<p>This model comes from a Python program written for a Physics 498 research project on the cosmological constant. The paper got 13.46 billion years for its first run, 13.73 when it tuned ΩΛ to 0.654, and 11.69 with no dark energy. This page gives about 0.03 to 0.04 billion years less in each case. The main reason is that the paper's program computed the middle stages of each backward step as if it were stepping forward. This page steps backward in every stage, and it finds the moment a reaches 0 between two steps instead of at the first step past it.</p>
+<p>The age the paper compared against was 13.73 billion years, with a margin of +0.13 and −0.17. The most recent measurements put it near 13.8 billion years.</p>
+</details>
+</section>
+<p class="zsa-sr-only" id="zsa-cm-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="cosmology-model" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Ajusta las cantidades de materia, radiación y energía oscura y resuelve la ecuación de Friedmann con Runge-Kutta. Encuentra la edad del universo, mira el factor de escala desde el Big Bang hasta el futuro y compáralo con un universo sin constante cosmológica.">Set the amounts of matter, radiation and dark energy and solve the Friedmann equation with Runge-Kutta. Find the age of the universe, see the scale factor from the Big Bang into the future, and compare it with a universe that has no cosmological constant.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="research-cosmology"><a href="https://zornscience.org/research/" data-zsa-es-href="https://zornscience.org/es/research/" data-zsa-es="Investigación">Research</a><span data-zsa-lesson-course data-zsa-es="Acerca de">About</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><span>No account needed. Nothing you type leaves this page or is saved.</span><a href="../">All activities</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="zsa-back" id="zsa-cm-back" href="https://zornscience.org/research/" hidden>← Back to the research page</a></footer>
+</main>
+</body>
+</html>
