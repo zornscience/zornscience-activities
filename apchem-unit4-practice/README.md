@@ -1,6 +1,8 @@
 # AP Chemistry Unit 4 Practice
 
-Version: 1.3.0
+Version: 1.3.1
+
+Version 1.3.1: the Reference panel now lists hydrogen as 1.008, the AP periodic table value the worked solutions use (it still said 1.01). No question or answer changes.
 
 Version 1.3.0: Twelve multiple-choice questions now have a second tier, a reason step, the same one AP Chemistry Unit 3 has. After the student picks an answer and selects Check, the answer locks with no verdict yet and "Why? Pick the reason for your answer." shows four reasons (in Spanish "¿Por qué? Elige la razón de tu respuesta."). One is right; the other three are well-documented mixed-up ideas about conservation of mass, energy in reactions, ions in solution, limiting reactants, mole ratios, acids and bases, and redox, and some of them lead to the right answer, so a right answer for a wrong reason is caught. The second Check gives the usual verdict and feedback plus the reason's own feedback and the correct reason. The point still comes from the answer alone, so scores and topic bars mean what they did. The results add "Answer and reason", and right answers with a wrong reason are listed last in the review with a "Wrong reason" badge; Practice my misses asks them again. The reasons are kept in memory for the current set only and are never stored or sent. The questions are 4.1-3, 4.1-4, 4.1-5, 4.2-1, 4.2-5, 4.3-1, 4.5-1, 4.7-1, 4.7-2, 4.8-3, 4.9-1 and 4.9-4; their ids, answers, choices, feedback and explanations are unchanged. The Instructions add one line about the step.
 

@@ -1,6 +1,8 @@
 # AP Chemistry Unit 1 Practice
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2: the Reference panel now lists hydrogen as 1.008, the AP periodic table value the worked solutions use (it still said 1.01). No question or answer changes.
 
 Version 1.2.1: Molar masses that contain hydrogen now use the AP periodic table's 1.008, as the Style Kit asks for AP Chemistry (it was 1.01). Four answers change in the last digit: NH3 17.03 g/mol, CH4 16.04 g/mol, glucose 180.16 g/mol and C3H6O3 90.08 g/mol. The worked steps for H2O and CH2O now show 2(1.008); their totals are unchanged. Question ids, correct choices and scoring are unchanged.
 
