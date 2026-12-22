@@ -252,7 +252,7 @@ test("each wrong choice has its own feedback, Start over clears the answers, and
 });
 
 test("Set up the lab leaves the challenges, their progress and their feedback alone", async ({page}) => {
-  await open(page, "?check=1");
+  await open(page, "?check=1&mode=challenges");
   // Challenge 1 done, and one wrong check on challenge 2.
   await page.locator("#zsa-ns-protons").fill("6"); await page.locator("#zsa-ns-protons").dispatchEvent("change");
   await page.locator("#zsa-ns-neutrons").fill("6"); await page.locator("#zsa-ns-neutrons").dispatchEvent("change");

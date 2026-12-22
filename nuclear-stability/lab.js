@@ -240,7 +240,71 @@
     if (next) next.focus();
   }
 
+  // Mode: free play (Explore) or the six challenges. Same nucleus either way.
+  function setMode(mode) {
+    const challenges = mode === "challenges";
+    root.querySelector(".zsa-ns-tasks").hidden = !challenges;
+    $("mode-explore").setAttribute("aria-pressed", String(!challenges));
+    $("mode-challenges").setAttribute("aria-pressed", String(challenges));
+  }
+  // Dragging: a ball from its counter into the nucleus adds one; a particle dragged out of the nucleus removes one.
+  // A tap on the ball adds one too. The + and - buttons stay as the keyboard, screen reader and precision route.
+  function startDrag(kind, fromNucleus, event) {
+    if (event.button > 0) return;
+    const ghost = el("div", null, root, {class: "zsa-ns-ghost zsa-ns-ghost--" + kind, "aria-hidden": "true"});
+    const host = $("nucleus"), sx = event.clientX, sy = event.clientY;
+    let moved = false;
+    function place(e) {
+      ghost.style.setProperty("--zsa-x", e.clientX + "px");
+      ghost.style.setProperty("--zsa-y", e.clientY + "px");
+      const over = inside(e);
+      host.classList.toggle("is-target", !fromNucleus && over);
+      host.classList.toggle("is-leaving", fromNucleus && !over && moved);
+    }
+    function inside(e) {
+      const r = host.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    }
+    function done(e, commit) {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      ghost.remove();
+      host.classList.remove("is-target", "is-leaving");
+      if (!commit) return;
+      const over = inside(e), dz = kind === "p" ? 1 : 0, dn = kind === "n" ? 1 : 0;
+      if (!fromNucleus && (!moved || over)) setCounts(state.z + dz, state.n + dn, true);
+      else if (fromNucleus && moved && !over) setCounts(state.z - dz, state.n - dn, true);
+    }
+    function move(e) {
+      if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) moved = true;
+      place(e);
+    }
+    function up(e) { done(e, true); }
+    function cancel(e) { done(e, false); }
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+    place(event);
+  }
+
   function wire() {
+    $("mode-explore").addEventListener("click", () => setMode("explore"));
+    $("mode-challenges").addEventListener("click", () => setMode("challenges"));
+    if (params.get("mode") === "challenges") setMode("challenges");
+    [["p", "protons"], ["n", "neutrons"]].forEach(([kind, id]) => {
+      const ball = root.querySelector("#zsa-ns-" + id + "-label .zsa-ns-key");
+      ball.addEventListener("pointerdown", e => { e.preventDefault(); startDrag(kind, false, e); });
+      ball.addEventListener("click", e => e.preventDefault());
+    });
+    $("nucleus").addEventListener("pointerdown", e => {
+      const circle = e.target.closest && e.target.closest(".zsa-ns-ball");
+      if (!circle) return;
+      const kind = circle.querySelector("circle").classList.contains("zsa-ns-proton") ? "p" : "n";
+      if ((kind === "p" ? state.z : state.n) <= 0) return;
+      e.preventDefault();
+      startDrag(kind, true, e);
+    });
     $("p-minus").addEventListener("click", () => setCounts(state.z - 1, state.n, true));
     $("p-plus").addEventListener("click", () => setCounts(state.z + 1, state.n, true));
     $("n-minus").addEventListener("click", () => setCounts(state.z, state.n - 1, true));
