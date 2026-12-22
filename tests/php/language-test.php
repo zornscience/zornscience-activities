@@ -108,6 +108,11 @@ check( false !== strpos( $nt, 'aria-label="Video (opens in a new tab)">x</a>' ),
 check( false !== strpos( $nt, 'aria-labelledby="h">y</a>' ), 'aria-labelledby link unchanged' );
 check( false !== strpos( zs_lang_mark_new_tab( '<a href="/a/" target="_blank">PDF</a>', true ), 'PDF<span class="zs-sr"> (se abre en una pestaña nueva)</span></a>' ), 'Spanish note on Spanish pages' );
 check( '<p>x</p>' === zs_lang_mark_new_tab( '<p>x</p>', false ), 'content without new-tab links unchanged' );
+$js = '<script>var s = "<a href=\'/doc\' target=\'_blank\'>Doc</a>";</script><!-- <a href="/c" target="_blank">c</a> --><a href="/d" target="_blank">D</a>';
+$nt = zs_lang_mark_new_tab( $js, false );
+check( false !== strpos( $nt, '<script>var s = "<a href=\'/doc\' target=\'_blank\'>Doc</a>";</script><!-- <a href="/c" target="_blank">c</a> -->' ), 'links inside scripts and comments untouched' );
+check( false !== strpos( $nt, '<a href="/d" target="_blank">D<span class="zs-sr"> (opens in a new tab)</span></a>' ), 'link after a script still gets the note' );
+check( false !== strpos( zs_lang_mark_new_tab( "<a target='_blank' aria-label='Document'>Doc</a>", false ), "aria-label='Document (opens in a new tab)'>Doc</a>" ), 'single-quoted aria-label gets the note' );
 
 // 1.3.10: search by language.
 $GLOBALS['zsl_es_ids'] = zs_lang_es_page_ids( $map );

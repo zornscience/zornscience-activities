@@ -1,5 +1,5 @@
 # ZornScience Language (WordPress plugin)
-Version: 1.3.10
+Version: 1.3.11
 
 Connects the Spanish pages under `/es/` on zornscience.org to their English twins. It runs on zornscience.org and is not part of the static activities site.
 
@@ -11,7 +11,7 @@ Connects the Spanish pages under `/es/` on zornscience.org to their English twin
 - **Search engines and browsers.** Spanish pages get `lang="es-MX"` and an `es_MX` Open Graph locale for shared links. Every page or post with a published twin gets `hreflang` links: en-US and en for the English URL, es-MX and es for the Spanish URL (so Spanish speakers in the US are matched, not only Mexico), and x-default pointing at English.
 - **Differently named twins.** `zs_lang_twin_overrides()` lists English pages whose Spanish twin has another slug (now `parent-guide` and `es/padres`, and the Kami page `plans-privacy-troubleshooting` and `planes-privacidad-solucion-de-problemas`), so they pair for the toggle, links and `hreflang`.
 - **Accessible toggle name.** The header toggle has no `aria-label`. Its name is its visible text (Español or ES, English or EN) followed by hidden words, "(ver esta página en español)" or "(view this page in English)", so voice control users can say what they see (WCAG 2.5.3).
-- **New-tab note.** In page content (`core/post-content`), every link with `target="_blank"` gets a hidden note, "(opens in a new tab)" or "(se abre en una pestaña nueva)" on Spanish pages, unless it already says so. A link named by `aria-label` gets the note added to its label; `aria-labelledby` links are left alone. Hidden text uses the `.zs-sr` class printed in the plugin's style tag.
+- **New-tab note.** In page content (`core/post-content`), every link with `target="_blank"` gets a hidden note, "(opens in a new tab)" or "(se abre en una pestaña nueva)" on Spanish pages, unless it already says so. A link named by `aria-label` (single or double quotes) gets the note added to its label; `aria-labelledby` links are left alone. Links inside scripts, styles, textareas and HTML comments are never touched (1.3.11). Hidden text uses the `.zs-sr` class printed in the plugin's style tag.
 - **Search in the reader's language.** Search boxes on Spanish pages (and on a Spanish search results page) send `zs_lang=es`. That search returns only Spanish pages; every other search leaves the Spanish pages out, so an English search no longer lists Spanish lesson plans first.
 - **Lab Notes.** A blog post pairs with the Spanish page at `/es/lab-notes/<post slug>/`, and the Lab Notes index (the posts page) pairs with `/es/lab-notes/`. These get the toggle, the phone menu switch and `hreflang` like any page, and links to a translated post from a Spanish page go to its Spanish version.
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.10
+ * Version: 1.3.11
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.10' );
+define( 'ZS_LANG_VERSION', '1.3.11' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -653,7 +653,17 @@ function zs_lang_mark_new_tab( $html, $is_es ) {
 	if ( false === stripos( $html, '_blank' ) ) {
 		return $html;
 	}
-	$note   = zs_lang_new_tab_note( $is_es );
+	$note = zs_lang_new_tab_note( $is_es );
+	// Scripts, styles, textareas and comments are never touched.
+	return zs_lang_process_safe_segments(
+		$html,
+		function ( $segment ) use ( $note ) {
+			return zs_lang_mark_new_tab_segment( $segment, $note );
+		}
+	);
+}
+
+function zs_lang_mark_new_tab_segment( $html, $note ) {
 	$result = preg_replace_callback(
 		'#<a\b([^>]*)>(.*?)</a>#is',
 		function ( $m ) use ( $note ) {
@@ -668,8 +678,8 @@ function zs_lang_mark_new_tab( $html, $is_es ) {
 			if ( preg_match( '/\baria-labelledby\s*=/i', $attrs ) ) {
 				return $m[0];
 			}
-			if ( preg_match( '/\baria-label\s*=\s*"([^"]*)"/i', $attrs, $label ) ) {
-				$attrs = str_replace( $label[0], 'aria-label="' . $label[1] . esc_html( $note ) . '"', $attrs );
+			if ( preg_match( '/\baria-label\s*=\s*(["\'])(.*?)\1/is', $attrs, $label ) ) {
+				$attrs = str_replace( $label[0], 'aria-label=' . $label[1] . $label[2] . esc_html( $note ) . $label[1], $attrs );
 				return '<a' . $attrs . '>' . $inner . '</a>';
 			}
 			return '<a' . $attrs . '>' . $inner . '<span class="zs-sr">' . esc_html( $note ) . '</span></a>';
