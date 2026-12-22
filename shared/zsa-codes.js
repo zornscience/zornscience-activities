@@ -337,7 +337,13 @@
     {id:65, prefix:"HWLC", slug:"hardy-weinberg-lab", setting:"Lab check", name:"Hardy-Weinberg Lab", maxItems:5,
       stats:[["patchp", "Allele frequency in a new patch"], ["patchpink", "Expected pink plants"], ["garden", "Pink seedlings"],
         ["chi", "Chi-square for Field C"], ["conclude", "Field C's conclusion"]],
-      totals:[["patchp"], ["patchpink"], ["garden"], ["chi"], ["conclude"]], items:[0, 1, 2, 3, 4]}
+      totals:[["patchp"], ["patchpink"], ["garden"], ["chi"], ["conclude"]], items:[0, 1, 2, 3, 4]},
+    // The Water Potential and Transpiration Lab prefix is WPLC (water potential plus LC; WLC is unused, and no other
+    // prefix starts with WP or is started by it).
+    {id:66, prefix:"WPLC", slug:"water-potential-lab", setting:"Lab check", name:"Water Potential and Transpiration Lab", maxItems:5,
+      stats:[["beaker", "Bag D's beaker"], ["slide", "The 0.25 M slide"], ["fan", "Rate with the fan"],
+        ["ratio", "Lower and upper surfaces"], ["lamp", "Why the lamp raised the rate"]],
+      totals:[["beaker"], ["slide"], ["fan"], ["ratio"], ["lamp"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
