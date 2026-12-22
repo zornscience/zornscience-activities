@@ -123,6 +123,9 @@
     if (name === "check") return t(done ? "check.ready" : "check.need");
     return t(done ? "copy.finished" : "copy.need");
   }
+  // Room for the action bar when Tab scrolls the page. Its height depends on the reader's font, text size and language,
+  // so it is measured; lab.css has a fixed value until then.
+  function keepRoom() { vars(document.documentElement, {room: $("action").offsetHeight + 14 + "px"}); }
   function updateAction() {
     const name = STEPS[state.step], done = complete(name), next = $("next");
     $("prev").hidden = state.step === 0;
@@ -131,6 +134,7 @@
     next.classList.toggle("is-ready", done);
     $("hint").textContent = hint();
     $("action").classList.toggle("is-ready", done);
+    keepRoom(); // Now, not a frame later: a quick Tab after a step change would still use the old height.
   }
   function changed() { renderProgress(); updateAction(); }
 
@@ -1096,11 +1100,8 @@
   $("tour-again").addEventListener("click", () => { root.querySelector("#instructions").close(); showTour(0); $("tour-next").focus(); });
 
   // ---------- Page wiring ----------
-  // Room for the action bar when Tab scrolls the page. Its height depends on the reader's font, text size and language,
-  // so it is measured; lab.css has a fixed value for browsers without ResizeObserver.
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(() => { vars(document.documentElement, {room: $("action").offsetHeight + 14 + "px"}); }).observe($("action"));
-  }
+  // A resized window, a late font or the reader's own text spacing changes the bar's height between steps.
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(keepRoom).observe($("action"));
   $("next").addEventListener("click", () => {
     if (!complete(STEPS[state.step])) { announce(hint()); return; }
     show(Math.min(STEPS.length - 1, state.step + 1), true);

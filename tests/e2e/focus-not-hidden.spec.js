@@ -79,8 +79,27 @@ for (const lang of ["en", "es"]) {
     await page.locator('input[type="radio"]').first().check();
     await page.locator("#zsa-mt-next").click();
     const bar = page.locator("#zsa-mt-action"), before = (await bar.boundingBox()).height;
-    await page.evaluate(() => { document.querySelector(".zsa-mt").style.letterSpacing = ".12em"; });
+    await page.evaluate(() => {
+      document.querySelector(".zsa-mt").style.letterSpacing = ".12em";
+      document.querySelector("#zsa-mt-hint").style.lineHeight = "2.4"; // Taller in any font, even if no line wraps.
+    });
     await expect.poll(async () => (await bar.boundingBox()).height).toBeGreaterThan(before);
     await bothWays(page, ".zsa-mt-action", "step 2, wide text");
+  });
+}
+
+// The next step's hint can be a line longer. The room has to be right before the browser draws the next frame, or a
+// quick Tab lands behind the bar.
+for (const lang of ["en", "es"]) {
+  test("focus: Mitosis Detective makes room for the bar at once when the step changes at 320x640 " + lang, async ({page}) => {
+    await page.setViewportSize({width: 320, height: 640});
+    await page.goto("/mitosis-lab/?seed=1&tour=0&lang=" + lang);
+    await page.locator('input[type="radio"]').first().check();
+    const spare = await page.evaluate(() => {
+      document.querySelector("#zsa-mt-next").click();
+      const room = document.documentElement.style.getPropertyValue("--zsa-mt-room");
+      return parseFloat(room) - document.querySelector("#zsa-mt-action").offsetHeight;
+    });
+    expect(spare).toBeGreaterThan(0);
   });
 }
