@@ -10,6 +10,16 @@
   var root = document.querySelector('[data-zsa-activity="home"]');
   if (!root) return;
   var es = {
+  "Search activities": "Buscar actividades",
+  "Try titration or circuits": "Prueba con titulación o circuitos",
+  "Pick your class": "Elige tu clase",
+  "All classes": "Todas las clases",
+  "Chemistry and AP Chemistry": "Química y Química AP",
+  "Biology and AP Biology": "Biología y Biología AP",
+  "Physics and AP Physics 1": "Física y Física 1 AP",
+  "ACT, AP review and college": "ACT, repaso AP y universidad",
+  "Math skills": "Habilidades matemáticas",
+  "No activities match. Try another word, or pick All classes.": "Ninguna actividad coincide. Prueba con otra palabra o elige Todas las clases.",
   "Natural Selection": "Selección natural",
   "Natural Selection Lab": "Laboratorio de selección natural",
   "Watch beetle populations change across generations. Compare camouflage, a changing environment, variation and population size.": "Observa cómo cambian las poblaciones de escarabajos entre generaciones. Compara el camuflaje, un ambiente cambiante, la variación y el tamaño de la población.",

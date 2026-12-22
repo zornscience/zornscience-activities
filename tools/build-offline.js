@@ -5,7 +5,8 @@
 //   2. Works out the offline bundles from the files tools/build-site.js publishes, for the worker's table:
 //        shared   every published file in shared/ (except the install icons) and favicon.png; cached on any visit
 //                 (no bundle holds the install manifests or icons)
-//        home     the landing page and the root files it loads (home.js, home-lang.js, home-es.js, home.css)
+//        home     the landing page and the root files it loads (home.js, home-lang.js, home-es.js, home.css), but not
+//                 the card pictures (each is in its own activity's bundle)
 //        <folder> each activity folder: every published file in it (this covers scripts it loads on demand, such
 //                 as the ACT question banks), plus any file outside it that its pages or styles use, other than
 //                 shared files (two activities borrow a style sheet from another folder)
@@ -29,6 +30,8 @@ var HOME_FILES = ["index.html", "home.js", "home-lang.js", "home-es.js", "home.c
 var SHARED_EXTRA = ["favicon.png"];
 // The install manifests and icons: the browser reads them when installing the app, never a page, so no bundle holds them.
 var NOT_CACHED = /^(shared\/icons\/|manifest(-es)?\.json$)/;
+// The landing page card pictures (tools/build-thumbs.js), one in each activity folder.
+var THUMB = /^[^/]+\/thumb\.webp$/;
 var HASH = 16; // hex digits kept from each SHA-256 sum
 
 function sum(buffer) { return crypto.createHash("sha256").update(buffer).digest("hex").slice(0, HASH); }
@@ -82,14 +85,14 @@ function bundles(published) {
   shared.forEach(function (f) { inShared[f] = true; });
   // A bundle's own files, plus what its pages and styles use (and what those styles use), minus shared files and
   // other pages (a link to another page is a way out, not a part of this one).
-  function close(own) {
+  function close(own, skip) {
     var list = own.slice(), seen = {};
     list.forEach(function (f) { seen[f] = true; });
     for (var i = 0; i < list.length; i++) {
       if (!/\.(html|css)$/.test(list[i])) continue;
       site.references(list[i], fs.readFileSync(path.join(ROOT, list[i]), "utf8")).forEach(function (r) {
         var t = r.target;
-        if (seen[t] || inShared[t] || !set[t] || /\.html$/.test(t) || NOT_CACHED.test(t)) return;
+        if (seen[t] || inShared[t] || !set[t] || /\.html$/.test(t) || NOT_CACHED.test(t) || (skip && skip.test(t))) return;
         seen[t] = true; list.push(t);
       });
     }
@@ -104,7 +107,10 @@ function bundles(published) {
     if (Object.keys(vers).length) out[name].vers = vers;
   }
   add("shared", shared.sort());
-  add("home", close(HOME_FILES.filter(function (f) { return set[f]; })));
+  // The card pictures stay out of the home bundle: it is stored on every first visit, and 119 pictures would add about
+  // 1 MB to each one. Each picture is in its own activity's bundle; offline, a card whose activity is not stored
+  // shows its title without the picture.
+  add("home", close(HOME_FILES.filter(function (f) { return set[f]; }), THUMB));
   pages(published).forEach(function (p) {
     if (p === "index.html") return;
     var folder = p.split("/")[0];

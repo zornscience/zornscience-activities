@@ -33,6 +33,10 @@
     ".zsa-offline-note button { margin-left: 10px; padding: 4px 10px; border: 1px solid #14213d; border-radius: 6px; background: #fff; color: #14213d; font: inherit; cursor: pointer; }",
     ".zsa-offline-note button[aria-disabled=\"true\"] { opacity: .6; cursor: progress; }",
     ".zsa-offline-note button:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }",
+    // "Ready offline" is news, not a question: taps go through it to the lab below. On a phone it is a small pill in
+    // the corner above the home bar, and it leaves sooner; a failure keeps its full width so Try again is easy to hit.
+    ".zsa-offline-note[data-state=\"ready\"] { pointer-events: none; }",
+    "@media (max-width: 600px) { .zsa-offline-note { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-width: none; } .zsa-offline-note[data-state=\"ready\"] { left: auto; padding: 3px 10px; font-size: 13px; border-radius: 999px; opacity: .92; } }",
     "@media print { .zsa-offline-note { display: none; } }"
   ].join("\n");
   var note = null, text = null, retry = null, saving = false, hideTimer = 0, waitTimer = 0, worker = null, styled = false;
@@ -77,7 +81,7 @@
         note.focus();
         return;
       }
-      hideTimer = setTimeout(hide, 5000);
+      hideTimer = setTimeout(hide, window.matchMedia && matchMedia("(max-width: 600px)").matches ? 2500 : 5000);
       return;
     }
     if (!retry) {
