@@ -248,6 +248,8 @@
     "Count this field to fill the table.": "Cuenta este campo para llenar la tabla.",
     "The expected column fills in when step 1 of part 4 is right, and the last column when that field's χ² step is right.":
       "La columna de lo esperado se llena cuando el paso 1 de la parte 4 esté correcto, y la última columna cuando el paso de χ² de ese campo esté correcto.",
+    "Field C has no χ² step on this page, so its last column stays empty. Work out its χ² yourself from o and e.":
+      "El campo C no tiene un paso de χ² en esta página, así que su última columna queda vacía. Calcula su χ² tú a partir de o y e.",
     "Chi-square critical values": "Valores críticos de chi cuadrada",
     "Chi-square critical values (p = 0.05)": "Valores críticos de chi cuadrada (p = 0.05)",
     "Degrees of freedom": "Grados de libertad",
@@ -315,24 +317,24 @@
     "Each RR founder carries two R alleles. 30 RR plants have 60 R alleles out of 200.":
       "Cada planta fundadora RR lleva dos alelos R. 30 plantas RR tienen 60 alelos R de 200.",
     "That is q, the W allele's frequency. p is the R allele's frequency.": "Esa es q, la frecuencia del alelo W. p es la frecuencia del alelo R.",
-    "Only some founders are red. Count their R alleles: 60 out of 200.": "Solo algunas plantas fundadoras son rojas. Cuenta sus alelos R: 60 de 200.",
+    "Only some founders are red. Count their R alleles: 60 out of 200.": "Solo algunas de las plantas fundadoras son rojas. Cuenta sus alelos R: hay 60 de 200.",
     "Right. With random pollination a seedling is RW if it gets R from one parent and W from the other: 2pq = 2(0.3)(0.7) = 0.42. The tray shows {obs}.":
       "Correcto. Con polinización al azar, una plántula es RW si recibe R de un progenitor y W del otro: 2pq = 2(0.3)(0.7) = 0.42. La charola muestra {obs}.",
     "Right. With random pollination a seedling is RW if it gets R from one parent and W from the other: 2pq = 2(0.3)(0.7) = 0.42. Make the first generation and compare the tray.":
-      "Correcto. Con polinización al azar, una plántula es RW si recibe R de un progenitor y W del otro: 2pq = 2(0.3)(0.7) = 0.42. Haz la primera generación y observa la charola.",
+      "Correcto. Con polinización al azar, una plántula es RW si recibe R de un progenitor y W del otro: 2pq = 2(0.3)(0.7) = 0.42. Produce la primera generación y compara con lo que muestra la charola.",
     "The founders have no pink plants, but their seedlings can: an R from a red parent and a W from a white parent make RW.":
-      "Las plantas fundadoras no tienen plantas rosas, pero sus plántulas sí pueden: una R de un progenitor rojo y una W de un progenitor blanco forman RW.",
+      "Las plantas fundadoras no tienen plantas rosas, pero sus plántulas sí pueden: un alelo R de un progenitor rojo y un alelo W de un progenitor blanco dan una plántula RW.",
     "A seedling can get R from either parent, so the RW frequency is 2pq, not pq.":
-      "Una plántula puede recibir R de cualquiera de los dos progenitores, así que la frecuencia de RW es 2pq, no pq.",
-    "0.50 would need p = 0.5. Here p = 0.3, so 2pq = 0.42.": "0.50 necesitaría p = 0.5. Aquí p = 0.3, así que 2pq = 0.42.",
+      "Una plántula puede recibir el alelo R de cualquiera de sus dos progenitores, así que la frecuencia de RW es 2pq, no pq.",
+    "0.50 would need p = 0.5. Here p = 0.3, so 2pq = 0.42.": "Para obtener 0.50 se necesitaría que p = 0.5. Aquí p = 0.3, así que 2pq = 0.42.",
     "Right. With a large, randomly mating population and nothing else acting, p stays near 0.300 and the genotypes stay near p², 2pq and q² after the first generation: Hardy-Weinberg equilibrium.":
-      "Correcto. Con una población grande, con apareamiento aleatorio y sin nada más que actúe, p se mantiene cerca de 0.300 y los genotipos se mantienen cerca de p², 2pq y q² después de la primera generación: equilibrio de Hardy-Weinberg.",
+      "Correcto. Con una población grande, apareamiento aleatorio y ningún otro factor que actúe, p se mantiene cerca de 0.300 y los genotipos siguen cerca de p², 2pq y q² después de la primera generación: equilibrio de Hardy-Weinberg.",
     "Look at the table: the pink share stays near 0.42 after generation 1. It does not keep rising.":
       "Mira la tabla: la fracción de rosas se mantiene cerca de 0.42 después de la generación 1. No sigue subiendo.",
     "Look at the p column: p stays near 0.300. Random mating does not push it to 0.5.":
-      "Mira la columna p: p se mantiene cerca de 0.300. El apareamiento aleatorio no la empuja a 0.5.",
+      "Mira la columna p: p se mantiene cerca de 0.300. El apareamiento aleatorio no la acerca a 0.5.",
     "Look at the table: red plants stay at about 9% of the population. Nothing removes them.":
-      "Mira la tabla: las plantas rojas se mantienen en cerca del 9% de la población. Nada las elimina.",
+      "Mira la tabla: las plantas rojas se mantienen en alrededor del 9% de la población. Nada las elimina.",
     "The garden starts with 100 founders: some red (RR) and the rest white (WW). There are no pink plants. Bees then carry pollen at random, so every seedling gets two alleles drawn from the parents' gene pool.":
       "El jardín empieza con 100 plantas fundadoras: algunas rojas (RR) y las demás blancas (WW). No hay plantas rosas. Luego las abejas llevan el polen al azar, así que cada plántula recibe dos alelos tomados del acervo génico de los progenitores.",
     "Use 30 red founders for the steps. Make five generations to finish the part.":
