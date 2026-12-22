@@ -536,8 +536,8 @@
     const marker = svg("g", {visibility: "hidden", "aria-hidden": "true"}, pic);
     svg("path", {d: `M${rx2 - 34} ${Y(r.h)}H${rx2 - 10}`, stroke: "#f472b6", "stroke-width": 3}, marker);
     svg("path", {d: `M${rx2 - 10} ${Y(r.h)}l-9 -6v12Z`, fill: "#f472b6"}, marker);
-    svg("rect", {x: rx2 - 150, y: Y(r.h) - 13, width: 112, height: 26, rx: 6, fill: "#0f172a", stroke: "#f472b6", opacity: 0.92}, marker);
-    svg("text", {x: rx2 - 94, y: Y(r.h) + 5, "text-anchor": "middle", class: "zsa-we-svglabel", fill: "#f9a8d4"}, marker, "h = " + cmText(r.h));
+    svg("rect", {x: rx2 - 128, y: Y(55) - 70, width: 112, height: 26, rx: 6, fill: "#0f172a", stroke: "#f472b6", opacity: 0.92}, marker);
+    svg("text", {x: rx2 - 72, y: Y(55) - 52, "text-anchor": "middle", class: "zsa-we-svglabel", fill: "#f9a8d4"}, marker, "h = " + cmText(r.h));
     // The block
     const block = svg("g", {"aria-hidden": "true"}, pic);
     svg("rect", {x: -18, y: -24, width: 36, height: 24, rx: 3, fill: "url(#zsa-we-h-wood)", stroke: "#5b3a12", "stroke-width": 1.5}, block);
@@ -718,23 +718,23 @@
     svg("text", {x: -30, y: -2, "text-anchor": "end", class: "zsa-we-svgsmall", fill: "#fde68a"}, load, (liftSet.m / 1000).toFixed(1) + " kg");
     const loadTop = -12 - n * 8 - 10;
     // The timer
-    svg("rect", {x: 300, y: 18, width: 180, height: 62, rx: 9, fill: "#060a18", stroke: "#4c5fa8"}, pic);
-    label(pic, 314, 38, t("Timer"), {fill: "#a5b4fc"});
-    const lcd = svg("text", {x: 468, y: 68, "text-anchor": "end", class: "zsa-we-lcd", fill: "#5eead4", "aria-hidden": "true"}, pic, lifted() ? fx(s.t) + " s" : "0.000 s");
+    svg("rect", {x: 356, y: 18, width: 160, height: 62, rx: 9, fill: "#060a18", stroke: "#4c5fa8"}, pic);
+    label(pic, 370, 38, t("Timer"), {fill: "#a5b4fc"});
+    const lcd = svg("text", {x: 504, y: 68, "text-anchor": "end", class: "zsa-we-lcd", fill: "#5eead4", "aria-hidden": "true"}, pic, lifted() ? fx(s.t) + " s" : "0.000 s");
     // The live graph of U_g against time
     const gx = 22, gy = 100, gw = 300, gh = 220, tEnd = liftEnd(s), uMax = m * G * topY(s);
     const tTop = Math.max(0.8, Math.ceil(tEnd / 0.8) * 0.8), uTop = Math.ceil(uMax * 1.05 / 2) * 2;
-    svg("rect", {x: gx - 12, y: gy - 30, width: gw + 34, height: gh + 78, rx: 10, fill: "#f8fafc", stroke: "#4c5fa8"}, pic);
-    svg("text", {x: gx + gw / 2, y: gy - 12, "text-anchor": "middle", class: "zsa-we-svglabelink", fill: "#1e1b4b", "aria-hidden": "true"}, pic, t("U_g against time"));
+    svg("rect", {x: gx - 12, y: gy - 30, width: gw + 34, height: gh + 88, rx: 10, fill: "#f8fafc", stroke: "#4c5fa8"}, pic);
+    svg("text", {x: gx + gw / 2 + 20, y: gy - 14, "text-anchor": "middle", class: "zsa-we-svglabelink", fill: "#1e1b4b", "aria-hidden": "true"}, pic, t("U_g against time"));
     const GX = tt => gx + 34 + tt / tTop * (gw - 40), GY = u => gy + gh - u / uTop * gh;
     for (let k = 0; k <= 4; k++) {
       svg("path", {d: `M${GX(0)} ${GY(uTop * k / 4)}H${GX(tTop)}`, stroke: "#e0e7ff"}, pic);
-      svg("text", {x: GX(0) - 4, y: GY(uTop * k / 4) + 4, "text-anchor": "end", class: "zsa-we-svgaxis", fill: "#334155", "aria-hidden": "true"}, pic, (uTop * k / 4).toFixed(1));
-      svg("text", {x: GX(tTop * k / 4), y: gy + gh + 16, "text-anchor": "middle", class: "zsa-we-svgaxis", fill: "#334155", "aria-hidden": "true"}, pic, (tTop * k / 4).toFixed(1));
+      svg("text", {x: GX(0) - 10, y: GY(uTop * k / 4) + 4, "text-anchor": "end", class: "zsa-we-svgaxis", fill: "#334155", "aria-hidden": "true"}, pic, (uTop * k / 4).toFixed(1));
+      svg("text", {x: GX(tTop * k / 4), y: gy + gh + 22, "text-anchor": "middle", class: "zsa-we-svgaxis", fill: "#334155", "aria-hidden": "true"}, pic, (tTop * k / 4).toFixed(1));
     }
     svg("path", {d: `M${GX(0)} ${gy}V${gy + gh}H${GX(tTop)}`, stroke: "#334155", "stroke-width": 1.5, fill: "none"}, pic);
-    svg("text", {x: GX(tTop / 2), y: gy + gh + 34, "text-anchor": "middle", class: "zsa-we-svgaxis", fill: "#1e1b4b", "aria-hidden": "true"}, pic, t("time (s)"));
-    svg("text", {x: gx - 2, y: gy - 12, class: "zsa-we-svgaxis", fill: "#1e1b4b", "aria-hidden": "true"}, pic, "U_g (J)");
+    svg("text", {x: GX(tTop / 2), y: gy + gh + 42, "text-anchor": "middle", class: "zsa-we-svgaxis", fill: "#1e1b4b", "aria-hidden": "true"}, pic, t("time (s)"));
+    svg("text", {x: gx - 2, y: gy - 16, class: "zsa-we-svgaxis", fill: "#1e1b4b", "aria-hidden": "true"}, pic, "U_g (J)");
     const curve = svg("path", {d: "", stroke: "#16a34a", "stroke-width": 3, fill: "none", "stroke-linejoin": "round"}, pic);
     const dot = svg("circle", {cx: GX(0), cy: GY(0), r: 5, fill: "#16a34a", stroke: "#ffffff", "stroke-width": 2}, pic);
     function place(el) {
@@ -981,7 +981,7 @@
   const sumStart = v => v.Ki + v.Ugi + v.Usi + v.W, sumEnd = v => v.Kf + v.Ugf + v.Usf + v.Eth;
   function drawChartScene(box) {
     const id = chart, c = CHARTS[id], v = bars[id].values;
-    const W = 760, H = 500, top = 60, unit = 30, zero = top + 8 * unit;
+    const W = 760, H = 516, top = 76, unit = 30, zero = top + 8 * unit;
     const pic = svg("svg", {viewBox: `0 0 ${W} ${H}`, class: "zsa-we-scene zsa-we-chart", role: "img", "aria-labelledby": "zsa-we-scene-title"}, box);
     svg("title", {id: "zsa-we-scene-title"}, pic, t(c.title) + ". " + BAR_KEYS.map(k => bsym(k) + " = " + v[k]).join(", ") + ".");
     svg("rect", {x: 0, y: 0, width: W, height: H, fill: "#f8fafc"}, pic);
