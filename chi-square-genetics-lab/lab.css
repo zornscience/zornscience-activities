@@ -1,0 +1,184 @@
+/* Chi-Square Genetics Lab. Classes are zsa-csq-. Load after zsa-base.css and zsa-lab-a11y.css.
+   Three benches drawn as animated scenes: an F2 ear of corn on a counting tray, a vial of fruit flies sorted into four
+   dishes, and chromosome 2 with a crossover viewer. What a scene shows is also told in words (its title and the
+   readouts), the tables repeat every count, wrinkled kernels have creases, every kind of kernel and fly is named in
+   words, graph series have their own patterns and names, and feedback has a check mark or a circle arrow and words, so
+   nothing relies on color, motion or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests).
+   AP® Biology teal. */
+.zsa-csq {--zsa-max-width:1240px; --csq-ink:#063b31; --csq-bench:#e3f2ed; --csq-line:#c5e0d6; --csq-blue:#0f6e56; --csq-deep:#064e3b;
+  --csq-green:#166534; --csq-amber:#9a3412; background:#eef7f3; color:#1e293b; font-size:17px;}
+body:has(.zsa-csq) {background:#eef7f3;}
+.zsa-csq [hidden] {display:none!important;}
+.zsa-csq h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-csq h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
+.zsa-csq p {margin:8px 0;}
+.zsa-csq-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-csq .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
+.zsa-csq .zsa-btn--primary {background:var(--csq-blue); border-color:var(--csq-blue);}
+.zsa-csq .zsa-btn--primary:hover:not(:disabled) {background:var(--csq-deep);}
+.zsa-csq .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-csq-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-csq-small {font-size:15px; color:#475569;}
+.zsa-csq .zsa-csq-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--csq-blue); margin:0 0 2px;}
+
+/* Run bar: run number and a new run */
+.zsa-csq-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
+  background:linear-gradient(100deg,#ffffff 0%,#effaf5 100%); border:1px solid var(--csq-line); border-radius:14px; padding:12px 14px;}
+.zsa-csq-barinfo {min-width:0; flex:1 1 220px;}
+.zsa-csq .zsa-csq-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--csq-ink); font-variant-numeric:tabular-nums;}
+.zsa-csq .zsa-csq-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
+.zsa-csq-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
+.zsa-csq .zsa-csq-confirm {margin:0; font-size:15px; font-weight:600; color:var(--csq-amber); flex:1 1 100%; text-align:right;}
+
+/* Progress track: four parts, each a button (the parts can be opened in any order) */
+.zsa-csq-tracknav {margin:0 0 14px;}
+.zsa-csq-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-csq-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+  border:2px solid var(--csq-line); border-radius:12px; background:white; color:var(--csq-ink); font-size:15px; line-height:1.2;}
+.zsa-csq-trackstep:hover {border-color:#5f9e89;}
+.zsa-csq-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-csq-trackstep[aria-current="step"] {background:var(--csq-ink); border-color:var(--csq-ink); color:white;}
+.zsa-csq-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
+.zsa-csq-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--csq-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
+.zsa-csq-trackdone .zsa-csq-icon {width:14px; height:14px; flex-basis:14px;}
+@media (max-width:760px) { .zsa-csq-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:480px) { .zsa-csq-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:420px) { .zsa-csq-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-csq-tracknum {flex-basis:24px; height:24px;} }
+
+/* Layout: bench and task card side by side on wide screens */
+.zsa-csq-layout {display:grid; gap:18px; align-items:start;}
+@media (min-width:1020px) { .zsa-csq-layout {grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);} }
+
+/* The bench */
+.zsa-csq-bench {min-width:0; background:var(--csq-bench); border:1px solid #b4d6c9; border-radius:16px; padding:14px; color:var(--csq-ink);}
+.zsa-csq .zsa-csq-benchtitle {font-size:20px; margin:0 0 10px;}
+.zsa-csq-scenebox {display:grid; gap:10px; background:#0b2e27; border:1px solid #1d5446; border-radius:14px; padding:8px; color:#e2e8f0;
+  box-shadow:0 10px 26px #063b3133;}
+.zsa-csq-scene {display:block; width:100%; height:auto; border-radius:10px;}
+.zsa-csq-svgtiny {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-csq-svgfit {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-csq-svgsmall {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
+.zsa-csq-svglabel {font-size:16px; font-weight:650; font-family:var(--zsa-font);}
+.zsa-csq-lcd {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+.zsa-csq-lcdsmall {font-size:17px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+.zsa-csq-readouts {display:grid; gap:4px; padding:4px 8px;}
+.zsa-csq .zsa-csq-readout {margin:0; font-weight:600; font-size:16px; font-variant-numeric:tabular-nums; min-height:1.4em; color:#e2e8f0;}
+.zsa-csq-controls {display:grid; gap:6px; padding:8px 10px 10px; background:#123f35; border-radius:10px;}
+.zsa-csq-controls .zsa-csq-row {margin:6px 0 0;}
+.zsa-csq-toggle {display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.zsa-csq .zsa-csq-legend {flex:1 1 100%; margin:4px 0 2px; font-weight:650; font-size:15px;}
+.zsa-csq-controls .zsa-csq-legend {color:#cbd5e1;}
+.zsa-csq .zsa-csq-togglebtn {min-width:56px; background:white; color:var(--csq-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
+.zsa-csq .zsa-csq-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
+.zsa-csq .zsa-csq-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
+.zsa-csq-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-csq-graph .zsa-csq-togglebtn[aria-pressed="true"] {background:var(--csq-ink); border-color:var(--csq-ink); color:white; box-shadow:none;}
+
+/* Slow motion toggle in the run bar */
+.zsa-csq .zsa-csq-slow[aria-pressed="true"] {background:var(--csq-ink); border-color:var(--csq-ink); color:white;}
+.zsa-csq-tablenote {margin:4px 0 6px;}
+/* Graph legend: marker shape, name and the best-fit slope */
+.zsa-csq-legendlist {display:flex; flex-wrap:wrap; gap:6px 18px; list-style:none; margin:8px 0 0; padding:0; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-csq-legendlist li {display:inline-flex; align-items:center; gap:6px;}
+
+/* Tables */
+.zsa-csq-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--csq-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-csq-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
+.zsa-csq-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--csq-ink);}
+.zsa-csq-table th, .zsa-csq-table td {padding:6px 8px; border-top:1px solid var(--csq-line); text-align:left; vertical-align:middle;}
+.zsa-csq-table td.zsa-csq-num {white-space:nowrap;}
+.zsa-csq-table th[scope="row"] {font-weight:600;}
+.zsa-csq-table thead th {background:#e6f4ee; color:var(--csq-ink); font-size:14px; white-space:normal;}
+
+/* The graph */
+.zsa-csq-graph {margin:12px 0 0; padding:10px 12px; background:white; border:1px solid var(--csq-line); border-radius:12px;}
+.zsa-csq-plot {display:block; width:100%; max-width:620px; height:auto; margin:10px 0 0;}
+.zsa-csq-axis {font-size:14px; fill:#334155; font-family:var(--zsa-font); font-variant-numeric:tabular-nums;}
+.zsa-csq-axislabel {font-size:15px; font-weight:650; fill:#063b31; font-family:var(--zsa-font);}
+
+/* Task card */
+.zsa-csq-taskcard {background:white; border:1px solid var(--csq-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #063b310f;}
+.zsa-csq-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-csq-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--csq-line); border-radius:12px; min-width:0;}
+.zsa-csq-choices legend {font-weight:650; color:var(--csq-ink); padding:0 4px;}
+.zsa-csq-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-csq-choice:hover {background:#e8f5ef;}
+.zsa-csq-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--csq-blue);}
+.zsa-csq-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
+.zsa-csq-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-csq-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-csq-mark {font-weight:800;}
+.zsa-csq-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--csq-line);}
+.zsa-csq .zsa-csq-note {margin:4px 0; font-size:15px; color:#334155; min-height:1.3em;}
+.zsa-csq .zsa-csq-preset {background:white; color:var(--csq-ink); border:2px solid #5f9e89;}
+.zsa-csq .zsa-csq-preset:hover:not(:disabled) {background:#e8f5ef;}
+.zsa-csq-known {display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0; padding:8px 12px; list-style:none; background:#e6f4ee; border-radius:10px; font-variant-numeric:tabular-nums;}
+.zsa-csq-xcard {margin:16px 0 6px; padding:12px 14px; border:2px dashed #74b8a2; border-radius:14px; background:linear-gradient(180deg,#f1faf6 0%,#ffffff 70%);}
+
+/* Part 4: claim, evidence and reasoning builders (word banks from shared/zsa-labkit.js) */
+.zsa-csq-builder {margin:14px 0; padding:12px 14px; border:1px solid var(--csq-line); border-radius:14px; background:#f8fafc;}
+.zsa-csq-cer {margin:10px 0; padding:10px 12px; border:1px solid var(--csq-line); border-radius:12px; background:white;}
+.zsa-csq .zsa-csq-cer-head {margin:0 0 6px;}
+.zsa-csq-cer-tag {display:inline-block; padding:2px 10px; border-radius:999px; background:var(--csq-ink); color:white; font-size:14px; letter-spacing:.02em;}
+.zsa-csq .zsa-csq-sentence {font-size:17px; font-weight:600; color:var(--csq-ink); background:#f8fafc; border:2px dashed #b6c3d1; border-radius:10px; padding:8px 12px; font-variant-numeric:tabular-nums;}
+.zsa-csq-cer-mark {font-weight:800;}
+.zsa-csq-cer-mark--good {color:var(--csq-green);}
+.zsa-csq-cer-mark--retry {color:#c2410c;}
+.zsa-csq .zsa-csq-cer-note {font-size:15px; color:#7c2d12; background:#fff7ed; border-radius:8px; padding:6px 10px;}
+.zsa-csq-bank {border:0; margin:10px 0 0; padding:0; min-width:0;}
+.zsa-csq-bank legend {font-size:15px; font-weight:650; color:var(--csq-ink); padding:0; margin-bottom:6px;}
+.zsa-csq-chips {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-csq-chip {display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:6px 12px; border:2px solid #cfd8e3; border-radius:999px; background:white; cursor:pointer; font-size:15px; line-height:1.25; font-variant-numeric:tabular-nums;}
+.zsa-csq-chip:hover {border-color:#5f9e89;}
+.zsa-csq-chip:has(input:checked) {border-color:var(--csq-ink); background:#e6f6f0; box-shadow:inset 0 0 0 1px var(--csq-ink);}
+.zsa-csq-chip input {width:18px; height:18px; flex:0 0 18px; margin:0; accent-color:var(--csq-ink);}
+
+/* Copy my data (shared/zsa-labkit.js) */
+.zsa-csq-data {margin-top:18px; padding:10px 12px; border:1px solid var(--csq-line); border-radius:12px; background:#f8fafc;}
+.zsa-csq-datatable {border-collapse:collapse; width:100%; font-size:14px;}
+.zsa-csq-datatable th, .zsa-csq-datatable td {padding:4px 6px; border-top:1px solid var(--csq-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-csq-datatable th {width:42%; color:var(--csq-ink);}
+.zsa-csq-copystatus {font-size:15px; color:var(--csq-green); min-height:1.4em;}
+
+/* Lab check (?check=1) */
+.zsa-csq-checkmount:not(:empty) {margin:18px 0 0;}
+/* About this model */
+.zsa-csq > .zsa-csq-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--csq-line); border-radius:12px;}
+.zsa-csq-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--csq-ink);}
+
+@media (max-width:480px) {
+  .zsa-csq {padding-left:10px; padding-right:10px;}
+  .zsa-csq-bench {padding:10px;}
+  .zsa-csq-scenebox {padding:4px;}
+  .zsa-csq-taskcard {padding:12px;}
+  .zsa-csq-table th, .zsa-csq-table td {padding:5px 5px;}
+  .zsa-csq-barside {margin-left:0;}
+  .zsa-csq .zsa-csq-togglebtn {min-width:52px; padding:8px 10px;}
+}
+/* On a phone the 760-wide scene is drawn at half size, so its words are set larger. */
+@media (max-width:640px) {
+  .zsa-csq-table thead th {white-space:normal;}
+  .zsa-csq-svgtiny {font-size:19px;}
+  .zsa-csq-svgsmall, .zsa-csq-svglabel {font-size:21px;}
+  .zsa-csq-lcdsmall {font-size:22px;}
+  .zsa-csq-lcd {font-size:26px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .zsa-csq * {transition:none!important; animation:none!important;}
+}
+
+/* Notes under a table */
+.zsa-csq-tablewrap .zsa-csq-tablenote {margin:6px 0 4px;}
+
+/* Scene text: the tallies, the gene letters on chromosome 2 */
+.zsa-csq-tally {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;}
+.zsa-csq-gene {font-size:24px; font-weight:800; font-style:italic; font-family:var(--zsa-font); fill:#0f172a;}
+/* The totals row of a chi-square table */
+.zsa-csq-table tr.zsa-csq-total th, .zsa-csq-table tr.zsa-csq-total td {font-weight:700; border-top:2px solid var(--csq-ink); background:#f1faf6;}
+/* Punnett square */
+.zsa-csq-punnett {display:block; width:100%; max-width:440px; height:auto; margin:8px auto 0;}
+/* Part 3: crosses 2 and 3, one above the other so their labels stay readable */
+.zsa-csq-pair {display:grid; gap:10px; margin:10px 0 0;}
+.zsa-csq-mini {min-width:0;}
+/* The tally names, display titles and the vial label sit in fixed boxes, so they keep one size; the table repeats them. */
+@media (max-width:640px) { .zsa-csq-gene {font-size:28px;} .zsa-csq-svgfit {font-size:15px;} }

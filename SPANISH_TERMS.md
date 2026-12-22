@@ -4797,6 +4797,32 @@ Source check (December 22, 2026): Universidad Nacional de Colombia (Revista Colo
 | deer; herd | venados; manada | Live lesson 8.4 | |
 | Island A; Island deer | Isla A; Venados de la isla | Plain wording, as with Planeta X and Plásmido X | |
 
+## Chi-Square Genetics Lab (chi-square-genetics-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in chi-square-genetics-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: chi cuadrada, grados de libertad, valor crítico, no se rechaza la hipótesis nula, cruza dihíbrida, cruza de prueba, genes ligados, frecuencia de recombinación, unidad de mapa, tipos parentales, descendientes, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 and 5.4 of AP® Biology were read and their words come first: se distribuyen de forma independiente, entrecruzamiento, descendientes recombinantes, mapas de genes, progenitores, cuadro de Punnett, 9:3:3:1. Alas vestigiales and alas normales are the Fruit Fly Genetics Lab's words, and entrecruzamiento is also the Meiosis Lab's. Gene symbols (b, vg, cn, pr, R, Su) and alleles (b+, vg+) stay as written.
+
+Source check (December 22, 2026): INIFAP (mazorca, grano, grano rugoso, maíz dulce); Revista Fitotecnia Mexicana (mazorca, grano, maíz dulce); Universidade de São Paulo Spanish practical (cuerpo negro, cuerpo gris); a Universidad de Oviedo fruit fly handout (ojos cinabrio); UNAM CCH (tipo silvestre); Universidad de Granada and Universidad de Oviedo genetics notes (doble entrecruzamiento). Terms marked limited check rest on plain wording or one source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Chi-Square Genetics Lab (title) | Laboratorio de genética y chi cuadrada | Style Kit section 5 title pattern; Style Kit glossary (chi cuadrada) | |
+| ear of corn; kernel | mazorca; grano | INIFAP, Revista Fitotecnia Mexicana. Differed: elote (the fresh ear eaten as food in Mexico) | |
+| purple; yellow (kernels) | morado; amarillo | Plain wording | limited check |
+| smooth; wrinkled (kernels) | liso; rugoso | INIFAP (grano rugoso); liso y rugoso as for Mendel's peas. Differed: arrugado in some texts | |
+| sweet corn | maíz dulce | INIFAP, Revista Fitotecnia Mexicana | |
+| gray body; black body | cuerpo gris; cuerpo negro | USP Spanish practical | |
+| cinnabar eyes | ojos cinabrio | Universidad de Oviedo fruit fly handout | limited check |
+| purple eyes | ojos púrpura | Plain wording | limited check |
+| wild type | tipo silvestre | UNAM CCH. For the worksheets; the page writes b+ and vg+ | |
+| double crossover | doble entrecruzamiento (the viewer button says Dos entrecruzamientos) | Universidad de Granada, Universidad de Oviedo | |
+| crossover viewer | visor de entrecruzamientos | Plain wording built from entrecruzamiento (lesson 5.4, Meiosis Lab) | limited check |
+| vial (of flies) | frasco | Plain wording. Differed: vial (catalog word) | limited check |
+| egg (from the F1 mother) | óvulo | Style Kit glossary (óvulo); espermatozoide for sperm | |
+| map units | unidades de mapa | Style Kit glossary (unidad de mapa, centimorgan); the lab does not use centimorgan | |
+| self-pollinated | se autopolinizó | Style Kit glossary (autopolinización, Hardy-Weinberg Lab) | |
+| tally | conteo | Hardy-Weinberg Lab (conteo) | |
+| dish (for sorted flies) | caja de Petri | Style Kit glossary (caja de Petri) | |
+
 ## Gel Electrophoresis and Restriction Mapping Lab (gel-electrophoresis-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in gel-electrophoresis-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electroforesis en gel, escalera de ADN (marcador de peso molecular), solución amortiguadora (never buffer or tampón), enzima de restricción, plásmido, repeticiones cortas en tándem, perfil de ADN (the glossary's word for a DNA profile, used for the DNA fingerprint), escala logarítmica, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 6.8 of AP® Biology was read and its words come first (pozos for the wells, carga negativa por los fosfatos). In Spanish the ladder lane is labeled M (marcador) instead of L.
