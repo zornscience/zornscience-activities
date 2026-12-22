@@ -14,9 +14,10 @@ function frame(options) {
     getBoundingClientRect() { return {height}; }};
   const win = {location:{search:"?embed=1"}, addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
     parent:{postMessage(message, origin) { posted.push([message.height, origin]); }}};
-  const ctx = {window:win, document:{querySelector() { return root; }}, URLSearchParams, setTimeout, clearTimeout};
+  const ctx = {window:win, document:{querySelector() { return root; }, querySelectorAll() { return []; }, documentElement:{lang:"en"}}, URLSearchParams, setTimeout, clearTimeout};
   if (options.resizeObserver) ctx.ResizeObserver = function (fn) { this.observe = function () { observers.push(fn); }; };
-  ctx.MutationObserver = function (fn) { this.observe = function (node, opts) { observers.push(fn); assert.ok(opts.subtree && opts.childList && opts.attributes); }; };
+  // The Spanish link observer watches <html>; only the height observer on the activity counts here.
+  ctx.MutationObserver = function (fn) { this.observe = function (node, opts) { if (node !== root) return; observers.push(fn); assert.ok(opts.subtree && opts.childList && opts.attributes); }; };
   vm.runInNewContext(src, ctx);
   return {posted, listeners, observers, grow(h) { height = h; }};
 }

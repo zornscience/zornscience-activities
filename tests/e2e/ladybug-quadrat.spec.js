@@ -304,7 +304,7 @@ test("both tabs keep progress, keyboard tabs and history work, and Share opens a
   await page.keyboard.press("Escape");
   await page.goBack();
   await expect(population).toHaveAttribute("aria-selected", "true");
-  await expect(ps(page, "work")).toContainText("El prado");
+  await expect(ps(page, "work")).toContainText("La pradera");
   await page.goForward();
   await expect(lab(page, "sample-title")).toHaveText("Muestra 2 de 3 · A2");
 

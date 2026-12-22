@@ -2,8 +2,8 @@
   "use strict";
   // Scientific Notation Practice: generated questions for the Quantitative Skills lesson. Every set has new numbers.
   // The rules follow the lesson on zornscience.org: the first number (coefficient) is at least 1 and less than 10, the
-  // base is 10, and the exponent counts the places the decimal point moved: positive for numbers bigger than 1,
-  // negative for numbers less than 1. Going back, a positive exponent moves the point right and a negative one moves
+  // base is 10, and the exponent counts the places the decimal point moved: positive for numbers of 10 or more, zero
+  // from 1 to less than 10, and negative for numbers less than 1. Going back, a positive exponent moves the point right and a negative one moves
   // it left, filling empty places with zeros. The coefficient keeps the number's own digits (300,000,000 is 3 × 10⁸).
   var SLUG = "qs-scientific-notation-practice";
   function build(M) {
@@ -35,13 +35,13 @@
       var text = params[0], unit = params[1], n = sfOf(text), e = M.magnitude(text), P = {sf:n};
       var answer = M.write(text, P, "sci"), coef = answer.split("e")[0], big = e > 0, k = Math.abs(e);
       var traps = [{answer:M.fixed(M.mul(coef, M.scale(-e)), Math.min(0, -e - n + 1)),
-        note:big ? p("A number bigger than 1 has a positive exponent.", "Un número mayor que 1 tiene exponente positivo.") : p("A number less than 1 has a negative exponent.", "Un número menor que 1 tiene exponente negativo.")}];
+        note:big ? p("A number of 10 or more has a positive exponent.", "Un número de 10 o más tiene exponente positivo.") : p("A number less than 1 has a negative exponent.", "Un número menor que 1 tiene exponente negativo.")}];
       [e - 1, e + 1].forEach(function (wrong) { traps.push({answer:M.fixed(M.mul(coef, M.scale(wrong)), Math.min(0, wrong - n + 1)), note:p("The exponent counts the places the decimal point moved.", "El exponente cuenta los lugares que se movió el punto decimal.")}); });
       return {type:"numeric", answer:text, precision:P, unit:unit || null, accept:UNITS[unit], check:{form:"sci", unit:"optional"},
         display:withUnit(coef + " x 10^" + e, unit), answerText:p(withUnit(show(answer), unit), withUnit(show(answer), unit)), traps:traps, instruction:null,
         prompt:fill(p("Write {x} in scientific notation.", "Escribe {x} en notación científica."), {x:withUnit(show(text), unit)}),
-        explanation:fill(big ? p("Move the decimal point {k} to the left, so one nonzero digit is in front: {c}. The number is bigger than 1, so the exponent is positive: {a}.",
-          "Mueve el punto decimal {k} a la izquierda, para que quede un dígito distinto de cero adelante: {c}. El número es mayor que 1, así que el exponente es positivo: {a}.") :
+        explanation:fill(big ? p("Move the decimal point {k} to the left, so one nonzero digit is in front: {c}. The number is 10 or more, so the exponent is positive: {a}.",
+          "Mueve el punto decimal {k} a la izquierda, para que quede un dígito distinto de cero adelante: {c}. El número es 10 o más, así que el exponente es positivo: {a}.") :
           p("Move the decimal point {k} to the right, to just after the first nonzero digit: {c}. The number is less than 1, so the exponent is negative: {a}.",
           "Mueve el punto decimal {k} a la derecha, hasta justo después del primer dígito distinto de cero: {c}. El número es menor que 1, así que el exponente es negativo: {a}."),
           {k:places(k), c:coef, a:withUnit(show(answer), unit)})};
@@ -87,7 +87,7 @@
       var d = params[0], e = Number(params[1]), k = Math.abs(e), big = e > 0, sci = show(sciText(d, e));
       var dir = function (right, size) {
         var where = right ? p("to the right", "a la derecha") : p("to the left", "a la izquierda");
-        var what = right ? p("bigger than 1", "mayor que 1") : p("less than 1", "menor que 1");
+        var what = right ? p("10 or more", "10 o más") : p("less than 1", "menor que 1");
         return fill(p("It is {w}: move the decimal point {k} {d}.", "Es {w}: mueve el punto decimal {k} {d}."), {w:what, k:places(size), d:where});
       };
       var other = k === 1 ? k + 1 : (k % 2 ? k + 1 : k - 1);
@@ -95,7 +95,7 @@
         prompt:fill(p("What does the exponent in {x} tell you about the number in standard notation?", "¿Qué te dice el exponente de {x} sobre el número en notación estándar?"), {x:sci}),
         choices:[
           {text:dir(big, k), why:p("", "")},
-          {text:dir(!big, k), why:big ? p("A positive exponent means the number is bigger than 1, so the decimal point moves right.", "Un exponente positivo significa que el número es mayor que 1, así que el punto decimal se mueve a la derecha.") :
+          {text:dir(!big, k), why:big ? p("A positive exponent means the number is 10 or more, so the decimal point moves right.", "Un exponente positivo significa que el número es 10 o más, así que el punto decimal se mueve a la derecha.") :
             p("A negative exponent means the number is less than 1, so the decimal point moves left.", "Un exponente negativo significa que el número es menor que 1, así que el punto decimal se mueve a la izquierda.")},
           {text:dir(big, other), why:fill(p("The decimal point moves as many places as the exponent shows: {k}.", "El punto decimal se mueve tantos lugares como indica el exponente: {k}."), {k:places(k)})},
           big ? {text:fill(p("Multiply the first number by {k}.", "Multiplica el primer número por {k}."), {k:String(k)}),
@@ -159,7 +159,8 @@
         "Reference":"Consulta", "Scientific notation rules":"Reglas de la notación científica",
         "The first number is at least 1 and less than 10. The base is always 10.":"El primer número es al menos 1 y menor que 10. La base siempre es 10.",
         "The exponent is how many places the decimal point moved.":"El exponente es cuántos lugares se movió el punto decimal.",
-        "Numbers bigger than 1 have a positive exponent:":"Los números mayores que 1 tienen exponente positivo:",
+        "Numbers of 10 or more have a positive exponent:":"Los números de 10 o más tienen exponente positivo:",
+        "Numbers from 1 to less than 10 have an exponent of 0:":"Los números de 1 a menos de 10 tienen exponente 0:",
         "Numbers less than 1 have a negative exponent:":"Los números menores que 1 tienen exponente negativo:",
         "Back to standard notation: a positive exponent moves the decimal point right, a negative one moves it left. Fill empty places with zeros.":"De vuelta a notación estándar: un exponente positivo mueve el punto decimal a la derecha y uno negativo lo mueve a la izquierda. Llena los lugares vacíos con ceros.",
         "Practice for the Scientific Notation lesson in Quantitative Skills. Original ZornScience questions.":"Práctica para la lección Notación científica de Habilidades cuantitativas. Preguntas originales de ZornScience."

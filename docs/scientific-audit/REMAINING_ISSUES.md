@@ -1,5 +1,7 @@
 # Remaining scientific verification
 
+Open items here are tracked as one row in the ZornScience Master To Do sheet ("Work through docs/scientific-audit/REMAINING_ISSUES.md"). Remove a row from this table when it is done.
+
 | Priority | Area | What remains |
 |---|---|---|
 | High | Worksheet and answer-key parity | The web reader retrieved the three teacher indexes and four sample pairs. Cross-reference the remaining exact PDF pairs and revisions, then recalculate two cases per pair and check diagrams against the current activity. See [the published materials spot checks](FINAL_AUDIT_REPORT.md#published-materials-spot-checks). |
@@ -12,6 +14,6 @@
 | Medium | Limiting cases in illustrative models | Low-temperature real gas: since Gas Lab 1.2.3 a condensed state below the gas's triple point (CO₂ 216.58 K, Xe 161.40 K, Kr 115.78 K) is labelled as a van der Waals prediction that real gas would be solid, in both languages; review the rest of the low-temperature ideal/real gas interpretation. Review the high-amplitude pendulum and energy drift (the December 2 review's probe at 35° on Jupiter found the elliptic-integral period and about 4 ppm energy drift over 300 s), concentration/activity assumptions in equilibrium and pH, and empirical plausibility in seeded biology. |
 | Medium | WordPress Biology copy | The newer catalog includes BTB. The osmosis summary still needs “find the concentration where there is no net movement of water.” Identify the genetics counts as simulated, and confirm the Population Sampling language copy using the deployed language toggle before updating the index. [Biology index](https://zornscience.org/teaching/virtual-labs/biology/) |
 | Medium | Spanish and accessibility | Complete a bilingual terminology review including inequality, sign and direction, plus text equivalents for drawings. Recorded direct-preview checks for Osmosis do not change how the landing page links to it. |
-| Medium | Reproducibility | Complete the full browser sequence on a suitable runner and the PHP-based WordPress tests on a host with PHP and SQLite. The browser and unit results in [TEST_RESULTS.md](TEST_RESULTS.md) describe the scope of the current evidence. |
+| Low | Reproducibility | The full browser suite (4 shards, Chromium) and the WordPress plugin tests (PHP with SQLite) run on every pull request in CI. Still open: a WebKit (Safari) run of the browser tests, and the one plugin test that needs MySQL. The results in [TEST_RESULTS.md](TEST_RESULTS.md) describe the older evidence. |
 
 Other teacher indexes to recover. [Chemistry](https://zornscience.org/teaching/virtual-labs/chemistry/) · [Physics](https://zornscience.org/teaching/virtual-labs/physics/)

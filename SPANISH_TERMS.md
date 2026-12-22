@@ -118,7 +118,7 @@ To scientific notation | A notación científica
 To standard notation | A notación estándar
 Reading scientific notation | Lectura de la notación científica
 Move the decimal point 3 places to the left | Mueve el punto decimal 3 lugares a la izquierda
-bigger than 1 / less than 1 | mayor que 1 / menor que 1
+10 or more / from 1 to less than 10 / less than 1 | 10 o más / de 1 a menos de 10 / menor que 1
 The exponent counts the places the decimal point moved. | El exponente cuenta los lugares que se movió el punto decimal.
 Scientific notation rules | Reglas de la notación científica
 
@@ -1050,7 +1050,7 @@ energy balance | balance de energía
 energy conservation | conservación de la energía
 equivalence (short graph label) / half-equivalence | equivalencia / semiequivalencia
 flame color | color de la llama
-flame test | prueba de llama
+flame test | prueba de la llama
 flame | llama
 flask (Erlenmeyer) | matraz
 formic acid | ácido fórmico
@@ -2087,7 +2087,7 @@ Unknown (sample, this lab) | Muestra desconocida
 UNKNOWN SAMPLE · OBSERVING | MUESTRA DESCONOCIDA · EN OBSERVACIÓN
 Use Copy link or email instead. | Usa Copiar enlace o el correo electrónico.
 Use λmax ({peak} nm) | Usar λmax ({peak} nm)
-Virtual Flame Test Lab | Laboratorio virtual de prueba de llama
+Virtual Flame Test Lab | Laboratorio virtual de prueba de la llama
 Virtual laboratory | Laboratorio virtual
 Virtual Titration Simulator | Simulador virtual de titulación
 3. Watch the curve | 3. Observa la curva
@@ -2806,12 +2806,12 @@ Click or tap a sample to test it in the flame. | Haz clic o toca una muestra par
 Test {Element} chloride (aria-label, one key per salt) | Prueba el cloruro de {elemento}
 {ELEMENT} CHLORIDE · {formula} (one key per salt) | CLORURO DE {ELEMENTO} · {formula}
 Share a fresh investigation. Your unknown sample and tested samples are not included. | Comparte una investigación nueva. No se incluyen tu muestra desconocida ni las muestras que probaste.
-Compare eight known metal salts and identify an unknown sample in the ZornScience virtual flame test lab. | Compara ocho sales metálicas conocidas e identifica una muestra desconocida en el laboratorio virtual de prueba de llama de ZornScience.
+Compare eight known metal salts and identify an unknown sample in the ZornScience virtual flame test lab. | Compara ocho sales metálicas conocidas e identifica una muestra desconocida en el laboratorio virtual de prueba de la llama de ZornScience.
 Click a sample to compare the characteristic flame colors of eight known metal salts and one unknown. | Haz clic en una muestra para comparar los colores característicos de la llama de ocho sales metálicas conocidas y una desconocida.
 Click or tap a sample bottle to place its sample in the flame. With a keyboard, focus a bottle and press Enter or Space. | Haz clic o toca un frasco para poner su muestra en la llama. Con el teclado, selecciona un frasco y presiona Enter o la barra espaciadora.
 Watch how the flame color changes. Click different samples to compare them. The virtual wire loop is automatically cleaned between tests. | Observa cómo cambia el color de la llama. Haz clic en distintas muestras para compararlas. El asa de alambre virtual se limpia automáticamente entre una prueba y otra.
 Its identity is one of the eight known salts. Compare its flame color with the known samples. Use New investigation to start again with a randomly selected unknown. | Es una de las ocho sales conocidas. Compara el color de su llama con el de las muestras conocidas. Usa Nueva investigación para empezar otra vez con una muestra desconocida elegida al azar.
-Heating excites atoms and ions in the sample. As electrons return to lower energy levels, they emit characteristic wavelengths of light. Flame tests provide clues; similar colors may need another method to confirm an identity. | Al calentar la muestra, sus átomos e iones se excitan. Cuando los electrones regresan a niveles de energía más bajos, emiten luz con longitudes de onda características. Las pruebas de llama dan pistas. Si dos colores se parecen, quizá necesites otro método para confirmar la identidad.
+Heating excites atoms and ions in the sample. As electrons return to lower energy levels, they emit characteristic wavelengths of light. Flame tests provide clues; similar colors may need another method to confirm an identity. | Al calentar la muestra, sus átomos e iones se excitan. Cuando los electrones regresan a niveles de energía más bajos, emiten luz con longitudes de onda características. Las pruebas de la llama dan pistas. Si dos colores se parecen, quizá necesites otro método para confirmar la identidad.
 This simulation uses separate, pure samples and idealized colors. Sodium contamination can mask other colors in a real lab. Follow your teacher’s safety instructions for physical experiments. | Esta simulación usa muestras puras y separadas, y colores idealizados. En un laboratorio real, la contaminación con sodio puede ocultar otros colores. Sigue las instrucciones de seguridad de tu maestro o maestra en los experimentos reales.
 Temperature is held constant. Change the volume or the moles and the pressure responds. | La temperatura se mantiene constante. Cambia el volumen o los moles y la presión responde.
 Pressure is held constant at {p}. Change the temperature or the moles and the piston moves. | La presión se mantiene constante en {p}. Cambia la temperatura o los moles y el pistón se mueve.
@@ -3507,7 +3507,7 @@ Matraz, parrilla, complejo activado, avance de la reacción, enlaces rotos and e
 
 | English | Mexican Spanish |
 | --- | --- |
-| Reaction pathway | Trayectoria de la reacción |
+| Reaction pathway | Camino de reacción |
 | Run reaction | Iniciar reacción |
 | Reaction progress (%) | Avance de la reacción (%) |
 | Climbing the barrier | Subida de la barrera |
@@ -3632,7 +3632,7 @@ Mexican Spanish, tú, decimal points unchanged. Previously approved equivalents 
 | marked fish avoid the net | los peces marcados evitan la red | needs review |
 | quadrat samples | muestras de cuadrantes | needs review |
 | sampling bias | sesgo de muestreo | needs review |
-| meadow | prado | needs review |
+| meadow | pradera | Style Kit glossary |
 | pond | estanque | needs review |
 | spread of estimates | dispersión de las estimaciones | needs review |
 | Data for your worksheet | Datos para tu hoja de trabajo | needs review |
@@ -4892,7 +4892,7 @@ Source check (December 21, 2026): LibreTexts Español, Observación de ósmosis,
 | shoot (leafy shoot) | rama con hojas | Plain wording used in the potometer pages | limited check |
 | net movement of water | movimiento neto de agua | Live lesson 2.7 wording (movimiento neto) | |
 
-## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.1)
+## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
 
@@ -4909,7 +4909,7 @@ Source check (December 21, 2026): Redalyc, a pollination study of Echeveria in M
 | patch (of the meadow) | parcela | Redalyc Coahuila inventory and core.ac.uk vegetation-methods text (parcelas de muestreo); cuadrante kept for the quadrat frame (UTN protocol and the glossary) | |
 | survey bar (the bar that sweeps the quadrat) | barra de conteo | Plain wording | limited check |
 | tally (counter) | contador | Plain wording | limited check |
-| Meadow X | Prado X | prado from the glossary; same label pattern as Metal X and Planeta X | |
+| Meadow X | Pradera X | pradera from the Style Kit glossary; same label pattern as Metal X and Planeta X | |
 | gene pool | acervo génico | Live lesson 7.4. Differed: reservorio génico (an Argentine spreadsheet simulation and a UAB course page), pool génico (anglicism) | |
 | pink share (share of RW plants) | fracción de rosas | Plain wording; fracción as in the lesson's genotype fractions | limited check |
 | parent (of a seedling) | progenitor | NHGRI Spanish glossary (uno de cada progenitor) and Khan Academy Genética clásica in LibreTexts Español. Differed: padre (everyday word, also used in Punnett-square pages) | |
@@ -5157,3 +5157,14 @@ Source check (December 22, 2026): Spanish-language lecture notes on the first Fr
 | Big Crunch | Big Crunch | Kept in English like Big Bang; Mexican popular pages also write Gran Colapso or Gran Implosión | limited check |
 | the slider's "moment in time" | momento en el tiempo | Plain wording | limited check |
 | billion years | mil millones de años | Standard; a Spanish billón is 10^12 | |
+
+## Style Kit glossary alignment (Dec 22 2026)
+
+Three labs used older words where the Style Kit glossary (section 6) has a set term. The Kit wins, so these now match it. Gender agreement was fixed with each change (la misma pradera, toda la pradera, su propia Pradera X).
+
+English | Before | Now | Where
+--- | --- | --- | ---
+meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5.1, About text
+reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
+flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
+

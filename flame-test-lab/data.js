@@ -4,7 +4,7 @@
   // the fallback. Formulas, symbols and numbers stay exactly as written.
   var copy = {title:"Virtual Flame Test Lab", es:{
   // Header and share panel
-  "Virtual Flame Test Lab": "Laboratorio virtual de prueba de llama",
+  "Virtual Flame Test Lab": "Laboratorio virtual de prueba de la llama",
   "ZornScience home": "Inicio de ZornScience",
   "Activity links": "Enlaces de la actividad",
   "Instructions": "Instrucciones",
@@ -21,7 +21,7 @@
   "Link selected. Press Ctrl+C, or Command+C on a Mac, to copy it.": "Enlace seleccionado. Presiona Ctrl+C, o Command+C en una Mac, para copiarlo.",
   "Share options opened.": "Se abrieron las opciones para compartir.",
   "Use Copy link or email instead.": "Usa Copiar enlace o el correo electrónico.",
-  "Compare eight known metal salts and identify an unknown sample in the ZornScience virtual flame test lab.": "Compara ocho sales metálicas conocidas e identifica una muestra desconocida en el laboratorio virtual de prueba de llama de ZornScience.",
+  "Compare eight known metal salts and identify an unknown sample in the ZornScience virtual flame test lab.": "Compara ocho sales metálicas conocidas e identifica una muestra desconocida en el laboratorio virtual de prueba de la llama de ZornScience.",
   // Workbench
   "Virtual laboratory": "Laboratorio virtual",
   "LIVE EXPERIMENT": "EXPERIMENTO EN VIVO",
@@ -77,7 +77,7 @@
   "Watch how the flame color changes. Click different samples to compare them. The virtual wire loop is automatically cleaned between tests.": "Observa cómo cambia el color de la llama. Haz clic en distintas muestras para compararlas. El asa de alambre virtual se limpia automáticamente entre una prueba y otra.",
   "Investigate the unknown.": "Investiga la muestra desconocida.",
   "Its identity is one of the eight known salts. Compare its flame color with the known samples. Use New investigation to start again with a randomly selected unknown.": "Es una de las ocho sales conocidas. Compara el color de su llama con el de las muestras conocidas. Usa Nueva investigación para empezar otra vez con una muestra desconocida elegida al azar.",
-  "Heating excites atoms and ions in the sample. As electrons return to lower energy levels, they emit characteristic wavelengths of light. Flame tests provide clues; similar colors may need another method to confirm an identity.": "Al calentar la muestra, sus átomos e iones se excitan. Cuando los electrones regresan a niveles de energía más bajos, emiten luz con longitudes de onda características. Las pruebas de llama dan pistas. Si dos colores se parecen, quizá necesites otro método para confirmar la identidad.",
+  "Heating excites atoms and ions in the sample. As electrons return to lower energy levels, they emit characteristic wavelengths of light. Flame tests provide clues; similar colors may need another method to confirm an identity.": "Al calentar la muestra, sus átomos e iones se excitan. Cuando los electrones regresan a niveles de energía más bajos, emiten luz con longitudes de onda características. Las pruebas de la llama dan pistas. Si dos colores se parecen, quizá necesites otro método para confirmar la identidad.",
   "This simulation uses separate, pure samples and idealized colors. Sodium contamination can mask other colors in a real lab. Follow your teacher’s safety instructions for physical experiments.": "Esta simulación usa muestras puras y separadas, y colores idealizados. En un laboratorio real, la contaminación con sodio puede ocultar otros colores. Sigue las instrucciones de seguridad de tu maestro o maestra en los experimentos reales.",
   // Lab check: the shared labels, word for word as in the other lab checks
   "Lab check": "Comprobación del laboratorio",
