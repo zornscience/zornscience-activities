@@ -214,7 +214,7 @@ test("the page loads the Lab check after the lab, with one new mount and the lab
     at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
   assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.0">/);
   assert.equal((html.match(/id="zsa-nslc-check"/g) || []).length, 1);
-  assert.match(html, /<\/section>\n<\/div>\n<div class="zsa-ns-checkmount" id="zsa-nslc-check"><\/div>\n<p class="zsa-ns-sr" id="zsa-ns-live"/);
+  assert.match(html, /<\/section>\n<\/div>\n<\/div>\n<div class="zsa-ns-checkmount" id="zsa-nslc-check"><\/div>\n<p class="zsa-ns-sr" id="zsa-ns-live"/);
   // The lab's own Check my nucleus button keeps #zsa-ns-check; nothing else in the repo uses zsa-nslc or the event.
   assert.match(labjs, /id: "zsa-ns-check"/);
   assert.doesNotMatch(labjs + read("nuclear-stability/lab.css"), /zsa-nslc/);
