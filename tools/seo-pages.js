@@ -221,7 +221,7 @@ module.exports = {
   },
   "gel-electrophoresis-lab": {
     en: "Run a DNA gel, size fragments with a standard curve, map a plasmid's restriction sites and match a DNA fingerprint in this Biology virtual lab.",
-    es: "Corre un gel de ADN, mide fragmentos con una curva estándar, haz el mapa de restricción de un plásmido y compara huellas genéticas."
+    es: "Corre un gel de ADN, mide fragmentos con una curva estándar, haz el mapa de restricción de un plásmido y compara perfiles de ADN."
   },
   "work-energy-lab": {
     en: "Launch a cart with a spring, slide a block over sandpaper and time a motor to test kinetic energy, work, thermal energy and power in this Physics virtual lab.",

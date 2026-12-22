@@ -187,17 +187,17 @@ test("gel-electrophoresis: every English string in lab.js, index.html and the La
 
 test("gel-electrophoresis: Style Kit, lesson and new Spanish terms are used, and are in SPANISH_TERMS.md", () => {
   const all = Object.values(data.copy.es).join(" ").toLowerCase();
-  for (const term of ["electroforesis en gel", "escalera de adn", "solución amortiguadora", "repeticiones en tándem", "enzimas de restricción",
+  for (const term of ["electroforesis en gel", "escalera de adn", "solución amortiguadora", "repeticiones cortas en tándem", "perfil de adn", "enzimas de restricción",
     "plásmido x", "agarosa", "pozo", "colorante de carga", "fuente de poder", "cámara de electroforesis", "curva estándar", "mapa de restricción",
-    "digestión doble", "huella genética", "sospechoso", "escena del crimen", " pb", "escala logarítmica", "carril", "grupos fosfato",
+    "digestión doble", "sospechoso", "escena del crimen", " pb", "escala logarítmica", "carril", "grupos fosfato",
     "banco de palabras", "afirmación", "evidencia", "razonamiento"]) {
     assert.ok(all.includes(term), term);
   }
-  assert.doesNotMatch(all, /pocillo|buffer|tampón|fuente de corriente|curva de calibración|huella de adn/, "the chosen terms, not the alternatives");
+  assert.doesNotMatch(all, /pocillo|buffer|tampón|fuente de corriente|curva de calibración|huella/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
   assert.match(terms, /## Gel Electrophoresis and Restriction Mapping Lab \(gel-electrophoresis-lab 1\.0\.0\)/);
   for (const term of ["Laboratorio de electroforesis en gel y mapas de restricción", "pozo", "colorante de carga", "fuente de poder",
-    "cámara de electroforesis", "curva estándar", "mapa de restricción; digestión doble", "huella genética", "sospechoso; escena del crimen", "pb (pares de bases)"]) {
+    "cámara de electroforesis", "curva estándar", "mapa de restricción; digestión doble", "perfil de ADN", "sospechoso; escena del crimen", "pb (pares de bases)"]) {
     assert.ok(terms.includes("| " + term), term);
   }
 });

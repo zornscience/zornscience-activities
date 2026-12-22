@@ -4,9 +4,9 @@
   // English, so the English here must equal the text in index.html, lab.js and the Lab check exactly (a unit test
   // checks both ways). Terms follow the Style Kit glossary and the live Spanish AP® Biology lesson 6.8: electroforesis
   // en gel, escalera de ADN (marcador de peso molecular, M on the gel), enzima de restricción, sitio de restricción,
-  // pares de bases, plásmido, PCR, repeticiones en tándem, solución amortiguadora, banco de palabras, afirmación,
+  // pares de bases, plásmido, PCR, repeticiones cortas en tándem, solución amortiguadora, banco de palabras, afirmación,
   // evidencia y razonamiento. New terms (pozo, colorante de carga, fuente de poder, cámara de electroforesis, curva
-  // estándar, mapa de restricción, digestión doble, huella genética, sospechoso, pb, tiñe el gel) are in
+  // estándar, mapa de restricción, digestión doble, perfil de ADN, sospechoso, pb, tiñe el gel) are in
   // SPANISH_TERMS.md with their sources. Enzyme names (EcoRI, BamHI) and symbols stay as written. Numbers keep the
   // decimal point and have no thousands comma.
   const es = {
@@ -77,7 +77,7 @@
     "Run a gel": "Corre un gel",
     "Standard curve": "Curva estándar",
     "Restriction map": "Mapa de restricción",
-    "Fingerprint": "Huella genética",
+    "Fingerprint": "Perfil de ADN",
 
     // Names, units and lanes
     "Sample A": "Muestra A",
@@ -192,9 +192,9 @@
     "Size from the curve (bp)": "Tamaño según la curva (pb)",
 
     // Bench 4: the DNA fingerprint
-    "Gel: DNA fingerprint": "Gel: huella genética",
+    "Gel: DNA fingerprint": "Gel: perfil de ADN",
     "A gel of the ladder (L), the crime scene evidence (E) and Suspects 1 to 4. Each lane holds PCR copies of three tandem repeat regions.":
-      "Un gel con la escalera (M), la evidencia de la escena del crimen (E) y los Sospechosos 1 a 4. Cada carril tiene copias por PCR de tres regiones de repeticiones en tándem.",
+      "Un gel con la escalera (M), la evidencia de la escena del crimen (E) y los Sospechosos 1 a 4. Cada carril tiene copias por PCR de tres regiones de repeticiones cortas en tándem.",
     "Evidence: {bands} bp.": "Evidencia: {bands} pb.",
     "{who}: {bands} bp.": "{who}: {bands} pb.",
     "Guide lines run across the gel from the evidence's bands.": "Las líneas guía cruzan el gel desde las bandas de la evidencia.",
@@ -203,7 +203,7 @@
     "Off": "Apagadas",
     "On": "Encendidas",
     "Guide lines are off.": "Las líneas guía están apagadas.",
-    "DNA fingerprint: band sizes from the standard curve (bp)": "Huella genética: tamaños de las bandas según la curva estándar (pb)",
+    "DNA fingerprint: band sizes from the standard curve (bp)": "Perfil de ADN: tamaños de las bandas según la curva estándar (pb)",
     "DNA from": "ADN de",
     "Bands (bp)": "Bandas (pb)",
     "Crime scene evidence": "Evidencia de la escena del crimen",
@@ -291,7 +291,7 @@
     "Step 2. How long is Plasmid X?": "Paso 2. ¿Qué tan largo es el Plásmido X?",
     "Step 3. EcoRI cuts at 0 bp. Which map of the BamHI sites fits all three lanes? (Read clockwise from EcoRI.)": "Paso 3. EcoRI corta en 0 pb. ¿Qué mapa de los sitios de BamHI concuerda con los tres carriles? (Lee en el sentido de las manecillas del reloj desde EcoRI.)",
     "Pieces of a circle add up to the whole, and a double digest places one enzyme's sites against another's. Next, compare DNA fingerprints.":
-      "Las piezas de un círculo suman el total, y una digestión doble ubica los sitios de una enzima respecto a los de otra. Ahora compara huellas genéticas.",
+      "Las piezas de un círculo suman el total, y una digestión doble ubica los sitios de una enzima respecto a los de otra. Ahora compara perfiles de ADN.",
 
     // Part 4
     "Right. Every band of {who} lines up with a band of the evidence, and the evidence has no band that {who} lacks.": "Correcto. Cada banda del {who} se alinea con una banda de la evidencia, y la evidencia no tiene ninguna banda que le falte al {who}.",
@@ -361,9 +361,9 @@
     "Whose DNA was at the crime scene, and how do you know?": "¿De quién era el ADN de la escena del crimen y cómo lo sabes?",
     "Build an explanation. Tap a word in each word bank to fill the blanks, then check. Use your part 4 gel and your answers.":
       "Arma una explicación. Toca una palabra de cada banco de palabras para llenar los espacios y luego comprueba. Usa tu gel de la parte 4 y tus respuestas.",
-    "Run the gel in part 4 first, so the bench shows the fingerprints.": "Primero corre el gel de la parte 4, para que la mesa muestre las huellas genéticas.",
+    "Run the gel in part 4 first, so the bench shows the fingerprints.": "Primero corre el gel de la parte 4, para que la mesa muestre los perfiles de ADN.",
     "Gel electrophoresis sorts DNA by length. With a ladder it measures sizes, with restriction enzymes it maps a plasmid, and with tandem repeat regions it tells one person's DNA from another's.":
-      "La electroforesis en gel separa el ADN por longitud. Con una escalera mide tamaños, con enzimas de restricción hace el mapa de un plásmido y con regiones de repeticiones en tándem distingue el ADN de una persona del de otra.",
+      "La electroforesis en gel separa el ADN por longitud. Con una escalera mide tamaños, con enzimas de restricción hace el mapa de un plásmido y con regiones de repeticiones cortas en tándem distingue el ADN de una persona del de otra.",
     "Gel Electrophoresis and Restriction Mapping Lab": "Laboratorio de electroforesis en gel y mapas de restricción",
     "{name}, {n} min": "{name}, {n} min",
     "Ladder distances (mm)": "Distancias de la escalera (mm)",
@@ -374,12 +374,12 @@
 
     // Page, header and dialogs
     "Run DNA through an agarose gel, size fragments with a DNA ladder, map the cut sites of a plasmid and compare DNA fingerprints.":
-      "Corre ADN en un gel de agarosa, mide el tamaño de fragmentos con una escalera de ADN, haz el mapa de los sitios de corte de un plásmido y compara huellas genéticas.",
+      "Corre ADN en un gel de agarosa, mide el tamaño de fragmentos con una escalera de ADN, haz el mapa de los sitios de corte de un plásmido y compara perfiles de ADN.",
     "Part 1: Load a DNA ladder and three PCR samples, connect the power supply, run the gel and stain it to see which way DNA moves and why short fragments move farther.":
       "Parte 1: Carga una escalera de ADN y tres muestras de PCR, conecta la fuente de poder, corre el gel y tíñelo para ver hacia dónde se mueve el ADN y por qué los fragmentos cortos avanzan más.",
     "Part 2: Measure the bands, graph a standard curve from the ladder and find a sample's size.": "Parte 2: Mide las bandas, grafica una curva estándar con la escalera y encuentra el tamaño de una muestra.",
     "Part 3: Cut Plasmid X with EcoRI, with BamHI and with both, and use the bands to map the cut sites.": "Parte 3: Corta el Plásmido X con EcoRI, con BamHI y con las dos, y usa las bandas para hacer el mapa de los sitios de corte.",
-    "Part 4: Compare the DNA fingerprints of crime scene evidence and four suspects.": "Parte 4: Compara las huellas genéticas de la evidencia de una escena del crimen y de cuatro sospechosos.",
+    "Part 4: Compare the DNA fingerprints of crime scene evidence and four suspects.": "Parte 4: Compara los perfiles de ADN de la evidencia de una escena del crimen y de cuatro sospechosos.",
     "Part 5: Build a claim, evidence and reasoning about whose DNA was at the crime scene.": "Parte 5: Arma una afirmación, evidencia y razonamiento sobre de quién era el ADN de la escena del crimen.",
     "You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same samples, plasmid and suspects.":
       "Puedes abrir las partes en cualquier orden. Nada se califica, se guarda ni se envía. El número de ensayo le permite a tu maestro o maestra abrir las mismas muestras, el mismo plásmido y los mismos sospechosos.",
@@ -392,7 +392,7 @@
     "Plasmid X is a circle. A circle cut at one site gives one piece, and cut at k sites gives k pieces, which add up to the plasmid's length. A map and its mirror image give the same gel, so maps are read clockwise from the EcoRI site at 0.":
       "El Plásmido X es un círculo. Un círculo cortado en un sitio da una pieza, y cortado en k sitios da k piezas, que suman la longitud del plásmido. Un mapa y su imagen en espejo dan el mismo gel, así que los mapas se leen en el sentido de las manecillas del reloj desde el sitio de EcoRI en 0.",
     "The fingerprint uses PCR copies of three regions where a short sequence repeats a different number of times in different people. Each person has two copies of each region, one from each parent, so one band (when both copies are the same length) or two. Real forensic labs test about 20 regions and read their lengths with capillary electrophoresis.":
-      "La huella genética usa copias por PCR de tres regiones donde una secuencia corta se repite un número distinto de veces en distintas personas. Cada persona tiene dos copias de cada región, una de cada progenitor, así que hay una banda (cuando las dos copias tienen la misma longitud) o dos. Los laboratorios forenses reales analizan unas 20 regiones y leen sus longitudes con electroforesis capilar.",
+      "El perfil de ADN usa copias por PCR de tres regiones donde una secuencia corta se repite un número distinto de veces en distintas personas. Cada persona tiene dos copias de cada región, una de cada progenitor, así que hay una banda (cuando las dos copias tienen la misma longitud) o dos. Los laboratorios forenses reales analizan unas 20 regiones y leen sus longitudes con electroforesis capilar.",
     "Each run comes from a run number (a seed), so the same run number always gives the same samples, plasmid and suspects.":
       "Cada ensayo sale de un número de ensayo (una semilla), así que el mismo número de ensayo siempre da las mismas muestras, el mismo plásmido y los mismos sospechosos.",
 

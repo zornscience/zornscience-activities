@@ -67,7 +67,7 @@ Tab-separated rows: activity, run number, each sample's distance on the stained 
 
 ## Language
 
-All strings are in `data.js` (English key, Mexican Spanish value). `?lang=es` opens in Spanish and the EN / ES links switch in place, keeping the run, the results and the Lab check answers. Terms follow the Style Kit glossary (electroforesis en gel, escalera de ADN, solución amortiguadora, repeticiones en tándem, enzima de restricción, plásmido) and the live Spanish lesson 6.8. In Spanish the ladder lane is labeled M (marcador) instead of L. The new terms (pozo, colorante de carga, fuente de poder, cámara de electroforesis, curva estándar, mapa de restricción, digestión doble, huella genética, sospechoso, escena del crimen, pb, tinción) are in the Style Kit glossary and in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
+All strings are in `data.js` (English key, Mexican Spanish value). `?lang=es` opens in Spanish and the EN / ES links switch in place, keeping the run, the results and the Lab check answers. Terms follow the Style Kit glossary (electroforesis en gel, escalera de ADN (marcador de peso molecular), solución amortiguadora, enzima de restricción, plásmido, repeticiones cortas en tándem and perfil de ADN for the DNA fingerprint) and the live Spanish lesson 6.8 (pozos). In Spanish the ladder lane is labeled M (marcador) instead of L. The new terms (pozo, colorante de carga, fuente de poder, cámara de electroforesis, curva estándar, mapa de restricción, digestión doble, sospechoso, escena del crimen, pb, tiñe el gel) are in the Style Kit glossary and in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
 
 ## Links and embedding
 
