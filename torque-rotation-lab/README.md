@@ -1,6 +1,6 @@
 # Torque and Rotation Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Physics 1 virtual lab for Unit 5 (Torque and Rotational Dynamics), 5.5 Rotational Equilibrium and Newton's First Law in Rotational Form, also listed under 5.4 Rotational Inertia, 5.6 Newton's Second Law in Rotational Form and 6.5 Rolling. Three animated benches. A wooden meter stick on a knife-edge pivot tips toward the side with the larger torque, swings and settles level only when the torques balance, with a bubble level on top; students find a seeded Mass X, then move the pivot to the 30 cm mark and find the mass of the stick itself from the torque of its own weight. A rotor with two sliding masses on its arm is spun by a falling mass whose string runs from a spool over a pulley; a timer stops when the mass reaches a light gate 0.500 m down, and students work out a, α and τ, then find the rotor's rotational inertia from the slope of α against τ. Finally a solid sphere, a solid cylinder, a hoop and Object X (a sealed can) race down a 1.50 m ramp, a speed gate reads each one's speed, and graphs of v² against h show which shape Object X is. Master To Do row 17 (torque balance lab).
 
@@ -75,4 +75,5 @@ Back to the lesson goes to 5.5 Rotational Equilibrium and Newton's First Law in 
 
 ## Changelog
 
+- 1.0.1: Display fixes: the rotor arm now shows at its start angle, and the ramp height label and object names no longer clip or overlap.
 - 1.0.0: First version. A meter stick balance for Mass X and the stick's own mass, a rotor spun by a falling mass with a, α, τ and I from the slope of α against τ, a rolling race with v² against h and a seeded Object X, the claim, evidence and reasoning builder, Copy my data, the Lab check (TQLC); English and Mexican Spanish.

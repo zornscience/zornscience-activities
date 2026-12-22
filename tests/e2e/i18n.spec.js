@@ -66,6 +66,7 @@ const labs = {
   "hardy-weinberg-lab":"Laboratorio de Hardy-Weinberg",
   "water-potential-lab":"Laboratorio de potencial hídrico y transpiración",
   "gel-electrophoresis-lab":"Laboratorio de electroforesis en gel y mapas de restricción",
+  "cosmology-model":"Modelo cosmológico",
   "elevator-lab":"Laboratorio del elevador y la báscula",
   "initial-rates-lab":"Laboratorio de velocidades iniciales",
   "series-plating-lab":"Laboratorio de galvanoplastia en serie",
@@ -3201,9 +3202,9 @@ for (const lang of ["en", "es"]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
-    expect(await cards.count()).toBe(116);
-    // Every card has exactly one language badge: 114 with Spanish, 2 without (the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(114);
+    expect(await cards.count()).toBe(117);
+    // Every card has exactly one language badge: 115 with Spanish, 2 without (the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(115);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(2);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";

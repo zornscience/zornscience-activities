@@ -327,12 +327,15 @@
       if (((x - cx) / R) ** 2 + ((y - cy) / ry) ** 2 < 0.86) svg("circle", {cx: x, cy: y, r: 1.6, fill: "#1e3a8a", opacity: 0.35}, pic);
     }
     label(pic, cx - R + 20, cy - ry - 14, t("Air table"), {fill: "#bfdbfe"});
+    // A fixed key for the puck, so no label has to follow it around the table.
+    svg("ellipse", {cx: cx - R + 28, cy: cy - ry + 6, rx: 14, ry: 5.5, fill: "url(#zsa-cg-w-puck)", stroke: "#450a0a", "aria-hidden": "true"}, pic);
+    label(pic, cx - R + 48, cy - ry + 10, t("Puck X"), {fill: "#bfdbfe"});
     // The radius ruler along the table, 0 at the hole
     svg("rect", {x: cx, y: cy - 7, width: 60 * WP.ppc + 10, height: 14, rx: 2, fill: "#f6e7b8", stroke: "#b8a26a", opacity: 0.95}, pic);
     for (let c = 0; c <= 60; c += 5) {
       const x = cx + c * WP.ppc;
-      svg("path", {d: `M${x} ${cy - 7}v${c % 10 === 0 ? 7 : 4}`, stroke: "#5a4a20", "stroke-width": c % 10 === 0 ? 1.3 : 0.8}, pic);
-      if (c % 20 === 0 && c) svg("text", {x, y: cy + 5, "text-anchor": "middle", class: "zsa-cg-svgruler", fill: "#3d3110", "aria-hidden": "true"}, pic, String(c));
+      svg("path", {d: `M${x} ${cy - 7}v${c % 10 === 0 ? 5 : 3}`, stroke: "#5a4a20", "stroke-width": c % 10 === 0 ? 1.3 : 0.8}, pic);
+      if (c % 20 === 0 && c) svg("text", {x, y: cy + 6, "text-anchor": "middle", class: "zsa-cg-svgruler", fill: "#3d3110", "aria-hidden": "true"}, pic, String(c));
     }
     label(pic, cx + 60 * WP.ppc + 16, cy + 5, "cm", {fill: "#1e3a8a"});
     // The puck's circle and the hole
@@ -353,7 +356,6 @@
     const vArrow = arrow(pic, C_V), fArrow = arrow(pic, C_F);
     const vText = svg("text", {class: "zsa-cg-svgsym", fill: C_V, "aria-hidden": "true"}, pic, "v");
     const fText = svg("text", {class: "zsa-cg-svgsym", fill: C_F, "aria-hidden": "true"}, pic, "F_net");
-    const tag = svg("text", {class: "zsa-cg-svgtiny", fill: "#0f172a", "text-anchor": "end", "aria-hidden": "true"}, pic, t("Puck X"));
     // The light gate's display
     const lcd = lcdBox(pic, 520, 16, 220, t("Period"));
     lcd.textContent = whirled() ? fx(s.T) + " s" : "--- s";
@@ -371,9 +373,11 @@
       // F_net stops short of the radius ruler in the middle of the table.
       const fx_ = -Math.cos(theta), fy_ = -Math.sin(theta) * sq, fl = Math.hypot(fx_, fy_) || 1, FL = Math.min(44, rp * 0.5, Math.max(16, rp * fl - 20));
       fArrow.setAttribute("d", arrowPath(x, y - 6, x + fx_ / fl * FL, y - 6 + fy_ / fl * FL));
-      fText.setAttribute("x", (x + fx_ / fl * FL * 0.5 + (Math.sin(theta) >= 0 ? -42 : 8)).toFixed(1));
-      fText.setAttribute("y", (y - 6 + fy_ / fl * FL * 0.5 - 4).toFixed(1));
-      tag.setAttribute("x", (x - 24).toFixed(1)); tag.setAttribute("y", (y + 2).toFixed(1));
+      // The F_net label sits at the arrow's tip, off the string, on the side away from the velocity arrow.
+      const fnx = fx_ / fl, fny = fy_ / fl, tipX = x + fnx * FL + fnx * 6, tipY = y - 6 + fny * FL + fny * 6;
+      const ox = -ux * 15, oy = -uy * 15;
+      fText.setAttribute("text-anchor", ox > 6 ? "start" : ox < -6 ? "end" : "middle");
+      fText.setAttribute("x", (tipX + ox).toFixed(1)); fText.setAttribute("y", (tipY + oy + 5).toFixed(1));
     }
     const going = spin && !spin.done && spin.m === whirlSet.m && spin.r === whirlSet.r;
     const start = Math.PI / 2;
@@ -551,16 +555,16 @@
     label(pic, LX(0) + 34, LY(2 * R) - 34, t("Sensors"), {fill: "#fcd34d"});
     // The height ruler, the release mark and the floor's zero
     const rx = 24;
-    svg("rect", {x: rx - 4, y: LY(120) - 6, width: 30, height: 120 * LP.ppc + 12, rx: 3, fill: "#f6e7b8", stroke: "#b8a26a"}, pic);
+    svg("rect", {x: rx - 4, y: LY(120) - 6, width: 36, height: 120 * LP.ppc + 12, rx: 3, fill: "#f6e7b8", stroke: "#b8a26a"}, pic);
     for (let c = 0; c <= 120; c += 10) {
       const y = LY(c);
-      svg("path", {d: `M${rx - 4} ${y}h${c % 20 === 0 ? 11 : 6}`, stroke: "#5a4a20", "stroke-width": c % 20 === 0 ? 1.4 : 0.8}, pic);
-      if (c % 20 === 0) svg("text", {x: rx + 24, y: y + 4, "text-anchor": "end", class: "zsa-cg-svgruler", fill: "#3d3110", "aria-hidden": "true"}, pic, String(c));
+      svg("path", {d: `M${rx - 4} ${y}h${c % 20 === 0 ? 8 : 5}`, stroke: "#5a4a20", "stroke-width": c % 20 === 0 ? 1.4 : 0.8}, pic);
+      if (c % 20 === 0) svg("text", {x: rx + 30, y: y + 4, "text-anchor": "end", class: "zsa-cg-svgruler", fill: "#3d3110", "aria-hidden": "true"}, pic, String(c));
     }
-    label(pic, rx + 11, LY(120) - 12, "cm", {"text-anchor": "middle"});
+    label(pic, rx + 14, LY(120) - 12, "cm", {"text-anchor": "middle"});
     const p0 = loopPoint(h, 0);
-    svg("path", {d: `M${rx + 26} ${LY(h)}H${LX(p0.x) - 14}`, stroke: "#fbbf24", "stroke-width": 2, "stroke-dasharray": "5 3"}, pic);
-    svg("text", {x: LX(p0.x) - 10, y: LY(h) - 24, "text-anchor": "middle", class: "zsa-cg-svglabel", fill: "#fbbf24", "aria-hidden": "true"}, pic, "h = " + h + " cm");
+    svg("path", {d: `M${rx + 32} ${LY(h)}H${LX(p0.x) - 14}`, stroke: "#fbbf24", "stroke-width": 2, "stroke-dasharray": "5 3"}, pic);
+    svg("text", {x: LX(p0.x) + 34, y: LY(h) - 32, "text-anchor": "start", class: "zsa-cg-svglabel", fill: "#fbbf24", "aria-hidden": "true"}, pic, "h = " + h + " cm");
     // The leave mark: hidden until the cart leaves the track
     const sim = simulateLoop(h, s.over, s.leave);
     const leaveMark = svg("g", {visibility: "hidden", "aria-hidden": "true"}, pic);
@@ -583,18 +587,18 @@
     const panel = energyPanel(pic, 630, 14, t("Energy"));
     const show = () => { if (s.over) { lv.textContent = fx(s.v) + " m/s"; ln.textContent = fx(s.N) + " N"; led.setAttribute("fill", "#22c55e"); } else { lv.textContent = "--- m/s"; ln.textContent = "--- N"; } };
     lv.textContent = "--- m/s"; ln.textContent = "--- N";
-    const SCALE = 16; // px per mg
+    const SCALE = 20; // px per mg
     function place(f, flying) {
       const [, x, y, ang, v, phi] = f, X = LX(x), Y = LY(y), rad = ang * Math.PI / 180;
       cart.setAttribute("transform", `translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${(-ang).toFixed(1)})`);
       // The cart's middle, 10 px off the track toward the inside.
       const mx = X - 10 * Math.sin(rad), my = Y - 10 * Math.cos(rad);
       wArrow.setAttribute("d", arrowPath(mx, my, mx, my + SCALE * 1.6));
-      wText.setAttribute("x", (mx + 8).toFixed(1)); wText.setAttribute("y", (my + SCALE * 1.6 + 2).toFixed(1));
+      wText.setAttribute("text-anchor", "end"); wText.setAttribute("x", (mx - 8).toFixed(1)); wText.setAttribute("y", (my + SCALE * 1.6 + 2).toFixed(1));
       if (phi !== null && !flying) {
         // In the loop the track pushes toward the center: N = mv² ÷ R + mg cos φ (φ from the bottom), in units of mg.
         const nmg = (v / 100) * (v / 100) / (G * R / 100) + Math.cos(phi);
-        const L = Math.min(118, Math.max(0, nmg) * SCALE * 1.6), cx = LX(0), cy = LY(R), d = Math.hypot(cx - mx, cy - my) || 1;
+        const L = Math.min(140, Math.max(0, nmg) * SCALE * 1.6), cx = LX(0), cy = LY(R), d = Math.hypot(cx - mx, cy - my) || 1;
         nArrow.setAttribute("d", arrowPath(mx, my, mx + (cx - mx) / d * L, my + (cy - my) / d * L));
         nText.setAttribute("x", (mx + (cx - mx) / d * (L + 14) - 5).toFixed(1)); nText.setAttribute("y", (my + (cy - my) / d * (L + 14) + 5).toFixed(1));
       } else { nArrow.setAttribute("d", ""); nText.setAttribute("x", -50); nText.setAttribute("y", -50); }
@@ -1319,7 +1323,7 @@
 
   // ---- Part 3: orbit ----
   const OV_NOTES = {
-    right: w("Right. Change the period to seconds first: {Th} h × 3600 s/h = {Ts}. Then v = 2πr ÷ T = 2π(2.0 × 10⁷ m) ÷ {Ts} = {value}."),
+    right: w("Right. Change the period to seconds first: {Th} h × 3600 s/h = {Ts}. Then v = 2πr ÷ T = 2π(2.0 × 10⁷ m) ÷ ({Ts}) = {value}."),
     hours: w("The period is in hours. Change it to seconds first: 1 h = 3600 s."),
     nopi: w("In one period the satellite goes around the whole circle, a distance of 2πr."),
     twice: w("The distance around a circle is 2πr, not 4πr.")
