@@ -64,6 +64,7 @@ const labs = {
   "work-energy-lab":"Laboratorio de trabajo y energía",
   "circular-gravity-lab":"Laboratorio de movimiento circular y gravitación",
   "hardy-weinberg-lab":"Laboratorio de Hardy-Weinberg",
+  "cosmology-model":"Modelo cosmológico",
   "elevator-lab":"Laboratorio del elevador y la báscula",
   "initial-rates-lab":"Laboratorio de velocidades iniciales",
   "series-plating-lab":"Laboratorio de galvanoplastia en serie",

@@ -5016,3 +5016,24 @@ Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis
 | run; saved run | corrida; corrida guardada | corrida as in the earlier entries in this file | |
 | setting (current and time) | ajuste | Plain wording | limited check |
 | Same; Different (table column) | Igual; Diferente | Igual as in other labs | |
+
+## Cosmology Model (cosmology-model 1.0.0)
+
+Mexican Spanish, tú. All strings are in cosmology-model/copy.js; the header and share strings match the other tools word for word. Style Kit glossary terms used as listed (section 6, Research page, v1.148): factor de escala, constante cosmológica, energía oscura, tamaño de paso; Runge-Kutta and Big Bang stay in English form there, and Big Crunch follows them. In Spanish, "billion" is mil millones (a Spanish billón is a million million), so every age reads "mil millones de años" with a decimal point.
+
+Source check (December 22, 2026): Spanish-language lecture notes on the first Friedmann equation (Introducción a la Astrofísica 2025, Universidad de Chile; Ω < 1 abierto, Ω > 1 cerrado, Ω = 1 plano), a Vucetich article on the dimensionless Hubble parameter and Ωk = 1 − Ω0 − ΩΛ (indexed by BIBLAT, UNAM), and Mexican popular science pages on the Big Crunch (Generación Universitaria, Meteored). No SEP or UNAM textbook was read. Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Cosmology Model (title) | Modelo cosmológico | Noun phrase like the other tool titles | limited check |
+| Friedmann equation | ecuación de Friedmann | Lecture notes (primera ecuación de Friedmann); Vucetich | |
+| Hubble parameter (no units) | parámetro de Hubble (sin unidades) | Vucetich (parámetro de Hubble actual, densidades adimensionales) | limited check |
+| radiation density (Ωr) | densidad de radiación | Lecture notes (densidades de radiación, materia y constante cosmológica) | |
+| matter density (Ωm) | densidad de materia | Same | |
+| dark energy density (ΩΛ) | densidad de energía oscura | Same; Style Kit energía oscura | |
+| curvature density (Ωk) | densidad de curvatura | Vucetich (la densidad asociada a la curvatura) | |
+| flat, open, closed space | espacio plano, abierto, cerrado | Lecture notes (universo abierto, cerrado o plano) | |
+| megaparsec | megaparsec | Standard in Spanish astronomy texts | |
+| Big Crunch | Big Crunch | Kept in English like Big Bang; Mexican popular pages also write Gran Colapso or Gran Implosión | limited check |
+| the slider's "moment in time" | momento en el tiempo | Plain wording | limited check |
+| billion years | mil millones de años | Standard; a Spanish billón is 10^12 | |
