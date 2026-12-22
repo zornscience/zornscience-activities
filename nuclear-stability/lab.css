@@ -250,3 +250,5 @@
 @media (max-width:900px) {
   .zsa-ns-modes {order:0;}
 }
+/* A finger dragging a particle out of the nucleus must not scroll the page. */
+.zsa-ns-ball, .zsa-ns-ball circle, .zsa-ns-ball text {touch-action:none;}
