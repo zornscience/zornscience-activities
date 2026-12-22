@@ -326,6 +326,8 @@
   "Launch a cart with a spring, slide a block over sandpaper and time a motor lifting loads to find a spring constant, μ and a motor's power with energy bar charts.": "Lanza un carrito con un resorte, desliza un bloque sobre una lija y mide el tiempo de un motor que levanta cargas para encontrar una constante del resorte, μ y la potencia de un motor con gráficas de barras de energía.",
   "Rotation": "Rotación",
   "Torque and Rotation Lab": "Laboratorio de torca y rotación",
+  "Angular Momentum Lab": "Laboratorio de momento angular",
+  "Pull a string to spin a wheel, pull masses in on a spinning turntable and drop rings on it to see angular momentum stay the same while kinetic energy changes.": "Jala una cuerda para hacer girar una rueda, acerca masas al eje de una tornamesa que gira y deja caer anillos sobre ella para ver que el momento angular se conserva mientras la energía cinética cambia.",
   "Balance a meter stick to find an unknown mass, spin a rotor with a falling mass to test τ = Iα, and race a sphere, a cylinder, a hoop and a mystery can down a ramp.": "Equilibra una regla de un metro para encontrar una masa desconocida, haz girar un rotor con una masa que cae para probar τ = Iα y pon a competir una esfera, un cilindro, un aro y una lata misteriosa en una rampa.",
   "Fluids": "Fluidos",
   "Fluid Flow Lab": "Laboratorio de flujo de fluidos",

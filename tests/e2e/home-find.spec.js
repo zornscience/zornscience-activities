@@ -2,6 +2,9 @@
 // and a phone size.
 "use strict";
 var {test, expect} = require("./fixtures");
+var fs = require("fs");
+var path = require("path");
+var CARDS = (fs.readFileSync(path.join(__dirname, "..", "..", "index.html"), "utf8").match(/<li class="zsa-home-card">/g) || []).length;
 
 async function open(page, lang) {
   var errors = [];
@@ -18,7 +21,7 @@ function visibleCards(page) {
 test("every card shows its picture, and the pictures load as WebP", async ({page}) => {
   var errors = await open(page, "en");
   var pictures = page.locator(".zsa-home-card > img.zsa-home-thumb");
-  await expect(pictures).toHaveCount(119);
+  await expect(pictures).toHaveCount(CARDS);
   var first = pictures.first();
   await first.scrollIntoViewIfNeeded();
   await expect.poll(() => first.evaluate(img => img.complete && img.naturalWidth)).toBe(480);
@@ -30,7 +33,7 @@ test("every card shows its picture, and the pictures load as WebP", async ({page
 
 test("search narrows the cards, ignores case and accents, and says how many match", async ({page}) => {
   var errors = await open(page, "en");
-  await expect(visibleCards(page)).toHaveCount(119);
+  await expect(visibleCards(page)).toHaveCount(CARDS);
   await expect(page.locator(".zsa-home-results")).toHaveText("");
   await page.getByLabel("Search activities").fill("TITRATION");
   await expect(page.locator(".zsa-home-results")).toHaveText(/^\d+ activit(y|ies)$/);
@@ -45,7 +48,7 @@ test("search narrows the cards, ignores case and accents, and says how many matc
   await expect(page.locator(".zsa-home-none")).toBeVisible();
   await expect(page.locator(".zsa-home-results")).toHaveText("0 activities");
   await page.getByLabel("Search activities").fill("");
-  await expect(visibleCards(page)).toHaveCount(119);
+  await expect(visibleCards(page)).toHaveCount(CARDS);
   await expect(page.locator(".zsa-home-none")).toBeHidden();
   expect(errors).toEqual([]);
 });
@@ -71,7 +74,7 @@ test("Pick your class shows only that class, with AP Chemistry practice under Ch
   expect(await visibleCards(page).evaluateAll(list => list.every(c => c.closest("section").id === "physics" || c.closest("section").id === "lab-tools"))).toBe(true);
   await pick.selectOption("");
   await page.getByLabel("Search activities").fill("");
-  await expect(visibleCards(page)).toHaveCount(119);
+  await expect(visibleCards(page)).toHaveCount(CARDS);
   expect(errors).toEqual([]);
 });
 
