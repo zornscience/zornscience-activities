@@ -68,3 +68,19 @@ for (const [width, height] of SIZES) for (const lang of ["en", "es"]) {
     await bothWays(page, ".zsa-bt-nav", "step 4");
   });
 }
+
+// A system font wider than the one here, or a reader's own text spacing (WCAG 1.4.12), wraps the bar's text onto more
+// lines. The room kept for the bar has to grow with it.
+for (const lang of ["en", "es"]) {
+  test("focus: Mitosis Detective makes room for a bar that grew taller at 390x664 " + lang, async ({page}) => {
+    await page.setViewportSize({width: 390, height: 664});
+    await page.emulateMedia({reducedMotion: "reduce"});
+    await page.goto("/mitosis-lab/?seed=1&tour=0&lang=" + lang);
+    await page.locator('input[type="radio"]').first().check();
+    await page.locator("#zsa-mt-next").click();
+    const bar = page.locator("#zsa-mt-action"), before = (await bar.boundingBox()).height;
+    await page.evaluate(() => { document.querySelector(".zsa-mt").style.letterSpacing = ".12em"; });
+    await expect.poll(async () => (await bar.boundingBox()).height).toBeGreaterThan(before);
+    await bothWays(page, ".zsa-mt-action", "step 2, wide text");
+  });
+}

@@ -318,7 +318,7 @@
 .zsa-mt-tsv {max-width: 100%; overflow-x: auto; padding: 12px; background: var(--mt-paper); border: 1px solid var(--mt-border); border-radius: 10px; font-size: 15px; line-height: 1.5; tab-size: 18;}
 
 /* Tabbing to a control scrolls it clear of the action bar (WCAG 2.4.11). The bar is up to 88 px tall on a wide screen
-   and up to 146 px on a phone in Spanish; the rest is the focus ring. */
+   and up to 146 px on a phone in Spanish; the rest is the focus ring. lab.js then sets the measured height. */
 html:has(.zsa-mt) {scroll-padding-bottom: 104px;}
 
 /* Action bar: one obvious next step, always in reach */

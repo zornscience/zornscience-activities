@@ -98,7 +98,8 @@ the guide's autoplay (Previous and Next phase still step through). No flashing.
 - 1.1.1: Tabbing to a control scrolls it clear of the action bar at the bottom (WCAG 2.4.11). Before, the root zones, the
   prediction choices and the footer buttons could sit partly or fully behind it. On phones 380 px wide or less the hint
   now has its own line above Back and Next: beside them it wrapped a word at a time, and at 320 px in Spanish the bar
-  was 325 px tall, half the screen. It is now 141 px at most.
+  was 325 px tall, half the screen. It is now 141 px at most. The room kept for the bar follows its measured height, so a wider
+  font or larger text does not cover a control again.
 - 1.1.0: The Spanish is published. It was proofread against the Style Kit glossary and Mexican sources (UNAM CCH mitosis
   guides and practice for meristemo, cofia, interfase, profase, metafase, anafase, telofase, cromátidas hermanas and
   placa celular), with no wording changes needed. `FLAGS.spanishToggle` is `true`, so the EN / ES toggle shows, the
