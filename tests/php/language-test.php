@@ -95,6 +95,54 @@ check( zs_lang_norm( "Forces and Newton&#8217;s Laws " ) === "Forces and Newton'
 
 $map  = zs_lang_map();
 
+// 1.3.10: differently named Kami twins pair both ways.
+check( zs_lang_twin_path( 'teaching/instructional-technology/kami/plans-privacy-troubleshooting' ) === 'es/teaching/instructional-technology/kami/planes-privacidad-solucion-de-problemas', 'Kami English page pairs with its Spanish slug' );
+check( zs_lang_twin_path( 'es/teaching/instructional-technology/kami/planes-privacidad-solucion-de-problemas' ) === 'teaching/instructional-technology/kami/plans-privacy-troubleshooting', 'Kami Spanish page pairs back' );
+
+// 1.3.10: links that open a new tab say so; others, and links that already say so, are unchanged.
+$nt = zs_lang_mark_new_tab( '<p><a href="/a/" target="_blank" rel="noopener">Doc</a> <a href="/b/">Same tab</a> <a href="/c/" target="_blank">Guide (opens in a new tab)</a> <a href="/d/" target="_blank" aria-label="Video">x</a> <a href="/e/" target="_blank" aria-labelledby="h">y</a></p>', false );
+check( false !== strpos( $nt, '<a href="/a/" target="_blank" rel="noopener">Doc<span class="zs-sr"> (opens in a new tab)</span></a>' ), 'new-tab link gets a hidden note' );
+check( false !== strpos( $nt, '<a href="/b/">Same tab</a>' ), 'same-tab link unchanged' );
+check( false !== strpos( $nt, 'Guide (opens in a new tab)</a>' ) && 1 === substr_count( $nt, 'zs-sr' ), 'link that already says so is unchanged' );
+check( false !== strpos( $nt, 'aria-label="Video (opens in a new tab)">x</a>' ), 'aria-label gets the note' );
+check( false !== strpos( $nt, 'aria-labelledby="h">y</a>' ), 'aria-labelledby link unchanged' );
+check( false !== strpos( zs_lang_mark_new_tab( '<a href="/a/" target="_blank">PDF</a>', true ), 'PDF<span class="zs-sr"> (se abre en una pestaña nueva)</span></a>' ), 'Spanish note on Spanish pages' );
+check( '<p>x</p>' === zs_lang_mark_new_tab( '<p>x</p>', false ), 'content without new-tab links unchanged' );
+$js = '<script>var s = "<a href=\'/doc\' target=\'_blank\'>Doc</a>";</script><!-- <a href="/c" target="_blank">c</a> --><a href="/d" target="_blank">D</a>';
+$nt = zs_lang_mark_new_tab( $js, false );
+check( false !== strpos( $nt, '<script>var s = "<a href=\'/doc\' target=\'_blank\'>Doc</a>";</script><!-- <a href="/c" target="_blank">c</a> -->' ), 'links inside scripts and comments untouched' );
+check( false !== strpos( $nt, '<a href="/d" target="_blank">D<span class="zs-sr"> (opens in a new tab)</span></a>' ), 'link after a script still gets the note' );
+check( false !== strpos( zs_lang_mark_new_tab( "<a target='_blank' aria-label='Document'>Doc</a>", false ), "aria-label='Document (opens in a new tab)'>Doc</a>" ), 'single-quoted aria-label gets the note' );
+
+// 1.3.10: search by language.
+$GLOBALS['zsl_es_ids'] = zs_lang_es_page_ids( $map );
+check( in_array( 4655, $GLOBALS['zsl_es_ids'], true ) && in_array( 4650, $GLOBALS['zsl_es_ids'], true ) && ! in_array( 501, $GLOBALS['zsl_es_ids'], true ), 'Spanish page IDs found, English left out' );
+class ZSL_Query {
+	public $vars = array(); public $search = true; public $main = true;
+	function is_main_query() { return $this->main; }
+	function is_search() { return $this->search; }
+	function set( $k, $v ) { $this->vars[ $k ] = $v; }
+	function get( $k ) { return $this->vars[ $k ] ?? ''; }
+}
+$q = new ZSL_Query();
+zsl_apply( 'pre_get_posts', $q );
+check( ! isset( $q->vars['post__in'] ) && $GLOBALS['zsl_es_ids'] === $q->vars['post__not_in'], 'a search from an English page leaves Spanish pages out' );
+$_GET['zs_lang'] = 'es';
+$q = new ZSL_Query();
+zsl_apply( 'pre_get_posts', $q );
+check( $GLOBALS['zsl_es_ids'] === $q->vars['post__in'] && ! isset( $q->vars['post__not_in'] ), 'a Spanish search returns only Spanish pages' );
+$q = new ZSL_Query(); $q->search = false;
+zsl_apply( 'pre_get_posts', $q );
+check( array() === $q->vars, 'other queries untouched' );
+unset( $_GET['zs_lang'] );
+$search_html = '<form role="search" method="get" action="https://zornscience.org/"><input type="search" name="s" /></form>';
+$search_out  = zsl_apply( 'render_block', $search_html, array( 'blockName' => 'core/search', 'attrs' => array() ) );
+if ( zs_lang_is_spanish_page() ) {
+	check( false !== strpos( $search_out, '<input type="hidden" name="zs_lang" value="es" /></form>' ), 'search box on a Spanish page sends zs_lang=es' );
+} else {
+	check( $search_html === $search_out, 'search box on an English page unchanged' );
+}
+
 // The maps are stored under fixed names and cleared only when a page or post changes (not rebuilt on every view).
 zs_lang_post_map();
 check( isset( $GLOBALS['zsl_transients']['zs_lang_map'], $GLOBALS['zsl_transients']['zs_lang_posts'] ) && 2 === count( $GLOBALS['zsl_transients'] ), 'page and post maps stored under fixed transient names' );
@@ -185,6 +233,7 @@ if ( 4655 !== $GLOBALS['zsl_current'] ) {
 		$es = 7 === $GLOBALS['zsl_current'] ? 'https://zornscience.org/es/' : 'https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/atomic-structure/';
 		check( false !== strpos( $out, 'class="zs-lang-toggle" href="' . $es . '"' ), 'toggle links to the Spanish twin' );
 		check( false !== strpos( $out, '>Español<' ) && false !== strpos( $out, 'lang="es"' ), 'toggle text in Spanish' );
+		check( false === strpos( $out, 'aria-label=' ) && false !== strpos( $out, '<span class="zs-lang-short">ES</span><span class="zs-sr"> (ver esta página en español)</span></a>' ), 'toggle name starts with its visible text' );
 		check( false !== strpos( $head, 'hreflang="es-MX" href="' . $es . '"' ), 'hreflang es-MX' );
 		$mout = zsl_apply( 'render_block', $mobile, $mblock );
 		check( false !== strpos( $mout, '<a class="zs-lang-toggle-opt" href="' . $es . '" hreflang="es-MX" lang="es">' ), 'phone menu switch links to the Spanish twin' );
@@ -206,6 +255,7 @@ $out    = zsl_apply( 'render_block', $header, $block );
 check( false !== strpos( $out, 'class="zs-lang-toggle" href="https://zornscience.org/science/chemistry/unit-1-atomic-structure/ions/"' ), 'Spanish page toggle links to English twin' );
 check( strpos( $out, 'zs-lang-toggle' ) < strpos( $out, 'zs-mobile-menu' ), 'toggle sits before the phone menu' );
 check( false !== strpos( $out, '>English<' ) && false !== strpos( $out, '>EN<' ), 'toggle text' );
+check( false === strpos( $out, 'aria-label=' ) && false !== strpos( $out, '<span class="zs-lang-short">EN</span><span class="zs-sr"> (view this page in English)</span></a>' ), 'Spanish page toggle name starts with its visible text' );
 $mout = zsl_apply( 'render_block', $mobile, $mblock );
 check( false !== strpos( $mout, '<a class="zs-lang-toggle-opt" href="https://zornscience.org/science/chemistry/unit-1-atomic-structure/ions/" hreflang="en-US" lang="en">' ), 'Spanish phone menu switch links to English twin' );
 check( false !== strpos( $mout, '<a class="zs-lang-toggle-opt is-current" href="https://zornscience.org/es/science/chemistry/unit-1-atomic-structure/ions/" hreflang="es-MX" lang="es" aria-current="true">' ) && false !== strpos( $mout, 'aria-label="Idioma"' ), 'Español marked current in the Spanish phone menu switch' );
