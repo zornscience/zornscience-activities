@@ -54,7 +54,7 @@ test("every row follows the research rules", function () {
     var id = s[STATE] + " " + s[NAME];
     assert.ok(!seen.has(id), id + " listed twice"); seen.add(id);
     assert.match(s[URL], /^https:\/\/([a-z0-9-]+\.)+edu(\/[^\s"'<>]*)?$|^https:\/\/bsu\.smartcatalogiq\.com\//i, id + " source link");
-    assert.ok(["2026-11-23", "2026-12-02", "2026-12-03"].indexOf(s[CHECKED]) >= 0, id + " date checked");
+    assert.ok(["2026-11-23", "2026-12-02", "2026-12-03", "2026-12-21"].indexOf(s[CHECKED]) >= 0, id + " date checked");
     assert.ok(s[TESTS_ES], id + " Spanish tests");
     if (s[EXC]) assert.ok(s[EXC_ES] && s[EXC_ES] !== s[EXC], id + " Spanish exception");
     assert.ok(s[EXC].length <= 120, id + " exception length");

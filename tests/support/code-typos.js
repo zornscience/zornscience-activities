@@ -1,7 +1,8 @@
-// Shared by tests/unit/codes-typos-a.test.js and codes-typos-b.test.js: every single-character change and every
-// adjacent swap of 250 random codes per activity must be caught by the teacher checker. Each file checks half of the
-// registry (even or odd index, with the same seeds as before the split), so each stays well inside the 180 s per-file
-// test timeout in CI as activities are added.
+// Shared by tests/unit/codes-typos-a.test.js to codes-typos-d.test.js: every single-character change and every
+// adjacent swap of 250 random codes per activity must be caught by the teacher checker. Each file checks a quarter of
+// the registry (every fourth activity, with the same seeds as before the split), so each stays well inside the 180 s
+// per-file test timeout in CI as activities are added. The work grows with the number of activities: with halves, one
+// file passed 180 s on a slow runner at 65 activities.
 "use strict";
 var assert = require("node:assert/strict");
 var codes = require("../../shared/zsa-codes.js");
@@ -41,10 +42,11 @@ function same(a, b) {
   var alias = {I: "1", L: "1", O: "0"};
   return (alias[a] || a) === (alias[b] || b);
 }
-function checkTypos(half) {
+var PARTS = 4;
+function checkTypos(part) {
   var changes = 0, swaps = 0, harmless = 0;
   codes.ACTIVITIES.forEach(function (spec, n) {
-    if (n % 2 !== half) return;
+    if (n % PARTS !== part) return;
     var rand = seeded(2000 + n);
     for (var i = 0; i < SAMPLE; i++) {
       var code = codes.encode(randomResult(spec, rand)), prefixEnd = spec.prefix.length;

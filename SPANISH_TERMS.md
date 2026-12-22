@@ -4772,7 +4772,32 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
-## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.0)
+## Water Potential and Transpiration Lab (water-potential-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in water-potential-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: vaso de precipitados, balanza, portaobjetos, campo visual (as in the Virtual Microscope lab), microscopio, sacarosa, solución (never disolución for a solution), unidad fórmula, células guardianas, xilema, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 2.7 of AP® Biology was read and its words come first: potencial hídrico, potencial osmótico for ΨS, potencial de presión for ΨP, bares, constante de ionización, turgente and plasmólisis; transpiración and estomas as in the live Unit 2 and Unit 8 lessons.
+
+Source check (December 21, 2026): LibreTexts Español, Observación de ósmosis, and a Universidad Politécnica de Cartagena (UPCT) osmosis practice (tubo de diálisis); EcuRed, Estoma, the Universidad de Vigo plant atlas (Atlas de histología vegetal y animal) and Kiddle Spanish (células oclusivas); Spanish Wikipedia, Potómetro, and a Spanish translation of a WJEC transpiration practical (potómetro, vaselina, burbuja); Revista Fitotecnia Mexicana and Redalyc stomata studies, and a US patent in Spanish (impresión con esmalte de uñas transparente, densidad estomática en estomas/mm², área foliar); Universidad Nacional de La Plata (UNLP) plasmolysis practice (cebolla morada, antocianinas en la vacuola, plasmólisis); mclibre, Xunta de Galicia and Universidad Autónoma de Chiapas plasmolysis pages (célula plasmolizada, turgente, flácida); the Real Academia Española dictionary (vaselina, envés, haz). Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Water Potential and Transpiration Lab (title) | Laboratorio de potencial hídrico y transpiración | Style Kit section 5 title pattern; live lesson 2.7 (potencial hídrico) | |
+| dialysis tubing; dialysis bag | tubo de diálisis; bolsa de diálisis | LibreTexts Español (Observación de ósmosis), UPCT practice; bolsa de diálisis in translated school lab handouts. Differed: membrana de diálisis (catalogs) | |
+| potometer | potómetro | Spanish Wikipedia, WJEC practical in Spanish; a Portuguese source uses the same pipette setup | |
+| petroleum jelly | vaselina | RAE dictionary, WJEC practical in Spanish. Differed: petrolato (pharmacy and catalog name) | |
+| clear nail polish; leaf peel (nail polish impression) | esmalte de uñas transparente; impresión | Revista Fitotecnia Mexicana, Redalyc stomata studies, US patent in Spanish. Differed: esmalte incoloro (some university guides); réplica (research papers) | |
+| stomatal density (stomata per mm²) | densidad estomática (estomas por mm²) | Revista Fitotecnia Mexicana, Redalyc stomata studies | |
+| guard cells | células guardianas | Style Kit glossary (as on the live Biology lesson 6.10), kept for consistency. Differed: células oclusivas (EcuRed, Estoma; Universidad de Vigo atlas; Kiddle), células guarda (a translated UK guide) | |
+| red onion | cebolla morada | UNLP plasmolysis practice (antocianinas en la vacuola); the usual Mexican name. Differed: cebolla roja (Spain) | |
+| plasmolyzed; firm (turgid); limp (flaccid) | plasmolizada; turgente; flácida | Live lesson 2.7 (turgente, plasmólisis); UNLP, mclibre, Xunta de Galicia, Universidad Autónoma de Chiapas | |
+| lower surface; upper surface (of a leaf) | envés (cara inferior); haz (cara superior) | RAE dictionary; standard botany usage. The lab adds the plain words in parentheses on the buttons | limited check |
+| leaf area | área foliar | Revista Fitotecnia Mexicana, Redalyc studies | |
+| cell sap | savia celular | Plain botany wording; UNLP practice (contenido de la vacuola) | limited check |
+| fan; lamp; plastic bag | ventilador; lámpara; bolsa de plástico | Plain wording; WJEC practical in Spanish (ventilador) | limited check |
+| bubble (in the pipette); pipette reading | burbuja; lectura de la pipeta | WJEC practical in Spanish; plain wording | limited check |
+| shoot (leafy shoot) | rama con hojas | Plain wording used in the potometer pages | limited check |
+| net movement of water | movimiento neto de agua | Live lesson 2.7 wording (movimiento neto) | |
+
+## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
 
@@ -4795,7 +4820,7 @@ Source check (December 21, 2026): Redalyc, a pollination study of Echeveria in M
 | parent (of a seedling) | progenitor | NHGRI Spanish glossary (uno de cada progenitor) and Khan Academy Genética clásica in LibreTexts Español. Differed: padre (everyday word, also used in Punnett-square pages) | |
 | bead (in the gene-pool jar) | cuenta | Plain wording | limited check |
 
-## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.0)
+## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in circular-gravity-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: movimiento circular, aceleración centrípeta, fuerza centrípeta, periodo (never período), tensión, fuerza normal, peso, masa colgante, carrito, rampa, pista, fotocompuerta, sensor de rapidez, cronómetro, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 2.6, 2.9 and 6.6 of Physics 1 were read and their words come first: rizo (lesson 2.9, never lazo or bucle), fuerza gravitacional (lesson 2.6), órbita circular and satélite (lessons 2.9 and 6.6), and the gravity of the planet giving the centripetal force (la gravedad aporta la fuerza centrípeta, lesson 6.6).
 
@@ -4818,7 +4843,7 @@ Source check (December 21, 2026): Universidad Distrital (Colombia), Mesa con coj
 | counterclockwise | en sentido contrario a las manecillas del reloj | Usual Mexican wording (manecillas, not agujas) | |
 | Picture A to D (force pictures) | Imagen A a D | Plain wording | |
 
-## Work and Energy Lab (work-energy-lab 1.0.0)
+## Work and Energy Lab (work-energy-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in work-energy-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: energía cinética, trabajo, energía potencial gravitacional, energía potencial elástica, constante del resorte, energía térmica, energía mecánica, fricción cinética, potencia, gráfica de barras de energía, sistema, carrito, carga, cronómetro, fotocompuerta, sensor de rapidez, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 3.1 to 3.5 of Physics 1 were read and their words come first: trabajo externo and fricción cinética from lesson 3.4, and the subscript tér (ΔE_tér = f_k d in lesson 3.4). Coeficiente de fricción cinética follows the glossary's fricción cinética.
 
@@ -4841,7 +4866,7 @@ Source check (December 21, 2026): Universidad Tecnológica de la Mixteca (UTM), 
 | launch; slide; lift (bench names) | lanzamiento; deslizamiento; elevación | Plain wording | |
 | thermal energy (subscript) | ΔE_tér | Live lesson 3.4; glossary energía térmica | |
 
-## Torque and Rotation Lab (torque-rotation-lab 1.0.0)
+## Torque and Rotation Lab (torque-rotation-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
 
@@ -5016,3 +5041,24 @@ Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis
 | run; saved run | corrida; corrida guardada | corrida as in the earlier entries in this file | |
 | setting (current and time) | ajuste | Plain wording | limited check |
 | Same; Different (table column) | Igual; Diferente | Igual as in other labs | |
+
+## Cosmology Model (cosmology-model 1.0.0)
+
+Mexican Spanish, tú. All strings are in cosmology-model/copy.js; the header and share strings match the other tools word for word. Style Kit glossary terms used as listed (section 6, Research page, v1.148): factor de escala, constante cosmológica, energía oscura, tamaño de paso; Runge-Kutta and Big Bang stay in English form there, and Big Crunch follows them. In Spanish, "billion" is mil millones (a Spanish billón is a million million), so every age reads "mil millones de años" with a decimal point.
+
+Source check (December 22, 2026): Spanish-language lecture notes on the first Friedmann equation (Introducción a la Astrofísica 2025, Universidad de Chile; Ω < 1 abierto, Ω > 1 cerrado, Ω = 1 plano), a Vucetich article on the dimensionless Hubble parameter and Ωk = 1 − Ω0 − ΩΛ (indexed by BIBLAT, UNAM), and Mexican popular science pages on the Big Crunch (Generación Universitaria, Meteored). No SEP or UNAM textbook was read. Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Cosmology Model (title) | Modelo cosmológico | Noun phrase like the other tool titles | limited check |
+| Friedmann equation | ecuación de Friedmann | Lecture notes (primera ecuación de Friedmann); Vucetich | |
+| Hubble parameter (no units) | parámetro de Hubble (sin unidades) | Vucetich (parámetro de Hubble actual, densidades adimensionales) | limited check |
+| radiation density (Ωr) | densidad de radiación | Lecture notes (densidades de radiación, materia y constante cosmológica) | |
+| matter density (Ωm) | densidad de materia | Same | |
+| dark energy density (ΩΛ) | densidad de energía oscura | Same; Style Kit energía oscura | |
+| curvature density (Ωk) | densidad de curvatura | Vucetich (la densidad asociada a la curvatura) | |
+| flat, open, closed space | espacio plano, abierto, cerrado | Lecture notes (universo abierto, cerrado o plano) | |
+| megaparsec | megaparsec | Standard in Spanish astronomy texts | |
+| Big Crunch | Big Crunch | Kept in English like Big Bang; Mexican popular pages also write Gran Colapso or Gran Implosión | limited check |
+| the slider's "moment in time" | momento en el tiempo | Plain wording | limited check |
+| billion years | mil millones de años | Standard; a Spanish billón is 10^12 | |

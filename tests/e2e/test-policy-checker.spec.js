@@ -283,3 +283,11 @@ test("a search with an abbreviation such as A&M finds that school, not every nam
     await expect(cards(page).first()).toBeVisible();
   }
 });
+
+test("the opening line gives the first and last dates checked, in both languages", async ({page, problems}) => {
+  void problems;
+  await go(page, "");
+  await expect(page.getByText("541 public universities in the 50 states and Washington, DC, checked from November 23, 2026 to December 21, 2026.")).toBeVisible();
+  await go(page, "?lang=es");
+  await expect(page.getByText("541 universidades públicas en los 50 estados y Washington, D. C., revisadas del 23 de noviembre de 2026 al 21 de diciembre de 2026.")).toBeVisible();
+});

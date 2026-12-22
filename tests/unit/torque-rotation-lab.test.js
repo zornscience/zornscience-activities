@@ -193,7 +193,7 @@ test("torque: Style Kit, lesson and new Spanish terms are used, and are in SPANI
   }
   assert.doesNotMatch(all, /\btorque\b|momento de torsión|husillo|nivel de mano|fotopuerta|cilindro macizo/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Torque and Rotation Lab \(torque-rotation-lab 1\.0\.0\)/);
+  assert.match(terms, /## Torque and Rotation Lab \(torque-rotation-lab 1\.0\.1\)/);
   for (const term of ["Laboratorio de torca y rotación", "pivote", "carrete", "masa colgante", "esfera hueca", "nivel de burbuja", "masas móviles", "tope"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -213,15 +213,15 @@ test("torque: no dashes in the lab's files and the page is wired like the other 
   const html = read("torque-rotation-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("torque-rotation-lab/README.md"), /^Version: 1\.0\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("torque-rotation-lab/README.md"), /^Version: 1\.0\.1$/m);
   assert.match(read("torque-rotation-lab/README.md"), /## Build gate/);
-  assert.match(read("torque-rotation-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.match(read("torque-rotation-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-tq-check"/g) || []).length, 1);

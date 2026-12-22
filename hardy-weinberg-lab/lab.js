@@ -974,19 +974,22 @@
     const body = el("tbody", {}, table);
     if (!s) { el("td", {colspan: 4}, el("tr", {}, body), t("Count this field to fill the table.")); return; }
     const showE = ok(checks.exp), showT = (fieldName === "A" && ok(checks.chiA)) || (fieldName === "B" && ok(checks.chiB));
+    // Field C has no χ² step on the page (the Lab check asks for it), so its last column is a dot, not a "?" that never fills in.
+    const noStep = fieldName === "C", last = noStep ? "·" : "?";
     [0, 1, 2].forEach(g => {
       const row = el("tr", {}, body);
       el("th", {scope: "row"}, row, GENOS[g] + " (" + t(PHENOS[g]) + ")");
       el("td", {class: "zsa-hw-num"}, row, String(s.counts[g]));
       el("td", {class: "zsa-hw-num"}, row, showE ? model.whole(s.expected[g]) : "?");
-      el("td", {class: "zsa-hw-num"}, row, showT ? f2(Math.pow(s.counts[g] - s.expected[g], 2) / s.expected[g]) : "?");
+      el("td", {class: "zsa-hw-num"}, row, showT ? f2(Math.pow(s.counts[g] - s.expected[g], 2) / s.expected[g]) : last);
     });
     const tot = el("tr", {}, body);
     el("th", {scope: "row"}, tot, t("Total"));
     el("td", {class: "zsa-hw-num"}, tot, String(s.n));
     el("td", {class: "zsa-hw-num"}, tot, showE ? String(s.n) : "?");
-    el("td", {class: "zsa-hw-num"}, tot, showT ? "χ² = " + f2(s.chi2) : "?");
-    if (!showT) el("p", {class: "zsa-hw-small zsa-hw-tablenote"}, wrap, t("The expected column fills in when step 1 of part 4 is right, and the last column when that field's χ² step is right."));
+    el("td", {class: "zsa-hw-num"}, tot, showT ? "χ² = " + f2(s.chi2) : last);
+    if (noStep) el("p", {class: "zsa-hw-small zsa-hw-tablenote"}, wrap, t("Field C has no χ² step on this page, so its last column stays empty. Work out its χ² yourself from o and e."));
+    else if (!showT) el("p", {class: "zsa-hw-small zsa-hw-tablenote"}, wrap, t("The expected column fills in when step 1 of part 4 is right, and the last column when that field's χ² step is right."));
   }
   function criticalTable(parent) {
     const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "aria-label": t("Chi-square critical values")}, parent);

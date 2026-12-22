@@ -15,7 +15,8 @@ var COURSES = {
   qs: {en: "Quantitative Skills", es: "Habilidades cuantitativas", path: "/science/quantitative-skills/"},
   students: {en: "Students", es: "Estudiantes", path: "/students/"},
   labs: {en: "Physical Labs", es: "Laboratorios presenciales", path: "/teaching/physical-labs/"},
-  strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"}
+  strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"},
+  research: {en: "About", es: "Acerca de", path: "/research/"}
 };
 // key: [course, path below the course, English title, Spanish title]
 var LESSONS = {
@@ -52,6 +53,7 @@ var LESSONS = {
   "act-prep": ["students", "act/", "ACT Prep", "Preparación para el ACT"],
   "ahs-four-year": ["students", "after-high-school/four-year-colleges/", "Four-Year Colleges", "Universidades de cuatro años"],
   "ahs-hub": ["students", "after-high-school/", "After High School", "Después de la preparatoria"],
+  "research-cosmology": ["research", "", "Research", "Investigación"],
   "strategy-next-day-notes": ["strategies", "next-day-notes/", "Next-Day Notes", "Apuntes del día siguiente"],
   "ahs-paying": ["students", "after-high-school/paying-for-college/", "Paying for College", "Ayuda financiera para la universidad"],
   "ap-unit-1": ["ap", "unit-1-atomic-structure-and-properties/", "Unit 1: Atomic Structure and Properties", "Unidad 1: Estructura atómica y propiedades"],
@@ -183,6 +185,9 @@ var LESSONS = {
   "cbio-7.5": ["cbio", "unit-7-natural-selection/7-5-hardy-weinberg-equilibrium/", "7.5 Hardy-Weinberg Equilibrium", "7.5 Equilibrio de Hardy-Weinberg"],
   "cbio-7.4": ["cbio", "unit-7-natural-selection/7-4-population-genetics/", "7.4 Population Genetics", "7.4 Genética de poblaciones"],
   "cbio-7.2": ["cbio", "unit-7-natural-selection/7-2-natural-selection/", "7.2 Natural Selection", "7.2 Selección natural"],
+  "cbio-2.7": ["cbio", "unit-2-cells/2-7-tonicity-and-osmoregulation/", "2.7 Tonicity and Osmoregulation", "2.7 Tonicidad y osmorregulación"],
+  "cbio-2.5": ["cbio", "unit-2-cells/2-5-membrane-transport/", "2.5 Membrane Transport", "2.5 Transporte a través de la membrana"],
+  "cbio-2.4": ["cbio", "unit-2-cells/2-4-membrane-permeability/", "2.4 Membrane Permeability", "2.4 Permeabilidad de la membrana"],
   "qs-chi-square": ["qs", "statistics/null-hypothesis-and-chi-square/", "Null Hypothesis and Chi-Square", "Hipótesis nula y chi cuadrada"],
   "qs-scientific-notation": ["qs", "numbers/scientific-notation/", "Scientific Notation", "Notación científica"],
   "qs-significant-figures": ["qs", "numbers/significant-figures/", "Significant Figures", "Cifras significativas"],
@@ -342,6 +347,9 @@ var ACTIVITIES = {
   "hardy-weinberg-lab": {lessons: ["cbio-7.5", "cbio-7.4", "cbio-7.2", "qs-chi-square"],
     en: "Count red, pink and white flowers in a meadow and find p by counting alleles. Watch a garden of red and white founders reach Hardy-Weinberg equilibrium in one generation, break one condition at a time to see drift, selection, gene flow and nonrandom mating, and test three fields with chi-square.",
     es: "Cuenta flores rojas, rosas y blancas en un prado y encuentra p contando alelos. Observa cómo un jardín de plantas fundadoras rojas y blancas llega al equilibrio de Hardy-Weinberg en una generación, rompe una condición a la vez para ver la deriva génica, la selección, el flujo génico y el apareamiento no aleatorio, y pon a prueba tres campos con chi cuadrada."},
+  "water-potential-lab": {lessons: ["cbio-2.7", "cbio-2.5", "cbio-2.4", "bio-passive-transport"],
+    en: "Soak dialysis bags of sucrose and salt and use ΨS = −iCRT to explain which way water moved. Count plasmolyzed red onion cells to find their water potential, time a transpiring shoot in a potometer with a fan, a lamp, a plastic bag or petroleum jelly, and count stomata on both sides of a leaf.",
+    es: "Remoja bolsas de diálisis con sacarosa y sal y usa ΨS = −iCRT para explicar hacia dónde se movió el agua. Cuenta células de cebolla morada plasmolizadas para encontrar su potencial hídrico, mide la transpiración de una rama en un potómetro con un ventilador, una lámpara, una bolsa de plástico o vaselina, y cuenta los estomas de las dos caras de una hoja."},
   "work-energy-lab": {lessons: ["p1-3.4", "p1-3.1", "p1-3.2", "p1-3.3", "p1-3.5"],
     en: "Launch a cart with a spring and find the spring constant from its kinetic energy. Slide a block over sandpaper to measure thermal energy and μ, time a motor lifting loads to find its power, and draw energy bar charts for systems you choose.",
     es: "Lanza un carrito con un resorte y encuentra la constante del resorte con su energía cinética. Desliza un bloque sobre una lija para medir la energía térmica y μ, mide el tiempo de un motor que levanta cargas para encontrar su potencia y dibuja gráficas de barras de energía de los sistemas que elijas."},
@@ -519,6 +527,9 @@ var ACTIVITIES = {
   "sticker-price-vs-your-price": {lessons: ["ahs-paying", "ahs-hub"],
     en: "Compare up to four colleges' sticker prices with what you would really pay after grants and scholarships. Loans and work-study are shown apart, because they do not lower the price.",
     es: "Compara el precio de lista de hasta cuatro universidades con lo que de verdad pagarías después de las becas y subvenciones. Los préstamos y el dinero del Programa Federal de Estudio y Trabajo se muestran aparte, porque no bajan el precio."},
+  "cosmology-model": {lessons: ["research-cosmology"],
+    en: "Set the amounts of matter, radiation and dark energy and solve the Friedmann equation with Runge-Kutta. Find the age of the universe, see the scale factor from the Big Bang into the future, and compare it with a universe that has no cosmological constant.",
+    es: "Ajusta las cantidades de materia, radiación y energía oscura y resuelve la ecuación de Friedmann con Runge-Kutta. Encuentra la edad del universo, mira el factor de escala desde el Big Bang hasta el futuro y compáralo con un universo sin constante cosmológica."},
   "deadline-decoder": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Learn what Early Action, Early Decision, Regular Decision, rolling admission and priority deadlines mean, which ones are binding, and what to do by when. Nothing you type is saved.",
     es: "Aprende qué significan Acción Temprana, Decisión Temprana, Decisión Regular, admisión continua y las fechas límite de prioridad, cuáles son vinculantes y qué hacer y para cuándo. Nada de lo que escribes se guarda."},

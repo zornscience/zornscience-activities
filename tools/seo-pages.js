@@ -215,6 +215,10 @@ module.exports = {
     en: "Count flowers to find allele frequencies, watch a garden reach Hardy-Weinberg equilibrium and test fields with chi-square in this Biology virtual lab.",
     es: "Cuenta flores para encontrar frecuencias alélicas, observa un jardín llegar al equilibrio de Hardy-Weinberg y pon a prueba campos con chi cuadrada."
   },
+  "water-potential-lab": {
+    en: "Soak dialysis bags, count plasmolyzed onion cells, time a transpiring shoot and count stomata to test water potential in this Biology virtual lab.",
+    es: "Remoja bolsas de diálisis, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama y cuenta estomas para probar el potencial hídrico."
+  },
   "work-energy-lab": {
     en: "Launch a cart with a spring, slide a block over sandpaper and time a motor to test kinetic energy, work, thermal energy and power in this Physics virtual lab.",
     es: "Lanza un carrito con un resorte, desliza un bloque sobre una lija y mide un motor para probar energía cinética, trabajo, energía térmica y potencia."
@@ -338,6 +342,10 @@ module.exports = {
   "sticker-price-vs-your-price": {
     en: "Compare up to four colleges: sticker price, grants and scholarships, net price and a four-year estimate. Loans shown apart. Nothing is saved.",
     es: "Compara hasta cuatro universidades: precio de lista, becas y subvenciones, precio neto y estimación a cuatro años. Los préstamos van aparte. Nada se guarda."
+  },
+  "cosmology-model": {
+    en: "Model the scale factor of the universe with the Friedmann equation. Change matter, radiation and dark energy to see its age and future. Nothing is saved.",
+    es: "Modela el factor de escala del universo con la ecuación de Friedmann. Cambia materia, radiación y energía oscura y mira su edad y su futuro. Nada se guarda."
   },
   "deadline-decoder": {
     en: "Decode Early Action, Early Decision, Regular, rolling and priority deadlines. See which are binding and what to do by when. Nothing is saved.",
