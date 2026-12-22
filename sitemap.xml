@@ -562,6 +562,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/torque-rotation-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/angular-momentum-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/angular-momentum-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/angular-momentum-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/angular-momentum-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/angular-momentum-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/angular-momentum-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/angular-momentum-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/angular-momentum-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/circular-gravity-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/circular-gravity-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/circular-gravity-lab/?lang=es"/>
