@@ -151,3 +151,22 @@ test("nuclear stability: drag a ball into the nucleus, tap a ball, drag a partic
   await page.locator("#zsa-ns-mode-explore").click();
   await expect(page.locator(".zsa-ns-tasks")).toBeHidden();
 });
+
+test("nuclear stability: the chart is on demand in Explore and open in Challenges", async ({page}) => {
+  await page.goto("/nuclear-stability/");
+  await expect($(page, "chart")).toBeHidden();
+  await expect($(page, "chart-toggle")).toHaveText("Show chart");
+  await expect($(page, "chart-toggle")).toHaveAttribute("aria-expanded", "false");
+  await $(page, "chart-toggle").click();
+  await expect($(page, "chart")).toBeVisible();
+  await expect($(page, "chart-toggle")).toHaveText("Hide chart");
+  await expect($(page, "chart").locator("circle.zsa-ns-dot")).toHaveCount(45);
+  await $(page, "chart-toggle").click();
+  await expect($(page, "chart")).toBeHidden();
+  await $(page, "mode-challenges").click();
+  await expect($(page, "chart")).toBeVisible();
+  await page.goto("/nuclear-stability/?lang=es");
+  await expect($(page, "chart-toggle")).toHaveText("Mostrar gráfica");
+  await page.goto("/nuclear-stability/?check=1");
+  await expect($(page, "chart")).toBeVisible();
+});

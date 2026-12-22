@@ -241,8 +241,15 @@
   }
 
   // Mode: free play (Explore) or the six challenges. Same nucleus either way.
+  function setChart(show) {
+    $("chart-body").hidden = !show;
+    const toggle = $("chart-toggle");
+    toggle.setAttribute("aria-expanded", String(show));
+    toggle.textContent = t(show ? "Hide chart" : "Show chart");
+  }
   function setMode(mode) {
     const challenges = mode === "challenges";
+    if (challenges) setChart(true);
     root.querySelector(".zsa-ns-tasks").hidden = !challenges;
     $("mode-explore").setAttribute("aria-pressed", String(!challenges));
     $("mode-challenges").setAttribute("aria-pressed", String(challenges));
@@ -291,6 +298,8 @@
   function wire() {
     $("mode-explore").addEventListener("click", () => setMode("explore"));
     $("mode-challenges").addEventListener("click", () => setMode("challenges"));
+    $("chart-toggle").addEventListener("click", () => setChart($("chart-body").hidden));
+    setChart(params.get("check") === "1");
     if (params.get("mode") === "challenges") setMode("challenges");
     [["p", "protons"], ["n", "neutrons"]].forEach(([kind, id]) => {
       const ball = root.querySelector("#zsa-ns-" + id + "-label .zsa-ns-key");

@@ -1,6 +1,6 @@
 # Nuclear Stability Model
 
-Version: 1.2.0
+Version: 1.2.1
 
 Chemistry Unit 1. Students add and remove protons and neutrons to build a nucleus and see, at each step, which element it is, its nuclide symbol and hyphen name, and whether it is stable or radioactive. A chart of neutrons against protons marks all 45 stable nuclei of the first 20 elements (the band of stability) and rings the student's nucleus. It fills the guide's lab gap for "use a virtual model to compare nucleus stability as protons and neutrons are added or removed" (the role of the PhET Build an Atom simulation), with English and Mexican Spanish. With `?check=1`, a five-question Lab check gives a completion code (NSLC). Only the Lab check issues a completion code.
 
@@ -48,6 +48,7 @@ The Lab check adds: decaimiento beta and decaimiento alfa (Style Kit section 6),
 
 ## Changelog
 
+- 1.2.1: The Band of stability chart is on demand in Explore (a Show chart / Hide chart button, `aria-expanded`); it opens by itself in Challenges and with `?check=1`. New strings: Show chart / Mostrar gráfica, Hide chart / Ocultar gráfica.
 - 1.2.0: Teen-friendly look, no change to the science, the challenges or the Lab check questions. The nucleus sits on a dark stage and glows green when stable and shakes with an orange glow when radioactive (the Stable / Radioactive label still carries the status, and the shake and glow stop with reduced motion). Particles have shading. Large red and gray + and - buttons. The chart is dark with a soft band through the stable nuclei and a pulsing ring for the student. One line under the title says what the glow means. Challenges stay in view beside the model on a computer, and on a phone the challenge sits right under the + and - buttons. Two modes: Explore (free play, the default) and Challenges (`?mode=challenges` opens it directly). The red and gray balls beside Protons and Neutrons can be dragged into the nucleus (a tap adds one), and a particle dragged out of the nucleus removes one; the + and − buttons and the number boxes stay for keyboard, touch and screen readers. The two numbers (Mass number, Neutrons per proton) are one small line. New strings: Explore / Explorar, Mode / Modo, and a shorter glow tip. A finished challenge flashes green in the list. The chart sits beside the model and the challenge is one compact strip above it, so the nucleus, the buttons, the challenge and the chart are on one screen on a computer (the chart heading is now an h2 in its own card). New string: the glow tip (English and Spanish in `data.js`). Completion codes now carry version 1.2.
 - 1.1.0: Lab check (`?check=1`): five questions on the neutron to proton ratio, the band of stability, beta decay, a nucleus with too few neutrons and a chain of beta decays, with an NSLC completion code (registry id 43). The lab is unchanged without `?check=1` apart from the closed Lab check section.
 - 1.0.0: First release.
