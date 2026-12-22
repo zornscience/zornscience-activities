@@ -276,8 +276,8 @@ module.exports = {
     es: "Elige práctica de síntesis, descomposición, sustitución simple o sustitución doble, y luego predice los productos y balancea las ecuaciones."
   },
   "kinetics-lab": {
-    en: "Watch particles collide in a box. Change temperature, concentration and activation energy, add a catalyst, and see the reaction rate respond.",
-    es: "Observa cómo chocan las partículas en una caja. Cambia la temperatura, la concentración y la energía de activación, agrega un catalizador y ve la velocidad."
+    en: "Watch particles collide in a box. Change temperature, concentration, surface area, pressure or activation energy, add a catalyst, and see the rate respond.",
+    es: "Observa cómo chocan las partículas. Cambia la temperatura, la concentración, el área superficial o la presión, agrega un catalizador y ve la velocidad."
   },
   "initial-rates-lab": {
     en: "Plan initial-rate trials that tell two rate laws apart, then find reaction orders and the rate constant k with units in this Chemistry virtual lab.",

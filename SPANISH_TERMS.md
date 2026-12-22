@@ -5168,3 +5168,17 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.0)
+
+Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+How A starts (surface area) | Cómo empieza A (área superficial) | Style Kit; lesson
+one large piece / medium pieces / small pieces | un pedazo grande / pedazos medianos / pedazos pequeños | lesson (Los pedazos más pequeños exponen más superficie)
+exposed surface | superficie expuesta | lesson (exponen más superficie)
+held in the solid | fijas en el sólido | plain wording
+the piston | el émbolo | lesson (Al empujar el émbolo hacia abajo)
+squeezed to {volume} L | comprimida a {volume} L | lesson (se comprimen en un volumen más pequeño)
+{p} times as high (pressure) | {p} veces la inicial | plain wording
+crushing a solid | triturar un sólido | plain wording
