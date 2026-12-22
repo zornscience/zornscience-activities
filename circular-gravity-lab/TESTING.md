@@ -1,6 +1,6 @@
 # Circular Motion and Gravity Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/circular-gravity-lab.test.js tests/unit/circular-gravity-labcheck.test.js` and `npx playwright test tests/e2e/circular-gravity-lab.spec.js tests/e2e/circular-gravity-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

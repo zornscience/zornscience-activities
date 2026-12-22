@@ -1,6 +1,6 @@
 # Work and Energy Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Physics 1 virtual lab for Unit 3 (Work, Energy and Power), 3.4 Conservation of Energy, also listed under 3.1 Translational Kinetic Energy, 3.2 Work, 3.3 Potential Energy and 3.5 Power. Three animated benches, each with live energy bars. A spring launcher pushes a cart along a level track past a speed gate; students find the cart's kinetic energy and the spring constant, then find k again from the slope of v² against x². A 0.500 kg block slides down a smooth ramp, across a strip of sandpaper and up a second ramp, and a marker shows how high it climbs; students find the thermal energy, the friction force and its work, then μ from the slope of h against d. Motor X lifts loads past two light gates on a tower while a graph of U_g against time grows; students find the speed and the power, then Motor X's power from the slope of v against 1/m. Then four energy bar charts (the launch with two different systems, the hill run and the lift) and a claim, evidence and reasoning builder on why the block does not climb back to its starting height. Master To Do row 244, candidate 2 (work and energy lab).
 
@@ -41,7 +41,7 @@ Each run (`?seed=NUMBER`, normalized to an unsigned 32-bit integer; without one,
 
 | Part | What students do |
 | --- | --- |
-| 1. Launch | Choose a cart and a push, launch and record trials (up to 20). From the 500 g, 8 cm launch: K = ½mv² (mistakes: no ½, v not squared, grams) and k = 2K ÷ x² (mistakes: no 2, x not squared, centimeters). Predictions for twice the push (twice the speed) and for a 250 g and a 750 g cart with the same push (equal kinetic energies). Then three or more pushes of the 500 g cart give a graph of v² against x² and k = m × slope (mistakes: the slope itself, slope ÷ m, ½m × slope). |
+| 1. Launch | Choose a cart and a push, launch and record trials (up to 15). From the 500 g, 8 cm launch: K = ½mv² (mistakes: no ½, v not squared, grams) and k = 2K ÷ x² (mistakes: no 2, x not squared, centimeters). Predictions for twice the push (twice the speed) and for a 250 g and a 750 g cart with the same push (equal kinetic energies). Then three or more pushes of the 500 g cart give a graph of v² against x² and k = m × slope (mistakes: the slope itself, slope ÷ m, ½m × slope). |
 | 2. Hills | Choose a release height and a sandpaper strip, let the block go and record trials. From the 40 cm, 30 cm slide: the thermal energy mg(H − h) (mistakes: mgH, mgh, centimeters), the friction force ΔE_th ÷ d (mistakes: times d, d in centimeters, the weight) and the work done by friction (mistakes: positive, zero, −mgH). A prediction for a 1.00 kg block (the same height). Then three or more strips at H = 40 cm give a graph of h against d and μ = −slope (mistakes: × g, 1 ÷ slope, × m). |
 | 3. Lift | Choose a load, turn on Motor X and record trials. From the 0.400 kg lift: v = d ÷ t (mistakes: t ÷ d, 2d ÷ t, the gate's height ÷ t) and P = mgv (mistakes: no g, the work mgd, mg ÷ v). A prediction for a 0.800 kg load (half the speed) and what the slope of U_g against time means (the power). Then three or more loads give a graph of v against 1/m and P = g × slope (mistakes: the slope itself, slope ÷ g, slope × 0.800 m). |
 | 4. Bar charts | Four energy bar charts set with − and + and checked one at a time, each with feedback that names the bar that is off and why (a spring inside or outside the system, the sign of external work, the bars not balancing). |
@@ -75,4 +75,5 @@ Back to the lesson goes to 3.4 Conservation of Energy, or its `/es/` twin in Spa
 
 ## Changelog
 
+- 1.0.1: Display fixes: the hill height label, the timer and graph on the lift bench, the bar chart balance line, and the Lab check power question now agree with the lab (5.00 W). The README says up to 15 launch trials, as the code does.
 - 1.0.0: First version. A spring launcher with K, k and the slope of v² against x², a block sliding over sandpaper with ΔE_th, f, friction's work and μ from the slope of h against d, Motor X lifting loads with v, P and the slope of v against 1/m, four energy bar charts with a choice of system, the claim, evidence and reasoning builder, Copy my data, the Lab check (WELC); English and Mexican Spanish.

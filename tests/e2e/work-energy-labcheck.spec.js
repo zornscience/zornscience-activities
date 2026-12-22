@@ -115,7 +115,7 @@ for (const lang of ["en", "es"]) {
     await expect(page.locator("#zsa-we-read-t")).toHaveText(tr("Timer: t = {t} s from gate 1 to gate 2.", {t: "1.57"}));
     await answer(page, es, "7.84 J", false);
     await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("mgd");
-    await answer(page, es, "4.99 W", true);
+    await answer(page, es, "5.00 W", true);
 
     // 5. The spring's work on the cart alone, from question 1's launch.
     await next(); await setup();
@@ -159,7 +159,7 @@ test("Show me after two wrong tries, Start over, and the teacher checker reads t
   await answer(page, false, "12.3 W", false);
   await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("Power is work ÷ time, not work × time");
   await lc(page).getByRole("button", {name: t.show, exact: true}).click();
-  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("The timer reads t = 1.57 s, so v = 0.800 m ÷ 1.57 s = 0.510 m/s, and P = mgv = (1.000 kg)(9.8 m/s²)(0.510 m/s) = 4.99 W.");
+  await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("The timer reads t = 1.57 s, so v = 0.800 m ÷ 1.57 s = 0.510 m/s, and P = mgv = (1.000 kg)(9.8 m/s²)(0.510 m/s) = 5.00 W.");
   await lc(page).getByRole("button", {name: t.next, exact: true}).click();
   await answer(page, false, "−0.180 J", false);
   await expect(lc(page).locator(".zsa-labcheck-feedback")).toContainText("so its work on the cart is positive.");
