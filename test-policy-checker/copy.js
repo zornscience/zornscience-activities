@@ -58,7 +58,7 @@
     "This university admits transfer students only, not first-year students.": "Esta universidad solo admite estudiantes de transferencia, no estudiantes de primer año.",
     // Results
     "Choose a state on the map or from the list, or search for a school.": "Elige un estado en el mapa o en la lista, o busca una universidad.",
-    "{n} public universities in the 50 states and Washington, DC, checked {date}.": "{n} universidades públicas en los 50 estados y Washington, D. C., revisadas el {date}.",
+    "{n} public universities in the 50 states and Washington, DC, checked from {first} to {last}.": "{n} universidades públicas en los 50 estados y Washington, D. C., revisadas del {first} al {last}.",
     "{state}: 1 public university": "{state}: 1 universidad pública",
     "{state}: {n} public universities": "{state}: {n} universidades públicas",
     "{shown} of {n} have this policy: {policy}.": "{shown} de {n} tienen esta política: {policy}.",

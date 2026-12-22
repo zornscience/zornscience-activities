@@ -389,7 +389,8 @@
   // A frame with axes and gridlines. o: {W, H, L, B, xMax, yMax, xTicks, yTicks, xLabel, yLabel, title}.
   function frame(box, id, o) {
     const W = o.W || 560, H = o.H || 320, L = o.L || 70, B = 48, R = 20, TOP = 16;
-    const X = v => L + v / o.xMax * (W - L - R), Y = v => H - B - v / o.yMax * (H - B - TOP);
+    const yMin = o.yMin || 0;
+    const X = v => L + v / o.xMax * (W - L - R), Y = v => H - B - (v - yMin) / (o.yMax - yMin) * (H - B - TOP);
     const pic = svg("svg", {viewBox: `0 0 ${W} ${H}`, class: "zsa-pop-plot", role: "img", "aria-labelledby": id + "-title"}, box);
     svg("title", {id: id + "-title"}, pic, o.title);
     svg("rect", {x: 0, y: 0, width: W, height: H, fill: "#ffffff"}, pic);
@@ -398,6 +399,8 @@
       svg("text", {x: L - 8, y: Y(v) + 5, "text-anchor": "end", class: "zsa-pop-axis", "aria-hidden": "true"}, pic, String(v));
     });
     o.xTicks.forEach(v => svg("text", {x: X(v), y: H - B + 22, "text-anchor": "middle", class: "zsa-pop-axis", "aria-hidden": "true"}, pic, String(v)));
+    // With negative values (a sample lower than the one before it), a darker line marks zero.
+    if (yMin < 0) svg("path", {d: `M${L} ${Y(0)}H${W - R}`, stroke: "#64748b", "stroke-width": 1.5}, pic);
     svg("path", {d: `M${L} ${TOP}V${H - B}H${W - R}`, stroke: "#334155", "stroke-width": 2, fill: "none"}, pic);
     svg("text", {x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", class: "zsa-pop-axislabel", "aria-hidden": "true"}, pic, o.xLabel);
     svg("text", {x: 16, y: (TOP + H - B) / 2, "text-anchor": "middle", class: "zsa-pop-axislabel", transform: `rotate(-90 16 ${(TOP + H - B) / 2})`, "aria-hidden": "true"}, pic, o.yLabel);
@@ -453,7 +456,9 @@
       desc = gains.length < 2 ? t("Grow the duckweed for at least 2 days to plot new fronds per day.")
         : t("New fronds per day rise in a straight line with the number of fronds. The dashed line through 0 has a slope of about {r} per day.", {r: model.f2(run.pond.r)});
       const f = frame(box, "zsa-pop-pplot", {xMax, yMax, xTicks: ticks(xMax, xMax / 5), yTicks: ticks(yMax, yStep), xLabel: t("Fronds (N)"), yLabel: t("New fronds per day"), title: desc});
-      if (gains.length >= 2) svg("path", {d: `M${f.X(0)} ${f.Y(0)}L${f.X(xMax)} ${f.Y(Math.min(yMax, run.pond.r * xMax))}`, stroke: "#4d7c0f", "stroke-width": 2, "stroke-dasharray": "8 5"}, f.pic);
+      // The reference line keeps its slope r: where it would leave the top of the graph, it stops there.
+      const xEnd = Math.min(xMax, yMax / run.pond.r);
+      if (gains.length >= 2) svg("path", {d: `M${f.X(0)} ${f.Y(0)}L${f.X(xEnd)} ${f.Y(run.pond.r * xEnd)}`, stroke: "#4d7c0f", "stroke-width": 2, "stroke-dasharray": "8 5"}, f.pic);
       gains.forEach(g => marker(f.pic, "circle", f.X(g.n), f.Y(g.gain), "#4d7c0f"));
     }
     el("p", {class: "zsa-pop-small", id: "zsa-pop-plot-note"}, box, desc);
@@ -627,12 +632,16 @@
         pts.forEach(p => marker(f.pic, SHAPES[s], p[0], p[1], INKS[s]));
       });
     } else {
-      const gMax = Math.max(...model.SUGARS.map(s => Math.max(...model.yeastGains(run.yeast.samples[s]).map(g => g.gain)))), yStep = nice(gMax, 5), yMax = Math.ceil(gMax / yStep) * yStep;
+      const all = model.SUGARS.flatMap(s => model.yeastGains(run.yeast.samples[s]).map(g => g.gain));
+      const gMax = Math.max(...all), yStep = nice(gMax, 5), yMax = Math.ceil(gMax / yStep) * yStep;
+      // A sample can count a little lower than the one before it; that growth is plotted below zero, as measured.
+      const yMin = Math.min(0, Math.floor(Math.min(...all) / yStep) * yStep), yTicks = [];
+      for (let v = yMin; v <= yMax + 1e-9; v += yStep) yTicks.push(Math.round(v * 1000) / 1000);
       desc = hour < 4 ? t("Grow the yeast for at least 4 hours to plot growth per hour.")
         : t("Growth per hour rises, peaks, then falls toward 0: an upside-down U. It peaks near half of each flask's final count.");
-      const f = frame(box, "zsa-pop-yplot", {xMax: nMax, yMax, xTicks: ticks(nMax, xStepN), yTicks: ticks(yMax, yStep), xLabel: t("Yeast (millions per mL)"), yLabel: t("Growth (millions per mL per hour)"), title: desc});
+      const f = frame(box, "zsa-pop-yplot", {xMax: nMax, yMax, yMin, xTicks: ticks(nMax, xStepN), yTicks, xLabel: t("Yeast (millions per mL)"), yLabel: t("Growth (millions per mL per hour)"), title: desc});
       model.SUGARS.forEach(s => {
-        const pts = model.yeastGains(run.yeast.samples[s]).filter(g => g.h2 <= hour).map(g => [f.X(g.n), f.Y(Math.max(0, g.gain))]);
+        const pts = model.yeastGains(run.yeast.samples[s]).filter(g => g.h2 <= hour).map(g => [f.X(g.n), f.Y(g.gain)]);
         polyline(f.pic, pts, INKS[s]);
         pts.forEach(p => marker(f.pic, SHAPES[s], p[0], p[1], INKS[s]));
       });

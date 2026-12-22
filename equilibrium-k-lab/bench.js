@@ -316,7 +316,7 @@
       frame = 0;
       until = 0;
     }
-    return {update: update, destroy: destroy};
+    return {update: update, destroy: destroy, scale: function () { return {value: unit, label: unitLabel}; }};
   }
 
   root.addEventListener("zsa-ek:request-bench", function (e) { e.detail.receive({create: create}); });
