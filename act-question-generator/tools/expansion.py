@@ -1,6 +1,9 @@
 """Original expansion: 100 standard and 100 harder items per subject.
 All studies and editorial situations are fictional; no external question source is used.
 """
+def plain(value):
+    return f'{value:g}' if isinstance(value,float) else value
+
 def extend(add, banks):
     def put(subject, level, skill, prompt, answer, wrong, why, context='', table=None, audit=None):
         add(subject,skill,prompt,answer,wrong,why,context,table)
@@ -43,6 +46,8 @@ def extend(add, banks):
     # Math: ten standard and ten harder families, ten numerical instances each.
     for i in range(1,11):
       def m(level,skill,p,a,w,why):
+        # Whole numbers show no ".0": otherwise the answer format alone could rule out choices.
+        a,w=plain(a),[plain(x) for x in w]
         put('math',level,skill,p,a,w,why,audit={'answer':str(a),'family':skill,'variant':i})
       n=i+4
       m('standard','Absolute-value equations',f'A sensor’s offset x satisfies |x - {n}| = 3. What is the sum of the two possible offsets?',2*n,[n,2*n+3,2*n-1],f'The offsets are {n-3} and {n+3}; their sum is {2*n}.')

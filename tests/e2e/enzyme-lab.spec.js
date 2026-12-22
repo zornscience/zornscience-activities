@@ -300,6 +300,21 @@ test("enzyme-lab: every step is reachable by keyboard and gated steps explain wh
   await expect($(page, "q2-feedback")).toContainText("Correct.");
 });
 
+test("enzyme-lab: Play after a paused start moves every molecule, with no broken positions", async ({page}) => {
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.goto("/enzyme-lab/?seed=" + SEED);
+  await $(page, "step-zoom").click();
+  for (const condition of ["optimum", "hot"]) {
+    await choose(page, "zoom-" + condition);
+    await $(page, "zoom-toggle").click();
+    await expect($(page, "zoom-toggle")).toHaveText("Pause animation");
+    if (condition === "optimum") await expect.poll(async () => Number(((await $(page, "zoom-count").textContent()) || "").replace(/\D/g, "") || 0), {timeout: 20000}).toBeGreaterThan(0);
+    const broken = await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve([...document.querySelectorAll(".zsa-ez-zoom-figure [transform]")].filter(n => /NaN/.test(n.getAttribute("transform"))).length)))));
+    expect(broken, condition).toBe(0);
+    await $(page, "zoom-toggle").click();
+  }
+});
+
 test("enzyme-lab: reduced motion starts the zoom view paused and steps the foam", async ({page}) => {
   await page.emulateMedia({reducedMotion: "reduce"});
   await page.goto("/enzyme-lab/?seed=" + SEED);

@@ -1,6 +1,8 @@
 # Enzyme Activity Lab
 
-Version: 1.1.1
+Version: 1.1.2
+
+Version 1.1.2 fixes the zoom view when the animation starts paused (reduced motion) or a condition is chosen while it is paused: Play now moves the molecules already in the picture. Before, they had no speed and vanished. No model, data or question changed.
 
 Grade 9 Biology: "What makes catalase work best?" Students set up a fair test of temperature or pH, measure oxygen
 foam with a virtual ruler over three trials, graph the averages, find the optimum and see the active site denature.

@@ -17,6 +17,11 @@ test('URL presets, safe lesson links, dilute acid, weak solutes and direct metho
  await page.goto('/ph-buffer-lab/?mode=invalid&pair=constructor&solute=__proto__&capacity=NaN&concentration=Infinity');await expect(page.locator('#explore-ph')).toHaveText('1.00');await page.locator('#tab-stress').click();await expect(page.locator('#stress-pair')).toHaveValue('acetate');
  expect(errors).toEqual([]);
 });
+test('a 1 M strong acid or base reads 0.00, never -0.00',async({page})=>{
+ await page.goto('/ph-buffer-lab/?mode=explore&solute=hcl&concentration=1');await expect(page.locator('#explore-ph')).toHaveText('0.00');await expect(page.locator('#explore-scale svg')).toHaveAttribute('aria-label','pH scale. Current pH 0.00.');
+ await expect(page.locator('#panel-explore')).not.toContainText('-0.00');
+ await page.locator('#solute').selectOption('naoh');await expect(page.locator('#explore-poh')).toHaveText('0.00');
+});
 test('builder has HH fraction, effective range and nonbuffer explanations',async({page})=>{
  await page.goto('/ph-buffer-lab/?mode=buffer&pair=phosphate');await expect(page.locator('#builder-pair')).toHaveValue('phosphate');
  await expect(page.locator('#builder-hh')).toHaveText('7.21');await slide(page,'a',-2);await expect(page.locator('#builder-hh')).toHaveText('6.21');

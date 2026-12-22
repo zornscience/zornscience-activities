@@ -1,6 +1,8 @@
 # AP Chemistry Unit 5 Practice
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 moves one graph label (0.400 M) off the line in the concentration graph. No question changed.
 
 Version 1.0.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 

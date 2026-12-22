@@ -1,6 +1,8 @@
 # ACT Question Generator
 
-Version: 1.2.6
+Version: 1.2.7
+
+Version 1.2.7 writes whole-number Math choices without ".0" (for example 15, not 15.0) in the unit conversion, mixture and geometric series questions. The extra ".0" on some choices could give away the answer. No question, correct answer or choice order changed.
 
 Version 1.2.6 makes the retry after a timed-out question file work in Chrome. Since 1.2.5 a file that has not arrived in 20 seconds counts as failed and the subject can be chosen again, but the retry asked for the same address, and Chromium held it behind the stalled request, so the page stayed on "Loading Math questions…". A retry now has its own address (`&try=2`, `&try=3`, ...).
 

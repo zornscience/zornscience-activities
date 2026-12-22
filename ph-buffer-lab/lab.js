@@ -13,7 +13,7 @@
   function say(s){$('zsa-pb-live').textContent=s;}
   function put(id,s,v){$(id).textContent=t(s,v);}
   function option(el,id,label){var o=node('option',label);o.value=id;el.appendChild(o);}
-  function f(n){return n.toFixed(2);}
+  function f(n){var s=n.toFixed(2);return s==='-0.00'?'0.00':s;}
   function sci(n){return M.scientific(n);}
   function cval(id){return Number(Math.pow(10,Number($(id).value)).toPrecision(2));}
   function concentration(id){var c=cval(id);$(id).setAttribute('aria-valuetext',sci(c)+' M');$(id+'-value').textContent=sci(c)+' M';return c;}
@@ -76,7 +76,7 @@
     nonbuffer();
   }
   function nonbuffer(){put('nonbuffer-why',$('nonbuffer').value==='naoh'?'NaOH is a strong base and NaCl supplies no weak conjugate acid. There is no weak acid and conjugate base reservoir.':'The acid dissociates completely. Its conjugate base is too weak to consume added H₃O⁺ effectively, so this pair is not a buffer.');}
-  function beaker(id,pH,volume){var key=id==='water-beaker'?'water':'buffer';beakers[id].update({pH:pH,volume:volume,path:drops?drops[key]:null,drops:drops?drops.count:0,dropLabel:drops?drops.label:''});}
+  function beaker(id,pH,volume){var key=id==='water-beaker'?'water':'buffer';beakers[id].update({pH:pH,pHText:f(pH),volume:volume,path:drops?drops[key]:null,drops:drops?drops.count:0,dropLabel:drops?drops.label:''});}
   function graph(){var el=$('stress-graph'),w=Math.max(240,el.clientWidth||640),h=320,l=42,r=12,top=18,bottom=55,pw=w-l-r,ph=h-top-bottom,max=Math.max(5,Math.ceil(points[points.length-1].volume/5)*5);
     el.setAttribute('viewBox','0 0 '+w+' '+h);var current=points[points.length-1];el.replaceChildren(svg('title',{id:'graph-desc'},points.length===1?t('pH vs. cumulative volume. {one} reading. Latest: {v} mL, water pH {water}, buffer pH {buffer}.',{one:points.length,v:f(current.volume),water:f(current.water.pH),buffer:f(current.buffer.pH)}):t('pH vs. cumulative volume. {n} readings. Latest: {v} mL, water pH {water}, buffer pH {buffer}.',{n:points.length,v:f(current.volume),water:f(current.water.pH),buffer:f(current.buffer.pH)})));
     function x(v){return l+v/max*pw;}function y(p){return top+(14-Math.max(0,Math.min(14,p)))/14*ph;}
