@@ -1,6 +1,6 @@
 # Automated tests
 
-The site has no build step and no runtime dependencies. The tests are development-only: Node 22 and two dev dependencies, Playwright (Chromium) and axe-core. GitHub Actions runs them on every pull request (`.github/workflows/test.yml`) and, for a push to `main`, as the first step of `.github/workflows/deploy.yml`, which publishes the site only if they pass on that revision and the built site then passes `node tools/smoke-site.js _site`. The tests run as: the unit tests in one job and the browser tests split into 4 shards that run in parallel, each on its own runner, then one "Unit and browser tests" check that passes only when all of them pass. To run one shard locally: `npx playwright test --shard=1/4`.
+The site has no build step and no runtime dependencies. The tests are development-only: Node 22 and two dev dependencies, Playwright (Chromium, and WebKit weekly) and axe-core. GitHub Actions runs them on every pull request (`.github/workflows/test.yml`) and, for a push to `main`, as the first step of `.github/workflows/deploy.yml`, which publishes the site only if they pass on that revision and the built site then passes `node tools/smoke-site.js _site`. The tests run as: the unit tests in one job and the browser tests split into 4 shards that run in parallel, each on its own runner, then one "Unit and browser tests" check that passes only when all of them pass. To run one shard locally: `npx playwright test --shard=1/4`. Pull requests are tested on Chromium. `.github/workflows/webkit.yml` runs the browser test files listed in `tests/webkit-specs.txt` (the ones that pass on WebKit so far) every Monday and on demand; it is not a required check, so a WebKit failure is a bug to look at, not a blocked merge.
 
 ```
 npm ci
@@ -8,6 +8,7 @@ npx playwright install chromium     # once; not needed where Chromium is preinst
 npm test                            # unit tests, then browser tests (1,654 unit and 3,119 browser tests; the unit tests take about 2 minutes, the browser tests about 2.5 hours on 4 cores, so CI runs them as 4 shards)
 npm run test:unit                   # Node only, about 30 seconds; any test or test file still running after 3 minutes fails with its name
 npx playwright test tests/e2e/keyboard.spec.js    # one browser file
+ZSA_BROWSER=webkit npx playwright test   # the browser tests on WebKit (Safari's engine); run `npx playwright install webkit` once
 npm run parity                      # behavior parity with origin/main (about 6 minutes; --quick: about 1.5)
 npm run serve                       # the site at http://127.0.0.1:8000/
 ```
