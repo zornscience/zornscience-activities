@@ -78,7 +78,7 @@
   "Concentration (M)": "Concentración (M)",
   "Illustrative time (steps)": "Tiempo ilustrativo (pasos)",
   "Particle view is available for A ⇌ B and X₂ + Y₂ ⇌ 2XY.": "La vista de partículas está disponible para A ⇌ B y X₂ + Y₂ ⇌ 2XY.",
-  "Each particle represents 0.10 mol in 1.0 L. Partial particles show fractional amounts.": "Cada partícula representa 0.10 mol en 1.0 L. Las partículas parciales muestran cantidades fraccionarias.",
+  "Each particle represents {unit}, the same scale as the vessel. Partial particles show fractional amounts.": "Cada partícula representa {unit}, la misma escala que en el recipiente. Las partículas parciales muestran cantidades fraccionarias.",
   "particles": "partículas",
   "Tiny particles have a minimum visible size; use the numbers for exact amounts.": "Las partículas pequeñas tienen un tamaño mínimo visible; usa los números para las cantidades exactas.",
   "Log scale relative to K. Values beyond the range sit at an end.": "Escala logarítmica respecto a K. Los valores fuera del intervalo se ubican en un extremo.",
