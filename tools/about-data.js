@@ -41,7 +41,7 @@ var LESSONS = {
   "bio-fermentation": ["bio", "unit-8-photosynthesis-and-respiration/fermentation/", "Fermentation", "Fermentación"],
   "bio-carbon-cycle": ["bio", "unit-1-matter-and-energy-in-ecosystems/the-carbon-cycle/", "The Carbon Cycle", "El ciclo del carbono"],
   "bio-energy-pyramids": ["bio", "unit-1-matter-and-energy-in-ecosystems/energy-pyramids/", "Energy Pyramids", "Pirámides de energía"],
-  "bio-food-webs": ["bio", "unit-1-matter-and-energy-in-ecosystems/producers-consumers-and-food-webs/", "Producers, Consumers, and Food Webs", "Productores, consumidores y redes alimenticias"],
+  "bio-food-webs": ["bio", "unit-1-matter-and-energy-in-ecosystems/producers-consumers-and-food-webs/", "Producers, Consumers, and Food Webs", "Productores, consumidores y redes tróficas"],
   "bio-keystone-species": ["bio", "unit-3-communities-and-biodiversity/predators-prey-and-keystone-species/", "Predators, Prey, and Keystone Species", "Depredadores, presas y especies clave"],
   "bio-meiosis": ["bio", "unit-10-heredity/meiosis/", "Meiosis", "Meiosis"],
   "bio-chromosomal-disorders": ["bio", "unit-10-heredity/chromosomal-disorders-and-karyotypes/", "Chromosomal Disorders and Karyotypes", "Trastornos cromosómicos y cariotipos"],
