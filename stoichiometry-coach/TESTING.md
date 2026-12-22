@@ -1,6 +1,6 @@
 # Verification record
-Version: 1.1.2
-Date: 2026-10-18
+Version: 1.1.3
+Date: 2026-12-22
 Reviewer: Claude (built and tested 1.0.0)
 
 PASS means the check was run on version 1.0.0 as committed and passed. Browser checks use Playwright 1.56 with Chromium.
@@ -8,7 +8,7 @@ PASS means the check was run on version 1.0.0 as committed and passed. Browser c
 | Check | Status | Evidence |
 |---|---|---|
 | Handoff model checks | PASS | `tests/unit/stoichiometry-coach.test.js` ports the handoff's `test-model.mjs`: all 15 reaction and type combinations reach the target unit with the expected value, the correct answer passes, blank and negative answers fail, inverted factors and both distractors are rejected, and the significant figure examples. The handoff's own `node test-model.mjs` also passed on its `dist/` files. |
-| Chemistry | PASS | Same file: every equation is balanced atom by atom, the coefficients used match the equation, and every molar mass equals the sum of IUPAC atomic weights (within 0.0006 g/mol). All 135 answers (5 reactions, 3 types, 9 values) are recomputed independently and pass at three significant figures, with no exponent in the shown answer. |
+| Chemistry | PASS | Same file: every equation is balanced atom by atom, the coefficients used match the equation, and every molar mass equals the sum of the two-decimal atomic masses in the Chemistry lessons. All 135 answers (5 reactions, 3 types, 9 values) are recomputed independently and pass at three significant figures, with no exponent in the shown answer. |
 | Factor banks | PASS | Three choices for one-step problems and eight for grams to grams, in the fixed mixed order; no two choices alike; the wrong mole ratio is really wrong for every reaction. |
 | Setup checking | PASS | Partial setups, a factor in the wrong place, the first failing step, both distractor messages, an unknown factor, and an empty setup. |
 | Answers | PASS | `214`, `214.`, `2.14e2`, `2.14E2`, `2.14 x 10^2`, `2.14×10^2`, `2.14*10^2` accepted; blank, `abc`, `214 g`, `0x10` and `1,200` get the format message; `-214` and `0` the sign message; `214.4` and `215` the rounding message; `230` and `2.14` the recalculate message; `214.0`, `4.8` and `4.800` the significant figure message. Small answers (`0.0102`, `.0102`, `1.02e-2`, `1.02 x 10^-2`). |
