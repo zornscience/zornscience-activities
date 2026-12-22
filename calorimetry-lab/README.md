@@ -1,6 +1,8 @@
 # Calorimetry & Enthalpy Lab
 
-Version: 1.4.0
+Version: 1.5.0
+
+Version 1.5.0 adds a third experiment, Hot water in cold water, and a Calorimeter menu for building and comparing cup designs: perfect insulation (the default, and the only calorimeter before), two foam cups, one foam cup, a paper cup or a glass beaker, each real cup with or without a lid. With a real cup the final reading includes heat traded with the cup and a 22 °C room. The student's calculation is checked against their own data, and the worked solution shows the percent error and a table of where the heat went, which adds up to 0. The comparison table has a new last column, the change from perfect insulation. The metal and acid-base experiments with perfect insulation, the Lab check questions and its settings are unchanged; new `CALC` codes carry version 1.5. Deep links: `?experiment=metal|acid|mix`, `?cup=ideal|foam2|foam1|paper|glass` and `?lid=0`.
 
 Version 1.4.0 adds a Lab check: five multiple-choice questions answered while using the lab, with feedback on each wrong choice, retries, Show me after two wrong tries, and a completion code (prefix `CALC`, registry id 20 in `shared/zsa-codes.js`). `?check=1` opens it; without it the Lab check is a closed section below the energy balance and the lab works as before. Set up the lab puts the question's settings in the controls (through the `zsa-cal:request-lab` event in `lab.js`, which also hands over the model and the thermometer and table number formats) and resets the run; the student still presses Place metal & start (or Mix solutions & start) and Go to final reading, then reads the thermometer or the Measured temperatures table. `labcheck.js` fills every number in the questions from `model.js` for each setup, so no answer is written in the code. The questions are in `data.js` (`check`), in English and Mexican Spanish. The printed Lab check sheet and key are `claude/chem-calorimetry-lab-check.pdf` and `claude/chem-calorimetry-lab-check-key.pdf`. The rest of the lab, its science and its own Check calculation are unchanged.
 
@@ -15,6 +17,9 @@ Standalone static lab at `calorimetry-lab/`. No runtime dependencies, accounts, 
 ## Calorimetry
 Copper, aluminum or iron in water, or strong HCl/NaOH neutralization. Insulated system, negligible cup heat capacity; solution density 1 g/mL and specific heat 4.184 J/(g·°C). Neutralization enthalpy −57.3 kJ/mol of water formed. Final temperatures follow energy conservation; exponential traces are illustrative and reach final values at 40 simulated seconds. Settings are held fixed during a run. Reset cancels a run; pause and final-reading controls allow inspection. Editing conditions after completion resets the trace while preserving the last four comparison rows. Download current lab data as CSV or print the selected lab.
 
+
+### Real cups (1.5.0)
+`calorimeter()` in `model.js`. The cup starts at the temperature of the water or solution in it and shares heat with the contents; then the contents and cup cool or warm toward a 22 °C room by Newton's law of cooling. The 40 simulated seconds stand for 5 minutes in the cup. Heat capacities (J/°C): two foam cups 6, one foam cup 3, paper cup 10, glass beaker 75. Heat flow to the room (W/°C): side 0.08, 0.12, 0.20 and 0.22, plus 0.04 through a lid or 0.12 through an open top. These are round estimates chosen for a cup of 100 to 200 g, not measurements, and the page says so: the ranking (foam, paper, glass; lid better than no lid) is the point, not the exact loss. If the room moves more heat than the experiment does, the lab says that the data cannot give a good answer.
 
 The branded header provides a keyboard-accessible Instructions dialog and Share panel (copy, email, and native sharing when supported). Share links always open this lab with default conditions, without student data. CSV export and print retain their original behavior.
 

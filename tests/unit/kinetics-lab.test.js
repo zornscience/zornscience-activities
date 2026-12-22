@@ -9,7 +9,7 @@ var assert = require("node:assert/strict");
 var M = require("../../kinetics-lab/sim.js");
 
 function near(a, b, tol, label) { assert.ok(Math.abs(a - b) <= tol, (label || "") + " " + a + " vs " + b); }
-function S(conc, T, ea, catalyst) { return {conc: conc, T: T, ea: ea, catalyst: !!catalyst}; }
+function S(conc, T, ea, catalyst) { return {conc: conc, T: T, ea: ea, catalyst: !!catalyst, volume: 1, form: "mixed"}; }
 function runFor(run, seconds) { var events = []; while (run.t < seconds - 1e-9 && run.doneAt === null) events = events.concat(M.step(run, 1 / 60)); return events; }
 // Successful collisions in the first few seconds, summed over several seeds.
 function early(settings, seconds, seeds) {
@@ -170,7 +170,7 @@ test("the log, half of A, the end of a run, the 10 minute limit and rates", func
 });
 
 test("questions: each has one right answer, and blanks and wrong answers get feedback", function () {
-  assert.equal(M.QUESTIONS.length, 4);
+  assert.equal(M.QUESTIONS.length, 6);
   M.QUESTIONS.forEach(function (q) {
     assert.equal(q.choices.filter(function (c) { return c.id === q.answer; }).length, 1, q.id);
     assert.equal(new Set(q.choices.map(function (c) { return c.id; })).size, q.choices.length);
@@ -179,7 +179,7 @@ test("questions: each has one right answer, and blanks and wrong answers get fee
   M.QUESTIONS.forEach(function (q) { right[q.id] = q.answer; wrong[q.id] = q.choices.filter(function (c) { return c.id !== q.answer; })[0].id; });
   assert.ok(M.check(right).every(function (r) { return r.ok && /^Yes\./.test(r.text); }));
   assert.ok(M.check(wrong).every(function (r) { return !r.ok && !/^Yes/.test(r.text); }));
-  assert.deepEqual(M.check({}).map(function (r) { return r.text; }), ["No answer yet.", "No answer yet.", "No answer yet.", "No answer yet."]);
+  assert.deepEqual(M.check({}).map(function (r) { return r.text; }), ["No answer yet.", "No answer yet.", "No answer yet.", "No answer yet.", "No answer yet.", "No answer yet."]);
 });
 
 test("text, numbers and the CSV", function () {
@@ -200,4 +200,113 @@ test("text, numbers and the CSV", function () {
   assert.match(M.energyText(r, S(0.5, 300, 8, true)), /predicts that 20% of A-B collisions have at least Ea = 4\.0 kJ\/mol\. So far this run, \d+ of \d+ A-B collisions/);
   assert.equal(M.csv([[0, 50, 0, 0, 0], [0.25, 49, 1, 7, 1]]),
     "Time (s),[A] (M),[B] (M),[C] (M),[D] (M),A-B collisions,Successful collisions\n0.00,0.50,0.50,0.00,0.00,0,0\n0.25,0.49,0.49,0.01,0.01,7,1\n");
+});
+
+// Runs with a smaller volume (sq) or with A as a solid (solid), over several seeds: collisions, successes, seconds.
+function totals(extra, seconds, seeds) {
+  var sum = {hits: 0, wins: 0};
+  for (var s = 1; s <= seeds; s++) {
+    var r = M.createRun(Object.assign(S(0.5, 300, 8), extra), s * 7919);
+    runFor(r, seconds);
+    sum.hits += r.collisions; sum.wins += r.successes;
+  }
+  return sum;
+}
+
+test("volume: the same particles in less space, at the same temperature, collide more often with the same share over Ea", function () {
+  var s = Object.assign(S(0.5, 300, 8), {volume: 0.5}), r = M.createRun(s, 3);
+  assert.equal(r.n0, 50, "the same number of particles");
+  assert.equal(r.width, M.BOX.w / 2);
+  near(M.conc(r.n0, r), 1, 1e-12, "0.50 M in half the volume is 1.00 M");
+  near(M.conc(50), 0.5, 1e-12, "the full box");
+  assert.equal(M.pressureRatio(0.5), 2, "Boyle's law");
+  runFor(r, 10);
+  near(M.temperature(r), 300, 1e-6);
+  for (var i = 0; i < r.n; i++) assert.ok(r.x[i] >= M.RADIUS - 1e-9 && r.x[i] <= r.width - M.RADIUS + 1e-9, "inside the piston");
+  near(M.rates(r).rate, r.wins.length / 5 * 0.02, 1e-12, "each success uses 0.02 M in half the volume");
+  // Nothing used up (a huge barrier). Twice the density gives twice the collisions in an ideal gas; these disks have a
+  // size, so the smaller box is more crowded and gives a little more than that.
+  var full = totals({ea: 1000}, 4, 8), half = totals({ea: 1000, volume: 0.5}, 4, 8), ratio = half.hits / full.hits;
+  assert.ok(ratio > 1.9 && ratio < 2.6, "collisions at half the volume: " + ratio.toFixed(2) + " times");
+  var win = totals({volume: 0.5, catalyst: true}, 2, 16);
+  near(win.wins / win.hits, M.fractionAbove(4, 300), 0.2 * M.fractionAbove(4, 300), "share over Ea");
+});
+
+test("a solid's pieces: the same particles, more exposed surface as the pieces get smaller", function () {
+  [10, 50, 85, 100].forEach(function (n) {
+    var sides = ["large", "medium", "small"].map(function (form) {
+      assert.equal(M.pieces(n, form).reduce(function (a, p) { return a + p.count; }, 0), n, form + " keeps all " + n);
+      // The exposed sides counted on the placed particles: a side is covered when another A touches it there.
+      [1, 0.5].forEach(function (volume) {
+        var r = M.createRun({conc: n / 100, T: 300, ea: 8, catalyst: false, volume: volume, form: form}, 1), open = 0;
+        for (var i = 0; i < n; i++) {
+          assert.ok(r.fixed[i] === 1 && r.kind[i] === 0 && r.vx[i] === 0 && r.vy[i] === 0, "held");
+          assert.ok(r.x[i] >= M.RADIUS && r.x[i] <= r.width - M.RADIUS && r.y[i] >= M.RADIUS && r.y[i] <= M.BOX.h - M.RADIUS, "inside");
+          [[16, 0], [-16, 0], [0, 16], [0, -16]].forEach(function (d) {
+            for (var j = 0; j < n; j++) if (Math.hypot(r.x[j] - r.x[i] - d[0], r.y[j] - r.y[i] - d[1]) < 1e-6) return;
+            open++;
+          });
+          for (var k = i + 1; k < r.n; k++) assert.ok(Math.hypot(r.x[i] - r.x[k], r.y[i] - r.y[k]) >= 2 * M.RADIUS - 1e-9, "no overlap");
+        }
+        assert.equal(open, M.exposed(n, form), n + " " + form + " at " + volume + " L");
+      });
+      return M.exposed(n, form);
+    });
+    assert.ok(sides[0] < sides[1] && sides[1] < sides[2], sides.join(" < "));
+  });
+  assert.deepEqual(["large", "medium", "small"].map(function (f) { return M.exposed(50, f); }), [30, 70, 102]);
+});
+
+test("a solid: smaller pieces collide more often, the share over Ea stays e^(−Ea/RT), and the solid is used up", function () {
+  var hits = ["large", "medium", "small"].map(function (form) { return totals({ea: 1000, form: form}, 10, 6).hits; });
+  assert.ok(hits[1] > 1.6 * hits[0] && hits[2] > 1.3 * hits[1], "collisions " + hits.join(", "));
+  assert.ok(hits[2] < totals({ea: 1000}, 10, 6).hits, "fewer than when A is mixed with B");
+  ["large", "small"].forEach(function (form) {
+    var sum = totals({form: form, T: 500, ea: 6}, 10, 24), f = M.fractionAbove(6, 500);
+    near(sum.wins / sum.hits, f, 0.15 * f, form + " share");
+  });
+  var r = M.createRun(Object.assign(S(0.5, 500, 6), {form: "small"}), 5), before = Array.from(r.x).slice(0, 50);
+  near(M.temperature(r), 500, 1e-9, "the moving particles start at the set temperature");
+  for (var k = 0; k < 40 && r.doneAt === null; k++) {
+    runFor(r, r.t + 2);
+    near(M.temperature(r), 500, 1e-6, "held at its temperature");
+    for (var i = 0; i < 50; i++) if (r.kind[i] === 0) assert.equal(r.x[i], before[i], "A stays in place until it reacts");
+    var held = 0;
+    for (i = 0; i < r.n; i++) held += r.fixed[i];
+    assert.equal(held, r.nA, "only the A left are held");
+    assert.ok(Array.prototype.every.call(r.x, function (x) { return x >= M.RADIUS - 1e-9 && x <= M.BOX.w - M.RADIUS + 1e-9; }), "inside");
+  }
+  assert.ok(r.halfAt > 0);
+  // The time to use up half of A, over a few seeds: one large piece takes the longest.
+  var half = ["large", "small"].map(function (form) {
+    var sum = 0;
+    for (var seed = 1; seed <= 4; seed++) { var q = M.createRun(Object.assign(S(0.5, 500, 6), {form: form}), seed); while (q.halfAt === null) M.step(q, 0.1); sum += q.halfAt / 4; }
+    return sum;
+  });
+  assert.ok(half[0] > 2 * half[1], "half of A at " + half.map(function (h) { return h.toFixed(1); }).join(" and ") + " s");
+  // The same seed repeats a run with a solid too.
+  var a = M.createRun(Object.assign(S(0.5, 500, 6), {form: "medium"}), 7), b = M.createRun(Object.assign(S(0.5, 500, 6), {form: "medium"}), 7);
+  runFor(a, 5); runFor(b, 5);
+  assert.deepEqual(Array.from(a.x), Array.from(b.x));
+});
+
+test("text and the CSV with a smaller volume and with a solid", function () {
+  var squeezed = Object.assign(S(0.5, 300, 8), {volume: 0.5}), solid = Object.assign(S(0.5, 300, 8), {form: "small"});
+  assert.equal(M.settingsText(squeezed), "0.50 M, 300 K, Ea 8.0 kJ/mol, squeezed to 0.50 L");
+  assert.equal(M.settingsText(solid), "0.50 M, 300 K, Ea 8.0 kJ/mol, solid A in small pieces");
+  assert.equal(M.settingsText(Object.assign({}, solid, {form: "large", volume: 0.8})), "0.50 M, 300 K, Ea 8.0 kJ/mol, solid A in one large piece, squeezed to 0.80 L");
+  assert.equal(M.volumeText(squeezed), "The same 50 A and 50 B in 0.50 L: the pressure is 2.00 times as high, and [A] = [B] = 1.00 M.");
+  assert.equal(M.volumeText(Object.assign({}, solid, {volume: 0.8})), "The same 50 B in 0.80 L: the pressure is 1.25 times as high, and [B] = 0.63 M.");
+  assert.equal(M.formText(Object.assign({}, solid, {form: "large"})), "All 50 A are held in one piece. B can hit only the ones at the surface.");
+  assert.equal(M.formText(solid), "The same 50 A, cut into 13 pieces: 3.4 times the exposed surface of one large piece.");
+  var a = M.createRun(squeezed, 1), b = M.createRun(solid, 1);
+  assert.match(M.describeBox(a), /^Box at 300 K after 0\.0 s: 50 A and 50 B particles, 0 C and 0 D particles\. The piston holds the volume at 0\.50 L\./);
+  assert.match(M.describeBox(b), /^Box at 300 K after 0\.0 s: 50 A particles held in the solid, 50 B, 0 C and 0 D particles moving around it\. In the last/);
+  runFor(a, 3); runFor(b, 3);
+  b.number = 1;
+  assert.match(M.describeGraph(a, 30, 1, [b]), /\[A\] falls from 1\.00 to 0\.\d\d M .*Earlier run 1 \(0\.50 M, 300 K, Ea 8\.0 kJ\/mol, solid A in small pieces\): \[B\] 0\.\d\d M after 3\.0 s\./);
+  assert.match(M.describeGraph(b, 30, 1, []), /\[B\] falls from 0\.50 to 0\.\d\d M/);
+  var log = [[0, 50, 0, 0, 0], [0.25, 49, 1, 7, 1]];
+  assert.equal(M.csv(log, a).split("\n")[2], "0.25,0.98,0.98,0.02,0.02,7,1");
+  assert.deepEqual(M.csv(log, b).split("\n").slice(0, 3), ["Time (s),A in the solid (particles),[B] (M),[C] (M),[D] (M),A-B collisions,Successful collisions", "0.00,50,0.50,0.00,0.00,0,0", "0.25,49,0.49,0.01,0.01,7,1"]);
 });

@@ -1,6 +1,11 @@
 # Verification
 
-Version: 1.4.2
+Version: 1.5.0
+
+## Ion system (1.5.0)
+
+- `node --test tests/unit/equilibrium-ions.test.js`: the start is at equilibrium; iron, thiocyanate and silver are conserved through every salt and temperature; the direction of each shift; KNO₃ changes nothing; Kc falls on heating; excess Ag⁺ uses up all the SCN⁻; amounts never go below zero; every sentence in `ions.js` has Spanish.
+- `npx playwright test tests/e2e/equilibrium-ions.spec.js`: switching systems (the gas clock stops), each salt and both temperature directions, the color text and tubes, excess Ag⁺, the ten-press limit, reset, the CSV, `?system=ions`, reduced motion, the Lab check setup returning to the gas system, Spanish without leftover English, axe and no sideways scroll at 360 and 1366 px.
 
 - `npx playwright test tests/e2e/equilibrium-thermo.spec.js`: includes a reduced-motion test (paused start, Play, Advance, Reset and the Spanish label).
 

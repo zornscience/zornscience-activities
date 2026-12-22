@@ -4147,6 +4147,10 @@ The shared Lab check labels are the Gas lab pilot's, word for word (Comprobació
 
 The shared labels match the isotope lab check. The questions reuse the lab's own words: Coloca el metal e inicia, Mezcla las soluciones e inicia, Ir a la lectura final, tabla Temperaturas medidas, fila Metal, marca el termómetro, experimento, condiciones. Titles: Cobre caliente en agua / El signo del cambio de temperatura / Duplica la masa del metal / Ácido y base / Un metal más frío que el agua. Science terms already in the file: capacidad calorífica, calor específico, balance de energía, reactivo limitante, en exceso, final menos inicial. "punto medio" (midpoint) is plain math wording.
 
+### Hot and cold water, and real cups (calorimetry-lab 1.5.0)
+
+Words the site already uses: vaso de espuma, tapa, vaso de precipitados, vaso de papel, calorímetro, error porcentual, valor aceptado, ensayo. Plain wording: Agua caliente en agua fría; Aislamiento perfecto (ideal); Ponle una tapa; el cuarto (the room, also the row Cuarto); intercambian calor (trade heat); A dónde fue el calor (Where the heat went); Diferencia con el aislamiento perfecto (Change from perfect insulation); magnitud de ΔH (size of ΔH). In drawings PAPEL and VIDRIO replace AISLANTE.
+
 ### Gravimetric Analysis lab check (gravimetric-lab 1.2.0)
 
 Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de acción, lectura de la balanza, crisol vacío, papel filtro, pesada, masa constante, Pesa el crisol vacío, Enfría y pesa papel + sólido, Seca, enfría y vuelve a pesar, muestra desconocida B, relación molar, masa molar. Titles: Masa por diferencia / Masa constante / Masa del precipitado / Moles a partir de la relación molar / Identifica la muestra desconocida; dos lecturas seguidas; 1 a 1. No new science terms.
@@ -4154,6 +4158,10 @@ Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de 
 ### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.0)
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
+
+### Ion system (equilibrium-lab 1.5.0)
+
+Words the lesson and the glossary already use: ion común, tubo de ensayo, sólido, se desvanece, se oscurece, desplazamiento, Kps. Plain wording: Sistema de reacción; Gases en un recipiente; Iones en agua; Agrega una sal; INICIO / AHORA (tube labels); VISTA DE PARTÍCULAS; rojo más claro / más oscuro que al inicio; el Ag⁺ se une con el SCN⁻.
 
 ### Chemical Bonding Lab check (chemical-bonding-lab 1.2.0)
 
@@ -5168,3 +5176,17 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.0)
+
+Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+How A starts (surface area) | Cómo empieza A (área superficial) | Style Kit; lesson
+one large piece / medium pieces / small pieces | un pedazo grande / pedazos medianos / pedazos pequeños | lesson (Los pedazos más pequeños exponen más superficie)
+exposed surface | superficie expuesta | lesson (exponen más superficie)
+held in the solid | fijas en el sólido | plain wording
+the piston | el émbolo | lesson (Al empujar el émbolo hacia abajo)
+squeezed to {volume} L | comprimida a {volume} L | lesson (se comprimen en un volumen más pequeño)
+{p} times as high (pressure) | {p} veces la inicial | plain wording
+crushing a solid | triturar un sólido | plain wording

@@ -692,14 +692,26 @@ test("kinetics-lab runs, pauses, compares runs and checks answers in Mexican Spa
   // Check your thinking: blank, wrong and right answers.
   await page.getByRole("button", {name:"Revisar mis respuestas", exact:true}).click();
   const fb = page.locator("#zsa-kn-feedback");
-  await expect(fb.locator("p")).toHaveText(["1. Todavía no hay respuesta.", "2. Todavía no hay respuesta.", "3. Todavía no hay respuesta.", "4. Todavía no hay respuesta."]);
+  await expect(fb.locator("p")).toHaveText(["1. Todavía no hay respuesta.", "2. Todavía no hay respuesta.", "3. Todavía no hay respuesta.", "4. Todavía no hay respuesta.", "5. Todavía no hay respuesta.", "6. Todavía no hay respuesta."]);
   await page.getByLabel("la energía de activación se hace más pequeña.").check();
   await page.getByLabel("cuatro veces más rápida.").check();
   await page.getByRole("button", {name:"Revisar mis respuestas", exact:true}).click();
   await expect(fb.locator("p").first()).toHaveText(/^1\. Todavía no\. La temperatura no cambia la Ea/);
   await expect(fb.locator("p").nth(1)).toHaveText(/^2\. ✓ Sí\. El doble de A/);
   await page.clock.runFor(100);
-  await expect(page.locator("#zsa-kn-live")).toHaveText(/^Correctas: 1 de 4\./);
+  await expect(page.locator("#zsa-kn-live")).toHaveText(/^Correctas: 1 de 6\./);
+  await noEnglish(page);
+  // A as a solid in a squeezed box: the menu, the line under it, the volume, the box and the run list.
+  await page.getByLabel("Cómo empieza A (área superficial)").selectOption("large");
+  await noEnglish(page);
+  await page.getByLabel(/^Volumen \(presión del gas\)/).press("Home");
+  await page.getByLabel("Cómo empieza A (área superficial)").selectOption("small");
+  await page.clock.runFor(500);
+  await page.getByRole("button", {name:"Reproducir", exact:true}).click();
+  await page.clock.runFor(1500);
+  await page.getByRole("button", {name:"Corrida nueva", exact:true}).click();
+  await expect(page.locator("#zsa-kn-volume-text")).toHaveText("Las mismas 10 partículas de B en 0.50 L: la presión es 2.00 veces la inicial, y [B] = 0.20 M.");
+  await expect(page.locator("#zsa-kn-runs li").last()).toContainText("A sólido en pedazos pequeños, comprimida a 0.50 L");
   await noEnglish(page);
   expect(errors).toEqual([]);
 });
