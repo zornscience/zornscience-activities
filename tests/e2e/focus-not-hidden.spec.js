@@ -84,6 +84,10 @@ for (const lang of ["en", "es"]) {
       document.querySelector("#zsa-mt-hint").style.lineHeight = "2.4"; // Taller in any font, even if no line wraps.
     });
     await expect.poll(async () => (await bar.boundingBox()).height).toBeGreaterThan(before);
+    // The bar's new height shows at once, but the room is set by a ResizeObserver at the next frame. Wait for the room
+    // itself to grow with the bar (14 px of gap above it), so a slow runner does not start tabbing a frame early.
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--zsa-mt-room").trim()
+      === document.querySelector("#zsa-mt-action").offsetHeight + 14 + "px")).toBe(true);
     await bothWays(page, ".zsa-mt-action", "step 2, wide text");
   });
 }
