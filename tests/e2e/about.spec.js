@@ -40,7 +40,7 @@ for (var slug of registry.activities) {
       await expect(section).toBeVisible();
       var en = await readSection(page);
       expect({heading: en.heading, intro: en.intro, lessonsHeading: en.lessonsHeading, lessons: en.lessons}).toEqual(expected(slug, "en"));
-      en.lessons.forEach((l) => expect(l.href).toMatch(/^https:\/\/zornscience\.org\/(science|students|teaching)\//));
+      en.lessons.forEach((l) => expect(l.href).toMatch(/^https:\/\/zornscience\.org\/(science|students|teaching|research)\//));
       // The section is the last thing before the footer and adds no sideways scrolling on a phone.
       await audit(page, slug + " en 1366");
       await page.setViewportSize({width: 320, height: 640});

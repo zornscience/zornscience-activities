@@ -390,8 +390,8 @@
       "En la parte más alta del rizo la gravedad y la pista empujan hacia el centro. Ahora deja que la gravedad haga el trabajo sola: un satélite en órbita.",
 
     // Part 3: orbit
-    "Right. Change the period to seconds first: {Th} h × 3600 s/h = {Ts}. Then v = 2πr ÷ T = 2π(2.0 × 10⁷ m) ÷ {Ts} = {value}.":
-      "Correcto. Primero cambia el periodo a segundos: {Th} h × 3600 s/h = {Ts}. Luego v = 2πr ÷ T = 2π(2.0 × 10⁷ m) ÷ {Ts} = {value}.",
+    "Right. Change the period to seconds first: {Th} h × 3600 s/h = {Ts}. Then v = 2πr ÷ T = 2π(2.0 × 10⁷ m) ÷ ({Ts}) = {value}.":
+      "Correcto. Primero cambia el periodo a segundos: {Th} h × 3600 s/h = {Ts}. Luego v = 2πr ÷ T = 2π(2.0 × 10⁷ m) ÷ ({Ts}) = {value}.",
     "The period is in hours. Change it to seconds first: 1 h = 3600 s.": "El periodo está en horas. Primero cámbialo a segundos: 1 h = 3600 s.",
     "In one period the satellite goes around the whole circle, a distance of 2πr.": "En un periodo el satélite da la vuelta completa al círculo, una distancia de 2πr.",
     "The distance around a circle is 2πr, not 4πr.": "La distancia alrededor de un círculo es 2πr, no 4πr.",

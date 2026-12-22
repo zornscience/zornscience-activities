@@ -15,7 +15,8 @@ var COURSES = {
   qs: {en: "Quantitative Skills", es: "Habilidades cuantitativas", path: "/science/quantitative-skills/"},
   students: {en: "Students", es: "Estudiantes", path: "/students/"},
   labs: {en: "Physical Labs", es: "Laboratorios presenciales", path: "/teaching/physical-labs/"},
-  strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"}
+  strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"},
+  research: {en: "About", es: "Acerca de", path: "/research/"}
 };
 // key: [course, path below the course, English title, Spanish title]
 var LESSONS = {
@@ -52,6 +53,7 @@ var LESSONS = {
   "act-prep": ["students", "act/", "ACT Prep", "Preparación para el ACT"],
   "ahs-four-year": ["students", "after-high-school/four-year-colleges/", "Four-Year Colleges", "Universidades de cuatro años"],
   "ahs-hub": ["students", "after-high-school/", "After High School", "Después de la preparatoria"],
+  "research-cosmology": ["research", "", "Research", "Investigación"],
   "strategy-next-day-notes": ["strategies", "next-day-notes/", "Next-Day Notes", "Apuntes del día siguiente"],
   "ahs-paying": ["students", "after-high-school/paying-for-college/", "Paying for College", "Ayuda financiera para la universidad"],
   "ap-unit-1": ["ap", "unit-1-atomic-structure-and-properties/", "Unit 1: Atomic Structure and Properties", "Unidad 1: Estructura atómica y propiedades"],
@@ -525,6 +527,9 @@ var ACTIVITIES = {
   "sticker-price-vs-your-price": {lessons: ["ahs-paying", "ahs-hub"],
     en: "Compare up to four colleges' sticker prices with what you would really pay after grants and scholarships. Loans and work-study are shown apart, because they do not lower the price.",
     es: "Compara el precio de lista de hasta cuatro universidades con lo que de verdad pagarías después de las becas y subvenciones. Los préstamos y el dinero del Programa Federal de Estudio y Trabajo se muestran aparte, porque no bajan el precio."},
+  "cosmology-model": {lessons: ["research-cosmology"],
+    en: "Set the amounts of matter, radiation and dark energy and solve the Friedmann equation with Runge-Kutta. Find the age of the universe, see the scale factor from the Big Bang into the future, and compare it with a universe that has no cosmological constant.",
+    es: "Ajusta las cantidades de materia, radiación y energía oscura y resuelve la ecuación de Friedmann con Runge-Kutta. Encuentra la edad del universo, mira el factor de escala desde el Big Bang hasta el futuro y compáralo con un universo sin constante cosmológica."},
   "deadline-decoder": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Learn what Early Action, Early Decision, Regular Decision, rolling admission and priority deadlines mean, which ones are binding, and what to do by when. Nothing you type is saved.",
     es: "Aprende qué significan Acción Temprana, Decisión Temprana, Decisión Regular, admisión continua y las fechas límite de prioridad, cuáles son vinculantes y qué hacer y para cuándo. Nada de lo que escribes se guarda."},

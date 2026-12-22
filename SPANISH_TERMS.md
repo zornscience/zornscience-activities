@@ -4797,7 +4797,7 @@ Source check (December 21, 2026): LibreTexts Español, Observación de ósmosis,
 | shoot (leafy shoot) | rama con hojas | Plain wording used in the potometer pages | limited check |
 | net movement of water | movimiento neto de agua | Live lesson 2.7 wording (movimiento neto) | |
 
-## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.0)
+## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
 
@@ -4820,7 +4820,7 @@ Source check (December 21, 2026): Redalyc, a pollination study of Echeveria in M
 | parent (of a seedling) | progenitor | NHGRI Spanish glossary (uno de cada progenitor) and Khan Academy Genética clásica in LibreTexts Español. Differed: padre (everyday word, also used in Punnett-square pages) | |
 | bead (in the gene-pool jar) | cuenta | Plain wording | limited check |
 
-## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.0)
+## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in circular-gravity-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: movimiento circular, aceleración centrípeta, fuerza centrípeta, periodo (never período), tensión, fuerza normal, peso, masa colgante, carrito, rampa, pista, fotocompuerta, sensor de rapidez, cronómetro, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 2.6, 2.9 and 6.6 of Physics 1 were read and their words come first: rizo (lesson 2.9, never lazo or bucle), fuerza gravitacional (lesson 2.6), órbita circular and satélite (lessons 2.9 and 6.6), and the gravity of the planet giving the centripetal force (la gravedad aporta la fuerza centrípeta, lesson 6.6).
 
@@ -4843,7 +4843,7 @@ Source check (December 21, 2026): Universidad Distrital (Colombia), Mesa con coj
 | counterclockwise | en sentido contrario a las manecillas del reloj | Usual Mexican wording (manecillas, not agujas) | |
 | Picture A to D (force pictures) | Imagen A a D | Plain wording | |
 
-## Work and Energy Lab (work-energy-lab 1.0.0)
+## Work and Energy Lab (work-energy-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in work-energy-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: energía cinética, trabajo, energía potencial gravitacional, energía potencial elástica, constante del resorte, energía térmica, energía mecánica, fricción cinética, potencia, gráfica de barras de energía, sistema, carrito, carga, cronómetro, fotocompuerta, sensor de rapidez, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 3.1 to 3.5 of Physics 1 were read and their words come first: trabajo externo and fricción cinética from lesson 3.4, and the subscript tér (ΔE_tér = f_k d in lesson 3.4). Coeficiente de fricción cinética follows the glossary's fricción cinética.
 
@@ -4866,7 +4866,7 @@ Source check (December 21, 2026): Universidad Tecnológica de la Mixteca (UTM), 
 | launch; slide; lift (bench names) | lanzamiento; deslizamiento; elevación | Plain wording | |
 | thermal energy (subscript) | ΔE_tér | Live lesson 3.4; glossary energía térmica | |
 
-## Torque and Rotation Lab (torque-rotation-lab 1.0.0)
+## Torque and Rotation Lab (torque-rotation-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
 
@@ -5041,3 +5041,24 @@ Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis
 | run; saved run | corrida; corrida guardada | corrida as in the earlier entries in this file | |
 | setting (current and time) | ajuste | Plain wording | limited check |
 | Same; Different (table column) | Igual; Diferente | Igual as in other labs | |
+
+## Cosmology Model (cosmology-model 1.0.0)
+
+Mexican Spanish, tú. All strings are in cosmology-model/copy.js; the header and share strings match the other tools word for word. Style Kit glossary terms used as listed (section 6, Research page, v1.148): factor de escala, constante cosmológica, energía oscura, tamaño de paso; Runge-Kutta and Big Bang stay in English form there, and Big Crunch follows them. In Spanish, "billion" is mil millones (a Spanish billón is a million million), so every age reads "mil millones de años" with a decimal point.
+
+Source check (December 22, 2026): Spanish-language lecture notes on the first Friedmann equation (Introducción a la Astrofísica 2025, Universidad de Chile; Ω < 1 abierto, Ω > 1 cerrado, Ω = 1 plano), a Vucetich article on the dimensionless Hubble parameter and Ωk = 1 − Ω0 − ΩΛ (indexed by BIBLAT, UNAM), and Mexican popular science pages on the Big Crunch (Generación Universitaria, Meteored). No SEP or UNAM textbook was read. Items marked "limited check" rest on plain wording or one kind of source.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Cosmology Model (title) | Modelo cosmológico | Noun phrase like the other tool titles | limited check |
+| Friedmann equation | ecuación de Friedmann | Lecture notes (primera ecuación de Friedmann); Vucetich | |
+| Hubble parameter (no units) | parámetro de Hubble (sin unidades) | Vucetich (parámetro de Hubble actual, densidades adimensionales) | limited check |
+| radiation density (Ωr) | densidad de radiación | Lecture notes (densidades de radiación, materia y constante cosmológica) | |
+| matter density (Ωm) | densidad de materia | Same | |
+| dark energy density (ΩΛ) | densidad de energía oscura | Same; Style Kit energía oscura | |
+| curvature density (Ωk) | densidad de curvatura | Vucetich (la densidad asociada a la curvatura) | |
+| flat, open, closed space | espacio plano, abierto, cerrado | Lecture notes (universo abierto, cerrado o plano) | |
+| megaparsec | megaparsec | Standard in Spanish astronomy texts | |
+| Big Crunch | Big Crunch | Kept in English like Big Bang; Mexican popular pages also write Gran Colapso or Gran Implosión | limited check |
+| the slider's "moment in time" | momento en el tiempo | Plain wording | limited check |
+| billion years | mil millones de años | Standard; a Spanish billón is 10^12 | |
