@@ -381,5 +381,5 @@ test("the landing page links to the sandbox", async ({page, problems}) => {
   await page.goto("/");
   await page.getByRole("link", {name: "Kinetics and Collision Theory Sandbox"}).click();
   await expect(page).toHaveURL(/\/kinetics-lab\/$/);
-  await expect(page.getByRole("heading", {level: 1, name: opts.heading || "Kinetics and Collision Theory Sandbox"})).toBeVisible();
+  await expect(page.getByRole("heading", {level: 1, name: "Kinetics and Collision Theory Sandbox"})).toBeVisible();
 });
