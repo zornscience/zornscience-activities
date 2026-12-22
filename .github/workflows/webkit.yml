@@ -1,0 +1,62 @@
+name: WebKit browser tests
+
+# The pull request suite (test.yml) runs on Chromium only, but many students open the activities on iPads, iPhones
+# and Macs, where every browser uses WebKit. This runs the same browser suite on Playwright's WebKit once a week and
+# on demand (Actions, WebKit browser tests, Run workflow). It is not a required check and does not block merges:
+# a failure here is a bug to look at, either a real Safari problem or a test that assumes Chromium behavior.
+on:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC (3:17 AM Chicago in winter)
+  workflow_dispatch:
+  # Also on a pull request that changes this workflow or the Playwright config, so a change to the job is tried first.
+  pull_request:
+    paths:
+      - .github/workflows/webkit.yml
+      - playwright.config.js
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zsa-webkit-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  webkit:
+    name: WebKit browser tests (shard ${{ matrix.shard }} of 4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      ZSA_BROWSER: webkit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Retried like the Chromium install in test.yml, because Ubuntu's package mirrors sometimes time out.
+      - name: Install WebKit for Playwright (retried)
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps webkit && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Installing WebKit failed (attempt $attempt of 3). Trying again in $((attempt * 30)) seconds."
+              sleep $((attempt * 30))
+            fi
+          done
+          echo "::error::Installing WebKit failed 3 times."
+          exit 1
+      - run: npx playwright test --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: webkit-results-shard-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 14
