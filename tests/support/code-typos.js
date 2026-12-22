@@ -1,7 +1,8 @@
 // Shared by tests/unit/codes-typos-a.test.js to codes-typos-d.test.js: every single-character change and every
 // adjacent swap of 250 random codes per activity must be caught by the teacher checker. Each file checks a quarter of
-// the registry (registry index modulo 4, with the same seeds as before the split), so each stays well inside the 180 s
-// per-file test timeout in CI as activities are added. With halves, the 69th activity pushed one file past it.
+// the registry (every fourth activity, with the same seeds as before the split), so each stays well inside the 180 s
+// per-file test timeout in CI as activities are added. The work grows with the number of activities: with halves, one
+// file passed 180 s on a slow runner at 65 activities.
 "use strict";
 var assert = require("node:assert/strict");
 var codes = require("../../shared/zsa-codes.js");
