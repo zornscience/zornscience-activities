@@ -22,7 +22,8 @@ var SCRIPT = path.join(ROOT, "tests", "php", "seo-head-test.php");
   ["the Spanish home page: WebPage node and VideoObject details", "es"],
   ["a lesson: fallbacks, no WebPage or site graph", "lesson"],
   ["the SEO test pages get no VideoObject", "skipped"],
-  ["LearningResource dateModified: publish-date fallback and reviewed date", "lr"]
+  ["LearningResource dateModified: publish-date fallback and reviewed date", "lr"],
+  ["LearningResource pages: courses, virtual lab hubs, Spanish twins and skipped pages", "lr-paths"]
 ].forEach(function (c) {
   test(c[0], function () {
     var out = execFileSync("php", [SCRIPT, c[1]], {encoding: "utf8"});
