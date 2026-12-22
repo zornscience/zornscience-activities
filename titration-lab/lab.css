@@ -68,7 +68,7 @@
 .zsa-ti-readouts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0;margin:0;background:var(--zsa-sky);border-radius:var(--zsa-radius);padding:10px 0;}
 .zsa-ti-readouts > div {padding:0 12px;min-width:0;}
 .zsa-ti-readouts > div:nth-child(odd) {border-right:1px solid var(--zsa-border);}
-.zsa-ti-readouts dt {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--zsa-blue);}
+.zsa-ti-readouts dt {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.02em;color:var(--zsa-blue);}
 .zsa-ti-readouts dd {margin:0;font-size:1.15rem;font-weight:600;color:var(--zsa-navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
 .zsa-ti-stopcock {margin-top:12px;}
 .zsa-ti-flows {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--zsa-sky);border:1px solid var(--zsa-border);border-radius:var(--zsa-radius);padding:4px;}

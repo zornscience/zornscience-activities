@@ -19,7 +19,8 @@ function hanger(x,y,m,label){
  for(let i=0;i<count;i++){const dy=43-i*discHeight;discs+=`<path d="M-30 ${dy}V${dy+discHeight-1}Q0 ${dy+discHeight+7} 30 ${dy+discHeight-1}V${dy}" fill="url(#brass)" stroke="#795c34" stroke-width=".8"/><ellipse cy="${dy}" rx="30" ry="6" fill="url(#brass)" stroke="#e3c580" stroke-width=".7"/><path d="M0 ${dy-5}V${dy+2}H29" fill="none" stroke="#664b2b" stroke-width="2"/>`;}
  return `<g transform="translate(${x} ${y})"><ellipse cy="62" rx="37" ry="10" fill="#071e2d" opacity=".22"/><path d="M0 0C-13 0 -9 -15 0 -13C12 -11 3 -3 0 0V45" fill="none" stroke="url(#steel)" stroke-width="4"/><path d="M-32 44V53Q0 65 32 53V44" fill="url(#brass)" stroke="#76532c"/><ellipse cy="44" rx="32" ry="8" fill="url(#brass)" stroke="#e5c883"/>${discs}<path d="M0 -3V44" stroke="url(#steel)" stroke-width="3"/><rect x="-30" y="72" width="60" height="22" rx="5" fill="#102c3f" stroke="#527386"/><text y="87" text-anchor="middle" fill="#e0edf1" font-size="12">${label} · ${m*1000} g</text></g>`;
 }
-function arrow(x,y,length,color,label){return `<path d="M${x} ${y}v${length}" stroke="${color==='a'?'#6be4cc':color==='g'?'#f3c46a':'#9ac7ff'}" stroke-width="3" marker-end="url(#arrow-${color})"/><text x="${x+9}" y="${y+length/2}" fill="${color==='a'?'#6be4cc':color==='g'?'#f3c46a':'#9ac7ff'}" font-size="13">${label}</text>`;}
+// left puts the label on the left of its arrow, clear of the brass masses.
+function arrow(x,y,length,color,label,left){return `<path d="M${x} ${y}v${length}" stroke="${color==='a'?'#6be4cc':color==='g'?'#f3c46a':'#9ac7ff'}" stroke-width="3" marker-end="url(#arrow-${color})"/><text x="${x+(left?-9:9)}" y="${y+length/2}"${left?' text-anchor="end"':''} fill="${color==='a'?'#6be4cc':color==='g'?'#f3c46a':'#9ac7ff'}" font-size="13">${label}</text>`;}
 // Each frame writes only what changed: a hanger is parsed again only when its mass changes and is otherwise moved, the
 // arrows are parsed again only when which arrows (or their lengths) change and are otherwise moved, and every
 // readout is written only when its words change. #direction is a live status, so it must not be rewritten each frame.
@@ -28,7 +29,7 @@ function put(id,value){if($(id).textContent!==value)$(id).textContent=value;}
 function place(id,x,y,m,label){const key=m+label;if(drawn[id]!==key){drawn[id]=key;render(id,hanger(x,y,m,label));}else $(id).firstChild.setAttribute('transform',`translate(${x} ${y})`);}
 function vectors(list){const key=list.map(a=>a.slice(2).join()).join(';');
  if(drawn.vectors!==key){drawn.vectors=key;render('vectors',list.map(a=>arrow(...a)).join(''));return;}
- const nodes=$('vectors').children;list.forEach(([x,y,length],i)=>{nodes[2*i].setAttribute('d',`M${x} ${y}v${length}`);nodes[2*i+1].setAttribute('x',x+9);nodes[2*i+1].setAttribute('y',y+length/2);});}
+ const nodes=$('vectors').children;list.forEach(([x,y,length,,,left],i)=>{nodes[2*i].setAttribute('d',`M${x} ${y}v${length}`);nodes[2*i+1].setAttribute('x',x+(left?-9:9));nodes[2*i+1].setAttribute('y',y+length/2);});}
 function draw(){
  model=P.system(mass(1),mass(2));const q=P.position(model.a,time), y1=330-q*(500/3),y2=330+q*(500/3);
  place('left-mass',390,y1,mass(1),'m₁');place('right-mass',510,y2,mass(2),'m₂');
@@ -36,7 +37,7 @@ function draw(){
  $('spokes').setAttribute('transform',`rotate(${q*(500/3)/60*180/Math.PI} 450 151)`);
  const v=[];
  if(!ended&&$('accel').checked&&Math.abs(model.a)>1e-9){let len=Math.sign(model.a)*(18+Math.abs(model.a)*12);v.push([303,y1+24,-len,'a','a'],[575,y2+24,len,'a','a']);}
- if(!ended&&$('forces').checked){for(const [x,y,m] of [[353,y1,mass(1)],[548,y2,mass(2)]])v.push([x,y+25,m*9.81*15,'g','mg'],[x,y+25,-model.tension*15,'t','T']);}
+ if(!ended&&$('forces').checked){for(const [x,y,m,left] of [[353,y1,mass(1),true],[548,y2,mass(2),false]])v.push([x,y+25,m*9.81*15,'g','mg',left],[x,y+25,-model.tension*15,'t','T',left]);}
  vectors(v);
  put('m1-value',mass(1)*1000+' g');put('m2-value',mass(2)*1000+' g');
  for(const [id,value,unit] of [['a',model.a,'m/s²'],['f',model.force,'N'],['t',model.tension,'N'],['v',Math.abs(model.a*time),'m/s']]) {const target=$(id+'-value'),key=ended?'':fixed3(value)+unit;if(drawn[id]===key)continue;drawn[id]=key;target.textContent=ended?t('n/a'):fixed3(value)+' ';if(!ended){const small=document.createElement('small');small.textContent=unit;target.append(small);}}

@@ -413,7 +413,7 @@ module.exports = {
   },
   "qs-percent-error-and-percent-change-practice": {
     en: "Practice percent error and percent change with new numbers every set: accepted value on the bottom, sign kept, instant feedback in English or Spanish.",
-    es: "Practica el porcentaje de error y el cambio porcentual con números nuevos en cada serie: el valor aceptado va abajo y el signo se conserva."
+    es: "Practica el error porcentual y el cambio porcentual con números nuevos en cada serie: el valor aceptado va abajo y el signo se conserva."
   },
   "qs-percents-practice": {
     en: "Practice percents with new numbers every set: decimals, percent of a whole, percent composition and percent yield, with instant feedback in English or Spanish.",

@@ -141,7 +141,7 @@ test("molar volume: every English string in lab.js, index.html and the Lab check
 
 test("molar volume: Style Kit and new Spanish terms are used, and are in SPANISH_TERMS.md", () => {
   const all = Object.values(data.copy.es).join(" ").toLowerCase();
-  for (const term of ["volumen molar", "tpe", "presión de vapor", "porcentaje de error", "cinta de magnesio", "soporte universal", "menisco",
+  for (const term of ["volumen molar", "tpe", "presión de vapor", "error porcentual", "cinta de magnesio", "soporte universal", "menisco",
     "vaso de precipitados", "balanza", "tubo graduado", "espiral de alambre de cobre", "tapón tiene un orificio", "recolectado sobre agua",
     "presión barométrica", "barómetro", "hidrógeno seco", "iguala los niveles del agua", "burbuja de aire", "número de ensayo", "kelvin"]) {
     assert.ok(all.includes(term), term);
@@ -162,12 +162,12 @@ test("molar volume: no dashes in the lab's files and the page is wired like the 
   const html = read("molar-volume-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
-  assert.match(read("molar-volume-lab/README.md"), /^Version: 1\.0\.1$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
+  assert.match(read("molar-volume-lab/README.md"), /^Version: 1\.0\.2$/m);
   assert.match(html, /connect-src 'none'/);
   // The Lab check loads after the lab, which answers its zsa-mv:request-lab event.
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));

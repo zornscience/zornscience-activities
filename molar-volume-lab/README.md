@@ -1,6 +1,6 @@
 # Molar Volume of Hydrogen Lab
 
-Version: 1.0.1
+Version: 1.0.2
 
 Chemistry virtual lab for Unit 6 (Stoichiometry), 1-Step Conversions, also listed under AP Chemistry 3.4 Ideal Gas Law. Students react a weighed piece of magnesium ribbon with hydrochloric acid in a gas measuring tube turned upside down in water, read the volume of hydrogen collected, the water temperature, the barometer and the water vapor pressure, then correct the gas to STP and compare its molar volume with 22.4 L/mol. Master To Do row 39 (lab gap: the guide's learning event for molar volume).
 
@@ -74,7 +74,7 @@ Tab-separated rows that paste into a document, a worksheet or a spreadsheet: act
 
 ## Language
 
-All strings are in `data.js` (English key, Mexican Spanish value). `lab.js` remembers the English of the static text, then configures `zsa-i18n.js`, so the EN / ES links switch the language in place and keep the run, the progress and the Lab check answers. `?lang=es` opens in Spanish. Terms follow the Style Kit glossary (volumen molar, TPE, presión de vapor, ley de Dalton, porcentaje de error, valor aceptado, cinta de magnesio, soporte universal, menisco, vaso de precipitados); the lab's new terms (tubo graduado, espiral de alambre de cobre, tapón con un orificio, recolectado sobre agua, presión barométrica, barómetro, hidrógeno seco, igualar los niveles del agua, burbuja de aire) were added to the Style Kit glossary and are in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
+All strings are in `data.js` (English key, Mexican Spanish value). `lab.js` remembers the English of the static text, then configures `zsa-i18n.js`, so the EN / ES links switch the language in place and keep the run, the progress and the Lab check answers. `?lang=es` opens in Spanish. Terms follow the Style Kit glossary (volumen molar, TPE, presión de vapor, ley de Dalton, error porcentual, valor aceptado, cinta de magnesio, soporte universal, menisco, vaso de precipitados); the lab's new terms (tubo graduado, espiral de alambre de cobre, tapón con un orificio, recolectado sobre agua, presión barométrica, barómetro, hidrógeno seco, igualar los niveles del agua, burbuja de aire) were added to the Style Kit glossary and are in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
 
 ## Links and embedding
 
@@ -82,5 +82,6 @@ Back to the lesson goes to 1-Step Conversions, or its `/es/` twin in Spanish. `?
 
 ## Changelog
 
+- 1.0.2: In Spanish, percent error is now error porcentual, the same words as the Spanish lesson (it said porcentaje de error).
 - 1.0.1: In the error run with the air bubble, the calculation step says the pressure and molar volume are apparent values (the steps treat all the dry gas as hydrogen), and Copy my data labels the pressure as the dry gas assumed to be all hydrogen. English and Mexican Spanish.
 - 1.0.0: First version. Seeded magnesium mass, temperature, barometer and volume; the tube close-up; four calculation checks with feedback for each common mistake; the optional air bubble error; percent error; Copy my data; the Lab check (MVLC); English and Mexican Spanish.

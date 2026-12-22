@@ -1,6 +1,6 @@
 # Percent Error and Percent Change Practice
 
-Version: 1.2.0
+Version: 1.2.1
 
 Generated practice for the Quantitative Skills lesson [Percent Error and Percent Change](https://zornscience.org/science/quantitative-skills/ratios-and-percents/percent-error-and-percent-change/). Every set has new numbers. Three skills: percent error, percent change, and setups and signs. A skill gives 8 questions; Mixed review gives 12, four of each. English: `/qs-percent-error-and-percent-change-practice/`. Mexican Spanish: `/qs-percent-error-and-percent-change-practice/?lang=es`.
 
@@ -37,9 +37,11 @@ Specific feedback for the lesson's warnings:
 
 ## Interface and Spanish
 
-Runs on the shared question-set engine (`../shared/zsa-practice.js`) with the generated-bank options described in `../shared/README.md`. Native controls only: the skill cards (radio buttons), answer radio buttons, one text field and buttons, so Tab, arrow keys, Enter and Space work as usual; question and results headings take focus, feedback is announced, and the language links and dialogs follow the shared header. Spanish follows the Style Kit glossary: porcentaje de error for percent error (the live lesson says error porcentual; its title, Error porcentual y cambio porcentual, is kept where the lesson is named), cambio porcentual, valor aceptado, valor medido, valor absoluto, nuevo, original, aumento, disminución. New wording is in `../SPANISH_TERMS.md`.
+Runs on the shared question-set engine (`../shared/zsa-practice.js`) with the generated-bank options described in `../shared/README.md`. Native controls only: the skill cards (radio buttons), answer radio buttons, one text field and buttons, so Tab, arrow keys, Enter and Space work as usual; question and results headings take focus, feedback is announced, and the language links and dialogs follow the shared header. Spanish follows the Style Kit glossary: error porcentual for percent error (the same term as the live lesson), cambio porcentual, valor aceptado, valor medido, valor absoluto, nuevo, original, aumento, disminución. New wording is in `../SPANISH_TERMS.md`.
 
 ## Changelog
+
+1.2.1: In Spanish, percent error is now error porcentual, the same words as the Spanish lesson (it said porcentaje de error).
 
 1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the skill bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
