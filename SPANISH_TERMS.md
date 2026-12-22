@@ -4772,6 +4772,31 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
+## Gel Electrophoresis and Restriction Mapping Lab (gel-electrophoresis-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in gel-electrophoresis-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: escalera de ADN (marcador de peso molecular), solución amortiguadora (never buffer or tampón), repeticiones en tándem, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 6.8 of AP® Biology was read and its words come first. In Spanish the ladder lane is labeled M (marcador) instead of L.
+
+Source check (December 22, 2026): Universidad de Guanajuato (UGTO) and Universidad de Puerto Rico en Mayagüez (UPRM) electrophoresis practices; LibreTexts Español, Analizando ADN; Universidad Nacional de Cuyo (UNCuyo) and a Xunta de Galicia school guide; a nesper94 electrophoresis guide and a Pontificia Universidad Católica del Perú (PUCP) thesis; Thermo Fisher Scientific México application pages; a Benemérita Universidad Autónoma de Puebla (BUAP) thesis; the Universidad de Granada genetics practice manual; the NHGRI Spanish glossary on genome.gov; Science in School (EIROforum) in Spanish; Dialnet articles on DNA fingerprinting; a Cold Spring Harbor Laboratory (DNA Learning Center) practice in Puerto Rican Spanish; a Panamanian forensic genetics article. espanol.libretexts.org could not be opened from the build machine, so its wording was taken from search results only. Items marked "limited check" rest on plain wording or one kind of source. Mexican pages were preferred; where none was found, the term most of the Spanish-language sources agreed on was used.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Gel Electrophoresis and Restriction Mapping Lab (title) | Laboratorio de electroforesis en gel y mapas de restricción | Style Kit section 5 title pattern; glossary (electroforesis en gel) | |
+| well (in the gel) | pozo | UGTO, UPRM, LibreTexts Español (Analizando ADN). Differed: pocillo (UNCuyo, Xunta de Galicia guide) | |
+| loading dye | colorante de carga | UGTO wording (colorante); plain wording. Differed: buffer de carga (UPRM), tampón de carga (Xunta de Galicia); buffer and tampón are avoided because the glossary uses solución amortiguadora | limited check |
+| power supply | fuente de poder | nesper94 guide, PUCP thesis, UGTO. Differed: fuente de corriente (UNCuyo), fuente de alimentación (Spain) | |
+| gel box | cámara de electroforesis | UGTO (cámara horizontal de electroforesis) | |
+| black lead; red lead | cable negro; cable rojo | Plain wording | limited check |
+| standard curve | curva estándar | Plain wording used in Mexican lab manuals for a curve made from standards. Differed: curva de calibración (Thermo Fisher México). Curva estándar was kept because the lab builds the curve from a ladder of standards, but this choice is weakly sourced | limited check |
+| restriction map; double digest | mapa de restricción; digestión doble | Universidad de Granada genetics manual | |
+| DNA fingerprint | huella genética | NHGRI Spanish glossary, Science in School in Spanish, Dialnet articles. Differed: huella de ADN (some news sources) | |
+| suspect; crime scene | sospechoso; escena del crimen | NHGRI glossary, CSHL Puerto Rico practice, Science in School in Spanish | |
+| tandem repeats | repeticiones en tándem | Style Kit glossary, NHGRI glossary, Panamanian forensic article | |
+| bp (base pairs) | pb (pares de bases) | Thermo Fisher México, BUAP thesis | |
+| stain the gel; stained gel | tiñe el gel; gel teñido | nesper94 guide (colorante de ADN), UGTO | |
+| log scale | escala logarítmica | Plain mathematical wording | |
+| lane | carril | UGTO, UPRM | |
+| Plasmid X; Sample A; Suspect 1 | Plásmido X; Muestra A; Sospechoso 1 | Plain wording, as with Planeta X and Carrito X in the physics labs | |
+
 ## Water Potential and Transpiration Lab (water-potential-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in water-potential-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: vaso de precipitados, balanza, portaobjetos, campo visual (as in the Virtual Microscope lab), microscopio, sacarosa, solución (never disolución for a solution), unidad fórmula, células guardianas, xilema, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 2.7 of AP® Biology was read and its words come first: potencial hídrico, potencial osmótico for ΨS, potencial de presión for ΨP, bares, constante de ionización, turgente and plasmólisis; transpiración and estomas as in the live Unit 2 and Unit 8 lessons.
