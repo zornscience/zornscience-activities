@@ -162,20 +162,20 @@
     svg("circle", {cx: 3, cy: 3, r: 1.4, fill: "#334155"}, dots);
     svg("rect", {x: 0, y: 0, width: 640, height: 350, fill: "#f8fafc"}, pic);
     // The power supply: positive terminal on the left, negative on the right
-    svg("rect", {x: 250, y: 12, width: 140, height: 66, rx: 8, fill: "#0f2540"}, pic);
+    svg("rect", {x: 204, y: 12, width: 232, height: 66, rx: 8, fill: "#0f2540"}, pic);
     svg("text", {x: 320, y: 38, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#f8fafc", "aria-hidden": "true"}, pic, t("DC power supply"));
     svg("text", {x: 320, y: 64, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#86efac", "aria-hidden": "true"}, pic, setting.current + " A");
-    svg("circle", {cx: 250, cy: 45, r: 11, fill: "#ffffff", stroke: "#0f2540", "stroke-width": 2}, pic);
-    svg("text", {x: 250, y: 51, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, "+");
-    svg("circle", {cx: 390, cy: 45, r: 11, fill: "#ffffff", stroke: "#0f2540", "stroke-width": 2}, pic);
-    svg("text", {x: 390, y: 51, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, "−");
+    svg("circle", {cx: 204, cy: 45, r: 11, fill: "#ffffff", stroke: "#0f2540", "stroke-width": 2}, pic);
+    svg("text", {x: 204, y: 51, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, "+");
+    svg("circle", {cx: 436, cy: 45, r: 11, fill: "#ffffff", stroke: "#0f2540", "stroke-width": 2}, pic);
+    svg("text", {x: 436, y: 51, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, "−");
     // The wires: one path through both cells
     const wire = {fill: "none", stroke: "#334155", "stroke-width": 3};
-    svg("path", Object.assign({d: "M239 45 H90 V122"}, wire), pic);
+    svg("path", Object.assign({d: "M193 45 H90 V122"}, wire), pic);
     svg("path", Object.assign({d: "M230 122 V102 H410 V122"}, wire), pic);
-    svg("path", Object.assign({d: "M401 45 H550 V122"}, wire), pic);
+    svg("path", Object.assign({d: "M447 45 H550 V122"}, wire), pic);
     // Electron flow arrows, each with e⁻
-    [[170, 45, 1], [320, 102, -1], [470, 45, 1]].forEach(([x, y, dir]) => {
+    [[140, 45, 1], [320, 102, -1], [500, 45, 1]].forEach(([x, y, dir]) => {
       svg("path", {d: `M${x - 9 * dir} ${y - 6} L${x + 7 * dir} ${y} L${x - 9 * dir} ${y + 6} Z`, fill: "#1d4ed8"}, pic);
       svgText({x, y: y - 10, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#1d4ed8", "aria-hidden": "true"}, pic, "e⁻");
     });
