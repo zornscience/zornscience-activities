@@ -55,7 +55,7 @@ test("nuclear stability: buttons change the nucleus, the element and the label",
 });
 
 test("nuclear stability: all six challenges, with feedback, a hint and Show me", async ({page}) => {
-  await page.goto("/nuclear-stability/");
+  await page.goto("/nuclear-stability/?mode=challenges");
   await $(page, "check").click();
   await expect($(page, "feedback")).toContainText("Carbon has 6 protons");
   await $(page, "hint").click();
@@ -83,7 +83,7 @@ test("nuclear stability: all six challenges, with feedback, a hint and Show me",
 });
 
 test("nuclear stability es: Spanish labels, names and messages", async ({page}) => {
-  await page.goto("/nuclear-stability/?lang=es");
+  await page.goto("/nuclear-stability/?lang=es&mode=challenges");
   await expect(page).toHaveTitle("Modelo de estabilidad nuclear | ZornScience");
   await expect($(page, "name")).toHaveText("Hidrógeno-1");
   await expect($(page, "badge")).toHaveText("Estable");
@@ -114,4 +114,40 @@ test("nuclear stability: no sideways scroll from 320 to 1920 px", async ({page})
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), width + lang).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test("nuclear stability: drag a ball into the nucleus, tap a ball, drag a particle out, and switch to Challenges", async ({page}) => {
+  await page.goto("/nuclear-stability/");
+  await expect(page.locator(".zsa-ns-tasks")).toBeHidden();
+  const nucleus = await $(page, "nucleus").boundingBox();
+  const centre = {x: nucleus.x + nucleus.width / 2, y: nucleus.y + nucleus.height / 2};
+  const neutronBall = await page.locator("#zsa-ns-neutrons-label .zsa-ns-key").boundingBox();
+  await page.mouse.move(neutronBall.x + 20, neutronBall.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(centre.x, centre.y, {steps: 8});
+  await page.mouse.up();
+  await expect($(page, "neutrons")).toHaveValue("1");
+  // A drop outside the nucleus adds nothing.
+  await page.mouse.move(neutronBall.x + 20, neutronBall.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(centre.x, nucleus.y - 120, {steps: 8});
+  await page.mouse.up();
+  await expect($(page, "neutrons")).toHaveValue("1");
+  // A tap adds one.
+  const protonBall = await page.locator("#zsa-ns-protons-label .zsa-ns-key").boundingBox();
+  await page.mouse.click(protonBall.x + 20, protonBall.y + 20);
+  await expect($(page, "protons")).toHaveValue("2");
+  await expect($(page, "name")).toHaveText("Helium-3");
+  // A particle dragged out of the nucleus is removed.
+  const ball = await $(page, "nucleus").locator("circle.zsa-ns-neutron").first().boundingBox();
+  await page.mouse.move(ball.x + ball.width / 2, ball.y + ball.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(centre.x, nucleus.y - 150, {steps: 8});
+  await page.mouse.up();
+  await expect($(page, "neutrons")).toHaveValue("0");
+  await page.locator("#zsa-ns-mode-challenges").click();
+  await expect(page.locator(".zsa-ns-tasks")).toBeVisible();
+  await expect(page.locator("#zsa-ns-mode-challenges")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#zsa-ns-mode-explore").click();
+  await expect(page.locator(".zsa-ns-tasks")).toBeHidden();
 });

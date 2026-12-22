@@ -181,7 +181,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Nuclear Stability Model");
     expect(d.activity.id).toBe(43);
-    expect(d.version).toBe("1.1");
+    expect(d.version).toBe("1.2");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({ratio: 1, band: 0, beta: 0, positron: 1, chain: 1});
     expect(d.show).toBe(1);
     // The lab's own Start over still works after the Lab check.
@@ -252,7 +252,7 @@ test("each wrong choice has its own feedback, Start over clears the answers, and
 });
 
 test("Set up the lab leaves the challenges, their progress and their feedback alone", async ({page}) => {
-  await open(page, "?check=1");
+  await open(page, "?check=1&mode=challenges");
   // Challenge 1 done, and one wrong check on challenge 2.
   await page.locator("#zsa-ns-protons").fill("6"); await page.locator("#zsa-ns-protons").dispatchEvent("change");
   await page.locator("#zsa-ns-neutrons").fill("6"); await page.locator("#zsa-ns-neutrons").dispatchEvent("change");
