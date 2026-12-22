@@ -3,7 +3,7 @@
   // Every student-facing string in English with its Mexican Spanish (tú). shared/zsa-i18n.js looks text up by its
   // English, so the English here must equal the text in index.html, lab.js and the Lab check exactly (a unit test
   // checks both ways). Terms follow the Style Kit glossary and the live Spanish lessons of Biology Unit 1 (Materia y
-  // energía en los ecosistemas: Pirámides de energía; Productores, consumidores y redes alimenticias) and Unit 3
+  // energía en los ecosistemas: Pirámides de energía; Productores, consumidores y redes tróficas) and Unit 3
   // (Depredadores, presas y especies clave): nivel trófico, productor, consumidor primario, secundario y terciario,
   // pirámide de energía, regla del 10 por ciento, cadena alimenticia, respiración celular, cascada trófica, especie
   // clave, nutrias marinas, erizos de mar, kelp, estrellas de mar, mejillones, costa rocosa. New terms (año de sequía,

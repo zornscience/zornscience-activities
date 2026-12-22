@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Learning Resource
  * Description: Adds LearningResource structured data (author tied to the About page Person, optional reviewed date) to lesson pages, unit overview pages, and lab pages, plus a small "By Nick Zorn" byline under the title of lesson pages that links to About.
- * Version: 1.3.4
+ * Version: 1.3.5
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LR_VERSION', '1.3.4' );
+define( 'ZS_LR_VERSION', '1.3.5' );
 
 /* -------------------------------------------------------------------------
  * Fixed identifiers. The Person @id must match the Person on the About page.
@@ -38,6 +38,7 @@ function zs_lr_courses() {
 		'quantitative-skills' => 'Quantitative Skills',
 		'biology'             => 'Biology',
 		'physics-1'           => 'Physics 1',
+		'college-biology'     => 'College Biology',
 	);
 }
 
@@ -46,14 +47,14 @@ function zs_lr_courses() {
  * pages in an SEO title or description test: change one thing per page at a
  * time. Matched on the last part of the page path, so the Spanish twins are
  * skipped too. Remove a slug here (or use the zs_lr_skip_slugs filter) when
- * its test is finished.
+ * its test is finished. The running tests are in the Registry tab of the
+ * ZornScience GSC Tracker sheet.
  * ---------------------------------------------------------------------- */
 function zs_lr_skip_slugs() {
 	return apply_filters(
 		'zs_lr_skip_slugs',
 		array(
 			'net-force',
-			'friction-and-thermal-energy',
 			'models-of-the-atom',
 		)
 	);
@@ -66,7 +67,7 @@ function zs_lr_skip_slugs() {
  * Unit pages:   /science/{course}/{unit}/             (3 parts)
  * Lessons:      /science/{course}/{unit}/{lesson}/    (4 parts)
  * Physical lab: /teaching/physical-labs/{lab}/
- * Virtual labs: /teaching/virtual-labs/{chemistry|physics}/
+ * Virtual labs: /teaching/virtual-labs/{chemistry|physics|biology}/
  * Spanish twins live under /es/ and get the same treatment.
  * ---------------------------------------------------------------------- */
 function zs_lr_context_for_path( $path ) {
@@ -117,11 +118,16 @@ function zs_lr_context_for_path( $path ) {
 			'byline' => false,
 		);
 	}
-	if ( 'teaching' === $segs[0] && 'virtual-labs' === $segs[1] && in_array( $segs[2], array( 'chemistry', 'physics' ), true ) ) {
+	$virtual_labs = array(
+		'chemistry' => 'Chemistry',
+		'physics'   => 'Physics',
+		'biology'   => 'Biology',
+	);
+	if ( 'teaching' === $segs[0] && 'virtual-labs' === $segs[1] && isset( $virtual_labs[ $segs[2] ] ) ) {
 		return array(
 			'kind'   => 'virtual-labs',
 			'lang'   => $lang,
-			'course' => 'chemistry' === $segs[2] ? 'Chemistry' : 'Physics',
+			'course' => $virtual_labs[ $segs[2] ],
 			'byline' => false,
 		);
 	}
