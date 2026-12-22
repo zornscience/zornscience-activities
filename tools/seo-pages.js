@@ -189,7 +189,7 @@ module.exports = {
   },
   "flame-test-lab": {
     en: "Explore the flame colors of eight metal salts and a mystery sample in the ZornScience virtual flame test lab, then identify the unknown metal.",
-    es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de llama e identifica el metal."
+    es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de la llama e identifica el metal."
   },
   "free-energy-lab": {
     en: "Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.",
@@ -206,6 +206,10 @@ module.exports = {
   "torque-rotation-lab": {
     en: "Balance a meter stick, spin a rotor with a falling mass and race rolling objects to test torque, τ = Iα and rolling energy in this Physics virtual lab.",
     es: "Equilibra una regla de un metro, gira un rotor con una masa que cae y haz rodar objetos para probar torca, τ = Iα y energía al rodar."
+  },
+  "angular-momentum-lab": {
+    en: "Spin a wheel with a measured pull, pull masses in on a turntable and drop rings on it to test angular impulse and momentum in this Physics virtual lab.",
+    es: "Haz girar una rueda con un jalón medido, acerca masas al eje de una tornamesa y deja caer anillos sobre ella para probar el impulso y el momento angular."
   },
   "circular-gravity-lab": {
     en: "Whirl a puck on an air table, send a cart around a loop and time a satellite to test centripetal force and gravity in this Physics virtual lab.",
@@ -272,8 +276,8 @@ module.exports = {
     es: "Elige práctica de síntesis, descomposición, sustitución simple o sustitución doble, y luego predice los productos y balancea las ecuaciones."
   },
   "kinetics-lab": {
-    en: "Watch particles collide in a box. Change temperature, concentration and activation energy, add a catalyst, and see the reaction rate respond.",
-    es: "Observa cómo chocan las partículas en una caja. Cambia la temperatura, la concentración y la energía de activación, agrega un catalizador y ve la velocidad."
+    en: "Watch particles collide in a box. Change temperature, concentration, surface area, pressure or activation energy, add a catalyst, and see the rate respond.",
+    es: "Observa cómo chocan las partículas. Cambia la temperatura, la concentración, el área superficial o la presión, agrega un catalizador y ve la velocidad."
   },
   "initial-rates-lab": {
     en: "Plan initial-rate trials that tell two rate laws apart, then find reaction orders and the rate constant k with units in this Chemistry virtual lab.",

@@ -231,7 +231,7 @@
   "ΔH = PEproducts − PEreactants; Ea = PEpeak − PEreactants": "ΔH = PEproductos − PEreactivos; Ea = PEpico − PEreactivos",
   "ΔH = Σ(bonds broken) − Σ(bonds formed)": "ΔH = Σ(enlaces rotos) − Σ(enlaces formados)",
   "ΔH°rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants)": "ΔH°rxn = ΣnΔH°f(productos) − ΣnΔH°f(reactivos)",
-  "Reaction pathway": "Trayectoria de la reacción",
+  "Reaction pathway": "Camino de reacción",
   "Run reaction": "Iniciar reacción",
   "Reaction progress (%)": "Avance de la reacción (%)",
   "Reactants: bonds intact.": "Reactivos: enlaces intactos.",

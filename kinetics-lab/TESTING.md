@@ -1,7 +1,13 @@
 # Verification record
-Version: 1.2.2
-Date: 2026-11-30
+Version: 1.3.0
+Date: 2026-12-22
 Reviewer: Claude (built and tested 1.0.0)
+
+## Surface area and gas pressure (1.3.0)
+
+- `node --test tests/unit/kinetics-lab.test.js`: at half the volume the same 50 A and 50 B stay inside the piston at the same temperature, [A] is 1.00 M, collisions rise 1.9 to 2.6 times and the share over Ea is within 20% of e^(−Ea/RT); a solid of 10, 50, 85 or 100 A keeps every particle in each form, without overlaps, and the exposed sides counted on the placed particles match the number the page uses; smaller pieces collide more often; the share over Ea on the solid is within 15% of e^(−Ea/RT); A stays in place until it reacts, the moving particles stay at the set temperature, and one large piece takes more than twice as long as small pieces to lose half of A; the text and the CSV.
+- A seeded default run gives the same positions, collisions and successes as version 1.2.2 (compared once, run by run, against the 1.2.2 `sim.js`).
+- `npx playwright test tests/e2e/kinetics-lab.spec.js`: the menu and the slider by keyboard in English and Spanish, new runs kept on the graph, the [B] names, the questions, the deep links, and layout and axe-core with a solid in a squeezed box.
 
 ## Lab check (1.2.0)
 
