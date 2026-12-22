@@ -4797,6 +4797,32 @@ Source check (December 22, 2026): Universidad Nacional de Colombia (Revista Colo
 | deer; herd | venados; manada | Live lesson 8.4 | |
 | Island A; Island deer | Isla A; Venados de la isla | Plain wording, as with Planeta X and Plásmido X | |
 
+## Chi-Square Genetics Lab (chi-square-genetics-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in chi-square-genetics-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: chi cuadrada, grados de libertad, valor crítico, no se rechaza la hipótesis nula, cruza dihíbrida, cruza de prueba, genes ligados, frecuencia de recombinación, unidad de mapa, tipos parentales, descendientes, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 and 5.4 of AP® Biology were read and their words come first: se distribuyen de forma independiente, entrecruzamiento, descendientes recombinantes, mapas de genes, progenitores, cuadro de Punnett, 9:3:3:1. Alas vestigiales and alas normales are the Fruit Fly Genetics Lab's words, and entrecruzamiento is also the Meiosis Lab's. Gene symbols (b, vg, cn, pr, R, Su) and alleles (b+, vg+) stay as written.
+
+Source check (December 22, 2026): INIFAP (Revista Mexicana de Ciencias Agrícolas: mazorca, grano, grano rugoso, maíz dulce); Revista Fitotecnia Mexicana (mazorca, grano, maíz dulce); Universidad de Guadalajara (maíz dulce); Universidad de Oviedo genetics exams and its fruit fly practical (grano liso y rugoso, ojos cinabrio, cuerpo negro); Universidade de São Paulo Spanish practical (cuerpo negro, cuerpo gris); UNAM CCH practice on mutations, Universidad Nacional de Colombia and a Redalyc study (tipo silvestre); Universidad de Granada genetics notes and Oviedo (doble entrecruzamiento).
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Chi-Square Genetics Lab (title) | Laboratorio de genética y chi cuadrada | Style Kit section 5 title pattern; Style Kit glossary (chi cuadrada) | |
+| ear of corn; kernel | mazorca; grano | INIFAP, Revista Fitotecnia Mexicana, Oviedo exams. Differed: elote (the fresh ear as food in Mexico), semilla (botany) | |
+| purple; yellow (kernels) | morado; amarillo | Plain wording; Oviedo exams (granos morados y amarillos). Differed: púrpura for kernels in some translated handouts | |
+| smooth; wrinkled (kernels) | liso; rugoso | INIFAP (grano rugoso), Oviedo exams, Mendel's peas in Spanish textbooks (liso y rugoso). Differed: arrugado (Spain and some handouts) | |
+| sweet corn | maíz dulce | INIFAP, Revista Fitotecnia Mexicana, Universidad de Guadalajara | |
+| gray body; black body | cuerpo gris; cuerpo negro | USP Spanish practical, Oviedo practical, plain wording | |
+| cinnabar eyes | ojos cinabrio | Universidad de Oviedo fruit fly practical. Differed: ojos color cinabrio (longer form, same word) | limited check |
+| purple eyes | ojos púrpura | Plain wording, matching púrpura for the pr mutant in Spanish genetics problem sets | limited check |
+| wild type | tipo silvestre | UNAM CCH practice, Universidad Nacional de Colombia, Redalyc. For the worksheets; the page writes b+ and vg+ | |
+| double crossover | doble entrecruzamiento (the viewer button says Dos entrecruzamientos) | Universidad de Granada, Universidad de Oviedo | |
+| crossover viewer | visor de entrecruzamientos | Plain wording built from entrecruzamiento (lesson 5.4, Meiosis Lab) | limited check |
+| vial (of flies) | frasco | Oviedo fruit fly practical and Mexican school lab handouts (frascos de cultivo). Differed: vial (catalog word), tubo | |
+| egg (from the F1 mother) | óvulo | Standard genetics usage in Spanish textbooks; espermatozoide for sperm | |
+| map units | unidades de mapa | Style Kit glossary (unidad de mapa, centimorgan); the lab does not use centimorgan | |
+| self-pollinated | se autopolinizó | Style Kit glossary (autopolinización, Hardy-Weinberg Lab) | |
+| tally | conteo | Hardy-Weinberg Lab (conteo) | |
+| dish (for sorted flies) | caja de Petri | Standard lab wording | |
+
 ## Gel Electrophoresis and Restriction Mapping Lab (gel-electrophoresis-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in gel-electrophoresis-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electroforesis en gel, escalera de ADN (marcador de peso molecular), solución amortiguadora (never buffer or tampón), enzima de restricción, plásmido, repeticiones cortas en tándem, perfil de ADN (the glossary's word for a DNA profile, used for the DNA fingerprint), escala logarítmica, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 6.8 of AP® Biology was read and its words come first (pozos for the wells, carga negativa por los fosfatos). In Spanish the ladder lane is labeled M (marcador) instead of L.

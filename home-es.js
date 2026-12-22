@@ -72,6 +72,8 @@
   "Biotechnology": "Biotecnología",
   "Population Growth Lab": "Laboratorio de crecimiento de poblaciones",
   "Grow duckweed and yeast, count cells on a hemocytometer, follow a deer herd to its carrying capacity and sort the causes of death that hold it there.": "Haz crecer lenteja de agua y levadura, cuenta células en un hemocitómetro, sigue a una manada de venados hasta su capacidad de carga y clasifica las causas de muerte que la mantienen ahí.",
+  "Chi-Square Genetics Lab": "Laboratorio de genética y chi cuadrada",
+  "Count an ear of corn to test 9:3:3:1 with chi-square, sort fruit fly test crosses to find linked genes and map three genes on a chromosome.": "Cuenta una mazorca para poner a prueba 9:3:3:1 con chi cuadrada, clasifica cruzas de prueba de moscas de la fruta para encontrar genes ligados y haz el mapa de tres genes en un cromosoma.",
   "Gel Electrophoresis and Restriction Mapping Lab": "Laboratorio de electroforesis en gel y mapas de restricción",
   "Run DNA through a gel, size fragments with a ladder and a standard curve, map a plasmid's restriction sites and match crime scene DNA to a suspect.": "Corre ADN en un gel, mide el tamaño de fragmentos con una escalera y una curva estándar, haz el mapa de los sitios de restricción de un plásmido y compara el ADN de una escena del crimen con el de un sospechoso.",
   "Weigh dialysis bags in sucrose and salt, count plasmolyzed onion cells, time a transpiring shoot with a fan, a lamp or a plastic bag and count stomata on both sides of a leaf.": "Pesa bolsas de diálisis en sacarosa y sal, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama con un ventilador, una lámpara o una bolsa de plástico y cuenta los estomas de las dos caras de una hoja.",
