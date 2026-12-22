@@ -25,7 +25,7 @@ async function problem(page) {
   var given = await page.locator("#zsa-sc-given").textContent();
   return M.makeProblem(type, index, Number(given.split(" ")[0]));
 }
-function spoken(f) { return f.n + " " + f.nu + " per " + f.d + " " + f.du; }
+function spoken(f) { return M.shown(f.n, f.nu) + " " + f.nu + " per " + M.shown(f.d, f.du) + " " + f.du; }
 // A bank button is named by its factor in words, then "Add factor" (or "In your setup" once it is used).
 function addButton(page, f) { return page.getByRole("button", {name: new RegExp("^" + spoken(f).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ", (Add factor|In your setup)$")}); }
 function setup(page) { return page.getByRole("list", {name: "Your setup"}); }
@@ -61,7 +61,7 @@ test("default problem: grams to grams, three steps, everything correct, solved o
   await expect(page.locator("#zsa-sc-equation")).toHaveText(p.r.equation);
   await expect(page.getByRole("heading", {level: 2, name: M.question(p)})).toBeVisible();
   await expect(page.locator("#zsa-sc-route")).toHaveText("Grams → Moles → Moles → Grams");
-  await expect(page.locator("#zsa-sc-masses")).toContainText(p.r.mf + " g/mol");
+  await expect(page.locator("#zsa-sc-masses")).toContainText(p.r.mf.toFixed(2) + " g/mol");
   await expect(page.getByRole("group", {name: "Choose a conversion factor"}).getByRole("button")).toHaveCount(8);
   await expect(feedback(page)).toBeHidden();
 
@@ -134,7 +134,7 @@ test("wrong factors: unit mismatch, wrong molar mass and wrong mole ratio, marke
   await expect(setup(page)).toContainText("Factor 1: " + spoken(M.factor(p, "mass-in-reverse")) + ". Does not fit.");
   await page.getByRole("button", {name: "Remove factor 1"}).click();
   await add(page, p, "bad-mass");
-  await expect(feedback(page)).toHaveText("Check the molar mass: N₂ has a molar mass of 28.014 g/mol. Units can cancel even when a number is wrong.");
+  await expect(feedback(page)).toHaveText("Check the molar mass: N₂ has a molar mass of 28.02 g/mol. Units can cancel even when a number is wrong.");
   await page.getByRole("button", {name: "Remove factor 1"}).click();
   await add(page, p, "mass-in");
   await add(page, p, "bad-ratio");
@@ -312,10 +312,10 @@ test("hints: guided only; a second hint names the next factor; a wrong setup get
   await go(page, "?reaction=h2o", 8);
   var p = await problem(page), hint = page.getByRole("button", {name: "Need a hint?"}), box = page.locator("#zsa-sc-hintbox");
   await hint.click();
-  await expect(box).toHaveText("Start with grams of H₂. Use its molar mass (2.016 g/mol), with grams in the denominator.");
+  await expect(box).toHaveText("Start with grams of H₂. Use its molar mass (2.02 g/mol), with grams in the denominator.");
   await expect(hint).toBeFocused();
   await hint.click();
-  await expect(box).toHaveText("Start with grams of H₂. Use its molar mass (2.016 g/mol), with grams in the denominator. The next factor is 1 mol H₂ / 2.016 g H₂.");
+  await expect(box).toHaveText("Start with grams of H₂. Use its molar mass (2.02 g/mol), with grams in the denominator. The next factor is 1 mol H₂ / 2.02 g H₂.");
   await expect(live(page)).toHaveText(/^Hint: /);
   await add(page, p, "mass-in");
   await expect(box).toBeHidden();

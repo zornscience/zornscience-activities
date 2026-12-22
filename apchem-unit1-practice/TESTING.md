@@ -1,6 +1,6 @@
 # AP Chemistry Unit 1 Practice checks
 
-Version: 1.2.1
+Version: 1.2.2
 
 ## Original release automated checks (1.0.0)
 
@@ -10,11 +10,11 @@ Verified: all 7 activity unit checks, 6 repository static checks, and 8 activity
 
 ## Numeric answer audit
 
-All questions were worked before their answers were authored. Atomic masses are H 1.01, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.31, Al 26.98, S 32.06, Cl 35.45, K 39.10, Ca 40.08, and Fe 55.85, in g/mol. Avogadro constant used: 6.022 × 10<sup>23</sup> mol<sup>−1</sup>. Given model isotope masses supersede standard average atomic masses.
+All questions were worked before their answers were authored. Atomic masses are H 1.008, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.31, Al 26.98, S 32.06, Cl 35.45, K 39.10, Ca 40.08, and Fe 55.85, in g/mol. Avogadro constant used: 6.022 × 10<sup>23</sup> mol<sup>−1</sup>. Given model isotope masses supersede standard average atomic masses.
 
 Question | Calculation or count | Final answer
 --- | --- | ---
-1.1-1 | 18.02 / (2 × 1.01 + 16.00) | 1.000 mol
+1.1-1 | 18.02 / 18.02, from 2 × 1.008 + 16.00 | 1.000 mol
 1.1-2 | 0.250 × (12.01 + 2 × 16.00) | 11.0 g
 1.1-3 | 0.125 × 6.022 × 10<sup>23</sup> × 2 | 1.51 × 10<sup>23</sup> atoms
 1.2-1 | 62.00 × 0.700 + 64.00 × 0.300 | 62.60 u
@@ -40,7 +40,7 @@ Question | Calculation or count | Final answer
 
 Question | Correct result and reasoning
 --- | ---
-1.1-4 | CH<sub>4</sub>, smallest molar mass (16.05 g/mol), most molecules per gram
+1.1-4 | CH<sub>4</sub>, smallest molar mass (16.04 g/mol), most molecules per gram
 1.1-5 | 40.08 + 2(14.01) + 6(16.00) = 164.10 g/mol
 1.1-6 | Two chloride ions per formula unit, so 2.00 mol
 1.2-4 | Same element and charge: isotope masses differ by neutron counts

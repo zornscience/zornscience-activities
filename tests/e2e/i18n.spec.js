@@ -248,22 +248,22 @@ for (const [slug, title] of Object.entries(activities)) {
       await expect(page.locator("#zsa-sc-question")).toHaveText(/^¿Cuántos gramos de NH₃ se forman a partir de \d+\.?\d* g N₂\?$/);
       await expect(page.locator("#zsa-sc-context")).toHaveText("El nitrógeno reacciona con hidrógeno en exceso.");
       // A wrong factor, then the correct three-step setup, with guided feedback after each step.
-      await page.getByRole("button", {name:/^28\.014 g N₂ por 1 mol N₂, Agregar factor$/}).click();
+      await page.getByRole("button", {name:/^28\.02 g N₂ por 1 mol N₂, Agregar factor$/}).click();
       await expect(page.locator("#zsa-sc-feedback")).toHaveText("Tienes g N₂. Pon g N₂ en el denominador del siguiente factor para que se cancele.");
       await noEnglish(page);
       await page.locator("#zsa-sc-clear").click();
       await page.locator("#zsa-sc-hint").click();
-      await expect(page.locator("#zsa-sc-hintbox")).toHaveText("Comienza con los gramos de N₂. Usa su masa molar (28.014 g/mol), con los gramos en el denominador.");
+      await expect(page.locator("#zsa-sc-hintbox")).toHaveText("Comienza con los gramos de N₂. Usa su masa molar (28.02 g/mol), con los gramos en el denominador.");
       await page.locator("#zsa-sc-hint").click();
-      await expect(page.locator("#zsa-sc-hintbox")).toHaveText(/ El siguiente factor es 1 mol N₂ \/ 28\.014 g N₂\.$/);
-      for (const name of [/^1 mol N₂ por 28\.014 g N₂, /, /^2 mol NH₃ por 1 mol N₂, /, /^17\.031 g NH₃ por 1 mol NH₃, /]) await page.getByRole("button", {name}).click();
+      await expect(page.locator("#zsa-sc-hintbox")).toHaveText(/ El siguiente factor es 1 mol N₂ \/ 28\.02 g N₂\.$/);
+      for (const name of [/^1 mol N₂ por 28\.02 g N₂, /, /^2 mol NH₃ por 1 mol N₂, /, /^17\.04 g NH₃ por 1 mol NH₃, /]) await page.getByRole("button", {name}).click();
       await expect(page.locator("#zsa-sc-feedback")).toHaveText("Tus unidades y factores de conversión son correctos.");
-      await expect(page.locator("#zsa-sc-chain")).toContainText("Factor 3: 17.031 g NH₃ por 1 mol NH₃. Encaja: mol NH₃ se cancela.");
+      await expect(page.locator("#zsa-sc-chain")).toContainText("Factor 3: 17.04 g NH₃ por 1 mol NH₃. Encaja: mol NH₃ se cancela.");
       await page.locator("#zsa-sc-input").fill("1");
       await page.locator("#zsa-sc-check").click();
       await expect(page.locator("#zsa-sc-result")).toHaveText(/^Vuelve a calcular/);
       const value = Number((await page.locator("#zsa-sc-given").textContent()).split(" ")[0]);
-      await page.locator("#zsa-sc-input").fill((value / 28.014 * 2 * 17.031).toPrecision(3));
+      await page.locator("#zsa-sc-input").fill((value / 28.02 * 2 * 17.04).toPrecision(3));
       await page.locator("#zsa-sc-check").click();
       await expect(page.locator("#zsa-sc-result")).toHaveText(/^✓ ¡Correcto! .+ Problemas resueltos en esta sesión: 1\.$/);
       await expect(page.locator(".zsa-sc-solved")).toHaveText("Resueltos en esta sesión: 1");
