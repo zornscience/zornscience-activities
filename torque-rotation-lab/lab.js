@@ -504,10 +504,10 @@
     svg("path", {d: `M${S.cx + sr} ${S.spool}L${S.px} ${S.py - 11}`, stroke: "#f1f5f9", "stroke-width": 1.6}, pic);
     label(pic, S.cx + sr + 8, S.spool + 26, t("Spool, r = 3.0 cm"));
     const arm = svg("g", {"aria-hidden": "true"}, pic);
-    const armBack = svg("path", {d: "", stroke: "url(#zsa-tq-steel2)", "stroke-width": 6, "stroke-linecap": "round"}, arm);
+    const armBack = svg("path", {d: "", stroke: "#a3b1c6", "stroke-width": 6, "stroke-linecap": "round"}, arm);
     const hub = svg("g", {}, arm);
     svg("ellipse", {cx: S.cx, cy: S.cy, rx: 12, ry: 6, fill: "#cbd5e1", stroke: "#334155"}, hub);
-    const armFront = svg("path", {d: "", stroke: "url(#zsa-tq-steel2)", "stroke-width": 6, "stroke-linecap": "round"}, arm);
+    const armFront = svg("path", {d: "", stroke: "#a3b1c6", "stroke-width": 6, "stroke-linecap": "round"}, arm);
     function slideMass() {
       const m = svg("g", {}, arm);
       svg("ellipse", {cx: 0, cy: 8, rx: 15, ry: 5, fill: "#3b0764"}, m);
@@ -661,7 +661,7 @@
   // Drawn 760 by 480. The ramp is 1.50 m long, 300 px per meter along it, so its rise is 3 px per cm of height.
   // Four lanes run side by side, seen at a slant: the far lanes are drawn higher and to the right. The race plays at
   // real speed: each object moves s = ½at² with a = g(h ÷ L) ÷ (1 + β), then rolls 0.25 m on the flat into a soft stop.
-  const RP = {x0: 96, base: 356, ppm: 300, len: 1.5, flat: 0.25, dx: 14, dy: -44, floor: 372};
+  const RP = {x0: 140, base: 356, ppm: 300, len: 1.5, flat: 0.25, dx: 14, dy: -44, floor: 372};
   const LANES = ["x", "hoop", "cylinder", "sphere"]; // back to front
   const raceDone = () => !!(race && race.done && race.h === ramp.h);
   const rollsAt = h => RACERS.map(k => model.roll(run, k, h));
@@ -738,7 +738,7 @@
         svg("text", {x: 0, y: 5, "text-anchor": "middle", class: "zsa-tq-svgsmall", fill: "#ffffff"}, g, "X");
         svg("path", {d: `M0 ${-r + 1}V${-r + 5}`, stroke: "#ffffff", "stroke-width": 2}, g);
       }
-      svg("text", {x: p0[0] - 4, y: p0[1] - 8, "text-anchor": "end", class: "zsa-tq-svgtiny", fill: "#ede9fe", "aria-hidden": "true"}, pic, t(SHAPE_NAMES[key]));
+      svg("text", {x: p0[0] - r - 12, y: p0[1] - 8, "text-anchor": "end", class: "zsa-tq-svgtiny", fill: "#ede9fe", "aria-hidden": "true"}, pic, t(SHAPE_NAMES[key]));
       const badge = svg("g", {visibility: "hidden", "aria-hidden": "true"}, pic);
       svg("circle", {cx: p2[0] + 26, cy: p2[1] - 8, r: 11, fill: "#fbbf24", stroke: "#78350f"}, badge);
       const bt = svg("text", {x: p2[0] + 26, y: p2[1] - 3, "text-anchor": "middle", class: "zsa-tq-svgtiny", fill: "#1e1b2e"}, badge, "");
