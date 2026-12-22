@@ -26,7 +26,7 @@ async function go(page, query, opts) {
   await page.addInitScript(seedRandom, opts.seed === undefined ? 5 : opts.seed);
   if (opts.clock !== false) await fakeClock(page);
   await page.goto("/kinetics-lab/" + (query || ""));
-  await expect(page.getByRole("heading", {level: 1, name: "Kinetics and Collision Theory Sandbox"})).toBeVisible();
+  await expect(page.getByRole("heading", {level: 1, name: opts.heading || "Kinetics and Collision Theory Sandbox"})).toBeVisible();
 }
 function live(page) { return page.locator("#zsa-kn-live"); }
 async function heard(page, text) {
@@ -203,6 +203,29 @@ test("a new concentration starts a new run; earlier runs stay on the graph (up t
   await expect(page.locator("#zsa-kn-graph .zsa-kn-old")).toHaveCount(0);
   await heard(page, "Earlier runs cleared from the graph.");
   await expect(page.getByRole("button", {name: "New run"})).toBeFocused();
+});
+
+[
+  {lang: "English", query: "", running: /^Running\. Half of A had reacted at (\d+\.\d) s\.$/, paused: /^Paused\. Half of A had reacted at (\d+\.\d) s\.$/, start: "Running.", used: "Half of A used up at"},
+  {lang: "Spanish", query: "&lang=es", heading: "Simulador de cinética y teoría de colisiones", running: /^En marcha\. La mitad de A había reaccionado a los (\d+\.\d) s\.$/, paused: /^En pausa\. La mitad de A había reaccionado a los (\d+\.\d) s\.$/, start: "En marcha.", used: "La mitad de A se consumió a los"}
+].forEach(function (c) {
+  test("the line under the buttons gives the half time without touching a control, and keeps it after Pause (" + c.lang + ")", async ({page, problems}) => {
+    void problems;
+    await go(page, "?ea=2" + c.query, {heading: c.heading});
+    const status = page.locator("#zsa-kn-status"), top = () => page.locator("#zsa-kn-time-value").evaluate(el => Math.round(el.getBoundingClientRect().top + window.scrollY));
+    await expect(status).toHaveText(c.start);
+    const before = await top();
+    for (var i = 0; i < 60 && (await status.textContent()) === c.start; i++) await page.clock.runFor(500);
+    await expect(status).toHaveText(c.running);
+    const half = (await status.textContent()).match(c.running)[1];
+    expect(await top()).toBe(before);
+    await page.locator("#zsa-kn-play").click();
+    await expect(status).toHaveText(c.paused);
+    expect((await status.textContent()).match(c.paused)[1]).toBe(half);
+    await page.locator("#zsa-kn-new").click();
+    await expect(page.locator("#zsa-kn-runs li")).toContainText(c.used + " " + half + " s");
+    await expect(status).not.toContainText(half + " s");
+  });
 });
 
 test("half of A is announced, and a finished run offers Play for a new run", async ({page, problems}) => {

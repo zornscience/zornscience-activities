@@ -1,5 +1,5 @@
 # Verification record
-Version: 1.2.1
+Version: 1.2.2
 Date: 2026-11-30
 Reviewer: Claude (built and tested 1.0.0)
 
@@ -22,6 +22,7 @@ PASS means the check was run on version 1.0.0 as committed and passed. Browser c
 | Log, end and rates | PASS | Entries every 0.25 s with A + C constant; with no barrier every collision reacts and the run ends with half of A noted; a slow run stops at 10 minutes; rates count only the last 5 s; events match the counts. |
 | Questions, text and CSV | PASS | One right answer per question, feedback for right, wrong and blank answers; number and percent formatting; settings, box, graph and energy text; the CSV. |
 | Defaults in the page | PASS | `tests/e2e/kinetics-lab.spec.js`: slider values, outputs and spoken values, the catalyst toggle, running status, readouts, the box, graph, energy profile and collision energy descriptions, four questions. |
+| Half time on screen (1.2.2) | PASS | `tests/e2e/kinetics-lab.spec.js`, in English and Mexican Spanish: with no control touched, the line under the buttons gives the half time while the run goes on and after Pause, it is the time the list of runs then shows, a new run clears it, and the readouts do not move. |
 | Fake clock, pause, one loop | PASS | 3 s of fake time gives 2.8 to 3.1 s in the sim; Pause stops time and announces a summary whose numbers match the readouts, the energy sentence, the graph and box descriptions; Play resumes; 12 quick Play and Pause clicks then 1 s gives 1 s and at most 70 animation callbacks. |
 | Sliders, catalyst, marks | PASS | Temperature by arrow keys to 400 K (value, spoken value, energy sentence, settled announcement, graph mark); Ea by Home to 2.0 (mark, profile); the catalyst adds and removes the lower path and the old Ea line, announces the new share and marks the graph. |
 | New runs and comparisons | PASS | A new concentration (after the value settles) starts run 2 with 100 A and B and keeps run 1 on the graph and in the list; at most 3 earlier runs; Clear earlier runs empties them and moves focus to New run. |

@@ -1,5 +1,7 @@
 # Kinetics and Collision Theory Sandbox
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 shows the time when half of A had reacted. The line under the buttons was meant to say "Running. Half of A had reacted at 17.9 s.", and the lab worksheet asks students to record it, but the line was only rewritten when a slider or button was used, so during a normal run the time went to screen readers and never appeared on the page. The line now changes at that moment and keeps the time after Pause. Its space is two lines high, so the readouts below it do not move.
 
 Version 1.2.1 makes a run cheaper for the browser. The graph's width is now read once and kept up to date by its ResizeObserver, instead of being read twice right after the readouts change, which made the browser lay out the page again during each graph update. The six readouts are written only when their text changes. A run now waits while the box, the graph and the energy charts are all scrolled fully out of view (it stays playing) and goes on from the same moment when they are back, so the results are unchanged. Measured at a 4x CPU slowdown while running: layouts drop from about 60 to 38 a second, readout text writes from about 410 to 150 a second, and main thread work from about 800 to 570 ms a second; scrolled out of view it drops from about 530 ms a second to almost none. The model, the readouts, the graph, the Lab check and its completion code are unchanged.
 

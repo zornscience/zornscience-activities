@@ -57,7 +57,7 @@
 .zsa-kn-key-win {width:16px;height:16px;border-radius:50%;border:3px solid var(--zsa-kn-win);background:#fde68a;}
 .zsa-kn-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
 .zsa-kn-actions .zsa-btn {padding:10px 16px;min-width:6.5em;}
-.zsa-kn-status {min-height:1.65em;}
+.zsa-kn-status {min-height:3.3em;}
 .zsa-kn-readouts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0;margin:0;background:var(--zsa-sky);border-radius:var(--zsa-radius);padding:10px 0;}
 .zsa-kn-readouts > div {padding:0 12px;min-width:0;}
 .zsa-kn-readouts > div:nth-child(odd) {border-right:1px solid var(--zsa-border);}
