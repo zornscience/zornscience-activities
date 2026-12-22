@@ -4772,7 +4772,7 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
-## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.0)
+## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
 
@@ -4795,7 +4795,7 @@ Source check (December 21, 2026): Redalyc, a pollination study of Echeveria in M
 | parent (of a seedling) | progenitor | NHGRI Spanish glossary (uno de cada progenitor) and Khan Academy Genética clásica in LibreTexts Español. Differed: padre (everyday word, also used in Punnett-square pages) | |
 | bead (in the gene-pool jar) | cuenta | Plain wording | limited check |
 
-## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.0)
+## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in circular-gravity-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: movimiento circular, aceleración centrípeta, fuerza centrípeta, periodo (never período), tensión, fuerza normal, peso, masa colgante, carrito, rampa, pista, fotocompuerta, sensor de rapidez, cronómetro, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 2.6, 2.9 and 6.6 of Physics 1 were read and their words come first: rizo (lesson 2.9, never lazo or bucle), fuerza gravitacional (lesson 2.6), órbita circular and satélite (lessons 2.9 and 6.6), and the gravity of the planet giving the centripetal force (la gravedad aporta la fuerza centrípeta, lesson 6.6).
 
@@ -4818,7 +4818,7 @@ Source check (December 21, 2026): Universidad Distrital (Colombia), Mesa con coj
 | counterclockwise | en sentido contrario a las manecillas del reloj | Usual Mexican wording (manecillas, not agujas) | |
 | Picture A to D (force pictures) | Imagen A a D | Plain wording | |
 
-## Work and Energy Lab (work-energy-lab 1.0.0)
+## Work and Energy Lab (work-energy-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in work-energy-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: energía cinética, trabajo, energía potencial gravitacional, energía potencial elástica, constante del resorte, energía térmica, energía mecánica, fricción cinética, potencia, gráfica de barras de energía, sistema, carrito, carga, cronómetro, fotocompuerta, sensor de rapidez, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 3.1 to 3.5 of Physics 1 were read and their words come first: trabajo externo and fricción cinética from lesson 3.4, and the subscript tér (ΔE_tér = f_k d in lesson 3.4). Coeficiente de fricción cinética follows the glossary's fricción cinética.
 
@@ -4841,7 +4841,7 @@ Source check (December 21, 2026): Universidad Tecnológica de la Mixteca (UTM), 
 | launch; slide; lift (bench names) | lanzamiento; deslizamiento; elevación | Plain wording | |
 | thermal energy (subscript) | ΔE_tér | Live lesson 3.4; glossary energía térmica | |
 
-## Torque and Rotation Lab (torque-rotation-lab 1.0.0)
+## Torque and Rotation Lab (torque-rotation-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
 

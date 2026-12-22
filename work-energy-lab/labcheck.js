@@ -21,7 +21,7 @@
     var mu = drop / d;
     out.muRight = f(mu, 2); out.muH = f(h.h / run.cd, 2); out.muHeight = f(drop / (run.cH / 100), 2); out.muM = f(mu * model.BLOCK / 1000, 2);
     // Question 4: one lift at the run's load.
-    var l = model.lift(run, run.cl), ml = run.cl / 1000, v = model.GATES / l.t;
+    var l = model.lift(run, run.cl), ml = run.cl / 1000, v = l.v;
     out.cl = (run.cl / 1000).toFixed(1); out.mlkg = ml.toFixed(3); out.t = f(l.t, 3); out.vl = f(v, 3);
     out.pRight = model.watts(ml * G * v); out.pWork = model.joules(ml * G * model.GATES); out.pNog = f(ml * v, 3) + " kg·m/s"; out.pTimes = model.watts(ml * G * model.GATES * l.t);
     return out;

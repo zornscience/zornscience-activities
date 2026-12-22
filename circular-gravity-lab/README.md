@@ -1,6 +1,6 @@
 # Circular Motion and Gravity Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 Physics 1 virtual lab for Unit 2 (Force and Translational Dynamics), 2.9 Circular Motion, also listed under 2.6 Gravitational Force and 6.6 Motion of Orbiting Satellites. Three animated benches. Puck X whirls on an air table, held on its circle by a string that runs through a hole in the center to a hanging mass; a light gate times each revolution, and students find the puck's speed, its centripetal acceleration and its mass, then find the mass again from the slope of the tension, m_h g, against a_c. Cart X runs down a ramp and around a vertical loop of radius 0.300 m; a speed gate and a force sensor at the top read v and N, students find v from energy and the cart's mass from N + mg = mv² ÷ R, see the cart leave the track when it starts below 2.5R, and find the mass again from the slope of N against v². A satellite circles Planet X at six orbit radii; a time-lapse timer reads the period, students find the satellite's speed and Planet X's mass, see that a 1000 kg satellite has the same period as a 100 kg one, and find Planet X's mass from the slope of T² against r³ (Kepler's third law). Then force pictures for four situations (a string that breaks, the top and the bottom of the loop, and a satellite) and a claim, evidence and reasoning builder on why a satellite's period does not depend on its mass. Master To Do row 244, candidate 3 (circular motion and gravity lab).
 
@@ -74,4 +74,5 @@ Back to the lesson goes to 2.9 Circular Motion, or its `/es/` twin in Spanish. `
 
 ## Changelog
 
+- 1.0.1: Display fixes: tidier Puck X key and F_net label on the whirl bench, clearer rulers, the loop height label off the ramp line, a longer mg arrow, and parentheses around the period in the orbit step 1 feedback.
 - 1.0.0: First version. Puck X on an air table with v, a_c, M and the slope of m_h g against a_c, Cart X around a vertical loop with v from energy, m from N + mg = mv² ÷ R, the 2.5R start and the slope of N against v², a satellite around Planet X with v, M, the satellite's mass cancelling and the slope of T² against r³, four force pictures, the claim, evidence and reasoning builder, Copy my data, the Lab check (CGLC); English and Mexican Spanish.
