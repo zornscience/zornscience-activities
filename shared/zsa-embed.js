@@ -50,7 +50,8 @@
       var href = a.getAttribute("href");
       if (!href) return;
       if (spanish()) {
-        if (href.indexOf(SITE) !== 0 || /^en\b/i.test(a.getAttribute("hreflang") || "") || a.classList.contains("zs-no-translate")) return;
+        if (href.indexOf(SITE) !== 0 || /^en\b/i.test(a.getAttribute("hreflang") || "") || a.classList.contains("zs-no-translate") ||
+              a.hasAttribute("data-zsa-es-href")) return; // shared/zsa-i18n.js bilingual() switches these itself
         var path = href.slice(SITE.length);
         // Some labs add /es/ to their own back link in Spanish as well; adding it to a link already done here would
         // make /es/es/, so that becomes one /es/.

@@ -46,6 +46,21 @@ test("an in-place switch moves the links to Spanish and back, and an English fro
   await expect(back).toHaveAttribute("href", "https://zornscience.org/es/science/ap-chemistry/unit-5-kinetics/");
 });
 
+// Links with data-zsa-es-href (About this activity, some brand links) are switched by zsa-i18n.js bilingual(), which keeps
+// the English href it finds on load; zsa-embed.js leaves them alone so a page opened in Spanish still gets English back.
+test("a page opened in Spanish and switched to English has the same links as the English page", async ({page}) => {
+  var links = () => page.locator("a[href]").evaluateAll(as => as.map(a => a.getAttribute("href")).filter(h => h.indexOf("https://zornscience.org/") === 0));
+  await page.goto("/kinetics-lab/");
+  var english = await links();
+  expect(english.length).toBeGreaterThan(3);
+  await page.goto("/kinetics-lab/?lang=es");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
+  await expect.poll(links).not.toEqual(english);
+  await page.getByRole("link", {name: /English/}).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect.poll(links).toEqual(english);
+});
+
 test("a lab that adds /es/ to its own back link gets one /es/, after load and after a switch", async ({page}) => {
   var lesson = "https://zornscience.org/es/science/biology/unit-7-cell-division/mitosis/";
   await page.goto("/mitosis-lab/?lang=es&tour=0");
