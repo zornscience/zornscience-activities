@@ -22,6 +22,8 @@ var LESSONS = {
   // Placeholder until the osmosis lesson's address is confirmed: the Biology course page.
   "bio-lessons": ["bio", "", "Biology lessons", "Lecciones de Biología (needs review)"],
   "bio-population-sampling": ["bio", "unit-2-populations/population-sampling/", "Population Sampling", "Muestreo de poblaciones (needs review)"],
+  "bio-exp-logistic": ["bio", "unit-2-populations/exponential-and-logistic-growth/", "Exponential and Logistic Growth", "Crecimiento exponencial y logístico"],
+  "bio-limiting-factors": ["bio", "unit-2-populations/limiting-factors/", "Limiting Factors", "Factores limitantes"],
   // Spanish titles are the official ones in Style Kit Appendix A.
   "bio-passive-transport": ["bio", "unit-6-cells-and-homeostasis/passive-transport/", "Passive Transport", "Transporte pasivo"],
   "bio-organ-systems": ["bio", "unit-6-cells-and-homeostasis/organ-systems/", "Organ Systems", "Sistemas de órganos"],
@@ -188,6 +190,8 @@ var LESSONS = {
   "cbio-2.5": ["cbio", "unit-2-cells/2-5-membrane-transport/", "2.5 Membrane Transport", "2.5 Transporte a través de la membrana"],
   "cbio-2.4": ["cbio", "unit-2-cells/2-4-membrane-permeability/", "2.4 Membrane Permeability", "2.4 Permeabilidad de la membrana"],
   "cbio-6.8": ["cbio", "unit-6-gene-expression-and-regulation/6-8-biotechnology/", "6.8 Biotechnology", "6.8 Biotecnología"],
+  "cbio-8.3": ["cbio", "unit-8-ecology/8-3-population-ecology/", "8.3 Population Ecology", "8.3 Ecología de poblaciones"],
+  "cbio-8.4": ["cbio", "unit-8-ecology/8-4-effect-of-density-on-populations/", "8.4 Effect of Density on Populations", "8.4 Efecto de la densidad en las poblaciones"],
   "cbio-6.1": ["cbio", "unit-6-gene-expression-and-regulation/6-1-dna-and-rna-structure/", "6.1 DNA and RNA Structure", "6.1 Estructura del ADN y del ARN"],
   "cbio-6.7": ["cbio", "unit-6-gene-expression-and-regulation/6-7-mutations/", "6.7 Mutations", "6.7 Mutaciones"],
   "qs-chi-square": ["qs", "statistics/null-hypothesis-and-chi-square/", "Null Hypothesis and Chi-Square", "Hipótesis nula y chi cuadrada"],
@@ -352,6 +356,9 @@ var ACTIVITIES = {
   "water-potential-lab": {lessons: ["cbio-2.7", "cbio-2.5", "cbio-2.4", "bio-passive-transport"],
     en: "Soak dialysis bags of sucrose and salt and use ΨS = −iCRT to explain which way water moved. Count plasmolyzed red onion cells to find their water potential, time a transpiring shoot in a potometer with a fan, a lamp, a plastic bag or petroleum jelly, and count stomata on both sides of a leaf.",
     es: "Remoja bolsas de diálisis con sacarosa y sal y usa ΨS = −iCRT para explicar hacia dónde se movió el agua. Cuenta células de cebolla morada plasmolizadas para encontrar su potencial hídrico, mide la transpiración de una rama en un potómetro con un ventilador, una lámpara, una bolsa de plástico o vaselina, y cuenta los estomas de las dos caras de una hoja."},
+  "population-growth-lab": {lessons: ["cbio-8.4", "cbio-8.3", "bio-exp-logistic", "bio-limiting-factors"],
+    en: "Grow duckweed on a pond and yeast in two flasks to compare exponential and logistic growth and find carrying capacity. Follow a herd of deer on an island for 40 years, use the logistic growth equation, and sort the causes of death into density-dependent and density-independent factors.",
+    es: "Cultiva lenteja de agua en un estanque y levadura en dos matraces para comparar el crecimiento exponencial y el logístico y encontrar la capacidad de carga. Sigue a una manada de venados en una isla durante 40 años, usa la ecuación de crecimiento logístico y clasifica las causas de muerte en factores dependientes e independientes de la densidad."},
   "gel-electrophoresis-lab": {lessons: ["cbio-6.8", "cbio-6.1", "cbio-6.7", "bio-dna-technology"],
     en: "Run DNA through an agarose gel and stain it to see which way it moves and why short fragments move farther. Size fragments with a DNA ladder and a standard curve, map the EcoRI and BamHI sites of a plasmid from three digests, and match crime scene DNA to one of four suspects.",
     es: "Corre ADN en un gel de agarosa y tíñelo para ver hacia dónde se mueve y por qué los fragmentos cortos avanzan más. Mide el tamaño de fragmentos con una escalera de ADN y una curva estándar, haz el mapa de los sitios de EcoRI y BamHI de un plásmido a partir de tres digestiones y compara el ADN de una escena del crimen con el de cuatro sospechosos."},
