@@ -1,7 +1,7 @@
 <?php
 // Tests for the ZornScience SEO Head and ZornScience Learning Resource WordPress plugins, run by
 // tests/unit/seo-head.test.js with `php`. WordPress is replaced by small stand-ins. Prints "OK n" on success;
-// any failed check exits with status 1. Pass a case name: home, es, skipped, lesson, lr.
+// any failed check exits with status 1. Pass a case name: home, es, skipped, lesson, lr, lr-paths.
 
 define( 'ABSPATH', __DIR__ . '/' );
 $case = $argv[1] ?? 'home';
@@ -107,6 +107,8 @@ switch ( $case ) {
 			$GLOBALS['page'] = page( $path, 'Test page', $VID );
 			check( '' === out( 'zs_seo_output_video_schema' ), "no VideoObject on $path" );
 		}
+		$GLOBALS['page'] = page( '/science/physics/unit-5-energy/friction-and-thermal-energy/', 'Friction and Thermal Energy', $VID );
+		check( '' !== out( 'zs_seo_output_video_schema' ), 'the Friction test is finished: its video has a VideoObject' );
 		break;
 
 	case 'lr':
@@ -125,6 +127,35 @@ switch ( $case ) {
 		check( 0 === zs_lr_modified_ts( 1, 'lab' ), 'the visible date on a lab still needs a reviewed date' );
 		$GLOBALS['reviewed'] = '2026-11-14';
 		check( strtotime( '2026-11-14 12:00:00 UTC' ) === zs_lr_schema_modified_ts( 1, 'lab' ), 'a reviewed date wins over the modified time' );
+		break;
+
+	case 'lr-paths':
+		// Path, kind and course. Every page is checked in English and under /es/.
+		foreach ( array(
+			array( '/science/physics-1/unit-5-torque-and-rotational-dynamics/5-3-torque/', 'lesson', 'Physics 1' ),
+			array( '/science/physics-1/unit-8-fluids/', 'unit', 'Physics 1' ),
+			array( '/science/college-biology/unit-1-chemistry-of-life/1-7-proteins/', 'lesson', 'College Biology' ),
+			array( '/science/college-biology/unit-1-chemistry-of-life/', 'unit', 'College Biology' ),
+			array( '/science/physics/unit-5-energy/friction-and-thermal-energy/', 'lesson', 'Physics' ),
+			array( '/teaching/virtual-labs/biology/', 'virtual-labs', 'Biology' ),
+			array( '/teaching/virtual-labs/chemistry/', 'virtual-labs', 'Chemistry' ),
+			array( '/teaching/virtual-labs/physics/', 'virtual-labs', 'Physics' ),
+		) as $row ) {
+			foreach ( array( 'en' => $row[0], 'es' => '/es' . $row[0] ) as $lang => $path ) {
+				$ctx = zs_lr_context_for_path( $path );
+				check( $ctx && $row[1] === $ctx['kind'] && $row[2] === $ctx['course'] && $lang === $ctx['lang'], "kind, course and language of $path" );
+				check( ( 'lesson' === $row[1] ) === $ctx['byline'], "byline only on lessons: $path" );
+			}
+		}
+		foreach ( array(
+			'/science/college-biology/',
+			'/science/physics/unit-2-forces-and-newtons-laws/net-force/',
+			'/es/science/chemistry/unit-2-quantum/models-of-the-atom/',
+			'/teaching/virtual-labs/other/',
+			'/teaching/curriculum-guides/physics-1/unit-8-fluids/',
+		) as $path ) {
+			check( null === zs_lr_context_for_path( $path ), "no markup on $path" );
+		}
 		break;
 }
 echo "OK $n\n";
