@@ -334,8 +334,8 @@ test("results that do not fit an activity's layout give no code", function () {
   assert.ok(tweak({totals: {"0": 10, "1": 10, "2": 10, "3": 4}, results: {"0": 10, "1": 10, "2": 10, "3": 4}}));
 });
 
-// Every single-character change and adjacent swap of a sample of codes is checked in codes-typos-a.test.js and
-// codes-typos-b.test.js (tests/support/code-typos.js), files of their own so each stays well inside the per-file test
+// Every single-character change and adjacent swap of a sample of codes is checked in codes-typos-a.test.js to
+// codes-typos-d.test.js (tests/support/code-typos.js), files of their own so each stays well inside the per-file test
 // timeout as the registry grows.
 
 test("random two-character edits are almost always caught", function () {
