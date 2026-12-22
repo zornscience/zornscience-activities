@@ -155,7 +155,7 @@ for (const lang of ["en", "es"]) {
     const d = codes.decode(code, 8191);
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Calorimetry & Enthalpy");
-    expect(d.version).toBe("1.4");
+    expect(d.version).toBe("1.5");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({balance: 0, sign: 1, mass: 0, acid: 1, cold: 1});
     expect(d.show).toBe(1);
     // The lab's own calculation check still works after the Lab check: iron's specific heat from the last run.
