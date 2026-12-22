@@ -355,7 +355,13 @@
     {id:68, prefix:"PGLC", slug:"population-growth-lab", setting:"Lab check", name:"Population Growth Lab", maxItems:5,
       stats:[["double", "Doubling time"], ["perday", "New fronds per day"], ["hemo", "Hemocytometer count"],
         ["over", "Above carrying capacity"], ["wolves", "Wolves"]],
-      totals:[["double"], ["perday"], ["hemo"], ["over"], ["wolves"]], items:[0, 1, 2, 3, 4]}
+      totals:[["double"], ["perday"], ["hemo"], ["over"], ["wolves"]], items:[0, 1, 2, 3, 4]},
+    // The Chi-Square Genetics Lab prefix is CSLC (chi-square plus LC; CLC is the Circuit Builder, but CSLC neither
+    // starts it nor is started by it, nor by CALC, CCLC, CGLC, CHLC, CILC or COLC).
+    {id:69, prefix:"CSLC", slug:"chi-square-genetics-lab", setting:"Lab check", name:"Chi-Square Genetics Lab", maxItems:5,
+      stats:[["testear", "Test cross ear"], ["chi", "χ² for the test cross"], ["conclude", "Conclusion"],
+        ["rf", "Purple eyes"], ["order", "Where is pr?"]],
+      totals:[["testear"], ["chi"], ["conclude"], ["rf"], ["order"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

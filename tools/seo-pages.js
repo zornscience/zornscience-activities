@@ -223,6 +223,10 @@ module.exports = {
     en: "Grow duckweed and yeast, follow a deer herd to carrying capacity and sort density-dependent factors in this Biology virtual lab on population growth.",
     es: "Haz crecer lenteja de agua y levadura, sigue una manada de venados hasta la capacidad de carga y clasifica los factores dependientes de la densidad."
   },
+  "chi-square-genetics-lab": {
+    en: "Count an F2 ear of corn, sort fruit fly test crosses and map three linked genes, testing each cross with chi-square in this Biology virtual lab.",
+    es: "Cuenta una mazorca F2, clasifica cruzas de prueba de moscas de la fruta y haz el mapa de tres genes ligados con la prueba de chi cuadrada."
+  },
   "gel-electrophoresis-lab": {
     en: "Run a DNA gel, size fragments with a standard curve, map a plasmid's restriction sites and match a DNA fingerprint in this Biology virtual lab.",
     es: "Corre un gel de ADN, mide fragmentos con una curva estándar, haz el mapa de restricción de un plásmido y compara perfiles de ADN."
