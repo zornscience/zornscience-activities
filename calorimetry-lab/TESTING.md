@@ -1,6 +1,11 @@
 # Verification
 
-Version: 1.4.0
+Version: 1.5.0
+
+## Hot and cold water, and real cups (1.5.0)
+
+- `node --test tests/unit/calorimetry-cups.test.js`: the ideal calorimeter gives the same final temperature and trace as before; heat given off, gained, taken by the cup and passed to the room adds up to 0 for every cup, lid and experiment; the ranking of designs; no cup changes a run at room temperature; the trace starts at the initial reading and ends at the final one; and every string in `lab.js` that a student sees has Spanish.
+- `npx playwright test tests/e2e/calorimetry-cups.spec.js`: the mixing experiment and its feedback (sign, kilojoules, both masses added), real cups with the metal and acid experiments (own data accepted, accepted value explained, percent error, heat table), the comparison column, the case where the room swamps the data, deep links, the Lab check setup returning to perfect insulation, Spanish without leftover English, axe and no sideways scroll at 360 and 1366 px.
 
 ## Lab check (1.4.0)
 

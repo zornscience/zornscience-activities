@@ -35,6 +35,7 @@
 .zsa-kn-field output {font-variant-numeric:tabular-nums;}
 .zsa-kn input[type="range"] {display:block;width:100%;min-height:44px;margin:0;accent-color:var(--zsa-blue);}
 .zsa-kn-slider .zsa-kn-small {margin-top:0;}
+.zsa-kn-select {display:block;width:100%;min-height:44px;margin:6px 0;padding:8px 10px;background:var(--zsa-white);color:var(--zsa-navy);border:1px solid var(--zsa-navy);border-radius:var(--zsa-radius);}
 .zsa-kn-wide {width:100%;margin-top:8px;}
 .zsa-kn-catalyst[aria-pressed="true"] {background:var(--zsa-sky);border-width:2px;font-weight:600;}
 @media(min-width:600px) and (max-width:1099px) {
@@ -48,6 +49,7 @@
 .zsa-kn-legend {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0;font-size:var(--zsa-text-label);}
 .zsa-kn-legend span {display:inline-block;flex:none;}
 .zsa-kn-legend span:not(:first-child) {margin-left:8px;}
+.zsa-kn-legend .zsa-kn-key-text:not(:first-child) {margin-left:0;}
 .zsa-kn-key-a,.zsa-kn-key-b,.zsa-kn-key-c,.zsa-kn-key-d {width:14px;height:14px;border-radius:50%;}
 .zsa-kn-key-a {background:var(--zsa-kn-a);}
 .zsa-kn-key-b {background:#ffffff;border:4px solid var(--zsa-kn-b);}
@@ -71,6 +73,7 @@
 
 /* Graph */
 .zsa-kn-graph {display:block;width:100%;height:320px;}
+.zsa-kn-solid {--zsa-kn-a:var(--zsa-kn-b);}
 .zsa-kn-gridline {stroke:#e2e8f0;stroke-width:1;}
 .zsa-kn-axis {stroke:#64748b;stroke-width:1.5;}
 .zsa-kn-tick {font-size:13px;fill:var(--zsa-slate);font-variant-numeric:tabular-nums;}

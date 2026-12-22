@@ -85,7 +85,7 @@ test("PSLC questions: one right choice, different values and labels, feedback fo
   assert.equal(right("meadow", es), "200 plantas");
   assert.equal(right("recap", es), "200 peces");
   assert.equal(right("spread", es), "Las capturas grandes. Sus estimaciones van de 200 a 267.");
-  assert.match(resolved("error", es).question, /Tu estimación del prado es de 200 plantas\. El total real es de 634 plantas\./);
+  assert.match(resolved("error", es).question, /Tu estimación de la pradera es de 200 plantas\. El total real es de 634 plantas\./);
 });
 
 test("Spanish has every Lab check string, with the same {slots}; the shared labels match the other lab checks", () => {
@@ -115,7 +115,7 @@ test("the PSLC entry is id 40 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.totals, check.questions.map(x => [x.id]));
   assert.equal(codes.payloadLength(spec), 15);
   const version = read("population-sampling-lab/index.html").match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.5.0");
+  assert.equal(version, "1.5.1");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -159,8 +159,8 @@ test("the lab hands the check its model and a setup that only opens an investiga
   assert.match(adapter, /!== "1"\) return;/, "no Lab check without ?check=1");
   assert.doesNotMatch(adapter, /2026|innerHTML|Math\.random|634|"200/, "no answer, seed or random number written in the adapter");
   const html = read("population-sampling-lab/index.html");
-  for (const f of ["../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js", "../shared/zsa-labcheck.css"]) assert.ok(html.includes('"' + f + "?v=1.5.0"), f);
+  for (const f of ["../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js", "../shared/zsa-labcheck.css"]) assert.ok(html.includes('"' + f + "?v=1.5.1"), f);
   assert.ok(html.indexOf("lab.js?v") < html.indexOf("labcheck.js?v"));
   assert.ok(html.indexOf('id="zsa-ps-work"') < html.indexOf('id="zsa-ps-labcheck"') && html.indexOf('id="zsa-ps-labcheck"') < html.indexOf('id="zsa-ps-panel-ladybug"'), "the Lab check sits inside the Population Sampling tab");
-  assert.equal([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]).filter((v, i, a) => a.indexOf(v) === i).join(), "1.5.0");
+  assert.equal([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]).filter((v, i, a) => a.indexOf(v) === i).join(), "1.5.1");
 });

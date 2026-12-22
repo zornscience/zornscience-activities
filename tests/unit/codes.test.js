@@ -11,7 +11,7 @@ var {loadData} = require("../support/load-data");
 var ROOT = path.join(__dirname, "..", "..");
 var FAR = 8191; // a "today" after every encodable day
 // Payload characters per activity: the code is the prefix, the payload and 2 check characters in groups of 4.
-var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, PHLC: 13, CILC: 13, ELC: 13, FLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13, BLC: 15, FLLC: 15, GALC: 15, KLC: 15, LLC: 15, SOLC: 15, TLC: 15, MMLC: 15, NSLC: 15, COLC: 15, TRLC: 15, CCLC: 15, MRLC: 15, IRLC: 15, LPLC: 15, SYLC: 15, MVLC: 15, GDLC: 15, BMLC: 15, HFLC: 15, VMLC: 15, EPLC: 15, MELC: 15, LDLC: 15, PSLC: 15, WSLC: 15, PELC: 15, BELC: 15, FFLC: 15, TQLC: 15, WELC: 15, CGLC: 15, HWLC: 15, WPLC: 15, GELC: 15};
+var LENGTH = {ICT: 12, IFB: 12, GAS: 11, PTR: 11, LVB: 16, LVA: 16, GLC: 13, ALC: 13, PLC: 13, HLC: 13, CLC: 13, ILC: 13, PRLC: 13, SLC: 13, STLC: 13, PHLC: 13, CILC: 13, ELC: 13, FLC: 13, CALC: 13, ISLC: 15, GRLC: 13, MLC: 13, CHLC: 13, ELLC: 13, NLC: 13, EQLC: 13, IOLC: 13, PBLC: 13, RLC: 13, EKLC: 13, FRLC: 13, BLC: 15, FLLC: 15, GALC: 15, KLC: 15, LLC: 15, SOLC: 15, TLC: 15, MMLC: 15, NSLC: 15, COLC: 15, TRLC: 15, CCLC: 15, MRLC: 15, IRLC: 15, LPLC: 15, SYLC: 15, MVLC: 15, GDLC: 15, BMLC: 15, HFLC: 15, VMLC: 15, EPLC: 15, MELC: 15, LDLC: 15, PSLC: 15, WSLC: 15, PELC: 15, BELC: 15, FFLC: 15, TQLC: 15, WELC: 15, CGLC: 15, HWLC: 15, WPLC: 15, GELC: 15, PGLC: 15, CSLC: 15, AMLC: 15};
 var RETIRED = ["ionic-formula-builder"];
 var SYMBOL = "[0-9A-HJKMNP-TV-Z]";
 function shape(spec) {
@@ -158,7 +158,10 @@ test("the registry matches the activities and their round summaries", function (
     [64, "CGLC", "circular-gravity-lab"],
     [65, "HWLC", "hardy-weinberg-lab"],
     [66, "WPLC", "water-potential-lab"],
-    [67, "GELC", "gel-electrophoresis-lab"]
+    [67, "GELC", "gel-electrophoresis-lab"],
+    [68, "PGLC", "population-growth-lab"],
+    [69, "CSLC", "chi-square-genetics-lab"],
+    [70, "AMLC", "angular-momentum-lab"]
   ]);
 });
 
@@ -208,7 +211,7 @@ test("the example codes in the docs check as valid", function () {
       prefixes.add(d.activity.prefix);
     });
   });
-  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "BELC", "BLC", "BMLC", "CALC", "CCLC", "CGLC", "CHLC", "CILC", "CLC", "COLC", "EKLC", "ELC", "ELLC", "EPLC", "EQLC", "FFLC", "FLC", "FLLC", "FRLC", "GALC", "GAS", "GDLC", "GELC", "GRLC", "HFLC", "HLC", "HWLC", "ICT", "IFB", "ILC", "IOLC", "IRLC", "ISLC", "KLC", "LDLC", "LLC", "LPLC", "LVA", "LVB", "MELC", "MLC", "MMLC", "MRLC", "MVLC", "NLC", "NSLC", "PBLC", "PELC", "PHLC", "PLC", "PRLC", "PSLC", "PTR", "RLC", "SLC", "SOLC", "STLC", "SYLC", "TLC", "TQLC", "TRLC", "VMLC", "WELC", "WPLC", "WSLC"]);
+  assert.deepEqual(Array.from(prefixes).sort(), ["ALC", "AMLC", "BELC", "BLC", "BMLC", "CALC", "CCLC", "CGLC", "CHLC", "CILC", "CLC", "COLC", "CSLC", "EKLC", "ELC", "ELLC", "EPLC", "EQLC", "FFLC", "FLC", "FLLC", "FRLC", "GALC", "GAS", "GDLC", "GELC", "GRLC", "HFLC", "HLC", "HWLC", "ICT", "IFB", "ILC", "IOLC", "IRLC", "ISLC", "KLC", "LDLC", "LLC", "LPLC", "LVA", "LVB", "MELC", "MLC", "MMLC", "MRLC", "MVLC", "NLC", "NSLC", "PBLC", "PELC", "PGLC", "PHLC", "PLC", "PRLC", "PSLC", "PTR", "RLC", "SLC", "SOLC", "STLC", "SYLC", "TLC", "TQLC", "TRLC", "VMLC", "WELC", "WPLC", "WSLC"]);
 });
 
 // The new activities' codes: the fields a full round gives, read back exactly; the setting of the Lewis builder.
@@ -423,7 +426,7 @@ test("extended ids: ids 32 to 1055 read back, ids 1 to 31 keep their layout", fu
   var five = [["a", "A"], ["b", "B"], ["c", "C"], ["d", "D"], ["e", "E"]];
   function spec(id) { return {id: id, prefix: "ZQLC", slug: "zq", setting: "Lab check", name: "Test", maxItems: 5, stats: five, totals: five.map(function (x) { return [x[0]]; }), items: [0, 1, 2, 3, 4]}; }
   var r = {version: "1.4.0", day: 332, items: 5, totals: {a: 1, b: 1, c: 1, d: 1, e: 1}, results: {a: 1, b: 0, c: 1, d: 1, e: 0}, show: 2, hints: 0};
-  [68, 69, 500, 900, 901, 1055].forEach(function (id) {
+  [71, 72, 500, 900, 901, 1055].forEach(function (id) {
     var sp = spec(id);
     codes.ACTIVITIES.push(sp);
     try {

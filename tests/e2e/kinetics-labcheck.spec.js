@@ -179,7 +179,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.id).toBe(35);
     expect(d.activity.name).toBe("Kinetics and Collision Theory Sandbox");
-    expect(d.version).toBe("1.2");
+    expect(d.version).toBe("1.3");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({temp: 0, ea: 1, catalyst: 0, rt: 1, both: 1});
     expect(d.show).toBe(1);
     // The lab's own questions still work after the Lab check.

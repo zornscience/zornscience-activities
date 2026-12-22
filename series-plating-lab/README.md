@@ -1,6 +1,6 @@
 # Series Plating Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 AP Chemistry virtual lab for Unit 9, topic 9.11 Electrolysis and Faraday's Law. One DC power supply drives two idealized electrolytic cells in series: cell 1 plates copper from Cu²⁺(aq) and cell 2 plates silver from Ag⁺(aq). Students pick one current and one time, predict whether the charge and the mass will match, then walk a step-by-step table from charge to mass for each cell and find the first row where the two cells differ. Then they save two runs with the same charge from a different current and time and compare the masses. From Nick's research brief 15 of 15.
 
@@ -63,4 +63,5 @@ Back to the lesson goes to 9.11 Electrolysis and Faraday's Law, or its `/es/` tw
 
 ## Changelog
 
+- 1.0.1: Widens the power supply in the drawing, so its name (longer in Spanish) no longer runs under the + and − terminals.
 - 1.0.0: First version. Two plating cells in series, predictions, the step-by-step comparison with the half-reactions and the first differing row, revised predictions, saved runs with the same charge, three explain questions and Copy my data; English and Mexican Spanish.

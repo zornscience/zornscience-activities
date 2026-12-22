@@ -349,7 +349,25 @@
     {id:67, prefix:"GELC", slug:"gel-electrophoresis-lab", setting:"Lab check", name:"Gel Electrophoresis and Restriction Mapping Lab", maxItems:5,
       stats:[["time", "A 15-minute run"], ["sizeA", "Sample A's size"], ["holds", "The piece with the EcoRI site"],
         ["match", "Whose DNA matches"], ["bright", "The bright band"]],
-      totals:[["time"], ["sizeA"], ["holds"], ["match"], ["bright"]], items:[0, 1, 2, 3, 4]}
+      totals:[["time"], ["sizeA"], ["holds"], ["match"], ["bright"]], items:[0, 1, 2, 3, 4]},
+    // The Population Growth Lab prefix is PGLC (population growth plus LC; PLC is the Simple Pendulum, but PGLC neither
+    // starts it nor is started by it, nor by PBLC, PELC, PHLC, PRLC, PSLC or PTR).
+    {id:68, prefix:"PGLC", slug:"population-growth-lab", setting:"Lab check", name:"Population Growth Lab", maxItems:5,
+      stats:[["double", "Doubling time"], ["perday", "New fronds per day"], ["hemo", "Hemocytometer count"],
+        ["over", "Above carrying capacity"], ["wolves", "Wolves"]],
+      totals:[["double"], ["perday"], ["hemo"], ["over"], ["wolves"]], items:[0, 1, 2, 3, 4]},
+    // The Chi-Square Genetics Lab prefix is CSLC (chi-square plus LC; CLC is the Circuit Builder, but CSLC neither
+    // starts it nor is started by it, nor by CALC, CCLC, CGLC, CHLC, CILC or COLC).
+    {id:69, prefix:"CSLC", slug:"chi-square-genetics-lab", setting:"Lab check", name:"Chi-Square Genetics Lab", maxItems:5,
+      stats:[["testear", "Test cross ear"], ["chi", "χ² for the test cross"], ["conclude", "Conclusion"],
+        ["rf", "Purple eyes"], ["order", "Where is pr?"]],
+      totals:[["testear"], ["chi"], ["conclude"], ["rf"], ["order"]], items:[0, 1, 2, 3, 4]},
+    // The Angular Momentum Lab prefix is AMLC (angular momentum plus LC; ALC is the Atwood Machine Lab check, but AMLC
+    // neither starts it nor is started by it).
+    {id:70, prefix:"AMLC", slug:"angular-momentum-lab", setting:"Lab check", name:"Angular Momentum Lab", maxItems:5,
+      stats:[["impulse", "Angular impulse"], ["wheel", "Wheel X's rotational inertia"], ["pullin", "Pulling the masses in"],
+        ["energy", "Kinetic energy change"], ["ringx", "Ring X's rotational inertia"]],
+      totals:[["impulse"], ["wheel"], ["pullin"], ["energy"], ["ringx"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.

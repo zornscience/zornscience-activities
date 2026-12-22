@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Angular Momentum Lab | ZornScience</title>
+<meta name="description" content="Spin a wheel with a measured pull, pull masses in on a turntable and drop rings on it to test angular impulse and momentum in this Physics virtual lab." data-zsa-es="Haz girar una rueda con un jalón medido, acerca masas al eje de una tornamesa y deja caer anillos sobre ella para probar el impulso y el momento angular.">
+<link rel="canonical" href="https://activities.zornscience.org/angular-momentum-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/angular-momentum-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/angular-momentum-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/angular-momentum-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.0" defer></script>
+<script src="labcheck.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-am" data-zsa-activity="angular-momentum-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Angular Momentum Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Spin a wheel with a string, pull masses in on a spinning turntable and drop rings onto it.</p>
+<ol>
+<li>Part 1: Pull a string wound on Wheel X's spool, find the angular impulse from the area under the force graph and find the wheel's rotational inertia.</li>
+<li>Part 2: Pull two masses in toward the axle of a spinning turntable, predict the new ω from Iω and compare the kinetic energy before and after.</li>
+<li>Part 3: Drop a ring onto the spinning turntable, find the shared ω and the kinetic energy lost, then find Ring X's rotational inertia.</li>
+<li>Part 4: Build a claim, evidence and reasoning for what stays the same when the masses are pulled in.</li>
+<li>Copy your data into your worksheet.</li>
+</ol>
+<p>You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same Wheel X and Ring X.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-am-back" data-zsa-chrome href="https://zornscience.org/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-4-conservation-of-angular-momentum/">Back to the lesson</a>
+<div class="zsa-am-runbar" id="zsa-am-runbar"></div>
+<nav class="zsa-am-tracknav" aria-label="Lab progress"><ol class="zsa-am-track" id="zsa-am-track"></ol></nav>
+<div class="zsa-am-layout">
+<section class="zsa-am-bench" id="zsa-am-bench" aria-label="Lab bench"></section>
+<section class="zsa-am-taskcard" id="zsa-am-task" aria-labelledby="zsa-am-task-title"></section>
+</div>
+<div class="zsa-am-checkmount" id="zsa-am-check"></div>
+<p class="zsa-sr-only" id="zsa-am-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-am-model"><summary>About this model</summary>
+<p>Wheel X and the turntable turn on axles with no friction, and the strings do not stretch. The string on Wheel X pulls at the edge of the 5.0 cm spool, so its lever arm stays 5.0 cm.</p>
+<p>Each pull rises in 0.10 s, holds steady and falls in 0.10 s, so the force graph is a trapezoid. Pulls play 3 times slower than real time, so the graph is easy to watch.</p>
+<p>The two masses on the turntable count as points, 0.200 kg each. The strings pull them straight toward the axle, so they make no torque on the turntable.</p>
+<p>A dropped ring lands centered and not turning. Friction between the ring and the turntable acts until they turn together. It acts inside the system, so it does not change the total angular momentum.</p>
+<p>The tachometer reads ω with a small reading error, at most 1% on the wheel and 0.5% on the turntable.</p>
+<p>Each run comes from a run number (a seed), so the same run number always gives the same Wheel X and Ring X.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="angular-momentum-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Jala una cuerda enrollada en una rueda y encuentra el impulso angular con el área bajo una gráfica de fuerza. Acerca dos masas al eje de una tornamesa para ver que el momento angular se conserva mientras la energía cinética aumenta, y luego deja caer anillos sobre ella para encontrar la inercia rotacional de un anillo desconocido.">Pull a string on a spinning wheel and find the angular impulse from the area under a force graph. Pull two masses in toward the axle of a turntable to see angular momentum stay the same while kinetic energy rises, then drop rings on it to find an unknown ring's rotational inertia.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="p1-6.4"><a href="https://zornscience.org/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-4-conservation-of-angular-momentum/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-4-conservation-of-angular-momentum/" data-zsa-es="6.4 Conservación del momento angular">6.4 Conservation of Angular Momentum</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li><li data-zsa-lesson="p1-6.3"><a href="https://zornscience.org/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-3-angular-momentum-and-angular-impulse/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-3-angular-momentum-and-angular-impulse/" data-zsa-es="6.3 Momento angular e impulso angular">6.3 Angular Momentum and Angular Impulse</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li><li data-zsa-lesson="p1-6.1"><a href="https://zornscience.org/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-1-rotational-kinetic-energy/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-6-energy-and-momentum-of-rotating-systems/6-1-rotational-kinetic-energy/" data-zsa-es="6.1 Energía cinética rotacional">6.1 Rotational Kinetic Energy</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

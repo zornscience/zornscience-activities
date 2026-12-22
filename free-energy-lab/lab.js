@@ -335,19 +335,32 @@
       stroke: "#64748b",
     });
     label(s, x, y - 9, t(labelText));
-    for (var i = 0; i < count; i++) {
-      var px =
-          state === "gas"
-            ? x + 12 + ((i * 71 + 13) % (w - 24))
-            : x + w / 2 - 35 + (i % 4) * 21,
-        py =
-          state === "gas"
-            ? y + 12 + ((i * 43 + 17) % 106)
-            : state === "solid"
-              ? y + 55 + Math.floor(i / 4) * 21
-              : y + 55 + Math.floor(i / 4) * 18 + (i % 3) * 4;
-      shape(s, "circle", { cx: px, cy: py, r: 6, fill: "#1d4ed8" });
+    particlePlaces(state, count, w, 130).forEach(function (at) {
+      shape(s, "circle", { cx: x + at[0], cy: y + at[1], r: 7, fill: "#1d4ed8" });
+    });
+  }
+  // Where the particles (radius 7) sit in a box: a solid is a lattice resting on the floor, a liquid is just as close
+  // together but out of order and spread along the floor, and a gas is far apart through the whole box.
+  function particlePlaces(state, count, w, h) {
+    var places = [], i, row, col, wide;
+    if (state === "gas") {
+      for (i = 0; i < count; i++)
+        places.push([12 + ((0.5 + i * 0.7549) % 1) * (w - 24), 12 + ((0.5 + i * 0.5698) % 1) * (h - 24)]);
+    } else if (state === "solid") {
+      for (i = 0; i < count; i++)
+        places.push([w / 2 - 24 + (i % 4) * 16, h - 9 - Math.floor(i / 4) * 16]);
+    } else {
+      wide = Math.min(count, Math.floor((w - 24) / 20) + 1);
+      for (i = 0; i < count; i++) {
+        row = Math.floor(i / wide);
+        col = i % wide;
+        places.push([
+          w / 2 - (wide - 1) * 10 + col * 20 + (row ? 10 : 0) + [0, 2, -1, 1, -2][i % 5],
+          h - 9 - row * 16 - [0, 1, 3, 0, 2][(i * 2) % 5],
+        ]);
+      }
     }
+    return places;
   }
   function entropyView(h, id) {
     var r = M.ENTROPY[id];

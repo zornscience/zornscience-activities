@@ -93,7 +93,7 @@ test("KLC questions: one right choice, four different values and labels, feedbac
   }
 });
 
-test("the Lab check does not give away the answers to the lab's own four questions", () => {
+test("the Lab check does not give away the answers to the lab's own six questions", () => {
   const strings = [].concat(...check.questions.map(x => [x.question, x.explanation, ...Object.values(x.feedback)]));
   const all = strings.join(" ") + " " + strings.map(es).join(" ");
   // The lab's right answers and their feedback (sim.js QUESTIONS), and the ideas they test.
@@ -133,7 +133,7 @@ test("the KLC entry is id 35 and all 32 first-try patterns with Show me counts r
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15, "two characters longer than a five-question code under id 32");
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.2");
+  assert.equal(version, "1.3.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -143,7 +143,7 @@ test("the KLC entry is id 35 and all 32 first-try patterns with Show me counts r
       assert.match(code, /^KLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "KLC"); assert.equal(d.activity.id, 35);
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.2"); assert.equal(d.date, "2026-11-29");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.3"); assert.equal(d.date, "2026-11-29");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }
@@ -164,7 +164,7 @@ test("KLC is a new prefix: not in use and not the start of another or started by
 test("the lab hands the check a setup that pauses at time 0 with a fixed seed, and the lab's formats", () => {
   assert.equal((lab.match(/addEventListener\("zsa-kt:request-lab"/g) || []).length, 1);
   const hook = lab.slice(lab.indexOf('root.addEventListener("zsa-kt:request-lab"'), lab.lastIndexOf("  showSettings();\n  newRun(true);"));
-  assert.match(hook, /settings = \{conc: s\.conc, T: s\.T, ea: s\.ea, catalyst: !!s\.catalyst\};/);
+  assert.match(hook, /settings = \{conc: s\.conc, T: s\.T, ea: s\.ea, catalyst: !!s\.catalyst, volume: M\.VOLUME\.value, form: "mixed"\};/);
   assert.match(hook, /playing = false;/);
   assert.match(hook, /run = M\.createRun\(settings, 1\);/);
   assert.match(hook, /earlier = \[\];/);
@@ -183,21 +183,21 @@ test("the lab hands the check a setup that pauses at time 0 with a fixed seed, a
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.2" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.3\.0" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "sim.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("sim.js") && at("sim.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.2">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.3\.0">/);
   assert.doesNotMatch(html, /\?v=1\.1\.3|content="1\.1\.3"/);
   assert.equal((html.match(/id="zsa-kt-check"/g) || []).length, 1);
   assert.match(html, /<\/section>\n<\/div>\n<\/div>\n<div class="zsa-kn-checkmount" id="zsa-kt-check"><\/div>\n<p class="zsa-sr-only" id="zsa-kn-live"/);
   // The lab's own Check my answers button and questions stay as they were.
   assert.equal((html.match(/id="zsa-kn-check"/g) || []).length, 1);
   assert.match(lab, /\$\("check"\)\.addEventListener\("click", function \(\) \{/);
-  assert.equal(M.QUESTIONS.length, 4);
+  assert.equal(M.QUESTIONS.length, 6);
   assert.doesNotMatch(read("kinetics-lab/data.js") + adapter, /zsa-kn-check/);
   const readme = read("kinetics-lab/README.md");
-  assert.match(readme, /^Version: 1\.2\.2$/m);
+  assert.match(readme, /^Version: 1\.3\.0$/m);
   assert.match(readme, /Only the Lab check issues a completion code\./);
   assert.doesNotMatch(readme, /\*\*No completion code\*\* for now|and no completion code: the sandbox/);
 });

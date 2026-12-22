@@ -56,16 +56,19 @@ const labs = {
   "equilibrium-thermo-lab":"Selección de un laboratorio de química",
   "equipotential-lab":"Líneas equipotenciales y mapeo de campos eléctricos",
   "faraday-lab":"Ley de Faraday · Caída del imán",
-  "flame-test-lab":"Laboratorio virtual de prueba de llama",
+  "flame-test-lab":"Laboratorio virtual de prueba de la llama",
   "gas-discharge-lab":"Laboratorio de tubos de descarga",
   "photoelectric-lab":"Laboratorio del efecto fotoeléctrico",
   "fluid-flow-lab":"Laboratorio de flujo de fluidos",
   "torque-rotation-lab":"Laboratorio de torca y rotación",
+  "angular-momentum-lab":"Laboratorio de momento angular",
   "work-energy-lab":"Laboratorio de trabajo y energía",
   "circular-gravity-lab":"Laboratorio de movimiento circular y gravitación",
   "hardy-weinberg-lab":"Laboratorio de Hardy-Weinberg",
   "water-potential-lab":"Laboratorio de potencial hídrico y transpiración",
   "gel-electrophoresis-lab":"Laboratorio de electroforesis en gel y mapas de restricción",
+  "population-growth-lab":"Laboratorio de crecimiento de poblaciones",
+  "chi-square-genetics-lab":"Laboratorio de genética y chi cuadrada",
   "cosmology-model":"Modelo cosmológico",
   "elevator-lab":"Laboratorio del elevador y la báscula",
   "initial-rates-lab":"Laboratorio de velocidades iniciales",
@@ -504,7 +507,7 @@ test("flame-test-lab opens in Mexican Spanish and translates every state", async
   page.on("pageerror", e => errors.push(e.message));
   await page.goto("/flame-test-lab/?lang=es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
-  await expect(page).toHaveTitle("Laboratorio virtual de prueba de llama | ZornScience");
+  await expect(page).toHaveTitle("Laboratorio virtual de prueba de la llama | ZornScience");
   await expect(page.getByRole("link", {name:"ES Español", exact:true})).toHaveAttribute("aria-current", "true");
   await noEnglish(page);
   await expect(page.locator("#observation")).toHaveText("Una llama azul y limpia. ¿Todo listo para explorar?");
@@ -532,7 +535,7 @@ test("flame-test-lab opens in Mexican Spanish and translates every state", async
   await page.getByRole("button", {name:"Cerrar instrucciones"}).click();
   await page.getByRole("button", {name:"Compartir actividad"}).click();
   await expect(page.locator("#zsa-th-share-url")).toHaveValue("https://activities.zornscience.org/flame-test-lab/?lang=es");
-  await expect(page.locator("#zsa-th-share-email")).toHaveAttribute("href", /Laboratorio%20virtual%20de%20prueba%20de%20llama%20%7C%20ZornScience.*lang%3Des/);
+  await expect(page.locator("#zsa-th-share-email")).toHaveAttribute("href", /Laboratorio%20virtual%20de%20prueba%20de%20la%20llama%20%7C%20ZornScience.*lang%3Des/);
   await noEnglish(page);
   expect(errors).toEqual([]);
 });
@@ -689,14 +692,26 @@ test("kinetics-lab runs, pauses, compares runs and checks answers in Mexican Spa
   // Check your thinking: blank, wrong and right answers.
   await page.getByRole("button", {name:"Revisar mis respuestas", exact:true}).click();
   const fb = page.locator("#zsa-kn-feedback");
-  await expect(fb.locator("p")).toHaveText(["1. Todavía no hay respuesta.", "2. Todavía no hay respuesta.", "3. Todavía no hay respuesta.", "4. Todavía no hay respuesta."]);
+  await expect(fb.locator("p")).toHaveText(["1. Todavía no hay respuesta.", "2. Todavía no hay respuesta.", "3. Todavía no hay respuesta.", "4. Todavía no hay respuesta.", "5. Todavía no hay respuesta.", "6. Todavía no hay respuesta."]);
   await page.getByLabel("la energía de activación se hace más pequeña.").check();
   await page.getByLabel("cuatro veces más rápida.").check();
   await page.getByRole("button", {name:"Revisar mis respuestas", exact:true}).click();
   await expect(fb.locator("p").first()).toHaveText(/^1\. Todavía no\. La temperatura no cambia la Ea/);
   await expect(fb.locator("p").nth(1)).toHaveText(/^2\. ✓ Sí\. El doble de A/);
   await page.clock.runFor(100);
-  await expect(page.locator("#zsa-kn-live")).toHaveText(/^Correctas: 1 de 4\./);
+  await expect(page.locator("#zsa-kn-live")).toHaveText(/^Correctas: 1 de 6\./);
+  await noEnglish(page);
+  // A as a solid in a squeezed box: the menu, the line under it, the volume, the box and the run list.
+  await page.getByLabel("Cómo empieza A (área superficial)").selectOption("large");
+  await noEnglish(page);
+  await page.getByLabel(/^Volumen \(presión del gas\)/).press("Home");
+  await page.getByLabel("Cómo empieza A (área superficial)").selectOption("small");
+  await page.clock.runFor(500);
+  await page.getByRole("button", {name:"Reproducir", exact:true}).click();
+  await page.clock.runFor(1500);
+  await page.getByRole("button", {name:"Corrida nueva", exact:true}).click();
+  await expect(page.locator("#zsa-kn-volume-text")).toHaveText("Las mismas 10 partículas de B en 0.50 L: la presión es 2.00 veces la inicial, y [B] = 0.20 M.");
+  await expect(page.locator("#zsa-kn-runs li").last()).toContainText("A sólido en pedazos pequeños, comprimida a 0.50 L");
   await noEnglish(page);
   expect(errors).toEqual([]);
 });
@@ -1648,7 +1663,7 @@ test("inclined-plane opens in Mexican Spanish and translates the ramp, the force
   await expect(page.getByLabel("Superficie de contacto")).toHaveValue("wood");
   await expect(page.locator("#coefficients")).toHaveText("Madera sobre madera: μₛ = 0.45, μₖ = 0.30. Ángulo crítico: 24.2°. g = 9.81 m/s².");
   await expect(page.locator("#vectors")).toContainText("fₛ 1.68 N");
-  await expect(page.locator("#vectors")).toContainText("mg sin θ");
+  await expect(page.locator("#vectors")).toContainText("mg sen θ");
   await expect(page.getByRole("img", {name:"Bloque de madera sobre una rampa de laboratorio ajustable"})).toBeVisible();
   await expect(page.locator(".readings")).toContainText("ACELERACIÓN");
   await expect(page.locator(".legend")).toHaveText(/● Fuerza normal\s*● Peso\s*● Fricción\s*┄ Componentes de la gravedad/);
@@ -1741,11 +1756,11 @@ test("pendulum-lab opens in Mexican Spanish and translates comparisons, the swin
   await page.getByRole("button", {name:"Duplicar la masa", exact:true}).click();
   await expect(page.locator("#challenge")).toHaveText("Contorno punteado: montaje original en la Tierra (0.60 m, 100 g, 15°). Esfera de latón: tu montaje modificado. Los dos empiezan al mismo tiempo.");
   await expect(page.locator("#comparison-result")).toHaveText("Solo cambia la masa: 100 g → 200 g. La longitud, la gravedad y el ángulo son iguales. Predice: ¿la esfera más pesada oscilará más rápido?");
-  await expect(page.locator("#energy-scale")).toHaveText(/^Misma escala para los dos montajes\. Total de la referencia punteada: 0\.020 J\. Total de la esfera de latón: 0\.040 J\.$/);
+  await expect(page.locator("#energy-scale")).toHaveText(/^Misma escala para los dos montajes\. Total de la referencia discontinua: 0\.020 J\. Total de la esfera de latón: 0\.040 J\.$/);
   await noEnglish(page);
   await page.getByRole("button", {name:"Avanzar +0.05 s", exact:true}).click();
   await expect(page.locator("#status")).toHaveText("Se avanzaron 0.05 segundos de tiempo de simulación.");
-  await expect(page.locator("#comparison-result")).toHaveText("Mismo periodo, el doble de energía. La referencia punteada y la esfera de latón se mueven juntas: la masa adicional aumenta tanto la inercia como la fuerza de gravedad.");
+  await expect(page.locator("#comparison-result")).toHaveText("Mismo periodo, el doble de energía. La referencia discontinua y la esfera de latón se mueven juntas: la masa adicional aumenta tanto la inercia como la fuerza de gravedad.");
   await expect(page.locator("#state")).toHaveText("EN PAUSA");
   await expect(page.locator("#release")).toHaveText("▶ Reanudar");
   await expect(page.locator("#cycle-phase")).toHaveText("Ida: hacia el lado opuesto");
@@ -2472,7 +2487,7 @@ test("snells-law-lab opens in Mexican Spanish and translates both blocks, materi
   await expect(page.locator("#bench-title")).toHaveText("El banco de reflexión interna");
   await expect(page.locator("#geometry-label")).toHaveText("BLOQUE SEMICIRCULAR");
   await expect(page.locator("#explanation")).toHaveText("Más allá del ángulo crítico, toda la luz se refleja de vuelta hacia el medio incidente. Ningún haz cruza la superficie plana. La cara curva da una entrada radial sin desviación inicial.");
-  await expect(page.locator("#equation-values")).toHaveText(/^La transmisión requeriría sin θ₂ = 1\.061 > 1\. No existe un ángulo refractado real: hay reflexión interna total\.$/);
+  await expect(page.locator("#equation-values")).toHaveText(/^La transmisión requeriría sen θ₂ = 1\.061 > 1\. No existe un ángulo refractado real: hay reflexión interna total\.$/);
   await expect(page.locator("#critical-note")).toHaveText("A 41.8°, el rayo transmitido corre a lo largo de la superficie.");
   await noEnglish(page);
   await page.getByRole("button", {name:"Ir al ángulo crítico", exact:true}).click();
@@ -2480,7 +2495,7 @@ test("snells-law-lab opens in Mexican Spanish and translates both blocks, materi
   await expect(page.locator("#explanation")).toContainText("En el ángulo crítico, el rayo transmitido roza la superficie.");
   await page.getByRole("button", {name:"Justo por debajo", exact:true}).click();
   await expect(page.locator("#explanation")).toContainText("Justo por debajo del ángulo crítico, todavía se transmite algo de luz.");
-  await expect(page.locator("#equation-values")).toHaveText(/^1\.500 × sin\(41\.3°\) = 1\.000 × sin\(\d+\.\d°\)\. Ambos lados ≈ 0\.\d{4} \(con ángulos sin redondear\)\.$/);
+  await expect(page.locator("#equation-values")).toHaveText(/^1\.500 × sen\(41\.3°\) = 1\.000 × sen\(\d+\.\d°\)\. Ambos lados ≈ 0\.\d{4} \(con ángulos sin redondear\)\.$/);
   await page.getByRole("button", {name:"Justo por encima", exact:true}).click();
   await expect(page.locator("#scene-state")).toHaveText("REFLEXIÓN INTERNA TOTAL");
   await noEnglish(page);
@@ -3202,9 +3217,9 @@ for (const lang of ["en", "es"]) {
     page.on("console", m => { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
     await page.goto(lang === "es" ? "/?lang=es" : "/");
     const cards = page.locator(".zsa-home-card");
-    expect(await cards.count()).toBe(117);
-    // Every card has exactly one language badge: 115 with Spanish, 2 without (the 2 ACT tools).
-    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(115);
+    expect(await cards.count()).toBe(120);
+    // Every card has exactly one language badge: 118 with Spanish, 2 without (the 2 ACT tools).
+    await expect(page.locator('.zsa-home-card [data-zsa-locale="es"]')).toHaveCount(118);
     await expect(page.locator('.zsa-home-card [data-zsa-locale="review"], .zsa-home-card [data-zsa-locale="en"]')).toHaveCount(2);
     expect(await cards.evaluateAll(list => list.filter(c => c.querySelectorAll("[data-zsa-locale]").length !== 1).length)).toBe(0);
     const full = lang === "es" ? "Disponible en inglés y español" : "Available in English and Spanish";

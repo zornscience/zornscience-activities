@@ -1,6 +1,6 @@
 # Population Sampling Lab
 
-Version: 1.5.0
+Version: 1.5.1
 
 Standalone Grade 9 Biology activity for the Population Sampling lesson. This is an illustrative teaching model, not real field data. It uses only its own files and the shared site chrome. There are no runtime dependencies on other activity folders, remote resources, accounts, saved answers, or runtime requests. An optional Lab check (`?check=1`) gives a completion code (PSLC); nothing is stored.
 
@@ -77,6 +77,7 @@ Without `?check=1` the lab looks as it always has. The Ladybug Quadrat Lab has n
 
 ## Changelog
 
+- 1.5.1: Spanish uses pradera for meadow, the Style Kit glossary term, instead of prado. Nothing else changed.
 - 1.5.0: Adds the Lab check (`?check=1`, completion code PSLC, registry id 40) in English and Mexican Spanish. The models and the
   investigations are unchanged; `data.js` now also exports the check for tests.
 

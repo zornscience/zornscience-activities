@@ -230,8 +230,8 @@ test("offline: the stored lab opens in English and Spanish with its Lab check fi
     var page = await b.request(address, "navigate");
     assert.equal(await page.text(), read("pendulum-lab/index.html"), address);
   }
-  for (var file of ["pendulum-lab/labcheck.js?v=1.3.1", "pendulum-lab/data.js?v=1.3.1", "shared/zsa-codes.js?v=1.3.1", "shared/zsa-labcheck.js?v=1.3.1",
-    "shared/zsa-i18n.js?v=1.3.1", "shared/fonts/InterVariable.woff2", "favicon.png"]) {
+  for (var file of ["pendulum-lab/labcheck.js?v=1.3.2", "pendulum-lab/data.js?v=1.3.2", "shared/zsa-codes.js?v=1.3.2", "shared/zsa-labcheck.js?v=1.3.2",
+    "shared/zsa-i18n.js?v=1.3.2", "shared/fonts/InterVariable.woff2", "favicon.png"]) {
     var res = await b.request(file);
     assert.equal(Buffer.from(await res.arrayBuffer()).compare(fs.readFileSync(path.join(ROOT, file.split("?")[0]))), 0, file);
   }
@@ -249,7 +249,7 @@ test("online: a stored file comes from the cache first, and opening another page
   var b = browser({pages: ["pendulum-lab/"]});
   await b.install(); await b.activate();
   b.net.requests.length = 0;
-  await b.request("pendulum-lab/lab.js?v=1.3.1");
+  await b.request("pendulum-lab/lab.js?v=1.3.2");
   assert.deepEqual(b.net.requests, [], "cache first");
   var res = await b.request("act/?lang=es", "navigate");
   assert.equal(await res.text(), read("act/index.html"));
@@ -316,7 +316,7 @@ test("a cache cut short (no marker) is never read: the file comes from the netwo
   var b = browser({pages: []});
   b.stores.set(cacheName("pendulum-lab"), new Map([[ORIGIN + "pendulum-lab/index.html", new Response("half-written copy")]]));
   b.net.requests.length = 0;
-  var res = await b.request("pendulum-lab/lab.js?v=1.3.1");
+  var res = await b.request("pendulum-lab/lab.js?v=1.3.2");
   assert.equal(await res.text(), read("pendulum-lab/lab.js"));
   var page = await b.request("pendulum-lab/", "navigate");
   assert.equal(await page.text(), read("pendulum-lab/index.html"), "not the half-written copy");
@@ -484,7 +484,7 @@ test("the page script registers the worker at the site root, asks it to store th
     opts = opts || {};
     var registered = [], observers = [], posted = [];
     var link = {href: "https://activities.zornscience.org/manifest.json"};
-    var doc = {currentScript: {src: "https://activities.zornscience.org/shared/zsa-offline.js?v=1.3.1"},
+    var doc = {currentScript: {src: "https://activities.zornscience.org/shared/zsa-offline.js?v=1.3.2"},
       documentElement: {lang: lang}, querySelector: function () { return link; }};
     var listeners = [], shown = [];
     function element(tag) {

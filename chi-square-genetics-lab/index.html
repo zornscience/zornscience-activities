@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Chi-Square Genetics Lab | ZornScience</title>
+<meta name="description" content="Count an F2 ear of corn, sort fruit fly test crosses and map three linked genes, testing each cross with chi-square in this Biology virtual lab." data-zsa-es="Cuenta una mazorca F2, clasifica cruzas de prueba de moscas de la fruta y haz el mapa de tres genes ligados con la prueba de chi cuadrada.">
+<link rel="canonical" href="https://activities.zornscience.org/chi-square-genetics-lab/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/chi-square-genetics-lab/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/chi-square-genetics-lab/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/chi-square-genetics-lab/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.0" defer></script>
+<script src="labcheck.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-csq" data-zsa-activity="chi-square-genetics-lab">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Chi-Square Genetics Lab</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>Count kernels on an ear of corn, sort fruit flies and map three genes, testing each cross with chi-square.</p>
+<ol>
+<li>Part 1: Count an F2 ear of corn, predict 9:3:3:1 with a Punnett square and test it with chi-square.</li>
+<li>Part 2: Sort the offspring of a fruit fly test cross, see chi-square reject 1:1:1:1 and find the recombination frequency.</li>
+<li>Part 3: Sort two more crosses, map three genes on chromosome 2 and use the crossover viewer.</li>
+<li>Part 4: Build a claim, evidence and reasoning about whether the fly genes are linked.</li>
+<li>Copy your data into your worksheet.</li>
+</ol>
+<p>You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same ear and the same flies.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your run and answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<a class="zsa-back" id="zsa-csq-back" data-zsa-chrome href="https://zornscience.org/science/college-biology/unit-5-heredity/5-4-non-mendelian-genetics/">Back to the lesson</a>
+<div class="zsa-csq-runbar" id="zsa-csq-runbar"></div>
+<nav class="zsa-csq-tracknav" aria-label="Lab progress"><ol class="zsa-csq-track" id="zsa-csq-track"></ol></nav>
+<div class="zsa-csq-layout">
+<section class="zsa-csq-bench" id="zsa-csq-bench" aria-label="Lab bench"></section>
+<section class="zsa-csq-taskcard" id="zsa-csq-task" aria-labelledby="zsa-csq-task-title"></section>
+</div>
+<div class="zsa-csq-checkmount" id="zsa-csq-check"></div>
+<p class="zsa-sr-only" id="zsa-csq-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-csq-model"><summary>About this model</summary>
+<p>Each kernel on the ear is drawn at random: it is purple 3/4 of the time and smooth 3/4 of the time, each on its own, so the ear follows 9:3:3:1 with the scatter real ears have. In real corn the two genes are on chromosome 10 (R) and chromosome 4 (Su).</p>
+<p>Each fly's egg comes from the F1 mother's two copies of chromosome 2. A crossover between two genes happens at a rate set by their distance on the map (b at 48.5, pr at 54.5, cn at 57.5 and vg at 67.0 map units, close to the published map), and two crossovers can happen in the same egg. Male fruit flies do not cross over.</p>
+<p>The critical values come from the chi-square table at p = 0.05. The numbers of kernels and flies are chosen so every run gives a clear result.</p>
+<p>Each run comes from a run number (a seed), so the same run number always gives the same ear and the same flies.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="chi-square-genetics-lab" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Cuenta los granos de una mazorca F2 y usa chi cuadrada para poner a prueba la proporción 9:3:3:1 de una cruza dihíbrida. Clasifica los descendientes de cruzas de prueba de moscas de la fruta, observa cómo chi cuadrada rechaza la distribución independiente de genes ligados, encuentra frecuencias de recombinación y haz el mapa de tres genes del cromosoma 2 con un visor de entrecruzamientos.">Count the kernels on an F2 ear of corn and use chi-square to test the 9:3:3:1 ratio of a dihybrid cross. Sort the offspring of fruit fly test crosses, watch chi-square reject independent assortment for linked genes, find recombination frequencies, and map three genes on chromosome 2 with a crossover viewer.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="cbio-5.4"><a href="https://zornscience.org/science/college-biology/unit-5-heredity/5-4-non-mendelian-genetics/" data-zsa-es-href="https://zornscience.org/es/science/college-biology/unit-5-heredity/5-4-non-mendelian-genetics/" data-zsa-es="5.4 Genética no mendeliana">5.4 Non-Mendelian Genetics</a><span data-zsa-lesson-course data-zsa-es="Biología AP®">AP® Biology</span></li><li data-zsa-lesson="cbio-5.3"><a href="https://zornscience.org/science/college-biology/unit-5-heredity/5-3-mendelian-genetics/" data-zsa-es-href="https://zornscience.org/es/science/college-biology/unit-5-heredity/5-3-mendelian-genetics/" data-zsa-es="5.3 Genética mendeliana">5.3 Mendelian Genetics</a><span data-zsa-lesson-course data-zsa-es="Biología AP®">AP® Biology</span></li><li data-zsa-lesson="qs-chi-square"><a href="https://zornscience.org/science/quantitative-skills/statistics/null-hypothesis-and-chi-square/" data-zsa-es-href="https://zornscience.org/es/science/quantitative-skills/statistics/null-hypothesis-and-chi-square/" data-zsa-es="Hipótesis nula y chi cuadrada">Null Hypothesis and Chi-Square</a><span data-zsa-lesson-course data-zsa-es="Habilidades cuantitativas">Quantitative Skills</span></li><li data-zsa-lesson="bio-punnett-squares"><a href="https://zornscience.org/science/biology/unit-10-heredity/punnett-squares/" data-zsa-es-href="https://zornscience.org/es/science/biology/unit-10-heredity/punnett-squares/" data-zsa-es="Cuadros de Punnett">Punnett Squares</a><span data-zsa-lesson-course data-zsa-es="Biología">Biology</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

@@ -201,13 +201,13 @@ test("hardy-weinberg: Style Kit, lesson and new Spanish terms are used, and are 
   for (const term of ["equilibrio de hardy-weinberg", "frecuencia del alelo", "frecuencias alélicas", "frecuencias genotípicas", "acervo génico",
     "homocigotos", "heterocigotos", "dominancia incompleta", "apareamiento aleatorio", "apareamiento no aleatorio", "deriva génica",
     "flujo génico", "selección natural", "chi cuadrada", "grados de libertad", "valor crítico", "hipótesis nula", "cuadrante",
-    "escarabajos", "charola", "prado x", "parcela", "autopolinización", "plántulas", "sobre de semillas", "bolsas de malla",
+    "escarabajos", "charola", "pradera x", "parcela", "autopolinización", "plántulas", "sobre de semillas", "bolsas de malla",
     "plantas fundadoras", "barra de conteo", "banco de palabras", "afirmación", "evidencia", "razonamiento"]) {
     assert.ok(all.includes(term), term);
   }
   assert.doesNotMatch(all, /reservorio génico|pool génico|chi-cuadrado|ji cuadrada|autofecundación|plantones|semilleros|deriva genética/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Hardy-Weinberg Lab \(hardy-weinberg-lab 1\.0\.1\)/);
+  assert.match(terms, /## Hardy-Weinberg Lab \(hardy-weinberg-lab 1\.0\.2\)/);
   for (const term of ["Laboratorio de Hardy-Weinberg", "autopolinización", "plántula", "sobre de semillas", "bolsa de malla", "plantas fundadoras", "parcela"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -228,15 +228,15 @@ test("hardy-weinberg: no dashes in the lab's files and the page is wired like th
   const html = read("hardy-weinberg-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
-  assert.match(read("hardy-weinberg-lab/README.md"), /^Version: 1\.0\.1$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.2"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
+  assert.match(read("hardy-weinberg-lab/README.md"), /^Version: 1\.0\.2$/m);
   assert.match(read("hardy-weinberg-lab/README.md"), /## Build gate/);
-  assert.match(read("hardy-weinberg-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("hardy-weinberg-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-hw-check"/g) || []).length, 1);

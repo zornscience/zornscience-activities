@@ -36,7 +36,7 @@ function toStandard(digits, e) {
 }
 
 for (const [key, seed, small] of [["sb", 1, false], ["ss", 2, true]]) {
-  test("to scientific notation: " + (small ? "numbers less than 1" : "numbers bigger than 1"), () => each(key, seed, (q, [text, unit]) => {
+  test("to scientific notation: " + (small ? "numbers less than 1" : "numbers of 10 or more"), () => each(key, seed, (q, [text, unit]) => {
     const s = toSci(text);
     assert.equal(small, Number(text) < 1);
     assert.ok(small ? s.exp < 0 : s.exp > 0, text);
@@ -48,7 +48,7 @@ for (const [key, seed, small] of [["sb", 1, false], ["ss", 2, true]]) {
     const shifted = s.digits.slice(0, 2) + (s.digits.length > 2 ? "." + s.digits.slice(2) : "") + " x 10^" + (s.exp - 1);
     if (s.digits.length >= 2) assert.ok(!M.judge(q, shifted).correct && M.judge(q, shifted).notes[0].en.includes("at least 1 and less than 10"), shifted);
     const flipped = M.judge(q, s.coef + " x 10^" + (-s.exp));
-    assert.ok(!flipped.correct && flipped.notes.some(n => n.en === (small ? "A number less than 1 has a negative exponent." : "A number bigger than 1 has a positive exponent.")), "sign trap");
+    assert.ok(!flipped.correct && flipped.notes.some(n => n.en === (small ? "A number less than 1 has a negative exponent." : "A number of 10 or more has a positive exponent.")), "sign trap");
     const off = M.judge(q, s.coef + " x 10^" + (s.exp + 1));
     assert.ok(!off.correct && off.notes.some(n => n.en === "The exponent counts the places the decimal point moved."), "count trap");
     assert.equal(REF.countSf(text), s.digits.length, "the coefficient keeps the number's significant figures");
@@ -90,7 +90,7 @@ test("reading: what the exponent says about size and direction", () => each("rm"
   e = Number(e);
   assert.ok(Math.abs(e) >= 2);
   const key = q.choices[0].text.en;
-  assert.ok(key.startsWith(e > 0 ? "It is bigger than 1" : "It is less than 1"));
+  assert.ok(key.startsWith(e > 0 ? "It is 10 or more" : "It is less than 1"));
   assert.ok(key.includes(Math.abs(e) + " places to the " + (e > 0 ? "right" : "left")));
   assert.ok(q.choices.slice(1).every(c => c.text.en !== key));
   assert.ok(q.prompt.en.includes("10<sup>" + (e < 0 ? "−" : "") + Math.abs(e) + "</sup>"));

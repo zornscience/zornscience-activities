@@ -65,7 +65,10 @@ test("opens at 0.50 M, 300 K and Ea 8.0 kJ/mol, running, with the readouts and c
   await expect(page.locator("#zsa-kn-energy-text")).toHaveText("At 300 K, the average collision energy (RT) is 2.49 kJ/mol. Collision theory predicts that 4.0% of A-B collisions have at least Ea = 8.0 kJ/mol.");
   await expect(page.getByRole("img", {name: /^Energy profile\. The reactants A \+ B climb a barrier of 8\.0 kJ\/mol and end as C \+ D, 10 kJ\/mol lower\.$/})).toBeVisible();
   await expect(page.getByRole("img", {name: /^Collision energies at 300 K: .* The share at or above Ea = 8\.0 kJ\/mol is shaded: 4\.0%\. Bars: 0 A-B collisions/})).toBeVisible();
-  await expect(page.locator("#zsa-kn-questions fieldset")).toHaveCount(4);
+  await expect(page.locator("#zsa-kn-questions fieldset")).toHaveCount(6);
+  await expect(page.getByLabel("How A starts (surface area)")).toHaveValue("mixed");
+  await expect(page.locator("#zsa-kn-volume-out")).toHaveText("1.00 L");
+  await expect(page.locator("#zsa-kn-a-name")).toHaveText("[A] = [B]");
   await expect(page.locator("#zsa-kn-earlier")).toBeHidden();
 });
 
@@ -228,6 +231,69 @@ test("a new concentration starts a new run; earlier runs stay on the graph (up t
   });
 });
 
+test("gas pressure: a smaller volume starts a new run with the same particles, more concentrated", async ({page, problems}) => {
+  void problems;
+  await go(page);
+  await expect(page.locator("#zsa-kn-volume-text")).toHaveText(/^For gases\. A smaller volume squeezes/);
+  await page.clock.runFor(4000);
+  const volume = page.getByLabel(/^Volume \(gas pressure\)/);
+  await volume.focus();
+  await page.keyboard.press("Home");
+  await expect(volume).toHaveValue("0.5");
+  await expect(volume).toHaveAttribute("aria-valuetext", "0.50 liters, 2.00 times the pressure of the full box");
+  await expect(page.locator("#zsa-kn-volume-text")).toHaveText("The same 50 A and 50 B in 0.50 L: the pressure is 2.00 times as high, and [A] = [B] = 1.00 M.");
+  await page.clock.runFor(400);
+  await expect(readout(page, "a")).toHaveText(/^(1\.00|0\.9\d) M$/);
+  await heard(page, "New run 2: 0.50 M, 300 K, Ea 8.0 kJ/mol, squeezed to 0.50 L, 50 A and 50 B particles. Run 1 is kept on the graph.");
+  await expect(box(page)).toHaveAttribute("aria-label", /: (50|4\d) A and (50|4\d) B particles, .* The piston holds the volume at 0\.50 L\./);
+  await expect(graph(page)).toHaveAccessibleName(/0 to 1\.0 M\. .*Earlier run 1 \(0\.50 M, 300 K, Ea 8\.0 kJ\/mol\)/);
+  // The piston is drawn: the right half of the canvas has no particles, only the piston's two grays.
+  const grays = await box(page).evaluate((c) => {
+    const d = c.getContext("2d").getImageData(Math.round(c.width * 0.53), 0, Math.round(c.width * 0.45), c.height).data, seen = new Set();
+    for (let i = 0; i < d.length; i += 4) seen.add(Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) < 45);
+    return [...seen];
+  });
+  expect(grays).toEqual([true]);
+});
+
+[
+  {lang: "English", query: "", menu: "How A starts (surface area)", large: /^All 50 A are held in one piece\./, small: "The same 50 A, cut into 13 pieces: 3.4 times the exposed surface of one large piece.",
+    box: /50 A particles held in the solid, 50 B, 0 C and 0 D/, run: "solid A in one large piece", title: "Earlier runs ([B] only)", mixed: "Earlier runs ([A] only)", summary: /, \[B\] = 0\.\d\d M;/, csv: "Time (s),A in the solid (particles),[B] (M)", pause: "Pause"},
+  {lang: "Spanish", query: "&lang=es", heading: "Simulador de cinética y teoría de colisiones", menu: "Cómo empieza A (área superficial)", large: /^Las 50 partículas de A están fijas en un solo pedazo\./, small: "Las mismas 50 partículas de A, cortadas en 13 pedazos: 3.4 veces la superficie expuesta de un solo pedazo grande.",
+    box: /50 partículas de A fijas en el sólido/, run: "A sólido en un pedazo grande", title: "Corridas anteriores (solo [B])", mixed: "Corridas anteriores (solo [A])", summary: /, \[B\] = 0\.\d\d M;/, csv: "Tiempo (s),A en el sólido (partículas),[B] (M)", pause: "Pausar"}
+].forEach(function (c) {
+  test("surface area: one large piece, then small pieces, react faster with the same A (" + c.lang + ")", async ({page, problems}) => {
+    void problems;
+    await page.emulateMedia({reducedMotion: "reduce"});
+    await go(page, "?solid=large&temp=500&ea=6" + c.query, {heading: c.heading});
+    const menu = page.getByLabel(c.menu), play = page.locator("#zsa-kn-play");
+    await expect(menu).toHaveValue("large");
+    await expect(page.locator("#zsa-kn-form-text")).toHaveText(c.large);
+    await expect(box(page)).toHaveAttribute("aria-label", c.box);
+    await expect(page.locator("#zsa-kn-a-name")).toHaveText("[B]");
+    await expect(page.locator("#zsa-kn-a-key")).toHaveText("[B]");
+    await play.click();
+    await page.clock.runFor(8000);
+    const large = parseFloat(await readout(page, "a").textContent());
+    await expect(page.locator("#zsa-kn-print-summary")).toHaveText(c.summary);
+    const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#zsa-kn-csv").click()]);
+    expect(fs.readFileSync(await download.path(), "utf8").startsWith(c.csv)).toBe(true);
+    await menu.selectOption("small");
+    await expect(page.locator("#zsa-kn-form-text")).toHaveText(c.small);
+    await page.clock.runFor(8300);
+    expect(parseFloat(await readout(page, "a").textContent())).toBeLessThan(large - 0.05);
+    await expect(page.locator("#zsa-kn-runs li")).toContainText(c.run);
+    await expect(page.locator("#zsa-kn-earlier-title")).toHaveText(c.title);
+    // Back to A mixed with B: the names follow the run and the runs kept on the graph.
+    await menu.selectOption("mixed");
+    await page.clock.runFor(400);
+    await expect(page.locator("#zsa-kn-a-name")).toHaveText("[A] = [B]");
+    await expect(page.locator("#zsa-kn-earlier-title")).toHaveText(c.title);
+    await page.locator("#zsa-kn-clear").click();
+    await expect(page.locator("#zsa-kn-earlier-title")).toHaveText(c.mixed);
+  });
+});
+
 test("half of A is announced, and a finished run offers Play for a new run", async ({page, problems}) => {
   void problems;
   await go(page, "?ea=2&conc=0.1&temp=600");
@@ -247,20 +313,22 @@ test("check your thinking: blanks, wrong and right answers", async ({page, probl
   await go(page, "", {clock: false});
   await page.getByRole("button", {name: "Check my answers"}).click();
   var fb = page.locator("#zsa-kn-feedback");
-  await expect(fb.locator("p")).toHaveText(["1. No answer yet.", "2. No answer yet.", "3. No answer yet.", "4. No answer yet."]);
-  await heard(page, /^0 of 4 correct\./);
+  await expect(fb.locator("p")).toHaveText(["1. No answer yet.", "2. No answer yet.", "3. No answer yet.", "4. No answer yet.", "5. No answer yet.", "6. No answer yet."]);
+  await heard(page, /^0 of 6 correct\./);
   await page.getByRole("group", {name: /^1\. Raising the temperature/}).getByLabel("the activation energy gets smaller.").check();
   await page.getByRole("group", {name: /^2\. If you double/}).getByLabel("four times as fast.").check();
   await page.getByRole("group", {name: /^3\. A catalyst/}).getByLabel("offers a pathway with a lower activation energy.").check();
   await page.getByRole("group", {name: /^4\. As the reaction goes on/}).getByLabel("fewer A and B particles are left to collide.").check();
+  await page.getByRole("group", {name: /^5\. Crushing a solid/}).getByLabel("more of its particles are at the surface, where they can be hit.").check();
+  await page.getByRole("group", {name: /^6\. Squeezing two gases/}).getByLabel("the same particles are closer together, so they collide more often.").check();
   await page.getByRole("button", {name: "Check my answers"}).click();
   await expect(fb.locator("p").first()).toHaveText(/^1\. Not quite\. Temperature does not change Ea/);
-  await expect(fb.locator("p.zsa-kn-ok")).toHaveCount(3);
+  await expect(fb.locator("p.zsa-kn-ok")).toHaveCount(5);
   await expect(fb.locator("p").nth(1)).toHaveText(/^2\. ✓ Yes\. Twice as many A/);
-  await heard(page, /^3 of 4 correct\./);
+  await heard(page, /^5 of 6 correct\./);
   await page.getByLabel("a larger fraction of collisions have at least the activation energy.").check();
   await page.getByRole("button", {name: "Check my answers"}).click();
-  await expect(fb.locator("p.zsa-kn-ok")).toHaveCount(4);
+  await expect(fb.locator("p.zsa-kn-ok")).toHaveCount(6);
 });
 
 test("CSV download and printing", async ({page, problems}) => {
@@ -312,6 +380,9 @@ test("layout: no sideways scrolling and 44 px targets at nine sizes", async ({pa
   await page.waitForTimeout(1500);
   await page.getByRole("button", {name: "New run"}).click();
   await page.getByRole("button", {name: "Check my answers"}).click();
+  await page.getByLabel("How A starts (surface area)").selectOption("medium");
+  await page.getByLabel(/^Volume/).press("Home");
+  await page.waitForTimeout(1500);
   for (var [w, h] of [[320, 568], [360, 640], [390, 664], [768, 1024], [1024, 768], [1280, 617], [1366, 657], [1920, 960], [683, 329]]) {
     await page.setViewportSize({width: w, height: h});
     await page.waitForTimeout(200);
@@ -342,6 +413,9 @@ test("axe-core finds nothing at two sizes, running and after answers", async ({p
   await audit(page, "1366 compared");
   await page.setViewportSize({width: 390, height: 664});
   await audit(page, "390");
+  await go(page, "?solid=medium&volume=0.5", {clock: false});
+  await page.waitForTimeout(1000);
+  await audit(page, "390 solid, squeezed");
 });
 
 test("deep links, the back link, embed mode, network and storage", async ({page, problems}) => {
@@ -359,7 +433,16 @@ test("deep links, the back link, embed mode, network and storage", async ({page,
   requests.filter((u) => /\.(js|css)(\?|$)/.test(u)).forEach((u) => expect(u).toContain("?v=" + VERSION));
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
 
-  for (var q of ["?temp=455", "?temp=900", "?conc=0.12", "?ea=abc", "?ea=", "?catalyst=yes"]) {
+  await page.goto("/kinetics-lab/?solid=small&volume=0.75");
+  await expect(page.getByLabel("How A starts (surface area)")).toHaveValue("small");
+  await expect(page.locator("#zsa-kn-volume-out")).toHaveText("0.75 L");
+  await expect(readout(page, "a")).toHaveText("0.67 M");
+  for (var q of ["?volume=0.4", "?volume=0.52", "?solid=mixed", "?solid=powder", "?solid="]) {
+    await page.goto("/kinetics-lab/" + q);
+    await expect(page.getByLabel("How A starts (surface area)")).toHaveValue("mixed");
+    await expect(page.locator("#zsa-kn-volume-out")).toHaveText("1.00 L");
+  }
+  for (q of ["?temp=455", "?temp=900", "?conc=0.12", "?ea=abc", "?ea=", "?catalyst=yes"]) {
     await page.goto("/kinetics-lab/" + q);
     await expect(page.locator("#zsa-kn-temp-out")).toHaveText("300 K");
     await expect(page.locator("#zsa-kn-conc-out")).toHaveText("0.50 M");

@@ -1,5 +1,5 @@
 # Snell’s Law & Refraction
-Version: 1.2.0
+Version: 1.2.1
 
 ## Lab check (1.2.0)
 
@@ -46,5 +46,6 @@ Use `?lang=es` or the shared EN / ES header links. English is the fallback. All 
 
 ## Changelog
 
+- 1.2.1: In Spanish, the sine is now written sen everywhere in the lab, as in the Spanish lessons (some lines and formulas said sin), and dashed lines are "discontinua", the Style Kit word.
 - 1.2.0: Lab check with five questions and an `SLC` completion code (registry id 14), opened with `?check=1`. New `zsa-snell:request-lab` event, `labcheck.js`, and the shared runner loaded on the page.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links.

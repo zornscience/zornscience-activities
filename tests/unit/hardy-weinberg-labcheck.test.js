@@ -39,7 +39,7 @@ test("HWLC values match the answer key", () => {
   assert.equal(resolved("patchp").explanation, "The south patch has 123 red (RR), 201 pink (RW) and 76 white (WW) plants. Each RR plant has two R alleles and each RW plant has one: p = (2 × 123 + 201) ÷ 800 = 0.559.");
   assert.equal(resolved("garden").explanation, "60 red founders have 120 R alleles out of 200, so p = 0.600 and q = 0.400. With random pollination the pink share is 2pq = 2(0.600)(0.400) = 0.48.");
   assert.equal(resolved("chi").explanation, "Field C has o = 64, 69, 67 (RR, RW, WW). The packet's p = 0.50 gives e = 50, 100, 50. χ² = Σ(o − e)² ÷ e = 19.31.");
-  assert.equal(resolved("patchp", es).question, "Cuenta la parcela sur del Prado X. ¿Cuánto vale p, la frecuencia del alelo R?");
+  assert.equal(resolved("patchp", es).question, "Cuenta la parcela sur de la Pradera X. ¿Cuánto vale p, la frecuencia del alelo R?");
   const notes = teacherKey("hardy-weinberg-lab");
   for (const s of ["Run 2026: Meadow X has p = 0.55, the seed packet says p = 0.50, and Field C is the inbred kind. The check uses the south patch (123, 201, 76), 60 red founders and Field C (64, 69, 67).",
     "| 1. Allele frequency in a new patch | 0.559 | 0.308 (p², red share), 1.118 (÷ 400), 0.810 (plants with an R) |",

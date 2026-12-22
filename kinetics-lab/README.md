@@ -1,5 +1,7 @@
 # Kinetics and Collision Theory Sandbox
-Version: 1.2.2
+Version: 1.3.0
+
+Version 1.3.0 adds the two rate factors the lab was missing for Chemistry Unit 8. **How A starts** can now hold A in a solid, as one large piece, medium pieces or small pieces with the same number of particles, so only the A at the surface can be hit (surface area). **Volume** pushes a piston into the box, so the same particles get less space (gas pressure). Both are starting conditions, like the concentration: a change starts a new run and keeps the old one on the graph. Two questions were added after the first four, which keep their numbers. The default is still A mixed with B in the full box, and with it a seeded run is exactly the same as in 1.2.2; the Lab check and its questions are unchanged.
 
 Version 1.2.2 shows the time when half of A had reacted. The line under the buttons was meant to say "Running. Half of A had reacted at 17.9 s.", and the lab worksheet asks students to record it, but the line was only rewritten when a slider or button was used, so during a normal run the time went to screen readers and never appeared on the page. The line now changes at that moment and keeps the time after Pause. Its space is two lines high, so the readouts below it do not move.
 
@@ -13,12 +15,12 @@ Version 1.1.2 adds search engine tags to the page head: a canonical link to the 
 
 Version 1.1.1 adds an "About this activity" section above the footer: a short intro and links to the related zornscience.org lessons, in English and Mexican Spanish, from `shared/zsa-about.js`. It is hidden when the activity is embedded in a lesson.
 
-A collision theory lab for AP Chemistry (Unit 5, Kinetics). A 2D box holds reactant particles A and B that bounce off each other and the walls. When an A hits a B hard enough, they react: A + B → C + D. Students change the temperature (how fast the particles move), the concentration (how many start in the box) and the activation energy, and can add a catalyst. They watch the collisions per second, the successful collisions per second and the success rate, a live concentration vs. time graph, and two energy charts (an energy profile and the distribution of collision energies with the share above Ea shaded). Earlier runs stay on the graph for comparison, four questions check the main ideas, and a reflection prints with the lab.
+A collision theory lab for AP Chemistry (Unit 5, Kinetics). A 2D box holds reactant particles A and B that bounce off each other and the walls. When an A hits a B hard enough, they react: A + B → C + D. Students change the temperature (how fast the particles move), the concentration (how many start in the box), the surface area of A as a solid, the volume (gas pressure) and the activation energy, and can add a catalyst. They watch the collisions per second, the successful collisions per second and the success rate, a live concentration vs. time graph, and two energy charts (an energy profile and the distribution of collision energies with the share above Ea shaded). Earlier runs stay on the graph for comparison, six questions check the main ideas, and a reflection prints with the lab.
 
 ## Assumptions and decisions
 - Built from a one-paragraph request, not a handoff. Built on the house conventions of the Virtual Titration Simulator and the Physics Graphing Lab: plain JavaScript in strict IIFEs, classic deferred scripts, no globals (the page reaches the model through a `zsa-kn:request-model` event), every element built with `createElement`, `createElementNS` and `textContent`, the shared Content Security Policy, tokens and Inter font, embed mode, and no storage, cookies or outside requests. Nothing in `shared/` changed.
 - Named "Kinetics and Collision Theory Sandbox" (with "and", like the other activity names), slug `kinetics-lab`, class prefix `zsa-kn-`.
-- Not an engine activity: the sandbox has no round or score. Only the Lab check issues a completion code (`KLC` in `shared/zsa-codes.js`); the sandbox and its own four questions do not.
+- Not an engine activity: the sandbox has no round or score. Only the Lab check issues a completion code (`KLC` in `shared/zsa-codes.js`); the sandbox and its own six questions do not.
 - Built and browser-tested in Chromium by Claude. Real screen readers, Firefox, Safari and school devices remain untested. See TESTING.md.
 
 ## Purpose
@@ -38,6 +40,8 @@ Embed mode (`?embed=1`) hides the back link line and the footer and sends `{type
 | `?conc=1` | Concentration of A and of B: 0.10 to 1.00 M in steps of 0.05 (default 0.50). |
 | `?ea=4` | Activation energy: 2.0 to 16.0 kJ/mol in steps of 0.5 (default 8.0). |
 | `?catalyst=1` | Starts with the catalyst in the box. |
+| `?solid=large` | A starts as a solid: `large` (one piece), `medium` (3 by 3) or `small` (2 by 2). Anything else is ignored. |
+| `?volume=0.5` | Volume: 0.50 to 1.00 L in steps of 0.05 (default 1.00). |
 | `?from=<url>` | Sets "Back to the lesson". Accepted only for `https://zornscience.org/` pages (no other host, http, port or user name), as in the other activities. The default is https://zornscience.org/science/ap-chemistry/ |
 | `?embed=1` | Embed mode. |
 
@@ -57,18 +61,22 @@ Suggested links (add `&from=` with the lesson's own URL):
 - Temperature and rate: https://activities.zornscience.org/kinetics-lab/?temp=500
 - Concentration and rate laws: https://activities.zornscience.org/kinetics-lab/?conc=1
 - Activation energy and catalysts: https://activities.zornscience.org/kinetics-lab/?ea=12&catalyst=1
+- Surface area: https://activities.zornscience.org/kinetics-lab/?solid=large&temp=500&ea=6 (at these settings half of one large piece is used up in about 25 s, and half of the small pieces in about 6 s; at 300 K and 8.0 kJ/mol a solid takes minutes)
+- Gas pressure: https://activities.zornscience.org/kinetics-lab/?volume=0.5
 
 ## How it works
 - **The particles.** Equal disks (radius 8 in a 600 by 400 box, mass 1) move in straight lines and bounce elastically off the walls and each other, in substeps of at most 1/240 s with a grid so only neighbors are checked. Each particle of A (and of B) stands for 0.01 M, so 0.50 M is 50 A and 50 B. Speeds start from the 2D Maxwell-Boltzmann distribution with no net drift, scaled so the kinetic temperature is exactly the set temperature (the root-mean-square speed is 150 units/s at 300 K). The box is in a water bath: changing the temperature scales every speed at once, and elastic collisions keep it there.
 - **Reacting.** Only a collision between an A and a B can react. Its energy is the kinetic energy along the line of centers, ½μv², with μ = m/2 and v the closing speed along the line between the centers, converted to kJ/mol. If it is at least Ea, A and B become C and D (they keep their speeds); otherwise they just bounce. A reaction is drawn as an amber burst, a bounce between A and B as a gray ring. A and C are solid disks and B and D are rings, so the kinds differ by shape as well as color.
 - **Collision theory.** Collision energies along the line of centers follow an exponential distribution with mean RT (in 2D as in 3D), so the fraction of collisions with at least Ea is e^(−Ea/RT). The unit tests check that the simulated collisions follow it. Rate = (collisions per second) × e^(−Ea/RT): doubling both concentrations gives about 4 times the collisions; a higher temperature gives slightly more collisions (√T) and a much larger fraction over the barrier.
+- **A solid (surface area).** The A are held side by side in one block, or in 3 by 3 or 2 by 2 pieces spread evenly over the box, and do not move. The number of A is the same in all three. A B that hits one bounces off or, with at least Ea, reacts: the C leaves the surface with a random speed for the box's temperature, which uncovers the A behind it. The energy that counts is ½mv² along the line of centers, all from the moving B, and it follows the same exponential distribution with mean RT, so the share over Ea is the same as in the mixed box. What bounces off the solid leaves with a fresh speed for the box's temperature (the solid is at that temperature and trades energy with it); otherwise the fastest B would react first and leave slow ones behind. The line under the menu compares the exposed particle sides with one large piece (50 A: 30, 70 and 102 sides). Collisions rise a little faster than the exposed sides, because corners can be hit from more directions. A solid has no concentration, so the readout, graph, summary and CSV name [B] instead of [A], and the CSV counts the A left in the solid.
+- **The volume (gas pressure).** The right wall moves in to 50% to 100% of the box. The particles, their temperature and their speeds are the same, so the pressure is 1/V times that of the full box (Boyle's law) and each particle stands for 0.01/V M. The disks have a size, so at half the volume the collisions rise by a little more than 2 times (about 2.4). The volume can be combined with a solid; then only the B are squeezed.
 - **Scaled energies.** Ea runs from 2 to 16 kJ/mol so a box of 200 particles reacts within seconds to minutes. Real activation energies are often 50 to 100 kJ/mol, with billions of collisions per second, but the trends are the same. The note under the title says so.
 - **The catalyst** offers a pathway with half the activation energy. It is not drawn as particles and is not used up. The energy profile shows the lower dashed path.
 - **Readouts.** Time, [A] = [B], A-B collisions per second, successful collisions per second, the success rate and the reaction rate (M/s), all over the last 5 s.
 - **The graph.** [A] = [B] and [C] = [D] against time, logged every 0.25 s, the time axis growing in 30 s steps. A change of temperature, Ea or the catalyst during a run is a dashed line with a label (changes of the same kind less than 1 s apart, such as a dragged slider, share one). New run, or a new concentration, keeps the run on the graph as a gray dashed [A] line labeled "Run n" (up to 3, oldest dropped), listed under the graph with its conditions and the time half of A was used up. A run shorter than 1 s is not kept. Clear earlier runs removes them.
 - **Energy charts.** The energy profile shows A + B, the barrier Ea (and the catalyst's lower path), and C + D 10 kJ/mol lower (ΔH is shown only; the box is held at its temperature). The collision energy chart draws e^(−E/RT)/RT from 0 to 20 kJ/mol on a fixed scale, shades the share at or above Ea, and draws this run's measured collision energies as bars in 1 kJ/mol bins. A sentence gives the predicted and measured success percentages.
 - **Ending.** A run ends when no A is left or at 10 minutes; Play then starts a new run. Half of A used up is announced and listed.
-- **Questions.** Four multiple choice questions on temperature, concentration (rate = k[A][B]), catalysts, and why the curve levels off. Every choice has its own feedback, and each wrong answer suggests a test to run in the box.
+- **Questions.** Six multiple choice questions on temperature, concentration (rate = k[A][B]), catalysts, why the curve levels off, surface area and gas pressure. Every choice has its own feedback, and each wrong answer suggests a test to run in the box.
 - **Reflection, printing and data.** The reflection stays in the tab. Print lab prints a line with the run's conditions and results, the box, the graph, the energy charts, the questions and the whole reflection, without the controls. Download run data (CSV) saves `zornscience-kinetics-data.csv`: time, the four concentrations and the running counts of collisions and successful collisions.
 
 ## Decisions for the teacher to confirm
@@ -76,7 +84,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Scaled activation energies** (see above). Change `EA` in `sim.js` to use other values.
 - **The catalyst halves Ea.** Change `CATALYST` in `sim.js` for another factor.
 - **Starts running** on load, except when the device asks for reduced motion.
-- **Completion code**: Only the Lab check issues a completion code. The sandbox and its own four questions do not.
+- **Completion code**: Only the Lab check issues a completion code. The sandbox and its own six questions do not.
 
 ## Files
 | File | What it holds |
@@ -89,7 +97,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 | `lab.css` | Layout, colors and print styles, prefixed `zsa-kn-`. |
 
 ## Keyboard and screen readers
-- Every control is a native button, range slider, radio button or text area. The sliders speak their values in words ("300 kelvin", "0.50 molar, 50 particles each of A and B"). The catalyst is a toggle with `aria-pressed`.
+- Every control is a native button, range slider, menu, radio button or text area. The sliders speak their values in words ("300 kelvin", "0.50 molar, 50 particles each of A and B"). The catalyst is a toggle with `aria-pressed`.
 - The box, the graph and both energy charts are images with spoken descriptions: the particle counts and recent collision rates (updated twice a second while running), the concentrations, half-life, changes and earlier runs, the barriers, and the share of collisions over Ea.
 - One polite live region announces Play and Pause (with a summary), settled slider values with the share over the barrier, the catalyst, new runs, half of A used up, the end of a run, clearing earlier runs, checked answers and the download.
 - Focus moves only when Clear earlier runs hides itself (to New run).
@@ -102,6 +110,7 @@ Suggested links (add `&from=` with the lesson's own URL):
 - No sideways scrolling from 320 px, and every button, slider and box is at least 44 px (a radio button's whole label is the target).
 
 ## Changelog
+- 1.3.0: A as a solid in one, medium or small pieces (surface area) and a volume slider (gas pressure), with `?solid=` and `?volume=`, two more questions, and the volume and solid in the run list, descriptions, print line and CSV.
 - 1.2.0: the Lab check (`?check=1`, prefix `KLC`, registry id 35): `labcheck.js`, the `check` questions in `data.js` in English and Mexican Spanish, and the `zsa-kt:request-lab` setup in `lab.js`.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links. Every sentence is one full template in `data.js`.
 - 1.0.0: first version.

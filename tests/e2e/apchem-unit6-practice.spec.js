@@ -163,7 +163,7 @@ test("Spanish header, share URL, language links, and validated lesson backlink",
   const from = "https://zornscience.org/science/ap-chemistry/unit-6/#practice";
   await page.goto(slug + "?lang=es&from=" + encodeURIComponent(from));
   await expect(el(page, "back")).toHaveAttribute("href", "https://zornscience.org/es/science/ap-chemistry/unit-6/#practice");
-  await expect(page.locator('[data-zsa-header-brand]')).toHaveAttribute("href", "https://zornscience.org/");
+  await expect(page.locator('[data-zsa-header-brand]')).toHaveAttribute("href", "https://zornscience.org/es/");
   const english = page.getByRole("link", {name:"EN English"});
   const enURL = new URL(await english.getAttribute("href"));
   expect(enURL.searchParams.get("from")).toBe(from); expect(enURL.searchParams.has("lang")).toBe(false);

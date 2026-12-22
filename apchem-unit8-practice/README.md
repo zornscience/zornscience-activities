@@ -1,6 +1,8 @@
 # AP Chemistry Unit 8 Practice
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1 redraws the species fraction graph from the Henderson-Hasselbalch equation, so the HA and conjugate base fractions add to 1.00 at every pH (they are 0.99 and 0.01 at two pH units from the pKa), and moves the Spanish "Punto de equivalencia" label off the titration curve. No question changed.
 
 Original bilingual ZornScience practice aligned to College Board CED Unit 8, Acids and Bases. Each of eleven topics has six questions: four multiple choice and two numeric entry. Total: 66 questions, 44 multiple choice and 22 numeric, with individual explanations for all 132 distractors in English and Mexican Spanish. These are original aligned questions, not official College Board exam items.
 

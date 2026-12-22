@@ -29,7 +29,8 @@ function englishStrings(html) {
   const out = new Set();
   const decode = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
   for (const m of main.matchAll(/>([^<]+)</g)) if (m[1].trim()) out.add(decode(m[1].trim()));
-  for (const m of main.matchAll(/\s(?:aria-label|placeholder|title|alt)="([^"]*)"/g)) out.add(decode(m[1]));
+  // An empty attribute (the card pictures' alt="") has nothing to translate.
+  for (const m of main.matchAll(/\s(?:aria-label|placeholder|title|alt)="([^"]*)"/g)) if (m[1]) out.add(decode(m[1]));
   return out;
 }
 
@@ -39,7 +40,7 @@ test("index.html has the badges tools/build-home.js writes (run node tools/build
 
 test("every card ends its tag row with exactly one badge that matches shared/zsa-locales.js", () => {
   const cards = [...page.matchAll(/<li class="zsa-home-card">([\s\S]*?)<\/li>/g)].map(m => m[1]);
-  assert.equal(cards.length, 117);
+  assert.equal(cards.length, 120);
   const counts = {es: 0, review: 0, en: 0};
   cards.forEach(card => {
     const href = card.match(/<h3><a href="([^"]+)"/)[1];
@@ -48,21 +49,60 @@ test("every card ends its tag row with exactly one badge that matches shared/zsa
     assert.ok(card.includes(home.badge(href) + "</p>"), href + ": the badge closes the tag row");
     counts[locales.status(href)]++;
   });
-  assert.deepEqual(counts, {es: 115, review: 0, en: 2});
+  assert.deepEqual(counts, {es: 118, review: 0, en: 2});
   assert.equal(home.badge("gas-lab/"), '<span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span>');
   assert.equal(home.badge("act/"), '<span class="zsa-home-tag" data-zsa-locale="en"><span aria-hidden="true">English only</span><span class="zsa-sr-only">English only</span></span>');
 });
 
 test("the badge tool replaces old badges, follows a status change and fails on a card it cannot read", () => {
   const card = '<li class="zsa-home-card">\n<h3><a href="mitosis-lab/">Mitosis</a></h3>\n<p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span></p>\n</li>';
-  const once = home.build(card);
+  const none = () => null;
+  const once = home.build(card, none);
   assert.equal(once, card.replace("</span></p>", "</span>" + home.badge("mitosis-lab/") + "</p>"));
-  assert.equal(home.build(once), once, "running it again changes nothing");
+  assert.equal(home.build(once, none), once, "running it again changes nothing");
   // A stale badge (Mitosis Detective written as published) is replaced by the current one.
-  assert.equal(home.build(once.replace(home.badge("mitosis-lab/"), home.badge("gas-lab/"))), once);
-  assert.throws(() => home.build('<li class="zsa-home-card"><h3>No link</h3></li>'), /without a title link/);
-  assert.throws(() => home.build('<li class="zsa-home-card"><h3><a href="gas-lab/">Gas</a></h3></li>'), /no tag row/);
-  assert.throws(() => home.build("<main></main>"), /no landing page cards/);
+  assert.equal(home.build(once.replace(home.badge("mitosis-lab/"), home.badge("gas-lab/")), none), once);
+  assert.throws(() => home.build('<li class="zsa-home-card"><h3>No link</h3></li>', none), /without a title link/);
+  assert.throws(() => home.build('<li class="zsa-home-card"><h3><a href="gas-lab/">Gas</a></h3></li>', none), /no tag row/);
+  assert.throws(() => home.build("<main></main>", none), /no landing page cards/);
+});
+
+test("the build puts each folder's picture first in its card, versioned by its bytes, and drops one whose file is gone", () => {
+  const card = '<li class="zsa-home-card">\n<h3><a href="mitosis-lab/">Mitosis</a></h3>\n<p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span></p>\n</li>';
+  const pic = Buffer.from("picture"), read = file => (file === "mitosis-lab/thumb.webp" ? pic : null);
+  const once = home.build(card, read);
+  const tag = home.thumb("mitosis-lab/", read);
+  assert.match(tag, /^<img class="zsa-home-thumb" data-src="mitosis-lab\/thumb\.webp\?v=[0-9a-f]{8}" alt="" width="480" height="300" loading="lazy" decoding="async">$/);
+  assert.ok(once.startsWith('<li class="zsa-home-card">\n' + tag + "\n<h3>"));
+  assert.equal(home.build(once, read), once, "running it again changes nothing");
+  assert.notEqual(home.thumb("mitosis-lab/", () => Buffer.from("new picture")), tag, "a new picture gets a new ?v=");
+  assert.equal(home.build(once, () => null), home.build(card, () => null), "a picture whose file is gone is removed");
+});
+
+test("every card on the landing page has a small picture in its own folder (run node tools/build-thumbs.js)", () => {
+  const folders = home.folders(page);
+  assert.equal(folders.length, [...page.matchAll(/<li class="zsa-home-card">/g)].length);
+  let total = 0;
+  folders.forEach(folder => {
+    const file = path.join(root, folder, "thumb.webp");
+    assert.ok(fs.existsSync(file), folder + " has no thumb.webp");
+    const bytes = fs.readFileSync(file);
+    assert.equal(bytes.toString("ascii", 0, 4) + bytes.toString("ascii", 8, 12), "RIFFWEBP", folder + " thumb is not WebP");
+    assert.ok(bytes.length < 25000, folder + " thumb is " + bytes.length + " bytes (keep it under 25 KB)");
+    total += bytes.length;
+    assert.ok(page.includes('data-src="' + folder + '/thumb.webp?v='), folder + " card has no picture");
+  });
+  assert.ok(total < 1600000, "the pictures add up to " + total + " bytes");
+});
+
+test("the search box and class picker are hidden until home.js runs, and every card belongs to a class", () => {
+  assert.match(page, /<div class="zsa-home-find" hidden>/);
+  const values = [...page.matchAll(/<option value="([^"]*)">/g)].map(m => m[1]);
+  assert.deepEqual(values, ["", "chemistry", "biology", "physics", "test-prep", "math"]);
+  const script = fs.readFileSync(path.join(root, "home.js"), "utf8");
+  const sections = [...page.matchAll(/<section class="zsa-home-section [^"]*" id="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(sections.length > 5);
+  sections.forEach(id => assert.match(script, new RegExp('[{ ]"?' + id + '"?: \\["'), id + " has no class in home.js"));
 });
 
 test("home-es.js translates every English string on the landing page, and the badge words match shared/zsa-locales.js", () => {

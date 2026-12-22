@@ -12,13 +12,13 @@
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="shared/zsa-base.css?v=1.0.1">
-<link rel="stylesheet" href="home.css?v=1.3.1">
+<link rel="stylesheet" href="home.css?v=1.4.0">
 <link rel="stylesheet" href="shared/zsa-header.css?v=1.2.0">
 <script src="shared/zsa-i18n.js?v=1.2.0" defer></script>
-<script src="home.js?v=1.4.1" defer></script>
+<script src="home.js?v=1.5.0" defer></script>
 <link rel="manifest" href="manifest.json">
 <script src="shared/zsa-offline.js?v=1.0.0" defer></script>
-<template id="zsa-home-es"><script src="home-es.js?v=1.0.0"></script></template>
+<template id="zsa-home-es"><script src="home-es.js?v=1.1.0"></script></template>
 <script src="home-lang.js?v=1.0.0"></script>
 </head>
 <body>
@@ -28,13 +28,32 @@
 <h1>Practice Activities</h1>
 </header>
 <p class="zsa-home-lede">Each activity goes with a lesson on zornscience.org. No login needed, and nothing you enter leaves your device.</p>
+<div class="zsa-home-find" hidden>
+<div class="zsa-home-field">
+<label for="zsa-home-search">Search activities</label>
+<input type="search" id="zsa-home-search" placeholder="Try titration or circuits" autocomplete="off" spellcheck="false">
+</div>
+<div class="zsa-home-field">
+<label for="zsa-home-class">Pick your class</label>
+<select id="zsa-home-class">
+<option value="">All classes</option>
+<option value="chemistry">Chemistry and AP Chemistry</option>
+<option value="biology">Biology and AP Biology</option>
+<option value="physics">Physics and AP Physics 1</option>
+<option value="test-prep">ACT, AP review and college</option>
+<option value="math">Math skills</option>
+</select>
+</div>
+<p class="zsa-home-results" role="status"></p>
+</div>
+<p class="zsa-home-none" hidden>No activities match. Try another word, or pick All classes.</p>
 <nav class="zsa-home-nav" aria-label="Jump to a subject">
 <ul>
 <li class="zsa-home-chem"><a href="#chemistry">Atoms and bonding <span class="zsa-home-count">6</span></a></li>
 <li class="zsa-home-react"><a href="#reactions">Reactions <span class="zsa-home-count">4</span></a></li>
 <li class="zsa-home-lab"><a href="#labs">Chemistry labs <span class="zsa-home-count">35</span></a></li>
-<li class="zsa-home-chem"><a href="#biology">Biology labs <span class="zsa-home-count">21</span></a></li>
-<li class="zsa-home-phys"><a href="#physics">Physics <span class="zsa-home-count">19</span></a></li>
+<li class="zsa-home-chem"><a href="#biology">Biology labs <span class="zsa-home-count">23</span></a></li>
+<li class="zsa-home-phys"><a href="#physics">Physics <span class="zsa-home-count">20</span></a></li>
 <li class="zsa-home-prep"><a href="#test-prep">Test prep <span class="zsa-home-count">16</span></a></li>
 <li class="zsa-home-qs"><a href="#quantitative-skills">Quantitative skills <span class="zsa-home-count">15</span></a></li>
 <li class="zsa-home-prep"><a href="#lab-tools">Lab tools <span class="zsa-home-count">1</span></a></li>
@@ -45,36 +64,42 @@
 <p>Start with the periodic table, then predict ion charges and build Lewis structures.</p>
 <ul class="zsa-home-grid">
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="periodic-table/thumb.webp?v=765cc345" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Reference</p>
 <h3><a href="periodic-table/">Periodic Table</a></h3>
 <p>Look up any element, and color the table by atomic radius, electronegativity or ionization energy to see the trends.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Reference</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="building-elements-lab/thumb.webp?v=ccc7da51" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Electron Configuration</p>
 <h3><a href="building-elements-lab/">Building Elements Lab</a></h3>
 <p>Add protons and neutrons to build an atom, fill its orbital diagram box by box, and write its electron configuration and noble gas notation.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="periodic-trends/thumb.webp?v=7bd2f875" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Periodic Trends</p>
 <h3><a href="periodic-trends/">Periodic Trends Practice</a></h3>
 <p>Compare two elements and use the trend to decide which has the larger radius or the higher electronegativity or ionization energy.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag">Completion code</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="ion-charge-trainer/thumb.webp?v=1312b986" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Ionic Bonding</p>
 <h3><a href="ion-charge-trainer/">Predicting Ion Charge Trainer</a></h3>
 <p>Find valence electrons, decide what changes, and check your reasoning with hints and feedback.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag">Completion code</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="polyatomic-ion-trainer/thumb.webp?v=a9265f1d" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Ionic Bonding</p>
 <h3><a href="polyatomic-ion-trainer/">Polyatomic Ion Trainer</a></h3>
 <p>Practice polyatomic ion names, formulas and charges at your own pace, or turn on the optional 20-second-per-question challenge. Revisit missed questions and review your results.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag">Optional timer</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="lewis-vsepr/thumb.webp?v=aa87f760" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Covalent Bonding</p>
 <h3><a href="lewis-vsepr/">Lewis Structure and VSEPR Builder</a></h3>
 <p>Count valence electrons, build each Lewis structure, then predict its shape, bond angle and polarity.</p>
@@ -87,24 +112,28 @@
 <p>Write and balance reactions, including redox, then follow the moles from reactants to products.</p>
 <ul class="zsa-home-grid">
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="ionic-reactions/thumb.webp?v=7c0749d0" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Chemical Reactions</p>
 <h3><a href="ionic-reactions/">Ionic Reaction Builder</a></h3>
 <p>Choose synthesis, decomposition, single replacement, or double replacement, then build products, balance equations, and review your practice.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="redox-coach/thumb.webp?v=435db322" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Oxidation and Reduction</p>
 <h3><a href="redox-coach/">Redox Half-Reaction Balancer Coach</a></h3>
 <p>Split a redox reaction, balance atoms and charge, equalize electrons, and cancel species one step at a time. Practice in acidic or basic media with feedback before each step unlocks.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="stoichiometry-coach/thumb.webp?v=83a736e6" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Stoichiometry</p>
 <h3><a href="stoichiometry-coach/">Stoichiometry Coach</a></h3>
 <p>Build conversion factors, watch the units cancel, and solve grams and moles problems with hints and feedback.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="limiting-reactant/thumb.webp?v=5bfd002d" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Stoichiometry</p>
 <h3><a href="limiting-reactant/">Limiting Reactant Visualizer</a></h3>
 <p>Pick starting moles of two reactants, predict which runs out, and watch the molecules pair up into products. The excess is left stranded with nothing to react with.</p>
@@ -116,91 +145,126 @@
 <h2 id="labs-title">Chemistry labs</h2>
 <p>Virtual lab benches for gases, solutions, acids and bases, and reaction rates.</p>
 <ul class="zsa-home-grid">
-<li class="zsa-home-card"><p class="zsa-home-topic">Chemical bonding</p><h3><a href="chemical-bonding-lab/">Chemical Bonding Lab</a></h3><p>Investigate four unknown solids with realistic lab equipment. Compare appearance, conductivity, melting, solubility in water and cyclohexane, and malleability to infer bonding types.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Ionic formulas</p><h3><a href="ion-ratio-lab/">Ion Ratio Lab</a></h3><p>Move valence electrons from metal atoms to nonmetal atoms and fit paper-cutout ions together until the charges add to zero. Then predict ionic formulas from the groups of the elements.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Intermolecular forces</p><h3><a href="molar-mass-trap-lab/">The Molar Mass Trap Lab</a></h3><p>Compare how four liquids spread on wax paper, time a falling steel shot, and see which pairs form layers. Use the evidence to explain the results.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Intermolecular forces</p><h3><a href="liquid-properties-lab/">Properties of Liquids Lab</a></h3><p>Count drops on a penny, measure evaporation with a temperature probe and mix four liquids with water. Then test a series of alcohols and explain each result with intermolecular forces.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Solutions and freezing point</p><h3><a href="freezing-point-lab/">Freezing Point Depression Lab</a></h3><p>Cool pure water and sugar, salt and calcium chloride solutions in an ice and salt bath. Read each freezing point from a cooling curve and connect the drop to the number of dissolved particles.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Solutions, colloids and suspensions</p><h3><a href="mixture-sorting-lab/">Mixture Sorting Lab</a></h3><p>Let six unknown mixtures stand, pour them through a filter and shine a light through them. Sort each one into a solution, a colloid or a suspension, then make milk coagulate.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Isotopes and atomic mass</p><h3><a href="isotope-lab/">Isotope Sorting Lab</a></h3><p>Weigh about 100 atoms of a made-up element on a balance and sort them by isotope. Count each isotope, find percent abundance and calculate the average atomic mass.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Nuclear stability</p><h3><a href="nuclear-stability/">Nuclear Stability Model</a></h3><p>Add and remove protons and neutrons to build a nucleus. See when it is stable, when it is radioactive, and when it becomes a new element, and compare it with the band of stability.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Periodic trends</p><h3><a href="metals-reactivity-lab/">Metals Reactivity Lab</a></h3><p>Drop lithium, sodium, potassium, magnesium and aluminum into water or acid and time each reaction. Compare the atoms and explain the trends with effective nuclear charge and Coulomb's law.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Properties of elements</p><h3><a href="metals-lab/">Metals, Nonmetals &amp; Metalloids Lab</a></h3><p>Investigate three unknown solids with a watch glass, mortar and pestle, conductivity tester, and dilute hydrochloric acid. Use physical and chemical evidence to classify each sample.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Reaction kinetics</p><h3><a href="iodine-clock-lab/">Iodine Clock Lab</a></h3><p>Measure and mix two clear solutions on a realistic lab bench. Explore concentration and temperature, watch the sudden blue endpoint, and try a 20-second challenge.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Net ionic equations</p><h3><a href="net-ionic-lab/">Net Ionic Reactions Lab</a></h3><p>Mix ten pairs of reagents in realistic glassware. Observe precipitates, a metal displacement reaction, and mixtures with no visible reaction.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Atomic emission</p><h3><a href="flame-test-lab/">Virtual Flame Test Lab</a></h3><p>Click eight known metal salt samples and an unknown to compare their characteristic flame colors in a Bunsen burner.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Emission spectra</p><h3><a href="gas-discharge-lab/">Gas Discharge Tube Lab</a></h3><p>Turn on hydrogen, helium, neon, mercury and sodium discharge tubes and read their line spectra. Identify two unknown tubes from their lines and find the energy of one photon.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Photoelectric effect</p><h3><a href="photoelectric-lab/">Photoelectric Effect Lab</a></h3><p>Shine light of any color and brightness on metal plates. Find the threshold frequency of an unknown metal, identify it and work out the kinetic energy of its electrons.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Analytical chemistry</p><h3><a href="gravimetric-lab/">Gravimetric Analysis</a></h3><p>Identify an unknown carbonate with a realistic lab bench. Precipitate, filter, wash, and dry calcium carbonate to constant mass.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Formulas of oxides</p><h3><a href="crucible-oxide-lab/">Crucible Oxide Lab</a></h3><p>Burn magnesium ribbon in a crucible, or heat magnesium or tin to constant mass. Find the oxygen gained by difference and use mole ratios to work out the formula of each oxide.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Limiting reactant and percent yield</p><h3><a href="stoichiometry-yield-lab/">Stoichiometry Yield Lab</a></h3><p>React copper(II) chloride with aluminum foil or iron filings. Find the limiting reactant and the theoretical yield, then filter and dry the copper to calculate the percent yield.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Molar volume</p><h3><a href="molar-volume-lab/">Molar Volume of Hydrogen Lab</a></h3><p>Collect hydrogen from magnesium and acid over water. Correct the gas to STP and compare its molar volume with 22.4 L/mol.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Equilibrium</p><h3><a href="equilibrium-lab/">Equilibrium Sandbox</a></h3><p>Stress a reversible reaction with concentration, volume and temperature changes. Compare Kc and Qc on a live concentration graph.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">AP Chemistry · Equilibrium</p><h3><a href="equilibrium-k-lab/">Equilibrium Constant Lab</a></h3><p>Write K expressions, compare Q with K to predict the shift, solve ICE tables, and explore molar solubility and the common-ion effect with Ksp.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Thermodynamics</p><h3><a href="calorimetry-lab/">Calorimetry &amp; Enthalpy Lab</a></h3><p>Drop a heated metal into water or mix acid and base. Follow temperature changes and calculate specific heat or reaction enthalpy.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Thermochemistry</p><h3><a href="reaction-energy-lab/">Reaction Energy Lab</a></h3><p>Build energy diagrams, explore heating and cooling curves, and calculate reaction enthalpy with stoichiometry, bonds, formation data and Hess's law.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Thermodynamics</p><h3><a href="free-energy-lab/">Free Energy Lab</a></h3><p>Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="chemical-bonding-lab/thumb.webp?v=fbe2a04a" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Chemical bonding</p><h3><a href="chemical-bonding-lab/">Chemical Bonding Lab</a></h3><p>Investigate four unknown solids with realistic lab equipment. Compare appearance, conductivity, melting, solubility in water and cyclohexane, and malleability to infer bonding types.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="ion-ratio-lab/thumb.webp?v=1b78fc0b" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Ionic formulas</p><h3><a href="ion-ratio-lab/">Ion Ratio Lab</a></h3><p>Move valence electrons from metal atoms to nonmetal atoms and fit paper-cutout ions together until the charges add to zero. Then predict ionic formulas from the groups of the elements.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="molar-mass-trap-lab/thumb.webp?v=98cc3aa1" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Intermolecular forces</p><h3><a href="molar-mass-trap-lab/">The Molar Mass Trap Lab</a></h3><p>Compare how four liquids spread on wax paper, time a falling steel shot, and see which pairs form layers. Use the evidence to explain the results.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="liquid-properties-lab/thumb.webp?v=e46b02ce" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Intermolecular forces</p><h3><a href="liquid-properties-lab/">Properties of Liquids Lab</a></h3><p>Count drops on a penny, measure evaporation with a temperature probe and mix four liquids with water. Then test a series of alcohols and explain each result with intermolecular forces.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="freezing-point-lab/thumb.webp?v=9581ed10" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Solutions and freezing point</p><h3><a href="freezing-point-lab/">Freezing Point Depression Lab</a></h3><p>Cool pure water and sugar, salt and calcium chloride solutions in an ice and salt bath. Read each freezing point from a cooling curve and connect the drop to the number of dissolved particles.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="mixture-sorting-lab/thumb.webp?v=530a8cce" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Solutions, colloids and suspensions</p><h3><a href="mixture-sorting-lab/">Mixture Sorting Lab</a></h3><p>Let six unknown mixtures stand, pour them through a filter and shine a light through them. Sort each one into a solution, a colloid or a suspension, then make milk coagulate.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="isotope-lab/thumb.webp?v=eb54b80f" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Isotopes and atomic mass</p><h3><a href="isotope-lab/">Isotope Sorting Lab</a></h3><p>Weigh about 100 atoms of a made-up element on a balance and sort them by isotope. Count each isotope, find percent abundance and calculate the average atomic mass.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="nuclear-stability/thumb.webp?v=65e9404d" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Nuclear stability</p><h3><a href="nuclear-stability/">Nuclear Stability Model</a></h3><p>Add and remove protons and neutrons to build a nucleus. See when it is stable, when it is radioactive, and when it becomes a new element, and compare it with the band of stability.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="metals-reactivity-lab/thumb.webp?v=f322d981" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Periodic trends</p><h3><a href="metals-reactivity-lab/">Metals Reactivity Lab</a></h3><p>Drop lithium, sodium, potassium, magnesium and aluminum into water or acid and time each reaction. Compare the atoms and explain the trends with effective nuclear charge and Coulomb's law.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="metals-lab/thumb.webp?v=5c021750" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Properties of elements</p><h3><a href="metals-lab/">Metals, Nonmetals &amp; Metalloids Lab</a></h3><p>Investigate three unknown solids with a watch glass, mortar and pestle, conductivity tester, and dilute hydrochloric acid. Use physical and chemical evidence to classify each sample.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="iodine-clock-lab/thumb.webp?v=00816bf5" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Reaction kinetics</p><h3><a href="iodine-clock-lab/">Iodine Clock Lab</a></h3><p>Measure and mix two clear solutions on a realistic lab bench. Explore concentration and temperature, watch the sudden blue endpoint, and try a 20-second challenge.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="net-ionic-lab/thumb.webp?v=06446b36" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Net ionic equations</p><h3><a href="net-ionic-lab/">Net Ionic Reactions Lab</a></h3><p>Mix ten pairs of reagents in realistic glassware. Observe precipitates, a metal displacement reaction, and mixtures with no visible reaction.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="flame-test-lab/thumb.webp?v=1f30eda6" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Atomic emission</p><h3><a href="flame-test-lab/">Virtual Flame Test Lab</a></h3><p>Click eight known metal salt samples and an unknown to compare their characteristic flame colors in a Bunsen burner.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="gas-discharge-lab/thumb.webp?v=dcc93aca" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Emission spectra</p><h3><a href="gas-discharge-lab/">Gas Discharge Tube Lab</a></h3><p>Turn on hydrogen, helium, neon, mercury and sodium discharge tubes and read their line spectra. Identify two unknown tubes from their lines and find the energy of one photon.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="photoelectric-lab/thumb.webp?v=1f942a39" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Photoelectric effect</p><h3><a href="photoelectric-lab/">Photoelectric Effect Lab</a></h3><p>Shine light of any color and brightness on metal plates. Find the threshold frequency of an unknown metal, identify it and work out the kinetic energy of its electrons.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="gravimetric-lab/thumb.webp?v=d568cfc2" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Analytical chemistry</p><h3><a href="gravimetric-lab/">Gravimetric Analysis</a></h3><p>Identify an unknown carbonate with a realistic lab bench. Precipitate, filter, wash, and dry calcium carbonate to constant mass.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="crucible-oxide-lab/thumb.webp?v=f5fa0607" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Formulas of oxides</p><h3><a href="crucible-oxide-lab/">Crucible Oxide Lab</a></h3><p>Burn magnesium ribbon in a crucible, or heat magnesium or tin to constant mass. Find the oxygen gained by difference and use mole ratios to work out the formula of each oxide.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="stoichiometry-yield-lab/thumb.webp?v=10daa9c1" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Limiting reactant and percent yield</p><h3><a href="stoichiometry-yield-lab/">Stoichiometry Yield Lab</a></h3><p>React copper(II) chloride with aluminum foil or iron filings. Find the limiting reactant and the theoretical yield, then filter and dry the copper to calculate the percent yield.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="molar-volume-lab/thumb.webp?v=c21a4310" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Molar volume</p><h3><a href="molar-volume-lab/">Molar Volume of Hydrogen Lab</a></h3><p>Collect hydrogen from magnesium and acid over water. Correct the gas to STP and compare its molar volume with 22.4 L/mol.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="equilibrium-lab/thumb.webp?v=4068f201" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Equilibrium</p><h3><a href="equilibrium-lab/">Equilibrium Sandbox</a></h3><p>Stress a reversible reaction with concentration, volume and temperature changes. Compare Kc and Qc on a live concentration graph.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="equilibrium-k-lab/thumb.webp?v=0ec62084" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">AP Chemistry · Equilibrium</p><h3><a href="equilibrium-k-lab/">Equilibrium Constant Lab</a></h3><p>Write K expressions, compare Q with K to predict the shift, solve ICE tables, and explore molar solubility and the common-ion effect with Ksp.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="calorimetry-lab/thumb.webp?v=7921aa67" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Thermodynamics</p><h3><a href="calorimetry-lab/">Calorimetry &amp; Enthalpy Lab</a></h3><p>Drop a heated metal into water or mix acid and base. Follow temperature changes and calculate specific heat or reaction enthalpy.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="reaction-energy-lab/thumb.webp?v=01ee872b" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Thermochemistry</p><h3><a href="reaction-energy-lab/">Reaction Energy Lab</a></h3><p>Build energy diagrams, explore heating and cooling curves, and calculate reaction enthalpy with stoichiometry, bonds, formation data and Hess's law.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="free-energy-lab/thumb.webp?v=9dbf5a4f" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Thermodynamics</p><h3><a href="free-energy-lab/">Free Energy Lab</a></h3><p>Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="electrochemistry-lab/thumb.webp?v=9affa7bc" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Electrochemistry</p>
 <h3><a href="electrochemistry-lab/">Galvanic &amp; Electrolytic Cell Builder</a></h3>
 <p>Build metal half-cells, connect a salt bridge and voltmeter, follow electron flow, and calculate standard cell potentials. Apply power to drive the reverse reaction.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="series-plating-lab/thumb.webp?v=76ddc491" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Electrochemistry</p>
 <h3><a href="series-plating-lab/">Series Plating Lab</a></h3>
 <p>Run copper and silver plating cells in series. Follow the same charge from current and time to moles and grams, and find out why the masses differ.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="beers-law-lab/thumb.webp?v=f02a3113" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Beer's Law</p>
 <h3><a href="beers-law-lab/">Beer's Law Spectrophotometer Lab</a></h3>
 <p>Zero a spectrophotometer, measure standards to build a calibration curve, then measure a random unknown and calculate its concentration from your line.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="water-safe-lab/thumb.webp?v=f20c41f9" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Dilution</p>
 <h3><a href="water-safe-lab/">Is This Water Safe? Copper Dilution Lab</a></h3>
 <p>Turn the federal copper limit into mol/L, make colorimeter standards by dilution, test four taps and use the dilution factor to decide which water is safe.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="solutions-lab/thumb.webp?v=8e1ef7b0" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Solutions</p>
 <h3><a href="solutions-lab/">Solutions Lab</a></h3>
 <p>Weigh a solute and fill a volumetric flask to the line, dilute a stock solution with a pipet, and read solubility curves to tell unsaturated, saturated and supersaturated solutions apart.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="gas-laws/thumb.webp?v=c3d5aaf6" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Gases</p>
 <h3><a href="gas-laws/">Gas Laws Sandbox</a></h3>
 <p>Explore Boyle’s, Charles’s, Gay-Lussac’s and Avogadro’s laws with locked variables, moving particles and a live graph. Switch between English and Spanish.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="gas-lab/thumb.webp?v=1e583d66" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Gases</p>
 <h3><a href="gas-lab/">Gas Laws and KMT Lab</a></h3>
 <p>Move a piston, heat and add gas, and watch particles hit the walls. Graph the gas laws, compare speed distributions, mix gases and see when real gases stop acting ideal.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag">Completion code</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="ph-buffer-lab/thumb.webp?v=6678fd9c" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Acids and Bases</p>
 <h3><a href="ph-buffer-lab/">pH &amp; Buffer Lab</a></h3>
 <p>Explore pH, build conjugate pairs, and add acid or base to water and a buffer. Compare buffer capacity with a live graph and downloadable data.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="titration-lab/thumb.webp?v=934eaa39" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Acids and Bases</p>
 <h3><a href="titration-lab/">Virtual Titration Simulator</a></h3>
 <p>Pick an analyte, a titrant and an indicator, then add titrant drop by drop and watch the pH curve grow. Find the equivalence point, and read the pKa at the half-equivalence point.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="kinetics-lab/thumb.webp?v=d11124fa" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Kinetics</p>
 <h3><a href="kinetics-lab/">Kinetics and Collision Theory Sandbox</a></h3>
 <p>Watch A and B bounce around a box and react only when they hit hard enough. Change the temperature, the concentration and the activation energy, add a catalyst, and see the concentration graph respond.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="initial-rates-lab/thumb.webp?v=6be51bd4" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Kinetics</p>
 <h3><a href="initial-rates-lab/">Initial Rates Lab</a></h3>
 <p>Two trials fit two different rate laws. Plan a trial that tells them apart, then find the orders and k for a new reaction.</p>
@@ -212,107 +276,140 @@
 <h2 id="biology-title">Biology labs</h2>
 <p>Explore ecosystems, cells, biomolecules, homeostasis, photosynthesis, cell transport, cell division, meiosis, populations and genetics with evidence from virtual experiments.</p>
 <ul class="zsa-home-grid"><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="energy-pyramid-lab/thumb.webp?v=7213cd66" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Ecosystems</p>
 <h3><a href="energy-pyramid-lab/">Energy Pyramid and Trophic Cascade Lab</a></h3>
 <p>Follow energy up a food chain with the 10 percent rule. Then remove sea otters and sea stars to see a trophic cascade and a keystone species.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="biomolecules-lab/thumb.webp?v=b3064822" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Molecules of life</p>
 <h3><a href="biomolecules-lab/">Biomolecules Food Testing Lab</a></h3>
 <p>Test known samples for sugar, starch, protein and fat with four classic food tests. Then find the nutrients in three mystery foods and name each one.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="microscope-lab/thumb.webp?v=f4d6d4dd" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cells</p>
 <h3><a href="microscope-lab/">Virtual Microscope and Cell Structure Lab</a></h3>
 <p>Focus a microscope on onion, cheek, Elodea and bacteria cells. Measure them, find their parts, then stop one organelle in a cell model.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="homeostasis-lab/thumb.webp?v=68d8322c" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Homeostasis</p>
 <h3><a href="homeostasis-lab/">Homeostasis Feedback Loop Lab</a></h3>
 <p>Watch insulin, glucagon, shivering and sweating keep blood sugar and body temperature steady. Then switch off a sensor and see the loop fail.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="enzyme-lab/thumb.webp?v=1acaf254" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Enzymes</p>
 <h3><a href="enzyme-lab/">Enzyme Activity Lab</a></h3>
 <p>Set up a fair test of how temperature or pH affects catalase. Measure the foam, graph the optimum and watch the active site lose its shape.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="btb-carbon-cycle-lab/thumb.webp?v=7a589bfc" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Photosynthesis and respiration</p>
 <h3><a href="btb-carbon-cycle-lab/">BTB Carbon Cycle Lab</a></h3>
 <p>Predict how spinach changes carbon dioxide. Set up light, dark and control tubes with bromothymol blue and watch 24 hours of color change.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="alka-seltzer-reaction-lab/thumb.webp?v=b32466c2" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Surface area</p>
 <h3><a href="alka-seltzer-reaction-lab/">The Alka-Seltzer Reaction</a></h3>
 <p>Compare how long a whole tablet, four pieces and crushed powder take to disappear. Record your observations on your worksheet.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="leaf-disk-lab/thumb.webp?v=91eebbbf" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Photosynthesis</p>
 <h3><a href="leaf-disk-lab/">Leaf Disk Lab</a></h3>
 <p>Float spinach leaf disks to compare light color, brightness, temperature and bicarbonate. Use your data to explain the rate of photosynthesis.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="population-sampling-lab/thumb.webp?v=3b215540" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Populations</p>
 <h3><a href="population-sampling-lab/">Population Sampling Lab</a></h3>
 <p>Estimate hidden plant and fish populations with quadrats and mark and recapture. Compare sample sizes, random placement and sampling bias. A second tab uses ladybug quadrats to estimate a whole container.</p>
 <p class="zsa-home-sublink"><a href="population-sampling-lab/#ladybug-quadrat">Open the Ladybug Quadrat Lab</a></p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="hardy-weinberg-lab/thumb.webp?v=0500d8f1" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Population genetics</p>
 <h3><a href="hardy-weinberg-lab/">Hardy-Weinberg Lab</a></h3>
 <p>Count red, pink and white flowers to find allele frequencies, watch a garden reach equilibrium, break one condition at a time and test three fields with chi-square.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="population-growth-lab/thumb.webp?v=ac1c6742" alt="" width="480" height="300" loading="lazy" decoding="async">
+<p class="zsa-home-topic">Populations</p>
+<h3><a href="population-growth-lab/">Population Growth Lab</a></h3>
+<p>Grow duckweed and yeast, count cells on a hemocytometer, follow a deer herd to its carrying capacity and sort the causes of death that hold it there.</p>
+<p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
+</li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="chi-square-genetics-lab/thumb.webp?v=30b7a0ce" alt="" width="480" height="300" loading="lazy" decoding="async">
+<p class="zsa-home-topic">Genetics</p>
+<h3><a href="chi-square-genetics-lab/">Chi-Square Genetics Lab</a></h3>
+<p>Count an ear of corn to test 9:3:3:1 with chi-square, sort fruit fly test crosses to find linked genes and map three genes on a chromosome.</p>
+<p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
+</li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="gel-electrophoresis-lab/thumb.webp?v=644f4f01" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Biotechnology</p>
 <h3><a href="gel-electrophoresis-lab/">Gel Electrophoresis and Restriction Mapping Lab</a></h3>
 <p>Run DNA through a gel, size fragments with a ladder and a standard curve, map a plasmid's restriction sites and match crime scene DNA to a suspect.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="water-potential-lab/thumb.webp?v=081411b1" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cell transport</p>
 <h3><a href="water-potential-lab/">Water Potential and Transpiration Lab</a></h3>
 <p>Weigh dialysis bags in sucrose and salt, count plasmolyzed onion cells, time a transpiring shoot with a fan, a lamp or a plastic bag and count stomata on both sides of a leaf.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="osmosis-lab/thumb.webp?v=75d1def9" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cell transport</p>
 <h3><a href="osmosis-lab/">Osmosis: Potato Cores in Sucrose Solutions</a></h3>
 <p>Weigh potato cores before and after a day in six sugar solutions. Graph the percent change in mass to estimate the concentration where there is no net movement of water.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="osmosis-equilibrium-lab/thumb.webp?v=53243fc7" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cell transport</p>
 <h3><a href="osmosis-equilibrium-lab/">Osmosis at Equilibrium Lab</a></h3>
 <p>Count the water molecules that cross a cell membrane in each time window. See why a cell stays the same size even though water never stops crossing.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="mitosis-lab/thumb.webp?v=d7ca6426" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cell Division</p>
 <h3><a href="mitosis-lab/">Mitosis Detective: Inside an Onion Root Tip</a></h3>
 <p>Cut a sample from an onion root, focus a microscope and find cells in every phase of mitosis. Tally three fields and turn your counts into time.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="meiosis-lab/thumb.webp?v=0154a1c7" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cell Division</p>
 <h3><a href="meiosis-lab/">Meiosis and Crossing Over Lab</a></h3>
 <p>Follow one cell through meiosis and count its chromosomes. Then count the kinds of gametes, see how crossing over mixes alleles and watch nondisjunction.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="codon-lab/thumb.webp?v=1a997636" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">DNA and Gene Expression</p>
 <h3><a href="codon-lab/">Codon Translator and Mutation Lab</a></h3>
 <p>Transcribe a gene into mRNA and translate it with the codon chart. Then change the DNA, predict the mutation and see how the protein and a glowing critter change.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="fruit-fly-genetics-lab/thumb.webp?v=5e362e45" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Genetics</p>
 <h3><a href="fruit-fly-genetics-lab/">Genetics Lab: Crossing Fruit Flies</a></h3>
 <p>Breed virtual fruit flies, build Punnett squares and compare predicted ratios with simulated offspring proportions. Then use a test cross to identify a mystery parent.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="pedigree-lab/thumb.webp?v=a54ecd6a" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Heredity</p>
 <h3><a href="pedigree-lab/">Pedigree Detective</a></h3>
 <p>Find the clues in a family tree. Decide if a trait is dominant, recessive or X-linked, work out genotypes and predict the next child.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="yeast-fermentation-lab/thumb.webp?v=093a0870" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Fermentation</p>
 <h3><a href="yeast-fermentation-lab/">Feed the Yeast: Fermentation and Energy</a></h3>
 <p>Feed yeast four foods and measure the gas in balloons. Fix an unfair setup, graph where more sugar stops helping, and zoom inside a yeast cell.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="natural-selection-lab/thumb.webp?v=f6bd32d8" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Natural Selection</p>
 <h3><a href="natural-selection-lab/">Natural Selection Lab</a></h3>
 <p>Watch beetle populations change across generations. Compare camouflage, a changing environment, variation and population size.</p>
@@ -322,65 +419,91 @@
 <h2 id="physics-title">Physics</h2>
 <p>Motion, forces, circuits and optics you can explore with virtual lab equipment.</p>
 <ul class="zsa-home-grid">
-<li class="zsa-home-card"><p class="zsa-home-topic">Electromagnetic Induction</p><h3><a href="faraday-lab/">Faraday’s Law · Magnet Drop</a></h3><p>Drop a neodymium magnet through copper, reveal eddy currents and induced magnetic fields, and compare intact copper, slotted copper and plastic.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Electric Fields</p><h3><a href="equipotential-lab/">Equipotential &amp; Electric Field Mapping</a></h3><p>Arrange point charges and explore their voltage with a virtual probe, smooth equipotential lines and electric field vectors.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Waves and Resonance</p><h3><a href="standing-waves-lab/">Standing Waves on a String</a></h3><p>Tune a mechanical oscillator to create harmonics, change string tension, and use a synchronized strobe and ruler to measure node spacing.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Optics</p><h3><a href="snells-law-lab/">Snell’s Law &amp; Refraction</a></h3><p>Aim a laser through optical blocks, measure angles with a snapping protractor, and explore water, diamond and total internal reflection.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Forces and oscillations</p><h3><a href="hookes-law-lab/">Hooke’s Law &amp; Harmonic Motion</a></h3><p>Load a realistic spring with slotted masses, measure extension with a ruler, and explore oscillations with pause, slow motion, and a live position graph.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Oscillations and Energy</p><h3><a href="pendulum-lab/">The Simple Pendulum</a></h3><p>Release a brass pendulum bob, explore mass, length and gravity, and watch kinetic and potential energy exchange on Earth, the Moon and Jupiter.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Forces and Friction</p><h3><a href="inclined-plane/">Inclined Plane &amp; Friction</a></h3><p>Raise a wooden ramp until the block slips. Explore static and kinetic friction with realistic apparatus and a live free body diagram.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Conservation of Momentum</p><h3><a href="collision-carts/">Collision Carts</a></h3><p>Collide realistic dynamics carts on a low-friction track. Switch between elastic and inelastic collisions, adjust masses and velocities, and reveal live velocity and momentum vectors.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Newton’s Second Law</p><h3><a href="atwood-machine/">The Atwood Machine</a></h3><p>Release two brass masses over an ideal pulley. Explore Newton’s second law with adjustable masses and live force and acceleration vectors.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
-<li class="zsa-home-card"><p class="zsa-home-topic">Newton’s Second Law</p><h3><a href="elevator-lab/">Elevator Scale Lab</a></h3><p>Stand on a bathroom scale in an elevator. Predict each reading as the elevator speeds up, slows down or moves at a steady speed, and find out whether velocity or acceleration changes it.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="faraday-lab/thumb.webp?v=1bed740a" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Electromagnetic Induction</p><h3><a href="faraday-lab/">Faraday’s Law · Magnet Drop</a></h3><p>Drop a neodymium magnet through copper, reveal eddy currents and induced magnetic fields, and compare intact copper, slotted copper and plastic.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="equipotential-lab/thumb.webp?v=10777e01" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Electric Fields</p><h3><a href="equipotential-lab/">Equipotential &amp; Electric Field Mapping</a></h3><p>Arrange point charges and explore their voltage with a virtual probe, smooth equipotential lines and electric field vectors.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="standing-waves-lab/thumb.webp?v=7d8a783e" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Waves and Resonance</p><h3><a href="standing-waves-lab/">Standing Waves on a String</a></h3><p>Tune a mechanical oscillator to create harmonics, change string tension, and use a synchronized strobe and ruler to measure node spacing.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="snells-law-lab/thumb.webp?v=671baa39" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Optics</p><h3><a href="snells-law-lab/">Snell’s Law &amp; Refraction</a></h3><p>Aim a laser through optical blocks, measure angles with a snapping protractor, and explore water, diamond and total internal reflection.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="hookes-law-lab/thumb.webp?v=b085a9ab" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Forces and oscillations</p><h3><a href="hookes-law-lab/">Hooke’s Law &amp; Harmonic Motion</a></h3><p>Load a realistic spring with slotted masses, measure extension with a ruler, and explore oscillations with pause, slow motion, and a live position graph.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="pendulum-lab/thumb.webp?v=20633ccb" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Oscillations and Energy</p><h3><a href="pendulum-lab/">The Simple Pendulum</a></h3><p>Release a brass pendulum bob, explore mass, length and gravity, and watch kinetic and potential energy exchange on Earth, the Moon and Jupiter.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="inclined-plane/thumb.webp?v=8e6ff4fe" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Forces and Friction</p><h3><a href="inclined-plane/">Inclined Plane &amp; Friction</a></h3><p>Raise a wooden ramp until the block slips. Explore static and kinetic friction with realistic apparatus and a live free body diagram.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="collision-carts/thumb.webp?v=8e1d19b4" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Conservation of Momentum</p><h3><a href="collision-carts/">Collision Carts</a></h3><p>Collide realistic dynamics carts on a low-friction track. Switch between elastic and inelastic collisions, adjust masses and velocities, and reveal live velocity and momentum vectors.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="atwood-machine/thumb.webp?v=ab169b99" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Newton’s Second Law</p><h3><a href="atwood-machine/">The Atwood Machine</a></h3><p>Release two brass masses over an ideal pulley. Explore Newton’s second law with adjustable masses and live force and acceleration vectors.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="elevator-lab/thumb.webp?v=b8f44de4" alt="" width="480" height="300" loading="lazy" decoding="async"><p class="zsa-home-topic">Newton’s Second Law</p><h3><a href="elevator-lab/">Elevator Scale Lab</a></h3><p>Stand on a bathroom scale in an elevator. Predict each reading as the elevator speeds up, slows down or moves at a steady speed, and find out whether velocity or acceleration changes it.</p><p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p></li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="physics-graphing-lab/thumb.webp?v=e589d822" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Linear Motion</p>
 <h3><a href="physics-graphing-lab/">Physics Graphing Lab</a></h3>
 <p>Run a cart along a track and watch its position, velocity and acceleration graphs grow together. Sketch your prediction first, then compare it with the model.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="video-analysis-lab/thumb.webp?v=7b0b2289" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Video Analysis</p>
 <h3><a href="video-analysis-lab/">Video Analysis Lab</a></h3>
 <p>Mark a falling ball or a ball rolling off a table frame by frame. Line up a ruler with the meter stick in the video, then fit the graphs to measure velocity and g. Works with your own phone video too.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="projectile-lab/thumb.webp?v=ece86a05" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">2D Dynamics</p>
 <h3><a href="projectile-lab/">Projectile Motion Vector Lab</a></h3>
 <p>Fire a cannon from any height, angle and speed, and turn on live velocity and acceleration vectors. Watch the horizontal velocity stay the same while the vertical velocity shrinks, flips and grows.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="circuit-builder/thumb.webp?v=29cc46b7" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Electric Circuits</p>
 <h3><a href="circuit-builder/">Circuit Builder</a></h3>
 <p>Drag batteries, wires, resistors, switches and bulbs onto a board and probe the circuit with a multimeter. Switch between series and parallel and see why the bulbs glow so differently.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Simulation</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="circular-gravity-lab/thumb.webp?v=627e8cdf" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Circular Motion</p>
 <h3><a href="circular-gravity-lab/">Circular Motion and Gravity Lab</a></h3>
 <p>Whirl a puck on an air table, send a cart around a vertical loop and time a satellite's orbit to find three unknown masses from the slopes of graphs.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="work-energy-lab/thumb.webp?v=46b19d3a" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Work and Energy</p>
 <h3><a href="work-energy-lab/">Work and Energy Lab</a></h3>
 <p>Launch a cart with a spring, slide a block over sandpaper and time a motor lifting loads to find a spring constant, μ and a motor's power with energy bar charts.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="torque-rotation-lab/thumb.webp?v=3bd9f377" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Rotation</p>
 <h3><a href="torque-rotation-lab/">Torque and Rotation Lab</a></h3>
 <p>Balance a meter stick to find an unknown mass, spin a rotor with a falling mass to test τ = Iα, and race a sphere, a cylinder, a hoop and a mystery can down a ramp.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="angular-momentum-lab/thumb.webp?v=f8147bba" alt="" width="480" height="300" loading="lazy" decoding="async">
+<p class="zsa-home-topic">Rotation</p>
+<h3><a href="angular-momentum-lab/">Angular Momentum Lab</a></h3>
+<p>Pull a string to spin a wheel, pull masses in on a spinning turntable and drop rings on it to see angular momentum stay the same while kinetic energy changes.</p>
+<p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
+</li>
+<li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="fluid-flow-lab/thumb.webp?v=efec840a" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Fluids</p>
 <h3><a href="fluid-flow-lab/">Fluid Flow Lab</a></h3>
 <p>Time dye through a pipe that narrows and read the standpipes to test continuity and Bernoulli’s equation. Then drain a tank, graph v² against h and find g with Torricelli’s theorem.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Virtual lab</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="cosmology-model/thumb.webp?v=fee9e18f" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Cosmology</p>
 <h3><a href="cosmology-model/">Cosmology Model</a></h3>
 <p>Change the amounts of matter, radiation and dark energy and solve the Friedmann equation to find the age of the universe and what happens next.</p>
@@ -393,96 +516,112 @@
 <p>Review AP Chemistry, build ACT skills, practice with a scientific calculator, and check college test policies.</p>
 <ul class="zsa-home-grid">
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit1-practice/thumb.webp?v=b416ed2e" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 1</p>
 <h3><a href="apchem-unit1-practice/">AP Chemistry Unit 1 Practice</a></h3>
 <p>Catch up on topics 1.1 to 1.8 with 48 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit2-practice/thumb.webp?v=29fc26a0" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 2</p>
 <h3><a href="apchem-unit2-practice/">AP Chemistry Unit 2 Practice</a></h3>
 <p>Catch up on topics 2.1 to 2.7 with 42 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit3-practice/thumb.webp?v=70282e70" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 3</p>
 <h3><a href="apchem-unit3-practice/">AP Chemistry Unit 3 Practice</a></h3>
 <p>Catch up on topics 3.1 to 3.13 with 78 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit4-practice/thumb.webp?v=951ee1f4" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 4</p>
 <h3><a href="apchem-unit4-practice/">AP Chemistry Unit 4 Practice</a></h3>
 <p>Catch up on topics 4.1 to 4.9 with 54 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit5-practice/thumb.webp?v=8807b54d" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 5</p>
 <h3><a href="apchem-unit5-practice/">AP Chemistry Unit 5 Practice</a></h3>
 <p>Catch up on topics 5.1 to 5.11 with 66 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit6-practice/thumb.webp?v=a7f79858" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 6</p>
 <h3><a href="apchem-unit6-practice/">AP Chemistry Unit 6 Practice</a></h3>
 <p>Catch up on topics 6.1 to 6.9 with 54 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit7-practice/thumb.webp?v=4513f50d" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 7</p>
 <h3><a href="apchem-unit7-practice/">AP Chemistry Unit 7 Practice</a></h3>
 <p>Catch up on topics 7.1 to 7.12 with 72 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit8-practice/thumb.webp?v=3c325a0d" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 8</p>
 <h3><a href="apchem-unit8-practice/">AP Chemistry Unit 8 Practice</a></h3>
 <p>Catch up on topics 8.1 to 8.11 with 66 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="apchem-unit9-practice/thumb.webp?v=032e1d2b" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">AP Chemistry · Unit 9</p>
 <h3><a href="apchem-unit9-practice/">AP Chemistry Unit 9 Practice</a></h3>
 <p>Catch up on topics 9.1 to 9.11 with 66 original questions, instant explanations, and a mixed review.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="act/thumb.webp?v=760b20d6" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">ACT</p>
 <h3><a href="act/">ACT Practice</a></h3>
 <p>Practice questions, one section, or the full ACT with original English, Math, Reading and Science questions, then get estimated scores and tips for the skills you missed.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="en"><span aria-hidden="true">English only</span><span class="zsa-sr-only">English only</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="act-question-generator/thumb.webp?v=70e7b97f" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Quick ACT practice</p>
 <h3><a href="act-question-generator/">ACT Question Generator</a></h3>
 <p>Choose English, Math, or Science for a random question from a separate bank of 1,200 original ACT-style questions. Reveal the answer and explanation whenever you need help.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Untimed</span><span class="zsa-home-tag">1,200 questions</span><span class="zsa-home-tag" data-zsa-locale="en"><span aria-hidden="true">English only</span><span class="zsa-sr-only">English only</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="scientific-calculator/thumb.webp?v=6719e7b2" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Calculator skills</p>
 <h3><a href="scientific-calculator/">Scientific Calculator Practice</a></h3>
 <p>Learn a familiar scientific calculator keypad with fractions, powers, roots, trigonometry and six guided exercises. Build calculator confidence before test day.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag">Reference</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="sticker-price-vs-your-price/thumb.webp?v=81f627b1" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">College planning</p>
 <h3><a href="sticker-price-vs-your-price/">Sticker Price vs Your Price</a></h3>
 <p>Compare up to four colleges side by side. See how grants and scholarships turn each sticker price into the price you would really pay, with a four-year estimate.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Your own data</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="recall-check/thumb.webp?v=ca1fe689" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Study skills</p>
 <h3><a href="recall-check/">Recall Check</a></h3>
 <p>Close your notes and write what you remember in two minutes. Compare it with the Big Ideas and fix what you missed. Optional, and nothing is saved.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Your own writing</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="deadline-decoder/thumb.webp?v=a4e511ca" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">College planning</p>
 <h3><a href="deadline-decoder/">Deadline Decoder</a></h3>
 <p>Pick Early Action, Early Decision, Regular, rolling or a priority deadline. See if it is binding and get a plan of what to do by when.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Your own data</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="test-policy-checker/thumb.webp?v=4872d583" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">College planning</p>
 <h3><a href="test-policy-checker/">Test Policy Checker</a></h3>
 <p>Choose a state on the map to see whether each public four-year university wants an ACT or SAT score for fall 2027, with a link to its admissions page.</p>
@@ -495,90 +634,105 @@
 <p>Practice the math skills every science class uses, with new numbers in every set.</p>
 <ul class="zsa-home-grid">
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-scientific-notation-practice/thumb.webp?v=e58ff732" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Numbers</p>
 <h3><a href="qs-scientific-notation-practice/">Scientific Notation Practice</a></h3>
 <p>Write big and small numbers in scientific notation and back in standard notation, and read what the exponent says.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-significant-figures-practice/thumb.webp?v=8ca3eb0c" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Numbers</p>
 <h3><a href="qs-significant-figures-practice/">Significant Figures Practice</a></h3>
 <p>Count significant figures, round, and use the rules for multiplying, dividing, adding and subtracting.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-metric-prefixes-practice/thumb.webp?v=f012b8e9" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Units</p>
 <h3><a href="qs-metric-prefixes-practice/">Metric Prefixes Practice</a></h3>
 <p>Learn what each prefix means, from mega to nano, and use the prefix ladder to convert between units.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-unit-conversions-practice/thumb.webp?v=0694239d" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Units</p>
 <h3><a href="qs-unit-conversions-practice/">Unit Conversions Practice</a></h3>
 <p>Choose and set up one conversion factor so the units cancel, and keep the measurement's significant figures.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-dimensional-analysis-practice/thumb.webp?v=07856957" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Units</p>
 <h3><a href="qs-dimensional-analysis-practice/">Dimensional Analysis Practice</a></h3>
 <p>Chain conversion factors, convert rates and densities, and square or cube factors for area and volume.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-ratios-and-proportions-practice/thumb.webp?v=c5e93b7b" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Ratios and Percents</p>
 <h3><a href="qs-ratios-and-proportions-practice/">Ratios and Proportions Practice</a></h3>
 <p>Write and simplify ratios, solve proportions, and use mole ratios from balanced equations.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-percents-practice/thumb.webp?v=155b8cb2" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Ratios and Percents</p>
 <h3><a href="qs-percents-practice/">Percents Practice</a></h3>
 <p>Change percents to decimals, find parts and percents of a whole, and work out percent composition and percent yield.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-percent-error-and-percent-change-practice/thumb.webp?v=6b6ca64c" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Ratios and Percents</p>
 <h3><a href="qs-percent-error-and-percent-change-practice/">Percent Error and Percent Change Practice</a></h3>
 <p>Find percent error and percent change, keep the right sign, and put the right value on the bottom.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-reading-formulas-practice/thumb.webp?v=005a6a20" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Equations</p>
 <h3><a href="qs-reading-formulas-practice/">Reading Formulas Practice</a></h3>
 <p>Read formulas as sentences, tell variables from constants, and find changes with Δ as final minus initial.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-rearranging-equations-practice/thumb.webp?v=d4120c8f" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Equations</p>
 <h3><a href="qs-rearranging-equations-practice/">Rearranging Equations Practice</a></h3>
 <p>Solve formulas for one variable, undo steps in reverse order, and calculate with the rearranged formula.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-substituting-with-units-practice/thumb.webp?v=e1d6c6b5" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Equations</p>
 <h3><a href="qs-substituting-with-units-practice/">Substituting with Units Practice</a></h3>
 <p>Substitute values with their units, convert to kg, m and s first, and check the unit of every answer.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-direct-and-inverse-relationships-practice/thumb.webp?v=03528f29" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Graphs and Change</p>
 <h3><a href="qs-direct-and-inverse-relationships-practice/">Direct and Inverse Relationships Practice</a></h3>
 <p>Classify data tables and graph shapes, use the ratio and product tests, and predict new values.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-exponents-and-logarithms-practice/thumb.webp?v=2c801125" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Advanced Tools</p>
 <h3><a href="qs-exponents-and-logarithms-practice/">Exponents and Logarithms Practice</a></h3>
 <p>Use the exponent rules, work in scientific notation, find logs of powers of ten, and go between pH and hydrogen ion concentration.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-trigonometry-basics-practice/thumb.webp?v=6bc46309" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Advanced Tools</p>
 <h3><a href="qs-trigonometry-basics-practice/">Trigonometry Basics Practice</a></h3>
 <p>Name the sides of a right triangle, use SOH CAH TOA, and find missing sides and angles.</p>
 <p class="zsa-home-tags"><span class="zsa-home-tag">Practice</span><span class="zsa-home-tag" data-zsa-locale="es"><span aria-hidden="true">EN / ES</span><span class="zsa-sr-only">Available in English and Spanish</span></span></p>
 </li>
 <li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="qs-vectors-practice/thumb.webp?v=b0c49f6a" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Advanced Tools</p>
 <h3><a href="qs-vectors-practice/">Vectors Practice</a></h3>
 <p>Tell scalars from vectors, add vectors tip to tail, and find components.</p>
@@ -590,6 +744,7 @@
 <h2 id="lab-tools-title">Lab tools</h2>
 <p>Work with your own measurements and make clear graphs for your lab write-ups.</p>
 <ul class="zsa-home-grid"><li class="zsa-home-card">
+<img class="zsa-home-thumb" data-src="virtual-lab-graphing/thumb.webp?v=177360f5" alt="" width="480" height="300" loading="lazy" decoding="async">
 <p class="zsa-home-topic">Reading Graphs</p>
 <h3><a href="virtual-lab-graphing/">Virtual Lab Graphing Tool</a></h3>
 <p>Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².</p>

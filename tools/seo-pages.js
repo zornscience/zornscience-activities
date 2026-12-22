@@ -189,7 +189,7 @@ module.exports = {
   },
   "flame-test-lab": {
     en: "Explore the flame colors of eight metal salts and a mystery sample in the ZornScience virtual flame test lab, then identify the unknown metal.",
-    es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de llama e identifica el metal."
+    es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de la llama e identifica el metal."
   },
   "free-energy-lab": {
     en: "Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.",
@@ -207,6 +207,10 @@ module.exports = {
     en: "Balance a meter stick, spin a rotor with a falling mass and race rolling objects to test torque, τ = Iα and rolling energy in this Physics virtual lab.",
     es: "Equilibra una regla de un metro, gira un rotor con una masa que cae y haz rodar objetos para probar torca, τ = Iα y energía al rodar."
   },
+  "angular-momentum-lab": {
+    en: "Spin a wheel with a measured pull, pull masses in on a turntable and drop rings on it to test angular impulse and momentum in this Physics virtual lab.",
+    es: "Haz girar una rueda con un jalón medido, acerca masas al eje de una tornamesa y deja caer anillos sobre ella para probar el impulso y el momento angular."
+  },
   "circular-gravity-lab": {
     en: "Whirl a puck on an air table, send a cart around a loop and time a satellite to test centripetal force and gravity in this Physics virtual lab.",
     es: "Haz girar un disco en una mesa de aire, manda un carrito por un rizo y mide la órbita de un satélite para probar la fuerza centrípeta y la gravitación."
@@ -218,6 +222,14 @@ module.exports = {
   "water-potential-lab": {
     en: "Soak dialysis bags, count plasmolyzed onion cells, time a transpiring shoot and count stomata to test water potential in this Biology virtual lab.",
     es: "Remoja bolsas de diálisis, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama y cuenta estomas para probar el potencial hídrico."
+  },
+  "population-growth-lab": {
+    en: "Grow duckweed and yeast, follow a deer herd to carrying capacity and sort density-dependent factors in this Biology virtual lab on population growth.",
+    es: "Haz crecer lenteja de agua y levadura, sigue una manada de venados hasta la capacidad de carga y clasifica los factores dependientes de la densidad."
+  },
+  "chi-square-genetics-lab": {
+    en: "Count an F2 ear of corn, sort fruit fly test crosses and map three linked genes, testing each cross with chi-square in this Biology virtual lab.",
+    es: "Cuenta una mazorca F2, clasifica cruzas de prueba de moscas de la fruta y haz el mapa de tres genes ligados con la prueba de chi cuadrada."
   },
   "gel-electrophoresis-lab": {
     en: "Run a DNA gel, size fragments with a standard curve, map a plasmid's restriction sites and match a DNA fingerprint in this Biology virtual lab.",
@@ -264,8 +276,8 @@ module.exports = {
     es: "Elige práctica de síntesis, descomposición, sustitución simple o sustitución doble, y luego predice los productos y balancea las ecuaciones."
   },
   "kinetics-lab": {
-    en: "Watch particles collide in a box. Change temperature, concentration and activation energy, add a catalyst, and see the reaction rate respond.",
-    es: "Observa cómo chocan las partículas en una caja. Cambia la temperatura, la concentración y la energía de activación, agrega un catalizador y ve la velocidad."
+    en: "Watch particles collide in a box. Change temperature, concentration, surface area, pressure or activation energy, add a catalyst, and see the rate respond.",
+    es: "Observa cómo chocan las partículas. Cambia la temperatura, la concentración, el área superficial o la presión, agrega un catalizador y ve la velocidad."
   },
   "initial-rates-lab": {
     en: "Plan initial-rate trials that tell two rate laws apart, then find reaction orders and the rate constant k with units in this Chemistry virtual lab.",
@@ -401,7 +413,7 @@ module.exports = {
   },
   "qs-percent-error-and-percent-change-practice": {
     en: "Practice percent error and percent change with new numbers every set: accepted value on the bottom, sign kept, instant feedback in English or Spanish.",
-    es: "Practica el porcentaje de error y el cambio porcentual con números nuevos en cada serie: el valor aceptado va abajo y el signo se conserva."
+    es: "Practica el error porcentual y el cambio porcentual con números nuevos en cada serie: el valor aceptado va abajo y el signo se conserva."
   },
   "qs-percents-practice": {
     en: "Practice percents with new numbers every set: decimals, percent of a whole, percent composition and percent yield, with instant feedback in English or Spanish.",

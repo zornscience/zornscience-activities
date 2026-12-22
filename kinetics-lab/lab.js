@@ -45,14 +45,15 @@
   // ---------- State ----------
   // settings: the conditions for the current run and the next. run: the model's run. earlier: up to 3 finished runs
   // kept on the graph, oldest first, each with its number. flashes: collisions still being drawn, in run time.
-  var settings = {conc: M.CONC.value, T: M.TEMP.value, ea: M.EA.value, catalyst: false};
+  var settings = {conc: M.CONC.value, T: M.TEMP.value, ea: M.EA.value, catalyst: false, volume: M.VOLUME.value, form: "mixed"};
   var run = null, runNumber = 0, earlier = [], playing = !reduceMotion, flashes = [], halfTold = false;
 
   // ---------- Conditions ----------
   var SLIDERS = {
     temp: {spec: M.TEMP, key: "T", text: function (v) { return fmt(v, 0) + " K"; }, spoken: function (v) { return t("{v} kelvin", {v: fmt(v, 0)}); }},
     conc: {spec: M.CONC, key: "conc", text: function (v) { return fmt(v, 2) + " M"; }, spoken: function (v) { return t("{v} molar, {n} particles each of A and B", {v: fmt(v, 2), n: M.particles(v)}); }},
-    ea: {spec: M.EA, key: "ea", text: function (v) { return fmt(v, 1) + " kJ/mol"; }, spoken: function (v) { return t("{v} kilojoules per mole", {v: fmt(v, 1)}); }}
+    ea: {spec: M.EA, key: "ea", text: function (v) { return fmt(v, 1) + " kJ/mol"; }, spoken: function (v) { return t("{v} kilojoules per mole", {v: fmt(v, 1)}); }},
+    volume: {spec: M.VOLUME, key: "volume", text: function (v) { return fmt(v, 2) + " L"; }, spoken: function (v) { return t("{v} liters, {p} times the pressure of the full box", {v: fmt(v, 2), p: fmt(M.pressureRatio(v), 2)}); }}
   };
   Object.keys(SLIDERS).forEach(function (id) {
     var s = SLIDERS[id], input = $(id);
@@ -73,6 +74,9 @@
     $("catalyst-text").textContent = settings.catalyst
       ? t("Catalyst in the box: Ea is lowered from {from} to {to} kJ/mol.", {from: fmt(settings.ea, 1), to: fmt(M.effectiveEa(settings.ea, true), 1)})
       : t("A catalyst offers a pathway with half the activation energy.");
+    $("form").value = settings.form;
+    $("form-text").textContent = M.formText(settings);
+    $("volume-text").textContent = M.volumeText(settings);
   }
   function sliderValue(id) {
     var s = SLIDERS[id].spec, v = Number($(id).value);
@@ -92,17 +96,26 @@
   });
   // Concentration sets the number of particles, so a new value starts a new run, once the slider is let go and the
   // value has settled (arrow keys change it a step at a time).
+  // The volume and how A starts work the same way.
   var concTimer = 0;
-  $("conc").addEventListener("input", function () {
-    settings.conc = Math.round(sliderValue("conc") * 100) / 100;
-    showSettings();
-  });
-  $("conc").addEventListener("change", function () {
+  function startSettled() {
     window.clearTimeout(concTimer);
     concTimer = window.setTimeout(function () {
-      if (settings.conc === run.start.conc && run.t === 0) return;
+      if (settings.conc === run.start.conc && settings.volume === run.start.volume && settings.form === run.start.form && run.t === 0) return;
       newRun();
     }, 300);
+  }
+  ["conc", "volume"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      settings[id] = Math.round(sliderValue(id) * 100) / 100;
+      showSettings();
+    });
+    $(id).addEventListener("change", startSettled);
+  });
+  $("form").addEventListener("change", function () {
+    settings.form = $("form").value;
+    showSettings();
+    startSettled();
   });
   $("catalyst").addEventListener("click", function () {
     settings.catalyst = !settings.catalyst;
@@ -165,7 +178,8 @@
   });
   function summary() {
     var r = M.rates(run);
-    return t("[A] is {a} M.", {a: fmt(M.conc(run.nA), 2)}) + " " + t("{wins} of {hits} A-B collisions have been successful.", {wins: run.successes, hits: run.collisions}) + " " +
+    var a = {a: fmt(M.conc(run.nA, run), 2)};
+    return (M.isSolid(run.settings) ? t("[B] is {a} M.", a) : t("[A] is {a} M.", a)) + " " + t("{wins} of {hits} A-B collisions have been successful.", {wins: run.successes, hits: run.collisions}) + " " +
       t("Recently {hits} collisions and {wins} successful collisions per second.", {hits: fmt(r.collisions, 0), wins: fmt(r.successes, 1)});
   }
 
@@ -213,12 +227,21 @@
     view = {w: rect.width, h: rect.height, dpr: dpr};
     drawBox();
   }
-  var COLORS = {a: "#1d4ed8", b: "#c2410c", p: "#047857", hit: "#94a3b8", win: "#d97706", glow: "#fde68a"};
+  var COLORS = {a: "#1d4ed8", b: "#c2410c", p: "#047857", hit: "#94a3b8", win: "#d97706", glow: "#fde68a", piston: "#e2e8f0", edge: "#475569"};
   function drawBox() {
     if (!view.w || !run) return;
     var c = ctx, s = view.w / M.BOX.w, r = M.RADIUS * s, i;
     c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     c.clearRect(0, 0, view.w, view.h);
+    // A smaller volume: the piston fills the box from the right, with a thick edge where it meets the particles.
+    if (run.width < M.BOX.w) {
+      var edge = run.width * s;
+      c.fillStyle = COLORS.piston;
+      c.fillRect(edge, 0, view.w - edge, view.h);
+      c.fillStyle = COLORS.edge;
+      c.fillRect(edge, 0, Math.max(4, 8 * s), view.h);
+      c.fillRect(edge, view.h / 2 - 10 * s, view.w - edge, 20 * s);
+    }
     // Collisions first, under the particles: a gray ring for a bounce (0.25 s), an amber burst for a reaction (0.6 s).
     flashes = flashes.filter(function (f) { return run.t - f.t < (f.ok ? 0.6 : 0.25); });
     flashes.forEach(function (f) {
@@ -261,7 +284,7 @@
   function showReadouts() {
     var r = M.rates(run);
     put("time-value", fmt(run.t, 1) + " s");
-    put("a-value", fmt(M.conc(run.nA), 2) + " M");
+    put("a-value", fmt(M.conc(run.nA, run), 2) + " M");
     put("hits-value", fmt(r.collisions, 0) + " /s");
     put("wins-value", fmt(r.successes, 1) + " /s");
     put("pct-value", r.collisions ? M.percent(r.successes / r.collisions) : t("none yet"));
@@ -277,7 +300,17 @@
     else status = t("Paused.") + (run.halfAt !== null ? " " + t("Half of A had reacted at {t} s.", {t: fmt(run.halfAt, 1)}) : "");
     $("status").textContent = status;
   }
+  // A solid has no concentration, so with a solid the page names [B] alone.
+  function showNames() {
+    var solid = M.isSolid(run.settings);
+    put("a-name", solid ? "[B]" : "[A] = [B]");
+    put("a-key", solid ? "[B]" : "[A] = [B]");
+    // The [B] line takes the color of the B particles.
+    root.querySelector(".zsa-kn-graphcard").classList.toggle("zsa-kn-solid", solid);
+    put("earlier-title", solid || earlier.some(function (r) { return M.isSolid(r.settings); }) ? t("Earlier runs ([B] only)") : t("Earlier runs ([A] only)"));
+  }
   function show() {
+    showNames();
     $("play").textContent = playing ? t("Pause") : t("Play");
     showStatus();
     drawBox();
@@ -303,7 +336,7 @@
     var all = earlier.concat([run]);
     var tmax = Math.max.apply(null, all.map(function (r) { return Math.max(lastTime(r), r.t); }));
     var xmax = Math.max(30, Math.ceil((tmax + 1e-9) / 30) * 30);
-    var ymax = Math.max(0.2, Math.ceil(Math.max.apply(null, all.map(function (r) { return M.conc(r.n0); })) * 5 - 1e-9) / 5);
+    var ymax = Math.max(0.2, Math.ceil(Math.max.apply(null, all.map(function (r) { return M.conc(r.n0, r); })) * 5 - 1e-9) / 5);
     var L = 48, R = W - 14, T = 14, B = H - 46;
     var X = function (t) { return L + t / xmax * (R - L); }, Y = function (c) { return B - c / ymax * (B - T); };
     clear(el, 1);
@@ -328,14 +361,14 @@
     // A line through logged entries (at most about 1000 drawn), plus the current moment for the current run.
     function line(r, col, current) {
       var every = Math.max(1, Math.ceil(r.log.length / 1000)), pts = [];
-      r.log.forEach(function (e, i) { if (i % every === 0 || i === r.log.length - 1) pts.push(X(e[0]).toFixed(1) + "," + Y(M.conc(e[col])).toFixed(1)); });
-      if (current && r.t > lastTime(r)) pts.push(X(r.t).toFixed(1) + "," + Y(M.conc(col === 1 ? r.nA : r.n0 - r.nA)).toFixed(1));
+      r.log.forEach(function (e, i) { if (i % every === 0 || i === r.log.length - 1) pts.push(X(e[0]).toFixed(1) + "," + Y(M.conc(e[col], r)).toFixed(1)); });
+      if (current && r.t > lastTime(r)) pts.push(X(r.t).toFixed(1) + "," + Y(M.conc(col === 1 ? r.nA : r.n0 - r.nA, r)).toFixed(1));
       return pts.join(" ");
     }
     earlier.forEach(function (r, i) {
       marks.appendChild(svg("polyline", {points: line(r, 1, false), class: "zsa-kn-old zsa-kn-old-" + (i + 1)}));
       var e = r.log[r.log.length - 1];
-      marks.appendChild(svg("text", {x: Math.min(R - 4, X(e[0]) + 4), y: Math.max(T + 12, Y(M.conc(e[1])) - 6), "text-anchor": X(e[0]) + 40 > R ? "end" : "start", class: "zsa-kn-old-label"}, t("Run {n}", {n: r.number})));
+      marks.appendChild(svg("text", {x: Math.min(R - 4, X(e[0]) + 4), y: Math.max(T + 12, Y(M.conc(e[1], r)) - 6), "text-anchor": X(e[0]) + 40 > R ? "end" : "start", class: "zsa-kn-old-label"}, t("Run {n}", {n: r.number})));
     });
     run.marks.forEach(function (m, i) {
       marks.appendChild(svg("line", {x1: X(m.t), y1: T, x2: X(m.t), y2: B, class: "zsa-kn-markline"}));
@@ -344,7 +377,7 @@
     });
     marks.appendChild(svg("polyline", {points: line(run, 2, true), class: "zsa-kn-line-c"}));
     marks.appendChild(svg("polyline", {points: line(run, 1, true), class: "zsa-kn-line-a"}));
-    marks.appendChild(svg("circle", {cx: X(run.t).toFixed(1), cy: Y(M.conc(run.nA)).toFixed(1), r: 5, class: "zsa-kn-now"}));
+    marks.appendChild(svg("circle", {cx: X(run.t).toFixed(1), cy: Y(M.conc(run.nA, run)).toFixed(1), r: 5, class: "zsa-kn-now"}));
     el.appendChild(marks);
     $("graph-desc").textContent = M.describeGraph(run, xmax, ymax, earlier);
   }
@@ -381,6 +414,7 @@
   $("clear").addEventListener("click", function () {
     earlier = [];
     showEarlier();
+    showNames();
     drawGraph();
     announce(t("Earlier runs cleared from the graph."));
     $("new").focus();
@@ -490,7 +524,8 @@
   // ---------- Reflection, printing and data ----------
   function printSummary() {
     if (!run) return;
-    $("print-summary").textContent = t("Run {n}: {run}. After {t} s, [A] = {a} M; {wins} of {hits} A-B collisions were successful.", {n: runNumber, run: M.runText(run), t: fmt(run.t, 1), a: fmt(M.conc(run.nA), 2), wins: run.successes, hits: run.collisions}) +
+    var v = {n: runNumber, run: M.runText(run), t: fmt(run.t, 1), a: fmt(M.conc(run.nA, run), 2), wins: run.successes, hits: run.collisions};
+    $("print-summary").textContent = (M.isSolid(run.settings) ? t("Run {n}: {run}. After {t} s, [B] = {a} M; {wins} of {hits} A-B collisions were successful.", v) : t("Run {n}: {run}. After {t} s, [A] = {a} M; {wins} of {hits} A-B collisions were successful.", v)) +
       (run.halfAt !== null ? " " + t("Half of A had reacted at {t} s.", {t: fmt(run.halfAt, 1)}) : "");
   }
   // A print copy of the reflection: a text area prints only its visible lines, a paragraph prints all of it.
@@ -502,7 +537,7 @@
   $("csv").addEventListener("click", function () {
     var data = run.log.slice();
     if (run.t > lastTime(run)) data.push([run.t, run.nA, run.n0 - run.nA, run.collisions, run.successes]);
-    var url = URL.createObjectURL(new Blob([M.csv(data)], {type: "text/csv"}));
+    var url = URL.createObjectURL(new Blob([M.csv(data, run)], {type: "text/csv"}));
     var link = node("a");
     link.href = url;
     link.download = "zornscience-kinetics-data.csv";
@@ -533,21 +568,24 @@
       var v = Number(raw), k = (v - spec.min) / spec.step;
       return isFinite(v) && v >= spec.min - 1e-9 && v <= spec.max + 1e-9 && Math.abs(k - Math.round(k)) < 1e-6 ? v : null;
     }
-    var T = pick("temp", M.TEMP), c = pick("conc", M.CONC), ea = pick("ea", M.EA);
+    var T = pick("temp", M.TEMP), c = pick("conc", M.CONC), ea = pick("ea", M.EA), volume = pick("volume", M.VOLUME), solid = params.get("solid");
     if (T !== null) settings.T = T;
     if (c !== null) settings.conc = c;
     if (ea !== null) settings.ea = ea;
+    if (volume !== null) settings.volume = volume;
+    if (solid !== "mixed" && M.FORMS.indexOf(solid) > 0) settings.form = solid;
     if (params.get("catalyst") === "1") settings.catalyst = true;
   }());
   // Lab check setup (labcheck.js): the same conditions every time, paused at time 0 with a fixed seed, so every readout
   // is the same. It also undoes earlier slider changes and clears the earlier runs.
   root.addEventListener("zsa-kt:request-lab", function (event) {
     event.detail.receive({
-      // s = {T, conc, ea, catalyst}: T in K (200 to 600, steps of 10), conc in M, ea in kJ/mol, catalyst true or false
+      // s = {T, conc, ea, catalyst}: T in K (200 to 600, steps of 10), conc in M, ea in kJ/mol, catalyst true or false.
+      // The box is always full size with A mixed with B: the questions do not use the volume or the solid.
       setup: function (s) {
         window.clearTimeout(concTimer);
         window.clearTimeout(settleTimer);
-        settings = {conc: s.conc, T: s.T, ea: s.ea, catalyst: !!s.catalyst};
+        settings = {conc: s.conc, T: s.T, ea: s.ea, catalyst: !!s.catalyst, volume: M.VOLUME.value, form: "mixed"};
         earlier = [];
         runNumber = 1;
         playing = false;
