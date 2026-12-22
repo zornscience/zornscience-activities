@@ -1,6 +1,8 @@
 # Equilibrium Sandbox
 
-Version: 1.4.2
+Version: 1.5.0
+
+Version 1.5.0 adds a second reaction system, ions in water: Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺, the reaction in the Le Châtelier's Principle lesson. The Reaction system menu switches between it and the gas system, which stays the default and is unchanged. Students add Fe(NO₃)₃, KSCN (a common ion), AgNO₃ (Ag⁺ removes SCN⁻ as solid AgSCN) or KNO₃ (ions that take no part), or change the temperature, and compare a start tube with the tube now, a particle view, the concentrations, Kc and Qc, both rates and a live graph. `?system=ions` opens it. The Lab check keeps its five gas questions; Set up the lab goes back to the gas system. New `EQLC` codes carry version 1.5. Files: `ions.js` (screen) and `ions` in `model.js`.
 
 Version 1.4.2 makes the running lab much lighter. Every quarter second the lab used to rebuild the four tiles, the vessel with up to 120 molecules and the whole graph from text. Now the tiles are made once and only changed text is written, the vessel is drawn again only when the volume or the number of molecules shown changes, and the graph keeps its parts and the text of each point, adding new points to the end of each line and working out x or y again only when an axis grows. The graph and readouts look exactly as before. While the vessel and the graph are both scrolled fully out of view the clock keeps running and recording (so the graph, the CSV and the 3600 point limit are unchanged), but nothing is drawn until one of them is back, and the molecules' drift animation pauses while the vessel is out of view. Because the vessel is no longer rebuilt four times a second, the molecules now show the gentle 2 px drift that `lab.css` always described, instead of restarting it every quarter second. Measured at a 4x CPU slowdown, script time per second drops from about 27 to 4 ms at equilibrium and from about 68 to 35 ms with 3000 points recorded, and out of view the page drops from about 440 to 20 ms of main thread work a second. The model, readouts, Lab check and completion code are unchanged.
 
@@ -19,6 +21,9 @@ Standalone static lab at `equilibrium-lab/`. No runtime dependencies, accounts, 
 ## Equilibrium
 N₂O₄(g) ⇌ 2 NO₂(g), ΔH° = +57.2 kJ/mol. Initial amounts: 2 mol N₂O₄ and 0.2 mol NO₂, equilibrated in 5 L at 298 K. Kc(298 K) = 0.150. The model computes equilibrium by atom-conserving reaction extent and uses an illustrative reversible elementary-step rate law to show ongoing forward and reverse reactions. It does not claim experimental kinetics. Kc varies via constant-enthalpy van ’t Hoff; pressure uses the ideal gas law. Substance removal is clamped at zero. Changes remain available while paused. Graph contains up to 3,600 samples; reset to start another run.
 
+
+## Ion system (1.5.0)
+Start: 100 mL made from 0.20 mmol Fe³⁺ and 0.15 mmol SCN⁻, at equilibrium at 298 K. Kc = 140 at 298 K and ΔH° = −6 kJ/mol are rounded from published values (K₁ = 114 at 25 °C and ionic strength 1.28, ΔH° = −1.6 kcal/mol; calorimetry in 1 M perchlorate, Analytical Sciences 1992, 8, 521, about −6 kJ/mol). Kc between 278 K and 348 K follows van 't Hoff, so it changes only from 167 to 99. Each press adds 0.05 mmol of a solid salt, at most ten of each, with no change in volume. AgSCN (Ksp about 1.0 × 10⁻¹²) forms completely and at once. Higher thiocyanate complexes, FeOH²⁺ and ionic strength effects are left out. The rates are illustrative (0.25 Kc[Fe³⁺][SCN⁻] and 0.25[FeSCN²⁺]) and the tube color is an illustration.
 
 The branded header provides a keyboard-accessible Instructions dialog and Share panel (copy, email, and native sharing when supported). Share links always open this lab with default conditions, without student data. CSV export and print retain their original behavior.
 

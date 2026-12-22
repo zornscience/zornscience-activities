@@ -38,7 +38,7 @@ async function open(page, query, opts = {}) {
     const instrument = `strings = copy.es || {};
     var originalText = api.text;
     api.text = function (text, values) {
-      if (/[A-Za-z]{2}/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience$|About this activity$|Related lessons$|Stress a reaction |Chemistry$|AP Chemistry$|Le Châtelier's Principle$|7\\.9 Introduction to Le Châtelier's Principle$|N₂O₄\\(g\\) ⇌ 2 NO₂\\(g\\)$|ΔH° = \\+57\\.2 kJ\\/mol$|[+−] 0\\.10 mol$|┅ NO₂$)/.test(text)) window.__eqMissing.push(text);
+      if (/[A-Za-z]{2}/.test(text) && !Object.hasOwn(strings, text) && !/^(ZornScience$|About this activity$|Related lessons$|Stress a gas reaction |Chemistry$|AP Chemistry$|Le Châtelier's Principle$|7\\.9 Introduction to Le Châtelier's Principle$|N₂O₄\\(g\\) ⇌ 2 NO₂\\(g\\)$|ΔH° = \\+57\\.2 kJ\\/mol$|[+−] 0\\.10 mol$|┅ NO₂$|Fe³⁺\\(aq\\) \\+ SCN⁻\\(aq\\) ⇌ FeSCN²⁺\\(aq\\)$|ΔH° = −6 kJ\\/mol$|\\+ 0\\.05 mmol$|\\[(Fe³⁺|SCN⁻|FeSCN²⁺)\\]$|[━┈┅] (Fe³⁺|SCN⁻|FeSCN²⁺)$)/.test(text)) window.__eqMissing.push(text);
       return originalText(text, values);
     };`;
     return route.fulfill({contentType: "text/javascript", body: source.replace("strings = copy.es || {};", instrument)});
@@ -166,7 +166,7 @@ for (const lang of ["en", "es"]) {
     const d = codes.decode(code, 8191);
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Equilibrium Sandbox");
-    expect(d.version).toBe("1.4");
+    expect(d.version).toBe("1.5");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({reactant: 0, squeeze: 1, heat: 0, rates: 1, kcvol: 1});
     expect(d.show).toBe(1);
     // The lab still runs after the Lab check: Resume, and the squeezed system shifts left.
