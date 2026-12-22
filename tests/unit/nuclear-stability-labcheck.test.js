@@ -152,7 +152,7 @@ test("the NSLC entry is id 43 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15, "an extended id: two characters longer than a five-question code under id 32");
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.1.0");
+  assert.equal(version, "1.2.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -163,15 +163,15 @@ test("the NSLC entry is id 43 and all 32 first-try patterns with Show me counts 
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "NSLC"); assert.equal(d.activity.name, "Nuclear Stability Model");
       assert.equal(d.activity.id, 43);
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.1"); assert.equal(d.date, "2026-11-30");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.2"); assert.equal(d.date, "2026-11-30");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }
   // The example for teachers: 4 of 5 right on the first try (question 2 wrong first, then Show me), November 30, 2026.
   const all = {ratio: 1, band: 1, beta: 1, positron: 1, chain: 1};
   assert.equal(codes.encode({activity: "nuclear-stability", version, day: 333, items: 5, totals: all,
-    results: Object.assign({}, all, {band: 0}), show: 1, hints: 0}), "NSLC-03EV-SG02-2K89-0B0V-K");
-  assert.match(read("nuclear-stability/README.md"), /`NSLC-03EV-SG02-2K89-0B0V-K`/);
+    results: Object.assign({}, all, {band: 0}), show: 1, hints: 0}), "NSLC-03EV-SG02-2K8H-0B0D-J");
+  assert.match(read("nuclear-stability/README.md"), /`NSLC-03EV-SG02-2K8H-0B0D-J`/);
 });
 
 test("NSLC is a new prefix: not in use, not reserved by a brief, and not the start of another or started by one", () => {
@@ -207,17 +207,17 @@ test("the lab hands the check its model, its own formats and a setup that only s
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.1\.0" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.0" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "model.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("model.js") && at("model.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") &&
     at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.1\.0">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.0">/);
   assert.equal((html.match(/id="zsa-nslc-check"/g) || []).length, 1);
   assert.match(html, /<\/section>\n<\/div>\n<div class="zsa-ns-checkmount" id="zsa-nslc-check"><\/div>\n<p class="zsa-ns-sr" id="zsa-ns-live"/);
   // The lab's own Check my nucleus button keeps #zsa-ns-check; nothing else in the repo uses zsa-nslc or the event.
   assert.match(labjs, /id: "zsa-ns-check"/);
   assert.doesNotMatch(labjs + read("nuclear-stability/lab.css"), /zsa-nslc/);
   assert.match(read("nuclear-stability/README.md"), /Only the Lab check issues a completion code\./);
-  assert.match(read("nuclear-stability/README.md"), /^Version: 1\.1\.0$/m);
+  assert.match(read("nuclear-stability/README.md"), /^Version: 1\.2\.0$/m);
 });

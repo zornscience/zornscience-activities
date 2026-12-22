@@ -1,6 +1,6 @@
 # Verification
 
-Version: 1.1.0
+Version: 1.2.0
 
 - `tests/unit/nuclear-stability.test.js`: the stable set equals an independent list of the 45 stable nuclides of Z = 1 to 20; carbon-14, tritium, nitrogen-13, beryllium-8, potassium-40 and calcium-48 get the right status and reason; element names; every challenge target has the status its explanation claims.
 - `tests/unit/nuclear-stability-labcheck.test.js`: every Lab check choice as the brief and the live lab give it, in English and Spanish; the right answers against the stable list and the decays worked in the test (not the model's own classify); every setup and wrong move inside the lab's range; one right choice, four different values and labels, feedback for each wrong choice and no unfilled slot in both languages; no question uses or names a challenge's nucleus; Spanish for every Lab check string with the same slots and the shared labels word for word; the NSLC entry (id 43, 15 payload characters) and all 32 first-try patterns with every Show me count through the checker, and the README example code; NSLC is a new prefix; the `zsa-ns:request-lab` hook (model, the screen's own formats, a setup that only sets the counts); the scripts, the stylesheet and the one new mount `#zsa-nslc-check`.

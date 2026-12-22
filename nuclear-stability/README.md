@@ -1,6 +1,6 @@
 # Nuclear Stability Model
 
-Version: 1.1.0
+Version: 1.2.0
 
 Chemistry Unit 1. Students add and remove protons and neutrons to build a nucleus and see, at each step, which element it is, its nuclide symbol and hyphen name, and whether it is stable or radioactive. A chart of neutrons against protons marks all 45 stable nuclei of the first 20 elements (the band of stability) and rings the student's nucleus. It fills the guide's lab gap for "use a virtual model to compare nucleus stability as protons and neutrons are added or removed" (the role of the PhET Build an Atom simulation), with English and Mexican Spanish. With `?check=1`, a five-question Lab check gives a completion code (NSLC). Only the Lab check issues a completion code.
 
@@ -24,7 +24,7 @@ Chemistry Unit 1. Students add and remove protons and neutrons to build a nucleu
 | 4 | `positron` Too few neutrons | oxygen-15 (8 p, 7 n) | try each change | a proton changes into a neutron (positron emission), giving nitrogen-15 | beta decay (fluorine-15), losing a neutron (oxygen-14), alpha decay (carbon-11), all Radioactive |
 | 5 | `chain` Decay until stable | silicon-32 (14 p, 18 n) | beta decays until Stable | Sulfur-32 (Stable) | Phosphorus-32 (Radioactive), Silicon-30 (Stable), Sulfur-34 (Stable) |
 
-No question uses a challenge's nucleus, so the Lab check does not give the challenges away. The shared runner gives Check, Show me after two tries, Previous, Next and Start over, and after the last question the first-try score and the completion code, for example `NSLC-03EV-SG02-2K89-0B0V-K` (4 of 5 right on the first try, Show me once, November 30, 2026). The code is registry id 43, an extended id (`claude/lab-check-code-format-brief.md`). Teachers read it at activities.zornscience.org/check/. The EN / ES links reload the page, so the Lab check is built in the page language. There are no printed Lab check sheets for this lab.
+No question uses a challenge's nucleus, so the Lab check does not give the challenges away. The shared runner gives Check, Show me after two tries, Previous, Next and Start over, and after the last question the first-try score and the completion code, for example `NSLC-03EV-SG02-2K8H-0B0D-J` (4 of 5 right on the first try, Show me once, November 30, 2026). The code is registry id 43, an extended id (`claude/lab-check-code-format-brief.md`). Teachers read it at activities.zornscience.org/check/. The EN / ES links reload the page, so the Lab check is built in the page language. There are no printed Lab check sheets for this lab.
 
 ## Misconceptions addressed
 
@@ -48,5 +48,6 @@ The Lab check adds: decaimiento beta and decaimiento alfa (Style Kit section 6),
 
 ## Changelog
 
+- 1.2.0: Teen-friendly look, no change to the science, the challenges or the Lab check questions. The nucleus sits on a dark stage and glows green when stable and shakes with an orange glow when radioactive (the Stable / Radioactive label still carries the status, and the shake and glow stop with reduced motion). Particles have shading. Large red and gray + and - buttons. The chart is dark with a soft band through the stable nuclei and a pulsing ring for the student. One line under the title says what the glow means. Challenges stay in view beside the model on a computer, and on a phone the challenge sits right under the + and - buttons. A finished challenge flashes green in the list. New string: the glow tip (English and Spanish in `data.js`). Completion codes now carry version 1.2.
 - 1.1.0: Lab check (`?check=1`): five questions on the neutron to proton ratio, the band of stability, beta decay, a nucleus with too few neutrons and a chain of beta decays, with an NSLC completion code (registry id 43). The lab is unchanged without `?check=1` apart from the closed Lab check section.
 - 1.0.0: First release.

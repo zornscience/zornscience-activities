@@ -124,6 +124,7 @@
     "Close instructions": "Cerrar instrucciones",
     "Virtual model": "Modelo virtual",
     "Build a nucleus": "Construye un núcleo",
+    "Add particles with + and watch the glow: green means stable, orange means radioactive.": "Agrega partículas con + y mira el brillo: verde significa estable y naranja significa radiactivo.",
     "Nuclide symbol": "Símbolo nuclear",
     "Nuclide symbol for {name}": "Símbolo nuclear del {name}",
     "Hydrogen-1": "Hidrógeno-1",

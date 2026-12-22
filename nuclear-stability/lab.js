@@ -42,9 +42,21 @@
     host.replaceChildren();
     const total = state.z + state.n;
     const label = total === 0 ? t("An empty nucleus") : t("A nucleus with {z} protons and {n} neutrons", {z: state.z, n: state.n});
+    const status = model.classify(state.z, state.n).status;
+    host.dataset.status = status;
     const box = svg("svg", {viewBox: "-150 -150 300 300", role: "img", "aria-label": label}, host);
     svg("title", {}, box, label);
-    svg("circle", {cx: 0, cy: 0, r: 146, fill: "#f3f6fb", stroke: "#d4dceb"}, box);
+    const defs = svg("defs", {}, box);
+    [["p", "#ff8a80", "#c8423b", "#7a1914"], ["n", "#dfe6f2", "#9aa4b4", "#4f596b"]].forEach(([id, hi, mid, lo]) => {
+      const g = svg("radialGradient", {id: "zsa-ns-g-" + id, cx: "35%", cy: "30%", r: "75%"}, defs);
+      svg("stop", {offset: "0", "stop-color": hi}, g);
+      svg("stop", {offset: ".55", "stop-color": mid}, g);
+      svg("stop", {offset: "1", "stop-color": lo}, g);
+    });
+    const bg = svg("radialGradient", {id: "zsa-ns-g-bg", cx: "50%", cy: "50%", r: "50%"}, defs);
+    svg("stop", {offset: "0", "stop-color": "#243a6b"}, bg);
+    svg("stop", {offset: "1", "stop-color": "#0f1b33"}, bg);
+    svg("circle", {cx: 0, cy: 0, r: 146, fill: "url(#zsa-ns-g-bg)", class: "zsa-ns-field"}, box);
     if (total === 0) {
       svg("text", {x: 0, y: 6, "text-anchor": "middle", class: "zsa-ns-empty"}, box, t("Empty"));
       return;
@@ -60,8 +72,9 @@
     order.forEach((kind, i) => {
       const d = spread * Math.sqrt(i + 0.5), a = i * golden;
       const x = d * Math.cos(a), y = d * Math.sin(a);
-      svg("circle", {cx: x.toFixed(1), cy: y.toFixed(1), r, class: kind === "p" ? "zsa-ns-proton" : "zsa-ns-neutron"}, group);
-      if (kind === "p") svg("text", {x: x.toFixed(1), y: (y + 5).toFixed(1), "text-anchor": "middle", class: "zsa-ns-plus"}, group, "+");
+      const ball = svg("g", {class: "zsa-ns-ball"}, group);
+      svg("circle", {cx: x.toFixed(1), cy: y.toFixed(1), r, class: kind === "p" ? "zsa-ns-proton" : "zsa-ns-neutron"}, ball);
+      if (kind === "p") svg("text", {x: x.toFixed(1), y: (y + 5).toFixed(1), "text-anchor": "middle", class: "zsa-ns-plus"}, ball, "+");
     });
   }
 
@@ -77,22 +90,27 @@
       {count: model.stableList().length, z: state.z, n: state.n, status: t(statusWord(result.status)).toLowerCase()});
     const box = svg("svg", {viewBox: "0 0 380 310", role: "img", "aria-label": label}, host);
     svg("title", {}, box, label);
-    svg("rect", {x: CH.left, y: CH.top, width: CH.width, height: CH.height, fill: "#ffffff", stroke: "#c7d0de"}, box);
+    svg("rect", {x: CH.left, y: CH.top, width: CH.width, height: CH.height, fill: "#12213f", stroke: "#2c4270", rx: 6}, box);
     for (let z = 0; z <= model.MAX_Z; z += 5) {
-      svg("path", {d: "M" + cx(z) + " " + CH.top + "V" + (CH.top + CH.height), stroke: "#e4e9f1"}, box);
+      svg("path", {d: "M" + cx(z) + " " + CH.top + "V" + (CH.top + CH.height), stroke: "#233659"}, box);
       svg("text", {x: cx(z), y: CH.top + CH.height + 18, "text-anchor": "middle", class: "zsa-ns-tick"}, box, String(z));
     }
     for (let n = 0; n <= model.MAX_N; n += 5) {
-      svg("path", {d: "M" + CH.left + " " + cy(n) + "H" + (CH.left + CH.width), stroke: "#e4e9f1"}, box);
+      svg("path", {d: "M" + CH.left + " " + cy(n) + "H" + (CH.left + CH.width), stroke: "#233659"}, box);
       svg("text", {x: CH.left - 8, y: cy(n) + 4, "text-anchor": "end", class: "zsa-ns-tick"}, box, String(n));
     }
-    svg("path", {d: "M" + cx(0) + " " + cy(0) + "L" + cx(20) + " " + cy(20), stroke: "#5b6b82", "stroke-dasharray": "5 4", "stroke-width": 1.5}, box);
+    svg("path", {d: "M" + cx(0) + " " + cy(0) + "L" + cx(20) + " " + cy(20), stroke: "#8fa3c7", "stroke-dasharray": "5 4", "stroke-width": 1.5}, box);
+    // A soft band through the stable nuclei, so the "band of stability" reads as a band.
+    const mid = [];
+    for (let z = 1; z <= model.MAX_Z; z++) { const ns = model.stableNeutrons(z); mid.push(cx(z).toFixed(1) + " " + cy((Math.min.apply(null, ns) + Math.max.apply(null, ns)) / 2).toFixed(1)); }
+    svg("path", {d: "M" + mid.join("L"), class: "zsa-ns-bandglow", fill: "none"}, box);
     svg("text", {x: cx(20) - 6, y: cy(11), "text-anchor": "end", class: "zsa-ns-tick"}, box, t("neutrons = protons"));
     model.stableList().forEach(s => svg("circle", {cx: cx(s.z), cy: cy(s.n), r: 4, class: "zsa-ns-dot"}, box));
     svg("text", {x: CH.left + CH.width / 2, y: 302, "text-anchor": "middle", class: "zsa-ns-axis"}, box, t("Protons (Z)"));
     svg("text", {x: 14, y: CH.top + CH.height / 2, "text-anchor": "middle", class: "zsa-ns-axis", transform: "rotate(-90 14 " + (CH.top + CH.height / 2) + ")"}, box, t("Neutrons (N)"));
     if (state.z <= model.MAX_Z && state.n <= model.MAX_N) {
       svg("circle", {cx: cx(state.z), cy: cy(state.n), r: 9, class: "zsa-ns-you zsa-ns-you--" + result.status}, box);
+      svg("circle", {cx: cx(state.z), cy: cy(state.n), r: 3, class: "zsa-ns-youdot zsa-ns-you--" + result.status}, box);
     }
   }
   function statusWord(status) { return status === "stable" ? "Stable" : status === "radioactive" ? "Radioactive" : "No element"; }

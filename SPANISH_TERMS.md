@@ -4237,6 +4237,8 @@ Shared Lab check labels word for word. Lab words: lectura Neutrones por protón,
 
 ## Nuclear Stability Model (nuclear-stability 1.0.0)
 
+1.2.0 adds one interface line, no new science term: "Agrega partículas con + y mira el brillo: verde significa estable y naranja significa radiactivo." (brillo = glow, plain wording).
+
 Mexican Spanish, tú. All strings are in nuclear-stability/data.js. Built November 27, 2026 and shipped November 29, 2026. Style Kit section 6 terms used as listed: núcleo, protón, neutrón, número de masa, número atómico, símbolo nuclear, isótopo, estable, inestable, radiactivo (not radioactivo), banda de estabilidad, decaimiento (verb decaer). Element names are the standard Spanish names (flúor, argón, potasio); a sentence that starts with an element name puts the article first ("El carbono-14 es radiactivo"), so the name stays lowercase. No new science terms; the interface words below are plain wording.
 
 | English | Mexican Spanish | Sources | Review |
