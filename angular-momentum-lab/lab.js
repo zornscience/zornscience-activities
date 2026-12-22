@@ -385,7 +385,9 @@
     else {
       const s = pullNow(), same = pulls.findIndex(x => x.key === s.key);
       if (same >= 0) wheelNote = [w("That pull is already in the table."), {}];
-      else { pulls.push(s); pulls.sort((a, b) => model.PULL_KEYS.indexOf(a.key) - model.PULL_KEYS.indexOf(b.key)); wheelNote = [w("Pull recorded. Pulls in the table: {n}."), {n: pulls.length}]; }
+      else {
+        // A new pull moves the best-fit line, so an answer for the old slope no longer stands.
+        pulls.push(s); checks.slope = blankAnswer(); pulls.sort((a, b) => model.PULL_KEYS.indexOf(a.key) - model.PULL_KEYS.indexOf(b.key)); wheelNote = [w("Pull recorded. Pulls in the table: {n}."), {n: pulls.length}]; }
     }
     drawBench("record-pull"); drawTask("record-pull"); drawTrack();
     announce(say(wheelNote));
@@ -782,7 +784,9 @@
           (fit ? " " + t("The best-fit line has slope {s}.", {s: fx(fit.slope) + " 1/(kg·m²)"}) : "");
     const f = graphFrame(parent, {id: "zsa-am-wgraph", title: t("Graph: ω against angular impulse"), xmax: 0.24, ymax, xstep: 0.02, ystep: ymax / 8, xlab: 2, ylab: 2,
       xfmt: x => x.toFixed(2), yfmt: y => String(Math.round(y * 10) / 10), xlabel: t("Angular impulse (N·m·s)"), ylabel: t("Angular velocity after, ω (rad/s)")});
-    if (fit) svg("path", {d: `M${f.X(0)} ${f.Y(0)}L${f.X(0.235)} ${f.Y(Math.min(ymax, fit.slope * 0.235))}`, stroke: "#0369a1", "stroke-width": 2, "stroke-dasharray": "7 5"}, f.pic);
+    // The line keeps its slope: where it would leave the top of the graph, it stops there.
+    const xEnd = fit ? Math.min(0.235, ymax / fit.slope) : 0;
+    if (fit) svg("path", {d: `M${f.X(0)} ${f.Y(0)}L${f.X(xEnd)} ${f.Y(fit.slope * xEnd)}`, stroke: "#0369a1", "stroke-width": 2, "stroke-dasharray": "7 5"}, f.pic);
     pts.forEach(p => MARKERS.circle(f.pic, f.X(p.J), f.Y(p.w), "#0369a1"));
     el("p", {class: "zsa-am-small", id: "zsa-am-wgraph-desc"}, f.box, desc);
   }
@@ -811,7 +815,8 @@
     }
     if (has) draw(fall.phase === "done" ? 1.6 : fall.el);
     el("p", {class: "zsa-am-small", id: "zsa-am-dgraph-desc"}, f.box, desc);
-    dropPlot = has ? draw : null;
+    // Kept while the ring is still falling too, so the lines draw from the moment it lands.
+    dropPlot = ringUp() ? draw : null;
   }
 
   // ---- The bench ----
