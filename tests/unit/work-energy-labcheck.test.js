@@ -28,18 +28,18 @@ test("WELC values match the answer key", () => {
   assert.deepEqual(labels("spring"), {right: "224 N/m", half: "112 N/m", nosq: "8.98 N/m", cm: "0.0224 N/m"});
   assert.deepEqual(labels("thermal"), {right: "0.397 J", all: "1.47 J", final: "1.07 J", cm: "39.7 J"});
   assert.deepEqual(labels("friction"), {right: "0.20", h: "0.55", height: "0.27", m: "0.10"});
-  assert.deepEqual(labels("power"), {right: "4.99 W", work: "7.84 J", nog: "0.510 kg·m/s", times: "12.3 W"});
+  assert.deepEqual(labels("power"), {right: "5.00 W", work: "7.84 J", nog: "0.510 kg·m/s", times: "12.3 W"});
   assert.deepEqual(labels("work"), {right: "+0.180 J", zero: "0 J", neg: "−0.180 J", twice: "+0.359 J"});
   assert.equal(resolved("spring").question, "Set the cart to 750 g and push the spring in 4 cm, and launch the cart. What is the spring constant, k?");
   assert.equal(resolved("spring").explanation, "The speed gate reads v = 0.692 m/s. ½kx² = ½mv², so k = mv² ÷ x² = (0.750 kg)(0.692 m/s)² ÷ (0.040 m)² = 224 N/m.");
   assert.equal(resolved("friction").explanation, "mgH − μmgd = mgh gives μ = (H − h) ÷ d = (30 cm − 21.9 cm) ÷ 40 cm = 0.20.");
-  assert.equal(resolved("power").explanation, "The timer reads t = 1.57 s, so v = 0.800 m ÷ 1.57 s = 0.510 m/s, and P = mgv = (1.000 kg)(9.8 m/s²)(0.510 m/s) = 4.99 W.");
+  assert.equal(resolved("power").explanation, "The timer reads t = 1.57 s, so v = 0.800 m ÷ 1.57 s = 0.510 m/s, and P = mgv = (1.000 kg)(9.8 m/s²)(0.510 m/s) = 5.00 W.");
   const notes = teacherKey("work-energy-lab");
   for (const s of ["Run 2026: k = 220 N/m, μ = 0.20 and Motor X is 5.0 W. The check uses the 750 g cart with a 4 cm push, a 30 cm release over 40 cm of sandpaper (h = 21.9 cm), and a 1.0 kg load (t = 1.57 s).",
     "| 1. Spring constant (v = 0.692 m/s) | 224 N/m | 112 N/m (½ on one side), 8.98 N/m (x not squared), 0.0224 N/m (centimeters) |",
     "| 2. Thermal energy (h = 21.9 cm) | 0.397 J | 1.47 J (mgH), 1.07 J (mgh), 39.7 J (centimeters) |",
     "| 3. μ of the sandpaper | 0.20 | 0.55 (h ÷ d), 0.27 (÷ H), 0.10 (× m) |",
-    "| 4. Motor X's power (v = 0.510 m/s) | 4.99 W | 7.84 J (the work mgd), 0.510 kg·m/s (no g), 12.3 W (work × time) |",
+    "| 4. Motor X's power (v = 0.510 m/s) | 5.00 W | 7.84 J (the work mgd), 0.510 kg·m/s (no g), 12.3 W (work × time) |",
     "| 5. Work by the spring on the cart alone | +0.180 J | 0 J (spring inside), −0.180 J (negative), +0.359 J (mv²) |"]) assert.ok(keyHas(notes, s), s);
 });
 

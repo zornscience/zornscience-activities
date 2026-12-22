@@ -115,10 +115,11 @@
   }
   // The choices for one patch. p: count alleles. pink: the expected number of pink plants, 2pqN.
   function patchSteps(s) {
-    const c = s.counts, N = s.n, p = Number(f3(s.p)), q = Number(f3(1 - s.p));
+    // q is 1 − p worked from the rounded p, so the p and q on the page always add to 1.000 (never 1.001 or 0.999).
+    const c = s.counts, N = s.n, p = Number(f3(s.p)), q = Number(f3(1 - p));
     return {
       p: {right: f3(s.p), dom: f3(c[0] / N), double: f3((2 * c[0] + c[1]) / N), plants: f3((c[0] + c[1]) / N)},
-      q: {right: f3(1 - s.p)},
+      q: {right: f3(1 - p)},
       pink: {right: whole(2 * p * q * N), pq: whole(p * q * N), freq: f3(2 * p * q), dom: whole((p * p + 2 * p * q) * N)}
     };
   }

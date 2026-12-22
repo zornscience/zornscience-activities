@@ -351,6 +351,10 @@ module.exports = {
     en: "Compare up to four colleges: sticker price, grants and scholarships, net price and a four-year estimate. Loans shown apart. Nothing is saved.",
     es: "Compara hasta cuatro universidades: precio de lista, becas y subvenciones, precio neto y estimación a cuatro años. Los préstamos van aparte. Nada se guarda."
   },
+  "cosmology-model": {
+    en: "Model the scale factor of the universe with the Friedmann equation. Change matter, radiation and dark energy to see its age and future. Nothing is saved.",
+    es: "Modela el factor de escala del universo con la ecuación de Friedmann. Cambia materia, radiación y energía oscura y mira su edad y su futuro. Nada se guarda."
+  },
   "deadline-decoder": {
     en: "Decode Early Action, Early Decision, Regular, rolling and priority deadlines. See which are binding and what to do by when. Nothing is saved.",
     es: "Decodifica las fechas de Acción Temprana, Decisión Temprana, Regular y admisión continua. Mira cuáles son vinculantes y qué hacer y para cuándo. Nada se guarda."
