@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.9
+ * Version: 1.3.10
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.9' );
+define( 'ZS_LANG_VERSION', '1.3.10' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -231,7 +231,10 @@ function zs_lang_is_es_path( $path ) {
  * path rule cannot pair them. English path => Spanish path.
  */
 function zs_lang_twin_overrides() {
-	return array( 'parent-guide' => 'es/padres' );
+	return array(
+		'parent-guide' => 'es/padres',
+		'teaching/instructional-technology/kami/plans-privacy-troubleshooting' => 'es/teaching/instructional-technology/kami/planes-privacidad-solucion-de-problemas',
+	);
 }
 
 function zs_lang_twin_path( $path ) {
@@ -617,6 +620,7 @@ add_action(
 		}
 		?>
 <style id="zs-lang-style">
+.zs-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .zs-lang-toggle{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff!important;text-decoration:none!important;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;transition:background-color .18s ease}
 .zs-lang-toggle:hover,.zs-lang-toggle:focus-visible{background:rgba(255,255,255,.14)}
 .zs-lang-toggle svg{flex:none;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
@@ -634,6 +638,101 @@ add_action(
 		<?php
 	},
 	5
+);
+
+/* -------------------------------------------------------------------------
+ * Links that open a new tab say so to screen readers (WCAG 3.2.5 advice).
+ * A hidden note is added inside the link; a link named by aria-label gets
+ * the note added to its label instead. aria-labelledby links are left alone.
+ * ---------------------------------------------------------------------- */
+function zs_lang_new_tab_note( $is_es ) {
+	return $is_es ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)';
+}
+
+function zs_lang_mark_new_tab( $html, $is_es ) {
+	if ( false === stripos( $html, '_blank' ) ) {
+		return $html;
+	}
+	$note   = zs_lang_new_tab_note( $is_es );
+	$result = preg_replace_callback(
+		'#<a\b([^>]*)>(.*?)</a>#is',
+		function ( $m ) use ( $note ) {
+			$attrs = $m[1];
+			$inner = $m[2];
+			if ( ! preg_match( '/\btarget\s*=\s*["\']?_blank\b/i', $attrs ) ) {
+				return $m[0];
+			}
+			if ( preg_match( '/new tab|new window|pesta(ñ|&ntilde;)a nueva|nueva pesta(ñ|&ntilde;)a|ventana nueva|nueva ventana/iu', $attrs . ' ' . $inner ) ) {
+				return $m[0];
+			}
+			if ( preg_match( '/\baria-labelledby\s*=/i', $attrs ) ) {
+				return $m[0];
+			}
+			if ( preg_match( '/\baria-label\s*=\s*"([^"]*)"/i', $attrs, $label ) ) {
+				$attrs = str_replace( $label[0], 'aria-label="' . $label[1] . esc_html( $note ) . '"', $attrs );
+				return '<a' . $attrs . '>' . $inner . '</a>';
+			}
+			return '<a' . $attrs . '>' . $inner . '<span class="zs-sr">' . esc_html( $note ) . '</span></a>';
+		},
+		$html
+	);
+	return null === $result ? $html : $result;
+}
+
+/* -------------------------------------------------------------------------
+ * Search in the reader's language. Search boxes on Spanish pages send
+ * zs_lang=es; that search returns only Spanish pages, and every other search
+ * leaves the Spanish pages out.
+ * ---------------------------------------------------------------------- */
+function zs_lang_search_param_is_es() {
+	return isset( $_GET['zs_lang'] ) && 'es' === $_GET['zs_lang']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+}
+
+/* Language of the search boxes on this view. Call only after the main query ran. */
+function zs_lang_search_lang() {
+	return ( zs_lang_search_param_is_es() || zs_lang_is_spanish_page() ) ? 'es' : 'en';
+}
+
+function zs_lang_search_form_es( $html ) {
+	if ( false !== strpos( $html, 'name="zs_lang"' ) ) {
+		return $html;
+	}
+	$close = strripos( $html, '</form>' );
+	if ( false === $close ) {
+		return $html;
+	}
+	return substr( $html, 0, $close ) . '<input type="hidden" name="zs_lang" value="es" />' . substr( $html, $close );
+}
+
+/* IDs of every published Spanish page (paths under es/). */
+function zs_lang_es_page_ids( $map ) {
+	$ids = array();
+	foreach ( $map as $path => $info ) {
+		if ( zs_lang_is_es_path( (string) $path ) ) {
+			$ids[] = (int) $info['id'];
+		}
+	}
+	return $ids;
+}
+
+add_action(
+	'pre_get_posts',
+	function ( $query ) {
+		if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+			return;
+		}
+		$ids = zs_lang_es_page_ids( zs_lang_map() );
+		if ( empty( $ids ) ) {
+			return;
+		}
+		// Only the request parameter here: page conditionals are not ready yet,
+		// and zs_lang_current_path() would cache a wrong answer.
+		if ( zs_lang_search_param_is_es() ) {
+			$query->set( 'post__in', $ids );
+			return;
+		}
+		$query->set( 'post__not_in', array_merge( array_filter( array_map( 'intval', (array) $query->get( 'post__not_in' ) ) ), $ids ) );
+	}
 );
 
 function zs_lang_flag_svg( $lang ) {
@@ -655,7 +754,7 @@ function zs_lang_toggle_html() {
 	if ( $pair['is_es'] ) {
 		$href = $pair['en'] ? $pair['en'] : home_url( '/' );
 		return sprintf(
-			'<a class="zs-lang-toggle" href="%s" hreflang="en-US" lang="en" aria-label="View this page in English">%s<span class="zs-lang-long">English</span><span class="zs-lang-short">EN</span></a>',
+			'<a class="zs-lang-toggle" href="%s" hreflang="en-US" lang="en">%s<span class="zs-lang-long">English</span><span class="zs-lang-short">EN</span><span class="zs-sr"> (view this page in English)</span></a>',
 			esc_url( $href ),
 			zs_lang_flag_svg( 'en' )
 		);
@@ -664,7 +763,7 @@ function zs_lang_toggle_html() {
 		return '';
 	}
 	return sprintf(
-		'<a class="zs-lang-toggle" href="%s" hreflang="es-MX" lang="es" aria-label="Ver esta página en español">%s<span class="zs-lang-long">Español</span><span class="zs-lang-short">ES</span></a>',
+		'<a class="zs-lang-toggle" href="%s" hreflang="es-MX" lang="es">%s<span class="zs-lang-long">Español</span><span class="zs-lang-short">ES</span><span class="zs-sr"> (ver esta página en español)</span></a>',
 		esc_url( $pair['es'] ),
 		zs_lang_flag_svg( 'es' )
 	);
@@ -727,8 +826,13 @@ add_filter(
 			$close = strrpos( $content, '</div>' );
 			return false === $close ? $content . $toggle : substr( $content, 0, $close ) . $toggle . substr( $content, $close );
 		}
-		if ( 'core/post-content' === $block['blockName'] && zs_lang_is_spanish_page() ) {
-			return ZS_LANG_CONTENT_START . $content . ZS_LANG_CONTENT_END;
+		if ( 'core/post-content' === $block['blockName'] ) {
+			$is_es   = zs_lang_is_spanish_page();
+			$content = zs_lang_mark_new_tab( $content, $is_es );
+			return $is_es ? ZS_LANG_CONTENT_START . $content . ZS_LANG_CONTENT_END : $content;
+		}
+		if ( 'core/search' === $block['blockName'] && zs_lang_search_lang() === 'es' ) {
+			return zs_lang_search_form_es( $content );
 		}
 		return $content;
 	},
