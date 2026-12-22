@@ -458,12 +458,6 @@
     $("reset").addEventListener("click", () => { location.reload(); });
     root.querySelector("#zsa-th-instructions-open").addEventListener("click", () => root.querySelector("#instructions").showModal());
     root.querySelector("#close-instructions").addEventListener("click", () => root.querySelector("#instructions").close());
-    // Room for the Back and Next bar when Tab scrolls the page: measured, because it depends on the reader's font and
-    // text size. lab.css has a fixed value for browsers without ResizeObserver.
-    const nav = root.querySelector(".zsa-bt-nav");
-    if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(() => { document.documentElement.style.scrollPaddingBottom = nav.offsetHeight + 14 + "px"; }).observe(nav);
-    }
     const from = params.get("from");
     if (from) {
       try {

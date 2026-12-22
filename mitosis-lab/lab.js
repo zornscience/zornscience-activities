@@ -1099,7 +1099,7 @@
   // Room for the action bar when Tab scrolls the page. Its height depends on the reader's font, text size and language,
   // so it is measured; lab.css has a fixed value for browsers without ResizeObserver.
   if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(() => { document.documentElement.style.scrollPaddingBottom = $("action").offsetHeight + 14 + "px"; }).observe($("action"));
+    new ResizeObserver(() => { vars(document.documentElement, {room: $("action").offsetHeight + 14 + "px"}); }).observe($("action"));
   }
   $("next").addEventListener("click", () => {
     if (!complete(STEPS[state.step])) { announce(hint()); return; }
