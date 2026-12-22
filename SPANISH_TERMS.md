@@ -4797,6 +4797,25 @@ Source check (December 22, 2026): Universidad Nacional de Colombia (Revista Colo
 | deer; herd | venados; manada | Live lesson 8.4 | |
 | Island A; Island deer | Isla A; Venados de la isla | Plain wording, as with Planeta X and Plásmido X | |
 
+## Angular Momentum Lab (angular-momentum-lab 1.0.0)
+
+Mexican Spanish, tú. All strings are in angular-momentum-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: momento angular, impulso angular, torca (never torque), inercia rotacional, velocidad angular, brazo de palanca, energía cinética, tornamesa, carrete, sensor de fuerza, riel, jalón, línea de mejor ajuste, pendiente, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo, tu docente. The live Spanish lessons 6.1, 6.3 and 6.4 of Física 1 (AP® Physics 1) were read and their words come first: patinadora artística, recoge los brazos, colisiones rotacionales, energía térmica. Carrete, masas móviles and the torca wording match the Torque and Rotation Lab.
+
+Source check (December 22, 2026): a UNAM DGB thesis on tachometers (tacómetro, for a device that reads rotational speed); a Universidad de Sonora and a USAC physics lab manual in the same search (tacómetro); the Style Kit glossary and the live lessons for every other science word. Searches for a Spanish-language ring-drop or rotating-stool practice found only English sources (PASCO, Ship, WWU, Purdue, UTexas) and a Universidad Nacional de Cuyo practice with a different setup, so the remaining words are plain wording and marked limited check.
+
+| English | Mexican Spanish | Sources | Review |
+| --- | --- | --- | --- |
+| Angular Momentum Lab (title) | Laboratorio de momento angular | Style Kit section 5 title pattern; glossary momento angular | |
+| tachometer | tacómetro | UNAM DGB thesis; Universidad de Sonora and USAC lab manuals. No UNAM practice with a tachometer was found | limited check |
+| hollow axle (the masses' rods run through it) | eje hueco | Plain wording (eje, as in the glossary's eje de rotación) | limited check |
+| pull handle (on the masses' strings) | manija para jalar | Plain wording; jalar as in the glossary's jalón | limited check |
+| ring (dropped on the turntable) | anillo | Plain wording | limited check |
+| starting spin | giro inicial | Interface wording | limited check |
+| Wheel X; Ring X (unknowns) | Rueda X; Anillo X | Same pattern as Masa X and Objeto X (Torque and Rotation Lab); labels | |
+| trapezoid (area under the force graph) | trapecio | Standard geometry term | |
+| pull (of the string) | jalón | Style Kit glossary (jalón, v1.79) | |
+| turntable | tornamesa | Style Kit glossary. Differed: plato giratorio, plataforma giratoria (not used) | |
+
 ## Chi-Square Genetics Lab (chi-square-genetics-lab 1.0.0)
 
 Mexican Spanish, tú. All strings are in chi-square-genetics-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: chi cuadrada, grados de libertad, valor crítico, no se rechaza la hipótesis nula, cruza dihíbrida, cruza de prueba, genes ligados, frecuencia de recombinación, unidad de mapa, tipos parentales, descendientes, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 and 5.4 of AP® Biology were read and their words come first: se distribuyen de forma independiente, entrecruzamiento, descendientes recombinantes, mapas de genes, progenitores, cuadro de Punnett, 9:3:3:1. Alas vestigiales and alas normales are the Fruit Fly Genetics Lab's words, and entrecruzamiento is also the Meiosis Lab's. Gene symbols (b, vg, cn, pr, R, Su) and alleles (b+, vg+) stay as written.

@@ -207,6 +207,10 @@ module.exports = {
     en: "Balance a meter stick, spin a rotor with a falling mass and race rolling objects to test torque, τ = Iα and rolling energy in this Physics virtual lab.",
     es: "Equilibra una regla de un metro, gira un rotor con una masa que cae y haz rodar objetos para probar torca, τ = Iα y energía al rodar."
   },
+  "angular-momentum-lab": {
+    en: "Spin a wheel with a measured pull, pull masses in on a turntable and drop rings on it to test angular impulse and momentum in this Physics virtual lab.",
+    es: "Haz girar una rueda con un jalón medido, acerca masas al eje de una tornamesa y deja caer anillos sobre ella para probar el impulso y el momento angular."
+  },
   "circular-gravity-lab": {
     en: "Whirl a puck on an air table, send a cart around a loop and time a satellite to test centripetal force and gravity in this Physics virtual lab.",
     es: "Haz girar un disco en una mesa de aire, manda un carrito por un rizo y mide la órbita de un satélite para probar la fuerza centrípeta y la gravitación."
