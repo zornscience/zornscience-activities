@@ -84,3 +84,11 @@ test("free energy particle view: nothing overlaps, and the solid and liquid rest
   expect(gap(groups[2])).toBeGreaterThan(gap(groups[1]));
   for (const g of groups.slice(0, 2)) expect(Math.min(...g.map(d => d[1]))).toBeLessThan(12);
 });
+
+test("Spanish sine is written sen in the drawing and the formulas", async ({page}) => {
+  for (const lab of ["inclined-plane", "snells-law-lab", "pendulum-lab"]) {
+    await page.goto("/" + lab + "/?lang=es");
+    if (lab === "inclined-plane") await expect(page.locator("#vectors")).toContainText("mg sen θ");
+    expect(await page.evaluate(() => (document.body.textContent.match(/\bsin ?[(θ]/g) || []).length), lab).toBe(0);
+  }
+});

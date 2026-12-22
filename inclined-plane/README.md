@@ -14,7 +14,7 @@ Files: `lab.js` answers a `zsa-ip:request-lab` event on the activity root with `
 
 Decisions: the questions that need a sliding block say to read the acceleration while it slides, and the setup turns Slow motion on, so the end stop (which sets the acceleration to 0.00 m/s² and hides the arrows) is unchanged. Question 5 says "first slips" because the slider moves in 0.1° steps: on felt, 33.0° holds and 33.1° slides, and the adapter finds that angle with the lab's own slip test. The prefix is `ILC` (the lab's initial plus LC); it is not the start of any other prefix. The Spanish keeps the lab's words (plano inclinado, fricción estática, fricción cinética, fuerza normal, peso, rapidez).
 
-1.2.5: Makes the force arrows a little longer (7 units per newton, was 6), scales the arrowhead down on short arrows so the shaft still shows, and keeps the mg cos θ label on the left, so at 0° it no longer covers the mg label.
+1.2.5: Makes the force arrows a little longer (7 units per newton, was 6), scales the arrowhead down on short arrows so the shaft still shows, and keeps the mg cos θ label on the left, so at 0° it no longer covers the mg label. In Spanish, the sine is now written sen everywhere in the lab, as in the Spanish lessons (some lines and formulas said sin), and dashed lines are "discontinua", the Style Kit word.
 
 1.2.4: The animation loop stops asking for frames when the block is at rest, paused or at the end stop, and starts again from setup (any slider, the surface, Reset, the Lab check) or Resume. Before, it asked for a frame 60 times a second for as long as the page was open, even with nothing to draw. The motion, readouts and Lab check are unchanged.
 

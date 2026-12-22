@@ -23,7 +23,7 @@ put('state',tr(ended?'END STOP':moving?'KINETIC / SLIDING':'STATIC / AT REST'));
 put('accel',fixed2(ended?0:a)+' m/s²');put('speed',fixed2(v)+' m/s');put('distance',fixed2(s)+' m');put('clock',fixed2(t)+' s');put('coefficients',tr('{surface}: μₛ = {mus}, μₖ = {muk}. Critical angle: {angle}°. g = 9.81 m/s².',{surface:$('surface').selectedOptions[0].text,mus:fixed2(mus),muk:fixed2(muk),angle:fixed1(Math.atan(mus)*180/Math.PI)}));
 $('vectors').replaceChildren();if(!$('forces').checked||ended)return;const x=870+pos*c+30*sn,y=470+pos*sn-30*c,scale=7;
 arrow(x,y,N*sn*scale,-N*c*scale,'#74e5e6',`N ${fixed2(N)} N`);arrow(x,y,0,weight*scale,'#ff9aa5',`mg ${fixed2(weight)} N`);arrow(x,y,-f*c*scale,-f*sn*scale,'#ffd081',`${moving?'fₖ':'fₛ'} ${fixed2(f)} N`);
-if($('components').checked){arrow(x,y,down*c*scale,down*sn*scale,'#bac5ff','mg sin θ',true);arrow(x,y,-N*sn*scale,N*c*scale,'#bac5ff','mg cos θ',true,true);}}
+if($('components').checked){arrow(x,y,down*c*scale,down*sn*scale,'#bac5ff',tr('mg sin θ'),true);arrow(x,y,-N*sn*scale,N*c*scale,'#bac5ff','mg cos θ',true,true);}}
 // The frame loop runs only while the block slides. wake() (from setup() and Resume) asks for one frame, which starts
 // the block if gravity beats static friction; at rest, paused or at the end stop no frame is asked for, so an idle lab
 // costs nothing. setup() and the controls redraw everything else.

@@ -4,7 +4,7 @@
   // English, so the English here must equal the text in index.html, lab.js and the Lab check exactly (a unit test
   // checks both ways). Terms follow the Style Kit glossary: volumen molar, TPE, presión de vapor, ley de Dalton,
   // cinta de magnesio, lijar, balanza, vaso de precipitados, soporte universal, pinzas para bureta, menisco, termómetro,
-  // porcentaje de error, valor aceptado, número de ensayo. New terms (tubo graduado, espiral de alambre de cobre, tapón
+  // error porcentual, valor aceptado, número de ensayo. New terms (tubo graduado, espiral de alambre de cobre, tapón
   // con un orificio, recolectado sobre agua, presión barométrica, barómetro, hidrógeno seco, igualar los niveles del
   // agua, burbuja de aire) are in SPANISH_TERMS.md with their sources. Numbers keep the decimal point; units stay as
   // written (g, mL, L, mol, mmHg, K, °C).
@@ -258,7 +258,7 @@
     "At STP, one mole of any gas takes up about 22.4 L, hydrogen too. Gas particles are so far apart that their size hardly matters.":
       "A TPE, un mol de cualquier gas ocupa unos 22.4 L, también el hidrógeno. Las partículas de un gas están tan separadas que su tamaño casi no importa.",
     "Compare with 22.4 L/mol": "Compara con 22.4 L/mol",
-    "Percent error = |{molar} − 22.4| ÷ 22.4 × 100 = {pct}%": "Porcentaje de error = |{molar} − 22.4| ÷ 22.4 × 100 = {pct}%",
+    "Percent error = |{molar} − 22.4| ÷ 22.4 × 100 = {pct}%": "Error porcentual = |{molar} − 22.4| ÷ 22.4 × 100 = {pct}%",
     "Explain it in your own words on your worksheet: where the extra gas came from, and why it made the molar volume high.":
       "Explícalo con tus propias palabras en tu hoja de trabajo: de dónde salió el gas de más y por qué hizo que el volumen molar saliera alto.",
     "Then run the lab again without the error and compare the two molar volumes.": "Luego haz el laboratorio otra vez sin el error y compara los dos volúmenes molares.",
@@ -281,7 +281,7 @@
     "My pressure of the dry hydrogen": "Mi presión del hidrógeno seco",
     "My volume at STP": "Mi volumen a TPE",
     "My molar volume": "Mi volumen molar",
-    "Percent error": "Porcentaje de error",
+    "Percent error": "Error porcentual",
     "Why my molar volume is high": "Por qué mi volumen molar salió alto",
     "Open this run": "Abrir este ensayo",
 
