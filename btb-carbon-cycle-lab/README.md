@@ -1,6 +1,6 @@
 # BTB Carbon Cycle Lab
 
-Version: 1.0.1
+Version: 1.0.2
 
 Grade 9 Biology virtual lab. It turns the paper "BTB Carbon Cycle Lab" (spinach and bromothymol blue in light, foil
 and no-spinach tubes) into a five step investigation: prepare green BTB by blowing through a straw, set up three
@@ -73,6 +73,8 @@ reason. Points, badges, timers and leaderboards are not used.
 
 ## Changelog
 
+- 1.0.2: Tabbing to a control scrolls it clear of the Back and Next bar at the bottom (WCAG 2.4.11). Before, the blow
+  button, Start with fresh BTB and the third prediction could sit partly or fully behind it.
 - 1.0.1: The 24 hour time-lapse no longer rebuilds the three tube readouts (a line of text and a CO2 meter each) in
   every frame: they are made once and changed in place, and the readouts, the clock and the bench drawing write a
   value only when it changes. The first frame after Play could get a negative time step when its timestamp came

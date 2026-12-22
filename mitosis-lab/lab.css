@@ -317,6 +317,10 @@
 .zsa-mt-raw summary {cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--mt-indigo);}
 .zsa-mt-tsv {max-width: 100%; overflow-x: auto; padding: 12px; background: var(--mt-paper); border: 1px solid var(--mt-border); border-radius: 10px; font-size: 15px; line-height: 1.5; tab-size: 18;}
 
+/* Tabbing to a control scrolls it clear of the action bar (WCAG 2.4.11). The bar is up to 88 px tall on a wide screen
+   and up to 146 px on a phone in Spanish; the rest is the focus ring. */
+html:has(.zsa-mt) {scroll-padding-bottom: 104px;}
+
 /* Action bar: one obvious next step, always in reach */
 .zsa-mt-action {position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 12px 16px; background: rgba(255, 255, 255, .97); border: 1px solid var(--mt-border); border-radius: 18px; box-shadow: 0 -8px 24px rgba(31, 26, 61, .1);}
 .zsa-mt-hint {flex: 1 1 auto; min-width: 0; margin: 0; font-size: 18px; color: var(--mt-muted); line-height: 1.4; overflow-wrap: break-word;}
@@ -405,6 +409,7 @@
   .zsa-mt-guide-card img {width: 80px; height: 80px; margin: 0;}
 }
 @media (max-width: 600px) {
+  html:has(.zsa-mt) {scroll-padding-bottom: 160px;}
   .zsa-mt-screen {padding: 20px 14px; border-radius: 18px; margin: 0 -8px;}
   .zsa-mt-card {padding: 16px;}
   .zsa-mt-look {padding: 16px 12px;}
@@ -432,6 +437,13 @@
   .zsa-mt-tour {bottom: 96px;}
   .zsa-mt-facts {grid-template-columns: minmax(0, 1fr);}
   .zsa-mt-facts dd {margin-bottom: 8px;}
+}
+/* On the narrowest phones the hint gets its own line. Beside the buttons it wrapped a word at a time, and the Spanish bar
+   grew to 325 px, half the screen. */
+@media (max-width: 380px) {
+  .zsa-mt-action {flex-wrap: wrap; justify-content: space-between; gap: 8px 10px;}
+  .zsa-mt-hint {order: -1; flex: 1 0 100%;}
+  .zsa-mt .zsa-mt-next {margin-left: auto;}
 }
 @media (prefers-reduced-motion: reduce) {
   .zsa-mt-growth .zsa-mt-grow, .zsa-mt-growth .zsa-mt-shift {transform: none;}

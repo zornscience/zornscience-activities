@@ -48,6 +48,14 @@ async function highPower(page) {
   await sharpen(page);
   await expect(page.locator("[data-cell]").first()).toBeVisible();
 }
+// Choosing a cell scrolls the page smoothly until the cell panel is clear of the action bar. A click sent during that
+// scroll makes Playwright scroll the page itself, so checks of what is on screen wait for it to end.
+async function scrollEnds(page) {
+  await page.evaluate(() => new Promise(done => {
+    let last = scrollY, still = 0;
+    (function frame() { still = scrollY === last ? still + 1 : 0; last = scrollY; if (still > 12) done(); else requestAnimationFrame(frame); })();
+  }));
+}
 async function closeSheet(page) {
   const close = page.locator("#zsa-mt-inspect").getByRole("button", {name: /^(Close cell view|Cerrar la vista de la célula)$/});
   if (await close.isVisible()) await close.click();
@@ -360,6 +368,7 @@ test("mitosis: laptop layout at 1366 by 768 on every step", async ({page}) => {
   await chooseSample(page);
   await highPower(page);
   await page.locator("[data-cell]").first().click();
+  await scrollEnds(page);
   await layoutCheck(page, "microscope");
   // On a laptop the eyepiece and the cell panel sit side by side, and the whole eyepiece, every choice and the
   // feedback after a wrong pick are on screen without scrolling (a Chromebook is 1366 by 768).
@@ -367,6 +376,7 @@ test("mitosis: laptop layout at 1366 by 768 on every step", async ({page}) => {
   expect(panel.x).toBeGreaterThan(eye.x + eye.width);
   const first = sample.fields[0].countable[0], firstPhase = sample.fields[0].cells[first].phase;
   await page.locator('[data-cell="' + first + '"]').click();
+  await scrollEnds(page);
   await page.locator('#zsa-mt-inspect [data-phase="' + model.PHASES.find(p => p !== firstPhase) + '"]').click();
   const bar = await page.locator("#zsa-mt-action").boundingBox();
   for (const p of model.PHASES) await expect(page.locator('#zsa-mt-inspect [data-phase="' + p + '"]')).toBeInViewport({ratio: 1});

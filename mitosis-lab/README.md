@@ -1,6 +1,6 @@
 # Mitosis Detective: Inside an Onion Root Tip
 
-Version: 1.1.0
+Version: 1.1.1
 
 Grade 9 Biology virtual lab. Students find the part of an onion root where cells divide, focus a microscope, identify
 and tally cells in each phase of mitosis across three fields, turn counts into percents and minutes, answer five
@@ -95,6 +95,10 @@ the guide's autoplay (Previous and Next phase still step through). No flashing.
 
 ## Changelog
 
+- 1.1.1: Tabbing to a control scrolls it clear of the action bar at the bottom (WCAG 2.4.11). Before, the root zones, the
+  prediction choices and the footer buttons could sit partly or fully behind it. On phones 380 px wide or less the hint
+  now has its own line above Back and Next: beside them it wrapped a word at a time, and at 320 px in Spanish the bar
+  was 325 px tall, half the screen. It is now 141 px at most.
 - 1.1.0: The Spanish is published. It was proofread against the Style Kit glossary and Mexican sources (UNAM CCH mitosis
   guides and practice for meristemo, cofia, interfase, profase, metafase, anafase, telofase, cromátidas hermanas and
   placa celular), with no wording changes needed. `FLAGS.spanishToggle` is `true`, so the EN / ES toggle shows, the
