@@ -14,11 +14,11 @@ Some activities give students a completion code to paste into Google Classroom. 
 ## Layout
 
 ```
-index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish); each card's EN / ES badge is written by tools/build-home.js
-home.js                    the landing page's language toggle and links (shared/zsa-i18n.js), and its "(en inglés)" notices in Spanish
+index.html                 landing page listing the activities, grouped by subject (English and Mexican Spanish), with a search box and a "Pick your class" filter; each card's EN / ES badge and picture are written by tools/build-home.js
+home.js                    the landing page's language toggle and links (shared/zsa-i18n.js), its "(en inglés)" notices in Spanish, the card pictures (online only), and the search box and class filter (case and accent blind, nothing saved)
 home-lang.js               runs at the end of the landing page's head: with ?lang=es it hides the page until the Spanish is in and starts downloading home-es.js (English does nothing)
 home-es.js                 the landing page's Mexican Spanish; only ?lang=es loads it (its address is in index.html inside a <template>, so English visitors never fetch it). If it cannot load, home.js shows the English page with `lang="en"` and a short Spanish notice (`lang="es-MX"`), and the Spanish activity links keep `lang=es`
-home.css                   landing page styles (subject sections and the activity card grid)
+home.css                   landing page styles (subject sections, the activity card grid and pictures, search and class filter)
 favicon.png                ZornScience logo, the landing page icon
 .nojekyll                  tells GitHub Pages to serve files as they are (only used when Pages deploys straight from the branch)
 sitemap.xml                every listed page in English and Spanish with hreflang alternates (built by tools/build-seo.js)
@@ -171,7 +171,8 @@ TEACHERS.md                assigning activities in Google Classroom and checking
 templates/starter/         starter template for a new activity (not linked from the site)
 tools/about-data.js        each activity's "About this activity" intro and related lessons in English and Mexican Spanish (Node only)
 tools/build-about.js       writes each page's "About this activity" section, with its Spanish, from tools/about-data.js (Node only)
-tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js (Node only; --check only checks)
+tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js, and its picture (<folder>/thumb.webp, versioned by its bytes) (Node only; --check only checks)
+tools/build-thumbs.js      takes each activity's picture for the landing page: its first screen at 1280x800 in Chromium, scaled to 480x300 WebP, saved as <folder>/thumb.webp (about 9 KB each); `node tools/build-thumbs.js [folder ...]`, then `node tools/build-home.js`
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
 tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
 tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools; writes the offline bundle table into the published sw.js (Node only)
@@ -193,7 +194,7 @@ package.json               test tooling only; the site has no dependencies
 The site is an installable web app that works offline. Every page loads `shared/zsa-offline.js`, which registers the service worker `sw.js` at the site root. The worker is cache first and works in bundles (`tools/build-offline.js`):
 
 - **shared**: the shared engine, styles, Inter font and favicon (348 KB), stored on any visit.
-- **home**: the landing page (105 KB), also stored on any visit, because the installed app opens on it.
+- **home**: the landing page (105 KB), also stored on any visit, because the installed app opens on it. The card pictures are not in it (they would add about 1 MB to every first visit); each is in its own activity's bundle, and offline the landing page shows its cards without pictures.
 - **one per activity folder**: every published file in the folder (so scripts loaded on demand, like the ACT question banks, come too), plus any file it borrows from another folder.
 
 Opening an activity online once stores shared, home and that activity's bundle. From then on it opens from the cache, online or offline, in English and in Spanish (the same files serve both), with any query (`?lang=es`, `?check=1`, `?embed=1`, `from=`). Lab checks and completion codes work offline: the code is made on the page and nothing is sent. An activity never opened online does not work offline; a student who will be offline opens each lab once at school first. Run `node tools/build-offline.js --report` for each bundle's size.
