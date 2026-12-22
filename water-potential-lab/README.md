@@ -68,7 +68,7 @@ Tab-separated rows: activity, run number, room temperature, each bag's contents 
 
 ## Language
 
-All strings are in `data.js` (English key, Mexican Spanish value). `?lang=es` opens in Spanish and the EN / ES links switch in place, keeping the run, the results and the Lab check answers. Terms follow the Style Kit glossary and the live Spanish lesson 2.7 of AP® Biology (potencial hídrico, potencial osmótico for ΨS, potencial de presión, bares, turgente, plasmólisis, transpiración, estomas), and campo visual as in the Virtual Microscope lab. The new terms (tubo de diálisis, potómetro, vaselina, esmalte de uñas transparente, impresión, densidad estomática, cebolla morada, células oclusivas, envés, haz, área foliar, savia celular) are in the Style Kit glossary and in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
+All strings are in `data.js` (English key, Mexican Spanish value). `?lang=es` opens in Spanish and the EN / ES links switch in place, keeping the run, the results and the Lab check answers. Terms follow the Style Kit glossary and the live Spanish lesson 2.7 of AP® Biology (potencial hídrico, potencial osmótico for ΨS, potencial de presión, bares, turgente, plasmólisis, transpiración, estomas), campo visual as in the Virtual Microscope lab, and células guardianas as in the Style Kit glossary. The new terms (tubo de diálisis, potómetro, vaselina, esmalte de uñas transparente, impresión, densidad estomática, cebolla morada, envés, haz, área foliar, savia celular) are in the Style Kit glossary and in `SPANISH_TERMS.md` with their sources. Numbers keep the decimal point.
 
 ## Links and embedding
 

@@ -4,9 +4,9 @@
   // English, so the English here must equal the text in index.html, lab.js and the Lab check exactly (a unit test
   // checks both ways). Terms follow the Style Kit glossary and the live Spanish AP® Biology lesson 2.7: potencial
   // hídrico, potencial osmótico (ΨS), potencial de presión (ΨP), bares, constante de ionización, turgente, plasmólisis,
-  // transpiración, estomas, xilema, vaso de precipitados, portaobjetos, campo visual (as in the microscope lab), banco de palabras, afirmación, evidencia y
+  // transpiración, estomas, xilema, vaso de precipitados, portaobjetos, campo visual (as in the microscope lab), células guardianas (as on lesson 6.10), banco de palabras, afirmación, evidencia y
   // razonamiento. New terms (tubo de diálisis, potómetro, vaselina, esmalte de uñas transparente, impresión, densidad
-  // estomática, cebolla morada, células oclusivas, envés, haz, área foliar, savia celular) are in
+  // estomática, cebolla morada, envés, haz, área foliar, savia celular) are in
   // SPANISH_TERMS.md with their sources. Symbols stay as written (Ψ, ΨP, ΨS, i, C, R, T, NaCl, CO₂). Numbers keep the
   // decimal point and have no thousands comma.
   const es = {
@@ -73,7 +73,7 @@
     "Weigh dialysis bags, count plasmolyzed onion cells, time a transpiring shoot in a potometer and count stomata on both sides of a leaf.":
       "Pesa bolsas de tubo de diálisis, cuenta células de cebolla plasmolizadas, mide el tiempo de una rama que transpira en un potómetro y cuenta los estomas de las dos caras de una hoja.",
     "Part 1: Soak four dialysis bags of sucrose and salt solutions, weigh them, and use ΨS = −iCRT to explain which way water moved.":
-      "Parte 1: Remoja cuatro bolsas de tubo de diálisis con disoluciones de sacarosa y de sal, pésalas y usa ΨS = −iCRT para explicar hacia dónde se movió el agua.",
+      "Parte 1: Remoja cuatro bolsas de tubo de diálisis con soluciones de sacarosa y de sal, pésalas y usa ΨS = −iCRT para explicar hacia dónde se movió el agua.",
     "Part 2: Count plasmolyzed red onion cells on seven salt slides and find the water potential of the cells.":
       "Parte 2: Cuenta las células de cebolla morada plasmolizadas en siete portaobjetos con sal y encuentra el potencial hídrico de las células.",
     "Part 3: Measure the rate of transpiration of a leafy shoot, then add a fan, a lamp, a plastic bag or petroleum jelly.":
@@ -231,7 +231,7 @@
     "Counted: {n} stomata.": "Conteo: {n} estomas.",
     "Stomata counted": "Estomas contados",
     "Field of view at 40×": "Campo visual a 40×",
-    "A stoma: a pore between two guard cells": "Un estoma: un poro entre dos células oclusivas",
+    "A stoma: a pore between two guard cells": "Un estoma: un poro entre dos células guardianas",
     "Counting. Each stoma gets a ring as the line passes it.": "Contando. Cada estoma recibe un anillo cuando la línea pasa por él.",
     "Counted the {surface}: {n} stomata in the field of view.": "Se contó el {surface}: {n} estomas en el campo visual.",
     "{surface} on the stage.": "{surface} en la platina.",
@@ -313,9 +313,9 @@
 
     // Part 2: onion cells
     "Red onion epidermis, one cell thick, sits on seven slides of NaCl solution. The red pigment is in each cell's vacuole, so you can see the cell shrink. A cell has plasmolyzed when it has lost so much water that its membrane pulls away from the cell wall.":
-      "Epidermis de cebolla morada, de una sola célula de grosor, está en siete portaobjetos con disolución de NaCl. El pigmento morado está en la vacuola de cada célula, así que puedes ver cómo se encoge la célula. Una célula está plasmolizada cuando perdió tanta agua que su membrana se separa de la pared celular.",
+      "Epidermis de cebolla morada, de una sola célula de grosor, está en siete portaobjetos con solución de NaCl. El pigmento morado está en la vacuola de cada célula, así que puedes ver cómo se encoge la célula. Una célula está plasmolizada cuando perdió tanta agua que su membrana se separa de la pared celular.",
     "Count the plasmolyzed cells on every slide. When half of the cells have plasmolyzed, the solution's Ψ equals the cells' ΨS, with ΨP = 0.":
-      "Cuenta las células plasmolizadas en cada portaobjetos. Cuando la mitad de las células está plasmolizada, el Ψ de la disolución es igual al ΨS de las células, con ΨP = 0.",
+      "Cuenta las células plasmolizadas en cada portaobjetos. Cuando la mitad de las células está plasmolizada, el Ψ de la solución es igual al ΨS de las células, con ΨP = 0.",
     "Show the 0 M slide": "Mostrar el portaobjetos de 0 M",
     "Slides counted: {n} of 7.": "Portaobjetos contados: {n} de 7.",
     "Count all seven slides to open steps 1 to 3.": "Cuenta los siete portaobjetos para abrir los pasos 1 a 3.",
@@ -330,7 +330,7 @@
     "Do not halve the concentration here. Read the NaCl concentration at 50%; i = 2 goes in the next step.":
       "Aquí no dividas la concentración entre dos. Lee la concentración de NaCl en el 50%; i = 2 va en el siguiente paso.",
     "Step 2. At that concentration, the cells' Ψ equals the solution's Ψ and ΨP = 0. What is the cells' solute potential, ΨS, at {T} °C?":
-      "Paso 2. A esa concentración, el Ψ de las células es igual al Ψ de la disolución y ΨP = 0. ¿Cuál es el potencial osmótico de las células, ΨS, a {T} °C?",
+      "Paso 2. A esa concentración, el Ψ de las células es igual al Ψ de la solución y ΨP = 0. ¿Cuál es el potencial osmótico de las células, ΨS, a {T} °C?",
     "Right. ΨS = −iCRT = −(2)({c})(0.0831)({K}) = {value} bars, so the cells' sap has about the same solute potential as {c} M NaCl.":
       "Correcto. ΨS = −iCRT = −(2)({c})(0.0831)({K}) = {value} bares, así que la savia de las células tiene más o menos el mismo potencial osmótico que el NaCl {c} M.",
     "Step 3. On the 0 M slide (distilled water) the cells take up water until their Ψ = 0. What is their pressure potential, ΨP?":
@@ -409,7 +409,7 @@
 
     // Part 4: stomata
     "Clear nail polish painted on a leaf dries into a peel that keeps the shape of the leaf's surface. Under the microscope each stoma is a pore between two guard cells.":
-      "El esmalte de uñas transparente que se pinta sobre una hoja se seca y forma una impresión que conserva la forma de la superficie de la hoja. Al microscopio, cada estoma es un poro entre dos células oclusivas.",
+      "El esmalte de uñas transparente que se pinta sobre una hoja se seca y forma una impresión que conserva la forma de la superficie de la hoja. Al microscopio, cada estoma es un poro entre dos células guardianas.",
     "The field of view at 40× is a circle 0.45 mm across, with an area of 0.16 mm². Count both surfaces.":
       "El campo visual a 40× es un círculo de 0.45 mm de diámetro, con un área de 0.16 mm². Cuenta las dos caras.",
     "Show the lower surface": "Mostrar el envés",
@@ -489,7 +489,7 @@
     "Water vapor leaves the leaf through its stomata; the cuticle is waxy and holds water in.":
       "El vapor de agua sale de la hoja por sus estomas; la cutícula es cerosa y retiene el agua.",
     "Water moves from higher to lower water potential: from a solution into a cell, from the soil into a root, and from a leaf into the air. Anything that changes Ψ on one side changes how fast water moves.":
-      "El agua se mueve de mayor a menor potencial hídrico: de una disolución a una célula, del suelo a una raíz y de una hoja al aire. Cualquier cosa que cambie Ψ de un lado cambia qué tan rápido se mueve el agua.",
+      "El agua se mueve de mayor a menor potencial hídrico: de una solución a una célula, del suelo a una raíz y de una hoja al aire. Cualquier cosa que cambie Ψ de un lado cambia qué tan rápido se mueve el agua.",
     "Room temperature": "Temperatura del salón",
     "{n} of 50 plasmolyzed": "{n} de 50 plasmolizadas",
     "50% plasmolysis": "50% de plasmólisis",
@@ -520,7 +520,7 @@
     "ΨS = −iCRT = −(1)({co})(0.0831)({K}) = {dRight} bars.": "ΨS = −iCRT = −(1)({co})(0.0831)({K}) = {dRight} bares.",
     "The 0.25 M slide": "El portaobjetos de 0.25 M",
     "The cells on the 0.25 M NaCl slide sit in an open drop of solution, so its ΨP = 0. What is the water potential of the 0.25 M NaCl at {T} °C, in bars?":
-      "Las células del portaobjetos de NaCl 0.25 M están en una gota abierta de disolución, así que su ΨP = 0. ¿Cuál es el potencial hídrico del NaCl 0.25 M a {T} °C, en bares?",
+      "Las células del portaobjetos de NaCl 0.25 M están en una gota abierta de solución, así que su ΨP = 0. ¿Cuál es el potencial hídrico del NaCl 0.25 M a {T} °C, en bares?",
     "Ψ = ΨS = −iCRT = −(2)(0.25)(0.0831)({K}) = {sRight} bars. That is lower than the cells' ΨS of about {cells} bars, so most cells on this slide have lost water and plasmolyzed.":
       "Ψ = ΨS = −iCRT = −(2)(0.25)(0.0831)({K}) = {sRight} bares. Es menor que el ΨS de las células, de unos {cells} bares, así que la mayoría de las células de este portaobjetos perdió agua y se plasmolizó.",
     "Rate with the fan": "La tasa con el ventilador",
@@ -550,7 +550,7 @@
       "El aire húmedo bajaría la tasa, como lo hizo la bolsa de plástico. La lámpara calienta la hoja y abre los estomas.",
     "Closed stomata would lower the rate. Light opens the stomata for photosynthesis.": "Los estomas cerrados bajarían la tasa. La luz abre los estomas para la fotosíntesis.",
     "Guard cells open the stomata in light, so CO₂ can get in for photosynthesis, and the lamp warms the leaf, so more water evaporates inside it. More water vapor leaves, and the rate rose to {lampRate} mL/(min·m²).":
-      "Las células oclusivas abren los estomas con la luz, para que entre el CO₂ para la fotosíntesis, y la lámpara calienta la hoja, así que se evapora más agua dentro de ella. Sale más vapor de agua, y la tasa subió a {lampRate} mL/(min·m²)."
+      "Las células guardianas abren los estomas con la luz, para que entre el CO₂ para la fotosíntesis, y la lámpara calienta la hoja, así que se evapora más agua dentro de ella. Sale más vapor de agua, y la tasa subió a {lampRate} mL/(min·m²)."
   };
   const copy = Object.freeze({title: "Water Potential and Transpiration Lab", es: Object.freeze(es)});
 

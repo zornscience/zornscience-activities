@@ -201,15 +201,15 @@ test("water-potential: Style Kit, lesson and new Spanish terms are used, and are
   const all = Object.values(data.copy.es).join(" ").toLowerCase();
   for (const term of ["potencial hídrico", "potencial osmótico", "potencial de presión", "bares", "turgente", "plasmolizadas",
     "transpiración", "estomas", "xilema", "vaso de precipitados", "portaobjetos", "campo visual", "tubo de diálisis", "potómetro",
-    "vaselina", "esmalte de uñas", "impresión", "densidad estomática", "cebolla morada", "células oclusivas", "envés", "haz",
+    "vaselina", "esmalte de uñas", "impresión", "densidad estomática", "cebolla morada", "células guardianas", "envés", "haz",
     "área foliar", "savia celular", "unidad fórmula", "banco de palabras", "afirmación", "evidencia", "razonamiento"]) {
     assert.ok(all.includes(term), term);
   }
-  assert.doesNotMatch(all, /campo de visión|células guarda|cebolla roja|petrolato|osmolaridad|estomata\b/, "the chosen terms, not the alternatives");
+  assert.doesNotMatch(all, /campo de visión|células oclusivas|células guarda\b|cebolla roja|petrolato|osmolaridad|estomata\b/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
   assert.match(terms, /## Water Potential and Transpiration Lab \(water-potential-lab 1\.0\.0\)/);
   for (const term of ["Laboratorio de potencial hídrico y transpiración", "tubo de diálisis", "potómetro", "vaselina", "esmalte de uñas transparente",
-    "densidad estomática", "células oclusivas", "cebolla morada", "envés (cara inferior)", "área foliar", "savia celular"]) {
+    "densidad estomática", "células guardianas", "cebolla morada", "envés (cara inferior)", "área foliar", "savia celular"]) {
     assert.ok(terms.includes("| " + term), term);
   }
 });
