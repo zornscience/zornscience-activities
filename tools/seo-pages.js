@@ -219,6 +219,10 @@ module.exports = {
     en: "Soak dialysis bags, count plasmolyzed onion cells, time a transpiring shoot and count stomata to test water potential in this Biology virtual lab.",
     es: "Remoja bolsas de diálisis, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama y cuenta estomas para probar el potencial hídrico."
   },
+  "gel-electrophoresis-lab": {
+    en: "Run a DNA gel, size fragments with a standard curve, map a plasmid's restriction sites and match a DNA fingerprint in this Biology virtual lab.",
+    es: "Corre un gel de ADN, mide fragmentos con una curva estándar, haz el mapa de restricción de un plásmido y compara perfiles de ADN."
+  },
   "work-energy-lab": {
     en: "Launch a cart with a spring, slide a block over sandpaper and time a motor to test kinetic energy, work, thermal energy and power in this Physics virtual lab.",
     es: "Lanza un carrito con un resorte, desliza un bloque sobre una lija y mide un motor para probar energía cinética, trabajo, energía térmica y potencia."
