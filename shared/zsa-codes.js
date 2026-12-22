@@ -343,7 +343,19 @@
     {id:66, prefix:"WPLC", slug:"water-potential-lab", setting:"Lab check", name:"Water Potential and Transpiration Lab", maxItems:5,
       stats:[["beaker", "Bag D's beaker"], ["slide", "The 0.25 M slide"], ["fan", "Rate with the fan"],
         ["ratio", "Lower and upper surfaces"], ["lamp", "Why the lamp raised the rate"]],
-      totals:[["beaker"], ["slide"], ["fan"], ["ratio"], ["lamp"]], items:[0, 1, 2, 3, 4]}
+      totals:[["beaker"], ["slide"], ["fan"], ["ratio"], ["lamp"]], items:[0, 1, 2, 3, 4]},
+    // The Gel Electrophoresis and Restriction Mapping Lab prefix is GELC (gel electrophoresis plus LC; GLC is the Gas
+    // Laws and KMT Lab check, but GELC neither starts it nor is started by it, nor by GALC, GDLC or GRLC).
+    {id:67, prefix:"GELC", slug:"gel-electrophoresis-lab", setting:"Lab check", name:"Gel Electrophoresis and Restriction Mapping Lab", maxItems:5,
+      stats:[["time", "A 15-minute run"], ["sizeA", "Sample A's size"], ["holds", "The piece with the EcoRI site"],
+        ["match", "Whose DNA matches"], ["bright", "The bright band"]],
+      totals:[["time"], ["sizeA"], ["holds"], ["match"], ["bright"]], items:[0, 1, 2, 3, 4]},
+    // The Population Growth Lab prefix is PGLC (population growth plus LC; PLC is the Simple Pendulum, but PGLC neither
+    // starts it nor is started by it, nor by PBLC, PELC, PHLC, PRLC, PSLC or PTR).
+    {id:68, prefix:"PGLC", slug:"population-growth-lab", setting:"Lab check", name:"Population Growth Lab", maxItems:5,
+      stats:[["double", "Doubling time"], ["perday", "New fronds per day"], ["hemo", "Hemocytometer count"],
+        ["over", "Above carrying capacity"], ["wolves", "Wolves"]],
+      totals:[["double"], ["perday"], ["hemo"], ["over"], ["wolves"]], items:[0, 1, 2, 3, 4]}
   ];
   // The fixed fields, least significant first: [name, how many values]. Then one total per totals group (0 to
   // maxItems) and one first-try count per stat (0 to its total). Show me and Hint counts stop at their top value.
