@@ -126,6 +126,8 @@
     "Build a nucleus": "Construye un núcleo",
     "Drag particles into the nucleus. A green glow means stable.": "Arrastra partículas al núcleo. Un brillo verde significa estable.",
     "Explore": "Explorar",
+    "Show chart": "Mostrar gráfica",
+    "Hide chart": "Ocultar gráfica",
     "Mode": "Modo",
     "Nuclide symbol": "Símbolo nuclear",
     "Nuclide symbol for {name}": "Símbolo nuclear del {name}",
