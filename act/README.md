@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.12.0
+Version: 1.12.1
+
+Version 1.12.1 corrects two Science passages: air pressure is defined as the force on each unit of area, and the 1.0 m pendulum released from 20° has a period of 2.02 s (it said 2.03 s). No question, answer or explanation changed.
 
 Version 1.12.0 shows the Illinois state ACT Science performance level next to an estimated Science score: Proficient is 19 to 26 and Above Proficient is 27 to 36 (Illinois State Board of Education, levels approved August 13, 2025). It appears in the Science score report (mixed practice and full section) and in each Science line of the full ACT report. The levels are in `config.js` (`science.illinois`); check them against ISBE's Science cut scores and score ranges each fall.
 

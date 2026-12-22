@@ -872,12 +872,12 @@
     z.items = [];
     const site = {x: ZOOM.cx, y: ZOOM.cy - 104 + 24};
     if (!info.denatured) {
-      const item = {kind: "substrate", x: site.x, y: site.y, state: "bound", age: 0};
+      const item = {kind: "substrate", x: site.x, y: site.y, vx: 0, vy: 0, state: "bound", age: 0};
       item.node = molecule(z.layer, item.x, item.y, "substrate"); z.items.push(item);
-      const w = {kind: "water", x: 470, y: 250, state: "free", age: 0}; w.node = molecule(z.layer, w.x, w.y, "water"); z.items.push(w);
-      const o = {kind: "oxygen", x: 500, y: 150, state: "free", age: 0}; o.node = molecule(z.layer, o.x, o.y, "oxygen"); z.items.push(o);
+      const w = {kind: "water", x: 470, y: 250, vx: 0, vy: 0, state: "free", age: 0}; w.node = molecule(z.layer, w.x, w.y, "water"); z.items.push(w);
+      const o = {kind: "oxygen", x: 500, y: 150, vx: 0, vy: 0, state: "free", age: 0}; o.node = molecule(z.layer, o.x, o.y, "oxygen"); z.items.push(o);
     } else {
-      const item = {kind: "substrate", x: site.x + 40, y: site.y - 70, state: "free", age: 0};
+      const item = {kind: "substrate", x: site.x + 40, y: site.y - 70, vx: 0, vy: 0, state: "free", age: 0};
       item.node = molecule(z.layer, item.x, item.y, "substrate"); z.items.push(item);
       const arrow = svg("path", {d: "M" + (site.x + 10) + " " + (site.y - 30) + "L" + (site.x + 34) + " " + (site.y - 56), stroke: "#b91c1c", "stroke-width": 3, "marker-end": ""}, z.layer);
       z.items.push({kind: "arrow", node: arrow, state: "free", x: 0, y: 0, age: 0});

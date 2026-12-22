@@ -141,7 +141,7 @@ test("the PBLC entry is id 29 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 13);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.1");
+  assert.equal(version, "1.2.2");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -171,7 +171,7 @@ test("the lab hands the check its model, pH format and a setup that only sets th
   assert.equal((lab.match(/addEventListener\('zsa-pb:request-lab'/g) || []).length, 1);
   assert.match(lab, /root\.addEventListener\('zsa-pb:request-lab',function\(e\)\{e\.detail\.receive\(\{\n    model:M,/);
   assert.match(lab, /format:\{ph:f\}/);
-  assert.match(lab, /function f\(n\)\{return n\.toFixed\(2\);\}/);
+  assert.match(lab, /function f\(n\)\{var s=n\.toFixed\(2\);return s==='-0\.00'\?'0\.00':s;\}/);
   // The readouts the questions name print with f().
   assert.match(lab, /\$\('explore-ph'\)\.textContent=f\(r\.pH\)/);
   assert.match(lab, /\$\('builder-hh'\)\.textContent=f\(pred\)/);
@@ -188,11 +188,11 @@ test("the lab hands the check its model, pH format and a setup that only sets th
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.1" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.2\.2" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "chem.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("chem.js") && at("chem.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="lab\.css\?v=1\.2\.1"><link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.1">/);
+  assert.match(html, /<link rel="stylesheet" href="lab\.css\?v=1\.2\.2"><link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.2\.2">/);
   assert.equal((html.match(/id="zsa-pb-check"/g) || []).length, 1);
   // After the four tab panels, before the live region and About this activity; the mount does not take the checkbox class.
   assert.match(html, /<\/div><\/section>\n<div class="labcheck-mount" id="zsa-pb-check"><\/div>\n<p class="zsa-sr-only" id="zsa-pb-live"/);
