@@ -1,8 +1,8 @@
-// Completion codes: typo detection for a quarter of the registry, registry entries 3, 7, 11, ... (see tests/support/code-typos.js).
+// Completion codes: typo detection for a quarter of the registry (see tests/support/code-typos.js).
 "use strict";
 var test = require("node:test");
 var {checkTypos} = require("../support/code-typos");
 
-test("every single-character change and every adjacent swap is detected (registry entries 3, 7, 11, ...)", function () {
+test("every single-character change and every adjacent swap is detected (registry entries, part 4 of 4)", function () {
   checkTypos(3);
 });

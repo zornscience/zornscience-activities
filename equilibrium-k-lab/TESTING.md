@@ -1,6 +1,6 @@
 # Equilibrium Constant Lab testing
 
-Version: 1.2.1
+Version: 1.2.2
 
 ## Lab check (1.2.0)
 
@@ -66,7 +66,7 @@ These tests set reduced motion with `page.emulateMedia`. The `test.use({reducedM
 
 1. Open all README lesson presets. Check AP Kc/Kp and ICE wording, then `course=chem` plain K and the R row.
 2. Explore HI from 0.200 M H₂ and I₂. Run to equilibrium and inspect the curves, equal rates and Data table. Compare the final 0.0444 M, 0.0444 M and 0.311 M values.
-3. Select A ⇌ B and particles. At K = 4 and total 1.0 mol, verify 2 A and 8 B. In K magnitude, test both endpoints and confirm tiny products remain at K = 1e-4. For X₂ + Y₂ ⇌ 2XY, inspect the stoichiometric particle counts.
+3. Select A ⇌ B and particles. At K = 4 and total 1.0 M, verify 4 A and 16 B at 0.05 M per particle, the same counts and scale as the vessel. In K magnitude, test both endpoints and confirm tiny products remain at K = 1e-4. For X₂ + Y₂ ⇌ 2XY, inspect the stoichiometric particle counts.
 4. In Q vs K, predict before revealing. Add and remove different species, halve and double volume, and run after each stress. After a run, confirm the next stress starts from the displayed mixture. Heat and cool N₂O₄: only K changes instantly. SO₃ states its exothermic direction but has no numeric temperature control.
 5. Complete a guided table. Wrong rows stay open; correct rows unlock only the next row. Hints remain hidden until requested. Run both the NO shortcut and failing N₂O₄ shortcut. Confirm 0.32% and 22%, strict less than 5%, and exact answers.
 6. Choose a moles problem and deliberately enter moles as molarity. Confirm the warning. Then divide by volume and complete the table. The direct PCl₅ quotient flags 0.00889 if used for K.

@@ -53,7 +53,7 @@
   // A fraction: number and unit over number and unit. Cancelled units are struck through.
   function fraction(f, cancelN, cancelD) {
     var frac = node("span", "zsa-sc-frac");
-    [[f.n, f.nu, cancelN], [f.d, f.du, cancelD]].forEach(function (part) {
+    [[M.shown(f.n, f.nu), f.nu, cancelN], [M.shown(f.d, f.du), f.du, cancelD]].forEach(function (part) {
       var row = node("span", "zsa-sc-frac-part");
       row.appendChild(document.createTextNode(part[0] + " "));
       row.appendChild(node("span", part[2] ? "zsa-sc-u zsa-sc-cancel" : "zsa-sc-u", part[1]));
@@ -61,7 +61,7 @@
     });
     return frac;
   }
-  function spoken(f) { return t("{n} {top} per {d} {bottom}", {n: f.n, top: f.nu, d: f.d, bottom: f.du}); }
+  function spoken(f) { return t("{n} {top} per {d} {bottom}", {n: M.shown(f.n, f.nu), top: f.nu, d: M.shown(f.d, f.du), bottom: f.du}); }
   function toolButton(text, label, data, disabled) {
     var b = node("button", "zsa-sc-tool", text);
     b.type = "button";
@@ -197,7 +197,7 @@
     [[p.r.from, p.r.mf], [p.r.to, p.r.mt]].forEach(function (m) {
       var row = node("div", "zsa-sc-mass");
       row.appendChild(node("dt", "", m[0]));
-      row.appendChild(node("dd", "", m[1] + " g/mol"));
+      row.appendChild(node("dd", "", M.mass(m[1]) + " g/mol"));
       dl.appendChild(row);
     });
     render();

@@ -1,5 +1,7 @@
 # Stoichiometry Coach
-Version: 1.1.2
+Version: 1.1.3
+
+Version 1.1.3: molar masses now come from the two-decimal atomic masses the Chemistry lessons use (H 1.01), not from longer IUPAC values, and always show two decimal places (32.00). The answers are still checked at three significant figures.
 
 Version 1.1.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -60,11 +62,11 @@ Suggested links (add `&from=` with the lesson's own URL):
 
 | Reaction | From | To | Coefficients | Molar masses (g/mol) |
 |---|---|---|---|---|
-| 2 H₂ + O₂ → 2 H₂O | H₂ | H₂O | 2 : 2 | 2.016, 18.015 |
-| N₂ + 3 H₂ → 2 NH₃ | N₂ | NH₃ | 1 : 2 | 28.014, 17.031 |
-| 2 KClO₃ → 2 KCl + 3 O₂ | KClO₃ | O₂ | 2 : 3 | 122.548, 31.998 |
-| CaCO₃ → CaO + CO₂ | CaCO₃ | CO₂ | 1 : 1 | 100.086, 44.009 |
-| 4 Al + 3 O₂ → 2 Al₂O₃ | Al | Al₂O₃ | 4 : 2 | 26.982, 101.961 |
+| 2 H₂ + O₂ → 2 H₂O | H₂ | H₂O | 2 : 2 | 2.02, 18.02 |
+| N₂ + 3 H₂ → 2 NH₃ | N₂ | NH₃ | 1 : 2 | 28.02, 17.04 |
+| 2 KClO₃ → 2 KCl + 3 O₂ | KClO₃ | O₂ | 2 : 3 | 122.55, 32.00 |
+| CaCO₃ → CaO + CO₂ | CaCO₃ | CO₂ | 1 : 1 | 100.09, 44.01 |
+| 4 Al + 3 O₂ → 2 Al₂O₃ | Al | Al₂O₃ | 4 : 2 | 26.98, 101.96 |
 
 - **Starting values.** One of 1.25, 2.40, 3.60, 4.50, 6.25, 8.40, 12.5, 15.0 or 24.0 (g or mol), each with three significant figures. New problem and Next problem pick a different value from the one on screen. Every answer is between 0.0102 and 214 and is shown without an exponent.
 - **Factor bank.** Grams to grams shows eight factors: the three correct ones, each one upside down, the product's molar mass under the reactant's grams (units cancel, number wrong), and a wrong mole ratio (coefficient + 1 over coefficient + 2). One-step problems show their correct factor, its inverse and the matching distractor. The order is fixed and mixes right and wrong factors. A factor already in the setup, and every factor once the setup is full, is disabled.
@@ -76,10 +78,9 @@ Suggested links (add `&from=` with the lesson's own URL):
 - **Solved count.** One per problem, the first time Check my work finds it correct, unless the worked solution was shown first. It lives in the page only: a reload starts at 0. Changing the problem type or reaction starts a new problem.
 
 ## Scientific assumptions
-Complete reaction, the other reactants in excess, and the supplied molar masses. No limiting reactants or percent yield. Balanced coefficients are exact. Molar masses are IUPAC standard atomic weights (H 1.008, C 12.011, N 14.007, O 15.999, Al 26.982, Cl 35.453, K 39.098, Ca 40.078) summed and rounded to three decimal places; the page tells students to use them so periodic table rounding does not change the third figure. Feedback checks the one shortest conversion path.
+Complete reaction, the other reactants in excess, and the supplied molar masses. No limiting reactants or percent yield. Balanced coefficients are exact. Molar masses are sums of the two-decimal atomic masses used in the Chemistry lessons and the Interactive Periodic Table (H 1.01, C 12.01, N 14.01, O 16.00, Al 26.98, Cl 35.45, K 39.10, Ca 40.08), so a student who adds them up gets the numbers on the page. They always show two decimal places. Feedback checks the one shortest conversion path.
 
 ## Decisions for the teacher to confirm
-- **Cl = 35.453** for KClO₃ (122.548 g/mol), as in the handoff. The current IUPAC abridged value, 35.45, gives 122.545. The three significant figure answers agree for every problem except one: 15.0 g KClO₃ to grams of O₂ is 5.87 g with 122.548 and 5.88 g with 122.545. A student who uses 122.545 there gets the "close, round to three significant figures" message, and the page says to use the supplied molar masses. Changing it is one number in `model.js` (and the unit test that rebuilds it from atomic weights).
 - **Wrong mole ratio distractor**: coefficient + 1 over coefficient + 2 (for example 3 mol H₂O / 4 mol H₂). It is not a subscript ratio, and the feedback says where the numbers should come from.
 - **No completion code** for now.
 

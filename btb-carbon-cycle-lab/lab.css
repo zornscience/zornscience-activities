@@ -23,6 +23,8 @@
 .zsa-bt-steps-top {display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .zsa-bt-steps-top .zsa-eyebrow {margin:0;}
 .zsa-bt .zsa-bt-reset {min-height:44px;min-width:44px;padding:0 6px;border:0;background:none;color:#486351;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;}
+/* Tabbing to a control scrolls it clear of the 77 px bar below, with room for the focus ring (WCAG 2.4.11). */
+html:has(.zsa-bt) {scroll-padding-bottom:100px;}
 .zsa-bt-nav {display:flex;gap:10px;position:sticky;bottom:0;z-index:2;margin:18px -22px -22px;padding:12px 22px;background:white;border-top:1px solid #dce5dd;border-radius:0 0 14px 14px;}
 .zsa-bt-nav .zsa-btn {flex:1 1 0;}
 .zsa-bt-nav .zsa-btn--primary {flex:2 1 0;}

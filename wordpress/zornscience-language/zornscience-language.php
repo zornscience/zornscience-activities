@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ZornScience Language
  * Description: Connects the Spanish pages under /es/ to their English twins (including Lab Notes posts and their Spanish pages under /es/lab-notes/): a language toggle in the header, Spanish menus, sidebars and labels on Spanish pages, links that fall back to English until a Spanish page is published, and hreflang tags for search engines.
- * Version: 1.3.8
+ * Version: 1.3.9
  * Author: Nick Zorn
  * License: GPL-2.0-or-later
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZS_LANG_VERSION', '1.3.8' );
+define( 'ZS_LANG_VERSION', '1.3.9' );
 define( 'ZS_LANG_BLOG_PATH', 'lab-notes' );
 define( 'ZS_LANG_ES_ROOT', 'es' );
 define( 'ZS_LANG_CONTENT_START', '<!--zs-lang-content-start-->' );
@@ -226,7 +226,23 @@ function zs_lang_is_es_path( $path ) {
 	return ZS_LANG_ES_ROOT === $path || 0 === strpos( $path, ZS_LANG_ES_ROOT . '/' );
 }
 
+/**
+ * Pages whose Spanish twin has a different slug than the English page, so the
+ * path rule cannot pair them. English path => Spanish path.
+ */
+function zs_lang_twin_overrides() {
+	return array( 'parent-guide' => 'es/padres' );
+}
+
 function zs_lang_twin_path( $path ) {
+	$overrides = zs_lang_twin_overrides();
+	if ( isset( $overrides[ $path ] ) ) {
+		return $overrides[ $path ];
+	}
+	$flipped = array_flip( $overrides );
+	if ( isset( $flipped[ $path ] ) ) {
+		return $flipped[ $path ];
+	}
 	if ( zs_lang_is_es_path( $path ) ) {
 		return ltrim( substr( $path, strlen( ZS_LANG_ES_ROOT ) ), '/' );
 	}

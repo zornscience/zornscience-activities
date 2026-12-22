@@ -7,8 +7,8 @@ var test = require("node:test");
 var assert = require("node:assert/strict");
 var M = require("../../stoichiometry-coach/model.js");
 
-// IUPAC standard atomic weights (conventional values), written here without reading the model's numbers.
-var AW = {H: 1.008, N: 14.007, O: 15.999, Al: 26.982, K: 39.098, Cl: 35.453, Ca: 40.078, C: 12.011};
+// The two-decimal atomic masses the Chemistry lessons use, written here without reading the model's numbers.
+var AW = {H: 1.01, N: 14.01, O: 16.00, Al: 26.98, K: 39.10, Cl: 35.45, Ca: 40.08, C: 12.01};
 var SUB = {"₀": 0, "₁": 1, "₂": 2, "₃": 3, "₄": 4, "₅": 5, "₆": 6, "₇": 7, "₈": 8, "₉": 9};
 function atoms(formula) {
   var out = {}, re = /([A-Z][a-z]?)([₀-₉]*)/g, m;
@@ -45,7 +45,7 @@ test("the supplied checks: all 15 reaction and type combinations", function () {
     });
   });
   assert.equal(M.makeProblem("mm", 1, 2.40).answer, 4.80);
-  assert.ok(Math.abs(M.makeProblem("gg", 0, 2.016).answer - 18.015) < 1e-12);
+  assert.ok(Math.abs(M.makeProblem("gg", 0, 2.02).answer - 18.02) < 1e-12);
   assert.equal(M.sigFigs("1.20e2"), 3);
   assert.equal(M.sigFigs("0.0120"), 3);
   assert.equal(M.sigFigs("120"), 2);
@@ -64,8 +64,8 @@ test("equations are balanced and molar masses match the atomic weights", functio
     assert.ok(from && to, r.equation + " names " + r.from + " and " + r.to);
     assert.equal(r.cf, from.c, r.equation + " coefficient of " + r.from);
     assert.equal(r.ct, to.c, r.equation + " coefficient of " + r.to);
-    assert.ok(Math.abs(r.mf - molarMass(r.from)) < 0.0006, r.from + " " + r.mf + " vs " + molarMass(r.from));
-    assert.ok(Math.abs(r.mt - molarMass(r.to)) < 0.0006, r.to + " " + r.mt + " vs " + molarMass(r.to));
+    assert.ok(Math.abs(r.mf - molarMass(r.from)) < 1e-9, r.from + " " + r.mf + " vs " + molarMass(r.from));
+    assert.ok(Math.abs(r.mt - molarMass(r.to)) < 1e-9, r.to + " " + r.mt + " vs " + molarMass(r.to));
   });
 });
 
@@ -114,7 +114,7 @@ test("the setup: order, cancellation, distractors and feedback", function () {
   s = M.inspect(p, ["mass-in", "ratio", "mass-out-reverse"]);
   assert.equal(s.valid, false);
   assert.deepEqual(s.steps.map(function (x) { return x.valid; }), [true, true, false]);
-  assert.match(M.inspect(p, ["bad-mass"]).message, /^Check the molar mass: KClO₃ has a molar mass of 122\.548 g\/mol\./);
+  assert.match(M.inspect(p, ["bad-mass"]).message, /^Check the molar mass: KClO₃ has a molar mass of 122\.55 g\/mol\./);
   assert.match(M.inspect(p, ["mass-in", "bad-ratio"]).message, /coefficients in the balanced equation/);
   assert.equal(M.inspect(p, []).valid, true);
   assert.equal(M.inspect(p, ["nope"]).valid, false);
@@ -166,11 +166,14 @@ test("questions, hints and the worked solution steps", function () {
   assert.equal(M.question(p), "How many grams of NH₃ form from 15.0 g N₂?");
   assert.equal(M.context(p), "Nitrogen reacts with excess hydrogen.");
   assert.equal(M.question(M.makeProblem("mm", 3, 8.40)), "How many moles of CO₂ form from 8.40 mol CaCO₃?");
-  assert.equal(M.hint(p, [], 1), "Start with grams of N₂. Use its molar mass (28.014 g/mol), with grams in the denominator.");
-  assert.equal(M.hint(p, [], 2), "Start with grams of N₂. Use its molar mass (28.014 g/mol), with grams in the denominator. The next factor is 1 mol N₂ / 28.014 g N₂.");
+  assert.equal(M.hint(p, [], 1), "Start with grams of N₂. Use its molar mass (28.02 g/mol), with grams in the denominator.");
+  assert.equal(M.hint(p, [], 2), "Start with grams of N₂. Use its molar mass (28.02 g/mol), with grams in the denominator. The next factor is 1 mol N₂ / 28.02 g N₂.");
   assert.equal(M.hint(p, ["mass-in"], 1), "Use the balanced equation: 1 mol N₂ corresponds to 2 mol NH₃. Put the substance you have in the denominator.");
-  assert.equal(M.hint(p, ["mass-in", "ratio"], 1), "You have moles of NH₃. Multiply by its molar mass (17.031 g/mol) with grams on top.");
+  assert.equal(M.hint(p, ["mass-in", "ratio"], 1), "You have moles of NH₃. Multiply by its molar mass (17.04 g/mol) with grams on top.");
   assert.match(M.hint(p, p.expected, 1), /^Multiply the given value/);
   assert.equal(M.hint(p, ["ratio"], 1), M.inspect(p, ["ratio"]).message);
   assert.equal(M.solutionSteps(p).length, 3);
+  // Molar masses keep two decimal places, so O2 reads 32.00 and not 32. Mole amounts stay whole numbers.
+  p = M.makeProblem("gg", 2, 15.0);
+  assert.match(M.hint(p, ["mass-in", "ratio"], 2), /\(32\.00 g\/mol\).* The next factor is 32\.00 g O₂ \/ 1 mol O₂\.$/);
 });
