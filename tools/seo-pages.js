@@ -215,6 +215,10 @@ module.exports = {
     en: "Count flowers to find allele frequencies, watch a garden reach Hardy-Weinberg equilibrium and test fields with chi-square in this Biology virtual lab.",
     es: "Cuenta flores para encontrar frecuencias alélicas, observa un jardín llegar al equilibrio de Hardy-Weinberg y pon a prueba campos con chi cuadrada."
   },
+  "water-potential-lab": {
+    en: "Soak dialysis bags, count plasmolyzed onion cells, time a transpiring shoot and count stomata to test water potential in this Biology virtual lab.",
+    es: "Remoja bolsas de diálisis, cuenta células de cebolla plasmolizadas, mide la transpiración de una rama y cuenta estomas para probar el potencial hídrico."
+  },
   "work-energy-lab": {
     en: "Launch a cart with a spring, slide a block over sandpaper and time a motor to test kinetic energy, work, thermal energy and power in this Physics virtual lab.",
     es: "Lanza un carrito con un resorte, desliza un bloque sobre una lija y mide un motor para probar energía cinética, trabajo, energía térmica y potencia."

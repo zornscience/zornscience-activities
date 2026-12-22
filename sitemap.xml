@@ -586,6 +586,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/hardy-weinberg-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/water-potential-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/water-potential-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/water-potential-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/water-potential-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/water-potential-lab/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/water-potential-lab/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/water-potential-lab/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/water-potential-lab/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/work-energy-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/work-energy-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/work-energy-lab/?lang=es"/>
