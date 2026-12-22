@@ -1,6 +1,6 @@
 # Reaction Energy Lab verification
 
-Version: 1.3.0
+Version: 1.3.1
 
 ## Cooling curve mode and its Lab check (1.3.0)
 

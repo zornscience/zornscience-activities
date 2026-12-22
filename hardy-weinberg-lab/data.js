@@ -6,8 +6,8 @@
   // Statistics lesson on chi-square: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, acervo
   // génico, homocigoto, heterocigoto, dominancia incompleta, apareamiento aleatorio y no aleatorio, deriva génica,
   // flujo génico, selección natural, prueba de chi cuadrada, grados de libertad, valor crítico, hipótesis nula,
-  // cuadrante, escarabajo, charola, prado, malla, banco de palabras, afirmación, evidencia y razonamiento. New terms
-  // (autopolinización, plántula, sobre de semillas, bolsa de malla, plantas fundadoras, Prado X, parcela, barra de
+  // cuadrante, escarabajo, charola, pradera, malla, banco de palabras, afirmación, evidencia y razonamiento. New terms
+  // (autopolinización, plántula, sobre de semillas, bolsa de malla, plantas fundadoras, Pradera X, parcela, barra de
   // conteo) are in SPANISH_TERMS.md with their sources. Symbols stay as written (p, q, RR, RW, WW, χ², df, o, e).
   // Numbers keep the decimal point and have no thousands comma (1000 plántulas).
   const es = {
@@ -72,7 +72,7 @@
     // Page, header and dialogs
     "Hardy-Weinberg Lab": "Laboratorio de Hardy-Weinberg",
     "Count flowers in Meadow X, watch a garden reach equilibrium, break one condition at a time and test three fields with chi-square.":
-      "Cuenta flores en el Prado X, observa cómo un jardín llega al equilibrio, rompe una condición a la vez y pon a prueba tres campos con chi cuadrada.",
+      "Cuenta flores en la Pradera X, observa cómo un jardín llega al equilibrio, rompe una condición a la vez y pon a prueba tres campos con chi cuadrada.",
     "Part 1: Count a patch of red, pink and white flowers, find p by counting alleles, and predict the number of pink plants.":
       "Parte 1: Cuenta una parcela de flores rojas, rosas y blancas, encuentra p contando alelos y predice el número de plantas rosas.",
     "Part 2: Start a garden with red and white plants only, let bees pollinate at random and watch the genotypes over five generations.":
@@ -84,7 +84,7 @@
     "Part 5: Build a claim, evidence and reasoning about whether Field B is in equilibrium.":
       "Parte 5: Arma una afirmación, evidencia y razonamiento sobre si el Campo B está en equilibrio.",
     "You can open the parts in any order. Nothing is graded, saved or sent. The run number lets your teacher open the same meadow, garden and fields.":
-      "Puedes abrir las partes en cualquier orden. Nada se califica, se guarda ni se envía. El número de ensayo le permite a tu maestro abrir el mismo prado, el mismo jardín y los mismos campos.",
+      "Puedes abrir las partes en cualquier orden. Nada se califica, se guarda ni se envía. El número de ensayo le permite a tu maestro abrir la misma pradera, el mismo jardín y los mismos campos.",
     "One gene sets flower color, with two alleles, R and W, and incomplete dominance: RR plants are red, RW plants are pink and WW plants are white, so every plant's color shows its genotype. p is the frequency of R and q is the frequency of W.":
       "Un gen determina el color de la flor, con dos alelos, R y W, y dominancia incompleta: las plantas RR son rojas, las RW son rosas y las WW son blancas, así que el color de cada planta muestra su genotipo. p es la frecuencia de R y q es la frecuencia de W.",
     "Each plant in a patch or a field gets two alleles drawn at random from its gene pool, so counts sit near p², 2pq and q² with real sampling scatter. Each garden generation has 1000 seedlings; each flower in the tray stands for 10 of them.":
@@ -94,7 +94,7 @@
     "The chi-square test uses the seed packet's p for the expected counts, so there are 3 − 1 = 2 degrees of freedom and the critical value at p = 0.05 is 5.99.":
       "La prueba de chi cuadrada usa la p del sobre de semillas para los conteos esperados, así que hay 3 − 1 = 2 grados de libertad y el valor crítico con p = 0.05 es 5.99.",
     "Each run comes from a run number (a seed), so the same run number always gives the same meadow, garden and fields.":
-      "Cada ensayo sale de un número de ensayo (una semilla), así que el mismo número de ensayo siempre da el mismo prado, el mismo jardín y los mismos campos.",
+      "Cada ensayo sale de un número de ensayo (una semilla), así que el mismo número de ensayo siempre da la misma pradera, el mismo jardín y los mismos campos.",
 
     // Names used on every bench
     "red": "roja",
@@ -113,24 +113,24 @@
     "Self-pollination": "Autopolinización",
 
     // Run bar and parts
-    "Every run has its own Meadow X, seed packet and fields.": "Cada ensayo tiene su propio Prado X, su propio sobre de semillas y sus propios campos.",
+    "Every run has its own Meadow X, seed packet and fields.": "Cada ensayo tiene su propia Pradera X, su propio sobre de semillas y sus propios campos.",
     "A new run gives a new Meadow X, seed packet and fields, and clears your counts and answers. Start a new run?":
-      "Un ensayo nuevo trae un Prado X, un sobre de semillas y unos campos nuevos, y borra tus conteos y respuestas. ¿Empezar un ensayo nuevo?",
+      "Un ensayo nuevo trae una Pradera X, un sobre de semillas y unos campos nuevos, y borra tus conteos y respuestas. ¿Empezar un ensayo nuevo?",
     "Slow motion is on: counts, generations and simulations play at one fifth of their speed.":
       "La cámara lenta está activada: los conteos, las generaciones y las simulaciones se reproducen a la quinta parte de su velocidad.",
     "New run. Meadow X, the seed packet and the fields are new, and your counts and answers are cleared.":
-      "Ensayo nuevo. El Prado X, el sobre de semillas y los campos son nuevos, y se borraron tus conteos y respuestas.",
-    "Meadow": "Prado",
+      "Ensayo nuevo. La Pradera X, el sobre de semillas y los campos son nuevos, y se borraron tus conteos y respuestas.",
+    "Meadow": "Pradera",
     "Garden": "Jardín",
     "Break it": "Rómpelo",
     "Chi-square": "Chi cuadrada",
 
     // The meadow bench
     "Meadow X: the {patch} inside a quadrat, 20 rows of 20 plants. Red flowers are RR, pink flowers are RW and white flowers are WW.":
-      "Prado X: la {patch} dentro de un cuadrante, 20 filas de 20 plantas. Las flores rojas son RR, las rosas son RW y las blancas son WW.",
+      "Pradera X: la {patch} dentro de un cuadrante, 20 filas de 20 plantas. Las flores rojas son RR, las rosas son RW y las blancas son WW.",
     "Counted: {r} red (RR), {p} pink (RW) and {w} white (WW).": "Contadas: {r} rojas (RR), {p} rosas (RW) y {w} blancas (WW).",
     "400 plants": "400 plantas",
-    "Map of Meadow X": "Mapa del Prado X",
+    "Map of Meadow X": "Mapa de la Pradera X",
     "Counting. The survey bar adds each row of the quadrat to the tallies.":
       "Contando. La barra de conteo suma cada fila del cuadrante a los contadores.",
     "Counted the {patch}: {r} red (RR), {p} pink (RW) and {w} white (WW).":
@@ -263,7 +263,7 @@
     "Field bench": "Mesa del campo",
     "Simulator": "Simulador",
     "Garden bench": "Mesa del jardín",
-    "Meadow bench": "Mesa del prado",
+    "Meadow bench": "Mesa de la pradera",
 
     // Part 1
     "Right. Each RR plant has two R alleles and each RW plant has one: p = (2 × {r} + {p}) ÷ (2 × 400) = {value}.":
@@ -291,17 +291,17 @@
     "Small differences between samples are chance, not evolution. All three patches are close.":
       "Las diferencias pequeñas entre muestras son azar, no evolución. Las tres parcelas están cerca.",
     "Meadow X has one flower-color gene with two alleles. R makes red and W makes white, and neither is dominant, so every plant's color shows its genotype: red RR, pink RW, white WW.":
-      "El Prado X tiene un gen del color de la flor con dos alelos. R da el rojo y W da el blanco, y ninguno es dominante, así que el color de cada planta muestra su genotipo: roja RR, rosa RW, blanca WW.",
+      "La Pradera X tiene un gen del color de la flor con dos alelos. R da el rojo y W da el blanco, y ninguno es dominante, así que el color de cada planta muestra su genotipo: roja RR, rosa RW, blanca WW.",
     "p is the frequency of R and q is the frequency of W, so p + q = 1. Count the north patch for steps 1 and 2.":
       "p es la frecuencia de R y q es la frecuencia de W, así que p + q = 1. Cuenta la parcela norte para los pasos 1 y 2.",
     "Show the north patch": "Mostrar la parcela norte",
     "Count the north patch to open steps 1 and 2.": "Cuenta la parcela norte para abrir los pasos 1 y 2.",
     "Step 1. What is p, the frequency of the R allele in the north patch?": "Paso 1. ¿Cuánto vale p, la frecuencia del alelo R en la parcela norte?",
     "Step 2. q = 1 − p = {q}. If the meadow is in Hardy-Weinberg equilibrium, how many of the 400 plants should be pink (RW)?":
-      "Paso 2. q = 1 − p = {q}. Si el prado está en equilibrio de Hardy-Weinberg, ¿cuántas de las 400 plantas deberían ser rosas (RW)?",
+      "Paso 2. q = 1 − p = {q}. Si la pradera está en equilibrio de Hardy-Weinberg, ¿cuántas de las 400 plantas deberían ser rosas (RW)?",
     "Compare three patches": "Compara tres parcelas",
     "Count the south and east patches too. All three are samples of the same meadow.":
-      "Cuenta también las parcelas sur y este. Las tres son muestras del mismo prado.",
+      "Cuenta también las parcelas sur y este. Las tres son muestras de la misma pradera.",
     "Patches counted: {n} of 3.": "Parcelas contadas: {n} de 3.",
     "Step 3. Compare p for the three patches. Which is true?": "Paso 3. Compara p en las tres parcelas. ¿Qué es cierto?",
     "p is nearly the same in all three; the samples differ a little by chance": "p es casi igual en las tres; las muestras varían un poco por azar",
@@ -550,12 +550,12 @@
     "Paste this code into your Google Classroom assignment.": "Pega este código en tu tarea de Google Classroom.",
     "Allele frequency in a new patch": "Frecuencia alélica en otra parcela",
     "Count the {patch} of Meadow X. What is p, the frequency of the R allele?":
-      "Cuenta la {patch} del Prado X. ¿Cuánto vale p, la frecuencia del alelo R?",
+      "Cuenta la {patch} de la Pradera X. ¿Cuánto vale p, la frecuencia del alelo R?",
     "The {patch} has {r} red (RR), {p} pink (RW) and {w} white (WW) plants. Each RR plant has two R alleles and each RW plant has one: p = (2 × {r} + {p}) ÷ 800 = {pRight}.":
       "La {patch} tiene {r} plantas rojas (RR), {p} rosas (RW) y {w} blancas (WW). Cada planta RR tiene dos alelos R y cada planta RW tiene uno: p = (2 × {r} + {p}) ÷ 800 = {pRight}.",
     "Expected pink plants": "Plantas rosas esperadas",
     "Use the same patch. If Meadow X is in Hardy-Weinberg equilibrium, how many of its 400 plants should be pink (RW)?":
-      "Usa la misma parcela. Si el Prado X está en equilibrio de Hardy-Weinberg, ¿cuántas de sus 400 plantas deberían ser rosas (RW)?",
+      "Usa la misma parcela. Si la Pradera X está en equilibrio de Hardy-Weinberg, ¿cuántas de sus 400 plantas deberían ser rosas (RW)?",
     "q = 1 − p = {q}. Expected pink plants = 2pq × 400 = 2({pRight})({q}) × 400 = {kRight}. The patch has {p} pink plants: close.":
       "q = 1 − p = {q}. Plantas rosas esperadas = 2pq × 400 = 2({pRight})({q}) × 400 = {kRight}. La parcela tiene {p} plantas rosas: están cerca.",
     "Pink seedlings": "Plántulas rosas",

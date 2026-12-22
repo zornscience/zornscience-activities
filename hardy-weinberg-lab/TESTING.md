@@ -1,6 +1,6 @@
 # Hardy-Weinberg Lab: testing
 
-Version: 1.0.1
+Version: 1.0.2
 
 Run from the repository root: `node --test tests/unit/hardy-weinberg-lab.test.js tests/unit/hardy-weinberg-labcheck.test.js` and `npx playwright test tests/e2e/hardy-weinberg-lab.spec.js tests/e2e/hardy-weinberg-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 
