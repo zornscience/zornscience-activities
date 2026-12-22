@@ -225,7 +225,7 @@ test("gel-electrophoresis: no dashes in the lab's files and the page is wired li
   assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
   assert.match(read("gel-electrophoresis-lab/README.md"), /^Version: 1\.0\.1$/m);
   assert.match(read("gel-electrophoresis-lab/README.md"), /## Build gate/);
-  assert.match(read("gel-electrophoresis-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.match(read("gel-electrophoresis-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-ge-check"/g) || []).length, 1);
