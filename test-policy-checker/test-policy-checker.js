@@ -353,7 +353,10 @@
       items = shown.map(function (s) { return card(s, false); });
     } else {
       heading = t("Choose a state on the map or from the list, or search for a school.");
-      status.textContent = t("{n} public universities in the 50 states and Washington, DC, checked {date}.", {n: schools.length, date: date(data.checked)});
+      // Most schools keep the date of the yearly check, so the line gives the first and last dates, not only the newest.
+      var first = schools.reduce(function (d, s) { return s.checked < d ? s.checked : d; }, data.checked);
+      status.textContent = t("{n} public universities in the 50 states and Washington, DC, checked from {first} to {last}.",
+        {n: schools.length, first: date(first), last: date(data.checked)});
       if (view.policy !== "all") {
         shown = schools.filter(matches);
         heading = t("{n} schools in all states have this policy: {policy}", {n: shown.length, policy: t(LABEL[view.policy])});
