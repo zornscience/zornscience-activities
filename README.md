@@ -42,7 +42,7 @@ shared/
   fonts/InterVariable.woff2, Inter-OFL.txt
 ion-charge-trainer/        Predicting Ion Charge Trainer, v1.5.6 (element card with a Bohr model that follows each step, and a progress track)
 ionic-formula-builder/     Redirect only: the retired Ionic Formula Builder now sends visitors to ionic-reactions/
-ionic-reactions/           Ionic Reaction Builder, v3.5.2 (four reaction families, ionic product formulas, automatic balance checks and fullscreen practice)
+ionic-reactions/           Ionic Reaction Builder, v3.6.0 (four reaction families, ionic product formulas, automatic balance checks and fullscreen practice)
 periodic-table/            Periodic Table reference, v1.3.4 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.3.0 (Explore: a 3D table of atoms that shows each trend; Challenges: questions built from the periodic table's data)
 lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)

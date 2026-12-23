@@ -1,6 +1,8 @@
 # Ionic Reaction Builder
 
-Version: 3.5.2
+Version: 3.6.0
+
+Version 3.6.0 gives the session bar a dark look with a glowing progress bar, makes the building blocks tile-like and the Check button pressable (look only).
 
 Version 3.5.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
