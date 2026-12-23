@@ -510,3 +510,8 @@ body {
 .zsa-fe .zsa-labcheck-completion label {
   margin-top: 12px;
 }
+
+/* Drag the thermometer to set the chamber temperature (see bench.js). */
+.zsa-fe-knob{fill:#ffd27a;stroke:#0b1f2e;stroke-width:2;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,210,122,.8))}
+.zsa-fe-knob-on{fill:#3ddc97}
+.zsa-fe-grab{cursor:grab;touch-action:none}

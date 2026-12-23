@@ -68,6 +68,11 @@
     var mercury = svg("rect", {x: th.x - 3.5, width: 7, rx: 3.5, fill: "#ef6f5c"});
     drawing.appendChild(mercury);
     drawing.appendChild(svg("circle", {cx: th.x, cy: th.bottom + 10, r: 13, fill: "#ef6f5c", stroke: "#8fa7b6"}));
+    // A knob on top of the mercury: drag it (or the thermometer) up and down to set the chamber temperature.
+    var knob = svg("circle", {cx: th.x, r: 9, class: "zsa-fe-knob"});
+    var grab = svg("rect", {x: th.x - 22, y: th.top - 14, width: 44, height: th.bottom - th.top + 52, fill: "transparent", class: "zsa-fe-grab"});
+    drawing.appendChild(knob);
+    drawing.appendChild(grab);
     [[MELT, "273 K"], [BOIL, "373 K"]].forEach(function (m) {
       var y = th.bottom - (m[0] - TMIN) / (TMAX - TMIN) * (th.bottom - th.top);
       drawing.appendChild(svg("line", {x1: th.x + 8, x2: th.x + 16, y1: y, y2: y, stroke: "#c3d8e4"}));
@@ -181,6 +186,7 @@
       var s = phase(temp), y = th.bottom - (temp - TMIN) / (TMAX - TMIN) * (th.bottom - th.top);
       mercury.setAttribute("y", y.toFixed(1));
       mercury.setAttribute("height", (th.bottom + 4 - y).toFixed(1));
+      knob.setAttribute("cy", y.toFixed(1));
       surface.setAttribute("opacity", s === "liquid" || s === "boiling" || s === "melting" ? 0.7 : 0);
       surface.setAttribute("y1", box.y + box.h * 0.5);
       surface.setAttribute("y2", box.y + box.h * 0.5);
@@ -193,6 +199,26 @@
       else settleStill();
     }
     slider.oninput = function () { temp = Number(this.value); show(true); };
+    var dragging = false;
+    function fromPointer(e) {
+      var r = drawing.getBoundingClientRect(), vy = (e.clientY - r.top) / r.height * H;
+      var k = Math.min(1, Math.max(0, (th.bottom - vy) / (th.bottom - th.top)));
+      slider.value = Math.round(TMIN + k * (TMAX - TMIN));
+      slider.oninput.call(slider);
+    }
+    grab.addEventListener("pointerdown", function (e) {
+      if (e.button > 0) return;
+      dragging = true; knob.classList.add("zsa-fe-knob-on");
+      if (grab.setPointerCapture) { try { grab.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works without capture */ } }
+      fromPointer(e);
+    });
+    grab.addEventListener("pointermove", function (e) { if (dragging) fromPointer(e); });
+    function stop() { dragging = false; knob.classList.remove("zsa-fe-knob-on"); }
+    grab.addEventListener("pointerup", stop);
+    // A finger on the thermometer sets the temperature; it does not scroll the page.
+    grab.addEventListener("touchstart", function (e) { if (e.cancelable) e.preventDefault(); }, {passive: false});
+    grab.addEventListener("touchmove", function (e) { if (e.cancelable) e.preventDefault(); }, {passive: false});
+    grab.addEventListener("pointercancel", stop);
     label();
     show(false);
     return {destroy: function () { if (raf) cancelAnimationFrame(raf); raf = 0; until = 0; }};
