@@ -1,6 +1,8 @@
 # Photoelectric Effect Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 2 (Quantum), Photoelectric Effect, also listed under Physics Unit 9 (The Photoelectric Effect) and AP Chemistry 3.12 (Properties of Photons). A lamp of any wavelength (200 to 700 nm) and brightness (1 to 5) shines on a metal plate in a vacuum phototube. An electron counter shows how many electrons leave each second and a speed bar shows how fast. Students see that color (frequency), not brightness, decides whether electrons come out, find the threshold frequency of an unknown metal, identify it from a table and work out the kinetic energy of its electrons with KE = h(ν − ν₀). Master To Do row 76 (photoelectric effect simulation for Chemistry Unit 2).
 

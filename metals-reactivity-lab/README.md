@@ -1,6 +1,8 @@
 # Metals Reactivity Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 2, Periodic Trends (Periods) and Periodic Trends (Groups). Students drop the same size piece of metal into water with phenolphthalein, or into 1.0 M hydrochloric acid, and time how long it takes to react completely. Then they compare the atoms and explain the two trends with effective nuclear charge and Coulomb's law. It fills the guide's summative lab for the unit: investigate the reactivity of metals to find periodic trends, with a claim, evidence and reasoning on Coulomb's law and effective nuclear charge.
 
