@@ -8,6 +8,8 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 var activities = {
   "ion-charge-trainer": {
     slug: "ion-charge-trainer", code: "ict", path: "/ion-charge-trainer/",
+    // The page opens on Explore (1.6.0). The parity check plays rounds, so it opens Challenges.
+    query: "mode=challenges",
     ids: {work: "zsa-ict-work", strip: "zsa-ict-element", heading: "zsa-ict-element-heading", progress: "zsa-ict-progress",
       live: "zsa-ict-live", options: "zsa-ict-options", newRound: "zsa-ict-new", pick: "zsa-ict-pick", select: "zsa-ict-select",
       table: "zsa-ict-table", note: "zsa-ict-table-note", naming: "zsa-ict-naming"},

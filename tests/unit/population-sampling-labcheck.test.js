@@ -115,7 +115,7 @@ test("the PSLC entry is id 40 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.totals, check.questions.map(x => [x.id]));
   assert.equal(codes.payloadLength(spec), 15);
   const version = read("population-sampling-lab/index.html").match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.5.1");
+  assert.equal(version, "1.5.2");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -159,8 +159,8 @@ test("the lab hands the check its model and a setup that only opens an investiga
   assert.match(adapter, /!== "1"\) return;/, "no Lab check without ?check=1");
   assert.doesNotMatch(adapter, /2026|innerHTML|Math\.random|634|"200/, "no answer, seed or random number written in the adapter");
   const html = read("population-sampling-lab/index.html");
-  for (const f of ["../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js", "../shared/zsa-labcheck.css"]) assert.ok(html.includes('"' + f + "?v=1.5.1"), f);
+  for (const f of ["../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js", "../shared/zsa-labcheck.css"]) assert.ok(html.includes('"' + f + "?v=1.5.2"), f);
   assert.ok(html.indexOf("lab.js?v") < html.indexOf("labcheck.js?v"));
   assert.ok(html.indexOf('id="zsa-ps-work"') < html.indexOf('id="zsa-ps-labcheck"') && html.indexOf('id="zsa-ps-labcheck"') < html.indexOf('id="zsa-ps-panel-ladybug"'), "the Lab check sits inside the Population Sampling tab");
-  assert.equal([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]).filter((v, i, a) => a.indexOf(v) === i).join(), "1.5.1");
+  assert.equal([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]).filter((v, i, a) => a.indexOf(v) === i).join(), "1.5.2");
 });

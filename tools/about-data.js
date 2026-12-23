@@ -21,8 +21,8 @@ var COURSES = {
 // key: [course, path below the course, English title, Spanish title]
 var LESSONS = {
   // Placeholder until the osmosis lesson's address is confirmed: the Biology course page.
-  "bio-lessons": ["bio", "", "Biology lessons", "Lecciones de Biología (needs review)"],
-  "bio-population-sampling": ["bio", "unit-2-populations/population-sampling/", "Population Sampling", "Muestreo de poblaciones (needs review)"],
+  "bio-lessons": ["bio", "", "Biology lessons", "Lecciones de Biología"],
+  "bio-population-sampling": ["bio", "unit-2-populations/population-sampling/", "Population Sampling", "Muestreo de poblaciones"],
   "bio-exp-logistic": ["bio", "unit-2-populations/exponential-and-logistic-growth/", "Exponential and Logistic Growth", "Crecimiento exponencial y logístico"],
   "bio-limiting-factors": ["bio", "unit-2-populations/limiting-factors/", "Limiting Factors", "Factores limitantes"],
   // Spanish titles are the official ones in Style Kit Appendix A.
@@ -52,7 +52,7 @@ var LESSONS = {
   "bio-translation": ["bio", "unit-9-dna-and-gene-expression/translation/", "Translation", "Traducción"],
   "bio-mutations": ["bio", "unit-9-dna-and-gene-expression/mutations/", "Mutations", "Mutaciones"],
   "bio-dna-technology": ["bio", "unit-10-heredity/dna-technology/", "DNA Technology", "Tecnología del ADN"],
-  "bio-photosynthesis": ["bio", "unit-8-photosynthesis-and-respiration/rates-of-photosynthesis/", "Rates of Photosynthesis", "Tasas de fotosíntesis (needs review)"],
+  "bio-photosynthesis": ["bio", "unit-8-photosynthesis-and-respiration/rates-of-photosynthesis/", "Rates of Photosynthesis", "Velocidad de la fotosíntesis"],
   "act-prep": ["students", "act/", "ACT Prep", "Preparación para el ACT"],
   "ahs-four-year": ["students", "after-high-school/four-year-colleges/", "Four-Year Colleges", "Universidades de cuatro años"],
   "ahs-hub": ["students", "after-high-school/", "After High School", "Después de la preparatoria"],
