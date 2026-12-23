@@ -161,7 +161,11 @@ async function main() {
       var errors = [];
       page.on("pageerror", function (e) { errors.push(e.message); });
       page.on("console", function (m) { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
-      await page.goto("http://127.0.0.1:" + port + cfg.path + (opts.query || ""));
+      // The Ion Charge Trainer opens on Explore (1.6.0); its quiz, which these scenarios play, is in Challenges. Older
+      // versions ignore the parameter, so both sides land on the quiz.
+      var query = opts.query || "";
+      if (slug === "ion-charge-trainer") query += (query ? "&" : "?") + "mode=challenges";
+      await page.goto("http://127.0.0.1:" + port + cfg.path + query);
       await page.waitForFunction(function (id) { var t = document.getElementById(id); return t && t.querySelector("table"); }, cfg.ids.table);
       await page.evaluate(function () { return document.fonts.ready.then(function () { return true; }); });
       await page.evaluate(install, cfg.ids);
