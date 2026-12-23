@@ -1,22 +1,23 @@
 (function () {
   "use strict";
-  // Building Elements Lab: the page. Students build atoms from protons, neutrons and electrons (the course guide's
-  // "It's Elementary" learning event): the number of protons decides the element, neutrons change only the mass number, and electrons
-  // go into an orbital filling diagram that follows the Aufbau principle, the Pauli exclusion principle and Hund's rule.
-  // A seeded run gives three atoms (period 2, period 3 or 4s, and 4s to 4p); students build the first nucleus, fill
-  // three diagrams, choose the full configurations and the noble gas notation, and explain chromium's exception.
-  // Free build lets them build any atom from hydrogen to krypton and see its element, charge and configuration.
+  // Building Elements Lab: the page. It opens on Free build: a glowing atom (scene.js), a tray of protons, neutrons and
+  // electrons to drag or add with buttons, the orbital filling diagram as an energy ladder, and a periodic table of the
+  // first 36 elements that lights up each element the student builds. Challenges is the lab itself: a seeded run gives
+  // three atoms (period 2, period 3 or 4s, and 4s to 4p); students build the first nucleus, fill three diagrams, choose
+  // the full configurations and the noble gas notation, and explain chromium's exception, one short step at a time, for
+  // up to 3 stars each. No timers and no lives.
   // All text comes from data.js through shared/zsa-i18n.js (English is the key, Mexican Spanish the value). Answers
-  // are chosen or built with buttons, never typed. Nothing is stored or sent: the run lives in the URL (?seed=) so a
-  // reload, a language switch or a teacher's link opens the same atoms.
+  // are chosen or built, never typed. Nothing is stored or sent: a run lives in the URL (?seed=) so a reload, a language
+  // switch or a teacher's link opens the same atoms, in Challenges. Without ?seed= or ?check=1 the page opens Free build.
   const root = document.querySelector('[data-zsa-activity="building-elements-lab"]');
   if (!root) return;
-  let model, data, i18n, kit;
+  let model, data, i18n, kit, scenes;
   root.dispatchEvent(new CustomEvent("zsa-be:request-model", {detail: {receive: api => { model = api; }}}));
   root.dispatchEvent(new CustomEvent("zsa-be:request-data", {detail: {receive: api => { data = api; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail: {receive: api => { i18n = api; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-labkit", {detail: {receive: api => { kit = api; }}}));
-  if (!model || !data || !i18n || !kit) return;
+  root.dispatchEvent(new CustomEvent("zsa-be:request-scene", {detail: {receive: api => { scenes = api; }}}));
+  if (!model || !data || !i18n || !kit || !scenes) return;
   const $ = id => root.querySelector("#zsa-be-" + id);
   const SVG = "http://www.w3.org/2000/svg";
   const t = (text, values) => i18n.text(text, values || {});
@@ -27,7 +28,7 @@
   const CR = 24;
 
   // ---- Static text: remember the English before zsa-i18n translates it, so the language can switch in place. ----
-  const restoreStatic = kit.rememberStatic(root, ["zsa-be-runbar", "zsa-be-track", "zsa-be-bench", "zsa-be-task", "zsa-be-live", "zsa-be-check"]);
+  const restoreStatic = kit.rememberStatic(root, ["zsa-be-modes", "zsa-be-runbar", "zsa-be-track", "zsa-be-bench", "zsa-be-task", "zsa-be-actions", "zsa-be-collection", "zsa-be-live", "zsa-be-check"]);
   i18n.configure(data.copy);
 
   // ---- Small DOM helpers ----
@@ -49,10 +50,10 @@
     check: "M5 12.5l4.5 4.5L19 7.5",
     refresh: "M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4",
     copy: "M9 9h10v11H9zM5 15V4h10",
-    atom: "M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M12 3c4.5 0 8 4 8 9s-3.5 9-8 9-8-4-8-9 3.5-9 8-9z",
     eye: "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     clear: "M6 6l12 12M18 6L6 18",
-    back: "M15 6l-6 6 6 6"
+    next: "M5 12h14M13 6l6 6-6 6",
+    star: "M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"
   };
   function icon(name, parent) {
     const node = svg("svg", {viewBox: "0 0 24 24", class: "zsa-be-icon", "aria-hidden": "true", focusable: "false"}, parent);
@@ -93,8 +94,9 @@
     {id: "exception", phase: 4, atom: "cr", check: true}
   ].map(Object.freeze));
   let seed, run, st, confirmNew = false;
-  // Free build keeps its own atom while the page is open, apart from the run.
-  const free = {on: false, p: 0, n: 0, boxes: new Array(model.BOXES).fill(0)};
+  // Free build keeps its own atom and the elements built so far while the page is open, apart from the run. It opens on
+  // carbon-12, so the first screen shows a whole atom.
+  const free = {on: true, p: 6, n: 6, boxes: model.diagramOf(model.ground(6)), built: new Set([6]), fresh: 0};
   const blankAnswer = () => ({value: null, result: null, tries: 0});
   // The boxes filled in for an atom before the student starts, and how many boxes that is (they are locked).
   const coreBoxes = key => { const e = model.PREFILL[key]; return model.START[model.SUBLEVELS.findIndex((s, i) => model.filling(e)[i] < s.cap)]; };
@@ -102,13 +104,18 @@
   function useSeed(value) {
     seed = value;
     run = model.generate(seed);
+    // st.won: the step just answered right, until the student presses Next. stars: how many each finished step earned.
     const answers = {};
     STEPS.filter(s => s.check).forEach(s => { answers[s.id] = blankAnswer(); });
     const diagram = key => ({boxes: startBoxes(key), result: null, tries: 0, shown: false});
-    st = {done: 0, answers, nucleus: {p: 0, n: 0, result: null, tries: 0, shown: false},
+    st = {done: 0, won: false, stars: [], answers, nucleus: {p: 0, n: 0, result: null, tries: 0, shown: false},
       diagrams: {first: diagram("first"), second: diagram("second"), third: diagram("third")}};
+    if (!free.on) showSeed();
+  }
+  // The run number goes in the address only in Challenges, so a reload there keeps the atoms.
+  function showSeed() {
     const url = new URL(location.href);
-    url.searchParams.set("seed", String(seed));
+    if (free.on) url.searchParams.delete("seed"); else url.searchParams.set("seed", String(seed));
     history.replaceState(null, "", url.href);
   }
   const finished = () => st.done >= STEPS.length;
@@ -118,39 +125,49 @@
   const phaseName = n => n === 1 ? t("Build the nucleus") : n === 2 ? t("Fill the orbitals") : n === 3 ? t("Write the configuration") : t("Noble gas notation and exceptions");
   const atomOf = key => key === "cr" ? Object.assign({protons: CR, neutrons: model.element(CR).mass - CR}, model.element(CR)) : run[key];
   const ok = a => !!(a && a.result && a.result.ok);
+  const totalStars = () => st.stars.reduce((a, b) => a + b, 0);
+  // Steps in a row, up to now, that were right on the first try.
+  const streak = () => { let k = 0; while (k < st.stars.length && st.stars[st.stars.length - 1 - k] === 3) k++; return k; };
 
-  // ---- What the bench shows ----
-  // {p, n, boxes, nucleus (editable), editBoxes, locked (boxes that cannot change), need (electrons wanted), key}
+  // ---- What the stage shows ----
+  // {p, n, boxes, nucleus (editable), editBoxes, locked (boxes that cannot change), need (electrons wanted), key,
+  //  tray (the particles the student can add), ladder (show the diagram)}
   function view() {
-    if (free.on) return {p: free.p, n: free.n, boxes: free.boxes, nucleus: true, editBoxes: true, locked: 0, need: null, key: "free"};
+    if (free.on) return {p: free.p, n: free.n, boxes: free.boxes, nucleus: true, editBoxes: true, locked: 0, need: null, key: "free", tray: "pne", ladder: true};
     const s = current() || STEPS[STEPS.length - 1];
     const a = atomOf(s.atom);
     const empty = new Array(model.BOXES).fill(0);
-    if (s.build === "nucleus") return {p: st.nucleus.p, n: st.nucleus.n, boxes: empty, nucleus: !ok(st.nucleus), editBoxes: false, locked: 0, need: null, key: "nucleus"};
-    if (s.atom === "cr") return {p: a.protons, n: a.neutrons, boxes: model.diagramOf(model.ground(CR)), nucleus: false, editBoxes: false, locked: 0, need: CR, key: "cr"};
+    if (s.build === "nucleus") return {p: st.nucleus.p, n: st.nucleus.n, boxes: empty, nucleus: !ok(st.nucleus), editBoxes: false, locked: 0, need: null, key: "nucleus", tray: "pn", ladder: false};
+    if (s.atom === "cr") return {p: a.protons, n: a.neutrons, boxes: model.diagramOf(model.ground(CR)), nucleus: false, editBoxes: false, locked: 0, need: CR, key: "cr", tray: "", ladder: true};
+    // A right answer about one more neutron or proton is shown on the stage: the particle flies in.
+    const plus = st.won ? s.id : "";
     const shown = s.phase === 1 ? empty : st.diagrams[s.atom].boxes;
-    const d = st.diagrams[s.atom];
-    return {p: a.protons, n: a.neutrons, boxes: shown, nucleus: false, editBoxes: s.build === "diagram" && !ok(d) && !finished(),
-      locked: coreBoxes(s.atom), need: a.z, key: s.atom, diagram: s.build === "diagram" ? d : null};
+    const d = st.diagrams[s.atom], editBoxes = s.build === "diagram" && !ok(d);
+    return {p: a.protons + (plus === "proton" ? 1 : 0), n: a.neutrons + (plus === "isotope" ? 1 : 0), boxes: shown, nucleus: false, editBoxes,
+      locked: coreBoxes(s.atom), need: a.z, key: s.atom, diagram: s.build === "diagram" ? d : null, tray: editBoxes ? "e" : "", ladder: s.phase > 1};
   }
 
-  // ---- Run bar ----
+  // ---- Modes, run number and progress ----
+  function drawModes() {
+    const box = $("modes");
+    box.replaceChildren();
+    const group = el("div", {class: "zsa-be-switch", role: "group", "aria-label": t("Choose a mode")}, box);
+    [[true, "free", t("Free build")], [false, "lab", t("Challenges")]].forEach(([on, key, label]) =>
+      button(label, null, {class: "zsa-btn zsa-be-mode", "data-zsa-key": "mode-" + key, "aria-pressed": free.on === on ? "true" : "false"}, group, () => setMode(on)));
+  }
   function drawBar() {
     const bar = $("runbar");
     bar.replaceChildren();
-    const info = el("div", {class: "zsa-be-barinfo"}, bar);
-    el("p", {class: "zsa-be-barlabel"}, info, free.on ? t("Free build") : t("Run number {n}", {n: seed}));
-    el("p", {class: "zsa-be-barmeta"}, info, free.on ? t("Build any atom from hydrogen to krypton.")
-      : t("Three atoms to build: {a}, {b} and {c}.", {a: name(run.first.z), b: name(run.second.z), c: name(run.third.z)}));
-    const side = el("div", {class: "zsa-be-barside"}, bar);
+    bar.hidden = free.on;
+    if (free.on) return;
     if (confirmNew) {
-      el("p", {class: "zsa-be-confirm", id: "zsa-be-confirm"}, side, t("A new run gives new atoms and clears your diagrams and answers. Start a new run?"));
-      button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-be-confirm"}, side, startNew);
-      button(t("Keep this run"), null, {"data-zsa-key": "new-no"}, side, () => { confirmNew = false; drawBar(); bar.querySelector('[data-zsa-key="new"]').focus(); });
+      el("p", {class: "zsa-be-confirm", id: "zsa-be-confirm"}, bar, t("A new run gives new atoms and clears your diagrams and answers. Start a new run?"));
+      button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-be-confirm"}, bar, startNew);
+      button(t("Keep this run"), null, {"data-zsa-key": "new-no"}, bar, () => { confirmNew = false; drawBar(); bar.querySelector('[data-zsa-key="new"]').focus(); });
       return;
     }
-    button(free.on ? t("Back to the lab") : t("Free build"), free.on ? "back" : "atom", {"data-zsa-key": "free", "aria-pressed": free.on ? "true" : "false"}, side, () => toggleFree());
-    if (!free.on) button(t("Try a new run"), "refresh", {"data-zsa-key": "new"}, side, () => {
+    el("p", {class: "zsa-be-barlabel"}, bar, t("Run number {n}", {n: seed}));
+    button(t("Try a new run"), "refresh", {"data-zsa-key": "new"}, bar, () => {
       if (st.done === 0 && st.nucleus.p === 0 && st.nucleus.n === 0) { startNew(); return; }
       confirmNew = true; drawBar();
       bar.querySelector('[data-zsa-key="new-yes"]').focus();
@@ -163,216 +180,403 @@
     announce(t("New run. The atoms are new, and the lab starts over."));
     $("task-title").focus();
   }
-  function toggleFree(on) {
-    free.on = on === undefined ? !free.on : on;
+  function setMode(on) {
+    if (free.on === on) return;
+    free.on = on; confirmNew = false;
+    showSeed();
     render();
-    announce(free.on ? t("Free build. Build any atom from hydrogen to krypton.") : t("Back to the lab. Your run is where you left it."));
-    const target = $("runbar").querySelector('[data-zsa-key="free"]');
+    announce(on ? t("Free build. Build any atom from hydrogen to krypton.") : t("Challenges. Your run is where you left it."));
+    const target = $("modes").querySelector('[aria-pressed="true"]');
     if (target) target.focus();
   }
-
-  // ---- Progress track ----
+  // The four parts, with one star for each step inside: filled when the step is done.
   function drawTrack() {
+    $("tracknav").hidden = free.on;
     const listNode = $("track");
     listNode.replaceChildren();
     const now = phase();
     [1, 2, 3, 4].forEach(n => {
-      const li = el("li", {class: "zsa-be-trackstep", "aria-current": n === now && !free.on ? "step" : null}, listNode);
-      el("span", {class: "zsa-be-tracknum", "aria-hidden": "true"}, li, String(n));
-      el("span", {}, li, phaseName(n));
+      const li = el("li", {class: "zsa-be-trackstep", "aria-current": n === now ? "step" : null}, listNode);
+      el("span", {class: "zsa-be-trackname"}, li, phaseName(n));
+      const pips = el("span", {class: "zsa-be-pips", "aria-hidden": "true"}, li);
+      STEPS.forEach((s, i) => {
+        if (s.phase !== n) return;
+        el("span", {class: "zsa-be-pip" + (st.stars[i] ? " zsa-be-pip--" + st.stars[i] : i === st.done ? " zsa-be-pip--now" : "")}, pips);
+      });
       const done = n < now || (n === 4 && finished());
-      if (done) { const mark = el("span", {class: "zsa-be-trackdone", "aria-hidden": "true"}, li); icon("check", mark); el("span", {class: "zsa-sr-only"}, li, " " + t("(done)")); }
+      if (done) el("span", {class: "zsa-sr-only"}, li, " " + t("(done)"));
     });
   }
 
-  // ---- The bench ----
+  // ---- The stage ----
   // Charge in words: "0 (neutral atom)" or "2+ (ion)".
   const chargeText = (p, e) => p === e ? t("0 (neutral atom)") : t("{q} (ion)", {q: model.charge(p - e)});
-  // The state of the atom in words, for free build and for the drawing's title.
+  // Free build in one line: {text, mood ("good", "off" or "calm"), sub (the sublevel that breaks a rule)}.
   function status(v) {
     const e = model.total(v.boxes);
-    if (!v.p && !e) return t("Add a proton to start an atom.");
-    if (!e) return t("No electrons yet. Tap the boxes to add them.");
-    const counts = model.countsOf(v.boxes);
-    // Only the measured diagram itself (each box as in the ground state) counts as the exception, so a 3d with pairs
-    // beside empty boxes still gets the Hund's rule note.
-    const exception = Object.keys(model.EXCEPTIONS).find(z => model.EXCEPTIONS[z].every((k, i) => k === counts[i])
-      && model.diagramOf(model.EXCEPTIONS[z]).every((k, i) => k === v.boxes[i]));
-    if (exception) return Number(exception) === CR
-      ? t("This is chromium's measured ground state, an exception: a half-filled 3d sublevel is extra stable.")
-      : t("This is copper's measured ground state, an exception: a filled 3d sublevel is extra stable.");
-    const c = model.check(v.boxes, e);
-    if (c.key === "aufbau") return t("Not the ground state: {sub} has an electron while {room} still has room (Aufbau principle).", c);
-    if (c.key === "hund") return t("Not the ground state: {sub} has a pair while one of its boxes is empty (Hund's rule).", c);
-    return t("This arrangement follows the Aufbau principle, the Pauli exclusion principle and Hund's rule.");
+    if (!v.p && !e) return {text: t("Drag a proton to the center to start an atom."), mood: "calm"};
+    if (!v.p) return {text: t("Electrons need a nucleus. Add a proton."), mood: "calm"};
+    if (!e) return {text: t("{X} needs {z} electrons to be neutral. Add them.", {X: Name(v.p), x: name(v.p), z: v.p}), mood: "calm"};
+    const good = model.isGround(v.boxes, v.p), c = model.check(v.boxes, e);
+    if (!good && c.key === "aufbau") return {text: t("Not the ground state: {sub} has an electron while {room} still has room (Aufbau principle).", c), mood: "off", sub: c.sub};
+    if (!good && c.key === "hund") return {text: t("Not the ground state: {sub} has a pair while one of its boxes is empty (Hund's rule).", c), mood: "off", sub: c.sub};
+    if (e !== v.p) {
+      const k = Math.abs(v.p - e), values = {k, X: Name(v.p), x: name(v.p), q: model.charge(v.p - e)};
+      if (e < v.p && good && v.p > 20 && model.countsOf(v.boxes)[5] < model.ground(v.p)[5]) return {text: t("{X} ion, {q}. Its 4s electrons leave before its 3d electrons.", values), mood: "calm"};
+      return {text: e < v.p ? t("{X} ion, {q}. Electrons to add to make it neutral: {k}.", values) : t("{X} ion, {q}. Electrons to remove to make it neutral: {k}.", values), mood: "calm"};
+    }
+    if (!good) return {text: t("The filling order predicts this, but {x} is an exception. Move one electron from 4s to 3d.", {x: name(v.p)}), mood: "off", sub: "4s"};
+    if (v.p === CR) return {text: t("This is chromium's measured ground state, an exception: a half-filled 3d sublevel is extra stable."), mood: "good"};
+    if (v.p === 29) return {text: t("This is copper's measured ground state, an exception: a filled 3d sublevel is extra stable."), mood: "good"};
+    if (free.fresh === v.p) return {text: t("New element! You built {x}.", {x: name(v.p)}), mood: "good"};
+    return {text: t("Neutral {x}, in its ground state.", {x: name(v.p), X: Name(v.p)}), mood: "good"};
   }
   function sceneText(v) {
     const e = model.total(v.boxes);
     const who = v.p ? t("{element} ({symbol})", {element: Name(v.p), symbol: model.element(v.p).symbol}) : t("no element yet");
     return t("Nucleus with {p} protons and {n} neutrons: {who}, mass number {a}. {e} electrons.", {p: v.p, n: v.n, who, a: v.p + v.n, e});
   }
-  // The nucleus: protons and neutrons packed in a sunflower spiral, protons spread evenly among the neutrons.
-  function nucleus(parent, p, n) {
-    const pic = svg("svg", {viewBox: "-74 -74 148 148", class: "zsa-be-nucleus", role: "img", "aria-labelledby": "zsa-be-nucleus-title"}, parent);
-    svg("title", {id: "zsa-be-nucleus-title"}, pic, t("Nucleus: {p} protons and {n} neutrons.", {p, n}));
-    svg("circle", {cx: 0, cy: 0, r: 72, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 1.5}, pic);
-    const count = p + n;
-    if (!count) { svg("text", {x: 0, y: 6, "text-anchor": "middle", class: "zsa-be-empty", "aria-hidden": "true"}, pic, t("Empty")); return pic; }
-    const kinds = [];
-    let placedP = 0;
-    for (let k = 0; k < count; k++) {
-      const wantP = Math.round((k + 1) * p / count);
-      if (wantP > placedP) { kinds.push("p"); placedP++; } else kinds.push("n");
-    }
-    const spacing = count > 40 ? 6.6 : 7.4, r = 7;
-    kinds.forEach((kind, k) => {
-      const dist = spacing * Math.sqrt(k + 0.5), angle = k * 2.39996;
-      svg("circle", {cx: (dist * Math.cos(angle)).toFixed(2), cy: (dist * Math.sin(angle)).toFixed(2), r,
-        class: kind === "p" ? "zsa-be-proton" : "zsa-be-neutron"}, pic);
+  // An element tile, as on the periodic table.
+  function tile(parent, z) {
+    const node = el("div", {class: "zsa-be-tile"}, parent);
+    el("span", {class: "zsa-be-tilez"}, node, z ? String(z) : "");
+    el("span", {class: "zsa-be-tilesym"}, node, z ? model.element(z).symbol : "?");
+    el("span", {class: "zsa-be-tilename"}, node, z ? Name(z) : t("No element yet"));
+    return node;
+  }
+  const PARTS = {
+    p: {label: "Protons", less: "Remove a proton", more: "Add a proton", sign: "p⁺"},
+    n: {label: "Neutrons", less: "Remove a neutron", more: "Add a neutron", sign: "n⁰"},
+    e: {label: "Electrons", less: "Remove an electron", more: "Add an electron", sign: "e⁻"}
+  };
+  let ui = null;
+  // The stage is made once for each language, then paint() updates it, so the picture keeps moving and focus stays put.
+  function buildBench() {
+    const bench = $("bench");
+    bench.replaceChildren();
+    ui = {parts: {}, boxes: [], rows: []};
+    ui.info = el("div", {class: "zsa-be-info"}, bench);
+    ui.tile = el("div", {class: "zsa-be-tilebox", "data-zsa-key": "tile"}, ui.info);
+    ui.facts = el("dl", {class: "zsa-be-facts"}, ui.info);
+    ui.atom = el("div", {class: "zsa-be-atom"}, bench);
+    ui.canvas = el("canvas", {class: "zsa-be-canvas", role: "img", "aria-label": t("Atom builder")}, ui.atom);
+    ui.empty = button(t("Empty the atom"), "clear", {class: "zsa-btn zsa-be-empty", "data-zsa-key": "free-clear"}, ui.atom, () => {
+      free.p = 0; free.n = 0; free.boxes = new Array(model.BOXES).fill(0);
+      changed();
+      announce(t("The atom is empty."));
     });
-    return pic;
+    ui.tray = el("div", {class: "zsa-be-tray"}, bench);
+    ["p", "n", "e"].forEach(trayPart);
+    ladder(bench);
+    const out = el("div", {class: "zsa-be-config"}, bench);
+    el("p", {class: "zsa-be-configlabel"}, out, t("Electron configuration"));
+    ui.config = el("p", {class: "zsa-be-configtext", "data-zsa-key": "config"}, out);
+    ui.status = el("p", {class: "zsa-be-status", "data-zsa-key": "status"}, bench);
+    ui.scene = scenes.create(ui.canvas, {random: model.random, reduced});
   }
-  function stepper(parent, label, value, key, enabled, min, max, change) {
-    const box = el("div", {class: "zsa-be-stepper"}, parent);
-    el("span", {class: "zsa-be-stepname", id: "zsa-be-" + key + "-label"}, box, label);
+  // One particle of the tray: a ball to drag (or tap), its count, and the − and + buttons that do the same.
+  function trayPart(kind) {
+    const text = PARTS[kind], box = el("div", {class: "zsa-be-part zsa-be-part--" + kind}, ui.tray), part = {box};
+    part.ball = el("span", {class: "zsa-be-ball zsa-be-ball--" + kind, "aria-hidden": "true", "data-zsa-key": kind + "-ball"}, box, text.sign);
+    const words = el("p", {class: "zsa-be-partname"}, box);
+    el("span", {id: "zsa-be-" + kind + "-label"}, words, t(text.label));
+    part.count = el("output", {class: "zsa-be-count", "aria-labelledby": "zsa-be-" + kind + "-label", "data-zsa-key": kind + "-value"}, words, "0");
     const row = el("div", {class: "zsa-be-steprow"}, box);
-    const less = el("button", {type: "button", class: "zsa-btn zsa-be-stepbtn", "data-zsa-key": key + "-less", "aria-label": key === "p" ? t("Remove a proton") : t("Remove a neutron"),
-      disabled: !enabled || value <= min}, row, "−");
-    el("output", {class: "zsa-be-stepvalue", "aria-labelledby": "zsa-be-" + key + "-label", "data-zsa-key": key + "-value"}, row, String(value));
-    const more = el("button", {type: "button", class: "zsa-btn zsa-be-stepbtn", "data-zsa-key": key + "-more", "aria-label": key === "p" ? t("Add a proton") : t("Add a neutron"),
-      disabled: !enabled || value >= max}, row, "+");
-    less.addEventListener("click", () => change(-1));
-    more.addEventListener("click", () => change(1));
+    part.less = el("button", {type: "button", class: "zsa-be-stepbtn", "data-zsa-key": kind + "-less", "aria-label": t(text.less)}, row, "−");
+    part.more = el("button", {type: "button", class: "zsa-be-stepbtn", "data-zsa-key": kind + "-more", "aria-label": t(text.more)}, row, "+");
+    part.row = row;
+    hold(part.less, () => change(kind, -1));
+    hold(part.more, () => change(kind, 1));
+    drag(part.ball, kind);
+    ui.parts[kind] = part;
   }
-  function changeNucleus(which, delta) {
-    const target = free.on ? free : st.nucleus;
-    const max = which === "p" ? model.MAX_Z : model.MAX_N;
-    target[which] = Math.max(0, Math.min(max, target[which] + delta));
-    if (!free.on) st.nucleus.result = null;
-    redrawBench();
-    if (!free.on) redrawTask();
-    const p = target.p;
-    const who = p ? Name(p) : t("no element yet");
-    announce(t("{p} protons and {n} neutrons: {who}, mass number {a}.", {p, n: target.n, who, a: p + target.n}));
-  }
-  function boxState(k) { return k === 0 ? t("empty") : k === 1 ? t("1 electron, spin up") : t("2 electrons, opposite spins"); }
-  function tapBox(i) {
-    const v = view();
-    if (!v.editBoxes || i < v.locked) return;
-    v.boxes[i] = (v.boxes[i] + 1) % 3;
-    if (v.diagram) v.diagram.result = null;
-    redrawBench();
-    const sub = model.SUBLEVELS[model.START.findIndex((s, j) => i >= s && i < s + model.SUBLEVELS[j].boxes)];
-    const k = i - model.START[model.SUBLEVELS.indexOf(sub)] + 1;
-    announce(t("{sub} box {k}: {state}. Electrons placed: {e}.", {sub: sub.id, k, state: boxState(v.boxes[i]), e: model.total(v.boxes)}));
-  }
-  function drawDiagram(parent, v) {
-    const wrap = el("div", {class: "zsa-be-diagram", role: "group", "aria-labelledby": "zsa-be-diagram-title"}, parent);
-    el("h3", {id: "zsa-be-diagram-title"}, wrap, t("Orbital filling diagram"));
-    el("p", {class: "zsa-be-small zsa-be-energy"}, wrap, t("Lowest energy on the left. Each box is one orbital; each arrow is one electron."));
+  // The orbital filling diagram as an energy ladder: 1s at the bottom, 4p at the top. Each box is one orbital, a button.
+  function ladder(bench) {
+    const wrap = el("div", {class: "zsa-be-diagram", role: "group", "aria-labelledby": "zsa-be-diagram-title"}, bench);
+    ui.diagram = wrap;
+    el("h2", {id: "zsa-be-diagram-title"}, wrap, t("Orbital filling diagram"));
+    el("p", {class: "zsa-be-energy"}, wrap, t("Higher energy ↑"));
     const rows = el("div", {class: "zsa-be-sublevels"}, wrap);
     model.SUBLEVELS.forEach((s, i) => {
       const group = el("div", {class: "zsa-be-sublevel zsa-be-sublevel--" + s.type}, rows);
+      el("span", {class: "zsa-be-sublabel", "aria-hidden": "true"}, group, s.id);
       const boxes = el("div", {class: "zsa-be-boxes"}, group);
       for (let b = 0; b < s.boxes; b++) {
-        const index = model.START[i] + b, k = v.boxes[index], core = index < v.locked;
-        const node = el("button", {type: "button", class: "zsa-be-box" + (core ? " zsa-be-box--core" : "") + (k ? " zsa-be-box--filled" : ""),
-          "data-zsa-key": "box:" + index, "aria-label": t("{sub} box {k}: {state}", {sub: s.id, k: b + 1, state: boxState(k)}) + (core ? " " + t("(filled in for you)") : ""),
-          disabled: !v.editBoxes || core}, boxes);
-        el("span", {class: "zsa-be-arrows", "aria-hidden": "true"}, node, k === 0 ? "" : k === 1 ? "↑" : "↑↓");
+        const index = model.START[i] + b;
+        const node = el("button", {type: "button", class: "zsa-be-box", "data-zsa-key": "box:" + index}, boxes);
+        el("span", {class: "zsa-be-arrow zsa-be-arrow--up", "aria-hidden": "true"}, node, "↑");
+        el("span", {class: "zsa-be-arrow zsa-be-arrow--down", "aria-hidden": "true"}, node, "↓");
         node.addEventListener("click", () => tapBox(index));
+        ui.boxes.push(node);
       }
-      el("span", {class: "zsa-be-sublabel", "aria-hidden": "true"}, group, s.id);
+      group.addEventListener("pointerenter", () => ui.scene.highlight(i));
+      group.addEventListener("pointerleave", () => ui.scene.highlight(-1));
+      ui.rows.push(group);
     });
-    return wrap;
   }
-  function drawBench() {
-    const bench = $("bench");
-    bench.replaceChildren();
-    const v = view();
-    el("h2", {class: "zsa-be-benchtitle"}, bench, free.on ? t("Free build") : t("Atom builder"));
-    const top = el("div", {class: "zsa-be-top"}, bench);
-    // Nucleus with its buttons
-    const left = el("div", {class: "zsa-be-nucleusbox"}, top);
-    nucleus(left, v.p, v.n);
-    const legend = el("p", {class: "zsa-be-legend"}, left);
-    el("span", {class: "zsa-be-dot zsa-be-dot--p", "aria-hidden": "true"}, legend);
-    el("span", {}, legend, t("Proton"));
-    el("span", {class: "zsa-be-dot zsa-be-dot--n", "aria-hidden": "true"}, legend);
-    el("span", {}, legend, t("Neutron"));
-    const steppers = el("div", {class: "zsa-be-steppers"}, left);
-    stepper(steppers, t("Protons"), v.p, "p", v.nucleus, 0, model.MAX_Z, d => changeNucleus("p", d));
-    stepper(steppers, t("Neutrons"), v.n, "n", v.nucleus, 0, model.MAX_N, d => changeNucleus("n", d));
-    // Element tile and readouts
-    const right = el("div", {class: "zsa-be-readouts"}, top);
-    const e = model.total(v.boxes);
-    const tile = el("div", {class: "zsa-be-tile", "data-zsa-key": "tile"}, right);
-    el("span", {class: "zsa-be-tilez"}, tile, v.p ? String(v.p) : "");
-    el("span", {class: "zsa-be-tilesym"}, tile, v.p ? model.element(v.p).symbol : "?");
-    el("span", {class: "zsa-be-tilename"}, tile, v.p ? Name(v.p) : t("No element yet"));
-    const dl = el("dl", {class: "zsa-be-facts"}, right);
-    const fact = (label, value, key) => { const row = el("div", {}, dl); el("dt", {}, row, label); el("dd", {"data-zsa-key": key}, row, value); };
+  function paint(from) {
+    const v = view(), e = model.total(v.boxes), counts = model.countsOf(v.boxes), mood = free.on ? status(v) : {text: "", mood: "calm"};
+    $("bench").setAttribute("data-mood", mood.mood);
+    $("bench").setAttribute("data-ladder", v.ladder ? "on" : "off");
+    ui.tile.replaceChildren();
+    tile(ui.tile, v.p);
+    ui.facts.replaceChildren();
+    const fact = (label, value, key) => { const row = el("div", {}, ui.facts); el("dt", {}, row, label); el("dd", {"data-zsa-key": key}, row, value); };
+    if (v.p) fact(t("Isotope"), Iso(v.p, v.p + v.n), "isotope");
     fact(t("Atomic number"), String(v.p), "z");
     fact(t("Mass number"), String(v.p + v.n), "mass");
-    fact(t("Electrons"), String(e), "electrons");
-    fact(t("Charge"), chargeText(v.p, e), "charge");
-    if (v.p) fact(t("Isotope"), Iso(v.p, v.p + v.n), "isotope");
-    // The diagram, the configuration and the actions of a build step
-    drawDiagram(bench, v);
-    const out = el("div", {class: "zsa-be-config"}, bench);
-    el("p", {class: "zsa-be-configlabel"}, out, t("Electron configuration"));
-    el("p", {class: "zsa-be-configtext", "data-zsa-key": "config"}, out, e ? model.config(model.countsOf(v.boxes)) : t("No electrons yet."));
-    if (free.on) el("p", {class: "zsa-be-status", "data-zsa-key": "status"}, out, status(v));
-    else if (v.key === "cr") el("p", {class: "zsa-be-status"}, out, t("Chromium's measured ground state: [Ar] 4s¹ 3d⁵."));
-    const s = current();
-    if (!free.on && s && s.build) actions(bench, s, v);
+    // While a challenge is only about the nucleus, there are no electrons to count, so no charge to show.
+    if (v.ladder) fact(t("Charge"), chargeText(v.p, e), "charge");
+    ui.canvas.setAttribute("aria-label", sceneText(v));
+    // The tray
+    ui.empty.hidden = !free.on;
+    ui.tray.hidden = !v.tray;
+    ["p", "n", "e"].forEach(kind => {
+      const part = ui.parts[kind], value = kind === "e" ? e : v[kind], top = kind === "n" ? model.MAX_N : model.MAX_Z;
+      part.box.hidden = !v.tray.includes(kind);
+      part.count.textContent = v.need !== null && kind === "e" ? t("{e} of {z}", {e, z: v.need}) : String(value);
+      // In a challenge the student places every electron, so the electron buttons are for Free build only.
+      const can = kind === "e" ? v.key === "free" : v.nucleus;
+      part.row.hidden = kind === "e" && !can;
+      part.ball.classList.toggle("zsa-be-ball--idle", !(can || (kind === "e" && v.editBoxes)));
+      part.ball.classList.toggle("zsa-be-ball--pulse", kind === "p" && can && !v.p);
+      setDisabled(part.less, part.more, !can || value <= 0);
+      setDisabled(part.more, part.less, !can || value >= top);
+    });
+    // The ladder
+    ui.diagram.hidden = !v.ladder;
+    ui.boxes.forEach((node, index) => {
+      const i = model.START.findIndex((s, j) => index >= s && index < s + model.SUBLEVELS[j].boxes), k = v.boxes[index], core = index < v.locked;
+      node.setAttribute("aria-label", t("{sub} box {k}: {state}", {sub: model.SUBLEVELS[i].id, k: index - model.START[i] + 1, state: boxState(k)}) + (core ? " " + t("(filled in for you)") : ""));
+      node.setAttribute("data-electrons", String(k));
+      node.classList.toggle("zsa-be-box--core", core);
+      const off = !v.editBoxes || core;
+      if (node.disabled !== off) node.disabled = off;
+    });
+    const wrong = v.diagram && v.diagram.result && !v.diagram.result.ok ? v.diagram.result.sub : mood.sub;
+    ui.rows.forEach((row, i) => row.classList.toggle("zsa-be-sublevel--off", !!wrong && model.SUBLEVELS[i].id === wrong));
+    // The configuration, one color for each kind of sublevel
+    ui.config.replaceChildren();
+    if (!e) ui.config.textContent = t("No electrons yet.");
+    model.SUBLEVELS.filter((s, i) => counts[i]).forEach((s, i) => {
+      if (i) ui.config.append(" ");
+      el("span", {class: "zsa-be-term zsa-be-term--" + s.type}, ui.config, s.id + model.sup(counts[model.SUBLEVELS.indexOf(s)]));
+    });
+    ui.config.parentElement.hidden = !v.ladder;
+    ui.status.hidden = !free.on;
+    ui.status.textContent = mood.text;
+    ui.scene.setMood(mood.mood);
+    ui.scene.set({p: v.p, n: v.n, boxes: v.boxes, sublevels: model.SUBLEVELS, start: model.START}, from);
+    drawCollection();
   }
-  // Check, Clear and Show me for the nucleus and the diagrams, right under the controls.
-  function actions(parent, s, v) {
-    const box = el("div", {class: "zsa-be-actions"}, parent);
+  // A button that turns off while it has focus hands the focus to its partner.
+  function setDisabled(node, partner, off) {
+    const had = off && document.activeElement === node;
+    node.disabled = off;
+    if (had && !partner.disabled) partner.focus();
+  }
+
+  // ---- Changing the atom ----
+  function change(kind, delta, from) {
+    const v = view();
+    if (kind === "e") {
+      if (v.key !== "free") return;
+      free.boxes = delta > 0 ? model.addElectron(free.boxes, free.p) : model.removeElectron(free.boxes, free.p);
+    } else {
+      if (!v.nucleus) return;
+      const target = free.on ? free : st.nucleus;
+      target[kind] = Math.max(0, Math.min(kind === "p" ? model.MAX_Z : model.MAX_N, target[kind] + delta));
+      if (!free.on) st.nucleus.result = null;
+    }
+    changed(from);
+    const now = view();
+    if (free.on) announce(sceneText(now) + " " + ui.status.textContent);
+    else announce(t("{p} protons and {n} neutrons: {who}, mass number {a}.", {p: now.p, n: now.n, who: now.p ? Name(now.p) : t("no element yet"), a: now.p + now.n}));
+  }
+  // After any change: collect a finished element, then redraw.
+  function changed(from) {
+    let built = false;
+    if (free.on) {
+      const whole = free.p > 0 && model.total(free.boxes) === free.p && model.isGround(free.boxes, free.p);
+      built = whole && !free.built.has(free.p);
+      if (built) { free.built.add(free.p); free.fresh = free.p; } else if (!whole || free.fresh !== free.p) free.fresh = 0;
+    }
+    paint(from);
+    if (built) ui.scene.burst();
+    if (!free.on) drawActions();
+  }
+  function boxState(k) { return k === 0 ? t("empty") : k === 1 ? t("1 electron, spin up") : t("2 electrons, opposite spins"); }
+  function tapBox(i) { const v = view(); setBox(v, i, (v.boxes[i] + 1) % 3); }
+  function setBox(v, i, value) {
+    if (!v.editBoxes || i < v.locked) return;
+    const more = value > v.boxes[i];
+    if (more && model.total(v.boxes) >= model.MAX_Z) return;
+    v.boxes[i] = value;
+    if (v.diagram) v.diagram.result = null;
+    changed();
+    const sub = model.SUBLEVELS[model.START.findIndex((s, j) => i >= s && i < s + model.SUBLEVELS[j].boxes)];
+    const k = i - model.START[model.SUBLEVELS.indexOf(sub)] + 1;
+    announce(t("{sub} box {k}: {state}. Electrons placed: {e}.", {sub: sub.id, k, state: boxState(value), e: model.total(v.boxes)}) + (free.on ? " " + ui.status.textContent : ""));
+  }
+  // Holding a − or + button down keeps going, so a big atom does not take a hundred taps.
+  function hold(node, action) {
+    let timer = 0, repeated = false;
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const again = () => { if (node.disabled) { stop(); return; } repeated = true; action(); timer = setTimeout(again, 110); };
+    node.addEventListener("pointerdown", event => { if (event.button) return; repeated = false; stop(); timer = setTimeout(again, 450); });
+    ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(type => node.addEventListener(type, stop));
+    node.addEventListener("contextmenu", event => { if (timer || repeated) event.preventDefault(); });
+    // The click that ends a hold adds nothing more; a click from the keyboard (detail 0) always counts.
+    node.addEventListener("click", event => { const held = repeated && event.detail > 0; repeated = false; if (!held) action(); });
+  }
+  // Drag a ball from the tray: protons and neutrons go anywhere on the atom; an electron goes in a box, or in Free build
+  // anywhere on the atom, where it finds its own box. A tap adds one too. The − and + buttons do the same without a drag.
+  function drag(ball, kind) {
+    let start = null, ghost = null, over = null;
+    const boxAt = (x, y) => { const node = document.elementFromPoint(x, y), box = node && node.closest(".zsa-be-box"); return box && !box.disabled ? box : null; };
+    const inside = (x, y) => { const r = ui.atom.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+    const mark = node => { if (over === node) return; if (over) over.classList.remove("zsa-be-over"); over = node; if (over) over.classList.add("zsa-be-over"); };
+    const end = () => { if (ghost) ghost.remove(); mark(null); start = ghost = null; };
+    ball.addEventListener("pointerdown", event => {
+      if (event.button || ball.classList.contains("zsa-be-ball--idle")) return;
+      event.preventDefault();
+      start = {x: event.clientX, y: event.clientY};
+      ball.setPointerCapture(event.pointerId);
+    });
+    ball.addEventListener("pointermove", event => {
+      if (!start) return;
+      if (!ghost && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 6) return;
+      if (!ghost) { ghost = ball.cloneNode(true); ghost.removeAttribute("data-zsa-key"); ghost.classList.add("zsa-be-ghost"); root.append(ghost); }
+      ghost.style.setProperty("transform", "translate(" + (event.clientX - 28) + "px," + (event.clientY - 28) + "px)");
+      const box = kind === "e" ? boxAt(event.clientX, event.clientY) : null;
+      mark(box || (inside(event.clientX, event.clientY) && (kind !== "e" || free.on) ? ui.atom : null));
+    });
+    ball.addEventListener("pointercancel", end);
+    ball.addEventListener("pointerup", event => {
+      if (!start) return;
+      const dragged = !!ghost, point = {x: event.clientX, y: event.clientY};
+      end();
+      const box = dragged && kind === "e" ? boxAt(point.x, point.y) : null;
+      if (box) {
+        const i = ui.boxes.indexOf(box), v = view();
+        if (v.boxes[i] < 2) setBox(v, i, v.boxes[i] + 1);
+        return;
+      }
+      if (kind === "e" && !free.on) {
+        if (!dragged) { announce(t("Tap a box to place an electron.")); ui.diagram.classList.remove("zsa-be-hint"); void ui.diagram.offsetWidth; ui.diagram.classList.add("zsa-be-hint"); }
+        return;
+      }
+      if (!dragged) change(kind, 1); else if (inside(point.x, point.y)) change(kind, 1, point);
+    });
+  }
+
+  // ---- The collection: the first 36 elements of the periodic table, lit up as they are built ----
+  // Group and period of an element; the ten 3d elements sit in their own strip on a phone.
+  function spot(z) {
+    if (z <= 2) return [z === 1 ? 1 : 18, 1];
+    if (z <= 18) { const k = (z - 3) % 8; return [k < 2 ? k + 1 : k + 11, z <= 10 ? 2 : 3]; }
+    return [z - 18, 4];
+  }
+  function drawCollection() {
+    const box = $("collection");
+    box.hidden = !free.on;
+    if (!free.on) return;
+    if (!ui.tiles) {
+      box.replaceChildren();
+      const head = el("div", {class: "zsa-be-collectionhead"}, box);
+      el("h2", {id: "zsa-be-collection-title"}, head, t("Your elements"));
+      ui.count = el("p", {class: "zsa-be-collectioncount", "data-zsa-key": "built"}, head);
+      el("p", {class: "zsa-be-small"}, box, t("Build a neutral atom to light up its tile. Tap a tile to start with its nucleus."));
+      const grid = el("ul", {class: "zsa-be-table36"}, box);
+      ui.tiles = model.ELEMENTS.map(e => {
+        const [group, period] = spot(e.z), li = el("li", {class: e.z > 20 && e.z < 31 ? "zsa-be-cell zsa-be-cell--d" : "zsa-be-cell"}, grid);
+        li.style.setProperty("--group", String(group));
+        li.style.setProperty("--period", String(period));
+        li.style.setProperty("--narrow", String(group < 3 ? group : group > 12 ? group - 8 : group - 2));
+        const node = el("button", {type: "button", class: "zsa-be-el", "data-zsa-key": "el:" + e.z}, li);
+        el("span", {class: "zsa-be-elz"}, node, String(e.z));
+        node.append(" ");
+        el("span", {class: "zsa-be-elsym"}, node, e.symbol);
+        node.append(" ");
+        el("span", {class: "zsa-sr-only"}, node, Name(e.z));
+        node.addEventListener("click", () => {
+          free.p = e.z; free.n = e.mass - e.z; free.boxes = new Array(model.BOXES).fill(0);
+          changed();
+          announce(ui.status.textContent);
+          $("bench").scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"});
+        });
+        return node;
+      });
+    }
+    ui.count.textContent = t("{n} of {total} built", {n: free.built.size, total: model.MAX_Z});
+    ui.tiles.forEach((node, i) => {
+      const z = i + 1, built = free.built.has(z);
+      node.classList.toggle("zsa-be-el--built", built);
+      if (z === free.p) node.setAttribute("aria-current", "true"); else node.removeAttribute("aria-current");
+      node.lastChild.textContent = Name(z) + (built ? " " + t("(built)") : "");
+    });
+  }
+
+  // ---- Check, Clear and Show me for the nucleus and the diagrams, then the stars and Next ----
+  function drawActions() {
+    const box = $("actions"), s = current();
+    const active = document.activeElement, key = active && box.contains(active) ? active.getAttribute("data-zsa-key") : null;
+    box.replaceChildren();
+    box.hidden = free.on || !s || !(s.build || st.won);
+    if (box.hidden) return;
+    if (st.won) { win(box, s); return; }
+    const row = el("div", {class: "zsa-be-row"}, box);
     if (s.build === "nucleus") {
       const a = st.nucleus;
-      const row = el("div", {class: "zsa-be-row"}, box);
       button(t("Check the nucleus"), "check", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "check-nucleus"}, row, checkNucleus);
-      if (a.result) feedback(box, a.result.ok, nucleusFeedback(a.result.key), "zsa-be-fb-nucleus");
+      if (a.result) feedback(box, false, nucleusFeedback(a.result.key), "zsa-be-fb-nucleus");
       if (a.tries >= 2) el("p", {class: "zsa-be-work"}, box, nucleusWork());
-      return;
+    } else {
+      const d = st.diagrams[s.atom], a = atomOf(s.atom);
+      button(t("Check the diagram"), "check", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "check-diagram"}, row, checkDiagram);
+      button(t("Clear the diagram"), "clear", {"data-zsa-key": "clear-diagram"}, row, () => {
+        d.boxes = startBoxes(s.atom); d.result = null;
+        changed();
+        announce(t("Diagram cleared."));
+      });
+      if (d.tries >= 2) button(t("Show me the diagram"), "eye", {"data-zsa-key": "show-diagram"}, row, () => {
+        d.boxes = model.diagramOf(model.ground(a.z)); d.shown = true;
+        checkDiagram();
+      });
+      if (d.result) feedback(box, false, diagramFeedback(s.atom, d.result), "zsa-be-fb-diagram");
     }
-    const d = v.diagram, a = atomOf(s.atom);
-    el("p", {class: "zsa-be-next", "data-zsa-key": "placed"}, box, t("Electrons placed: {e} of {z}", {e: model.total(d.boxes), z: a.z}));
-    const row = el("div", {class: "zsa-be-row"}, box);
-    button(t("Check the diagram"), "check", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "check-diagram"}, row, checkDiagram);
-    button(t("Clear the diagram"), "clear", {"data-zsa-key": "clear-diagram"}, row, () => {
-      d.boxes = startBoxes(s.atom); d.result = null;
-      redrawBench();
-      announce(t("Diagram cleared."));
-      const target = $("bench").querySelector('[data-zsa-key="clear-diagram"]'); if (target) target.focus();
-    });
-    if (d.tries >= 2) button(t("Show me the diagram"), "eye", {"data-zsa-key": "show-diagram"}, row, () => {
-      d.boxes = model.diagramOf(model.ground(a.z)); d.shown = true;
-      checkDiagram();
-    });
-    if (d.result) feedback(box, d.result.ok, diagramFeedback(s.atom, d.result), "zsa-be-fb-diagram");
-  }
-  // Redraw the bench without losing the student's place: focus goes back to the same control if it still exists.
-  function redrawBench() {
-    const active = document.activeElement, bench = $("bench");
-    const key = active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null;
-    drawBench();
-    if (!key) return;
-    let found = bench.querySelector('[data-zsa-key="' + key + '"]');
-    // A stepper button that just became disabled (at 0 or the top): keep focus on its partner.
-    const partner = key.endsWith("-less") ? key.replace(/-less$/, "-more") : key.replace(/-more$/, "-less");
-    if (found && found.disabled) found = bench.querySelector('[data-zsa-key="' + partner + '"]');
-    if (found && !found.disabled) found.focus();
-  }
-  function redrawTask() {
-    const active = document.activeElement, task = $("task");
-    const key = active && task.contains(active) ? active.getAttribute("data-zsa-key") : null;
-    drawTask();
-    if (!key) return;
-    const found = task.querySelector('[data-zsa-key="' + key + '"]');
+    const found = key && box.querySelector('[data-zsa-key="' + key + '"]');
     if (found) found.focus();
+  }
+  // The end of a step: stars, why the answer is right, and Next.
+  function win(box, s) {
+    const stars = st.stars[st.done], row = el("div", {class: "zsa-be-win"}, box);
+    const line = el("p", {class: "zsa-be-stars", "data-zsa-key": "stars"}, row);
+    for (let i = 0; i < 3; i++) icon("star", line).classList.add(i < stars ? "zsa-be-star--on" : "zsa-be-star--off");
+    el("span", {class: "zsa-sr-only"}, line, t("{n} of {total} stars", {n: stars, total: 3}));
+    if (streak() > 1) el("p", {class: "zsa-be-streak", "data-zsa-key": "streak"}, row, t("{n} in a row!", {n: streak()}));
+    feedback(box, true, winText(s), "zsa-be-fb-" + (s.build || s.id));
+    button(st.done + 1 < STEPS.length ? t("Next") : t("See your results"), "next", {class: "zsa-btn zsa-btn--primary zsa-be-nextbtn", "data-zsa-key": "next"}, el("div", {class: "zsa-be-row"}, box), next);
+  }
+  const winText = s => s.build === "nucleus" ? nucleusFeedback("right") : s.build ? diagramFeedback(s.atom, {key: "right"}) : checkFeedback(s.id, st.answers[s.id].value);
+  // A right answer: 3 stars on the first try, 2 on the second, 1 after that or after Show me.
+  function award(tries, shown) {
+    st.won = true;
+    st.stars[st.done] = shown ? 1 : Math.max(1, 3 - tries);
+    render();
+    ui.scene.burst();
+    announce(t("Correct.") + " " + winText(current()) + " " + t("{n} of {total} stars", {n: st.stars[st.done], total: 3}));
+    const target = $("actions").querySelector('[data-zsa-key="next"]');
+    target.focus({preventScroll: true});
+    $("actions").scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"});
+  }
+  function next() {
+    st.won = false;
+    st.done += 1;
+    render();
+    $("task-title").focus({preventScroll: true});
+    const box = $("task").getBoundingClientRect();
+    if (box.top < 0 || box.top > innerHeight / 2) $("task").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
   }
 
   // ---- The build checks ----
@@ -385,29 +589,20 @@
     else if (a.n === target.mass) key = "mass";
     else key = "neutrons";
     a.result = {ok: key === "right", key};
-    if (!a.result.ok && key !== "none") a.tries += 1;
-    finishBuild(a.result, nucleusFeedback(key), "check-nucleus");
+    if (a.result.ok) { award(a.tries, false); return; }
+    if (key !== "none") a.tries += 1;
+    drawActions();
+    announce(nucleusFeedback(key));
   }
   function checkDiagram() {
     const s = current(), d = st.diagrams[s.atom], a = atomOf(s.atom);
     const c = model.check(d.boxes, a.z);
-    if (!c.ok && model.total(d.boxes) === model.PREFILL[s.atom]) d.result = {ok: false, key: "none"};
-    else { d.result = c.ok ? {ok: true, key: "right"} : c; if (!c.ok) d.tries += 1; }
-    finishBuild(d.result, diagramFeedback(s.atom, d.result), "check-diagram");
-  }
-  function finishBuild(result, text, key) {
-    const before = phase();
-    if (result.ok) st.done += 1;
-    render();
-    if (result.ok) {
-      const next = current();
-      announce(text + (next && next.phase !== before ? " " + t("Go on to {part}.", {part: phaseName(next.phase)}) : ""));
-      focusNext(next && next.phase !== before);
-    } else {
-      announce(text);
-      const target = $("bench").querySelector('[data-zsa-key="' + key + '"]');
-      if (target) target.focus();
-    }
+    if (c.ok) { d.result = {ok: true, key: "right"}; award(d.tries, d.shown); return; }
+    if (model.total(d.boxes) === model.PREFILL[s.atom]) d.result = {ok: false, key: "none"};
+    else { d.result = c; d.tries += 1; }
+    paint();
+    drawActions();
+    announce(diagramFeedback(s.atom, d.result));
   }
   function nucleusFeedback(key) {
     const a = run.first, v = {Iso: Iso(a.z, a.mass), iso: iso(a.z, a.mass), X: Name(a.z), x: name(a.z), z: a.z, mass: a.mass, n: a.neutrons};
@@ -527,52 +722,28 @@
     return t("Work it through: in [Ar] 4s¹ 3d⁵ every 3d box has one electron. A half-filled d sublevel is extra stable, and 4s and 3d are close in energy, so one 4s electron moves up.");
   }
   function choiceSet(parent, id) {
-    const answer = st.answers[id];
+    const answer = st.answers[id], locked = st.won, right = id === "unpaired" ? String(slots(id).u) : "right";
     const set = el("fieldset", {class: "zsa-be-choices" + (id === "unpaired" ? " zsa-be-choices--row" : "")}, parent);
     el("legend", {}, set, legend(id));
-    const locked = ok(answer);
     choices(id).forEach(([value, label]) => {
-      const lab = el("label", {class: "zsa-be-choice"}, set);
+      const lab = el("label", {class: "zsa-be-choice" + (locked && value === right ? " zsa-be-choice--right" : "")}, set);
       const input = el("input", {type: "radio", name: "zsa-be-" + id, value, "data-zsa-key": id + ":" + value}, lab);
       input.checked = answer.value === value;
       if (locked) input.disabled = true;
       input.addEventListener("change", () => { answer.value = value; });
       el("span", {}, lab, label);
     });
-    const row = el("div", {class: "zsa-be-row", hidden: locked}, parent);
+    if (locked) return;
+    const row = el("div", {class: "zsa-be-row"}, parent);
     button(t("Check"), "check", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "check-" + id}, row, () => {
-      const right = id === "unpaired" ? String(slots(id).u) : "right";
       if (!answer.value) answer.result = {ok: false, key: "none"};
-      else { answer.result = {ok: answer.value === right, key: answer.value}; if (!answer.result.ok) answer.tries += 1; }
-      answered(id, answer.result);
+      else { answer.result = {ok: answer.value === right, key: answer.value}; if (answer.result.ok) { award(answer.tries, false); return; } answer.tries += 1; }
+      drawTask();
+      announce(checkFeedback(id, answer.result.key));
+      $("task").querySelector('[data-zsa-key="check-' + id + '"]').focus();
     });
     if (answer.result) feedback(parent, answer.result.ok, checkFeedback(id, answer.result.key), "zsa-be-fb-" + id);
-    if (!locked && answer.tries >= 2) el("p", {class: "zsa-be-work"}, parent, workText(id));
-  }
-  // After a Check: a right answer finishes the step; a wrong one stays, with focus back on Check.
-  function answered(id, result) {
-    const before = phase();
-    if (result.ok) st.done += 1;
-    render();
-    if (result.ok) {
-      const next = current();
-      announce(checkFeedback(id, result.key) + (next && next.phase !== before ? " " + t("Go on to {part}.", {part: phaseName(next.phase)}) : ""));
-      focusNext(next && next.phase !== before);
-    } else {
-      announce(checkFeedback(id, result.key));
-      const target = $("task").querySelector('[data-zsa-key="check-' + id + '"]');
-      if (target) target.focus();
-    }
-  }
-  // After a step: the next check's first choice, the bench control of a build step, or the task title on a new part.
-  function focusNext(newPart) {
-    if (newPart) { $("task-title").focus(); return; }
-    const s = current();
-    const target = finished() ? $("task").querySelector('[data-zsa-key="copy"]')
-      : s.build === "nucleus" ? $("bench").querySelector('[data-zsa-key="p-more"]')
-        : s.build === "diagram" ? $("bench").querySelector(".zsa-be-box:not([disabled])")
-          : $("task").querySelector(".zsa-be-current input");
-    if (target) target.focus(); else $("task-title").focus();
+    if (answer.tries >= 2) el("p", {class: "zsa-be-work"}, parent, workText(id));
   }
   function feedback(parent, good, text, id) {
     const p = el("p", {class: "zsa-be-feedback zsa-be-feedback--" + (good ? "good" : "retry"), id}, parent);
@@ -582,36 +753,33 @@
     return p;
   }
 
-  // ---- The task card ----
+  // ---- The challenge card: one step at a time ----
   function drawTask() {
     const task = $("task");
     task.replaceChildren();
-    layoutOrder();
-    if (free.on) { freeCard(task); return; }
-    const n = phase();
-    el("p", {class: "zsa-be-eyebrow"}, task, t("Part {n} of 4", {n}));
-    el("h2", {id: "zsa-be-task-title", tabindex: "-1"}, task, phaseName(n));
-    intro(task, n);
-    // The steps already done in this part stay in view: checks locked with their feedback, builds as one line.
-    STEPS.slice(0, st.done).forEach(s => {
-      if (s.phase !== n) return;
-      if (s.check) choiceSet(task, s.id);
-      else feedback(task, true, s.build === "nucleus" ? nucleusFeedback("right") : diagramFeedback(s.atom, {key: "right"}), null);
-    });
+    task.hidden = free.on;
+    if (free.on) return;
     if (finished()) { report(task); return; }
-    const s = current();
-    if (s.check) { const wrap = el("div", {class: "zsa-be-current"}, task); choiceSet(wrap, s.id); return; }
-    const wrap = el("div", {class: "zsa-be-current"}, task);
-    if (s.build === "nucleus") {
-      const a = run.first;
-      el("p", {class: "zsa-be-next"}, wrap, t("Build the nucleus of a {x} atom: {iso}.", {x: name(a.z), iso: iso(a.z, a.mass)}));
-      el("p", {class: "zsa-be-small"}, wrap, t("Use the Protons and Neutrons buttons on the bench. The element tile names the element as soon as the number of protons is right. The number after the name is the mass number: protons plus neutrons."));
-      return;
+    const n = phase(), s = current();
+    const head = el("div", {class: "zsa-be-cardhead"}, task);
+    el("p", {class: "zsa-be-eyebrow"}, head, t("Part {n} of 4", {n}));
+    const score = el("p", {class: "zsa-be-score", "data-zsa-key": "score"}, head);
+    icon("star", score).classList.add("zsa-be-star--on");
+    el("span", {"aria-hidden": "true"}, score, String(totalStars()));
+    el("span", {class: "zsa-sr-only"}, score, t("Stars: {n}", {n: totalStars()}));
+    el("h2", {id: "zsa-be-task-title", tabindex: "-1"}, task, phaseName(n));
+    if (s.check) choiceSet(task, s.id);
+    else {
+      const a = atomOf(s.atom);
+      el("p", {class: "zsa-be-goal"}, task, s.build === "nucleus" ? t("Build the nucleus of a {x} atom: {iso}.", {x: name(a.z), iso: iso(a.z, a.mass)})
+        : t("Fill the orbital filling diagram for {x}: {z} electrons.", {x: name(a.z), z: a.z}));
+      if (s.build === "nucleus") el("p", {class: "zsa-be-small"}, task, t("Drag the particles in, or use + and −."));
+      else if (model.PREFILL[s.atom]) el("p", {class: "zsa-be-small"}, task, t("The first {k} electrons, the same as in {core}, are filled in for you in the gray boxes.", {k: model.PREFILL[s.atom], core: name(model.PREFILL[s.atom])}));
+      else el("p", {class: "zsa-be-small"}, task, t("Tap a box to add an electron. Tap it again to pair it, and once more to empty it."));
     }
-    const a = atomOf(s.atom);
-    el("p", {class: "zsa-be-next"}, wrap, t("Fill the orbital filling diagram for {x}: {z} electrons.", {x: name(a.z), z: a.z}));
-    if (model.PREFILL[s.atom]) el("p", {class: "zsa-be-small"}, wrap, t("The first {k} electrons, the same as in {core}, are filled in for you in the gray boxes.", {k: model.PREFILL[s.atom], core: name(model.CORES.find(c => c[1] === model.PREFILL[s.atom])[1])}));
-    el("p", {class: "zsa-be-small"}, wrap, t("Tap a box to add an electron. Tap it again to add a second electron with the opposite spin, and a third time to empty it. Then check the diagram."));
+    const help = el("details", {class: "zsa-be-help"}, task);
+    el("summary", {}, help, t("Need a hint?"));
+    intro(help, n);
   }
   function intro(task, n) {
     if (n === 1) {
@@ -628,27 +796,15 @@
       el("p", {}, task, t("Noble gas notation starts with the noble gas just before the element, in brackets, then the electrons after it. A few atoms do not follow the filling order."));
     }
   }
-  function freeCard(task) {
-    el("p", {class: "zsa-be-eyebrow"}, task, t("Free build"));
-    el("h2", {id: "zsa-be-task-title", tabindex: "-1"}, task, t("Build any atom"));
-    el("p", {}, task, t("Add protons and neutrons with the buttons, and tap the boxes to add electrons. The bench shows the element, its mass number, its charge and its electron configuration."));
-    const tries = el("ul", {class: "zsa-be-rules"}, task);
-    el("li", {}, tries, t("Add one proton at a time and watch the element change."));
-    el("li", {}, tries, t("Keep the protons and change the neutrons: the element stays the same, and you make its isotopes."));
-    el("li", {}, tries, t("Give the atom more or fewer electrons than protons to make an ion."));
-    el("li", {}, tries, t("Build chromium (24) or copper (29) by the filling order, then try their measured ground states."));
-    const row = el("div", {class: "zsa-be-row"}, task);
-    button(t("Clear the atom"), "clear", {"data-zsa-key": "free-clear"}, row, () => {
-      free.p = 0; free.n = 0; free.boxes = new Array(model.BOXES).fill(0);
-      drawBench();
-      announce(t("The atom is cleared."));
-    });
-    button(t("Back to the lab"), "back", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "free-back"}, row, () => toggleFree(false));
-  }
   // When every step is done: the results table, the report frames, Copy my data and Try a new run.
   function report(task) {
+    const top = el("div", {class: "zsa-be-trophy"}, task);
+    el("p", {class: "zsa-be-eyebrow"}, top, t("All challenges done"));
+    el("h2", {id: "zsa-be-task-title", tabindex: "-1"}, top, t("You built three atoms!"));
+    const tiles = el("div", {class: "zsa-be-trophies"}, top);
+    ["first", "second", "third"].forEach(key => tile(tiles, run[key].z));
+    el("p", {class: "zsa-be-trophystars", "data-zsa-key": "stars-total"}, top, t("{n} of {total} stars", {n: totalStars(), total: STEPS.length * 3}));
     const done = el("div", {class: "zsa-be-done"}, task);
-    el("h3", {}, done, t("Your results"));
     const wrap = el("div", {class: "zsa-be-tablewrap", tabindex: "0", role: "region", "aria-label": t("Your results")}, done);
     const table = el("table", {class: "zsa-be-table"}, wrap);
     el("caption", {}, table, t("Your results"));
@@ -674,9 +830,9 @@
     const more = el("div", {class: "zsa-be-row"}, done);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
       startNew();
-      $("bench").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
+      $("task").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
     });
-    button(t("Free build"), "atom", {"data-zsa-key": "free-end"}, more, () => toggleFree(true));
+    button(t("Free build"), null, {"data-zsa-key": "free-end"}, more, () => setMode(true));
   }
   function dataRows() {
     const blank = kit.blank, a = st.answers, f = run.first, s2 = run.second, s3 = run.third;
@@ -694,13 +850,16 @@
   }
 
   // ---- Whole page ----
-  // On a phone, the choice checks put the task above the bench; the build steps keep the bench first.
-  function layoutOrder() { const s = current(); root.querySelector(".zsa-be-layout").classList.toggle("zsa-be-layout--task-first", free.on || finished() || !!(s && s.check)); }
-  function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(); drawTask(); }
+  function render() {
+    root.classList.toggle("zsa-be--free", free.on);
+    root.classList.toggle("zsa-be--done", !free.on && finished());
+    drawModes(); drawBar(); drawTrack(); drawTask(); paint(); drawActions();
+  }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);
     setBackLink();
+    buildBench();
     render();
     kit.relink(root, i18n, ["zsa-be-back"]);
     // The Lab check (labcheck.js) builds its text once, so it rebuilds itself in the new language.
@@ -717,12 +876,16 @@
   function labSetup() {
     free.on = false;
     if (seed !== CHECK_SEED) useSeed(CHECK_SEED);
+    showSeed();
     render();
   }
   root.addEventListener("zsa-be:request-lab", e => e.detail.receive({model, setup: labSetup, seed: CHECK_SEED}));
 
   const pinned = model.normalizeSeed(params.get("seed"));
+  // A link with a run number, a Lab check link and ?mode=challenges open the challenges; everything else is Free build.
+  free.on = !checking && params.get("mode") !== "challenges" && (pinned === null || params.get("mode") === "free");
   useSeed(checking ? CHECK_SEED : pinned === null ? kit.freshSeed() : pinned);
   setBackLink();
+  buildBench();
   render();
 }());
