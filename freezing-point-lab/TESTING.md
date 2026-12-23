@@ -1,6 +1,6 @@
 # Freezing Point Depression Lab: testing
 
-Version: 1.0.1
+Version: 1.0.2
 
 Run from the repository root: `node --test tests/unit/freezing-point-lab.test.js` and `npx playwright test tests/e2e/freezing-point-lab.spec.js`.
 

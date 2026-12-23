@@ -1,6 +1,8 @@
 # Freezing Point Depression Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry Unit 7 virtual lab for Characteristics of Solutions: "What makes a mixture a solution?" (NGSS HS-PS1-3). It fills the colligative properties gap in the Unit 7 labs (the district guide's Stage 3 freezing point lab): compare the freezing point of water with dissolved sugar and dissolved salt, and connect the drop to the number of dissolved particles. No Chemistry lesson covers colligative properties yet, so step 1 has a short background section. Four test tubes each hold 20.0 g of water; three also hold the same number of moles of sucrose, sodium chloride or calcium chloride. Students cool each tube in an ice and salt bath, read its freezing point from the cooling curve, find each drop from their own water reading, count the dissolved particles per formula unit, compare each drop with sugar's, choose a conclusion and answer four reflection questions. English and Mexican Spanish. No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
