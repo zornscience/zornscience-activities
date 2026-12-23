@@ -248,6 +248,40 @@ for (const [lab, from, to, setup, live] of generic) {
   });
 }
 
+// Free Energy Lab: dragging the thermometer sets the chamber temperature, the same as the slider.
+test("free-energy-lab: drag the thermometer to set the temperature", async ({page}) => {
+  const problems = await load(page, url("free-energy-lab"));
+  const temp = () => page.locator("#phase-temperature").inputValue().then(Number);
+  const start = await temp();
+  const a = await center(page, ".zsa-fe-knob");
+  const box = await page.locator("#phase-chamber").boundingBox();
+  await drag(page, a, {x: a.x, y: box.y + box.height * 0.1}, 0);
+  await page.waitForTimeout(300);
+  const hot = await temp();
+  expect(hot).toBeGreaterThan(start + 40);
+  const b = await center(page, ".zsa-fe-knob");
+  await drag(page, b, {x: b.x, y: box.y + box.height * 0.8}, 0);
+  await page.waitForTimeout(300);
+  expect(await temp()).toBeLessThan(hot - 40);
+  expect(problems).toEqual([]);
+});
+
+test.describe("free-energy-lab: thermometer with a finger", () => {
+  test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+  test("a touch drag on the thermometer sets the temperature and does not scroll the page", async ({page}) => {
+    const problems = await load(page, url("free-energy-lab"));
+    await page.locator("#phase-chamber").evaluate(e => e.scrollIntoView({block: "center"}));
+    const start = Number(await page.locator("#phase-temperature").inputValue());
+    const y0 = await page.evaluate(() => window.scrollY);
+    const a = await center(page, ".zsa-fe-knob");
+    const box = await page.locator("#phase-chamber").boundingBox();
+    await touchDrag(page, a, {x: a.x, y: box.y + box.height * 0.1});
+    await page.waitForTimeout(300);
+    expect(Number(await page.locator("#phase-temperature").inputValue())).toBeGreaterThan(start + 40);
+    expect(await page.evaluate(() => window.scrollY)).toBe(y0);
+    expect(problems).toEqual([]);
+  });
+});
 // Ion Ratio Lab: dragging a metal atom onto a nonmetal atom moves one electron, as tapping the two atoms in turn does.
 test("ion-ratio-lab: drag a metal atom onto a nonmetal atom", async ({page}) => {
   const problems = await load(page, url("ion-ratio-lab"));
