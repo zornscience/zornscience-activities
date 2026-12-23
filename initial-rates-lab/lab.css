@@ -94,3 +94,26 @@ body:has(.zsa-ir) {background:#eef2f5;}
   .zsa-ir-barside {margin-left:0;}
   .zsa-ir-pill {display:block; width:max-content; margin:2px 0 0;}
 }
+
+/* 1.1.0 teen look: dark evidence readout, tile answers, chunky buttons. */
+.zsa-ir-bench {background:radial-gradient(120% 100% at 0% 0%,#1d3a7a 0%,#0d1733 75%); border-color:#2c447e; color:#eaf1ff; box-shadow:0 10px 28px rgba(10,17,40,.28);}
+.zsa-ir-bench h2, .zsa-ir-bench .zsa-ir-note {color:#fff;}
+.zsa-ir-bench .zsa-ir-tablewrap {background:#101d3d; border-color:#3b5694;}
+.zsa-ir-bench .zsa-ir-table caption {color:#8fd0ff;}
+.zsa-ir-bench .zsa-ir-table th, .zsa-ir-bench .zsa-ir-table td {border-top-color:#2c447e; color:#eaf1ff;}
+.zsa-ir-bench .zsa-ir-table thead th {background:#1a2a55; color:#c9d8f7;}
+.zsa-ir-bench .zsa-ir-table td.zsa-ir-num {font-weight:650; text-shadow:0 0 12px rgba(56,189,248,.35);}
+.zsa-ir-bench .zsa-ir-table td.zsa-ir-held {background:#0f3a46; box-shadow:inset 3px 0 0 #3ddc97;}
+.zsa-ir-bench .zsa-ir-table tr.zsa-ir-new th, .zsa-ir-bench .zsa-ir-table tr.zsa-ir-new td {border-top-color:#3ddc97;}
+.zsa-ir-bench .zsa-ir-pill {background:#0b2b2e; border-color:#3ddc97; color:#9bf0c8;}
+.zsa-ir-bench .zsa-ir-laws {background:#16264d; border-color:#3b5694; color:#fff;}
+.zsa-ir-choices {border:0; padding:0; margin:14px 0;}
+.zsa-ir-choices legend {padding:0 0 8px;}
+.zsa-ir-choice {border:2px solid var(--ir-line); border-radius:14px; padding:10px 12px; margin:0 0 8px; box-shadow:0 3px 0 rgba(11,42,91,.12); transition:transform .12s, border-color .12s;}
+.zsa-ir-choice:hover {transform:translateY(-1px); border-color:var(--ir-teal);}
+.zsa-ir-choice:has(input:checked) {border-color:var(--ir-teal); background:#e8f7f6;}
+.zsa-ir-choice:has(input:disabled):hover {transform:none; border-color:var(--ir-line);}
+.zsa-ir-taskcard .zsa-btn:not([hidden]) {border-radius:14px; min-height:48px;}
+.zsa-ir-feedback--good {animation:zsa-ir-pop .4s ease;}
+@keyframes zsa-ir-pop {40% {transform:scale(1.03);}}
+@media (prefers-reduced-motion:reduce) {.zsa-ir-choice {transition:none;} .zsa-ir-feedback--good {animation:none;}}
