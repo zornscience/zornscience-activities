@@ -1,6 +1,6 @@
 # Chemical Bonding Lab checks
 
-Version: 1.3.3
+Version: 1.3.4
 
 Run `npx playwright test tests/e2e/chemical-bonding-lab.spec.js tests/e2e/chemical-bonding-labcheck.spec.js` and `node --test tests/unit/static.test.js tests/unit/chemical-bonding-labcheck.test.js`.
 

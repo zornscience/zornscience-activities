@@ -58,3 +58,36 @@ main.grav [data-zsa-header] h1{color:#eaf1ff!important}
 #bench #metal stop:nth-child(1){stop-color:#223a73}#bench #metal stop:nth-child(2){stop-color:#8fb0f0}#bench #metal stop:nth-child(3){stop-color:#c9dbff}#bench #metal stop:nth-child(4){stop-color:#2b4688}
 #bench #shadow feDropShadow{flood-color:#02081c;flood-opacity:.5}
 #bench #oven .equipment-label{fill:#0d1733}
+
+/* 1.3.0 layout: the bench is the whole stage. The step sits in a bar under it with one big button; the long text is tucked away. */
+.grav .workspace{grid-template-columns:minmax(0,1fr)}
+.grav .control-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:16px 22px}
+.grav .control-card>.zsa-eyebrow{grid-column:1}
+.grav .control-card>#step-title{grid-column:1;margin:0;font-size:22px}
+.grav .control-card>#step-detail{grid-column:1;margin:2px 0 0;font-size:14px;line-height:1.5;opacity:.9}
+.grav .control-card>#action{grid-column:2;grid-row:1/4;align-self:center;min-width:260px;min-height:64px;font-size:18px}
+.grav .control-card>.time-note{grid-column:2;grid-row:4;margin:0;text-align:center}
+.grav .control-card>.observation{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grav .control-card>.chemistry,.grav .control-card>#result{grid-column:1/-1}
+.grav .control-card>.chemistry{max-height:30px;overflow:hidden;cursor:help;border-radius:10px;transition:max-height .25s}
+.grav .control-card>.chemistry:hover,.grav .control-card>.chemistry:focus,.grav .control-card>.chemistry:focus-within{max-height:220px}
+@media(max-width:760px){.grav .control-card{grid-template-columns:minmax(0,1fr)}.grav .control-card>#action{grid-column:1;grid-row:auto;min-width:0;width:100%}.grav .control-card>.time-note{grid-column:1;grid-row:auto}}
+/* The apparatus is drawn with a glow and the beaker bubbles while it holds the solution. */
+#bench #reaction,#bench #balance,#bench #oven,#bench #desiccator,#bench #burner,#bench #filtration{filter:drop-shadow(0 0 7px rgba(56,189,248,.28))}
+#bench .bub{fill:#dff6ff;fill-opacity:.8;display:none;animation:grav-rise 2.4s ease-in infinite}
+#bench #solution:not([visibility="hidden"])~#bubbles .bub{display:inline}
+#bench .b2{animation-delay:.5s}#bench .b3{animation-delay:1s}#bench .b4{animation-delay:1.5s}#bench .b5{animation-delay:.2s}
+@keyframes grav-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#bench .bub{animation:none;opacity:.5}}
+@media(min-width:761px){.grav .control-card{position:sticky;bottom:10px;z-index:5;box-shadow:0 10px 30px rgba(2,8,28,.6)}}
+/* 1.2.3: the apparatus is alive. Ambient motion only; the step logic is untouched. */
+@keyframes grav-flicker{0%,100%{transform:scale(1,1)}25%{transform:scale(.94,1.07)}50%{transform:scale(1.04,.96)}75%{transform:scale(.97,1.05)}}
+@keyframes grav-glow{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes grav-led{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes grav-live{0%,100%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}60%{box-shadow:0 0 0 7px rgba(61,220,151,0)}}
+#flame-shape{transform-box:fill-box;transform-origin:50% 100%;animation:grav-flicker .55s ease-in-out infinite}
+#solution,#cloud{animation:grav-glow 2.6s ease-in-out infinite}
+#bench .led{animation:grav-led 1.8s ease-in-out infinite}
+.bench-title:before,.bench-card .bench-title>span:first-child{animation:grav-live 2.2s ease-out infinite}
+.control-card .chemistry p,.control-card .chemistry small{font-size:13px;opacity:.85}
+@media(prefers-reduced-motion:reduce){#flame-shape,#solution,#cloud,#bench .led,.bench-title:before,.bench-card .bench-title>span:first-child{animation:none}}
