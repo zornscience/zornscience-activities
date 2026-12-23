@@ -527,4 +527,53 @@
     window.addEventListener("resize", fitTable);
     if (typeof ResizeObserver !== "undefined") { var watch = new ResizeObserver(fitTable); watch.observe(wrap); if (wrap.firstElementChild) watch.observe(wrap.firstElementChild); }
   }
+  // Direct manipulation: turn the wavelength knob by dragging it, or drag the blank, standard and unknown buttons into the spectrophotometer.
+  // The slider and the buttons work as before.
+  (function () {
+    var inst = $("instrument"), slider = $("wavelength"), turning = null;
+    function spot(ev) { var p = inst.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(inst.getScreenCTM().inverse()); }
+    function setNm(v) {
+      var min = Number(slider.min), max = Number(slider.max); v = Math.max(min, Math.min(max, Math.round(v)));
+      if (slider.disabled || v === Number(slider.value)) return;
+      slider.value = String(v); slider.dispatchEvent(new Event("input", {bubbles: true}));
+    }
+    if (inst) {
+      inst.setAttribute("tabindex", "0");
+      inst.onpointerdown = function (ev) {
+        if (!inst.createSVGPoint || slider.disabled) return;
+        var p = spot(ev); if (Math.hypot(p.x - 48, p.y - 82) > 30) return;
+        turning = {x: ev.clientX, y: ev.clientY, start: Number(slider.value)};
+        try { inst.setPointerCapture(ev.pointerId); } catch (x) {}
+      };
+      inst.onpointermove = function (ev) { if (turning) setNm(turning.start + ((ev.clientX - turning.x) - (ev.clientY - turning.y)) * 1.5); };
+      inst.onpointerup = inst.onpointercancel = function () { turning = null; };
+      inst.onkeydown = function (ev) {
+        var d = ev.key === "ArrowRight" || ev.key === "ArrowUp" ? 5 : ev.key === "ArrowLeft" || ev.key === "ArrowDown" ? -5 : 0;
+        if (!d) return; ev.preventDefault(); setNm(Number(slider.value) + d);
+      };
+    }
+    var drag = null;
+    function inside(el, ev) { var r = el.getBoundingClientRect(); return ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom; }
+    function move(ev) {
+      if (!drag) return; if (!drag.moved && Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 8) return;
+      drag.moved = true;
+      if (!drag.ghost) { var g = document.createElement("div"); g.className = "zsa-bl-ghost"; g.textContent = drag.b.textContent; document.body.appendChild(g); drag.ghost = g; drag.zone.classList.add("zsa-bl-drop"); }
+      drag.ghost.style.setProperty("--gx", ev.clientX + "px"); drag.ghost.style.setProperty("--gy", ev.clientY + "px");
+      drag.zone.classList.toggle("zsa-bl-hot", inside(drag.zone, ev));
+    }
+    function up(ev) {
+      var d = drag; drag = null;
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+      if (!d || !d.moved) return; if (d.ghost) d.ghost.remove(); d.zone.classList.remove("zsa-bl-drop", "zsa-bl-hot");
+      if (ev.type === "pointerup" && inside(d.zone, ev) && !d.b.disabled) d.b.click();
+    }
+    ["zero", "standard", "unknown"].forEach(function (id) {
+      var b = $(id); if (!b || !inst) return;
+      b.addEventListener("pointerdown", function (ev) {
+        if (ev.button > 0 || b.disabled || drag) return;
+        drag = {b: b, zone: inst, x: ev.clientX, y: ev.clientY, moved: false, ghost: null};
+        document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+      });
+    });
+  }());
 }());

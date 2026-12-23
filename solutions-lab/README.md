@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 puts the whole lab on the dark glowing stage and lets you drag a step button (tare, add solute, transfer, add water, heat, cool, seed) onto the glowing balance, flask or beaker it acts on. The buttons and keyboard work as before; the model, the questions and the Lab check are unchanged.
 
 Version 1.2.2 also lightens the red fill line on the dark stage so it stays easy to see.
 
