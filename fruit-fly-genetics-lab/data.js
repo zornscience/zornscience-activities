@@ -522,7 +522,7 @@
       "chart.title": "Gráfica de barras con los porcentajes de descendientes junto a la predicción. {summary}",
       "chart.predicted": "Predicho",
       "chart.flies": "moscas",
-      "chart.dashed": "Contorno punteado: la predicción.",
+      "chart.dashed": "Contorno discontinuo: la predicción.",
       "reflect.title": "¿Qué notaste?",
       "reflect.question": "¿Qué pasó cuando obtuviste más descendientes?",
       "reflect.option.closer": "Las muestras más grandes suelen quedar más cerca de la predicción, pero casi nunca coinciden exactamente.",

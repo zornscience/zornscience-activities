@@ -89,8 +89,8 @@
       "Un gen determina el color de la flor, con dos alelos, R y W, y dominancia incompleta: las plantas RR son rojas, las RW son rosas y las WW son blancas, así que el color de cada planta muestra su genotipo. p es la frecuencia de R y q es la frecuencia de W.",
     "Each plant in a patch or a field gets two alleles drawn at random from its gene pool, so counts sit near p², 2pq and q² with real sampling scatter. Each garden generation has 1000 seedlings; each flower in the tray stands for 10 of them.":
       "Cada planta de una parcela o de un campo recibe dos alelos tomados al azar de su acervo génico, así que los conteos quedan cerca de p², 2pq y q² con la variación real de un muestreo. Cada generación del jardín tiene 1000 plántulas; cada flor de la charola representa 10 de ellas.",
-    "In the simulator a small population draws its alleles at random each generation, so p drifts. Selection, gene flow and self-pollination are worked for a very large population, with no chance in them. White plants leave half as many seeds under beetles, 10% of the plants come from the red field each generation, and half of the seeds come from self-pollination.":
-      "En el simulador, una población pequeña toma sus alelos al azar en cada generación, así que p cambia por deriva. La selección, el flujo génico y la autopolinización se calculan para una población muy grande, sin azar. Con los escarabajos, las plantas blancas dejan la mitad de semillas; en cada generación el 10% de las plantas viene del campo rojo, y la mitad de las semillas viene de autopolinización.",
+    "In the simulator a small population draws its alleles at random each generation, so p drifts. Selection, gene flow and self-pollination are worked for a very large population, with no chance in them. White plants leave half as many seeds under beetles, 10% of the alleles come from the red field each generation, and half of the seeds come from self-pollination.":
+      "En el simulador, una población pequeña toma sus alelos al azar en cada generación, así que p cambia por deriva. La selección, el flujo génico y la autopolinización se calculan para una población muy grande, sin azar. Con los escarabajos, las plantas blancas dejan la mitad de semillas; en cada generación el 10% de los alelos viene del campo rojo, y la mitad de las semillas viene de autopolinización.",
     "The chi-square test uses the seed packet's p for the expected counts, so there are 3 − 1 = 2 degrees of freedom and the critical value at p = 0.05 is 5.99.":
       "La prueba de chi cuadrada usa la p del sobre de semillas para los conteos esperados, así que hay 3 − 1 = 2 grados de libertad y el valor crítico con p = 0.05 es 5.99.",
     "Each run comes from a run number (a seed), so the same run number always gives the same meadow, garden and fields.":
@@ -200,7 +200,7 @@
     "White (WW) plants leave half as many seeds.": "Las plantas blancas (WW) dejan la mitad de semillas.",
     "Neighbor field: all red": "Campo vecino: todo rojo",
     "Our field": "Nuestro campo",
-    "Each generation 10% of the plants come from the red field.": "En cada generación, el 10% de las plantas viene del campo rojo.",
+    "Each generation 10% of the alleles come from the red field.": "En cada generación, el 10% de los alelos viene del campo rojo.",
     "Mesh bags keep the bees out.": "Las bolsas de malla no dejan entrar a las abejas.",
     "Half of the seeds come from a flower pollinating itself.": "La mitad de las semillas viene de una flor que se poliniza a sí misma.",
     "A very large population, random mating, no selection, no gene flow, no mutation.":
@@ -386,9 +386,9 @@
       "Correcto. p se queda en 0.500, pero la fracción de rosas baja de 0.500 a {h}. Una flor que se poliniza a sí misma produce más homocigotos: el apareamiento no aleatorio cambia las frecuencias genotípicas sin cambiar las frecuencias alélicas.",
     "Look at the purple line: p stays at 0.500. Self-pollination does not add or remove alleles.":
       "Mira la línea morada: p se queda en 0.500. La autopolinización no agrega ni quita alelos.",
-    "Look at the pink dashed line: the pink share falls.": "Mira la línea rosa punteada: la fracción de rosas baja.",
+    "Look at the pink dashed line: the pink share falls.": "Mira la línea rosa discontinua: la fracción de rosas baja.",
     "Look at the pink dashed line: the pink share falls, not rises. An RW plant that pollinates itself has only half pink offspring.":
-      "Mira la línea rosa punteada: la fracción de rosas baja, no sube. Una planta RW que se poliniza a sí misma tiene solo la mitad de descendientes rosas.",
+      "Mira la línea rosa discontinua: la fracción de rosas baja, no sube. Una planta RW que se poliniza a sí misma tiene solo la mitad de descendientes rosas.",
     "Hardy-Weinberg equilibrium needs five conditions: a very large population, no gene flow, no mutation, random mating and no natural selection. Break one at a time and watch p over 30 generations.":
       "El equilibrio de Hardy-Weinberg necesita cinco condiciones: una población muy grande, sin flujo génico, sin mutación, apareamiento aleatorio y sin selección natural. Rompe una a la vez y observa p durante 30 generaciones.",
     "Every run starts at p = 0.500 with the genotypes at p², 2pq and q².": "Cada corrida empieza en p = 0.500 con los genotipos en p², 2pq y q².",

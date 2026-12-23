@@ -70,10 +70,12 @@ async function fillDiagram(page, z, from) {
   const target = model.diagramOf(model.ground(z));
   for (let i = from; i < target.length; i++) await clicks(page, "box:" + i, target[i]);
   await key(page, "check-diagram").click();
+  await key(page, "next").click();
 }
 async function labCheck(page, id, value) {
   await key(page, id + ":" + (value || "right")).check();
   await key(page, "check-" + id).click();
+  await key(page, "next").click();
 }
 
 for (const lang of ["en", "es"]) {
@@ -94,6 +96,7 @@ for (const lang of ["en", "es"]) {
     await clicks(page, "p-more", 7);
     await clicks(page, "n-more", 7);
     await key(page, "check-nucleus").click();
+    await key(page, "next").click();
     await labCheck(page, "isotope");
     await answer(page, es, es ? "Nitrógeno-15, un isótopo del nitrógeno" : "Nitrogen-15, an isotope of nitrogen", true);
 
@@ -133,7 +136,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Building Elements Lab");
     expect(d.activity.id).toBe(60);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("2.0");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({isotope: 1, hund: 0, config: 1, noble: 1, exception: 1});
     expect(d.show).toBe(0);
     await finish(page);

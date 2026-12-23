@@ -134,7 +134,7 @@
     "Line across: parents. Line down: their children.": "Línea horizontal: progenitores. Línea hacia abajo: sus hijos.",
     "No line up to parents (generations II and III): married into the family.": "Sin línea hacia arriba (generaciones II y III): entró a la familia por matrimonio.",
     "Pin: a clue you chose": "Marca de pista: una pista que fijaste",
-    "Dashed ring: look here (hint)": "Anillo punteado: observa aquí (pista)",
+    "Dashed ring: look here (hint)": "Anillo discontinuo: observa aquí (pista)",
     "Solved carriers are half shaded.": "Los portadores resueltos se ven medio rellenos.",
     "Carriers are hidden.": "Los portadores están ocultos.",
 

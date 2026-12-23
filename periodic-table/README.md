@@ -1,5 +1,7 @@
 # Periodic Table
-Version: 1.3.3
+Version: 1.3.4
+
+Version 1.3.4: darmstadtium and roentgenium show the predicted configurations [Rn] 7s2 5f14 6d8 and [Rn] 7s2 5f14 6d9. The page used to call them measured exceptions, but nobody has measured either one.
 
 Version 1.3.3 removes an unused copy of the lesson link (state.from). The back link is set straight from the checked ?from= address, as before, so nothing students see changes.
 
@@ -64,7 +66,7 @@ Each is one line in `tools/build-data.js`.
 - **Francium's state** is shown as solid with a note. Its melting point is only estimated (mendeleev 294 K, which would make it a liquid at 25 °C; pymatgen 300 K, a solid). The other liquids are bromine and mercury.
 - **Common ions**: main groups follow the lessons' rule (groups 1, 2 and 13 lose 1, 2 and 3 electrons; nonmetals and metalloids in groups 15, 16 and 17 gain 3, 2 and 1). So arsenic is 3− and antimony is 3− (antimonide), although antimony also forms 3+ and 5+ compounds. Boron, carbon, silicon and germanium show "No common simple ion" with a note. Hydrogen shows 1+ and 1−. Tin and lead 2+ and 4+, thallium 1+ and 3+, bismuth 3+, polonium 2+ and 4+. Transition metal charges are the common ones taught in high school, entered by hand: Sc 3+; Ti 4+, 3+; V 5+, 3+; Cr 3+, 2+; Mn 2+, 4+; Fe 2+, 3+; Co 2+, 3+; Ni 2+; Cu 2+, 1+; Zn 2+; Y 3+; Zr 4+; Nb 5+; Mo 6+, 4+; Tc 7+, 4+; Ru 3+, 4+; Rh 3+; Pd 2+, 4+; Ag 1+; Cd 2+; Hf 4+; Ta 5+; W 6+, 4+; Re 7+, 4+; Os 4+; Ir 3+, 4+; Pt 2+, 4+; Au 3+, 1+; Hg 2+, 1+ (mercury(I) is Hg2 with 2+). Lanthanides and actinides 3+, except Ce 3+, 4+; Eu 3+, 2+; Th 4+; Pa 5+; U 6+, 4+; Np 5+; Pu 4+; No 2+, 3+. Elements 104 to 118: none listed.
 - **Valence electrons** are given for main-group elements only (helium 2). d- and f-block elements say "Not counted this way for d- and f-block elements".
-- **Electron configurations** are written in filling order, [Ar] 4s2 3d10 4p5, matching how students fill orbitals. The 22 real exceptions are flagged in the details with the filling-order prediction: Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, Pt, Au, La, Ce, Gd, Ac, Th, Pa, U, Np, Cm, Lr, and the predicted Ds and Rg.
+- **Electron configurations** are written in filling order, [Ar] 4s2 3d10 4p5, matching how students fill orbitals. The 20 measured exceptions are flagged in the details with the filling-order prediction: Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, Pt, Au, La, Ce, Gd, Ac, Th, Pa, U, Np, Cm and Lr. Darmstadtium and roentgenium are predicted to follow the filling order (6d8 7s2 and 6d9 7s2), because relativistic effects hold both 7s electrons; mendeleev lists platinum- and gold-like configurations for them, so tools/build-data.js overrides it.
 - **Missing values** are gray, not guessed: electronegativity for He, Ne, Ar, Kr, Rn, Pm, Eu, Tb, Yb, Am to Lr and 104 to 118; ionization energy for 109 to 118.
 
 ## Where the second source disagrees

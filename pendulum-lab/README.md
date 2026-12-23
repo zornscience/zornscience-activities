@@ -3,7 +3,9 @@ Buildless ZornScience simulation. Open index.html through a static web server.
 Adjust mass, pivot-to-center length, release angle, gravity and playback speed. Live energy bars and period predictions; no data recording or storage. An optional Lab check gives a completion code (see below).
 Physics: fixed-step RK4 for the full nonlinear pendulum; actual period computed by arithmetic-geometric mean. Zero gravity releases from rest with no motion.
 
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Version 1.3.2: In Spanish, the sine is now written sen everywhere in the lab, as in the Spanish lessons (some lines and formulas said sin), and dashed lines are "discontinua", the Style Kit word.
 

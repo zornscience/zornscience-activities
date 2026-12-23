@@ -248,7 +248,7 @@
       "Correcto. Cada vez que el tamaño se multiplica por la misma cantidad, la banda avanza casi la misma distancia menos, así que el tamaño en escala logarítmica contra la distancia es una línea recta.",
     "Switch the graph to base pairs: the points bend into a curve. Switch to the log scale: they line up.": "Cambia la gráfica a pares de bases: los puntos se doblan en una curva. Cambia a escala logarítmica: se alinean.",
     "Only one of the graphs is straight. Switch between the two and compare.": "Solo una de las gráficas es recta. Cambia entre las dos y compáralas.",
-    "Look at the log scale graph: the points fall close to the dashed straight line.": "Mira la gráfica en escala logarítmica: los puntos quedan cerca de la línea recta punteada.",
+    "Look at the log scale graph: the points fall close to the dashed straight line.": "Mira la gráfica en escala logarítmica: los puntos quedan cerca de la línea recta discontinua.",
     "Right. Sample B moved {d}. Read across from the line at that distance: about {n} bp.": "Correcto. La Muestra B avanzó {d}. Lee el valor de la línea en esa distancia: unos {n} pb.",
     "That is the nearest ladder band. Read the size from the line at {d}, between the bands.": "Esa es la banda de la escalera más cercana. Lee el tamaño en la línea a {d}, entre las bandas.",
     "Measure from the well, not from the far end of the gel. Sample B is {d} from its well.": "Mide desde el pozo, no desde el otro extremo del gel. La Muestra B está a {d} de su pozo.",

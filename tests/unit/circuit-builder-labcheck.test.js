@@ -9,7 +9,7 @@ const data = require("../../circuit-builder/data.js");
 const lc = require("../../circuit-builder/labcheck.js");
 const common = require("../support/first-group-labcheck.js");
 const lab = fs.readFileSync("circuit-builder/lab.js", "utf8");
-const o = {slug: "circuit-builder", prefix: "CILC", id: 17, name: "Circuit Builder", version: "1.2.0",
+const o = {slug: "circuit-builder", prefix: "CILC", id: 17, name: "Circuit Builder", version: "1.2.1",
   example: "CILC-0378-SG02-2MRH-HX9", mount: "zsa-cb-labcheck", data, words: lc.words,
   ids: ["onebulb", "series", "share", "parallel", "mixed"], resolve: (q, text) => lc.resolve(q, M, text)};
 const labels = id => Object.fromEntries(lc.resolve(data.check.questions.find(q => q.id === id), M, s => s).choices.map(c => [c[0], c[1]]));

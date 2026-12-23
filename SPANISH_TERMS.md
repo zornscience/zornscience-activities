@@ -1466,7 +1466,7 @@ off the scale (graph value) | fuera de la escala
 Snell's law | ley de Snell
 refraction / refracted ray | refracción / rayo refractado
 incident ray / transmitted ray / reflected ray | rayo incidente / rayo transmitido / rayo reflejado
-the normal (line) / dashed normal | la normal / la normal punteada
+the normal (line) / dashed normal | la normal / la normal discontinua
 angle of incidence | ángulo de incidencia
 refractive index / custom index | índice de refracción / índice personalizado
 higher-index medium / lower-index medium | medio de mayor índice / medio de menor índice
@@ -2445,7 +2445,7 @@ Playback speed / Real time / Slow motion | Ritmo de reproducción / Tiempo real 
 EARTH / MOON / JUPITER / ZERO GRAVITY LABORATORY | LABORATORIO EN LA TIERRA / EN LA LUNA / EN JÚPITER / SIN GRAVEDAD
 READY TO RELEASE / OSCILLATING / PAUSED | LISTO PARA SOLTAR / OSCILANDO / EN PAUSA
 Outbound / Returning (halves of an oscillation) | Ida / Regreso
-dashed outline / dashed reference | contorno punteado / referencia punteada
+dashed outline / dashed reference | contorno discontinuo / referencia discontinua
 Launch / Launch again | Lanzar / Lanzar de nuevo
 Pause / Resume / Reset | Pausar / Reanudar / Reiniciar
 Pause at the top | Pausa en el punto más alto
@@ -2507,7 +2507,7 @@ POINT-CHARGE SANDBOX | SIMULADOR DE CARGAS PUNTUALES
 CONDUCTIVE-PAPER STYLE GRID | CUADRÍCULA ESTILO PAPEL CONDUCTOR
 ∞ REFERENCE (meter terminal) | ∞ REFERENCIA
 V DC, COM, V Ω, OL (meter markings) | unchanged, as printed on a real meter
-Gold arrow / Dashed line (map key) | Flecha dorada / Línea punteada
+Gold arrow / Dashed line (map key) | Flecha dorada / Línea discontinua
 Faraday's Law · Magnet Drop (activity title) | Ley de Faraday · Caída del imán
 Magnet strength | Intensidad del imán
 Tube material | Material del tubo
@@ -2560,7 +2560,7 @@ Try an investigation | Prueba una investigación
 Custom material / Custom medium | Material personalizado / Medio personalizado
 Measure θ₂ / Find θc (hidden readouts) | Mide θ₂ / Encuentra θc
 None (no critical angle) | Ninguno
-Solid / Dashed / Arrows (ray key) | Continuo / Punteado / Flechas
+Solid / Dashed / Arrows (ray key) | Continuo / Discontinuo / Flechas
 01 / SIGNAL GENERATOR | 01 / GENERADOR DE SEÑALES
 02 / STRING & TENSION | 02 / CUERDA Y TENSIÓN
 VIBRATOR / PULLEY / MASS HANGER | VIBRADOR / POLEA / PORTAPESAS
@@ -3084,7 +3084,7 @@ Static friction balances downhill gravity. | La fricción estática equilibra la
 Gravity overcomes kinetic friction. The block accelerates downhill. | La gravedad supera la fricción cinética. El bloque acelera cuesta abajo.
 {count} complete oscillation / {count} complete oscillations | {count} oscilación completa / {count} oscilaciones completas
 Total {energy} J | Total {energy} J
-Same scale for both setups. Dashed reference total: {reference} J. Brass bob total: {total} J. | Misma escala para los dos montajes. Total de la referencia punteada: {reference} J. Total de la esfera de latón: {total} J.
+Same scale for both setups. Dashed reference total: {reference} J. Brass bob total: {total} J. | Misma escala para los dos montajes. Total de la referencia discontinua: {reference} J. Total de la esfera de latón: {total} J.
 At a turning point: greatest height and potential energy; speed reaches zero. | En un punto de retorno: la altura y la energía potencial son máximas; la rapidez llega a cero.
 Launch: {name}. (print line) | Situación de lanzamiento: {name}.
 {v} m/s right / left / up / down | {v} m/s hacia la derecha / hacia la izquierda / hacia arriba / hacia abajo
@@ -3870,7 +3870,7 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | Glass in water | Vidrio en agua | Question 5 title. |
 | the Refraction θ₂ readout | la lectura Refracción θ₂ | Questions 1, 2, 3 and 5. |
 | the Critical angle readout | la lectura Ángulo crítico | Question 4. |
-| the dashed normal | la normal punteada | Question 1 feedback. |
+| the dashed normal | la normal discontinua | Question 1 feedback. |
 | bends toward / away from the normal | se desvía hacia / lejos de la normal | Explanations. |
 | inverse sine / inverse tangent | seno inverso / tangente inversa | Question 4 feedback. |
 | surroundings | lo que lo rodea | Question 3. |
@@ -4041,7 +4041,7 @@ Neutral atom | Átomo neutro
 {protons} protons, {electrons} electrons | {protons} protones, {electrons} electrones
 Outer level: ? | Nivel externo: ?
 Electrons by level: {list} | Electrones por nivel: {list}
-Dashed circles: electrons lost | Círculos punteados: electrones perdidos
+Dashed circles: electrons lost | Círculos discontinuos: electrones perdidos
 Open circles: electrons gained | Círculos sin relleno: electrones ganados
 Like {gas} | Como {gas}
 vs (between the two element cards) | frente a
@@ -4163,7 +4163,7 @@ The shared Lab check labels are the Gas lab pilot's, word for word (Comprobació
 
 The shared labels match the isotope lab check. The questions reuse the lab's own words: Coloca el metal e inicia, Mezcla las soluciones e inicia, Ir a la lectura final, tabla Temperaturas medidas, fila Metal, marca el termómetro, experimento, condiciones. Titles: Cobre caliente en agua / El signo del cambio de temperatura / Duplica la masa del metal / Ácido y base / Un metal más frío que el agua. Science terms already in the file: capacidad calorífica, calor específico, balance de energía, reactivo limitante, en exceso, final menos inicial. "punto medio" (midpoint) is plain math wording.
 
-### Hot and cold water, and real cups (calorimetry-lab 1.5.0)
+### Hot and cold water, and real cups (calorimetry-lab 1.5.1)
 
 Words the site already uses: vaso de espuma, tapa, vaso de precipitados, vaso de papel, calorímetro, error porcentual, valor aceptado, ensayo. Plain wording: Agua caliente en agua fría; Aislamiento perfecto (ideal); Ponle una tapa; el cuarto (the room, also the row Cuarto); intercambian calor (trade heat); A dónde fue el calor (Where the heat went); Diferencia con el aislamiento perfecto (Change from perfect insulation); magnitud de ΔH (size of ΔH). In drawings PAPEL and VIDRIO replace AISLANTE.
 
@@ -4175,7 +4175,7 @@ Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de 
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
 
-### Ion system (equilibrium-lab 1.5.0)
+### Ion system (equilibrium-lab 1.5.1)
 
 Words the lesson and the glossary already use: ion común, tubo de ensayo, sólido, se desvanece, se oscurece, desplazamiento, Kps. Plain wording: Sistema de reacción; Gases en un recipiente; Iones en agua; Agrega una sal; INICIO / AHORA (tube labels); VISTA DE PARTÍCULAS; rojo más claro / más oscuro que al inicio; el Ag⁺ se une con el SCN⁻.
 
@@ -4798,7 +4798,7 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
-## Population Growth Lab (population-growth-lab 1.0.0)
+## Population Growth Lab (population-growth-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in population-growth-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: levadura, microscopio, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 8.3 and 8.4 of AP® Biology were read and their words come first: capacidad de carga, crecimiento exponencial y logístico, curva en forma de J y en forma de S, tasa de crecimiento per cápita, tasa máxima de crecimiento per cápita, densidad de población, factores dependientes e independientes de la densidad, retroalimentación negativa, aglomerada, heladas fuertes, inundaciones, eventos abióticos, venados, manada, caldo and rebasar K. Lenteja de agua for duckweed is the site's word (the Road Salt and Duckweed lab). The symbols r_max, N, K and dN/dt stay as written; the page shows r_max with a subscript, and the plain text notes and the Lab check write rmax.
 
@@ -4823,7 +4823,7 @@ Source check (December 22, 2026): Universidad Nacional de Colombia (Revista Colo
 | deer; herd | venados; manada | Live lesson 8.4 | |
 | Island A; Island deer | Isla A; Venados de la isla | Plain wording, as with Planeta X and Plásmido X | |
 
-## Angular Momentum Lab (angular-momentum-lab 1.0.0)
+## Angular Momentum Lab (angular-momentum-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in angular-momentum-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: momento angular, impulso angular, torca (never torque), inercia rotacional, velocidad angular, brazo de palanca, energía cinética, tornamesa, carrete, sensor de fuerza, riel, jalón, línea de mejor ajuste, pendiente, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo, tu docente. The live Spanish lessons 6.1, 6.3 and 6.4 of Física 1 (AP® Physics 1) were read and their words come first: patinadora artística, recoge los brazos, colisiones rotacionales, energía térmica. Carrete, masas móviles and the torca wording match the Torque and Rotation Lab.
 
@@ -4918,7 +4918,7 @@ Source check (December 21, 2026): LibreTexts Español, Observación de ósmosis,
 | shoot (leafy shoot) | rama con hojas | Plain wording used in the potometer pages | limited check |
 | net movement of water | movimiento neto de agua | Live lesson 2.7 wording (movimiento neto) | |
 
-## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.2)
+## Hardy-Weinberg Lab (hardy-weinberg-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in hardy-weinberg-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: equilibrio de Hardy-Weinberg, frecuencia alélica, frecuencia genotípica, apareamiento aleatorio, homocigoto, heterocigoto, dominancia incompleta, deriva génica, flujo génico, apareamiento no aleatorio, selección natural, efecto fundador, prueba de chi cuadrada, grados de libertad (gl), valor crítico, hipótesis nula ("no se rechaza la hipótesis nula"), cuadrante, escarabajo, charola, prado, malla, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 7.4 and 7.5 of AP® Biology and the Quantitative Skills lesson Hipótesis nula y chi cuadrada were read and their words come first: acervo génico (lesson 7.4, never reservorio or pool génico), chi cuadrada (never chi-cuadrado or ji cuadrada) and gl for df.
 
@@ -4941,7 +4941,7 @@ Source check (December 21, 2026): Redalyc, a pollination study of Echeveria in M
 | parent (of a seedling) | progenitor | NHGRI Spanish glossary (uno de cada progenitor) and Khan Academy Genética clásica in LibreTexts Español. Differed: padre (everyday word, also used in Punnett-square pages) | |
 | bead (in the gene-pool jar) | cuenta | Plain wording | limited check |
 
-## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.1)
+## Circular Motion and Gravity Lab (circular-gravity-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in circular-gravity-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: movimiento circular, aceleración centrípeta, fuerza centrípeta, periodo (never período), tensión, fuerza normal, peso, masa colgante, carrito, rampa, pista, fotocompuerta, sensor de rapidez, cronómetro, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 2.6, 2.9 and 6.6 of Physics 1 were read and their words come first: rizo (lesson 2.9, never lazo or bucle), fuerza gravitacional (lesson 2.6), órbita circular and satélite (lessons 2.9 and 6.6), and the gravity of the planet giving the centripetal force (la gravedad aporta la fuerza centrípeta, lesson 6.6).
 
@@ -4964,7 +4964,7 @@ Source check (December 21, 2026): Universidad Distrital (Colombia), Mesa con coj
 | counterclockwise | en sentido contrario a las manecillas del reloj | Usual Mexican wording (manecillas, not agujas) | |
 | Picture A to D (force pictures) | Imagen A a D | Plain wording | |
 
-## Work and Energy Lab (work-energy-lab 1.0.1)
+## Work and Energy Lab (work-energy-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in work-energy-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: energía cinética, trabajo, energía potencial gravitacional, energía potencial elástica, constante del resorte, energía térmica, energía mecánica, fricción cinética, potencia, gráfica de barras de energía, sistema, carrito, carga, cronómetro, fotocompuerta, sensor de rapidez, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 3.1 to 3.5 of Physics 1 were read and their words come first: trabajo externo and fricción cinética from lesson 3.4, and the subscript tér (ΔE_tér = f_k d in lesson 3.4). Coeficiente de fricción cinética follows the glossary's fricción cinética.
 
@@ -4987,7 +4987,7 @@ Source check (December 21, 2026): Universidad Tecnológica de la Mixteca (UTM), 
 | launch; slide; lift (bench names) | lanzamiento; deslizamiento; elevación | Plain wording | |
 | thermal energy (subscript) | ΔE_tér | Live lesson 3.4; glossary energía térmica | |
 
-## Torque and Rotation Lab (torque-rotation-lab 1.0.1)
+## Torque and Rotation Lab (torque-rotation-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
 
@@ -5052,7 +5052,7 @@ Source check (December 8, 2026): the live ZornScience lessons; a UNAM teaching p
 | Metal X (unknown metal) | Metal X | Same pattern as Desconocido A in the Gas Discharge Tube Lab; a label, not translated | |
 | ultraviolet, invisible | ultravioleta, invisible | Live lessons (luz ultravioleta) | |
 
-## Building Elements Lab (building-elements-lab 1.0.0)
+## Building Elements Lab (building-elements-lab 2.0.0)
 
 Mexican Spanish, tú. All strings are in building-elements-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: átomo, núcleo, protón, neutrón, electrón, número atómico, número de masa, isótopo, ion (no accent), gases nobles, nivel de energía, diagrama de llenado de orbitales, notación abreviada, notación de gas noble, configuración electrónica, orbital atómico, principio de Aufbau, estado fundamental, notación con guion (nitrógeno-14), metal de transición, número de ensayo. Element names match the Periodic Table activity (periodic-table/data.js). Configurations, symbols and numbers stay as written.
 
@@ -5072,6 +5072,11 @@ Source check (December 8, 2026): Universidad Autónoma del Estado de Hidalgo, Qu
 | superscript | superíndice | RAE; plain wording | |
 | free build | construcción libre | Plain wording | limited check |
 | exception (to the filling order) | excepción | Wikipedia en español Anexo: Configuraciones electrónicas; the live Spanish lesson Iones y excepciones | |
+| Challenges (the second tab, 2.0.0) | Retos | Plain wording, already used for challenges in other activities | |
+| star (a score of 1 to 3, 2.0.0) | estrella | Plain wording | |
+| {n} in a row! (2.0.0) | ¡{n} seguidos! | Plain wording | |
+| tile (an element in the collection, 2.0.0) | ficha | Plain wording | |
+| colored glow (where the electrons are likely to be, 2.0.0) | brillo de color | Plain wording that describes the picture; not a new science term | |
 
 ## Video Analysis Lab (video-analysis-lab 1.0.0)
 
@@ -5093,7 +5098,7 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
 
-## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.0)
+## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
 
@@ -5111,7 +5116,7 @@ Source check (December 12, 2026): the live Spanish lesson Transporte pasivo (zor
 | model cell | célula modelo | Plain wording | limited check |
 | same sugar outside | misma cantidad de azúcar afuera | Plain wording; avoids the masculine / feminine choice for azúcar (the potato core lab writes azúcar disuelta) | limited check |
 | at the same rate | al mismo ritmo | Plain wording; velocidad is kept for reaction rate in chemistry | limited check |
-| solid arrow; dashed arrow; dashed circle | flecha continua; flecha punteada; círculo punteado | Plain wording | |
+| solid arrow; dashed arrow; dashed circle | flecha continua; flecha discontinua; círculo discontinuo | Plain wording | |
 | Dynamic means moving. Equilibrium means balanced. | Dinámico quiere decir que hay movimiento. Equilibrio quiere decir que está balanceado. | Plain wording; balancear as in the live Chemistry pages (balanceo de ecuaciones) | limited check |
 
 ## Initial Rates Lab (initial-rates-lab 1.0.0)

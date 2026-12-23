@@ -783,7 +783,7 @@
         : t("{n} points of ω against angular impulse. They lie on a straight line through the origin.", {n: pulls.length}) +
           (fit ? " " + t("The best-fit line has slope {s}.", {s: fx(fit.slope) + " 1/(kg·m²)"}) : "");
     const f = graphFrame(parent, {id: "zsa-am-wgraph", title: t("Graph: ω against angular impulse"), xmax: 0.24, ymax, xstep: 0.02, ystep: ymax / 8, xlab: 2, ylab: 2,
-      xfmt: x => x.toFixed(2), yfmt: y => String(Math.round(y * 10) / 10), xlabel: t("Angular impulse (N·m·s)"), ylabel: t("Angular velocity after, ω (rad/s)")});
+      xfmt: x => x.toFixed(2), yfmt: y => String(Math.round(y * 100) / 100), xlabel: t("Angular impulse (N·m·s)"), ylabel: t("Angular velocity after, ω (rad/s)")});
     // The line keeps its slope: where it would leave the top of the graph, it stops there.
     const xEnd = fit ? Math.min(0.235, ymax / fit.slope) : 0;
     if (fit) svg("path", {d: `M${f.X(0)} ${f.Y(0)}L${f.X(xEnd)} ${f.Y(fit.slope * xEnd)}`, stroke: "#0369a1", "stroke-width": 2, "stroke-dasharray": "7 5"}, f.pic);

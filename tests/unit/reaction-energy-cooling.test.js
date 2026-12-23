@@ -185,7 +185,7 @@ test("the CCLC entry is id 46 and all 32 first-try patterns with Show me counts 
   for (const p of codes.ACTIVITIES.filter(a => a.prefix !== "CCLC").map(a => a.prefix)) assert.ok(p.indexOf("CCLC") !== 0 && "CCLC".indexOf(p) !== 0, p);
   assert.equal(codes.ACTIVITIES.filter(a => a.id === 46).length, 1);
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.3.1");
+  assert.equal(version, "1.3.2");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;

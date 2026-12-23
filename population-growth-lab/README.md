@@ -1,6 +1,8 @@
 # Population Growth Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1: The count in each hemocytometer square sits in the corner nearest the middle of the view, where the round edge used to hide one of the five. In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 AP® Biology virtual lab for Unit 8 (Ecology), 8.4 Effect of Density on Populations, also listed under 8.3 Population Ecology and the Biology lessons Exponential and Logistic Growth and Limiting Factors. Four animated benches. Students grow duckweed on a large pond for 12 days, graph the counts and new fronds per day against the number of fronds, and find the per capita growth rate. They grow yeast in broth with 1% and 2% sugar, count it on a hemocytometer under the microscope every 2 hours, find each flask's carrying capacity and when it grew fastest. They release 12 deer on an island, follow the herd for 40 years through two hard winters, read K and work dN/dt = r_max N(K − N)/K by hand. Three islands with few, more and many deer per km² go through the same winter, and students sort disease, starvation, a hard freeze and a flood into density-dependent and density-independent factors. A claim, evidence and reasoning builder explains why the herd stopped growing while the duckweed kept speeding up. Master To Do row 245, candidate 4 (population growth: exponential vs logistic).
 

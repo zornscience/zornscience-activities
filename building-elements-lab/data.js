@@ -26,20 +26,6 @@
     "Email": "Correo electrónico",
     "Link copied.": "Enlace copiado.",
     "Link selected. Copy it with Ctrl+C or Command+C.": "Enlace seleccionado. Cópialo con Ctrl+C o Comando+C.",
-    "Build atoms from protons, neutrons and electrons, then fill their orbital filling diagrams and write their electron configurations.":
-      "Construye átomos con protones, neutrones y electrones; luego llena sus diagramas de llenado de orbitales y escribe sus configuraciones electrónicas.",
-    "Part 1: Build a nucleus with the right number of protons and neutrons, and see what one more neutron or one more proton does.":
-      "Parte 1: Construye un núcleo con el número correcto de protones y neutrones, y observa qué pasa con un neutrón más o un protón más.",
-    "Part 2: Fill the orbital filling diagrams of two atoms with the Aufbau principle, the Pauli exclusion principle and Hund's rule.":
-      "Parte 2: Llena los diagramas de llenado de orbitales de dos átomos con el principio de Aufbau, el principio de exclusión de Pauli y la regla de Hund.",
-    "Part 3: Fill a third diagram that reaches 4s and 3d, and choose the full electron configurations.":
-      "Parte 3: Llena un tercer diagrama que llega a 4s y 3d, y elige las configuraciones electrónicas completas.",
-    "Part 4: Choose the noble gas notation, and explain why chromium is an exception.":
-      "Parte 4: Elige la notación de gas noble y explica por qué el cromo es una excepción.",
-    "Copy your data into your worksheet and write your claim, evidence and reasoning.":
-      "Copia tus datos en tu hoja de trabajo y escribe tu afirmación, tu evidencia y tu razonamiento.",
-    "Free build lets you build any atom from hydrogen to krypton. Nothing is graded, saved or sent. The run number lets your teacher open the same atoms.":
-      "La construcción libre te deja construir cualquier átomo del hidrógeno al kriptón. Nada se califica, se guarda ni se envía. El número de ensayo le permite a tu maestro abrir los mismos átomos.",
     "Back to the lesson": "Volver a la lección",
     "All activities": "Todas las actividades",
     "Lab progress": "Progreso del laboratorio",
@@ -51,8 +37,6 @@
       "Los electrones llenan los subniveles en el orden de la regla de la diagonal: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p. 4s tiene un poco menos de energía que 3d, así que se llena primero. Cada casilla tiene como máximo 2 electrones con espines opuestos, y un subnivel recibe un electrón en cada casilla, todos hacia arriba, antes de que alguna casilla reciba un segundo.",
     "Chromium and copper are the two atoms in this range that do not follow the filling order. Their measured ground states are [Ar] 4s¹ 3d⁵ and [Ar] 4s¹ 3d¹⁰, because a half-filled or filled d sublevel is extra stable and 4s and 3d are very close in energy.":
       "El cromo y el cobre son los dos átomos de este intervalo que no siguen el orden de llenado. Sus estados fundamentales medidos son [Ar] 4s¹ 3d⁵ y [Ar] 4s¹ 3d¹⁰, porque un subnivel d semilleno o lleno es más estable y 4s y 3d tienen energías muy parecidas.",
-    "The three atoms change with the run number (a seed), so the same run number always gives the same atoms.":
-      "Los tres átomos cambian con el número de ensayo (una semilla), así que el mismo número de ensayo siempre da los mismos átomos.",
 
     // Parts, run bar and track
     "Build the nucleus": "Construcción del núcleo",
@@ -60,27 +44,62 @@
     "Write the configuration": "Escritura de la configuración",
     "Noble gas notation and exceptions": "Notación de gas noble y excepciones",
     "Part {n} of 4": "Parte {n} de 4",
-    "Go on to {part}.": "Sigue con {part}.",
     "Free build": "Construcción libre",
     "Run number {n}": "Ensayo número {n}",
-    "Build any atom from hydrogen to krypton.": "Construye cualquier átomo del hidrógeno al kriptón.",
-    "Three atoms to build: {a}, {b} and {c}.": "Tres átomos por construir: {a}, {b} y {c}.",
     "A new run gives new atoms and clears your diagrams and answers. Start a new run?":
       "Un ensayo nuevo da átomos nuevos y borra tus diagramas y respuestas. ¿Empezar un ensayo nuevo?",
     "Yes, new run": "Sí, ensayo nuevo",
     "Keep this run": "Seguir con este ensayo",
-    "Back to the lab": "Volver al laboratorio",
     "Try a new run": "Probar un ensayo nuevo",
     "New run. The atoms are new, and the lab starts over.": "Ensayo nuevo. Los átomos son nuevos y el laboratorio empieza de nuevo.",
     "Free build. Build any atom from hydrogen to krypton.": "Construcción libre. Construye cualquier átomo del hidrógeno al kriptón.",
-    "Back to the lab. Your run is where you left it.": "De vuelta al laboratorio. Tu ensayo está donde lo dejaste.",
     "(done)": "(completado)",
+
+    // Free build, Challenges and the stage (2.0.0)
+    "Free build: build any atom from hydrogen to krypton and light up its tile.": "Construcción libre: construye cualquier átomo del hidrógeno al kriptón y enciende su ficha.",
+    "Drag a particle to the atom, or use the + and − buttons.": "Arrastra una partícula al átomo o usa los botones + y −.",
+    "Protons decide the element. Neutrons change only the mass number.": "Los protones deciden el elemento. Los neutrones solo cambian el número de masa.",
+    "Tap a box to add an electron yourself. Tap it again to pair it, and once more to empty it.": "Toca una casilla para agregar tú un electrón. Tócala otra vez para aparearlo, y una vez más para vaciarla.",
+    "Challenges: four parts with three atoms to build. Check your answer to earn up to 3 stars. A wrong try costs a star, and you can always try again.": "Retos: cuatro partes con tres átomos por construir. Comprueba tu respuesta para ganar hasta 3 estrellas. Un intento equivocado cuesta una estrella, y siempre puedes intentarlo de nuevo.",
+    "Nothing is graded, saved or sent. The run number lets your teacher open the same atoms.": "Nada se califica, se guarda ni se envía. El número de ensayo le permite a tu maestro abrir los mismos átomos.",
+    "The picture is a model, not a photo. The colored glow shows where the electrons are likely to be: blue for s, purple for p and yellow for d. The bright sparks are the electrons, one for each. A real nucleus is tens of thousands of times smaller than its atom, so the picture is not to scale.": "La imagen es un modelo, no una foto. El brillo de color muestra dónde es probable encontrar los electrones: azul para s, morado para p y amarillo para d. Los puntos brillantes son los electrones, uno por cada electrón. Un núcleo real es decenas de miles de veces más pequeño que su átomo, así que la imagen no está a escala.",
+    "The three atoms in the challenges change with the run number (a seed), so the same run number always gives the same atoms.": "Los tres átomos de los retos cambian con el número de ensayo (una semilla), así que el mismo número de ensayo siempre da los mismos átomos.",
+    "Choose a mode": "Elige un modo",
+    "Challenges": "Retos",
+    "Challenges. Your run is where you left it.": "Retos. Tu ensayo está donde lo dejaste.",
+    "Drag a proton to the center to start an atom.": "Arrastra un protón al centro para empezar un átomo.",
+    "Electrons need a nucleus. Add a proton.": "Los electrones necesitan un núcleo. Agrega un protón.",
+    "{X} needs {z} electrons to be neutral. Add them.": "El {x} necesita {z} electrones para ser neutro. Agrégalos.",
+    "{X} ion, {q}. Its 4s electrons leave before its 3d electrons.": "Ion de {x}, {q}. Sus electrones de 4s salen antes que los de 3d.",
+    "{X} ion, {q}. Electrons to add to make it neutral: {k}.": "Ion de {x}, {q}. Electrones que faltan para que sea neutro: {k}.",
+    "{X} ion, {q}. Electrons to remove to make it neutral: {k}.": "Ion de {x}, {q}. Electrones que sobran para que sea neutro: {k}.",
+    "The filling order predicts this, but {x} is an exception. Move one electron from 4s to 3d.": "El orden de llenado predice esto, pero el {x} es una excepción. Pasa un electrón de 4s a 3d.",
+    "New element! You built {x}.": "¡Elemento nuevo! Construiste {x}.",
+    "Neutral {x}, in its ground state.": "{X} neutro, en su estado fundamental.",
+    "Empty the atom": "Vaciar el átomo",
+    "The atom is empty.": "El átomo está vacío.",
+    "Higher energy ↑": "Más energía ↑",
+    "{e} of {z}": "{e} de {z}",
+    "Tap a box to place an electron.": "Toca una casilla para colocar un electrón.",
+    "Add an electron": "Agregar un electrón",
+    "Remove an electron": "Quitar un electrón",
+    "Your elements": "Tus elementos",
+    "Build a neutral atom to light up its tile. Tap a tile to start with its nucleus.": "Construye un átomo neutro para encender su ficha. Toca una ficha para empezar con su núcleo.",
+    "{n} of {total} built": "{n} de {total} construidos",
+    "(built)": "(construido)",
+    "{n} of {total} stars": "{n} de {total} estrellas",
+    "Stars: {n}": "Estrellas: {n}",
+    "{n} in a row!": "¡{n} seguidos!",
+    "See your results": "Ver tus resultados",
+    "Drag the particles in, or use + and −.": "Arrastra las partículas o usa + y −.",
+    "Tap a box to add an electron. Tap it again to pair it, and once more to empty it.": "Toca una casilla para agregar un electrón. Tócala otra vez para aparearlo, y una vez más para vaciarla.",
+    "Need a hint?": "¿Necesitas una pista?",
+    "All challenges done": "Todos los retos completados",
+    "You built three atoms!": "¡Construiste tres átomos!",
 
     // The bench
     "0 (neutral atom)": "0 (átomo neutro)",
     "{q} (ion)": "{q} (ion)",
-    "Add a proton to start an atom.": "Agrega un protón para empezar un átomo.",
-    "No electrons yet. Tap the boxes to add them.": "Todavía no hay electrones. Toca las casillas para agregarlos.",
     "This is chromium's measured ground state, an exception: a half-filled 3d sublevel is extra stable.":
       "Este es el estado fundamental medido del cromo, una excepción: un subnivel 3d semilleno es más estable.",
     "This is copper's measured ground state, an exception: a filled 3d sublevel is extra stable.":
@@ -89,14 +108,10 @@
       "No es el estado fundamental: {sub} tiene un electrón mientras {room} todavía tiene lugar (principio de Aufbau).",
     "Not the ground state: {sub} has a pair while one of its boxes is empty (Hund's rule).":
       "No es el estado fundamental: {sub} tiene un par mientras una de sus casillas está vacía (regla de Hund).",
-    "This arrangement follows the Aufbau principle, the Pauli exclusion principle and Hund's rule.":
-      "Este acomodo sigue el principio de Aufbau, el principio de exclusión de Pauli y la regla de Hund.",
     "{element} ({symbol})": "{element} ({symbol})",
     "no element yet": "todavía ningún elemento",
     "Nucleus with {p} protons and {n} neutrons: {who}, mass number {a}. {e} electrons.":
       "Núcleo con {p} protones y {n} neutrones: {who}, número de masa {a}. {e} electrones.",
-    "Nucleus: {p} protons and {n} neutrons.": "Núcleo: {p} protones y {n} neutrones.",
-    "Empty": "Vacío",
     "Remove a proton": "Quitar un protón",
     "Remove a neutron": "Quitar un neutrón",
     "Add a proton": "Agregar un protón",
@@ -107,8 +122,6 @@
     "2 electrons, opposite spins": "2 electrones, espines opuestos",
     "{sub} box {k}: {state}. Electrons placed: {e}.": "{sub}, casilla {k}: {state}. Electrones colocados: {e}.",
     "Orbital filling diagram": "Diagrama de llenado de orbitales",
-    "Lowest energy on the left. Each box is one orbital; each arrow is one electron.":
-      "La menor energía está a la izquierda. Cada casilla es un orbital; cada flecha es un electrón.",
     "{sub} box {k}: {state}": "{sub}, casilla {k}: {state}",
     "(filled in for you)": "(ya está llena)",
     "Proton": "Protón",
@@ -123,9 +136,7 @@
     "Isotope": "Isótopo",
     "Electron configuration": "Configuración electrónica",
     "No electrons yet.": "Todavía no hay electrones.",
-    "Chromium's measured ground state: [Ar] 4s¹ 3d⁵.": "Estado fundamental medido del cromo: [Ar] 4s¹ 3d⁵.",
     "Check the nucleus": "Comprobar el núcleo",
-    "Electrons placed: {e} of {z}": "Electrones colocados: {e} de {z}",
     "Check the diagram": "Comprobar el diagrama",
     "Clear the diagram": "Borrar el diagrama",
     "Diagram cleared.": "Diagrama borrado.",
@@ -252,13 +263,9 @@
 
     // The task card
     "Build the nucleus of a {x} atom: {iso}.": "Construye el núcleo de un átomo de {x}: {iso}.",
-    "Use the Protons and Neutrons buttons on the bench. The element tile names the element as soon as the number of protons is right. The number after the name is the mass number: protons plus neutrons.":
-      "Usa los botones Protones y Neutrones de la mesa. La ficha del elemento muestra su nombre en cuanto el número de protones es el correcto. El número después del nombre es el número de masa: protones más neutrones.",
     "Fill the orbital filling diagram for {x}: {z} electrons.": "Llena el diagrama de llenado de orbitales del {x}: {z} electrones.",
     "The first {k} electrons, the same as in {core}, are filled in for you in the gray boxes.":
       "Los primeros {k} electrones, igual que en el {core}, ya están en las casillas grises.",
-    "Tap a box to add an electron. Tap it again to add a second electron with the opposite spin, and a third time to empty it. Then check the diagram.":
-      "Toca una casilla para agregar un electrón. Tócala otra vez para agregar un segundo electrón con el espín opuesto, y una tercera vez para vaciarla. Luego comprueba el diagrama.",
     "Atoms are built from protons, neutrons and electrons. The protons and neutrons make up the nucleus. The number of protons, the atomic number, decides which element the atom is.":
       "Los átomos están hechos de protones, neutrones y electrones. Los protones y los neutrones forman el núcleo. El número de protones, el número atómico, decide qué elemento es el átomo.",
     "Electrons fill sublevels from the lowest energy up. In the diagram, each box is one orbital and each arrow is one electron.":
@@ -272,17 +279,7 @@
       "Una configuración electrónica escribe el diagrama sin las casillas. Cada subnivel lleva un superíndice, el número de electrones que tiene, y los superíndices suman el número de electrones.",
     "Noble gas notation starts with the noble gas just before the element, in brackets, then the electrons after it. A few atoms do not follow the filling order.":
       "La notación de gas noble empieza con el gas noble justo antes del elemento, entre corchetes, y luego los electrones que siguen. Algunos átomos no siguen el orden de llenado.",
-    "Build any atom": "Construye cualquier átomo",
-    "Add protons and neutrons with the buttons, and tap the boxes to add electrons. The bench shows the element, its mass number, its charge and its electron configuration.":
-      "Agrega protones y neutrones con los botones, y toca las casillas para agregar electrones. La mesa muestra el elemento, su número de masa, su carga y su configuración electrónica.",
-    "Add one proton at a time and watch the element change.": "Agrega un protón a la vez y observa cómo cambia el elemento.",
-    "Keep the protons and change the neutrons: the element stays the same, and you make its isotopes.":
-      "Deja los protones y cambia los neutrones: el elemento sigue igual y formas sus isótopos.",
     "Give the atom more or fewer electrons than protons to make an ion.": "Dale al átomo más o menos electrones que protones para formar un ion.",
-    "Build chromium (24) or copper (29) by the filling order, then try their measured ground states.":
-      "Construye el cromo (24) o el cobre (29) con el orden de llenado y luego prueba sus estados fundamentales medidos.",
-    "Clear the atom": "Borrar el átomo",
-    "The atom is cleared.": "El átomo está borrado.",
 
     // Results, report and Copy my data
     "Your results": "Tus resultados",

@@ -1,5 +1,7 @@
 # Circuit Builder
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1: In the downloaded readings, From and To follow the current, so voltage and current are positive as in the table. A battery runs from its − end to its + end.
 
 Version 1.2.0 adds a Lab check: `?check=1` (add `&lang=es` for Spanish) opens five multiple-choice questions under the lab, each with Set up the lab, feedback on every wrong choice, Show me after two wrong tries, and a completion code (`CILC`, registry id 17) that the teacher checker reads. Set up the lab loads the question's starting circuit and puts the multimeter in the question's mode, on the part (current) or with the probes across it (voltage), and clears the undo history; the student reads the meter. The six-question Check your thinking section is separate and unchanged. Every number in the questions comes from `model.js` (`preset`, `solve`, `amps`, `volts`) through `labcheck.js`; `data.js` holds the questions and their Mexican Spanish, and `../shared/zsa-labcheck.js` runs them. The questions match the printable Lab check sheet (`phys-circuits-lab-check.pdf` and its key). Without `?check=1` the lab looks and works as before.
 

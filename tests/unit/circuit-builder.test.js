@@ -306,11 +306,11 @@ test("CSV: every part, in order, with its readings", function () {
   var lines = M.csv(M.preset("pswitch")).trim().split("\n");
   assert.equal(lines[0], "Part,From,To,Setting,Voltage (V),Current (A),Power (W),Brightness (%)");
   assert.equal(lines.length, 1 + M.preset("pswitch").length);
-  assert.equal(lines[1], "Battery 1,B2,B3,6.0 V,6.0000,-0.6000,3.6000,");
+  assert.equal(lines[1], "Battery 1,B3,B2,6.0 V,6.0000,0.6000,3.6000,");
   assert.equal(lines[2], "Bulb 1,D2,D3,10 Ω bulb,6.0000,0.6000,3.6000,100.0");
   assert.equal(lines[4], "Switch 1,F3,F4,open,6.0000,0.0000,0.0000,");
   lines.slice(1).forEach(function (l) { assert.equal(l.split(",").length, 8, l); assert.doesNotMatch(l, /−/); });
   var short = M.csv(M.place(M.preset("one"), "wire", "h:3,1"));
-  assert.match(short, /\nBattery 1,B2,B3,6\.0 V,short circuit,short circuit,short circuit,\n/);
+  assert.match(short, /\nBattery 1,B3,B2,6\.0 V,short circuit,short circuit,short circuit,\n/);
   assert.equal(M.csv([]), "Part,From,To,Setting,Voltage (V),Current (A),Power (W),Brightness (%)\n");
 });

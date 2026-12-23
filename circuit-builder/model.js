@@ -532,14 +532,16 @@
     });
   }
 
-  // Every part with its readings, plain minus signs for spreadsheets. Voltage is volts at From minus volts at To;
-  // current is amps from From to To.
+  // Every part with its readings, plain minus signs for spreadsheets. From and To follow the current,
+  // so readings are positive, as in the table. A battery runs from its − end to its + end, and its current is
+  // negative only while another battery charges it.
   function csv(parts) {
     var res = solve(parts), rows = [tx("Part,From,To,Setting,Voltage (V),Current (A),Power (W),Brightness (%)")];
     sorted(parts).forEach(function (p) {
       var r = res.parts[p.id], e = ends(p), bad = r.status === "short" ? tx("short circuit") : r.status === "loop" ? tx("cannot be solved") : null;
-      rows.push([name(p), pointLabel(e.a), pointLabel(e.b), setting(p),
-        bad || (r.voltage === null ? "" : plain(r.voltage, 4)), bad || plain(r.current, 4), bad || plain(r.power, 4),
+      var battery = p.type === "battery", flip = battery ? minus(p) !== e.a : !bad && r.current < 0;
+      rows.push([name(p), pointLabel(flip ? e.b : e.a), pointLabel(flip ? e.a : e.b), setting(p),
+        bad || (r.voltage === null ? "" : plain(Math.abs(r.voltage), 4)), bad || plain(flip ? 0 - r.current : r.current, 4), bad || plain(r.power, 4),
         p.type === "bulb" && !bad ? plain(r.brightness * 100, 1) : ""].join(","));
     });
     return rows.join("\n") + "\n";

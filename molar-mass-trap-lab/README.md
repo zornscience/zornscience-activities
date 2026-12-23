@@ -1,6 +1,8 @@
 # The Molar Mass Trap Lab
 
-Version: 1.3.1
+Version: 1.3.2
+
+Version 1.3.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 A virtual investigation for Chemistry and Honors Chemistry Unit 4. It opens with an intro screen that shows the four liquids, then has the wax-paper investigation, the steel shot race and the five-tube mixing rack. Students record their data, predictions and debrief on the printed lab worksheet, so the simulation uses the full width of the page. The steel shot stopwatch times each fall automatically.
 

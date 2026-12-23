@@ -151,7 +151,7 @@ Button label: Open the Ion Charge Trainer
 - Embed mode hides the whole header, so a framed page has no heading 1 (an axe best-practice finding). The Ionic Formula Builder keeps its h1 visually hidden instead. Not changed in 1.3.1 to keep behavior identical.
 
 ## Changelog
-1.6.0: Explore (build an ion) added and made the opening screen; the previous trainer is Challenges (`?mode=challenges`). New strings in `data.js` (`ui.explore`, EN and ES) and three static strings in the Spanish map. No change to steps, hints, feedback, rounds, codes or the 19 elements. Tests: `tests/e2e/ion-charge-explore.spec.js`; the existing trainer tests open `?mode=challenges`.
+1.6.0: Explore (build an ion) added and made the opening screen; the previous trainer is Challenges (`?mode=challenges`). New strings in `data.js` (`ui.explore`, EN and ES) and three static strings in the Spanish map. No change to steps, hints, feedback, rounds, codes or the 19 elements. Tests: `tests/e2e/ion-charge-explore.spec.js`; the existing trainer tests open `?mode=challenges`. Includes the 1.5.6 Spanish wording on main ("discontinuos" for dashed circles in the model key).
 
 1.5.4: The progress pips are now the question-set practice engine's pips (the AP Chemistry and Quantitative Skills sets): rounded bars that fill when done, striped red after a miss or Show me, a ringed and gently pulsing current question, hollow review items, in this page's blue. Step bars match them. No other change.
 

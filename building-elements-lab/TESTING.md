@@ -1,6 +1,6 @@
 # Building Elements Lab: testing
 
-Version: 1.0.0
+Version: 2.0.0
 
 Run from the repository root: `node --test tests/unit/building-elements-lab.test.js tests/unit/building-elements-labcheck.test.js` and `npx playwright test tests/e2e/building-elements-lab.spec.js tests/e2e/building-elements-labcheck.spec.js`.
 
@@ -8,6 +8,7 @@ Run from the repository root: `node --test tests/unit/building-elements-lab.test
 
 - The elements: 36, hydrogen to krypton, with symbols, names (the same as the Periodic Table activity) and the mass number of the most common isotope.
 - The filling order 1s 2s 2p 3s 3p 4s 3d 4p with 1, 1, 3, 1, 3, 1, 5 and 3 boxes. Ground states written out for hydrogen, nitrogen, chlorine, potassium, iron and krypton, and the two exceptions, chromium [Ar] 4s¹ 3d⁵ and copper [Ar] 4s¹ 3d¹⁰. Noble gas notation with [He], [Ne] and [Ar]. For every Z from 1 to 36 the superscripts add up to Z, the diagram holds Z electrons, and the diagram check passes every ground state except the two exceptions. Unpaired electrons: nitrogen 3, oxygen 2, iron 4, chromium 6.
+- Free build's electron buttons: for every Z from 1 to 36, adding electrons one at a time ends in the ground state (chromium and copper included). Written-out ions: Na⁺, Ca²⁺, Fe²⁺, Fe³⁺, Cu⁺ and Zn²⁺ (4s before 3d), and Cl⁻.
 - The diagram check: a right diagram, a pair in 2p with an empty box (Hund's rule), 2p before 2s is full and 3s before 2p is full (Aufbau principle), too few electrons, and 3d before 4s.
 - 4,000 seeds: one atom from each pool, protons + neutrons = mass number, chromium and copper never drawn, and every pool member appears.
 - In every check the right answer and the three common mistakes are four different labels, and each mistake is the one its feedback names (the wrong count, 3s or 4s or 3d left out with no sublevel overfilled, 2p⁸, 4d for 3d, the core written again, [Ne] or [Kr] as the core).
@@ -29,12 +30,13 @@ Run from the repository root: `node --test tests/unit/building-elements-lab.test
 
 Every test fails on a console error or warning, a page error, a CSP violation, or any text sent to the translator without Spanish.
 
-- The whole lab in English and in Spanish on seed 1234, with mistakes: Check with nothing built, the mass number as the neutrons, the same mass number, an isotope for a new proton, a Hund diagram and an Aufbau diagram (then Show me the diagram), a wrong unpaired count, the [Ne] core locked, Pick one answer, 3s left out and the wrong count for chlorine (then the work), 4d for selenium, [Ne] as the core, chromium on the bench, the results table, report frames and Copy my data with the clipboard.
-- Free build: charge and ion, an Aufbau break, a neutral atom that follows the rules, chromium-52 with its measured ground state named as an exception, and back to the lab where it was.
+- The challenges in English and in Spanish on seed 1234, with mistakes, the stars for each and the total: Check with nothing built, the mass number as the neutrons, the same mass number, an isotope for a new proton, a Hund diagram and an Aufbau diagram (then Show me the diagram), a wrong unpaired count, the [Ne] core locked, Pick one answer, 3s left out and the wrong count for chlorine (then the work), 4d for selenium, [Ne] as the core, chromium on the bench, the results table, report frames and Copy my data with the clipboard.
+- Free build: opens on carbon-12 with no seed in the address, ions in both directions, a new element lighting its tile, an Aufbau break, a tile that brings its nucleus, iron losing 4s first, chromium-52 with the predicted and the measured state, and both modes keeping their place.
+- Dragging with a mouse and motion on: a proton, a neutron and an electron onto the atom, an electron into a box, a drop outside that does nothing, a tap, and holding + (letting go adds nothing more). In Challenges an electron goes only into a box.
 - The language switch keeps the run, the diagram and the answers, and the back link follows.
 - New run asks first once there is work, and the copy fallback selects the table.
 - Links: back to the lesson, a safe `?from=`, the clean share link, local requests only, and `?embed=1`.
-- Layout and axe at 360, 390 and 1366 px in both languages, at the start, a check, a wrong diagram, the report and free build: no sideways scrolling and 44 px targets (the bench buttons and boxes included).
+- Layout and axe at 360, 390 and 1366 px in both languages, at the start, a check, a right answer, a wrong diagram, the report, free build and a broken rule: no sideways scrolling and 44 px targets (the bench buttons and boxes included).
 
 ## Browser tests (tests/e2e/building-elements-labcheck.spec.js)
 
@@ -46,4 +48,4 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 
 ## Latest results
 
-December 8, 2026: all 1,446 unit tests and both browser specs pass in Chromium (21 lab and Lab check tests), with the i18n, About, SEO and offline browser specs.
+December 22, 2026 (2.0.0): the lab and Lab check unit tests pass, and all 23 lab and Lab check browser tests pass in Chromium, with the site-wide checks that cover this lab (house rules, site build, focus, axe at laptop and phone sizes, offline in English and Spanish, landing page). Not yet tried on a real phone or in Safari.

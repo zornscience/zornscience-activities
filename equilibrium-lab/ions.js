@@ -142,6 +142,6 @@
   root.addEventListener("equilibrium-lab-ions", event => event.detail.receive({
     reset,
     show(on) { shown = on; if (on && !s) reset(); },
-    csv: () => t("time_s,Fe3+_M,SCN-_M,FeSCN2+_M,AgSCN_solid_mol,temperature_K,Kc,Qc") + "\n" + rows.map(r => r.map(v => Number.isFinite(v) ? v : "").join(",")).join("\n")
+    csv: () => t("time_s,Fe3+_M,SCN-_M,FeSCN2+_M,AgSCN_solid_mol,temperature_K,Kc,Qc") + "\n" + rows.map(r => r.map(v => Number.isFinite(v) ? Number(v.toPrecision(6)) : "").join(",")).join("\n")
   }));
 }());
