@@ -158,3 +158,12 @@
 .zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){#zsa-ti-apparatus.zsa-dd-drop{animation:none}}
+
+/* Drag the stopcock lever to turn it and the flask side to side to swirl it (see lab.js). */
+.zsa-ti-grab {fill:transparent;touch-action:none}
+.zsa-ti-grab-valve {cursor:grab}
+.zsa-ti-grab-flask {cursor:ew-resize}
+.zsa-ti-grabbing .zsa-ti-grab {cursor:grabbing}
+.zsa-ti-handle {filter:drop-shadow(0 0 4px rgba(61,220,151,.9));animation:zsa-ti-hint 2s ease-in-out infinite}
+@keyframes zsa-ti-hint {50% {filter:drop-shadow(0 0 9px rgba(61,220,151,.9));}}
+@media (prefers-reduced-motion:reduce) {.zsa-ti-handle {animation:none}}

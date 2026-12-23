@@ -200,8 +200,56 @@
     app.meter = svg("text", {x: 205, y: 186, "text-anchor": "middle", class: "zsa-ti-meter-text"}, "");
     app.phParts.appendChild(app.meter);
     app.phParts.appendChild(svg("text", {x: 205, y: 214, "text-anchor": "middle", class: "zsa-ti-grad-label"}, t("pH meter")));
+    // Pointer-only grab areas (the buttons and keys do the same): the stopcock lever and the flask.
+    g.appendChild(svg("circle", {cx: BX, cy: 248, r: 22, class: "zsa-ti-grab zsa-ti-grab-valve", "data-grab": "valve"}));
+    g.appendChild(svg("rect", {x: 56, y: 296, width: 128, height: 76, rx: 18, class: "zsa-ti-grab zsa-ti-grab-flask", "data-grab": "flask"}));
     el.appendChild(g);
   }
+  // Drag the stopcock lever to turn it (it snaps to closed, drop by drop, slow or fast); drag the flask side to side to swirl it.
+  (function () {
+    var el = $("apparatus"), active = null;
+    var LEVELS = [["closed", 0], ["drops", 30], ["slow", 60], ["fast", 90]];
+    function point(e) {
+      var m = el.getScreenCTM(); if (!m) return null;
+      var pt = el.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      return pt.matrixTransform(m.inverse());
+    }
+    el.addEventListener("pointerdown", function (e) {
+      var target = e.target && e.target.getAttribute && e.target.getAttribute("data-grab");
+      if (!target || e.button > 0) return;
+      active = {kind: target, x: e.clientX, y: e.clientY, moved: false, node: e.target};
+      if (e.target.setPointerCapture) { try { e.target.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works without capture */ } }
+      el.classList.add("zsa-ti-grabbing");
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!active) return;
+      if (active.kind === "valve") {
+        var p = point(e); if (!p) return;
+        var dx = p.x - BX, dy = p.y - 248;
+        if (Math.abs(dx) + Math.abs(dy) < 6) return;
+        var rot = ((Math.atan2(dy, dx) * 180 / Math.PI) % 180 + 180) % 180;
+        if (rot > 90) rot = 180 - rot;
+        var best = LEVELS[0];
+        LEVELS.forEach(function (l) { if (Math.abs(l[1] - rot) < Math.abs(best[1] - rot)) best = l; });
+        if (best[0] !== flow) setFlow(best[0]);
+      } else {
+        if (!active.moved && Math.abs(e.clientX - active.x) + Math.abs(e.clientY - active.y) < 8) return;
+        active.moved = true;
+        if (!swirling) setSwirl(true, true);
+      }
+    });
+    function stop() {
+      if (!active) return;
+      if (active.kind === "flask" && swirling) setSwirl(false, true);
+      active = null; el.classList.remove("zsa-ti-grabbing");
+    }
+    el.addEventListener("pointerup", stop);
+    el.addEventListener("pointercancel", stop);
+    // A finger on the lever or the flask turns or swirls; it does not scroll the page.
+    ["touchstart", "touchmove"].forEach(function (type) {
+      el.addEventListener(type, function (e) { var n = e.target && e.target.getAttribute && e.target.getAttribute("data-grab"); if (n && e.cancelable) e.preventDefault(); }, {passive: false});
+    });
+  }());
   // The liquid in the flask: its level rises with the total volume, inside the flask's sloping sides.
   function liquidLevel() { return 362 - (14 + 34 * Math.min(1, (setup.va + added) / 150)); }
   function flaskX(y, side) {
