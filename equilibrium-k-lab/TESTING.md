@@ -1,6 +1,6 @@
 # Equilibrium Constant Lab testing
 
-Version: 1.2.2
+Version: 1.2.3
 
 ## Lab check (1.2.0)
 
