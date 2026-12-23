@@ -1,6 +1,8 @@
 # Equilibrium Sandbox
 
-Version: 1.5.1
+Version: 1.5.2
+
+Version 1.5.2 puts the lab on the dark glowing stage with the vessel first and the conditions in a compact panel under it. You can drag either end of the vessel to change its volume, and drag the add and remove buttons onto the vessel. The sliders and buttons still work, and the model, the questions and the Lab check are unchanged.
 
 Version 1.5.1: The time axis is no longer rounded: a mark at 7.5 s now says 7.5, where it said 8. Downloaded numbers have 6 significant digits, where they had up to 17.
 
