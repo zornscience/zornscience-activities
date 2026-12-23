@@ -151,7 +151,7 @@ alka-seltzer-reaction-lab/ The Alka-Seltzer Reaction, v1.0.0 (grade 9 Biology, t
 natural-selection-lab/     Natural Selection Lab, v1.1.0 (grade 9 Biology, beetle generations, camouflage, environmental change and variation; English and Mexican Spanish)
 leaf-disk-lab/             Leaf Disk Lab, v1.2.2 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; Lab check with completion code (`LDLC`); English and Mexican Spanish)
 yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.1.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; English and Mexican Spanish)
-net-ionic-lab/             Net Ionic Reactions Lab, v1.2.1 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
+net-ionic-lab/             Net Ionic Reactions Lab, v1.2.2 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
 flame-test-lab/            Virtual Flame Test Lab, v1.2.3 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
 gravimetric-lab/           Gravimetric Analysis, v1.2.3 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
 electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.5.1 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)

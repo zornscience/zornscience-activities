@@ -47,6 +47,7 @@
   // Controls, phases and status
   "Mix reagents": "Mezclar reactivos",
   "Reset mixture": "Reiniciar mezcla",
+  "Drag a bottle into the beaker": "Arrastra un frasco al vaso de precipitados",
   "Fresh glassware is ready.": "El material de vidrio limpio está listo.",
   "Ready to mix": "Listo para mezclar",
   "The beaker is empty. Ready to add the reagents.": "El vaso de precipitados está vacío. Todo listo para agregar los reactivos.",
