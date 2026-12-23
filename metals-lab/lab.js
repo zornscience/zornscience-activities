@@ -171,4 +171,48 @@
   }
   root.addEventListener('zsa-mt:request-lab',function (e) { e.detail.receive({model:model, setup:labSetup, format:{temperature:model.formatTemperature}}); });
   restore(); window.requestAnimationFrame(frame);
+  // Drag the lab's action buttons onto the equipment they act on (the buttons, keys and taps still work). While a button
+  // is dragged the equipment glows; dropping on it does what the button does. Near the screen edge the page scrolls.
+  (function () {
+    var PAIRS = [{"from": "#add-acid, #add-solid, #dispose, #press, #contact", "to": "#apparatus"}];
+    if (!document.addEventListener) return;
+    var drag = null, edgeY = 0, edgeRaf = 0;
+    function lang() { return /^es/i.test(document.documentElement.lang || ""); }
+    function tip(el) { el.setAttribute("data-zsa-dd-hint", lang() ? "Arrastra el botón al equipo" : "Drag the button onto the equipment"); }
+    function edgeStep() { edgeRaf = 0; if (!edgeY) return; window.scrollBy(0, edgeY); edgeRaf = requestAnimationFrame(edgeStep); }
+    function edge(y) { if (y === null) { edgeY = 0; return; } edgeY = y < 80 ? -18 : (y > window.innerHeight - 80 ? 18 : 0); if (edgeY && !edgeRaf) edgeRaf = requestAnimationFrame(edgeStep); }
+    function inside(el, e) { var r = el.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; }
+    function end() {
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+      edge(null);
+      if (drag) { if (drag.ghost) drag.ghost.remove(); drag.zone.classList.remove("zsa-dd-drop", "zsa-dd-hot"); }
+      var d = drag; drag = null; return d;
+    }
+    function move(e) {
+      if (!drag) return;
+      if (!drag.ghost) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+        var g = document.createElement("div"); g.className = "zsa-dd-ghost"; g.textContent = drag.b.textContent.trim(); document.body.appendChild(g);
+        drag.ghost = g; drag.zone.classList.add("zsa-dd-drop");
+      }
+      drag.ghost.style.setProperty("--gx", e.clientX + "px"); drag.ghost.style.setProperty("--gy", e.clientY + "px");
+      drag.zone.classList.toggle("zsa-dd-hot", inside(drag.zone, e)); edge(e.clientY);
+    }
+    function up(e) {
+      var d = drag, hit = d && d.ghost && e.type === "pointerup" && inside(d.zone, e); end();
+      if (hit && !d.b.disabled && d.b.isConnected !== false) d.b.click();
+    }
+    document.addEventListener("pointerdown", function (e) {
+      if (drag || e.button > 0 || !e.target || !e.target.closest) return;
+      for (var i = 0; i < PAIRS.length; i++) {
+        var b = e.target.closest(PAIRS[i].from), zone = b && document.querySelector(PAIRS[i].to);
+        if (b && zone && !b.disabled) {
+          tip(zone); drag = {b: b, zone: zone, x: e.clientX, y: e.clientY, ghost: null};
+          document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+          return;
+        }
+      }
+    });
+    PAIRS.forEach(function (p) { var z = document.querySelector(p.to); if (z) tip(z); });
+  }());
 }());
