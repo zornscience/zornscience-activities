@@ -112,3 +112,26 @@ body:has(.thermo){background:#0b1430}
 .thermo .layout>div>.zsa-card:first-child .zsa-btn{background:#12204a!important;color:#eaf1ff!important;border:2px solid #2c447e;border-radius:12px}
 .thermo .zsa-labcheck,.thermo .zsa-labcheck-feedback{color:#132b43}
 .thermo footer .zsa-btn{background:#12204a!important;color:#eaf1ff!important;border:2px solid #2c447e;border-radius:12px}
+
+/* 1.5.2 layout: the cup comes first and the settings sit in a compact panel under it. */
+.thermo .layout{grid-template-columns:minmax(0,1fr)}
+.thermo .layout>div{display:contents}
+.thermo .layout>div>*{order:3}
+.thermo .layout>div>.zsa-card:first-child{order:1}
+.thermo .layout>aside{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;align-items:end;padding:18px 22px}
+.thermo .layout>aside:before{grid-column:1/-1;margin:0}
+.thermo .layout>aside>.small,.thermo .layout>aside [id$="-fields"]>.small{grid-column:1/-1;margin:0;font-size:13px}
+.thermo .layout>aside [id$="-fields"]:not([hidden]){display:contents}
+.thermo .layout>aside .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.thermo .layout>aside .field label,.thermo .layout>aside>label{margin:0;font-size:13px}
+.thermo .layout>aside .field input,.thermo .layout>aside .field select{width:100%;box-sizing:border-box;margin:0}
+.thermo .layout>aside #lid-field:not([hidden]){display:flex;align-items:center}
+.thermo .layout>aside .actions{display:flex;gap:10px;flex-wrap:wrap;grid-column:auto}
+.thermo .layout>aside #start-cal{grid-column:span 1;min-height:48px}
+@media(min-width:1000px){
+.thermo .layout>div>.zsa-card:first-child{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:22px;align-content:start}
+.thermo .layout>div>.zsa-card:first-child>.heading{grid-column:1/-1}
+.thermo .layout>div>.zsa-card:first-child>.instrument-bench{grid-column:1;grid-row:2/6;align-self:start}
+.thermo .layout>div>.zsa-card:first-child>:not(.heading):not(.instrument-bench){grid-column:2}
+}
+.thermo #cal-graph{max-height:300px}
