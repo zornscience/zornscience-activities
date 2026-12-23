@@ -1,6 +1,8 @@
 # Initial Rates Lab
 
-Version: 1.1.0
+Version: 1.1.1
+Version 1.1.1 puts the whole lab on the dark game stage with a drawn flask and two reagent bottles. Drag the Run button onto the flask to run a trial (the button still works by click or key), and the bubbles speed up with each trial. Questions, rate laws and the Lab check are unchanged.
+
 
 Version 1.1.0 gives the evidence panel a dark readout, makes answer choices tiles and the buttons chunkier (look only; trials, rate laws and checking unchanged).
 
