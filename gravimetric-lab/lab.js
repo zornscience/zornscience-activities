@@ -53,10 +53,11 @@
     el('time-note').textContent=t(s[4]); el('observation').textContent=t(s[5]);
     el('scene-caption').textContent=t(s[5]); el('bench-state').textContent=t(['PREPARE THE SAMPLE','PRECIPITATE CaCO₃','VACUUM FILTRATION','DRY TO CONSTANT MASS'][s[0]]);
     root.querySelectorAll('.phases li').forEach(function (li,i) { li.classList.toggle('current',i===s[0]); li.classList.toggle('done',i<s[0]); });
+    aim();
   }
   action.addEventListener('click',function () {
-    if (busy) return;
-    var s=steps[index]; busy=true; action.disabled=true; action.textContent=t('In progress…');
+    if (busy || swallow) return;
+    var s=steps[index]; busy=true; aim(); action.disabled=true; action.textContent=t('In progress…');
     root.classList.add('busy'); root.classList.toggle('heating',s[6]==='oven'); root.classList.toggle('stirring',s[6]==='stir'); root.classList.toggle('filtering',s[6]==='filter'); root.classList.toggle('measuring',s[6]==='weigh');
     if(s[6]==='burn') show('flame-shape',true);
     if(s[6]==='oven' && index>=17) { show('oven-sample',true); show('balance-paper',false); show('balance-solid',false); }
@@ -71,6 +72,40 @@
       else { action.hidden=true; el('observation').textContent=t('Constant mass confirmed. Use the balance evidence to identify the unknown.'); el('scene-caption').textContent=t('Analysis complete. A dry precipitate, a constant mass, and evidence for your unknown.'); }
     }, s[6]==='finish'?150:s[6]==='weigh'?750:1800);
   });
+  // ---- Drag the step chip onto the glowing equipment (the button still works with a click or the keyboard). ----
+  var TARGET={oven:'oven',cool:'desiccator',weigh:'balance',add:'burner',burn:'burner',stir:'reaction',settle:'reaction',filter:'filtration'};
+  var ring=el('target-ring');
+  function aim() {
+    var id=TARGET[steps[index][6]], node=id&&el(id);
+    if(!ring||!node||!node.getBBox||busy){ if(ring) ring.setAttribute('visibility','hidden'); return; }
+    var b=node.getBBox();
+    ring.setAttribute('x',b.x-8); ring.setAttribute('y',b.y-8); ring.setAttribute('width',b.width+16); ring.setAttribute('height',b.height+16); ring.setAttribute('visibility','visible');
+  }
+  var drag=null, swallow=false;
+  function overRing(x,y){ var r=ring.getBoundingClientRect(); return ring.getAttribute('visibility')==='visible' && x>=r.left && x<=r.right && y>=r.top && y<=r.bottom; }
+  action.addEventListener('pointerdown',function (e) {
+    if(busy||e.button>0||action.disabled) return;
+    drag={pid:e.pointerId,x:e.clientX,y:e.clientY,on:false,ghost:null};
+    if(action.setPointerCapture) { try { action.setPointerCapture(e.pointerId); } catch (x) {} }
+  });
+  action.addEventListener('pointermove',function (e) {
+    if(!drag||e.pointerId!==drag.pid) return;
+    if(!drag.on){
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8) return;
+      drag.on=true; var g=document.createElement('div'); g.className='step-ghost'; g.textContent=action.textContent; g.setAttribute('aria-hidden','true'); document.body.appendChild(g); drag.ghost=g; action.classList.add('dragging');
+    }
+    drag.ghost.style.setProperty('--gx',e.clientX+'px'); drag.ghost.style.setProperty('--gy',e.clientY+'px');
+    ring.classList.toggle('hot',overRing(e.clientX,e.clientY));
+  });
+  function drop(e,ok) {
+    if(!drag||e.pointerId!==drag.pid) return;
+    var d=drag; drag=null;
+    if(d.ghost) d.ghost.remove();
+    action.classList.remove('dragging'); ring.classList.remove('hot');
+    if(d.on){ if(ok&&overRing(e.clientX,e.clientY)&&!busy) action.click(); swallow=true; setTimeout(function () { swallow=false; },0); }
+  }
+  action.addEventListener('pointerup',function (e) { drop(e,true); });
+  action.addEventListener('pointercancel',function (e) { drop(e,false); });
   el('reveal').addEventListener('click',function () {
     el('identity').textContent=t('{name} ({formula}). The model yields {mass} g CaCO₃; the inferred molar mass is approximately {molar} g/mol.',{name:t(carbonate.name),formula:carbonate.formula,mass:solid.toFixed(3),molar:carbonate.molar.toFixed(2)});
     el('reveal').hidden=true;

@@ -1,4 +1,6 @@
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 gives the bench a dark, glowing look like the other redesigned labs. Each step now lights up the piece of equipment it uses; drag the step button onto it (or just click the button, or use the keyboard). The steps, masses, Lab check and its codes are unchanged.
 
 Version 1.2.1 changes one Spanish term: the clay triangle is now "triángulo de porcelana", as in the Crucible Oxide Lab and in Mexican school catalogs (it was "triángulo de arcilla"). It appears in the equipment list and the drying step. The science, the Lab check and its codes are unchanged.
 
