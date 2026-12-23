@@ -209,7 +209,7 @@ const generic = [
   ["iodine-clock-lab", "#action", "#bench"],
   ["metals-lab", "#add-acid", "#apparatus", async page => { await page.locator("button", {hasText: "Reaction with HCl"}).first().click(); }],
   ["ph-buffer-lab", "#acid-small", ".zsa-pb-beakers", async page => { await page.click("#tab-stress"); }],
-  ["kinetics-lab", "#zsa-kn-catalyst", "#zsa-kn-canvas"],
+  ["kinetics-lab", "#zsa-kn-catalyst", "#zsa-kn-canvas", null, true],
   ["electrochemistry-lab", "#run", "#cell-scene"],
   ["gas-lab", "#zsa-gl-record", "#zsa-gl-canvas", null, true],
   ["liquid-properties-lab", ".zsa-lq-row .zsa-btn", ".zsa-lq-scene"],
@@ -224,7 +224,7 @@ const generic = [
   ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"]
 ];
 const snapshot = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, " ") + "|" + document.querySelectorAll("svg *").length);
-// A live simulation (Gas Lab) changes on its own, so its "released back over the button" check is skipped.
+// A live simulation (Gas Lab, Kinetics) changes on its own, so its "released back over the button" check is skipped.
 for (const [lab, from, to, setup, live] of generic) {
   test(lab + ": drag the action button onto the equipment", async ({page}) => {
     const problems = await load(page, url(lab));
