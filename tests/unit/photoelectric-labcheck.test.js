@@ -111,7 +111,7 @@ test("the PELC entry and all 32 first-try patterns with Show me counts round-tri
     let score = 0;
     check.questions.forEach((x, i) => { totals[x.id] = 1; results[x.id] = (mask >> i) & 1; score += results[x.id]; });
     for (let show = 0; show <= 5 - score; show++) {
-      const code = codes.encode({activity: "PELC", version: "1.0.1", day: 341, items: 5, totals, results, show, hints: 0});
+      const code = codes.encode({activity: "PELC", version: "1.0.2", day: 341, items: 5, totals, results, show, hints: 0});
       assert.match(code, /^PELC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student " + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "PELC"); assert.equal(d.activity.id, ID);
@@ -121,7 +121,7 @@ test("the PELC entry and all 32 first-try patterns with Show me counts round-tri
   }
   // The example for teachers: 4 of 5 right on the first try (question 4 wrong first, then Show me), December 8, 2026 (day 341).
   const all = {bright: 1, threshold: 1, metal: 1, kinetic: 1, below: 1};
-  const example = codes.encode({activity: "photoelectric-lab", version: "1.0.1", day: 341, items: 5, totals: all,
+  const example = codes.encode({activity: "photoelectric-lab", version: "1.0.2", day: 341, items: 5, totals: all,
     results: Object.assign({}, all, {kinetic: 0}), show: 1, hints: 0});
   assert.equal(example, EXAMPLE);
   for (const f of ["TEACHERS.md", "shared/README.md", "photoelectric-lab/README.md"]) assert.ok(read(f).includes("`" + example + "`"), f);
