@@ -173,7 +173,7 @@ test("photoelectric: Style Kit, lesson and new Spanish terms are used, and are i
   // Rapidez is feminine, so the speed words agree with it.
   assert.deepEqual(["very low", "low", "medium", "high"].map(k => data.copy.es[k]), ["muy baja", "baja", "media", "alta"]);
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Photoelectric Effect Lab \(photoelectric-lab 1\.0\.0\)/);
+  assert.match(terms, /## Photoelectric Effect Lab \(photoelectric-lab 1\.0\.1\)/);
   for (const term of ["Laboratorio del efecto fotoeléctrico", "frecuencia umbral", "longitud de onda umbral", "función de trabajo", "tubo fotoeléctrico", "contador de electrones"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -192,14 +192,14 @@ test("photoelectric: no dashes in the lab's files and the page is wired like the
   const html = read("photoelectric-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("photoelectric-lab/README.md"), /^Version: 1\.0\.0$/m);
-  assert.match(read("photoelectric-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("photoelectric-lab/README.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("photoelectric-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-pe-check"/g) || []).length, 1);

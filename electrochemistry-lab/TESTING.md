@@ -1,6 +1,6 @@
 # Electrochemistry verification
 
-Version: 1.5.1
+Version: 1.5.2
 
 ## Lab check (1.5.0)
 
