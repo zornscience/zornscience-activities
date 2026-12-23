@@ -67,6 +67,33 @@ test("building elements: the filling order, ground states and the two exceptions
   assert.equal(m.charge(-1), "1−");
 });
 
+test("building elements: Free build's electron buttons fill to the ground state, and a transition metal loses 4s first", () => {
+  for (let z = 1; z <= 36; z++) {
+    let boxes = new Array(m.BOXES).fill(0);
+    for (let e = 1; e <= z; e++) { boxes = m.addElectron(boxes, z); assert.equal(m.total(boxes), e, z + " +" + e); }
+    assert.deepEqual(m.countsOf(boxes), m.ground(z), "built " + z);
+    assert.ok(m.isGround(boxes, z), "ground " + z);
+    for (let e = z - 1; e >= 0; e--) { boxes = m.removeElectron(boxes, z); assert.equal(m.total(boxes), e, z + " -" + e); }
+  }
+  const lose = (z, k) => { let b = m.diagramOf(m.ground(z)); for (let i = 0; i < k; i++) b = m.removeElectron(b, z); return m.config(m.countsOf(b)); };
+  assert.equal(lose(26, 2), "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶");       // Fe2+
+  assert.equal(lose(26, 3), "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵");       // Fe3+
+  assert.equal(lose(29, 1), "1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰");      // Cu+
+  assert.equal(lose(30, 2), "1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰");      // Zn2+
+  assert.equal(lose(20, 2), "1s² 2s² 2p⁶ 3s² 3p⁶");           // Ca2+
+  assert.equal(lose(11, 1), "1s² 2s² 2p⁶");                   // Na+
+  // Chlorine gains one electron and has argon's configuration.
+  assert.equal(m.config(m.countsOf(m.addElectron(m.diagramOf(m.ground(17)), 17))), "1s² 2s² 2p⁶ 3s² 3p⁶");
+  // A paired 2p with an empty box, or the predicted chromium, is not the ground state.
+  assert.equal(m.isGround([2, 2, 2, 0, 0].concat(new Array(13).fill(0)), 6), false);
+  assert.equal(m.isGround(m.diagramOf(m.filling(24)), 24), false);
+  // The boxes of a sublevel have the same energy, so any order of them is the ground state, and + keeps the student's boxes.
+  const order = (z, sub, group) => { const b = m.diagramOf(m.ground(z)); b.splice(m.START[sub], group.length, ...group); return b; };
+  for (const [z, sub, group] of [[6, 2, [0, 1, 1]], [6, 2, [1, 0, 1]], [8, 2, [1, 2, 1]], [22, 6, [0, 0, 1, 0, 1]], [34, 7, [1, 1, 2]]]) assert.ok(m.isGround(order(z, sub, group), z), z + " " + group);
+  assert.equal(m.isGround(order(8, 2, [2, 0, 2]), 8), false);
+  assert.deepEqual(m.addElectron(order(6, 2, [0, 1, 1]), 7).slice(2, 5), [1, 1, 1]);
+});
+
 test("building elements: the diagram check names the Aufbau principle, Hund's rule or the count", () => {
   const box = s => s.split(" ").map(Number);
   // 1s 2s 2p(3) 3s 3p(3) 4s 3d(5) 4p(3)
@@ -152,7 +179,7 @@ test("building elements: seeds repeat exactly and the model uses no randomness o
   assert.equal(m.normalizeSeed(""), null);
   assert.equal(m.normalizeSeed("abc"), null);
   assert.throws(() => m.generate("abc"));
-  for (const f of ["model.js", "lab.js", "labcheck.js", "data.js"]) {
+  for (const f of ["model.js", "scene.js", "lab.js", "labcheck.js", "data.js"]) {
     assert.doesNotMatch(read("building-elements-lab/" + f), /Math\.random|Date\.|new Date|localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/, f);
   }
 });
@@ -163,6 +190,8 @@ test("building elements: every English string in lab.js, index.html and the Lab 
   const used = new Set();
   for (const match of lab.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)*)"/g)) used.add(JSON.parse('"' + match[1] + '"'));
   for (const match of lab.matchAll(/\bt\([^()"]*\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) { used.add(match[1]); used.add(match[2]); }
+  // The tray's labels go through t() by variable, from PARTS.
+  for (const match of lab.matchAll(/\b(?:label|less|more): "([^"]+)"/g)) used.add(match[1]);
   // Element names go through t() by variable.
   m.ELEMENTS.forEach(e => used.add(e.name));
   Object.values(data.check.labels).forEach(x => used.add(x));
@@ -200,14 +229,14 @@ test("building elements: Style Kit and new Spanish terms are used, and are in SP
   }
   assert.doesNotMatch(all, /configuración de electrones|\bión\b|subcapa/, "glossary terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Building Elements Lab \(building-elements-lab 1\.0\.0\)/);
+  assert.match(terms, /## Building Elements Lab \(building-elements-lab 2\.0\.0\)/);
   for (const term of ["subnivel", "regla de Hund", "principio de exclusión de Pauli", "electrones desapareados", "espín", "casilla", "semilleno", "construcción libre"]) {
     assert.ok(terms.includes("| " + term), term);
   }
 });
 
 test("building elements: no dashes in the lab's files and the page is wired like the other seeded labs", () => {
-  for (const f of ["index.html", "lab.js", "data.js", "model.js", "labcheck.js", "lab.css", "README.md", "TESTING.md", "TEACHER_NOTES.md"]) {
+  for (const f of ["index.html", "lab.js", "scene.js", "data.js", "model.js", "labcheck.js", "lab.css", "README.md", "TESTING.md", "TEACHER_NOTES.md"]) {
     assert.doesNotMatch(read("building-elements-lab/" + f), /[—–]/, f);
   }
   let depth = 0;
@@ -216,16 +245,16 @@ test("building elements: no dashes in the lab's files and the page is wired like
     if (c === "}") { depth--; assert.ok(depth >= 0, "lab.css closes a block it never opened"); }
   }
   assert.equal(depth, 0, "lab.css leaves a block open");
-  assert.match(read("building-elements-lab/lab.css"), /^\.zsa-be-box \{/m, "the box style is not inside a media query");
+  assert.match(read("building-elements-lab/lab.css"), /^\.zsa-be \.zsa-be-box \{/m, "the box style is not inside a media query");
   const html = read("building-elements-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
-    "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "scene.js", "lab.js", "labcheck.js"]) {
+    assert.ok(html.includes('src="' + asset + '?v=2.0.0"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("building-elements-lab/README.md"), /^Version: 1\.0\.0$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=2.0.0"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=2.0.0"'));
+  assert.match(html, /<meta name="zsa-version" content="2\.0\.0">/);
+  assert.match(read("building-elements-lab/README.md"), /^Version: 2\.0\.0$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-be-check"/g) || []).length, 1);

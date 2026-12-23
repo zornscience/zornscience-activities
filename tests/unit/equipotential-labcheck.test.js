@@ -9,7 +9,7 @@ const data = require("../../equipotential-lab/data.js");
 const lc = require("../../equipotential-lab/labcheck.js");
 const common = require("../support/first-group-labcheck.js");
 const lab = fs.readFileSync("equipotential-lab/lab.js", "utf8");
-const o = {slug: "equipotential-lab", prefix: "ELC", id: 18, name: "Equipotential & Electric Field Mapping", version: "1.3.0",
+const o = {slug: "equipotential-lab", prefix: "ELC", id: 18, name: "Equipotential & Electric Field Mapping", version: "1.3.1",
   example: "ELC-0378-SG02-2MRS-JJP", mount: "zsa-eq-labcheck", data, words: lc.words,
   ids: ["closer", "field", "dipole", "like", "around"], resolve: (q, text) => lc.resolve(q, F, text)};
 const labels = id => Object.fromEntries(lc.resolve(data.check.questions.find(q => q.id === id), F, s => s).choices.map(c => [c[0], c[1]]));

@@ -1,6 +1,8 @@
 # Hardy-Weinberg Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3: The gene flow notes say that 10% of the alleles (not plants) come from the red field each generation, which is what the model does. In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 AP® Biology virtual lab for Unit 7 (Natural Selection), 7.5 Hardy-Weinberg Equilibrium, also listed under 7.4 Population Genetics, 7.2 Natural Selection and the Quantitative Skills lesson Null Hypothesis and Chi-Square. Four animated benches. In Meadow X one flower-color gene has two alleles with incomplete dominance (RR red, RW pink, WW white), so every plant's genotype shows; students count a 400-plant quadrat, find p by counting alleles, predict the number of pink plants from 2pq and compare three patches. A garden starts with 100 red and white founders and no pink plants; bees carry pollen at random, beads come out of a gene-pool jar two at a time, and one generation of 1000 seedlings sets the genotypes to p², 2pq and q², where they stay for five generations. A simulator breaks one Hardy-Weinberg condition at a time and graphs p over 30 generations: five small populations of 10, 50 or 500 plants (genetic drift and lost alleles), beetles that eat white flowers (selection), pollen from an all-red field (gene flow) and mesh bags that make flowers pollinate themselves (nonrandom mating, which lowers the pink share but keeps p). Then three fields grown from one seed packet are counted and tested with chi-square, and a claim, evidence and reasoning builder explains why Field B is not in equilibrium. Master To Do row 245, candidate 1 (Hardy-Weinberg and allele frequency lab).
 

@@ -1,6 +1,8 @@
 # Redox Half-Reaction Balancer Coach
 
-Version: 1.2.3
+Version: 1.3.0
+
+Version 1.3.0 gives the reaction card a dark stage, a chunky step bar, colored species chips and a bigger win panel (look only; problems and checking unchanged).
 
 Version 1.2.3 writes formulas in two feedback lines the way the equation tiles draw them: selecting a tile says "MnO₄⁻ selected" and cancelling says "Cancelled 2 H₂O from each side", in English and Spanish, instead of the internal names MnO4- and H2O. The buttons' accessible names are unchanged.
 

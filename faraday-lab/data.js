@@ -95,7 +95,7 @@
   "At the fixed copper ring": "En el anillo fijo de cobre",
   "At the fixed plastic ring": "En el anillo fijo de plástico",
   "The magnet is held still. Flux is present, but it is not changing: no induced current.": "El imán se mantiene quieto. Hay flujo, pero no está cambiando: no hay corriente inducida.",
-  "The dashed ring marks one fixed slice of the wall. Cyan arrows are conventional current, viewed from above. Gold arrows show the induced field.": "El anillo punteado marca una sección fija de la pared. Las flechas cian son la corriente convencional, vista desde arriba. Las flechas doradas muestran el campo inducido.",
+  "The dashed ring marks one fixed slice of the wall. Cyan arrows are conventional current, viewed from above. Gold arrows show the induced field.": "El anillo discontinuo marca una sección fija de la pared. Las flechas cian son la corriente convencional, vista desde arriba. Las flechas doradas muestran el campo inducido.",
   "The magnet is held still. No changing flux through the ring, so there is no induced current.": "El imán se mantiene quieto. El flujo a través del anillo no cambia, así que no hay corriente inducida.",
   "The magnet is in the catch tray. No changing flux through the ring, so there is no induced current.": "El imán está en la charola. El flujo a través del anillo no cambia, así que no hay corriente inducida.",
   "Flux changes as the magnet passes, but plastic is an insulator: no eddy current or induced field from the tube.": "El flujo cambia cuando pasa el imán, pero el plástico es aislante: el tubo no tiene corriente parásita ni campo inducido.",

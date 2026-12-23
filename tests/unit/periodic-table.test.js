@@ -73,7 +73,7 @@ test("Periodic Table: configurations hold Z electrons and the exceptions are the
     assert.doesNotMatch(e.config, /\[/, e.symbol);
   });
   assert.deepEqual(els.filter(function (e) { return e.exception; }).map(function (e) { return e.symbol; }),
-    ["Cr", "Cu", "Nb", "Mo", "Ru", "Rh", "Pd", "Ag", "La", "Ce", "Gd", "Pt", "Au", "Ac", "Th", "Pa", "U", "Np", "Cm", "Lr", "Ds", "Rg"]);
+    ["Cr", "Cu", "Nb", "Mo", "Ru", "Rh", "Pd", "Ag", "La", "Ce", "Gd", "Pt", "Au", "Ac", "Th", "Pa", "U", "Np", "Cm", "Lr"]);
   assert.equal(bySymbol("Cr").noble, "[Ar] 4s1 3d5");
   assert.equal(bySymbol("Cu").noble, "[Ar] 4s1 3d10");
   assert.equal(bySymbol("Pd").noble, "[Kr] 4d10");

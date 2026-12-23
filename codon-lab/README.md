@@ -1,6 +1,8 @@
 # Codon Translator and Mutation Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Grade 9 Biology and Honors Biology virtual lab for Biology 9.5 Transcription, 9.6 Translation and 9.7 Mutations (NGSS HS-LS1-1, HS-LS3-2). Essential questions: "How is the information in a gene copied into RNA?", "How does a ribosome turn an mRNA message into a protein?" and "How can a change in DNA change a protein and a trait?" Students follow one short gene from DNA to protein to trait in three stations, then build a claim, evidence and reasoning from word banks. English and Mexican Spanish. No completion code or lab check, no login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 

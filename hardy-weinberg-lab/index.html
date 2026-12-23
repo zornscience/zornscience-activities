@@ -2,29 +2,29 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.0.2"><title>Hardy-Weinberg Lab | ZornScience</title>
+<meta name="zsa-version" content="1.0.3"><title>Hardy-Weinberg Lab | ZornScience</title>
 <meta name="description" content="Count flowers to find allele frequencies, watch a garden reach Hardy-Weinberg equilibrium and test fields with chi-square in this Biology virtual lab." data-zsa-es="Cuenta flores para encontrar frecuencias alélicas, observa un jardín llegar al equilibrio de Hardy-Weinberg y pon a prueba campos con chi cuadrada.">
 <link rel="canonical" href="https://activities.zornscience.org/hardy-weinberg-lab/">
 <link rel="alternate" hreflang="en" href="https://activities.zornscience.org/hardy-weinberg-lab/">
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/hardy-weinberg-lab/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/hardy-weinberg-lab/">
-<link rel="icon" href="../favicon.png?v=1.0.2" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.2">
-<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.2">
-<link rel="stylesheet" href="lab.css?v=1.0.2">
-<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.2">
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.2">
-<script src="../shared/zsa-embed.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.0.2" defer></script>
-<script src="data.js?v=1.0.2" defer></script>
-<script src="model.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-labkit.js?v=1.0.2" defer></script>
-<script src="lab.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-codes.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-labcheck.js?v=1.0.2" defer></script>
-<script src="labcheck.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-header.js?v=1.0.2" defer></script>
-<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.2" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.2"></head><body><main class="zsa zsa-hw" data-zsa-activity="hardy-weinberg-lab">
+<link rel="icon" href="../favicon.png?v=1.0.3" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.3">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.3">
+<link rel="stylesheet" href="lab.css?v=1.0.3">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.3">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.3">
+<script src="../shared/zsa-embed.js?v=1.0.3" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.3" defer></script>
+<script src="data.js?v=1.0.3" defer></script>
+<script src="model.js?v=1.0.3" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.3" defer></script>
+<script src="lab.js?v=1.0.3" defer></script>
+<script src="../shared/zsa-codes.js?v=1.0.3" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.0.3" defer></script>
+<script src="labcheck.js?v=1.0.3" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.3" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.3" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.3"></head><body><main class="zsa zsa-hw" data-zsa-activity="hardy-weinberg-lab">
 <header data-zsa-header>
 <div data-zsa-header-row>
 <div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Hardy-Weinberg Lab</h1></div>
@@ -66,7 +66,7 @@
 <details class="zsa-hw-model"><summary>About this model</summary>
 <p>One gene sets flower color, with two alleles, R and W, and incomplete dominance: RR plants are red, RW plants are pink and WW plants are white, so every plant's color shows its genotype. p is the frequency of R and q is the frequency of W.</p>
 <p>Each plant in a patch or a field gets two alleles drawn at random from its gene pool, so counts sit near p², 2pq and q² with real sampling scatter. Each garden generation has 1000 seedlings; each flower in the tray stands for 10 of them.</p>
-<p>In the simulator a small population draws its alleles at random each generation, so p drifts. Selection, gene flow and self-pollination are worked for a very large population, with no chance in them. White plants leave half as many seeds under beetles, 10% of the plants come from the red field each generation, and half of the seeds come from self-pollination.</p>
+<p>In the simulator a small population draws its alleles at random each generation, so p drifts. Selection, gene flow and self-pollination are worked for a very large population, with no chance in them. White plants leave half as many seeds under beetles, 10% of the alleles come from the red field each generation, and half of the seeds come from self-pollination.</p>
 <p>The chi-square test uses the seed packet's p for the expected counts, so there are 3 − 1 = 2 degrees of freedom and the critical value at p = 0.05 is 5.99.</p>
 <p>Each run comes from a run number (a seed), so the same run number always gives the same meadow, garden and fields.</p>
 </details>

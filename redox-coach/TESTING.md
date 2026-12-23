@@ -1,6 +1,6 @@
 # Redox coach checks
 
-Version: 1.2.3
+Version: 1.3.0
 
 Run `node --test tests/unit/redox-coach.test.js tests/unit/static.test.js` and `npx playwright test tests/e2e/redox-coach.spec.js`.
 

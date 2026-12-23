@@ -307,8 +307,6 @@
   "Exception: the filling order predicts [Kr] 5s2 4d9, but the measured ground state is [Kr] 5s1 4d10.": "Excepción: el orden de llenado predice [Kr] 5s2 4d9, pero el estado fundamental medido es [Kr] 5s1 4d10.",
   "Exception: the filling order predicts [Rn] 7s2 5f1, but the measured ground state is [Rn] 7s2 6d1.": "Excepción: el orden de llenado predice [Rn] 7s2 5f1, pero el estado fundamental medido es [Rn] 7s2 6d1.",
   "Exception: the filling order predicts [Rn] 7s2 5f14 6d1, but the measured ground state is [Rn] 7s2 5f14 7p1.": "Excepción: el orden de llenado predice [Rn] 7s2 5f14 6d1, pero el estado fundamental medido es [Rn] 7s2 5f14 7p1.",
-  "Exception: the filling order predicts [Rn] 7s2 5f14 6d8, but the measured ground state is [Rn] 7s1 5f14 6d9.": "Excepción: el orden de llenado predice [Rn] 7s2 5f14 6d8, pero el estado fundamental medido es [Rn] 7s1 5f14 6d9.",
-  "Exception: the filling order predicts [Rn] 7s2 5f14 6d9, but the measured ground state is [Rn] 7s1 5f14 6d10.": "Excepción: el orden de llenado predice [Rn] 7s2 5f14 6d9, pero el estado fundamental medido es [Rn] 7s1 5f14 6d10.",
   "Exception: the filling order predicts [Rn] 7s2 5f2, but the measured ground state is [Rn] 7s2 6d2.": "Excepción: el orden de llenado predice [Rn] 7s2 5f2, pero el estado fundamental medido es [Rn] 7s2 6d2.",
   "Exception: the filling order predicts [Rn] 7s2 5f3, but the measured ground state is [Rn] 7s2 5f2 6d1.": "Excepción: el orden de llenado predice [Rn] 7s2 5f3, pero el estado fundamental medido es [Rn] 7s2 5f2 6d1.",
   "Exception: the filling order predicts [Rn] 7s2 5f4, but the measured ground state is [Rn] 7s2 5f3 6d1.": "Excepción: el orden de llenado predice [Rn] 7s2 5f4, pero el estado fundamental medido es [Rn] 7s2 5f3 6d1.",

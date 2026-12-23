@@ -19,7 +19,7 @@
   // Part 3, the simulator: one condition of Hardy-Weinberg is broken at a time, for 30 generations, starting at p = 0.5
   // in equilibrium. Small population: 5 populations of 10, 50 or 500 plants (Wright-Fisher sampling of 2N alleles each
   // generation, so p drifts at random and can reach 0 or 1). Selection: beetles eat white flowers, so WW plants leave
-  // half as many seeds (fitness 1, 1, 0.5). Gene flow: each generation 10% of the plants come from a neighbor field
+  // half as many seeds (fitness 1, 1, 0.5). Gene flow: each generation 10% of the alleles come from a neighbor field
   // that is all red (p = 1). Self-pollination: half of the seeds come from a flower pollinating itself (nonrandom
   // mating), which makes more homozygotes but leaves p where it is. No condition broken: nothing changes. Selection,
   // gene flow, self-pollination and no change are worked for a very large population, with no chance in them.

@@ -148,13 +148,17 @@ function state(e) {
 }
 var STATE_NOTES = {Fr: "Its melting point is only estimated, near room temperature, so some tables list it as a liquid."};
 
+// mendeleev copies platinum and gold for the two elements below them. Relativistic calculations keep both 7s
+// electrons in darmstadtium and roentgenium, because the 7s orbital is pulled in, so they follow the filling order.
+var CONFIG_OVERRIDES = {Ds: "[Rn] 5f14 6d8 7s2", Rg: "[Rn] 5f14 6d9 7s2"};
+
 // ---------- Assemble ----------
 var elements = src.map(function (e) {
   var fRow = (e.z >= 57 && e.z <= 71) || (e.z >= 89 && e.z <= 103);
   // The 30 elements in the two rows under the table are shown as f-block with no group number (README.md).
   var group = fRow ? null : e.group, block = fRow ? "f" : e.block;
   var category = METALLOIDS.indexOf(e.symbol) >= 0 ? "metalloid" : NONMETALS.indexOf(e.symbol) >= 0 ? "nonmetal" : "metal";
-  var conf = parse(e.econf), predicted = write(aufbau(e.z)), actual = write(conf.full);
+  var conf = parse(CONFIG_OVERRIDES[e.symbol] || e.econf), predicted = write(aufbau(e.z)), actual = write(conf.full);
   var notes = [];
   if (CATEGORY_NOTES[e.symbol]) notes.push(CATEGORY_NOTES[e.symbol]);
   if (actual !== predicted) notes.push("Exception: the filling order predicts " + nobleOf(aufbau(e.z)) + ", but the measured ground state is " + nobleOf(conf.full) + ".");

@@ -195,7 +195,7 @@ test("population-growth: Style Kit, lesson and new Spanish terms are used, and a
   }
   assert.doesNotMatch(all, /lentejilla|lenteja acuática|hemacitómetro|ciervo|inanición extrema|frasco erlenmeyer|disolución 1/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Population Growth Lab \(population-growth-lab 1\.0\.0\)/);
+  assert.match(terms, /## Population Growth Lab \(population-growth-lab 1\.0\.1\)/);
   for (const term of ["Laboratorio de crecimiento de poblaciones", "lenteja de agua", "fronda", "hemocitómetro", "dilución 1 en 10", "matraz; agitador",
     "inanición", "invierno crudo", "helada fuerte; inundación", "tiempo de duplicación", "Aglomeración"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -217,15 +217,15 @@ test("population-growth: no dashes in the lab's files and the page is wired like
   const html = read("population-growth-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("population-growth-lab/README.md"), /^Version: 1\.0\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("population-growth-lab/README.md"), /^Version: 1\.0\.1$/m);
   assert.match(read("population-growth-lab/README.md"), /## Build gate/);
-  assert.match(read("population-growth-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.match(read("population-growth-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-pop-check"/g) || []).length, 1);
