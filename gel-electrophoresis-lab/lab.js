@@ -230,7 +230,7 @@
   // view: "run" (the loading dyes show, the DNA does not) or "stained" (the DNA bands glow on a blue light);
   // f: how far the run has got, as a share of a 45-minute run; labels: ladder sizes beside lane 1; guides: y lines}.
   // DNA always moves toward the red (+) electrode, so with the wells at the red electrode it leaves the gel upward.
-  const GLOW = "#fef08a";
+  const GLOW = "#fef08a", TOP_WIRE = 8;
   function gelPic(pic, defs, prefix, o) {
     const stained = o.view === "stained", reversed = o.wells === "pos";
     const gx = o.x + 22, gy = o.y + 34, gw = o.w - 44, gh = o.h - 68;
@@ -242,7 +242,8 @@
       svg("rect", {x: o.x, y: o.y, width: o.w, height: o.h, rx: 14, fill: "url(#" + prefix + "-buffer)", stroke: "#0c4a6e", "stroke-width": 3}, pic);
       // The electrodes: a platinum wire across each end, colored and signed
       const topColor = reversed ? "#dc2626" : "#111827", bottomColor = reversed ? "#111827" : "#dc2626";
-      svg("path", {d: `M${o.x + 12} ${o.y + 16}H${o.x + o.w - 12}`, stroke: topColor, "stroke-width": 4, "stroke-linecap": "round"}, pic);
+      // The top wire sits above the lane labels, so it never crosses them.
+      svg("path", {d: `M${o.x + 12} ${o.y + TOP_WIRE}H${o.x + o.w - 12}`, stroke: topColor, "stroke-width": 4, "stroke-linecap": "round"}, pic);
       svg("path", {d: `M${o.x + 12} ${o.y + o.h - 16}H${o.x + o.w - 12}`, stroke: bottomColor, "stroke-width": 4, "stroke-linecap": "round"}, pic);
       const sign = (cx, cy, color, text) => {
         svg("circle", {cx, cy, r: 13, fill: color, stroke: "#ffffff", "stroke-width": 2}, pic);
@@ -310,9 +311,9 @@
   }
   // Bubbles at an electrode while the current runs (more at the negative electrode, where hydrogen forms).
   function bubbleSet(pic, o, side, count) {
-    const list = [], y0 = side === "top" ? o.y + 16 : o.y + o.h - 16;
+    const list = [], y0 = side === "top" ? o.y + TOP_WIRE : o.y + o.h - 16, rise = side === "top" ? 6 : 12;
     for (let k = 0; k < count; k++) list.push({node: svg("circle", {cx: o.x + 50 + (k * 53) % (o.w - 80), cy: y0, r: 2 + (k % 3), fill: "#ffffff", opacity: 0, stroke: "#0369a1", "stroke-width": 0.8}, pic), k, y0});
-    return {list, step(time) { list.forEach(b => { const ph = (time * 0.9 + b.k * 0.173) % 1; b.node.setAttribute("cy", (b.y0 - ph * 12).toFixed(1)); b.node.setAttribute("opacity", (0.9 * (1 - ph)).toFixed(2)); }); },
+    return {list, step(time) { list.forEach(b => { const ph = (time * 0.9 + b.k * 0.173) % 1; b.node.setAttribute("cy", (b.y0 - ph * rise).toFixed(1)); b.node.setAttribute("opacity", (0.9 * (1 - ph)).toFixed(2)); }); },
       off() { list.forEach(b => b.node.setAttribute("opacity", 0)); }};
   }
 
@@ -352,7 +353,7 @@
     const PX = 520;
     const reversed = gel.wells === "pos";
     if (!stained) {
-      const topY = 22 + 16, bottomY = 22 + 400 - 16, endX = 30 + 440 - 12;
+      const topY = 22 + TOP_WIRE, bottomY = 22 + 400 - 16, endX = 30 + 440 - 12;
       const blackTo = reversed ? bottomY : topY, redTo = reversed ? topY : bottomY;
       svg("path", {d: `M${PX + 70} 310C${PX + 40} 360 ${endX + 40} ${blackTo} ${endX} ${blackTo}`, stroke: "#111827", "stroke-width": 5, fill: "none", "stroke-linecap": "round"}, pic);
       svg("path", {d: `M${PX + 150} 310C${PX + 150} 380 ${endX + 60} ${redTo} ${endX} ${redTo}`, stroke: "#dc2626", "stroke-width": 5, fill: "none", "stroke-linecap": "round"}, pic);

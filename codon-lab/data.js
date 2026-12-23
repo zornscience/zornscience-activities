@@ -92,7 +92,7 @@
     "RNA polymerase reads the template strand and builds mRNA. In RNA, U takes the place of T.":
       "La ARN polimerasa lee la cadena molde y construye el ARNm. En el ARN, U toma el lugar de T.",
     "Dashed codons changed. The reading frame shifted, so every codon after the change is read in new groups of three.":
-      "Los codones con línea punteada cambiaron. El marco de lectura se desplazó, así que cada codón después del cambio se lee en nuevos grupos de tres.",
+      "Los codones con línea discontinua cambiaron. El marco de lectura se desplazó, así que cada codón después del cambio se lee en nuevos grupos de tres.",
     "Codon {n}, {codon}": "Codón {n}, {codon}",
     "start codon": "codón de inicio",
     "stop codon": "codón de terminación",

@@ -1,6 +1,6 @@
 # Osmosis at Equilibrium Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/osmosis-equilibrium-lab.test.js` and `npx playwright test tests/e2e/osmosis-equilibrium-lab.spec.js`.
 

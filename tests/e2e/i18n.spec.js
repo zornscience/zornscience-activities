@@ -1754,7 +1754,7 @@ test("pendulum-lab opens in Mexican Spanish and translates comparisons, the swin
   await page.getByRole("button", {name:"Cerrar opciones para compartir", exact:true}).click();
   // A comparison: prediction first, then the result once the bobs move.
   await page.getByRole("button", {name:"Duplicar la masa", exact:true}).click();
-  await expect(page.locator("#challenge")).toHaveText("Contorno punteado: montaje original en la Tierra (0.60 m, 100 g, 15°). Esfera de latón: tu montaje modificado. Los dos empiezan al mismo tiempo.");
+  await expect(page.locator("#challenge")).toHaveText("Contorno discontinuo: montaje original en la Tierra (0.60 m, 100 g, 15°). Esfera de latón: tu montaje modificado. Los dos empiezan al mismo tiempo.");
   await expect(page.locator("#comparison-result")).toHaveText("Solo cambia la masa: 100 g → 200 g. La longitud, la gravedad y el ángulo son iguales. Predice: ¿la esfera más pesada oscilará más rápido?");
   await expect(page.locator("#energy-scale")).toHaveText(/^Misma escala para los dos montajes\. Total de la referencia discontinua: 0\.020 J\. Total de la esfera de latón: 0\.040 J\.$/);
   await noEnglish(page);
@@ -2057,7 +2057,7 @@ test("circuit-builder opens in Mexican Spanish and translates circuits, parts, t
   const csv = fs.readFileSync(await download.path(), "utf8").split("\n");
   expect(csv[0]).toBe("Pieza,Desde,Hasta,Ajuste,Voltaje (V),Corriente (A),Potencia (W),Brillo (%)");
   expect(csv[1]).toMatch(/^Pila 1,B2,B3,9\.0 V,/);
-  expect(csv.join("\n")).toContain("Foco 1,D2,E2,foco de 10 Ω,");
+  expect(csv.join("\n")).toContain("Foco 1,E2,D2,foco de 10 Ω,9.0000,0.9000,");
   await heard("Lecturas descargadas como zornscience-lecturas-del-circuito.csv: cada pieza con su voltaje, corriente, potencia y brillo.");
   await expect(page.locator("#zsa-cb-print-summary")).toHaveText(/^Circuito: Tu propio circuito\. Pila 1 empuja 0\.900 A por el circuito, .* Multímetro: /);
   await noEnglish(page);
@@ -2942,7 +2942,7 @@ test("virtual-lab-graphing opens in Mexican Spanish and translates the data tabl
   await expect(page.locator(id("intercept"))).toHaveText("20 °C");
   await expect(page.locator(id("fit-message"))).toHaveText("Regresión lineal por mínimos cuadrados, calculada con todos los pares de datos completos.");
   await expect(page.locator(id("trend"))).toHaveText("Cuando Tiempo aumenta, la línea ajustada de Temperatura aumenta. La pendiente te dice el cambio en y por cada unidad de x.");
-  await expect(page.locator(id("chartnote"))).toHaveText("6 mediciones graficadas. Línea punteada: línea de mejor ajuste en tu intervalo medido de x.");
+  await expect(page.locator(id("chartnote"))).toHaveText("6 mediciones graficadas. Línea discontinua: línea de mejor ajuste en tu intervalo medido de x.");
   await expect(page.locator(id("live"))).toHaveText("6 puntos graficados.");
   await expect(page.getByRole("img", {name:/^Temperatura del agua a lo largo del tiempo/})).toHaveAccessibleName("Temperatura del agua a lo largo del tiempo Gráfica de dispersión de Temperatura (°C) contra Tiempo (min). 6 puntos de datos. Línea de mejor ajuste: y = 15x + 20. R al cuadrado: 1. Las mediciones están en la tabla de datos.");
   await expect(page.locator(id("chart") + " svg text").filter({hasText:/^Mediciones$/})).toHaveCount(1);

@@ -1,6 +1,8 @@
 # Gel Electrophoresis and Restriction Mapping Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: The top electrode wire sits above the lane labels, where it used to cross them. In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 AP® Biology virtual lab for Unit 6 (Gene Expression and Regulation), 6.8 Biotechnology, also listed under 6.1 DNA and RNA Structure, 6.7 Mutations and the Biology lesson DNA Technology. Four animated benches. Students load a DNA ladder and three PCR samples into an agarose gel, connect the power supply, run the gel for 15, 30 or 45 minutes and stain it; with the wells at the wrong electrode the DNA runs out into the buffer. They measure every band with a ruler, graph the ladder's sizes against distance on a log scale and on base pairs, and read a sample's size from the standard curve. Plasmid X is cut with EcoRI, with BamHI and with both, and students find how many times EcoRI cuts, how long the plasmid is and which map of the BamHI sites fits all three lanes. A DNA fingerprint of three tandem repeat regions compares crime scene evidence with four suspects: one matches, a relative matches at two of the three regions, and the chance of a match by chance is the product of the three regions' frequencies. A claim, evidence and reasoning builder explains whose DNA was at the scene. Master To Do row 245, candidate 3 (gel electrophoresis and restriction mapping lab).
 

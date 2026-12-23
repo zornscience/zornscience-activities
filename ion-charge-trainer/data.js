@@ -2616,7 +2616,7 @@
       "counts": "{protons} protones, {electrons} electrones",
       "outerUnknown": "Nivel externo: ?",
       "levels": "Electrones por nivel: {list}",
-      "lostKey": "Círculos punteados: electrones perdidos",
+      "lostKey": "Círculos discontinuos: electrones perdidos",
       "gainedKey": "Círculos sin relleno: electrones ganados",
       "like": "Como {gas}"
     }

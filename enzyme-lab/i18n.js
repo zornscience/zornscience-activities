@@ -181,7 +181,7 @@
     "graph-figure": {en: "Graph of average foam height versus {variable}", es: "Gráfica de la altura promedio de la espuma contra la variable {variable}"},
     "graph-my-prediction": {en: "My prediction", es: "Mi predicción"},
     "graph-optimum-label": {en: "Optimum", es: "Óptimo"},
-    "graph-legend": {en: "Key: dashed purple line = your prediction. Star = the optimum you marked. ✓ = point placed correctly.", es: "Simbología: línea morada punteada = tu predicción. Estrella = el óptimo que marcaste. ✓ = punto bien colocado."},
+    "graph-legend": {en: "Key: dashed purple line = your prediction. Star = the optimum you marked. ✓ = point placed correctly.", es: "Simbología: línea morada discontinua = tu predicción. Estrella = el óptimo que marcaste. ✓ = punto bien colocado."},
     "point-label": {en: "Point for {level}", es: "Punto para {level}"},
     "graph-check": {en: "Check my points", es: "Revisar mis puntos"},
     "graph-right": {en: "All points match your averages.", es: "Todos los puntos coinciden con tus promedios."},

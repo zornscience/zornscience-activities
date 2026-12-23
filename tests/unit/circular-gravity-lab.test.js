@@ -194,7 +194,7 @@ test("circular-gravity: Style Kit, lesson and new Spanish terms are used, and ar
   }
   assert.doesNotMatch(all, /\bpuck\b|período|lazo vertical|bucle|time-lapse|fotopuerta|constante gravitacional universal/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Circular Motion and Gravity Lab \(circular-gravity-lab 1\.0\.1\)/);
+  assert.match(terms, /## Circular Motion and Gravity Lab \(circular-gravity-lab 1\.0\.2\)/);
   for (const term of ["Laboratorio de movimiento circular y gravitación", "mesa de aire", "disco", "sensor de fuerza", "salirse de la pista", "cámara rápida", "fuerza centrífuga"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -215,15 +215,15 @@ test("circular-gravity: no dashes in the lab's files and the page is wired like 
   const html = read("circular-gravity-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
-  assert.match(read("circular-gravity-lab/README.md"), /^Version: 1\.0\.1$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.2"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
+  assert.match(read("circular-gravity-lab/README.md"), /^Version: 1\.0\.2$/m);
   assert.match(read("circular-gravity-lab/README.md"), /## Build gate/);
-  assert.match(read("circular-gravity-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("circular-gravity-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-cg-check"/g) || []).length, 1);

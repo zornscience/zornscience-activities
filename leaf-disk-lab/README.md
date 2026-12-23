@@ -1,6 +1,8 @@
 # Leaf Disk Lab
 
-Version: 1.2.0
+Version: 1.2.1
+
+Version 1.2.1: Model details now say that the drop at 35 °C is bigger in this model than in real spinach.
 
 Grade 9 Biology, floating spinach leaf disks as an indirect measure of net
 photosynthesis. The seven investigations have no completion code; an optional Lab check (`?check=1`) gives one (LDLC). Plain HTML, classic deferred scripts, strict

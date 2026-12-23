@@ -96,7 +96,7 @@
   "Strobe phase": "Fase de la luz estroboscópica",
   "● N · Node: stays still": "● N · Nodo: se queda quieto",
   "│ A · Antinode: greatest motion": "│ A · Antinodo: mayor movimiento",
-  "Dashed envelope: limits of motion": "Envolvente punteada: límites del movimiento",
+  "Dashed envelope: limits of motion": "Envolvente discontinua: límites del movimiento",
   "Strobe lock samples the same phase each cycle; the actual string still vibrates. Change phase to inspect another position.": "El bloqueo estroboscópico toma la misma fase en cada ciclo; la cuerda real sigue vibrando. Cambia la fase para examinar otra posición.",
   "Motion is shown at 1/40 speed. The generator reads the physical frequency, not the slowed display frequency.": "El movimiento se muestra a 1/40 del tiempo real. El generador marca la frecuencia física, no la frecuencia más lenta que ves en pantalla.",
   "The green point is one piece of string: its horizontal position stays fixed.": "El punto verde es un pedazo de la cuerda: su posición horizontal no cambia.",

@@ -37,7 +37,11 @@ code starts with LDLC.
 ## Limits and review
 
 This is an illustrative teaching model. It is not calibrated to empirical
-spinach measurements. Developer constants are Rmax = 1, median oxygen threshold
+spinach measurements. The drop from 25 °C to 35 °C (about four times slower) is
+much bigger than in real leaves with plenty of carbon dioxide: published
+optimum temperatures at high carbon dioxide are about 30 °C for cool-grown and
+36 °C for warm-grown spinach. If your class runs the real lab, disks at 35 °C
+may float about as fast as disks at 25 °C. Developer constants are Rmax = 1, median oxygen threshold
 3.7740985308779993 and lognormal sigma 0.2. Independent lognormal thresholds
 give roughly five floating disks at 8 min under default conditions. Green is
 about 4.12 times slower with the same thresholds. The model does not address

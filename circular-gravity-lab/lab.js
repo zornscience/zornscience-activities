@@ -354,8 +354,10 @@
     svg("ellipse", {cx: 0, cy: -6, rx: 18, ry: 7, fill: "url(#zsa-cg-w-puck)", stroke: "#450a0a"}, puck);
     svg("ellipse", {cx: 0, cy: -6, rx: 4, ry: 1.8, fill: "#fde68a"}, puck);
     const vArrow = arrow(pic, C_V), fArrow = arrow(pic, C_F);
-    const vText = svg("text", {class: "zsa-cg-svgsym", fill: C_V, "aria-hidden": "true"}, pic, "v");
-    const fText = svg("text", {class: "zsa-cg-svgsym", fill: C_F, "aria-hidden": "true"}, pic, "F_net");
+    // The dark outline keeps the two symbols readable on the pale table.
+    const outline = {stroke: "#0f172a", "stroke-width": 2.5, "stroke-linejoin": "round", "paint-order": "stroke"};
+    const vText = svg("text", Object.assign({class: "zsa-cg-svgsym", fill: C_V, "aria-hidden": "true"}, outline), pic, "v");
+    const fText = svg("text", Object.assign({class: "zsa-cg-svgsym", fill: C_F, "aria-hidden": "true"}, outline), pic, "F_net");
     // The light gate's display
     const lcd = lcdBox(pic, 520, 16, 220, t("Period"));
     lcd.textContent = whirled() ? fx(s.T) + " s" : "--- s";
@@ -918,7 +920,7 @@
       : !show ? t("The points appear when step 2 of part 1 is right.")
         : t("{n} points of m_h g against a_c. They lie on a straight line through the origin: the net force is Puck X's mass times its acceleration.", {n: whirls.length}) +
           (f ? " " + t("The best-fit line has slope {s}.", {s: whirlSlope(f)}) : "");
-    plot(parent, {title: t("Graph: m_h g against a_c"), xmax, ymax, xfmt: x => String(Math.round(x * 10) / 10), yfmt: y => y.toFixed(2),
+    plot(parent, {title: t("Graph: m_h g against a_c"), xmax, ymax, xfmt: x => String(Math.round(x * 100) / 100), yfmt: y => y.toFixed(2),
       xlabel: t("Centripetal acceleration, a_c (m/s²)"), ylabel: t("Tension, m_h g (N)"), series, desc, slopetext: f ? whirlSlope(f) : ""});
   }
   const loopSlope = f => fx(f.slope) + " kg/m";
@@ -929,7 +931,7 @@
     const desc = !loops.length ? t("No points yet. Record loop runs to plot them.")
       : t("{n} points of N against v². They lie on a straight line that meets N = 0 at v² = gR, about 2.9 m²/s², the slowest the cart can go at the top.", {n: loops.length}) +
         (f ? " " + t("The best-fit line has slope {s}.", {s: loopSlope(f)}) : "");
-    plot(parent, {title: t("Graph: N against v²"), xmax: 12, ymax, xfmt: x => String(x), yfmt: y => String(Math.round(y * 10) / 10),
+    plot(parent, {title: t("Graph: N against v²"), xmax: 12, ymax, xfmt: x => String(x), yfmt: y => String(Math.round(y * 100) / 100),
       xlabel: t("Speed at the top squared, v² (m²/s²)"), ylabel: t("Normal force at the top, N (N)"), series, desc, slopetext: f ? loopSlope(f) : ""});
   }
   // T² against r³ is drawn in units of 10⁹ s² and 10²¹ m³; the fit (and its slope) is in s² and m³.
@@ -944,7 +946,7 @@
     const desc = !orbits.length ? t("No points yet. Record orbits to plot them.")
       : t("{n} points of T² against r³. They lie on one straight line through the origin, whatever the satellite's mass: Kepler's third law.", {n: orbits.length}) +
         (f ? " " + t("The best-fit line has slope {s}.", {s: orbitSlope(f)}) : "");
-    plot(parent, {title: t("Graph: T² against r³"), xmax: 64, ymax, xfmt: x => String(x), yfmt: y => String(Math.round(y)),
+    plot(parent, {title: t("Graph: T² against r³"), xmax: 64, ymax, xfmt: x => String(x), yfmt: y => String(Math.round(y * 100) / 100),
       xlabel: t("Orbit radius cubed, r³ (× 10²¹ m³)"), ylabel: t("Period squared, T² (× 10⁹ s²)"), series, desc, slopetext: f ? orbitSlope(f) : ""});
   }
 

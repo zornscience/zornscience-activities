@@ -1,6 +1,8 @@
 # Osmosis at Equilibrium Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Biology Unit 6 virtual lab for Passive Transport (grade 9, on-level). It targets one misconception: that when a cell stops changing size, water has stopped crossing the membrane (Fisher et al., 2011, Osmosis and Diffusion Conceptual Assessment). A model cell with 0.3 M sugar inside sits in an outside solution with less sugar (0.1 M), the same sugar (0.3 M) or more sugar (0.5 M). The membrane lets water through but not sugar. Students predict what the cell will do, then step through six equal time windows and count the water molecules that cross in and out, the net movement of water and the cell volume. At equal concentrations they compare two windows side by side, choose the explanation that fits the counts, and build a claim, evidence and reasoning about dynamic equilibrium. The potato core lab (`../osmosis-lab/`) is the follow-up. English and Mexican Spanish. No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
