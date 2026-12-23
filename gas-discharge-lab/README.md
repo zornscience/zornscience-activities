@@ -1,6 +1,8 @@
 # Gas Discharge Tube Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 2, Emission Spectra. A high-voltage power supply makes the gas in a sealed discharge tube glow, and a spectroscope spreads the glow into its line spectrum on a scale from 400 to 700 nm. Students build a reference table from five known gases, identify two unknown tubes from their lines, find the energy of one photon of a line and explain how the lines identify a gas.
 
