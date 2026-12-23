@@ -141,7 +141,7 @@ test("the FLLC entry is id 33 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15, "an extended id: two characters longer");
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.2.2");
+  assert.equal(version, "1.2.3");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;

@@ -35,7 +35,7 @@
   // Sample tray
   "Your sample tray": "Tu charola de muestras",
   "{count} / 8 tested": "{count} / 8 probadas",
-  "Click or tap a sample to test it in the flame.": "Haz clic o toca una muestra para probarla en la llama.",
+  "Drag a bottle into the flame, or tap it.": "Arrastra un frasco a la llama o tócalo.",
   "↻ New investigation": "↻ Nueva investigación",
   "Unknown sample": "Muestra desconocida",
   "One of the eight known salts": "Una de las ocho sales conocidas",

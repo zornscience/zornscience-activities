@@ -99,3 +99,26 @@ body{background:#fff}
 .flame-lab .zsa-labcheck-choice{font-size:15px;color:#254150;line-height:1.5}
 .flame-lab .zsa-labcheck-feedback{font-size:15px;line-height:1.6}
 .flame-lab .zsa-labcheck .zsa-btn{min-height:44px}
+
+/* 1.2.3 teen look: drag a bottle into the flame, sparks, and a row of collected flame colors. */
+.flame-lab .sample{cursor:grab;user-select:none;-webkit-user-select:none}
+.flame-lab .sample.dragging{opacity:.35}
+.flame-lab .sample:hover .bottle{transform:translateY(-3px) rotate(-4deg)}
+.flame-lab .sample .bottle{transition:transform .15s}
+.bottle.ghost{position:fixed;left:0;top:0;z-index:50;margin:0;pointer-events:none;width:44px;height:70px;transform:translate(calc(var(--gx,0px) - 22px),calc(var(--gy,0px) - 42px)) rotate(-18deg) scale(1.15);filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.flame-lab .scene.hot{box-shadow:inset 0 0 0 3px #38bdf8,inset 0 0 60px rgba(56,189,248,.35)}
+.flame-lab .scene .sparks{position:absolute;left:50%;top:42%;width:0;height:0;pointer-events:none}
+.flame-lab .scene .sparks i{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--flame);box-shadow:0 0 12px 3px var(--flame);opacity:0}
+.flame-lab .scene.dip .sparks i{animation:zsa-ft-spark .8s ease-out both}
+@keyframes zsa-ft-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.2)}}
+.flame-lab .sparks i:nth-child(1){--sx:-120px;--sy:-150px}.flame-lab .sparks i:nth-child(2){--sx:-80px;--sy:-190px}.flame-lab .sparks i:nth-child(3){--sx:-30px;--sy:-210px}.flame-lab .sparks i:nth-child(4){--sx:20px;--sy:-200px}.flame-lab .sparks i:nth-child(5){--sx:70px;--sy:-185px}.flame-lab .sparks i:nth-child(6){--sx:120px;--sy:-150px}.flame-lab .sparks i:nth-child(7){--sx:-150px;--sy:-90px}.flame-lab .sparks i:nth-child(8){--sx:150px;--sy:-95px}.flame-lab .sparks i:nth-child(9){--sx:-55px;--sy:-120px}.flame-lab .sparks i:nth-child(10){--sx:50px;--sy:-130px}.flame-lab .sparks i:nth-child(11){--sx:-100px;--sy:-60px}.flame-lab .sparks i:nth-child(12){--sx:105px;--sy:-65px}
+.flame-lab .scene.dip .flame{animation:zsa-ft-flare .6s ease-out}
+@keyframes zsa-ft-flare{0%{transform:scale(.7)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.flame-lab .swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:12px 18px 16px;background:#0d1733;border-top:1px solid #2c447e}
+.flame-lab .swatch{display:grid;place-items:center;height:38px;border-radius:12px;border:2px dashed #2c447e;background:#14224a;color:#7f97c9;font-size:12px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.flame-lab .swatch.got{border:2px solid #fff;color:#0d1733;box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 14px var(--c)}
+.flame-lab .swatch.now{transform:translateY(-3px) scale(1.06)}
+.flame-lab .swatch[data-sw="li"]{--c:#fa315a}.flame-lab .swatch[data-sw="na"]{--c:#ffd332}.flame-lab .swatch[data-sw="k"]{--c:#c397ff}.flame-lab .swatch[data-sw="ca"]{--c:#ff824e}.flame-lab .swatch[data-sw="sr"]{--c:#ff3440}.flame-lab .swatch[data-sw="ba"]{--c:#b5e75d}.flame-lab .swatch[data-sw="cu"]{--c:#37edbd}.flame-lab .swatch[data-sw="cs"]{--c:#6d8cff}
+.flame-lab .swatch.got{background:var(--c)}
+@media(max-width:520px){.flame-lab .swatches{gap:5px;padding:10px 10px 12px}.flame-lab .swatch{height:32px;border-radius:9px}}
+@media(prefers-reduced-motion:reduce){.flame-lab .scene.dip .sparks i,.flame-lab .scene.dip .flame{animation:none}.flame-lab .sample .bottle,.flame-lab .swatch{transition:none}.flame-lab .sample:hover .bottle,.flame-lab .swatch.now{transform:none}}
