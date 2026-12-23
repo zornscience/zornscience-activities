@@ -1,6 +1,8 @@
 # Initial Rates Lab
 
-Version: 1.0.0
+Version: 1.1.0
+
+Version 1.1.0 gives the evidence panel a dark readout, makes answer choices tiles and the buttons chunkier (look only; trials, rate laws and checking unchanged).
 
 AP Chemistry virtual lab for Unit 5 (Kinetics), 5.2 Introduction to Rate Law, also linked from 5.3 Concentration Changes Over Time. The reaction A + B → products runs at one constant temperature. Students choose the starting concentrations of each trial, and the lab returns the initial rate from a hidden rate law. They learn to plan a trial that changes one concentration and holds the other constant, then find each order of reaction and the rate constant k with its units.
 

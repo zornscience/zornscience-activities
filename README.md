@@ -42,10 +42,10 @@ shared/
   fonts/InterVariable.woff2, Inter-OFL.txt
 ion-charge-trainer/        Predicting Ion Charge Trainer, v1.6.0 (element card with a Bohr model that follows each step, and a progress track)
 ionic-formula-builder/     Redirect only: the retired Ionic Formula Builder now sends visitors to ionic-reactions/
+lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.5 (animated building, a 3D shape preview with the bond angle and dipole arrows)
 ionic-reactions/           Ionic Reaction Builder, v3.6.0 (four reaction families, ionic product formulas, automatic balance checks and fullscreen practice)
 periodic-table/            Periodic Table reference, v1.3.4 (data built by periodic-table/tools/build-data.js)
 periodic-trends/           Periodic Trends Practice, v1.3.0 (Explore: a 3D table of atoms that shows each trend; Challenges: questions built from the periodic table's data)
-lewis-vsepr/               Lewis Structure and VSEPR Builder, v1.2.4 (animated building, a 3D shape preview with the bond angle and dipole arrows)
 act/                       ACT Practice, v1.12.1 (English, Math, Reading and Science sections and the full ACT; question banks in act/bank-*.js; optional practice codes with PINs, and class sets for teachers)
 act-question-generator/    Standalone ACT question generator, v1.2.7 (400 questions each for English, Math, Science; random order, answer reveal, no scores or accounts)
 act-science/               Redirect only: ACT Science Practice is now the Science section of act/
@@ -99,7 +99,7 @@ collision-carts/           Collision Carts, v1.2.1 (two carts on a track, elasti
 ph-buffer-lab/             pH & Buffer Lab, v1.2.2 (a universal indicator beaker with ions on a log scale, drop by drop additions to water and a buffer side by side; pH exploration, buffer design, capacity experiments and challenges; English and Mexican Spanish)
 titration-lab/             Virtual Titration Simulator, v1.3.3 (burette, indicators and a live pH curve for strong and weak acids and bases, and a Redox mode that titrates iron(II) with permanganate; English and Mexican Spanish)
 kinetics-lab/              Kinetics and Collision Theory Sandbox, v1.3.0 (colliding particles, temperature, concentration, surface area, gas pressure, activation energy and a catalyst, with a live concentration graph)
-initial-rates-lab/         Initial Rates Lab, v1.0.0 (A + B → products at one constant temperature with seeded hidden rate laws; plan a trial 3 that tells rate = k[A] and rate = k[B] apart, predict its rate under each law, run it and compare, then find both orders of reaction and k with its units for a law with a zero or a second order; English and Mexican Spanish)
+initial-rates-lab/         Initial Rates Lab, v1.1.0 (A + B → products at one constant temperature with seeded hidden rate laws; plan a trial 3 that tells rate = k[A] and rate = k[B] apart, predict its rate under each law, run it and compare, then find both orders of reaction and k with its units for a law with a zero or a second order; English and Mexican Spanish)
 redox-coach/              Redox Half-Reaction Balancer Coach, v1.3.0 (manual phase-by-phase balancing in acidic and basic media; English and Mexican Spanish)
 limiting-reactant/         Limiting Reactant Visualizer, v1.2.1 (molecules pair up into products and the excess reactant is left stranded, with a before, change and after table)
 projectile-lab/             Projectile Motion Vector Lab, v1.2.2 (a cannon with live velocity, component and acceleration vectors, snapshots and a velocity components graph; English and Mexican Spanish)
