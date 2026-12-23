@@ -1,5 +1,7 @@
 # Stoichiometry Coach
-Version: 1.1.3
+Version: 1.2.0
+
+Version 1.2.0 gives the problem card a dark stage with a glowing equation, colorful factor tiles that press down, and a star counter that bumps when you solve one (look only; problems, answers and checking unchanged).
 
 Version 1.1.3: molar masses now come from the two-decimal atomic masses the Chemistry lessons use (H 1.01), not from longer IUPAC values, and always show two decimal places (32.00). The answers are still checked at three significant figures.
 
