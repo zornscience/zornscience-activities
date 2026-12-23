@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.3
+Version: 1.3.4
+
+Version 1.3.4 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Version 1.3.0 adds a Redox mode: titrate acidified iron(II) sulfate with potassium permanganate. `?mode=redox` opens it, or choose Redox titration in the Mode menu. Permanganate is its own indicator (MnO₄⁻ is purple, Mn²⁺ is nearly colorless), so the mode has no indicator, no pH meter, no pH curve and no CSV. Each drop turns the flask purple and the purple fades while Fe²⁺ remains; at the equivalence volume the next drop has nothing to react with and the first pale pink that lasts is the endpoint. The mole ratio is 5 Fe²⁺ : 1 MnO₄⁻ (MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O) and students find the Fe²⁺ concentration from the buret volume. The concentration is a random unknown by default. A new Swirl the flask button makes each drop mix in sooner. The burette, drops, stopcock, endpoint, answers, key points, reflection and printing are the acid-base code, branched on `mode`; the acid-base mode is unchanged. The mode has its own Lab check, with its own completion code (`TRLC`, registry id 45), so the five TLC questions and every TLC code already earned are untouched. Lab text, Spanish and `SPANISH_TERMS.md` are updated. See "Redox mode" below.
 
