@@ -206,3 +206,8 @@
 .zsa-re .zsa-re-hit {cursor:pointer;pointer-events:stroke;}
 .zsa-re-cooling-graph {max-width:760px;}
 #data-table.zsa-re-long {max-height:28rem;}
+
+/* Drag the ball along the energy curve (see bench.js). */
+.zsa-re-grab{cursor:grab;touch-action:none}
+.zsa-re-ball{filter:drop-shadow(0 0 6px rgba(255,210,122,.8))}
+.zsa-re-ball-on{fill:#3ddc97}

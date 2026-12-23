@@ -93,6 +93,33 @@
       halo = svg("circle", {r: 18, fill: "#ffd27a", "fill-opacity": ".22", class: "zsa-re-ball-halo"});
       ball = svg("circle", {r: 11, fill: "#ffd27a", stroke: "#0b1f2e", "stroke-width": 2, class: "zsa-re-ball"});
       g.append(halo, ball);
+      // Drag the ball along the curve: the pointer's left-right position sets the reaction progress (the slider and Run reaction still work).
+      const thisPath = path;
+      const setFrom = e => {
+        const m = g.getScreenCTM();
+        if (!m || !thisPath || thisPath !== path) return;
+        const pt = g.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const x = pt.matrixTransform(m.inverse()).x, len = thisPath.getTotalLength();
+        let lo = 0, hi = 1;
+        for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (thisPath.getPointAtLength(len * mid).x < x) lo = mid; else hi = mid; }
+        cancel(); progress = (lo + hi) / 2; place();
+      };
+      let dragging = false;
+      [ball, halo].forEach(el => {
+        el.classList.add("zsa-re-grab");
+        el.addEventListener("pointerdown", e => {
+          if (e.button > 0) return;
+          dragging = true; ball.classList.add("zsa-re-ball-on");
+          if (el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works without capture */ } }
+          setFrom(e);
+        });
+        el.addEventListener("pointermove", e => { if (dragging) setFrom(e); });
+        const stop = () => { dragging = false; ball.classList.remove("zsa-re-ball-on"); };
+        el.addEventListener("pointerup", stop);
+        el.addEventListener("pointercancel", stop);
+        el.addEventListener("touchstart", e => { if (e.cancelable) e.preventDefault(); }, {passive: false});
+        el.addEventListener("touchmove", e => { if (e.cancelable) e.preventDefault(); }, {passive: false});
+      });
       place();
     }
     slider.oninput = () => { cancel(); progress = Number(slider.value) / 100; place(); };
