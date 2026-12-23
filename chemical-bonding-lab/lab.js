@@ -136,7 +136,7 @@
   }
   function render() {
     var scene={appearance:appearanceScene,solid:solidScene,melting:heatingScene,water:waterScene,cyclohexane:cycloScene,malleability:malleabilityScene};
-    draw(scene[station]());$("apparatus").dataset.mode=station;$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
+    draw(scene[station]());$("apparatus").dataset.mode=station;if(station==="appearance")$("apparatus").setAttribute("tabindex","0");else $("apparatus").removeAttribute("tabindex");$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
     $("scene-desc").textContent=t("{equipment}. {observation}",{equipment:t(stations[station][1]),observation:$("observation").textContent});
     $("scene-status").textContent=t(busy?"Equipment in use":station==="melting"?(heating?"Hot plate on":lifted?"Boat cooling away from hot plate":"Hot plate off"):phase?"Test in progress":"Fresh solid • Room temperature");
     $("scene-detail").textContent=station==="melting"?Math.round(temp)+" °C":station==="cyclohexane" && phase>=3?t("30× simulated time"):"25 °C";
@@ -235,6 +235,13 @@
     }
     svg.addEventListener("pointerdown", function (e) { if (station !== "appearance") return; down = true; svg.classList.add("aiming"); aim(e); try { svg.setPointerCapture(e.pointerId); } catch (x) {} });
     svg.addEventListener("pointermove", function (e) { if (down && station === "appearance") aim(e); });
+    svg.addEventListener("keydown", function (e) {
+      if (station !== "appearance") return;
+      var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -5 : 0;
+      if (!d) return;
+      e.preventDefault(); light = Math.max(0, Math.min(100, light + d)); draw(appearanceScene()); say(t(samples[selected].appearance));
+      var input = $("equipment-control"); if (input) input.value = light;
+    });
     function stop() { down = false; svg.classList.remove("aiming"); }
     svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop);
   }());
