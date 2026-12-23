@@ -542,8 +542,10 @@
       }
       if (k >= 0) {
         svg("rect", {x: x0 + gx * sq + 1.5, y: y0 + gy * sq + 1.5, width: sq - 3, height: sq - 3, fill: "none", stroke: "#0f766e", "stroke-width": 3}, mg);
-        svg("rect", {x: x0 + gx * sq + 4, y: y0 + gy * sq + 4, width: 26, height: 18, rx: 4, fill: "#0f766e"}, mg);
-        label(mg, x0 + gx * sq + 17, y0 + gy * sq + 18, String(s.squares[k]), {"text-anchor": "middle", fill: "#ffffff"});
+        // The count sits in the square's corner nearest the middle of the view, so the round edge never hides it.
+        const tx = gx === 0 ? x0 + sq - 30 : x0 + gx * sq + 4, ty = gy === 0 ? y0 + sq - 22 : y0 + gy * sq + 4;
+        svg("rect", {x: tx, y: ty, width: 26, height: 18, rx: 4, fill: "#0f766e"}, mg);
+        label(mg, tx + 13, ty + 14, String(s.squares[k]), {"text-anchor": "middle", fill: "#ffffff"});
       }
     }
     svg("circle", {cx: mx, cy: my, r: mr, fill: "none", stroke: "#cbd5e1", "stroke-width": 3}, pic);

@@ -1,6 +1,8 @@
 # Work and Energy Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: Graph axis numbers are no longer rounded: a gridline at 1.25 now says 1.25, where it said 1.3.
 
 Physics 1 virtual lab for Unit 3 (Work, Energy and Power), 3.4 Conservation of Energy, also listed under 3.1 Translational Kinetic Energy, 3.2 Work, 3.3 Potential Energy and 3.5 Power. Three animated benches, each with live energy bars. A spring launcher pushes a cart along a level track past a speed gate; students find the cart's kinetic energy and the spring constant, then find k again from the slope of v² against x². A 0.500 kg block slides down a smooth ramp, across a strip of sandpaper and up a second ramp, and a marker shows how high it climbs; students find the thermal energy, the friction force and its work, then μ from the slope of h against d. Motor X lifts loads past two light gates on a tower while a graph of U_g against time grows; students find the speed and the power, then Motor X's power from the slope of v against 1/m. Then four energy bar charts (the launch with two different systems, the hill run and the lift) and a claim, evidence and reasoning builder on why the block does not climb back to its starting height. Master To Do row 244, candidate 2 (work and energy lab).
 

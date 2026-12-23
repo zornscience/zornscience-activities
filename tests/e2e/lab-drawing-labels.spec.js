@@ -92,3 +92,29 @@ test("Spanish sine is written sen in the drawing and the formulas", async ({page
     expect(await page.evaluate(() => (document.body.textContent.match(/\bsin ?[(θ]/g) || []).length), lab).toBe(0);
   }
 });
+
+test("the time axis numbers match their positions in the calorimetry and equilibrium graphs", async ({page}) => {
+  for (const [lab, y] of [["calorimetry-lab", 238], ["equilibrium-lab", 238]]) {
+    await page.goto("/" + lab + "/");
+    const ticks = await page.evaluate(y => {
+      const text = [...document.querySelectorAll('svg text[y="' + y + '"][text-anchor="middle"]')].filter(t => t.getBoundingClientRect().width);
+      const svg = text[0].ownerSVGElement;
+      return text.filter(t => t.ownerSVGElement === svg).map(t => [Number(t.getAttribute("x")), Number(t.textContent)]);
+    }, y);
+    expect(ticks.length, lab).toBe(5);
+    const [first, last] = [ticks[0], ticks[4]];
+    for (const [x, value] of ticks) expect(value, lab).toBeCloseTo(first[1] + (last[1] - first[1]) * (x - first[0]) / (last[0] - first[0]), 1);
+  }
+});
+
+test("gel lab: the electrode wire does not cross the lane labels", async ({page}) => {
+  await page.goto("/gel-electrophoresis-lab/?seed=1234");
+  const scene = page.locator("svg.zsa-ge-scene").first();
+  await expect(scene).toBeVisible();
+  const gaps = await scene.evaluate(svg => {
+    const wire = Math.min(...[...svg.querySelectorAll('path[stroke-width="4"]')].map(p => p.getBBox().y));
+    return [...svg.querySelectorAll("text.zsa-ge-svgsmall")].filter(t => /^[LABC]$/.test(t.textContent)).map(t => t.getBBox().y + t.getBBox().height * 0.2 - wire);
+  });
+  expect(gaps.length).toBe(4);
+  for (const gap of gaps) expect(gap).toBeGreaterThan(2);
+});

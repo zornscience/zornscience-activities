@@ -887,7 +887,7 @@
     const desc = !launches.length ? t("No points yet. Record launches to plot them.")
       : t("{n} points of v² against x². For each cart the points lie on a straight line through the origin; the lightest cart's line is steepest.", {n: launches.length}) +
         (f ? " " + t("For the 500 g cart the best-fit line has slope {s}.", {s: model.fix(f.slope, 3) + " 1/s²"}) : "");
-    plot(parent, {title: t("Graph: v² against x²"), xmax: 0.010, ymax, xfmt: x => x.toFixed(4), yfmt: y => String(Math.round(y * 10) / 10),
+    plot(parent, {title: t("Graph: v² against x²"), xmax: 0.010, ymax, xfmt: x => x.toFixed(4), yfmt: y => String(Math.round(y * 100) / 100),
       xlabel: t("Push squared, x² (m²)"), ylabel: "v² (m²/s²)", series, desc, slopefmt: s => model.fix(s, 3) + " 1/s²"});
   }
   const H_STYLE = {20: ["circle", "#0f766e"], 30: ["square", "#b45309"], 40: ["triangle", "#6d28d9"], 50: ["diamond", "#be123c"]};

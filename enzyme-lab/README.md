@@ -1,6 +1,8 @@
 # Enzyme Activity Lab
 
-Version: 1.1.2
+Version: 1.1.3
+
+Version 1.1.3: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Version 1.1.2 fixes the zoom view when the animation starts paused (reduced motion) or a condition is chosen while it is paused: Play now moves the molecules already in the picture. Before, they had no speed and vanished. No model, data or question changed.
 

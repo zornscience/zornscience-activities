@@ -1,6 +1,8 @@
 # Angular Momentum Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1: Graph axis numbers are no longer rounded: a gridline at 1.25 now says 1.25, where it said 1.3.
 
 Physics 1 virtual lab for Unit 6 (Energy and Momentum of Rotating Systems), 6.4 Conservation of Angular Momentum, also listed under 6.3 Angular Momentum and Angular Impulse and 6.1 Rotational Kinetic Energy. Two animated benches. On the wheel bench a string wound on Wheel X's 5.0 cm spool is pulled through a force sensor; a live graph of force against time is drawn as the string is pulled, the shaded area is the impulse, and a tachometer reads the wheel's ω. Students find the angular impulse from the area (a trapezoid), Wheel X's rotational inertia from ΔL = Iω, and again from the slope of ω against angular impulse. On the turntable bench a motor spins a turntable up and lets go; strings running down its hollow axle pull two 0.200 kg masses in along a rail, and before and after bars show Iω staying the same while ½Iω² rises. Then the rail comes off and rings that are not turning are dropped on the spinning turntable: a live graph shows the turntable slowing and the ring speeding up until they turn together, students find the shared ω and the kinetic energy lost, and find a seeded Ring X's rotational inertia from one drop. Master To Do row 244 (angular momentum lab).
 

@@ -722,7 +722,7 @@
       label(g, 150, 270, t("Our field"), {"text-anchor": "middle", fill: "#14532d"});
       [0, 1, 2, 1, 2, 1, 0, 2].forEach((p, i) => flower(g, prefix, p, 52 + i * 28, 320, 24));
       [70, 150, 230].forEach(x => svg("path", {d: `M${x} 196Q${x + 20} 222 ${x} 244`, stroke: "#ca8a04", "stroke-width": 3, fill: "none", "stroke-dasharray": "4 4", "marker-end": "url(#" + prefix + "-tip)"}, g));
-      caption(g, 150, 396, t("Each generation 10% of the plants come from the red field."), {fill: "#334155"});
+      caption(g, 150, 396, t("Each generation 10% of the alleles come from the red field."), {fill: "#334155"});
     } else if (cond === "selfing") {
       [[80, 150, 1], [160, 140, 0], [230, 160, 1], [110, 250, 2], [200, 250, 1]].forEach(([x, y, p]) => {
         flower(g, prefix, p, x, y, 44);

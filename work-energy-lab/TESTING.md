@@ -1,6 +1,6 @@
 # Work and Energy Lab: testing
 
-Version: 1.0.1
+Version: 1.0.2
 
 Run from the repository root: `node --test tests/unit/work-energy-lab.test.js tests/unit/work-energy-labcheck.test.js` and `npx playwright test tests/e2e/work-energy-lab.spec.js tests/e2e/work-energy-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

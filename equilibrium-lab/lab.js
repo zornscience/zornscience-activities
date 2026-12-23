@@ -43,7 +43,7 @@ function graph(id,rows,keys,labels){
  GR.yHi=hi;
  text(GR.title,labels);
  GR.grid.forEach((g,i)=>{const v=lo+(hi-lo)*i/4,yy=y(v);attr(g[0],'d','M'+L+' '+yy+'H'+(W-R));attr(g[1],'x',L-8);attr(g[1],'y',yy+4);text(g[1],v.toFixed(2));});
- GR.ticks.forEach((n,i)=>{const v=maxX*i/4;attr(n,'x',x(v));text(n,v.toFixed(0));});
+ GR.ticks.forEach((n,i)=>{const v=maxX*i/4;attr(n,'x',x(v));text(n,String(Math.round(v*100)/100));});
  while(GR.marks.length>marks.length)GR.marks.pop().remove();
  while(GR.marks.length<marks.length)GR.marks.push(make('path',{stroke:'#94a3b8','stroke-dasharray':'3 4'},svg,GR.lines[0]));
  marks.forEach((m,i)=>attr(GR.marks[i],'d','M'+x(m)+' 20V218'));

@@ -1,6 +1,8 @@
 # Equilibrium Sandbox
 
-Version: 1.5.0
+Version: 1.5.1
+
+Version 1.5.1: The time axis is no longer rounded: a mark at 7.5 s now says 7.5, where it said 8.
 
 Version 1.5.0 adds a second reaction system, ions in water: Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺, the reaction in the Le Châtelier's Principle lesson. The Reaction system menu switches between it and the gas system, which stays the default and is unchanged. Students add Fe(NO₃)₃, KSCN (a common ion), AgNO₃ (Ag⁺ removes SCN⁻ as solid AgSCN) or KNO₃ (ions that take no part), or change the temperature, and compare a start tube with the tube now, a particle view, the concentrations, Kc and Qc, both rates and a live graph. `?system=ions` opens it. The Lab check keeps its five gas questions; Set up the lab goes back to the gas system. New `EQLC` codes carry version 1.5. Files: `ions.js` (screen) and `ions` in `model.js`.
 

@@ -908,7 +908,7 @@
       : !show ? t("The points appear when steps 1 to 3 of part 2 are right.")
         : t("{n} points of α against τ. At each radius the points lie on a straight line through the origin.", {n: spins.length}) +
           (f ? " " + t("At R = 15 cm the best-fit line has slope {s}.", {s: model.fix(f.slope, 3) + " 1/(kg·m²)"}) : "");
-    plot(parent, {title: t("Graph: α against τ"), xmax: 0.032, ymax, xfmt: x => x.toFixed(3), yfmt: y => String(Math.round(y * 10) / 10),
+    plot(parent, {title: t("Graph: α against τ"), xmax: 0.032, ymax, xfmt: x => x.toFixed(3), yfmt: y => String(Math.round(y * 100) / 100),
       xlabel: t("Torque from the string, τ (N·m)"), ylabel: t("Angular acceleration, α (rad/s²)"), series, desc});
   }
   const SHAPE_STYLE = {sphere: ["circle", "#1d4ed8"], cylinder: ["square", "#475569"], hoop: ["triangle", "#be185d"], x: ["diamond", "#c2410c"]};
