@@ -136,13 +136,13 @@
   }
   function render() {
     var scene={appearance:appearanceScene,solid:solidScene,melting:heatingScene,water:waterScene,cyclohexane:cycloScene,malleability:malleabilityScene};
-    draw(scene[station]());$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
+    draw(scene[station]());$("apparatus").dataset.mode=station;$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
     $("scene-desc").textContent=t("{equipment}. {observation}",{equipment:t(stations[station][1]),observation:$("observation").textContent});
     $("scene-status").textContent=t(busy?"Equipment in use":station==="melting"?(heating?"Hot plate on":lifted?"Boat cooling away from hot plate":"Hot plate off"):phase?"Test in progress":"Fresh solid • Room temperature");
     $("scene-detail").textContent=station==="melting"?Math.round(temp)+" °C":station==="cyclohexane" && phase>=3?t("30× simulated time"):"25 °C";
     $("interaction").replaceChildren();
     if(station==="appearance") {
-      slider(t("Move the inspection light"),light,0,100,function(v){light=v;draw(appearanceScene());say(t(samples[selected].appearance));});note(t("Sweep the light to inspect the same sample from different angles."));
+      slider(t("Move the inspection light"),light,0,100,function(v){light=v;draw(appearanceScene());say(t(samples[selected].appearance));});note(t("Drag across the bench to move the light, or use the slider."));
     } else if(station==="solid") {
       actions([[t(phase?"Lift probes":"Touch probes to solid"),function(){phase=phase?0:1; say(t(phase?(samples[selected].solid==="VERY HIGH"?"Solid conductivity: very high. Both probes are touching the solid.":"Solid conductivity: none. Both probes are touching the solid."):"The probes are lifted. OPEN means the test circuit is incomplete."));render();},false,true]]);note(t("A qualitative, sensitive tester. OPEN and NONE have different meanings."));
     } else if(station==="malleability") {
@@ -223,6 +223,21 @@
     else fallbackCopy();
   });
   function fallbackCopy(){$("share-url").focus();$("share-url").select();$("share-status").textContent=t("Select and copy the link using your device's copy command.");}
+  // Appearance station: drag the light across the solid (the slider stays for keyboards and screen readers).
+  (function () {
+    var svg = $("apparatus"), down = false;
+    function aim(e) {
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      var x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+      light = Math.max(0, Math.min(100, Math.round((x - 310) / 2.2)));
+      draw(appearanceScene()); say(t(samples[selected].appearance));
+      var input = $("equipment-control"); if (input) input.value = light;
+    }
+    svg.addEventListener("pointerdown", function (e) { if (station !== "appearance") return; down = true; svg.classList.add("aiming"); aim(e); try { svg.setPointerCapture(e.pointerId); } catch (x) {} });
+    svg.addEventListener("pointermove", function (e) { if (down && station === "appearance") aim(e); });
+    function stop() { down = false; svg.classList.remove("aiming"); }
+    svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop);
+  }());
   // Lab check (?check=1, labcheck.js): the model and a setup that picks the unknown and the station and starts a fresh
   // portion, as the unknown and station buttons do. It never starts a test or fills in an answer.
   root.addEventListener("zsa-bd:request-lab", function (e) { e.detail.receive({model: model, setup: function (s) { selected = s.sample; station = s.station; reset(); }}); });

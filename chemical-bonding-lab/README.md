@@ -1,8 +1,10 @@
 # Chemical Bonding Lab
 
-Version: 1.3.1
+Version: 1.3.2
 
-Version 1.3.1 takes Unknown 5 (the network covalent solid, SiO2) back out, because the Chemistry course does not cover network covalent solids. It returns the lab and the Lab check to the four unknowns of 1.2.0 (tin, sodium iodide, lactose, iodine). That also removes the Read melting points readout that 1.3.0 added with it. The Lab check question 3 (`melt`) is the 1.2.0 question again; its id, title and position never changed, so the CHLC registry entry and every existing completion code stay valid.
+Version 1.3.2 lets you drag across the bench in the Appearance station to move the inspection light (the slider stays for keyboards). Nothing else changes; Lab check codes are unchanged.
+
+Version 1.3.2 takes Unknown 5 (the network covalent solid, SiO2) back out, because the Chemistry course does not cover network covalent solids. It returns the lab and the Lab check to the four unknowns of 1.2.0 (tin, sodium iodide, lactose, iodine). That also removes the Read melting points readout that 1.3.0 added with it. The Lab check question 3 (`melt`) is the 1.2.0 question again; its id, title and position never changed, so the CHLC registry entry and every existing completion code stay valid.
 
 Version 1.2.0 adds the Lab check. With `?check=1` a five-question Lab check opens below the bench, one question per test (solid conductivity, in water, melting, in cyclohexane, malleability), and gives a completion code (CHLC, registry id 23). Without `?check=1` it is a closed Lab check section and the rest of the lab is unchanged. The samples table and the hot plate temperatures moved from `lab.js` into a new `model.js`, so the lab and the check read one copy; nothing on screen changes. See "Lab check" below.
 
