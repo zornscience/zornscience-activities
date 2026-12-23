@@ -80,6 +80,8 @@
 .zsa.zsa-ptr {--zsa-max-width:1240px;}
 .zsa-ptr-modes {display:inline-flex;flex:none;border:2px solid var(--zsa-navy);border-radius:999px;overflow:hidden;background:white;}
 .zsa-ptr .zsa-ptr-mode {min-height:44px;min-width:120px;padding:0 20px;border:0;background:white;color:var(--zsa-navy);font-weight:650;font-size:16px;}
+.zsa-ptr-mode span {display:block;}
+.zsa-ptr .zsa-ptr-mode-code {font-size:12px;font-weight:500;line-height:1.2;}
 .zsa-ptr .zsa-ptr-mode[aria-pressed="true"] {background:var(--zsa-navy);color:white;}
 .zsa-ptr .zsa-ptr-mode:focus-visible {outline-offset:-5px;outline-color:#60a5fa;}
 .zsa-ptr-explore {--ptr-hot:#3bb4f5;--ptr-deep:#1b3f8f;display:grid;gap:16px;}
@@ -171,7 +173,7 @@
   .zsa-ptr-explore {gap:12px;}
   .zsa-ptr-world, .zsa-ptr-duel {padding:8px;border-radius:16px;}
   .zsa-ptr-modes {display:flex;}
-  .zsa-ptr .zsa-ptr-mode {flex:1;min-width:0;}
+  .zsa-ptr .zsa-ptr-mode {flex:1;min-width:0;padding:4px 8px;}
   .zsa-ptr-trends {gap:5px;}
   .zsa-ptr .zsa-ptr-see {display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;text-align:center;}
   .zsa-ptr-see svg {width:24px;height:24px;}
@@ -242,3 +244,4 @@
   .zsa-ptr .zsa-ptr-challenges .zsa-choice.zsa-tried {flex-direction:row;}
 }
 @media(min-width:1000px) and (max-width:1219px) {.zsa-ptr .zsa-ptr-see {padding:6px 7px;column-gap:6px;} .zsa-ptr-see svg {width:20px;height:20px;} .zsa-ptr-see-name {font-size:13.5px;} .zsa-ptr-see-ask {font-size:12px;}}
+@media(min-width:1000px) and (max-width:1219px) {.zsa-ptr .zsa-ptr-mode {min-width:88px;padding:0 12px;}}

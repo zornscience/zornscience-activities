@@ -738,6 +738,7 @@
       "Mode": "Modo",
       "Explore": "Explorar",
       "Challenges": "Retos",
+      "Get your completion code": "Obtén tu código de finalización",
       "See the trends": "Observa las tendencias",
       "Trend": "Tendencia",
       "Atomic radius": "Radio atómico",

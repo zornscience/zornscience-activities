@@ -5201,6 +5201,7 @@ English | Mexican Spanish
 --- | ---
 How big is it? / How strong is its pull? / How tight is its grip? | ¿Qué tan grande es? / ¿Con qué fuerza atrae? / ¿Con qué fuerza sujeta?
 Across a period / Down a group (buttons) | A lo largo de un periodo / Hacia abajo en un grupo
+Get your completion code (on the Challenges tab) | Obtén tu código de finalización
 Tap two atoms to compare | Toca dos átomos para compararlos
 Bigger ball, bigger atom. | Bola más grande, átomo más grande.
 Taller column | Columna más alta

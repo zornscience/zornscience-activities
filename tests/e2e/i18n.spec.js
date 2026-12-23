@@ -205,7 +205,7 @@ for (const [slug, title] of Object.entries(activities)) {
         }
       }
       await expect(page.locator("#zsa-ptr-verdict")).toHaveText("El sodio tiene un mayor radio atómico");
-      await page.getByRole("button", {name:"Retos", exact:true}).click();
+      await page.getByRole("button", {name:"Retos Obtén tu código de finalización", exact:true}).click();
       // Full templates keep natural Spanish word order, with articles before element names.
       await expect(page.locator("#zsa-ptr-progress")).toHaveText(/^Pregunta 1 de 9 · Paso 1 de 3$/);
       await page.goto("/periodic-trends/?lang=es&q=radius-Na-Cl");

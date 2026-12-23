@@ -85,7 +85,7 @@ test("trends explore: tabs, links and the keyboard", async ({page, problems}) =>
   void problems;
   await open(page);
   await expect(page.locator("#zsa-ptr-challenges")).toBeHidden();
-  await page.getByRole("button", {name: "Challenges"}).click();
+  await page.getByRole("button", {name: "Challenges Get your completion code", exact: true}).click();
   await expect(page.locator("#zsa-ptr-explore")).toBeHidden();
   await expect(page.locator("#zsa-ptr-heading")).toBeVisible();
   expect(page.url()).toContain("mode=challenges");

@@ -10,7 +10,7 @@ For the tables from 1.1.0 down, PASS means the check was run on version 1.1.0 as
 |---|---|---|
 | Board matches the data | PASS | `tests/e2e/periodic-trends-explore.spec.js`: for each trend, every ball's radius or column's height is proportional to the Periodic Table's value, and every atom's name carries that value. |
 | Comparisons | PASS | Same period, same group, diagonal, against the trend (N and O), a tie (K and Rb electronegativity) and no value (neon): winner, sign and reason, worked out from the data. |
-| Sweeps, tabs, keyboard | PASS | Row and column lit, line direction, `?mode=`, `?q=` and `?trend=` open the right tab, arrow keys and Enter, one Tab stop. |
+| Sweeps, tabs, keyboard | PASS | Row and column lit, line direction, `?mode=`, `?q=` and `?trend=` open the right tab, arrow keys and Enter, one Tab stop. The Challenges tab says that the completion code is there, in English and Spanish. |
 | Layout and axe-core | PASS | No sideways scrolling at 320 to 1920 px; no violations at 1366x657 and 390x664 in each trend. |
 | Practice round unchanged | PASS | `tests/e2e/periodic-trends.spec.js`: all 418 questions and every wrong pick, 40 seeded rounds, codes (now 1.3), links and the fit at four sizes. |
 | Real phones, Safari, screen readers | NOT TESTED | Chromium only. |
