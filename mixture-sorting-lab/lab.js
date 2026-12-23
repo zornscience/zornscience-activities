@@ -735,10 +735,21 @@
         var g = document.createElement("div"); g.className = "zsa-dd-ghost"; g.textContent = drag.b.textContent.trim(); document.body.appendChild(g);
         drag.ghost = g; drag.zone.classList.add("zsa-dd-drop");
       }
+      relink();
       drag.ghost.style.setProperty("--gx", e.clientX + "px"); drag.ghost.style.setProperty("--gy", e.clientY + "px");
       drag.zone.classList.toggle("zsa-dd-hot", inside(drag.zone, e)); edge(e.clientY);
     }
+    // The bench is redrawn when a standing mixture finishes: find the button and the drop zone again so a drag in progress survives.
+    function relink() {
+      if (!drag) return;
+      if (!drag.zone.isConnected) {
+        var z = document.querySelector(drag.to);
+        if (z) { drag.zone = z; tip(z); if (drag.ghost) z.classList.add("zsa-dd-drop"); }
+      }
+      if (!drag.b.isConnected && drag.key) { var nb = document.querySelector('[data-zsa-key="' + drag.key + '"]'); if (nb) drag.b = nb; }
+    }
     function up(e) {
+      relink();
       var d = drag, hit = d && d.ghost && e.type === "pointerup" && inside(d.zone, e); end();
       if (hit && !d.b.disabled && d.b.isConnected !== false) d.b.click();
       // After a real drag the browser still sends its own click to the button: swallow it so a drop does the step once
@@ -754,7 +765,7 @@
       for (var i = 0; i < PAIRS.length; i++) {
         var b = e.target.closest(PAIRS[i].from), zone = b && document.querySelector(PAIRS[i].to);
         if (b && zone && !b.disabled) {
-          tip(zone); drag = {b: b, zone: zone, x: e.clientX, y: e.clientY, ghost: null};
+          tip(zone); drag = {b: b, zone: zone, to: PAIRS[i].to, key: b.getAttribute("data-zsa-key"), x: e.clientX, y: e.clientY, ghost: null};
           document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); window.addEventListener("blur", up);
           return;
         }
