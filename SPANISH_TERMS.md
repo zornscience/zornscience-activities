@@ -731,6 +731,22 @@ principal quantum number | número cuántico principal
 ionic lattice | red iónica
 successive ionization energies | energías de ionización sucesivas
 
+## Ion Charge Trainer: Explore (1.6.0)
+
+Words for the free-play screen. Atom, proton, electron, ion, cation, anion, noble gas level and charge follow the Style Kit section 6 glossary (átomo, protón, electrón, ion with no accent, catión, anión, nivel de energía). The mode names match the Nuclear Stability Model (Explore = Explorar, Challenges = Retos).
+
+English | Mexican Spanish
+--- | ---
+Explore / Challenges | Explorar / Retos
+Build an ion | Construye un ion
+Neutral atom | Átomo neutro
+Cation: a positive ion | Catión: un ion positivo
+Anion: a negative ion | Anión: un ion negativo
+Particle balance | Balance de partículas
+Full outer level, like neon | Nivel externo lleno, como neón
+Drag an electron in (the tray) | Arrastra un electrón hacia el átomo
+Back to neutral | Volver a neutro
+
 ## Science terms and ion names
 
 English | Spanish

@@ -274,3 +274,16 @@ html:fullscreen {background:#f8f9fb;overflow:auto;}
   .zsa-ir-bank-header {gap:7px;}
   .zsa-ir-bank-header h3 {font-size:15px;}
 }
+
+/* 3.6.0 teen look: glowing progress, tile-like building blocks, pressable primary buttons. */
+.zsa-ir-session {margin-top:4px;padding:12px 16px 14px;border-radius:14px;background:radial-gradient(120% 200% at 0% 0%,#1d3a7a 0%,#0d1733 70%);}
+.zsa-ir-session h2,.zsa-ir-session p {color:#e5eeff;}
+.zsa-ir-meter {height:10px;background:#2c447e;color:#3ddc97;accent-color:#3ddc97;}
+.zsa-ir-meter::-webkit-progress-bar {background:#2c447e;}
+.zsa-ir-meter::-webkit-progress-value {background:linear-gradient(90deg,#3ddc97,#38bdf8);transition:width .35s ease;}
+.zsa-ir-meter::-moz-progress-bar {background:linear-gradient(90deg,#3ddc97,#38bdf8);}
+.zsa-ir-ion {border-width:2px;border-radius:14px;box-shadow:0 3px 0 rgba(11,42,91,.14);transition:transform .12s ease;}
+.zsa-ir-ion:hover:not(:disabled) {transform:translateY(-2px);}
+.zsa-ir-reaction-row .zsa-ir-reactant-panel {border-radius:14px;}
+.zsa-ir-actions .zsa-btn--primary {min-height:48px;border-radius:12px;box-shadow:0 3px 0 rgba(11,42,91,.35);}
+@media (prefers-reduced-motion:reduce) {.zsa-ir-ion {transition:none;} .zsa-ir-ion:hover:not(:disabled) {transform:none;}}

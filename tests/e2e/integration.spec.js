@@ -42,7 +42,7 @@ for (var slug of Object.keys(activities)) {
       });
       await page.route("https://zornscience.org/host", (route) => route.fulfill({status: 200, contentType: "text/html", body:
         "<!doctype html><title>Host</title><div style='height:1200px'>Lesson text</div>" +
-        "<iframe id='f' title='Activity' src='https://activities.zornscience.org" + cfg.path + "?embed=1' style='width:100%;border:0;height:900px'></iframe>" +
+        "<iframe id='f' title='Activity' src='https://activities.zornscience.org" + cfg.path + "?embed=1" + (slug === "ion-charge-trainer" ? "&mode=challenges" : "") + "' style='width:100%;border:0;height:900px'></iframe>" +
         "<script>window.got=[];window.addEventListener('message',function(e){if(e.origin==='https://activities.zornscience.org'&&e.data&&e.data.type==='zsa:resize'){window.got.push(e.data);document.getElementById('f').style.height=e.data.height+'px';}});</script>"}));
       await page.goto("https://zornscience.org/host");
       await page.waitForFunction(() => window.got.length > 0);
