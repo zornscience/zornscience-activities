@@ -5,6 +5,7 @@
   // Student text goes through t(): full templates from data.js, with English as the fallback.
   var i18n, root = document.querySelector('[data-zsa-activity="chemical-bonding-lab"]');
   if (root) root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
+  var tx = function (a, b) { return t(a, b); };
   function t(text, values) { return i18n ? i18n.text(text, values) : text.replace(/\{(\w+)\}/g, function (m, k) { return values && values[k] !== undefined ? values[k] : m; }); }
   var selected = 1, station = "appearance", phase = 0, busy = false, timer = null;
   var probeY = null, elapsed = 0, temp = 25, peakTemp = 25, heating = false, lifted = false, light = 50;
@@ -118,9 +119,11 @@
   }
   function aim() {
     var r = $("target-ring"); if (!r || !r.setAttribute) return;
-    var t = targetFor();
-    if (!t) { r.setAttribute("visibility", "hidden"); return; }
-    r.setAttribute("x", t[0]); r.setAttribute("y", t[1]); r.setAttribute("width", t[2]); r.setAttribute("height", t[3]); r.setAttribute("visibility", "visible");
+    var tg = targetFor();
+    var h = $("ring-hint");
+    if (!tg) { r.setAttribute("visibility", "hidden"); if (h && h.setAttribute) h.setAttribute("visibility", "hidden"); return; }
+    if (h && h.setAttribute) { h.textContent = tx("Tap or drag to the glowing equipment"); h.setAttribute("x", tg[0] + tg[2] / 2); h.setAttribute("y", Math.max(14, tg[1] - 8)); h.setAttribute("visibility", "visible"); }
+    r.setAttribute("x", tg[0]); r.setAttribute("y", tg[1]); r.setAttribute("width", tg[2]); r.setAttribute("height", tg[3]); r.setAttribute("visibility", "visible");
   }
   function overTarget(e) {
     var t = targetFor(), svg = $("apparatus"); if (!t || !svg.createSVGPoint) return false;
@@ -321,6 +324,15 @@
       }
     }
     svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop);
+  }());
+  // 1.3.5: tapping the glowing equipment does its step too, so the student acts on the drawing itself.
+  (function () {
+    var svg = $("apparatus");
+    document.addEventListener("click", function (e) {
+      if (!e.target || !svg.contains || !svg.contains(e.target) || busy || !targetFor() || !overTarget(e)) return;
+      var b = $("interaction").querySelector(".actions .zsa-btn.primary");
+      if (b && !b.disabled) b.click();
+    });
   }());
   // Lab check (?check=1, labcheck.js): the model and a setup that picks the unknown and the station and starts a fresh
   // portion, as the unknown and station buttons do. It never starts a test or fills in an answer.

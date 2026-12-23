@@ -1,6 +1,8 @@
 # Chemical Bonding Lab
 
-Version: 1.3.5
+Version: 1.3.6
+
+Version 1.3.6 lets the student act on the drawing at the water, cyclohexane and melting stations: a glowing outline marks the equipment, and tapping it (or dragging the step button to it) does the step. The buttons and keys still work. The science is unchanged.
 
 Version 1.3.5 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 

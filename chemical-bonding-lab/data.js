@@ -132,6 +132,7 @@
   // Appearance, solid conductivity and malleability
   "Move the inspection light": "Mueve la lámpara de inspección",
   "Sweep the light to inspect the same sample from different angles.": "Mueve la luz para examinar la misma muestra desde distintos ángulos.",
+  "Tap or drag to the glowing equipment": "Toca o arrastra al equipo que brilla",
   "Drag the probes down onto the solid, or use the button.": "Arrastra las sondas hacia el sólido, o usa el botón.",
   "Drag the tool down onto the solid, or use the button.": "Arrastra la herramienta hacia el sólido, o usa el botón.",
   "Drag across the bench to move the light, or use the slider.": "Arrastra sobre la mesa para mover la luz, o usa el control deslizante.",

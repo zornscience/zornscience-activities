@@ -62,3 +62,5 @@ body:has(.bonding){background:#0b1430}
 .bonding .actions .zsa-btn.primary{touch-action:none;user-select:none;-webkit-user-select:none}
 .step-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;max-width:260px;padding:14px 18px;border:2px solid #fff;border-radius:16px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#08142e;font:700 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 12px 24px rgba(0,0,0,.45),0 0 26px rgba(61,220,151,.55);transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 120%)) rotate(-3deg)}
 @media(prefers-reduced-motion:reduce){.bonding .target-ring{animation:none}}
+.bonding .ring-hint{fill:#9bd4ff;font:600 15px system-ui,sans-serif;paint-order:stroke;stroke:#0a1228;stroke-width:4px}
+.bonding #apparatus:has(.target-ring:not([visibility="hidden"])){cursor:pointer}
