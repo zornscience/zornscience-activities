@@ -1,5 +1,7 @@
 # Periodic Trends Practice
-Version: 1.3.0
+Version: 1.3.1
+
+Version 1.3.1 adds one line to Explore, in English and Spanish: the radii are covalent radii, and lessons may list the larger metallic radii for metals. No values, questions or codes changed.
 
 Version 1.3.0 adds Explore, a free-play tab that opens first: the main-group table as a 3D board where every atom shows the trend. The practice round is now the Challenges tab, in the same dark, game-style look. Questions, steps, feedback, hints, rounds and links with `?q=` and `?trend=` are unchanged; completion codes now record version 1.3. See "Explore (1.3.0)" and "Challenges look (1.3.0)" below.
 

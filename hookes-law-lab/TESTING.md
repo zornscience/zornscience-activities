@@ -1,6 +1,8 @@
 # Validation
 
-Version: 1.3.2
+Version: 1.3.3
+
+1.3.3: `tests/e2e/hookes-law-lab.spec.js` checks that every graph label stays inside the drawing in English and Spanish, for both graphs.
 
 Three Chromium tests cover equilibrium extension and the 50 g hanger, spring-constant reveal, ideal oscillation period, synchronized pause and 20 ms stepping, settling, keyboard displacement, modal focus restoration, share URL, and mobile overflow. All pass using the installed system Chromium. Additional desktop and 390 px mobile screenshot checks, reset and mass controls passed without JavaScript errors.
 
