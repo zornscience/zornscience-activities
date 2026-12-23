@@ -34,6 +34,20 @@ test("Ion Charge Trainer opens on Explore, with the challenges one tap away", as
   await expect(page.locator("#zsa-ict-work .zsa-choice").first()).toBeVisible();
 });
 
+test("Ion Charge Trainer keeps the chosen screen in the address, so a language switch stays on it", async ({page, problems}) => {
+  void problems;
+  await page.goto("/ion-charge-trainer/");
+  await page.getByRole("button", {name: "Start the challenges", exact: true}).click();
+  await expect(page).toHaveURL(/\?mode=challenges$/);
+  await page.getByRole("link", {name: "ES Español", exact: true}).click();
+  await expect(page).toHaveURL(/mode=challenges&lang=es$/);
+  await expect(page.locator(".zsa-layout")).toBeVisible();
+  await page.locator("#zsa-ict-options > summary").click();
+  await page.getByRole("button", {name: "Volver a Explorar", exact: true}).click();
+  await expect(page).toHaveURL(/\?lang=es$/);
+  await expect(page.locator("#zsa-ict-explore")).toBeVisible();
+});
+
 test("Ion Charge Trainer Explore: the charge is protons minus electrons for every element, and the common ion is recognised", async ({page, problems}) => {
   void problems;
   await page.goto("/ion-charge-trainer/");

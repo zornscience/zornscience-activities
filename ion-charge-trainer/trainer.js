@@ -534,6 +534,12 @@
     root.querySelector(".zsa-layout").hidden = !challenges;
     root.querySelector("#zsa-ict-options").hidden = !challenges;
     root.setAttribute("data-zsa-ict-mode", challenges ? "challenges" : "explore");
+    // Keep the address in step, so a language switch or a reload stays on the screen the student chose.
+    try {
+      var here = new URL(location.href);
+      if (challenges) here.searchParams.set("mode", "challenges"); else here.searchParams.delete("mode");
+      if (here.href !== location.href) history.replaceState(history.state, "", here.href);
+    } catch (e) {}
     root.querySelector("#zsa-ict-mode-explore").setAttribute("aria-pressed", String(!challenges));
     root.querySelector("#zsa-ict-mode-challenges").setAttribute("aria-pressed", String(challenges));
     if (challenges && focus) {var h = root.querySelector("#zsa-ict-element-heading"); if (h) h.focus({preventScroll:false});}
