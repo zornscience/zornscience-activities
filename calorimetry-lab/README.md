@@ -2,7 +2,7 @@
 
 Version: 1.5.1
 
-Version 1.5.1: The time axis is no longer rounded: a mark at 7.5 s now says 7.5, where it said 8.
+Version 1.5.1: The time axis is no longer rounded: a mark at 7.5 s now says 7.5, where it said 8. Downloaded temperatures have 3 decimals, as in the table.
 
 Version 1.5.0 adds a third experiment, Hot water in cold water, and a Calorimeter menu for building and comparing cup designs: perfect insulation (the default, and the only calorimeter before), two foam cups, one foam cup, a paper cup or a glass beaker, each real cup with or without a lid. With a real cup the final reading includes heat traded with the cup and a 22 °C room. The student's calculation is checked against their own data, and the worked solution shows the percent error and a table of where the heat went, which adds up to 0. The comparison table has a new last column, the change from perfect insulation. The metal and acid-base experiments with perfect insulation, the Lab check questions and its settings are unchanged; new `CALC` codes carry version 1.5. Deep links: `?experiment=metal|acid|mix`, `?cup=ideal|foam2|foam1|paper|glass` and `?lid=0`.
 
