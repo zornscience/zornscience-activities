@@ -1,6 +1,8 @@
 # Molar Volume of Hydrogen Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 6 (Stoichiometry), 1-Step Conversions, also listed under AP Chemistry 3.4 Ideal Gas Law. Students react a weighed piece of magnesium ribbon with hydrochloric acid in a gas measuring tube turned upside down in water, read the volume of hydrogen collected, the water temperature, the barometer and the water vapor pressure, then correct the gas to STP and compare its molar volume with 22.4 L/mol. Master To Do row 39 (lab gap: the guide's learning event for molar volume).
 
