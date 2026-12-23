@@ -223,6 +223,7 @@ const generic = [
   ["gas-discharge-lab", ".zsa-gd-row .zsa-btn", ".zsa-gd-scene"],
   ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"],
   ["equilibrium-k-lab", "#run", ".zsa-ek-bench-vessel"],
+  ["mixture-sorting-lab", ".zsa-msl-testrow .zsa-btn", "#zsa-msl-picture", async page => { await page.locator(".zsa-msl-pick").first().click(); }]
 ];
 const snapshot = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, " ") + "|" + document.querySelectorAll("svg *").length);
 // A live simulation (Gas Lab, Kinetics) changes on its own, so its "released back over the button" check is skipped.
@@ -295,5 +296,25 @@ test("ion-ratio-lab: drag a metal atom onto a nonmetal atom", async ({page}) => 
   await drag(page, a, b, 0);
   await page.waitForTimeout(300);
   expect(await lost()).toBe("1");
+  expect(problems).toEqual([]);
+});
+
+// Mixture Sorting Lab: a drag that is under way keeps working when a standing mixture finishes and the bench is redrawn.
+test("mixture-sorting-lab: a drag survives the bench being redrawn", async ({page}) => {
+  const problems = await load(page, url("mixture-sorting-lab"));
+  await page.locator(".zsa-msl-pick").first().click();
+  await page.locator('[data-zsa-key="test:settles"]').click();
+  const from = '[data-zsa-key="test:filter"]';
+  const a = await center(page, from);
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(a.x + 20, a.y + 20, {steps: 4});
+  await page.evaluate(() => document.querySelector('[data-zsa-key="skip"]').click());
+  await page.waitForTimeout(200);
+  const b = await center(page, "#zsa-msl-picture");
+  await page.mouse.move(b.x, b.y, {steps: 8});
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+  await expect(page.locator(from)).toHaveClass(/zsa-btn--primary/);
   expect(problems).toEqual([]);
 });

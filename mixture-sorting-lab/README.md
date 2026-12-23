@@ -1,6 +1,8 @@
 # Mixture Sorting Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1 drag Let it stand, Pour through a filter, Shine a light (and the vinegar drops) onto the beaker (it glows while you drag; dropping does what the button does; the buttons, keys and taps still work).
 
 Chemistry Unit 7 virtual lab for Characteristics of Solutions: "What makes a mixture a solution?" (NGSS HS-PS1-3). It fills the classification gap in the Unit 7 labs (the district guide's Stage 3 lab): use filtration, coagulation and the Tyndall effect to sort unknown mixtures into solutions, colloids and suspensions. The Solutions Lab covers solutions only. Six beakers, A to F, hold two solutions, two colloids and two suspensions. Students guess from looks, run three tests on each unknown (let it stand, pour it through a filter, shine a light beam through it), record what they see, sort each one, then add vinegar to the milk and watch it coagulate into a suspension. English and Mexican Spanish. No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
