@@ -1,6 +1,6 @@
 # Initial Rates Lab: testing
 
-Version: 1.0.0
+Version: 1.1.0
 
 Run from the repository root: `node --test tests/unit/initial-rates-lab.test.js` and `npx playwright test tests/e2e/initial-rates-lab.spec.js`. The shared browser tests in `tests/e2e/labs-a11y.spec.js` and `tests/e2e/i18n.spec.js` include the lab too.
 

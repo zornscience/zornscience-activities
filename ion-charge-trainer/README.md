@@ -1,7 +1,7 @@
 # Predicting Ion Charge Trainer
-Version: 1.5.6
+Version: 1.6.0
 
-Version 1.5.6: In Spanish, dashed lines are "discontinua", the Style Kit word.
+Version 1.6.0 opens on **Explore**, a free-play "Build an ion" screen, and moves the practice into **Challenges**. In Explore the student picks one of the 19 elements, sees its Bohr atom with the proton count in the nucleus and its electrons orbiting, and drags an outer electron off the atom (or drags one in from the tray, or taps) to watch the charge change. Tiles show protons, electrons and charge, a pair-by-pair balance of protons over electrons lights up the extras that make the charge, and a sentence says it in words ("11 protons (+) outnumber 10 electrons (-) by 1, so the charge is 1+"). The ion the element forms in compounds turns the hint green; a full outer level (2, 10, 18, 36 or 54 electrons) glows and names the noble gas. Metals do not take extra electrons and nonmetals stop at a full octet (a note says why); inner electrons cannot be dragged off (a note says why), though the minus button can remove them with a "rare" note. The − and + buttons are the keyboard and screen reader route, and the stage is one labelled picture. **Challenges is the previous trainer, unchanged**: same steps, hints, feedback, rounds and completion codes (`?mode=challenges` opens it directly, and the language links keep the mode). In Challenges the mode buttons step aside so each step still fits on screen; Practice options has "Back to Explore". Links and worksheets that point at the trainer now land on Explore; the completion code is earned in Challenges.
 
 Version 1.5.5 holds space for the element card, the periodic table and the question area while the trainer fills them in after the page first paints, so the options, About section and footer no longer jump down. Layout shift on a slow connection (4G, 4x slower CPU) fell from 0.368 to 0.003 in English at 390 px, and in Spanish from 0.406 to 0.054 (390 px), 0.502 to 0.136 (768 px) and 0.174 to 0.019 (1366 px). What remains in Spanish is the shared header growing when the Spanish title replaces the English one. Nothing else changes.
 
@@ -151,6 +151,8 @@ Button label: Open the Ion Charge Trainer
 - Embed mode hides the whole header, so a framed page has no heading 1 (an axe best-practice finding). The Ionic Formula Builder keeps its h1 visually hidden instead. Not changed in 1.3.1 to keep behavior identical.
 
 ## Changelog
+1.6.0: Explore (build an ion) added and made the opening screen; the previous trainer is Challenges (`?mode=challenges`). New strings in `data.js` (`ui.explore`, EN and ES) and three static strings in the Spanish map. No change to steps, hints, feedback, rounds, codes or the 19 elements. Tests: `tests/e2e/ion-charge-explore.spec.js`; the existing trainer tests open `?mode=challenges`. Includes the 1.5.6 Spanish wording on main ("discontinuos" for dashed circles in the model key).
+
 1.5.4: The progress pips are now the question-set practice engine's pips (the AP Chemistry and Quantitative Skills sets): rounded bars that fill when done, striped red after a miss or Show me, a ringed and gently pulsing current question, hollow review items, in this page's blue. Step bars match them. No other change.
 
 1.5.3: Question screen redesign. Element card with the atomic number, symbol and name; a Bohr model on a dark stage that fills in, loses or gains electrons and shows the ion's charge and noble gas as the steps are answered; a progress track with pips for the elements and bars for the steps; a glow on right answers and a gentle shake on misses, none of it with reduced motion. Shared `shared/zsa-track.js` and `shared/zsa-track.css`. No change to steps, questions, feedback rules, hints, rounds or codes.

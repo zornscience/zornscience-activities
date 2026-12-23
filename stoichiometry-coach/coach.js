@@ -273,6 +273,7 @@
       solved++;
       credited = true;
       $("solved").textContent = String(solved);
+      var line = $("solved").parentNode; line.classList.remove("zsa-sc-bump"); void line.offsetWidth; line.classList.add("zsa-sc-bump");
       text = t("{message} Solved this session: {count}.", {message: text, count: solved});
     }
     showResult(text, result.ok);

@@ -731,6 +731,22 @@ principal quantum number | número cuántico principal
 ionic lattice | red iónica
 successive ionization energies | energías de ionización sucesivas
 
+## Ion Charge Trainer: Explore (1.6.0)
+
+Words for the free-play screen. Atom, proton, electron, ion, cation, anion, noble gas level and charge follow the Style Kit section 6 glossary (átomo, protón, electrón, ion with no accent, catión, anión, nivel de energía). The mode names match the Nuclear Stability Model (Explore = Explorar, Challenges = Retos).
+
+English | Mexican Spanish
+--- | ---
+Explore / Challenges | Explorar / Retos
+Build an ion | Construye un ion
+Neutral atom | Átomo neutro
+Cation: a positive ion | Catión: un ion positivo
+Anion: a negative ion | Anión: un ion negativo
+Particle balance | Balance de partículas
+Full outer level, like neon | Nivel externo lleno, como neón
+Drag an electron in (the tray) | Arrastra un electrón hacia el átomo
+Back to neutral | Volver a neutro
+
 ## Science terms and ion names
 
 English | Spanish
@@ -5103,7 +5119,7 @@ Source check (December 12, 2026): the live Spanish lesson Transporte pasivo (zor
 | solid arrow; dashed arrow; dashed circle | flecha continua; flecha discontinua; círculo discontinuo | Plain wording | |
 | Dynamic means moving. Equilibrium means balanced. | Dinámico quiere decir que hay movimiento. Equilibrio quiere decir que está balanceado. | Plain wording; balancear as in the live Chemistry pages (balanceo de ecuaciones) | limited check |
 
-## Initial Rates Lab (initial-rates-lab 1.0.0)
+## Initial Rates Lab (initial-rates-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in initial-rates-lab/data.js; the header strings, the share sentence and the shared lab kit strings (shared/zsa-labkit.js) match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: ley de velocidad, constante de velocidad, orden de reacción (orden cero, primer orden, segundo orden), orden global, velocidad inicial, velocidad de reacción (velocidad, not rapidez), ensayo, predicción, evidencia. The live Spanish lesson 5.2 Introducción a la ley de velocidad was read and its words come first: velocidad = k[A]^m[B]^n ("rate" inside a formula is velocidad), the table headings Ensayo and Velocidad inicial (M/s), se duplica, se triplica, la velocidad aumentó 4 veces, Segundo orden en A, Primer orden en B, de tercer orden global, orden cero, Despeja. Formulas, units (M, M/s, s⁻¹, M⁻¹ s⁻¹, M⁻² s⁻¹) and decimal points are unchanged. "Order" is the chemistry term throughout (el orden de reacción, masculine, as in the lesson), so the everyday meaning needs no note.
 
@@ -5197,3 +5213,18 @@ the piston | el émbolo | lesson (Al empujar el émbolo hacia abajo)
 squeezed to {volume} L | comprimida a {volume} L | lesson (se comprimen en un volumen más pequeño)
 {p} times as high (pressure) | {p} veces la inicial | plain wording
 crushing a solid | triturar un sólido | plain wording
+
+## Periodic Trends Explore (periodic-trends 1.3.0)
+
+Existing terms are reused: nivel de energía, electrones externos, electrones compartidos, radio atómico, electronegatividad, energía de ionización, Retos and Explorar (nuclear-stability), Racha (Style Kit section 5). The rest is plain wording, so there are no new science terms.
+
+English | Mexican Spanish
+--- | ---
+How big is it? / How strong is its pull? / How tight is its grip? | ¿Qué tan grande es? / ¿Con qué fuerza atrae? / ¿Con qué fuerza sujeta?
+Across a period / Down a group (buttons) | A lo largo de un periodo / Hacia abajo en un grupo
+Get your completion code (on the Challenges tab) | Obtén tu código de finalización
+Tap two atoms to compare | Toca dos átomos para compararlos
+Bigger ball, bigger atom. | Bola más grande, átomo más grande.
+Taller column | Columna más alta
+Surprise! This pair does not follow the trend. | ¡Sorpresa! Este par no sigue la tendencia.
+Streak: {n} | Racha: {n}
