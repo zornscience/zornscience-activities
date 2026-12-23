@@ -152,7 +152,7 @@ natural-selection-lab/     Natural Selection Lab, v1.1.0 (grade 9 Biology, beetl
 leaf-disk-lab/             Leaf Disk Lab, v1.2.2 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; Lab check with completion code (`LDLC`); English and Mexican Spanish)
 yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.1.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; English and Mexican Spanish)
 net-ionic-lab/             Net Ionic Reactions Lab, v1.2.1 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
-flame-test-lab/            Virtual Flame Test Lab, v1.2.2 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
+flame-test-lab/            Virtual Flame Test Lab, v1.2.3 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)
 gravimetric-lab/           Gravimetric Analysis, v1.2.2 (precipitate, filter, wash and dry calcium carbonate to constant mass; English and Mexican Spanish)
 electrochemistry-lab/      Galvanic & Electrolytic Cell Builder, v1.5.1 (half-cells, salt bridge, voltmeter, electron flow and standard cell potentials; English and Mexican Spanish)
 series-plating-lab/        Series Plating Lab, v1.0.1 (copper and silver plating cells in series on one power supply; predict, then follow the same charge to moles and grams step by step with Faraday's law, find the first row where the cells differ, and compare two saved runs with the same charge; English and Mexican Spanish)

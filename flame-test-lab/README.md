@@ -1,6 +1,8 @@
 # Virtual Flame Test Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 lets you drag a bottle into the flame (a short press-and-hold on touch screens). The chamber glows when a bottle is over it, sparks burst in the sample's color, and a row of color chips under the flame fills in as you test each salt. Tapping still works. Salts, flame colors, the Lab check and its codes are unchanged.
 
 Version 1.2.2 says "prueba de la llama" in Spanish, the Style Kit glossary term, instead of "prueba de llama" (title, About text and the Explain card). Nothing else changed.
 
