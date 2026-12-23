@@ -751,5 +751,60 @@
   const pinned = model.normalizeSeed(params.get("seed"));
   useSeed(checking ? CHECK_SEED : pinned === null ? kit.freshSeed() : pinned);
   setBackLink();
+  // Drag a metal atom onto a nonmetal atom to move an electron (tapping the two atoms in turn still works). The nonmetal atoms
+  // glow while you drag; dropping on one picks the metal atom and then that nonmetal, exactly as two taps would.
+  (function () {
+    if (!document.addEventListener) return;
+    var drag = null;
+    function zones() { return Array.prototype.slice.call(document.querySelectorAll(".zsa-ir-atombtn--nonmetal")); }
+    function at(e) {
+      var list = zones();
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) return list[i];
+      }
+      return null;
+    }
+    function mark(hot) { zones().forEach(function (z) { z.classList.toggle("zsa-dd-hot", z === hot); }); }
+    function end() {
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); window.removeEventListener("blur", up);
+      zones().forEach(function (z) { z.classList.remove("zsa-dd-drop", "zsa-dd-hot"); });
+      if (drag && drag.ghost) drag.ghost.remove();
+      var d = drag; drag = null; return d;
+    }
+    function move(e) {
+      if (!drag) return;
+      if (!drag.ghost) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+        var g = document.createElement("div"); g.className = "zsa-dd-ghost"; g.textContent = drag.label; document.body.appendChild(g);
+        drag.ghost = g; zones().forEach(function (z) { z.classList.add("zsa-dd-drop"); });
+      }
+      drag.ghost.style.setProperty("--gx", e.clientX + "px"); drag.ghost.style.setProperty("--gy", e.clientY + "px");
+      mark(at(e));
+    }
+    function up(e) {
+      var d = drag, target = d && d.ghost && e.type === "pointerup" ? at(e) : null, key = target && target.getAttribute("data-zsa-key");
+      end();
+      if (d && d.ghost) {
+        // The browser still sends its own click after a drag: swallow it so a drop does the step once.
+        var swallow = function (ev) { ev.preventDefault(); ev.stopImmediatePropagation(); window.removeEventListener("click", swallow, true); };
+        window.addEventListener("click", swallow, true);
+        setTimeout(function () { window.removeEventListener("click", swallow, true); }, 120);
+      }
+      if (key && d.b.isConnected !== false) {
+        d.b.click();
+        var next = document.querySelector('[data-zsa-key="' + key + '"]');
+        if (next) next.click();
+      }
+    }
+    document.addEventListener("pointerdown", function (e) {
+      if (drag || e.button > 0 || !e.target || !e.target.closest) return;
+      var b = e.target.closest(".zsa-ir-atombtn--metal");
+      if (!b) return;
+      var cap = b.querySelector(".zsa-ir-atomcap");
+      drag = {b: b, x: e.clientX, y: e.clientY, ghost: null, label: cap ? cap.textContent.split(":")[0] : ""};
+      document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); window.addEventListener("blur", up);
+    });
+  }());
   render();
 }());

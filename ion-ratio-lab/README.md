@@ -1,6 +1,8 @@
 # Ion Ratio Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1 drag a metal atom onto a nonmetal atom to move an electron (it glows while you drag; tapping the two atoms in turn still works).
 
 Chemistry virtual lab for Unit 3, Lewis Structures (ionic bonding). Students build neutral ionic compounds from ions in the right ratio, first by moving valence electrons between Lewis dot diagrams, then with paper cutouts whose tabs and notches stand for the charges. It fills the guide's learning events for the lesson (an ionic bonding simulation, and paper cutouts matched in the right ratios to build neutral formulas), which had no activity. The Ion Charge Trainer (3.1, predicting charge) comes before it and the Ionic Reaction Builder (3.4) after.
 
