@@ -221,7 +221,8 @@ const generic = [
   ["water-safe-lab", ".zsa-ws-row .zsa-btn", ".zsa-ws-scene"],
   ["crucible-oxide-lab", ".zsa-cox-row .zsa-btn", ".zsa-cox-scene"],
   ["gas-discharge-lab", ".zsa-gd-row .zsa-btn", ".zsa-gd-scene"],
-  ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"]
+  ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"],
+  ["equilibrium-k-lab", "#run", ".zsa-ek-bench-vessel"],
 ];
 const snapshot = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, " ") + "|" + document.querySelectorAll("svg *").length);
 // A live simulation (Gas Lab, Kinetics) changes on its own, so its "released back over the button" check is skipped.
@@ -264,5 +265,18 @@ test("reaction-energy-lab: drag the ball along the energy curve", async ({page})
   await drag(page, b, {x: box.x + box.width * 0.99, y: b.y}, 0);
   await page.waitForTimeout(300);
   expect(await progress()).toBeGreaterThan(mid);
+// Ion Ratio Lab: dragging a metal atom onto a nonmetal atom moves one electron, as tapping the two atoms in turn does.
+test("ion-ratio-lab: drag a metal atom onto a nonmetal atom", async ({page}) => {
+  const problems = await load(page, url("ion-ratio-lab"));
+  const lost = () => page.locator('[data-zsa-key="lost"]').innerText();
+  const a = await center(page, '[data-zsa-key="metal:0"]');
+  // Released beside the atoms: nothing moves.
+  await drag(page, a, {x: a.x + 12, y: a.y + 160}, 0);
+  await page.waitForTimeout(300);
+  expect(await lost()).toBe("0");
+  const b = await center(page, '[data-zsa-key="nonmetal:0"]');
+  await drag(page, a, b, 0);
+  await page.waitForTimeout(300);
+  expect(await lost()).toBe("1");
   expect(problems).toEqual([]);
 });
