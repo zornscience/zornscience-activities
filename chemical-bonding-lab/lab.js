@@ -107,8 +107,53 @@
     s += '<g class="' + (busy?"press-tool":"") + '">' + (selected===1 ? '<path d="M509 115Q522 101 534 115L467 277Q457 300 440 292Q424 286 436 265Z" fill="url(#porcelain)" stroke="#c5cfd0"/><path d="M518 120 452 271" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>' : '<path d="M575 122 588 130 473 295 437 310 429 299 460 277Z" fill="url(#steel)" stroke="#c6d9e2"/><path d="M577 133 466 284" stroke="#f1faff" stroke-opacity=".7" stroke-width="2"/>') + '</g>';
     return s + label(selected===1?"PORCELAIN MORTAR &amp; PESTLE":"STAINLESS STEEL SCOOPULA / WATCH GLASS",450,425);
   }
+  // Drag the glowing step button onto the glowing piece of equipment it belongs to (the button still works on its own).
+  var swallow = false, dragging = null;
+  function targetFor() {
+    if (busy) return null;
+    if (station === "water") return [[70,290,170,95],[215,190,100,150],[318,185,184,210],[318,185,184,210],[318,185,184,210],[318,185,184,210]][Math.min(phase,5)];
+    if (station === "cyclohexane") return phase < 3 ? [[150,205,90,150],[395,150,90,235],[395,150,90,235]][phase] : null;
+    if (station === "melting") return phase === 0 ? [236,150,422,100] : lifted ? null : [214,268,472,114];
+    return null;
+  }
+  function aim() {
+    var r = $("target-ring"); if (!r || !r.setAttribute) return;
+    var t = targetFor();
+    if (!t) { r.setAttribute("visibility", "hidden"); return; }
+    r.setAttribute("x", t[0]); r.setAttribute("y", t[1]); r.setAttribute("width", t[2]); r.setAttribute("height", t[3]); r.setAttribute("visibility", "visible");
+  }
+  function overTarget(e) {
+    var t = targetFor(), svg = $("apparatus"); if (!t || !svg.createSVGPoint) return false;
+    var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; p = p.matrixTransform(svg.getScreenCTM().inverse());
+    return p.x > t[0] && p.x < t[0] + t[2] && p.y > t[1] && p.y < t[1] + t[3];
+  }
+  function dragify(b) {
+    b.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || b.disabled || !targetFor()) return;
+      dragging = {x: e.clientX, y: e.clientY, moved: false, ghost: null};
+      try { b.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    b.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      if (!dragging.moved && Math.abs(e.clientX - dragging.x) + Math.abs(e.clientY - dragging.y) < 8) return;
+      dragging.moved = true;
+      if (!dragging.ghost) { var g = document.createElement("div"); g.className = "step-ghost"; g.textContent = b.textContent; document.body.appendChild(g); dragging.ghost = g; }
+      dragging.ghost.style.setProperty("--gx", e.clientX + "px"); dragging.ghost.style.setProperty("--gy", e.clientY + "px");
+      var r = $("target-ring"); if (r && r.classList) r.classList.toggle("hot", overTarget(e));
+    });
+    function finish(e, cancelled) {
+      var d = dragging; dragging = null; if (!d) return;
+      var r = $("target-ring"); if (r && r.classList) r.classList.remove("hot");
+      if (d.ghost) d.ghost.remove();
+      if (!d.moved) return;
+      var hit = !cancelled && overTarget(e);
+      swallow = false; if (hit) b.click(); swallow = true; setTimeout(function () { swallow = false; }, 60);
+    }
+    b.addEventListener("pointerup", function (e) { finish(e, false); });
+    b.addEventListener("pointercancel", function (e) { finish(e, true); });
+  }
   function button(text, fn, disabled, primary) {
-    var b=document.createElement("button"); b.type="button"; b.className="zsa-btn" + (primary?" primary":""); b.textContent=text; b.disabled=!!disabled; b.addEventListener("click",fn); return b;
+    var b=document.createElement("button"); b.type="button"; b.className="zsa-btn" + (primary?" primary":""); b.textContent=text; b.disabled=!!disabled; b.addEventListener("click",function(e){ if(!swallow) fn(e); }); if(primary) dragify(b); return b;
   }
   function actions(items) { var row=document.createElement("div");row.className="actions";items.forEach(function(i){row.appendChild(button(i[0],i[1],i[2],i[3]));});$("interaction").appendChild(row); }
   function note(text) { var p=document.createElement("p");p.className="small";p.textContent=text;$("interaction").appendChild(p); }
@@ -150,6 +195,7 @@
     } else if(station==="melting") meltingControls();
     else if(station==="water") waterControls();
     else solventControls();
+    aim();
   }
   function meltingObservation() {
     if(temp<melt.iodineSublimes) return t("All four portions remain solid as the foil boat warms.");
