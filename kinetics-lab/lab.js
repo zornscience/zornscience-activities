@@ -615,7 +615,7 @@
     function edge(y) { if (y === null) { edgeY = 0; return; } edgeY = y < 80 ? -18 : (y > window.innerHeight - 80 ? 18 : 0); if (edgeY && !edgeRaf) edgeRaf = requestAnimationFrame(edgeStep); }
     function inside(el, e) { var r = el.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; }
     function end() {
-      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); window.removeEventListener("blur", up);
       edge(null);
       if (drag) { if (drag.ghost) drag.ghost.remove(); drag.zone.classList.remove("zsa-dd-drop", "zsa-dd-hot"); }
       var d = drag; drag = null; return d;
@@ -633,6 +633,13 @@
     function up(e) {
       var d = drag, hit = d && d.ghost && e.type === "pointerup" && inside(d.zone, e); end();
       if (hit && !d.b.disabled && d.b.isConnected !== false) d.b.click();
+      // After a real drag the browser still sends its own click to the button: swallow it so a drop does the step once
+      // and a drag released over the button's old place does nothing.
+      if (d && d.ghost) {
+        var swallow = function (ev) { ev.preventDefault(); ev.stopImmediatePropagation(); window.removeEventListener("click", swallow, true); };
+        window.addEventListener("click", swallow, true);
+        setTimeout(function () { window.removeEventListener("click", swallow, true); }, 120);
+      }
     }
     document.addEventListener("pointerdown", function (e) {
       if (drag || e.button > 0 || !e.target || !e.target.closest) return;
@@ -640,7 +647,7 @@
         var b = e.target.closest(PAIRS[i].from), zone = b && document.querySelector(PAIRS[i].to);
         if (b && zone && !b.disabled) {
           tip(zone); drag = {b: b, zone: zone, x: e.clientX, y: e.clientY, ghost: null};
-          document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+          document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); window.addEventListener("blur", up);
           return;
         }
       }
