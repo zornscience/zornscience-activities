@@ -1,6 +1,6 @@
 # Gas Discharge Tube Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/gas-discharge-lab.test.js tests/unit/gas-discharge-labcheck.test.js` and `npx playwright test tests/e2e/gas-discharge-lab.spec.js tests/e2e/gas-discharge-labcheck.spec.js`.
 

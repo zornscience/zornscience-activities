@@ -1,5 +1,7 @@
 # Kinetics and Collision Theory Sandbox
-Version: 1.3.0
+Version: 1.3.1
+
+Version 1.3.1 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Version 1.3.0 adds the two rate factors the lab was missing for Chemistry Unit 8. **How A starts** can now hold A in a solid, as one large piece, medium pieces or small pieces with the same number of particles, so only the A at the surface can be hit (surface area). **Volume** pushes a piston into the box, so the same particles get less space (gas pressure). Both are starting conditions, like the concentration: a change starts a new run and keeps the old one on the graph. Two questions were added after the first four, which keep their numbers. The default is still A mixed with B in the full box, and with it a seeded run is exactly the same as in 1.2.2; the Lab check and its questions are unchanged.
 

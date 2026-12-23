@@ -161,7 +161,7 @@ test("the MLC entry is id 22 and all 32 first-try patterns with Show me counts r
     let score = 0;
     check.questions.forEach((x, i) => { totals[x.id] = 1; results[x.id] = (mask >> i) & 1; score += results[x.id]; });
     for (let show = 0; show <= 5 - score; show++) {
-      const code = codes.encode({activity: "MLC", version: "1.2.0", day: 332, items: 5, totals, results, show, hints: 0});
+      const code = codes.encode({activity: "MLC", version: "1.2.1", day: 332, items: 5, totals, results, show, hints: 0});
       assert.match(code, /^MLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{3}$/);
       const d = codes.checkText("Student " + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "MLC");
@@ -170,7 +170,7 @@ test("the MLC entry is id 22 and all 32 first-try patterns with Show me counts r
     }
   }
   // The example code for the docs: 4 of 5 (question 3 wrong first), one Show me, November 13, 2026.
-  assert.equal(codes.encode({activity: "metals-lab", version: "1.2.0", day: 316, items: 5, totals: {luster: 1, conduct: 1, press: 1, acid: 1, open: 1},
+  assert.equal(codes.encode({activity: "metals-lab", version: "1.2.1", day: 316, items: 5, totals: {luster: 1, conduct: 1, press: 1, acid: 1, open: 1},
     results: {luster: 1, conduct: 1, press: 0, acid: 1, open: 1}, show: 1, hints: 0}), "MLC-0378-SG02-2F0H-P11");
 });
 
@@ -197,16 +197,16 @@ test("the lab hands the check its model, a setup that only picks the unknown and
 
 test("the page loads the model, the lab, the shared runner and the check in order, with one mount and unique ids", () => {
   const order = ["data.js", "model.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]
-    .map(f => html.indexOf('<script src="' + f + "?v=1.2.0"));
+    .map(f => html.indexOf('<script src="' + f + "?v=1.2.1"));
   order.forEach(i => assert.ok(i > 0));
   assert.deepEqual(order.slice().sort((a, b) => a - b), order);
-  assert.ok(html.includes('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.0">'));
-  assert.match(html, /<meta name="zsa-version" content="1\.2\.0">/);
+  assert.ok(html.includes('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.1">'));
+  assert.match(html, /<meta name="zsa-version" content="1\.2\.1">/);
   assert.equal((html.match(/id="zsa-mt-check"/g) || []).length, 1);
   assert.match(html, /<\/div><div class="labcheck-mount" id="zsa-mt-check"><\/div><details class="model-note">/);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
   assert.equal(new Set(ids).size, ids.length, "unique ids");
   assert.ok(!ids.some(id => id !== "zsa-mt-check" && (/check/.test(id) || id.indexOf("zsa-mt") === 0)));
-  assert.match(read("metals-lab/README.md"), /^Version: 1\.2\.0$/m);
+  assert.match(read("metals-lab/README.md"), /^Version: 1\.2\.1$/m);
   assert.match(read("metals-lab/README.md"), /only the Lab check issues a completion code/i);
 });
