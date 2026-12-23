@@ -471,6 +471,19 @@
       svg("ellipse", {cx: 842, cy: 326, rx: 34, ry: 6, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 1.5}, ov);
       svg("ellipse", {cx: 842, cy: 324, rx: 18, ry: 4, fill: "#b45309"}, ov);
     }
+    // The next sample: drag the dish onto the glowing station to do the next step (the big button below does the same).
+    const upNext = busy ? null : nextAction();
+    const deciding = !run.wet && !busy && st.done >= PRE() + 2 && (st.done - PRE()) % 2 === 0;
+    const target = upNext && !deciding ? (upNext.id === "weigh" ? "balance" : upNext.where) : null;
+    [["balance", 22, 300, 220, 88], ["beaker", 285, 225, 155, 162], ["funnel", 505, 150, 120, 236], ["oven", 755, 225, 210, 152]].forEach(([name, x, y, w, h]) => {
+      svg("rect", {x, y, width: w, height: h, rx: 14, class: "zsa-sy-station" + (name === target ? " zsa-sy-station-next" : ""), "data-station": name, "aria-hidden": "true"}, pic);
+    });
+    if (target) {
+      const dish = svg("g", {class: "zsa-sy-dish", "data-grab": "dish", "aria-hidden": "true"}, pic);
+      svg("rect", {x: 30, y: 70, width: 150, height: 58, rx: 14, class: "zsa-sy-dish-body", "data-grab": "dish"}, dish);
+      svg("ellipse", {cx: 62, cy: 99, rx: 20, ry: 9, class: "zsa-sy-dish-sample", "data-grab": "dish"}, dish);
+      svg("text", {x: 100, y: 105, class: "zsa-sy-dish-text", "data-grab": "dish"}, dish, t("Next"));
+    }
     // Labels
     const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-sy-svglabel", "aria-hidden": "true"}, pic, text);
     label(132, t("Balance"));
@@ -835,6 +848,41 @@
       }
     });
     PAIRS.forEach(function (p) { var z = document.querySelector(p.to); if (z) tip(z); });
+  }());
+  // Drag the dish (the next sample) onto the glowing station: it does the same as the big button.
+  (function () {
+    let grab = null;
+    const stationUnder = e => { const z = document.querySelector(".zsa-sy-station-next"); if (!z) return null; const r = z.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom ? z : null; };
+    function end() {
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); window.removeEventListener("blur", up);
+      if (grab && grab.ghost) grab.ghost.remove();
+      const g = grab; grab = null; root.classList.remove("zsa-sy-carrying"); return g;
+    }
+    function move(e) {
+      if (!grab) return;
+      if (!grab.ghost) {
+        if (Math.abs(e.clientX - grab.x) + Math.abs(e.clientY - grab.y) < 8) return;
+        const g = document.createElement("div"); g.className = "zsa-dd-ghost"; g.textContent = t("Next"); document.body.appendChild(g);
+        grab.ghost = g; root.classList.add("zsa-sy-carrying");
+      }
+      grab.ghost.style.setProperty("--gx", e.clientX + "px"); grab.ghost.style.setProperty("--gy", e.clientY + "px");
+      const z = document.querySelector(".zsa-sy-station-next"); if (z) z.classList.toggle("zsa-sy-station-hot", !!stationUnder(e));
+    }
+    function up(e) {
+      const hit = grab && grab.ghost && e.type === "pointerup" && stationUnder(e), g = end();
+      if (g && g.ghost) {
+        const swallow = ev => { ev.preventDefault(); ev.stopImmediatePropagation(); window.removeEventListener("click", swallow, true); };
+        window.addEventListener("click", swallow, true);
+        setTimeout(() => window.removeEventListener("click", swallow, true), 120);
+      }
+      if (hit) perform();
+    }
+    root.addEventListener("pointerdown", e => {
+      if (grab || e.button > 0 || !e.target || !e.target.closest || !e.target.closest("[data-grab=dish]")) return;
+      grab = {x: e.clientX, y: e.clientY, ghost: null};
+      document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); window.addEventListener("blur", up);
+    });
+    ["touchstart", "touchmove"].forEach(type => root.addEventListener(type, e => { if (e.target && e.target.closest && e.target.closest("[data-grab=dish]") && e.cancelable) e.preventDefault(); }, {passive: false}));
   }());
   render();
 }());

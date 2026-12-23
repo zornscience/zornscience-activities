@@ -1,6 +1,8 @@
 # Stoichiometry Yield Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3 a draggable sample dish: drag it onto the glowing station (balance, beaker, funnel or drying oven) to do the next step; the big button still works, and a finger on the dish does not scroll the page.
 
 Version 1.0.2 lets you drag the lab's action buttons onto the equipment (it glows while you drag and dropping does what the button does). Buttons, keys and taps still work, a drag does the step once, and nothing else changes. The previous version listed this change but shipped without the drag code.
 
