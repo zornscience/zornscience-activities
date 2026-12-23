@@ -266,5 +266,18 @@ test("mixture-sorting-lab: a drag survives the bench being redrawn", async ({pag
   await page.mouse.up();
   await page.waitForTimeout(400);
   await expect(page.locator(from)).toHaveClass(/zsa-btn--primary/);
+// Ion Ratio Lab: dragging a metal atom onto a nonmetal atom moves one electron, as tapping the two atoms in turn does.
+test("ion-ratio-lab: drag a metal atom onto a nonmetal atom", async ({page}) => {
+  const problems = await load(page, url("ion-ratio-lab"));
+  const lost = () => page.locator('[data-zsa-key="lost"]').innerText();
+  const a = await center(page, '[data-zsa-key="metal:0"]');
+  // Released beside the atoms: nothing moves.
+  await drag(page, a, {x: a.x + 12, y: a.y + 160}, 0);
+  await page.waitForTimeout(300);
+  expect(await lost()).toBe("0");
+  const b = await center(page, '[data-zsa-key="nonmetal:0"]');
+  await drag(page, a, b, 0);
+  await page.waitForTimeout(300);
+  expect(await lost()).toBe("1");
   expect(problems).toEqual([]);
 });

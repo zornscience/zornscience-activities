@@ -4482,7 +4482,7 @@ Source check (December 3, 2026): found through web search. Universidad Industria
 | Cooling curve Lab check (CCLC) | Comprobación del laboratorio (same label as the RLC check) | Shared Lab check labels word for word | |
 | Lab check titles: Lauric acid freezing point, Energy on the flat segment, Twice the mass | Punto de congelación del ácido láurico, La energía en el tramo plano, El doble de masa | Noun-phrase titles (Style Kit section 5) | |
 
-## Ion Ratio Lab (ion-ratio-lab 1.0.0)
+## Ion Ratio Lab (ion-ratio-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in ion-ratio-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: estructura de Lewis, electrones de valencia, catión, anión, ion (no accent), enlace iónico, enlace covalente, unidad fórmula, subíndice, red cristalina, octeto, relación (ratio), banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Estructuras de Lewis. Element names are lowercase with the article in sentences (el magnesio) and capitalized at the start of a button or table cell; ion names follow the lesson (ion de sodio, ion cloruro, ion óxido, ion nitruro). The table below is in the Style Kit glossary too, since v1.85.
 

@@ -1,6 +1,6 @@
 # Ion Ratio Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/ion-ratio-lab.test.js tests/unit/ion-ratio-labcheck.test.js` and `npx playwright test tests/e2e/ion-ratio-lab.spec.js tests/e2e/ion-ratio-labcheck.spec.js`.
 
