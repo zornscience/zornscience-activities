@@ -5031,7 +5031,7 @@ Source check (December 21, 2026): Universidad Veracruzana, Laboratorio de Termof
 | Pipe X (unknown narrow section) | Tubería X | Same pattern as Metal X; a label | |
 | slow motion | cámara lenta | Video Analysis Lab and Collision Carts | |
 
-## Photoelectric Effect Lab (photoelectric-lab 1.0.0)
+## Photoelectric Effect Lab (photoelectric-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
 
