@@ -50,9 +50,8 @@ that enzymes stop working at 45 °C is a simplified teaching statement required
 for this version; real effects depend on tissue and exposure.
 
 The English lesson is the Biology course's Rates of Photosynthesis lesson under
-unit 8. The requested provisional Spanish title, "Tasas de fotosíntesis (needs
-review)", is registered exactly as supplied. Please verify the /es/ twin and
-official Spanish lesson title. SPANISH_TERMS.md lists the newly drafted terms
+unit 8. Its Spanish title is Velocidad de la fotosíntesis, as on zornscience.org.
+SPANISH_TERMS.md lists the newly drafted terms
 and marks uncertain translations for review. In particular review the activity
 title, assay and air spaces.
 

@@ -68,6 +68,8 @@ function snapshot(ignore) {
   while (walker.nextNode()) if (/^ \/?zsa-about $/.test(walker.currentNode.data)) comments.push(walker.currentNode);
   comments.forEach(function (c) { c.remove(); });
   clone.querySelectorAll("[aria-live]").forEach(function (el) { el.textContent = el.textContent.replace(/\. Completion code ready\.$/, ""); });
+  // The Bohr model's orbits start at the clock's phase (--zsa-delay), so that style differs on every load.
+  clone.querySelectorAll('[style*="--zsa-delay"]').forEach(function (el) { el.style.removeProperty("--zsa-delay"); });
   [clone].concat([].slice.call(clone.querySelectorAll("[class]"))).forEach(function (el) {
     var c = norm(el.getAttribute("class") || "");
     if (c) el.setAttribute("class", c); else el.removeAttribute("class");
@@ -161,7 +163,7 @@ async function main() {
       var errors = [];
       page.on("pageerror", function (e) { errors.push(e.message); });
       page.on("console", function (m) { if (m.type() === "error" || m.type() === "warning") errors.push(m.text()); });
-      await page.goto("http://127.0.0.1:" + port + cfg.path + (opts.query || ""));
+      await page.goto("http://127.0.0.1:" + port + cfg.path + "?" + [cfg.query, opts.query].filter(Boolean).join("&"));
       await page.waitForFunction(function (id) { var t = document.getElementById(id); return t && t.querySelector("table"); }, cfg.ids.table);
       await page.evaluate(function () { return document.fonts.ready.then(function () { return true; }); });
       await page.evaluate(install, cfg.ids);
@@ -286,7 +288,7 @@ async function main() {
         });
       }
     }
-    await scenario(slug + " embed", slug, {viewport: {width: 390, height: 664}, seed: 3, query: "?embed=1"}, async function (api) { await playRound(api, 2); });
+    await scenario(slug + " embed", slug, {viewport: {width: 390, height: 664}, seed: 3, query: "embed=1"}, async function (api) { await playRound(api, 2); });
     // Every item from the picker, answered in order (wrong answers first), DOM and layout only.
     var values = activities[slug].pickValues();
     if (QUICK) values = values.filter(function (v, i) { return i % 10 === 0; });

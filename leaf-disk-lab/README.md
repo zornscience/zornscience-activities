@@ -1,6 +1,8 @@
 # Leaf Disk Lab
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2: The Spanish links to related lessons use the lesson titles on zornscience.org, without the note "(needs review)". Nothing else changed.
 
 Version 1.2.1: Model details now say that the drop at 35 °C is bigger in this model than in real spinach.
 

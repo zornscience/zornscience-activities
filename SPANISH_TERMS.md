@@ -3566,7 +3566,7 @@ Mexican Spanish, tú, decimal points and unchanged units. The lesson title and t
 | --- | --- | --- |
 | Leaf Disk Lab | Laboratorio de discos de hoja | needs review |
 | Biology | Biología | |
-| Rates of Photosynthesis | Tasas de fotosíntesis | needs review, requested provisional lesson title |
+| Rates of Photosynthesis | Velocidad de la fotosíntesis | the live lesson title and the Style Kit |
 | floating leaf disk assay | ensayo de flotación de discos de hoja | needs review |
 | leaf disk | disco de hoja | |
 | spinach | espinaca | |
@@ -3631,7 +3631,7 @@ Mexican Spanish, tú, decimal points unchanged. Previously approved equivalents 
 | English | Mexican Spanish | Review |
 | --- | --- | --- |
 | Population Sampling Lab | Laboratorio de muestreo de poblaciones | needs review |
-| Population Sampling | Muestreo de poblaciones | needs review, requested provisional lesson title |
+| Population Sampling | Muestreo de poblaciones | the live lesson title |
 | quadrat | cuadrante | Style Kit section 6 |
 | grid square | cuadro | Style Kit section 6 |
 | mark and recapture | captura y recaptura | needs review |
@@ -5228,3 +5228,10 @@ Bigger ball, bigger atom. | Bola más grande, átomo más grande.
 Taller column | Columna más alta
 Surprise! This pair does not follow the trend. | ¡Sorpresa! Este par no sigue la tendencia.
 Streak: {n} | Racha: {n}
+
+## Small wording fixes (projectile-lab 1.2.3, periodic-trends 1.3.1)
+
+English | Mexican Spanish | Source
+--- | --- | ---
+sin θ (model equations) | sen θ | Style Kit; inclined-plane
+covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry

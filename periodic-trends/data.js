@@ -751,6 +751,7 @@
       "Down a group": "Hacia abajo en un grupo",
       "Tap two atoms to compare": "Toca dos átomos para compararlos",
       "Rings are energy levels. Atoms are drawn to scale.": "Los anillos son niveles de energía. Los átomos están dibujados a escala.",
+      "Radii are covalent radii. Your lessons may list metallic radii for metals, which are larger.": "Los radios son radios covalentes. En tus lecciones, los metales pueden aparecer con su radio metálico, que es mayor.",
       "Share this activity": "Compartir esta actividad",
       "Close share options": "Cerrar opciones para compartir",
       "Share a fresh activity. Your answers and experiment data are not included.": "Comparte una actividad nueva. No se incluyen tus respuestas ni los datos del experimento.",

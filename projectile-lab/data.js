@@ -55,6 +55,8 @@
   "At launch: vx = {vx} m/s, vy = {vy} m/s.": "En el lanzamiento: vx = {vx} m/s, vy = {vy} m/s.",
   "The model": "El modelo",
   "= v₀ cos θ (never changes)": "= v₀ cos θ (nunca cambia)",
+  "= v₀ sin θ − gt": "= v₀ sen θ − gt",
+  "y = h₀ + v₀ sin θ · t − ½gt²": "y = h₀ + v₀ sen θ · t − ½gt²",
   "a = g = 9.80 m/s² down": "a = g = 9.80 m/s² hacia abajo",
   "Right and up are positive. The ball starts at the cannon's pivot. Air resistance is not modeled.": "Hacia la derecha y hacia arriba es positivo. El proyectil sale del eje de giro del cañón. El modelo no incluye la resistencia del aire.",
   "Download flight data (CSV)": "Descargar datos del vuelo (CSV)",
