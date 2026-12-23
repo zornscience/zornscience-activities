@@ -1,6 +1,8 @@
 # Stoichiometry Yield Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 6, Limiting & Excess Reactants (also AP Chemistry 4.5 Stoichiometry). Students react a weighed amount of copper(II) chloride with a weighed amount of aluminum foil or iron filings, find the limiting reactant and the theoretical yield of copper, then filter, rinse and dry the copper to constant mass for the actual yield and calculate the percent yield. It fills the lab gap next to the Limiting Reactant Visualizer and the Stoichiometry Coach, which never isolate a product.
 
