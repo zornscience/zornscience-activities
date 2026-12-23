@@ -2057,7 +2057,7 @@ test("circuit-builder opens in Mexican Spanish and translates circuits, parts, t
   const csv = fs.readFileSync(await download.path(), "utf8").split("\n");
   expect(csv[0]).toBe("Pieza,Desde,Hasta,Ajuste,Voltaje (V),Corriente (A),Potencia (W),Brillo (%)");
   expect(csv[1]).toMatch(/^Pila 1,B2,B3,9\.0 V,/);
-  expect(csv.join("\n")).toContain("Foco 1,D2,E2,foco de 10 Ω,");
+  expect(csv.join("\n")).toContain("Foco 1,E2,D2,foco de 10 Ω,9.0000,0.9000,");
   await heard("Lecturas descargadas como zornscience-lecturas-del-circuito.csv: cada pieza con su voltaje, corriente, potencia y brillo.");
   await expect(page.locator("#zsa-cb-print-summary")).toHaveText(/^Circuito: Tu propio circuito\. Pila 1 empuja 0\.900 A por el circuito, .* Multímetro: /);
   await noEnglish(page);
