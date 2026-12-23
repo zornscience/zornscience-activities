@@ -1,6 +1,8 @@
 # Crucible Oxide Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab with two modes, for Unit 3 (Binary Compounds) and Unit 6 (Empirical Formulas). Students heat a weighed metal in a crucible with a lid until it has combined with oxygen from the air, weigh the product, find the oxygen by difference and work out the formula of the oxide. Design notes: Dec 1 research brief, Topic 1, items 1 and 8.
 

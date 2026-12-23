@@ -1,6 +1,8 @@
 # Series Plating Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 AP Chemistry virtual lab for Unit 9, topic 9.11 Electrolysis and Faraday's Law. One DC power supply drives two idealized electrolytic cells in series: cell 1 plates copper from Cu²⁺(aq) and cell 2 plates silver from Ag⁺(aq). Students pick one current and one time, predict whether the charge and the mass will match, then walk a step-by-step table from charge to mass for each cell and find the first row where the two cells differ. Then they save two runs with the same charge from a different current and time and compare the masses. From Nick's research brief 15 of 15.
 
