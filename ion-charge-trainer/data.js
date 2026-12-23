@@ -1269,7 +1269,7 @@
           "pairsNote": "Each proton and electron pair cancels. The extras make the charge.",
           "picture": "{name} with {p} and {e}. {state}.",
           "challengeHead": "Ready for a challenge?",
-          "challengeNote": "Predict the ions of 10 elements and get a completion code.",
+          "challengeNote": "The completion code is earned in Challenges: predict the ions of 10 elements and finish the round.",
           "challengeGo": "Start the challenges",
           "unavailable": "Not in this activity"
     },
@@ -2693,7 +2693,7 @@
           "pairsNote": "Cada par de protón y electrón se cancela. Los sobrantes forman la carga.",
           "picture": "{name} con {p} y {e}. {state}.",
           "challengeHead": "¿Listo para un reto?",
-          "challengeNote": "Predice los iones de 10 elementos y obtén un código de finalización.",
+          "challengeNote": "El código de finalización se obtiene en Retos: predice los iones de 10 elementos y termina la ronda.",
           "challengeGo": "Empezar los retos",
           "unavailable": "No está en esta actividad"
     },
