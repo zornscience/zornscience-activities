@@ -48,4 +48,4 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 
 ## Latest results
 
-December 23, 2026 (2.0.0): the lab and Lab check unit tests pass, and all 23 lab and Lab check browser tests pass in Chromium, with the site-wide checks that cover this lab (house rules, site build, focus, axe at laptop and phone sizes, offline in English and Spanish, landing page). Not yet tried on a real phone or in Safari.
+December 22, 2026 (2.0.0): the lab and Lab check unit tests pass, and all 23 lab and Lab check browser tests pass in Chromium, with the site-wide checks that cover this lab (house rules, site build, focus, axe at laptop and phone sizes, offline in English and Spanish, landing page). Not yet tried on a real phone or in Safari.

@@ -112,10 +112,12 @@
       diagrams: {first: diagram("first"), second: diagram("second"), third: diagram("third")}};
     if (!free.on) showSeed();
   }
-  // The run number goes in the address only in Challenges, so a reload there keeps the atoms.
+  // The run number goes in the address only in Challenges, so a reload there keeps the atoms. The run number alone says
+  // which mode is open, so a mode from the link is taken out.
   function showSeed() {
     const url = new URL(location.href);
     if (free.on) url.searchParams.delete("seed"); else url.searchParams.set("seed", String(seed));
+    url.searchParams.delete("mode");
     history.replaceState(null, "", url.href);
   }
   const finished = () => st.done >= STEPS.length;

@@ -344,6 +344,19 @@ test("challenges: an electron dragged into a box counts, and a dropped proton bu
   await expect(key(page, "mode-lab")).toHaveAttribute("aria-pressed", "true");
   await page.goto("/building-elements-lab/?seed=" + SEED + "&mode=free");
   await expect(key(page, "mode-free")).toHaveAttribute("aria-pressed", "true");
+  // Changing the mode takes the link's mode out of the address, so a reload opens the mode on the screen.
+  await key(page, "mode-lab").click();
+  await expect(page).toHaveURL(new RegExp("\\?seed=" + SEED + "$"));
+  await page.reload();
+  await expect(key(page, "mode-lab")).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/building-elements-lab/?mode=challenges");
+  await key(page, "mode-free").click();
+  await page.reload();
+  await expect(key(page, "mode-free")).toHaveAttribute("aria-pressed", "true");
+  // Carbon's two 2p electrons can be in any two boxes: it is still the ground state, not an exception.
+  await clicks(page, "box:4", 1);
+  await clicks(page, "box:2", 2);
+  await expect(key(page, "status")).toHaveText("Neutral carbon, in its ground state.");
   await page.goto("/building-elements-lab/?seed=" + SEED);
   await dragTo(page, "p-ball", page.locator(".zsa-be-atom"));
   await expect(key(page, "p-value")).toHaveText("1");

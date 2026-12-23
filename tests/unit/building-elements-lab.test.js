@@ -87,6 +87,11 @@ test("building elements: Free build's electron buttons fill to the ground state,
   // A paired 2p with an empty box, or the predicted chromium, is not the ground state.
   assert.equal(m.isGround([2, 2, 2, 0, 0].concat(new Array(13).fill(0)), 6), false);
   assert.equal(m.isGround(m.diagramOf(m.filling(24)), 24), false);
+  // The boxes of a sublevel have the same energy, so any order of them is the ground state, and + keeps the student's boxes.
+  const order = (z, sub, group) => { const b = m.diagramOf(m.ground(z)); b.splice(m.START[sub], group.length, ...group); return b; };
+  for (const [z, sub, group] of [[6, 2, [0, 1, 1]], [6, 2, [1, 0, 1]], [8, 2, [1, 2, 1]], [22, 6, [0, 0, 1, 0, 1]], [34, 7, [1, 1, 2]]]) assert.ok(m.isGround(order(z, sub, group), z), z + " " + group);
+  assert.equal(m.isGround(order(8, 2, [2, 0, 2]), 8), false);
+  assert.deepEqual(m.addElectron(order(6, 2, [0, 1, 1]), 7).slice(2, 5), [1, 1, 1]);
 });
 
 test("building elements: the diagram check names the Aufbau principle, Hund's rule or the count", () => {

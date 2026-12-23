@@ -117,15 +117,20 @@
     return c;
   }
   const same = (a, b) => a.every((k, i) => k === b[i]);
-  const isGround = (boxes, z) => same(boxes, diagramOf(ionGround(z, total(boxes))));
-  const isFilling = boxes => same(boxes, diagramOf(filling(total(boxes))));
+  const paired = boxes => SUBLEVELS.some((s, i) => { const b = boxesOf(boxes, i); return b.includes(2) && b.includes(0); });
+  // The ground state in any order of the boxes: the boxes of a sublevel have the same energy, so carbon's two 2p electrons
+  // can be in any two of them.
+  const isGround = (boxes, z) => same(countsOf(boxes), ionGround(z, total(boxes))) && !paired(boxes);
+  // The arrangements the + and - buttons make, with each sublevel filled from its first box.
+  const placedGround = (boxes, z) => same(boxes, diagramOf(ionGround(z, total(boxes))));
+  const placedFilling = boxes => same(boxes, diagramOf(filling(total(boxes))));
   // One more electron: up the filling order, and into the measured ground state when the atom becomes neutral. An
   // arrangement the student made another way is kept, and the electron goes in the lowest sublevel with room.
   function addElectron(boxes, z) {
     const e = total(boxes);
     if (e >= MAX_Z) return boxes.slice();
-    if (isFilling(boxes)) return diagramOf(e + 1 === z ? ground(z) : filling(e + 1));
-    if (isGround(boxes, z)) return diagramOf(ionGround(z, e + 1));
+    if (placedFilling(boxes)) return diagramOf(e + 1 === z ? ground(z) : filling(e + 1));
+    if (placedGround(boxes, z)) return diagramOf(ionGround(z, e + 1));
     const next = boxes.slice(), counts = countsOf(boxes), i = SUBLEVELS.findIndex((s, k) => counts[k] < s.cap);
     const group = boxesOf(boxes, i), b = group.includes(0) ? group.indexOf(0) : group.indexOf(1);
     next[START[i] + b] += 1;
@@ -135,8 +140,8 @@
   function removeElectron(boxes, z) {
     const e = total(boxes);
     if (!e) return boxes.slice();
-    if (isGround(boxes, z)) return diagramOf(e - 1 === z ? ground(z) : ionGround(z, e - 1));
-    if (isFilling(boxes)) return diagramOf(filling(e - 1));
+    if (placedGround(boxes, z)) return diagramOf(e - 1 === z ? ground(z) : ionGround(z, e - 1));
+    if (placedFilling(boxes)) return diagramOf(filling(e - 1));
     const next = boxes.slice(), counts = countsOf(boxes), i = counts.reduce((at, k, j) => k > 0 ? j : at, 0);
     const group = boxesOf(boxes, i), b = group.includes(2) ? group.lastIndexOf(2) : group.lastIndexOf(1);
     next[START[i] + b] -= 1;
