@@ -233,5 +233,37 @@
     },
     format:{fixed:function(v,d){return f(v,d);},sig:function(v,d){return M.sig(v,d);}}
   });});
+  // Direct manipulation: press and drag a step button (add water, transfer, add solute, heat...) onto the glowing equipment it acts on.
+  // A short press is still a click, and the keyboard works as before.
+  (function(){
+    var TARGET={tare:"balance","scoop-big":"balance","scoop-fine":"balance","set-mass":"balance",transfer:"make-drawing",dissolve:"make-drawing","make-squirt":"make-drawing","make-drop":"make-drawing",mix:"make-drawing",
+      "dilute-transfer":"dilute-drawing","dilute-squirt":"dilute-drawing","dilute-drop":"dilute-drawing","dilute-mix":"dilute-drawing",
+      "add-one":"beaker","add-ten":"beaker",heat:"beaker",cool:"beaker",seed:"beaker"};
+    var drag=null;
+    function inside(el,e){var r=el.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;}
+    function move(e){
+      if(!drag)return;
+      if(!drag.moved&&Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)<8)return;
+      drag.moved=true;
+      if(!drag.ghost){var g=document.createElement("div");g.className="zsa-sl-ghost";g.textContent=drag.b.textContent;document.body.appendChild(g);drag.ghost=g;drag.zone.classList.add("zsa-sl-drop");}
+      drag.ghost.style.setProperty("--gx",e.clientX+"px");drag.ghost.style.setProperty("--gy",e.clientY+"px");
+      drag.zone.classList.toggle("zsa-sl-hot",inside(drag.zone,e));
+    }
+    function up(e){
+      var d=drag;drag=null;
+      document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+      if(!d||!d.moved)return;
+      if(d.ghost)d.ghost.remove();d.zone.classList.remove("zsa-sl-drop","zsa-sl-hot");
+      if(e.type==="pointerup"&&inside(d.zone,e)&&!d.b.disabled)d.b.click();
+    }
+    Object.keys(TARGET).forEach(function(id){
+      var b=$(id),zone=$(TARGET[id]);if(!b||!zone)return;
+      b.addEventListener("pointerdown",function(e){
+        if(e.button>0||b.disabled||drag)return;
+        drag={b:b,zone:zone,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+        document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+      });
+    });
+  }());
   selectStock();renderMake();renderChallenges();curveLog.push(Object.assign({},curve));showMode(mode,false);
 }());
