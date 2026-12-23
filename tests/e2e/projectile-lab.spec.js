@@ -387,3 +387,13 @@ test("landing page links to the Projectile Motion Vector Lab", async ({page, pro
   await page.getByRole("link", {name: "Projectile Motion Vector Lab"}).click();
   await expect(page).toHaveTitle("Projectile Motion Vector Lab | ZornScience");
 });
+
+test("the model equations write sine as sin in English and sen in Spanish", async function ({page}) {
+  var equations = page.locator(".zsa-pj-equations");
+  await page.goto("/projectile-lab/");
+  await expect(equations).toContainText("v₀ sin θ · t");
+  await page.goto("/projectile-lab/?lang=es");
+  await expect(equations).toContainText("vy = v₀ sen θ − gt");
+  await expect(equations).toContainText("y = h₀ + v₀ sen θ · t − ½gt²");
+  await expect(equations).not.toContainText("sin θ");
+});

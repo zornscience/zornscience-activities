@@ -8,7 +8,9 @@ Use the controls or drag the hanger. Keyboard: focus hanger, arrow keys displace
 
 Version 1.2.0. Shared branding and top controls adapted from Metals Lab.
 
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3 moves the axis titles under both graphs up a few pixels, so the bottoms of letters and parentheses, such as "Tiempo (s)" in Spanish, are no longer cut off.
 
 Version 1.3.2 makes the oscillation lighter on slower computers. The graph's grid, tick labels and captions are built only when the plot or the setup changes, instead of every frame; each frame now moves only the trace, the dot, the time labels and the period bracket, and the force arrows are built once and then moved. Readouts and attributes are written only when they change. The animation loop runs only while the mass oscillates and the workspace is on screen, so a lab at rest, paused or scrolled away asks for no frames; an oscillation scrolled out of view waits where it is, and its first frame back (or after a release or Resume) starts the clock, as after a hidden tab. The physics, readouts, graphs, wording and completion codes are unchanged.
 

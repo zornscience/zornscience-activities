@@ -42,14 +42,14 @@ $('graph-desc').textContent=tr(motion?'Positive displacement is downward. Bracke
 $('plot-note').textContent=tr(motion?'Zero is the equilibrium position. Positive displacement is downward on the apparatus and above zero on this graph. Pause freezes both views.':'The line shows the ideal equilibrium relationship, F = kΔL. The dot marks this load at rest, even while the mass oscillates. Slope = force / extension in meters.');
 if(!motion){
  for(let i=0;i<=6;i++){const yy=174-i*24;svg('path',{d:`M70 ${yy}H765`,stroke:'#e2eaf0'},grid);svg('text',{x:55,y:yy+4,'text-anchor':'end',fill:'#405b70','font-size':13},grid,i);const xx=70+i/6*695;svg('text',{x:xx,y:196,'text-anchor':'middle',fill:'#405b70','font-size':13},grid,(i/10).toFixed(1));}
- svg('text',{x:70,y:16,fill:'#405b70','font-size':14},grid,tr('Force (N)'));svg('text',{x:765,y:218,'text-anchor':'end',fill:'#405b70','font-size':14},grid,tr('Extension (m)'));
+ svg('text',{x:70,y:16,fill:'#405b70','font-size':14},grid,tr('Force (N)'));svg('text',{x:765,y:215,'text-anchor':'end',fill:'#405b70','font-size':14},grid,tr('Extension (m)'));
  const limit=Math.min(.6,6/k);$('trace').setAttribute('d',`M70 174L${70+limit/.6*695} ${174-k*limit*24}`);
  $('graph-dot').setAttribute('cx',70+(m*9.81/k)/.6*695);$('graph-dot').setAttribute('cy',174-m*9.81*24);
  message('period-read',tr('This load: {f} N at {x} m extension.',{f:(m*9.81).toFixed(3),x:meters(m*9.81/k)}));return;
 }
 for(let i=-6;i<=6;i+=2){const yy=104-i*12;svg('path',{d:`M70 ${yy}H765`,stroke:i===0?'#a6b9c7':'#e5edf1'},grid);svg('text',{x:55,y:yy+4,'text-anchor':'end',fill:'#405b70','font-size':13},grid,i);}
 for(let i=0;i<=4;i++){const xx=70+i/4*695;timeLabels.push(svg('text',{x:xx,y:200,'text-anchor':'middle',fill:'#405b70','font-size':13},grid,''));}
-svg('text',{x:70,y:16,fill:'#405b70','font-size':14},grid,tr('Displacement (cm), + downward'));svg('text',{x:765,y:220,'text-anchor':'end',fill:'#405b70','font-size':14},grid,tr('Time (s)'));
+svg('text',{x:70,y:16,fill:'#405b70','font-size':14},grid,tr('Displacement (cm), + downward'));svg('text',{x:765,y:215,'text-anchor':'end',fill:'#405b70','font-size':14},grid,tr('Time (s)'));
 }
 function hideBracket(){const markers=$('period-markers');if(markers.firstChild)markers.replaceChildren();}
 function showBracket(x1,x2,label){const markers=$('period-markers');

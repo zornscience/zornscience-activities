@@ -80,3 +80,15 @@ test('damping reduces successive peaks and zero release stays at rest',async({pa
  await expect(page.locator('#state')).toHaveText('AT EQUILIBRIUM');
  await expect(page.locator('#status')).toContainText('Zero displacement');
 });
+test('graph labels stay inside the drawing in English and Spanish',async({page})=>{
+ for(const [query,time] of [['','Time (s)'],['?lang=es','Tiempo (s)']]){
+  await page.goto('/hookes-law-lab/'+query);
+  for(const plot of ['#plot-static','#plot-motion']){
+   await page.locator(plot).click();
+   const cut=await page.locator('#graph').evaluate(svg=>{const box=svg.viewBox.baseVal;
+    return Array.from(svg.querySelectorAll('text')).filter(t=>t.textContent).filter(t=>{const b=t.getBBox();return b.x<box.x||b.y<box.y||b.x+b.width>box.x+box.width||b.y+b.height>box.y+box.height;}).map(t=>t.textContent);});
+   expect(cut,query+' '+plot).toEqual([]);
+  }
+  await expect(page.locator('#graph')).toContainText(time);
+ }
+});

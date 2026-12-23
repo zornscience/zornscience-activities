@@ -1,5 +1,7 @@
 # Projectile Motion Vector Lab
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 writes the sine as sen in the Spanish model equations, as Mexican textbooks do. English is unchanged.
 
 Version 1.2.2 shows the reading labels in ordinary letters. Capital-letter styling turned the symbols x, y and v into X, Y and V, so they no longer matched the equations and the drawing.
 

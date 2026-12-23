@@ -5228,3 +5228,10 @@ Bigger ball, bigger atom. | Bola más grande, átomo más grande.
 Taller column | Columna más alta
 Surprise! This pair does not follow the trend. | ¡Sorpresa! Este par no sigue la tendencia.
 Streak: {n} | Racha: {n}
+
+## Small wording fixes (projectile-lab 1.2.3, periodic-trends 1.3.1)
+
+English | Mexican Spanish | Source
+--- | --- | ---
+sin θ (model equations) | sen θ | Style Kit; inclined-plane
+covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
