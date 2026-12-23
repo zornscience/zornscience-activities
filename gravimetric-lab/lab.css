@@ -53,3 +53,8 @@ main.grav [data-zsa-header] h1{color:#eaf1ff!important}
 .grav .zsa-about h2,.grav .zsa-about h3,.grav .zsa-about p{color:#eaf1ff}
 .grav .phases{grid-template-columns:repeat(4,minmax(0,1fr))}.grav .phases li{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.grav .phases{gap:4px}.grav .phases li{padding:10px 3px;font-size:9px;text-align:center}.grav .phases span{margin:3px 0 0;font-size:10px}}
+/* Glassware and steel in the dark palette: glass glows cyan at the edges, metal is a cool blue steel. */
+#bench #glass stop:nth-child(1){stop-color:#38bdf8;stop-opacity:.55}#bench #glass stop:nth-child(2){stop-color:#bfeaff;stop-opacity:.5}#bench #glass stop:nth-child(3){stop-color:#38bdf8;stop-opacity:.1}#bench #glass stop:nth-child(4){stop-color:#3ddc97;stop-opacity:.45}
+#bench #metal stop:nth-child(1){stop-color:#223a73}#bench #metal stop:nth-child(2){stop-color:#8fb0f0}#bench #metal stop:nth-child(3){stop-color:#c9dbff}#bench #metal stop:nth-child(4){stop-color:#2b4688}
+#bench #shadow feDropShadow{flood-color:#02081c;flood-opacity:.5}
+#bench #oven .equipment-label{fill:#0d1733}
