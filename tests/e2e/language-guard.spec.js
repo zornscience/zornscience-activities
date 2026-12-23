@@ -360,11 +360,11 @@ test("Lab check: a copy from the code field counts, and in Spanish the question 
 test("trainer: a round with an answer asks before switching", async ({page, problems}) => {
   void problems;
   await page.addInitScript(seedRandom, 42);
-  await page.goto("/ion-charge-trainer/");
+  await page.goto("/ion-charge-trainer/?mode=challenges");
   await expect(page.locator("#zsa-ict-work .zsa-choice").first()).toBeVisible();
   // The round that starts with the page has no answer yet.
   await ES(page).click();
-  await expect(page).toHaveURL(/\?lang=es$/);
+  await expect(page).toHaveURL(/\?mode=challenges&lang=es$/);
   await expect(dialog(page)).toHaveCount(0);
   await page.locator("#zsa-ict-work .zsa-choice").first().click();
   await mark(page);
