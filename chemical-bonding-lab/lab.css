@@ -13,7 +13,7 @@ body:has(.bonding){background:#edf2f7}.bonding{--zsa-max-width:1400px;--zsa-navy
 @media(max-width:359px){.bonding .samples{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Lab check (../shared/zsa-labcheck.css): below the workspace and above the model note, the full width of the lab. */
 .bonding .labcheck-mount{margin-top:22px;min-width:0}.bonding .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:12px}.bonding .zsa-labcheck h2{font-size:1.15rem}
-#apparatus[data-mode="appearance"]{touch-action:none;cursor:ew-resize}
+#apparatus[data-mode="appearance"]{touch-action:none;cursor:ew-resize}#apparatus[data-mode="solid"]{touch-action:none;cursor:ns-resize}#apparatus[data-mode="malleability"]{touch-action:none;cursor:s-resize}
 
 /* 1.3.3 deeper pass: the whole lab on the dark glowing stage shared with the other redesigned labs. */
 body:has(.bonding){background:#0b1430}

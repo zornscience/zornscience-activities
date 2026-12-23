@@ -7,7 +7,7 @@
   if (root) root.dispatchEvent(new CustomEvent("zsa:request-i18n", {detail:{receive:function (api) { i18n = api; }}}));
   function t(text, values) { return i18n ? i18n.text(text, values) : text.replace(/\{(\w+)\}/g, function (m, k) { return values && values[k] !== undefined ? values[k] : m; }); }
   var selected = 1, station = "appearance", phase = 0, busy = false, timer = null;
-  var elapsed = 0, temp = 25, peakTemp = 25, heating = false, lifted = false, light = 50;
+  var probeY = null, elapsed = 0, temp = 25, peakTemp = 25, heating = false, lifted = false, light = 50;
   // The samples and temperatures come from model.js, so the lab and its Lab check (labcheck.js) share one copy.
   var model;
   if (root) root.dispatchEvent(new CustomEvent("zsa-bd:request-model", {detail:{receive:function (api) { model = api; }}}));
@@ -48,7 +48,7 @@
     return dish(410, 322) + solid(selected, 410, 309, 1.6) + '<ellipse cx="' + x + '" cy="280" rx="200" ry="140" fill="url(#light)"/><ellipse cx="715" cy="348" rx="60" ry="15" fill="url(#shadow)"/><path d="M670 342Q715 306 760 342Z" fill="url(#steel)"/><path d="M715 331V210L650 141" fill="none" stroke="url(#steel)" stroke-width="11"/><circle cx="715" cy="210" r="12" fill="url(#steel)"/><path d="m633 112 50 51-64 36-44-43Z" fill="url(#steel)" stroke="#b7cbd2"/><ellipse cx="598" cy="181" rx="37" ry="12" transform="rotate(43 598 181)" fill="#fff4bd"/>' + label("BOROSILICATE WATCH GLASS", 410, 425);
   }
   function solidScene() {
-    var down = phase > 0, py = down ? 309 : 236;
+    var py = probeY !== null ? probeY : (phase > 0 ? 309 : 236), down = py >= 300;
     return meter(down ? samples[selected].solid : "OPEN", false) + dish(300, 326) + solid(selected, 300, 314, 1.15) + '<path d="M622 337Q493 426 213 362L245 ' + (py-47) + '" fill="none" stroke="#09141c" stroke-width="8"/><path d="M728 337Q785 446 415 390L353 ' + (py-47) + '" fill="none" stroke="#c65a54" stroke-width="7"/><path d="m245 ' + (py-47) + ' 24 26" stroke="#142530" stroke-width="14" stroke-linecap="round"/><path d="m269 ' + (py-21) + ' 24 27" stroke="url(#steel)" stroke-width="5"/><path d="m353 ' + (py-47) + ' -24 26" stroke="#ba504e" stroke-width="14" stroke-linecap="round"/><path d="m329 ' + (py-21) + ' -24 27" stroke="url(#steel)" stroke-width="5"/>' + label("BOTH PROBES MUST TOUCH THE SOLID", 450, 425);
   }
   function heatingScene() {
@@ -136,7 +136,7 @@
   }
   function render() {
     var scene={appearance:appearanceScene,solid:solidScene,melting:heatingScene,water:waterScene,cyclohexane:cycloScene,malleability:malleabilityScene};
-    draw(scene[station]());$("apparatus").dataset.mode=station;if(station==="appearance")$("apparatus").setAttribute("tabindex","0");else $("apparatus").removeAttribute("tabindex");$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
+    draw(scene[station]());$("apparatus").dataset.mode=station;if(station==="appearance"||station==="solid"||station==="malleability")$("apparatus").setAttribute("tabindex","0");else $("apparatus").removeAttribute("tabindex");$("scene-title").textContent=station==="melting"?t("{station}, all four unknowns",{station:t(stations[station][0])}):t("{station}, Unknown {n}",{station:t(stations[station][0]),n:selected});
     $("scene-desc").textContent=t("{equipment}. {observation}",{equipment:t(stations[station][1]),observation:$("observation").textContent});
     $("scene-status").textContent=t(busy?"Equipment in use":station==="melting"?(heating?"Hot plate on":lifted?"Boat cooling away from hot plate":"Hot plate off"):phase?"Test in progress":"Fresh solid • Room temperature");
     $("scene-detail").textContent=station==="melting"?Math.round(temp)+" °C":station==="cyclohexane" && phase>=3?t("30× simulated time"):"25 °C";
@@ -144,9 +144,9 @@
     if(station==="appearance") {
       slider(t("Move the inspection light"),light,0,100,function(v){light=v;draw(appearanceScene());say(t(samples[selected].appearance));});note(t("Drag across the bench to move the light, or use the slider."));
     } else if(station==="solid") {
-      actions([[t(phase?"Lift probes":"Touch probes to solid"),function(){phase=phase?0:1; say(t(phase?(samples[selected].solid==="VERY HIGH"?"Solid conductivity: very high. Both probes are touching the solid.":"Solid conductivity: none. Both probes are touching the solid."):"The probes are lifted. OPEN means the test circuit is incomplete."));render();},false,true]]);note(t("A qualitative, sensitive tester. OPEN and NONE have different meanings."));
+      actions([[t(phase?"Lift probes":"Touch probes to solid"),function(){phase=phase?0:1; say(t(phase?(samples[selected].solid==="VERY HIGH"?"Solid conductivity: very high. Both probes are touching the solid.":"Solid conductivity: none. Both probes are touching the solid."):"The probes are lifted. OPEN means the test circuit is incomplete."));render();},false,true]]);note(t("Drag the probes down onto the solid, or use the button."));note(t("A qualitative, sensitive tester. OPEN and NONE have different meanings."));
     } else if(station==="malleability") {
-      actions([[t(selected===1?"Press with pestle":"Press with scoopula"),function(){say(t("Applying pressure to the solid..."));timed(1500,function(){phase=1;say(t(samples[selected].press));});},busy || phase>0,true]]);note(t(selected===1?"Use the mortar and pestle to apply pressure.":"Press the tip of the scoopula onto the solid."));
+      actions([[t(selected===1?"Press with pestle":"Press with scoopula"),function(){say(t("Applying pressure to the solid..."));timed(1500,function(){phase=1;say(t(samples[selected].press));});},busy || phase>0,true]]);note(t("Drag the tool down onto the solid, or use the button."));note(t(selected===1?"Use the mortar and pestle to apply pressure.":"Press the tip of the scoopula onto the solid."));
     } else if(station==="melting") meltingControls();
     else if(station==="water") waterControls();
     else solventControls();
@@ -223,26 +223,53 @@
     else fallbackCopy();
   });
   function fallbackCopy(){$("share-url").focus();$("share-url").select();$("share-status").textContent=t("Select and copy the link using your device's copy command.");}
-  // Appearance station: drag the light across the solid (the slider stays for keyboards and screen readers).
+  // Direct manipulation on the bench (the buttons and slider stay for keyboards and screen readers):
+  // Appearance: drag across the bench to move the light. Solid conductivity: drag the probes down onto the solid.
+  // Malleability: drag the tool down to press. Every drag does what the station's own button does.
   (function () {
-    var svg = $("apparatus"), down = false;
+    var svg = $("apparatus"), down = false, startY = 0;
+    function pt(e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
     function aim(e) {
-      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-      var x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
-      light = Math.max(0, Math.min(100, Math.round((x - 310) / 2.2)));
+      light = Math.max(0, Math.min(100, Math.round((pt(e).x - 310) / 2.2)));
       draw(appearanceScene()); say(t(samples[selected].appearance));
       var input = $("equipment-control"); if (input) input.value = light;
     }
-    svg.addEventListener("pointerdown", function (e) { if (station !== "appearance") return; down = true; svg.classList.add("aiming"); aim(e); try { svg.setPointerCapture(e.pointerId); } catch (x) {} });
-    svg.addEventListener("pointermove", function (e) { if (down && station === "appearance") aim(e); });
-    svg.addEventListener("keydown", function (e) {
-      if (station !== "appearance") return;
-      var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -5 : 0;
-      if (!d) return;
-      e.preventDefault(); light = Math.max(0, Math.min(100, light + d)); draw(appearanceScene()); say(t(samples[selected].appearance));
-      var input = $("equipment-control"); if (input) input.value = light;
+    function primary() { var b = $("interaction").querySelector(".actions button"); return b && !b.disabled ? b : null; }
+    svg.addEventListener("pointerdown", function (e) {
+      if (station !== "appearance" && station !== "solid" && station !== "malleability") return;
+      if (station === "malleability" && (busy || phase > 0)) return;
+      down = true; startY = pt(e).y; svg.classList.add("aiming");
+      try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      if (station === "appearance") aim(e);
+      else if (station === "solid") { probeY = Math.max(236, Math.min(309, pt(e).y - 20)); draw(solidScene()); }
     });
-    function stop() { down = false; svg.classList.remove("aiming"); }
+    svg.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      if (station === "appearance") aim(e);
+      else if (station === "solid") { probeY = Math.max(236, Math.min(309, pt(e).y - 20)); draw(solidScene()); }
+      else if (station === "malleability" && pt(e).y - startY > 40) { down = false; svg.classList.remove("aiming"); var b = primary(); if (b) b.click(); }
+    });
+    svg.addEventListener("keydown", function (e) {
+      if (station === "appearance") {
+        var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -5 : 0;
+        if (!d) return;
+        e.preventDefault(); light = Math.max(0, Math.min(100, light + d)); draw(appearanceScene()); say(t(samples[selected].appearance));
+        var input = $("equipment-control"); if (input) input.value = light;
+      } else if (station === "solid" || station === "malleability") {
+        if (e.key !== "Enter" && e.key !== " " && e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        e.preventDefault();
+        if (station === "solid" && (e.key === "ArrowDown") === (phase > 0)) return;
+        var b = primary(); if (b) b.click();
+      }
+    });
+    function stop() {
+      var was = down; down = false; svg.classList.remove("aiming");
+      if (was && station === "solid" && probeY !== null) {
+        var want = probeY >= 290 ? 1 : 0; probeY = null;
+        if (want !== (phase > 0 ? 1 : 0)) { var b = primary(); if (b) { b.click(); return; } }
+        render();
+      }
+    }
     svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop);
   }());
   // Lab check (?check=1, labcheck.js): the model and a setup that picks the unknown and the station and starts a fresh

@@ -2,7 +2,7 @@
 
 Version: 1.3.3
 
-Version 1.3.3 puts the whole lab on the dark glowing stage used by the other redesigned labs (look only; the tests, the answers and the Lab check are unchanged).
+Version 1.3.3 puts the whole lab on the dark glowing stage used by the other redesigned labs and adds direct dragging at two more stations: drag the conductivity probes down onto the solid, and drag the pestle or scoopula down to press (the buttons still work, and the bench takes Enter, Space and the arrow keys). The tests, the answers and the Lab check are unchanged.
 
 Version 1.3.2 lets you drag across the bench in the Appearance station to move the inspection light (the slider stays for keyboards). Nothing else changes; Lab check codes are unchanged.
 
