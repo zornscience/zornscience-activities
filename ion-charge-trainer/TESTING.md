@@ -11,6 +11,7 @@ Reviewer: Claude (integration review of ChatGPT's 1.0.0 package, then the 1.1.0 
 | Drag electrons on and off, inner electrons held, keyboard, limits, reduced motion | PASS | same spec |
 | axe-core and no sideways scroll at 1366x657 and 390x664, Mexican Spanish | PASS | same spec |
 | Existing trainer tests unchanged in what they check | PASS | `tests/e2e/fixtures.js` opens the trainer with `?mode=challenges`; i18n and language-guard specs updated for the mode |
+| Behavior parity with the base branch | EXPECTED DIFFERENCE | The default page changed on purpose (opens on Explore), so the PR carries the `behavior-change` label |
 | Not tested | - | A real phone or tablet; Safari/WebKit |
 
 ## 1.5.4 results (pips shared with the practice engine)
