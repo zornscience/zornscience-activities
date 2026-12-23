@@ -236,6 +236,10 @@
 .zsa-lv .zsa-lv-strip .zsa-lv-title {color:#fff;text-shadow:0 0 18px rgba(56,189,248,.45);}
 .zsa-lv-strip .zsa-lv-strip-line span:not(.zsa-lv-formula) {color:#c9d8f7;}
 .zsa-lv-strip .zsa-progress {color:#8fd0ff;}
+@media (max-width:699px) {
+  .zsa-lv-strip {grid-template-columns:minmax(0,1fr);row-gap:6px;padding-bottom:10px;}
+  .zsa-lv-strip .zsa-track {grid-column:1;}
+}
 @media (min-width:700px) {
   .zsa-lv-strip {padding:14px 16px;}
   .zsa-lv .zsa-lv-strip .zsa-lv-title {font-size:1.9rem;}
