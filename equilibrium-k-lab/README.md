@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 drag Run onto the reaction vessel (it glows while you drag; dropping does what the button does; the button, keys and taps still work).
 
 Version 1.2.2 gives Particle view the same scale as the reaction vessel. Before, the vessel said 1 particle = 0.05 M while the drawing below it used 0.10 mol per particle, so one mixture showed two sets of counts. Counts within 0.01 of a whole number are now drawn as whole particles.
 
