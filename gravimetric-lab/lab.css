@@ -91,3 +91,8 @@ main.grav [data-zsa-header] h1{color:#eaf1ff!important}
 .bench-title:before,.bench-card .bench-title>span:first-child{animation:grav-live 2.2s ease-out infinite}
 .control-card .chemistry p,.control-card .chemistry small{font-size:13px;opacity:.85}
 @media(prefers-reduced-motion:reduce){#flame-shape,#solution,#cloud,#bench .led,.bench-title:before,.bench-card .bench-title>span:first-child{animation:none}}
+
+/* 1.2.4: redrawn glassware: thick glass, highlights, liquid surfaces that show only while the liquid is there. */
+#bench .meniscus{display:none}
+#bench #solution:not([visibility="hidden"])~.meniscus{display:inline}
+#bench #filtrate:not([visibility="hidden"])+.fmen{display:inline}

@@ -1,4 +1,6 @@
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 redraws the glassware: the beaker, Büchner flask and funnel with a rubber stopper, reagent bottle, graduated cylinder and desiccator now have thick glass, highlights, liquid surfaces that appear only while the liquid is there, and blue desiccant beads. Steps, readings and the Lab check are unchanged.
 
 Version 1.2.3 makes the apparatus move: the flame flickers, the solutions shimmer and the instrument lights pulse (all switched off for people who prefer reduced motion). It also puts the bench first and full width, with the step and its one big button in a bar under it (the long chemistry note opens on hover or focus), and bubbles rise in the beaker while it holds the solution.
 
