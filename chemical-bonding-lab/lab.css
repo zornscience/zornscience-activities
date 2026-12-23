@@ -14,3 +14,44 @@ body:has(.bonding){background:#edf2f7}.bonding{--zsa-max-width:1400px;--zsa-navy
 /* Lab check (../shared/zsa-labcheck.css): below the workspace and above the model note, the full width of the lab. */
 .bonding .labcheck-mount{margin-top:22px;min-width:0}.bonding .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:12px}.bonding .zsa-labcheck h2{font-size:1.15rem}
 #apparatus[data-mode="appearance"]{touch-action:none;cursor:ew-resize}
+
+/* 1.3.3 deeper pass: the whole lab on the dark glowing stage shared with the other redesigned labs. */
+body:has(.bonding){background:#0b1430}
+.bonding{background:#0b1430;color:#cfdcf7}
+.bonding h1,.bonding h2,.bonding h3,main.bonding [data-zsa-header] h1{color:#eaf1ff!important}
+.bonding .header{border-bottom-color:#2c447e}
+.bonding .brand{background:#fff;border-color:#2c447e}
+.bonding .panel{background:radial-gradient(120% 120% at 0% 0%,#1d3a7a 0%,#0d1733 70%);border:1px solid #2c447e;box-shadow:0 14px 36px rgba(2,8,28,.45)}
+.bonding .panel p,.bonding .panel small,.bonding .samples small,.bonding .stations small{color:#b7c9ec}
+.bonding .eyebrow,.bonding .bench-note,.bonding .small{color:#9db8e6}
+.bonding .samples button{background:#12204a;border:2px solid #2c447e;border-radius:14px;color:#eaf1ff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.bonding .samples button:hover{background:#18295a;border-color:#38bdf8}
+.bonding .samples button[aria-pressed=true]{background:#14305a;border-color:#3ddc97;box-shadow:0 0 18px rgba(61,220,151,.45),0 4px 0 rgba(0,0,0,.35)}
+.bonding .stations button{background:#12204a;border:2px solid #2c447e;border-radius:14px;color:#eaf1ff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.bonding .stations button:hover{background:#18295a;border-color:#38bdf8}
+.bonding .stations button[aria-current=true],.bonding .stations button[aria-pressed=true],.bonding .stations button.active{background:#14305a;border-color:#3ddc97;box-shadow:0 0 18px rgba(61,220,151,.4),0 3px 0 rgba(0,0,0,.35)}
+.bonding .stations button strong,.bonding .stations button span,.bonding .samples button span,.bonding .samples button strong{color:#eaf1ff}
+.bonding .stations button small{color:#9db8e6}
+.bonding .badge{background:#0a1630;color:#7bf1b4;border:1px solid #3ddc97}
+.bonding .observation{background:#0a1630;border-left:4px solid #3ddc97;border-radius:12px;color:#eaf1ff}
+.bonding .observation p{color:#eaf1ff;font-size:16px}
+.bonding input[type=range]{accent-color:#3ddc97}
+.bonding .interaction,.bonding .interaction label,.bonding .interaction p{color:#eaf1ff}
+.bonding .zsa-btn{background:#12204a;color:#eaf1ff;border:2px solid #2c447e;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.bonding .zsa-btn.primary{background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06142e;border-color:transparent}
+.bonding .zsa-btn.primary:hover{background:linear-gradient(90deg,#5fe6ac,#5ccbfa);color:#06142e}
+.bonding .text-button{color:#7bf1b4;background:transparent;border:0}
+.bonding .bench-footer,.bonding .bench-footer *{color:#b7c9ec}
+.bonding .model-note,.bonding .model-note p,.bonding .zsa-about,.bonding .zsa-about p,.bonding .zsa-about a,.bonding .zsa-footer,.bonding .zsa-footer a{color:#cfe0ff}
+.bonding .model-note summary{color:#eaf1ff}
+.bonding .header .zsa-btn,.bonding .header button{color:#132b43;background:#fff}
+.bonding .zsa-labcheck,.bonding .zsa-labcheck :not(.zsa-btn){color:#132b43}.bonding .zsa-labcheck .zsa-btn{color:#eaf1ff}.bonding .zsa-labcheck .zsa-btn.primary{color:#06142e}
+.bonding .zsa-labcheck h2{color:#132b43!important}
+.bonding .stations button>span{background:#0a1630;color:#7bf1b4;border:1px solid #3ddc97;font-weight:700}
+.bonding .observation{border:1px solid #2c447e;border-left:4px solid #3ddc97}
+.bonding .observation .eyebrow{color:#7bf1b4}
+.bonding .observation>p:last-child{color:#eaf1ff;font-size:16px}
+.bonding .model-note{background:#0a1630;border-color:#2c447e}
+.bonding .model-note summary{color:#eaf1ff}
+.bonding .zsa-labcheck .zsa-btn{background:#fff;color:#274864;border:1px solid #c9d7e5;box-shadow:none}
+.bonding .zsa-labcheck .zsa-btn.primary{background:#187566;color:#fff;border-color:#187566}

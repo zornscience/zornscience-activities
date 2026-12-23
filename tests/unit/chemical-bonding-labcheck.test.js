@@ -174,16 +174,16 @@ test("CHLC is a new prefix: not used by another lab and not the start of another
   [["ALC-03EV-SG02-2F0H-8A9", 8], ["CLC-02R2-SG02-2F0H-CRZ", 12], ["SLC-0378-SG02-2F0H-ECX", 14]].forEach(([code, id]) => assert.equal(codes.decode(code, 8191).activity.id, id));
 });
 
-test("the page loads the model and Lab check scripts in order, at version 1.3.2, with one mount after the workspace", () => {
-  assert.match(html, /<meta name="zsa-version" content="1\.3\.2">/);
-  assert.equal((html.match(/\?v=1\.3\.2/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.3.2");
-  const order = ["data.js", "model.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"].map(s => html.indexOf('<script src="' + s + '?v=1.3.2" defer></script>'));
+test("the page loads the model and Lab check scripts in order, at version 1.3.3, with one mount after the workspace", () => {
+  assert.match(html, /<meta name="zsa-version" content="1\.3\.3">/);
+  assert.equal((html.match(/\?v=1\.3\.3/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.3.3");
+  const order = ["data.js", "model.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"].map(s => html.indexOf('<script src="' + s + '?v=1.3.3" defer></script>'));
   assert.ok(order.every(i => i > 0));
   assert.deepEqual(order.slice().sort((a, b) => a - b), order);
-  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.3.2">') > 0);
+  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.3.3">') > 0);
   assert.equal((html.match(/id="zsa-bd-check"/g) || []).length, 1);
   assert.match(html, /<\/section><\/div>\n<div class="labcheck-mount" id="zsa-bd-check"><\/div>\n<details class="model-note">/);
   const ids = html.match(/ id="[^"]+"/g);
   assert.equal(new Set(ids).size, ids.length, "every id is unique");
-  ["README.md", "TESTING.md"].forEach(f => assert.match(read("chemical-bonding-lab/" + f), /^Version: 1\.3\.2$/m, f));
+  ["README.md", "TESTING.md"].forEach(f => assert.match(read("chemical-bonding-lab/" + f), /^Version: 1\.3\.3$/m, f));
 });
