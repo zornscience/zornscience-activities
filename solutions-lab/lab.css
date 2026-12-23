@@ -69,3 +69,4 @@
 .zsa-sl-meter {background:#0a1630;color:#7bf1b4;border:1px solid #2c447e;text-shadow:0 0 14px rgba(61,220,151,.55);}
 .zsa-sl-tabs .zsa-btn {border-radius:14px;min-height:48px;box-shadow:0 3px 0 rgba(11,42,91,.14);}
 .zsa-sl-steps .zsa-btn:not(:disabled) {border-radius:12px;box-shadow:0 3px 0 rgba(11,42,91,.14);}
+.zsa-sl-apparatus svg path[stroke="#b91c1c"] {stroke:#ff8a8a;stroke-width:2.5;}
