@@ -55,3 +55,10 @@ body:has(.bonding){background:#0b1430}
 .bonding .model-note summary{color:#eaf1ff}
 .bonding .zsa-labcheck .zsa-btn{background:#fff;color:#274864;border:1px solid #c9d7e5;box-shadow:none}
 .bonding .zsa-labcheck .zsa-btn.primary{background:#187566;color:#fff;border-color:#187566}
+/* Drag the glowing step button onto the glowing equipment (water, cyclohexane and melting stations). */
+.bonding .target-ring{fill:rgba(61,220,151,.08);stroke:#3ddc97;stroke-width:3;stroke-dasharray:10 8;animation:bd-pulse 1.4s ease-in-out infinite}
+.bonding .target-ring.hot{fill:rgba(56,189,248,.28);stroke:#38bdf8;stroke-dasharray:none}
+@keyframes bd-pulse{0%,100%{stroke-opacity:.45}50%{stroke-opacity:1}}
+.bonding .actions .zsa-btn.primary{touch-action:none;user-select:none;-webkit-user-select:none}
+.step-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;max-width:260px;padding:14px 18px;border:2px solid #fff;border-radius:16px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#08142e;font:700 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 12px 24px rgba(0,0,0,.45),0 0 26px rgba(61,220,151,.55);transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 120%)) rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.bonding .target-ring{animation:none}}
