@@ -339,6 +339,47 @@ test("reaction-energy-lab: drag the ball along the energy curve", async ({page})
   expect(problems).toEqual([]);
 });
 
+// Titration: drag the stopcock lever to turn it, and drag the flask side to side to swirl it.
+test("titration-lab: turn the stopcock lever and swirl the flask by dragging", async ({page}) => {
+  const problems = await load(page, url("titration-lab"));
+  const pressed = id => page.locator('[data-flow="' + id + '"]').getAttribute("aria-pressed");
+  const v = await center(page, ".zsa-ti-grab-valve");
+  await page.mouse.move(v.x, v.y);
+  await page.mouse.down();
+  await page.mouse.move(v.x, v.y + 40, {steps: 6});
+  await page.mouse.up();
+  expect(await pressed("fast")).toBe("true");
+  await page.mouse.move(v.x, v.y);
+  await page.mouse.down();
+  await page.mouse.move(v.x + 40, v.y, {steps: 6});
+  await page.mouse.up();
+  expect(await pressed("closed")).toBe("true");
+  // Dragging the flask swirls it only while the pointer is down.
+  const f = await center(page, ".zsa-ti-grab-flask");
+  await page.mouse.move(f.x, f.y);
+  await page.mouse.down();
+  await page.mouse.move(f.x + 30, f.y, {steps: 4});
+  expect(await page.locator("#zsa-ti-swirl").getAttribute("aria-pressed")).toBe("true");
+  await page.mouse.up();
+  expect(await page.locator("#zsa-ti-swirl").getAttribute("aria-pressed")).toBe("false");
+  expect(problems).toEqual([]);
+});
+
+test.describe("titration-lab: the lever with a finger", () => {
+  test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+  test("a touch drag on the lever turns it and does not scroll the page", async ({page}) => {
+    const problems = await load(page, url("titration-lab"));
+    await page.locator(".zsa-ti-grab-valve").evaluate(e => e.scrollIntoView({block: "center"}));
+    const y0 = await page.evaluate(() => window.scrollY);
+    const v = await center(page, ".zsa-ti-grab-valve");
+    await touchDrag(page, v, {x: v.x, y: v.y + 40});
+    await page.waitForTimeout(200);
+    expect(await page.locator('[data-flow="fast"]').getAttribute("aria-pressed")).toBe("true");
+    expect(await page.evaluate(() => window.scrollY)).toBe(y0);
+    expect(problems).toEqual([]);
+  });
+});
+
 // Stoichiometry Yield Lab: drag the dish onto the glowing station to do the next step; a wrong station does nothing.
 test("stoichiometry-yield-lab: drag the dish onto the glowing station", async ({page}) => {
   const problems = await load(page, url("stoichiometry-yield-lab"));

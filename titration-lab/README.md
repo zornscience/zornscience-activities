@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.5
+Version: 1.3.6
+
+Version 1.3.6 drag the stopcock lever to turn it (it snaps to closed, drop by drop, slow or fast) and drag the flask side to side to swirl it; the buttons and keys still work, and a finger on the lever or flask does not scroll the page.
 
 Version 1.3.5 lets you drag the lab's action buttons onto the equipment (it glows while you drag and dropping does what the button does). Buttons, keys and taps still work, a drag does the step once, and nothing else changes. The previous version listed this change but shipped without the drag code.
 
