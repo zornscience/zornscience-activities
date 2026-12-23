@@ -117,7 +117,7 @@ for (const [slug, title] of Object.entries(activities)) {
   test(slug + " opens in Mexican Spanish with translated interface and toggle", async ({page}) => {
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    await page.goto("/" + slug + "/?lang=es");
+    await page.goto("/" + slug + "/?lang=es" + (slug === "ion-charge-trainer" ? "&mode=challenges" : ""));
     await expect(page.locator("html")).toHaveAttribute("lang", "es-MX");
     await expect(page).toHaveTitle(title + " | ZornScience");
     await expect(page.getByRole("link", {name:"ES Español", exact:true})).toHaveAttribute("aria-current", "true");
@@ -3144,7 +3144,7 @@ test("landing page opens in Mexican Spanish with Spanish activity names and link
 });
 
 test("Spanish ion round translates hints, feedback, review and completion codes", async ({page}) => {
-  await page.goto("/ion-charge-trainer/?lang=es");
+  await page.goto("/ion-charge-trainer/?lang=es&mode=challenges");
   const work = page.locator("#zsa-ict-work");
   await expect(page.locator("#zsa-ict-progress")).toHaveText(/^Elemento 1 de 10 · Paso 1 de [34]$/);
   for (let action = 0; action < 350; action++) {
@@ -3182,7 +3182,7 @@ test("Spanish follows links between activities and English is the fallback", asy
   // The current trainer has no cross-activity link. Add a test-only link to its initial markup.
   await page.route(/\/ion-charge-trainer\/\?lang=es$/, async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace('<div class="zsa-layout">', '<div class="zsa-layout"><a id="activity-link" href="../periodic-table/?el=Na#details">Na</a>');
+    const body = (await response.text()).replace('<div class="zsa-ict-modes"', '<a id="activity-link" href="../periodic-table/?el=Na#details">Na</a><div class="zsa-ict-modes"');
     await route.fulfill({response, body});
   });
   await page.goto("/ion-charge-trainer/?lang=es");

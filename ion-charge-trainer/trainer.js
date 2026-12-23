@@ -303,5 +303,254 @@
   root.querySelector("#zsa-ict-pick").addEventListener("click", function () {
     activity.start([{item:data.elements.find(function (e) {return e.symbol === select.value;})}], "single");
   });
+
+  // ---------- Explore: build an ion ----------
+  // Free play before the challenges. The student picks an element and drags electrons off or onto its Bohr model; the
+  // protons stay put, so every change shows the charge coming from the two counts. The challenges below are unchanged.
+  var ex = ui.explore, exRoot = root.querySelector("#zsa-ict-explore"), exLive = root.querySelector("#zsa-ict-xlive");
+  var exElements = data.elements.slice().sort(function (a, b) {return a.z - b.z;});
+  var NOBLE = [2, 10, 18, 36, 54];
+  var exState = {e:exElements.filter(function (e) {return e.symbol === "Na";})[0] || exElements[0], n:0}, exParts = {}, exStart = Date.now();
+  exState.n = exState.e.z;
+  function plural(one, many, n) {return fill(n === 1 ? ex[one] : ex[many], {n:n});}
+  function signed(c) {return c === 0 ? "" : (Math.abs(c) === 1 ? "" : Math.abs(c)) + (c > 0 ? "+" : "−");}
+  function maxElectrons(e) {return e.direction === "gains" ? e.z + e.moved : e.z;}
+  function noble(n) {var i = NOBLE.indexOf(n); return i >= 0 && n > 0 ? data.gases[i] : null;}
+  // Places on a ring for n electrons: Lewis order on an 8-place ring (top, bottom... filling in pairs), even spacing otherwise.
+  function ringAngles(count, level) {
+    var places = level === 0 ? 2 : Math.max(8, count), order = [], i;
+    if (places === 8) order = [0, 4, 2, 6, 1, 5, 3, 7]; else for (i = 0; i < places; i++) order.push(i);
+    var out = [];
+    for (i = 0; i < count; i++) out.push(-90 + order[i] * 360 / places);
+    return out;
+  }
+  function exBuild() {
+    var stage = node("div", "zsa-ict-ex-stage");
+    var head = node("div", "zsa-ict-ex-head");
+    head.appendChild(node("p", "zsa-stage-eyebrow", ex.title));
+    head.appendChild(node("p", "zsa-ict-ex-tip", ex.tip));
+    stage.appendChild(head);
+    exParts.view = node("div", "zsa-ict-ex-view"); exParts.view.setAttribute("role", "img");
+    exParts.atom = svg("svg", {viewBox:"0 0 200 200", "aria-hidden":"true", focusable:"false"}, "zsa-ict-ex-atom");
+    exParts.view.appendChild(exParts.atom);
+    exParts.badge = node("p", "zsa-ict-ex-badge"); exParts.badge.setAttribute("aria-hidden", "true");
+    exParts.view.appendChild(exParts.badge);
+    stage.appendChild(exParts.view);
+    var bar = node("div", "zsa-ict-ex-bar");
+    exParts.minus = node("button", "zsa-btn zsa-ict-ex-step", "−"); exParts.minus.type = "button"; exParts.minus.setAttribute("aria-label", ex.remove);
+    exParts.plus = node("button", "zsa-btn zsa-ict-ex-step", "+"); exParts.plus.type = "button"; exParts.plus.setAttribute("aria-label", ex.add);
+    exParts.tray = node("button", "zsa-ict-ball", "−"); exParts.tray.type = "button"; exParts.tray.setAttribute("aria-label", ex.add);
+    var trayWrap = node("div", "zsa-ict-ex-tray"); trayWrap.appendChild(exParts.tray); trayWrap.appendChild(node("span", "zsa-ict-ex-traytext", ex.tray));
+    bar.appendChild(exParts.minus); bar.appendChild(trayWrap); bar.appendChild(exParts.plus);
+    stage.appendChild(bar);
+    var side = node("div", "zsa-ict-ex-side");
+    var ionRow = node("div", "zsa-ict-ex-ionrow");
+    exParts.ion = node("p", "zsa-ict-ex-ion"); exParts.ion.setAttribute("aria-hidden", "true");
+    var ionText = node("div", "zsa-ict-ex-iontext");
+    exParts.name = node("h2", "zsa-ict-ex-name"); exParts.kind = node("p", "zsa-ict-ex-kind");
+    ionText.appendChild(exParts.name); ionText.appendChild(exParts.kind);
+    ionRow.appendChild(exParts.ion); ionRow.appendChild(ionText); side.appendChild(ionRow);
+    var tiles = node("div", "zsa-ict-ex-tiles");
+    [["p", ex.protons], ["e", ex.electrons], ["c", ex.charge]].forEach(function (t) {
+      var tile = node("div", "zsa-ict-ex-tile zsa-ict-ex-tile--" + t[0]);
+      tile.appendChild(node("p", "zsa-ict-ex-tilelabel", t[1]));
+      exParts[t[0]] = node("p", "zsa-ict-ex-tilevalue"); tile.appendChild(exParts[t[0]]); tiles.appendChild(tile);
+    });
+    side.appendChild(tiles);
+    var bal = node("div", "zsa-ict-ex-balance");
+    bal.appendChild(node("p", "zsa-ict-ex-ballabel", ex.pairs));
+    exParts.pairs = node("div", "zsa-ict-ex-pairs"); exParts.pairs.setAttribute("aria-hidden", "true");
+    bal.appendChild(exParts.pairs); bal.appendChild(node("p", "zsa-ict-ex-balnote", ex.pairsNote));
+    side.appendChild(bal);
+    exParts.msg = node("p", "zsa-ict-ex-msg"); exParts.hint = node("p", "zsa-ict-ex-hint");
+    side.appendChild(exParts.msg); side.appendChild(exParts.hint);
+    var pick = node("div", "zsa-ict-ex-pick");
+    pick.appendChild(node("p", "zsa-ict-ex-picklabel", ex.pick));
+    var grid = node("div", "zsa-ict-ex-grid"); grid.setAttribute("role", "group"); grid.setAttribute("aria-label", ex.tableLabel);
+    data.groups.forEach(function (g) {grid.appendChild(node("span", "zsa-ict-ex-gh", String(g)));});
+    exParts.cells = {};
+    data.table.forEach(function (row) {
+      row.forEach(function (sym) {
+        if (!sym) {grid.appendChild(node("span", "zsa-ict-ex-gap")); return;}
+        var el = exElements.filter(function (x) {return x.symbol === sym;})[0], c;
+        if (!el) {c = node("span", "zsa-ict-ex-cell is-off", sym); c.setAttribute("aria-hidden", "true");}
+        else {
+          c = node("button", "zsa-ict-ex-cell", sym); c.type = "button";
+          c.setAttribute("aria-label", sym + ", " + cap(el.name)); c.setAttribute("data-symbol", sym); c.setAttribute("aria-pressed", "false");
+          c.addEventListener("click", function () {exPick(el);});
+          exParts.cells[sym] = c;
+        }
+        grid.appendChild(c);
+      });
+    });
+    pick.appendChild(grid); side.appendChild(pick);
+    var go = node("div", "zsa-ict-ex-go");
+    go.appendChild(node("p", "zsa-ict-ex-gohead", ex.challengeHead));
+    go.appendChild(node("p", "zsa-ict-ex-gonote", ex.challengeNote));
+    var gobtn = node("button", "zsa-btn zsa-btn--primary", ex.challengeGo); gobtn.type = "button";
+    gobtn.addEventListener("click", function () {setMode("challenges", true);});
+    go.appendChild(gobtn); side.appendChild(go);
+    exRoot.appendChild(stage); exRoot.appendChild(side);
+    exParts.stage = stage;
+  }
+  function ringGeometry(rings) {
+    var out = [], i;
+    for (i = 0; i < rings; i++) out.push(rings === 1 ? 60 : 26 + i * 62 / (rings - 1));
+    return out;
+  }
+  function exDraw(animateOne) {
+    var e = exState.e, n = exState.n, z = e.z, charge = z - n, lv = levels(n);
+    var rings = Math.max(levels(z).length, lv.length, 2), radius = ringGeometry(rings), dot = rings >= 5 ? 4.6 : 6.6;
+    var outerIndex = lv.length - 1, pic = exParts.atom;
+    pic.replaceChildren();
+    var glow = svg("circle", {cx:100, cy:100, r:radius[rings - 1] + 9}, "zsa-ict-ex-halo" + (charge > 0 ? " is-pos" : charge < 0 ? " is-neg" : ""));
+    pic.appendChild(glow);
+    radius.forEach(function (r, i) {pic.appendChild(svg("circle", {cx:100, cy:100, r:r.toFixed(1)}, "zsa-ict-ex-ring" + (i === outerIndex ? " is-outer" : "") + (i >= lv.length ? " is-empty" : "")));});
+    var delay = (Date.now() - exStart) / 1000;
+    radius.forEach(function (r, i) {
+      var count = lv[i] || 0;
+      if (!count) return;
+      var orbit = svg("g", {}, "zsa-ict-ex-orbit zsa-ict-ex-orbit--" + (i % 6));
+      orbit.style.setProperty("--zsa-delay", "-" + delay.toFixed(2) + "s");
+      ringAngles(count, i).forEach(function (a, k) {
+        var g = svg("g", {transform:"rotate(" + a.toFixed(1) + " 100 100)"});
+        var isOuter = i === outerIndex;
+        var hit = svg("circle", {cx:(100 + r).toFixed(1), cy:100, r:Math.max(dot + 4, 9)}, "zsa-ict-ex-hit");
+        var el = svg("circle", {cx:(100 + r).toFixed(1), cy:100, r:dot}, "zsa-ict-ex-e" + (isOuter ? " is-outer" : "") + (animateOne === "add" && isOuter && k === count - 1 ? " is-new" : ""));
+        g.appendChild(hit); g.appendChild(el);
+        g.addEventListener("pointerdown", function (ev) {exTake(isOuter, ev);});
+        if (isOuter) g.setAttribute("class", "is-outer");
+        orbit.appendChild(g);
+      });
+      pic.appendChild(orbit);
+    });
+    var nuc = svg("g", {}, "zsa-ict-ex-nucleus");
+    nuc.appendChild(svg("circle", {cx:100, cy:100, r:18}));
+    nuc.appendChild(track.label({x:100, y:96, "text-anchor":"middle", "dominant-baseline":"central"}, e.symbol, "zsa-ict-ex-nsym"));
+    nuc.appendChild(track.label({x:100, y:109, "text-anchor":"middle", "dominant-baseline":"central"}, z + "+", "zsa-ict-ex-ncount"));
+    pic.appendChild(nuc);
+    // The words
+    var kindKey = charge === 0 ? "neutral" : charge > 0 ? "cation" : "anion";
+    var common = n === e.electrons && charge !== 0;
+    exParts.ion.replaceChildren(document.createTextNode(e.symbol));
+    if (charge !== 0) exParts.ion.appendChild(node("sup", "", signed(charge)));
+    exParts.name.textContent = cap(common ? e.ion : e.name);
+    exParts.kind.textContent = ex[kindKey];
+    exParts.p.textContent = String(z);
+    exParts.e.textContent = String(n);
+    exParts.c.textContent = charge === 0 ? "0" : (charge > 0 ? "+" : "−") + Math.abs(charge);
+    exParts.c.className = "zsa-ict-ex-tilevalue" + (charge > 0 ? " is-pos" : charge < 0 ? " is-neg" : "");
+    exParts.stage.setAttribute("data-charge", charge === 0 ? "0" : charge > 0 ? "pos" : "neg");
+    var pw = plural("proton", "protonsN", z), ew = plural("electron", "electronsN", n);
+    var msg = charge === 0 ? fill(ex.msgNeutral, {p:pw, e:ew}) : charge > 0 ? fill(ex.msgPos, {p:pw, e:ew, d:Math.abs(charge), c:zsa.chargeLabel(charge)}) : fill(ex.msgNeg, {p:pw, e:ew, d:Math.abs(charge), c:zsa.chargeLabel(charge)});
+    exParts.msg.textContent = msg;
+    var tip = "", k = plural("electron", "electronsN", e.moved);
+    if (common) tip = fill(ex.common, {name:e.name, ion:e.ion});
+    else if (charge === 0) tip = fill(e.direction === "loses" ? ex.tipLoses : ex.tipGains, {name:e.name, k:k});
+    else if (e.direction === "loses") tip = n < e.electrons ? ex.rareLoses : fill(ex.tipLoses, {name:e.name, k:k});
+    else tip = charge > 0 ? ex.rareLoses : fill(ex.tipGains, {name:e.name, k:k});
+    exParts.hint.textContent = tip;
+    exParts.hint.className = "zsa-ict-ex-hint" + (common ? " is-good" : "");
+    var gas = noble(n);
+    exParts.badge.textContent = gas ? fill(ex.full, {gas:gas}) : "";
+    exParts.badge.hidden = !gas;
+    exParts.stage.classList.toggle("is-full", !!gas);
+    // Particle balance: a proton above an electron makes a cancelled pair; the extras are lit and make the charge.
+    var cells = Math.max(z, n), size = cells > 40 ? "s" : cells > 20 ? "m" : "l";
+    exParts.pairs.setAttribute("data-size", size);
+    exParts.pairs.replaceChildren();
+    for (var i = 0; i < cells; i++) {
+      var col = node("span", "zsa-ict-ex-pair" + (i >= z || i >= n ? " is-extra" : ""));
+      col.appendChild(node("span", "zsa-ict-ex-pp" + (i < z ? "" : " is-none") + (i < z && i >= n ? " is-lit" : "")));
+      col.appendChild(node("span", "zsa-ict-ex-ep" + (i < n ? "" : " is-none") + (i < n && i >= z ? " is-lit" : "")));
+      exParts.pairs.appendChild(col);
+    }
+    Object.keys(exParts.cells).forEach(function (sym) {exParts.cells[sym].setAttribute("aria-pressed", String(sym === e.symbol));});
+    var state = ex[kindKey] + (common ? ". " + tip : "");
+    exParts.view.setAttribute("aria-label", fill(ex.picture, {name:cap(e.name), p:pw, e:ew, state:state}));
+    exLive.textContent = cap(e.name) + ": " + msg + (gas ? " " + fill(ex.full, {gas:gas}) + "." : "");
+    return common;
+  }
+  function exSet(n, how) {
+    var e = exState.e, before = exState.n;
+    n = Math.max(0, Math.min(maxElectrons(e), n));
+    if (n === before) return;
+    exState.n = n;
+    var common = exDraw(how);
+    if (common && !track.reduced()) track.replay(exParts.stage, "is-cheer");
+  }
+  function exPick(e) {
+    exState.e = e; exState.n = e.z; exStart = Date.now();
+    exDraw();
+  }
+  function exSay(text) {exParts.hint.textContent = text; exParts.hint.className = "zsa-ict-ex-hint is-warn"; exLive.textContent = text; if (!track.reduced()) track.replay(exParts.stage, "is-nudge");}
+  function exRemove() {if (exState.n > 0) exSet(exState.n - 1, "remove"); else exSay(ex.minNone);}
+  function exAdd() {
+    var e = exState.e;
+    if (exState.n < maxElectrons(e)) exSet(exState.n + 1, "add");
+    else exSay(e.direction === "gains" ? ex.maxGain : ex.maxMetal);
+  }
+  // Dragging: an outer electron dragged away from the atom leaves it; the tray electron dragged onto the atom joins it.
+  // A tap does the same. The − and + buttons are the keyboard route.
+  function exDrag(kind, ev) {
+    if (ev.button > 0) return;
+    ev.preventDefault();
+    var ghost = node("div", "zsa-ict-ghost", "−"); ghost.setAttribute("aria-hidden", "true"); root.appendChild(ghost);
+    var sx = ev.clientX, sy = ev.clientY, moved = false, atom = exParts.atom;
+    function box() {return atom.getBoundingClientRect();}
+    function over(e2) {
+      var r = box(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, reach = r.width / 2 * 0.98;
+      return Math.hypot(e2.clientX - cx, e2.clientY - cy) <= reach;
+    }
+    function place(e2) {
+      ghost.style.setProperty("--zsa-x", e2.clientX + "px"); ghost.style.setProperty("--zsa-y", e2.clientY + "px");
+      var inside = over(e2);
+      exParts.stage.classList.toggle("is-target", kind === "add" && inside);
+      exParts.stage.classList.toggle("is-leaving", kind === "remove" && moved && !inside);
+    }
+    function finish(e2, commit) {
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel);
+      ghost.remove(); exParts.stage.classList.remove("is-target", "is-leaving");
+      if (!commit) return;
+      var inside = over(e2);
+      if (kind === "add" && (!moved || inside)) exAdd();
+      else if (kind === "remove" && (!moved || !inside)) exRemove();
+    }
+    function move(e2) {if (Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) > 6) moved = true; place(e2);}
+    function up(e2) {finish(e2, true);}
+    function cancel(e2) {finish(e2, false);}
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
+    place(ev);
+  }
+  function exTake(isOuter, ev) {
+    if (!isOuter) {ev.preventDefault(); exSay(ex.held); return;}
+    exDrag("remove", ev);
+  }
+  function setMode(mode, focus) {
+    var challenges = mode === "challenges";
+    exRoot.hidden = challenges;
+    // In Challenges the mode buttons step aside (the step must fit on screen); Practice options has the way back.
+    root.querySelector(".zsa-ict-modes").hidden = challenges;
+    root.querySelector(".zsa-layout").hidden = !challenges;
+    root.querySelector("#zsa-ict-options").hidden = !challenges;
+    root.setAttribute("data-zsa-ict-mode", challenges ? "challenges" : "explore");
+    root.querySelector("#zsa-ict-mode-explore").setAttribute("aria-pressed", String(!challenges));
+    root.querySelector("#zsa-ict-mode-challenges").setAttribute("aria-pressed", String(challenges));
+    if (challenges && focus) {var h = root.querySelector("#zsa-ict-element-heading"); if (h) h.focus({preventScroll:false});}
+  }
+  exBuild();
+  exParts.minus.addEventListener("click", exRemove);
+  exParts.plus.addEventListener("click", exAdd);
+  exParts.tray.addEventListener("pointerdown", function (ev) {exDrag("add", ev);});
+  exParts.tray.addEventListener("click", function (ev) {
+    // A drag or tap is handled on pointerdown; a click with no pointer (Enter or Space) adds one here.
+    if (ev.detail === 0) exAdd();
+  });
+  exDraw();
+  root.querySelector("#zsa-ict-mode-explore").addEventListener("click", function () {setMode("explore");});
+  root.querySelector("#zsa-ict-mode-challenges").addEventListener("click", function () {setMode("challenges", true);});
+  root.querySelector("#zsa-ict-to-explore").addEventListener("click", function () {setMode("explore"); root.querySelector("#zsa-ict-mode-explore").focus();});
+  if (new URLSearchParams(location.search).get("mode") === "challenges") setMode("challenges");
+
   activity.start(activity.mixed(), "mixed", true);
 }());

@@ -1,7 +1,17 @@
 # Verification record
-Version: 1.5.5
+Version: 1.6.0
 Date: 2026-10-16
 Reviewer: Claude (integration review of ChatGPT's 1.0.0 package, then the 1.1.0 to 1.3.1 updates)
+
+## 1.6.0 results (Explore)
+| Check | Status | Evidence |
+|---|---|---|
+| Opens on Explore, Challenges one tap away and back | PASS | `tests/e2e/ion-charge-explore.spec.js` |
+| Charge = protons - electrons for all 19 elements, common ion recognised | PASS | same spec, expected charges from `tests/support/reference.js` |
+| Drag electrons on and off, inner electrons held, keyboard, limits, reduced motion | PASS | same spec |
+| axe-core and no sideways scroll at 1366x657 and 390x664, Mexican Spanish | PASS | same spec |
+| Existing trainer tests unchanged in what they check | PASS | `tests/e2e/fixtures.js` opens the trainer with `?mode=challenges`; i18n and language-guard specs updated for the mode |
+| Not tested | - | A real phone or tablet; Safari/WebKit |
 
 ## 1.5.4 results (pips shared with the practice engine)
 | Check | Status | Evidence |

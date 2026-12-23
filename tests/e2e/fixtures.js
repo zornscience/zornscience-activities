@@ -33,7 +33,10 @@ var test = base.test.extend({
       opts = opts || {};
       var cfg = activities[slug];
       if (opts.seed !== undefined) await page.addInitScript(seedRandom, opts.seed);
-      await page.goto(cfg.path + (opts.query || ""));
+      var query = opts.query || "";
+      // The trainer opens on Explore (1.6.0); its tests drive the challenges, which keep the old page behind ?mode=challenges.
+      if (slug === "ion-charge-trainer" && !/mode=/.test(query)) query += (query ? "&" : "?") + "mode=challenges";
+      await page.goto(cfg.path + query);
       await page.waitForFunction((id) => !!document.getElementById(id) && !!document.getElementById(id).querySelector("table"), cfg.ids.table);
       await page.evaluate(install, cfg.ids);
       return cfg;
