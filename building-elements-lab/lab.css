@@ -1,137 +1,235 @@
 /* Building Elements Lab. Classes are zsa-be-. Load after zsa-base.css and zsa-lab-a11y.css.
-   The bench holds the nucleus (protons and neutrons with + and − buttons), the element tile with its facts, and an
-   orbital filling diagram of 1s to 4p in filling order. Every box is a button whose name says its sublevel and its
-   electrons, the nucleus drawing has a title with the counts, and the configuration is written out in words, so
-   nothing relies on color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
-.zsa-be {--zsa-max-width:1200px; --be-ink:#1e1b4b; --be-bench:#eceefa; --be-line:#cbd5e1; --be-teal:#4338ca;
-  --be-green:#166534; --be-amber:#9a3412; --be-proton:#dc2626; --be-neutron:#94a3b8; background:#f1f2f8; color:#1e293b; font-size:17px;}
-body:has(.zsa-be) {background:#f1f2f8;}
+   The stage is dark: the element tile and its facts, the atom (a canvas, scene.js), the tray of particles and the orbital
+   filling diagram drawn as an energy ladder. Every box is a button whose name says its sublevel and its electrons, the
+   atom's picture has a text name with the counts, and the configuration is written out, so nothing relies on color or the
+   picture alone. Each kind of sublevel has one color everywhere: s blue, p purple, d yellow. */
+.zsa-be {--zsa-max-width:1200px; --be-ink:#1b1747; --be-line:#cbd5e1; --be-violet:#5b21d6; --be-green:#166534; --be-amber:#9a3412;
+  --be-s:#7dd3fc; --be-p:#d8b4fe; --be-d:#fde047; --be-panel:#1c1b4a; --be-edge:#4d4a94; background:#f3f2fb; color:#1e293b; font-size:17px; padding-top:16px;}
+body:has(.zsa-be) {background:#f3f2fb;}
 .zsa-be [hidden] {display:none!important;}
-.zsa-be h2 {font-size:clamp(22px,2.2vw,28px); font-weight:650; margin:0 0 8px; letter-spacing:-.02em;}
+.zsa-be h2 {font-size:clamp(21px,2vw,26px); font-weight:700; margin:0 0 8px; letter-spacing:-.02em; color:var(--be-ink);}
 .zsa-be h3 {font-size:18px; font-weight:650; margin:0 0 6px;}
 .zsa-be p {margin:8px 0;}
 .zsa-be-icon {width:20px; height:20px; flex:0 0 20px;}
-.zsa-be .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
-.zsa-be .zsa-btn--primary {background:var(--be-teal); border-color:var(--be-teal);}
-.zsa-be .zsa-btn--primary:hover:not(:disabled) {background:#3730a3;}
-.zsa-be .zsa-btn[aria-pressed="true"] {background:var(--be-ink); border-color:var(--be-ink); color:white;}
-.zsa-be-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
+.zsa-be .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 18px; font-size:16px; font-weight:600; line-height:1.25; border-radius:999px; text-align:left;}
+.zsa-be .zsa-btn--primary {background:var(--be-violet); border-color:var(--be-violet); box-shadow:0 4px 0 #3b0f9c;}
+.zsa-be .zsa-btn--primary:hover:not(:disabled) {background:#4c1bb8;}
+.zsa-be .zsa-btn--primary:active:not(:disabled) {transform:translateY(3px); box-shadow:0 1px 0 #3b0f9c;}
+.zsa-be-row {display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0 6px;}
 .zsa-be-small {font-size:15px; color:#475569;}
-.zsa-be-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--be-teal); margin:0 0 2px;}
+.zsa-be .zsa-be-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--be-violet); margin:0;}
+.zsa-be [data-zsa-header] {margin-bottom:10px!important;}
+.zsa-be [data-zsa-header-row] {padding-bottom:12px!important;}
 
-/* Run bar: run number and Try a new run */
-.zsa-be-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin:10px 0 12px;
-  background:white; border:1px solid var(--be-line); border-radius:14px; padding:12px 14px;}
-.zsa-be-barinfo {min-width:0; flex:1 1 220px;}
-.zsa-be .zsa-be-barlabel {margin:0; font-size:20px; font-weight:650; color:var(--be-ink); font-variant-numeric:tabular-nums;}
-.zsa-be .zsa-be-barmeta {margin:2px 0 0; font-size:15px; color:#475569;}
-.zsa-be-barside {display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; margin-left:auto;}
-.zsa-be .zsa-be-confirm {margin:0; font-size:15px; font-weight:600; color:var(--be-amber); flex:1 1 100%; text-align:right;}
+/* Free build or Challenges, the link back, and the run number */
+.zsa-be-modebar {display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin:0 0 12px;}
+.zsa-be-switch {display:inline-flex; padding:4px; gap:4px; border-radius:999px; background:#dedaf5;}
+.zsa-be .zsa-be-mode {min-height:44px; padding:8px 22px; border:0; background:transparent; color:var(--be-ink); font-weight:700;}
+.zsa-be .zsa-be-mode:hover:not([aria-pressed="true"]) {background:#ffffff90;}
+.zsa-be .zsa-be-mode[aria-pressed="true"] {background:var(--be-ink); color:white; box-shadow:0 3px 10px #1b174755;}
+.zsa-be-runbar {display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-left:auto;}
+.zsa-be .zsa-be-runbar .zsa-btn {min-height:44px; padding:8px 16px; font-size:15px;}
+.zsa-be .zsa-be-barlabel {margin:0; font-size:15px; color:#475569; font-variant-numeric:tabular-nums;}
+.zsa-be .zsa-be-confirm {margin:0; font-size:15px; font-weight:600; color:var(--be-amber);}
 
-/* Progress track: where the student is (not buttons; the procedure runs in order) */
-.zsa-be-tracknav {margin:0 0 14px;}
-.zsa-be-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
-.zsa-be-trackstep {position:relative; min-height:52px; display:flex; align-items:center; gap:8px; padding:6px 10px;
-  border:2px solid var(--be-line); border-radius:12px; background:white; color:var(--be-ink); font-size:15px; line-height:1.2;}
-.zsa-be-trackstep[aria-current="step"] {background:var(--be-ink); border-color:var(--be-ink); color:white;}
-.zsa-be-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
-.zsa-be-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--be-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
-.zsa-be-trackdone .zsa-be-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:640px) { .zsa-be-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-be-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-be-tracknum {flex-basis:24px; height:24px;} }
+/* Progress in Challenges: four parts, one dot for each step */
+.zsa-be-tracknav {margin:0 0 12px;}
+.zsa-be-track {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; list-style:none; margin:0; padding:0;}
+.zsa-be-trackstep {display:flex; flex-direction:column; justify-content:space-between; gap:6px; padding:8px 12px; border-radius:12px; background:#e6e3f7; color:#45416f; font-size:14px; font-weight:600; line-height:1.2;}
+.zsa-be-trackstep[aria-current="step"] {background:var(--be-ink); color:white;}
+.zsa-be-pips {display:flex; gap:5px;}
+.zsa-be-pip {height:8px; flex:1 1 0; border-radius:99px; background:#b9b3dc;}
+.zsa-be-trackstep[aria-current="step"] .zsa-be-pip {background:#5a558f;}
+.zsa-be-track .zsa-be-pip--now {background:white!important;}
+.zsa-be-track .zsa-be-pip--1, .zsa-be-track .zsa-be-pip--2, .zsa-be-track .zsa-be-pip--3 {background:#f59e0b!important;}
+@media (max-width:640px) {.zsa-be-track {gap:5px;} .zsa-be-trackstep {padding:7px 8px;} .zsa-be-trackstep .zsa-be-trackname {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-be-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-be-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
-@media (max-width:979px) { .zsa-be-layout--task-first .zsa-be-taskcard {order:-1;} }
+/* The game: the stage alone in Free build; the challenge card beside it in Challenges */
+.zsa-be-game {display:grid; gap:14px; grid-template-columns:minmax(0,1fr);}
+@media (min-width:980px) {
+  .zsa-be:not(.zsa-be--free,.zsa-be--done) .zsa-be-game {grid-template-columns:330px minmax(0,1fr); grid-template-rows:auto 1fr;}
+  .zsa-be:not(.zsa-be--free,.zsa-be--done) .zsa-be-stage {grid-column:2; grid-row:1 / span 2;}
+  .zsa-be:not(.zsa-be--free,.zsa-be--done) .zsa-be-actions {grid-column:1; grid-row:2;}
+}
+.zsa-be--done .zsa-be-stage {display:none;}
 
-/* The bench: nucleus and element tile on top, the orbital diagram under them */
-.zsa-be-bench {min-width:0; background:var(--be-bench); border:1px solid #c7cbe8; border-radius:16px; padding:14px; color:var(--be-ink);}
-.zsa-be .zsa-be-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-be-top {display:grid; gap:12px; grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
-@media (max-width:560px) { .zsa-be-top {grid-template-columns:minmax(0,1fr);} }
-.zsa-be-nucleusbox, .zsa-be-readouts {background:white; border:1px solid var(--be-line); border-radius:14px; padding:10px; min-width:0;}
-.zsa-be-nucleus {display:block; width:100%; max-width:220px; height:auto; margin:0 auto;}
-.zsa-be-proton {fill:var(--be-proton); stroke:#7f1d1d; stroke-width:1;}
-.zsa-be-neutron {fill:var(--be-neutron); stroke:#334155; stroke-width:1;}
-.zsa-be-empty {font-size:16px; font-weight:600; fill:#475569;}
-.zsa-be .zsa-be-legend {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; margin:6px 0; font-size:15px;}
-.zsa-be-dot {display:inline-block; width:14px; height:14px; border-radius:50%; border:1px solid #334155;}
-.zsa-be-dot--p {background:var(--be-proton); border-color:#7f1d1d;}
-.zsa-be-dot--n {background:var(--be-neutron); margin-left:8px;}
-.zsa-be-steppers {display:grid; gap:8px; margin-top:4px;}
-.zsa-be-stepper {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; padding-top:6px; border-top:1px solid #e2e8f0;}
-.zsa-be-stepname {font-size:15px; font-weight:650;}
-.zsa-be-steprow {display:flex; align-items:center; gap:6px;}
-.zsa-be .zsa-be-stepbtn {min-width:48px; padding:6px 10px; font-size:22px; font-weight:700; justify-content:center;}
-.zsa-be-stepvalue {min-width:2.2em; text-align:center; font-size:22px; font-weight:700; font-variant-numeric:tabular-nums;}
-.zsa-be-readouts {display:grid; gap:8px; align-content:start; grid-template-columns:auto minmax(0,1fr); align-items:start;}
-@media (max-width:360px) { .zsa-be-readouts {grid-template-columns:minmax(0,1fr);} }
-.zsa-be-tile {display:grid; justify-items:center; align-content:center; width:112px; min-height:124px; padding:6px; border:3px solid var(--be-ink); border-radius:10px; background:#eef2ff; text-align:center;}
-.zsa-be-tilez {font-size:16px; font-weight:700; min-height:1.2em; justify-self:start; font-variant-numeric:tabular-nums;}
-.zsa-be-tilesym {font-size:44px; font-weight:750; line-height:1;}
-.zsa-be-tilename {font-size:14px; font-weight:600; overflow-wrap:anywhere;}
-.zsa-be-facts {margin:0; display:grid; gap:2px; font-size:15px;}
-.zsa-be-facts div {display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid #e2e8f0; padding:3px 0;}
-.zsa-be-facts dt {font-weight:600;}
-.zsa-be-facts dd {margin:0; text-align:right; font-variant-numeric:tabular-nums;}
-/* Orbital filling diagram: each box is one orbital (a button); each arrow is one electron */
-.zsa-be-diagram {margin:12px 0 0; background:white; border:1px solid var(--be-line); border-radius:14px; padding:10px 12px;}
-.zsa-be .zsa-be-energy {margin:0 0 8px;}
-.zsa-be-sublevels {display:flex; flex-wrap:wrap; gap:12px 14px; align-items:flex-start;}
-.zsa-be-sublevel {display:grid; justify-items:center; gap:3px;}
-.zsa-be-boxes {display:flex;}
-.zsa-be-box {display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; margin:0 0 0 -2px; padding:0;
-  border:2px solid var(--be-ink); border-radius:0; background:white; color:var(--be-ink); font:700 22px/1 system-ui,sans-serif; cursor:pointer;}
-.zsa-be-box:first-child {margin-left:0; border-radius:6px 0 0 6px;}
-.zsa-be-box:last-child {border-radius:0 6px 6px 0;}
-.zsa-be-box:only-child {border-radius:6px;}
-.zsa-be-box:hover:not(:disabled) {background:#e0e7ff;}
-.zsa-be-box:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px; position:relative; z-index:1;}
-.zsa-be-box:disabled {cursor:default;}
-.zsa-be-box--core {background:#e2e8f0; color:#334155; border-color:#64748b;}
-.zsa-be-arrows {letter-spacing:-.05em; pointer-events:none;}
-.zsa-be-sublabel {font-size:15px; font-weight:700; color:var(--be-ink);}
-.zsa-be-config {margin:12px 0 0; background:white; border:1px solid var(--be-line); border-radius:14px; padding:8px 12px;}
-.zsa-be .zsa-be-configlabel {margin:0; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#475569;}
-.zsa-be .zsa-be-configtext {margin:2px 0; font-size:22px; font-weight:650; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;}
-.zsa-be .zsa-be-status {margin:4px 0 0; font-size:15px; color:#334155;}
-.zsa-be-actions {margin:10px 0 0;}
-@media (max-width:420px) { .zsa-be-box {width:44px; height:44px; font-size:20px;} .zsa-be-sublevels {gap:10px;} }
+/* The stage */
+.zsa-be-stage {position:relative; min-width:0; display:grid; gap:10px 16px; padding:16px; border-radius:24px; color:white; overflow:hidden; align-content:start;
+  background-color:#0d0b2b;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffb0 50%,transparent),radial-gradient(1.5px 1.5px at 31% 71%,#ffffff80 50%,transparent),
+    radial-gradient(2px 2px at 47% 12%,#ffffff90 50%,transparent),radial-gradient(1.5px 1.5px at 58% 86%,#ffffff80 50%,transparent),radial-gradient(1.5px 1.5px at 22% 48%,#ffffff70 50%,transparent),
+    radial-gradient(2px 2px at 8% 82%,#ffffff70 50%,transparent),radial-gradient(1.5px 1.5px at 53% 41%,#ffffff70 50%,transparent),
+    radial-gradient(ellipse at 38% 42%,#33257a 0,#191348 45%,#0d0b2b 100%);
+  box-shadow:0 14px 34px #1b174740; grid-template-columns:minmax(0,1fr);}
+.zsa-be-info {display:flex; gap:14px; align-items:center;}
+.zsa-be-tile {display:grid; justify-items:center; align-content:center; width:104px; min-height:112px; padding:6px; border-radius:16px; background:linear-gradient(160deg,#7c4dff,#4322b8); color:white; text-align:center; box-shadow:0 8px 22px #0007, inset 0 1px 0 #ffffff55;}
+.zsa-be-tilez {font-size:16px; font-weight:700; line-height:1.2; min-height:1.2em; justify-self:start; padding-left:4px; font-variant-numeric:tabular-nums;}
+.zsa-be-tilesym {font-size:46px; font-weight:800; line-height:1;}
+.zsa-be-tilename {font-size:14px; font-weight:650; line-height:1.25; overflow-wrap:anywhere;}
+.zsa-be-stage[data-mood="good"] .zsa-be-tile {background:linear-gradient(160deg,#0f8f5f,#046243); box-shadow:0 0 26px #34d39980, inset 0 1px 0 #ffffff55;}
+.zsa-be-facts {margin:0; display:grid; gap:3px; font-size:14px; min-width:0; flex:1 1 auto;}
+.zsa-be-facts div {display:flex; flex-wrap:wrap; gap:0 6px; justify-content:space-between;}
+.zsa-be-facts dt {color:#c7c3ee;}
+.zsa-be-facts dd {margin:0; font-weight:700; font-variant-numeric:tabular-nums;}
+.zsa-be-atom {position:relative; min-width:0; height:300px; border-radius:20px;}
+.zsa-be-canvas {position:absolute; inset:0; display:block; width:100%; height:100%;}
+.zsa-be-atom.zsa-be-over {outline:3px dashed #a78bfa; outline-offset:-6px;}
 
-/* Tables */
+.zsa-be .zsa-be-empty {position:absolute; right:0; top:0; z-index:1; min-height:44px; padding:8px 14px; font-size:14px; background:#ffffff1c; border-color:#ffffff40; color:white;}
+.zsa-be .zsa-be-empty:hover:not(:disabled) {background:#ffffff38;}
+@media (max-width:819px) {.zsa-be .zsa-be-empty {top:auto; bottom:0; padding:8px 12px;} .zsa-be-empty .zsa-be-icon {display:none;}}
+
+/* The tray */
+.zsa-be-tray {display:flex; justify-content:center; gap:8px;}
+.zsa-be-part {flex:1 1 0; max-width:230px; min-width:0; display:grid; justify-items:center; gap:4px; padding:10px 6px; border-radius:18px; background:#ffffff14; border:1px solid #ffffff26;}
+.zsa-be-ball {display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%; font-size:20px; font-weight:800; color:white; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; transition:transform .15s; text-shadow:0 1px 3px #0009;}
+.zsa-be-ball:hover:not(.zsa-be-ball--idle) {transform:scale(1.1);}
+.zsa-be-ball--p {background:radial-gradient(circle at 34% 28%,#ffc2b8,#f04438 45%,#8f1414);}
+.zsa-be-ball--n {background:radial-gradient(circle at 34% 28%,#fff,#8b9ab1 45%,#3b475c);}
+.zsa-be-ball--e {background:radial-gradient(circle at 34% 28%,#fff,#0e9fe0 42%,#07507a); box-shadow:0 0 18px #38bdf8a0;}
+.zsa-be-ball--idle {cursor:default; opacity:.55;}
+.zsa-be-ball--pulse {animation:zsa-be-pulse 1.3s ease-in-out infinite;}
+.zsa-be-ghost {position:fixed; left:0; top:0; z-index:50; pointer-events:none; animation:none; transition:none; cursor:grabbing;}
+@keyframes zsa-be-pulse {50% {box-shadow:0 0 0 12px #f0443840;}}
+.zsa-be .zsa-be-partname {margin:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:0 6px; font-size:14px; font-weight:600; color:#dcd9f7;}
+.zsa-be-count {font-size:21px; font-weight:800; color:white; font-variant-numeric:tabular-nums; line-height:1.2;}
+.zsa-be-steprow {display:flex; gap:6px;}
+.zsa-be .zsa-be-stepbtn {width:46px; height:46px; padding:0; border:0; border-radius:14px; background:#ffffff; color:var(--be-ink); font-size:26px; font-weight:800; line-height:1; touch-action:manipulation; user-select:none; -webkit-user-select:none;}
+.zsa-be .zsa-be-stepbtn:hover:not(:disabled) {background:#dcd3ff;}
+.zsa-be .zsa-be-stepbtn:active:not(:disabled) {transform:scale(.93);}
+.zsa-be .zsa-be-stepbtn:disabled {background:#ffffff26; color:#a5a0d6;}
+
+/* The energy ladder: 1s at the bottom. Each box is one orbital (a button); each arrow is one electron */
+.zsa-be-diagram {min-width:0; padding:10px 12px 12px; border-radius:18px; background:#ffffff12; border:1px solid #ffffff26;}
+.zsa-be .zsa-be-energy {margin:0 0 6px; font-size:13px; color:#c7c3ee;}
+.zsa-be .zsa-be-diagram h2 {margin:0; font-size:16px; color:white;}
+.zsa-be-sublevels {display:flex; flex-direction:column-reverse; gap:5px;}
+.zsa-be-sublevel {display:flex; align-items:center; gap:6px; border-radius:12px; --tone:var(--be-s);}
+.zsa-be-sublevel--p {--tone:var(--be-p); padding-left:18px;}
+.zsa-be-sublevel--d {--tone:var(--be-d);}
+.zsa-be-sublabel {flex:0 0 26px; font-size:15px; font-weight:800; color:var(--tone);}
+.zsa-be-boxes {display:flex; gap:4px;}
+.zsa-be .zsa-be-box {display:inline-flex; align-items:center; justify-content:center; gap:1px; width:44px; height:44px; min-height:44px; padding:0; border:2px solid var(--tone); border-radius:10px; background:#0d0b2b; color:var(--tone); font:800 19px/1 system-ui,sans-serif; touch-action:manipulation; transition:background .15s,transform .1s;}
+.zsa-be .zsa-be-box:hover:not(:disabled) {background:#37308a;}
+.zsa-be .zsa-be-box:active:not(:disabled) {transform:scale(.92);}
+.zsa-be .zsa-be-box:disabled {cursor:default;}
+.zsa-be .zsa-be-box.zsa-be-over {background:#4c44b0; transform:scale(1.12);}
+.zsa-be-arrow {display:none; pointer-events:none;}
+.zsa-be-box[data-electrons="1"] .zsa-be-arrow--up, .zsa-be-box[data-electrons="2"] .zsa-be-arrow {display:block; animation:zsa-be-pop .25s ease-out;}
+.zsa-be-box[data-electrons="1"], .zsa-be-box[data-electrons="2"] {box-shadow:0 0 12px -2px var(--tone);}
+.zsa-be .zsa-be-box--core {border-color:#8f94ad; color:#d5d8e6; background:#4a4d66; box-shadow:none;}
+.zsa-be-sublevel--off {outline:3px solid #fb923c; outline-offset:2px;}
+.zsa-be-hint .zsa-be-box:not(:disabled) {animation:zsa-be-blink .5s ease-in-out 3;}
+@keyframes zsa-be-pop {from {transform:scale(0);} 70% {transform:scale(1.35);} to {transform:scale(1);}}
+@keyframes zsa-be-blink {50% {background:#6d5ce0;}}
+
+/* The configuration and Free build's one line about the atom */
+.zsa-be-config {min-width:0;}
+.zsa-be .zsa-be-configlabel {margin:0; font-size:13px; font-weight:600; color:#c7c3ee;}
+.zsa-be .zsa-be-configtext {margin:0; min-height:1.4em; font-size:clamp(20px,2.2vw,27px); font-weight:750; line-height:1.35; overflow-wrap:anywhere;}
+.zsa-be-term {white-space:nowrap;}
+.zsa-be-term--s {color:var(--be-s);} .zsa-be-term--p {color:var(--be-p);} .zsa-be-term--d {color:var(--be-d);}
+.zsa-be .zsa-be-status {margin:0; padding:10px 14px; border-radius:14px; background:#2a2665; color:white; font-size:16px; font-weight:600; line-height:1.35; min-height:46px;}
+.zsa-be .zsa-be-stage[data-mood="good"] .zsa-be-status {background:#065f46;}
+.zsa-be .zsa-be-stage[data-mood="off"] .zsa-be-status {background:#8a3206;}
+@media (max-width:639px) {
+  .zsa-be-stage {padding:12px; border-radius:20px;}
+  .zsa-be-atom {height:270px;}
+  .zsa-be-sublevel--p {padding-left:10px;}
+}
+@media (min-width:640px) {
+  .zsa-be-stage {grid-template-columns:172px minmax(0,1fr) 304px; grid-template-rows:auto 1fr auto auto;}
+  .zsa-be-stage[data-ladder="off"] {grid-template-columns:172px minmax(0,1fr) 0;}
+  .zsa-be-info {grid-column:1; grid-row:1 / span 2; flex-direction:column; align-items:stretch; align-self:start;}
+  .zsa-be-tile {width:132px; min-height:138px;}
+  .zsa-be-tilesym {font-size:60px;}
+  .zsa-be-atom {grid-column:1 / span 2; grid-row:1 / span 2; height:auto; min-height:350px; padding-left:0;}
+  .zsa-be-canvas {left:150px; width:calc(100% - 150px);}
+  .zsa-be-info {position:relative; z-index:1; pointer-events:none;}
+  .zsa-be-tray {grid-column:1 / span 2; grid-row:3;}
+  .zsa-be-diagram {grid-column:3; grid-row:1 / span 3;}
+  .zsa-be-config {grid-column:1 / span 2; grid-row:4; align-self:center;}
+  .zsa-be-status {grid-column:3; grid-row:4;}
+  .zsa-be:not(.zsa-be--free) .zsa-be-config {grid-column:1 / -1;}
+}
+@media (min-width:640px) and (max-width:819px) {
+  .zsa-be-stage {grid-template-columns:120px minmax(0,1fr) 304px;}
+  .zsa-be-canvas {left:0; width:100%; top:auto; height:calc(100% - 190px); bottom:0;}
+  .zsa-be-atom {min-height:430px;}
+  .zsa-be-info {grid-column:1 / span 2; flex-direction:row; align-items:center;}
+  .zsa-be-tile {width:104px; min-height:112px;} .zsa-be-tilesym {font-size:46px;}
+}
+/* On a laptop Free build's line about the atom sits above the atom, so it is in view with the whole atom and the ladder */
+@media (min-width:1100px) {
+  .zsa-be .zsa-be-status {grid-column:2; grid-row:1; z-index:1; justify-self:start; align-self:start; margin-right:176px;}
+  .zsa-be--free .zsa-be-canvas {top:40px; height:calc(100% - 40px);}
+}
+@media (min-width:1100px) {.zsa-be--free .zsa-be-part {display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; column-gap:12px;} .zsa-be--free .zsa-be-ball {grid-row:1 / span 2;}}
+
+/* The collection: the periodic table to krypton. On a phone the ten 3d elements drop to their own strip */
+.zsa-be-collection {margin:16px 0 0; padding:14px 16px 16px; border-radius:20px; background:white; border:1px solid #dcd8f2;}
+.zsa-be-collectionhead {display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px;}
+.zsa-be-collectionhead h2 {margin:0;}
+.zsa-be .zsa-be-collectioncount {margin:0; padding:3px 12px; border-radius:99px; background:#d1fae5; color:#064e3b; font-size:15px; font-weight:700;}
+.zsa-be-table36 {display:grid; grid-template-columns:repeat(18,minmax(0,1fr)); gap:4px; list-style:none; margin:10px 0 0; padding:0;}
+.zsa-be-cell {grid-column:var(--group); grid-row:var(--period);}
+.zsa-be .zsa-be-el {position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; min-height:46px; padding:2px 0; border:2px solid transparent; border-radius:10px; background:#eceaf6; color:#4b4778; line-height:1.05; transition:transform .12s;}
+.zsa-be .zsa-be-el:hover {background:#dcd7f5; transform:translateY(-2px);}
+.zsa-be-elz {font-size:11px; font-weight:600;}
+.zsa-be-elsym {font-size:18px; font-weight:800;}
+.zsa-be .zsa-be-el--built {background:linear-gradient(160deg,#0d8055,#046243); color:white;}
+.zsa-be .zsa-be-el[aria-current="true"] {border-color:var(--be-violet); box-shadow:0 0 0 2px white inset;}
+@media (max-width:819px) {
+  .zsa-be-table36 {grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px;}
+  .zsa-be-cell {grid-column:var(--narrow);}
+  .zsa-be-cell--d {grid-row:5; margin-top:8px;}
+}
+
+/* The challenge card, the checks and the end of a step */
+.zsa-be-card, .zsa-be-actions {min-width:0; background:white; border:1px solid #dcd8f2; border-radius:20px; padding:16px 18px;}
+.zsa-be-card h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+.zsa-be-actions {align-self:start; padding:4px 18px 12px;}
+.zsa-be-cardhead {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.zsa-be .zsa-be-score {display:inline-flex; align-items:center; gap:4px; margin:0; font-weight:800; font-size:18px; color:var(--be-ink);}
+.zsa-be .zsa-be-goal {font-size:19px; font-weight:650; line-height:1.35; color:var(--be-ink);}
+.zsa-be-star--on path {fill:#fbbf24; stroke:#b45309;}
+.zsa-be-star--off path {fill:#e2e8f0; stroke:#64748b;}
+.zsa-be-win {display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding-top:8px;}
+.zsa-be .zsa-be-stars {display:flex; gap:4px; margin:0;}
+.zsa-be-stars .zsa-be-icon {width:40px; height:40px; flex-basis:40px; animation:zsa-be-pop .4s ease-out backwards;}
+.zsa-be-stars .zsa-be-icon:nth-child(2) {animation-delay:.15s;} .zsa-be-stars .zsa-be-icon:nth-child(3) {animation-delay:.3s;}
+.zsa-be .zsa-be-streak {margin:0; padding:3px 12px; border-radius:99px; background:#fef3c7; color:#78350f; font-weight:750; font-size:15px;}
+.zsa-be-help {margin-top:10px; font-size:15px;}
+.zsa-be-help summary {cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:650; color:var(--be-violet);}
+.zsa-be-choices {min-width:0; margin:4px 0 0; padding:0; border:0; display:grid; gap:8px;}
+.zsa-be-choices legend {font-size:18px; font-weight:650; line-height:1.35; color:var(--be-ink); padding:0 0 10px;}
+.zsa-be-choice {display:flex; align-items:center; gap:10px; min-height:50px; padding:8px 12px; border:2px solid #d9d5ef; border-radius:14px; cursor:pointer; line-height:1.3; font-size:16px; font-weight:550;}
+.zsa-be-choice:hover {border-color:#a899ee;}
+.zsa-be-choice:has(input:checked) {border-color:var(--be-violet); background:#f1edff;}
+.zsa-be-choice:has(input:disabled) {cursor:default;}
+.zsa-be-choice--right, .zsa-be-choice--right:has(input:checked) {border-color:#15803d; background:#f0fdf4;}
+.zsa-be-choice input {width:22px; height:22px; flex:0 0 22px; margin:0; accent-color:var(--be-violet);}
+.zsa-be-choices--row {grid-template-columns:repeat(4,minmax(0,1fr));}
+.zsa-be .zsa-be-feedback {margin:8px 0; padding:10px 12px; border-radius:12px; font-size:15px; line-height:1.45;}
+.zsa-be-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
+.zsa-be-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
+.zsa-be-mark {font-weight:800;}
+.zsa-be .zsa-be-work {padding:8px 12px; border-radius:12px; background:#f1f5f9; border:1px solid var(--be-line); font-size:15px;}
+.zsa-be-rules, .zsa-be-frames {margin:8px 0; padding-left:20px;}
+.zsa-be-rules li, .zsa-be-frames li {margin:5px 0;}
+
+/* The end: three tiles, the stars, the results table and Copy my data (shared/zsa-labkit.js) */
+.zsa-be-trophy {text-align:center; padding:14px 0 18px;}
+.zsa-be-trophies {display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:14px 0;}
+.zsa-be .zsa-be-trophystars {font-size:22px; font-weight:800; color:var(--be-ink);}
+.zsa-be-done {padding-top:14px; border-top:1px solid var(--be-line);}
 .zsa-be-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--be-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-be-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
 .zsa-be-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--be-ink);}
 .zsa-be-table th, .zsa-be-table td {padding:6px 8px; border-top:1px solid var(--be-line); text-align:right; vertical-align:middle;}
-.zsa-be-table th[scope="row"], .zsa-be-table thead th:first-child, .zsa-be-table td[colspan] {text-align:left;}
+.zsa-be-table th[scope="row"], .zsa-be-table thead th:first-child {text-align:left;}
 .zsa-be-table th[scope="row"] {font-weight:600;}
 .zsa-be-table thead th {background:#f1f5f9; color:var(--be-ink); font-size:14px;}
-
-/* Task card */
-.zsa-be-taskcard {background:white; border:1px solid var(--be-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
-.zsa-be-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
-.zsa-be .zsa-be-next {font-weight:650; color:var(--be-ink);}
-.zsa-be-steps {margin:8px 0; padding:8px 12px 8px 32px; border-left:4px solid var(--be-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--be-ink);}
-.zsa-be-steps li {margin:4px 0;}
-.zsa-be-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--be-line); border-radius:12px;}
-.zsa-be-choices legend {font-weight:650; color:var(--be-ink); padding:0 4px;}
-.zsa-be-choice {display:flex; align-items:flex-start; gap:10px; min-height:44px; padding:8px 6px; border-radius:8px; cursor:pointer; line-height:1.35; font-variant-numeric:tabular-nums;}
-.zsa-be-choice:hover {background:#f1f6fc;}
-.zsa-be-choice input {width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--be-teal);}
-.zsa-be-feedback {margin:6px 0; padding:6px 10px; border-radius:8px; font-size:15px;}
-.zsa-be-feedback--good {background:#f0fdf4; border:1px solid #86efac; color:#14532d;}
-.zsa-be-feedback--retry {background:#fff7ed; border:1px solid #fdba74; color:#7c2d12;}
-.zsa-be-mark {font-weight:800;}
-.zsa-be .zsa-be-work {padding:8px 12px; border-radius:10px; background:#f1f5f9; border:1px solid var(--be-line); font-variant-numeric:tabular-nums;}
-.zsa-be-choices--row {display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center;}
-.zsa-be-choices--row legend {flex:1 1 100%;}
-.zsa-be-rules {margin:8px 0; padding-left:22px;}
-.zsa-be-rules li {margin:4px 0;}
-.zsa-be-frames {margin:8px 0; padding-left:22px;}
-.zsa-be-frames li {margin:6px 0;}
-.zsa-be-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--be-line);}
-/* Copy my data (shared/zsa-labkit.js) */
 .zsa-be-data {margin-top:18px; padding:10px 12px; border:1px solid var(--be-line); border-radius:12px; background:#f8fafc;}
 .zsa-be-datatable {border-collapse:collapse; width:100%; font-size:14px;}
 .zsa-be-datatable th, .zsa-be-datatable td {padding:4px 6px; border-top:1px solid var(--be-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
@@ -140,12 +238,12 @@ body:has(.zsa-be) {background:#f1f2f8;}
 /* Lab check (?check=1) */
 .zsa-be-checkmount:not(:empty) {margin:18px 0 0;}
 /* About this model */
-.zsa-be > .zsa-be-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid var(--be-line); border-radius:12px;}
+.zsa-be > .zsa-be-model {margin:18px 0 0; padding:4px 14px; background:white; border:1px solid #dcd8f2; border-radius:14px;}
 .zsa-be-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--be-ink);}
 @media (max-width:480px) {
   .zsa-be {padding-left:10px; padding-right:10px;}
-  .zsa-be-bench {padding:10px;}
-  .zsa-be-taskcard {padding:12px;}
+  .zsa-be-card, .zsa-be-actions {padding-left:14px; padding-right:14px;}
+  .zsa-be .zsa-be-mode {padding:8px 16px;}
   .zsa-be-table th, .zsa-be-table td {padding:5px 5px;}
-  .zsa-be-barside {margin-left:0;}
+  .zsa-be-runbar {margin-left:0;}
 }

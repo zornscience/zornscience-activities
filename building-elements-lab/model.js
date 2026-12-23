@@ -105,6 +105,49 @@
     return {ok: true};
   }
 
+  // ---- Electrons that place themselves (the + and - electron buttons of free build) ----
+  // Ground state of an atom with z protons and e electrons. A positive ion loses its highest energy level first (4p, then
+  // 4s, then 3d), so iron 2+ is [Ar] 3d6, not [Ar] 4s2 3d4 (Chemistry lesson Ions and Exceptions).
+  const LEAVE = ["4p", "4s", "3d", "3p", "3s", "2p", "2s", "1s"].map(id => SUBLEVELS.findIndex(s => s.id === id));
+  function ionGround(z, e) {
+    if (e > z || !z) return filling(e);
+    const c = ground(z);
+    let out = z - e;
+    LEAVE.forEach(i => { const k = Math.min(out, c[i]); c[i] -= k; out -= k; });
+    return c;
+  }
+  const same = (a, b) => a.every((k, i) => k === b[i]);
+  const paired = boxes => SUBLEVELS.some((s, i) => { const b = boxesOf(boxes, i); return b.includes(2) && b.includes(0); });
+  // The ground state in any order of the boxes: the boxes of a sublevel have the same energy, so carbon's two 2p electrons
+  // can be in any two of them.
+  const isGround = (boxes, z) => same(countsOf(boxes), ionGround(z, total(boxes))) && !paired(boxes);
+  // The arrangements the + and - buttons make, with each sublevel filled from its first box.
+  const placedGround = (boxes, z) => same(boxes, diagramOf(ionGround(z, total(boxes))));
+  const placedFilling = boxes => same(boxes, diagramOf(filling(total(boxes))));
+  // One more electron: up the filling order, and into the measured ground state when the atom becomes neutral. An
+  // arrangement the student made another way is kept, and the electron goes in the lowest sublevel with room.
+  function addElectron(boxes, z) {
+    const e = total(boxes);
+    if (e >= MAX_Z) return boxes.slice();
+    if (placedFilling(boxes)) return diagramOf(e + 1 === z ? ground(z) : filling(e + 1));
+    if (placedGround(boxes, z)) return diagramOf(ionGround(z, e + 1));
+    const next = boxes.slice(), counts = countsOf(boxes), i = SUBLEVELS.findIndex((s, k) => counts[k] < s.cap);
+    const group = boxesOf(boxes, i), b = group.includes(0) ? group.indexOf(0) : group.indexOf(1);
+    next[START[i] + b] += 1;
+    return next;
+  }
+  // One electron fewer: the electron that leaves the ground state, or the last one of any other arrangement.
+  function removeElectron(boxes, z) {
+    const e = total(boxes);
+    if (!e) return boxes.slice();
+    if (placedGround(boxes, z)) return diagramOf(e - 1 === z ? ground(z) : ionGround(z, e - 1));
+    if (placedFilling(boxes)) return diagramOf(filling(e - 1));
+    const next = boxes.slice(), counts = countsOf(boxes), i = counts.reduce((at, k, j) => k > 0 ? j : at, 0);
+    const group = boxesOf(boxes, i), b = group.includes(2) ? group.lastIndexOf(2) : group.lastIndexOf(1);
+    next[START[i] + b] -= 1;
+    return next;
+  }
+
   // ---- Writing configurations ----
   const SUP = {"0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹"};
   const sup = n => String(n).split("").map(c => SUP[c]).join("");
@@ -201,7 +244,7 @@
   const neutrons = (mass, z) => mass - z;
 
   const api = Object.freeze({ELEMENTS, MAX_Z, MAX_N, SUBLEVELS, START, BOXES, CORES, EXCEPTIONS, POOLS, PREFILL,
-    element, filling, ground, diagramOf, countsOf, total, unpaired, boxesOf, check, sup, write, pairs, config, coreOf,
+    element, filling, ground, diagramOf, countsOf, total, unpaired, boxesOf, check, ionGround, isGround, addElectron, removeElectron, sup, write, pairs, config, coreOf,
     noble, isotope, charge, normalizeSeed, random, generate, offByOne, secondConfig, thirdConfig, thirdNoble, neutrons});
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;

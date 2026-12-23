@@ -5036,7 +5036,7 @@ Source check (December 8, 2026): the live ZornScience lessons; a UNAM teaching p
 | Metal X (unknown metal) | Metal X | Same pattern as Desconocido A in the Gas Discharge Tube Lab; a label, not translated | |
 | ultraviolet, invisible | ultravioleta, invisible | Live lessons (luz ultravioleta) | |
 
-## Building Elements Lab (building-elements-lab 1.0.0)
+## Building Elements Lab (building-elements-lab 2.0.0)
 
 Mexican Spanish, tú. All strings are in building-elements-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: átomo, núcleo, protón, neutrón, electrón, número atómico, número de masa, isótopo, ion (no accent), gases nobles, nivel de energía, diagrama de llenado de orbitales, notación abreviada, notación de gas noble, configuración electrónica, orbital atómico, principio de Aufbau, estado fundamental, notación con guion (nitrógeno-14), metal de transición, número de ensayo. Element names match the Periodic Table activity (periodic-table/data.js). Configurations, symbols and numbers stay as written.
 
@@ -5056,6 +5056,11 @@ Source check (December 8, 2026): Universidad Autónoma del Estado de Hidalgo, Qu
 | superscript | superíndice | RAE; plain wording | |
 | free build | construcción libre | Plain wording | limited check |
 | exception (to the filling order) | excepción | Wikipedia en español Anexo: Configuraciones electrónicas; the live Spanish lesson Iones y excepciones | |
+| Challenges (the second tab, 2.0.0) | Retos | Plain wording, already used for challenges in other activities | |
+| star (a score of 1 to 3, 2.0.0) | estrella | Plain wording | |
+| {n} in a row! (2.0.0) | ¡{n} seguidos! | Plain wording | |
+| tile (an element in the collection, 2.0.0) | ficha | Plain wording | |
+| colored glow (where the electrons are likely to be, 2.0.0) | brillo de color | Plain wording that describes the picture; not a new science term | |
 
 ## Video Analysis Lab (video-analysis-lab 1.0.0)
 
