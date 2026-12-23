@@ -246,11 +246,11 @@
       var node = e.target.closest('.zsa-ml-grab'); if (!node) return;
       var g = GRABS[node.id]; if (!g || g.station !== station || (g.ready && !g.ready())) return;
       var p = point(e); if (!p) return;
-      act = {node: node, g: g, x: p.x, y: p.y, done: false, v0: Number(el('light-angle').value)};
+      act = {id: e.pointerId, node: node, g: g, x: p.x, y: p.y, done: false, v0: Number(el('light-angle').value)};
       if (node.setPointerCapture) { try { node.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works without capture */ } }
     });
     svgEl.addEventListener('pointermove', function (e) {
-      if (!act) return;
+      if (!act || e.pointerId !== act.id) return;
       var p = point(e); if (!p) return;
       var dx = p.x - act.x, dy = p.y - act.y, g = act.g;
       if (g.slide) { el('light-angle').value = String(Math.max(0, Math.min(100, act.v0 + dx / 1.5))); light(); return; }
@@ -258,8 +258,8 @@
       setShift(act.node, g.axis === 'x' ? v : 0, g.axis === 'y' ? v : 0);
       if (!act.done && Math.abs(v) >= g.need && (g.min < 0 || v > 0)) { act.done = true; g.go(v); }
     });
-    function stop() {
-      if (!act) return;
+    function stop(e) {
+      if (!act || (e && e.pointerId !== act.id)) return;
       act.node.style.removeProperty('translate'); act = null;
     }
     svgEl.addEventListener('pointerup', stop);
