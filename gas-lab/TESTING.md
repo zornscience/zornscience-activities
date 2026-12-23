@@ -1,5 +1,5 @@
 # Verification record
-Version: 1.2.3
+Version: 1.2.4
 Date: 2026-10-16
 Reviewer: Claude (built and tested 1.0.0)
 

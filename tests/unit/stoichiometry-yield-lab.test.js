@@ -171,7 +171,7 @@ test("stoichiometry yield: Style Kit and new Spanish terms are used, and are in 
     assert.ok(all.includes(term), term);
   }
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Stoichiometry Yield Lab \(stoichiometry-yield-lab 1\.0\.0\)/);
+  assert.match(terms, /## Stoichiometry Yield Lab \(stoichiometry-yield-lab 1\.0\.1\)/);
   for (const term of ["cloruro de cobre(II)", "limadura de hierro", "papel aluminio", "embudo", "horno de secado", "varilla de agitación", "verde pálido"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -184,12 +184,12 @@ test("stoichiometry yield: no dashes in the lab's files and the page is wired li
   const html = read("stoichiometry-yield-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("stoichiometry-yield-lab/README.md"), /^Version: 1\.0\.0$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("stoichiometry-yield-lab/README.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   // The Lab check loads after the lab, which answers its zsa-sy:request-lab event.
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));

@@ -1,5 +1,7 @@
 # Gas Laws and KMT Lab
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Version 1.2.3 says when real gas mode shows liquid below the gas's triple point (CO₂ below 216.58 K, Xe below 161.40 K, Kr below 115.78 K; NIST): real gas cannot be liquid there, so the condensation note adds that it would be solid and the liquid is only the van der Waals model's prediction, in English and Mexican Spanish, and the drawing's accessible description says the same. The model, pressures, graphs, investigations, Lab check and completion codes are unchanged.
 
