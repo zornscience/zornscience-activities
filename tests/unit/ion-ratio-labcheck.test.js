@@ -73,7 +73,7 @@ test("the IRLC entry is id 48 and all 32 first-try patterns with Show me counts 
     let score = 0;
     check.questions.forEach((x, i) => { totals[x.id] = 1; results[x.id] = (mask >> i) & 1; score += results[x.id]; });
     for (let show = 0; show <= 5 - score; show++) {
-      const code = codes.encode({activity: "IRLC", version: "1.0.0", day: 336, items: 5, totals, results, show, hints: 0});
+      const code = codes.encode({activity: "IRLC", version: "1.0.1", day: 336, items: 5, totals, results, show, hints: 0});
       assert.match(code, /^IRLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student " + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "IRLC"); assert.equal(d.activity.id, 48);
@@ -83,7 +83,7 @@ test("the IRLC entry is id 48 and all 32 first-try patterns with Show me counts 
   }
   // The example for teachers: 4 of 5 right on the first try (question 3 wrong first, then Show me), December 3, 2026 (day 336).
   const all = {mgcl: 1, mgn: 1, cao: 1, alo: 1, zero: 1};
-  const example = codes.encode({activity: "ion-ratio-lab", version: "1.0.0", day: 336, items: 5, totals: all,
+  const example = codes.encode({activity: "ion-ratio-lab", version: "1.0.1", day: 336, items: 5, totals: all,
     results: Object.assign({}, all, {cao: 0}), show: 1, hints: 0});
   assert.equal(example, "IRLC-0378-SG02-2M01-0G0B-2");
   for (const f of ["TEACHERS.md", "shared/README.md", "ion-ratio-lab/README.md"]) assert.ok(read(f).includes("`" + example + "`"), f);
