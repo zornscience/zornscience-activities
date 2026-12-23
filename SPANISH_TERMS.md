@@ -5199,7 +5199,7 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
-## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.0)
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.1)
 
 Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
 
