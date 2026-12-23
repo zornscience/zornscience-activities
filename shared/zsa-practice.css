@@ -215,3 +215,20 @@ body:has(.zsa-practice) {background:#edf2f7;}
 
 /* Notation with a spoken name (subscripts, charges, powers of ten) keeps its look. */
 .zsa-math {white-space:nowrap;}
+
+/* Teen look: a dark session bar with glowing pips, a streak that reads as a flame, chunky answer tiles. */
+.zsa-practice .zsa-practice-session {background:radial-gradient(120% 200% at 0% 0%,#1d3a7a 0%,#0d1733 70%); border-color:#2c447e; box-shadow:0 8px 22px #0a112840;}
+.zsa-practice .zsa-practice-session .zsa-practice-count {color:#e5eeff;}
+.zsa-practice .zsa-practice-session .zsa-practice-track {--zp-track:#2c447e;}
+.zsa-practice .zsa-practice-session .zsa-practice-pip[data-state="current"] {background:#8fd0ff; box-shadow:0 0 0 2px #0d1733, 0 0 0 4px #8fd0ff;}
+.zsa-practice .zsa-practice-session .zsa-practice-pip[data-state="correct"]::after {background:linear-gradient(90deg,#3ddc97,#38bdf8);}
+.zsa-practice .zsa-practice-session .zsa-practice-streak,.zsa-practice .zsa-practice-session .zsa-practice-best {background:#ff9f1c; border-color:#ffb347; color:#3b1d00; font-weight:800;}
+.zsa-practice .zsa-practice-option {border-width:2px; border-radius:14px; box-shadow:0 3px 0 #193d6514; transition:transform .12s ease, border-color .12s ease;}
+.zsa-practice .zsa-practice-option:hover:not(:has(input:disabled)) {transform:translateY(-1px);}
+.zsa-practice .zsa-practice-option.is-correct,.zsa-practice .zsa-practice-option.is-wrong {padding:12px;}
+.zsa-practice .zsa-practice-skill {border-width:2px; border-radius:16px;}
+.zsa-practice .zsa-practice-skill:has(input:checked) {box-shadow:0 0 0 2px var(--zp-teal), var(--zp-shadow-lift);}
+.zsa-practice .zsa-practice-skill:hover {transform:translateY(-2px);}
+.zsa-practice .zsa-btn--primary {border-radius:12px; min-height:48px; padding-inline:22px; box-shadow:0 3px 0 #0f4a40;}
+.zsa-practice .zsa-btn--primary:active:not(:disabled) {transform:translateY(2px); box-shadow:0 1px 0 #0f4a40;}
+@media(prefers-reduced-motion:reduce) {.zsa-practice .zsa-practice-option {transition:none;} .zsa-practice .zsa-practice-skill:hover,.zsa-practice .zsa-practice-option:hover {transform:none;}}
