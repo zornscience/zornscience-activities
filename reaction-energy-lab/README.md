@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3 drag the ball along the energy curve to set the reaction progress (the slider and Run reaction still work, and a finger on the ball does not scroll the page).
 
 Version 1.3.2: Copied and downloaded numbers have 6 significant digits, where they had up to 17.
 

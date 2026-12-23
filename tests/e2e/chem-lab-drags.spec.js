@@ -318,3 +318,23 @@ test("mixture-sorting-lab: a drag survives the bench being redrawn", async ({pag
   await expect(page.locator(from)).toHaveClass(/zsa-btn--primary/);
   expect(problems).toEqual([]);
 });
+
+// Reaction Energy Lab: dragging the ball along the curve sets the reaction progress, the same as the slider.
+test("reaction-energy-lab: drag the ball along the energy curve", async ({page}) => {
+  const problems = await load(page, url("reaction-energy-lab"));
+  const progress = () => page.locator("#reaction-progress").inputValue().then(Number);
+  await page.locator(".zsa-re-ball").scrollIntoViewIfNeeded();
+  expect(await progress()).toBe(0);
+  const a = await center(page, ".zsa-re-ball");
+  const box = await page.locator(".zsa-re-bench-drawing").boundingBox();
+  await drag(page, a, {x: box.x + box.width * 0.6, y: a.y}, 0);
+  await page.waitForTimeout(300);
+  const mid = await progress();
+  expect(mid).toBeGreaterThan(30);
+  expect(mid).toBeLessThan(90);
+  const b = await center(page, ".zsa-re-ball");
+  await drag(page, b, {x: box.x + box.width * 0.99, y: b.y}, 0);
+  await page.waitForTimeout(300);
+  expect(await progress()).toBeGreaterThan(mid);
+  expect(problems).toEqual([]);
+});
