@@ -307,12 +307,12 @@ test("the GRLC entry and all 32 first-try patterns with Show me counts round-tri
 });
 
 test("the Lab check page wiring: assets, mount, version, unique ids and no inline script or dashes", function () {
-  assert.match(html, /<meta name="zsa-version" content="1\.2\.2">/);
-  assert.equal((html.match(/\?v=1\.2\.2/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.2.2");
+  assert.match(html, /<meta name="zsa-version" content="1\.2\.3">/);
+  assert.equal((html.match(/\?v=1\.2\.3/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.2.3");
   ["model.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"].forEach(function (src) {
-    assert.ok(html.indexOf('<script src="' + src + '?v=1.2.2" defer></script>') >= 0, src);
+    assert.ok(html.indexOf('<script src="' + src + '?v=1.2.3" defer></script>') >= 0, src);
   });
-  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.2">') >= 0);
+  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.3">') >= 0);
   // After the workspace and before the model note.
   assert.match(html, /<\/aside><\/div>\n<div class="labcheck-mount" id="zsa-gv-check"><\/div>\n<details class="model-note">/);
   // model.js before lab.js; the adapter after the lab, the data and the codes it asks for.
