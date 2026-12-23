@@ -81,6 +81,33 @@ function renderEq(){
  text($('rate-note'),t(empty?'No molecules: neither reaction can occur. Add substance to begin.':balanced?'Nearly equal, nonzero rates: both reactions continue while concentrations are stable. Equilibrium is detected when Qc is within 0.5% of Kc. Values are illustrative mol/(L·simulated s), not experimental kinetics.':'The faster direction changes the composition. Rate indicators are illustrative mol/(L·simulated s); compare their sizes.'));
  graph('eq-graph',eh,[1,2],t('Concentration (mol/L) versus time; blue N2O4, dashed brown NO2.'));
 }
+// Direct manipulation: drag either end of the vessel to change its volume, or drag the add and remove buttons onto the vessel.
+// The sliders and buttons work as before.
+(()=>{
+ const svg=$('vessel'),min=+$('volume').min,max=+$('volume').max;let grab=false;
+ const spot=ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+ const setVolume=v=>{v=Math.max(min,Math.min(max,Math.round(v*10)/10));if(v===+$('volume').value)return;$('volume').value=v;$('volume').dispatchEvent(new Event('input',{bubbles:true}));};
+ const fromX=x=>(2*Math.abs(x-300)-220)/30;
+ svg.setAttribute('tabindex','0');
+ svg.onpointerdown=ev=>{if(!svg.createSVGPoint)return;const p=spot(ev),half=(220+e.v*30)/2;if(Math.abs(Math.abs(p.x-300)-half)>34||p.y<20||p.y>155)return;grab=true;try{svg.setPointerCapture(ev.pointerId);}catch(x){}};
+ svg.onpointermove=ev=>{if(grab)setVolume(fromX(spot(ev).x));};
+ svg.onpointerup=svg.onpointercancel=()=>{grab=false;};
+ svg.onkeydown=ev=>{const d=ev.key==='ArrowRight'||ev.key==='ArrowUp'?.1:ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-.1:0;if(!d)return;ev.preventDefault();setVolume(+$('volume').value+d);};
+ const TARGET={add:'vessel',remove:'vessel','ion-add':'ion-view'};let drag=null;
+ const inside=(el,ev)=>{const r=el.getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom;};
+ function move(ev){
+  if(!drag)return;if(!drag.moved&&Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y)<8)return;drag.moved=true;
+  if(!drag.ghost){const g=document.createElement('div');g.className='eq-ghost';g.textContent=drag.b.textContent;document.body.appendChild(g);drag.ghost=g;drag.zone.classList.add('eq-drop');}
+  drag.ghost.style.setProperty('--gx',ev.clientX+'px');drag.ghost.style.setProperty('--gy',ev.clientY+'px');drag.zone.classList.toggle('eq-hot',inside(drag.zone,ev));
+ }
+ function up(ev){
+  const d=drag;drag=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+  if(!d||!d.moved)return;if(d.ghost)d.ghost.remove();d.zone.classList.remove('eq-drop','eq-hot');
+  if(ev.type==='pointerup'&&inside(d.zone,ev)&&!d.b.disabled)d.b.click();
+ }
+ for(const id of Object.keys(TARGET)){const b=$(id),zone=$(TARGET[id]);if(!b||!zone)continue;
+  b.addEventListener('pointerdown',ev=>{if(ev.button>0||b.disabled||drag)return;drag={b,zone,x:ev.clientX,y:ev.clientY,moved:false,ghost:null};document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);});}
+})();
 // The two reaction systems. The gas clock stops while the ion system (ions.js) is on screen.
 let system='gas',ions;document.querySelector('.thermo').dispatchEvent(new CustomEvent('equilibrium-lab-ions',{detail:{receive:api=>{ions=api;}}}));
 function showSystem(name){system=name;const gas=name==='gas';$('system').value=name;document.querySelectorAll('[data-system]').forEach(el=>{el.hidden=el.dataset.system!==name;});$('explanation').hidden=!gas;document.querySelector('#zsa-eqs-check+details').hidden=!gas;ions.show(!gas);if(gas&&e)renderEq();}
