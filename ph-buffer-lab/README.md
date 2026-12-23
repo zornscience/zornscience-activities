@@ -1,6 +1,8 @@
 # pH & Buffer Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Version 1.2.2 shows the pH of a 1 M strong acid and the pOH of a 1 M strong base as 0.00 (it was -0.00). The model did not change.
 
