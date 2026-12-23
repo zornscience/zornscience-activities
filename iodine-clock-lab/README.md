@@ -44,7 +44,9 @@ Use `?lang=es` or the shared EN / ES header links. English is the fallback, and 
 - 1.1.1: The Spanish instructions call the playback speed "ritmo de reproducción", matching the Physics labs, so velocidad keeps its rate meaning.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links.
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Version 1.2.1 fixes the bench animations' first frame. Its timestamp can be a little earlier than the moment the animation starts, so the progress came out slightly below zero and the graduated cylinder's liquid got a negative height (a console error, and an intermittent failure of `tests/e2e/iodine-clock-labcheck.spec.js`). The progress is now clamped at zero. Nothing else changes; completion codes still record version 1.2.
 
