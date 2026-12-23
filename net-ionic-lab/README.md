@@ -8,7 +8,10 @@ Solutions use the concentrations specified in the source lab: 1 M sodium chlorid
 
 Validation: JavaScript syntax check; Chromium interaction checks for all ten mixtures, resets, five settling states, dialogs and mobile overflow. Existing shared code is unchanged.
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 puts the lab on the dark game stage. Drag either reagent bottle (or the Mix reagents button) into the beaker to mix; the button and its keys still work, and the observations, equations and Lab check are unchanged.
+
 
 Version 1.2.1 waits out the five seconds before a precipitate settles with a single timer instead of an animation loop that ran 60 times a second and did nothing, then animates the settling as before. Reset cancels the timer as well as the animation. What the student sees and when is unchanged; the page is idle during the wait (about 26 ms of main thread work a second at a 4x CPU slowdown before, almost none now).
 

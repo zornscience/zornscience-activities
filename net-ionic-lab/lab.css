@@ -17,3 +17,41 @@ body{background:#edf2f7}.ionic-lab{--zsa-max-width:1440px;background:#f6f8fb;pad
 .ionic-lab .zsa-labcheck-choice input{width:18px;height:18px;min-width:0;margin:0;padding:0}
 .ionic-lab .zsa-labcheck-feedback{font-size:15px;line-height:1.6}
 .ionic-lab .zsa-labcheck-code{width:26ch;max-width:100%;padding:6px;font-size:16px;font-weight:600;color:#102d4f;background:#fff}
+
+/* 1.2.2 teen look: dark game stage, drag a bottle (or Mix) into the beaker. */
+body:has(.ionic-lab){background:#0a1228}
+.ionic-lab{background:#0a1228;color:#cfdcf7}
+.ionic-lab h1,.ionic-lab h2,.ionic-lab .intro h2,.ionic-lab .zsa-h3{color:#fff}
+.ionic-lab .logo{background:#fff}
+.ionic-lab header{border-bottom-color:#2c447e}
+.ionic-lab .zsa-card,.ionic-lab .workspace,.ionic-lab aside{background:#101d3d!important;border-color:#2c447e!important;color:#eaf1ff}
+.ionic-lab #reactions button{background:#16264d;border:2px solid #3b5694;color:#eaf1ff;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ionic-lab #reactions button:hover{border-color:#3ddc97}
+.ionic-lab #reactions button[aria-pressed="true"]{background:#12404a;border-color:#3ddc97;color:#fff}
+.ionic-lab #reactions .number{color:#9bd4ff}
+.ionic-lab #phase{background:#0f3a2b;color:#d4ffe9;border-color:#3ddc97}
+.ionic-lab .zsa-btn{background:#16264d;border:2px solid #3b5694;color:#eaf1ff;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ionic-lab .zsa-btn--primary{background:linear-gradient(90deg,#3ddc97,#38bdf8);border-color:#38bdf8;color:#06223a;font-weight:700}
+.ionic-lab .zsa-btn--primary:hover:not(:disabled){background:linear-gradient(90deg,#5ae6aa,#5ccaf8)}
+.ionic-lab .zsa-btn:disabled{opacity:.75}
+.ionic-lab #progress,.ionic-lab .bench-note{color:#cfdcf7}
+.ionic-lab .observation{background:#16264d;border-color:#3b5694;color:#eaf1ff}
+.ionic-lab .observation .eyebrow,.ionic-lab .observation .zsa-eyebrow{color:#8fe8c4}
+.ionic-lab .observation h2,.ionic-lab .observation p{color:#eaf1ff}
+.ionic-lab #chemistry,.ionic-lab #chemistry p,.ionic-lab #chemistry summary{color:#eaf1ff}
+.ionic-lab a{color:#9bd4ff}
+.ionic-lab .zsa-labcheck{background:#fff;color:#132b43}
+.ionic-lab .bench{position:relative}
+.ionic-lab .bench::after{content:attr(data-hint);position:absolute;left:0;right:0;top:34px;text-align:center;color:#9bd4ff;font-size:13px;font-weight:600;pointer-events:none;text-shadow:0 1px 4px #000}
+.ionic-lab .zsa-ni-drop{position:absolute;left:42%;width:23%;top:18%;height:64%;border-radius:18px;border:3px dashed transparent;pointer-events:none;transition:border-color .12s,box-shadow .12s}
+.ionic-lab .zsa-ni-drop.zsa-ni-on{border-color:#6f8fd6;animation:zsa-ni-pulse 1s ease-in-out infinite}
+.ionic-lab .zsa-ni-drop.zsa-ni-hot{border-color:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.3),0 0 28px rgba(61,220,151,.5);animation:none}
+.zsa-ni-ghost{position:fixed;z-index:9999;left:0;top:0;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@keyframes zsa-ni-pulse{50%{border-color:#a9c2ff}}
+@media (prefers-reduced-motion:reduce){.ionic-lab .zsa-ni-drop.zsa-ni-on{animation:none}}
+body:has(.ionic-lab) h1,body:has(.ionic-lab) header h1{color:#fff!important}
+.ionic-lab .bench svg,.ionic-lab .bench{user-select:none;-webkit-user-select:none}
+.ionic-lab svg [data-bottle]{touch-action:none}
+body:has(.ionic-lab) .zsa [data-zsa-header] h1,body:has(.ionic-lab) [data-zsa-header] h1{color:#fff!important}
+.ionic-lab .zsa-labcheck .zsa-btn,.ionic-lab .zsa-labcheck-actions .zsa-btn{background:#fff!important;border:2px solid #4a6a8f!important;color:#132b43!important;box-shadow:none}
+.ionic-lab .zsa-labcheck .zsa-btn--primary{background:#0d6466!important;border-color:#0d6466!important;color:#fff!important}
