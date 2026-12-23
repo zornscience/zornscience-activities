@@ -1,6 +1,8 @@
 # Polyatomic Ion Trainer
 
-Version: 2.2.3
+Version: 2.3.0
+
+Version 2.3.0 gives play and results a dark arena look for teens: glowing progress bar, a flame chip when the quiz streak reaches 2, a pop or shake on each answer (off with reduced motion) and a star rank on the results (Ion Master 90% and up, Fully Charged 70%, Charging Up 40%, First Try). Questions, scoring and Spanish terms are unchanged.
 
 Version 2.2.3 corrects the search description and the landing page card: practice is untimed by default, with an optional 20-second-per-question challenge (there is no five-minute race).
 
