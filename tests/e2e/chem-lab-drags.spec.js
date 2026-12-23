@@ -380,6 +380,24 @@ test.describe("titration-lab: the lever with a finger", () => {
   });
 });
 
+// Stoichiometry Yield Lab: drag the dish onto the glowing station to do the next step; a wrong station does nothing.
+test("stoichiometry-yield-lab: drag the dish onto the glowing station", async ({page}) => {
+  const problems = await load(page, url("stoichiometry-yield-lab"));
+  const display = () => page.locator(".zsa-sy-display").innerText();
+  const before = await display();
+  await page.locator(".zsa-sy-scene").evaluate(e => e.scrollIntoView({block: "center"}));
+  const a = await center(page, ".zsa-sy-dish-body");
+  const wrong = await center(page, '.zsa-sy-station:not(.zsa-sy-station-next)');
+  await drag(page, a, wrong, 0);
+  await page.waitForTimeout(300);
+  expect(await display()).toBe(before);
+  const b = await center(page, ".zsa-sy-station-next");
+  await drag(page, a, b, 0);
+  await page.waitForTimeout(500);
+  expect(await display()).not.toBe(before);
+  expect(problems).toEqual([]);
+});
+
 // Metals Lab: the drawn equipment can be grabbed. Slide the lamp, pull the pestle down, lower the probes, lower the pipette.
 test("metals-lab: grab the lamp, pestle, probes and pipette", async ({page}) => {
   const problems = await load(page, url("metals-lab"));
@@ -423,20 +441,5 @@ test("metals-lab: carry the tube to the waste beaker", async ({page}) => {
   const t = await center(page, "#tube");
   await drag(page, t, {x: t.x + 170, y: t.y}, 0);
   await expect(page.locator("#dispose")).toBeDisabled();
-// Stoichiometry Yield Lab: drag the dish onto the glowing station to do the next step; a wrong station does nothing.
-test("stoichiometry-yield-lab: drag the dish onto the glowing station", async ({page}) => {
-  const problems = await load(page, url("stoichiometry-yield-lab"));
-  const display = () => page.locator(".zsa-sy-display").innerText();
-  const before = await display();
-  await page.locator(".zsa-sy-scene").evaluate(e => e.scrollIntoView({block: "center"}));
-  const a = await center(page, ".zsa-sy-dish-body");
-  const wrong = await center(page, '.zsa-sy-station:not(.zsa-sy-station-next)');
-  await drag(page, a, wrong, 0);
-  await page.waitForTimeout(300);
-  expect(await display()).toBe(before);
-  const b = await center(page, ".zsa-sy-station-next");
-  await drag(page, a, b, 0);
-  await page.waitForTimeout(500);
-  expect(await display()).not.toBe(before);
   expect(problems).toEqual([]);
 });
