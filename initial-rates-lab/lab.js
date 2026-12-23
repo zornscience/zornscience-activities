@@ -519,4 +519,42 @@
   useSeed(pinned === null ? kit.freshSeed() : pinned);
   setBackLink();
   render();
+  // 1.1.1: the Run buttons can be dragged onto the flask; the bubbles speed up with the measured rate.
+  (function () {
+    const stage = root.querySelector(".zsa-ir-stage");
+    if (!stage || !document.addEventListener) return;
+    let drag = null;
+    function over(e) { const r = stage.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+    function end() {
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up);
+      if (drag && drag.ghost) drag.ghost.remove();
+      stage.classList.remove("zsa-ir-hot"); drag = null;
+    }
+    function move(e) {
+      if (!drag) return;
+      if (!drag.ghost && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 8) {
+        drag.ghost = document.createElement("div"); drag.ghost.className = "zsa-ir-ghost"; drag.ghost.textContent = drag.btn.textContent; document.body.appendChild(drag.ghost);
+      }
+      if (!drag.ghost) return;
+      drag.ghost.style.setProperty("--gx", e.clientX + "px"); drag.ghost.style.setProperty("--gy", e.clientY + "px");
+      stage.classList.toggle("zsa-ir-hot", over(e));
+    }
+    function up(e) { const hit = drag && drag.ghost && over(e), btn = drag && drag.btn; end(); if (hit && btn && btn.isConnected !== false) btn.click(); }
+    document.addEventListener("pointerdown", e => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-zsa-key="run1"],[data-zsa-key="run2"]') : null;
+      if (!b || b.disabled || e.button > 0) return;
+      drag = {btn: b, x: e.clientX, y: e.clientY, ghost: null};
+      document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
+    });
+    const flask = root.querySelector("#zsa-ir-flask");
+    function pace() {
+      const n = (c1.ran ? 1 : 0) + c2.trials.length;
+      flask.style.setProperty("--ir-pace", Math.max(0.5, 3.2 - n * 0.55) + "s");
+      stage.classList.toggle("zsa-ir-ran", n > 0);
+      stage.setAttribute("data-hint", t("Drag Run onto the flask"));
+    }
+    const baseRender = render;
+    render = function () { baseRender(); pace(); };
+    render();
+  }());
 }());

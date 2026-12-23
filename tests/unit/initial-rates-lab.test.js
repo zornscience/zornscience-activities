@@ -189,7 +189,7 @@ test("initial rates: Style Kit and lesson terms are used, and the new ones are i
   assert.equal(es["rate = k{term}"], "velocidad = k{term}");
   assert.equal(es["held constant"], "constante");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Initial Rates Lab \(initial-rates-lab 1\.1\.0\)/);
+  assert.match(terms, /## Initial Rates Lab \(initial-rates-lab 1\.1\.1\)/);
   for (const term of ["Laboratorio de velocidades iniciales", "velocidad = k[A]", "Velocidad inicial (M/s)", "constante", "se ajusta", "distinguir",
     "Duplicar solo [A]", "aumentó 4 veces", "elevado al orden", "desaparece de la ley de velocidad", "Despeja k de la ley de velocidad", "Reacciones nuevas"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -213,14 +213,14 @@ test("initial rates: no dashes in the lab's files and the page is wired like the
   const html = read("initial-rates-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "../shared/zsa-offline.js",
     "model.js", "data.js", "lab.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.1.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.1.1"'), asset);
   }
   assert.ok(html.indexOf('src="data.js') < html.indexOf('src="lab.js') && html.indexOf('src="model.js') < html.indexOf('src="lab.js'));
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.0"]);
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.1\.0">/);
-  assert.match(read("initial-rates-lab/README.md"), /^Version: 1\.1\.0$/m);
-  assert.match(read("initial-rates-lab/TESTING.md"), /^Version: 1\.1\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.1"]);
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.1\.1">/);
+  assert.match(read("initial-rates-lab/README.md"), /^Version: 1\.1\.1$/m);
+  assert.match(read("initial-rates-lab/TESTING.md"), /^Version: 1\.1\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.doesNotMatch(html.replace(/<script src="[^"]+" defer><\/script>/g, ""), /<script|\sstyle=|\son[a-z]+="/);
   assert.equal((html.match(/id="zsa-ir-live"/g) || []).length, 1);

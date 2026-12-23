@@ -2,25 +2,25 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.1.0"><title>Initial Rates Lab | ZornScience</title>
+<meta name="zsa-version" content="1.1.1"><title>Initial Rates Lab | ZornScience</title>
 <meta name="description" content="Plan initial-rate trials that tell two rate laws apart, then find reaction orders and the rate constant k with units in this Chemistry virtual lab." data-zsa-es="Planea ensayos de velocidad inicial que distingan dos leyes de velocidad y encuentra los órdenes de reacción y la constante de velocidad k con sus unidades.">
 <link rel="canonical" href="https://activities.zornscience.org/initial-rates-lab/">
 <link rel="alternate" hreflang="en" href="https://activities.zornscience.org/initial-rates-lab/">
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/initial-rates-lab/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/initial-rates-lab/">
-<link rel="icon" href="../favicon.png?v=1.1.0" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.1.0">
-<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.1.0">
-<link rel="stylesheet" href="lab.css?v=1.1.0">
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.1.0">
-<script src="../shared/zsa-embed.js?v=1.1.0" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.1.0" defer></script>
-<script src="data.js?v=1.1.0" defer></script>
-<script src="model.js?v=1.1.0" defer></script>
-<script src="../shared/zsa-labkit.js?v=1.1.0" defer></script>
-<script src="lab.js?v=1.1.0" defer></script>
-<script src="../shared/zsa-header.js?v=1.1.0" defer></script>
-<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.1.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.1.0"></head><body><main class="zsa zsa-ir" data-zsa-activity="initial-rates-lab">
+<link rel="icon" href="../favicon.png?v=1.1.1" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.1.1">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.1.1">
+<link rel="stylesheet" href="lab.css?v=1.1.1">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.1.1">
+<script src="../shared/zsa-embed.js?v=1.1.1" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.1.1" defer></script>
+<script src="data.js?v=1.1.1" defer></script>
+<script src="model.js?v=1.1.1" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.1.1" defer></script>
+<script src="lab.js?v=1.1.1" defer></script>
+<script src="../shared/zsa-header.js?v=1.1.1" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.1.1" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.1.1"></head><body><main class="zsa zsa-ir" data-zsa-activity="initial-rates-lab">
 <header data-zsa-header>
 <div data-zsa-header-row>
 <div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Initial Rates Lab</h1></div>
@@ -48,6 +48,15 @@
 <noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
 <a class="zsa-back" id="zsa-ir-back" data-zsa-chrome href="https://zornscience.org/science/ap-chemistry/unit-5-kinetics/5-2-introduction-to-rate-law/">Back to the lesson</a>
 <div class="zsa-ir-runbar" id="zsa-ir-runbar"></div>
+<div class="zsa-ir-stage" aria-hidden="true"><svg id="zsa-ir-flask" viewBox="0 0 520 200" focusable="false">
+<defs><linearGradient id="zsa-ir-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+<g class="zsa-ir-bottle zsa-ir-a"><rect x="30" y="40" width="60" height="110" rx="14"/><rect x="48" y="22" width="24" height="22" rx="5"/><rect x="38" y="82" width="44" height="60" rx="8" class="zsa-ir-fill-a"/><text x="60" y="118" text-anchor="middle">A</text></g>
+<g class="zsa-ir-bottle zsa-ir-b"><rect x="430" y="40" width="60" height="110" rx="14"/><rect x="448" y="22" width="24" height="22" rx="5"/><rect x="438" y="82" width="44" height="60" rx="8" class="zsa-ir-fill-b"/><text x="460" y="118" text-anchor="middle">B</text></g>
+<path class="zsa-ir-stream zsa-ir-sa" d="M92 70 C140 60 190 70 230 110"/><path class="zsa-ir-stream zsa-ir-sb" d="M428 70 C380 60 330 70 290 110"/>
+<g class="zsa-ir-flask"><path class="zsa-ir-glass" d="M230 30 H290 V90 L350 178 Q356 190 342 190 H178 Q164 190 170 178 L230 90 Z"/>
+<path class="zsa-ir-liquid" d="M214 118 H306 L346 178 Q350 186 340 186 H180 Q170 186 174 178 Z" fill="url(#zsa-ir-liq)"/>
+<circle class="zsa-ir-bub b1" cx="230" cy="170" r="5"/><circle class="zsa-ir-bub b2" cx="262" cy="176" r="4"/><circle class="zsa-ir-bub b3" cx="290" cy="170" r="6"/><circle class="zsa-ir-bub b4" cx="250" cy="166" r="3"/><circle class="zsa-ir-bub b5" cx="278" cy="178" r="4"/></g>
+</svg></div>
 <nav class="zsa-ir-tracknav" aria-label="Lab progress"><ol class="zsa-ir-track" id="zsa-ir-track"></ol></nav>
 <div class="zsa-ir-layout">
 <section class="zsa-ir-bench" id="zsa-ir-bench" aria-labelledby="zsa-ir-bench-title"></section>

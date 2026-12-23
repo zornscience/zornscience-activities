@@ -124,6 +124,7 @@
     "Trial 3 starting concentrations": "Concentraciones iniciales del ensayo 3",
     "If Law 1, {law}, is right, the rate of trial 3 is:": "Si la ley 1, {law}, es correcta, la velocidad del ensayo 3 es:",
     "If Law 2, {law}, is right, the rate of trial 3 is:": "Si la ley 2, {law}, es correcta, la velocidad del ensayo 3 es:",
+    "Drag Run onto the flask": "Arrastra Hacer el ensayo al matraz",
     "Check my plan": "Comprobar mi plan",
     "Pick a plan and both predictions.": "Elige un plan y las dos predicciones.",
     "Good plan. It changes [{x}] only and holds [{y}] constant, so the two laws predict different rates.":
