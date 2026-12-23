@@ -55,3 +55,4 @@ body:has(.ionic-lab) h1,body:has(.ionic-lab) header h1{color:#fff!important}
 body:has(.ionic-lab) .zsa [data-zsa-header] h1,body:has(.ionic-lab) [data-zsa-header] h1{color:#fff!important}
 .ionic-lab .zsa-labcheck .zsa-btn,.ionic-lab .zsa-labcheck-actions .zsa-btn{background:#fff!important;border:2px solid #4a6a8f!important;color:#132b43!important;box-shadow:none}
 .ionic-lab .zsa-labcheck .zsa-btn--primary{background:#0d6466!important;border-color:#0d6466!important;color:#fff!important}
+@media (pointer:coarse){.ionic-lab #apparatus,.ionic-lab #mix{touch-action:none}}

@@ -185,3 +185,4 @@ body:has(.zsa-bl){background:#0b1430}
 .zsa-bl-instrument{--zsa-navy:#132b43;--zsa-slate:#40546b}
 .zsa-bl-layout>*>.zsa-card{border:0;box-shadow:none;background:transparent}
 .zsa-bl-unknown-row th,.zsa-bl-unknown-row td{background:#3a2a1a;color:#ffe2c8}
+.zsa-bl #zsa-bl-zero,.zsa-bl #zsa-bl-standard,.zsa-bl #zsa-bl-unknown{touch-action:none}

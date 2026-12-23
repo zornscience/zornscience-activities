@@ -554,15 +554,19 @@
     }
     var drag = null;
     function inside(el, ev) { var r = el.getBoundingClientRect(); return ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom; }
+    var edgeY=0,edgeRaf=0;
+    function edgeStep(){edgeRaf=0;if(!edgeY)return;window.scrollBy(0,edgeY);edgeRaf=requestAnimationFrame(edgeStep);}
+    // While a drag is near the top or bottom of the screen the page scrolls, so a far-away target can be reached on a phone.
+    function edgeScroll(y){if(y===null){edgeY=0;return;}edgeY=y<80?-18:(y>window.innerHeight-80?18:0);if(edgeY&&!edgeRaf)edgeRaf=requestAnimationFrame(edgeStep);}
     function move(ev) {
       if (!drag) return; if (!drag.moved && Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 8) return;
       drag.moved = true;
       if (!drag.ghost) { var g = document.createElement("div"); g.className = "zsa-bl-ghost"; g.textContent = drag.b.textContent; document.body.appendChild(g); drag.ghost = g; drag.zone.classList.add("zsa-bl-drop"); }
       drag.ghost.style.setProperty("--gx", ev.clientX + "px"); drag.ghost.style.setProperty("--gy", ev.clientY + "px");
-      drag.zone.classList.toggle("zsa-bl-hot", inside(drag.zone, ev));
+      drag.zone.classList.toggle("zsa-bl-hot", inside(drag.zone, ev)); edgeScroll(ev.clientY);
     }
     function up(ev) {
-      var d = drag; drag = null;
+      var d = drag; drag = null; edgeScroll(null);
       document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
       if (!d || !d.moved) return; if (d.ghost) d.ghost.remove(); d.zone.classList.remove("zsa-bl-drop", "zsa-bl-hot");
       if (ev.type === "pointerup" && inside(d.zone, ev) && !d.b.disabled) d.b.click();

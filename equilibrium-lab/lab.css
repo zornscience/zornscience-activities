@@ -144,3 +144,4 @@ body:has(.thermo:not(.clock)){background:#0b1430}
 .thermo:not(.clock) .zsa-labcheck,.thermo:not(.clock) .zsa-labcheck *:not(.zsa-btn){color:#132b43!important}.thermo:not(.clock) .zsa-labcheck .zsa-btn:not(.zsa-btn--primary){background:#fff!important;color:#274864!important;border:1px solid #c9d7e5;box-shadow:none}
 .thermo:not(.clock) details>p,.thermo:not(.clock) details>summary{color:#132b43!important}.thermo:not(.clock) #EQLC-code,.thermo:not(.clock) #EQLC-code *{color:#132b43!important}
 .thermo:not(.clock) .zsa-labcheck input,.thermo:not(.clock) .zsa-labcheck textarea,.thermo:not(.clock) input.zsa-labcheck-code{background:#fff!important;color:#132b43!important;border:1px solid #b9c8d8!important}
+.thermo:not(.clock) #add,.thermo:not(.clock) #remove,.thermo:not(.clock) #ion-add{touch-action:none}
