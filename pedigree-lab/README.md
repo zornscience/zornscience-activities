@@ -1,6 +1,8 @@
 # Pedigree Detective
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Grade 9 Biology and Honors Biology virtual lab for Biology 10.7 Pedigrees: "How can a family tree show how a trait is inherited?" (NGSS HS-LS3-3). Each case is a new family tree of 8 to 14 members in three generations with one made-up trait. Students find the pattern of inheritance from the evidence, work out genotypes, predict the next child and build a claim, evidence and reasoning from word banks. English and Mexican Spanish. No completion code or lab check, no login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 

@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.3.1
+Version: 1.3.2
+
+Version 1.3.2: Copied and downloaded numbers have 6 significant digits, where they had up to 17.
 
 Version 1.3.1 labels the energy diagram's x axis "Camino de reacción" in Spanish, the Style Kit glossary term, instead of "Trayectoria de la reacción". Nothing else changed.
 

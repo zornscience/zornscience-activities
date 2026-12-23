@@ -1,5 +1,7 @@
 # Snell’s Law & Refraction
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 ## Lab check (1.2.0)
 

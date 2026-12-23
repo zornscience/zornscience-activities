@@ -10,6 +10,8 @@
   root.dispatchEvent(new CustomEvent("zsa:request-engine", {detail: {receive: function (value) { zsa = value; }}}));
   root.dispatchEvent(new CustomEvent("zsa:request-track", {detail: {receive: function (value) { track = value; }}}));
   if (!data || !zsa || !track) return;
+  // Explore (explore.js) works from the same data, engine helpers and drawing helpers; each is handed out only once.
+  root.addEventListener("zsa:request-trends", function (event) { event.detail.receive({data: data, zsa: zsa, track: track}); }, {once: true});
   var ui = data.ui, node = zsa.node, els = data.elements, words = ui.visual, svg = track.svg;
   var byId = {};
   data.items.forEach(function (q) { byId[q.id] = q; });
@@ -85,6 +87,14 @@
   var MAX = {radius: 220, en: 4, ie: 2400};
   var view = null; // {q, stage, cards, pill, shown}: the question on screen and the steps its drawings show
   var lastRight = -1;
+  // The streak: steps in a row that were right on the first try. A miss or Show me starts it over.
+  var streak = 0, missedStep = false, streakEl = null;
+  function drawStreak() {
+    if (!streakEl) return;
+    var count = node("span", "", String(streak)); count.setAttribute("aria-hidden", "true");
+    streakEl.replaceChildren(count, node("span", "zsa-sr-only", zsa.fill(words.streak, {n: String(streak)}).join("")));
+    if (streak) track.replay(streakEl, "is-up");
+  }
 
   function card(e) {
     var box = node("div", "zsa-ptr-card");
@@ -198,7 +208,8 @@
     var caption = node("p", "zsa-ptr-caption", plain(ui.caption, q));
     caption.id = "zsa-ptr-caption";
     progressTrack.load();
-    strip.appendChild(heading); strip.appendChild(caption); strip.appendChild(progressTrack.node);
+    streakEl = node("p", "zsa-ptr-streak"); missedStep = false; drawStreak();
+    strip.appendChild(heading); strip.appendChild(caption); strip.appendChild(streakEl); strip.appendChild(progressTrack.node);
     var stage = node("div", "zsa-stage zsa-ptr-stage"); stage.setAttribute("role", "img");
     var row = node("div", "zsa-ptr-cards"); row.setAttribute("aria-hidden", "true");
     var cards = [card(x.a), card(x.b)];
@@ -215,7 +226,10 @@
   function marks(entry, done) {
     if (view && view.q === entry.item && done !== view.shown) {
       var grew = done > view.shown;
-      if (grew && lastRight !== done - 1) progressTrack.miss();
+      if (grew) {
+        if (lastRight !== done - 1) { progressTrack.miss(); streak = 0; } else if (!missedStep) streak++;
+        missedStep = false; drawStreak();
+      }
       drawView(done, grew && !track.reduced() ? done : 0);
       if (grew && lastRight === done - 1) track.replay(view.stage, "is-cheer");
       // The engine draws the table right after this; the observer below then draws the overlay on it.
@@ -260,7 +274,7 @@
       var result = classify(entry, s, picks);
       if (!result) lastRight = s;
       else {
-        progressTrack.miss();
+        progressTrack.miss(); missedStep = true; streak = 0; drawStreak();
         if (view) track.replay(view.stage, "is-nudge");
         track.later(function () { track.replay(root.querySelector("#zsa-ptr-work .zsa-feedback--wrong"), "is-again"); });
       }
@@ -283,7 +297,7 @@
   ui.practice.forEach(function (p) { if (p[0] === "mixed") return; var o = node("option", "", p[1]); o.value = p[0]; select.appendChild(o); });
   function trendStart(prop) { return zsa.shuffle(trendRound(prop, 6)).map(function (q) { return {item: q}; }); }
   // A round of one trend is not a full mixed round, so it gives no completion code (the engine gives one only to "mixed").
-  root.querySelector("#zsa-ptr-new").addEventListener("click", function () { activity.start(mixed(), "mixed"); });
+  root.querySelector("#zsa-ptr-new").addEventListener("click", function () { streak = 0; activity.start(mixed(), "mixed"); });
   root.querySelector("#zsa-ptr-pick").addEventListener("click", function () { activity.start(trendStart(select.value), "trend"); });
 
   // Links from a lesson: ?trend=radius (or en, ie) starts a round of one trend; ?q=<question id> one question.

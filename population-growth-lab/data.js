@@ -139,7 +139,7 @@
     "Grow the duckweed for at least 2 days to plot new fronds per day.":
       "Haz crecer la lenteja de agua al menos 2 días para graficar las frondas nuevas por día.",
     "New fronds per day rise in a straight line with the number of fronds. The dashed line through 0 has a slope of about {r} per day.":
-      "Las frondas nuevas por día suben en línea recta con el número de frondas. La línea punteada que pasa por 0 tiene una pendiente de unos {r} por día.",
+      "Las frondas nuevas por día suben en línea recta con el número de frondas. La línea discontinua que pasa por 0 tiene una pendiente de unos {r} por día.",
     "New fronds per day": "Frondas nuevas por día",
     "Two flasks of broth on a shaker, 1% sugar and 2% sugar, each with {n} million yeast cells per mL. A microscope shows a drop on a hemocytometer.":
       "Dos matraces con caldo en un agitador, con 1% y 2% de azúcar, cada uno con {n} millones de células de levadura por mL. Un microscopio muestra una gota en un hemocitómetro.",

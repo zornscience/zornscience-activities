@@ -120,7 +120,7 @@
       "Close instructions": "Cerrar instrucciones",
       "Choose W, G, O or M. Add three drops into one spot in its box.": "Elige W, G, O o M. Agrega tres gotas en el mismo punto de su casilla.",
       "Move the ruler so its zero mark lines up with the left edge. Read the right edge in mm. Use Read edges to hear or see both readings.": "Mueve la regla hasta alinear el cero con el borde izquierdo. Lee el borde derecho en mm. Usa Leer los bordes para escuchar o ver las dos lecturas.",
-      "Read the height on the upright ruler in the eye-level view. The dashed line marks the top of the puddle.": "Lee la altura en la regla vertical de la vista lateral. La línea punteada marca la parte más alta del charco.",
+      "Read the height on the upright ruler in the eye-level view. The dashed line marks the top of the puddle.": "Lee la altura en la regla vertical de la vista lateral. La línea discontinua marca la parte más alta del charco.",
       "Share this activity": "Compartir esta actividad",
       "Close share options": "Cerrar opciones para compartir",
       "Each link opens a fresh lab bench.": "Cada enlace abre un laboratorio nuevo.",

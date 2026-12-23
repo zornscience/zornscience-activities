@@ -9,7 +9,7 @@ const data = require("../../faraday-lab/data.js");
 const lc = require("../../faraday-lab/labcheck.js");
 const common = require("../support/first-group-labcheck.js");
 const lab = fs.readFileSync("faraday-lab/lab.js", "utf8");
-const o = {slug: "faraday-lab", prefix: "FLC", id: 19, name: "Faraday’s Law: Magnet Drop", version: "1.3.0",
+const o = {slug: "faraday-lab", prefix: "FLC", id: 19, name: "Faraday’s Law: Magnet Drop", version: "1.3.1",
   example: "FLC-0378-SG02-2MRS-K9V", mount: "zsa-fl-labcheck", data, words: lc.words,
   ids: ["plastic", "copper", "slot", "strong", "poles"], resolve: (q, text) => lc.resolve(q, F, text)};
 const labels = id => Object.fromEntries(lc.resolve(data.check.questions.find(q => q.id === id), F, s => s).choices.map(c => [c[0], c[1]]));

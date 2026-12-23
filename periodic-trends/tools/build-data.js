@@ -116,9 +116,29 @@ var ui = {
   practice: [["mixed", "All three trends"], ["radius", "Atomic radius only"], ["en", "Electronegativity only"], ["ie", "First ionization energy only"]],
   // The comparison cards and their picture label (trends.js).
   visual: {
-    vs: "vs", place: "Group {group} · Period {period}", placeUnknown: "Group ? · Period ?", trend: "{Label} {direction} {where}",
+    vs: "vs", streak: "Streak: {n}", place: "Group {group} · Period {period}", placeUnknown: "Group ? · Period ?", trend: "{Label} {direction} {where}",
     winner: "{Winner} has the {higher} {label}", scale: "Circles drawn to scale by atomic radius", said: "Comparison of {nameA} and {nameB}.",
     card: "{name} ({symbol}), atomic number {z}", cardPlace: "group {group}, period {period}", cardValue: "{label} {value}"
+  },
+  // Explore (explore.js): the board, the row and column sweeps and the two atoms side by side.
+  explore: {
+    key: {radius: "Bigger ball, bigger atom.", en: "Taller column, stronger pull on shared electrons.", ie: "Taller column, harder to remove an electron."},
+    board: "Periodic table of atoms, showing {label}",
+    picture: "{name}. Protons: {z}. Energy levels: {levels}. Outer electrons: {outer}.",
+    protons: "{n} protons", levels: "{n} energy levels", noValue: "no value",
+    noble: "No electronegativity value to compare",
+    nobleWhy: "Noble gases rarely form bonds, so most of them have no electronegativity value.",
+    tie: "Both have the same {label}",
+    surprise: "Surprise! This pair does not follow the trend. The trend is the big pattern, and a few pairs break it.",
+    diagonal: "These two are in different rows and columns. Pick two in the same row or column to see one trend at a time.",
+    because: {
+      radius: {period: "Both have {n} energy levels. {Last} has more protons, so it pulls its electrons closer.",
+        group: "{Last} has more energy levels, so its outer electrons are farther from the nucleus."},
+      en: {period: "Both have {n} energy levels. {Last} has more protons, so it pulls harder on shared electrons.",
+        group: "{Last} has more energy levels. Shared electrons are farther from its nucleus, so it pulls on them less."},
+      ie: {period: "Both have {n} energy levels. {Last} has more protons, so it holds its electrons tighter.",
+        group: "{Last} has more energy levels. Its outer electrons are farther from the nucleus, so one is easier to remove."}
+    }
   }
 };
 

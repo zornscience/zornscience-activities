@@ -14,7 +14,7 @@ function graph(id,rows,keys,labels){
  let lo=id==='cal-graph'?Math.floor(Math.min(...vals,22)-1):0,hi=id==='cal-graph'?Math.ceil(Math.max(...vals,23)+1):Math.max(.3,...vals)*1.15;
  const x=v=>L+v/maxX*(W-L-R),y=v=>H-B-(v-lo)/(hi-lo)*(H-T-B);
  let out='';for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,yy=y(v);out+='<path d="M'+L+' '+yy+'H'+(W-R)+'" stroke="#e2e8f0"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="12" fill="#334155">'+v.toFixed(2)+'</text>';}
- for(let i=0;i<=4;i++){let v=maxX*i/4;out+='<text x="'+x(v)+'" y="238" text-anchor="middle" font-size="12" fill="#334155">'+v.toFixed(0)+'</text>';}
+ for(let i=0;i<=4;i++){let v=maxX*i/4;out+='<text x="'+x(v)+'" y="238" text-anchor="middle" font-size="12" fill="#334155">'+Math.round(v*100)/100+'</text>';}
  keys.forEach((k,i)=>{out+='<path fill="none" stroke="'+(i?'#964a20':'#1d4ed8')+'" stroke-width="3" '+(i?'stroke-dasharray="8 4"':'')+' d="'+rows.map((r,j)=>(j?'L':'M')+x(r[0]).toFixed(2)+' '+y(r[k]).toFixed(2)).join(' ')+'"/>';});
  put(svg,'<title>'+labels+'</title>'+out+'<text x="350" y="274" text-anchor="middle" font-size="12" fill="#334155">'+t('Simulated time (s)')+'</text>');
 }
@@ -112,7 +112,7 @@ $('check-answer').onclick=()=>{
  else{$('answer-feedback').textContent=t(mix?'Use the cold water’s mass, 4.184 and the cold water’s own ΔT (final − initial). Do not add the two masses.':metal?'Use the water mass and 4.184 to find qwater, then divide by mmetal × (Tmetal,initial − Tfinal). Keep extra digits until the last step.':'Use qsolution = total solution mass × 4.184 × ΔT. Divide −q by the smaller number of moles of HCl or NaOH, then convert J to kJ.');}
 };
 $('clear-trials').onclick=()=>{trials=[];compareTrials();};
-$('csv').onclick=()=>{let rows=ch;if(!rows.length){$('cal-error').textContent=t('Run an experiment before downloading data.');return;}let text=t('time_s,temperature_C')+'\n'+rows.map(r=>r.join(',')).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='calorimetry-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('csv').onclick=()=>{let rows=ch;if(!rows.length){$('cal-error').textContent=t('Run an experiment before downloading data.');return;}let text=t('time_s,temperature_C')+'\n'+rows.map(r=>r.map(v=>Number(v.toFixed(3))).join(',')).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='calorimetry-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('print').onclick=()=>window.print();
 // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the lab's model, a setup that only sets the controls,
 // and the two number formats on the screen. s = {experiment: "metal" | "acid", metal: the Metal option value ("0.385"

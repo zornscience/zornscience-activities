@@ -1,6 +1,8 @@
 # Genetics Lab: Crossing Fruit Flies
 
-Version: 1.1.1
+Version: 1.1.2
+
+Version 1.1.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Standalone Grade 9 Biology lab. Students breed virtual fruit flies (Drosophila melanogaster) to follow two traits, build Punnett squares, compare predicted ratios with seeded offspring counts at growing sample sizes, and use test crosses to infer hidden genotypes. Plain HTML, CSS and classic deferred scripts in strict IIFEs. No build step, no runtime dependencies, no network calls, no storage, no completion code. Licensed CC BY-NC-SA 4.0.
 

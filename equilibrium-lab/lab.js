@@ -43,7 +43,7 @@ function graph(id,rows,keys,labels){
  GR.yHi=hi;
  text(GR.title,labels);
  GR.grid.forEach((g,i)=>{const v=lo+(hi-lo)*i/4,yy=y(v);attr(g[0],'d','M'+L+' '+yy+'H'+(W-R));attr(g[1],'x',L-8);attr(g[1],'y',yy+4);text(g[1],v.toFixed(2));});
- GR.ticks.forEach((n,i)=>{const v=maxX*i/4;attr(n,'x',x(v));text(n,v.toFixed(0));});
+ GR.ticks.forEach((n,i)=>{const v=maxX*i/4;attr(n,'x',x(v));text(n,String(Math.round(v*100)/100));});
  while(GR.marks.length>marks.length)GR.marks.pop().remove();
  while(GR.marks.length<marks.length)GR.marks.push(make('path',{stroke:'#94a3b8','stroke-dasharray':'3 4'},svg,GR.lines[0]));
  marks.forEach((m,i)=>attr(GR.marks[i],'d','M'+x(m)+' 20V218'));
@@ -91,7 +91,7 @@ $('temp').oninput=()=>{let t=+$('temp').value,up=t>e.t;if(t===e.t)return;e.t=t;d
 $('volume').oninput=()=>{let v=+$('volume').value,compress=v<e.v;if(v===e.v)return;e.v=v;disturb(compress?'Compression instantly raises both concentrations. The reaction then shifts left toward fewer gas molecules. Kc stays constant.':'Expansion instantly lowers both concentrations. The reaction then shifts right toward more gas molecules. Kc stays constant.');};
 function substance(sign){let key=$('species').value,before=e[key];e[key]=Math.max(0,e[key]+sign*DOSE);if(before===e[key])return;let right=(key==='a')===(sign>0);disturb(sign>0?(right?'Added {amount} mol {species}. The reaction shifts right toward products. Kc stays constant.':'Added {amount} mol {species}. The reaction shifts left toward reactants. Kc stays constant.'):(right?'Removed {amount} mol {species}. The reaction shifts right toward products. Kc stays constant.':'Removed {amount} mol {species}. The reaction shifts left toward reactants. Kc stays constant.'),{amount:(Math.abs(e[key]-before)).toFixed(2),species:key==='a'?'N₂O₄':'NO₂'});}
 $('add').onclick=()=>substance(1);$('remove').onclick=()=>substance(-1);$('reset-eq').onclick=()=>{if(system==='gas')resetEq();else ions.reset();};$('pause').onclick=()=>{playing=!playing;document.querySelector('.thermo').classList.toggle('is-paused',!playing);$('pause').textContent=t(playing?'Pause':'Resume');};
-$('csv').onclick=()=>{let rows=eh;let text=system==='ions'?ions.csv():t('time_s,N2O4_M,NO2_M,temperature_K,volume_L,Kc,Qc,forward_rate_M_per_sim_s,reverse_rate_M_per_sim_s')+'\n'+rows.map(r=>r.join(',')).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download=system==='ions'?'equilibrium-lab-ions.csv':'equilibrium-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('csv').onclick=()=>{let rows=eh;let text=system==='ions'?ions.csv():t('time_s,N2O4_M,NO2_M,temperature_K,volume_L,Kc,Qc,forward_rate_M_per_sim_s,reverse_rate_M_per_sim_s')+'\n'+rows.map(r=>r.map(v=>Number(v.toPrecision(6))).join(',')).join('\n');let url=URL.createObjectURL(new Blob([text],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download=system==='ions'?'equilibrium-lab-ions.csv':'equilibrium-lab.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('print').onclick=()=>window.print();
 // quiet: the clock's tick while the reactor and the graph are out of view; the drawing waits until one is back.
 function tick(dt,quiet){e={...M.advance(e,dt),time:e.time+dt};record();if(quiet)stale=true;else renderEq();if(eh.length>=3600){playing=false;$('pause').textContent=t('Resume');$('explanation').textContent=t('This run has reached its recording limit. Reset experiment to start a new graph.');}}
