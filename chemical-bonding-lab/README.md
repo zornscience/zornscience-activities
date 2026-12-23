@@ -1,6 +1,8 @@
 # Chemical Bonding Lab
 
-Version: 1.3.4
+Version: 1.3.5
+
+Version 1.3.5 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 
 Version 1.3.4 lets you drag the glowing step button onto the glowing equipment it belongs to at the water, cyclohexane and melting stations (the button still works on its own). The tests, the answers and the Lab check are unchanged.
 

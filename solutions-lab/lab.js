@@ -241,16 +241,20 @@
       "add-one":"beaker","add-ten":"beaker",heat:"beaker",cool:"beaker",seed:"beaker"};
     var drag=null;
     function inside(el,e){var r=el.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;}
+    var edgeY=0,edgeRaf=0;
+    function edgeStep(){edgeRaf=0;if(!edgeY)return;window.scrollBy(0,edgeY);edgeRaf=requestAnimationFrame(edgeStep);}
+    // While a drag is near the top or bottom of the screen the page scrolls, so a far-away target can be reached on a phone.
+    function edgeScroll(y){if(y===null){edgeY=0;return;}edgeY=y<80?-18:(y>window.innerHeight-80?18:0);if(edgeY&&!edgeRaf)edgeRaf=requestAnimationFrame(edgeStep);}
     function move(e){
       if(!drag)return;
       if(!drag.moved&&Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)<8)return;
       drag.moved=true;
       if(!drag.ghost){var g=document.createElement("div");g.className="zsa-sl-ghost";g.textContent=drag.b.textContent;document.body.appendChild(g);drag.ghost=g;drag.zone.classList.add("zsa-sl-drop");}
       drag.ghost.style.setProperty("--gx",e.clientX+"px");drag.ghost.style.setProperty("--gy",e.clientY+"px");
-      drag.zone.classList.toggle("zsa-sl-hot",inside(drag.zone,e));
+      drag.zone.classList.toggle("zsa-sl-hot",inside(drag.zone,e));edgeScroll(e.clientY);
     }
     function up(e){
-      var d=drag;drag=null;
+      var d=drag;drag=null;edgeScroll(null);
       document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
       if(!d||!d.moved)return;
       if(d.ghost)d.ghost.remove();d.zone.classList.remove("zsa-sl-drop","zsa-sl-hot");

@@ -1,5 +1,7 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 
 Version 1.2.2 puts the lab on the dark glowing stage. You can turn the wavelength knob by dragging it, and drag the blank, standard and unknown buttons into the spectrophotometer; the slider and buttons still work, and the model, the questions and the Lab check are unchanged.
 

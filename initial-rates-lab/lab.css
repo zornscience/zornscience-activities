@@ -166,7 +166,7 @@ body:has(.zsa-ir) {background:#eef2f5;}
 @keyframes zsa-ir-rise {0% {transform:translateY(0); opacity:0;} 15% {opacity:.9;} 100% {transform:translateY(-70px); opacity:0;}}
 @keyframes zsa-ir-flow {to {stroke-dashoffset:-36;}}
 .zsa-ir-ghost {font:700 16px system-ui,sans-serif; position:fixed; z-index:9999; left:0; top:0; pointer-events:none; transform:translate(calc(var(--gx,0px) - 50%), calc(var(--gy,0px) - 50%)); padding:10px 16px; border-radius:14px; background:linear-gradient(90deg,#3ddc97,#38bdf8); color:#06223a; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,.5);}
-.zsa-ir [data-zsa-key="run1"], .zsa-ir [data-zsa-key="run2"] {cursor:grab; touch-action:pan-y;}
+.zsa-ir [data-zsa-key="run1"], .zsa-ir [data-zsa-key="run2"] {cursor:grab; touch-action:none;}
 @media (prefers-reduced-motion:reduce) {.zsa-ir-bub, .zsa-ir-ran .zsa-ir-stream {animation:none;}}
 @media (max-width:480px) {.zsa-ir-stage svg {max-height:130px;}}
 .zsa-ir h1, .zsa-ir .zsa-header h1, .zsa-ir-title {color:#fff!important;}

@@ -127,6 +127,10 @@
     var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; p = p.matrixTransform(svg.getScreenCTM().inverse());
     return p.x > t[0] && p.x < t[0] + t[2] && p.y > t[1] && p.y < t[1] + t[3];
   }
+  var edgeY=0,edgeRaf=0;
+  function edgeStep(){edgeRaf=0;if(!edgeY)return;window.scrollBy(0,edgeY);edgeRaf=requestAnimationFrame(edgeStep);}
+  // While a drag is near the top or bottom of the screen the page scrolls, so a far-away target can be reached on a phone.
+  function edgeScroll(y){if(y===null){edgeY=0;return;}edgeY=y<80?-18:(y>window.innerHeight-80?18:0);if(edgeY&&!edgeRaf)edgeRaf=requestAnimationFrame(edgeStep);}
   function dragify(b) {
     b.addEventListener("pointerdown", function (e) {
       if (e.button > 0 || b.disabled || !targetFor()) return;
@@ -139,10 +143,10 @@
       dragging.moved = true;
       if (!dragging.ghost) { var g = document.createElement("div"); g.className = "step-ghost"; g.textContent = b.textContent; document.body.appendChild(g); dragging.ghost = g; }
       dragging.ghost.style.setProperty("--gx", e.clientX + "px"); dragging.ghost.style.setProperty("--gy", e.clientY + "px");
-      var r = $("target-ring"); if (r && r.classList) r.classList.toggle("hot", overTarget(e));
+      var r = $("target-ring"); if (r && r.classList) r.classList.toggle("hot", overTarget(e)); edgeScroll(e.clientY);
     });
     function finish(e, cancelled) {
-      var d = dragging; dragging = null; if (!d) return;
+      var d = dragging; dragging = null; edgeScroll(null); if (!d) return;
       var r = $("target-ring"); if (r && r.classList) r.classList.remove("hot");
       if (d.ghost) d.ghost.remove();
       if (!d.moved) return;

@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 
 Version 1.2.3 puts the whole lab on the dark glowing stage and lets you drag a step button (tare, add solute, transfer, add water, heat, cool, seed) onto the glowing balance, flask or beaker it acts on. The buttons and keyboard work as before; the model, the questions and the Lab check are unchanged.
 

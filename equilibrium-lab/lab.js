@@ -95,13 +95,17 @@ function renderEq(){
  svg.onkeydown=ev=>{const d=ev.key==='ArrowRight'||ev.key==='ArrowUp'?.1:ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-.1:0;if(!d)return;ev.preventDefault();setVolume(+$('volume').value+d);};
  const TARGET={add:'vessel',remove:'vessel','ion-add':'ion-view'};let drag=null;
  const inside=(el,ev)=>{const r=el.getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom;};
+ var edgeY=0,edgeRaf=0;
+ function edgeStep(){edgeRaf=0;if(!edgeY)return;window.scrollBy(0,edgeY);edgeRaf=requestAnimationFrame(edgeStep);}
+ // While a drag is near the top or bottom of the screen the page scrolls, so a far-away target can be reached on a phone.
+ function edgeScroll(y){if(y===null){edgeY=0;return;}edgeY=y<80?-18:(y>window.innerHeight-80?18:0);if(edgeY&&!edgeRaf)edgeRaf=requestAnimationFrame(edgeStep);}
  function move(ev){
   if(!drag)return;if(!drag.moved&&Math.abs(ev.clientX-drag.x)+Math.abs(ev.clientY-drag.y)<8)return;drag.moved=true;
   if(!drag.ghost){const g=document.createElement('div');g.className='eq-ghost';g.textContent=drag.b.textContent;document.body.appendChild(g);drag.ghost=g;drag.zone.classList.add('eq-drop');}
-  drag.ghost.style.setProperty('--gx',ev.clientX+'px');drag.ghost.style.setProperty('--gy',ev.clientY+'px');drag.zone.classList.toggle('eq-hot',inside(drag.zone,ev));
+  drag.ghost.style.setProperty('--gx',ev.clientX+'px');drag.ghost.style.setProperty('--gy',ev.clientY+'px');drag.zone.classList.toggle('eq-hot',inside(drag.zone,ev));edgeScroll(ev.clientY);
  }
  function up(ev){
-  const d=drag;drag=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+  const d=drag;drag=null;edgeScroll(null);document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
   if(!d||!d.moved)return;if(d.ghost)d.ghost.remove();d.zone.classList.remove('eq-drop','eq-hot');
   if(ev.type==='pointerup'&&inside(d.zone,ev)&&!d.b.disabled)d.b.click();
  }
