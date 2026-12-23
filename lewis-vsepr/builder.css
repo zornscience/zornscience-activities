@@ -230,3 +230,15 @@
   .zsa-lv-ref .zsa-table td {height:21px;}
 }
 @media(max-width:359px) {.zsa-step {padding:4px 8px 10px;}.zsa-lv-rowlabel {flex-basis:44px;}}
+
+/* 1.2.5 teen look: dark molecule strip with glowing progress, chunkier answer buttons (tablet and up, so phone steps still fit). */
+.zsa-lv-strip {--zsa-track-accent:#3ddc97;--zsa-track-current:#8fd0ff;--zsa-track-breathe:#2c447e;--zsa-track-empty:#2c447e;background:radial-gradient(120% 140% at 0% 0%,#1d3a7a 0%,#0d1733 75%);border:1px solid #2c447e;border-radius:12px;padding:4px 10px;color:#eaf1ff;box-shadow:0 10px 28px rgba(10,17,40,.28);}
+.zsa-lv .zsa-lv-strip .zsa-lv-title {color:#fff;text-shadow:0 0 18px rgba(56,189,248,.45);}
+.zsa-lv-strip .zsa-lv-strip-line span:not(.zsa-lv-formula) {color:#c9d8f7;}
+.zsa-lv-strip .zsa-progress {color:#8fd0ff;}
+@media (min-width:700px) {
+  .zsa-lv-strip {padding:14px 16px;}
+  .zsa-lv .zsa-lv-strip .zsa-lv-title {font-size:1.9rem;}
+  .zsa-lv .zsa-lv-strip .zsa-track-pip, .zsa-lv .zsa-lv-strip .zsa-track-step {height:8px;border-radius:99px;}
+  .zsa-lv .zsa-work .zsa-choice {border-width:2px;border-radius:14px;box-shadow:0 4px 0 rgba(11,42,91,.14);}
+}

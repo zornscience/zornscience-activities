@@ -1,5 +1,7 @@
 # Lewis Structure and VSEPR Builder
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5 gives the molecule strip a dark look with a glowing progress track and makes answer buttons chunkier (look only; structures, steps and checking unchanged).
 
 Version 1.2.3 redraws the question screen: bonds and lone pairs appear in the editor with a short animation, the strip has a stage with the finished Lewis structure and, after the shape step, a 3D shape preview with its bond angle, to which the polarity step adds bond dipole arrows and the net dipole. A progress track with pips and short animations on right and missed answers complete it. Steps, questions, feedback, hints, rounds, links and completion codes are unchanged (LVB and LVA codes still record version 1.2). See "Question screen (1.2.3)" below.
 
