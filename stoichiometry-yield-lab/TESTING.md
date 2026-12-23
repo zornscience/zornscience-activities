@@ -1,6 +1,6 @@
 # Stoichiometry Yield Lab: testing
 
-Version: 1.0.2
+Version: 1.0.3
 
 Run from the repository root: `node --test tests/unit/stoichiometry-yield-lab.test.js tests/unit/stoichiometry-yield-labcheck.test.js` and `npx playwright test tests/e2e/stoichiometry-yield-lab.spec.js tests/e2e/stoichiometry-yield-labcheck.spec.js`.
 
