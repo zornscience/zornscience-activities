@@ -222,4 +222,50 @@
     });
     PAIRS.forEach(function (p) { var z = document.querySelector(p.to); if (z) tip(z); });
   }());
+  // Grab the drawn equipment itself: slide the lamp, pull the pestle down onto the solid, lower or lift the probes, lower
+  // the pipette over the tube, and carry the tube to the waste beaker. Each does what its button does (the buttons and keys
+  // still work); the object follows the pointer while it is held and springs back when let go.
+  (function () {
+    var svgEl = el('apparatus'), act = null;
+    var GRABS = {
+      lamp: {station: 'appearance', axis: 'x', slide: true},
+      pestle: {station: 'malleability', axis: 'y', min: 0, max: 60, need: 30, ready: function () { return !el('press').disabled; }, go: function () { el('press').click(); }},
+      probes: {station: 'conductivity', axis: 'y', min: -50, max: 50, need: 28, ready: function () { return true; }, go: function (dy) { if ((dy > 0) !== contact) el('contact').click(); }},
+      pipette: {station: 'acid', axis: 'y', min: 0, max: 70, need: 36, ready: function () { return !el('add-acid').disabled; }, go: function () { el('add-acid').click(); }},
+      tube: {station: 'acid', axis: 'x', min: 0, max: 190, need: 110, ready: function () { return !el('dispose').disabled; }, go: function () { el('dispose').click(); }}
+    };
+    Object.keys(GRABS).forEach(function (id) { var n = el(id); n.setAttribute('aria-hidden', 'true'); n.classList.add('zsa-ml-grab'); });
+    function point(e) {
+      var m = svgEl.getScreenCTM(); if (!m) return null;
+      var p = svgEl.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+      return p.matrixTransform(m.inverse());
+    }
+    function setShift(node, x, y) { node.style.setProperty('translate', x + 'px ' + y + 'px'); }
+    svgEl.addEventListener('pointerdown', function (e) {
+      if (act || e.button > 0 || !e.target || !e.target.closest) return;
+      var node = e.target.closest('.zsa-ml-grab'); if (!node) return;
+      var g = GRABS[node.id]; if (!g || g.station !== station || (g.ready && !g.ready())) return;
+      var p = point(e); if (!p) return;
+      act = {node: node, g: g, x: p.x, y: p.y, done: false, v0: Number(el('light-angle').value)};
+      if (node.setPointerCapture) { try { node.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works without capture */ } }
+    });
+    svgEl.addEventListener('pointermove', function (e) {
+      if (!act) return;
+      var p = point(e); if (!p) return;
+      var dx = p.x - act.x, dy = p.y - act.y, g = act.g;
+      if (g.slide) { el('light-angle').value = String(Math.max(0, Math.min(100, act.v0 + dx / 1.5))); light(); return; }
+      var d = g.axis === 'x' ? dx : dy, v = Math.max(g.min, Math.min(g.max, d));
+      setShift(act.node, g.axis === 'x' ? v : 0, g.axis === 'y' ? v : 0);
+      if (!act.done && Math.abs(v) >= g.need && (g.min < 0 || v > 0)) { act.done = true; g.go(v); }
+    });
+    function stop() {
+      if (!act) return;
+      act.node.style.removeProperty('translate'); act = null;
+    }
+    svgEl.addEventListener('pointerup', stop);
+    svgEl.addEventListener('pointercancel', stop);
+    ['touchstart', 'touchmove'].forEach(function (type) {
+      svgEl.addEventListener(type, function (e) { if (e.target && e.target.closest && e.target.closest('.zsa-ml-grab') && e.cancelable) e.preventDefault(); }, {passive: false});
+    });
+  }());
 }());

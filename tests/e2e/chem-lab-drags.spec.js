@@ -338,3 +338,49 @@ test("reaction-energy-lab: drag the ball along the energy curve", async ({page})
   expect(await progress()).toBeGreaterThan(mid);
   expect(problems).toEqual([]);
 });
+
+// Metals Lab: the drawn equipment can be grabbed. Slide the lamp, pull the pestle down, lower the probes, lower the pipette.
+test("metals-lab: grab the lamp, pestle, probes and pipette", async ({page}) => {
+  const problems = await load(page, url("metals-lab"));
+  const station = async name => { await page.locator('[data-station="' + name + '"]').click(); await page.locator("#apparatus").evaluate(e => e.scrollIntoView({block: "center"})); };
+  await page.locator("#apparatus").evaluate(e => e.scrollIntoView({block: "center"}));
+  // Lamp: sliding it moves the light slider.
+  const a = await center(page, "#lamp");
+  await drag(page, a, {x: a.x + 60, y: a.y}, 0);
+  expect(Number(await page.locator("#light-angle").inputValue())).toBeGreaterThan(60);
+  // Pestle: pulling it down presses the sample.
+  await station("malleability");
+  const p = await center(page, "#pestle");
+  await drag(page, p, {x: p.x, y: p.y + 55}, 0);
+  await expect(page.locator("#press")).toBeDisabled();
+  // Probes: lowering them touches the solid; lifting them breaks the circuit.
+  await station("conductivity");
+  const q = await center(page, "#probe-left");
+  await drag(page, q, {x: q.x, y: q.y + 50}, 0);
+  await expect(page.locator("#contact")).toHaveText(/Lift/);
+  const q2 = await center(page, "#probe-left");
+  await drag(page, q2, {x: q2.x, y: q2.y - 50}, 0);
+  await expect(page.locator("#contact")).toHaveText(/Touch/);
+  // Pipette: lowering it adds the acid.
+  await station("acid");
+  const w = await center(page, "#pipette");
+  await drag(page, w, {x: w.x, y: w.y + 65}, 0);
+  await expect(page.locator("#add-acid")).toBeDisabled();
+  expect(problems).toEqual([]);
+});
+
+// Metals Lab: after the five simulated minutes, carrying the tube to the waste beaker pours it out.
+test("metals-lab: carry the tube to the waste beaker", async ({page}) => {
+  test.setTimeout(90000);
+  const problems = await load(page, url("metals-lab"));
+  await page.locator('[data-station="acid"]').click();
+  await page.locator("#add-acid").click();
+  await expect(page.locator("#add-solid")).toBeEnabled();
+  await page.locator("#add-solid").click();
+  await expect(page.locator("#dispose")).toBeEnabled({timeout: 40000});
+  await page.locator("#apparatus").evaluate(e => e.scrollIntoView({block: "center"}));
+  const t = await center(page, "#tube");
+  await drag(page, t, {x: t.x + 170, y: t.y}, 0);
+  await expect(page.locator("#dispose")).toBeDisabled();
+  expect(problems).toEqual([]);
+});
