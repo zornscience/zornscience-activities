@@ -1,5 +1,7 @@
 # Periodic Trends Practice
-Version: 1.2.4
+Version: 1.3.0
+
+Version 1.3.0 adds Explore, a free-play tab that opens first: the main-group table as a 3D board where every atom shows the trend. The practice round is now the Challenges tab, in the same dark, game-style look. Questions, steps, feedback, hints, rounds and links with `?q=` and `?trend=` are unchanged; completion codes now record version 1.3. See "Explore (1.3.0)" and "Challenges look (1.3.0)" below.
 
 Version 1.2.3 redraws the question screen: the two elements as cards on a dark stage, the relation and the trend drawn on the table as the student answers, a progress track with pips, and short animations on right and missed answers. Questions, steps, feedback, hints, rounds, links and completion codes are unchanged (the code still records version 1.2). See "Question screen (1.2.3)" below.
 
@@ -111,6 +113,16 @@ A full mixed round (9 questions, all three trends) ends with a completion code u
 - The same layout as the other activities: question strip and main-group table on the left, the step on the right from 900 px; strip, table, step on narrower screens. Both elements are marked in the table and read as "(in this question)".
 - Measured fit (the step's buttons, feedback and hint, and the Next button on screen with the table in view, without the student scrolling): 360x640, 390x664, 1280x617 and 1366x657. The question strip is in view whenever a step starts. On a 360x640 phone, when feedback and a hint are both open, the engine scrolls so they stay in view and the question strip moves just above the screen while the table stays visible.
 
+## Explore (1.3.0)
+- **Board** (`explore.js`). 32 elements, periods 2 to 5. Atomic radius: balls drawn to scale. Electronegativity and first ionization energy: columns whose height is proportional to the value, from zero. Colors run from dim to bright with the value, one color family per trend. Switching trends morphs one into the other. An element without a value (neon, argon and krypton in electronegativity) keeps an empty base.
+- **Across a period / Down a group.** Lights up the row or column of the atom tapped last, dims the rest and draws a line over the tops with an arrowhead, so real bumps such as N to O stay visible. The sentence under it is the practice round's explanation.
+- **Compare.** The last two atoms tapped are drawn side by side as Bohr pictures (outer ring to scale by atomic radius, one ring per energy level), with the value, protons and energy levels. The fact that explains the difference is highlighted: protons in a period, energy levels in a group. A pair that breaks the trend says so.
+- **Accessibility.** The board is one Tab stop; arrow keys move, Enter or Space picks. Each atom is a button named with its element and value. With reduced motion everything changes at once. Atoms are smaller than 44 px wide on phones (eight columns have to fit), but never under 24 px.
+- **Tabs.** The Challenges tab says "Get your completion code", because Explore gives none and older or printed links open Explore. `?mode=challenges` opens Challenges, and so do `?q=` and `?trend=`. The address follows the tab, so a language switch returns to it. The board is drawn at one unit per screen pixel, so letters keep their size at every width.
+
+## Challenges look (1.3.0)
+Dark stage and table, large answer buttons with icons, and a star count of steps in a row that were right on the first try. A miss or Show me sets it back to 0. It is decoration: it is not in the completion code. On phones the question lines up with the top of the screen when it would not fit under the header.
+
 ## Question screen (1.2.3)
 - **Cards.** Each element has a card: symbol, atomic number and name. Step 1 adds its group and period (they are the answer to step 1, so they are not shown before). Step 3 fills a bar for the property on one scale per property (atomic radius to 220 pm, electronegativity to 4, first ionization energy to 2400 kJ/mol) with the value, outlines the winner in green and, for atomic radius only, redraws both atoms as circles to scale. Under the cards, a line says what the last step showed: "Both are in period 3.", "Atomic radius decreases from left to right", then "Sodium has the larger atomic radius". The stage is one picture for screen readers (`role="img"`), named with all of it.
 - **On the table.** After step 1 an outline goes around the shared row (same period) or column (same group); after step 2 a wedge lies along it, thin at the low end and wide where the property is larger. The overlay sits over the engine's table, is hidden from screen readers (the explanations say the same) and is redrawn when the table is.
@@ -138,6 +150,8 @@ Button label: Open Periodic Trends Practice
 - Only Chromium was tested.
 
 ## Changelog
+1.3.0: Explore tab with the 3D trend board, row and column sweeps and the two-atom comparison (`explore.js`, `ui.explore`). Challenges tab for the practice round, restyled, with a streak count.
+
 1.2.4: The progress pips are now the question-set practice engine's pips (the AP Chemistry and Quantitative Skills sets): rounded bars that fill when done, striped red after a miss or Show me, a ringed and gently pulsing current question, hollow review items, in this page's blue. Step bars match them. No other change.
 
 1.2.3: Question screen redesign. Comparison cards with group and period after step 1 and property bars (and atoms to scale for atomic radius) after step 3; the shared row or column outlined on the table after step 1 and a trend wedge after step 2; a progress track; animations on right and missed answers, none with reduced motion. New words in `tools/build-data.js` and `tools/spanish.json` (`ui.visual`); `data.js` rebuilt. Shared `shared/zsa-track.js` and `shared/zsa-track.css`.

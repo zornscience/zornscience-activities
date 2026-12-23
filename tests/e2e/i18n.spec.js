@@ -196,6 +196,16 @@ for (const [slug, title] of Object.entries(activities)) {
       await expect(page.locator("#zsa-ir-share-url")).toHaveValue("https://activities.zornscience.org/ionic-reactions/?lang=es");
       await noEnglish(page);
     } else if (slug === "periodic-trends") {
+      // Explore: every trend, both sweeps and each kind of comparison sentence.
+      for (const trend of ["Electronegatividad", "Energía de ionización", "Radio atómico"]) {
+        await page.getByRole("button", {name:new RegExp("^" + trend)}).click();
+        for (const sweep of ["A lo largo de un periodo", "Hacia abajo en un grupo"]) {
+          await page.getByRole("button", {name:sweep}).click();
+          await noEnglish(page);
+        }
+      }
+      await expect(page.locator("#zsa-ptr-verdict")).toHaveText("El sodio tiene un mayor radio atómico");
+      await page.getByRole("button", {name:"Retos Obtén tu código de finalización", exact:true}).click();
       // Full templates keep natural Spanish word order, with articles before element names.
       await expect(page.locator("#zsa-ptr-progress")).toHaveText(/^Pregunta 1 de 9 · Paso 1 de 3$/);
       await page.goto("/periodic-trends/?lang=es&q=radius-Na-Cl");
