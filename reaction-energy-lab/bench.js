@@ -106,7 +106,7 @@
       };
       let dragging = false;
       [ball, halo].forEach(el => {
-        el.classList.add("zsa-re-grab");
+        el.classList.add("zsa-re-grab"); el.setAttribute("aria-hidden", "true");
         el.addEventListener("pointerdown", e => {
           if (e.button > 0) return;
           dragging = true; ball.classList.add("zsa-re-ball-on");
