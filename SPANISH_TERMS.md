@@ -4505,7 +4505,7 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
 
-## Properties of Liquids Lab (liquid-properties-lab 1.0.1)
+## Properties of Liquids Lab (liquid-properties-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
 
@@ -4531,7 +4531,7 @@ Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a l
 | cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
 | Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
 | Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
-## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.1)
+## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.
 
@@ -5031,7 +5031,7 @@ Source check (December 21, 2026): Universidad Veracruzana, Laboratorio de Termof
 | Pipe X (unknown narrow section) | Tubería X | Same pattern as Metal X; a label | |
 | slow motion | cámara lenta | Video Analysis Lab and Collision Carts | |
 
-## Photoelectric Effect Lab (photoelectric-lab 1.0.1)
+## Photoelectric Effect Lab (photoelectric-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
 

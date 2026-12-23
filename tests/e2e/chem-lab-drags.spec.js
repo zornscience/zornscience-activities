@@ -200,3 +200,49 @@ test.describe("touch drags (Chromium only)", () => {
     expect(await bodyText(page)).not.toBe(text);
   });
 });
+
+// The generic "drag the action button onto the equipment" drags added to the other virtual labs. For each lab: a drop on
+// the equipment does the step, and a drag that is let go back over the button does nothing (the browser's own click
+// after a drag is swallowed).
+const generic = [
+  ["titration-lab", "#zsa-ti-drop", "#zsa-ti-apparatus"],
+  ["iodine-clock-lab", "#action", "#bench"],
+  ["metals-lab", "#add-acid", "#apparatus", async page => { await page.locator("button", {hasText: "Reaction with HCl"}).first().click(); }],
+  ["ph-buffer-lab", "#acid-small", ".zsa-pb-beakers", async page => { await page.click("#tab-stress"); }],
+  ["kinetics-lab", "#zsa-kn-catalyst", "#zsa-kn-canvas", null, true],
+  ["electrochemistry-lab", "#run", "#cell-scene"],
+  ["gas-lab", "#zsa-gl-record", "#zsa-gl-canvas", null, true],
+  ["liquid-properties-lab", ".zsa-lq-row .zsa-btn", ".zsa-lq-scene"],
+  ["metals-reactivity-lab", ".zsa-mr-row .zsa-btn", ".zsa-mr-scene"],
+  ["molar-volume-lab", ".zsa-mv-row .zsa-btn", ".zsa-mv-scene"],
+  ["photoelectric-lab", ".zsa-pe-row .zsa-btn", ".zsa-pe-scene"],
+  ["series-plating-lab", ".zsa-sp-row .zsa-btn", ".zsa-sp-scene"],
+  ["stoichiometry-yield-lab", ".zsa-sy-row .zsa-btn", ".zsa-sy-scene"],
+  ["water-safe-lab", ".zsa-ws-row .zsa-btn", ".zsa-ws-scene"],
+  ["crucible-oxide-lab", ".zsa-cox-row .zsa-btn", ".zsa-cox-scene"],
+  ["gas-discharge-lab", ".zsa-gd-row .zsa-btn", ".zsa-gd-scene"],
+  ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"]
+];
+const snapshot = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, " ") + "|" + document.querySelectorAll("svg *").length);
+// A live simulation (Gas Lab, Kinetics) changes on its own, so its "released back over the button" check is skipped.
+for (const [lab, from, to, setup, live] of generic) {
+  test(lab + ": drag the action button onto the equipment", async ({page}) => {
+    const problems = await load(page, url(lab));
+    if (setup) { await setup(page); await page.waitForTimeout(300); }
+    const button = page.locator(from).first();
+    await button.evaluate(e => e.scrollIntoView({block: "center"}));
+    const a = await center(page, from);
+    const before = await snapshot(page);
+    // Released back over the button: nothing happens.
+    await drag(page, a, {x: a.x + 30, y: a.y}, 0);
+    await page.waitForTimeout(400);
+    await page.mouse.move(a.x + 30, a.y);
+    if (!live) expect(await snapshot(page)).toBe(before);
+    // Dropped on the equipment: the step happens.
+    const b = await center(page, to);
+    await drag(page, a, {x: b.x, y: Math.min(Math.max(b.y, 10), 780)}, 0);
+    await page.waitForTimeout(600);
+    expect(await snapshot(page)).not.toBe(before);
+    expect(problems).toEqual([]);
+  });
+}

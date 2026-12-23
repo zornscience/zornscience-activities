@@ -178,12 +178,12 @@ test("water safe: no dashes in the lab's files and the page is wired like the ot
   const html = read("water-safe-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.3"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
-  assert.match(read("water-safe-lab/README.md"), /^Version: 1\.0\.2$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.3"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.3"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.3">/);
+  assert.match(read("water-safe-lab/README.md"), /^Version: 1\.0\.3$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-ws-check"/g) || []).length, 1);
