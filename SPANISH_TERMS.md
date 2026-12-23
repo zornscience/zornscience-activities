@@ -4505,7 +4505,7 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
 
-## Properties of Liquids Lab (liquid-properties-lab 1.0.0)
+## Properties of Liquids Lab (liquid-properties-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
 

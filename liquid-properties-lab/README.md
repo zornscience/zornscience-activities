@@ -1,6 +1,8 @@
 # Properties of Liquids Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Version 1.0.1 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 4, Properties Due to IMF. Students compare water, acetone, isopropyl alcohol and mineral oil three ways (drops on a penny, evaporation from a temperature probe and mixing with water), then run the same evaporation test on a series of alcohols, from methanol to 1-butanol. They explain every result with intermolecular forces (IMFs). It fills the guide's learning events for the lesson: compare the four liquids for cohesion, evaporation rate and solubility, plus the evaporation of a series of alcohols. The closest lab before it, the Chemical Bonding Lab, tests solids.
 
