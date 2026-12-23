@@ -70,7 +70,7 @@
     drawing.appendChild(svg("circle", {cx: th.x, cy: th.bottom + 10, r: 13, fill: "#ef6f5c", stroke: "#8fa7b6"}));
     // A knob on top of the mercury: drag it (or the thermometer) up and down to set the chamber temperature.
     var knob = svg("circle", {cx: th.x, r: 9, class: "zsa-fe-knob"});
-    var grab = svg("rect", {x: th.x - 22, y: th.top - 14, width: 44, height: th.bottom - th.top + 52, fill: "transparent", class: "zsa-fe-grab"});
+    var grab = svg("rect", {x: th.x - 22, y: th.top - 14, width: 44, height: th.bottom - th.top + 52, fill: "transparent", class: "zsa-fe-grab", "aria-hidden": "true"});
     drawing.appendChild(knob);
     drawing.appendChild(grab);
     [[MELT, "273 K"], [BOIL, "373 K"]].forEach(function (m) {
