@@ -91,3 +91,4 @@ tests/e2e/virtual-lab-graphing.spec.js
 tests/e2e/water-potential-labcheck.spec.js
 tests/e2e/water-safe-labcheck.spec.js
 tests/e2e/work-energy-labcheck.spec.js
+tests/e2e/chem-lab-drags.spec.js

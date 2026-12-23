@@ -1,0 +1,202 @@
+"use strict";
+// The drag controls added to the redesigned chemistry labs (Flame Test, Chemical Bonding, Calorimetry, Solutions,
+// Equilibrium Sandbox, Beer's Law, Initial Rates, Net Ionic): each drag does what the lab's own button does, with a
+// mouse on every engine (this file also runs on WebKit, Safari's engine, in .github/workflows/webkit.yml). On Chromium
+// a second group drives the same drags with real touch events, which is how a phone sends them.
+const {test, expect} = require("@playwright/test");
+
+const bodyText = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
+const center = async (page, selector) => {
+  const box = await page.locator(selector).first().boundingBox();
+  return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+};
+const svgPoint = (page, selector, fx, fy) => page.evaluate(([s, x, y]) => {
+  const r = document.querySelector(s).getBoundingClientRect();
+  return {x: r.left + r.width * x, y: r.top + r.height * y};
+}, [selector, fx, fy]);
+// The left reagent bottle in the apparatus drawing (viewBox coordinates 233, 229), in screen pixels.
+const bottlePoint = page => page.evaluate(() => {
+  const svg = document.getElementById("apparatus"), p = svg.createSVGPoint();
+  p.x = 233; p.y = 229;
+  const s = p.matrixTransform(svg.getScreenCTM());
+  return {x: s.x, y: s.y};
+});
+async function drag(page, a, b, hold) {
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  if (hold) await page.waitForTimeout(hold);
+  await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, {steps: 5});
+  await page.mouse.move(b.x, b.y, {steps: 8});
+  await page.mouse.up();
+}
+async function touchDrag(page, a, b) {
+  const cdp = await page.context().newCDPSession(page);
+  const at = (p) => [{x: p.x, y: p.y, id: 1}];
+  await cdp.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: at(a)});
+  for (let i = 1; i <= 10; i++) {
+    await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: at({x: a.x + (b.x - a.x) * i / 10, y: a.y + (b.y - a.y) * i / 10})});
+    await page.waitForTimeout(16);
+  }
+  await cdp.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
+}
+async function load(page, url) {
+  const problems = [];
+  page.on("pageerror", e => problems.push("page error: " + e.message));
+  await page.goto(url);
+  await page.waitForTimeout(500);
+  return problems;
+}
+const url = lab => "/" + lab + "/";
+
+test.describe("mouse drags", () => {
+  test.use({viewport: {width: 1280, height: 900}});
+
+  test("Net Ionic: dragging a bottle into the beaker mixes", async ({page}) => {
+    const problems = await load(page, url("net-ionic-lab"));
+    const from = await bottlePoint(page);
+    await drag(page, from, await center(page, "#zsa-ni-drop"));
+    await expect(page.locator("#phase")).not.toHaveText("Ready to mix");
+    expect(problems).toEqual([]);
+  });
+
+  test("Initial Rates: dragging Run onto the flask runs the trial", async ({page}) => {
+    const problems = await load(page, url("initial-rates-lab") + "?seed=7");
+    for (const [key, step] of [["fits:both", "check-fits"]]) { await page.locator('[data-zsa-key="' + key + '"]').check(); await page.locator('[data-zsa-key="' + step + '"]').click(); }
+    await page.locator('[data-zsa-key="plan:a2"]').check();
+    await page.locator('[data-zsa-key="p1:40"]').check();
+    await page.locator('[data-zsa-key="p2:20"]').check();
+    await page.locator('[data-zsa-key="check-plan"]').click();
+    await drag(page, await center(page, '[data-zsa-key="run1"]'), await center(page, ".zsa-ir-stage"));
+    await expect(page.locator('[data-zsa-key="compare-title"]')).toBeVisible();
+    expect(problems).toEqual([]);
+  });
+
+  test("Beer's Law: the knob turns and the blank button drags into the instrument", async ({page}) => {
+    const problems = await load(page, url("beers-law-lab"));
+    const before = await page.inputValue("#zsa-bl-wavelength");
+    const knob = await svgPoint(page, "#zsa-bl-instrument", 48 / 360, 82 / 250);
+    await drag(page, knob, {x: knob.x + 40, y: knob.y - 20});
+    expect(await page.inputValue("#zsa-bl-wavelength")).not.toBe(before);
+    await drag(page, await center(page, "#zsa-bl-zero"), await center(page, "#zsa-bl-instrument"));
+    await expect(page.locator("#zsa-bl-zero")).toContainText(/again|otra vez/i);
+    expect(problems).toEqual([]);
+  });
+
+  test("Equilibrium: the vessel end drags and Add drags onto the vessel", async ({page}) => {
+    const problems = await load(page, url("equilibrium-lab"));
+    const before = await page.inputValue("#volume");
+    const end = await page.evaluate(() => {
+      const s = document.getElementById("vessel"), r = s.getBoundingClientRect(), vb = s.viewBox.baseVal;
+      const half = (220 + Number(document.getElementById("volume").value) * 30) / 2;
+      return {x: r.left + r.width * (300 + half) / vb.width, y: r.top + r.height * 90 / vb.height};
+    });
+    await drag(page, end, {x: end.x - 30, y: end.y});
+    expect(await page.inputValue("#volume")).not.toBe(before);
+    const text = await bodyText(page);
+    await page.locator("#add").scrollIntoViewIfNeeded();
+    await drag(page, await center(page, "#add"), await center(page, "#vessel"));
+    expect(await bodyText(page)).not.toBe(text);
+    expect(problems).toEqual([]);
+  });
+
+  test("Solutions: dragging a step onto the balance does the step", async ({page}) => {
+    const problems = await load(page, url("solutions-lab"));
+    await page.locator("#tare").evaluate(el => el.scrollIntoView({block: "center"}));
+    const text = await bodyText(page);
+    await drag(page, await center(page, "#tare"), await center(page, "#balance"));
+    expect(await bodyText(page)).not.toBe(text);
+    expect(problems).toEqual([]);
+  });
+
+  test("Calorimetry: dragging the metal into the cup starts the step", async ({page}) => {
+    const problems = await load(page, url("calorimetry-lab"));
+    const text = await bodyText(page);
+    const from = await page.evaluate(() => { const r = document.querySelector("#cal-apparatus .pickup").getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; });
+    await drag(page, from, await svgPoint(page, "#cal-apparatus", 0.5, 0.6));
+    expect(await bodyText(page)).not.toBe(text);
+    expect(problems).toEqual([]);
+  });
+
+  test("Chemical Bonding: the light drags and the glowing equipment can be tapped", async ({page}) => {
+    const problems = await load(page, url("chemical-bonding-lab"));
+    const slider = page.locator("#equipment-control");
+    const before = await slider.inputValue();
+    const from = await svgPoint(page, "#apparatus", 0.5, 0.4);
+    await drag(page, from, {x: from.x - 80, y: from.y});
+    expect(await slider.inputValue()).not.toBe(before);
+    await page.locator('[data-station="melting"]').click();
+    const text = await bodyText(page);
+    await page.locator("#apparatus").click({position: await page.evaluate(() => {
+      const ring = document.getElementById("target-ring").getBoundingClientRect(), svg = document.getElementById("apparatus").getBoundingClientRect();
+      return {x: ring.left + ring.width / 2 - svg.left, y: ring.top + ring.height / 2 - svg.top};
+    })});
+    expect(await bodyText(page)).not.toBe(text);
+    expect(problems).toEqual([]);
+  });
+
+  test("Flame Test: dragging a bottle into the flame tests the sample", async ({page}) => {
+    const problems = await load(page, url("flame-test-lab"));
+    const text = await bodyText(page);
+    await drag(page, await center(page, ".sample"), await center(page, "#dropzone"), 400);
+    await page.waitForTimeout(400);
+    expect(await bodyText(page)).not.toBe(text);
+    expect(problems).toEqual([]);
+  });
+});
+
+test.describe("touch drags (Chromium only)", () => {
+  test.skip(({browserName}) => browserName !== "chromium", "real touch events need Chromium's CDP");
+  test.use({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+
+  test("Net Ionic: a finger drags a bottle into the beaker", async ({page}) => {
+    await load(page, url("net-ionic-lab"));
+    const from = await bottlePoint(page);
+    await touchDrag(page, from, await center(page, "#zsa-ni-drop"));
+    await expect(page.locator("#phase")).not.toHaveText("Ready to mix");
+  });
+
+  test("Initial Rates: a finger drags Run onto the flask", async ({page}) => {
+    await load(page, url("initial-rates-lab") + "?seed=7");
+    await page.locator('[data-zsa-key="fits:both"]').check();
+    await page.locator('[data-zsa-key="check-fits"]').click();
+    await page.locator('[data-zsa-key="plan:a2"]').check();
+    await page.locator('[data-zsa-key="p1:40"]').check();
+    await page.locator('[data-zsa-key="p2:20"]').check();
+    await page.locator('[data-zsa-key="check-plan"]').click();
+    await page.locator('[data-zsa-key="run1"]').scrollIntoViewIfNeeded();
+    await touchDrag(page, await center(page, '[data-zsa-key="run1"]'), await center(page, ".zsa-ir-stage"));
+    await expect(page.locator('[data-zsa-key="compare-title"]')).toBeVisible();
+  });
+
+  test("Beer's Law: a finger turns the knob", async ({page}) => {
+    await load(page, url("beers-law-lab"));
+    await page.locator("#zsa-bl-instrument").scrollIntoViewIfNeeded();
+    const before = await page.inputValue("#zsa-bl-wavelength");
+    const knob = await svgPoint(page, "#zsa-bl-instrument", 48 / 360, 82 / 250);
+    await touchDrag(page, knob, {x: knob.x + 40, y: knob.y - 20});
+    expect(await page.inputValue("#zsa-bl-wavelength")).not.toBe(before);
+  });
+
+  test("Equilibrium: dragging Add near the screen edge scrolls to the vessel", async ({page}) => {
+    await load(page, url("equilibrium-lab"));
+    await page.locator("#add").scrollIntoViewIfNeeded();
+    const text = await bodyText(page);
+    const cdp = await page.context().newCDPSession(page);
+    const at = (x, y) => [{x, y, id: 1}];
+    const a = await center(page, "#add");
+    await cdp.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: at(a.x, a.y)});
+    for (let i = 1; i <= 8; i++) { await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: at(a.x, a.y - i * 40)}); await page.waitForTimeout(16); }
+    let landed = false;
+    for (let i = 0; i < 120 && !landed; i++) {
+      await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: at(a.x, 40 + (i % 2))});
+      await page.waitForTimeout(16);
+      landed = await page.evaluate(() => { const r = document.getElementById("vessel").getBoundingClientRect(); return r.top > 150 && r.bottom < 600; });
+    }
+    expect(landed, "the page scrolled until the vessel was on screen").toBe(true);
+    const v = await center(page, "#vessel");
+    for (let j = 0; j < 5; j++) { await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: at(v.x + j, v.y)}); await page.waitForTimeout(16); }
+    await cdp.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
+    await page.waitForTimeout(300);
+    expect(await bodyText(page)).not.toBe(text);
+  });
+});
