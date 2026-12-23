@@ -859,7 +859,7 @@
       const g = grab; grab = null; root.classList.remove("zsa-sy-carrying"); return g;
     }
     function move(e) {
-      if (!grab) return;
+      if (!grab || e.pointerId !== grab.id) return;
       if (!grab.ghost) {
         if (Math.abs(e.clientX - grab.x) + Math.abs(e.clientY - grab.y) < 8) return;
         const g = document.createElement("div"); g.className = "zsa-dd-ghost"; g.textContent = t("Next"); document.body.appendChild(g);
@@ -869,6 +869,7 @@
       const z = document.querySelector(".zsa-sy-station-next"); if (z) z.classList.toggle("zsa-sy-station-hot", !!stationUnder(e));
     }
     function up(e) {
+      if (e.type !== "blur" && grab && e.pointerId !== grab.id) return;
       const hit = grab && grab.ghost && e.type === "pointerup" && stationUnder(e), g = end();
       if (g && g.ghost) {
         const swallow = ev => { ev.preventDefault(); ev.stopImmediatePropagation(); window.removeEventListener("click", swallow, true); };
@@ -879,7 +880,7 @@
     }
     root.addEventListener("pointerdown", e => {
       if (grab || e.button > 0 || !e.target || !e.target.closest || !e.target.closest("[data-grab=dish]")) return;
-      grab = {x: e.clientX, y: e.clientY, ghost: null};
+      grab = {id: e.pointerId, x: e.clientX, y: e.clientY, ghost: null};
       document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); window.addEventListener("blur", up);
     });
     ["touchstart", "touchmove"].forEach(type => root.addEventListener(type, e => { if (e.target && e.target.closest && e.target.closest("[data-grab=dish]") && e.cancelable) e.preventDefault(); }, {passive: false}));

@@ -1,6 +1,8 @@
 # Stoichiometry Yield Lab
 
-Version: 1.0.3
+Version: 1.0.4
+
+Version 1.0.4: a drag follows only the pointer that grabbed it, so a second finger cannot trigger a step. Nothing else changes.
 
 Version 1.0.3 a draggable sample dish: drag it onto the glowing station (balance, beaker, funnel or drying oven) to do the next step; the big button still works, and a finger on the dish does not scroll the page.
 
