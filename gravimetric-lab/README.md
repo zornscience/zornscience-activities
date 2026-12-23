@@ -1,4 +1,6 @@
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3 makes the apparatus move: the flame flickers, the solutions shimmer and the instrument lights pulse (all switched off for people who prefer reduced motion).
 
 Version 1.2.2 gives the bench a dark, glowing look like the other redesigned labs. Each step now lights up the piece of equipment it uses; drag the step button onto it (or just click the button, or use the keyboard). The steps, masses, Lab check and its codes are unchanged.
 
