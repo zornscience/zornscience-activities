@@ -1,5 +1,7 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 puts the lab on the dark glowing stage. You can turn the wavelength knob by dragging it, and drag the blank, standard and unknown buttons into the spectrophotometer; the slider and buttons still work, and the model, the questions and the Lab check are unchanged.
 
 Version 1.2.1 makes the Your data table reachable by keyboard when it scrolls sideways: at a narrow width its wrapper becomes a labelled, focusable region (named by the "Your data" heading, with a visible focus ring) so the clipped columns can be scrolled to with the arrow keys; when the table fits it is not a tab stop.
 
