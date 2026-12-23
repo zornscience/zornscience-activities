@@ -675,6 +675,7 @@
     ],
     "visual": {
       "vs": "vs",
+      "streak": "Streak: {n}",
       "place": "Group {group} · Period {period}",
       "placeUnknown": "Group ? · Period ?",
       "trend": "{Label} {direction} {where}",
@@ -684,6 +685,37 @@
       "card": "{name} ({symbol}), atomic number {z}",
       "cardPlace": "group {group}, period {period}",
       "cardValue": "{label} {value}"
+    },
+    "explore": {
+      "key": {
+        "radius": "Bigger ball, bigger atom.",
+        "en": "Taller column, stronger pull on shared electrons.",
+        "ie": "Taller column, harder to remove an electron."
+      },
+      "board": "Periodic table of atoms, showing {label}",
+      "picture": "{name}. Protons: {z}. Energy levels: {levels}. Outer electrons: {outer}.",
+      "protons": "{n} protons",
+      "levels": "{n} energy levels",
+      "noValue": "no value",
+      "noble": "No electronegativity value to compare",
+      "nobleWhy": "Noble gases rarely form bonds, so most of them have no electronegativity value.",
+      "tie": "Both have the same {label}",
+      "surprise": "Surprise! This pair does not follow the trend. The trend is the big pattern, and a few pairs break it.",
+      "diagonal": "These two are in different rows and columns. Pick two in the same row or column to see one trend at a time.",
+      "because": {
+        "radius": {
+          "period": "Both have {n} energy levels. {Last} has more protons, so it pulls its electrons closer.",
+          "group": "{Last} has more energy levels, so its outer electrons are farther from the nucleus."
+        },
+        "en": {
+          "period": "Both have {n} energy levels. {Last} has more protons, so it pulls harder on shared electrons.",
+          "group": "{Last} has more energy levels. Shared electrons are farther from its nucleus, so it pulls on them less."
+        },
+        "ie": {
+          "period": "Both have {n} energy levels. {Last} has more protons, so it holds its electrons tighter.",
+          "group": "{Last} has more energy levels. Its outer electrons are farther from the nucleus, so one is easier to remove."
+        }
+      }
     }
   }
   };
@@ -699,9 +731,25 @@
       "Share activity": "Compartir actividad",
       "Close": "Cerrar",
       "Close instructions": "Cerrar instrucciones",
-      "Compare the two highlighted elements for atomic radius, electronegativity, or first ionization energy.": "Compara los dos elementos resaltados según su radio atómico, su electronegatividad o su primera energía de ionización.",
-      "Choose an answer and use Hint when you need help. Review the feedback before moving on.": "Elige una respuesta y usa Pista cuando necesites ayuda. Lee la retroalimentación antes de continuar.",
-      "Finish a mixed round for a completion code, or use Practice options to work on one trend.": "Termina una ronda mixta para obtener un código de finalización o usa Opciones de práctica para trabajar con una sola tendencia.",
+      "Explore: pick a trend and watch the atoms change. Tap two atoms to compare them.": "Explorar: elige una tendencia y observa cómo cambian los átomos. Toca dos átomos para compararlos.",
+      "Use the two arrow buttons to light up a row or a column and see which way the trend goes.": "Usa los dos botones de flecha para iluminar una fila o una columna y ver hacia dónde va la tendencia.",
+      "Challenges: answer three quick steps for each pair of elements. Use Hint when you need help.": "Retos: responde tres pasos rápidos para cada par de elementos. Usa Pista cuando necesites ayuda.",
+      "Finish a full round of nine for a completion code, or use Practice options to work on one trend.": "Termina una ronda completa de nueve para obtener un código de finalización o usa Opciones de práctica para trabajar con una sola tendencia.",
+      "Mode": "Modo",
+      "Explore": "Explorar",
+      "Challenges": "Retos",
+      "See the trends": "Observa las tendencias",
+      "Trend": "Tendencia",
+      "Atomic radius": "Radio atómico",
+      "Electronegativity": "Electronegatividad",
+      "Ionization energy": "Energía de ionización",
+      "How big is it?": "¿Qué tan grande es?",
+      "How strong is its pull?": "¿Con qué fuerza atrae?",
+      "How tight is its grip?": "¿Con qué fuerza sujeta?",
+      "Across a period": "A lo largo de un periodo",
+      "Down a group": "Hacia abajo en un grupo",
+      "Tap two atoms to compare": "Toca dos átomos para compararlos",
+      "Rings are energy levels. Atoms are drawn to scale.": "Los anillos son niveles de energía. Los átomos están dibujados a escala.",
       "Share this activity": "Compartir esta actividad",
       "Close share options": "Cerrar opciones para compartir",
       "Share a fresh activity. Your answers and experiment data are not included.": "Comparte una actividad nueva. No se incluyen tus respuestas ni los datos del experimento.",
@@ -945,6 +993,7 @@
           ]
         ],
         "visual": {
+          "streak": "Racha: {n}",
           "vs": "frente a",
           "place": "Grupo {group} · Periodo {period}",
           "placeUnknown": "Grupo ? · Periodo ?",
@@ -955,6 +1004,37 @@
           "card": "{name} ({symbol}), número atómico {z}",
           "cardPlace": "grupo {group}, periodo {period}",
           "cardValue": "{label} de {value}"
+        },
+        "explore": {
+          "key": {
+            "radius": "Bola más grande, átomo más grande.",
+            "en": "Columna más alta, mayor atracción sobre los electrones compartidos.",
+            "ie": "Columna más alta, más difícil quitar un electrón."
+          },
+          "board": "Tabla periódica de átomos que muestra {theLabel}",
+          "picture": "{name}. Protones: {z}. Niveles de energía: {levels}. Electrones externos: {outer}.",
+          "protons": "{n} protones",
+          "levels": "{n} niveles de energía",
+          "noValue": "sin valor",
+          "noble": "No hay valor de electronegatividad para comparar",
+          "nobleWhy": "Los gases nobles rara vez forman enlaces, así que la mayoría no tiene un valor de electronegatividad.",
+          "tie": "Ambos tienen el mismo valor de {label}",
+          "surprise": "¡Sorpresa! Este par no sigue la tendencia. La tendencia es el patrón general y algunos pares no lo cumplen.",
+          "diagonal": "Estos dos están en filas y columnas distintas. Elige dos en la misma fila o columna para ver una tendencia a la vez.",
+          "because": {
+            "radius": {
+              "period": "Ambos tienen {n} niveles de energía. El {last} tiene más protones, así que atrae más cerca a sus electrones.",
+              "group": "El {last} tiene más niveles de energía, así que sus electrones externos están más lejos del núcleo."
+            },
+            "en": {
+              "period": "Ambos tienen {n} niveles de energía. El {last} tiene más protones, así que atrae con más fuerza a los electrones compartidos.",
+              "group": "El {last} tiene más niveles de energía. Los electrones compartidos están más lejos de su núcleo, así que los atrae menos."
+            },
+            "ie": {
+              "period": "Ambos tienen {n} niveles de energía. El {last} tiene más protones, así que sujeta sus electrones con más fuerza.",
+              "group": "El {last} tiene más niveles de energía. Sus electrones externos están más lejos del núcleo, así que es más fácil quitarle uno."
+            }
+          }
         }
       };
     }

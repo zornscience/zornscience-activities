@@ -5192,3 +5192,17 @@ the piston | el émbolo | lesson (Al empujar el émbolo hacia abajo)
 squeezed to {volume} L | comprimida a {volume} L | lesson (se comprimen en un volumen más pequeño)
 {p} times as high (pressure) | {p} veces la inicial | plain wording
 crushing a solid | triturar un sólido | plain wording
+
+## Periodic Trends Explore (periodic-trends 1.3.0)
+
+Existing terms are reused: nivel de energía, electrones externos, electrones compartidos, radio atómico, electronegatividad, energía de ionización, Retos and Explorar (nuclear-stability), Racha (Style Kit section 5). The rest is plain wording, so there are no new science terms.
+
+English | Mexican Spanish
+--- | ---
+How big is it? / How strong is its pull? / How tight is its grip? | ¿Qué tan grande es? / ¿Con qué fuerza atrae? / ¿Con qué fuerza sujeta?
+Across a period / Down a group (buttons) | A lo largo de un periodo / Hacia abajo en un grupo
+Tap two atoms to compare | Toca dos átomos para compararlos
+Bigger ball, bigger atom. | Bola más grande, átomo más grande.
+Taller column | Columna más alta
+Surprise! This pair does not follow the trend. | ¡Sorpresa! Este par no sigue la tendencia.
+Streak: {n} | Racha: {n}

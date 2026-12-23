@@ -1,9 +1,19 @@
 # Verification record
-Version: 1.2.4
-Date: 2026-10-16
-Reviewer: Claude (built and tested 1.0.0; 1.1.0 changes tested as recorded below)
+Version: 1.3.0
+Date: 2026-12-22
+Reviewer: Claude (1.3.0 tested as recorded in the next table; older versions as recorded below)
 
-PASS means the check was run on version 1.1.0 as committed and passed. Rows marked (1.0.0) were run by hand on 1.0.0 and not repeated for 1.1.0; every other row is an automated test that ran on 1.1.0 in `npm test`, with the counts updated for the 418 questions. NOT TESTED rows say why. Browser checks use Playwright 1.56 with Chromium over the local test server and run in CI with `npm test`. Expected answers and feedback rules in the tests are worked out from the Periodic Table's data and the lessons' trend rules, not from `trends.js` or the build script.
+For the tables from 1.1.0 down, PASS means the check was run on version 1.1.0 as committed and passed. Rows marked (1.0.0) were run by hand on 1.0.0 and not repeated for 1.1.0; every other row is an automated test that ran on 1.1.0 in `npm test`, with the counts updated for the 418 questions. NOT TESTED rows say why. Browser checks use Playwright 1.56 with Chromium over the local test server and run in CI with `npm test`. Expected answers and feedback rules in the tests are worked out from the Periodic Table's data and the lessons' trend rules, not from `trends.js` or the build script.
+
+## 1.3.0 results (Explore and Challenges)
+| Check | Status | Evidence |
+|---|---|---|
+| Board matches the data | PASS | `tests/e2e/periodic-trends-explore.spec.js`: for each trend, every ball's radius or column's height is proportional to the Periodic Table's value, and every atom's name carries that value. |
+| Comparisons | PASS | Same period, same group, diagonal, against the trend (N and O), a tie (K and Rb electronegativity) and no value (neon): winner, sign and reason, worked out from the data. |
+| Sweeps, tabs, keyboard | PASS | Row and column lit, line direction, `?mode=`, `?q=` and `?trend=` open the right tab, arrow keys and Enter, one Tab stop. |
+| Layout and axe-core | PASS | No sideways scrolling at 320 to 1920 px; no violations at 1366x657 and 390x664 in each trend. |
+| Practice round unchanged | PASS | `tests/e2e/periodic-trends.spec.js`: all 418 questions and every wrong pick, 40 seeded rounds, codes (now 1.3), links and the fit at four sizes. |
+| Real phones, Safari, screen readers | NOT TESTED | Chromium only. |
 
 ## 1.2.4 results (pips shared with the practice engine)
 | Check | Status | Evidence |
