@@ -1,6 +1,6 @@
 # Mixture Sorting Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/mixture-sorting-lab.test.js` and `npx playwright test tests/e2e/mixture-sorting-lab.spec.js`.
 

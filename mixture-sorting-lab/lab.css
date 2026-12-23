@@ -138,3 +138,13 @@ body:has(.zsa-msl) {background:#f3f1f8;}
 }
 .zsa-msl-table td:has(select) {white-space:nowrap;}
 .zsa-msl-table .zsa-msl-field {display:inline-flex; vertical-align:middle;}
+
+/* Drag the action buttons onto the equipment (see lab.js). */
+.zsa-msl-testrow .zsa-btn, [data-zsa-key=vinegar]{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#zsa-msl-picture{position:relative;transition:outline-color .12s,box-shadow .12s}
+#zsa-msl-picture::after{content:attr(data-zsa-dd-hint);position:absolute;left:8px;bottom:6px;padding:2px 8px;border-radius:8px;background:rgba(8,20,46,.78);color:#cfe3ff;font:600 12px system-ui,sans-serif;pointer-events:none;z-index:2}
+#zsa-msl-picture.zsa-dd-drop{outline:3px dashed #6f8fd6;outline-offset:-3px;animation:zsa-dd-pulse 1s ease-in-out infinite}
+#zsa-msl-picture.zsa-dd-hot{outline:3px solid #3ddc97;outline-offset:-3px;box-shadow:0 0 0 4px rgba(61,220,151,.3),0 0 28px rgba(61,220,151,.45);animation:none}
+.zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
+@media (prefers-reduced-motion:reduce){#zsa-msl-picture.zsa-dd-drop{animation:none}}

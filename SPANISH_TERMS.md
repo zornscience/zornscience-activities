@@ -4352,7 +4352,7 @@ Source check (November 29, 2026): sources were found through web search and read
 | reads a little off (thermometer) | marca un poco de más o de menos | Plain Mexican wording | |
 | Solutions and freezing point (landing page topic) | Soluciones y punto de congelación | | |
 
-## Mixture Sorting Lab (mixture-sorting-lab 1.0.0)
+## Mixture Sorting Lab (mixture-sorting-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in mixture-sorting-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) match the other labs. Published with an EN / ES toggle that switches in place. Terms used as in Style Kit section 6 and the live Spanish lesson Características de las soluciones: solución, coloide, suspensión, mezcla homogénea / heterogénea, efecto Tyndall, haz de luz, dispersar la luz, se sedimenta, transparente, turbio, partículas, tamaño de partícula, iones o moléculas sueltas, vaso de precipitados, desconocido (Desconocido A, as the label), ensayo, semilla, almidón, sulfato de cobre(II), filtración.
 

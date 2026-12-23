@@ -221,7 +221,8 @@ const generic = [
   ["water-safe-lab", ".zsa-ws-row .zsa-btn", ".zsa-ws-scene"],
   ["crucible-oxide-lab", ".zsa-cox-row .zsa-btn", ".zsa-cox-scene"],
   ["gas-discharge-lab", ".zsa-gd-row .zsa-btn", ".zsa-gd-scene"],
-  ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"]
+  ["freezing-point-lab", ".zsa-fpd-row .zsa-btn", ".zsa-fpd-apparatus"],
+  ["mixture-sorting-lab", ".zsa-msl-testrow .zsa-btn", "#zsa-msl-picture", async page => { await page.locator(".zsa-msl-pick").first().click(); }],
 ];
 const snapshot = page => page.evaluate(() => document.body.innerText.replace(/\s+/g, " ") + "|" + document.querySelectorAll("svg *").length);
 // A live simulation (Gas Lab, Kinetics) changes on its own, so its "released back over the button" check is skipped.
