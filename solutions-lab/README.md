@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 gives the Make a Solution flask a dark stage with a lit-up balance readout and chunkier tabs. Look only; the model and questions are unchanged.
 
 Version 1.2.1 works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 
