@@ -1,6 +1,8 @@
 # Free Energy Lab
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 drag the thermometer (the glowing knob) up or down to set the chamber temperature; the slider still works, and a finger on the thermometer does not scroll the page.
 
 Version 1.2.3 redraws the Particle view. The solid and the liquid rest on the floor of the box, the liquid is as close together as the solid but out of order, and no two gas particles overlap. Before, both floated in mid box and some liquid and gas particles were drawn on top of each other.
 
