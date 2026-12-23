@@ -1,6 +1,8 @@
 # Is This Water Safe? Copper Dilution Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Chemistry virtual lab for Unit 7 (Solutions), Dilutions, also listed under Molarity Calculations and Beer's Law. Students act as a water quality technician. A town has four taps whose water may have too much copper. Students change the federal action level for copper (1.3 mg/L) to mol/L, make colorimeter standards from a 0.0100 M copper(II) sulfate stock solution in two dilution steps (M₁V₁ = M₂V₂), calibrate the colorimeter, test the four taps, dilute the samples that read Over range, multiply by the dilution factor and decide which taps are safe. Master To Do row 144 (one scenario lab, "Is this water safe?", molarity and dilution).
 
