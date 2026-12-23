@@ -10,3 +10,44 @@ body{margin:0;background:#edf2f6}.grav{--zsa-max-width:1440px;max-width:1440px;p
 .grav .phases{margin-top:16px}.grav .bench-title{align-items:center;padding:10px 16px}.grav .bench-title .sample-tag{margin-left:auto;padding:6px 10px;font-size:11px;letter-spacing:.02em;flex-shrink:0}.grav .bench-title #bench-state{font-size:9px}@media(max-width:760px){.grav .bench-title #bench-state{display:none}.grav .bench-title .sample-tag{font-size:10px}}
 /* Lab check (../shared/zsa-labcheck.css): below the workspace and above the model note, the full width of the lab. */
 .grav .labcheck-mount{margin-top:22px;min-width:0}.grav .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:12px}.grav .zsa-labcheck h2{font-size:1.15rem}
+
+/* Teen look: a dark glowing bench. Drag the step chip onto the equipment that is lit up (clicking still works). */
+.grav{background:#0b1430;color:#cfdcf7}
+.grav h1,.grav h2,.grav .zsa-th-lede{color:#eaf1ff}
+.grav .zsa-th-topline{border-bottom-color:#2c447e}
+.grav .intro h2,.grav .intro p{color:#eaf1ff}
+.grav .phases{background:transparent;border:0;gap:8px;overflow:visible}
+.grav .phases li{border:2px solid #2c447e;border-radius:14px;background:#12204a;color:#9db8e6;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.grav .phases li.current{background:linear-gradient(90deg,#3ddc97,#38bdf8);border-color:#fff;color:#08142e;box-shadow:0 0 18px rgba(61,220,151,.55),0 3px 0 rgba(0,0,0,.35)}
+.grav .phases li.done{background:#12204a;border-color:#3ddc97;color:#3ddc97}
+.grav .bench-card{background:radial-gradient(120% 120% at 0% 0%,#1d3a7a 0%,#0d1733 70%);border:1px solid #2c447e;box-shadow:0 14px 36px rgba(2,8,28,.45)}
+.grav .bench-title{color:#cfe0ff}.grav .bench-title>span:last-child,.grav #bench-state{color:#9db8e6}
+.grav .sample-tag{background:#12204a;border-color:#3ddc97;color:#7bf1b4}
+#bench path[fill="#a8b7ba"]{fill:#16254f}#bench path[fill="#465c63"]{fill:#2c447e}#bench path[fill="#d5d9d2"]{fill:#0d1733}#bench path[stroke="#eff1e9"]{stroke:#3d5a9e}
+#bench #wall stop:first-child{stop-color:#1d3a7a}#bench #wall stop:last-child{stop-color:#0d1733}
+#bench #tile path{stroke:#6f93e0;stroke-opacity:.18}
+#bench .equipment-label,#bench .glass-label,#bench .caption{fill:#a9c2f0}
+.grav .instrument-readout{background:#0a1630;border-bottom:1px solid #2c447e}.grav .instrument-readout>span{color:#9db8e6}
+.grav .instrument-readout output{color:#7bf1b4;background:#061022;box-shadow:0 0 16px rgba(61,220,151,.25);border:1px solid #2c447e}
+.grav .bench-foot{background:#0a1630;color:#9db8e6}.grav .bench-foot>span:first-child{color:#7bf1b4}
+.grav .control-card{background:linear-gradient(180deg,#14224a,#0d1733);border:1px solid #2c447e;border-top:3px solid #3ddc97;color:#cfdcf7;box-shadow:0 14px 36px rgba(2,8,28,.45)}
+.grav .control-card h2{color:#fff}.grav .control-card>p{color:#cfdcf7}.grav .control-card>.zsa-eyebrow{color:#7bf1b4}
+.grav .observation{background:#0a1630;border-left-color:#38bdf8}.grav .observation span,.grav .chemistry>span{color:#9db8e6}.grav .observation p{color:#dbe7ff}
+.grav .chemistry{border-top-color:#2c447e}.grav .chemistry p{color:#eaf1ff}.grav .chemistry small,.grav #bench-state,.grav .observation>span,.grav .chemistry small{color:#9db8e6}
+.grav .control-card .time-note{color:#9db8e6}
+.control-card #action{border:2px solid #fff;border-radius:16px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#08142e;font-weight:700;font-size:15px;min-height:64px;box-shadow:0 5px 0 rgba(0,0,0,.45),0 0 22px rgba(61,220,151,.4);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s}
+.control-card #action:hover:not(:disabled){transform:translateY(-2px)}
+.control-card #action.dragging{opacity:.4}
+.control-card #action:disabled{opacity:.7;box-shadow:none}
+.target-ring{fill:rgba(61,220,151,.08);stroke:#3ddc97;stroke-width:3;stroke-dasharray:10 8;animation:zsa-gv-pulse 1.4s ease-in-out infinite}
+.target-ring.hot{fill:rgba(56,189,248,.28);stroke:#38bdf8;stroke-dasharray:none}
+@keyframes zsa-gv-pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+.step-ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;max-width:260px;padding:14px 18px;border:2px solid #fff;border-radius:16px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#08142e;font:700 15px/1.3 Inter,system-ui,sans-serif;box-shadow:0 12px 24px rgba(0,0,0,.45),0 0 26px rgba(61,220,151,.55);transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 120%)) rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.target-ring{animation:none}.control-card #action{transition:none}}
+.grav h1.zsa-th-title,.grav .zsa-th-identity h1,.grav h1{color:#eaf1ff!important}
+.grav #scene-caption,.grav .bench-card .caption{fill:#dbe7ff}
+#bench rect[fill="#f4f7f4"]{fill:#0a1630;fill-opacity:.88;stroke:#2c447e}
+main.grav [data-zsa-header] h1{color:#eaf1ff!important}
+.grav .zsa-labcheck,.grav .zsa-labcheck h2,.grav .zsa-labcheck legend,.grav .zsa-labcheck .zsa-labcheck-choice,.grav .zsa-labcheck summary{color:#132b43}
+.grav .model-note,.grav .model-note summary,.grav .model-note p,.grav .zsa-footer,.grav .zsa-footer a,.grav footer a,.grav .zsa-about,.grav .zsa-about a{color:#cfe0ff}
+.grav .zsa-about h2,.grav .zsa-about h3,.grav .zsa-about p{color:#eaf1ff}
