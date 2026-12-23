@@ -29,13 +29,13 @@ function renderApparatus(){
  let out='<defs><linearGradient id="cup-shell"><stop stop-color="#a2b5c3"/><stop offset=".2" stop-color="#edf4f7"/><stop offset=".75" stop-color="#c7d7e1"/><stop offset="1" stop-color="#8da7b7"/></linearGradient><linearGradient id="water-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#75c5dd" stop-opacity=".85"/><stop offset="1" stop-color="#3d7ea3" stop-opacity=".8"/></linearGradient><linearGradient id="sample-fill"><stop stop-color="#ffca91"/><stop offset=".5" stop-color="#c77d51"/><stop offset="1" stop-color="#8d543b"/></linearGradient></defs>';
  out+='<ellipse cx="310" cy="216" rx="133" ry="10" fill="#081e2e" opacity=".6"/>'+(cup==='foam2'?'<path d="M192 92L210 205Q213 219 230 219H391Q408 219 411 205L429 92Z" fill="#b9cbd6" stroke="#8da7b7" stroke-width="2"/>':'')+'<path d="M201 70L218 199Q220 212 237 212H384Q400 212 403 199L420 70Z" fill="'+(cup==='glass'?'#cfe6ee" fill-opacity=".35" stroke="#a9c6d3" stroke-width="2':cup==='paper'?'#d8c3a0':'url(#cup-shell)')+'"/><path d="M215 78L231 194Q232 199 241 199H380Q388 199 389 193L404 78Z" fill="#dcebf1"/><path d="M223 119L233 191Q235 196 243 196H377Q385 196 386 190L396 119Z" fill="url(#water-fill)"/><path d="M223 119Q250 112 277 119T333 119T396 119" stroke="#b8eff7" fill="none" stroke-width="2"/><path d="M229 81L242 184" stroke="#fff" stroke-width="4" opacity=".5"/><ellipse cx="310" cy="70" rx="112" ry="15" fill="#e7f0f4" stroke="#adbfcc" stroke-width="2"/><ellipse cx="310" cy="70" rx="92" ry="7" fill="#8ca9ba"/>';
  if(lid)out+='<path d="M196 52H424Q430 52 430 58V72Q430 78 424 78H196Q190 78 190 72V58Q190 52 196 52Z" fill="#f4f8fa" stroke="#8da7b7" stroke-width="2"/>';
- if(metal){let x=c?278:125,y=c?147:80;out+='<path d="M'+(x+15)+' '+y+'V48" stroke="#a8bdca" stroke-width="2" stroke-dasharray="4 3"/><rect x="'+x+'" y="'+y+'" width="31" height="35" rx="4" fill="url(#sample-fill)" stroke="#f5cd9e"/><path d="M'+(x+4)+' '+(y+5)+'h22" stroke="#ffe3bd" stroke-opacity=".7"/><text x="105" y="142" text-anchor="middle" fill="#d0e3ec" font-size="11">'+t('METAL SAMPLE')+'</text><path d="M145 138L'+(x+10)+' '+(y+27)+'" fill="none" stroke="#7f9dab" stroke-width="1"/>';}
- else if(type==='mix'){out+=c?'':'<path d="M72 74H138L132 124Q131 130 125 130H85Q79 130 78 124Z" fill="#e7a08f" fill-opacity=".75" stroke="#f3cfc6" stroke-width="2"/>';out+='<text x="105" y="152" text-anchor="middle" fill="#f3cfc6" font-size="11">'+t(c?'HOT WATER ADDED':'HOT WATER')+'</text><path d="M'+(c?'166 149L234 158':'145 96L222 66')+'" fill="none" stroke="#d99a8c" stroke-dasharray="4 4"/>';}
- else out+='<text x="101" y="95" text-anchor="middle" fill="#bce5e3" font-size="14">H⁺ + OH⁻</text><text x="101" y="117" text-anchor="middle" fill="#a7c5d6" font-size="11">'+t('→ H₂O + heat')+'</text><path d="M130 133L234 150" stroke="#80adaf" stroke-dasharray="4 4"/>';
+ if(metal){let x=c?278:125,y=c?147:80;out+='<path d="M'+(x+15)+' '+y+'V48" stroke="#a8bdca" stroke-width="2" stroke-dasharray="4 3"/><rect'+(c?'':' class="pickup"')+' x="'+x+'" y="'+y+'" width="31" height="35" rx="4" fill="url(#sample-fill)" stroke="#f5cd9e"/><path d="M'+(x+4)+' '+(y+5)+'h22" stroke="#ffe3bd" stroke-opacity=".7"/><text x="105" y="142" text-anchor="middle" fill="#d0e3ec" font-size="11">'+t('METAL SAMPLE')+'</text><path d="M145 138L'+(x+10)+' '+(y+27)+'" fill="none" stroke="#7f9dab" stroke-width="1"/>';}
+ else if(type==='mix'){out+=c?'':'<path class="pickup" d="M72 74H138L132 124Q131 130 125 130H85Q79 130 78 124Z" fill="#e7a08f" fill-opacity=".75" stroke="#f3cfc6" stroke-width="2"/>';out+='<text x="105" y="152" text-anchor="middle" fill="#f3cfc6" font-size="11">'+t(c?'HOT WATER ADDED':'HOT WATER')+'</text><path d="M'+(c?'166 149L234 158':'145 96L222 66')+'" fill="none" stroke="#d99a8c" stroke-dasharray="4 4"/>';}
+ else out+=(c?'':'<path class="pickup" d="M72 74H138L132 124Q131 130 125 130H85Q79 130 78 124Z" fill="#8fc7e7" fill-opacity=".75" stroke="#cfe9f7" stroke-width="2"/>')+'<text x="101" y="152" text-anchor="middle" fill="#bce5e3" font-size="14">H⁺ + OH⁻</text><text x="101" y="170" text-anchor="middle" fill="#a7c5d6" font-size="11">'+t('→ H₂O + heat')+'</text><path d="'+(c?'M130 133L234 150':'M145 96L222 66')+'" stroke="#80adaf" stroke-dasharray="4 4"/>';
  out+='<rect x="348" y="21" width="13" height="155" rx="6" fill="#d9e8ec" stroke="#94adb9"/><rect x="353" y="30" width="3" height="138" rx="1.5" fill="#b9cbd0"/><rect x="353" y="'+(168-h)+'" width="3" height="'+h+'" rx="1.5" fill="#d36251"/><circle cx="354.5" cy="174" r="7" fill="#d36251" stroke="#dbe7e9" stroke-width="3"/>';
  for(let i=0;i<6;i++)out+='<path d="M361 '+(35+i*22)+'h6" stroke="#bdcfd8"/>';
  out+='<path d="M370 37H454" stroke="#7f9dab"/><text x="466" y="41" fill="#bed5e1" font-size="10">'+t('PROBE')+'</text><path d="M399 178H453" stroke="#7f9dab"/><text x="465" y="181" fill="#bed5e1" font-size="10">'+t(cup==='paper'?'PAPER':cup==='glass'?'GLASS':'INSULATION')+'</text><text x="310" y="150" fill="#e6f7fc" text-anchor="middle" font-size="11">'+t(type==='acid'?'SOLUTION':'WATER')+'</text>';
- put($('cal-apparatus'),out);
+ put($('cal-apparatus'),out);if(c)$('cal-apparatus').removeAttribute('tabindex');else $('cal-apparatus').setAttribute('tabindex','0');
  $('cal-apparatus').setAttribute('aria-label',t(ideal?{metal:'Heated metal and water in an insulated calorimeter with a temperature probe reading {temp} degrees Celsius.',acid:'Acid-base solution in an insulated calorimeter with a temperature probe reading {temp} degrees Celsius.',mix:'Hot and cold water in an insulated calorimeter with a temperature probe reading {temp} degrees Celsius.'}[type]:{metal:'Heated metal and water in a cup calorimeter with a temperature probe reading {temp} degrees Celsius. Calorimeter: {cup}.',acid:'Acid-base solution in a cup calorimeter with a temperature probe reading {temp} degrees Celsius. Calorimeter: {cup}.',mix:'Hot and cold water in a cup calorimeter with a temperature probe reading {temp} degrees Celsius. Calorimeter: {cup}.'}[type],{temp:temp.toFixed(2),cup:cupText()}));
  $('bench-title').textContent=ideal?t('INSULATED COFFEE-CUP CALORIMETER'):cupText();
  const caption=t(type==='mix'?(c?'The hot water cools as the cold water warms, until both reach one temperature.':'Start the experiment to pour the hot water into the cold water. Heat flows from warmer to cooler.'):metal?(c?(Math.abs(c.final-c.initial)<1e-9?'The starting temperatures match: there is no net heat transfer.':c.tm>c.initial?'The warmer metal cools as the water warms. Total energy is conserved.':'The warmer water cools as the metal warms. Total energy is conserved.'):'Start the experiment to place the metal into the water. Heat flows from warmer to cooler.'):'Neutralization releases heat into the surrounding solution.');
@@ -131,6 +131,33 @@ document.querySelector('.thermo').addEventListener('zsa-cal:request-lab',e=>e.de
  // The thermometer shows two decimals; the Measured temperatures table shows three.
  format:{t2:v=>v.toFixed(2),t3:v=>v.toFixed(3)}
 }));
+// Direct manipulation: drag the metal, the hot water or the acid beaker into the cup to start the run. The start button and the
+// Enter and Space keys on the apparatus do the same thing.
+(()=>{
+ const svg=$('cal-apparatus'),NS='http://www.w3.org/2000/svg';let drag=null;
+ const spot=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+ const overCup=p=>p.x>175&&p.x<445&&p.y>30&&p.y<230;
+ const el=(name,attrs)=>{const n=document.createElementNS(NS,name);for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+ function end(){if(!drag)return;if(drag.ghost)drag.ghost.remove();if(drag.ring)drag.ring.remove();svg.classList.remove('dragging');drag=null;}
+ svg.onpointerdown=e=>{
+  if(c||!svg.createSVGPoint)return;const p=spot(e);if(p.x<60||p.x>170||p.y<62||p.y>145)return;
+  const type=$('experiment').value;
+  const ghost=type==='metal'?el('rect',{width:31,height:35,rx:4,fill:'url(#sample-fill)',stroke:'#f5cd9e'}):el('path',{d:'M-33 -28H33L27 22Q26 28 20 28H-20Q-26 28 -27 22Z',fill:type==='mix'?'#e7a08f':'#8fc7e7','fill-opacity':'.85',stroke:'#fff','stroke-width':2});
+  ghost.setAttribute('pointer-events','none');ghost.setAttribute('class','ghost');
+  const ring=el('ellipse',{cx:310,cy:66,rx:130,ry:20,fill:'none','stroke-width':3,class:'drop-ring','pointer-events':'none'});
+  svg.append(ring,ghost);drag={ghost,ring,type};svg.classList.add('dragging');
+  try{svg.setPointerCapture(e.pointerId);}catch(x){}
+  svg.onpointermove(e);
+ };
+ svg.onpointermove=e=>{
+  if(!drag)return;const p=spot(e);
+  drag.ghost.setAttribute('transform','translate('+(p.x-(drag.type==='metal'?15:0))+' '+(p.y-(drag.type==='metal'?17:0))+')');
+  drag.ring.classList.toggle('hot',overCup(p));
+ };
+ svg.onpointerup=e=>{if(!drag)return;const hit=overCup(spot(e));end();if(hit)$('start-cal').click();};
+ svg.onpointercancel=end;
+ svg.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!c){e.preventDefault();$('start-cal').click();}};
+})();
 // Deep links: ?experiment=metal|acid|mix, ?cup=ideal|foam2|foam1|paper|glass and ?lid=0. Anything else is ignored.
 (()=>{const params=new URLSearchParams(location.search),pick=(id,name)=>{if(Array.from($(id).options).some(o=>o.value===params.get(name))){$(id).value=params.get(name);$(id).dispatchEvent(new Event('change'));}};pick('experiment','experiment');pick('cup','cup');if(params.get('lid')==='0')$('lid').checked=false;})();
 resetCal();setInterval(()=>{if(document.hidden||!calPlaying||!c||c.time>=40)return;c.time+=.25;renderCal();},250);

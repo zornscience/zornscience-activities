@@ -1,6 +1,6 @@
 # Verification
 
-Version: 1.5.1
+Version: 1.5.2
 
 ## Hot and cold water, and real cups (1.5.0)
 

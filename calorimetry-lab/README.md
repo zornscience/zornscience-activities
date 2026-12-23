@@ -1,6 +1,8 @@
 # Calorimetry & Enthalpy Lab
 
-Version: 1.5.1
+Version: 1.5.2
+
+Version 1.5.2 puts the lab on the dark glowing stage, moves the settings into a compact panel under the cup (the graph sits beside the cup on wide screens), and lets you drag the metal sample, the hot water or the acid beaker into the cup to start the run (the start button, and Enter or Space on the apparatus, do the same). The model, the questions and the Lab check are unchanged.
 
 Version 1.5.1: The time axis is no longer rounded: a mark at 7.5 s now says 7.5, where it said 8. Downloaded temperatures have 3 decimals, as in the table.
 
