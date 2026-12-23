@@ -237,7 +237,7 @@
 .zsa-lv-strip .zsa-lv-strip-line span:not(.zsa-lv-formula) {color:#c9d8f7;}
 .zsa-lv-strip .zsa-progress {color:#8fd0ff;}
 @media (max-width:699px) {
-  .zsa-lv-strip {grid-template-columns:minmax(0,1fr);row-gap:6px;padding-bottom:10px;}
+  .zsa-lv-strip {grid-template-columns:minmax(0,1fr);row-gap:0;padding:2px 10px 4px;}
   .zsa-lv-strip .zsa-track {grid-column:1;}
 }
 @media (min-width:700px) {
