@@ -1,6 +1,8 @@
 # Electrochemistry Cell Builder
 
-Version: 1.5.1
+Version: 1.5.2
+
+Version 1.5.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
 Version 1.5.1 makes the view controls easier to tap: the Show particles and Show explanations checkboxes and the Speed select are now at least 44 px tall (they were 25 px and 36 px). Styles only; the science, scoring and completion code are unchanged.
 
