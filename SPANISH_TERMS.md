@@ -4352,7 +4352,7 @@ Source check (November 29, 2026): sources were found through web search and read
 | reads a little off (thermometer) | marca un poco de más o de menos | Plain Mexican wording | |
 | Solutions and freezing point (landing page topic) | Soluciones y punto de congelación | | |
 
-## Mixture Sorting Lab (mixture-sorting-lab 1.0.1)
+## Mixture Sorting Lab (mixture-sorting-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in mixture-sorting-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) match the other labs. Published with an EN / ES toggle that switches in place. Terms used as in Style Kit section 6 and the live Spanish lesson Características de las soluciones: solución, coloide, suspensión, mezcla homogénea / heterogénea, efecto Tyndall, haz de luz, dispersar la luz, se sedimenta, transparente, turbio, partículas, tamaño de partícula, iones o moléculas sueltas, vaso de precipitados, desconocido (Desconocido A, as the label), ensayo, semilla, almidón, sulfato de cobre(II), filtración.
 
@@ -4482,7 +4482,7 @@ Source check (December 3, 2026): found through web search. Universidad Industria
 | Cooling curve Lab check (CCLC) | Comprobación del laboratorio (same label as the RLC check) | Shared Lab check labels word for word | |
 | Lab check titles: Lauric acid freezing point, Energy on the flat segment, Twice the mass | Punto de congelación del ácido láurico, La energía en el tramo plano, El doble de masa | Noun-phrase titles (Style Kit section 5) | |
 
-## Ion Ratio Lab (ion-ratio-lab 1.0.1)
+## Ion Ratio Lab (ion-ratio-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in ion-ratio-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: estructura de Lewis, electrones de valencia, catión, anión, ion (no accent), enlace iónico, enlace covalente, unidad fórmula, subíndice, red cristalina, octeto, relación (ratio), banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Estructuras de Lewis. Element names are lowercase with the article in sentences (el magnesio) and capitalized at the start of a button or table cell; ion names follow the lesson (ion de sodio, ion cloruro, ion óxido, ion nitruro). The table below is in the Style Kit glossary too, since v1.85.
 
@@ -4505,7 +4505,7 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
 
-## Properties of Liquids Lab (liquid-properties-lab 1.0.2)
+## Properties of Liquids Lab (liquid-properties-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
 
@@ -4577,7 +4577,7 @@ Source check (December 3, 2026): sources were found through web search and read 
 | upside down, tap the tube, close-up | boca abajo, dar golpecitos al tubo, vista de cerca | Plain wording | |
 | Collect the hydrogen / Read the conditions / Find the molar volume (part names) | Recolectar el hidrógeno / Leer las condiciones / Encontrar el volumen molar | Plain wording | |
 | Molar volume (landing page topic) | Volumen molar | Style Kit glossary | |
-## Gas Discharge Tube Lab (gas-discharge-lab 1.0.1)
+## Gas Discharge Tube Lab (gas-discharge-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in gas-discharge-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: tubo de descarga, espectroscopio, espectro de líneas, línea brillante, espectro de emisión, longitud de onda, frecuencia, fotón, constante de Planck, velocidad de la luz, nivel de energía, caída, diferencia de energía, vapor de mercurio, Desconocido X (here Desconocido A and Desconocido B), escala, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). The lesson title Espectros de emisión is from the live Spanish page. Gas names are lowercase in sentences (el tubo de hidrógeno) and capitalized in buttons and tables. Una línea is feminine, so the color words that describe a line agree with it (una línea roja, amarilla, roja oscura). Unknown B's claim is two sentences ("contiene neón. También contiene sodio.") so it never reads "y hidrógeno", and the Lab check sorts each pair so hydrogen comes first. The table below is in the Style Kit glossary too, since v1.88.
 
@@ -5031,7 +5031,7 @@ Source check (December 21, 2026): Universidad Veracruzana, Laboratorio de Termof
 | Pipe X (unknown narrow section) | Tubería X | Same pattern as Metal X; a label | |
 | slow motion | cámara lenta | Video Analysis Lab and Collision Carts | |
 
-## Photoelectric Effect Lab (photoelectric-lab 1.0.2)
+## Photoelectric Effect Lab (photoelectric-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
 
@@ -5119,7 +5119,7 @@ Source check (December 12, 2026): the live Spanish lesson Transporte pasivo (zor
 | solid arrow; dashed arrow; dashed circle | flecha continua; flecha discontinua; círculo discontinuo | Plain wording | |
 | Dynamic means moving. Equilibrium means balanced. | Dinámico quiere decir que hay movimiento. Equilibrio quiere decir que está balanceado. | Plain wording; balancear as in the live Chemistry pages (balanceo de ecuaciones) | limited check |
 
-## Initial Rates Lab (initial-rates-lab 1.1.2)
+## Initial Rates Lab (initial-rates-lab 1.1.3)
 
 Mexican Spanish, tú. All strings are in initial-rates-lab/data.js; the header strings, the share sentence and the shared lab kit strings (shared/zsa-labkit.js) match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: ley de velocidad, constante de velocidad, orden de reacción (orden cero, primer orden, segundo orden), orden global, velocidad inicial, velocidad de reacción (velocidad, not rapidez), ensayo, predicción, evidencia. The live Spanish lesson 5.2 Introducción a la ley de velocidad was read and its words come first: velocidad = k[A]^m[B]^n ("rate" inside a formula is velocidad), the table headings Ensayo and Velocidad inicial (M/s), se duplica, se triplica, la velocidad aumentó 4 veces, Segundo orden en A, Primer orden en B, de tercer orden global, orden cero, Despeja. Formulas, units (M, M/s, s⁻¹, M⁻¹ s⁻¹, M⁻² s⁻¹) and decimal points are unchanged. "Order" is the chemistry term throughout (el orden de reacción, masculine, as in the lesson), so the everyday meaning needs no note.
 
@@ -5199,7 +5199,7 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
-## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.1)
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.2)
 
 Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
 

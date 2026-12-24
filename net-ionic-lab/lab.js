@@ -120,21 +120,21 @@ reset();
  const drop=$('zsa-ni-drop');if(!drop||!document.addEventListener)return;
  let d=null;
  const inside=e=>{const r=drop.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;};
- function end(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);if(d&&d.ghost)d.ghost.remove();drop.classList.remove('zsa-ni-hot');drop.classList.remove('zsa-ni-on');d=null;}
+ function end(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);if(d&&d.ghost)d.ghost.remove();drop.classList.remove('zsa-ni-hot');drop.classList.remove('zsa-ni-on');d=null;}
  function move(e){
-  if(!d)return;
+  if(!d||e.pointerId!==d.id)return;
   if(!d.ghost&&Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>8){d.ghost=document.createElement('div');d.ghost.className='zsa-ni-ghost';d.ghost.textContent=d.label;document.body.appendChild(d.ghost);drop.classList.add('zsa-ni-on');}
   if(!d.ghost)return;
   d.ghost.style.setProperty('--gx',e.clientX+'px');d.ghost.style.setProperty('--gy',e.clientY+'px');
   drop.classList.toggle('zsa-ni-hot',inside(e));
  }
- function up(e){const hit=d&&d.ghost&&inside(e);end();if(hit&&stage==='ready')$('mix').click();}
+ function up(e){if(d&&e.pointerId!==d.id)return;const hit=d&&d.ghost&&e.type==='pointerup'&&inside(e);end();if(hit&&stage==='ready')$('mix').click();}
  document.addEventListener('pointerdown',e=>{
   if(stage!=='ready'||e.button>0||!e.target||!e.target.closest)return;
   const b=e.target.closest('[data-bottle]'),m=e.target.closest('#mix');
   if(!b&&!m)return;
-  d={x:e.clientX,y:e.clientY,ghost:null,label:tr('Mix reagents')};
-  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);
+  if(d)return;d={x:e.clientX,y:e.clientY,ghost:null,id:e.pointerId,label:tr('Mix reagents')};
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
  });
  const bench=drop.parentNode;
  function hint(){bench.setAttribute('data-hint',stage==='ready'?tr('Drag a bottle into the beaker'):'');}

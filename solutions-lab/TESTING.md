@@ -1,6 +1,6 @@
 # Solutions Lab testing
 
-Version: 1.2.4
+Version: 1.2.5
 
 ## Lab check (1.1.0)
 

@@ -8,7 +8,9 @@ Solutions use the concentrations specified in the source lab: 1 M sodium chlorid
 
 Validation: JavaScript syntax check; Chromium interaction checks for all ten mixtures, resets, five settling states, dialogs and mobile overflow. Existing shared code is unchanged.
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4: a second finger can no longer move or end a drag another finger started.
 
 Version 1.2.3 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 

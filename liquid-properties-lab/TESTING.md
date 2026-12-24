@@ -1,6 +1,6 @@
 # Properties of Liquids Lab: testing
 
-Version: 1.0.2
+Version: 1.0.3
 
 Run from the repository root: `node --test tests/unit/liquid-properties-lab.test.js tests/unit/liquid-properties-labcheck.test.js` and `npx playwright test tests/e2e/liquid-properties-lab.spec.js tests/e2e/liquid-properties-labcheck.spec.js`.
 

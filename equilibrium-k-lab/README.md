@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4: a second finger can no longer move or end a drag another finger started.
 
 Version 1.2.3 drag Run onto the reaction vessel (it glows while you drag; dropping does what the button does; the button, keys and taps still work).
 

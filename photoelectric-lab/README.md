@@ -1,6 +1,8 @@
 # Photoelectric Effect Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3: a second finger can no longer move or end a drag another finger started.
 
 Version 1.0.2 lets you drag the lab's action buttons onto the equipment (it glows while you drag and dropping does what the button does). Buttons, keys and taps still work, a drag does the step once, and nothing else changes. The previous version listed this change but shipped without the drag code.
 

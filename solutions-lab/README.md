@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5: a second finger can no longer move or end a drag another finger started.
 
 Version 1.2.4 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 
