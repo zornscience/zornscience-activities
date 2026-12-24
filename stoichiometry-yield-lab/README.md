@@ -1,6 +1,8 @@
 # Stoichiometry Yield Lab
 
-Version: 1.0.4
+Version: 1.0.5
+
+Version 1.0.5: the bench is redrawn on a dark glass stage like the Titration lab: a brushed-metal balance with a glowing display, a polished beaker whose liquid has a surface and a glow, a glass funnel and flask, and a drying oven whose window glows while it is on. On a phone the stations stand two by two so the drawing is large, the run bar folds under a Change the run button, and the four steps shrink to one row, so the bench is on screen at once. The masses, steps, drags and Lab check codes are unchanged.
 
 Version 1.0.4: a drag follows only the pointer that grabbed it, so a second finger cannot trigger a step. Nothing else changes.
 
