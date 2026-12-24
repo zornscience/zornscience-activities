@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.11
+Version: 1.3.12
+
+Version 1.3.12: on laptop and desktop widths the drawn bench stays in view beside the controls while the page scrolls (it is no longer cut off below the fold at 1366 x 768). Nothing else changes.
 
 Version 1.3.11: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

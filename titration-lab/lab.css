@@ -243,6 +243,8 @@
     .zsa-ti-stage .zsa-ti-bench > * {grid-column:2;}
     .zsa-ti-stage .zsa-ti-bench > .zsa-eyebrow,.zsa-ti-stage .zsa-ti-bench > h2 {grid-column:1 / -1;}
     .zsa-ti-stage .zsa-ti-bench > .zsa-ti-apparatus {grid-column:1;grid-row:3 / span 5;margin:0;width:100%;}
+    /* On a laptop the bench is taller than the screen: it stays in view beside the controls while the page scrolls. */
+    .zsa-ti-stage .zsa-ti-bench > .zsa-ti-apparatus {position:sticky;top:12px;align-self:start;height:min(595px,calc(100vh - 24px));}
     .zsa-ti-stage .zsa-ti-readouts {margin-top:0;}
     .zsa-ti-stage .zsa-ti-graph {height:380px;}
   }
