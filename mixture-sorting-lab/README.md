@@ -1,6 +1,8 @@
 # Mixture Sorting Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: a second finger can no longer move or end a drag another finger started.
 
 Version 1.0.1 drag Let it stand, Pour through a filter, Shine a light (and the vinegar drops) onto the beaker (it glows while you drag; dropping does what the button does; the buttons, keys and taps still work).
 
