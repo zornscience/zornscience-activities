@@ -107,6 +107,7 @@
   }
   function showSetup() {
     titrantOptions();
+    $("setup-now").textContent = setupText();
     $("analyte").value = setup.analyte;
     $("ca").value = unknown ? "unknown" : String(setup.ca);
     $("va").value = String(setup.va);
@@ -843,6 +844,15 @@
   buildApparatus();
   applyModeUI();
   showSetup();
+  // On a phone the setup is folded under one line that says what it is, so the bench is the first thing on screen; from
+  // 760 px it is always open. Opening it by hand stays open until the screen size crosses that line.
+  (function () {
+    var fold = $("fold"), small = window.matchMedia ? window.matchMedia("(max-width: 759px)") : null;
+    if (!fold || !small) return;
+    function sync() { fold.open = !small.matches; }
+    sync();
+    if (small.addEventListener) small.addEventListener("change", sync);
+  }());
   // Drag the lab's action buttons onto the equipment they act on (the buttons, keys and taps still work). While a button
   // is dragged the equipment glows; dropping on it does what the button does. Near the screen edge the page scrolls.
   (function () {
