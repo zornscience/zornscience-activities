@@ -35,12 +35,13 @@
     document.head.appendChild(sheet);
   }
 
-  var link = document.createElement("a");
+  // A button, not a link: inside an embedded lesson every link in the activity opens in the lesson's own window
+  // (zsa-embed.js), and a problem report should open beside it, not replace it.
+  var link = document.createElement("button");
+  link.type = "button";
   link.className = "zsa-report";
   link.setAttribute("data-zsa-report", "");
   link.setAttribute("data-zsa-chrome-keep", "");
-  link.target = "_blank";
-  link.rel = "noopener";
   var NS = "http://www.w3.org/2000/svg", icon = document.createElementNS(NS, "svg");
   icon.setAttribute("viewBox", "0 0 24 24");
   icon.setAttribute("aria-hidden", "true");
@@ -56,12 +57,15 @@
     var text = LABEL[lang()];
     link.setAttribute("aria-label", text);
     link.title = text;
-    link.href = address();
+    link.setAttribute("data-zsa-report-url", address());
   }
   refresh();
   // The window can be resized and an activity can switch language in place, so the address is made again on
-  // each of these and just before it is used.
-  ["pointerenter", "focus", "pointerdown", "keydown"].forEach(function (type) { link.addEventListener(type, refresh); });
+  // each of these and when it is clicked.
+  link.addEventListener("click", function () {
+    refresh();
+    window.open(link.getAttribute("data-zsa-report-url"), "_blank", "noopener");
+  });
   if (typeof MutationObserver !== "undefined") new MutationObserver(refresh).observe(html, {attributes: true, attributeFilter: ["lang"]});
   // Inside the activity's own root (the page's main landmark), so screen reader checks find no content outside a landmark.
   root.appendChild(link);
