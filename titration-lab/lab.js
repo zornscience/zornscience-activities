@@ -217,12 +217,12 @@
     el.addEventListener("pointerdown", function (e) {
       var target = e.target && e.target.getAttribute && e.target.getAttribute("data-grab");
       if (!target || e.button > 0) return;
-      active = {kind: target, x: e.clientX, y: e.clientY, moved: false, node: e.target};
+      active = {id: e.pointerId, kind: target, x: e.clientX, y: e.clientY, moved: false, node: e.target};
       if (e.target.setPointerCapture) { try { e.target.setPointerCapture(e.pointerId); } catch (err) { /* the drag still works without capture */ } }
       el.classList.add("zsa-ti-grabbing");
     });
     el.addEventListener("pointermove", function (e) {
-      if (!active) return;
+      if (!active || e.pointerId !== active.id) return;
       if (active.kind === "valve") {
         var p = point(e); if (!p) return;
         var dx = p.x - BX, dy = p.y - 248;
@@ -238,8 +238,8 @@
         if (!swirling) setSwirl(true, true);
       }
     });
-    function stop() {
-      if (!active) return;
+    function stop(e) {
+      if (!active || (e && e.pointerId !== active.id)) return;
       if (active.kind === "flask" && swirling) setSwirl(false, true);
       active = null; el.classList.remove("zsa-ti-grabbing");
     }

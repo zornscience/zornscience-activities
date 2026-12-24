@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.6
+Version: 1.3.7
+
+Version 1.3.7: a drag follows only the pointer that grabbed it, so a second finger cannot trigger a step. Nothing else changes.
 
 Version 1.3.6 drag the stopcock lever to turn it (it snaps to closed, drop by drop, slow or fast) and drag the flask side to side to swirl it; the buttons and keys still work, and a finger on the lever or flask does not scroll the page.
 
