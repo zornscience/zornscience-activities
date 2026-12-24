@@ -1,6 +1,8 @@
 # Ion Ratio Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: a second finger can no longer move or end a drag another finger started.
 
 Version 1.0.1 drag a metal atom onto a nonmetal atom to move an electron (it glows while you drag; tapping the two atoms in turn still works).
 

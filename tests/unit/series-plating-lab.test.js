@@ -189,15 +189,15 @@ test("series plating: no dashes in the lab's files and the page is wired like th
   assert.deepEqual([...new Set([...css.matchAll(/\.[a-z][\w-]*/g)].map(x => x[0]))].filter(c => !/^\.zsa-sp(-|$)/.test(c)), [".zsa-btn", ".zsa-btn--primary"]);
   const html = read("series-plating-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "model.js", "data.js", "lab.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.3"'), asset);
   }
   assert.ok(html.indexOf('src="data.js') < html.indexOf('src="lab.js') && html.indexOf('src="model.js') < html.indexOf('src="lab.js'));
   assert.doesNotMatch(html, /labcheck|zsa-codes/);
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.2"]);
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
-  assert.match(read("series-plating-lab/README.md"), /^Version: 1\.0\.2$/m);
-  assert.match(read("series-plating-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.3"]);
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.3"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.3">/);
+  assert.match(read("series-plating-lab/README.md"), /^Version: 1\.0\.3$/m);
+  assert.match(read("series-plating-lab/TESTING.md"), /^Version: 1\.0\.3$/m);
   assert.match(html, /connect-src 'none'/);
   assert.doesNotMatch(html, /<script>|\sstyle="|\son[a-z]+="/);
   assert.match(html, /hreflang="es" href="https:\/\/activities\.zornscience\.org\/series-plating-lab\/\?lang=es"/);
@@ -213,5 +213,5 @@ test("series plating: no dashes in the lab's files and the page is wired like th
   assert.ok(read("home-es.js").includes('"Series Plating Lab": "Laboratorio de galvanoplastia en serie"'));
   assert.ok(Object.hasOwn(require("../../tools/seo-pages.js"), "series-plating-lab"));
   assert.ok(require("../../tools/about-data.js").activities.includes("series-plating-lab"));
-  assert.match(read("README.md"), /^series-plating-lab\/ +Series Plating Lab, v1\.0\.2 /m);
+  assert.match(read("README.md"), /^series-plating-lab\/ +Series Plating Lab, v1\.0\.3 /m);
 });

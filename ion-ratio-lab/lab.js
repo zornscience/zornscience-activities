@@ -773,7 +773,7 @@
       var d = drag; drag = null; return d;
     }
     function move(e) {
-      if (!drag) return;
+      if (!drag || e.pointerId !== drag.id) return;
       if (!drag.ghost) {
         if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
         var g = document.createElement("div"); g.className = "zsa-dd-ghost"; g.textContent = drag.label; document.body.appendChild(g);
@@ -783,6 +783,8 @@
       mark(at(e));
     }
     function up(e) {
+      // Another finger's move or up must not steer or end this drag (a window blur has no pointerId and still ends it).
+      if (drag && e.pointerId !== undefined && e.pointerId !== drag.id) return;
       var d = drag, target = d && d.ghost && e.type === "pointerup" ? at(e) : null, key = target && target.getAttribute("data-zsa-key");
       end();
       if (d && d.ghost) {
@@ -802,7 +804,7 @@
       var b = e.target.closest(".zsa-ir-atombtn--metal");
       if (!b) return;
       var cap = b.querySelector(".zsa-ir-atomcap");
-      drag = {b: b, x: e.clientX, y: e.clientY, ghost: null, label: cap ? cap.textContent.split(":")[0] : ""};
+      drag = {b: b, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId, label: cap ? cap.textContent.split(":")[0] : ""};
       document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); window.addEventListener("blur", up);
     });
   }());
