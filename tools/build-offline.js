@@ -41,7 +41,8 @@ function tags(file, html) {
   var up = file.indexOf("/") < 0 ? "" : "../";
   var version = (html.match(/<meta name="zsa-version" content="([\d.]+)">/) || [])[1] || OFFLINE_VERSION;
   return ['<link rel="manifest" href="' + up + 'manifest.json">',
-    '<script src="' + up + 'shared/zsa-offline.js?v=' + version + '" defer></script>'];
+    '<script src="' + up + 'shared/zsa-offline.js?v=' + version + '" defer></script>',
+    '<script src="' + up + 'shared/zsa-report.js?v=' + version + '" defer></script>'];
 }
 
 // Old tags come out wherever they are; the new ones go just before </head>, one per line when the head is written
@@ -50,7 +51,7 @@ function tags(file, html) {
 // style sheet, which tools/build-about.js writes just before </head>. So the two tools never undo each other.
 var LAST = [/<template id="zsa-home-es">/, /<link rel="stylesheet" href="[^"]*zsa-about\.css[^"]*">/, /<\/head>/];
 function build(file, html) {
-  var out = html.replace(/<link rel="manifest"[^>]*>\n?/g, "").replace(/<script src="[^"]*zsa-offline\.js[^"]*"[^>]*><\/script>\n?/g, "");
+  var out = html.replace(/<link rel="manifest"[^>]*>\n?/g, "").replace(/<script src="[^"]*zsa-(offline|report)\.js[^"]*"[^>]*><\/script>\n?/g, "");
   var end = -1;
   LAST.some(function (re) { var m = out.search(re); if (m >= 0 && out.indexOf("</head>") >= m) end = m; return end >= 0; });
   if (end < 0) throw new Error(file + " has no </head>");

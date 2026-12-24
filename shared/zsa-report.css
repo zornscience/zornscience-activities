@@ -1,0 +1,12 @@
+/* The bug button (shared/zsa-report.js): a small round link at the bottom right of every activity. */
+.zsa-report {
+  position: fixed; right: 10px; bottom: 10px; z-index: 30; box-sizing: border-box; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: #fff; color: #1f2933; border: 1.5px solid #6b7785; box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  opacity: .8; text-decoration: none; transition: opacity .15s, transform .15s;
+}
+.zsa-report:hover, .zsa-report:focus-visible { opacity: 1; transform: scale(1.08); }
+.zsa-report:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.zsa-report svg { width: 22px; height: 22px; display: block; }
+@media (prefers-reduced-motion: reduce) { .zsa-report { transition: none; } .zsa-report:hover, .zsa-report:focus-visible { transform: none; } }
+@media print { .zsa-report { display: none; } }

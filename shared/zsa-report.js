@@ -1,0 +1,67 @@
+(function () {
+  "use strict";
+  // A small bug button on every activity. It opens the "Report a problem" page on zornscience.org in a new tab with
+  // what the report needs to find the problem already in the address: which activity, its version, the language,
+  // the lesson page it was embedded in, the window size and the browser. Nothing the student typed, picked or earned
+  // (answers, completion codes, progress) is ever read or sent, and the student is never asked for a name or an email.
+  // Change REPORT_URL when the form moves; each language has its own page.
+  var REPORT_URL = {en: "https://zornscience.org/report-a-problem/", es: "https://zornscience.org/es/reportar-un-problema/"};
+  var LABEL = {en: "Report a problem with this activity", es: "Reportar un problema con esta actividad"};
+  var root = document.querySelector("[data-zsa-activity]");
+  if (!root || document.querySelector("[data-zsa-report]")) return;
+  var html = document.documentElement;
+  function lang() { return /^es\b/i.test(html.lang) ? "es" : "en"; }
+  function meta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute("content") : ""; }
+  function address() {
+    var l = lang(), params = new URLSearchParams();
+    params.set("activity", root.getAttribute("data-zsa-activity"));
+    if (meta("zsa-version")) params.set("version", meta("zsa-version"));
+    params.set("lang", l);
+    // The lesson page that framed the activity, only when it is a zornscience.org page.
+    var ref = document.referrer || "";
+    if (new URLSearchParams(window.location.search).get("embed") === "1" && ref.indexOf("https://zornscience.org/") === 0) params.set("lesson", ref.split(/[?#]/)[0]);
+    params.set("window", window.innerWidth + "x" + window.innerHeight);
+    params.set("browser", String(navigator.userAgent || "").slice(0, 160));
+    return REPORT_URL[l] + "?" + params.toString();
+  }
+
+  // The look is in zsa-report.css next to this file. A style sheet, not an inline <style>: the pages' content security
+  // policy (default-src 'self') blocks inline styles.
+  var self = document.currentScript;
+  if (self && self.src) {
+    var sheet = document.createElement("link");
+    sheet.rel = "stylesheet";
+    sheet.href = self.src.replace(/zsa-report\.js(\?.*)?$/, "zsa-report.css$1");
+    document.head.appendChild(sheet);
+  }
+
+  var link = document.createElement("a");
+  link.className = "zsa-report";
+  link.setAttribute("data-zsa-report", "");
+  link.setAttribute("data-zsa-chrome-keep", "");
+  link.target = "_blank";
+  link.rel = "noopener";
+  var NS = "http://www.w3.org/2000/svg", icon = document.createElementNS(NS, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("focusable", "false");
+  ["M8 8a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z", "M12 8v10M8 11H4M16 11h4M8 15H5M16 15h3M9 5 7 3M15 5l2-2"].forEach(function (d) {
+    var path = document.createElementNS(NS, "path");
+    path.setAttribute("d", d); path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round");
+    icon.appendChild(path);
+  });
+  link.appendChild(icon);
+  function refresh() {
+    var text = LABEL[lang()];
+    link.setAttribute("aria-label", text);
+    link.title = text;
+    link.href = address();
+  }
+  refresh();
+  // The window can be resized and an activity can switch language in place, so the address is made again on
+  // each of these and just before it is used.
+  ["pointerenter", "focus", "pointerdown", "keydown"].forEach(function (type) { link.addEventListener(type, refresh); });
+  if (typeof MutationObserver !== "undefined") new MutationObserver(refresh).observe(html, {attributes: true, attributeFilter: ["lang"]});
+  document.body.appendChild(link);
+}());

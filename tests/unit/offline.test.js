@@ -29,7 +29,12 @@ test("every published page has the manifest link and the offline script, at its 
     assert.equal(html.split(tag).length, 2, f + " has the offline script once");
     // Only the "About this activity" style sheet (tools/build-about.js) or, on the landing page, home-lang.js with
     // its template (which must close the head) may follow it.
-    var rest = html.slice(html.indexOf(tag) + tag.length, html.indexOf("</head>")).trim();
+    // The bug button script (shared/zsa-report.js) comes right after the offline script, once.
+    var report = '<script src="' + up + 'shared/zsa-report.js?v=' + version + '" defer></script>';
+    assert.equal(html.split(report).length, 2, f + " has the report script once");
+    var at = html.indexOf(tag) + tag.length;
+    assert.equal(html.slice(at, html.indexOf(report)).trim(), "", f + " report script follows the offline script");
+    var rest = html.slice(html.indexOf(report) + report.length, html.indexOf("</head>")).trim();
     assert.match(rest, /^(|<link rel="stylesheet" href="\.\.\/shared\/zsa-about\.css\?v=[\d.]+">|<template id="zsa-home-es"><script src="home-es\.js\?v=[\d.]+"><\/script><\/template>\n<script src="home-lang\.js\?v=[\d.]+"><\/script>)$/, f + " offline script at the end of the head");
   });
   // The starter template, so a new activity starts with them.
@@ -47,14 +52,14 @@ test("the offline tags and tools/build-about.js agree on every page (neither und
     assert.equal(offline.build(f, html), html, f + " (tools/build-offline.js)");
   });
   var sample = '<html><head><title>x</title><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head></html>';
-  assert.equal(offline.build("lab/index.html", sample), '<html><head><title>x</title><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head></html>');
+  assert.equal(offline.build("lab/index.html", sample), '<html><head><title>x</title><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><script src="../shared/zsa-report.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head></html>');
 });
 
 test("writing the tags twice changes nothing, and old tags are replaced, not repeated", function () {
   var html = '<html><head><meta name="zsa-version" content="2.0.0"><link rel="manifest" href="old.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><title>x</title></head><body></body></html>';
   var once = offline.build("lab/index.html", html);
   assert.equal(offline.build("lab/index.html", once), once);
-  assert.equal(once, '<html><head><meta name="zsa-version" content="2.0.0"><title>x</title><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=2.0.0" defer></script></head><body></body></html>');
+  assert.equal(once, '<html><head><meta name="zsa-version" content="2.0.0"><title>x</title><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=2.0.0" defer></script><script src="../shared/zsa-report.js?v=2.0.0" defer></script></head><body></body></html>');
 });
 
 test("the install manifests: English and Mexican Spanish, one app, icons that exist at their sizes", function () {
