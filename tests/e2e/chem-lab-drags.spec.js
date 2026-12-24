@@ -382,6 +382,8 @@ test("reaction-energy-lab: drag the ball along the energy curve", async ({page})
 test("titration-lab: turn the stopcock lever and swirl the flask by dragging", async ({page}) => {
   const problems = await load(page, url("titration-lab"));
   const pressed = id => page.locator('[data-flow="' + id + '"]').getAttribute("aria-pressed");
+  // The bench sits under the setup on a short window: bring the lever and the flask into view first.
+  await page.locator("#zsa-ti-apparatus").evaluate(e => e.scrollIntoView({block: "center"}));
   const v = await center(page, ".zsa-ti-grab-valve");
   await page.mouse.move(v.x, v.y);
   await page.mouse.down();
