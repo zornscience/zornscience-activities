@@ -276,13 +276,20 @@
   }
 
   // ---- Run bar ----
+  let foldOpen = false;
   function drawBar() {
     const bar = $("runbar");
     bar.replaceChildren();
     const info = el("div", {class: "zsa-sy-barinfo"}, bar);
     el("p", {class: "zsa-sy-barlabel"}, info, t("Run number {n}", {n: seed}));
     el("p", {class: "zsa-sy-barmeta zsa-sy-eq"}, info, equation(cfg.metal));
-    const opts = el("div", {class: "zsa-sy-options"}, bar);
+    // On a phone the metal choice, the error box and the new-run button fold under one button, so the bench comes first.
+    const narrow = !!(window.matchMedia && window.matchMedia("(max-width: 639px)").matches);
+    const fold = el("details", {class: "zsa-sy-fold"}, bar);
+    fold.open = !narrow || foldOpen || confirmNew;
+    el("summary", {}, fold, t("Change the run"));
+    fold.addEventListener("toggle", () => { if (narrow) foldOpen = fold.open; });
+    const opts = el("div", {class: "zsa-sy-options"}, fold);
     const metals = el("div", {class: "zsa-sy-toggle", role: "group", "aria-label": t("Metal")}, opts);
     ["al", "fe"].forEach(id => {
       const b = button(sampleName(id), null, {"aria-pressed": cfg.metal === id ? "true" : "false", "data-zsa-key": "metal:" + id}, metals, () => change({metal: id, wet: cfg.wet}, "metal:" + id));
@@ -293,7 +300,7 @@
     box.checked = cfg.wet;
     el("span", {}, lab, t("Weigh the copper after one short drying (error to explain)"));
     box.addEventListener("change", () => change({metal: cfg.metal, wet: box.checked}, "error"));
-    const side = el("div", {class: "zsa-sy-barside"}, bar);
+    const side = el("div", {class: "zsa-sy-barside"}, fold);
     if (confirmNew) {
       el("p", {class: "zsa-sy-confirm", id: "zsa-sy-confirm"}, side, t("A new run gives new masses and clears your readings and answers for both metals. Start a new run?"));
       button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-sy-confirm"}, side, startNew);
@@ -331,7 +338,7 @@
     [1, 2, 3, 4].forEach(n => {
       const li = el("li", {class: "zsa-sy-trackstep", "aria-current": n === now ? "step" : null}, list);
       el("span", {class: "zsa-sy-tracknum", "aria-hidden": "true"}, li, String(n));
-      el("span", {}, li, phaseName(n));
+      el("span", {class: "zsa-sy-tracklabel"}, li, phaseName(n));
       const done = n < now || (n === 4 && ok(st.reason));
       if (done) { const mark = el("span", {class: "zsa-sy-trackdone", "aria-hidden": "true"}, li); icon("check", mark); el("span", {class: "zsa-sr-only"}, li, " " + t("(done)")); }
     });
@@ -389,107 +396,132 @@
     const x = p(a), y = p(b);
     return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * w).toString(16).padStart(2, "0")).join("");
   }
+  // The scene is drawn on a dark glass stage (like the Titration lab). On a wide bench the four stations stand in one row
+  // (viewBox 1000 x 400); on a narrow one (a phone) they stand two by two so the drawing is large enough to read.
+  // Every station is a group drawn at its row position and moved by a transform, so the logic below is the same for both.
+  let sceneTall = null;
+  function benchIsNarrow() { const b = $("bench"); return !!b && b.clientWidth > 0 && b.clientWidth < 600; }
   function drawBench() {
     const bench = $("bench");
     bench.replaceChildren();
     el("h2", {class: "zsa-sy-benchtitle"}, bench, t("Lab bench"));
     const s = scene();
+    const tall = sceneTall = benchIsNarrow();
     const box = el("div", {class: "zsa-sy-scenebox"}, bench);
-    const pic = svg("svg", {viewBox: "0 40 1000 400", class: "zsa-sy-scene", role: "img", "aria-labelledby": "zsa-sy-scene-title"}, box);
+    const pic = svg("svg", {viewBox: tall ? "0 0 520 676" : "0 40 1000 400", class: "zsa-sy-scene" + (tall ? " zsa-sy-scene--tall" : ""), role: "img", "aria-labelledby": "zsa-sy-scene-title"}, box);
     svg("title", {id: "zsa-sy-scene-title"}, pic, sceneText(s));
     const defs = svg("defs", {}, pic);
     const grad = (id, stops, attrs) => { const lg = svg("linearGradient", Object.assign({id}, attrs || {}), defs); stops.forEach(([o, c, op]) => svg("stop", {offset: o, "stop-color": c, "stop-opacity": op === undefined ? 1 : op}, lg)); };
-    grad("zsa-sy-metal", [[0, "#77848b"], [0.2, "#dce3e7"], [0.55, "#f5f7f9"], [1, "#8e9ca4"]]);
-    grad("zsa-sy-glass", [[0, "#b9d4df", 0.5], [0.23, "#fff", 0.8], [0.5, "#d3e7ed", 0.16], [1, "#86a6b5", 0.6]]);
-    grad("zsa-sy-wall", [[0, "#eaf0f2"], [1, "#d6e2e7"]], {x2: 0, y2: 1});
-    svg("path", {d: "M0 40H1000V440H0Z", fill: "url(#zsa-sy-wall)"}, pic);
-    svg("path", {d: "M0 380H1000V405H0Z", fill: "#465c63"}, pic);
-    svg("path", {d: "M0 405H1000V440H0Z", fill: "#d5d9d2"}, pic);
+    grad("zsa-sy-bg", [[0, "#1a2352"], [1, "#0b1130"]], {x2: 0, y2: 1});
+    grad("zsa-sy-metal", [[0, "#5f6ea8"], [0.22, "#e3e9ff"], [0.55, "#a9b6e6"], [1, "#4a5788"]]);
+    grad("zsa-sy-shelf", [[0, "#4a5aa8"], [0.12, "#27336e"], [1, "#101842"]], {x2: 0, y2: 1});
+    grad("zsa-sy-glass", [[0, "#a9c0ff", 0.34], [0.2, "#ffffff", 0.62], [0.5, "#a9c0ff", 0.1], [1, "#8fa8f0", 0.42]]);
+    grad("zsa-sy-screen", [[0, "#04140d"], [1, "#0a2a1a"]], {x2: 0, y2: 1});
+    grad("zsa-sy-ovenglass", [[0, "#1b2552"], [1, "#0e1538"]], {x2: 0, y2: 1});
+    grad("zsa-sy-ovenhot", [[0, "#ffe08a"], [1, "#ff8a3d"]], {x2: 0, y2: 1});
+    const blur = svg("filter", {id: "zsa-sy-blur", x: "-30%", y: "-60%", width: "160%", height: "220%"}, defs);
+    svg("feGaussianBlur", {stdDeviation: 9}, blur);
+    const top = tall ? 0 : 40, bottomY = tall ? 676 : 440;
+    svg("rect", {x: 0, y: top, width: tall ? 520 : 1000, height: bottomY - top, fill: "url(#zsa-sy-bg)"}, pic);
+    svg("ellipse", {cx: tall ? 400 : 780, cy: top + 30, rx: tall ? 260 : 400, ry: 120, fill: "#7896ff", opacity: 0.18, filter: "url(#zsa-sy-blur)"}, pic);
+    svg("ellipse", {cx: tall ? 80 : 150, cy: bottomY - 20, rx: tall ? 200 : 300, ry: 90, fill: "#b478ff", opacity: 0.14, filter: "url(#zsa-sy-blur)"}, pic);
+    // Shelves the equipment stands on (baseline y = 376 in station coordinates)
+    const shelf = base => { svg("rect", {x: 0, y: base + 4, width: tall ? 520 : 1000, height: 26, fill: "url(#zsa-sy-shelf)"}, pic); svg("rect", {x: 0, y: base + 4, width: tall ? 520 : 1000, height: 2, fill: "#8da4ff", opacity: 0.55}, pic); };
+    if (tall) { shelf(270); shelf(600); } else shelf(376);
+    const row = (name, dx, dy) => svg("g", {class: "zsa-sy-st-" + name, transform: tall ? `translate(${dx} ${dy})` : null}, pic);
+    // Where each station stands in the tall (phone) layout: top row balance and beaker, bottom row funnel and oven.
+    const bal = row("balance", -2, -106), bk = row("beaker", 38, -106), fn = row("funnel", -440, 224), ov = row("oven", -480, 224);
+    const glow = (g, cx, w, color, op) => svg("ellipse", {cx, cy: 382, rx: w, ry: 12, fill: color || "#5f7dff", opacity: op || 0.5, filter: "url(#zsa-sy-blur)"}, g);
+    glow(bal, 132, 110); glow(bk, 360, 80); glow(fn, 560, 70); glow(ov, 860, 120);
     // Balance (from the Crucible Oxide Lab), with whatever is being weighed on its pan.
-    const bal = svg("g", {}, pic);
-    svg("path", {d: "M35 339h195l12 41H22Z", fill: "url(#zsa-sy-metal)", stroke: "#75868e", "stroke-width": 2}, bal);
-    svg("rect", {x: 48, y: 349, width: 128, height: 25, rx: 3, fill: "#233b39"}, bal);
+    svg("path", {d: "M35 339h195l12 41H22Z", fill: "url(#zsa-sy-metal)", stroke: "#8da4ff", "stroke-width": 2}, bal);
+    svg("rect", {x: 48, y: 349, width: 128, height: 25, rx: 3, fill: "url(#zsa-sy-screen)", stroke: "#2a7a54", "stroke-width": 1.5}, bal);
     const shown = s.weighing ? readingMass(s.weighing) : 0;
     svg("text", {x: 168, y: 368, "text-anchor": "end", class: "zsa-sy-readout", "aria-hidden": "true"}, bal, g3(shown) + " g");
-    svg("circle", {cx: 205, cy: 361, r: 8, fill: "#377e88"}, bal);
-    svg("rect", {x: 91, y: 328, width: 83, height: 11, fill: "#8c9ba3"}, bal);
-    svg("ellipse", {cx: 131, cy: 326, rx: 67, ry: 10, fill: "url(#zsa-sy-metal)", stroke: "#667981"}, bal);
+    svg("circle", {cx: 205, cy: 361, r: 8, fill: "#4ade80", filter: "url(#zsa-sy-blur)", opacity: 0.55}, bal);
+    svg("circle", {cx: 205, cy: 361, r: 7, fill: "#4ade80"}, bal);
+    svg("rect", {x: 91, y: 328, width: 83, height: 11, fill: "#7080b8"}, bal);
+    svg("ellipse", {cx: 131, cy: 326, rx: 67, ry: 10, fill: "url(#zsa-sy-metal)", stroke: "#8da4ff"}, bal);
     if (s.weighing === "cucl2" || s.weighing === "metal") {
-      svg("path", {d: "M101 318h60l-6 8h-48Z", fill: "#f8fafc", stroke: "#64748b", "stroke-width": 1.5}, bal);
-      if (s.weighing === "cucl2") svg("ellipse", {cx: 131, cy: 316, rx: 18, ry: 5, fill: "#a16207"}, bal);
-      else if (run.metal === "fe") svg("ellipse", {cx: 131, cy: 316, rx: 16, ry: 4, fill: "#4b5563"}, bal);
-      else svg("path", {d: "M116 318l8-9 9 6 8-8 7 9", fill: "#e5e7eb", stroke: "#6b7280", "stroke-width": 1.5}, bal);
+      svg("path", {d: "M101 318h60l-6 8h-48Z", fill: "#e8eeff", stroke: "#8da4ff", "stroke-width": 1.5}, bal);
+      if (s.weighing === "cucl2") svg("ellipse", {cx: 131, cy: 316, rx: 18, ry: 5, fill: "#d99a2b"}, bal);
+      else if (run.metal === "fe") svg("ellipse", {cx: 131, cy: 316, rx: 16, ry: 4, fill: "#6b7280"}, bal);
+      else svg("path", {d: "M116 318l8-9 9 6 8-8 7 9", fill: "#e5e7eb", stroke: "#9ca3af", "stroke-width": 1.5}, bal);
     }
     if (s.weighing === "paper" || (s.paper === "balance" && !busy)) {
-      svg("ellipse", {cx: 131, cy: 318, rx: 34, ry: 6, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 1.5}, bal);
-      if (s.paper === "balance") svg("ellipse", {cx: 131, cy: 316, rx: 18, ry: 4, fill: "#b45309"}, bal);
+      svg("ellipse", {cx: 131, cy: 318, rx: 34, ry: 6, fill: "#f4f7ff", stroke: "#a9b6e6", "stroke-width": 1.5}, bal);
+      if (s.paper === "balance") svg("ellipse", {cx: 131, cy: 316, rx: 18, ry: 4, fill: "#d9772b"}, bal);
     }
     // Beaker with the solution, the metal and the copper
-    const bk = svg("g", {}, pic);
-    const left = 300, right = 420, top = 240, bottom = 376, surface = 290;
+    const left = 300, right = 420, top2 = 240, bottom = 376, surface = 290;
     const p = model.progress(run, s.beaker === "reacted" || s.beaker === "empty-used" ? 1 : s.beaker === "reacting" ? s.f : 0);
     const filled = ["solution", "dissolving", "reacting", "reacted"].indexOf(s.beaker) >= 0;
     if (filled) {
       // Blue-green while Cu²⁺ is left; colorless (aluminum) or pale green (iron) once it is used up.
       const end = run.metal === "fe" ? "#dcefc4" : "#eef6fb";
       const color = s.beaker === "dissolving" ? "#9fd6cf" : mix(end, "#3fa79c", Math.max(0, p.cucl2));
-      svg("path", {d: `M${left} ${surface}H${right}V${bottom - 6}q0 6-6 6H${left + 6}q-6 0-6-6Z`, fill: color, opacity: 0.92}, bk);
-      svg("path", {d: `M${left} ${surface}H${right}`, stroke: "#5b8c95", "stroke-width": 2}, bk);
+      grad("zsa-sy-liquid", [[0, color, 0.9], [1, mix(color, "#0b1130", 0.35), 0.95]], {x2: 0, y2: 1});
+      svg("ellipse", {cx: (left + right) / 2, cy: 384, rx: 90, ry: 14, fill: color, opacity: 0.5, filter: "url(#zsa-sy-blur)"}, bk);
+      svg("path", {d: `M${left} ${surface}H${right}V${bottom - 6}q0 6-6 6H${left + 6}q-6 0-6-6Z`, fill: "url(#zsa-sy-liquid)"}, bk);
+      svg("path", {d: `M${left} ${surface}H${right}`, stroke: "#ffffff", "stroke-width": 2, opacity: 0.8}, bk);
+      svg("path", {d: `M${left + 10} ${surface + 6}v${bottom - surface - 24}`, stroke: "#ffffff", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.22}, bk);
     }
     if (s.beaker === "reacting" || s.beaker === "reacted") {
       // Leftover metal (gray) and copper (red-brown) on the bottom.
       const metalShare = s.beaker === "reacted" ? (s.metalLeft ? p.metal : 0) : p.metal;
       if (metalShare > 0.01) {
-        if (run.metal === "fe") for (let i = 0; i < Math.round(14 * metalShare); i++) svg("circle", {cx: left + 20 + (i * 37) % 80, cy: bottom - 8 - (i % 3) * 4, r: 2.6, fill: "#4b5563"}, bk);
-        else svg("path", {d: `M${left + 30} ${bottom - 30}l${(28 * metalShare).toFixed(1)} -10l${(30 * metalShare).toFixed(1)} 12l-10 14z`, fill: "#e5e7eb", stroke: "#6b7280", "stroke-width": 1.5}, bk);
+        if (run.metal === "fe") for (let i = 0; i < Math.round(14 * metalShare); i++) svg("circle", {cx: left + 20 + (i * 37) % 80, cy: bottom - 8 - (i % 3) * 4, r: 2.6, fill: "#8b95a5"}, bk);
+        else svg("path", {d: `M${left + 30} ${bottom - 30}l${(28 * metalShare).toFixed(1)} -10l${(30 * metalShare).toFixed(1)} 12l-10 14z`, fill: "#e5e7eb", stroke: "#9ca3af", "stroke-width": 1.5}, bk);
       }
       const cu = Math.max(0, p.copper);
-      if (cu > 0.02) svg("ellipse", {cx: (left + right) / 2, cy: bottom - 5, rx: (10 + 42 * cu).toFixed(1), ry: (2 + 4 * cu).toFixed(1), fill: "#b45309", stroke: "#7c2d12", "stroke-width": 1}, bk);
-      if (s.beaker === "reacting" && run.metal === "al") [0, 1, 2, 3].forEach(i => svg("circle", {cx: left + 40 + i * 12, cy: (bottom - 30 - ((s.f * 300 + i * 23) % 60)).toFixed(1), r: 2.5, fill: "white", stroke: "#64748b"}, bk));
+      if (cu > 0.02) svg("ellipse", {cx: (left + right) / 2, cy: bottom - 5, rx: (10 + 42 * cu).toFixed(1), ry: (2 + 4 * cu).toFixed(1), fill: "#d4772b", stroke: "#8a3b12", "stroke-width": 1}, bk);
+      if (s.beaker === "reacting" && run.metal === "al") [0, 1, 2, 3].forEach(i => svg("circle", {cx: left + 40 + i * 12, cy: (bottom - 30 - ((s.f * 300 + i * 23) % 60)).toFixed(1), r: 2.5, fill: "white", "fill-opacity": 0.6, stroke: "#dbe4ff"}, bk));
     }
-    if (s.acid) [0, 1, 2, 3, 4].forEach(i => svg("circle", {cx: left + 36 + i * 10, cy: bottom - 24 - i * 7, r: 2.8, fill: "white", stroke: "#64748b"}, bk));
-    svg("path", {d: `M${left - 8} ${top}h8V${bottom - 8}q0 8 8 8h${right - left - 16}q8 0 8-8V${top}h8`, fill: "url(#zsa-sy-glass)", stroke: "#6f8f9c", "stroke-width": 3}, bk);
+    if (s.acid) [0, 1, 2, 3, 4].forEach(i => svg("circle", {cx: left + 36 + i * 10, cy: bottom - 24 - i * 7, r: 2.8, fill: "white", "fill-opacity": 0.6, stroke: "#dbe4ff"}, bk));
+    svg("path", {d: `M${left - 8} ${top2}h8V${bottom - 8}q0 8 8 8h${right - left - 16}q8 0 8-8V${top2}h8`, fill: "url(#zsa-sy-glass)", stroke: "#cfdcff", "stroke-width": 3, "stroke-linejoin": "round"}, bk);
+    svg("ellipse", {cx: (left + right) / 2, cy: top2, rx: (right - left) / 2 + 8, ry: 5, fill: "none", stroke: "#ffffff", "stroke-width": 1.5, opacity: 0.5}, bk);
     // Stirring rod
-    svg("path", {d: `M${right - 18} ${top - 30}L${left + 40} ${bottom - 14}`, stroke: "#94a3b8", "stroke-width": 4, "stroke-linecap": "round", opacity: filled ? 1 : 0}, bk);
+    svg("path", {d: `M${right - 18} ${top2 - 30}L${left + 40} ${bottom - 14}`, stroke: "#c7d2fe", "stroke-width": 4, "stroke-linecap": "round", opacity: filled ? 1 : 0}, bk);
     // Funnel and flask
-    const fn = svg("g", {}, pic);
-    svg("path", {d: "M560 376q-46 0-40-34l20-58h40l20 58q6 34-40 34Z", fill: "url(#zsa-sy-glass)", stroke: "#6f8f9c", "stroke-width": 3}, fn);
-    svg("path", {d: "M540 284v-30h40v30", fill: "none", stroke: "#6f8f9c", "stroke-width": 3}, fn);
-    svg("path", {d: "M555 230h10v40h-10z", fill: "#e2e8f0", stroke: "#6f8f9c", "stroke-width": 2}, fn);
-    svg("path", {d: "M512 160h96l-40 70h-16Z", fill: "url(#zsa-sy-glass)", stroke: "#6f8f9c", "stroke-width": 3}, fn);
-    if (s.paper === "funnel" || s.beaker === "pouring") svg("path", {d: "M520 166h80l-34 58h-12Z", fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 1.5}, fn);
-    if (s.funnel === "copper" || s.beaker === "pouring") svg("path", {d: "M548 205h24l-8 14h-8Z", fill: "#b45309"}, fn);
+    svg("path", {d: "M560 376q-46 0-40-34l20-58h40l20 58q6 34-40 34Z", fill: "url(#zsa-sy-glass)", stroke: "#cfdcff", "stroke-width": 3}, fn);
+    if (s.beaker === "pouring" || (s.funnel === "copper" && run.metal)) svg("path", {d: "M526 352q0 22 34 22t34-22q-34 8-68 0Z", fill: run.metal === "fe" && run.metalLeft ? "#c9e5ad" : "#8ccfc6", opacity: 0.7}, fn);
+    svg("path", {d: "M540 284v-30h40v30", fill: "none", stroke: "#cfdcff", "stroke-width": 3}, fn);
+    svg("path", {d: "M555 230h10v40h-10z", fill: "#c7d2fe", stroke: "#cfdcff", "stroke-width": 2}, fn);
+    svg("path", {d: "M512 160h96l-40 70h-16Z", fill: "url(#zsa-sy-glass)", stroke: "#cfdcff", "stroke-width": 3}, fn);
+    if (s.paper === "funnel" || s.beaker === "pouring") svg("path", {d: "M520 166h80l-34 58h-12Z", fill: "#f4f7ff", stroke: "#a9b6e6", "stroke-width": 1.5}, fn);
+    if (s.funnel === "copper" || s.beaker === "pouring") svg("path", {d: "M548 205h24l-8 14h-8Z", fill: "#d4772b"}, fn);
     if (s.beaker === "pouring") svg("path", {d: "M560 150v-20", stroke: run.metal === "fe" && run.metalLeft ? "#c9e5ad" : "#8ccfc6", "stroke-width": 5, "stroke-linecap": "round"}, fn);
-    // Drying oven
-    const ov = svg("g", {}, pic);
-    svg("rect", {x: 760, y: 230, width: 200, height: 146, rx: 8, fill: "#cbd5e1", stroke: "#64748b", "stroke-width": 3}, ov);
-    svg("rect", {x: 776, y: 248, width: 132, height: 110, rx: 4, fill: s.oven ? "#fde68a" : "#f1f5f9", stroke: "#64748b", "stroke-width": 2}, ov);
-    svg("path", {d: "M790 330h104", stroke: "#94a3b8", "stroke-width": 3}, ov);
-    svg("circle", {cx: 934, cy: 270, r: 9, fill: "#475569"}, ov);
-    svg("circle", {cx: 934, cy: 300, r: 6, fill: s.oven ? "#dc2626" : "#94a3b8"}, ov);
+    // Drying oven: its window glows while it is on
+    if (s.oven) svg("rect", {x: 776, y: 248, width: 132, height: 110, rx: 4, fill: "#ff9a3d", opacity: 0.55, filter: "url(#zsa-sy-blur)"}, ov);
+    svg("rect", {x: 760, y: 230, width: 200, height: 146, rx: 10, fill: "#2a3670", stroke: "#8da4ff", "stroke-width": 2.5}, ov);
+    svg("rect", {x: 776, y: 248, width: 132, height: 110, rx: 5, fill: s.oven ? "url(#zsa-sy-ovenhot)" : "url(#zsa-sy-ovenglass)", stroke: "#cfdcff", "stroke-width": 2}, ov);
+    svg("path", {d: "M790 330h104", stroke: s.oven ? "#8a3b12" : "#6b7bb8", "stroke-width": 3}, ov);
+    svg("circle", {cx: 934, cy: 270, r: 9, fill: "url(#zsa-sy-metal)", stroke: "#8da4ff"}, ov);
+    svg("circle", {cx: 934, cy: 300, r: 6, fill: s.oven ? "#ff4d4d" : "#6b7bb8"}, ov);
+    if (s.oven) svg("circle", {cx: 934, cy: 300, r: 6, fill: "#ff4d4d", opacity: 0.6, filter: "url(#zsa-sy-blur)"}, ov);
     if (s.paper === "oven") {
-      svg("ellipse", {cx: 842, cy: 326, rx: 34, ry: 6, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 1.5}, ov);
-      svg("ellipse", {cx: 842, cy: 324, rx: 18, ry: 4, fill: "#b45309"}, ov);
+      svg("ellipse", {cx: 842, cy: 326, rx: 34, ry: 6, fill: "#f4f7ff", stroke: "#a9b6e6", "stroke-width": 1.5}, ov);
+      svg("ellipse", {cx: 842, cy: 324, rx: 18, ry: 4, fill: "#d4772b"}, ov);
     }
     // The next sample: drag the dish onto the glowing station to do the next step (the big button below does the same).
     const upNext = busy ? null : nextAction();
     const deciding = !run.wet && !busy && st.done >= PRE() + 2 && (st.done - PRE()) % 2 === 0;
     const target = upNext && !deciding ? (upNext.id === "weigh" ? "balance" : upNext.where) : null;
-    [["balance", 22, 300, 220, 88], ["beaker", 285, 225, 155, 162], ["funnel", 505, 150, 120, 236], ["oven", 755, 225, 210, 152]].forEach(([name, x, y, w, h]) => {
-      svg("rect", {x, y, width: w, height: h, rx: 14, class: "zsa-sy-station" + (name === target ? " zsa-sy-station-next" : ""), "data-station": name, "aria-hidden": "true"}, pic);
+    [["balance", bal, 22, 300, 220, 88], ["beaker", bk, 285, 225, 155, 162], ["funnel", fn, 505, 150, 120, 236], ["oven", ov, 755, 225, 210, 152]].forEach(([name, g, x, y, w, h]) => {
+      svg("rect", {x, y, width: w, height: h, rx: 14, class: "zsa-sy-station" + (name === target ? " zsa-sy-station-next" : ""), "data-station": name, "aria-hidden": "true"}, g);
     });
     if (target) {
-      const dish = svg("g", {class: "zsa-sy-dish", "data-grab": "dish", "aria-hidden": "true"}, pic);
+      const dish = svg("g", {class: "zsa-sy-dish", "data-grab": "dish", "aria-hidden": "true", transform: tall ? "translate(0 -50)" : null}, pic);
       svg("rect", {x: 30, y: 70, width: 150, height: 58, rx: 14, class: "zsa-sy-dish-body", "data-grab": "dish"}, dish);
       svg("ellipse", {cx: 62, cy: 99, rx: 20, ry: 9, class: "zsa-sy-dish-sample", "data-grab": "dish"}, dish);
       svg("text", {x: 100, y: 105, class: "zsa-sy-dish-text", "data-grab": "dish"}, dish, t("Next"));
     }
-    // Labels
-    const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-sy-svglabel", "aria-hidden": "true"}, pic, text);
-    label(132, t("Balance"));
-    label(360, t("Beaker"));
-    label(560, t("Funnel"));
-    label(860, t("Drying oven"));
+    // Labels (inside each station, so they move with it)
+    const label = (g, x, text) => svg("text", {x, y: 428, "text-anchor": "middle", class: "zsa-sy-svglabel", "aria-hidden": "true"}, g, text);
+    label(bal, 132, t("Balance"));
+    label(bk, 360, t("Beaker"));
+    label(fn, 560, t("Funnel"));
+    label(ov, 860, t("Drying oven"));
     // The balance display, in words for everyone (the drawing's display is hidden from screen readers).
     const meter = el("div", {class: "zsa-sy-meter"}, box);
     el("p", {class: "zsa-sy-meterlabel"}, meter, t("Balance display"));
@@ -767,6 +799,13 @@
 
   // ---- Whole page ----
   // On a phone, the check parts put the task above the bench.
+  // The picture has a wide and a narrow arrangement; redraw when the bench crosses the line (a rotated phone, a resized window).
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (sceneTall !== null && benchIsNarrow() !== sceneTall && !dragging()) { drawBench(); drawBar(); } }, 150);
+  });
+  function dragging() { return root.classList.contains("zsa-sy-carrying") || !!document.querySelector(".zsa-dd-ghost"); }
   function layoutOrder() { root.querySelector(".zsa-sy-layout").classList.toggle("zsa-sy-layout--task-first", phase() === 2 || phase() === 4); }
   function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(); drawTask(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }

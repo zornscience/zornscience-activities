@@ -145,6 +145,7 @@
     "Yes, new run": "Sí, ensayo nuevo",
     "Keep this run": "Seguir con este ensayo",
     "Try a new run": "Probar un ensayo nuevo",
+    "Change the run": "Cambiar el ensayo",
     "Error run: the copper will be weighed after one short drying.": "Ensayo con error: el cobre se pesará después de un secado corto.",
     "The copper will be dried to constant mass.": "El cobre se secará hasta masa constante.",
     "New run. The masses are new, and both metals start over.": "Ensayo nuevo. Las masas son nuevas y los dos metales empiezan de nuevo.",
