@@ -1,6 +1,8 @@
 # Metals, Nonmetals & Metalloids Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+Redrawn on a dark glass stage like Titration; on phones the unknowns and tests are one row each so the bench shows first.
 
 Version 1.2.2 grab the drawn equipment: slide the lamp, pull the pestle down onto the solid, lower or lift the probes, lower the pipette over the tube and carry the tube to the waste beaker; each does what its button does, the buttons and keys still work, and a finger on the equipment does not scroll the page.
 
