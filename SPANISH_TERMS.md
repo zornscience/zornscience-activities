@@ -4171,7 +4171,7 @@ Words the site already uses: vaso de espuma, tapa, vaso de precipitados, vaso de
 
 Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de acción, lectura de la balanza, crisol vacío, papel filtro, pesada, masa constante, Pesa el crisol vacío, Enfría y pesa papel + sólido, Seca, enfría y vuelve a pesar, muestra desconocida B, relación molar, masa molar. Titles: Masa por diferencia / Masa constante / Masa del precipitado / Moles a partir de la relación molar / Identifica la muestra desconocida; dos lecturas seguidas; 1 a 1. No new science terms.
 
-### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.2)
+### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.3)
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
 
@@ -4531,7 +4531,7 @@ Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a l
 | cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
 | Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
 | Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
-## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.4)
+## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.6)
 
 Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.
 

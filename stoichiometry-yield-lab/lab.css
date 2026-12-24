@@ -46,35 +46,44 @@ body:has(.zsa-sy) {background:#eef2f5;}
 .zsa-sy-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
 .zsa-sy-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--sy-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-sy-trackdone .zsa-sy-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:640px) { .zsa-sy-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-sy-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-sy-tracknum {flex-basis:24px; height:24px;} }
+@media (max-width:640px) {
+  .zsa-sy-track {grid-template-columns:repeat(4,auto);justify-content:start;}
+  .zsa-sy-trackstep {min-height:44px;padding:6px 8px;}
+  .zsa-sy-trackstep:not([aria-current="step"]) .zsa-sy-tracklabel {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  .zsa-sy-track {grid-template-columns:auto auto auto auto;}
+  .zsa-sy-trackstep[aria-current="step"] {grid-column:auto;}
+}
+@media (max-width:420px) { .zsa-sy-trackstep {font-size:14px; padding:6px 8px; gap:6px;} .zsa-sy-tracknum {flex-basis:24px; height:24px;} }
 
 /* Layout: bench and task card side by side on wide screens */
 .zsa-sy-layout {display:grid; gap:18px; align-items:start;}
 @media (min-width:980px) { .zsa-sy-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
 @media (max-width:979px) { .zsa-sy-layout--task-first .zsa-sy-taskcard {order:-1;} }
 
-/* The bench */
-.zsa-sy-bench {min-width:0; background:var(--sy-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--sy-ink);}
-.zsa-sy .zsa-sy-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-sy-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--sy-line); border-radius:14px; padding:8px;}
-.zsa-sy-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-sy-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
+/* The bench: a dark stage like the Titration lab, with glass cards. */
+.zsa-sy-bench {min-width:0; border-radius:22px; padding:16px; color:#e8eeff;
+  background:radial-gradient(ellipse at 78% 8%,rgba(120,150,255,.28),rgba(120,150,255,0) 55%),radial-gradient(circle at 8% 92%,rgba(180,120,255,.2),rgba(180,120,255,0) 45%),linear-gradient(180deg,#1a2352 0%,#0b1130 100%);
+  box-shadow:0 14px 36px rgba(13,21,58,.32); border:0;}
+.zsa-sy .zsa-sy-benchtitle {font-size:20px; margin:0 0 10px; color:#ffffff;}
+.zsa-sy-scenebox {display:grid; gap:10px; background:rgba(255,255,255,.06); border:1px solid rgba(160,180,255,.22); border-radius:16px; padding:8px;}
+.zsa-sy-scene {display:block; width:100%; height:auto; border-radius:12px; user-select:none; -webkit-user-select:none;}
+.zsa-sy-svglabel {font-size:24px; font-weight:650; fill:#d5e0fa;}
 .zsa-sy-readout {font-size:19px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; fill:#86efac;}
-.zsa-sy-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
+.zsa-sy-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#06140d; border:1px solid rgba(74,222,128,.35); box-shadow:0 0 18px rgba(74,222,128,.18); color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
 .zsa-sy .zsa-sy-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
 .zsa-sy .zsa-sy-display {margin:0; font-size:36px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
 .zsa-sy-unit {font-size:22px;}
 .zsa-sy .zsa-sy-meternote {margin:0; color:#d1fae5;}
 
 /* Tables */
-.zsa-sy-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--sy-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-sy-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(160,180,255,.22); border-radius:14px; padding:0 10px 6px; color:#e8eeff;}
 .zsa-sy-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
-.zsa-sy-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--sy-ink);}
-.zsa-sy-table th, .zsa-sy-table td {padding:6px 8px; border-top:1px solid var(--sy-line); text-align:right; vertical-align:middle;}
+.zsa-sy-table caption {text-align:left; font-weight:700; padding:8px 0; color:#ffffff;}
+.zsa-sy-table th, .zsa-sy-table td {padding:6px 8px; border-top:1px solid rgba(160,180,255,.25); text-align:right; vertical-align:middle;}
 .zsa-sy-table th[scope="row"], .zsa-sy-table thead th:first-child, .zsa-sy-table td[colspan] {text-align:left;}
 .zsa-sy-table th[scope="row"] {font-weight:600;}
-.zsa-sy-table thead th {background:#f1f5f9; color:var(--sy-ink); font-size:14px;}
+.zsa-sy-table thead th {background:rgba(8,14,40,.6); color:#d5e0fa; font-size:14px;}
+.zsa-sy-tablewrap:focus-visible {outline:3px solid #7dffc4; outline-offset:2px;}
 
 /* Task card */
 .zsa-sy-taskcard {background:white; border:1px solid var(--sy-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
@@ -133,12 +142,29 @@ body:has(.zsa-sy) {background:#eef2f5;}
 
 /* The next sample: drag the dish onto the glowing station (see lab.js). */
 .zsa-sy-station {fill:transparent;pointer-events:none}
-.zsa-sy-station-next {stroke:#2bb673;stroke-width:3;stroke-dasharray:9 7;fill:rgba(61,220,151,.12);animation:zsa-sy-pulse 1.1s ease-in-out infinite}
+.zsa-sy-station-next {stroke:#7dffc4;stroke-width:3;stroke-dasharray:9 7;fill:rgba(61,220,151,.12);animation:zsa-sy-pulse 1.1s ease-in-out infinite}
 .zsa-sy-station-hot {stroke:#0e9f6e;stroke-dasharray:none;fill:rgba(61,220,151,.35);animation:none}
 .zsa-sy-dish {cursor:grab;touch-action:none}
-.zsa-sy-dish-body {fill:#fff;stroke:#2bb673;stroke-width:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.zsa-sy-dish-body {fill:#f4f7ff;stroke:#7dffc4;stroke-width:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 .zsa-sy-dish-sample {fill:#b45309;stroke:#7c2d12;stroke-width:1.5}
-.zsa-sy-dish-text {font:700 22px system-ui,sans-serif;fill:#0b3b2e;pointer-events:none}
+.zsa-sy-dish-text {font:700 20px system-ui,sans-serif;fill:#0b3b2e;pointer-events:none}
 .zsa-sy-carrying .zsa-sy-dish {opacity:.35}
 @keyframes zsa-sy-pulse {50% {stroke-opacity:.35}}
 @media (prefers-reduced-motion:reduce) {.zsa-sy-station-next {animation:none}}
+
+/* Run bar fold: open on wide screens, one button on a phone, so the bench comes first. */
+.zsa-sy-fold {display:contents;}
+.zsa-sy-fold > summary {display:none;}
+.zsa-sy-fold > .zsa-sy-options {flex:1 1 100%;}
+@media (max-width:639px) {
+  .zsa-sy-runbar {display:block; padding:10px 12px; margin:8px 0 10px;}
+  .zsa-sy .zsa-sy-barlabel {font-size:18px;}
+  .zsa-sy-fold {display:block; margin-top:6px;}
+  .zsa-sy-fold > summary {display:flex; align-items:center; gap:8px; min-height:44px; box-sizing:border-box; padding:8px 14px; border:2px solid #7d93ad; border-radius:10px; background:white; color:var(--sy-ink); font-weight:700; cursor:pointer; list-style:none;}
+  .zsa-sy-fold > summary::-webkit-details-marker {display:none;}
+  .zsa-sy-fold > summary::after {content:"\25BE"; margin-left:auto;}
+  .zsa-sy-fold[open] > summary::after {content:"\25B4";}
+  .zsa-sy-fold > summary:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+  .zsa-sy-fold[open] > .zsa-sy-options {margin-top:10px;}
+  .zsa-sy-fold .zsa-sy-barside {margin-top:10px; justify-content:flex-start;}
+}
