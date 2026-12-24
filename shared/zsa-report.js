@@ -1,12 +1,13 @@
 (function () {
   "use strict";
-  // A small bug button on every activity. It opens the "Report a problem" page on zornscience.org in a new tab with
+  // A small "Report a problem" bug button at the end of every activity. It opens the "Report a problem" page on zornscience.org in a new tab with
   // what the report needs to find the problem already in the address: which activity, its version, the language,
   // the lesson page it was embedded in, the window size and the browser. Nothing the student typed, picked or earned
   // (answers, completion codes, progress) is ever read or sent, and the student is never asked for a name or an email.
   // Change REPORT_URL when the form moves; each language has its own page.
   var REPORT_URL = {en: "https://zornscience.org/report-a-problem/", es: "https://zornscience.org/es/reportar-un-problema/"};
   var LABEL = {en: "Report a problem with this activity", es: "Reportar un problema con esta actividad"};
+  var SHORT = {en: "Report a problem", es: "Reportar un problema"};
   var root = document.querySelector("[data-zsa-activity]");
   if (!root || document.querySelector("[data-zsa-report]")) return;
   var html = document.documentElement;
@@ -52,9 +53,12 @@
     path.setAttribute("stroke-width", "2"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round");
     icon.appendChild(path);
   });
+  var label = document.createElement("span");
   link.appendChild(icon);
+  link.appendChild(label);
   function refresh() {
     var text = LABEL[lang()];
+    label.textContent = SHORT[lang()];
     link.setAttribute("aria-label", text);
     link.title = text;
     link.setAttribute("data-zsa-report-url", address());
