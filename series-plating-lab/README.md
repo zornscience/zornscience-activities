@@ -1,6 +1,8 @@
 # Series Plating Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3: a second finger can no longer move or end a drag another finger started.
 
 Version 1.0.2 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 

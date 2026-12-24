@@ -526,12 +526,12 @@
     let drag = null;
     function over(e) { const r = stage.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
     function end() {
-      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
       if (drag && drag.ghost) drag.ghost.remove();
       stage.classList.remove("zsa-ir-hot"); drag = null;
     }
     function move(e) {
-      if (!drag) return;
+      if (!drag || e.pointerId !== drag.id) return;
       if (!drag.ghost && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 8) {
         drag.ghost = document.createElement("div"); drag.ghost.className = "zsa-ir-ghost"; drag.ghost.textContent = drag.btn.textContent; document.body.appendChild(drag.ghost);
       }
@@ -539,12 +539,12 @@
       drag.ghost.style.setProperty("--gx", e.clientX + "px"); drag.ghost.style.setProperty("--gy", e.clientY + "px");
       stage.classList.toggle("zsa-ir-hot", over(e));
     }
-    function up(e) { const hit = drag && drag.ghost && over(e), btn = drag && drag.btn; end(); if (hit && btn && btn.isConnected !== false) btn.click(); }
+    function up(e) { if (drag && e.pointerId !== drag.id) return; const hit = drag && drag.ghost && e.type === "pointerup" && over(e), btn = drag && drag.btn; end(); if (hit && btn && btn.isConnected !== false) btn.click(); }
     document.addEventListener("pointerdown", e => {
       const b = e.target && e.target.closest ? e.target.closest('[data-zsa-key="run1"],[data-zsa-key="run2"]') : null;
       if (!b || b.disabled || e.button > 0) return;
-      drag = {btn: b, x: e.clientX, y: e.clientY, ghost: null};
-      document.addEventListener("pointermove", move); document.addEventListener("pointerup", up);
+      if (drag) return; drag = {btn: b, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId};
+      document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
     });
     const flask = root.querySelector("#zsa-ir-flask");
     function pace() {

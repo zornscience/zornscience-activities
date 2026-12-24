@@ -154,7 +154,7 @@ test("ion ratio: Style Kit, lesson and new Spanish terms are used, and are in SP
   }
   assert.doesNotMatch(all, /\bión\b|proporción|cociente/, "ion without an accent; relación for the ratio (Style Kit)");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Ion Ratio Lab \(ion-ratio-lab 1\.0\.1\)/);
+  assert.match(terms, /## Ion Ratio Lab \(ion-ratio-lab 1\.0\.2\)/);
   for (const term of ["Laboratorio de la relación de iones", "recorte", "pestaña", "muesca", "los bordes encajan"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -167,13 +167,13 @@ test("ion ratio: no dashes in the lab's files and the page is wired like the oth
   const html = read("ion-ratio-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
-  assert.match(read("ion-ratio-lab/README.md"), /^Version: 1\.0\.1$/m);
-  assert.match(read("ion-ratio-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
+  assert.match(read("ion-ratio-lab/README.md"), /^Version: 1\.0\.2$/m);
+  assert.match(read("ion-ratio-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-ir-check"/g) || []).length, 1);

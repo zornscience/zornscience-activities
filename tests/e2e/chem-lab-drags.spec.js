@@ -249,6 +249,45 @@ for (const [lab, from, to, setup, live] of generic) {
   });
 }
 
+// A second finger must not steer or end a drag that another pointer started: while the mouse holds the button, a move and an
+// up from another pointer id over the equipment neither raise the drag ghost nor do the step.
+// (Titration, Metals Lab and Stoichiometry Yield have their own tests for this, because their buttons also have object drags.)
+const foreign = [...generic.filter(g => !["titration-lab", "metals-lab", "stoichiometry-yield-lab"].includes(g[0])),
+  ["ion-ratio-lab", ".zsa-ir-atombtn--metal", ".zsa-ir-atombtn--nonmetal"],
+  ["solutions-lab", "#tare", "#balance"],
+  ["initial-rates-lab?seed=7", '[data-zsa-key="run1"]', ".zsa-ir-stage", async page => {
+    await page.locator('[data-zsa-key="fits:both"]').check(); await page.locator('[data-zsa-key="check-fits"]').click();
+    await page.locator('[data-zsa-key="plan:a2"]').check(); await page.locator('[data-zsa-key="p1:40"]').check(); await page.locator('[data-zsa-key="p2:20"]').check();
+    await page.locator('[data-zsa-key="check-plan"]').click();
+  }],
+  ["net-ionic-lab", "#mix", "#zsa-ni-drop"]];
+const GHOST = '[class$="dd-ghost"], .zsa-ir-ghost, .zsa-ni-ghost, .zsa-sl-ghost';
+for (const [lab, from, to, setup] of foreign) {
+  test(lab + ": another pointer cannot steer the drag", async ({page}) => {
+    const problems = await load(page, "/" + lab.replace(/\?|$/, "/$&"));
+    if (setup) { await setup(page); await page.waitForTimeout(300); }
+    await page.locator(from).first().evaluate(e => e.scrollIntoView({block: "center"}));
+    const a = await center(page, from);
+    const b = await center(page, to);
+    await page.mouse.move(a.x, a.y);
+    await page.mouse.down();
+    const seen = await page.evaluate(([x, y]) => {
+      const fire = (type) => document.dispatchEvent(new PointerEvent(type, {pointerId: 77, pointerType: "touch", clientX: x, clientY: y, bubbles: true}));
+      fire("pointermove"); fire("pointermove");
+      const n = document.querySelectorAll('[class$="dd-ghost"], .zsa-ir-ghost, .zsa-ni-ghost, .zsa-sl-ghost').length;
+      fire("pointerup");
+      return n;
+    }, [b.x, b.y]);
+    expect(seen, "no ghost from another pointer").toBe(0);
+    // The mouse's own drag still works afterwards.
+    await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, {steps: 5});
+    await page.mouse.move(b.x, Math.min(Math.max(b.y, 10), 780), {steps: 8});
+    expect(await page.locator(GHOST).count(), "the real pointer still drags").toBe(1);
+    await page.mouse.up();
+    expect(problems).toEqual([]);
+  });
+}
+
 // Free Energy Lab: dragging the thermometer sets the chamber temperature, the same as the slider.
 test("free-energy-lab: drag the thermometer to set the temperature", async ({page}) => {
   const problems = await load(page, url("free-energy-lab"));
