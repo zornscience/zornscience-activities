@@ -162,12 +162,12 @@ test("molar volume: no dashes in the lab's files and the page is wired like the 
   const html = read("molar-volume-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.4"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.5"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.4"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.4"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.4">/);
-  assert.match(read("molar-volume-lab/README.md"), /^Version: 1\.0\.4$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.5"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.5"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.5">/);
+  assert.match(read("molar-volume-lab/README.md"), /^Version: 1\.0\.5$/m);
   assert.match(html, /connect-src 'none'/);
   // The Lab check loads after the lab, which answers its zsa-mv:request-lab event.
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));

@@ -44,7 +44,9 @@ Use `?lang=es` or the shared EN / ES header links. English is the fallback, and 
 - 1.1.1: The Spanish instructions call the playback speed "ritmo de reproducción", matching the Physics labs, so velocidad keeps its rate meaning.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links.
 
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
 Version 1.2.4: a second finger can no longer move or end a drag another finger started.
 

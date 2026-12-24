@@ -241,8 +241,16 @@ for (const [lab, from, to, setup, live] of generic) {
     await page.mouse.move(a.x + 30, a.y);
     if (!live) expect(await snapshot(page)).toBe(before);
     // Dropped on the equipment: the step happens.
+    // The page may scroll the equipment into view as the drag starts, so find it again once the drag is under way.
+    await button.evaluate(e => e.scrollIntoView({block: "center"}));
+    const a2 = await center(page, from);
+    await page.mouse.move(a2.x, a2.y);
+    await page.mouse.down();
+    await page.mouse.move(a2.x + 20, a2.y + 20, {steps: 4});
+    await page.waitForTimeout(900);
     const b = await center(page, to);
-    await drag(page, a, {x: b.x, y: Math.min(Math.max(b.y, 10), 780)}, 0);
+    await page.mouse.move(b.x, Math.min(Math.max(b.y, 10), 780), {steps: 8});
+    await page.mouse.up();
     await page.waitForTimeout(600);
     expect(await snapshot(page)).not.toBe(before);
     expect(problems).toEqual([]);
@@ -283,6 +291,27 @@ for (const [lab, from, to, setup] of foreign) {
     await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, {steps: 5});
     await page.mouse.move(b.x, Math.min(Math.max(b.y, 10), 780), {steps: 8});
     expect(await page.locator(GHOST).count(), "the real pointer still drags").toBe(1);
+    await page.mouse.up();
+    expect(problems).toEqual([]);
+  });
+}
+
+// When most of the equipment is off screen as the drag starts, the page scrolls it into view (shared/zsa-dragdrop.js).
+const reveal = [["gas-discharge-lab", ".zsa-gd-row .zsa-btn", ".zsa-gd-scene"], ["water-safe-lab", ".zsa-ws-row .zsa-btn", ".zsa-ws-scene"]];
+for (const [lab, from, to] of reveal) {
+  test(lab + ": the equipment scrolls into view when a drag starts", async ({page}) => {
+    await page.setViewportSize({width: 1366, height: 480});
+    const problems = await load(page, "/" + lab + "/");
+    await page.locator(from).first().evaluate(e => e.scrollIntoView({block: "center"}));
+    const share = () => page.locator(to).first().evaluate(e => {
+      const r = e.getBoundingClientRect();
+      return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / r.height;
+    });
+    const a = await center(page, from);
+    await page.mouse.move(a.x, a.y);
+    await page.mouse.down();
+    await page.mouse.move(a.x + 20, a.y + 20, {steps: 4});
+    await expect.poll(share, {timeout: 4000}).toBeGreaterThanOrEqual(0.5);
     await page.mouse.up();
     expect(problems).toEqual([]);
   });

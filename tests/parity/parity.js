@@ -19,6 +19,8 @@
 // ("Completion code ready."). Before each comparison the box is hidden in both pages and left out of the DOM and
 // layout, and the announcement is removed from the live region text. Everything else on that summary is compared.
 //
+// The version inside the problem-report link (data-zsa-report-url) is also set aside: every release changes it.
+//
 // A second intended difference is set aside the same way: the "About this activity" section above the footer
 // ([data-zsa-about], added in Ion Charge Trainer 1.5.1 and every other activity's next patch version, see
 // shared/README.md). It is static text and links that no action changes, and tests/e2e/about.spec.js covers it.
@@ -92,7 +94,8 @@ function snapshot(ignore) {
   var live = ((document.querySelector("[aria-live]") || {}).textContent || "").replace(/\. Completion code ready\.$/, "");
   // The base and the working tree are served on different ports. Links written as absolute URLs (the EN / ES
   // language links) differ only by that origin, so it is removed before comparing.
-  return {dom: clone.outerHTML.split(location.origin).join(""), props: props.join(" "), focus: focus, live: live,
+  // The problem-report link carries the activity version, which a release changes on purpose.
+  return {dom: clone.outerHTML.split(location.origin).join("").replace(/(data-zsa-report-url="[^"]*?[?&;]version=)[\d.]+/g, "$1x"), props: props.join(" "), focus: focus, live: live,
     scroll: Math.round(window.scrollY), title: document.title, layout: layout};
 }
 

@@ -1,5 +1,7 @@
 # Predicting Ion Charge Trainer
-Version: 1.6.0
+Version: 1.6.1
+
+Version 1.6.1: dragging an electron ignores a second finger. Nothing else changes.
 
 Version 1.6.0 opens on **Explore**, a free-play "Build an ion" screen, and moves the practice into **Challenges**. In Explore the student picks one of the 19 elements, sees its Bohr atom with the proton count in the nucleus and its electrons orbiting, and drags an outer electron off the atom (or drags one in from the tray, or taps) to watch the charge change. Tiles show protons, electrons and charge, a pair-by-pair balance of protons over electrons lights up the extras that make the charge, and a sentence says it in words ("11 protons (+) outnumber 10 electrons (-) by 1, so the charge is 1+"). The ion the element forms in compounds turns the hint green; a full outer level (2, 10, 18, 36 or 54 electrons) glows and names the noble gas. Metals do not take extra electrons and nonmetals stop at a full octet (a note says why); inner electrons cannot be dragged off (a note says why), though the minus button can remove them with a "rare" note. The − and + buttons are the keyboard and screen reader route, and the stage is one labelled picture. **Challenges is the previous trainer, unchanged**: same steps, hints, feedback, rounds and completion codes (`?mode=challenges` opens it directly, and the language links keep the mode). In Challenges the mode buttons step aside so each step still fits on screen; Practice options has "Back to Explore". Links and worksheets that point at the trainer now land on Explore; the completion code is earned in Challenges.
 

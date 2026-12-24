@@ -1,6 +1,6 @@
 # Photoelectric Effect Lab: testing
 
-Version: 1.0.3
+Version: 1.0.4
 
 Run from the repository root: `node --test tests/unit/photoelectric-lab.test.js tests/unit/photoelectric-labcheck.test.js` and `npx playwright test tests/e2e/photoelectric-lab.spec.js tests/e2e/photoelectric-labcheck.spec.js`.
 
