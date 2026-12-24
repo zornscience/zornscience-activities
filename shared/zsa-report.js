@@ -63,5 +63,6 @@
   // each of these and just before it is used.
   ["pointerenter", "focus", "pointerdown", "keydown"].forEach(function (type) { link.addEventListener(type, refresh); });
   if (typeof MutationObserver !== "undefined") new MutationObserver(refresh).observe(html, {attributes: true, attributeFilter: ["lang"]});
-  document.body.appendChild(link);
+  // Inside the activity's own root (the page's main landmark), so screen reader checks find no content outside a landmark.
+  root.appendChild(link);
 }());

@@ -11,9 +11,9 @@ function page(options) {
   const html = {lang: options.lang || "en"}, appended = [], listeners = {};
   const link = {appendChild() {}, setAttribute(k, v) { this[k] = v; }, addEventListener(type, fn) { listeners[type] = fn; }};
   const document = {
-    documentElement: html, referrer: options.referrer || "", head: {appendChild() {}}, body: {appendChild(node) { appended.push(node); }},
+    documentElement: html, referrer: options.referrer || "", head: {appendChild() {}}, body: {},
     querySelector(sel) {
-      if (sel === "[data-zsa-activity]") return options.noRoot ? null : {getAttribute() { return "pendulum-lab"; }};
+      if (sel === "[data-zsa-activity]") return options.noRoot ? null : {getAttribute() { return "pendulum-lab"; }, appendChild(node) { appended.push(node); }};
       if (sel === '[name="zsa-version"]' || sel === 'meta[name="zsa-version"]') return {getAttribute() { return "1.2.3"; }};
       return null;
     },
