@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.3.9">
+<meta name="zsa-version" content="1.3.10">
 <title>Virtual Titration Simulator | ZornScience</title>
 <meta name="description" content="Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa." data-zsa-es="Titula ácidos y bases fuertes y débiles con una bureta virtual e indicadores, y relaciona la curva de pH con el punto de equivalencia y el pKa.">
 <link rel="canonical" href="https://activities.zornscience.org/titration-lab/">
@@ -12,18 +12,18 @@
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/titration-lab/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/titration-lab/">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.3.9"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.3.9">
-<link rel="stylesheet" href="lab.css?v=1.3.9">
-<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.3.9">
-<script src="../shared/zsa-embed.js?v=1.3.9" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.3.9" defer></script>
-<script src="data.js?v=1.3.9" defer></script>
-<script src="chem.js?v=1.3.9" defer></script>
-<script src="lab.js?v=1.3.9" defer></script>
-<script src="../shared/zsa-codes.js?v=1.3.9" defer></script>
-<script src="../shared/zsa-labcheck.js?v=1.3.9" defer></script>
-<script src="labcheck.js?v=1.3.9" defer></script>
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.3.9"><script src="../shared/zsa-header.js?v=1.3.9" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.3.9" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.3.9"></head>
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.3.10"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.3.10">
+<link rel="stylesheet" href="lab.css?v=1.3.10">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.3.10">
+<script src="../shared/zsa-embed.js?v=1.3.10" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.3.10" defer></script>
+<script src="data.js?v=1.3.10" defer></script>
+<script src="chem.js?v=1.3.10" defer></script>
+<script src="lab.js?v=1.3.10" defer></script>
+<script src="../shared/zsa-codes.js?v=1.3.10" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.3.10" defer></script>
+<script src="labcheck.js?v=1.3.10" defer></script>
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.3.10"><script src="../shared/zsa-header.js?v=1.3.10" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.3.10" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.3.10"></head>
 <body>
 <main class="zsa zsa-ti" data-zsa-activity="titration-lab">
 <header data-zsa-header class="zsa-ti-header">
@@ -44,6 +44,10 @@
 <section class="zsa-card zsa-ti-setup" aria-labelledby="zsa-ti-setup-title">
 <p class="zsa-eyebrow">1. Set up</p>
 <h2 id="zsa-ti-setup-title">Your titration</h2>
+<p class="zsa-ti-now" id="zsa-ti-setup-now"></p>
+<details class="zsa-ti-fold" id="zsa-ti-fold" open>
+<summary>Change the setup</summary>
+<div class="zsa-ti-fold-body">
 <fieldset class="zsa-ti-group">
 <legend>Type of titration</legend>
 <label class="zsa-ti-field" for="zsa-ti-mode">Mode</label>
@@ -74,6 +78,8 @@
 </fieldset>
 <p class="zsa-ti-small" id="zsa-ti-reaction"></p>
 <button class="zsa-btn zsa-ti-wide" id="zsa-ti-csv" type="button">Download titration data (CSV)</button>
+</div>
+</details>
 </section>
 </aside>
 <div class="zsa-ti-work">

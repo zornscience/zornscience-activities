@@ -31,6 +31,7 @@
   "Titration setup": "Preparación de la titulación",
   "1. Set up": "1. Preparación",
   "Your titration": "Tu titulación",
+  "Change the setup": "Cambiar la preparación",
   "In the flask (analyte)": "En el matraz (analito)",
   "Analyte": "Analito",
   "Concentration": "Concentración",

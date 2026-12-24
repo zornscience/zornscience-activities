@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.9
+Version: 1.3.10
+
+Version 1.3.10: on a phone the setup folds under one line that says what it is (for example, 25 mL of 0.1 M acetic acid with 0.1 M sodium hydroxide, phenolphthalein) and a Change the setup button, so the bench is on screen at once with a working default. From 760 px wide the setup is open as before. The reading and Tab order are unchanged, and the numbers and Lab check codes are unchanged.
 
 Version 1.3.9: the whole page above the analysis is one dark stage: the setup, a wide bench (picture on the left, readouts, stopcock and buttons on the right) and the curve, in the same dark style. Controls, numbers and Lab check codes are unchanged.
 

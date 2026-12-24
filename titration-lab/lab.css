@@ -41,8 +41,8 @@
 .zsa-ti-wide {width:100%;margin-top:8px;}
 #zsa-ti-reaction {color:var(--zsa-navy);font-weight:600;}
 @media(min-width:600px) and (max-width:1099px) {
-  .zsa-ti-setup {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;}
-  .zsa-ti-setup > .zsa-eyebrow,.zsa-ti-setup > h2,.zsa-ti-setup > #zsa-ti-reaction,.zsa-ti-setup > .zsa-ti-wide {grid-column:1 / -1;}
+  .zsa-ti-fold-body {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;}
+  .zsa-ti-fold-body > #zsa-ti-reaction,.zsa-ti-fold-body > .zsa-ti-wide {grid-column:1 / -1;}
 }
 
 /* Bench */
@@ -224,6 +224,17 @@
   .zsa-ti-stage .zsa-ti-end-label {fill:#fcd34d;}
   .zsa-ti-stage .zsa-ti-legend {color:#d5e0fa;}
   .zsa-ti-stage .zsa-ti-key-band {background:#9fb4e6;}
+  /* Phones: the setup folds to one line and a button, so the bench is on screen at once. From 760 px it stays open. */
+  .zsa-ti-stage .zsa-ti-now {margin:2px 0 10px;color:#c4d2f2;font-size:.95rem;line-height:1.35;}
+  .zsa-ti-stage .zsa-ti-setup > .zsa-eyebrow {display:none;}
+  .zsa-ti-stage .zsa-ti-setup > h2 {margin:0 0 4px;font-size:1.15rem;}
+  .zsa-ti-fold > summary {display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:8px 14px;border:1px solid #7d92d6;border-radius:12px;background:rgba(255,255,255,.08);color:#ffffff;font-weight:700;cursor:pointer;list-style:none;}
+  .zsa-ti-fold > summary::-webkit-details-marker {display:none;}
+  .zsa-ti-fold > summary::after {content:"\25BE";margin-left:auto;}
+  .zsa-ti-fold[open] > summary::after {content:"\25B4";}
+  .zsa-ti-fold > summary:focus-visible {outline:3px solid #7dffc4;outline-offset:2px;}
+  .zsa-ti-fold-body {margin-top:12px;}
+  @media(min-width:760px) {.zsa-ti-stage .zsa-ti-setup > .zsa-eyebrow {display:block;} .zsa-ti-stage .zsa-ti-setup > h2 {font-size:revert;margin:revert;} .zsa-ti-fold > summary,.zsa-ti-stage .zsa-ti-now {display:none;} .zsa-ti-fold-body {margin-top:0;}}
   /* Phones and tablets: the bench first in its card, controls under the picture. */
   .zsa-ti-stage .zsa-ti-lab {grid-template-columns:minmax(0,1fr);gap:16px;max-width:none;}
   @media(min-width:760px) {
