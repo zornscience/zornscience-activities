@@ -66,3 +66,7 @@ body:has(.metals){background:#edf2f7}.metals{--zsa-max-width:1400px;--zsa-navy:#
 .zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){#apparatus.zsa-dd-drop{animation:none}}
+
+/* Grab the drawn equipment: lamp, pestle, probes, pipette and tube (see lab.js). */
+.zsa-ml-grab {cursor:grab;touch-action:none}
+#lamp.zsa-ml-grab {cursor:ew-resize}

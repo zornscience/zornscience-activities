@@ -1,6 +1,8 @@
 # Metals, Nonmetals & Metalloids Lab
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2 grab the drawn equipment: slide the lamp, pull the pestle down onto the solid, lower or lift the probes, lower the pipette over the tube and carry the tube to the waste beaker; each does what its button does, the buttons and keys still work, and a finger on the equipment does not scroll the page.
 
 Version 1.2.1 lets you drag the lab's action buttons onto the equipment they act on: the equipment glows while you drag and dropping on it does what the button does. The buttons and keys still work, near the top or bottom of the screen a drag scrolls the page, and nothing else changes.
 
