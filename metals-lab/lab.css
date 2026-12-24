@@ -70,3 +70,50 @@ body:has(.metals){background:#edf2f7}.metals{--zsa-max-width:1400px;--zsa-navy:#
 /* Grab the drawn equipment: lamp, pestle, probes, pipette and tube (see lab.js). */
 .zsa-ml-grab {cursor:grab;touch-action:none}
 #lamp.zsa-ml-grab {cursor:ew-resize}
+
+/* Dark stage (same look as Titration and Stoichiometry Yield). Screen only, so printouts stay light. */
+@media screen{
+.metals .workspace{padding:18px;border-radius:18px;border:1px solid rgba(160,180,255,.18);background:radial-gradient(520px 260px at 12% 0,rgba(111,143,255,.22),transparent 70%),radial-gradient(420px 240px at 95% 8%,rgba(61,220,151,.12),transparent 70%),linear-gradient(180deg,#1a2352,#0b1130);box-shadow:0 14px 40px rgba(11,17,48,.35)}
+.metals .sample-box,.metals .station-box,.metals .bench-card{background:rgba(255,255,255,.06);border-color:rgba(160,180,255,.22);box-shadow:none;color:#d5e0fa}
+.metals .sample-box h2,.metals .bench-heading h2{color:#fff}
+.metals .card-label,.metals .small,.metals .bench-note,.metals .interaction label,.metals .interaction label span{color:#c3cff2}
+.metals .bench-note span{color:#7dffc4}
+.metals .sample,.metals .stations button{background:rgba(255,255,255,.07);border-color:rgba(160,180,255,.25);color:#cfd9f7}
+.metals .sample strong,.metals .stations strong{color:#fff}
+.metals .sample[aria-pressed=true],.metals .stations button[aria-pressed=true]{background:rgba(125,255,196,.13);border-color:#7dffc4;color:#e8fff6;box-shadow:0 0 18px rgba(125,255,196,.25)}
+.metals .station-number{background:rgba(255,255,255,.08);border-color:rgba(160,180,255,.3);color:#e8eeff}
+.metals .sample-badge{background:rgba(125,255,196,.14);border-color:rgba(125,255,196,.5);color:#bfffe3}
+.metals .scene{background:#0b1130;border-color:rgba(160,180,255,.3);box-shadow:0 0 28px rgba(111,143,255,.2)}
+.metals .scene-topline{background:rgba(26,35,82,.9)}
+.metals .scene-bottom{background:#0b1130;border-top-color:rgba(160,180,255,.25)}
+.metals .svg-label{fill:#d5e0fa}
+.metals .interaction input[type=range]{accent-color:#7dffc4}
+.metals .interaction .zsa-btn{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(160,180,255,.4)}
+.metals .interaction .zsa-btn--primary{background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;border-color:transparent;font-weight:700}
+.metals .interaction .zsa-btn:hover:not(:disabled){filter:brightness(1.12)}
+.metals .interaction .zsa-btn--primary:hover{background:linear-gradient(90deg,#3ddc97,#38bdf8)}
+.metals .observation{background:rgba(125,255,196,.08);border-color:rgba(125,255,196,.3);border-left-color:#7dffc4}
+.metals .observation .card-label{color:#7dffc4}
+.metals .observation>p:last-child{color:#e8fff6}
+.metals .time-track{color:#7dffc4}
+.metals .time-track progress{accent-color:#7dffc4}
+.metals button:focus-visible,.metals input:focus-visible{outline-color:#9ad7ff}
+}
+/* Phones: the bench comes first. The unknowns become one row and the four tests one row; their long words stay for screen readers. */
+@media screen and (max-width:759px){
+.metals .workspace{padding:10px;gap:10px}
+.metals .controls{gap:8px}
+.metals .sample-box,.metals .station-box{padding:8px}
+.metals .sample-box h2,.metals .station-box .card-label,.metals .sample-box .small,.metals .bench-note,.metals .sample>span:last-child,.metals .stations small,.metals .stations button>span[aria-hidden]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.metals .samples,.metals:lang(es) .samples{margin-top:0;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metals .sample,.metals:lang(es) .sample{min-height:46px;flex-direction:row;justify-content:center;gap:8px;padding:6px}
+.metals .sample[aria-pressed=true]{padding:5px}
+.metals .sample .chip{margin:0;width:32px}
+.metals .stations,.metals:lang(es) .stations{margin-top:0;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));--zsa-es-cols:4}
+.metals .stations button{flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:6px 3px;text-align:center}
+.metals .stations button>span:nth-child(2){min-width:0}
+.metals .stations strong{font-size:10.5px;line-height:1.2}
+.metals .station-number{padding:2px 6px;font-size:10px}
+.metals .bench-card{padding:10px}
+.metals .bench-heading{margin-bottom:8px}
+}
