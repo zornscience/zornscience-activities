@@ -1,6 +1,8 @@
 # Nuclear Stability Model
 
-Version: 1.2.1
+Version: 1.2.2
+
+Version 1.2.2: dragging a proton or neutron ignores a second finger. Nothing else changes.
 
 Chemistry Unit 1. Students add and remove protons and neutrons to build a nucleus and see, at each step, which element it is, its nuclide symbol and hyphen name, and whether it is stable or radioactive. A chart of neutrons against protons marks all 45 stable nuclei of the first 20 elements (the band of stability) and rings the student's nucleus. It fills the guide's lab gap for "use a virtual model to compare nucleus stability as protons and neutrons are added or removed" (the role of the PhET Build an Atom simulation), with English and Mexican Spanish. With `?check=1`, a five-question Lab check gives a completion code (NSLC). Only the Lab check issues a completion code.
 

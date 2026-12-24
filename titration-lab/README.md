@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.10
+Version: 1.3.11
+
+Version 1.3.11: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
 Version 1.3.10: on a phone the setup folds under one line that says what it is (for example, 25 mL of 0.1 M acetic acid with 0.1 M sodium hydroxide, phenolphthalein) and a Change the setup button, so the bench is on screen at once with a working default. From 760 px wide the setup is open as before. The reading and Tab order are unchanged, and the numbers and Lab check codes are unchanged.
 

@@ -1,6 +1,8 @@
 # Metals, Nonmetals & Metalloids Lab
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
 Redrawn on a dark glass stage like Titration; on phones the unknowns and tests are one row each so the bench shows first.
 

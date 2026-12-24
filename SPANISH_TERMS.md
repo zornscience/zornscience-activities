@@ -4171,7 +4171,7 @@ Words the site already uses: vaso de espuma, tapa, vaso de precipitados, vaso de
 
 Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de acción, lectura de la balanza, crisol vacío, papel filtro, pesada, masa constante, Pesa el crisol vacío, Enfría y pesa papel + sólido, Seca, enfría y vuelve a pesar, muestra desconocida B, relación molar, masa molar. Titles: Masa por diferencia / Masa constante / Masa del precipitado / Moles a partir de la relación molar / Identifica la muestra desconocida; dos lecturas seguidas; 1 a 1. No new science terms.
 
-### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.3)
+### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.4)
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
 
@@ -4352,7 +4352,7 @@ Source check (November 29, 2026): sources were found through web search and read
 | reads a little off (thermometer) | marca un poco de más o de menos | Plain Mexican wording | |
 | Solutions and freezing point (landing page topic) | Soluciones y punto de congelación | | |
 
-## Mixture Sorting Lab (mixture-sorting-lab 1.0.2)
+## Mixture Sorting Lab (mixture-sorting-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in mixture-sorting-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) match the other labs. Published with an EN / ES toggle that switches in place. Terms used as in Style Kit section 6 and the live Spanish lesson Características de las soluciones: solución, coloide, suspensión, mezcla homogénea / heterogénea, efecto Tyndall, haz de luz, dispersar la luz, se sedimenta, transparente, turbio, partículas, tamaño de partícula, iones o moléculas sueltas, vaso de precipitados, desconocido (Desconocido A, as the label), ensayo, semilla, almidón, sulfato de cobre(II), filtración.
 
@@ -4505,7 +4505,7 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
 
-## Properties of Liquids Lab (liquid-properties-lab 1.0.3)
+## Properties of Liquids Lab (liquid-properties-lab 1.0.4)
 
 Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
 
@@ -4531,7 +4531,7 @@ Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a l
 | cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
 | Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
 | Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
-## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.6)
+## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.7)
 
 Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.
 
@@ -4577,7 +4577,7 @@ Source check (December 3, 2026): sources were found through web search and read 
 | upside down, tap the tube, close-up | boca abajo, dar golpecitos al tubo, vista de cerca | Plain wording | |
 | Collect the hydrogen / Read the conditions / Find the molar volume (part names) | Recolectar el hidrógeno / Leer las condiciones / Encontrar el volumen molar | Plain wording | |
 | Molar volume (landing page topic) | Volumen molar | Style Kit glossary | |
-## Gas Discharge Tube Lab (gas-discharge-lab 1.0.2)
+## Gas Discharge Tube Lab (gas-discharge-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in gas-discharge-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: tubo de descarga, espectroscopio, espectro de líneas, línea brillante, espectro de emisión, longitud de onda, frecuencia, fotón, constante de Planck, velocidad de la luz, nivel de energía, caída, diferencia de energía, vapor de mercurio, Desconocido X (here Desconocido A and Desconocido B), escala, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). The lesson title Espectros de emisión is from the live Spanish page. Gas names are lowercase in sentences (el tubo de hidrógeno) and capitalized in buttons and tables. Una línea is feminine, so the color words that describe a line agree with it (una línea roja, amarilla, roja oscura). Unknown B's claim is two sentences ("contiene neón. También contiene sodio.") so it never reads "y hidrógeno", and the Lab check sorts each pair so hydrogen comes first. The table below is in the Style Kit glossary too, since v1.88.
 
@@ -5031,7 +5031,7 @@ Source check (December 21, 2026): Universidad Veracruzana, Laboratorio de Termof
 | Pipe X (unknown narrow section) | Tubería X | Same pattern as Metal X; a label | |
 | slow motion | cámara lenta | Video Analysis Lab and Collision Carts | |
 
-## Photoelectric Effect Lab (photoelectric-lab 1.0.3)
+## Photoelectric Effect Lab (photoelectric-lab 1.0.4)
 
 Mexican Spanish, tú. All strings are in photoelectric-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: efecto fotoeléctrico, fotón, constante de Planck, longitud de onda, frecuencia, energía cinética, rapidez, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons Efecto fotoeléctrico (Química) and El efecto fotoeléctrico (Física) were read and their words come first: frecuencia umbral, brillo (with intensidad), placa de metal, energía cinética, rapidez.
 
@@ -5199,7 +5199,7 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
-## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.2)
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.3)
 
 Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
 

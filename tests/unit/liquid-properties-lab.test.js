@@ -184,7 +184,7 @@ test("liquid properties: Style Kit, lesson and new Spanish terms are used, and a
   }
   assert.doesNotMatch(all, /enlaces? de hidrógeno|colorante alimentario|montículo/, "the lesson's puentes de hidrógeno; colorante vegetal; cúpula");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Properties of Liquids Lab \(liquid-properties-lab 1\.0\.3\)/);
+  assert.match(terms, /## Properties of Liquids Lab \(liquid-properties-lab 1\.0\.4\)/);
   for (const term of ["Laboratorio de propiedades de los líquidos", "cúpula", "se derrama", "colorante vegetal", "tapa el tubo",
     "agita", "descenso de temperatura", "sensor", "La serie de los alcoholes"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -198,13 +198,13 @@ test("liquid properties: no dashes in the lab's files and the page is wired like
   const html = read("liquid-properties-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.3"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.4"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.3"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.3"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.3">/);
-  assert.match(read("liquid-properties-lab/README.md"), /^Version: 1\.0\.3$/m);
-  assert.match(read("liquid-properties-lab/TESTING.md"), /^Version: 1\.0\.3$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.4"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.4"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.4">/);
+  assert.match(read("liquid-properties-lab/README.md"), /^Version: 1\.0\.4$/m);
+  assert.match(read("liquid-properties-lab/TESTING.md"), /^Version: 1\.0\.4$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-lq-check"/g) || []).length, 1);

@@ -133,7 +133,7 @@ test("the GDLC entry is id 52 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15, "two characters longer than a five-question code under id 32");
   const version = read("gas-discharge-lab/index.html").match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.0.2");
+  assert.equal(version, "1.0.3");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -150,7 +150,7 @@ test("the GDLC entry is id 52 and all 32 first-try patterns with Show me counts 
   }
   // The example for teachers: 4 of 5 right on the first try (question 3 wrong first, then Show me), December 3, 2026 (day 336).
   const all = {neon: 1, unknownA: 1, unknownB: 1, energy: 1, drop: 1};
-  const example = codes.encode({activity: "gas-discharge-lab", version: "1.0.2", day: 336, items: 5, totals: all,
+  const example = codes.encode({activity: "gas-discharge-lab", version: "1.0.3", day: 336, items: 5, totals: all,
     results: Object.assign({}, all, {unknownB: 0}), show: 1, hints: 0});
   assert.equal(example, "GDLC-0378-SG02-2M01-0M0F-M");
   for (const f of ["TEACHERS.md", "shared/README.md", "gas-discharge-lab/README.md"]) assert.ok(read(f).includes("`" + example + "`"), f);

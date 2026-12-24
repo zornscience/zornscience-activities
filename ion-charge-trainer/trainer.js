@@ -496,7 +496,7 @@
     if (ev.button > 0) return;
     ev.preventDefault();
     var ghost = node("div", "zsa-ict-ghost", "−"); ghost.setAttribute("aria-hidden", "true"); root.appendChild(ghost);
-    var sx = ev.clientX, sy = ev.clientY, moved = false, atom = exParts.atom;
+    var sx = ev.clientX, sy = ev.clientY, pid = ev.pointerId, moved = false, atom = exParts.atom;
     function box() {return atom.getBoundingClientRect();}
     function over(e2) {
       var r = box(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, reach = r.width / 2 * 0.98;
@@ -516,9 +516,9 @@
       if (kind === "add" && (!moved || inside)) exAdd();
       else if (kind === "remove" && (!moved || !inside)) exRemove();
     }
-    function move(e2) {if (Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) > 6) moved = true; place(e2);}
-    function up(e2) {finish(e2, true);}
-    function cancel(e2) {finish(e2, false);}
+    function move(e2) {if (e2.pointerId !== pid) return; if (Math.abs(e2.clientX - sx) + Math.abs(e2.clientY - sy) > 6) moved = true; place(e2);}
+    function up(e2) {if (e2.pointerId === pid) finish(e2, true);}
+    function cancel(e2) {if (e2.pointerId === pid) finish(e2, false);}
     window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
     place(ev);
   }

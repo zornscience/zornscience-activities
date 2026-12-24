@@ -259,7 +259,7 @@
   function startDrag(kind, fromNucleus, event) {
     if (event.button > 0) return;
     const ghost = el("div", null, root, {class: "zsa-ns-ghost zsa-ns-ghost--" + kind, "aria-hidden": "true"});
-    const host = $("nucleus"), sx = event.clientX, sy = event.clientY;
+    const host = $("nucleus"), sx = event.clientX, sy = event.clientY, pid = event.pointerId;
     let moved = false;
     function place(e) {
       ghost.style.setProperty("--zsa-x", e.clientX + "px");
@@ -284,11 +284,12 @@
       else if (fromNucleus && moved && !over) setCounts(state.z - dz, state.n - dn, true);
     }
     function move(e) {
+      if (e.pointerId !== pid) return;
       if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) moved = true;
       place(e);
     }
-    function up(e) { done(e, true); }
-    function cancel(e) { done(e, false); }
+    function up(e) { if (e.pointerId === pid) done(e, true); }
+    function cancel(e) { if (e.pointerId === pid) done(e, false); }
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);

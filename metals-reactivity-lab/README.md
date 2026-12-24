@@ -1,6 +1,8 @@
 # Metals Reactivity Lab
 
-Version: 1.0.4
+Version: 1.0.5
+
+Version 1.0.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
 Version 1.0.4: a second finger can no longer move or end a drag another finger started.
 

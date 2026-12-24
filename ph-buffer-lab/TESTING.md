@@ -1,6 +1,6 @@
 # pH & Buffer Lab validation
 
-Version: 1.2.4
+Version: 1.2.5
 
 Run from the repository root:
 
