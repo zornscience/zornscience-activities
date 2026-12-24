@@ -98,7 +98,7 @@ test("the SYLC entry is id 50 and all 32 first-try patterns with Show me counts 
     let score = 0;
     check.questions.forEach((x, i) => { totals[x.id] = 1; results[x.id] = (mask >> i) & 1; score += results[x.id]; });
     for (let show = 0; show <= 5 - score; show++) {
-      const code = codes.encode({activity: "SYLC", version: "1.0.5", day: 336, items: 5, totals, results, show, hints: 0});
+      const code = codes.encode({activity: "SYLC", version: "1.0.6", day: 336, items: 5, totals, results, show, hints: 0});
       assert.match(code, /^SYLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student " + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "SYLC"); assert.equal(d.activity.id, 50);
@@ -108,7 +108,7 @@ test("the SYLC entry is id 50 and all 32 first-try patterns with Show me counts 
   }
   // The example for teachers: 4 of 5 right on the first try (question 3 wrong first, then Show me), December 3, 2026 (day 336).
   const all = {limiting: 1, theoretical: 1, evidence: 1, percent: 1, wet: 1};
-  const example = codes.encode({activity: "stoichiometry-yield-lab", version: "1.0.5", day: 336, items: 5, totals: all,
+  const example = codes.encode({activity: "stoichiometry-yield-lab", version: "1.0.6", day: 336, items: 5, totals: all,
     results: Object.assign({}, all, {evidence: 0}), show: 1, hints: 0});
   assert.equal(example, "SYLC-0378-SG02-2M01-0J03-X");
   for (const f of ["TEACHERS.md", "shared/README.md", "stoichiometry-yield-lab/README.md"]) assert.ok(read(f).includes("`" + example + "`"), f);

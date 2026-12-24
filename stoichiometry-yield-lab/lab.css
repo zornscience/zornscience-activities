@@ -147,7 +147,7 @@ body:has(.zsa-sy) {background:#eef2f5;}
 .zsa-sy-dish {cursor:grab;touch-action:none}
 .zsa-sy-dish-body {fill:#f4f7ff;stroke:#7dffc4;stroke-width:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 .zsa-sy-dish-sample {fill:#b45309;stroke:#7c2d12;stroke-width:1.5}
-.zsa-sy-dish-text {font:700 22px system-ui,sans-serif;fill:#0b3b2e;pointer-events:none}
+.zsa-sy-dish-text {font:700 20px system-ui,sans-serif;fill:#0b3b2e;pointer-events:none}
 .zsa-sy-carrying .zsa-sy-dish {opacity:.35}
 @keyframes zsa-sy-pulse {50% {stroke-opacity:.35}}
 @media (prefers-reduced-motion:reduce) {.zsa-sy-station-next {animation:none}}

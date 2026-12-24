@@ -512,7 +512,7 @@
     });
     if (target) {
       const dish = svg("g", {class: "zsa-sy-dish", "data-grab": "dish", "aria-hidden": "true", transform: tall ? "translate(0 -50)" : null}, pic);
-      svg("rect", {x: 30, y: 70, width: 150, height: 58, rx: 14, class: "zsa-sy-dish-body", "data-grab": "dish"}, dish);
+      svg("rect", {x: 30, y: 70, width: 178, height: 58, rx: 14, class: "zsa-sy-dish-body", "data-grab": "dish"}, dish);
       svg("ellipse", {cx: 62, cy: 99, rx: 20, ry: 9, class: "zsa-sy-dish-sample", "data-grab": "dish"}, dish);
       svg("text", {x: 100, y: 105, class: "zsa-sy-dish-text", "data-grab": "dish"}, dish, t("Next"));
     }
