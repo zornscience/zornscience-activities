@@ -159,12 +159,40 @@
     var el = $("apparatus");
     clear(el, 1);
     var g = svg("g", {"aria-hidden": "true"});
-    g.appendChild(svg("rect", {x: 30, y: 8, width: 6, height: 362, rx: 2, class: "zsa-ti-stand"}));
-    g.appendChild(svg("rect", {x: 14, y: 364, width: 212, height: 8, rx: 3, class: "zsa-ti-stand"}));
-    g.appendChild(svg("rect", {x: 33, y: 120, width: 75, height: 6, rx: 2, class: "zsa-ti-stand"}));
+    // Gradients and the soft glow filter used by the drawing below.
+    var defs = svg("defs");
+    function grad(id, x2, y2, stops) {
+      var gr = svg("linearGradient", {id: id, x1: 0, y1: 0, x2: x2, y2: y2});
+      stops.forEach(function (st) { gr.appendChild(svg("stop", {offset: st[0], "stop-color": st[1], "stop-opacity": st.length > 2 ? st[2] : 1})); });
+      defs.appendChild(gr);
+    }
+    grad("zsa-ti-g-metal", 1, 0, [[0, "#5b6b8c"], [0.35, "#cdd8ee"], [0.6, "#8d9cbc"], [1, "#4a5878"]]);
+    grad("zsa-ti-g-brass", 1, 0, [[0, "#9a6a1e"], [0.4, "#f6d27a"], [0.7, "#c8923a"], [1, "#7c5314"]]);
+    grad("zsa-ti-g-titrant", 1, 0, [[0, "#5aa7ff"], [0.45, "#b9dcff"], [1, "#4b8fe8"]]);
+    grad("zsa-ti-g-redox", 1, 0, [[0, "#9b3fc0"], [0.45, "#e0a6f2"], [1, "#8431a6"]]);
+    grad("zsa-ti-g-sheen", 0, 1, [[0, "#ffffff", 0.38], [0.5, "#ffffff", 0.05], [1, "#000000", 0.28]]);
+    grad("zsa-ti-g-glass", 1, 0, [[0, "#ffffff", 0.05], [0.18, "#ffffff", 0.34], [0.32, "#ffffff", 0.06], [1, "#ffffff", 0.14]]);
+    var blur = svg("filter", {id: "zsa-ti-blur", x: "-50%", y: "-50%", width: "200%", height: "200%"});
+    blur.appendChild(svg("feGaussianBlur", {stdDeviation: 9}));
+    defs.appendChild(blur);
+    g.appendChild(defs);
+    // Stand: a weighted base plate, a polished rod and a brass clamp that grips the burette.
+    app.glow = svg("ellipse", {cx: 120, cy: 362, rx: 84, ry: 13, class: "zsa-ti-glow", filter: "url(#zsa-ti-blur)"});
+    g.appendChild(app.glow);
+    g.appendChild(svg("rect", {x: 14, y: 362, width: 212, height: 12, rx: 5, class: "zsa-ti-base"}));
+    g.appendChild(svg("rect", {x: 18, y: 363, width: 204, height: 2, rx: 1, class: "zsa-ti-base-shine"}));
+    g.appendChild(svg("rect", {x: 29, y: 8, width: 8, height: 358, rx: 3, class: "zsa-ti-stand"}));
+    g.appendChild(svg("rect", {x: 36, y: 118, width: 74, height: 9, rx: 3, class: "zsa-ti-stand"}));
+    g.appendChild(svg("rect", {x: BX - 15, y: 110, width: 30, height: 24, rx: 6, class: "zsa-ti-clamp"}));
+    g.appendChild(svg("circle", {cx: 41, cy: 122, r: 7, class: "zsa-ti-clamp"}));
+    g.appendChild(svg("circle", {cx: 41, cy: 122, r: 2.5, class: "zsa-ti-screw"}));
+    // Burette: the titrant column with a curved surface, glass with a bright edge, and a millilitre scale.
     app.titrant = svg("rect", {x: BX - 11, y: ZERO, width: 22, height: 210, class: "zsa-ti-titrant"});
     g.appendChild(app.titrant);
-    g.appendChild(svg("rect", {x: BX - 12, y: 14, width: 24, height: 228, rx: 3, class: "zsa-ti-glass"}));
+    app.meniscus = svg("ellipse", {cx: BX, cy: ZERO, rx: 11, ry: 2.2, class: "zsa-ti-meniscus"});
+    g.appendChild(app.meniscus);
+    g.appendChild(svg("rect", {x: BX - 12, y: 14, width: 24, height: 228, rx: 4, class: "zsa-ti-glass"}));
+    g.appendChild(svg("rect", {x: BX - 9, y: 18, width: 4, height: 218, rx: 2, class: "zsa-ti-shine"}));
     for (var m = 0; m <= M.BURETTE; m++) {
       var y = ZERO + m * PER_ML, len = m % 10 === 0 ? 12 : m % 5 === 0 ? 8 : 4;
       g.appendChild(svg("line", {x1: BX + 12 - len, y1: y, x2: BX + 12, y2: y, class: "zsa-ti-grad"}));
@@ -173,11 +201,11 @@
     g.appendChild(svg("text", {x: BX + 18, y: 12, class: "zsa-ti-grad-label"}, "mL"));
     g.appendChild(svg("rect", {x: BX - 4, y: 242, width: 8, height: 14, class: "zsa-ti-glass"}));
     app.handle = svg("rect", {x: BX - 16, y: 245, width: 32, height: 6, rx: 3, class: "zsa-ti-handle"});
-    g.appendChild(svg("circle", {cx: BX, cy: 248, r: 6, class: "zsa-ti-valve"}));
+    g.appendChild(svg("circle", {cx: BX, cy: 248, r: 7.5, class: "zsa-ti-valve"}));
     g.appendChild(app.handle);
     g.appendChild(svg("path", {d: "M" + (BX - 3) + " 256L" + (BX - 1) + " 276H" + (BX + 1) + "L" + (BX + 3) + " 256Z", class: "zsa-ti-glass"}));
     app.stream = svg("line", {x1: BX, y1: 277, x2: BX, y2: 277, class: "zsa-ti-stream"});
-    app.drop = svg("ellipse", {cx: BX, cy: 280, rx: 2.5, ry: 3.5, class: "zsa-ti-dropshape"});
+    app.drop = svg("ellipse", {cx: BX, cy: 280, rx: 2.8, ry: 3.8, class: "zsa-ti-dropshape"});
     app.drop.setAttribute("visibility", "hidden");
     g.appendChild(app.stream);
     g.appendChild(app.drop);
@@ -187,19 +215,29 @@
     g.appendChild(app.flask);
     app.liquid = svg("polygon", {points: "", class: "zsa-ti-liquid"});
     app.flask.appendChild(app.liquid);
+    app.sheen = svg("polygon", {points: "", class: "zsa-ti-sheen"});
+    app.flask.appendChild(app.sheen);
+    app.surface = svg("ellipse", {cx: 120, cy: 330, rx: 30, ry: 3.4, class: "zsa-ti-surface"});
+    app.flask.appendChild(app.surface);
+    app.ripple = svg("ellipse", {cx: 120, cy: 330, rx: 6, ry: 1.6, class: "zsa-ti-ripple"});
+    app.flask.appendChild(app.ripple);
+    app.flask.appendChild(svg("path", {d: "M104 284V306L62 360Q59 368 68 368H172Q181 368 178 360L136 306V284Z", class: "zsa-ti-flask-glass"}));
     app.flask.appendChild(svg("path", {d: "M104 284V306L62 360Q59 368 68 368H172Q181 368 178 360L136 306V284", class: "zsa-ti-flask"}));
-    app.flask.appendChild(svg("rect", {x: 100, y: 280, width: 40, height: 5, rx: 2, class: "zsa-ti-flask-lip"}));
+    app.flask.appendChild(svg("path", {d: "M100 312L76 350", class: "zsa-ti-flask-shine"}));
+    app.flask.appendChild(svg("rect", {x: 100, y: 280, width: 40, height: 5, rx: 2.5, class: "zsa-ti-flask-lip"}));
     app.stirbar = svg("rect", {x: 108, y: 358, width: 24, height: 5, rx: 2.5, class: "zsa-ti-stirbar"});
     app.flask.appendChild(app.stirbar);
     // The pH probe enters the neck beside the tip, and its cable runs to the meter label.
     app.phParts = svg("g");
     g.appendChild(app.phParts);
-    app.phParts.appendChild(svg("path", {d: "M131 350V200Q131 180 160 180H190", class: "zsa-ti-cable"}));
+    app.phParts.appendChild(svg("path", {d: "M131 350V200Q131 180 160 180H176", class: "zsa-ti-cable"}));
     app.phParts.appendChild(svg("rect", {x: 128, y: 300, width: 6, height: 52, rx: 3, class: "zsa-ti-probe"}));
-    app.phParts.appendChild(svg("rect", {x: 176, y: 162, width: 58, height: 36, rx: 6, class: "zsa-ti-meter"}));
-    app.meter = svg("text", {x: 205, y: 186, "text-anchor": "middle", class: "zsa-ti-meter-text"}, "");
+    app.phParts.appendChild(svg("circle", {cx: 131, cy: 352, r: 3, class: "zsa-ti-probe-tip"}));
+    app.phParts.appendChild(svg("rect", {x: 176, y: 160, width: 60, height: 40, rx: 8, class: "zsa-ti-meter"}));
+    app.phParts.appendChild(svg("rect", {x: 181, y: 165, width: 50, height: 30, rx: 5, class: "zsa-ti-meter-screen"}));
+    app.meter = svg("text", {x: 206, y: 187, "text-anchor": "middle", class: "zsa-ti-meter-text"}, "");
     app.phParts.appendChild(app.meter);
-    app.phParts.appendChild(svg("text", {x: 205, y: 214, "text-anchor": "middle", class: "zsa-ti-grad-label"}, t("pH meter")));
+    app.phParts.appendChild(svg("text", {x: 206, y: 214, "text-anchor": "middle", class: "zsa-ti-grad-label"}, t("pH meter")));
     // Pointer-only grab areas (the buttons and keys do the same): the stopcock lever and the flask.
     g.appendChild(svg("circle", {cx: BX, cy: 248, r: 22, class: "zsa-ti-grab zsa-ti-grab-valve", "data-grab": "valve"}));
     g.appendChild(svg("rect", {x: 56, y: 296, width: 128, height: 76, rx: 18, class: "zsa-ti-grab zsa-ti-grab-flask", "data-grab": "flask"}));
@@ -266,9 +304,16 @@
     app.flask.setAttribute("transform", swirling && !reduceMotion && now !== undefined ? "translate(" + (Math.sin(now / 70) * 3).toFixed(2) + " 0)" : "");
     app.titrant.setAttribute("y", String(ZERO + r * PER_ML));
     app.titrant.setAttribute("height", String(Math.max(0, 240 - ZERO - r * PER_ML)));
+    app.meniscus.setAttribute("cy", String(ZERO + r * PER_ML));
+    app.meniscus.setAttribute("visibility", r < M.BURETTE ? "visible" : "hidden");
     var pts = [[flaskX(level, -1), level], [flaskX(level, 1), level], [176, 360], [173, 365], [67, 365], [64, 360]];
     app.liquid.setAttribute("points", pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "));
     app.liquid.setAttribute("fill", c.color);
+    app.sheen.setAttribute("points", app.liquid.getAttribute("points"));
+    app.surface.setAttribute("cy", level.toFixed(1));
+    app.surface.setAttribute("rx", ((flaskX(level, 1) - flaskX(level, -1)) / 2).toFixed(1));
+    app.surface.setAttribute("fill", c.color);
+    app.glow.setAttribute("fill", c.color);
     var rate = M.FLOWS.filter(function (f) { return f.id === flow; })[0].rate;
     app.handle.setAttribute("transform", "rotate(" + (flow === "closed" ? 0 : flow === "drops" ? 30 : flow === "slow" ? 60 : 90) + " " + BX + " 248)");
     var streaming = rate > M.DROP * 4;
@@ -278,7 +323,14 @@
       var f = Math.min(1, (now - drop.start) / 260);
       app.drop.setAttribute("cy", String(280 + f * (level - 284)));
       app.drop.setAttribute("visibility", f < 1 ? "visible" : "hidden");
-      if (f >= 1) drop = null;
+      if (f >= 1) {
+        drop = null;
+        // A ring spreads where the drop lands.
+        if (app.ripple.animate) {
+          app.ripple.setAttribute("cy", level.toFixed(1));
+          app.ripple.animate([{opacity: 0.9, transform: "scaleX(1)"}, {opacity: 0, transform: "scaleX(6)"}], {duration: 520, easing: "ease-out"});
+        }
+      }
     } else {
       app.drop.setAttribute("visibility", "hidden");
       // With reduced motion no drop is drawn, so none is left pending to keep the animation loop running.
