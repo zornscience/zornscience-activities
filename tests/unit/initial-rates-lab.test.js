@@ -211,7 +211,7 @@ test("initial rates: no dashes in the lab's files and the page is wired like the
   assert.equal(depth, 0, "lab.css leaves a block open");
   assert.doesNotMatch(read("initial-rates-lab/lab.css"), /(^|[\s,{])\.(?!zsa-ir|zsa-btn|zsa-sr-only|zsa)[a-z]/m);
   const html = read("initial-rates-lab/index.html");
-  for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "../shared/zsa-offline.js",
+  for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "../shared/zsa-offline.js", "../shared/zsa-report.js",
     "model.js", "data.js", "lab.js"]) {
     assert.ok(html.includes('src="' + asset + '?v=1.1.3"'), asset);
   }
