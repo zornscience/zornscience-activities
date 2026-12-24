@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.7
+Version: 1.3.8
+
+Version 1.3.8: the bench is redrawn on a dark stage: a glass burette with a curved surface and a bright edge, a polished stand with a brass clamp, a glowing flask whose liquid and floor light take the solution's colour, a ring where each drop lands, a green pH display and a stir bar that moves. The controls, the numbers and the drags are unchanged.
 
 Version 1.3.7: a drag follows only the pointer that grabbed it, so a second finger cannot trigger a step. Nothing else changes.
 

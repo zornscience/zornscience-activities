@@ -46,25 +46,43 @@
 }
 
 /* Bench */
-.zsa-ti-apparatus {display:block;width:100%;max-width:280px;height:auto;margin:0 auto 8px;}
-.zsa-ti-stand {fill:#94a3b8;}
-.zsa-ti-glass {fill:rgba(219,234,254,.25);stroke:#64748b;stroke-width:1.5;}
-.zsa-ti-titrant {fill:#bfdbfe;}
-.zsa-ti-grad {stroke:#334155;stroke-width:1;}
-.zsa-ti-grad-label {font-size:12px;fill:var(--zsa-slate);font-variant-numeric:tabular-nums;}
-.zsa-ti-valve {fill:#e2e8f0;stroke:#475569;stroke-width:1.5;}
-.zsa-ti-handle {fill:var(--zsa-navy);}
-.zsa-ti-stream {stroke:#93c5fd;stroke-width:2;stroke-linecap:round;}
-.zsa-ti-stream-fast {stroke-width:3.5;}
-.zsa-ti-dropshape {fill:#93c5fd;stroke:#3b82f6;stroke-width:1;}
-.zsa-ti-liquid {stroke:none;}
-.zsa-ti-flask {fill:none;stroke:#475569;stroke-width:2;stroke-linejoin:round;}
-.zsa-ti-flask-lip {fill:#cbd5e1;stroke:#475569;stroke-width:1;}
-.zsa-ti-stirbar {fill:#f8fafc;stroke:#475569;stroke-width:1;}
-.zsa-ti-probe {fill:#334155;}
-.zsa-ti-cable {fill:none;stroke:#334155;stroke-width:2;}
-.zsa-ti-meter {fill:var(--zsa-navy);}
-.zsa-ti-meter-text {font-size:16px;font-weight:600;fill:#ffffff;font-variant-numeric:tabular-nums;}
+.zsa-ti-apparatus {display:block;width:100%;max-width:300px;height:auto;margin:0 auto 8px;padding:6px 4px 0;border-radius:22px;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 85%,rgba(95,125,255,.34),rgba(95,125,255,0) 62%),radial-gradient(circle at 20% 12%,rgba(180,140,255,.2),rgba(180,140,255,0) 45%),linear-gradient(180deg,#16204a 0%,#0b1130 100%);
+  box-shadow:0 10px 28px rgba(13,21,58,.35),inset 0 0 0 1px rgba(160,180,255,.18);}
+.zsa-ti-stand {fill:url(#zsa-ti-g-metal);}
+.zsa-ti-base {fill:#2b3860;stroke:#6f82b8;stroke-width:1;}
+.zsa-ti-base-shine {fill:rgba(255,255,255,.28);}
+.zsa-ti-clamp {fill:url(#zsa-ti-g-brass);stroke:#6b4a12;stroke-width:1;}
+.zsa-ti-screw {fill:#4a3208;}
+.zsa-ti-glass {fill:url(#zsa-ti-g-glass);stroke:#b8cdf5;stroke-width:1.4;}
+.zsa-ti-shine {fill:rgba(255,255,255,.5);}
+.zsa-ti-titrant {fill:url(#zsa-ti-g-titrant);}
+.zsa-ti-meniscus {fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.7);stroke-width:.6;}
+.zsa-ti-grad {stroke:#aebfe6;stroke-width:1;}
+.zsa-ti-grad-label {font-size:12px;fill:#c4d2f2;font-variant-numeric:tabular-nums;}
+.zsa-ti-valve {fill:url(#zsa-ti-g-brass);stroke:#6b4a12;stroke-width:1.2;}
+.zsa-ti-handle {fill:#f4f7ff;stroke:#8aa0d6;stroke-width:1;}
+.zsa-ti-stream {stroke:#8ec5ff;stroke-width:2.4;stroke-linecap:round;}
+.zsa-ti-stream-fast {stroke-width:4;}
+.zsa-ti-dropshape {fill:#a9d4ff;stroke:#e4f1ff;stroke-width:1;filter:drop-shadow(0 0 3px rgba(142,197,255,.9));}
+.zsa-ti-liquid {stroke:none;fill-opacity:.6;}
+.zsa-ti-sheen {fill:url(#zsa-ti-g-sheen);stroke:none;pointer-events:none;}
+.zsa-ti-surface {stroke:rgba(255,255,255,.55);stroke-width:1;opacity:.9;}
+.zsa-ti-ripple {fill:none;stroke:#fff;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;}
+.zsa-ti-glow {opacity:.55;}
+.zsa-ti-flask-glass {fill:rgba(255,255,255,.07);stroke:none;}
+.zsa-ti-flask {fill:none;stroke:#cfdcff;stroke-width:2.2;stroke-linejoin:round;}
+.zsa-ti-flask-shine {fill:none;stroke:rgba(255,255,255,.6);stroke-width:3;stroke-linecap:round;}
+.zsa-ti-flask-lip {fill:#e6eeff;stroke:#8aa0d6;stroke-width:1;}
+.zsa-ti-stirbar {fill:#f8fafc;stroke:#8aa0d6;stroke-width:1;}
+.zsa-ti-probe {fill:#dbe4fa;stroke:#7d8fba;stroke-width:1;}
+.zsa-ti-probe-tip {fill:#7dffc4;filter:drop-shadow(0 0 4px rgba(125,255,196,.95));}
+.zsa-ti-cable {fill:none;stroke:#8aa0d6;stroke-width:2;}
+.zsa-ti-meter {fill:#232f5c;stroke:#7d92d6;stroke-width:1.2;}
+.zsa-ti-meter-screen {fill:#06101f;stroke:#33477f;stroke-width:1;}
+.zsa-ti-meter-text {font-size:17px;font-weight:700;fill:#7dffc4;font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:no-preference) {.zsa-ti-stirbar {transform-box:fill-box;transform-origin:center;animation:zsa-ti-stir 1.4s ease-in-out infinite;}}
+@keyframes zsa-ti-stir {0%,100% {transform:scaleX(1);} 50% {transform:scaleX(.55);}}
 .zsa-ti-readouts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0;margin:0;background:var(--zsa-sky);border-radius:var(--zsa-radius);padding:10px 0;}
 .zsa-ti-readouts > div {padding:0 12px;min-width:0;}
 .zsa-ti-readouts > div:nth-child(odd) {border-right:1px solid var(--zsa-border);}
@@ -144,9 +162,9 @@
 
 /* Redox mode: no pH curve, so the bench has the row to itself. The burette and drops hold permanganate (purple). */
 .zsa-ti-redox .zsa-ti-lab {grid-template-columns:minmax(0,1fr);max-width:520px;}
-.zsa-ti-redox .zsa-ti-titrant {fill:#c084d6;}
+.zsa-ti-redox .zsa-ti-titrant {fill:url(#zsa-ti-g-redox);}
 .zsa-ti-redox .zsa-ti-stream {stroke:#a855c4;}
-.zsa-ti-redox .zsa-ti-dropshape {fill:#a855c4;stroke:#7b1f86;}
+.zsa-ti-redox .zsa-ti-dropshape {fill:#c66be0;stroke:#f1d2fa;filter:drop-shadow(0 0 3px rgba(198,107,224,.9));}
 #zsa-ti-swirl[aria-pressed="true"] {background:var(--zsa-navy);border-color:var(--zsa-navy);color:var(--zsa-white);}
 
 /* Drag the action buttons onto the equipment (see lab.js). */
