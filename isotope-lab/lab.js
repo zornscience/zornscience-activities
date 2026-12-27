@@ -250,12 +250,16 @@
       button(t("Keep this sample"), null, {"data-zsa-key": "new-no"}, side, () => { state.confirmNew = false; renderBar(); root.querySelector('[data-zsa-key="new"]').focus(); });
     }
   }
+  // On short screens a redraw can put the next focused control a full screen away.
+  function restoreFocus(node) {
+    node.focus({preventScroll: !matchMedia("(max-height: 480px)").matches});
+  }
   function startNew() {
     newSample(kit.freshSeed());
     render();
     announce(t("New sample: {name}, {n} atoms.", {name: elementName(), n: s.size}));
     const first = root.querySelector('[data-zsa-key^="atom:"][tabindex="0"]');
-    if (first) first.focus({preventScroll: true});
+    if (first) restoreFocus(first);
   }
   const STEPS = ["Sort", "Count", "Percent abundance", "Average atomic mass", "Compare", "Reflect"];
   function renderTrack() {
@@ -293,7 +297,7 @@
     const bench = $("bench");
     const active = document.activeElement && bench.contains(document.activeElement) ? document.activeElement.getAttribute("data-zsa-key") : null;
     bench.replaceChildren();
-    // The balance and the bin buttons stay in view (sticky) while the student scrolls through the tray.
+    // The station stays pinned while sorting when there is room for the tray below it.
     const station = el("div", {class: "zsa-iso-station" + (state.step === 1 && trayAtoms().length ? " zsa-iso-station--sticky" : "")}, bench);
     renderBalanceInto(station);
     renderPutButtons(station);
@@ -307,7 +311,7 @@
     pendingFocus = key;
     if (key && focusKey !== false) {
       const node = root.querySelector('[data-zsa-key="' + key + '"]');
-      if (node && (active || focusKey)) node.focus({preventScroll: true});
+      if (node && (active || focusKey)) restoreFocus(node);
     }
   }
   function atomDot(parent, cls) {
@@ -451,7 +455,7 @@
     el("p", {class: "zsa-iso-eyebrow"}, task, t("Step {n} of 6", {n: state.step}));
     el("h2", {id: "zsa-iso-task-title", tabindex: "-1"}, task, t(["Step 1. Weigh and sort", "Step 2. Count each isotope", "Step 3. Percent abundance", "Step 4. Average atomic mass", "Step 5. Compare with the true value", "Step 6. Reflect"][state.step - 1]));
     [stepSort, stepCount, stepPercent, stepAverage, stepCompare, stepReflect][state.step - 1](task);
-    if (keep) { const node = task.querySelector('[data-zsa-key="' + keep + '"]'); if (node) node.focus({preventScroll: true}); }
+    if (keep) { const node = task.querySelector('[data-zsa-key="' + keep + '"]'); if (node) restoreFocus(node); }
   }
   function nextButton(parent, step, label) {
     const row = el("div", {class: "zsa-iso-row"}, parent);

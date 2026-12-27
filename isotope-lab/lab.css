@@ -66,6 +66,11 @@ body:has(.zsa-iso) {background:#eef2f7;}
 .zsa-iso-station {display:grid; gap:10px; grid-template-columns:minmax(0,1fr); margin:-4px -4px 12px; padding:8px;
   border-radius:12px; background:var(--iso-bench); box-shadow:0 6px 14px #0f254055;}
 .zsa-iso-station--sticky {position:sticky; top:0; z-index:5;}
+/* On a short screen the station can cover the whole tray. Pin it only during a drag. */
+@media (max-height:480px) {
+  html:has(.zsa-iso) {scroll-padding-block:8px;}
+  .zsa-iso:not(:has(.zsa-iso-ghost)) .zsa-iso-station--sticky {position:static;}
+}
 @media (min-width:560px) { .zsa-iso-station {grid-template-columns:minmax(236px,270px) minmax(0,1fr); align-items:stretch;} }
 .zsa-iso-put {background:var(--iso-bench-2); border-radius:12px; padding:8px 10px 10px; min-width:0;}
 .zsa-iso-putrow {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}

@@ -183,5 +183,10 @@ body:has(.zsa-ir) [data-zsa-header-identity] {color:#fff;}
 .zsa-ir-taskcard .zsa-ir-pill {background:#0b2b2e; border-color:#3ddc97; color:#9bf0c8;}
 /* The stage stays in view so a Run button lower on the page can be dragged to it. */
 .zsa-ir-stage {position:sticky; top:0; z-index:5; padding-top:18px;}
+/* On a short screen leave room for keyboard focus. A drag still brings the flask into reach. */
+@media (max-height:480px) {
+  html:has(.zsa-ir) {scroll-padding-block:8px;}
+  body:not(:has(.zsa-ir-ghost)) .zsa-ir-stage {position:relative;}
+}
 .zsa-ir-stage svg {max-height:120px;}
 @media (max-width:480px) {.zsa-ir-stage svg {max-height:84px;} .zsa-ir-stage {padding-top:16px;}}
