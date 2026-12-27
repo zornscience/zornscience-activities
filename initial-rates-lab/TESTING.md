@@ -9,6 +9,7 @@ Run from the repository root: `node --test tests/unit/initial-rates-lab.test.js`
 Run `npx playwright test tests/e2e/chem-short-focus.spec.js` in Chromium.
 At 320 x 192 and 844 x 390 in English and Spanish, use Tab and Shift+Tab.
 Each focused control must fit in the viewport and be unobstructed at its center and near all four edges.
+The Spanish data table box can be taller than a 192 px screen. It must then fill the screen with nothing on top of it.
 Check both case buttons, the first rate law radio button and the check button. The flask must not cover them.
 
 ## Unit tests (tests/unit/initial-rates-lab.test.js)
