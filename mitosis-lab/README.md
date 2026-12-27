@@ -1,6 +1,6 @@
 # Mitosis Detective: Inside an Onion Root Tip
 
-Version: 1.1.2
+Version: 1.1.3
 
 Grade 9 Biology virtual lab. Students find the part of an onion root where cells divide, focus a microscope, identify
 and tally cells in each phase of mitosis across three fields, turn counts into percents and minutes, answer five
@@ -95,6 +95,7 @@ the guide's autoplay (Previous and Next phase still step through). No flashing.
 
 ## Changelog
 
+- 1.1.3. On screens up to 480 CSS pixels tall, the tour and action bar scroll with the page. Advancing a tip keeps the focused button in view even when the next tip wraps onto more lines.
 - 1.1.2: The Spanish links to related lessons use the lesson titles on zornscience.org, without the note "(needs review)". Nothing else changed.
 - 1.1.1: Tabbing to a control scrolls it clear of the action bar at the bottom (WCAG 2.4.11). Before, the root zones, the
   prediction choices and the footer buttons could sit partly or fully behind it. On phones 380 px wide or less the hint
