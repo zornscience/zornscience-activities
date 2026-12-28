@@ -1,6 +1,6 @@
 # Isotope Sorting Lab
 
-Version: 1.1.0
+Version: 1.1.1
 
 Chemistry Unit 1 virtual lab for Average Atomic Mass: "Why isn't atomic mass a whole number?" (NGSS HS-PS1-1, HS-PS1-8). It fills the isotope gap in the Unit 1 labs: the classic bean, coin or penny isotope lab, done with atoms. Each sample is about 100 atoms of a made-up element with three isotopes, so students cannot look up the answer. Students weigh each atom on a balance, sort it into the matching isotope bin, count the bins, calculate percent abundance, build the weighted average step by step, compare with the true value and with bigger samples, and answer four reflection questions. English and Mexican Spanish. With `?check=1`, a five-question Lab check gives a completion code (ISLC). No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
@@ -64,7 +64,7 @@ Steps unlock in order; students can go back without losing work. Nothing is grad
 - The balance, bin buttons and the atom on the pan are buttons. Look inside opens a list (with its own label) of each bin's atoms as buttons with their masses, so screen reader users can count and fix bins. Wrong atoms say "(in the wrong bin)".
 - One polite live region announces each weighing, sort, undo, check and result. Feedback is also text with ✓ or ↻. Focus moves to the step heading only when the step changes.
 - Nothing relies on color alone: wrong atoms carry "!" and a square shape, feedback has a mark and words, the number line uses a triangle and a diamond, and locked steps are dashed and say "(locked)".
-- The balance and bin buttons stay in view (sticky) while sorting. On phones, steps 3 to 6 put the task card above the bench. No sideways scrolling at 320 px.
+- The balance and bin buttons stay in view while sorting on screens taller than 480 CSS pixels. On phones, steps 3 to 6 put the task card above the bench. No sideways scrolling at 320 px.
 - Contrast meets WCAG AA (axe in both languages at 360, 390 and 1366 px on every step). With `prefers-reduced-motion`, the balance reads at once and the pan animation is off.
 
 ## Copy my data
@@ -97,6 +97,7 @@ Back to the lesson goes to Average Atomic Mass (Chemistry Unit 1), or its `/es/`
 
 ## Changelog
 
+- 1.1.1. The balance and bins scroll with the tray on screens up to 480 CSS pixels tall. Dragging an atom still brings the balance into reach. After sorting, focus can scroll back to the next atom.
 - 1.1.0: Lab check (`?check=1`): five questions on the Lab check sample (seed 2026) with an ISLC completion code, the first code past registry id 31. The lab is unchanged without `?check=1`.
 
 - 1.0.0: First version. Seeded samples of a made-up element with three isotopes, a balance and three bins (click, drag or keyboard), undo, Check my sorting, Look inside, Sort the rest for me, counts, percent abundance, the weighted average step by step with mistake-specific hints, the true value with a 0.03 amu tolerance and significant figure guidance, a number line, 1,000 and 10,000 atom samples, four reflection questions with sample answers, Copy my data, English and Mexican Spanish.

@@ -1,8 +1,15 @@
 # Validation
 
-Version: 1.1.0
+Version: 1.1.1
 
 Run `npm ci`, `npm run test:unit` and the browser specs below. There is no build step. After any change to the About or SEO registration, run `node tools/build-about.js` and `node tools/build-seo.js`; both `--check` modes must pass.
+
+## Keyboard focus on short screens
+
+Run `npx playwright test tests/e2e/chem-short-focus.spec.js` in Chromium.
+At 320 x 192 and 844 x 390 in English and Spanish, use Tab and Shift+Tab.
+Each focused control must fit in the viewport and be unobstructed at its center and near all four edges.
+Check all three bin buttons, the first tray atom and Look inside. Start a new sample and check that its first atom is visible. Weigh an atom, tab back to a bin, and sort it. The next atom must be visible.
 
 ## Unit: tests/unit/isotope-lab.test.js
 

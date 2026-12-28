@@ -1,6 +1,8 @@
 # Initial Rates Lab
 
-Version: 1.1.3
+Version: 1.1.4
+
+Version 1.1.4. On screens up to 480 CSS pixels tall, the flask scrolls with the page so it cannot cover either case button or the rate law choices. Dragging Run still brings the flask into reach.
 
 Version 1.1.3: a second finger can no longer move or end a drag another finger started.
 
