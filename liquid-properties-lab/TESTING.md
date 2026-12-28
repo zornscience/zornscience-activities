@@ -1,6 +1,10 @@
 # Properties of Liquids Lab: testing
 
-Version: 1.0.4
+Version: 1.0.5
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-actions.spec.js -g liquid-properties-lab`. Check the active control and the resulting observation at 320, 360 and 390 px and in phone landscape in English and Mexican Spanish. Test Enter and taps with reduced motion. Rotate during the first animated step in embed mode and verify focus and the result without manually scrolling.
 
 Run from the repository root: `node --test tests/unit/liquid-properties-lab.test.js tests/unit/liquid-properties-labcheck.test.js` and `npx playwright test tests/e2e/liquid-properties-lab.spec.js tests/e2e/liquid-properties-labcheck.spec.js`.
 

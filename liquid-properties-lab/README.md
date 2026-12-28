@@ -1,6 +1,8 @@
 # Properties of Liquids Lab
 
-Version: 1.0.4
+Version: 1.0.5
+
+During the first four parts the drawing, meter when present, trial button and result sentence are grouped above the results tables. Explain it keeps its original layout. This applies up to 600 px wide and on short screens up to 979 px wide and 500 px high. Larger layouts keep their existing arrangement.
 
 Version 1.0.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
