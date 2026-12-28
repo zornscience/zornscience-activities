@@ -1,6 +1,8 @@
 # Polyatomic Ion Trainer
 
-Version: 2.3.0
+Version: 2.3.1
+
+Version 2.3.1 gives the small label the flashcard's navy text on both faces. It stays visible in landscape. Disabled rating buttons keep their gray background and use darker text. The quiz and the card sequence are unchanged.
 
 Version 2.3.0 gives play and results a dark arena look for teens: glowing progress bar, a flame chip when the quiz streak reaches 2, a pop or shake on each answer (off with reduced motion) and a star rank on the results (Ion Master 90% and up, Fully Charged 70%, Charging Up 40%, First Try). Questions, scoring and Spanish terms are unchanged.
 
