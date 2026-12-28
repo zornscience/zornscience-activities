@@ -142,7 +142,7 @@
     drawTask();
     if (!inside) return;
     const found = [key, fallback].map(k => k && task.querySelector('[data-zsa-key="' + k + '"]')).find(Boolean);
-    if (found) found.focus();
+    if (found) { found.focus(); showAction(); }
   }
   function perform() {
     const a = nextAction();
@@ -159,7 +159,7 @@
       step += 1;
       progress = step / steps;
       if (step >= steps) { timer = null; complete(a); return; }
-      drawBench();
+      drawBench(); placeScene();
       timer = setTimeout(tick, each);
     };
     timer = setTimeout(tick, each);
@@ -169,7 +169,7 @@
     progress = 1;
     st.done += 1;
     drawBench(); drawTrack(); redrawTask(finished() ? null : "act");
-    if (finished()) { announce(doneText(a) + " " + t("Go on to Find the molar volume.")); $("task-title").focus(); }
+    if (finished()) { announce(doneText(a) + " " + t("Go on to Find the molar volume.")); $("task-title").focus(); showAction(); }
     else announce(doneText(a));
   }
   function startText(a) {
@@ -358,12 +358,60 @@
     svg("path", {d: `M${cx - half} ${c.y}V${c.y + c.h}M${cx + half} ${c.y}V${c.y + c.h}`, stroke: "#64748b", "stroke-width": 2.5}, inner);
     svg("text", {x: c.x + c.w / 2, y: c.y - 8, "text-anchor": "middle", class: "zsa-mv-tiny"}, g, t("Close-up of the tube"));
   }
+  // Use one drawing and one meter. In the phone layout put them just
+  // above the action and keep the data tables after the task in Tab order.
+  const phone = matchMedia("(max-width:600px), (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    const compact = phone.matches;
+    if (compact !== (task.nextElementSibling === bench)) {
+      // Move the unfocused sibling so rotating a device retains focus.
+      if (bench.contains(document.activeElement)) {
+        if (compact) bench.before(task); else bench.after(task);
+      } else if (compact) task.after(bench); else task.before(bench);
+    }
+    if (!sceneBox) return;
+    if (!compact) {
+      if (sceneBox.parentElement !== bench) bench.firstElementChild.after(sceneBox);
+    } else if (finished()) $("task-title").after(sceneBox);
+    else task.querySelector('[data-zsa-key="act"]').parentElement.before(sceneBox);
+  }
+  function showAction() {
+    if (!phone.matches || !sceneBox) return;
+    const active = document.activeElement;
+    if (active.dataset.zsaKey !== "act" && !(finished() && active === $("task-title"))) return;
+    const button = active.getBoundingClientRect();
+    const scene = sceneBox.getBoundingClientRect();
+    const bottom = Math.max(button.bottom, scene.bottom) + 8;
+    let top = Math.min(button.top, scene.top) - 8;
+    // Include the next instruction and safety note whenever they fit.
+    if (!finished()) {
+      const note = sceneBox.previousElementSibling.getBoundingClientRect().top - 8;
+      const next = $("task").querySelector(".zsa-mv-next").getBoundingClientRect().top - 8;
+      if (bottom - next <= innerHeight) top = next;
+      else if (bottom - note <= innerHeight) top = note;
+    }
+    if (bottom - top > innerHeight) active.scrollIntoView({block: "nearest", behavior: "instant"});
+    else if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeScene(); showAction(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showAction);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showAction();
+  });
+
   function drawBench() {
+    if (sceneBox) sceneBox.remove();
+    sceneBox = null;
     const bench = $("bench");
     bench.replaceChildren();
     el("h2", {class: "zsa-mv-benchtitle"}, bench, t("Lab bench"));
     const s = scene();
     const box = el("div", {class: "zsa-mv-scenebox"}, bench);
+    sceneBox = box;
     const pic = svg("svg", {viewBox: "0 40 1000 400", class: "zsa-mv-scene", role: "img", "aria-labelledby": "zsa-mv-scene-title"}, box);
     svg("title", {id: "zsa-mv-scene-title"}, pic, sceneText(s));
     const defs = svg("defs", {}, pic);
@@ -507,7 +555,7 @@
     const n = phase();
     el("p", {class: "zsa-mv-eyebrow"}, task, t("Part {n} of 4", {n}));
     el("h2", {id: "zsa-mv-task-title", tabindex: "-1"}, task, phaseName(n));
-    if (n === 4) { stepFind(task); return; }
+    if (n === 4) { stepFind(task); placeScene(); return; }
     if (st.done === 0) el("p", {}, task, t("Make hydrogen gas from a weighed piece of magnesium and collect it over water. Then find how many liters one mole of it takes up at STP."));
     if (st.done === 9) el("p", {}, task, t("You have the volume of gas. Now read the conditions it was measured at."));
     const a = busy || nextAction();
@@ -517,6 +565,7 @@
     const row = el("div", {class: "zsa-mv-row"}, task);
     const b = button(busy ? t("Working. Please wait.") : actionLabel(a), a.icon, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
     if (busy) b.classList.add("zsa-mv-busy");
+    placeScene();
   }
   function vaporTable(parent) {
     const wrap = el("div", {class: "zsa-mv-tablewrap", tabindex: "0", role: "region", "aria-label": t("Water vapor pressure")}, parent);

@@ -390,13 +390,56 @@
   }
 
   // ---- The bench ----
+  // Use one drawing and one meter. In the phone layout put them just
+  // above the action and keep the data tables after the task in Tab order.
+  const phone = matchMedia("(max-width:600px), (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    const compact = phone.matches && part <= 4;
+    if (compact !== (task.nextElementSibling === bench)) {
+      // Move the unfocused sibling so rotating a device retains focus.
+      if (bench.contains(document.activeElement)) {
+        if (compact) bench.before(task); else bench.after(task);
+      } else if (compact) task.after(bench); else task.before(bench);
+    }
+    if (!sceneBox) return;
+    if (!compact) {
+      if (sceneBox.parentElement !== bench) bench.firstElementChild.after(sceneBox);
+    } else task.querySelector('[data-zsa-key="act"]').parentElement.before(sceneBox);
+  }
+  function showAction() {
+    if (!phone.matches || !sceneBox) return;
+    const active = document.activeElement;
+    if (active.dataset.zsaKey !== "act") return;
+    const top = sceneBox.getBoundingClientRect().top - 8;
+    const observation = $("task").querySelector(".zsa-lq-observe");
+    let bottom = (observation || active).getBoundingClientRect().bottom + 8;
+    // On short screens prioritize the result sentence over the extra notes.
+    if (observation && bottom - top > innerHeight) {
+      bottom = observation.querySelector(".zsa-lq-observetitle").getBoundingClientRect().bottom + 8;
+    }
+    if (bottom - top > innerHeight) active.scrollIntoView({block: "nearest", behavior: "instant"});
+    else if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeScene(); showAction(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showAction);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showAction();
+  });
+
   function drawBench() {
+    if (sceneBox) sceneBox.remove();
+    sceneBox = null;
     const bench = $("bench");
     bench.replaceChildren();
     el("h2", {class: "zsa-lq-benchtitle"}, bench, part === 5 ? t("Your results") : t("Lab bench"));
     if (part <= 4) {
       const id = pick[part];
       const box = el("div", {class: "zsa-lq-scenebox"}, bench);
+      sceneBox = box;
       el("div", {id: "zsa-lq-scene"}, box);
       const meter = el("div", {class: "zsa-lq-meter"}, box);
       const ran = done.has(key(part, id));
@@ -488,9 +531,10 @@
     else if (part === 3) stepMix(task);
     else if (part === 4) stepEvap(task, 4);
     else stepExplain(task);
+    placeScene();
     if (!inside || !keyName) return;
     const found = task.querySelector('[data-zsa-key="' + keyName + '"]');
-    if (found) found.focus();
+    if (found) { found.focus(); showAction(); }
   }
   function liquidToggle(parent, n) {
     const g = el("div", {class: "zsa-lq-toggle", role: "group", "aria-label": t("Liquid")}, parent);

@@ -1,6 +1,10 @@
 # Molar Volume of Hydrogen Lab: testing
 
-Version: 1.0.5
+Version: 1.0.6
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-actions.spec.js -g molar-volume-lab`. Check the active control and the resulting observation at 320, 360 and 390 px and in phone landscape in English and Mexican Spanish. Test Enter and taps with reduced motion. Rotate during the first animated step in embed mode and verify focus and the result without manually scrolling.
 
 Run from the repository root: `node --test tests/unit/molar-volume-lab.test.js tests/unit/molar-volume-labcheck.test.js` and `npx playwright test tests/e2e/molar-volume-lab.spec.js tests/e2e/molar-volume-labcheck.spec.js`.
 

@@ -148,7 +148,7 @@ test("molar volume: Style Kit and new Spanish terms are used, and are in SPANISH
   }
   assert.doesNotMatch(all.replace(/\{\w+\}/g, ""), /\bstp\b/, "STP is TPE in Spanish");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Molar Volume of Hydrogen Lab \(molar-volume-lab 1\.0\.0\)/);
+  assert.match(terms, /## Molar Volume of Hydrogen Lab \(molar-volume-lab 1\.0\.6\)/);
   for (const term of ["tubo graduado", "espiral de alambre de cobre", "tapón con un orificio", "recolectado sobre agua", "presión barométrica",
     "hidrógeno seco", "igualar los niveles del agua", "burbuja de aire"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -162,12 +162,12 @@ test("molar volume: no dashes in the lab's files and the page is wired like the 
   const html = read("molar-volume-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.5"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.6"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.5"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.5"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.5">/);
-  assert.match(read("molar-volume-lab/README.md"), /^Version: 1\.0\.5$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.6"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.6"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.6">/);
+  assert.match(read("molar-volume-lab/README.md"), /^Version: 1\.0\.6$/m);
   assert.match(html, /connect-src 'none'/);
   // The Lab check loads after the lab, which answers its zsa-mv:request-lab event.
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
