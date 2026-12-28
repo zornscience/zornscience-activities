@@ -1,6 +1,8 @@
 # Properties of Liquids Lab
 
-Version: 1.0.5
+Version: 1.0.6
+
+Version 1.0.6: the action button keeps white text on its dark background while a step runs, so students can read it.
 
 During the first four parts the drawing, meter when present, trial button and result sentence are grouped above the results tables. Explain it keeps its original layout. This applies up to 600 px wide and on short screens up to 979 px wide and 500 px high. Larger layouts keep their existing arrangement.
 
