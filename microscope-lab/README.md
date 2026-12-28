@@ -1,6 +1,8 @@
 # Virtual Microscope and Cell Structure Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+On phones the drawing follows the current trial. The example and recorded rows focus their observation. Placing a slide keeps the knob with the view. The table follows the task.
 
 Biology virtual lab for Unit 6, Cells and Homeostasis (lessons Cell Theory, Prokaryotic and Eukaryotic Cells and Organelles; NGSS HS-LS1-1 and HS-LS1-2). Students use a virtual school light microscope (40x, 100x and 400x) on four slides, then stop one organelle in a model of a pancreas cell.
 

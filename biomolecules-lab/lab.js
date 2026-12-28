@@ -306,13 +306,58 @@
   }
   // The next row to run in a part (0 to 4), or 5 when every row is done.
   const nextRow = test => done[test];
+  // On phones keep one copy of the apparatus, next to the current
+  // trial or its result. The full results table follows the task card.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    if (phone.matches !== (task.nextElementSibling === bench)) {
+      if (bench.contains(document.activeElement)) {
+        if (phone.matches) bench.before(task); else bench.after(task);
+      } else if (phone.matches) task.after(bench); else task.before(bench);
+    }
+    if (!phone.matches) {
+      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
+      return;
+    }
+    const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
+    const result = task.querySelector(".zsa-bm-observe") || task.querySelector(".zsa-bm-example-box");
+    const anchor = action ? action.parentElement : result;
+    if (anchor) anchor.before(sceneBox);
+    return result;
+  }
+  function showTrial() {
+    if (!phone.matches || !sceneBox) return;
+    const active = document.activeElement;
+    if (!["example", "run"].includes(active.dataset.zsaKey) &&
+        !active.matches(".zsa-bm-example-box, .zsa-bm-observe")) return;
+    const scene = sceneBox.getBoundingClientRect();
+    const top = scene.top - 8;
+    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    if (bottom - top > innerHeight) {
+      active.scrollIntoView({block: "nearest", behavior: "instant"});
+      return;
+    }
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeScene(); showTrial(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showTrial);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showTrial();
+  });
+
   function drawBench(key) {
+    if (sceneBox) sceneBox.remove();
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
     el("h2", {class: "zsa-bm-benchtitle"}, bench, t("Lab bench"));
     const box = el("div", {class: "zsa-bm-scenebox"}, bench);
+    sceneBox = box;
     if (part === 5) { drawPlate(box); foodTable(bench); }
     else {
       const test = TEST_OF[part];
@@ -372,7 +417,7 @@
   }
 
   // ---- The task card ----
-  function drawTask(key) {
+  function drawTask(key, trial) {
     const task = $("task");
     const active = document.activeElement;
     const inside = active && (task.contains(active) || active === document.body);
@@ -382,7 +427,15 @@
     el("h2", {id: "zsa-bm-task-title", tabindex: "-1"}, task, t(PARTS[part]));
     if (part <= 4) stepTest(task, TEST_OF[part]);
     else stepFoods(task);
-    if (inside && keep) focusKey(keep);
+    const result = placeScene();
+    if (trial && result && key !== "run") {
+      result.tabIndex = -1;
+      result.focus({preventScroll:true});
+      showTrial();
+    } else if (inside && keep) {
+      focusKey(keep);
+      showTrial();
+    }
   }
   function nextPart(parent, n, text) {
     const box = el("div", {class: "zsa-bm-done"}, parent);
@@ -662,7 +715,7 @@
   }
 
   // ---- Whole page ----
-  function drawAll(key) { drawBench(); drawTrack(); drawTask(key); drawData(); }
+  function drawAll(key) { drawBench(); drawTrack(); drawTask(key, true); drawData(); }
   function render() { drawBar(); drawTerms(); drawTrack(); drawBench(); drawTask(); drawData(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {

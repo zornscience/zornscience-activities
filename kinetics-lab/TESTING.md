@@ -1,5 +1,9 @@
 # Verification record
-Version: 1.3.3
+Version: 1.3.4
+
+## Phone layout
+
+Run `npx playwright test tests/e2e/phone-trials.spec.js -g kinetics-lab` in Chromium. Check 320 x 640, 360 x 640, 390 x 844 and 844 x 390 in English and Spanish. Change Temperature by keyboard and touch. Check that the canvas, slider and output stay in view and that playback advances with the graph off screen.
 Date: 2026-12-22
 Reviewer: Claude (built and tested 1.0.0)
 

@@ -1,6 +1,8 @@
 # BTB Carbon Cycle Lab
 
-Version: 1.0.3
+Version: 1.0.4
+
+On phones the first step puts the flask with the breath buttons, count and color note. The navigation bar scrolls with that step. Later steps use the original bench.
 
 Grade 9 Biology virtual lab. It turns the paper "BTB Carbon Cycle Lab" (spinach and bromothymol blue in light, foil
 and no-spinach tubes) into a five step investigation: prepare green BTB by blowing through a straw, set up three

@@ -1,6 +1,10 @@
 # BTB Carbon Cycle Lab: testing
 
-Version: 1.0.3
+Version: 1.0.4
+
+## Phone layout
+
+Run `npx playwright test tests/e2e/phone-trials.spec.js -g btb-carbon-cycle-lab` in Chromium. Check 320 x 640, 360 x 640, 390 x 844 and 844 x 390 in English and Spanish. Blow one breath, add more breaths, reset the BTB and return from step 2. Verify that the flask appears only once and the color sentence remains clear.
 
 Automated: `npm run test:unit` (tests/unit/btb-carbon-cycle-lab.test.js) checks the solver against the reference
 table, seed determinism, expected colors, the open and yellow start cases, house rules and Spanish coverage.

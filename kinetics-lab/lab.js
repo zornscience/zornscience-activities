@@ -187,7 +187,7 @@
   // It runs only while the box and graph or the energy charts are in view: scrolled fully out of view, the run waits
   // (still playing) and goes on from the same moment when they are back.
   var frameId = 0, last = 0, lastLogLength = 0, lastSlow = -1, labIn = true, energyIn = true;
-  function shown() { return labIn || energyIn; }
+  function shown() { return labIn || energyIn || boxIn; }
   function loop() { if (!frameId && shown()) { last = 0; frameId = window.requestAnimationFrame(tick); } }
   function tick(now) {
     frameId = 0;
@@ -218,6 +218,7 @@
   document.addEventListener("visibilitychange", function () { last = 0; });
 
   // ---------- The box ----------
+  var boxIn = false;
   var canvas = $("canvas"), ctx = canvas.getContext("2d"), view = {w: 0, h: 0, dpr: 1};
   function resize() {
     var rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
@@ -277,6 +278,42 @@
   }
   function describeBox() { canvas.setAttribute("aria-label", M.describeBox(run)); }
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
+
+  // Keep the live canvas, key and play controls with the temperature slider.
+  // A separate observer entry keeps the simulation running here, above the graph.
+  var phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  var legend = root.querySelector(".zsa-kn-legend"), actions = root.querySelector(".zsa-kn-actions");
+  var slider = $("temp").parentElement;
+  function placeBox() {
+    var active = document.activeElement;
+    if (phone.matches) slider.after(canvas, legend, actions);
+    else $("box-title").after(canvas, legend, actions);
+    resize();
+    if (actions.contains(active)) active.focus();
+    showBox();
+  }
+  function showBox() {
+    if (!phone.matches) return;
+    var playback = actions.contains(document.activeElement);
+    if (!playback && document.activeElement !== $("temp")) return;
+    var top = (playback ? canvas : slider).getBoundingClientRect().top - 8;
+    var bottom = (playback ? actions : canvas).getBoundingClientRect().bottom + 8;
+    if (bottom - top > innerHeight) {
+      document.activeElement.scrollIntoView({block: "nearest", behavior: "instant"});
+      return;
+    }
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", placeBox);
+  matchMedia("(orientation: landscape)").addEventListener("change", showBox);
+  root.addEventListener("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) showBox();
+  });
+  $("temp").addEventListener("input", showBox);
+  actions.addEventListener("click", showBox);
+  if (phone.matches) placeBox();
 
   // ---------- Readouts ----------
   // Each readout is written only when its text changes.
@@ -391,10 +428,15 @@
   }
   if (typeof IntersectionObserver !== "undefined") {
     var labCards = root.querySelector(".zsa-kn-lab"), seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.target === labCards) labIn = e.isIntersecting; else energyIn = e.isIntersecting; });
+      entries.forEach(function (e) {
+        if (e.target === canvas) boxIn = e.isIntersecting;
+        else if (e.target === labCards) labIn = e.isIntersecting;
+        else energyIn = e.isIntersecting;
+      });
       if (playing) loop();
     });
     seen.observe(labCards);
+    seen.observe(canvas);
     seen.observe(root.querySelector(".zsa-kn-energy"));
   }
   function showEarlier() {
