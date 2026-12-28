@@ -181,7 +181,7 @@ test("a trial plays with normal motion: the stopwatch runs, the button waits, an
 test("a new run asks first once there is work, and the language switches in place", async ({page}) => {
   await open(page, "?seed=1234");
   await key(page, "new").click();
-  await expect(page).not.toHaveURL(/seed=1234/);
+  await expect(page).not.toHaveURL(/seed=1234(?!\d)/);
   const first = new URL(page.url()).searchParams.get("seed");
   await trial(page, "li");
   await key(page, "new").click();

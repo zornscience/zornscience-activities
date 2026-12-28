@@ -222,7 +222,7 @@ test("the scene titles describe the bags, a slide, the potometer and a peel", as
 test("a new run asks first once there is work, and the language switches in place keeping the results", async ({page}) => {
   await open(page, "?seed=1234");
   await key(page, "new").click();
-  await expect(page).not.toHaveURL(/seed=1234/);
+  await expect(page).not.toHaveURL(/seed=1234(?!\d)/);
   const seed = Number(new URL(page.url()).searchParams.get("seed"));
   const run = model.generate(seed);
   await key(page, "soak").click();

@@ -178,7 +178,7 @@ test("with motion on, the count and the sorts run to the end, and slow motion sl
 test("a new run asks first once there is work, and the language switches in place keeping the results", async ({page}) => {
   await open(page, "?seed=1234");
   await key(page, "new").click();
-  await expect(page).not.toHaveURL(/seed=1234/);
+  await expect(page).not.toHaveURL(/seed=1234(?!\d)/);
   const seed = Number(new URL(page.url()).searchParams.get("seed"));
   const run = model.generate(seed);
   await key(page, "count").click();
