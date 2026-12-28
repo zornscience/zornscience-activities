@@ -27,7 +27,10 @@ const burst=document.createElement('div');burst.className='sparks';burst.setAttr
 function pop(){scene.classList.remove('dip');void scene.offsetWidth;scene.classList.add('dip')}
 function markSwatches(){document.querySelectorAll('.swatch').forEach(c=>{c.classList.toggle('got',observed.has(c.dataset.sw));c.classList.toggle('now',scene.dataset.flame===c.dataset.sw)})}
 const baseTest=test,baseClear=clearFlame,baseReset=reset;
-test=function(id){baseTest(id);pop();markSwatches()};clearFlame=function(){baseClear();markSwatches()};reset=function(){baseReset();markSwatches()};
+// Describe the image with the same translated color the live readout shows, only after a test.
+test=function(id){baseTest(id);scene.setAttribute('aria-describedby','observation');pop();markSwatches()};
+clearFlame=function(){baseClear();scene.removeAttribute('aria-describedby');markSwatches()};
+reset=function(){baseReset();markSwatches()};
 let drag=null,suppress=false;
 function over(x,y){const r=scene.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
 function endDrag(drop,x,y){if(!drag)return;const d=drag;drag=null;if(d.ghost)d.ghost.remove();scene.classList.remove('hot');d.btn.classList.remove('dragging');document.removeEventListener('touchmove',blockTouch);if(drop&&over(x,y))test(d.id)}

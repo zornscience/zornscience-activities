@@ -150,3 +150,41 @@ main.flame-lab [data-zsa-header] h1,.flame-lab h1{color:#eaf1ff!important}
 .flame-lab .zsa-th-share-toggle,.flame-lab .zsa-th-instructions-open{background:#fff}
 .flame-lab .zsa-labcheck,.flame-lab .zsa-labcheck h2,.flame-lab .zsa-labcheck legend,.flame-lab .zsa-labcheck .zsa-labcheck-choice,.flame-lab .zsa-labcheck summary{color:#132b43}
 @media(prefers-reduced-motion:reduce){.flame-lab .sample{transition:none}.flame-lab .sample:hover{transform:none}}
+
+/* Gradients disappear in forced colors. Use the reader's palette for the drawing
+   and leave text and controls under the browser's normal forced color handling. */
+@media (forced-colors: active) {
+  .flame-lab .scene {background:Canvas; color:CanvasText; height:auto; padding-bottom:450px;}
+  .flame-lab .scene-caption {position:static; padding:16px 16px 0;}
+  .tiles, .glow, .sparks, #color-chip {display:none;}
+  .burner, .hose, .loop, .bottle {forced-color-adjust:none; color:CanvasText;}
+  .tube, .collar, .valve, .stem, .base, .rim, .bottle {
+    background:Canvas; border:2px solid CanvasText; box-shadow:none;
+  }
+  .flame, .collar::after, .loop, .loop::after, .bottle::before {background:CanvasText;}
+  .flame, .bottle.ghost {filter:none;}
+  .flame-lab .scene.dip .flame, .flame {animation:none;}
+  .flame-core {background:Canvas;}
+  .loop {top:auto; bottom:300px; width:min(180px, 25%); outline:1px solid Canvas;}
+  .loop div {border-color:CanvasText; outline:2px solid Canvas;}
+  .loop::after {width:70%; max-width:80px; right:0; transform:translateX(85%);}
+  /* Align the hose inlet with the valve even when the SVG is wider than the bench. */
+  .hose {width:600px; height:130px; left:50%; transform:translateX(-50%); bottom:-7px;}
+  .hose path {stroke:CanvasText;}
+  .hose path + path {stroke:Canvas;}
+  .flame-lab .scene.hot {outline:4px solid Highlight; outline-offset:-4px;}
+  .bottle::before {left:50%; transform:translateX(-50%); box-shadow:none;}
+  .bottle [data-symbol], .unknown-row .bottle [data-symbol] {
+    left:0; width:100%; background:CanvasText; color:Canvas; border:0;
+  }
+  .flame-lab .sample.dragging {opacity:1;}
+  .flame-lab .sample.selected {border:4px double ButtonText;}
+  .flame-lab .sample, .flame-lab .swatch {overflow-wrap:anywhere;}
+  .flame-lab .samples {grid-template-columns:repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap:8px;}
+  .flame-lab .bench-top, .flame-lab .panel-heading {height:auto; min-height:55px; flex-wrap:wrap; gap:6px;}
+  .flame-lab .bench-top {padding:8px 16px;}
+  .flame-lab .sample-name, .flame-lab .sample .formula, .flame-lab .readout small,
+  .flame-lab .scene-caption, .flame-lab .scene-caption small {font-size:14px;}
+  /* Do not point to a known symbol when testing the unknown. */
+  .flame-lab .swatch.now {transform:none;}
+}
