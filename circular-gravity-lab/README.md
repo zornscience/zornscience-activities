@@ -1,6 +1,8 @@
 # Circular Motion and Gravity Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Keyboard focus stays on the action as the bench changes. During a run the button stays unavailable and ignores repeated activation. Results use the existing polite announcement in either language. Tab continues to the trial table or the next control.
 
 Version 1.0.2: Graph axis numbers are no longer rounded: a gridline at 1.25 now says 1.25, where it said 1. The v and F_net labels have a dark outline, so they stand out on the pale air table.
 

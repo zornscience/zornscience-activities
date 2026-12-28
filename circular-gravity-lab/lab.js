@@ -95,6 +95,17 @@
     svg("path", {d: ICONS[name], fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round"}, node);
     return node;
   }
+  // Keep the initiating button programmatically focusable across redraws.
+  // While unavailable it has no click handler and is skipped by Tab.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    if (attrs.disabled) {
+      delete attrs.disabled;
+      attrs["aria-disabled"] = "true";
+      attrs.tabindex = "-1";
+      onClick = null;
+    }
+    return button(label, iconName, attrs, parent, onClick);
+  }
   function button(label, iconName, attrs, parent, onClick) {
     const node = el("button", Object.assign({type: "button", class: "zsa-btn"}, attrs || {}), parent);
     if (iconName) icon(iconName, node);
@@ -403,7 +414,7 @@
     spin = {m: whirlSet.m, r: whirlSet.r, el: 0, done: false};
     whirlNote = [w("Puck X is moving. Watch the arrows: the velocity is along the circle, the net force points to the center."), {}];
     if (reduced()) { finishWhirl(true); return; }
-    drawBench("spin"); drawTask("spin");
+    drawBench(); drawTask();
     announce(t("Puck X is moving. Watch the arrows: the velocity is along the circle, the net force points to the center."));
   }
   function finishWhirl(quiet) {
@@ -412,6 +423,7 @@
     whirlNote = [w("The light gate read T = {T} s for one revolution."), {T: fx(whirlNow().T)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "spin" : null)); drawTask(key || (quiet ? "spin" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(whirlNote));
   }
   function whirlReadouts(parent) {
@@ -439,10 +451,10 @@
     model.RADII.forEach(r => button(String(r), null, {"aria-pressed": whirlSet.r === r ? "true" : "false", class: "zsa-btn zsa-cg-togglebtn", "data-zsa-key": "r:" + r,
       "aria-label": t("Radius {r} cm", {r}), disabled: busy ? true : null}, g2, () => setWhirl(null, r, "r:" + r)));
     const row = el("div", {class: "zsa-cg-row"}, box);
-    button(busy ? t("Moving") : t("Start the puck"), "spin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "spin", disabled: busy ? true : null}, row, startWhirl);
+    runButton(busy ? t("Moving") : t("Start the puck"), "spin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "spin", disabled: busy ? true : null}, row, startWhirl);
   }
   function whirlTable(parent) {
-    const wrap = el("div", {class: "zsa-cg-tablewrap", tabindex: "0", role: "region", "aria-label": t("Whirl trials")}, parent);
+    const wrap = el("div", {class: "zsa-cg-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-whirl-trials", "aria-label": t("Whirl trials")}, parent);
     const table = el("table", {class: "zsa-cg-table"}, wrap);
     el("caption", {}, table, t("Whirl trials"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -637,7 +649,7 @@
     drop = {h: loopSet.h, el: 0, done: false};
     loopNote = [w("Cart X is rolling. Watch the normal force, N, change around the loop."), {}];
     if (reduced()) { finishLoop(true); return; }
-    drawBench("drop"); drawTask("drop");
+    drawBench(); drawTask();
     announce(t("Cart X is rolling. Watch the normal force, N, change around the loop."));
   }
   function finishLoop(quiet) {
@@ -648,6 +660,7 @@
       : [w("Cart X left the track {a}° before the top of the loop. Nothing reached the sensors."), {a: Math.round(s.leave)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "drop" : null)); drawTask(key || (quiet ? "drop" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(loopNote));
   }
   function loopReadouts(parent) {
@@ -671,10 +684,10 @@
     model.HEIGHTS.forEach(h => button(String(h), null, {"aria-pressed": loopSet.h === h ? "true" : "false", class: "zsa-btn zsa-cg-togglebtn", "data-zsa-key": "h:" + h,
       "aria-label": t("Release height {h} cm", {h}), disabled: busy ? true : null}, g1, () => setLoop(h, "h:" + h)));
     const row = el("div", {class: "zsa-cg-row"}, box);
-    button(busy ? t("Rolling") : t("Let Cart X go"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "drop", disabled: busy ? true : null}, row, startLoopRun);
+    runButton(busy ? t("Rolling") : t("Let Cart X go"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "drop", disabled: busy ? true : null}, row, startLoopRun);
   }
   function loopTable(parent) {
-    const wrap = el("div", {class: "zsa-cg-tablewrap", tabindex: "0", role: "region", "aria-label": t("Loop trials")}, parent);
+    const wrap = el("div", {class: "zsa-cg-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-loop-trials", "aria-label": t("Loop trials")}, parent);
     const table = el("table", {class: "zsa-cg-table"}, wrap);
     el("caption", {}, table, t("Loop trials"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -795,7 +808,7 @@
     trip = {r: orbitSet.r, sat: orbitSet.sat, el: 0, done: false};
     orbitNote = [w("The satellite is orbiting. The gravitational force, F_g, always points to the center of Planet X."), {}];
     if (reduced()) { finishOrbit(true); return; }
-    drawBench("go"); drawTask("go");
+    drawBench(); drawTask();
     announce(t("The satellite is orbiting. The gravitational force, F_g, always points to the center of Planet X."));
   }
   function finishOrbit(quiet) {
@@ -804,6 +817,7 @@
     orbitNote = [w("The timer read T = {T} h for one orbit."), {T: fx(orbitNow().Th)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "go" : null)); drawTask(key || (quiet ? "go" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(orbitNote));
   }
   function orbitReadouts(parent) {
@@ -831,10 +845,10 @@
     model.SATS.forEach(m => button(String(m), null, {"aria-pressed": orbitSet.sat === m ? "true" : "false", class: "zsa-btn zsa-cg-togglebtn", "data-zsa-key": "sat:" + m,
       "aria-label": t("Satellite mass {m} kg", {m: String(m)}), disabled: busy ? true : null}, g2, () => setOrbit(null, m, "sat:" + m)));
     const row = el("div", {class: "zsa-cg-row"}, box);
-    button(busy ? t("Orbiting") : t("Put it in orbit"), "spin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "go", disabled: busy ? true : null}, row, startOrbit);
+    runButton(busy ? t("Orbiting") : t("Put it in orbit"), "spin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "go", disabled: busy ? true : null}, row, startOrbit);
   }
   function orbitTable(parent) {
-    const wrap = el("div", {class: "zsa-cg-tablewrap", tabindex: "0", role: "region", "aria-label": t("Orbit trials")}, parent);
+    const wrap = el("div", {class: "zsa-cg-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-orbit-trials", "aria-label": t("Orbit trials")}, parent);
     const table = el("table", {class: "zsa-cg-table"}, wrap);
     el("caption", {}, table, t("Orbit trials"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -1236,7 +1250,7 @@
     const row = el("div", {class: "zsa-cg-row"}, task);
     button(t("Set 100 g and 40 cm"), null, {"data-zsa-key": "preset:w", class: "zsa-btn zsa-cg-preset"}, row, () => setWhirl(model.PRESET.hang, model.PRESET.r, "preset:w"));
     const rec = el("div", {class: "zsa-cg-row"}, task);
-    button(t("Start the puck"), "spin", {class: "zsa-btn", "data-zsa-key": "spin-task", disabled: spin && !spin.done ? true : null}, rec, startWhirl);
+    runButton(t("Start the puck"), "spin", {class: "zsa-btn", "data-zsa-key": "spin-task", disabled: spin && !spin.done ? true : null}, rec, startWhirl);
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-whirl"}, rec, recordWhirl);
     el("p", {class: "zsa-cg-note", id: "zsa-cg-note"}, task, say(whirlNote));
     el("p", {class: "zsa-cg-small"}, task, t("Trials recorded: {n}.", {n: whirls.length}));
@@ -1296,7 +1310,7 @@
     const row = el("div", {class: "zsa-cg-row"}, task);
     button(t("Set h = 100 cm"), null, {"data-zsa-key": "preset:l", class: "zsa-btn zsa-cg-preset"}, row, () => setLoop(model.PRESET.h, "preset:l"));
     const rec = el("div", {class: "zsa-cg-row"}, task);
-    button(t("Let Cart X go"), "play", {class: "zsa-btn", "data-zsa-key": "drop-task", disabled: drop && !drop.done ? true : null}, rec, startLoopRun);
+    runButton(t("Let Cart X go"), "play", {class: "zsa-btn", "data-zsa-key": "drop-task", disabled: drop && !drop.done ? true : null}, rec, startLoopRun);
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-loop"}, rec, recordLoop);
     el("p", {class: "zsa-cg-note", id: "zsa-cg-note"}, task, say(loopNote));
     el("p", {class: "zsa-cg-small"}, task, t("Trials recorded: {n}.", {n: loops.length}));
@@ -1360,7 +1374,7 @@
     const row = el("div", {class: "zsa-cg-row"}, task);
     button(t("Set 100 kg and 2.0 × 10⁷ m"), null, {"data-zsa-key": "preset:o", class: "zsa-btn zsa-cg-preset"}, row, () => setOrbit(model.PRESET.orbit, model.PRESET.sat, "preset:o"));
     const rec = el("div", {class: "zsa-cg-row"}, task);
-    button(t("Put it in orbit"), "spin", {class: "zsa-btn", "data-zsa-key": "go-task", disabled: trip && !trip.done ? true : null}, rec, startOrbit);
+    runButton(t("Put it in orbit"), "spin", {class: "zsa-btn", "data-zsa-key": "go-task", disabled: trip && !trip.done ? true : null}, rec, startOrbit);
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-orbit"}, rec, recordOrbit);
     el("p", {class: "zsa-cg-note", id: "zsa-cg-note"}, task, say(orbitNote));
     el("p", {class: "zsa-cg-small"}, task, t("Trials recorded: {n}.", {n: orbits.length}));

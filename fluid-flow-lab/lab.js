@@ -67,6 +67,17 @@
     svg("path", {d: ICONS[name], fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round"}, node);
     return node;
   }
+  // Keep the initiating button programmatically focusable across redraws.
+  // While unavailable it has no click handler and is skipped by Tab.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    if (attrs.disabled) {
+      delete attrs.disabled;
+      attrs["aria-disabled"] = "true";
+      attrs.tabindex = "-1";
+      onClick = null;
+    }
+    return button(label, iconName, attrs, parent, onClick);
+  }
   function button(label, iconName, attrs, parent, onClick) {
     const node = el("button", Object.assign({type: "button", class: "zsa-btn"}, attrs || {}), parent);
     if (iconName) icon(iconName, node);
@@ -396,7 +407,7 @@
     dye = {q: flow.q, d: flow.d, x: P.x0 + 8, done: false};
     pipeNote = [w("Dye released. Watch the light gates time it."), {}];
     if (reduced()) { finishDye(true); return; }
-    drawBench("dye"); drawTask("dye");
+    drawBench(); drawTask();
     announce(t("Dye released. Watch the light gates time it."));
   }
   function finishDye(quiet) {
@@ -407,6 +418,7 @@
     pipeNote = [w("The dye passed both pairs of gates: t₁ = {t1} s in the wide pipe, t₂ = {t2} s in the narrow section."), {t1: model.fix(r.t1, 3), t2: model.fix(r.t2, 3)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "dye" : null)); drawTask(key || (quiet ? "dye" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(pipeNote));
   }
   // A new Pipe X reading: the part 1 steps start again only if the times changed.
@@ -557,7 +569,7 @@
     });
     const row = el("div", {class: "zsa-ff-row"}, box);
     const running = dye && !dye.done;
-    button(running ? t("Dye on its way") : t("Release dye"), "drop", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "dye", disabled: running ? true : null}, row, releaseDye);
+    runButton(running ? t("Dye on its way") : t("Release dye"), "drop", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "dye", disabled: running ? true : null}, row, releaseDye);
   }
   function tankReadouts(parent) {
     const r = model.tank(run, tank.h), box = el("div", {class: "zsa-ff-readouts"}, parent);
@@ -587,7 +599,7 @@
 
   // ---- Tables and the graph ----
   function pipeTable(parent) {
-    const wrap = el("div", {class: "zsa-ff-tablewrap", tabindex: "0", role: "region", "aria-label": t("Pipe trials")}, parent);
+    const wrap = el("div", {class: "zsa-ff-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-pipe-trials", "aria-label": t("Pipe trials")}, parent);
     const table = el("table", {class: "zsa-ff-table"}, wrap);
     el("caption", {}, table, t("Pipe trials"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -614,7 +626,7 @@
     announce(say(pipeNote));
   }
   function tankTable(parent) {
-    const wrap = el("div", {class: "zsa-ff-tablewrap", tabindex: "0", role: "region", "aria-label": t("Tank trials")}, parent);
+    const wrap = el("div", {class: "zsa-ff-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-tank-trials", "aria-label": t("Tank trials")}, parent);
     const table = el("table", {class: "zsa-ff-table"}, wrap);
     el("caption", {}, table, t("Tank trials"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -799,7 +811,7 @@
     preset(row, t("0.40 L/s, 2.0 cm section"), "preset:b", 0.40, 2.0);
     preset(row, t("0.20 L/s, 2.0 cm section"), "preset:c", 0.20, 2.0);
     const rec = el("div", {class: "zsa-ff-row"}, task);
-    button(t("Release dye"), "drop", {class: "zsa-btn", "data-zsa-key": "dye-task", disabled: dye && !dye.done ? true : null}, rec, releaseDye);
+    runButton(t("Release dye"), "drop", {class: "zsa-btn", "data-zsa-key": "dye-task", disabled: dye && !dye.done ? true : null}, rec, releaseDye);
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record"}, rec, recordPipe);
     el("p", {class: "zsa-ff-note", id: "zsa-ff-note"}, task, say(pipeNote));
     el("p", {class: "zsa-ff-small"}, task, t("Trials recorded: {n}.", {n: trials.length}));

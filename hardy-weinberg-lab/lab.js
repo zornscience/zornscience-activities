@@ -76,6 +76,17 @@
     svg("path", {d: ICONS[name], fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round"}, node);
     return node;
   }
+  // Keep the initiating button programmatically focusable across redraws.
+  // While unavailable it has no click handler and is skipped by Tab.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    if (attrs.disabled) {
+      delete attrs.disabled;
+      attrs["aria-disabled"] = "true";
+      attrs.tabindex = "-1";
+      onClick = null;
+    }
+    return button(label, iconName, attrs, parent, onClick);
+  }
   function button(label, iconName, attrs, parent, onClick) {
     const node = el("button", Object.assign({type: "button", class: "zsa-btn"}, attrs || {}), parent);
     if (iconName) icon(iconName, node);
@@ -343,7 +354,7 @@
     tally = {patch: patchName, el: 0, row: 0, done: false};
     note = [w("Counting. The survey bar adds each row of the quadrat to the tallies."), {}];
     if (reduced()) { finishCount(true); return; }
-    drawBench("count"); drawTask("count");
+    drawBench(); drawTask();
     announce(t("Counting. The survey bar adds each row of the quadrat to the tallies."));
   }
   function finishCount(quiet) {
@@ -354,6 +365,7 @@
     note = [w("Counted the {patch}: {r} red (RR), {p} pink (RW) and {w} white (WW)."), {patch: PATCH_NAMES[s.name], r: s.counts[0], p: s.counts[1], w: s.counts[2]}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "count" : null)); drawTask(key || (quiet ? "count" : null)); drawTrack(); drawBar();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(noteText());
   }
   // The patch names in notes are stored in English and translated (and lowercased) when shown.
@@ -380,7 +392,7 @@
       "data-zsa-key": "patch:" + n, disabled: busy() ? true : null}, g1, () => setPatch(n, "patch:" + n)));
     const row = el("div", {class: "zsa-hw-row"}, box);
     const done = !!counted[patchName];
-    button(tally ? t("Counting") : done ? t("Counted") : t("Count this patch"), "count", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "count",
+    runButton(tally ? t("Counting") : done ? t("Counted") : t("Count this patch"), "count", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "count",
       disabled: tally || done ? true : null}, row, startCount);
   }
   function meadowReadouts(parent) {
@@ -390,7 +402,7 @@
       : t("Not counted yet. Count this patch to fill the tallies."));
   }
   function patchTable(parent) {
-    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "aria-label": t("Patch counts")}, parent);
+    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-patch-counts", "aria-label": t("Patch counts")}, parent);
     const table = el("table", {class: "zsa-hw-table"}, wrap);
     el("caption", {}, table, t("Patch counts"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -571,12 +583,12 @@
   }
   function startGen() {
     const max = gardenMax[gardenRed] || 0;
-    if (gardenGen < max) { gardenGen += 1; drawBench("pollinate"); drawTask("pollinate"); announce(gardenTitle()); return; }
+    if (gardenGen < max) { gardenGen += 1; drawBench(); drawTask(); announce(gardenTitle()); return; }
     if (gardenGen >= model.GARDEN_GENS) return;
     pollen = {red: gardenRed, from: gardenGen, el: 0, done: false};
     note = [w("Bees are carrying pollen at random. Each seedling gets two alleles drawn from the gene pool."), {}];
     if (reduced()) { finishGen(true); return; }
-    drawBench("pollinate"); drawTask("pollinate");
+    drawBench(); drawTask();
     announce(t("Bees are carrying pollen at random. Each seedling gets two alleles drawn from the gene pool."));
   }
   function finishGen(quiet) {
@@ -588,6 +600,7 @@
     note = [w("Generation {n}: {r} red (RR), {p} pink (RW) and {w} white (WW) seedlings, p = {pv}."), {n: gardenGen, r: g.counts[0], p: g.counts[1], w: g.counts[2], pv: f3(g.p)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "pollinate" : null)); drawTask(key || (quiet ? "pollinate" : null)); drawTrack(); drawBar();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(noteText());
   }
   function setFounders(red, key) {
@@ -604,7 +617,7 @@
       "data-zsa-key": "found:" + r, "aria-label": t("{r} red founders", {r}), disabled: busy() ? true : null}, g1, () => setFounders(r, "found:" + r)));
     const row = el("div", {class: "zsa-hw-row"}, box);
     const atEnd = gardenGen >= model.GARDEN_GENS;
-    button(pollen ? t("Pollinating") : t("Make the next generation"), "bee", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "pollinate",
+    runButton(pollen ? t("Pollinating") : t("Make the next generation"), "bee", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "pollinate",
       disabled: pollen || atEnd ? true : null}, row, startGen);
     button(t("Back to the founders"), "undo", {"data-zsa-key": "founders", disabled: pollen || gardenGen === 0 ? true : null}, row, () => {
       gardenGen = 0; note = null; drawBench("founders"); drawTask("founders"); announce(gardenTitle());
@@ -616,7 +629,7 @@
   }
   function gardenTable(parent) {
     const gens = gardenNow(), max = gardenMax[gardenRed] || 0;
-    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "aria-label": t("Garden generations")}, parent);
+    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-garden-generations", "aria-label": t("Garden generations")}, parent);
     const table = el("table", {class: "zsa-hw-table"}, wrap);
     el("caption", {}, table, t("Garden generations ({r} red founders)", {r: gardenRed}));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -796,7 +809,7 @@
     going = {key: simKey(simSet.condition, simSet.size), el: 0, done: false};
     note = [w("Running 30 generations. Watch the graph."), {}];
     if (reduced()) { finishSim(true); return; }
-    drawBench("simulate"); drawTask("simulate");
+    drawBench(); drawTask();
     announce(t("Running 30 generations. Watch the graph."));
   }
   function finishSim(quiet) {
@@ -806,6 +819,7 @@
     note = [w("Done: {summary}"), {summary: true}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "simulate" : null)); drawTask(key || (quiet ? "simulate" : null)); drawTrack(); drawBar();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(simTitle());
   }
   function setSim(condition, size, key) {
@@ -830,7 +844,7 @@
     }
     const row = el("div", {class: "zsa-hw-row"}, box);
     const done = !!sims[simKey(simSet.condition, simSet.size)];
-    button(going ? t("Running") : done ? t("Run again") : t("Run 30 generations"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "simulate",
+    runButton(going ? t("Running") : done ? t("Run again") : t("Run 30 generations"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "simulate",
       disabled: going ? true : null}, row, startSim);
   }
   function simReadouts(parent) {
@@ -838,7 +852,7 @@
     el("p", {class: "zsa-hw-readout", id: "zsa-hw-read-sim"}, box, simTitle());
   }
   function simTable(parent) {
-    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "aria-label": t("Simulation results")}, parent);
+    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-simulation-results", "aria-label": t("Simulation results")}, parent);
     const table = el("table", {class: "zsa-hw-table"}, wrap);
     el("caption", {}, table, t("Simulation results after 30 generations (start: p = 0.500, pink share 0.500)"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -926,7 +940,7 @@
     fieldTally = {field: fieldName, el: 0, row: 0, done: false};
     note = [w("Counting. The survey bar adds each row of the field to the tallies."), {}];
     if (reduced()) { finishField(true); return; }
-    drawBench("countfield"); drawTask("countfield");
+    drawBench(); drawTask();
     announce(t("Counting. The survey bar adds each row of the field to the tallies."));
   }
   function finishField(quiet) {
@@ -937,6 +951,7 @@
     note = [w("Counted {field}: {r} red (RR), {p} pink (RW) and {w} white (WW)."), {field: FIELD_NAMES[s.name], r: s.counts[0], p: s.counts[1], w: s.counts[2]}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "countfield" : null)); drawTask(key || (quiet ? "countfield" : null)); drawTrack(); drawBar();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(noteText());
   }
   function setField(name, key) {
@@ -953,7 +968,7 @@
       "data-zsa-key": "field:" + n, disabled: busy() ? true : null}, g1, () => setField(n, "field:" + n)));
     const row = el("div", {class: "zsa-hw-row"}, box);
     const done = !!fieldsCounted[fieldName];
-    button(fieldTally ? t("Counting") : done ? t("Counted") : t("Count this field"), "count", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "countfield",
+    runButton(fieldTally ? t("Counting") : done ? t("Counted") : t("Count this field"), "count", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "countfield",
       disabled: fieldTally || done ? true : null}, row, startField);
   }
   function fieldReadouts(parent) {
@@ -966,7 +981,7 @@
   // that field's χ² step is right).
   function chiTable(parent) {
     const s = fieldsCounted[fieldName];
-    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "aria-label": t("Chi-square table")}, parent);
+    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-chi-square-table", "aria-label": t("Chi-square table")}, parent);
     const table = el("table", {class: "zsa-hw-table"}, wrap);
     el("caption", {}, table, t("Chi-square table: {field}", {field: t(FIELD_NAMES[fieldName])}));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -992,7 +1007,7 @@
     else if (!showT) el("p", {class: "zsa-hw-small zsa-hw-tablenote"}, wrap, t("The expected column fills in when step 1 of part 4 is right, and the last column when that field's χ² step is right."));
   }
   function criticalTable(parent) {
-    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "aria-label": t("Chi-square critical values")}, parent);
+    const wrap = el("div", {class: "zsa-hw-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-chi-square-critical-values", "aria-label": t("Chi-square critical values")}, parent);
     const table = el("table", {class: "zsa-hw-table zsa-hw-crit"}, wrap);
     el("caption", {}, table, t("Chi-square critical values (p = 0.05)"));
     const hr = el("tr", {}, el("thead", {}, table));

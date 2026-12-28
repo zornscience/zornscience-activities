@@ -1,6 +1,8 @@
 # Fluid Flow Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+Keyboard focus stays on the action as the bench changes. During a run the button stays unavailable and ignores repeated activation. Results use the existing polite announcement in either language. Tab continues to the trial table or the next control.
 
 Physics 1 virtual lab for Unit 8 (Fluids), 8.4 Fluids and Conservation Laws, also listed under 8.2 Pressure. A pump pushes water through a clear pipe 4.0 cm across with a narrow section in the middle (4.0, 3.0 or 2.0 cm, or a seeded Pipe X) and out into a tank. Animated tracer specks speed up in the narrow section, a pulse of dye is timed by two pairs of light gates 20.0 cm apart, and two open standpipes show the pressure in the wide pipe and in the narrow section. Then an open tank with a small hole 0.50 m above the floor shoots a jet onto a floor ruler while a float valve holds the depth. Students test continuity (A₁v₁ = A₂v₂), Bernoulli's equation (P₁ − P₂ = ρgΔh = ½ρ(v₂² − v₁²)) and Torricelli's theorem (v = √(2gh)), find the size of Pipe X from two gate times, and find g from the slope of v² against h. Master To Do row 17 (pipe flow, continuity and Bernoulli lab with the Torricelli drain linearization).
 

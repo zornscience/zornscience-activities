@@ -13,8 +13,8 @@ body:has(.zsa-ff) {background:#edf3f8;}
 .zsa-ff-icon {width:20px; height:20px; flex:0 0 20px;}
 .zsa-ff .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-ff .zsa-btn--primary {background:var(--ff-blue); border-color:var(--ff-blue);}
-.zsa-ff .zsa-btn--primary:hover:not(:disabled) {background:var(--ff-deep);}
-.zsa-ff .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-ff .zsa-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {background:var(--ff-deep);}
+.zsa-ff .zsa-btn:is(:disabled, [aria-disabled="true"]) {opacity:.75; cursor:not-allowed;}
 .zsa-ff-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-ff-small {font-size:15px; color:#475569;}
 .zsa-ff .zsa-ff-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ff-blue); margin:0 0 2px;}

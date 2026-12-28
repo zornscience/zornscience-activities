@@ -148,7 +148,7 @@ test("fluid flow: Style Kit, lesson and new Spanish terms are used, and are in S
   }
   assert.doesNotMatch(all, /caudal|piezométric|velocidad de flujo|fotopuerta/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Fluid Flow Lab \(fluid-flow-lab 1\.0\.0\)/);
+  assert.match(terms, /## Fluid Flow Lab \(fluid-flow-lab 1\.0\.1\)/);
   for (const term of ["Laboratorio de flujo de fluidos", "tubo manométrico", "fotocompuerta", "chorro", "válvula de flotador", "partículas trazadoras"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -168,15 +168,15 @@ test("fluid flow: no dashes in the lab's files and the page is wired like the ot
   const html = read("fluid-flow-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("fluid-flow-lab/README.md"), /^Version: 1\.0\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("fluid-flow-lab/README.md"), /^Version: 1\.0\.1$/m);
   assert.match(read("fluid-flow-lab/README.md"), /## Build gate/);
-  assert.match(read("fluid-flow-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.match(read("fluid-flow-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-ff-check"/g) || []).length, 1);

@@ -70,6 +70,17 @@
     svg("path", {d: ICONS[name], fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round"}, node);
     return node;
   }
+  // Keep the initiating button programmatically focusable across redraws.
+  // While unavailable it has no click handler and is skipped by Tab.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    if (attrs.disabled) {
+      delete attrs.disabled;
+      attrs["aria-disabled"] = "true";
+      attrs.tabindex = "-1";
+      onClick = null;
+    }
+    return button(label, iconName, attrs, parent, onClick);
+  }
   function button(label, iconName, attrs, parent, onClick) {
     const node = el("button", Object.assign({type: "button", class: "zsa-btn"}, attrs || {}), parent);
     if (iconName) icon(iconName, node);
@@ -329,7 +340,7 @@
     turn.wheel = 0;
     wheelNote = [w("Pulling. The force graph is drawn as the string is pulled."), {}];
     if (reduced()) { finishPull(true); return; }
-    drawBench("pull"); drawTask("pull");
+    drawBench(); drawTask();
     announce(t("Pulling. The force graph is drawn as the string is pulled."));
   }
   function finishPull(quiet) {
@@ -339,6 +350,7 @@
     wheelNote = [w("The pull is over. The tachometer reads ω = {w} rad/s."), {w: fx(pullNow().w)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "pull" : null)); drawTask(key || (quiet ? "pull" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(wheelNote));
   }
   function wheelReadouts(parent) {
@@ -361,11 +373,11 @@
     model.PULL_KEYS.forEach(k => button(t(PULL_NAMES[k]), null, {"aria-pressed": wheel.pull === k ? "true" : "false", class: "zsa-btn zsa-am-togglebtn", "data-zsa-key": "pull:" + k,
       "aria-label": pullText(k), disabled: busy ? true : null}, g1, () => setPull(k, "pull:" + k)));
     const row = el("div", {class: "zsa-am-row"}, box);
-    button(busy ? t("Pulling") : t("Pull the string"), "pull", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "pull", disabled: busy ? true : null}, row, startPull);
+    runButton(busy ? t("Pulling") : t("Pull the string"), "pull", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "pull", disabled: busy ? true : null}, row, startPull);
   }
   const areaShown = () => ok(checks.area) && ok(checks.J);
   function wheelTable(parent) {
-    const wrap = el("div", {class: "zsa-am-tablewrap", tabindex: "0", role: "region", "aria-label": t("Pulls on Wheel X")}, parent);
+    const wrap = el("div", {class: "zsa-am-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-pulls-on-wheel-x", "aria-label": t("Pulls on Wheel X")}, parent);
     const table = el("table", {class: "zsa-am-table"}, wrap);
     el("caption", {}, table, t("Pulls on Wheel X"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -578,7 +590,7 @@
   function spinUp() {
     spin = {w0: tt.w0, from: tt.from, to: tt.to, R: tt.from, w: tt.w0, phase: "spinning", el: 0, f: 0};
     tableNote = [w("The motor spun the turntable up to {w0} rad/s and let go."), {w0: fx(tt.w0)}];
-    drawBench("spin-up"); drawTask("spin-up");
+    drawBench(); drawTask();
     announce(say(tableNote));
   }
   function moveMasses() {
@@ -587,7 +599,7 @@
     spin.phase = "moving"; spin.el = 0; spin.f = 0;
     if (reduced()) { finishMove(true); return; }
     tableNote = [w("The strings are moving the masses."), {}];
-    drawBench("move"); drawTask("move");
+    drawBench(); drawTask();
     announce(say(tableNote));
   }
   function finishMove(quiet) {
@@ -596,6 +608,7 @@
     tableNote = [w("The masses are at {to} cm. The tachometer reads ω = {w} rad/s."), {to: tt.to, w: fx(spin.w)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "move" : null)); drawTask(key || (quiet ? "move" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(tableNote));
   }
   function setTable(o, key) {
@@ -629,18 +642,18 @@
       toggles(box, "to", t("Move the masses to (cm)"), model.RADII, tt.to, String, v => t("Move the masses to {R} cm from the axle", {R: v}), (v, k) => setTable({to: v}, k), busy);
       const row = el("div", {class: "zsa-am-row"}, box);
       button(t("Spin up and let go"), "spin", {class: "zsa-btn", "data-zsa-key": "spin-up", disabled: busy ? true : null}, row, spinUp);
-      button(busy ? t("Moving") : t("Pull the strings"), "inward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "move", disabled: busy || moved() ? true : null}, row, moveMasses);
+      runButton(busy ? t("Moving") : t("Pull the strings"), "inward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "move", disabled: busy || moved() ? true : null}, row, moveMasses);
     } else {
       const busy = !!(fall && (fall.phase === "falling" || fall.phase === "sliding"));
       toggles(box, "ring", t("Ring"), model.RING_KEYS, ring.key, k => t(RING_NAMES[k]), k => ringText(k), (v, k) => setRing({key: v}, k), busy);
       toggles(box, "dw0", t("Spin-up speed, ω₀ (rad/s)"), model.DROP_SPEEDS, ring.w0, v => fx(v), v => t("Spin-up {w0} rad/s.", {w0: fx(v)}), (v, k) => setRing({w0: v}, k), busy);
       const row = el("div", {class: "zsa-am-row"}, box);
       button(t("Spin up and let go"), "spin", {class: "zsa-btn", "data-zsa-key": "spin-up", disabled: busy ? true : null}, row, spinUpRing);
-      button(busy ? t("Dropping") : t("Drop the ring"), "drop", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "drop", disabled: busy || dropped() ? true : null}, row, dropRing);
+      runButton(busy ? t("Dropping") : t("Drop the ring"), "drop", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "drop", disabled: busy || dropped() ? true : null}, row, dropRing);
     }
   }
   function trialsTable(parent) {
-    const wrap = el("div", {class: "zsa-am-tablewrap", tabindex: "0", role: "region", "aria-label": t("Pulling the masses in")}, parent);
+    const wrap = el("div", {class: "zsa-am-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-pulling-the-masses-in", "aria-label": t("Pulling the masses in")}, parent);
     const table = el("table", {class: "zsa-am-table"}, wrap);
     el("caption", {}, table, t("Pulling the masses in"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -675,7 +688,7 @@
     fall = {key: ring.key, w0: ring.w0, w: ring.w0, phase: "spinning", el: 0, f: 0};
     turn.ring = 0;
     dropNote = [w("The motor spun the turntable up to {w0} rad/s and let go."), {w0: fx(ring.w0)}];
-    drawBench("spin-up"); drawTask("spin-up");
+    drawBench(); drawTask();
     announce(say(dropNote));
   }
   function dropRing() {
@@ -683,7 +696,7 @@
     fall.phase = "falling"; fall.el = 0; fall.f = 0;
     if (reduced()) { finishDrop(true); return; }
     dropNote = [w("The ring is falling onto the turntable."), {}];
-    drawBench("drop"); drawTask("drop");
+    drawBench(); drawTask();
     announce(say(dropNote));
   }
   function finishDrop(quiet) {
@@ -692,10 +705,11 @@
     dropNote = [w("The ring slid, then turned with the turntable. The tachometer reads ω = {w} rad/s."), {w: fx(d.w)}];
     const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
     drawBench(key || (quiet ? "drop" : null)); drawTask(key || (quiet ? "drop" : null)); drawTrack();
+    if (key && document.activeElement === document.body) focusKey(key);
     announce(say(dropNote));
   }
   function dropsTable(parent) {
-    const wrap = el("div", {class: "zsa-am-tablewrap", tabindex: "0", role: "region", "aria-label": t("Ring drops")}, parent);
+    const wrap = el("div", {class: "zsa-am-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table-ring-drops", "aria-label": t("Ring drops")}, parent);
     const table = el("table", {class: "zsa-am-table"}, wrap);
     el("caption", {}, table, t("Ring drops"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -946,7 +960,7 @@
     const row = el("div", {class: "zsa-am-row"}, task);
     button(t("Set the medium pull"), null, {"data-zsa-key": "preset:w", class: "zsa-btn zsa-am-preset"}, row, () => setPull(model.PRESET.pull, "preset:w"));
     const rec = el("div", {class: "zsa-am-row"}, task);
-    button(t("Pull the string"), "pull", {class: "zsa-btn", "data-zsa-key": "pull-task", disabled: pulling() ? true : null}, rec, startPull);
+    runButton(t("Pull the string"), "pull", {class: "zsa-btn", "data-zsa-key": "pull-task", disabled: pulling() ? true : null}, rec, startPull);
     button(t("Record this pull"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-pull"}, rec, recordPull);
     el("p", {class: "zsa-am-note", id: "zsa-am-note"}, task, say(wheelNote));
     el("p", {class: "zsa-am-small"}, task, t("Pulls recorded: {n}.", {n: pulls.length}));
@@ -1008,7 +1022,7 @@
     const row = el("div", {class: "zsa-am-row"}, task);
     button(t("Set 3.00 rad/s, 25 cm to 5 cm"), null, {"data-zsa-key": "preset:t", class: "zsa-btn zsa-am-preset"}, row, () => setTable({w0: P.w0, from: P.from, to: P.to}, "preset:t"));
     const rec = el("div", {class: "zsa-am-row"}, task);
-    button(t("Pull the strings"), "inward", {class: "zsa-btn", "data-zsa-key": "move-task", disabled: spin && spin.phase === "moving" ? true : null}, rec, moveMasses);
+    runButton(t("Pull the strings"), "inward", {class: "zsa-btn", "data-zsa-key": "move-task", disabled: spin && spin.phase === "moving" ? true : null}, rec, moveMasses);
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-trial"}, rec, recordTrial);
     el("p", {class: "zsa-am-note", id: "zsa-am-note"}, task, say(tableNote));
     el("p", {class: "zsa-am-small"}, task, t("Trials recorded: {n}.", {n: trials.length}));
@@ -1065,7 +1079,7 @@
     button(t("Set Ring X at 6.00 rad/s"), null, {"data-zsa-key": "preset:x", class: "zsa-btn zsa-am-preset"}, row, () => setRing({key: "X", w0: P.ringx}, "preset:x"));
     const rec = el("div", {class: "zsa-am-row"}, task);
     const busy = !!(fall && (fall.phase === "falling" || fall.phase === "sliding"));
-    button(t("Drop the ring"), "drop", {class: "zsa-btn", "data-zsa-key": "drop-task", disabled: busy ? true : null}, rec, dropRing);
+    runButton(t("Drop the ring"), "drop", {class: "zsa-btn", "data-zsa-key": "drop-task", disabled: busy ? true : null}, rec, dropRing);
     button(t("Record this drop"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-drop"}, rec, recordDrop);
     el("p", {class: "zsa-am-note", id: "zsa-am-note"}, task, say(dropNote));
     el("p", {class: "zsa-am-small"}, task, t("Drops recorded: {n}.", {n: drops.length}));
