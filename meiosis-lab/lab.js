@@ -397,13 +397,58 @@
     legend(pic);
     panel(pic, [[t("Should have"), String(P)], [t("Wrong number"), r ? t("{w} of 4", {w: r.wrong}) : t("Not run yet")]]);
   }
+  // On phones keep one copy of the apparatus, next to the current
+  // trial or its result. The full results table follows the task card.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    if (phone.matches !== (task.nextElementSibling === bench)) {
+      if (bench.contains(document.activeElement)) {
+        if (phone.matches) bench.before(task); else bench.after(task);
+      } else if (phone.matches) task.after(bench); else task.before(bench);
+    }
+    if (!phone.matches) {
+      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
+      return;
+    }
+    const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
+    const result = task.querySelector(".zsa-ms-observe") || task.querySelector(".zsa-ms-example-box");
+    const anchor = action ? action.parentElement : result;
+    if (anchor) anchor.before(sceneBox);
+    return result;
+  }
+  function showTrial() {
+    if (!phone.matches || !sceneBox) return;
+    const active = document.activeElement;
+    if (!["example", "run"].includes(active.dataset.zsaKey) &&
+        !active.matches(".zsa-ms-example-box, .zsa-ms-observe")) return;
+    const scene = sceneBox.getBoundingClientRect();
+    const top = Math.min(scene.top, active.getBoundingClientRect().top) - 8;
+    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    if (bottom - top > innerHeight) {
+      active.scrollIntoView({block: "nearest", behavior: "instant"});
+      return;
+    }
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeScene(); showTrial(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showTrial);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showTrial();
+  });
+
   function drawBench(key) {
+    if (sceneBox) sceneBox.remove();
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
     el("h2", {class: "zsa-ms-benchtitle"}, bench, t(BENCH[part]));
     const box = el("div", {class: "zsa-ms-scenebox"}, bench);
+    sceneBox = box;
     [null, drawTracker, drawKinds, drawCross, drawSplit][part](box, part);
     resultsTable(bench, part);
     if (keep) focusKey(keep);
@@ -451,7 +496,7 @@
   }
 
   // ---- The task card ----
-  function drawTask(key) {
+  function drawTask(key, trial) {
     const task = $("task");
     const active = document.activeElement;
     const inside = active && (task.contains(active) || active === document.body);
@@ -460,7 +505,15 @@
     el("p", {class: "zsa-ms-eyebrow"}, task, t("Part {n} of 4", {n: part}));
     el("h2", {id: "zsa-ms-task-title", tabindex: "-1"}, task, t(PARTS[part]));
     stepPart(task, part);
-    if (inside && keep) focusKey(keep);
+    const result = placeScene();
+    if (trial && result && key !== "run") {
+      result.tabIndex = -1;
+      result.focus({preventScroll:true});
+      showTrial();
+    } else if (inside && keep) {
+      focusKey(keep);
+      showTrial();
+    }
   }
   const HOW = {
     1: w("Your model cell has {pairs} pairs of chromosomes, {diploid} in all. Blue ones came from the mother and orange ones from the father. Follow the cell through meiosis one stage at a time and count the chromosomes in each cell."),
@@ -589,7 +642,7 @@
   }
 
   // ---- Whole page ----
-  function drawAll(key) { drawBench(); drawTrack(); drawTask(key); drawData(); }
+  function drawAll(key) { drawBench(); drawTrack(); drawTask(key, true); drawData(); }
   function render() { drawBar(); drawTerms(); drawTrack(); drawBench(); drawTask(); drawData(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {

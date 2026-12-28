@@ -1,6 +1,8 @@
 # Meiosis and Crossing Over Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+On phones the drawing follows the active trial and then its result. Focus moves to the worked example or the latest observation, so Tab advances to the next choice. The results table follows the task.
 
 Biology virtual lab for Unit 10, Heredity (lessons Meiosis and Chromosomal Disorders and Karyotypes), placed beside Mitosis Detective (Unit 7, Cell Division); NGSS HS-LS3-2 and HS-LS1-4. Students follow one model cell through meiosis, count the kinds of gametes independent assortment can make, change the distance between two genes to see how often crossing over makes new combinations of alleles, and watch what nondisjunction does to the four gametes.
 

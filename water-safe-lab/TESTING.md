@@ -1,6 +1,6 @@
 # Is This Water Safe? Copper Dilution Lab: testing
 
-Version: 1.0.6
+Version: 1.0.7
 
 Run from the repository root: `node --test tests/unit/water-safe-lab.test.js tests/unit/water-safe-labcheck.test.js` and `npx playwright test tests/e2e/water-safe-lab.spec.js tests/e2e/water-safe-labcheck.spec.js`.
 
@@ -46,3 +46,9 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 ## Latest results
 
 December 7, 2026: all unit tests and both browser specs pass in Chromium, with the i18n and About browser specs.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-bench-actions.spec.js -g water-safe-lab` from the repository root. The tests use seed 1234 in English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch input, with no extra scroll to the result.
+
+Check without a choice, then proceed through both dilutions and the tap readings. Check that the equipment, meter and active control stay together, including after the last sample.

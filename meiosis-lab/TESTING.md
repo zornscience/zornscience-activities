@@ -1,6 +1,6 @@
 # Meiosis and Crossing Over Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/meiosis-lab.test.js tests/unit/meiosis-labcheck.test.js` and `npx playwright test tests/e2e/meiosis-lab.spec.js tests/e2e/meiosis-labcheck.spec.js`.
 
@@ -36,3 +36,9 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 
 - Unit: the full suite (`npm run test:unit`) with the landing page counts updated, 1,374 tests; the 16 new tests pass (three were fixed after the first run: a key term gloss over 17 words, the term table rows and a feedback line that gave the answer away).
 - Browser: the 15 new tests pass in Chromium; the About, i18n, offline, lab accessibility, language guard, activity header, routing, codes, SEO and layout specs (746 tests) pass with the new lab.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-bench-actions.spec.js -g meiosis-lab` from the repository root. The tests use seed 1234 in English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch input, with no extra scroll to the result.
+
+Focus the example button, run the example, then Tab to a prediction. Tap a prediction and run the next trial. Check the drawing beside each button and result, and the next Tab after each result.

@@ -157,7 +157,7 @@ test("water safe: Style Kit and new Spanish terms are used, and are in SPANISH_T
   }
   assert.doesNotMatch(all, /solución madre|grifo|solución patrón/, "glossary terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Is This Water Safe\? Copper Dilution Lab \(water-safe-lab 1\.0\.6\)/);
+  assert.match(terms, /## Is This Water Safe\? Copper Dilution Lab \(water-safe-lab 1\.0\.7\)/);
   for (const term of ["nivel de acción", "llave", "factor de dilución", "fuera de rango", "reactivo de color", "técnico de calidad del agua"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -178,12 +178,12 @@ test("water safe: no dashes in the lab's files and the page is wired like the ot
   const html = read("water-safe-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.6"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.7"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.6"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.6"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.6">/);
-  assert.match(read("water-safe-lab/README.md"), /^Version: 1\.0\.6$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.7"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.7"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.7">/);
+  assert.match(read("water-safe-lab/README.md"), /^Version: 1\.0\.7$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-ws-check"/g) || []).length, 1);
