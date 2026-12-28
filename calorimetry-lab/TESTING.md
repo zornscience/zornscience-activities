@@ -1,6 +1,10 @@
 # Verification
 
-Version: 1.5.2
+Version: 1.5.3
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/glassware-forced-colors.spec.js -g calorimetry-lab`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. In forced colors the probe, ticks, cup, insulation, liquid and temperature plot use the system palette. The sample leader stays clear of the label.
 
 ## Hot and cold water, and real cups (1.5.0)
 

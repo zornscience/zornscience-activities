@@ -1,6 +1,10 @@
 # Solutions Lab testing
 
-Version: 1.2.5
+Version: 1.2.6
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/glassware-forced-colors.spec.js -g solutions-lab`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. In forced colors both flasks show a dashed fill line and a solid meniscus. The existing solution color words appear once liquid is in the flask and clear on reset.
 
 ## Lab check (1.1.0)
 
