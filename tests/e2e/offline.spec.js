@@ -128,6 +128,8 @@ test("offline language switch: EN and ES links on a stored lab and on the landin
   await prepare(page, "hookes-law-lab/", "hookes-law-lab");
   await page.goto(origin);
   await stored(page, ["home"]);
+  // The card pictures are not in the home bundle: let the ones on screen finish loading before the server stops.
+  await page.waitForLoadState("networkidle");
   var misses = await goOffline(page);
   await page.goto(origin + "hookes-law-lab/");
   await page.locator(".zsa-languages").getByRole("link", {name: "ES"}).click();
