@@ -211,3 +211,18 @@
 .zsa-re-grab{cursor:grab;touch-action:none}
 .zsa-re-ball{filter:drop-shadow(0 0 6px rgba(255,210,122,.8))}
 .zsa-re-ball-on{fill:#3ddc97}
+
+@media (forced-colors: active) {
+  #panel-diagram svg {forced-color-adjust:none; background:Canvas; color:CanvasText;}
+  #panel-diagram svg text {
+    fill:CanvasText; stroke:Canvas; stroke-width:4; stroke-linejoin:round; paint-order:stroke;
+  }
+  #panel-diagram svg line[stroke], #panel-diagram svg path[stroke] {stroke:CanvasText; stroke-width:3;}
+  #panel-diagram svg line[stroke="#cbd5e1"] {stroke-width:2; stroke-dasharray:2 6;}
+  #panel-diagram svg path.zsa-re-path {stroke-width:5;}
+  #panel-diagram svg .zsa-re-ball {fill:CanvasText; stroke:Canvas; filter:none;}
+  #panel-diagram svg .zsa-re-ball-halo {fill:Canvas; fill-opacity:1;}
+  /* Leave room for the ball at both ends of the pathway. */
+  #panel-diagram .zsa-re-bench-drawing .level-label {transform:translate(-7px,42px);}
+  #panel-diagram .zsa-re-bench-drawing .product-label {text-anchor:end; transform:translate(50px,42px);}
+}

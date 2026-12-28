@@ -65,7 +65,7 @@
     // Thermometer and entropy meter on the right.
     var th = {x: 356, top: 30, bottom: 206};
     drawing.appendChild(svg("rect", {x: th.x - 7, y: th.top, width: 14, height: th.bottom - th.top, rx: 7, fill: "#e7f1f6", stroke: "#8fa7b6"}));
-    var mercury = svg("rect", {x: th.x - 3.5, width: 7, rx: 3.5, fill: "#ef6f5c"});
+    var mercury = svg("rect", {class: "thermometer-fill", x: th.x - 3.5, width: 7, rx: 3.5, fill: "#ef6f5c"});
     drawing.appendChild(mercury);
     drawing.appendChild(svg("circle", {cx: th.x, cy: th.bottom + 10, r: 13, fill: "#ef6f5c", stroke: "#8fa7b6"}));
     // A knob on top of the mercury: drag it (or the thermometer) up and down to set the chamber temperature.

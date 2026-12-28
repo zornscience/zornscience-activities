@@ -1,6 +1,8 @@
 # Free Energy Lab
 
-Version: 1.2.4
+Version: 1.2.5
+
+The thermometer and its 273 K and 373 K marks use the system palette. The phase and temperature remain available in the readout.
 
 Version 1.2.4 drag the thermometer (the glowing knob) up or down to set the chamber temperature; the slider still works, and a finger on the thermometer does not scroll the page.
 

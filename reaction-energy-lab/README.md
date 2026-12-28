@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.3.3
+Version: 1.3.4
+
+The energy axis, grid, arrows and pathway labels use system colors. The catalyst path stays dashed and the reaction stage is still described in words.
 
 Version 1.3.3 drag the ball along the energy curve to set the reaction progress (the slider and Run reaction still work, and a finger on the ball does not scroll the page).
 

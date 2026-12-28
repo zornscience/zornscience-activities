@@ -49,7 +49,7 @@
     const path=top=>`M 60 ${y(d.r)} L 150 ${y(d.r)} C 220 ${y(d.r)},220 ${y(top)},310 ${y(top)} C 400 ${y(top)},400 ${y(d.p)},480 ${y(d.p)} L 650 ${y(d.p)}`;
     g.appendChild(svg('path',{d:path(d.peak),fill:'none',stroke:'#1d4ed8','stroke-width':4,class:'zsa-re-path'}));
     if(d.catalystPeak!==null)g.appendChild(svg('path',{d:path(d.catalystPeak),fill:'none',stroke:'#9a3412','stroke-width':3,'stroke-dasharray':'8 5',class:'zsa-re-path-cat'}));
-    text(g,65,y(d.r)-12,t('Reactants'));text(g,310,y(d.peak)-15,t('Activated complex'),{'text-anchor':'middle'});text(g,540,y(d.p)-12,t('Products'));
+    text(g,65,y(d.r)-12,t('Reactants'),{class:'level-label'});text(g,310,y(d.peak)-15,t('Activated complex'),{'text-anchor':'middle'});text(g,540,y(d.p)-12,t('Products'),{class:'level-label product-label'});
     line(g,150,y(d.r),700,y(d.r),'#64748b',true);arrow(g,675,y(d.r),675,y(d.p),'#166534');text(g,665,(y(d.r)+y(d.p))/2+5,'ΔH',{'text-anchor':'end'});arrow(g,175,y(d.r),175,y(d.peak),'#7e22ce');text(g,165,(y(d.r)+y(d.peak))/2,'Ea',{'text-anchor':'end'});
   }
   function diagramMode(host){const [left,right]=grid(host,'Build',chem?'PE diagram':'Energy diagram');const bench=B.diagramBench(right,{text:t,say:s=>{$('live').textContent=s;}});activeBench=bench;const drawing=bench.drawing,readout=para(right,'',{},'zsa-re-result');readout.id='diagram-readout';readout.setAttribute('aria-live','polite');readout.hidden=true;
