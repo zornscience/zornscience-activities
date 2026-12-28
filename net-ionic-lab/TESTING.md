@@ -1,6 +1,10 @@
 # Verification
 
-Version: 1.2.4
+Version: 1.2.5
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/glassware-forced-colors.spec.js -g net-ionic-lab`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. In forced colors the beaker outline, graduations and labels use system colors. The original observation names the result only after mixing. Check the 20 mL mark against the surface as the solid settles.
 
 ## Lab check (1.2.0)
 

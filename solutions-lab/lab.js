@@ -49,12 +49,14 @@
   function drawFlask(prefix,id,fill,volume,concentration,mixed){
     var el=$(prefix+"-drawing"),zoom=$(prefix+"-meniscus"),fraction=Math.min(1.12,fill/1000);
     var level=fraction<=.8?286-fraction*195:130-(fraction-.8)*250;
+    // Use the result vocabulary only once this flask actually contains liquid.
+    $(prefix+"-color").textContent=fill>0?t("Solution color")+" ("+t(id==="cuso4"?"blue":"colorless")+")":"";
     var shape="M153 28 L153 137 C153 162 86 174 86 239 C86 301 264 301 264 239 C264 174 197 162 197 137 L197 28 Z";
     el.replaceChildren();el.setAttribute("aria-label",t("Volumetric flask: {volume} mL. Fill level {percent}%. {state}",{volume:M.FLASKS[volume],percent:f(fraction*100,1),state:t(mixed?"Mixed":"Not mixed")}));
     var defs=svg("defs"),clip=svg("clipPath",{id:prefix+"-clip"});clip.appendChild(svg("path",{d:shape}));defs.appendChild(clip);el.appendChild(defs);
     el.appendChild(svg("rect",{x:86,y:level,width:178,height:310-level,fill:liquidColor(id,concentration),"clip-path":"url(#"+prefix+"-clip)"}));
     el.appendChild(svg("path",{d:shape,fill:"none",stroke:"#607e9e","stroke-width":3}));
-    el.appendChild(svg("path",{d:"M153 80 H197",stroke:"#b91c1c","stroke-width":2}));
+    el.appendChild(svg("path",{d:"M153 80 H197",class:"fill-line",stroke:"#b91c1c","stroke-width":2}));
     el.appendChild(svg("text",{x:212,y:84},t("Fill line")));
     if(fill>0)el.appendChild(svg("path",{d:"M153 "+(level-5)+" Q175 "+(level+5)+" 197 "+(level-5),fill:"none",stroke:"#2563a5","stroke-width":2,"clip-path":"url(#"+prefix+"-clip)"}));
     if(mixed)el.appendChild(svg("rect",{x:153,y:14,width:44,height:20,rx:4,fill:"#0b2a5b"}));
@@ -65,7 +67,7 @@
     zoom.appendChild(svg("text",{x:110,y:23,"text-anchor":"middle"},t("Meniscus")));
     zoom.appendChild(svg("path",{d:"M50 35 V155 M170 35 V155",fill:"none",stroke:"#607e9e","stroke-width":3}));
     zoom.appendChild(svg("path",{d:"M51 "+(bottom-16)+" Q110 "+(bottom+16)+" 169 "+(bottom-16)+" V155 H51 Z",fill:liquidColor(id,concentration),stroke:"#2563a5","stroke-width":2}));
-    zoom.appendChild(svg("path",{d:"M35 90 H185",stroke:"#b91c1c","stroke-width":2}));
+    zoom.appendChild(svg("path",{d:"M35 90 H185",class:"fill-line",stroke:"#b91c1c","stroke-width":2}));
     zoom.appendChild(svg("text",{x:110,y:177,"text-anchor":"middle"},t("Fill line")));
   }
   function animate(id,cls){var el=$(id);el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls);}

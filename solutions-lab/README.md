@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.5
+Version: 1.2.6
+
+In forced colors both flasks show a dashed fill line and a solid meniscus. The existing solution color words appear once liquid is in the flask and clear on reset.
 
 Version 1.2.5: a second finger can no longer move or end a drag another finger started.
 

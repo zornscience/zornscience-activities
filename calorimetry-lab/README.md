@@ -1,6 +1,8 @@
 # Calorimetry & Enthalpy Lab
 
-Version: 1.5.2
+Version: 1.5.3
+
+In forced colors the probe, ticks, cup, insulation, liquid and temperature plot use the system palette. The sample leader stays clear of the label.
 
 Version 1.5.2 puts the lab on the dark glowing stage, moves the settings into a compact panel under the cup (the graph sits beside the cup on wide screens), and lets you drag the metal sample, the hot water or the acid beaker into the cup to start the run (the start button, and Enter or Space on the apparatus, do the same). The model, the questions and the Lab check are unchanged.
 

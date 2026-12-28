@@ -112,3 +112,20 @@ body:has(.zsa-sl){background:#0b1430}
 .zsa-sl .zsa-labcheck{--zsa-navy:#132b43;--zsa-slate:#40546b;--zsa-border:#dce5ed;--zsa-border-strong:#b9c8d8;--zsa-sky:#eef4fb;--zsa-blue:#1d4ed8}
 .zsa-sl .zsa-labcheck .zsa-labcheck-actions button:not(.zsa-btn--primary){background:#fff!important;color:#274864!important}
 .zsa-sl .zsa-labcheck button:not(.zsa-btn--primary){background:#fff!important;color:#274864!important}
+
+.flask-color {display:none;}
+@media (forced-colors: active) {
+  .zsa-sl-apparatus, .zsa-sl-apparatus svg {forced-color-adjust:none; background:Canvas; color:CanvasText;}
+  .zsa-sl-apparatus svg text {fill:CanvasText; stroke:Canvas; stroke-width:3; paint-order:stroke; font-weight:600;}
+  .zsa-sl-apparatus svg path[stroke] {stroke:CanvasText; stroke-width:3; fill:none; filter:none;}
+  /* A dashed reference remains distinct from the solid meniscus at the mark. */
+  .zsa-sl-apparatus svg path.fill-line {stroke-dasharray:7 4; stroke-width:3;}
+  .zsa-sl-apparatus svg rect, .zsa-sl-apparatus svg circle {fill:CanvasText;}
+  .zsa-sl-apparatus svg rect[clip-path] {fill:Canvas;}
+  .flask-color:not(:empty) {display:block; font-weight:600;}
+}
+@media (forced-colors: active) and (max-width:600px) {
+  .zsa-sl-apparatus {grid-template-columns:1fr;}
+  .zsa-sl-apparatus svg text {font-size:17px;}
+  .zsa-sl-apparatus svg + svg {max-width:240px; margin:auto;}
+}

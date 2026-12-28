@@ -56,3 +56,27 @@ body:has(.ionic-lab) .zsa [data-zsa-header] h1,body:has(.ionic-lab) [data-zsa-he
 .ionic-lab .zsa-labcheck .zsa-btn,.ionic-lab .zsa-labcheck-actions .zsa-btn{background:#fff!important;border:2px solid #4a6a8f!important;color:#132b43!important;box-shadow:none}
 .ionic-lab .zsa-labcheck .zsa-btn--primary{background:#0d6466!important;border-color:#0d6466!important;color:#fff!important}
 @media (pointer:coarse){.ionic-lab #apparatus,.ionic-lab #mix{touch-action:none}}
+
+@media (forced-colors: active) {
+  .ionic-lab .zsa-ni-drop {forced-color-adjust:none;}
+  .ionic-lab .zsa-ni-drop.zsa-ni-on {border-color:CanvasText;}
+  .ionic-lab .zsa-ni-drop.zsa-ni-hot {border-style:solid; box-shadow:none;}
+  #apparatus {forced-color-adjust:none; background:Canvas; color:CanvasText;}
+  #apparatus [stroke] {stroke:CanvasText; stroke-opacity:1;}
+  #apparatus :where([fill]:not([fill="none"])) {fill:Canvas;}
+  #apparatus [fill="url(#glass)"] {fill:none; stroke-width:4;}
+  #apparatus [data-bottle] rect[stroke], #apparatus [fill="url(#zinc)"],
+  #apparatus [data-zinc-strip] path[opacity], #apparatus [data-beaker-liquid] ellipse[cy]:not(:first-of-type) {
+    fill:CanvasText;
+  }
+  #apparatus [data-beaker-liquid] > ellipse:first-of-type {stroke:CanvasText; stroke-width:3; opacity:1;}
+  #apparatus [data-bottle] path[opacity=".9"] {opacity:1;}
+  #apparatus [stroke="white"], #apparatus > path[opacity]:not(.graduation) {display:none;}
+  /* Keep the graduations readable across the liquid surface and settling particles. */
+  #apparatus .scale-paper {display:inline; stroke:Canvas; stroke-width:12;}
+  #apparatus .graduation {stroke-width:4; opacity:1;}
+  #apparatus text[fill] {fill:CanvasText; paint-order:stroke; stroke:Canvas; stroke-linejoin:round; stroke-width:7; font-weight:600;}
+  #apparatus > text {font-size:28px;}
+  #apparatus .capacity {font-size:22px; transform:translateX(-24px);}
+  #apparatus [data-bottle] text {font-size:16px;}
+}

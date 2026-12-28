@@ -135,3 +135,25 @@ body:has(.thermo){background:#0b1430}
 .thermo .layout>div>.zsa-card:first-child>:not(.heading):not(.instrument-bench){grid-column:2}
 }
 .thermo #cal-graph{max-height:300px}
+
+@media (forced-colors: active) {
+  #cal-apparatus, .thermo #cal-graph {forced-color-adjust:none; background:Canvas; color:CanvasText;}
+  #cal-apparatus :is(path, rect, ellipse, circle) {
+    fill:Canvas; stroke:CanvasText; stroke-width:2; fill-opacity:1; stroke-opacity:1;
+  }
+  #cal-apparatus [fill="none"] {fill:none;}
+  #cal-apparatus [opacity], #cal-apparatus [stroke-opacity] {display:none;}
+  #cal-apparatus .pickup, #cal-apparatus .ghost {animation:none; filter:none;}
+  #cal-apparatus .mercury, #cal-apparatus [fill="url(#sample-fill)"] {fill:CanvasText;}
+  #cal-apparatus .probe-channel {stroke:none;}
+  #cal-apparatus .probe-tick {stroke-width:3;}
+  #cal-apparatus text, #cal-graph text {
+    fill:CanvasText; stroke:Canvas; stroke-width:4; paint-order:stroke; stroke-linejoin:round;
+  }
+  .thermo #cal-apparatus text {font-size:18px; font-weight:600;}
+  /* Keep the sample leader and the probe clear of both language variants. */
+  #cal-apparatus .sample-label {transform:translateY(24px);}
+  #cal-apparatus .liquid-label {transform:translate(-24px,-7px);}
+  #cal-graph path {stroke:CanvasText;}
+  #cal-graph path:not([fill]) {stroke-dasharray:2 6;}
+}
