@@ -237,7 +237,7 @@
     const side = el("div", {class: "zsa-mv-barside"}, bar);
     if (confirmNew) {
       el("p", {class: "zsa-mv-confirm", id: "zsa-mv-confirm"}, side, t("A new run gives new numbers and clears your readings and answers. Start a new run?"));
-      button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-mv-confirm"}, side, startNew);
+      button(t("Yes, new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "new-yes", "aria-describedby": "zsa-mv-confirm"}, side, () => startNew());
       button(t("Keep this run"), null, {"data-zsa-key": "new-no"}, side, () => { confirmNew = false; drawBar(); bar.querySelector('[data-zsa-key="new"]').focus(); });
     } else {
       button(t("Try a new run"), "refresh", {"data-zsa-key": "new"}, side, () => {
@@ -255,12 +255,15 @@
     if (target) target.focus();
     announce(cfg.bubble ? t("Error run: an air bubble will be left in the tube.") : t("Normal run: the tube will be filled to the very top."));
   }
-  function startNew() {
+  function startNew(focusAction = false) {
     confirmNew = false;
     newSeed(kit.freshSeed());
     render();
     announce(t("New run. The numbers are new, and the lab starts over."));
-    $("task-title").focus();
+    if (focusAction) {
+      $("task").querySelector('[data-zsa-key="act"]').focus({preventScroll: true});
+      showAction();
+    } else $("task-title").focus();
   }
 
   // ---- Progress track ----
@@ -718,8 +721,8 @@
     kit.dataPanel(done, {prefix: "zsa-mv", t, rows: dataRows(), button});
     const more = el("div", {class: "zsa-mv-row"}, done);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
-      startNew();
-      $("bench").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
+      startNew(phone.matches);
+      if (!phone.matches) $("bench").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
     });
   }
   // The first choice of the next check, to focus after a right answer.

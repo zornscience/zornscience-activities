@@ -43,6 +43,16 @@ for (const lang of ["en", "es"]) {
         if (step === 2) await expect(key(page, "reading")).toHaveText(/ g$/);
         if (step === 12) await expect(key(page, "reading")).toHaveText(/ mmHg$/);
       }
+
+      // Finish the calculations and restart from the final card, not the run bar.
+      for (const id of ["moles", "pressure", "stp", "molar"]) {
+        await key(page, id + ":right").press("Space");
+        await key(page, "check-" + id).press("Enter");
+      }
+      await key(page, "another").press("Enter");
+      await expect(act).toBeFocused();
+      await together(page, [...volume, action]);
+      await expect(key(page, "reading")).toHaveText("--");
     });
 
     test("liquid-properties-lab phone trials " + lang + " " + width, async ({page}) => {

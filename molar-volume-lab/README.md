@@ -2,7 +2,7 @@
 
 Version: 1.0.6
 
-The drawing and Last reading sit above each action. The last pressure reading stays with the calculation heading. The Data table follows the task. This applies up to 600 px wide and on short screens up to 979 px wide and 500 px high. Larger layouts keep their existing arrangement.
+The drawing and Last reading sit above each action. The last pressure reading stays with the calculation heading. The Data table follows the task. This applies up to 600 px wide and on short screens up to 979 px wide and 500 px high. Try a new run returns to the drawing and first action on phones. Larger layouts keep their existing arrangement.
 
 Version 1.0.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

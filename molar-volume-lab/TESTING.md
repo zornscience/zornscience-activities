@@ -4,7 +4,7 @@ Version: 1.0.6
 
 ## Phone actions
 
-Run `npx playwright test tests/e2e/phone-actions.spec.js -g molar-volume-lab`. Check the active control and the resulting observation at 320, 360 and 390 px and in phone landscape in English and Mexican Spanish. Test Enter and taps with reduced motion. Rotate during the first animated step in embed mode and verify focus and the result without manually scrolling.
+Run `npx playwright test tests/e2e/phone-actions.spec.js -g molar-volume-lab`. Check the active control and the resulting observation at 320, 360 and 390 px and in phone landscape in English and Mexican Spanish. Test Enter and taps with reduced motion. Rotate during the first animated step in embed mode and verify focus and the result without manually scrolling. Complete the calculations and use Try a new run. Confirm that the first action has focus and the drawing and reset meter are in view.
 
 Run from the repository root: `node --test tests/unit/molar-volume-lab.test.js tests/unit/molar-volume-labcheck.test.js` and `npx playwright test tests/e2e/molar-volume-lab.spec.js tests/e2e/molar-volume-labcheck.spec.js`.
 
