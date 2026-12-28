@@ -1,6 +1,8 @@
 # Crucible Oxide Lab
 
-Version: 1.0.4
+Version: 1.0.5
+
+Version 1.0.5: the action button keeps white text on its dark background while a step runs, so students can read it.
 
 Version 1.0.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

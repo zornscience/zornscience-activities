@@ -14,8 +14,8 @@ body:has(.zsa-mr) {background:#eef2f5;}
 .zsa-mr .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-mr .zsa-btn--primary {background:var(--mr-teal); border-color:var(--mr-teal);}
 .zsa-mr .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
-.zsa-mr .zsa-mr-busy {background:#475569; border-color:#475569; cursor:progress;}
-.zsa-mr .zsa-mr-busy:hover {background:#475569;}
+.zsa-mr .zsa-mr-busy {background:#475569; border-color:#475569; color:white; cursor:progress;}
+.zsa-mr .zsa-btn.zsa-mr-busy:hover {background:#475569; border-color:#475569; color:white;}
 .zsa-mr-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-mr-small {font-size:15px; color:#475569;}
 .zsa-mr-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mr-teal); margin:0 0 2px;}

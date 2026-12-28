@@ -4379,7 +4379,7 @@ Source check (November 30, 2026): sources were found through web search and read
 | Sand and water / Salt water / Sugar water | Arena y agua / Agua con sal / Agua con azúcar | SEP Educación Básica card ("agua y arena") | |
 | Solutions, colloids and suspensions (landing page topic) | Soluciones, coloides y suspensiones | Live Spanish lesson heading | |
 
-## Crucible Oxide Lab (crucible-oxide-lab 1.0.0)
+## Crucible Oxide Lab (crucible-oxide-lab 1.0.5)
 
 Mexican Spanish, tú. All strings are in crucible-oxide-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: balanza, mechero Bunsen, masa constante (from secado hasta masa constante), relación molar, fórmula empírica, ensayo. The table below is in the Style Kit glossary too: triángulo de porcelana since v1.76 and the other terms since v1.77. Lesson titles from the live Spanish pages: Compuestos binarios, Fórmulas empíricas, Análisis gravimétrico. The steps follow the live Empirical Formulas lesson ("Divide entre el menor", "la relación más simple en números enteros"). "ion" has no accent.
 
@@ -4408,7 +4408,7 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
 
-## Metals Reactivity Lab (metals-reactivity-lab 1.0.0)
+## Metals Reactivity Lab (metals-reactivity-lab 1.0.6)
 
 Mexican Spanish, tú. All strings are in metals-reactivity-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: carga nuclear efectiva and its symbol Zeff (eff as a true subscript on the page; the Lab check writes the words out), electrones internos, electrones de valencia, electrones externos, nivel de energía, radio atómico, primera energía de ionización, ley de Coulomb, modelo de Bohr, grupo, periodo (no accent), fenolftaleína, ácido clorhídrico, hidróxido, vaso de precipitados, cronómetro, charola, lentes de seguridad, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson titles from the live Spanish pages: Tendencias periódicas (periodos), Tendencias periódicas (grupos). Metal names are lowercase with the article in sentences (el sodio) and capitalized in buttons and tables. The table below is in the Style Kit glossary too, since v1.83.
 
@@ -4507,7 +4507,7 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
 
-## Properties of Liquids Lab (liquid-properties-lab 1.0.5)
+## Properties of Liquids Lab (liquid-properties-lab 1.0.6)
 
 Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
 
@@ -4533,7 +4533,7 @@ Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a l
 | cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
 | Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
 | Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
-## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.7)
+## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.8)
 
 Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.
 
@@ -4558,7 +4558,7 @@ Source check (December 3, 2026): UNAM Facultad de Química, Química General I, 
 | anhydrous / dihydrate | anhidro / dihidrato | Standard IUPAC-based nomenclature | |
 | Limiting reactant and percent yield (landing page topic) | Reactivo limitante y rendimiento porcentual | Glossary terms | |
 | Lab check titles: Find the limiting reactant, Theoretical yield, Evidence in the beaker, Percent yield at constant mass, Over 100% | Encuentra el reactivo limitante, Rendimiento teórico, Evidencia en el vaso de precipitados, Rendimiento porcentual a masa constante, Mayor que 100% | Glossary terms; noun-phrase titles | |
-## Molar Volume of Hydrogen Lab (molar-volume-lab 1.0.6)
+## Molar Volume of Hydrogen Lab (molar-volume-lab 1.0.7)
 
 Mexican Spanish, tú. All strings are in molar-volume-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: volumen molar, TPE (never STP in Spanish), presión de vapor, ley de Dalton (de las presiones parciales), error porcentual, valor aceptado, cinta de magnesio, lijar, soporte universal, pinzas para bureta, menisco, vaso de precipitados, ácido clorhídrico, gas hidrógeno, burbujea, kelvin (lowercase), balanza, charola, lentes de seguridad, número de ensayo (semilla). Lesson title from the live Spanish page: Conversiones de 1 paso. The table below is in the Style Kit glossary too, since v1.84.
 
@@ -4758,7 +4758,7 @@ Source check (December 6, 2026): the RAE Diccionario panhispánico de dudas (bar
 | a stronger magnet | un imán más intenso | Matches the lab's "intensidad del imán" | |
 | What does the meter show? / the readout show? | ¿Qué marca el medidor? / ¿Qué marca la lectura? | Plain wording, as in the other Lab checks | |
 
-## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.0)
+## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.6)
 
 Mexican Spanish, tú. All strings are in water-safe-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: solución concentrada (stock solution, not solución madre), matraz aforado, línea de aforo, pipeta volumétrica, solución estándar and estándares (not solución patrón), colorímetro, absorbancia, curva de calibración, alícuota, sulfato de cobre(II), agua destilada, menisco, vaso de precipitados, masa molar, número de ensayo. The Solutions Lab and the Beer's Law Lab already use línea de aforo, estándar, agua destilada and marcar for a reading, and this lab matches them.
 
