@@ -13,8 +13,8 @@ body:has(.zsa-ff) {background:#edf3f8;}
 .zsa-ff-icon {width:20px; height:20px; flex:0 0 20px;}
 .zsa-ff .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-ff .zsa-btn--primary {background:var(--ff-blue); border-color:var(--ff-blue);}
-.zsa-ff .zsa-btn--primary:hover:not(:disabled) {background:var(--ff-deep);}
-.zsa-ff .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-ff .zsa-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {background:var(--ff-deep);}
+.zsa-ff .zsa-btn:is(:disabled, [aria-disabled="true"]) {opacity:.75; cursor:not-allowed;}
 .zsa-ff-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-ff-small {font-size:15px; color:#475569;}
 .zsa-ff .zsa-ff-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ff-blue); margin:0 0 2px;}
@@ -68,7 +68,11 @@ body:has(.zsa-ff) {background:#edf3f8;}
 .zsa-ff .zsa-ff-togglebtn:hover:not(:disabled) {background:#eef5fd;}
 .zsa-ff .zsa-ff-togglebtn[aria-pressed="true"] {background:#38bdf8; border-color:#7dd3fc; color:#04203d; box-shadow:0 0 0 2px #0f1a2e, 0 0 0 4px #38bdf8;}
 .zsa-ff .zsa-ff-xbtn {border-style:dashed;}
-.zsa-ff-controls .zsa-btn--primary {background:#2563eb; border-color:#60a5fa;}
+.zsa-ff-controls .zsa-btn--primary,
+.zsa-ff-controls .zsa-btn--primary[aria-disabled="true"] {background:#2563eb; border-color:#60a5fa;}
+/* Keep the native disabled palette while a run button retains focus. */
+.zsa-ff .zsa-btn--primary[aria-disabled="true"] {color:white;}
+.zsa-ff .zsa-btn[aria-disabled="true"]:not(.zsa-btn--primary) {color:var(--zsa-navy); background:white; border-color:var(--zsa-navy);}
 .zsa-ff-graph .zsa-ff-togglebtn[aria-pressed="true"] {background:var(--ff-ink); border-color:var(--ff-ink); color:white; box-shadow:none;}
 
 /* Tables */

@@ -1,6 +1,8 @@
 # Hardy-Weinberg Lab
 
-Version: 1.0.3
+Version: 1.0.4
+
+Keyboard focus stays on the action as the bench changes. During a run the button stays unavailable and ignores repeated activation. Results use the existing polite announcement in either language. Tab continues to the trial table or the next control.
 
 Version 1.0.3: The gene flow notes say that 10% of the alleles (not plants) come from the red field each generation, which is what the model does. In Spanish, dashed lines are "discontinua", the Style Kit word.
 

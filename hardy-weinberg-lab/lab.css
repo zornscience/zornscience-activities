@@ -15,8 +15,8 @@ body:has(.zsa-hw) {background:#eef7f3;}
 .zsa-hw-icon {width:20px; height:20px; flex:0 0 20px;}
 .zsa-hw .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-hw .zsa-btn--primary {background:var(--hw-blue); border-color:var(--hw-blue);}
-.zsa-hw .zsa-btn--primary:hover:not(:disabled) {background:var(--hw-deep);}
-.zsa-hw .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-hw .zsa-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {background:var(--hw-deep);}
+.zsa-hw .zsa-btn:is(:disabled, [aria-disabled="true"]) {opacity:.75; cursor:not-allowed;}
 .zsa-hw-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-hw-small {font-size:15px; color:#475569;}
 .zsa-hw .zsa-hw-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--hw-blue); margin:0 0 2px;}
@@ -70,7 +70,11 @@ body:has(.zsa-hw) {background:#eef7f3;}
 .zsa-hw .zsa-hw-togglebtn {min-width:56px; background:white; color:var(--hw-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
 .zsa-hw .zsa-hw-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
 .zsa-hw .zsa-hw-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
-.zsa-hw-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-hw-controls .zsa-btn--primary,
+.zsa-hw-controls .zsa-btn--primary[aria-disabled="true"] {background:#0f766e; border-color:#5eead4;}
+/* Keep the native disabled palette while a run button retains focus. */
+.zsa-hw .zsa-btn--primary[aria-disabled="true"] {color:white;}
+.zsa-hw .zsa-btn[aria-disabled="true"]:not(.zsa-btn--primary) {color:var(--zsa-navy); background:white; border-color:var(--zsa-navy);}
 .zsa-hw-graph .zsa-hw-togglebtn[aria-pressed="true"] {background:var(--hw-ink); border-color:var(--hw-ink); color:white; box-shadow:none;}
 
 /* Slow motion toggle in the run bar */

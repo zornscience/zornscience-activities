@@ -1,6 +1,10 @@
 # Hardy-Weinberg Lab: testing
 
-Version: 1.0.3
+Version: 1.0.4
+
+## Focus through results
+
+Run `npx playwright test tests/e2e/result-focus.spec.js -g hardy-weinberg-lab`. In English and Spanish, start each action with Enter. Verify the result announcement, the focused button and the following Tab stop with motion on and reduced. Tab away while the first action runs and check that the result does not pull focus back.
 
 Run from the repository root: `node --test tests/unit/hardy-weinberg-lab.test.js tests/unit/hardy-weinberg-labcheck.test.js` and `npx playwright test tests/e2e/hardy-weinberg-lab.spec.js tests/e2e/hardy-weinberg-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 
