@@ -29,6 +29,11 @@ for (const slug of labs) {
       await page.clock.install({time: new Date("2026-01-01T12:00:00Z")});
       await page.clock.pauseAt(new Date("2026-01-01T12:01:00Z"));
       await page.goto("/" + slug + "/?seed=1234&lang=" + lang);
+      if (slug === "water-safe-lab") {
+        // The bench opens once the copper limit is set.
+        await key(page, "limit:right").check();
+        await key(page, "check-limit").click();
+      }
       const act = key(page, "act");
       // Weighing finishes at once, so go on to the first step that takes time.
       for (let i = 0; i < 4 && await act.getAttribute("aria-disabled") !== "true"; i++) await act.press("Enter");
