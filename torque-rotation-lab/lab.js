@@ -352,18 +352,27 @@
       }
       if (final) { drawBench(); drawTask(); announce(markText() + " " + t(TILT_TEXT[tiltNow()])); }
     }
-    let dragging = false;
+    let dragId = null;
     const toMark = e => {
       const m = pic.getScreenCTM();
       if (!m) return bal.p[bal.setup];
       const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
       return Math.round((pt.x - B.x0) / B.ppc);
     };
-    slider.addEventListener("pointerdown", e => { dragging = true; slider.setPointerCapture(e.pointerId); e.preventDefault(); });
-    slider.addEventListener("pointermove", e => { if (dragging) setMark(toMark(e), false); });
-    const drop = e => { if (!dragging) return; dragging = false; setMark(toMark(e), true); };
-    slider.addEventListener("pointerup", drop);
-    slider.addEventListener("pointercancel", () => { dragging = false; });
+    // SVG groups can still start a browser pan. Only consume touches on the sliding mass.
+    slider.addEventListener("touchstart", e => { if (e.cancelable) e.preventDefault(); }, {passive: false});
+    slider.addEventListener("pointerdown", e => {
+      if (dragId !== null || (e.pointerType === "touch" && !e.isPrimary)) return;
+      dragId = e.pointerId; slider.setPointerCapture(dragId); e.preventDefault();
+    });
+    slider.addEventListener("pointermove", e => { if (e.pointerId === dragId) setMark(toMark(e), false); });
+    function drop(e) {
+      if (e.pointerId !== dragId) return;
+      dragId = null;
+      // A cancel has no drop coordinates. Refresh the controls at the last mark the student saw.
+      setMark(e.type === "pointerup" ? toMark(e) : bal.p[bal.setup], true);
+    }
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) slider.addEventListener(type, drop);
     anim = {node: pic, step(dt) {
       // A damped swing toward the resting angle.
       const acc = -60 * (beam.a - target) - 7 * beam.v;

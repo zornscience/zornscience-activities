@@ -1,6 +1,10 @@
 # Torque and Rotation Lab: testing
 
-Version: 1.0.2
+Version: 1.0.3
+
+## Touch regression checks
+
+Run `npx playwright test tests/e2e/physics-touch.spec.js -g torque-rotation-lab` in Chromium. The tests use browser touch input in English and Mexican Spanish with a fixed seed. Check the outward and return strokes, a second finger moving and lifting, cancellation and a fresh grab. A swipe on the drawing away from the equipment must scroll. Compare the reading with the existing keyboard and tap controls.
 
 Run from the repository root: `node --test tests/unit/torque-rotation-lab.test.js tests/unit/torque-rotation-labcheck.test.js` and `npx playwright test tests/e2e/torque-rotation-lab.spec.js tests/e2e/torque-rotation-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

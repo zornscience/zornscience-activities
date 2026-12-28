@@ -15,7 +15,7 @@
   const fixed3 = x => x.toFixed(3), fixed1 = x => x.toFixed(1), clock = x => x.toFixed(2);
   const svg = $('apparatus'), ns = 'http://www.w3.org/2000/svg', h = P.h;
   let L, m, g, A, theta, w, t, running = false, started = false;
-  let acc = 0, last = 0, dragging = false, side = 1, reference = null, experiment = '';
+  let acc = 0, last = 0, dragId = null, side = 1, reference = null, experiment = '';
   function node(tag, attrs, text) {
     const n = document.createElementNS(ns, tag);
     Object.entries(attrs).forEach(([key, value]) => n.setAttribute(key, value));
@@ -167,10 +167,15 @@
     const angle = Math.atan2(p.x - 450, p.y - 115) * 180 / Math.PI;
     side = angle < 0 ? -1 : 1; $('angle').value = Math.round(Math.min(60, Math.abs(angle))); setup();
   }
-  $('bob').addEventListener('pointerdown', event => { event.preventDefault(); clearComparison(); dragging = true; svg.setPointerCapture(event.pointerId); move(event); });
-  svg.addEventListener('pointermove', event => { if (dragging) move(event); });
-  svg.addEventListener('pointerup', () => { dragging = false; });
-  svg.addEventListener('pointercancel', () => { dragging = false; });
+  // Only the bob consumes a touch. The rest of the SVG still scrolls the page.
+  $('bob').addEventListener('touchstart', event => { if (event.cancelable) event.preventDefault(); }, {passive: false});
+  $('bob').addEventListener('pointerdown', event => {
+    if (dragId !== null || (event.pointerType === 'touch' && !event.isPrimary)) return;
+    event.preventDefault(); clearComparison(); dragId = event.pointerId; svg.setPointerCapture(dragId); move(event);
+  });
+  svg.addEventListener('pointermove', event => { if (event.pointerId === dragId) move(event); });
+  function stopDrag(event) { if (event.pointerId === dragId) dragId = null; }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) svg.addEventListener(type, stopDrag);
   document.addEventListener('visibilitychange', () => {
     last = 0; acc = 0;
     if (document.hidden && running) { setRunning(false); draw(); $('status').textContent = tr('Paused while this tab was hidden. Resume when ready.'); }

@@ -1,5 +1,7 @@
 # Snell’s Law & Refraction
-Version: 1.2.2
+Version: 1.2.3
+
+The laser and protractor follow only the finger that grabbed them. Canceling keeps the last angle or protractor position. A swipe on the rest of the optical bench scrolls the page.
 
 Version 1.2.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
