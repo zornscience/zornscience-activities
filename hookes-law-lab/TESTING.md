@@ -1,6 +1,10 @@
 # Validation
 
-Version: 1.3.3
+Version: 1.3.4
+
+## Touch regression checks
+
+Run `npx playwright test tests/e2e/physics-touch.spec.js -g hookes-law-lab` in Chromium. The tests use browser touch input in English and Mexican Spanish with a fixed seed. Check the outward and return strokes, a second finger moving and lifting, cancellation and a fresh grab. A swipe on the drawing away from the equipment must scroll. Compare the reading with the existing keyboard and tap controls.
 
 1.3.3: `tests/e2e/hookes-law-lab.spec.js` checks that every graph label stays inside the drawing in English and Spanish, for both graphs.
 

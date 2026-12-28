@@ -112,9 +112,19 @@
   $('protractor').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();snap();}});
   $('laser').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();setAngle(e.key==='Home'?0:e.key==='End'?80:angle+(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1)*(e.shiftKey?.1:1));}});
   function coords(e){const p=$('bench').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('bench').getScreenCTM().inverse());}
-  for(const id of ['laser','protractor'])$(id).addEventListener('pointerdown',e=>{e.preventDefault();const p=coords(e);dragging={id,dx:p.x-pro.x,dy:p.y-pro.y};$(id).setPointerCapture(e.pointerId);$(id).focus({preventScroll:true});});
-  $('bench').addEventListener('pointermove',e=>{if(!dragging)return;const p=coords(e);if(dragging.id==='laser'){const y=mode==='tir'?p.y-300:300-p.y;setAngle(Math.atan2(Math.max(0,480-p.x),Math.max(0,y))/rad);}else{pro={x:Math.max(148,Math.min(812,p.x-dragging.dx)),y:Math.max(148,Math.min(472,p.y-dragging.dy)),snapped:false};if(Math.hypot(pro.x-480,pro.y-300)<60)pro={x:480,y:300,snapped:true};renderPro();}});
-  function stop(){dragging=null;} $('bench').addEventListener('pointerup',stop);$('bench').addEventListener('pointercancel',stop);$('bench').addEventListener('lostpointercapture',stop);
+  // A swipe outside the two draggable objects belongs to the page.
+  for(const id of ['laser','protractor']){
+    const tool=$(id);
+    tool.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+    tool.addEventListener('pointerdown',e=>{
+      if(dragging || (e.pointerType==='touch' && !e.isPrimary))return;
+      e.preventDefault();const p=coords(e);
+      dragging={id,pointerId:e.pointerId,dx:p.x-pro.x,dy:p.y-pro.y};
+      tool.setPointerCapture(e.pointerId);tool.focus({preventScroll:true});
+    });
+  }
+  $('bench').addEventListener('pointermove',e=>{if(!dragging || e.pointerId!==dragging.pointerId)return;const p=coords(e);if(dragging.id==='laser'){const y=mode==='tir'?p.y-300:300-p.y;setAngle(Math.atan2(Math.max(0,480-p.x),Math.max(0,y))/rad);}else{pro={x:Math.max(148,Math.min(812,p.x-dragging.dx)),y:Math.max(148,Math.min(472,p.y-dragging.dy)),snapped:false};if(Math.hypot(pro.x-480,pro.y-300)<60)pro={x:480,y:300,snapped:true};renderPro();}});
+  function stop(e){if(dragging && e.pointerId===dragging.pointerId)dragging=null;} $('bench').addEventListener('pointerup',stop);$('bench').addEventListener('pointercancel',stop);$('bench').addEventListener('lostpointercapture',stop);
   $('reset').addEventListener('click',()=>{zoomed=false;angle=45;on=true;pro={x:770,y:155,snapped:false};$('block').value='glass';$('surrounding').value='air';$('block-index').value='1.5';$('surrounding-index').value='1';$('block-custom').hidden=true;$('surrounding-custom').hidden=true;for(const id of ['show-protractor','show-normal','show-angles','show-values'])$(id).checked=true;for(const key of ['measure','materials','tir'])$('investigate-'+key).setAttribute('aria-pressed','false');$('investigation-prompt').textContent=tr('Choose a starting point, then explore freely. Predict what will happen before changing a control.');setMode('slab');});
   // The lab check (labcheck.js) reaches the lab through this event, never a global. setup() puts the controls in a
   // question's starting state, as the Try an investigation buttons do: the block geometry, the Optical block and Surrounding

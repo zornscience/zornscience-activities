@@ -1,6 +1,8 @@
 # Torque and Rotation Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Only the finger that grabbed the sliding mass moves it, including on the return stroke. Canceling keeps the last whole-centimeter mark and updates the buttons and readings there.
 
 Version 1.0.2: Graph axis numbers are no longer rounded: a gridline at 1.25 now says 1.25, where it said 1.3.
 

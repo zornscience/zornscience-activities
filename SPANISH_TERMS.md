@@ -4987,7 +4987,7 @@ Source check (December 21, 2026): Universidad Tecnológica de la Mixteca (UTM), 
 | launch; slide; lift (bench names) | lanzamiento; deslizamiento; elevación | Plain wording | |
 | thermal energy (subscript) | ΔE_tér | Live lesson 3.4; glossary energía térmica | |
 
-## Torque and Rotation Lab (torque-rotation-lab 1.0.2)
+## Torque and Rotation Lab (torque-rotation-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in torque-rotation-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: torca, brazo de palanca, centro de masa, inercia rotacional, aceleración angular, polea, tensión, cronómetro, fotocompuerta, sensor de rapidez, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 Torca, 5.4 Inercia rotacional, 5.5 Equilibrio rotacional y la primera ley de Newton en forma rotacional, 5.6 La segunda ley de Newton en forma rotacional and 6.5 Rodamiento were read and their words come first: pivote, regla de un metro, aro, esfera sólida, rampa, rodar sin deslizar, energía cinética rotacional.
 

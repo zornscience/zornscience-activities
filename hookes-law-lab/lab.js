@@ -6,7 +6,7 @@ let i18n;
 if (root) root.dispatchEvent(new CustomEvent('zsa:request-i18n', {detail:{receive:api => { i18n = api; }}}));
 // English is the fallback; data.js holds the Spanish for each full sentence template.
 const tr = (text, values) => i18n ? i18n.text(text, values) : text.replace(/\{(\w+)\}/g, (m, k) => values && values[k] !== undefined ? values[k] : m);
-let m=.2,k=20,b=0,y=0,v=0,t=0,running=false,dragging=false,points=[[0,0]],last=0,sample=0;
+let m=.2,k=20,b=0,y=0,v=0,t=0,running=false,dragId=null,points=[[0,0]],last=0,sample=0;
 const scale=350,zero=190;
 // The readout formatters, shared with the lab check so its choices match the screen exactly.
 const fixed2=x=>x.toFixed(2),fixed3=x=>x.toFixed(3);
@@ -77,10 +77,10 @@ arrow(arrows[0],690,weight);arrow(arrows[1],690,-spring);
 const netText=Math.abs(net)<.0005?(b>0?'Net force: {n} N (balanced) (includes damping).':'Net force: {n} N (balanced).'):net>0?(b>0?'Net force: {n} N down (includes damping).':'Net force: {n} N down.'):(b>0?'Net force: {n} N up (includes damping).':'Net force: {n} N up.');
 message('force-description',[tr('Weight: {w} N down.',{w:fixed3(weight)}),tr(spring>=0?'Spring force: {s} N up.':'Spring force: {s} N down.',{s:fixed3(Math.abs(spring))}),tr(netText,{n:fixed3(Math.abs(net))})].join(' '));
 }
-function render(){const eq=zero+m*9.81/k*scale,end=eq+y*scale;let d='M465 120L465 128';for(let i=0;i<=96;i++){const f=i/96;d+=`L${465+18*Math.sin(f*12*Math.PI)} ${128+(end-138)*f}`;}d+=`L465 ${end}`;attr($('coil'),'d',d);attr($('hanger'),'transform',`translate(0 ${end})`);attr($('hanger'),'aria-valuenow',(y*100).toFixed(1));attr($('hanger'),'aria-valuetext',tr('{cm} centimeters from equilibrium, positive downward',{cm:(y*100).toFixed(1)}));attr($('equilibrium'),'d',`M400 ${eq}H625`);attr($('eq-label'),'y',eq+4);message('clock',t.toFixed(2));message('position',(y*100).toFixed(2)+' cm');message('state',tr(dragging?'HELD':running?'OSCILLATING':Math.abs(y)<.00001&&Math.abs(v)<.00001?'AT EQUILIBRIUM':'PAUSED'));message('pause',tr(running?'Ⅱ Pause':'▶ Resume'));attr($('pause'),'aria-pressed',!running);if($('step').disabled!==(running||dragging))$('step').disabled=running||dragging;forces(end);graph();wake();}
+function render(){const eq=zero+m*9.81/k*scale,end=eq+y*scale;let d='M465 120L465 128';for(let i=0;i<=96;i++){const f=i/96;d+=`L${465+18*Math.sin(f*12*Math.PI)} ${128+(end-138)*f}`;}d+=`L465 ${end}`;attr($('coil'),'d',d);attr($('hanger'),'transform',`translate(0 ${end})`);attr($('hanger'),'aria-valuenow',(y*100).toFixed(1));attr($('hanger'),'aria-valuetext',tr('{cm} centimeters from equilibrium, positive downward',{cm:(y*100).toFixed(1)}));attr($('equilibrium'),'d',`M400 ${eq}H625`);attr($('eq-label'),'y',eq+4);message('clock',t.toFixed(2));message('position',(y*100).toFixed(2)+' cm');message('state',tr(dragId!==null?'HELD':running?'OSCILLATING':Math.abs(y)<.00001&&Math.abs(v)<.00001?'AT EQUILIBRIUM':'PAUSED'));message('pause',tr(running?'Ⅱ Pause':'▶ Resume'));attr($('pause'),'aria-pressed',!running);if($('step').disabled!==(running||dragId!==null))$('step').disabled=running||dragId!==null;forces(end);graph();wake();}
 function weights(){const g=$('weights');g.replaceChildren();const count=Math.round((m-.05)/.05);for(let i=0;i<count;i++){const yy=68-i*4;svg('path',{d:`M436 ${yy}Q465 ${yy-10} 494 ${yy}V${yy+4}Q465 ${yy+14} 436 ${yy+4}Z`,fill:'url(#brass)',stroke:'#bca56b','stroke-width':.6},g);svg('path',{d:`M466 ${yy-5}L476 ${yy-3}`,stroke:'#453c29','stroke-width':2},g);}svg('text',{x:465,y:64-count*4,'text-anchor':'middle',fill:'#e2c78a','font-size':10},g,tr('{g} g total',{g:Math.round(m*1000)}));}
 function fresh(){t=0;sample=0;points=[[0,y]];peaks=[];lastPeak=null;}
-function configure(){dragging=false;m=(Number($('mass').value)+50)/1000;k=Number($('spring').value);b=Number($('damping').value);y=0;v=0;running=false;fresh();$('mass-label').textContent=$('mass').value+' g';$('total').textContent=tr('{g} g total suspended mass',{g:Math.round(m*1000)});$('mass-read').textContent=Math.round(m*1000)+' g';$('extension').textContent=fixed2(m*9.81/k*100)+' cm';$('extension-m').textContent=meters(m*9.81/k)+' m';$('force').textContent=fixed3(m*9.81)+' N';$('constant').textContent=tr('k = {f} N / {x} m = {k} N/m. Ideal T = {period} s (no damping).',{f:(m*9.81).toFixed(3),x:meters(m*9.81/k),k:k,period:fixed3(2*Math.PI*Math.sqrt(m/k))});$('remove').disabled=+$('mass').value===0;$('add').disabled=+$('mass').value===500;selectPlot('static');weights();render();}
+function configure(){dragId=null;m=(Number($('mass').value)+50)/1000;k=Number($('spring').value);b=Number($('damping').value);y=0;v=0;running=false;fresh();$('mass-label').textContent=$('mass').value+' g';$('total').textContent=tr('{g} g total suspended mass',{g:Math.round(m*1000)});$('mass-read').textContent=Math.round(m*1000)+' g';$('extension').textContent=fixed2(m*9.81/k*100)+' cm';$('extension-m').textContent=meters(m*9.81/k)+' m';$('force').textContent=fixed3(m*9.81)+' N';$('constant').textContent=tr('k = {f} N / {x} m = {k} N/m. Ideal T = {period} s (no damping).',{f:(m*9.81).toFixed(3),x:meters(m*9.81/k),k:k,period:fixed3(2*Math.PI*Math.sqrt(m/k))});$('remove').disabled=+$('mass').value===0;$('add').disabled=+$('mass').value===500;selectPlot('static');weights();render();}
 function advance(dt){let remaining=dt;while(remaining>1e-9){const h=Math.min(.001,remaining); // Velocity Verlet with symmetric damping; stable across all supported masses.
 const oldV=v,oldT=t;const decay=Math.exp(-b*h/(2*m));v*=decay;v-=k/m*y*h/2;y+=v*h;v-=k/m*y*h/2;v*=decay;t+=h;
 if(oldV>0&&v<=0&&y>.0001){const peak=oldT+h*oldV/(oldV-v);if(lastPeak===null||peak-lastPeak>.1){peaks.push(peak);lastPeak=peak;peaks=peaks.slice(-4);}}
@@ -89,17 +89,32 @@ if(points.length&&points[0][0]<t-8.1)points=points.filter(p=>p[0]>=t-8.1);render
 ['mass','spring','damping'].forEach(id=>$(id).addEventListener('input',()=>{configure();$('status').textContent=tr('New setup at equilibrium. Pull and release to compare its motion.');}));
 $('add').onclick=()=>{$('mass').value=Math.min(500,+$('mass').value+50);configure();};$('remove').onclick=()=>{$('mass').value=Math.max(0,+$('mass').value-50);configure();};
 function amp(){ $('amp-label').textContent=(+$('amplitude').value).toFixed(1)+' cm';} $('amplitude').oninput=amp;
-function release(){if(!dragging)y=+$('amplitude').value/100;v=0;dragging=false;fresh();selectPlot('motion');running=Math.abs(y)>.00001;$('status').textContent=tr(running?'Released. Compare peaks in the graph, or pause to inspect the spring.':'Zero displacement: the mass stays at equilibrium. Choose a nonzero pull to start oscillating.');render();}
+function release(){if(dragId===null)y=+$('amplitude').value/100;v=0;dragId=null;fresh();selectPlot('motion');running=Math.abs(y)>.00001;$('status').textContent=tr(running?'Released. Compare peaks in the graph, or pause to inspect the spring.':'Zero displacement: the mass stays at equilibrium. Choose a nonzero pull to start oscillating.');render();}
 $('release').onclick=release;$('settle').onclick=()=>{y=0;v=0;running=false;fresh();render();$('status').textContent=tr('At equilibrium: spring force equals weight. Use k = mg / extension (in meters).');};$('pause').onclick=()=>{if(Math.abs(y)<.00001&&Math.abs(v)<.00001){$('status').textContent=tr('The mass is at rest. Use Pull & release to start an oscillation.');return;}running=!running;selectPlot('motion');render();};$('step').onclick=()=>advance(.02);$('reveal').onchange=()=>{$('constant').hidden=!$('reveal').checked;};$('reset').onclick=()=>{$('mass').value=150;$('spring').value=20;$('damping').value=0;$('speed').value=1;$('amplitude').value=4;$('reveal').checked=false;$('constant').hidden=true;$('show-forces').checked=false;$('investigation').value='spring';task();amp();configure();$('status').textContent=tr('Fresh lab. Add mass or pull and release to begin.');};
 const hanger=$('hanger'),apparatus=$('apparatus');function pointerY(e){const p=apparatus.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(apparatus.getScreenCTM().inverse());return q.y;}
 function move(e){y=Math.max(-.05,Math.min(.05,(pointerY(e)-grabOffset-zero-m*9.81/k*scale)/scale));v=0;render();}
-hanger.addEventListener('pointerdown',e=>{grabOffset=pointerY(e)-(zero+m*9.81/k*scale+y*scale);dragging=true;running=false;hanger.setPointerCapture(e.pointerId);selectPlot('motion');render();});hanger.addEventListener('pointermove',e=>{if(dragging)move(e);});hanger.addEventListener('pointerup',()=>{if(dragging){v=0;fresh();dragging=false;selectPlot('motion');running=true;render();}});hanger.addEventListener('pointercancel',()=>{dragging=false;running=false;render();});hanger.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();running=false;y=Math.max(-.05,Math.min(.05,y+(e.key==='ArrowDown'?.005:-.005)));v=0;fresh();render();}if(e.key==='Enter'||e.key===' '){e.preventDefault();v=0;fresh();selectPlot('motion');running=true;render();}});
+// Chromium can pan from an SVG group despite its touch-action. Only a grab owns the gesture.
+hanger.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+hanger.addEventListener('pointerdown',e=>{
+  if(dragId!==null || (e.pointerType==='touch' && !e.isPrimary))return;
+  grabOffset=pointerY(e)-(zero+m*9.81/k*scale+y*scale);
+  dragId=e.pointerId;running=false;hanger.setPointerCapture(e.pointerId);selectPlot('motion');render();
+});
+hanger.addEventListener('pointermove',e=>{if(e.pointerId===dragId)move(e);});
+function endGrab(e){
+  if(e.pointerId!==dragId)return;
+  dragId=null;v=0;fresh();selectPlot('motion');
+  running=e.type==='pointerup'; // An interrupted grab leaves the mass paused at its last displacement.
+  render();
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])hanger.addEventListener(type,endGrab);
+hanger.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();running=false;y=Math.max(-.05,Math.min(.05,y+(e.key==='ArrowDown'?.005:-.005)));v=0;fresh();render();}if(e.key==='Enter'||e.key===' '){e.preventDefault();v=0;fresh();selectPlot('motion');running=true;render();}});
 // One animation loop at most, only while the mass oscillates with the workspace on screen. render() calls wake(), so
 // every release, resume or drop starts the loop again from its first frame (as after a hidden tab); at rest, paused,
 // held or scrolled away the page asks for no frames.
 let frameId=0,onScreen=true;
-function wake(){if(!frameId&&running&&!dragging&&onScreen){last=0;frameId=requestAnimationFrame(frame);}}
-function frame(now){frameId=0;if(!running||dragging||!onScreen)return;frameId=requestAnimationFrame(frame);if(last)advance(Math.min(.05,(now-last)/1000)*Number($('speed').value));last=now;}
+function wake(){if(!frameId&&running&&dragId===null&&onScreen){last=0;frameId=requestAnimationFrame(frame);}}
+function frame(now){frameId=0;if(!running||dragId!==null||!onScreen)return;frameId=requestAnimationFrame(frame);if(last)advance(Math.min(.05,(now-last)/1000)*Number($('speed').value));last=now;}
 document.addEventListener('visibilitychange',()=>{last=0;});
 if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;wake();}).observe(document.querySelector('.spring-workspace'));
 task();amp();configure();

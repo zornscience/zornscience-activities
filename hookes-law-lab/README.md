@@ -8,7 +8,9 @@ Use the controls or drag the hanger. Keyboard: focus hanger, arrow keys displace
 
 Version 1.2.0. Shared branding and top controls adapted from Metals Lab.
 
-Version: 1.3.3
+Version: 1.3.4
+
+Dragging the hanger keeps control through a change of direction. Only the finger that grabbed it can release it. A canceled grab leaves the mass at rest at the last displacement with a fresh trace.
 
 Version 1.3.3 moves the axis titles under both graphs up a few pixels, so the bottoms of letters and parentheses, such as "Tiempo (s)" in Spanish, are no longer cut off.
 

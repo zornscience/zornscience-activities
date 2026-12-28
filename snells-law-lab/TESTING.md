@@ -1,5 +1,9 @@
 # Verification
-Version: 1.2.2
+Version: 1.2.3
+
+## Touch regression checks
+
+Run `npx playwright test tests/e2e/physics-touch.spec.js -g snells-law-lab` in Chromium. The tests use browser touch input in English and Mexican Spanish with a fixed seed. Check the outward and return strokes, a second finger moving and lifting, cancellation and a fresh grab. A swipe on the drawing away from the equipment must scroll. Compare the reading with the existing keyboard and tap controls.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
 - Unit tests check Snell’s law against a known air/glass result, optical reversibility, matched indices, normal incidence, Fresnel reflectance, the critical angle, total internal reflection, parallel slab exits, and finite paths across the available index and incidence ranges.
