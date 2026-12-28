@@ -1,6 +1,10 @@
 # Virtual Microscope and Cell Structure Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
+
+## Phone layout
+
+Run `npx playwright test tests/e2e/phone-trials.spec.js -g microscope-lab` in Chromium. Check 320 x 640, 360 x 640, 390 x 844 and 844 x 390 in English and Spanish. Run the worked example, predict, place a slide and focus the microscope. Check the recorded row.
 
 Run from the repository root: `node --test tests/unit/microscope-lab.test.js tests/unit/microscope-labcheck.test.js` and `npx playwright test tests/e2e/microscope-lab.spec.js tests/e2e/microscope-labcheck.spec.js`.
 

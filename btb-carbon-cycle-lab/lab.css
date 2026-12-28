@@ -125,3 +125,9 @@ html:has(.zsa-bt) {scroll-padding-bottom:100px;}
 @media(max-width:600px) {
   .zsa-bt-key {margin:0 16px 16px;}
 }
+
+/* Keep the flask, breath controls and color sentence clear of the footer. */
+.zsa-bt-steps:has(#zsa-bt-scene) .zsa-bt-nav {position:static;}
+.zsa-bt-steps #zsa-bt-scene svg {max-height:34vh;}
+.zsa-bt-steps #zsa-bt-scene + .zsa-bt-actions {margin:6px 0;}
+.zsa-bt-steps:has(#zsa-bt-scene) :is(.zsa-bt-readout, .zsa-bt-note) {margin:6px 0; line-height:1.35;}

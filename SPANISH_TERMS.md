@@ -3892,7 +3892,9 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | a factor of √2 | un factor de √2 | Question 4 explanation. |
 | harder to move | cuesta más mover | Question 5 feedback. |
 
-## BTB Carbon Cycle Lab (btb-carbon-cycle-lab/data.js)
+## BTB Carbon Cycle Lab (btb-carbon-cycle-lab 1.0.4)
+
+Strings in `btb-carbon-cycle-lab/data.js`.
 
 Sources compared: Mexican secondary and preparatoria Biology and chemistry textbooks, SEP and UNAM Biology materials, Khan Academy Spanish, and university lab glossaries. Most agree on "azul de bromotimol", with "AZB" less common but used in lab guides; the page spells the name out in the title and intro and uses AZB afterward.
 
@@ -4600,7 +4602,7 @@ Source check (December 3, 2026): the UTM (Universidad Tecnológica de la Mixteca
 | Known gases / Identify the unknowns / Energy of a line / Explain it (part names) | Gases conocidos / Identifica los desconocidos / Energía de una línea / Explícalo | Plain wording | |
 | Emission spectra (landing page topic) | Espectros de emisión | Live lesson title | |
 
-## Biomolecules Food Testing Lab (biomolecules-lab 1.0.0)
+## Biomolecules Food Testing Lab (biomolecules-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in biomolecules-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 5 lesson terms used as listed: carbohidratos, azúcares simples, glucosa, almidón, lípidos, grasa, proteínas, clara de huevo, aceite vegetal, tubo de ensayo, gradilla, lentes de seguridad, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Monómeros y polímeros, Carbohidratos, Lípidos, Proteínas) and the unit name Moléculas de la vida are from the live Spanish pages. Color words are masculine, since they describe el color (azul, rojo ladrillo, café amarillento). The table below is in the Style Kit glossary too.
 
@@ -4664,7 +4666,7 @@ Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisi
 | sensor on / off | receptor encendido / apagado | Plain wording | |
 | Body dashboard | Panel del cuerpo | Plain wording | limited check |
 
-## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.0)
+## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in microscope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: célula, núcleo, organelo, pared celular, membrana celular, cloroplasto, mitocondria, aparato de Golgi, lisosoma, retículo endoplasmático rugoso (RE rugoso), vesícula, procariota, eucariota, aumento (the lessons' fórmula de aumento), micrómetro (µm), ATP, lugol, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Teoría celular, Células procariotas y eucariotas, Organelos) are from the live Spanish pages. Spanish numbers have no thousands comma (4500 µm). The table below is in the Style Kit glossary too.
 
@@ -5199,7 +5201,7 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
-## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.3)
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.4)
 
 Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
 

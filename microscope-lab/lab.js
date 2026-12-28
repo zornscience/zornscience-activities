@@ -399,13 +399,63 @@
     svg("text", {x: 505, y: 60, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("Energy (ATP)"));
     svg("text", {x: 505, y: 86, class: "zsa-vm-svgtext", "aria-hidden": "true"}, pic, r && i < done[n] ? t(ATP[r.atp]) : t("Not run yet"));
   }
+  // On phones keep one copy of the apparatus, next to the current
+  // trial or its result. The full results table follows the task card.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    if (phone.matches !== (task.nextElementSibling === bench)) {
+      if (bench.contains(document.activeElement)) {
+        if (phone.matches) bench.before(task); else bench.after(task);
+      } else if (phone.matches) task.after(bench); else task.before(bench);
+    }
+    if (!phone.matches) {
+      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
+      return;
+    }
+    const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
+    const result = task.querySelector(".zsa-vm-observe") || task.querySelector(".zsa-vm-example-box");
+    const anchor = action ? action.parentElement : result;
+    if (anchor) anchor.before(sceneBox);
+    return result;
+  }
+  function showTrial() {
+    if (!phone.matches || !sceneBox) return;
+    const active = document.activeElement;
+    if (!["example", "run", "focus"].includes(active.dataset.zsaKey) &&
+        !active.matches(".zsa-vm-example-box, .zsa-vm-observe")) return;
+    const scene = sceneBox.getBoundingClientRect();
+    const top = scene.top - 8;
+    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    if (bottom - top > innerHeight) {
+      active.scrollIntoView({block: "nearest", behavior: "instant"});
+      return;
+    }
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => {
+    const active = document.activeElement;
+    placeScene();
+    if (sceneBox.contains(active)) active.focus();
+    showTrial();
+  });
+  matchMedia("(orientation: landscape)").addEventListener("change", showTrial);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showTrial();
+  });
+
   function drawBench(key) {
+    if (sceneBox) sceneBox.remove();
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
     el("h2", {class: "zsa-vm-benchtitle"}, bench, SCOPE(part) ? t("Microscope") : t("Cell model"));
     const box = el("div", {class: "zsa-vm-scenebox"}, bench);
+    sceneBox = box;
     if (SCOPE(part)) { drawScope(box, part); drawKnob(box, part); } else drawCell(box, part);
     resultsTable(bench, part);
     if (keep) focusKey(keep);
@@ -456,7 +506,15 @@
     el("p", {class: "zsa-vm-eyebrow"}, task, t("Part {n} of 4", {n: part}));
     el("h2", {id: "zsa-vm-task-title", tabindex: "-1"}, task, t(PARTS[part]));
     stepPart(task, part);
-    if (inside && keep) focusKey(keep);
+    const result = placeScene();
+    if (result && ["predict:up", "next"].includes(key)) {
+      result.tabIndex = -1;
+      result.focus({preventScroll:true});
+      showTrial();
+    } else if (inside && keep) {
+      focusKey(keep);
+      showTrial();
+    }
   }
   const HOW = {
     1: w("Put the onion skin slide under the microscope. Look at it at 40x, 100x and 400x. Count about how many onion cells fit across the bright circle, the field of view."),
@@ -599,7 +657,9 @@
   }
 
   // ---- Whole page ----
-  function drawAll(key) { drawBench(key === "focus" ? "focus" : null); drawTrack(); drawTask(key === "focus" ? null : key); drawData(); }
+  function drawAll(key) {
+    drawBench(); drawTrack(); drawTask(key); drawData();
+  }
   function render() { drawBar(); drawTerms(); drawTrack(); drawBench(); drawTask(); drawData(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
