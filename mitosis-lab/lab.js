@@ -13,7 +13,7 @@
   const $ = id => root.querySelector("#zsa-mt-" + id);
   const params = new URLSearchParams(location.search);
   const motion = matchMedia("(prefers-reduced-motion: reduce)"), wide = matchMedia("(min-width: 900px)");
-  const shortScreen = matchMedia("(max-height: 480px)");
+  const tourInFlow = () => getComputedStyle($("tour")).position === "static";
   const still = () => motion.matches;
   const STEPS = ["predict", "sample", "scope", "analyze", "check", "copy"];
   const PHASES = model.PHASES, LETTER = {interphase: "I", prophase: "P", metaphase: "M", anaphase: "A", telophase: "T"};
@@ -91,7 +91,7 @@
       // Line the new step up under the progress tracker, so the whole step starts in view.
       const title = $("screen-title");
       // With the tour in the page, the tracker can be more than a screen above the heading.
-      if (shortScreen.matches && title) { title.focus(); return; }
+      if (tourInFlow() && title) { title.focus(); return; }
       if (title) title.focus({preventScroll: true});
       const top = $("bar").getBoundingClientRect().top + window.scrollY - 8;
       window.scrollTo({top, behavior: still() ? "auto" : "smooth"});
@@ -1095,7 +1095,7 @@
     const target = tourTarget(i);
     target.classList.add("zsa-mt-tour-target");
     panel.classList.toggle("is-low", i === 2);
-    if (!shortScreen.matches) {
+    if (!tourInFlow()) {
       const box = target.getBoundingClientRect();
       if (box.top < 0 || box.bottom > innerHeight) target.scrollIntoView({block: "center", behavior: still() ? "auto" : "smooth"});
     } else if (panel.contains(document.activeElement)) {
@@ -1118,9 +1118,9 @@
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
     if (tourStep >= 0 && !document.querySelector("dialog[open]")) {
-      const inTour = $("tour").contains(document.activeElement);
+      const inTour = $("tour").contains(document.activeElement) && tourInFlow();
       showTour(-1);
-      if (shortScreen.matches && inTour) $("screen-title").focus();
+      if (inTour) $("screen-title").focus();
       return;
     }
     if (scope && scope.inspector.classList.contains("is-open")) { event.preventDefault(); closeSheet(true); }

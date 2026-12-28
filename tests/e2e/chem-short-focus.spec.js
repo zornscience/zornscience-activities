@@ -57,3 +57,32 @@ for (const [width, height] of [[320, 192], [844, 390]]) for (const lang of ["en"
     });
   }
 }
+
+for (const lang of ["en", "es"]) {
+  test("initial-rates-lab keeps controls clear of the flask at 360x640 " + lang, async ({page}) => {
+    await page.setViewportSize({width:360, height:640});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.goto("/initial-rates-lab/?seed=7&lang=" + lang);
+    const required = ["part:1", "part:2", "check-fits", "fits:law1"];
+    await walk(page, "Tab", required);
+    await walk(page, "Shift+Tab", required);
+  });
+
+  test("isotope-lab keeps each mass and unit inside its bin at 320 px " + lang, async ({page}) => {
+    await page.setViewportSize({width:320, height:640});
+    await page.goto("/isotope-lab/?seed=7&lang=" + lang);
+    await page.evaluate(() => document.fonts.ready);
+    const masses = page.locator(".zsa-iso-binbtn .zsa-iso-binmass");
+    await expect(masses).toHaveCount(3);
+    // Measure the actual lines of text, since a span can fit while its text overflows.
+    const overflow = await masses.evaluateAll(nodes => nodes.filter(node => {
+      const box = node.closest("button").getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const lines = Array.from(range.getClientRects());
+      return !lines.length || lines.some(r => r.left < box.left || r.right > box.right ||
+        r.top < box.top || r.bottom > box.bottom);
+    }).map(node => node.textContent));
+    expect(overflow).toEqual([]);
+  });
+}

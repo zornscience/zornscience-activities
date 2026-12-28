@@ -1,6 +1,8 @@
 # Isotope Sorting Lab
 
-Version: 1.1.1
+Version: 1.1.2
+
+On narrow screens the unit can wrap below the mass inside each bin button.
 
 Chemistry Unit 1 virtual lab for Average Atomic Mass: "Why isn't atomic mass a whole number?" (NGSS HS-PS1-1, HS-PS1-8). It fills the isotope gap in the Unit 1 labs: the classic bean, coin or penny isotope lab, done with atoms. Each sample is about 100 atoms of a made-up element with three isotopes, so students cannot look up the answer. Students weigh each atom on a balance, sort it into the matching isotope bin, count the bins, calculate percent abundance, build the weighted average step by step, compare with the true value and with bigger samples, and answer four reflection questions. English and Mexican Spanish. With `?check=1`, a five-question Lab check gives a completion code (ISLC). No login, no storage and no network calls. Plain HTML, CSS and classic deferred scripts in strict IIFEs, with no runtime dependencies. Licensed CC BY-NC-SA 4.0.
 
