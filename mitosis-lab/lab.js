@@ -13,6 +13,7 @@
   const $ = id => root.querySelector("#zsa-mt-" + id);
   const params = new URLSearchParams(location.search);
   const motion = matchMedia("(prefers-reduced-motion: reduce)"), wide = matchMedia("(min-width: 900px)");
+  const shortScreen = matchMedia("(max-height: 480px)");
   const still = () => motion.matches;
   const STEPS = ["predict", "sample", "scope", "analyze", "check", "copy"];
   const PHASES = model.PHASES, LETTER = {interphase: "I", prophase: "P", metaphase: "M", anaphase: "A", telophase: "T"};
@@ -89,6 +90,8 @@
     if (moveFocus) {
       // Line the new step up under the progress tracker, so the whole step starts in view.
       const title = $("screen-title");
+      // With the tour in the page, the tracker can be more than a screen above the heading.
+      if (shortScreen.matches && title) { title.focus(); return; }
       if (title) title.focus({preventScroll: true});
       const top = $("bar").getBoundingClientRect().top + window.scrollY - 8;
       window.scrollTo({top, behavior: still() ? "auto" : "smooth"});
@@ -1091,9 +1094,14 @@
     $("tour-next").textContent = t(i === TOUR.length - 1 ? "tour.done" : "tour.next");
     const target = tourTarget(i);
     target.classList.add("zsa-mt-tour-target");
-    const box = target.getBoundingClientRect();
-    if (box.top < 0 || box.bottom > innerHeight) target.scrollIntoView({block: "center", behavior: still() ? "auto" : "smooth"});
     panel.classList.toggle("is-low", i === 2);
+    if (!shortScreen.matches) {
+      const box = target.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) target.scrollIntoView({block: "center", behavior: still() ? "auto" : "smooth"});
+    } else if (panel.contains(document.activeElement)) {
+      // A longer tip can move the focused button. Keep it in view instead of scrolling to the highlight.
+      document.activeElement.scrollIntoView({block: "nearest"});
+    }
   }
   $("tour-next").addEventListener("click", () => { const last = tourStep === TOUR.length - 1; showTour(tourStep + 1); if (last) $("screen-title").focus(); else $("tour-next").focus(); });
   $("tour-skip").addEventListener("click", () => { showTour(-1); $("screen-title").focus(); });
@@ -1109,7 +1117,12 @@
   $("prev").addEventListener("click", () => show(Math.max(0, state.step - 1), true));
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    if (tourStep >= 0 && !document.querySelector("dialog[open]")) { showTour(-1); return; }
+    if (tourStep >= 0 && !document.querySelector("dialog[open]")) {
+      const inTour = $("tour").contains(document.activeElement);
+      showTour(-1);
+      if (shortScreen.matches && inTour) $("screen-title").focus();
+      return;
+    }
     if (scope && scope.inspector.classList.contains("is-open")) { event.preventDefault(); closeSheet(true); }
   });
   wide.addEventListener("change", () => { if (scope) closeSheet(false); });

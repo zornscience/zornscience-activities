@@ -445,6 +445,12 @@ html:has(.zsa-mt) {scroll-padding-bottom: var(--zsa-mt-room, 104px);}
   .zsa-mt-hint {order: -1; flex: 1 0 100%;}
   .zsa-mt .zsa-mt-next {margin-left: auto;}
 }
+/* When the tour and action bar would use up the viewport, scroll both with the page. */
+@media (max-height: 480px) {
+  .zsa-mt-tour, .zsa-mt-action {position: static;}
+  html:has(.zsa-mt) {scroll-padding-block: 8px;}
+}
+
 @media (prefers-reduced-motion: reduce) {
   .zsa-mt-growth .zsa-mt-grow, .zsa-mt-growth .zsa-mt-shift {transform: none;}
 }

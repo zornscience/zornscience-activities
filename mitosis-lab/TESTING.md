@@ -1,6 +1,6 @@
 # Mitosis Detective testing
 
-Version: 1.1.2
+Version: 1.1.3
 
 Run from the repository root:
 
@@ -12,6 +12,13 @@ node tools/build-about.js --check
 node tools/build-seo.js --check
 npm test
 ```
+
+## Keyboard focus on short screens
+
+Run `npx playwright test tests/e2e/mitosis-tour-focus.spec.js` in Chromium.
+At 320 x 192 and 844 x 390 in English and Spanish, use Tab and Shift+Tab.
+Each focused control must fit in the viewport and be unobstructed at its center and near all four edges.
+Check the guide, Start over, both tour buttons, the prediction and Next. Advance through all four tips with Enter and check focus after the tour closes. Also advance a step with the tour open and press Escape from a tip. Check that the focused heading is visible after both actions. Repeat the keyboard walk with `?tour=0`.
 
 ## Unit tests (`tests/unit/mitosis-lab.test.js`, Node only)
 
