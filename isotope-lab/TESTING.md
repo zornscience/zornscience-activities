@@ -1,6 +1,8 @@
 # Validation
 
-Version: 1.1.1
+Version: 1.1.2
+
+At 320 x 640 inspect every mass and unit, including the third bin. The full text must be inside its button.
 
 Run `npm ci`, `npm run test:unit` and the browser specs below. There is no build step. After any change to the About or SEO registration, run `node tools/build-about.js` and `node tools/build-seo.js`; both `--check` modes must pass.
 

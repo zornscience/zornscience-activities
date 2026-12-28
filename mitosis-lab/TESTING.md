@@ -1,6 +1,8 @@
 # Mitosis Detective testing
 
-Version: 1.1.3
+Version: 1.1.4
+
+Also check 360 x 640 with the tour open. Walk forward and backward, advance each tip, move to the next screen and dismiss the tour with Escape.
 
 Run from the repository root:
 

@@ -1,6 +1,8 @@
 # Initial Rates Lab
 
-Version: 1.1.4
+Version: 1.1.5
+
+The flask scrolls with the page while keyboard focus is visible. It stays available as a drop target during a drag.
 
 Version 1.1.4. On screens up to 480 CSS pixels tall, the flask scrolls with the page so it cannot cover either case button or the rate law choices. Dragging Run still brings the flask into reach.
 
