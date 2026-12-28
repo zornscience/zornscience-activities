@@ -1,6 +1,10 @@
 # Biomolecules Food Testing Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
+
+## Phone layout
+
+Run `npx playwright test tests/e2e/phone-trials.spec.js -g biomolecules-lab` in Chromium. Check 320 x 640, 360 x 640, 390 x 844 and 844 x 390 in English and Spanish. Run the worked example, make a prediction, run another test and check the latest observation.
 
 Run from the repository root: `node --test tests/unit/biomolecules-lab.test.js tests/unit/biomolecules-labcheck.test.js` and `npx playwright test tests/e2e/biomolecules-lab.spec.js tests/e2e/biomolecules-labcheck.spec.js`.
 

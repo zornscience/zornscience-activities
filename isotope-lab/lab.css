@@ -119,6 +119,8 @@ body:has(.zsa-iso) {background:#eef2f7;}
 .zsa-iso-binbtn:hover {background:#f1f6fc;}
 .zsa-iso-binname {font-size:18px; font-weight:700;}
 .zsa-iso-binmass {font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+/* Let the unit use a second line if the mass and unit cannot fit together. */
+.zsa-iso-binbtn .zsa-iso-binmass {white-space:normal; max-width:100%;}
 .zsa-iso-binput {font-size:13px; color:#475569;}
 .zsa-iso-dots {display:flex; flex-direction:column; gap:3px; min-height:24px; padding:4px; border-radius:8px; background:#eef4fb;}
 /* Rows of 10 with a gap after 5, like a ten frame. */

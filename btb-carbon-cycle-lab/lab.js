@@ -330,6 +330,20 @@
     }
     startRound(questions.map((_, i) => i));
   }
+  // Bring the same flask into step 1. Later steps share the original bench.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:900px) and (max-height:500px)");
+  function placeFlask() {
+    if (phone.matches && state.step === 0) nodes.blow.parentElement.before($("scene"));
+    else $("status").before($("scene"));
+  }
+  function showFlask() {
+    if (!phone.matches || state.step !== 0) return;
+    const top = $("scene").getBoundingClientRect().top - 8;
+    const bottom = nodes.flaskNote.getBoundingClientRect().bottom + 8;
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
   function updateFlask(speak) {
     const id = startColorId(), n = state.breaths;
     nodes.breaths.textContent = t("Breaths: {n}", {n});
@@ -338,7 +352,7 @@
     nodes.blow.disabled = n >= model.MAX_BREATHS;
     paintScene();
     refreshNav();
-    if (speak) announce(t(notes[id]));
+    if (speak) { showFlask(); announce(t(notes[id])); }
   }
   function startTrial() {
     if (state.prediction.some(p => !p)) {
@@ -438,6 +452,7 @@
     $("step-count").textContent = t("Step {n} of 5", {n: state.step + 1});
     $("progress").value = state.step + 1;
     nodes.benchKey.hidden = state.step === 2;
+    placeFlask();
     if (state.step === 3 && state.result) setHour(state.hour);
     if (state.step !== 3) stopPlay();
     paintScene();
@@ -453,6 +468,14 @@
     buildScene();
     nodes.benchKey = buildKey($("scene").parentNode);
     buildPanels();
+    const restoreFlask = () => {
+      if (nodes.blow.parentElement.contains(document.activeElement)) showFlask();
+    };
+    phone.addEventListener("change", () => { placeFlask(); restoreFlask(); });
+    matchMedia("(orientation: landscape)").addEventListener("change", restoreFlask);
+    nodes.blow.parentElement.addEventListener("focusin", e => {
+      if (e.target.matches(":focus-visible")) showFlask();
+    });
     $("prev").addEventListener("click", () => goTo(state.step - 1, true));
     $("next").addEventListener("click", () => goTo(state.step + 1, true));
     $("reset").addEventListener("click", () => { location.reload(); });

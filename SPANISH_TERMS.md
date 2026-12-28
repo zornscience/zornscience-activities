@@ -3658,7 +3658,7 @@ Mexican Spanish, tú, decimal points unchanged. Previously approved equivalents 
 | sand dollar | dólar de arena | needs review |
 | sampling plot | parcela de muestreo | needs review |
 
-## Mitosis Detective (mitosis-lab 1.1.0)
+## Mitosis Detective (mitosis-lab 1.1.4)
 
 Mexican Spanish, tú, decimal points unchanged. Published December 5, 2026 (mitosis-lab 1.1.0): `FLAGS.spanishToggle` is on. The strings were checked against the Style Kit and Mexican sources (UNAM CCH mitosis practice and guides on the apical meristem of onion root, cofia, placa celular and the five phases; Universidad de Granada and UNAM biology notes). No wording changed. No native speaker has read them.
 
@@ -3892,7 +3892,9 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | a factor of √2 | un factor de √2 | Question 4 explanation. |
 | harder to move | cuesta más mover | Question 5 feedback. |
 
-## BTB Carbon Cycle Lab (btb-carbon-cycle-lab/data.js)
+## BTB Carbon Cycle Lab (btb-carbon-cycle-lab 1.0.4)
+
+Strings in `btb-carbon-cycle-lab/data.js`.
 
 Sources compared: Mexican secondary and preparatoria Biology and chemistry textbooks, SEP and UNAM Biology materials, Khan Academy Spanish, and university lab glossaries. Most agree on "azul de bromotimol", with "AZB" less common but used in lab guides; the page spells the name out in the title and intro and uses AZB afterward.
 
@@ -4127,7 +4129,7 @@ Source check (November 29, 2026): the live Spanish lessons 9.5 Transcripción, 9
 | Mutate (progress track) | Mutar | Plain wording, matches Transcribir and Traducir | |
 | DNA and Gene Expression (landing page topic) | ADN y expresión génica | Style Kit Appendix A (Unit 9) | |
 
-## Isotope Sorting Lab (isotope-lab 1.0.0)
+## Isotope Sorting Lab (isotope-lab 1.1.2)
 
 Mexican Spanish, tú. All strings are in isotope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) match Pedigree Detective. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: isótopo, número de masa, masa atómica promedio, muestra, balanza, tabla periódica, cifras significativas, espectrómetro de masas, notación con guion (Zo-84). Terms from the live Spanish lesson Masa atómica promedio: abundancia porcentual, promedio ponderado, promedio simple, término, planteamiento (Style Kit "conversion setup").
 
@@ -4600,7 +4602,7 @@ Source check (December 3, 2026): the UTM (Universidad Tecnológica de la Mixteca
 | Known gases / Identify the unknowns / Energy of a line / Explain it (part names) | Gases conocidos / Identifica los desconocidos / Energía de una línea / Explícalo | Plain wording | |
 | Emission spectra (landing page topic) | Espectros de emisión | Live lesson title | |
 
-## Biomolecules Food Testing Lab (biomolecules-lab 1.0.0)
+## Biomolecules Food Testing Lab (biomolecules-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in biomolecules-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 5 lesson terms used as listed: carbohidratos, azúcares simples, glucosa, almidón, lípidos, grasa, proteínas, clara de huevo, aceite vegetal, tubo de ensayo, gradilla, lentes de seguridad, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Monómeros y polímeros, Carbohidratos, Lípidos, Proteínas) and the unit name Moléculas de la vida are from the live Spanish pages. Color words are masculine, since they describe el color (azul, rojo ladrillo, café amarillento). The table below is in the Style Kit glossary too.
 
@@ -4664,7 +4666,7 @@ Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisi
 | sensor on / off | receptor encendido / apagado | Plain wording | |
 | Body dashboard | Panel del cuerpo | Plain wording | limited check |
 
-## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.0)
+## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in microscope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: célula, núcleo, organelo, pared celular, membrana celular, cloroplasto, mitocondria, aparato de Golgi, lisosoma, retículo endoplasmático rugoso (RE rugoso), vesícula, procariota, eucariota, aumento (the lessons' fórmula de aumento), micrómetro (µm), ATP, lugol, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Teoría celular, Células procariotas y eucariotas, Organelos) are from the live Spanish pages. Spanish numbers have no thousands comma (4500 µm). The table below is in the Style Kit glossary too.
 
@@ -5119,7 +5121,7 @@ Source check (December 12, 2026): the live Spanish lesson Transporte pasivo (zor
 | solid arrow; dashed arrow; dashed circle | flecha continua; flecha discontinua; círculo discontinuo | Plain wording | |
 | Dynamic means moving. Equilibrium means balanced. | Dinámico quiere decir que hay movimiento. Equilibrio quiere decir que está balanceado. | Plain wording; balancear as in the live Chemistry pages (balanceo de ecuaciones) | limited check |
 
-## Initial Rates Lab (initial-rates-lab 1.1.4)
+## Initial Rates Lab (initial-rates-lab 1.1.5)
 
 Mexican Spanish, tú. All strings are in initial-rates-lab/data.js; the header strings, the share sentence and the shared lab kit strings (shared/zsa-labkit.js) match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: ley de velocidad, constante de velocidad, orden de reacción (orden cero, primer orden, segundo orden), orden global, velocidad inicial, velocidad de reacción (velocidad, not rapidez), ensayo, predicción, evidencia. The live Spanish lesson 5.2 Introducción a la ley de velocidad was read and its words come first: velocidad = k[A]^m[B]^n ("rate" inside a formula is velocidad), the table headings Ensayo and Velocidad inicial (M/s), se duplica, se triplica, la velocidad aumentó 4 veces, Segundo orden en A, Primer orden en B, de tercer orden global, orden cero, Despeja. Formulas, units (M, M/s, s⁻¹, M⁻¹ s⁻¹, M⁻² s⁻¹) and decimal points are unchanged. "Order" is the chemistry term throughout (el orden de reacción, masculine, as in the lesson), so the everyday meaning needs no note.
 
@@ -5199,7 +5201,7 @@ meadow | prado | pradera | hardy-weinberg-lab 1.0.2, population-sampling-lab 1.5
 reaction pathway | trayectoria de la reacción | camino de reacción | reaction-energy-lab 1.3.1
 flame test | prueba de llama | prueba de la llama | flame-test-lab 1.2.2, landing page, meta description
 
-## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.3)
+## Kinetics and Collision Theory Sandbox, surface area and gas pressure (kinetics-lab 1.3.4)
 
 Words follow the live lesson Factores que afectan la velocidad de reacción and the Style Kit glossary: área superficial, superficie, pedazos, émbolo, comprimir, presión, volumen, velocidad de reacción, rapidez for particles.
 

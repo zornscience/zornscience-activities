@@ -1,6 +1,8 @@
 # Biomolecules Food Testing Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+On phones the rack, paper or plate appears beside the current trial in reading order. Running a row moves focus to its observation, with the results table below the task.
 
 Biology virtual lab for Unit 5, Molecules of Life (lessons Monomers and Polymers, Carbohydrates, Lipids and Proteins). Students run the four classic food tests on known samples, then use the same tests to find the nutrients in three mystery foods and name each food. Built for grade 9 students who read below grade level and for English learners: every part starts with a worked example, every later row asks for a 1-tap prediction before Run unlocks, and a key terms bar glosses six words with their Spanish (or English).
 

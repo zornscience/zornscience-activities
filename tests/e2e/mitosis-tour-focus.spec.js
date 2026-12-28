@@ -29,7 +29,7 @@ async function walk(page, key, required) {
   expect(hidden, key).toEqual([]);
 }
 
-for (const [width, height] of [[320, 192], [844, 390]]) for (const lang of ["en", "es"]) {
+for (const [width, height] of [[320, 192], [844, 390], [360, 640]]) for (const lang of ["en", "es"]) {
   test("mitosis tour keeps focus visible at " + width + "x" + height + " " + lang, async ({page}) => {
     await page.setViewportSize({width, height});
     await page.emulateMedia({reducedMotion: "reduce"});

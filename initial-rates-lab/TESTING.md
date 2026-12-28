@@ -1,6 +1,8 @@
 # Initial Rates Lab: testing
 
-Version: 1.1.4
+Version: 1.1.5
+
+Also check 360 x 640. Shift+Tab through the rate laws, the summaries and the two case buttons. The flask must leave the focused control clear.
 
 Run from the repository root: `node --test tests/unit/initial-rates-lab.test.js` and `npx playwright test tests/e2e/initial-rates-lab.spec.js`. The shared browser tests in `tests/e2e/labs-a11y.spec.js` and `tests/e2e/i18n.spec.js` include the lab too.
 

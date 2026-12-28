@@ -1,5 +1,7 @@
 # Kinetics and Collision Theory Sandbox
-Version: 1.3.3
+Version: 1.3.4
+
+On phones the particle box, key and playback buttons follow Temperature. The same canvas is observed while visible, even when the graph is outside the viewport.
 
 Version 1.3.3: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
