@@ -1,6 +1,8 @@
 # Virtual Flame Test Lab
 
-Version: 1.2.3
+Version: 1.2.4
+
+Version 1.2.4 uses the system palette in forced colors for the burner, hose, flame, wire loop and bottles. The chamber caption can wrap above the drawing. A selected bottle has a double border. Testing an unknown does not lift a matching symbol in forced colors. After a test the drawing uses the translated flame observation as its accessible description. Clear flame and New investigation remove the description. The usual colors and artwork are unchanged.
 
 Version 1.2.3 lets you drag a bottle into the flame (a short press-and-hold on touch screens). The chamber glows when a bottle is over it, sparks burst in the sample's color, and a row of color chips under the flame fills in as you test each salt. Tapping still works. Salts, flame colors, the Lab check and its codes are unchanged.
 

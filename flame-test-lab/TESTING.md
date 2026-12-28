@@ -1,6 +1,12 @@
 # Verification
 
-Version: 1.2.3
+Version: 1.2.4
+
+## Forced colors and sample observations
+
+Run `npx playwright test tests/e2e/flame-forced-colors.spec.js` in Chromium. The tests check the burner parts, flame and core, hose, bottles and caps in light and dark forced colors in English and Spanish. They test all eight salts as known samples and as unknowns using the lab setup hook. Only a tested sample supplies the chamber's color description. The live readout must use the existing observation and the unknown label must stay generic. Clear flame and New investigation must restore the ready state.
+
+Also inspect both palettes at phone and desktop sizes. Check the wire loop, bottle symbols, names, formulas, tested marks and swatches. Compare the ordinary view before and after testing a sample with the previous version.
 
 ## Lab check (1.2.0)
 
