@@ -1,5 +1,7 @@
 # Gas Laws Sandbox
-Version: 1.2.2
+Version: 1.2.3
+
+The temperature and volume captions use system colors and repaint on palette changes even when paused. The graph uses the same palette.
 
 Version 1.2.2 sends the ZornScience links in the header and the footer to the Spanish home page (zornscience.org/es/) when the lab is in Spanish. The lab itself is unchanged.
 

@@ -79,13 +79,13 @@
   // elements as [tag, attributes, text].
   function arrowParts(x, y, value, scale, color, label) {
     if (Math.abs(value) < 0.00001) {
-      return [["circle", {cx: x, cy: y, r: 3, fill: color}],
-        ["text", {x: x, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, label + " = 0"]];
+      return [["circle", {"data-vector": label, cx: x, cy: y, r: 3, fill: color}],
+        ["text", {"data-vector": label, x: x, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, label + " = 0"]];
     }
     var len = value * scale, end = x + len, dir = Math.sign(value);
-    return [["path", {d: "M" + x + " " + y + "H" + end, stroke: color, "stroke-width": 3}],
-      ["path", {d: "M" + (end - dir * 9) + " " + (y - 5) + "L" + end + " " + y + "L" + (end - dir * 9) + " " + (y + 5), fill: "none", stroke: color, "stroke-width": 3}],
-      ["text", {x: x + len / 2, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, label + " " + fmt(value)]];
+    return [["path", {"data-vector": label, d: "M" + x + " " + y + "H" + end, stroke: color, "stroke-width": 3}],
+      ["path", {"data-vector": label, d: "M" + (end - dir * 9) + " " + (y - 5) + "L" + end + " " + y + "L" + (end - dir * 9) + " " + (y + 5), fill: "none", stroke: color, "stroke-width": 3}],
+      ["text", {"data-vector": label, x: x + len / 2, y: y - 12, fill: color, "font-size": 12, "text-anchor": "middle"}, label + " " + fmt(value)]];
   }
 
   // A cart's drawing changes only with its mass and the bumpers, so it is built again only then (cartKey); each frame

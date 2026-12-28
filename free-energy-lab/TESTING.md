@@ -1,6 +1,10 @@
 # Free Energy Lab testing
 
-Version: 1.2.4
+Version: 1.2.5
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/scales-forced-colors.spec.js -g free-energy-lab`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. The thermometer and its 273 K and 373 K marks use the system palette. The phase and temperature remain available in the readout.
 
 ## Lab check (1.2.0)
 

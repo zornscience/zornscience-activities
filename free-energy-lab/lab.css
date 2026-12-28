@@ -515,3 +515,14 @@ body {
 .zsa-fe-knob{fill:#ffd27a;stroke:#0b1f2e;stroke-width:2;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,210,122,.8))}
 .zsa-fe-knob-on{fill:#3ddc97}
 .zsa-fe-grab{cursor:grab;touch-action:none}
+
+@media (forced-colors: active) {
+  #phase-chamber {forced-color-adjust:none; background:Canvas; color:CanvasText;}
+  #phase-chamber .zsa-fe-bench-small {fill:CanvasText; font-weight:600;}
+  #phase-chamber line, #phase-chamber rect[stroke] {stroke:CanvasText; stroke-width:3; stroke-opacity:1;}
+  #phase-chamber rect:not(.zsa-fe-grab) {fill:Canvas;}
+  #phase-chamber .thermometer-fill, #phase-chamber > circle:not(.zsa-fe-knob) {fill:CanvasText; stroke:CanvasText;}
+  #phase-chamber .zsa-fe-knob {fill:Canvas; stroke:CanvasText; stroke-width:3; filter:none;}
+  #phase-chamber g circle {fill:Canvas; stroke:CanvasText;}
+  #phase-chamber g circle[stroke] {fill:CanvasText;}
+}

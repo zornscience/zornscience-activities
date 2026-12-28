@@ -1,6 +1,10 @@
 # Verification
 
-Version: 1.2.1
+Version: 1.2.2
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/scales-forced-colors.spec.js -g collision-carts`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. In forced colors the arrows, zero dots and numbers use the system palette. Each vector has its own row so labels stay separate at the collision.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
 - `node --test tests/unit/collision-carts.test.js tests/unit/static.test.js`: 2,000 random collisions, exact event timing, versions, asset queries and markup.

@@ -1,5 +1,9 @@
 # Verification
-Version: 1.2.2
+Version: 1.2.3
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/scales-forced-colors.spec.js -g gas-laws`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. The temperature and volume captions use system colors and repaint on palette changes even when paused. The graph uses the same palette.
 
 `tests/unit/gas-laws.test.js` verifies all four laws, both control directions, 16,000 legal settings, fixed variables, range limits, invalid inputs, particle count, temperature-dependent motion and wall collisions. It loads `model.js` first, the PV = nRT model the lab and the Lab check share.
 

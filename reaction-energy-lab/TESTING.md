@@ -1,6 +1,10 @@
 # Reaction Energy Lab verification
 
-Version: 1.3.3
+Version: 1.3.4
+
+## Forced colors
+
+Run `npx playwright test tests/e2e/scales-forced-colors.spec.js -g reaction-energy-lab`. Check both light and dark palettes in English and Spanish at 360 and 1366 px, before and after running the activity. The energy axis, grid, arrows and pathway labels use system colors. The catalyst path stays dashed and the reaction stage is still described in words.
 
 ## Cooling curve mode and its Lab check (1.3.0)
 
