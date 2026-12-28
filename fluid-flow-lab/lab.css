@@ -68,7 +68,11 @@ body:has(.zsa-ff) {background:#edf3f8;}
 .zsa-ff .zsa-ff-togglebtn:hover:not(:disabled) {background:#eef5fd;}
 .zsa-ff .zsa-ff-togglebtn[aria-pressed="true"] {background:#38bdf8; border-color:#7dd3fc; color:#04203d; box-shadow:0 0 0 2px #0f1a2e, 0 0 0 4px #38bdf8;}
 .zsa-ff .zsa-ff-xbtn {border-style:dashed;}
-.zsa-ff-controls .zsa-btn--primary {background:#2563eb; border-color:#60a5fa;}
+.zsa-ff-controls .zsa-btn--primary,
+.zsa-ff-controls .zsa-btn--primary[aria-disabled="true"] {background:#2563eb; border-color:#60a5fa;}
+/* Keep the native disabled palette while a run button retains focus. */
+.zsa-ff .zsa-btn--primary[aria-disabled="true"] {color:white;}
+.zsa-ff .zsa-btn[aria-disabled="true"]:not(.zsa-btn--primary) {color:var(--zsa-navy); background:white; border-color:var(--zsa-navy);}
 .zsa-ff-graph .zsa-ff-togglebtn[aria-pressed="true"] {background:var(--ff-ink); border-color:var(--ff-ink); color:white; box-shadow:none;}
 
 /* Tables */

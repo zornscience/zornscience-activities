@@ -70,7 +70,11 @@ body:has(.zsa-hw) {background:#eef7f3;}
 .zsa-hw .zsa-hw-togglebtn {min-width:56px; background:white; color:var(--hw-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
 .zsa-hw .zsa-hw-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
 .zsa-hw .zsa-hw-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
-.zsa-hw-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-hw-controls .zsa-btn--primary,
+.zsa-hw-controls .zsa-btn--primary[aria-disabled="true"] {background:#0f766e; border-color:#5eead4;}
+/* Keep the native disabled palette while a run button retains focus. */
+.zsa-hw .zsa-btn--primary[aria-disabled="true"] {color:white;}
+.zsa-hw .zsa-btn[aria-disabled="true"]:not(.zsa-btn--primary) {color:var(--zsa-navy); background:white; border-color:var(--zsa-navy);}
 .zsa-hw-graph .zsa-hw-togglebtn[aria-pressed="true"] {background:var(--hw-ink); border-color:var(--hw-ink); color:white; box-shadow:none;}
 
 /* Slow motion toggle in the run bar */

@@ -69,7 +69,11 @@ body:has(.zsa-am) {background:#f3f0fa;}
 .zsa-am .zsa-am-togglebtn:hover:not(:disabled) {background:#f3eefc;}
 .zsa-am .zsa-am-togglebtn[aria-pressed="true"] {background:#a78bfa; border-color:#c4b5fd; color:#1e0b45; box-shadow:0 0 0 2px #170f30, 0 0 0 4px #a78bfa;}
 .zsa-am .zsa-am-xbtn {border-style:dashed;}
-.zsa-am-controls .zsa-btn--primary {background:#7c3aed; border-color:#a78bfa;}
+.zsa-am-controls .zsa-btn--primary,
+.zsa-am-controls .zsa-btn--primary[aria-disabled="true"] {background:#7c3aed; border-color:#a78bfa;}
+/* Keep the native disabled palette while a run button retains focus. */
+.zsa-am .zsa-btn--primary[aria-disabled="true"] {color:white;}
+.zsa-am .zsa-btn[aria-disabled="true"]:not(.zsa-btn--primary) {color:var(--zsa-navy); background:white; border-color:var(--zsa-navy);}
 .zsa-am-graph .zsa-am-togglebtn[aria-pressed="true"] {background:var(--am-ink); border-color:var(--am-ink); color:white; box-shadow:none;}
 
 /* Dragging the sliding mass on the balance */

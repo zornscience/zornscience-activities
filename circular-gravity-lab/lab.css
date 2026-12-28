@@ -71,7 +71,11 @@ body:has(.zsa-cg) {background:#f3f0fa;}
 .zsa-cg .zsa-cg-togglebtn:hover:not(:disabled) {background:#f3eefc;}
 .zsa-cg .zsa-cg-togglebtn[aria-pressed="true"] {background:#a78bfa; border-color:#c4b5fd; color:#1e0b45; box-shadow:0 0 0 2px #170f30, 0 0 0 4px #a78bfa;}
 .zsa-cg .zsa-cg-xbtn {border-style:dashed;}
-.zsa-cg-controls .zsa-btn--primary {background:#7c3aed; border-color:#a78bfa;}
+.zsa-cg-controls .zsa-btn--primary,
+.zsa-cg-controls .zsa-btn--primary[aria-disabled="true"] {background:#7c3aed; border-color:#a78bfa;}
+/* Keep the native disabled palette while a run button retains focus. */
+.zsa-cg .zsa-btn--primary[aria-disabled="true"] {color:white;}
+.zsa-cg .zsa-btn[aria-disabled="true"]:not(.zsa-btn--primary) {color:var(--zsa-navy); background:white; border-color:var(--zsa-navy);}
 .zsa-cg-graph .zsa-cg-togglebtn[aria-pressed="true"] {background:var(--cg-ink); border-color:var(--cg-ink); color:white; box-shadow:none;}
 
 /* Scene text: symbols under the energy bars, text on the light graph and chart panels */

@@ -25,6 +25,40 @@ const labs = {
   ]
 };
 
+// Compare with the native disabled button in the same row, including the
+// opacity applied to the whole button over its bench or task card.
+async function expectDisabledPaint(button) {
+  await expect(button).toHaveAttribute("aria-disabled", "true");
+  const {actual, native} = await button.evaluate(node => {
+    const rgb = value => value.match(/\d+/g).slice(0, 3).map(Number);
+    let parent = node.parentElement;
+    while (getComputedStyle(parent).backgroundColor === "rgba(0, 0, 0, 0)") parent = parent.parentElement;
+    const backdrop = rgb(getComputedStyle(parent).backgroundColor);
+    function paint(el) {
+      const {color, backgroundColor, border, opacity} = getComputedStyle(el);
+      function luminance(css) {
+        const linear = rgb(css).map((v, i) => {
+          const c = (v * opacity + backdrop[i] * (1 - opacity)) / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+      }
+      const a = luminance(color), b = luminance(backgroundColor);
+      return {color, backgroundColor, border, opacity, contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)};
+    }
+    const actual = paint(node);
+    const reference = node.cloneNode(false);
+    reference.removeAttribute("aria-disabled");
+    reference.disabled = true;
+    node.after(reference);
+    const native = paint(reference);
+    reference.remove();
+    return {actual, native};
+  });
+  expect(actual).toEqual({...native, contrast: expect.any(Number)});
+  expect(actual.contrast).toBeGreaterThanOrEqual(native.contrast);
+}
+
 async function finish(page, live, result) {
   // Advance the browser's animation clock until the result is announced.
   // No wall-clock sleeps, and no assumptions about the number of frames.
@@ -52,12 +86,17 @@ for (const [slug, actions] of Object.entries(labs)) {
         await expect(action).toBeFocused();
         if (motion !== "reduce") {
           await expect(action).toBeDisabled();
+          await expectDisabledPaint(action);
+          if (record) await expectDisabledPaint(key(name + "-task"));
           const original = await action.elementHandle();
           await page.keyboard.press("Enter");
           expect(await original.evaluate(node => node.isConnected)).toBe(true);
         }
         await finish(page, live, result);
         await expect(action).toBeFocused();
+        if (name === "count" || name === "countfield" || await action.isDisabled()) {
+          await expectDisabledPaint(action);
+        }
         await page.keyboard.press("Tab");
         if (name === "pollinate") await expect(key("founders")).toBeFocused();
         else await expect(page.locator('[id$="-bench"] [role="region"]:focus')).toHaveCount(1);
