@@ -143,20 +143,20 @@ test("cosmology: Spanish says mil millones for billion, keeps Runge-Kutta, Big B
   assert.match(all, /mil millones de años/);
   ["factor de escala", "energía oscura", "constante cosmológica", "tamaño de paso", "Runge-Kutta", "Big Bang", "Big Crunch", "ecuación de Friedmann", "parámetro de Hubble", "densidad de radiación", "densidad de materia"]
     .forEach((term) => assert.ok(all.toLowerCase().includes(term.toLowerCase()), term));
-  assert.match(fs.readFileSync(path.join(__dirname, "..", "..", "SPANISH_TERMS.md"), "utf8"), /## Cosmology Model \(cosmology-model 1\.0\.0\)/);
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "..", "SPANISH_TERMS.md"), "utf8"), /## Cosmology Model \(cosmology-model 1\.0\.1\)/);
 });
 
 test("cosmology: the page is wired like the other tools", () => {
   const html = read("index.html"), root = (f) => fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8");
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.equal((html.match(/\?v=1\.0\.0/g) || []).length >= 8, true);
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.equal((html.match(/\?v=1\.0\.1/g) || []).length >= 8, true);
   assert.match(html, /hreflang="es" href="https:\/\/activities\.zornscience\.org\/cosmology-model\/\?lang=es"/);
-  assert.match(read("README.md"), /^Version: 1\.0\.0$/m);
-  assert.match(read("TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.match(read("README.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(root("index.html"), /<a href="cosmology-model\/">Cosmology Model<\/a>/);
   assert.ok(Object.prototype.hasOwnProperty.call(require("../../tools/seo-pages.js"), "cosmology-model"));
   assert.ok(require("../../tools/about-data.js").activities.includes("cosmology-model"));
-  assert.match(root("README.md"), /cosmology-model\/ +Cosmology Model, v1\.0\.0/);
+  assert.match(root("README.md"), /cosmology-model\/ +Cosmology Model, v1\.0\.1/);
   assert.match(html, /id="zsa-cm-back"[^>]*hidden/);
 });
 

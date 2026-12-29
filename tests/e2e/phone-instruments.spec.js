@@ -72,5 +72,20 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await page.locator('[data-mode="temperature"]').tap();
       await large(page, ".baths button");
     });
+
+    test("cosmology-model starting points and plot" + size, async ({page}) => {
+      await open(page, "cosmology-model");
+      await large(page, "[data-preset]");
+      const note = page.locator("#zsa-cm-preset-note");
+      for (const preset of ["nolambda", "accepted"]) {
+        const selector = '[data-preset="' + preset + '"]';
+        const button = page.locator(selector), before = await note.textContent();
+        if (preset === "nolambda") await button.tap();
+        else await button.press("Enter");
+        await expect(button).toHaveAttribute("aria-pressed","true");
+        await expect(note).not.toHaveText(before);
+        await together(page, selector, "#zsa-cm-preset-note", "#zsa-cm-plot");
+      }
+    });
   }
 }

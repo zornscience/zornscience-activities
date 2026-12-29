@@ -1,6 +1,8 @@
 # Cosmology Model
 
-Version: 1.0.0
+Version: 1.0.1
+
+On phones the starting points and their result sit next to the same graph used by the time slider.
 
 Set the densities of radiation, matter and dark energy and solve the Friedmann equation for the scale factor of the universe with fourth-order Runge-Kutta. The page gives the age of the universe (the model runs backward from today until the scale factor reaches 0), the scale factor from the Big Bang into the future, and a comparison with the same universe without a cosmological constant. English and Mexican Spanish (`?lang=es`).
 

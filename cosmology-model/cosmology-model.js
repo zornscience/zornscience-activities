@@ -206,8 +206,8 @@
     curve(result, MAIN, null);
     function dot(tv, av, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(X(tv), Y(av), 5, 0, Math.PI * 2); ctx.fill(); }
     function label(text, px, py, align) { ctx.fillStyle = INK; ctx.textAlign = align; ctx.textBaseline = "middle"; ctx.fillText(text, px, py); }
-    dot(0, 1, MAIN); label(t("Today"), X(0) + 8, Y(1) - 12, "left");
-    if (result.past === "bigbang") { dot(-result.age, 0, MAIN); label(t("Big Bang"), X(-result.age) + 8, Y(0) - 12, "left"); }
+    dot(0, 1, MAIN); label(t("Today"), X(0) + 8, Y(1) + (phone.matches ? 14 : -12), "left");
+    if (result.past === "bigbang") { dot(-result.age, 0, MAIN); label(t("Big Bang"), X(-result.age) + (phone.matches ? 20 : 8), Y(0) - (phone.matches ? 10 : 12), "left"); }
     if (result.future === "turnaround") { dot(result.futureEnd, model.valueAt(result, result.futureEnd), MAIN); label(t("Stops growing"), X(result.futureEnd) - 8, Y(model.valueAt(result, result.futureEnd)) - 12, "right"); }
     // The moment chosen with the slider
     var at = model.valueAt(result, timeValue);
@@ -300,12 +300,34 @@
       update(true);
     });
   });
+  // Use one plot for both the starting points and the time slider.
+  var phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  var presets = presetRow.parentElement, plotBox = canvas.parentElement;
+  function placePresets() {
+    if (phone.matches) plotBox.before(presets);
+    else $("enter").querySelector(".zsa-cm-grid").before(presets);
+  }
+  phone.addEventListener("change", placePresets);
+  if (phone.matches) placePresets();
+  function showPreset(button) {
+    if (!phone.matches) return;
+    var graph = canvas.getBoundingClientRect(), action = button.getBoundingClientRect();
+    var top = Math.min(graph.top, action.top) - 8;
+    var bottom = Math.max(graph.bottom, $("preset-note").getBoundingClientRect().bottom) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top:top, behavior:"instant"});
+    }
+  }
+  presetRow.addEventListener("focusin", function (event) {
+    if (event.target.matches("button:focus-visible")) showPreset(event.target);
+  });
   presetRow.addEventListener("click", function (event) {
     var b = event.target.closest("[data-preset]");
     if (!b) return;
     var p = model.PRESETS[b.getAttribute("data-preset")];
     FIELDS.forEach(function (k) { setField(k, p[k]); showFieldError(k, null); });
     update(true);
+    showPreset(b);
   });
   hSelect.addEventListener("change", function () { stepSize = Number(hSelect.value); update(true); });
   futureSelect.addEventListener("change", function () { future = Number(futureSelect.value); update(true); });
