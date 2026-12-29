@@ -47,6 +47,27 @@
  function showParticles(host,values){host.replaceChildren();if(!['ab','xy'].includes(rxn)){p(host,'Particle view is available for A ⇌ B and X₂ + Y₂ ⇌ 2XY.');return;}var scale=bench.scale(),counts=values.map(function(v){var n=v/scale.value,whole=Math.round(n);return whole&&Math.abs(n-whole)<.01?whole:n;});p(host,'Each particle represents {unit}, the same scale as the vessel. Partial particles show fractional amounts.',{unit:scale.label});p(host,'Tiny particles have a minimum visible size; use the numbers for exact amounts.');var s=svg('svg',{viewBox:'0 0 600 '+(r.species.length*90+10),role:'img','aria-label':counts.map(function(n,i){return r.species[i]+': '+tick(n)+' '+t('particles');}).join('; ')});host.appendChild(s);
  r.species.forEach(function(name,i){s.appendChild(svg('text',{x:12,y:28+i*90},name+': '+tick(counts[i])));var count=counts[i];for(var n=0;n<Math.ceil(count);n++){var size=Math.min(1,count-n);s.appendChild(svg('circle',{cx:155+(n%18)*25,cy:23+i*90+Math.floor(n/18)*25,r:Math.max(1,11*Math.sqrt(size)),fill:colors[i]}));}});
  }
+ var phone=matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+ function placeRun(){
+  var run=$('run');
+  if(!run)return;
+  var actions=run.parentElement, layout=run.closest('.zsa-ek-layout');
+  var note=layout.querySelector('.zsa-ek-bench-note');
+  if(phone.matches){
+   layout.querySelector('.zsa-ek-bench-caption').after(actions);
+   layout.querySelector('.zsa-ek-bench-bottom').appendChild(note);
+  }else{
+   layout.firstElementChild.appendChild(actions);
+   layout.querySelector('.zsa-ek-bench-balance').appendChild(note);
+  }
+ }
+ phone.addEventListener('change',placeRun);
+ function showRun(){
+  if(!phone.matches)return;
+  var button=$('run').getBoundingClientRect(), panel=root.querySelector('.zsa-ek-bench');
+  var top=button.top-8, bottom=panel.querySelector('.zsa-ek-bench-status').getBoundingClientRect().bottom+8;
+  if(bottom-top<=innerHeight && (top<0 || bottom>innerHeight))window.scrollBy({top:top,behavior:'instant'});
+ }
  function explore(host,isQ){var panels=grid(host),left=panels[0],right=panels[1];title(left,isQ?'Set a mixture':'Your reaction');
  select(left,'Reaction',Object.keys(M.REACTIONS).map(function(id){return [id,equation(M.REACTIONS[id])];}),rxn,function(){stop();rxn=this.value;r=M.REACTIONS[rxn];k=r.k;c=r.initial.slice();temp=298.15;revealed=false;prediction='';rows=[];sync();render();},'reaction');
  p(left,equation(r),{},'zsa-ek-equation');
@@ -68,6 +89,9 @@
  if(!isQ)$('magnitude').hidden=!(view==='k'&&rxn==='ab');graph.hidden=!isQ&&view==='particles';particles.hidden=isQ||!(view==='particles'||view==='k'&&rxn==='ab');if(view==='particles')showParticles(particles,current.values);chart(graph,rows.length?rows:[current]);rates.replaceChildren();title(rates,'Forward and reverse rates');var max=Math.max(...current.rates,1e-30);current.rates.forEach(function(rate,i){p(rates,i===0?'Forward rate: {v}':'Reverse rate: {v}',{v:sf(rate)});var bar=svg('svg',{viewBox:'0 0 600 20',role:'img','aria-label':t(i===0?'Forward rate: {v}':'Reverse rate: {v}',{v:sf(rate)})});bar.appendChild(svg('rect',{x:0,y:0,width:600,height:18,fill:'#f1f5f9'}));bar.appendChild(svg('rect',{x:0,y:0,width:Math.max(1,600*rate/max),height:18,fill:i?'#7e22ce':'#1d4ed8'}));rates.appendChild(bar);});
  var source=rows.length?rows:[current],headers=[t('Time (steps)')].concat(r.species.map(function(name){return name+' ('+(r.kp?'atm':'M')+')';}),['Q',t('Forward rate'),t('Reverse rate')]);data(headers,source.map(function(point){return [String(point.time)].concat(point.values.map(function(v){return sf(v,3);}),[sf(point.q,3),sf(point.rates[0],3),sf(point.rates[1],3)]);}),equation(r),source.map(function(point){return [point.time].concat(point.values,[point.q,point.rates[0],point.rates[1]]);}));}
 
+ if(phone.matches)placeRun();
+ $('run').addEventListener('focus',function(event){if(event.target.matches(':focus-visible'))showRun();});
+ $('run').addEventListener('click',showRun);
  function run(){stop();if(M.solve(r,c,k).empty){say(t('No reaction extent is available. Add the missing species.'));return;}var all=M.trajectory(r,c,k),i=0;rows=[];if(matchMedia('(prefers-reduced-motion: reduce)').matches){rows=all;refresh();say(t('Equilibrium reached.'));return;}timer=setInterval(function(){rows.push(all[i++]);refresh();if(i===all.length){stop();say(t('Equilibrium reached.'));}},45);}
  refresh();
  }

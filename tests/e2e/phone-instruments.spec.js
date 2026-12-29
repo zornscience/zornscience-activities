@@ -102,5 +102,24 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await act.press("Enter");
       await together(page, ".zsa-sy-scene", ".zsa-sy-meter", '[data-zsa-key="act"]');
     });
+
+    test("equilibrium-k-lab run, particles and balance" + size, async ({page}) => {
+      await open(page, "equilibrium-k-lab");
+      const run = page.locator("#run"), verdict = page.locator(".zsa-ek-bench-verdict");
+      await large(page, "#run, #reset");
+      for (const input of ["touch", "keyboard"]) {
+        if (input === "keyboard") await page.locator("#reset").press("Enter");
+        const before = await verdict.textContent();
+        if (input === "touch") await run.tap();
+        else await run.press("Enter");
+        await expect(verdict).not.toHaveText(before);
+        await expect(page.locator("#data-table tbody tr")).toHaveCount(81);
+        await together(page, "#run", "#bench-vessel", ".zsa-ek-bench-key", "#bench-balance", ".zsa-ek-bench-verdict", ".zsa-ek-bench-status");
+        await separate(page, "#bench-balance text:not(.zsa-ek-bench-mystery)");
+        await separate(page, "#graph text");
+        expect(await page.locator(".zsa-ek-bench-vessel").evaluate(n =>
+          getComputedStyle(n, "::after").position)).toBe("static");
+      }
+    });
   }
 }

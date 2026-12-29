@@ -45,3 +45,29 @@ body{margin:0;background:#fff}.zsa-ek{max-width:1200px}.zsa-ek-tabs,.zsa-ek-acti
 .zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){.zsa-ek-bench-vessel.zsa-dd-drop{animation:none}}
+
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+ .zsa-ek-layout:has(#run) {grid-template-columns:minmax(0,1fr);}
+ .zsa-ek-bench-top {gap:6px;padding:6px 8px;}
+ .zsa-ek-bench-caption {font-size:14px;letter-spacing:normal;}
+ .zsa-ek-bench-top .zsa-ek-actions {gap:6px;margin:0;}
+ .zsa-ek-bench-top .zsa-btn {min-height:44px;padding:6px 10px;}
+ .zsa-ek-bench-stage {display:grid;grid-template-columns:minmax(0,1fr);}
+ .zsa-ek-bench figure {padding:6px 8px;}
+ .zsa-ek-bench #bench-vessel {max-height:145px;}
+ .zsa-ek-bench-key {margin:4px 0;gap:2px 12px;font-size:14px;line-height:1.4;}
+ .zsa-ek-bench-vessel::after {position:static;display:table;margin:4px auto 0;}
+ .zsa-ek-bench #bench-balance {max-height:200px;}
+ .zsa-ek #bench-balance .zsa-ek-bench-title {font-size:18px;}
+ .zsa-ek #bench-balance .zsa-ek-bench-value {font-size:17px;}
+ .zsa-ek #bench-balance .zsa-ek-bench-side {font-size:16px;}
+ .zsa-ek-bench-verdict {margin:4px 0;line-height:1.35;}
+ .zsa-ek-bench-note {flex-basis:100%;line-height:1.35;}
+ .zsa-ek-bench-bottom {padding:6px 8px;gap:4px;line-height:1.4;}
+ .zsa-ek #graph svg text {font-size:15px;}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+ .zsa-ek-bench-stage {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+ .zsa-ek-bench #bench-balance {max-height:170px;}
+ .zsa-ek-bench #bench-vessel {max-height:150px;}
+}

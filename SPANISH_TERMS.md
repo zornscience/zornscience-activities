@@ -4210,7 +4210,7 @@ Shared Lab check labels word for word. pH readout = lectura de pH; formula unit 
 
 Shared Lab check labels word for word. Lab words: tramo (segment), q total, Calculadora de tramos, calor de fusión, condensación, Invertir / Multiplicador, reacción objetivo, reacción neta, enlaces rotos / formados, ΔH medido, alrededores, liberó / absorbió energía, joules. No new science terms.
 
-### Equilibrium Constant Lab check (equilibrium-k-lab 1.2.0)
+### Equilibrium Constant Lab check (equilibrium-k-lab 1.2.6)
 
 Shared Lab check labels word for word. Controls and readouts follow the lab (Perturbación de la mezcla, Especie, Agregar 0.050 M, Iniciar, Tabla de datos, Calentar +25 K, línea Equilibrio). Wording: readout = lectura; top of Q = numerador de Q; multiplier = factor; ratio = razón; takes in heat = absorbe calor. No new science terms.
 
