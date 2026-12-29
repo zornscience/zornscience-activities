@@ -5101,7 +5101,7 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
 
-## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.5.4)
+## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
 
