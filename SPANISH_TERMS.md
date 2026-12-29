@@ -4408,7 +4408,7 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
 
-## Metals Reactivity Lab (metals-reactivity-lab 1.0.6)
+## Metals Reactivity Lab (metals-reactivity-lab 1.0.7)
 
 Mexican Spanish, tú. All strings are in metals-reactivity-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: carga nuclear efectiva and its symbol Zeff (eff as a true subscript on the page; the Lab check writes the words out), electrones internos, electrones de valencia, electrones externos, nivel de energía, radio atómico, primera energía de ionización, ley de Coulomb, modelo de Bohr, grupo, periodo (no accent), fenolftaleína, ácido clorhídrico, hidróxido, vaso de precipitados, cronómetro, charola, lentes de seguridad, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson titles from the live Spanish pages: Tendencias periódicas (periodos), Tendencias periódicas (grupos). Metal names are lowercase with the article in sentences (el sodio) and capitalized in buttons and tables. The table below is in the Style Kit glossary too, since v1.83.
 

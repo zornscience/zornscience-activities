@@ -1,6 +1,8 @@
 # Metals Reactivity Lab: testing
 
-Version: 1.0.6
+Version: 1.0.7
+
+Run `npx playwright test tests/e2e/phone-observations.spec.js -g metals-reactivity-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Drop lithium into water. Check the screen label, stopwatch and result with the button and beaker in view, then replay with Enter.
 
 Run from the repository root: `node --test tests/unit/metals-reactivity-lab.test.js tests/unit/metals-reactivity-labcheck.test.js` and `npx playwright test tests/e2e/metals-reactivity-lab.spec.js tests/e2e/metals-reactivity-labcheck.spec.js`.
 

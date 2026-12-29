@@ -90,5 +90,16 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await expect(page.locator(".zsa-gd-observe")).toHaveCount(0);
       await together(page, ".zsa-gd-scene", "#zsa-gd-spectrum", '[data-zsa-key="power"]');
     });
+
+    test("metals-reactivity-lab reaction, stopwatch and result" + size, async ({page}) => {
+      await open(page, "metals-reactivity-lab");
+      await large(page, '[data-zsa-key="act"], .zsa-mr-toggle button');
+      await separate(page, ".zsa-mr-scene text");
+      await key(page,"act").tap();
+      await expect(key(page,"watch")).not.toHaveText("0.0");
+      await together(page, ".zsa-mr-scene", ".zsa-mr-display", '[data-zsa-key="act"]', ".zsa-mr-observetitle");
+      await key(page,"act").press("Enter");
+      await together(page, ".zsa-mr-scene", ".zsa-mr-display", '[data-zsa-key="act"]', ".zsa-mr-observetitle");
+    });
   }
 }
