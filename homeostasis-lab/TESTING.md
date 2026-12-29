@@ -1,6 +1,6 @@
 # Homeostasis Feedback Loop Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/homeostasis-lab.test.js tests/unit/homeostasis-labcheck.test.js` and `npx playwright test tests/e2e/homeostasis-lab.spec.js tests/e2e/homeostasis-labcheck.spec.js`.
 
@@ -36,3 +36,9 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 
 - Unit: the full suite (`npm run test:unit`) with the landing page counts updated, 1,323 tests, all passing; the 17 new tests pass.
 - Browser: the 20 new tests pass in Chromium; the About, activity header, lab accessibility, SEO, offline, i18n and accessibility specs (698 tests) pass with the new lab.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-drawings.spec.js -g homeostasis-lab` from the repository root. The tests use English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch actions.
+
+Run the example, Tab to a prediction, tap a choice and run the next trial. Check both graph keys together in part 4 at 320 px.

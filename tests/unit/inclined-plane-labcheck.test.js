@@ -189,3 +189,9 @@ test("every Inclined Plane lab check sentence has Mexican Spanish with the same 
   // The lab check reuses the shared terms already in the lab.
   ["Pause", "Block + added mass", "Explore the physics", "Felt on wood"].forEach(function (k) { assert.equal(typeof translations[k], "string", k); });
 });
+
+test("inclined plane phone layout version matches the page and glossary", function () {
+  var page = fs.readFileSync("inclined-plane/index.html", "utf8");
+  assert.match(page, /name="zsa-version" content="1\.2\.6"/);
+  assert.match(fs.readFileSync("SPANISH_TERMS.md", "utf8"), /\(inclined-plane 1\.2\.6\)/);
+});

@@ -1,6 +1,8 @@
 # Homeostasis Feedback Loop Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+On phones the graph sits beside the active trial or its result. Tab from the result goes to the next prediction. The feedback loop and results table follow the task.
 
 Biology virtual lab for Unit 6, Cells and Homeostasis (lessons Organ Systems and Stimulus and Response; NGSS HS-LS1-3). Students follow one volunteer through two negative feedback loops: blood sugar, with insulin and glucagon from the pancreas, and body temperature, with shivering and sweating turned on by the brain. Then they switch off each loop's sensor and watch homeostasis fail. Built for grade 9 students who read below grade level and for English learners: every part starts with a worked example, every later row asks for a 1-tap prediction before Run unlocks, and a key terms bar glosses six words with their Spanish (or English).
 

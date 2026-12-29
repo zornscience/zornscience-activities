@@ -150,3 +150,27 @@ body:has(.zsa-hm) {background:#eef2f5;}
 .zsa-hm-arrow {font-size:22px; line-height:1;}
 .zsa-hm-observe--surprise {border-left-color:var(--hm-amber); background:#fff7ed;}
 .zsa-hm .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+
+/* The active trial shares the phone viewport with its drawing. */
+.zsa-hm-taskcard .zsa-hm-scenebox {grid-template-columns:minmax(0,1fr); margin-top:10px;}
+.zsa-hm-taskcard .zsa-hm-scene {max-height:32vh;}
+.zsa-hm-taskcard :is(.zsa-hm-example-box, .zsa-hm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+  .zsa-hm-taskcard :is(.zsa-hm-example-box, .zsa-hm-observe) {font-size:16px; line-height:1.4;}
+}
+@media screen and (min-width:680px) and (max-width:979px) and (max-height:500px) {
+  .zsa-hm-taskcard {display:grid; grid-template-columns:45% minmax(0,1fr); column-gap:12px; align-items:center;}
+  .zsa-hm-taskcard > * {grid-column:1 / -1;}
+  .zsa-hm-taskcard .zsa-hm-scenebox {grid-column:1;}
+  .zsa-hm-taskcard .zsa-hm-scenebox + * {grid-column:2;}
+  .zsa-hm-taskcard .zsa-hm-scene {max-height:60vh;}
+}
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+  .zsa-hm-taskcard .zsa-hm-scenebox {padding:3px;}
+  .zsa-hm-taskcard .zsa-hm-svgkey {font-size:32px; transform:translate(-72px,8px);}
+  .zsa-hm-taskcard .zsa-hm-scene rect[stroke] {transform:translate(-72px,4px);}
+  .zsa-hm-taskcard .zsa-hm-scene line[stroke-dasharray] {transform:translate(-28px,4px);}
+  .zsa-hm-taskcard .zsa-hm-scene line + .zsa-hm-svgkey {transform:translate(-28px,8px);}
+  .zsa-hm-taskcard .zsa-hm-svgtick {font-size:20px;}
+  .zsa-hm-taskcard .zsa-hm-svgnum {font-size:19px;}
+}
