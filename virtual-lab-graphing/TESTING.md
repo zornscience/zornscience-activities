@@ -2,6 +2,8 @@
 
 Version: 1.2.11
 
+Run `npx playwright test tests/e2e/phone-bench-controls.spec.js --grep virtual-lab-graphing` for English and Spanish at 320x640, 360x640, 390x844 and 844x390. Load each example. Check the title, plot and result together and measure the remove buttons.
+
 Run `node --test tests/unit/virtual-lab-graphing.test.js tests/unit/static.test.js` and `npx playwright test tests/e2e/virtual-lab-graphing.spec.js`.
 
 Unit coverage: known noisy-data least-squares coefficients and R², negative/zero slope, constant y, identical x, scientific notation, tiny and large ranges, negative and single-valued axis scales, quoted CSV/TSV, malformed imports, input limits and CSV round trips, out-of-range numbers in the first row read as data (not labels), the separator taken from the first line with data, and import messages naming the source line after blank lines, a header or a quoted line break.

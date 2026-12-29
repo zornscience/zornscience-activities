@@ -153,6 +153,7 @@ document.querySelectorAll('#eq > .layout').forEach(layout => {
    reactor.after(readings);
    readings.append(metrics, rates);
   } else {
+   if (!readings.isConnected) return;
    reactor.append(metrics, rates);
    readings.remove();
   }

@@ -2,6 +2,8 @@
 
 Version: 1.5.4
 
+Run `npx playwright test tests/e2e/phone-bench-controls.spec.js --grep equilibrium-lab` for English and Spanish at 320x640, 360x640, 390x844 and 844x390. Add gas and then switch to ions and add a salt. Check each view with its state, the range targets and the two sets of scale labels.
+
 ## Ion system (1.5.0)
 
 - `node --test tests/unit/equilibrium-ions.test.js`: the start is at equilibrium; iron, thiocyanate and silver are conserved through every salt and temperature; the direction of each shift; KNO₃ changes nothing; Kc falls on heating; excess Ag⁺ uses up all the SCN⁻; amounts never go below zero; every sentence in `ions.js` has Spanish.

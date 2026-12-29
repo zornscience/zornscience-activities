@@ -6,6 +6,8 @@ The model uses tension T = mg, wave speed v = √(T/μ), harmonics fₙ = nv/(2L
 
 Version: 1.2.3
 
+On phones, the measurement controls sit next to the apparatus. The ruler thumbs have separate touch areas below the equipment even at the same reading. The view follows the selected cursor when students use the sliders or keys.
+
 Version 1.2.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Version 1.2.1 makes the vibrating string lighter on slower computers. Each frame used to read the drive amplitude once for each of the 401 points of the string and read all four setup controls again; it now uses the model saved when the setup last changed and reads the amplitude once per frame. The animation loop runs only while the oscillator is on, strobe lock is off and the workspace is on screen, so a lab at rest, locked or scrolled away asks for no frames; when the string comes back into view (or the oscillator starts) its first frame starts the clock, as after a hidden tab. The physics, drawing, readouts, wording and completion codes are unchanged.

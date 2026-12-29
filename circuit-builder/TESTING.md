@@ -3,6 +3,8 @@ Version: 1.2.2
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
 
+Run `npx playwright test tests/e2e/phone-bench-controls.spec.js --grep circuit-builder` for English and Spanish at 320x640, 360x640, 390x844 and 844x390. Pick Wire and check the board and probe labels. Place the wire through the spot list and check that the board and full-size controls stay in view.
+
 PASS means the check was run on version 1.0.0 as committed and passed. Browser checks use Playwright with Chromium.
 
 | Check | Status | Evidence |

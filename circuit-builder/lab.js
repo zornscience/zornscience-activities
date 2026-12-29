@@ -102,6 +102,10 @@
   function label(p, words, bad) {
     var e = M.ends(p), s = g.s, A = at(e.a), Bp = at(e.b), mx = (A.x + Bp.x) / 2, my = (A.y + Bp.y) / 2, off = reach(p, s) + 6, pt = M.coords(e.a);
     var cls = "zsa-cb-tag" + (bad ? " zsa-cb-tag-bad" : "");
+    // The two probe heads sit just above the line. Leave room for the tag between them on compact boards.
+    if (phone.matches && s < 55 && pt.r > 0 && e.dir === "h" && [meter.red, meter.black].some(function (point) {
+      return point === e.a || point === e.b;
+    })) off = Math.max(off, 24);
     if (e.dir === "h") return svg("text", {x: mx, y: pt.r === 0 ? my + off + 12 : my - off, "text-anchor": "middle", class: cls}, words);
     var busy = function (c) { return c < 0 || c >= M.COLS || !!M.partAt(parts, "v:" + M.point(c, pt.r)); };
     var left = pt.c === M.COLS - 1 || (busy(pt.c + 1) && !busy(pt.c - 1)), x = left ? mx - off : mx + off, lines = words.split(" · ");
@@ -457,6 +461,29 @@
       announce(t.id === "select" ? tx("Select and move: tap a part to select it, or drag it.") : t.id === "erase" ? tx("Erase: tap parts to remove them.") : tx("{part} picked. Tap a spot on the board to place it, or press Enter on a spot.", {part: t.label}));
     });
     if (isPart(t.id)) b.addEventListener("pointerdown", function (e) { startDrag(e, t.id, b); });
+  });
+  // Keep the original palette buttons, board and full-size spot picker together.
+  var phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  function placeTools() {
+    if (phone.matches) $("board").before($("tools"));
+    else $("tools-help").before($("tools"));
+  }
+  function revealBoard(event) {
+    if (!phone.matches || (event.type === "focusin" && !event.target.matches(":focus-visible"))) return;
+    var control = event.target.closest("button,select");
+    if (!control) return;
+    var board = $("board").getBoundingClientRect(), action = control.getBoundingClientRect();
+    var top = Math.min(board.top, action.top) - 6;
+    var bottom = Math.max(board.bottom, action.bottom) + 6;
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: bottom-top <= innerHeight ? top : action.top-6, behavior:"instant"});
+    }
+  }
+  phone.addEventListener("change", placeTools);
+  placeTools();
+  [$("tools"), $("spotlist")].forEach(function (group) {
+    group.addEventListener("focusin", revealBoard);
+    group.addEventListener("click", revealBoard);
   });
   function setTool(id) {
     tool = id;

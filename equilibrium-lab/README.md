@@ -2,6 +2,8 @@
 
 Version: 1.5.4
 
+On phones, the controls follow the vessel and state, with the detailed measurements and graph below. Both systems have taller sliders and larger graph labels.
+
 Version 1.5.3 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 
 Version 1.5.2 puts the lab on the dark glowing stage with the vessel first and the conditions in a compact panel under it. You can drag either end of the vessel to change its volume, and drag the add and remove buttons onto the vessel. The sliders and buttons still work, and the model, the questions and the Lab check are unchanged.
