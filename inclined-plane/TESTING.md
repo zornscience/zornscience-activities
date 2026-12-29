@@ -1,6 +1,6 @@
 # Verification
 
-Version: 1.2.5
+Version: 1.2.6
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
 - `node --test tests/unit/static.test.js tests/unit/i18n.test.js`: versions, asset queries, markup and language module.
@@ -17,3 +17,11 @@ Version: 1.2.5
 ## Spanish verification
 
 `tests/e2e/i18n.spec.js` opens the lab with `?lang=es`, checks text and accessible attributes for leftover English, and walks the states on a fake clock: at rest, the angle raised past the critical angle until the block slides, the end stop, Pause and Resume, each contact surface with its coefficients and critical angle, the force arrows and gravity components, the physics note, the Instructions dialog and the Share panel (share link and email with `?lang=es`), with full-sentence templates. English visible text, SVG text and accessible labels were compared with version 1.0.1 through the same states and are identical. The language toggle intentionally adds header controls. The Spanish layout was checked at 320 px and 390 px with no sideways scrolling and 44 px language toggles.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-drawings.spec.js -g inclined-plane` from the repository root. The tests use English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch actions.
+
+Change the angle by keyboard and by touch. Keep the angle value, block and explanation in view. Check the track label at 320 px and the 44 px target for Explore the physics.
+
+Pause the block and set 5, 20 and 45 degrees. Check all five force labels stay separate and inside the drawing in both languages.

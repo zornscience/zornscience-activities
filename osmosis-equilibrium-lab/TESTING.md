@@ -1,6 +1,6 @@
 # Osmosis at Equilibrium Lab: testing
 
-Version: 1.0.1
+Version: 1.0.2
 
 Run from the repository root: `node --test tests/unit/osmosis-equilibrium-lab.test.js` and `npx playwright test tests/e2e/osmosis-equilibrium-lab.spec.js`.
 
@@ -34,3 +34,9 @@ The shared specs (labs-a11y, i18n, about, activity headers) pick up this lab on 
 
 - `node --test tests/unit/osmosis-equilibrium-lab.test.js`: 10 of 10 pass. Whole unit suite: see the pull request.
 - The browser tests were written for GitHub Actions and were not run where the lab was built (no browser there). A Node script with a small fake DOM ran `lab.js` through the whole flow in both languages with no errors and no missing Spanish.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-drawings.spec.js -g osmosis-equilibrium-lab` from the repository root. The tests use English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch actions.
+
+Press Next window before and after making a prediction. Tap to advance, then show all windows. Check both drawings, the counts and the focused comparison heading.

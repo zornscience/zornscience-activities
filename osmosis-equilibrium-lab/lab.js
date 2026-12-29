@@ -231,6 +231,37 @@
   }
 
   // ---- The bench: solution picker, prediction, drawing, window controls, counter table and the comparison ----
+  // Keep the key and data table available below the active window on phones.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  function placeWindow() {
+    const bench = $("bench"), scene = bench.querySelector(".zsa-oe-scene");
+    const key = bench.querySelector(".zsa-oe-key"), table = bench.querySelector(".zsa-oe-tablewrap");
+    const compare = bench.querySelector(".zsa-oe-compare");
+    if (phone.matches) {
+      table.before(key);
+      if (compare) key.before(compare);
+    } else {
+      scene.append(key);
+      if (compare) table.after(compare);
+    }
+  }
+  function showWindow() {
+    const active = document.activeElement;
+    if (!phone.matches || !active.matches('[data-zsa-key="next-window"], [data-zsa-key="all-windows"], #zsa-oe-compare-title')) return;
+    const scene = $("bench").querySelector(".zsa-oe-figure").getBoundingClientRect();
+    const end = active.closest(".zsa-oe-row") || active;
+    const top = Math.min(scene.top, end.getBoundingClientRect().top) - 8;
+    const bottom = Math.max(scene.bottom, end.getBoundingClientRect().bottom, $("readout").getBoundingClientRect().bottom) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeWindow(); showWindow(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showWindow);
+  $("bench").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showWindow();
+  });
+
   function drawBench(focus) {
     const bench = $("bench");
     bench.replaceChildren();
@@ -279,6 +310,7 @@
     }
     counterTable(bench, id);
     if (done(id)) comparison(bench, id);
+    if (phone.matches) placeWindow();
     if (focus) focusKey(focus);
   }
   function readout(id) {
@@ -291,7 +323,7 @@
   // to the comparison with the prediction.
   function step(count) {
     const id = state.current;
-    if (!state.pred[id]) { announce(t("Make your prediction first.")); return; }
+    if (!state.pred[id]) { announce(t("Make your prediction first.")); showWindow(); return; }
     state.shown[id] = Math.min(model.WINDOWS, state.shown[id] + count);
     const finished = done(id);
     if (finished && allDone()) unlock(2);
@@ -299,6 +331,7 @@
     drawTask(); drawTrack();
     if (finished) { $("compare-title").focus(); announce(readout(id) + " " + compareText(id)); }
     else announce(readout(id));
+    showWindow();
   }
   function counterTable(parent, id) {
     const shown = state.shown[id];

@@ -1,6 +1,8 @@
 # Inclined Plane & Friction
 
-Version: 1.2.5
+Version: 1.2.6
+
+On portrait phones the existing ramp sits below its angle slider. On short landscape screens the controls sit beside it. The track label and explanation use larger type on phones.
 
 ## Lab check (1.2.0)
 

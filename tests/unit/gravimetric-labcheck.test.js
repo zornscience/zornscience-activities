@@ -23,6 +23,7 @@ function page(i18n) {
     if (!els[id]) {
       els[id] = {id: id, textContent: "", hidden: false, disabled: false, attrs: {}, on: {}, classList: classes(),
         setAttribute: function (k, v) { this.attrs[k] = String(v); }, getAttribute: function (k) { return this.attrs[k]; },
+        removeAttribute: function (k) { delete this.attrs[k]; },
         addEventListener: function (type, fn) { this.on[type] = fn; }};
     }
     return els[id];
@@ -32,6 +33,7 @@ function page(i18n) {
     dispatchEvent: function (e) { (listeners[e.type] || []).forEach(function (fn) { fn(e); }); }};
   if (i18n) root.addEventListener("zsa:request-i18n", function (e) { e.detail.receive(i18n); });
   var context = {document: {querySelector: function () { return root; }}, CustomEvent: function (type, options) { this.type = type; this.detail = options.detail; },
+    matchMedia: function () { return {matches: false, addEventListener: function () {}}; },
     setTimeout: function (fn, ms) { timers.push({fn: fn, ms: ms}); return timers.length; }, clearTimeout: function (n) { if (timers[n - 1]) timers[n - 1].fn = null; }};
   vm.createContext(context);
   vm.runInContext(modelSource, context);
@@ -43,12 +45,17 @@ function page(i18n) {
     // One press of the action button: click, then let its timer finish. Returns the balance display and the delay.
     press: function () {
       assert.equal(element("action").disabled, false, "the action button is ready");
+      assert.equal(element("action").getAttribute("aria-disabled"), undefined);
       var before = timers.length;
       element("action").on.click();
-      assert.equal(element("action").disabled, true, "the action button waits while the step runs");
+      assert.equal(element("action").getAttribute("aria-disabled"), "true", "the action button waits while the step runs");
+      assert.equal(element("action").disabled, false, "the button stays focusable");
       assert.equal(timers.length, before + 1);
+      element("action").on.click();
+      assert.equal(timers.length, before + 1, "a repeat press cannot start a second step");
       var t = timers[timers.length - 1];
       t.fn(); t.fn = null;
+      assert.equal(element("action").getAttribute("aria-disabled"), undefined);
       return {display: element("balance-display").textContent, ms: t.ms};
     },
     pending: function () { return timers.filter(function (t) { return t.fn; }).length; }
@@ -307,12 +314,12 @@ test("the GRLC entry and all 32 first-try patterns with Show me counts round-tri
 });
 
 test("the Lab check page wiring: assets, mount, version, unique ids and no inline script or dashes", function () {
-  assert.match(html, /<meta name="zsa-version" content="1\.2\.4">/);
-  assert.equal((html.match(/\?v=1\.2\.4/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.2.4");
+  assert.match(html, /<meta name="zsa-version" content="1\.2\.5">/);
+  assert.equal((html.match(/\?v=1\.2\.5/g) || []).length, (html.match(/\?v=/g) || []).length, "every ?v= is 1.2.5");
   ["model.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"].forEach(function (src) {
-    assert.ok(html.indexOf('<script src="' + src + '?v=1.2.4" defer></script>') >= 0, src);
+    assert.ok(html.indexOf('<script src="' + src + '?v=1.2.5" defer></script>') >= 0, src);
   });
-  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.4">') >= 0);
+  assert.ok(html.indexOf('<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.2.5">') >= 0);
   // After the workspace and before the model note.
   assert.match(html, /<\/aside><\/div>\n<div class="labcheck-mount" id="zsa-gv-check"><\/div>\n<details class="model-note">/);
   // model.js before lab.js; the adapter after the lab, the data and the codes it asks for.

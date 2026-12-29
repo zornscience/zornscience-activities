@@ -1,6 +1,8 @@
 # Osmosis at Equilibrium Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+On phones the membrane, whole cell and count stay with the window buttons. The diagram key and full data table follow the active window and comparison.
 
 Version 1.0.1: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

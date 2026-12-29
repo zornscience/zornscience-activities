@@ -3816,7 +3816,7 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | stuck carts / the carts stick | carritos pegados / los carritos se pegan | Questions 2, 4 and 5. |
 | plain average | promedio simple | Question 5 feedback. |
 
-## Inclined Plane & Friction lab check (inclined-plane 1.2.0)
+## Inclined Plane & Friction lab check (inclined-plane 1.2.6)
 
 The shared Lab check labels are the Gas lab pilot's. Names follow the lab: rampa, Ángulo de la rampa, Bloque + masa agregada, Superficie de contacto, Fieltro sobre madera, Cámara lenta, flecha de fricción, fricción estática, fricción cinética, fuerza normal, peso, ángulo crítico, Explora la física. The lab already says rapidez for speed, and the lab check does too.
 
@@ -4169,7 +4169,7 @@ The shared labels match the isotope lab check. The questions reuse the lab's own
 
 Words the site already uses: vaso de espuma, tapa, vaso de precipitados, vaso de papel, calorímetro, error porcentual, valor aceptado, ensayo. Plain wording: Agua caliente en agua fría; Aislamiento perfecto (ideal); Ponle una tapa; el cuarto (the room, also the row Cuarto); intercambian calor (trade heat); A dónde fue el calor (Where the heat went); Diferencia con el aislamiento perfecto (Change from perfect insulation); magnitud de ΔH (size of ΔH). In drawings PAPEL and VIDRIO replace AISLANTE.
 
-### Gravimetric Analysis lab check (gravimetric-lab 1.2.0)
+### Gravimetric Analysis lab check (gravimetric-lab 1.2.5)
 
 Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de acción, lectura de la balanza, crisol vacío, papel filtro, pesada, masa constante, Pesa el crisol vacío, Enfría y pesa papel + sólido, Seca, enfría y vuelve a pesar, muestra desconocida B, relación molar, masa molar. Titles: Masa por diferencia / Masa constante / Masa del precipitado / Moles a partir de la relación molar / Identifica la muestra desconocida; dos lecturas seguidas; 1 a 1. No new science terms.
 
@@ -4639,7 +4639,7 @@ Source check (December 5, 2026): the UNAM CCH Vallejo food-testing practice (Act
 | Sugar test / Starch test / Protein test / Fat test | Prueba de azúcares / Prueba de almidón / Prueba de proteínas / Prueba de grasas | UNAM CCH (prueba de ... for each nutrient) | |
 | More / Same / Less / Fewer (predictions) | Más / Igual / Menos / Menos | Plain wording | |
 
-## Homeostasis Feedback Loop Lab (homeostasis-lab 1.0.0)
+## Homeostasis Feedback Loop Lab (homeostasis-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in homeostasis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: homeostasis, retroalimentación negativa, estímulo, respuesta, glucosa, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Sistemas de órganos, Estímulo y respuesta) and the unit name Células y homeostasis are from the live Spanish pages. The table below is in the Style Kit glossary too.
 
@@ -5100,7 +5100,7 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
 
-## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.1)
+## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
 
