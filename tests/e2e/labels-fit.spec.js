@@ -32,7 +32,7 @@ for (const [lab, p] of [["energy-pyramid-lab", "ep"], ["meiosis-lab", "ms"], ["m
     }
   });
 
-  for (const width of [360, 500, 701, 768, 1366]) {
+  for (const width of [360, 500, 768, 861, 1366]) {
     test(lab + " step names stay inside their buttons " + lang + " " + width, async ({page}) => {
       await open(page, lab, lang, width, 800);
       await expect(page.locator(".zsa-" + p + "-trackstep")).toHaveCount(4);
