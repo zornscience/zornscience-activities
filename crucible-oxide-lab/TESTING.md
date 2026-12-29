@@ -28,7 +28,7 @@ Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js
 - Use the worksheet seed and pause the browser clock before loading the page. Walk through the nine actions by keyboard and touch at 320 x 640, 360 x 640, 390 x 844, 844 x 390 and 1366 x 768 in English and Mexican Spanish.
 - Check the viewport without scrolling to the drawing. One station, the focused action or final heading and the balance display must fit together. Check the crucible and lid bounds, the size of both readouts and all masses against the model.
 - During heating check the flame, and during magnesium burning check the flash against the lid in both light and dark forced colors. After heating, both effects must be gone.
-- With reduced motion and forced colors, check the glass, the scale digits and the warning about white smoke in the lid error run. The scene must have no animations.
+- With reduced motion and forced colors, check the glass, the scale digits and the warning about white smoke in the lid error run. The scene must have no animations. After weighing in Mode 2 at 320 px, check that both choices and the reading stay visible before and after pressing Tab.
 
 For a manual check, drag the first button onto the burner, use Tab and Enter for the remaining steps, and compare the balance digits with the table. Repeat with the language switched. In Mode 2 compare magnesium with tin, which should have no magnesium flash.
 

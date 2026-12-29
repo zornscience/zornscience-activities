@@ -91,6 +91,10 @@ body:has(.zsa-cox) {background:#eef2f5;}
   .zsa-cox .zsa-cox-benchtitle {padding:8px 10px;}
   .zsa-cox .zsa-cox-scene {max-height:46vh;}
 }
+@media (max-width:480px) {
+  .zsa-cox-layout:has([data-zsa-key="stop"]) .zsa-cox-scene {max-height:32vh;}
+  .zsa-cox-taskcard:has([data-zsa-key="stop"]) .zsa-cox-eyebrow {margin:0 0 2px;}
+}
 @media (max-height:500px) and (min-width:620px) {
   .zsa-cox .zsa-cox-scene {max-height:61vh;}
   .zsa-cox .zsa-cox-taskcard {padding:10px 12px;}

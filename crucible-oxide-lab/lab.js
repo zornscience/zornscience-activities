@@ -810,7 +810,12 @@
     const active = document.activeElement;
     if (!active || !active.matches("#zsa-cox-task-title, [data-zsa-key=act], [data-zsa-key=again], [data-zsa-key=stop]")) return;
     const station = root.querySelector(".zsa-cox-scenebox").getBoundingClientRect();
-    const control = active.getBoundingClientRect();
+    // After weighing in Mode 2 the student needs both choices. Keep the
+    // focused control first if zoom leaves too little space for the row.
+    const row = active.closest(".zsa-cox-row");
+    const choices = row && row.getBoundingClientRect();
+    const control = choices && Math.max(station.bottom, choices.bottom) - Math.min(station.top, choices.top) + 20 <= innerHeight
+      ? choices : active.getBoundingClientRect();
     const top = Math.min(station.top, control.top) - 10;
     const bottom = Math.max(station.bottom, control.bottom) + 10;
     if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {

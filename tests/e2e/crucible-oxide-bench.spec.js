@@ -109,6 +109,15 @@ for (const lang of ["en", "es"]) {
       const warning = "The lid is off. The magnesium burns with a bright white light, and white smoke rises out of the crucible. Never look straight at burning magnesium.";
       await expect(page.locator(".zsa-cox-result")).toContainText(lang === "en" ? warning : copy[warning]);
       expect(await page.locator(".zsa-cox-scene").evaluate(n => n.getAnimations({subtree:true}).length)).toBe(0);
+      // Cool and weigh. Both choices must fit before Tab moves focus.
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Enter");
+      const sample = model.generate(1234, {mode: 2, metal: "mg", smoke: true});
+      await station(page, "balance", sample.heatings[0], '[data-zsa-key="again"]');
+      await expect(page.locator('[data-zsa-key="stop"]')).toBeInViewport({ratio: 1});
+      await page.keyboard.press("Tab");
+      await station(page, "balance", sample.heatings[0], '[data-zsa-key="stop"]');
+      await expect(page.locator('[data-zsa-key="again"]')).toBeInViewport({ratio: 1});
       expect(problems).toEqual([]);
     });
   }
