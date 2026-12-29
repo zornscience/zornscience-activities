@@ -116,3 +116,20 @@ body:has(.zsa-sp) {background:#eef2f5;}
 .zsa-sp-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-sp-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){.zsa-sp-scene.zsa-sp-dd-drop{animation:none}}
+
+/* Keep the three settings per row and the run result on the phone bench. */
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+  .zsa-sp-scenebox {grid-template-columns:minmax(0,1fr); gap:6px; scroll-margin:6px;}
+  .zsa-sp-scene {max-height:30vh;}
+  .zsa-sp-readouts {font-size:15px; line-height:1.35; padding:0;}
+  .zsa-sp-controls {padding:0; gap:4px;}
+  .zsa-sp-group {margin:0;}
+  .zsa-sp-toggle {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;}
+  .zsa-sp .zsa-sp-togglebtn {min-width:0; padding:4px 2px; font-size:14px; text-align:center;}
+  .zsa-sp-controls .zsa-sp-row {margin:6px 0 0;}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+  .zsa-sp-scenebox {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); column-gap:14px;}
+  .zsa-sp-scene {max-height:46vh;}
+  .zsa-sp-controls {grid-area:1 / 2 / 3; align-self:center;}
+}

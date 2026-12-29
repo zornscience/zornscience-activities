@@ -204,7 +204,7 @@ test("the marker: the slider, Next and Previous line, and what the readout and t
 test("a new run asks first once there is work, and the language switches in place keeping the lines", async ({page}) => {
   await open(page, "?seed=1234");
   await key(page, "new").click();
-  await expect(page).not.toHaveURL(/seed=1234/);
+  await expect(page).not.toHaveURL(/seed=1234(?!\d)/);
   const seed = Number(new URL(page.url()).searchParams.get("seed"));
   await key(page, "part:2").click();
   await key(page, "power").click();

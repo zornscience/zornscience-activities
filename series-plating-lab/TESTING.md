@@ -1,6 +1,6 @@
 # Series Plating Lab: testing
 
-Version: 1.0.3
+Version: 1.0.4
 
 Run from the repository root: `node --test tests/unit/series-plating-lab.test.js` and `npx playwright test tests/e2e/series-plating-lab.spec.js`.
 
@@ -27,3 +27,9 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 ## Latest results
 
 December 12, 2026: the lab's unit test and the full unit suite pass (Node 22), except tests/unit/parity-base.test.js, which needs @playwright/test and is not installed here. The browser specs were written but not run locally (no browsers installed here); they run in GitHub Actions.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-bench-actions.spec.js -g series-plating-lab` from the repository root. The tests use seed 1234 in English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch input, with no extra scroll to the result.
+
+Run before predicting, make both predictions, change the current and time, then run with a tap and Enter. Check the cells, settings, prompt and results in the viewport.

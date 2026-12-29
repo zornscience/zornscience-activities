@@ -174,7 +174,7 @@ test("formulas and charges use true subscripts and superscripts, and the atoms a
 test("a new run asks first once there is part 3 work, and the language switches in place", async ({page}) => {
   await open(page, "?seed=1234");
   await key(page, "new").click();
-  await expect(page).not.toHaveURL(/seed=1234/);
+  await expect(page).not.toHaveURL(/seed=1234(?!\d)/);
   const first = new URL(page.url()).searchParams.get("seed");
   await key(page, "nonmetal:0").click();
   await key(page, "part:3").click();

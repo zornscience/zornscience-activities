@@ -1,6 +1,6 @@
 # Energy Pyramid and Trophic Cascade Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run from the repository root: `node --test tests/unit/energy-pyramid-lab.test.js tests/unit/energy-pyramid-labcheck.test.js` and `npx playwright test tests/e2e/energy-pyramid-lab.spec.js tests/e2e/energy-pyramid-labcheck.spec.js`.
 
@@ -36,3 +36,9 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 
 - Unit: the full suite (`npm run test:unit`) with the landing page counts updated, 1,357 tests; the 16 new tests pass (two were fixed after the first run: a rounding check and the term table rows).
 - Browser: the 15 new tests pass in Chromium; the About, i18n, offline, lab accessibility, language guard, activity header, routing, codes, SEO and layout specs (761 tests) pass with the new lab.
+
+## Phone actions
+
+Run `npx playwright test tests/e2e/phone-bench-actions.spec.js -g energy-pyramid-lab` from the repository root. The tests use seed 1234 in English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch input, with no extra scroll to the result.
+
+Focus the example button, run the example, then Tab to a prediction. Tap a prediction and run the next trial. Check the drawing beside each button and result, and the next Tab after each result.

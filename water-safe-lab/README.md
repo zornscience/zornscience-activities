@@ -1,6 +1,8 @@
 # Is This Water Safe? Copper Dilution Lab
 
-Version: 1.0.6
+Version: 1.0.7
+
+On phones the flasks and last reading sit above the active button. The data tables follow the task. After calibration and the last sample, focus goes to the first control of the new part so the reading stays visible.
 
 Version 1.0.6: the action button keeps white text on its dark background while a step runs, so students can read it.
 

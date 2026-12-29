@@ -4692,7 +4692,7 @@ Source check (December 5, 2026): Universidad de Puerto Rico Mayagüez, El micros
 | Broken organelle (part title) | Organelo descompuesto | Plain wording; organelo from the lessons | limited check |
 | More / Bigger / Same / Fewer / Smaller / Less (predictions) | Más / Más grande / Igual / Menos / Más pequeña / Menos | Plain wording; pequeña agrees with célula | |
 
-## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.0.0)
+## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in energy-pyramid-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 1 and Unit 3 lesson terms used as listed: nivel trófico, pirámide de energía, regla del 10 por ciento, productor, consumidor primario, secundario y terciario, depredadores del tope, cadena alimenticia, respiración celular, cascada trófica, especie clave, nutrias marinas, erizos de mar, kelp, páramos de erizos, estrellas de mar, mejillones, costa rocosa, pasto, saltamontes, ratones, serpientes. The lesson titles (Pirámides de energía, Productores, consumidores y redes tróficas, Depredadores, presas y especies clave) are from the live Spanish pages. Spanish numbers have no thousands comma (10000 kcal), so the lab writes 10000 where the live lesson writes 10,000. Each prediction measure carries its own article ("¿cómo será la energía almacenada?"), so the question agrees with feminine and plural measures. The table below is in the Style Kit glossary too.
 
@@ -4712,7 +4712,7 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Pirámide
 | Mussels covered the rocks | Los mejillones cubrieron las rocas | mejillones from the live lesson; National Geographic en Español on Paine | |
 | kilocalories (kcal) | kilocalorías (kcal) | RAE; SI symbol unchanged | |
 
-## Meiosis and Crossing Over Lab (meiosis-lab 1.0.0)
+## Meiosis and Crossing Over Lab (meiosis-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in meiosis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 10 and Unit 7 lesson terms used as listed: meiosis I, meiosis II, mitosis, cromosoma, cromosomas homólogos, diploide, haploide, gameto, cigoto, óvulo, espermatozoide, progenitor, alelo, tétrada, entrecruzamiento, distribución independiente, fecundación, no disyunción, trisomía 21, reducción a la mitad, unidades de ADN. The lesson titles (Meiosis, Trastornos cromosómicos y cariotipos, Mitosis) are from the live Spanish pages. Each Spanish prediction measure carries its own article ("¿cómo será el número de tipos de gametos?"). The table below is in the Style Kit glossary too.
 
@@ -4758,7 +4758,7 @@ Source check (December 6, 2026): the RAE Diccionario panhispánico de dudas (bar
 | a stronger magnet | un imán más intenso | Matches the lab's "intensidad del imán" | |
 | What does the meter show? / the readout show? | ¿Qué marca el medidor? / ¿Qué marca la lectura? | Plain wording, as in the other Lab checks | |
 
-## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.6)
+## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.7)
 
 Mexican Spanish, tú. All strings are in water-safe-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: solución concentrada (stock solution, not solución madre), matraz aforado, línea de aforo, pipeta volumétrica, solución estándar and estándares (not solución patrón), colorímetro, absorbancia, curva de calibración, alícuota, sulfato de cobre(II), agua destilada, menisco, vaso de precipitados, masa molar, número de ensayo. The Solutions Lab and the Beer's Law Lab already use línea de aforo, estándar, agua destilada and marcar for a reading, and this lab matches them.
 
@@ -5148,7 +5148,7 @@ Source check (December 12, 2026): the live ZornScience lessons 5.2 Introducción
 | New reactions (button) | Reacciones nuevas | Plain wording | limited check |
 | Case 1, Case 2 | Caso 1, Caso 2 | Earlier entry case = caso | |
 
-## Series Plating Lab (series-plating-lab 1.0.0)
+## Series Plating Lab (series-plating-lab 1.0.4)
 
 Mexican Spanish, tú. All strings are in series-plating-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) and the header strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electrólisis, celda electrolítica, constante de Faraday, galvanoplastia, corriente, masa molar, semirreacción, ánodo, cátodo. The live Spanish lesson 9.11 Electrólisis y ley de Faraday was read and its words come first: ley de Faraday, carga, moles de electrones, semirreacción, fuente de poder, masa molar, galvanoplastia, se deposita. Words already in this file are reused: en serie, fuente de poder de CD, corrida, eficiencia de corriente.
 

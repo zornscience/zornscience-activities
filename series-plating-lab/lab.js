@@ -222,20 +222,20 @@
   }
   function change(kind, value) {
     setting[kind] = value; runNote = null;
-    render();
+    render(); showCells();
     announce(t("Setting: {setting}.", {setting: settingText(setting.current, setting.time)}));
   }
   function runCells() {
     if (!last && (!pred.charge || !pred.mass)) {
       runNote = w("Make both predictions first. They are in part 1.");
-      render();
+      render(); showCells();
       announce(t(runNote));
       return;
     }
     runNote = null; saveNote = null;
     last = model.run(setting.current, setting.time);
     if (!shown) shown = 1;
-    render();
+    render(); showCells();
     announce(t("Run done, {setting}. {q} passed through each cell. The copper cathode gained {cu} and the silver cathode gained {ag}.",
       {setting: settingText(last.current, last.time), q: chargeOf(last), cu: massOf(last, "cu"), ag: massOf(last, "ag")}));
   }
@@ -501,6 +501,23 @@
     partSameCharge(task);
     partExplain(task);
   }
+
+  // Bring the drawing back with the settings, including after a touch
+  // redraw when the focused button may already be within the viewport.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  function showCells() {
+    if (!phone.matches) return;
+    const box = $("bench").querySelector(".zsa-sp-scenebox");
+    if (box.getBoundingClientRect().height + 12 <= innerHeight) {
+      box.scrollIntoView({block: "nearest", behavior: "instant"});
+    }
+  }
+  $("bench").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showCells();
+  });
+  matchMedia("(orientation: landscape)").addEventListener("change", () => {
+    if (document.activeElement.closest(".zsa-sp-controls")) showCells();
+  });
 
   // ---- Whole page ----
   // A redraw keeps focus on the same control (by its data-zsa-key), or on the one named.

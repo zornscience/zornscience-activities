@@ -1,6 +1,8 @@
 # Series Plating Lab
 
-Version: 1.0.3
+Version: 1.0.4
+
+On phones the controls, circuit and readouts fit on one bench. Landscape phones show the settings beside the cells.
 
 Version 1.0.3: a second finger can no longer move or end a drag another finger started.
 

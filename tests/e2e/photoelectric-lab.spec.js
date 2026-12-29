@@ -221,7 +221,7 @@ test("the lamp: switch, slider, steps, brightness, ultraviolet, and what the rea
 test("a new run asks first once there is work, and the language switches in place keeping the trials", async ({page}) => {
   await open(page, "?seed=1234");
   await key(page, "new").click();
-  await expect(page).not.toHaveURL(/seed=1234/);
+  await expect(page).not.toHaveURL(/seed=1234(?!\d)/);
   const seed = Number(new URL(page.url()).searchParams.get("seed"));
   await key(page, "preset:dim").click();
   await key(page, "record").click();

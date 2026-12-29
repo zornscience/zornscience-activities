@@ -1,6 +1,8 @@
 # Energy Pyramid and Trophic Cascade Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+On phones the drawing follows the active trial and then its result. Focus moves to the worked example or the latest observation, so Tab advances to the next choice. The results table follows the task.
 
 Biology virtual lab for Unit 1, Matter and Energy in Ecosystems (lessons Energy Pyramids and Producers, Consumers, and Food Webs) and Unit 3, Communities and Biodiversity (lesson Predators, Prey, and Keystone Species); NGSS HS-LS2-4 and HS-LS2-6. Students follow energy up a field food chain with the 10 percent rule, change the producers with dry and wet years, then change the top predator in a kelp forest and remove one species at a time from a rocky shore.
 

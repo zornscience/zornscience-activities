@@ -144,7 +144,7 @@
     drawTask();
     if (!inside) return;
     const found = [key, fallback].map(k => k && task.querySelector('[data-zsa-key="' + k + '"]')).find(Boolean);
-    if (found) found.focus();
+    if (found) { found.focus(); showStep(); }
   }
   function perform() {
     const a = current();
@@ -178,9 +178,12 @@
   // After a step: the next action button, the next check's first choice, or the task title when a new part starts.
   function focusNext(newPart) {
     const task = $("task");
-    if (newPart) { $("task-title").focus(); return; }
+    // After calibration or the final sample, keep the instrument reading
+    // with the first control of the new part. The live message names it.
+    if (newPart && !(phone.matches && phase() >= 3)) { $("task-title").focus(); return; }
     const target = finished() ? task.querySelector('[data-zsa-key="copy"]') : task.querySelector('[data-zsa-key="act"]') || task.querySelector(".zsa-ws-current input");
     if (target) target.focus(); else $("task-title").focus();
+    showStep();
   }
   function startText(a) {
     if (a.id === "pipet") return t("Pipetting 10.00 mL of the stock solution into the flask.");
@@ -323,12 +326,52 @@
     svg("text", {x, y: 362, "text-anchor": "middle", class: "zsa-ws-bottlelabel", "aria-hidden": "true"}, g, label);
     return g;
   }
+  // The phone task holds the original drawing and meter. Keep the same
+  // container while the animation redraws it, even between task updates.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    if (phone.matches !== (task.nextElementSibling === bench)) {
+      if (bench.contains(document.activeElement)) {
+        if (phone.matches) bench.before(task); else bench.after(task);
+      } else if (phone.matches) task.after(bench); else task.before(bench);
+    }
+    const action = phone.matches && task.querySelector('[data-zsa-key="act"], .zsa-ws-current [data-zsa-key^="check-"]');
+    if (action) action.parentElement.before(sceneBox);
+    else if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
+  }
+  function showStep() {
+    const active = document.activeElement;
+    if (!phone.matches || !$("task").contains(sceneBox) || !$("task").contains(active)) return;
+    const scene = sceneBox.getBoundingClientRect(), control = active.getBoundingClientRect();
+    const top = Math.min(scene.top, control.top) - 8;
+    let bottom = Math.max(scene.bottom, control.bottom) + 8;
+    const row = sceneBox.nextElementSibling.getBoundingClientRect();
+    if (row.bottom + 8 - top <= innerHeight) bottom = Math.max(bottom, row.bottom + 8);
+    const feedback = $("task").querySelector(".zsa-ws-current .zsa-ws-feedback");
+    if (feedback && feedback.getBoundingClientRect().bottom + 8 - top <= innerHeight) {
+      bottom = Math.max(bottom, feedback.getBoundingClientRect().bottom + 8);
+    }
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeScene(); showStep(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showStep);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showStep();
+  });
+
   function drawBench() {
     const bench = $("bench");
     bench.replaceChildren();
     el("h2", {class: "zsa-ws-benchtitle"}, bench, t("Lab bench"));
     const s = scene();
-    const box = el("div", {class: "zsa-ws-scenebox"}, bench);
+    if (!sceneBox) sceneBox = el("div", {class: "zsa-ws-scenebox"}, bench);
+    if (!sceneBox.isConnected) bench.append(sceneBox);
+    const box = sceneBox;
+    box.replaceChildren();
     const pic = svg("svg", {viewBox: "0 40 1000 400", class: "zsa-ws-scene", role: "img", "aria-labelledby": "zsa-ws-scene-title"}, box);
     svg("title", {id: "zsa-ws-scene-title"}, pic, sceneText(s));
     const defs = svg("defs", {}, pic);
@@ -530,7 +573,7 @@
     } else {
       announce(feedbackText(id, result));
       const target = $("task").querySelector('[data-zsa-key="check-' + id + '"]');
-      if (target) target.focus();
+      if (target) { target.focus(); showStep(); }
     }
   }
   function feedbackText(id, result) { return id === "verdict" ? verdictFeedback(result) : checkFeedback(id, result.key); }
@@ -587,6 +630,10 @@
 
   // ---- The task card ----
   function drawTask() {
+    drawSteps();
+    placeScene();
+  }
+  function drawSteps() {
     const task = $("task");
     task.replaceChildren();
     layoutOrder();
@@ -655,7 +702,7 @@
     const more = el("div", {class: "zsa-ws-row"}, done);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
       startNew();
-      $("bench").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
+      (phone.matches ? $("task") : $("bench")).scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
     });
   }
   function dataRows() {

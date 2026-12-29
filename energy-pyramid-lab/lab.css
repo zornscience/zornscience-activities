@@ -130,3 +130,18 @@ body:has(.zsa-ep) {background:#eef2f5;}
 .zsa-ep-svgsmall {font-size:15px; fill:#334155;}
 .zsa-ep-svglabel {font-size:14px; font-weight:650; fill:#0f2540;}
 .zsa-ep-svgstop {font-size:14px; font-weight:700; fill:#9a3412;}
+
+/* The active trial shares the phone viewport with its drawing. */
+.zsa-ep-taskcard .zsa-ep-scenebox {grid-template-columns:minmax(0,1fr); margin-top:10px;}
+.zsa-ep-taskcard .zsa-ep-scene {max-height:32vh;}
+.zsa-ep-taskcard :is(.zsa-ep-example-box, .zsa-ep-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+  .zsa-ep-taskcard :is(.zsa-ep-example-box, .zsa-ep-observe) {font-size:16px; line-height:1.4;}
+}
+@media screen and (min-width:680px) and (max-width:979px) and (max-height:500px) {
+  .zsa-ep-taskcard {display:grid; grid-template-columns:45% minmax(0,1fr); column-gap:12px; align-items:center;}
+  .zsa-ep-taskcard > * {grid-column:1 / -1;}
+  .zsa-ep-taskcard .zsa-ep-scenebox {grid-column:1;}
+  .zsa-ep-taskcard .zsa-ep-scenebox + * {grid-column:2;}
+  .zsa-ep-taskcard .zsa-ep-scene {max-height:60vh;}
+}
