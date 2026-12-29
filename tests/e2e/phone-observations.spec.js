@@ -101,5 +101,20 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await key(page,"act").press("Enter");
       await together(page, ".zsa-mr-scene", ".zsa-mr-display", '[data-zsa-key="act"]', ".zsa-mr-observetitle");
     });
+
+    test("ph-buffer-lab concentration, indicator and meter" + size, async ({page}) => {
+      await open(page, "ph-buffer-lab");
+      const slider = page.locator("#concentration"), meter = page.locator("#explore-beaker .zsa-pb-bench-meter");
+      await large(page, "#concentration, #solute");
+      const before = await slider.inputValue();
+      await slider.tap();
+      await expect(slider).not.toHaveValue(before);
+      for (const action of ["tap", "ArrowRight"]) {
+        if (action !== "tap") await slider.press(action);
+        await together(page, "#concentration", "#concentration-value", "#explore-beaker", "#explore-bench-status");
+        await expect(meter).toHaveText(await page.locator("#explore-ph").textContent());
+        await separate(page, "#explore-beaker .zsa-pb-bench-meter, #explore-beaker .zsa-pb-bench-small");
+      }
+    });
   }
 }

@@ -4201,7 +4201,7 @@ tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuad
 
 status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
 
-### pH & Buffer Lab check (ph-buffer-lab 1.2.0)
+### pH & Buffer Lab check (ph-buffer-lab 1.2.6)
 
 Shared Lab check labels word for word. pH readout = lectura de pH; formula unit = unidad fórmula; square root = raíz cuadrada; ratio = razón (the lab's own word); substitution line = línea de sustitución; buffer = solución amortiguadora (the lab's own word). No new science terms.
 

@@ -126,6 +126,31 @@
   $('blood-ratio').addEventListener('input',blood);$('check-indicator').addEventListener('click',indicator);['equivalence-ph','indicator'].forEach(function(id){$(id).addEventListener('change',indicator);});
   function render(){if(mode==='explore')explore();else if(mode==='buffer')builder();else if(mode==='stress')stress();else blood();}
   var benchHost=node('div');$('explore-scale').before(benchHost);bench=B.explorer(benchHost,{text:t});beakers['water-beaker']=B.stressBeaker($('water-beaker'),{text:t});beakers['buffer-beaker']=B.stressBeaker($('buffer-beaker'),{text:t});
+  // Reuse the live Explorer instrument, including its motion control.
+  var explorerPhone = matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+  function placeExplorer() {
+    if (explorerPhone.matches) $('concentration-value').after(benchHost);
+    else $('explore-scale').before(benchHost);
+  }
+  function showExplorer() {
+    if (!explorerPhone.matches) return;
+    var slider = $('concentration').getBoundingClientRect();
+    var label = root.querySelector('label[for="concentration"]').getBoundingClientRect();
+    var vessel = $('explore-beaker').getBoundingClientRect();
+    var status = $('explore-bench-status').getBoundingClientRect();
+    var top = Math.min(label.top, vessel.top) - 8;
+    var bottom = Math.max(status.bottom, $('concentration-value').getBoundingClientRect().bottom) + 8;
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top:bottom-top <= innerHeight ? top : slider.top-8, behavior:'instant'});
+    }
+  }
+  explorerPhone.addEventListener('change', placeExplorer);
+  placeExplorer();
+  $('concentration').addEventListener('focus', function (e) {
+    if (e.target.matches(':focus-visible')) showExplorer();
+  });
+  $('concentration').addEventListener('input', showExplorer);
+  $('concentration').addEventListener('change', showExplorer);
   reset();showMode(mode,false);blood();
   // Lab check (?check=1, labcheck.js and ../shared/zsa-labcheck.js): the lab's model, a setup that only sets the
   // controls, and the lab's pH format. s = {mode: "explore" | "buffer" | "stress" | "challenge"; explore: solute (an

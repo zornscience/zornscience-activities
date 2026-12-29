@@ -1,6 +1,8 @@
 # pH & Buffer Lab
 
-Version: 1.2.5
+Version: 1.2.6
+
+On phones the Explorer places the same indicator beaker and meter beside the concentration slider. The numerical table and method still follow the setup.
 
 Version 1.2.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
