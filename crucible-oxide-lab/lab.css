@@ -49,31 +49,63 @@ body:has(.zsa-cox) {background:#eef2f5;}
 @media (max-width:640px) { .zsa-cox-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:420px) { .zsa-cox-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-cox-tracknum {flex-basis:24px; height:24px;} }
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-cox-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-cox-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
-@media (max-width:979px) { .zsa-cox-layout--task-first .zsa-cox-taskcard {order:-1;} }
-
-/* The bench */
-.zsa-cox-bench {min-width:0; background:var(--cox-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--cox-ink);}
-.zsa-cox .zsa-cox-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-cox-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--cox-line); border-radius:14px; padding:8px;}
-.zsa-cox-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-cox-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
-.zsa-cox-readout {font-size:19px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; fill:#86efac;}
+/* The current station, its action and the running log share one grid. */
+.zsa-cox-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
+.zsa-cox-bench {display:contents;}
+.zsa-cox-bench .zsa-cox-tablewrap {order:3; margin:0;}
+.zsa-cox-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a;}
+.zsa-cox .zsa-cox-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:10px 15px; letter-spacing:normal;}
+.zsa-cox-benchtitle span {font-weight:700; color:white;}
+.zsa-cox-scene {display:block; width:100%; height:auto; max-height:56vh; background:#15293c;}
+.zsa-cox-readout {font:600 42px ui-monospace,monospace; fill:#96fdd7;}
 .zsa-cox-glow {animation:zsa-cox-pulse .7s ease-in-out infinite alternate;}
-.zsa-cox-flame {animation:zsa-cox-flicker .25s ease-in-out infinite alternate; transform-origin:500px 291px;}
+.zsa-cox-flame {animation:zsa-cox-flicker .28s ease-in-out infinite alternate; transform-origin:0 296px;}
 .zsa-cox-smoke {animation:zsa-cox-rise 1.4s ease-out infinite;}
-@keyframes zsa-cox-pulse {from {opacity:.75;} to {opacity:1;}}
-@keyframes zsa-cox-flicker {from {transform:scaleY(.94);} to {transform:scaleY(1.04);}}
+@keyframes zsa-cox-pulse {from {opacity:.8;} to {opacity:1;}}
+@keyframes zsa-cox-flicker {from {transform:scale(.96,.96);} to {transform:scale(1.04,1.04);}}
 @keyframes zsa-cox-rise {from {transform:translateY(8px); opacity:.6;} to {transform:translateY(-6px); opacity:1;}}
 @media (prefers-reduced-motion:reduce) { .zsa-cox-glow, .zsa-cox-flame, .zsa-cox-smoke {animation:none;} }
-.zsa-cox-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
-.zsa-cox .zsa-cox-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
-.zsa-cox .zsa-cox-display {margin:0; font-size:36px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
-.zsa-cox-unit {font-size:22px;}
-.zsa-cox .zsa-cox-meternote {margin:0; color:#d1fae5;}
-
+.zsa-cox-meter {display:grid; grid-template-columns:1fr auto; column-gap:10px; align-items:center; padding:12px 16px; font-variant-numeric:tabular-nums;}
+.zsa-cox .zsa-cox-meterlabel {margin:0; font-size:15px; font-weight:650; color:white;}
+.zsa-cox .zsa-cox-display {grid-area:1/2/3/3; margin:0; padding:6px 12px; border-radius:8px; border:1px solid #436071;
+  font:600 clamp(22px,4vw,34px)/1.2 ui-monospace,monospace; color:#96fdd7; background:#061523; white-space:nowrap;}
+.zsa-cox-unit {font-size:.72em;}
+.zsa-cox .zsa-cox-meternote {margin:0; color:#c2d5e6; font-size:14px;}
+.zsa-cox-taskcard > .zsa-cox-row .zsa-btn {flex:1 1 195px;}
+.zsa-cox-taskcard > .zsa-cox-row {margin:12px 0 14px;}
+.zsa-cox .zsa-cox-result {padding:10px 12px; color:#0b5052; background:#e5f6f2; border-radius:10px; font-size:16px;}
+@media (min-width:760px), (min-width:620px) and (max-height:500px) {
+  .zsa-cox-layout {grid-template-columns:minmax(0,1.36fr) minmax(0,1fr); grid-template-rows:auto 1fr;}
+  .zsa-cox-scenebox {grid-row:1/3;}
+  .zsa-cox-taskcard, .zsa-cox-bench .zsa-cox-tablewrap {grid-column:2;}
+  .zsa-cox-layout--formula .zsa-cox-scenebox {grid-row:1;}
+  .zsa-cox-layout--formula .zsa-cox-taskcard {grid-row:1/3;}
+  .zsa-cox-layout--formula .zsa-cox-bench .zsa-cox-tablewrap {grid-column:1;}
+}
+@media (max-width:979px) {
+  .zsa-cox-layout {gap:10px;}
+  .zsa-cox-meter {padding:9px 11px;}
+  .zsa-cox .zsa-cox-display {font-size:23px; padding:6px 8px;}
+  .zsa-cox .zsa-cox-meterlabel {font-size:14px;}
+  .zsa-cox .zsa-cox-benchtitle {padding:8px 10px;}
+  .zsa-cox .zsa-cox-scene {max-height:46vh;}
+}
+@media (max-height:500px) and (min-width:620px) {
+  .zsa-cox .zsa-cox-scene {max-height:61vh;}
+  .zsa-cox .zsa-cox-taskcard {padding:10px 12px;}
+  .zsa-cox-taskcard > .zsa-cox-row {margin:6px 0;}
+}
+@media (forced-colors:active) {
+  .zsa-cox-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-cox-scene :is(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:3;}
+  .zsa-cox-scene .zsa-cox-glass, .zsa-cox-scene [fill="none"] {fill:none;}
+  .zsa-cox-scene .zsa-cox-solid {fill:CanvasText;}
+  .zsa-cox-detail {display:none;}
+  .zsa-cox-readout {fill:CanvasText;}
+  .zsa-cox-flame, .zsa-cox-glow, .zsa-cox-smoke {animation:none;}
+  .zsa-cox .zsa-cox-scene.zsa-dd-drop {outline-color:Highlight; animation:none;}
+}
 /* Tables */
 .zsa-cox-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--cox-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-cox-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
@@ -113,9 +145,7 @@ body:has(.zsa-cox) {background:#eef2f5;}
 .zsa-cox-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--cox-ink);}
 @media (max-width:480px) {
   .zsa-cox {padding-left:10px; padding-right:10px;}
-  .zsa-cox-bench {padding:10px;}
   .zsa-cox-taskcard {padding:12px;}
-  .zsa-cox .zsa-cox-display {font-size:30px;}
   .zsa-cox-table th, .zsa-cox-table td {padding:5px 5px;}
   .zsa-cox-barside {margin-left:0;}
 }

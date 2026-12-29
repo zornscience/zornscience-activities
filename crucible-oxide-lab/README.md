@@ -1,6 +1,6 @@
 # Crucible Oxide Lab
 
-Version: 1.0.5
+Version: 1.0.6
 
 Version 1.0.5: the action button keeps white text on its dark background while a step runs, so students can read it.
 
