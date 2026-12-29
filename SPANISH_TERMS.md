@@ -4197,7 +4197,7 @@ Shared Lab check labels word for word. Lab words: Mezclar reactivos, Mezclado, M
 
 tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuadro); slider = el control deslizante Volumen / Temperatura; Home / End = la tecla Inicio (Home) / Fin (End); substance menu = el menú Agregar o quitar sustancia; rate panel = el panel de velocidades; Reverse / Forward = Inversa / Directa (the lab's own labels); la Kc, el Qc; bottom of Qc = el denominador de Qc. Titles: Agrega reactivo, Comprime el recipiente, Calienta la reacción, Equilibrio dinámico, Constante o cociente. No new science terms.
 
-### Iodine Clock Lab check (iodine-clock-lab 1.2.0)
+### Iodine Clock Lab check (iodine-clock-lab 1.2.6)
 
 status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
 
