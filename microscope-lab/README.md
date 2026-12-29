@@ -1,6 +1,8 @@
 # Virtual Microscope and Cell Structure Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Drawing labels narrow just enough to fit when the Spanish words are longer. The step buttons use two columns up to 860 px wide.
 
 On phones the drawing follows the current trial. The example and recorded rows focus their observation. Placing a slide keeps the knob with the view. The table follows the task.
 

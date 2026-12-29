@@ -4129,7 +4129,7 @@ Source check (November 29, 2026): the live Spanish lessons 9.5 Transcripción, 9
 | Mutate (progress track) | Mutar | Plain wording, matches Transcribir and Traducir | |
 | DNA and Gene Expression (landing page topic) | ADN y expresión génica | Style Kit Appendix A (Unit 9) | |
 
-## Isotope Sorting Lab (isotope-lab 1.1.2)
+## Isotope Sorting Lab (isotope-lab 1.1.3)
 
 Mexican Spanish, tú. All strings are in isotope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) match Pedigree Detective. Published with an EN / ES toggle that switches in place. Style Kit section 6 terms used as listed: isótopo, número de masa, masa atómica promedio, muestra, balanza, tabla periódica, cifras significativas, espectrómetro de masas, notación con guion (Zo-84). Terms from the live Spanish lesson Masa atómica promedio: abundancia porcentual, promedio ponderado, promedio simple, término, planteamiento (Style Kit "conversion setup").
 
@@ -4666,7 +4666,7 @@ Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisi
 | sensor on / off | receptor encendido / apagado | Plain wording | |
 | Body dashboard | Panel del cuerpo | Plain wording | limited check |
 
-## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.1)
+## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in microscope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: célula, núcleo, organelo, pared celular, membrana celular, cloroplasto, mitocondria, aparato de Golgi, lisosoma, retículo endoplasmático rugoso (RE rugoso), vesícula, procariota, eucariota, aumento (the lessons' fórmula de aumento), micrómetro (µm), ATP, lugol, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Teoría celular, Células procariotas y eucariotas, Organelos) are from the live Spanish pages. Spanish numbers have no thousands comma (4500 µm). The table below is in the Style Kit glossary too.
 
@@ -4692,7 +4692,7 @@ Source check (December 5, 2026): Universidad de Puerto Rico Mayagüez, El micros
 | Broken organelle (part title) | Organelo descompuesto | Plain wording; organelo from the lessons | limited check |
 | More / Bigger / Same / Fewer / Smaller / Less (predictions) | Más / Más grande / Igual / Menos / Más pequeña / Menos | Plain wording; pequeña agrees with célula | |
 
-## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.0.1)
+## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in energy-pyramid-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 1 and Unit 3 lesson terms used as listed: nivel trófico, pirámide de energía, regla del 10 por ciento, productor, consumidor primario, secundario y terciario, depredadores del tope, cadena alimenticia, respiración celular, cascada trófica, especie clave, nutrias marinas, erizos de mar, kelp, páramos de erizos, estrellas de mar, mejillones, costa rocosa, pasto, saltamontes, ratones, serpientes. The lesson titles (Pirámides de energía, Productores, consumidores y redes tróficas, Depredadores, presas y especies clave) are from the live Spanish pages. Spanish numbers have no thousands comma (10000 kcal), so the lab writes 10000 where the live lesson writes 10,000. Each prediction measure carries its own article ("¿cómo será la energía almacenada?"), so the question agrees with feminine and plural measures. The table below is in the Style Kit glossary too.
 
@@ -4712,7 +4712,7 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Pirámide
 | Mussels covered the rocks | Los mejillones cubrieron las rocas | mejillones from the live lesson; National Geographic en Español on Paine | |
 | kilocalories (kcal) | kilocalorías (kcal) | RAE; SI symbol unchanged | |
 
-## Meiosis and Crossing Over Lab (meiosis-lab 1.0.1)
+## Meiosis and Crossing Over Lab (meiosis-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in meiosis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 10 and Unit 7 lesson terms used as listed: meiosis I, meiosis II, mitosis, cromosoma, cromosomas homólogos, diploide, haploide, gameto, cigoto, óvulo, espermatozoide, progenitor, alelo, tétrada, entrecruzamiento, distribución independiente, fecundación, no disyunción, trisomía 21, reducción a la mitad, unidades de ADN. The lesson titles (Meiosis, Trastornos cromosómicos y cariotipos, Mitosis) are from the live Spanish pages. Each Spanish prediction measure carries its own article ("¿cómo será el número de tipos de gametos?"). The table below is in the Style Kit glossary too.
 

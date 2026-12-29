@@ -1,6 +1,8 @@
 # Validation
 
-Version: 1.1.2
+Version: 1.1.3
+
+At 360 x 640 press Enter on New sample. The focused atom must be on screen.
 
 At 320 x 640 inspect every mass and unit, including the third bin. The full text must be inside its button.
 

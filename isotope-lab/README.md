@@ -1,6 +1,8 @@
 # Isotope Sorting Lab
 
-Version: 1.1.2
+Version: 1.1.3
+
+After a new sample is started from the keyboard, the first atom scrolls into view.
 
 On narrow screens the unit can wrap below the mass inside each bin button.
 

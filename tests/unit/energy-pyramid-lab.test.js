@@ -154,7 +154,7 @@ test("energy pyramid: Style Kit, lesson and new Spanish terms are used, and are 
   assert.equal(es["Energy Pyramid and Trophic Cascade Lab"], "Laboratorio de pirámide de energía y cascada trófica");
   assert.equal(es["Lab check"], "Comprobación del laboratorio");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Energy Pyramid and Trophic Cascade Lab \(energy-pyramid-lab 1\.0\.1\)/);
+  assert.match(terms, /## Energy Pyramid and Trophic Cascade Lab \(energy-pyramid-lab 1\.0\.2\)/);
   for (const term of ["Laboratorio de pirámide de energía y cascada trófica", "año de sequía", "año lluvioso", "área de estudio", "caracoles",
     "algas marinas", "bosque de kelp"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -184,14 +184,14 @@ test("energy pyramid: no dashes in the lab's files and the page is wired like th
   const html = read("energy-pyramid-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
-  assert.match(read("energy-pyramid-lab/README.md"), /^Version: 1\.0\.1$/m);
-  assert.match(read("energy-pyramid-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.2"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
+  assert.match(read("energy-pyramid-lab/README.md"), /^Version: 1\.0\.2$/m);
+  assert.match(read("energy-pyramid-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-ep-check"/g) || []).length, 1);

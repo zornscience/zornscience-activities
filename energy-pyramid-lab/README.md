@@ -1,6 +1,8 @@
 # Energy Pyramid and Trophic Cascade Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Drawing labels narrow just enough to fit when the Spanish words are longer. The step buttons use two columns up to 860 px wide.
 
 On phones the drawing follows the active trial and then its result. Focus moves to the worked example or the latest observation, so Tab advances to the next choice. The results table follows the task.
 

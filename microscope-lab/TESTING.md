@@ -1,6 +1,8 @@
 # Virtual Microscope and Cell Structure Lab: testing
 
-Version: 1.0.1
+Version: 1.0.2
+
+Run `npx playwright test tests/e2e/labels-fit.spec.js` in Chromium. In Spanish, every word in the drawings and step buttons must be whole at 360, 500, 768, 861 and 1366 px.
 
 ## Phone layout
 

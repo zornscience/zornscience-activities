@@ -147,7 +147,7 @@ test("microscope: Style Kit, lesson and new Spanish terms are used, and are in S
   assert.equal(es["Virtual Microscope and Cell Structure Lab"], "Laboratorio de microscopio virtual y estructura celular");
   assert.equal(es["Lab check"], "Comprobación del laboratorio");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Virtual Microscope and Cell Structure Lab \(microscope-lab 1\.0\.1\)/);
+  assert.match(terms, /## Virtual Microscope and Cell Structure Lab \(microscope-lab 1\.0\.2\)/);
   for (const term of ["Laboratorio de microscopio virtual y estructura celular", "aumento", "campo visual", "tornillo de enfoque", "epidermis de cebolla",
     "células de la mejilla", "hoja de elodea", "bacterias del yogur"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -177,14 +177,14 @@ test("microscope: no dashes in the lab's files and the page is wired like the ot
   const html = read("microscope-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
-  assert.match(read("microscope-lab/README.md"), /^Version: 1\.0\.1$/m);
-  assert.match(read("microscope-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.2"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
+  assert.match(read("microscope-lab/README.md"), /^Version: 1\.0\.2$/m);
+  assert.match(read("microscope-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-vm-check"/g) || []).length, 1);
