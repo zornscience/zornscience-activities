@@ -140,6 +140,9 @@
     var status = $('explore-bench-status').getBoundingClientRect();
     var top = Math.min(label.top, vessel.top) - 8;
     var bottom = Math.max(status.bottom, $('concentration-value').getBoundingClientRect().bottom) + 8;
+    // Include the bench heading and Pause motion when there is room.
+    var heading = benchHost.getBoundingClientRect().top - 8;
+    if (bottom - heading <= innerHeight) top = Math.min(top, heading);
     if (top < 0 || bottom > innerHeight) {
       window.scrollBy({top:bottom-top <= innerHeight ? top : slider.top-8, behavior:'instant'});
     }

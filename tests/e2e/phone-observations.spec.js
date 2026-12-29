@@ -103,6 +103,15 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await together(page, ".zsa-mr-scene", ".zsa-mr-display", '[data-zsa-key="act"]', ".zsa-mr-observetitle");
     });
 
+    if (width === 844) test("ph-buffer-lab landscape with motion controls" + size, async ({page}) => {
+      await page.setViewportSize({width,height});
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      await page.goto("/ph-buffer-lab/?seed=1234&lang="+lang);
+      await page.locator("#concentration").press("ArrowRight");
+      await together(page, "#concentration", "#explore-motion", "#explore-beaker", "#explore-bench-status");
+      await large(page, "#explore-motion");
+    });
+
     test("ph-buffer-lab concentration, indicator and meter" + size, async ({page}) => {
       await open(page, "ph-buffer-lab");
       const slider = page.locator("#concentration"), meter = page.locator("#explore-beaker .zsa-pb-bench-meter");
@@ -112,7 +121,7 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await expect(slider).not.toHaveValue(before);
       for (const action of ["tap", "ArrowRight"]) {
         if (action !== "tap") await slider.press(action);
-        await together(page, "#concentration", "#concentration-value", "#explore-beaker", "#explore-bench-status");
+        await together(page, "#concentration", "#concentration-value", "#explore-beaker", "#explore-bench-status", "#panel-explore .zsa-pb-bench-caption");
         await expect(meter).toHaveText(await page.locator("#explore-ph").textContent());
         await separate(page, "#explore-beaker .zsa-pb-bench-meter, #explore-beaker .zsa-pb-bench-small");
       }
