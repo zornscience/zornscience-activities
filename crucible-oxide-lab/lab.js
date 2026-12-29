@@ -5,8 +5,8 @@
   //   Mode 1 (Chemistry Unit 3, Binary Compounds): magnesium ribbon burned once; the formula of an ionic compound.
   //   Mode 2 (Chemistry Unit 6, Empirical Formulas): magnesium or tin heated, cooled and weighed until two readings in
   //   a row agree (constant mass). Optional error for magnesium: the lid is left off too long and white smoke escapes.
-  // The crucible, burner, balance and desiccator drawings and the dry, cool and weigh routine come from the Gravimetric
-  // Analysis Lab. All text comes from data.js through shared/zsa-i18n.js (English is the key, Mexican Spanish the
+  // The dry, cool and weigh routine follows the Gravimetric Analysis Lab.
+  // All text comes from data.js through shared/zsa-i18n.js (English is the key, Mexican Spanish the
   // value). Answers are chosen, never typed. Nothing is stored or sent: the run lives in the URL (?seed=, ?mode=,
   // ?metal=, ?error=lid) so a reload, a language switch or a teacher's link opens the same masses.
   const root = document.querySelector('[data-zsa-activity="crucible-oxide-lab"]');
@@ -165,7 +165,7 @@
     if (!inside) return;
     // The same control if it is still there, then the fallback, then the next choice after a weighing in Mode 2.
     const found = [key, fallback, "again"].map(k => k && task.querySelector('[data-zsa-key="' + k + '"]')).find(Boolean);
-    if (found) found.focus();
+    if (found) { found.focus(); showStation(); }
   }
   function perform() {
     const a = nextAction();
@@ -183,6 +183,7 @@
     drawBench(); drawTrack(); redrawTask(finished() ? null : "act");
     if (finished()) { announce(doneText(a) + " " + t("Go on to Find the formula.")); $("task-title").focus(); }
     else announce(doneText(a));
+    showStation();
   }
   function startText(a) {
     if (a.id === "cool") return t("Cooling in the desiccator.");
@@ -322,7 +323,7 @@
   // ---- The bench ----
   // Where the crucible is, its lid and contents, and the burner, after everything done so far (and the action running).
   function scene() {
-    const s = {where: "bench", lid: "on", contents: "none", flame: false, glow: false, smoke: false};
+    const s = {where: "burner", lid: "on", contents: "none", flame: false, glow: false, smoke: false};
     for (let i = 0; i < st.done; i++) {
       const a = action(i);
       if (a.id === "weigh") s.where = "balance"; else s.where = a.where;
@@ -331,7 +332,7 @@
       if (a.id === "heat") s.contents = a.k >= run.complete ? "oxide" : "partial";
     }
     if (busy) {
-      s.where = busy.where; s.lid = busy.lid || "on"; s.flame = !!busy.flame; s.glow = !!busy.glow; s.smoke = !!busy.smoke;
+      s.where = busy.where; s.lid = busy.id === "add" ? "off" : busy.lid || "on"; s.flame = !!busy.flame; s.glow = !!busy.glow; s.smoke = !!busy.smoke;
       if (busy.id === "burn" || busy.id === "heat") s.contents = s.contents === "oxide" ? "oxide" : "partial";
     }
     return s;
@@ -349,102 +350,247 @@
     if (s.smoke) parts.push(t("White smoke is rising out of the crucible."));
     return parts.join(" ");
   }
-  // Positions of the crucible's rim (center) and its scale at each place on the bench.
-  const SPOTS = {burner: [499, 186, 1], desiccator: [700, 324, 0.72], balance: [131, 281, 0.82], bench: [845, 325, 0.82]};
-  function crucible(parent, s) {
-    const [x, y, k] = SPOTS[s.where];
-    const g = svg("g", {transform: `translate(${x} ${y}) scale(${k})`}, parent);
-    if (s.glow) {
-      svg("circle", {cx: 0, cy: -2, r: 46, fill: "url(#zsa-cox-glow)", class: "zsa-cox-glow"}, g);
+  // One close-up at a time. All dimensions below are drawing coordinates,
+  // independent of the measured masses and the procedure clock.
+  const paint = name => "url(#zsa-cox-" + name + ")";
+  const group = (p, transform, cls) => svg("g", {transform, class: cls}, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", ...attrs});
+  const detail = {class: "zsa-cox-detail"};
+  const solid = {class: "zsa-cox-solid"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction = {}, radial = false) {
+      const gradient = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-cox-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity, at] = spec.split("/");
+        svg("stop", {offset: at || i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, gradient);
+      });
     }
-    svg("path", {d: "M-28 0q28-9 57 0l-11 43q-19 13-35 0Z", fill: "url(#zsa-cox-ceramic)", stroke: "#8c9da5", "stroke-width": 1.5}, g);
-    svg("ellipse", {cx: 0, cy: 0, rx: 28, ry: 7, fill: "#a4a7a1"}, g);
-    const metal = run.metal === "sn"
-      ? () => [[-12, 2], [-5, 4], [3, 1], [10, 3], [-1, -1], [14, 0]].forEach(([cx, cy]) => svg("circle", {cx, cy, r: 3.4, fill: "#8b949c", stroke: "#4b5563", "stroke-width": 0.8}, g))
-      : () => svg("path", {d: "M-16 3q4-7 8 0t8 0t8 0t8 0", fill: "none", stroke: "#9aa5ae", "stroke-width": 3.2, "stroke-linecap": "round"}, g);
-    if (s.contents === "metal") metal();
-    if (s.contents === "partial") { metal(); svg("ellipse", {cx: 4, cy: 2, rx: 12, ry: 3.5, fill: "#f8f8f3", stroke: "#cbd5e1", "stroke-width": 0.8}, g); }
-    if (s.contents === "oxide") svg("ellipse", {cx: 0, cy: 2, rx: 21, ry: 5, fill: "#f8f8f3", stroke: "#cbd5e1", "stroke-width": 0.8}, g);
-    if (s.lid !== "off") {
-      const lid = svg("g", {transform: s.lid === "ajar" ? "translate(10 -13) rotate(-16)" : null}, g);
-      svg("ellipse", {cx: 0, cy: -3, rx: 31, ry: 6, fill: "url(#zsa-cox-ceramic)", stroke: "#8c9da5", "stroke-width": 1.5}, lid);
-      svg("ellipse", {cx: 0, cy: -8, rx: 6, ry: 3, fill: "#e8e6dc", stroke: "#8c9da5"}, lid);
-    }
-    if (s.smoke) {
-      const smoke = svg("g", {class: "zsa-cox-smoke"}, g);
-      [[-6, -26, 9], [9, -48, 12], [-5, -76, 15], [11, -108, 18]].forEach(([cx, cy, r]) => svg("circle", {cx, cy, r, fill: "#f1f5f9", stroke: "#64748b", "stroke-width": 1.4, opacity: 0.95}, smoke));
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "395c70 1c3448 101e32", {cx: ".38", cy: ".28", r: ".74"}, true);
+    gradient("top", "324c60 20354b 15253b", down);
+    gradient("shade", "020917/.95 030a18/.68 030a18/0", {}, true);
+    gradient("china", "b8bcc2 f3f3eb fffdf5 e8e6df c1c3c6 969eaa 747f91 9aa8bb");
+    gradient("cap", "ffffff f7f5ed d3d2ca a9adb2 8794a4", {cx: ".30", cy: ".24", r: ".75"}, true);
+    gradient("lip", "c5c7c6 fffffb e8e9e8 a4a8ad e3e7e8");
+    gradient("inside", "2c303e 645e5a bbb3a8", down);
+    gradient("steel", "233044 8799a7 e4eff4 9eabb3 465362 1c2a39 697c8b");
+    gradient("brass", "714621 ffd88b c88a42 78421c e9a659");
+    gradient("rim", "a7b9c2 f9feff 798d9f 36475a 8396a7", down);
+    gradient("clay", "f5e6c9 cca885 a67759 614439", down);
+    gradient("pan", "8599aa f6fafa adbfc9 748696 d1dce2 91a3b1", {x2: ".85", y2: ".5"});
+    gradient("housing", "f7fbff c3d1db 738699", down);
+    gradient("glass", "beddeb/.64 95defc/.12 c2efff/.04 6eaad0/.18 bcf1ff/.56");
+    gradient("heat", "ffc984/0 ffa360/.18 fc7837/.85 ffd889", down);
+    gradient("fire", "38eaff/.04 119dff/.56 227dff/.88 1633a7/.6", down);
+    gradient("cone", "baffff 57efff 1084f7 1d42cb", down);
+    gradient("blue", "18caff/.6 1387ff/.18 166aff/0", {}, true);
+    gradient("flare", "ffffff ffffe4/.94 ffe297/.5 febc67/.16 ffa83c/0", {}, true);
+    gradient("mist", "fafcff/0 f3fcff/.55 f5fbff/.95", down);
+  }
+  function backdrop(pic) {
+    const g = group(pic, null, "zsa-cox-detail");
+    rect(g, -440, 0, 1480, 440, 0, paint("wall"));
+    rect(g, -440, 316, 1480, 124, 0, paint("top"));
+    line(g, "M-440 316H1040", "#829ba9", 2, {opacity: .38});
+    line(g, "M-440 334H1040M-440 374H1040M-440 428H1040M190 316L-40 440M410 316L640 440", "#91b5c9", 1, {opacity: .09});
+    oval(g, 308, 395, 275, 42, paint("shade"));
+  }
+
+  // The rim is the origin. The lid rotates about its left edge to admit air.
+  function lid(p, transform) {
+    const g = group(p, transform, "zsa-cox-lid");
+    oval(g, 0, 0, 109, 22, paint("china"));
+    path(g, "M-109 -5Q-108 -13 -87 -17Q-52 -35 0 -36Q49 -36 87 -17Q110 -13 109 -5C108 23 -109 23 -109 -5Z", paint("cap"));
+    line(g, "M-103 -6C-95 -19 -59 -25 -33 -27M-94 1Q-53 15 34 11", "#fff", 3, {opacity: .77, ...detail});
+    oval(g, 1, -30, 31, 6, paint("shade"), detail);
+    path(g, "M-19 -33L-16 -51Q0 -46 16 -51L19 -33Q0 -25 -19 -33", paint("china"));
+    oval(g, 0, -51, 22, 7, paint("lip"));
+    oval(g, 0, -54, 21, 6, paint("cap"));
+    line(g, "M-16 -55Q-11 -58 -1 -58", "white", 2, detail);
+  }
+  function sample(p, tin) {
+    if (tin) {
+      for (const [x, y] of [[-30, 0], [-16, -7], [0, -4], [16, -6], [30, 0], [-12, 5], [7, 6]]) {
+        oval(p, x, y, 9, 7, paint("pan"), {stroke: "#435063", "stroke-width": 1.5});
+      }
+    } else {
+      for (const x of [-28, -9, 10, 29]) {
+        path(p, "M-14 8C-21 -23 18 -23 14 8L6 12C10 -12 -11 -12 -5 12Z", paint("steel"),
+          {transform: "translate(" + x + " 0) skewX(-14)", stroke: "#667788"});
+      }
+      line(p, "M-36 7L-55 10M36 9L53 5", paint("pan"), 6);
     }
   }
+  function vessel(p, s, transform) {
+    const g = group(p, transform, "zsa-cox-crucible");
+    const bowl = "M-100 0L-74 104Q-69 136 0 136Q69 136 74 104L100 0Z";
+    path(g, bowl, paint("china"));
+    path(g, "M-78 16Q-69 20 -55 21L-44 114Q-53 114 -58 108Z", "#fff", {opacity: .37, ...detail});
+    line(g, "M-70 102Q-70 119 -35 125", "#fff", 2.5, {opacity: .7, ...detail});
+    if (s.flame) path(g, bowl, paint("heat"), detail);
+    line(g, "M-88 33L-75 85", "white", 3, {opacity: .57, ...detail});
+    path(g, "M-101 0Q-98 22 0 24Q98 22 101 0V8C90 40 -90 39 -101 8Z", "#202434", {opacity: .24, ...detail});
+    oval(g, 0, 2, 102, 24, paint("lip"));
+    oval(g, 0, -2, 102, 24, paint("cap"));
+    oval(g, 0, -2, 93, 18, paint("inside"));
+    if (s.contents === "metal" || s.contents === "partial") sample(g, run.metal === "sn");
+    if (s.contents === "oxide" || s.contents === "partial") {
+      const powder = group(g, s.contents === "partial" ? "translate(18 0) scale(.67)" : null);
+      path(powder, "M-67 5L-41 -5L-19 -7L-7 -12L21 -6L38 -6L66 5Q8 24 -67 5Z", paint("cap"));
+    }
+    if (s.glow) {
+      const glow = group(g, null, "zsa-cox-glow");
+      oval(glow, 29, -14, 187, 129, paint("flare"), detail);
+      path(glow, "M-59 8L-34 -21L-24 -10L-7 -26L10 -23L46 -34L45 -26L77 -30L62 -13L91 -3Q37 25 -59 8Z", "#fff", solid);
+      oval(glow, 22, -4, 99, 28, paint("flare"), detail);
+    }
+    if (s.lid !== "off") lid(g, s.lid === "ajar" ? "rotate(-13 -102 0)" : "translate(0 -4)");
+    if (s.glow) {
+      const flash = group(g, "translate(58 -10)", "zsa-cox-flash");
+      oval(flash, 0, 0, 119, 68, paint("flare"), detail);
+      path(flash, "M-68 8L-9 -3L-24 -21L-3 -6L16 -41L6 -6L88 -14L8 1L19 13L3 5L-16 32L-5 4Z", "#fff", solid);
+      oval(flash, 0, 0, 27, 8, "#fff", detail);
+    }
+    if (s.smoke) {
+      const smoke = group(g, null, "zsa-cox-smoke");
+      path(smoke, "M-18 0C-6 -33 -74 -52 -34 -93Q-8 -123 -74 -146H57C102 -87 1 -89 32 -67Q70 -42 18 0Z", paint("mist"), solid);
+      line(smoke, "M-14 -6C8 -43 -77 -56 -26 -98", "#fff", 6);
+    }
+  }
+
+  function burner(pic, s) {
+    const g = group(pic, "translate(278 0)", "zsa-cox-burner");
+    // Stand, boss head and back of the iron ring.
+    path(g, "M87 342L258 342L290 373V387H66V373Z", paint("rim"));
+    rect(g, 67, 371, 223, 17, 4, "#192737");
+    rect(g, 215, -5, 19, 363, 5, paint("steel"));
+    rect(g, 131, 176, 93, 13, 4, paint("rim"));
+    rect(g, 197, 158, 52, 46, 8, paint("steel"));
+    rect(g, 242, 176, 35, 12, 4, paint("rim"));
+    rect(g, 267, 165, 10, 34, 4, paint("steel"));
+    oval(g, 0, 187, 146, 30, "none", {stroke: paint("rim"), "stroke-width": 11});
+    oval(g, 216, 357, 48, 9, paint("shade"), detail);
+    rect(g, 207, 344, 35, 15, 3, paint("steel"));
+    oval(g, 221, 181, 12, 12, "#1b2c3f");
+    oval(g, 221, 180, 10, 10, paint("pan"));
+    line(g, "M217 185L225 175", "#475a6a", 3);
+    // A flexible gas line, brass inlet, knurled air collar and open barrel.
+    line(g, "M44 379C152 374 120 450 325 414S637 429 780 375", "#0f1725", 17);
+    line(g, "M44 375C152 370 120 446 325 410S637 425 780 371", "#567285", 3, detail);
+    oval(g, 0, 407, 109, 20, paint("shade"), detail);
+    path(g, "M-77 394H77V404C77 425 -77 425 -77 404Z", paint("steel"));
+    oval(g, 0, 394, 77, 15, paint("pan"));
+    rect(g, 12, 368, 57, 21, 5, paint("brass"));
+    for (let x = 48; x < 69; x += 7) rect(g, x, 367, 4, 23, 1, "#784422", detail);
+    rect(g, -31, 364, 62, 34, 7, paint("brass"));
+    rect(g, -22, 299, 44, 76, 3, paint("steel"));
+    rect(g, -26, 342, 52, 28, 3, paint("brass"));
+    rect(g, -14, 349, 23, 13, 6, "#192532", solid);
+    rect(g, -24, 296, 48, 10, 2, paint("steel"));
+    if (s.flame) {
+      rect(g, -21, 305, 42, 36, 2, paint("blue"), detail);
+      oval(g, -8, 394, 94, 17, paint("blue"), detail);
+    }
+    oval(g, 0, 296, 24, 5, "#122034", {stroke: "#b0c8cf", "stroke-width": 2});
+    if (s.flame) {
+      const flame = group(g, null, "zsa-cox-flame");
+      oval(flame, 0, 258, 163, 125, paint("blue"), detail);
+      path(flame, "M-21 297C-52 269 -35 254 -73 204Q-22 209 0 196Q34 223 72 209C31 252 50 273 21 297Z", paint("fire"));
+      path(flame, "M-20 297C-34 260 -14 257 -43 223Q2 259 41 220C19 259 39 263 20 297Z", paint("cone"));
+      path(flame, "M-15 297L0 250L15 297Q0 301 -15 297", "#142d99", solid);
+      line(flame, "M-17 296L0 249L17 296", "#bcffff", 3);
+    }
+    vessel(g, s, "translate(0 110)");
+    if (s.lid === "off") lid(g, "translate(-171 362) scale(.81)");
+    // Sleeves of the clay triangle sit above the front edge of the ring.
+    line(g, "M-146 187C-144 226 143 226 146 187", paint("rim"), 11);
+    line(g, "M-134 173L-70 220H70L134 173", "#49434a", 5);
+    for (const side of [-1, 1]) {
+      const sleeve = group(g, "scale(" + side + " 1) translate(78 212) rotate(-37)");
+      rect(sleeve, 0, -10, 67, 20, 6, paint("clay"));
+      oval(sleeve, 3, 0, 4, 9, "#8c6346");
+    }
+    rect(g, -65, 207, 130, 21, 7, paint("clay"));
+    line(g, "M-58 211H59", "#fff4de", 2, detail);
+  }
+
+  function balance(pic, s, reading) {
+    const g = group(pic, null, "zsa-cox-balance");
+    for (const x of [113, 428]) rect(g, x, 385, 59, 24, 8, "#0b1b2b");
+    path(g, "M78 323L111 271Q115 262 131 262H469Q485 262 489 271L522 323V378Q522 394 505 394H95Q78 394 78 378Z", paint("housing"));
+    rect(g, 78, 318, 444, 74, 14, paint("steel"));
+    rect(g, 81, 320, 438, 68, 12, "#273b50");
+    rect(g, 172, 325, 256, 58, 8, "#071723", {stroke: "#657f8d", "stroke-width": 2});
+    svg("text", {x: 300, y: 368, "text-anchor": "middle", class: "zsa-cox-readout", "aria-hidden": "true"}, g, reading + " g");
+    for (const x of [126, 474]) {
+      oval(g, x, 355, 20, 20, "#102235");
+      oval(g, x, 353, 17, 17, paint("rim"));
+      oval(g, x, 353, 14, 14, x === 126 ? "#1c7b80" : "#344a5e");
+    }
+    oval(g, 300, 280, 196, 35, paint("shade"), detail);
+    rect(g, 241, 248, 118, 43, 8, paint("steel"));
+    path(g, "M117 248H483V263C483 309 117 309 117 263Z", paint("steel"));
+    oval(g, 300, 248, 183, 35, paint("pan"), {stroke: "#f2feff", "stroke-width": 3});
+    oval(g, 300, 248, 171, 31, "none", {stroke: "#7e94a6", "stroke-width": 1.5, ...detail});
+    oval(g, 311, 250, 124, 22, paint("shade"), detail);
+    vessel(g, s, "translate(300 96) scale(1.15)");
+  }
+
+  function desiccator(pic, s) {
+    const g = group(pic, null, "zsa-cox-desiccator");
+    path(g, "M97 135H503L480 271L435 319L425 383Q300 432 175 383L165 319L120 271Z", paint("glass"));
+    oval(g, 300, 378, 124, 24, "#638896");
+    for (let i = 0; i < 3; i++) {
+      for (let j = -6; j <= 6; j++) {
+        oval(g, 300 + j * 16 + (i % 2) * 6, 357 + i * 11 + (j * j % 5), 9, 8, paint("cap"), detail);
+      }
+    }
+    oval(g, 300, 296, 156, 29, paint("steel"));
+    oval(g, 300, 284, 161, 30, paint("lip"));
+    for (let x = -4; x <= 4; x++) oval(g, 300 + x * 31, 300 - x * x, 9, 3, "#36556c", detail);
+    oval(g, 310, 281, 127, 20, paint("shade"), detail);
+    vessel(g, s, "translate(300 147) scale(.99)");
+    const glass = {class: "zsa-cox-glass", stroke: "#b5e5ed", "stroke-width": 4};
+    path(g, "M97 135L120 271L165 319L175 383Q300 432 425 383L435 319L480 271L503 135Z", paint("glass"), glass);
+    path(g, "M96 126Q113 65 277 50V29H323V50Q487 65 504 126Z", paint("glass"), glass);
+    oval(g, 300, 29, 39, 15, paint("glass"), glass);
+    rect(g, 80, 118, 440, 24, 10, paint("glass"), glass);
+    line(g, "M141 154L158 257M148 104Q176 78 222 76M194 329L201 365", "#f3ffff", 9, {opacity: .64, ...detail});
+    line(g, "M466 159L447 257M133 154L150 257", "#fff", 3, {opacity: .77, ...detail});
+  }
+
+  function preparation(pic, s) {
+    const g = group(pic, null, "zsa-cox-preparation");
+    oval(g, 288, 368, 191, 29, paint("shade"), detail);
+    vessel(g, s, "translate(286 174) scale(1.48)");
+    if (busy) {
+      sample(group(g, "translate(284 146) scale(1.5)"), run.metal === "sn");
+      lid(g, "translate(476 384)");
+    }
+  }
+
   function drawBench() {
     const bench = $("bench");
     bench.replaceChildren();
-    el("h2", {class: "zsa-cox-benchtitle"}, bench, t("Lab bench"));
     const s = scene();
-    const box = el("div", {class: "zsa-cox-scenebox"}, bench);
-    const pic = svg("svg", {viewBox: "0 40 1000 400", class: "zsa-cox-scene", role: "img", "aria-labelledby": "zsa-cox-scene-title"}, box);
-    svg("title", {id: "zsa-cox-scene-title"}, pic, sceneText(s));
-    const defs = svg("defs", {}, pic);
-    const grad = (id, stops, attrs) => { const lg = svg(attrs && attrs.radial ? "radialGradient" : "linearGradient", Object.assign({id}, attrs && attrs.radial ? {} : attrs || {}), defs); stops.forEach(([o, c, op]) => svg("stop", {offset: o, "stop-color": c, "stop-opacity": op === undefined ? 1 : op}, lg)); };
-    grad("zsa-cox-metal", [[0, "#77848b"], [0.2, "#dce3e7"], [0.55, "#f5f7f9"], [1, "#8e9ca4"]]);
-    grad("zsa-cox-ceramic", [[0, "#bbc5cc"], [0.28, "#fffef4"], [0.7, "#f1f0e8"], [1, "#a5b1bc"]]);
-    grad("zsa-cox-glass", [[0, "#b9d4df", 0.5], [0.23, "#fff", 0.8], [0.5, "#d3e7ed", 0.16], [1, "#86a6b5", 0.6]]);
-    grad("zsa-cox-wall", [[0, "#eaf0f2"], [1, "#d6e2e7"]], {x2: 0, y2: 1});
-    grad("zsa-cox-flame", [[0, "#b1eaff", 0.2], [0.6, "#2994e7"], [1, "#1c4ca9"]], {x2: 0, y2: 1});
-    grad("zsa-cox-glow", [[0, "#ffffff"], [0.45, "#fffbe8", 0.95], [1, "#fff7cc", 0]], {radial: true});
-    svg("path", {d: "M0 40H1000V440H0Z", fill: "url(#zsa-cox-wall)"}, pic);
-    svg("path", {d: "M0 380H1000V405H0Z", fill: "#465c63"}, pic);
-    svg("path", {d: "M0 405H1000V440H0Z", fill: "#d5d9d2"}, pic);
-    // Balance (from the Gravimetric Analysis Lab)
-    const bal = svg("g", {}, pic);
-    svg("path", {d: "M35 339h195l12 41H22Z", fill: "url(#zsa-cox-metal)", stroke: "#75868e", "stroke-width": 2}, bal);
-    svg("rect", {x: 48, y: 349, width: 128, height: 25, rx: 3, fill: "#233b39"}, bal);
     const onBalance = s.where === "balance" && !busy;
     const shown = onBalance ? lastReading() : 0;
-    svg("text", {x: 168, y: 368, "text-anchor": "end", class: "zsa-cox-readout", "aria-hidden": "true"}, bal, g3(shown || 0) + " g");
-    svg("circle", {cx: 205, cy: 361, r: 8, fill: "#377e88"}, bal);
-    svg("rect", {x: 91, y: 328, width: 83, height: 11, fill: "#8c9ba3"}, bal);
-    svg("ellipse", {cx: 131, cy: 326, rx: 67, ry: 10, fill: "url(#zsa-cox-metal)", stroke: "#667981"}, bal);
-    // Ring stand, porcelain (clay) triangle and Bunsen burner
-    const burner = svg("g", {}, pic);
-    svg("path", {d: "M541 150V375M520 375h48", stroke: "#657780", "stroke-width": 7}, burner);
-    svg("path", {d: "M541 235h-8", stroke: "#657780", "stroke-width": 5}, burner);
-    svg("ellipse", {cx: 499, cy: 235, rx: 49, ry: 10, fill: "none", stroke: "#667b81", "stroke-width": 5}, burner);
-    svg("path", {d: "m466 228 65 1-31 25Z", fill: "none", stroke: "#c1ad92", "stroke-width": 5}, burner);
-    if (s.flame) {
-      const flame = svg("g", {class: "zsa-cox-flame"}, burner);
-      svg("path", {d: "M484 291Q475 260 500 232Q523 266 513 291Z", fill: "url(#zsa-cox-flame)"}, flame);
-      svg("path", {d: "M494 291q-3-16 7-27 10 17 7 27", fill: "#b3e6ff"}, flame);
-    }
-    svg("path", {d: "M478 362h45l10 13h-65Z", fill: "url(#zsa-cox-metal)", stroke: "#62727c"}, burner);
-    svg("rect", {x: 492, y: 291, width: 16, height: 71, rx: 3, fill: "url(#zsa-cox-metal)", stroke: "#60747d"}, burner);
-    svg("path", {d: "M508 348h24q25 0 25 24v8", fill: "none", stroke: "#af6749", "stroke-width": 7}, burner);
-    // Desiccator
-    const des = svg("g", {}, pic);
-    svg("ellipse", {cx: 700, cy: 376, rx: 44, ry: 8, fill: "#657a81", opacity: 0.2}, des);
-    svg("path", {d: "M658 315h85l-11 54q-34 15-63 0Z", fill: "url(#zsa-cox-glass)", stroke: "#7c99a4", "stroke-width": 2}, des);
-    svg("path", {d: "M669 351h63", stroke: "#bac5c4", "stroke-width": 4}, des);
-    svg("path", {d: "M677 362h46", stroke: "#9cbdc2", "stroke-width": 6}, des);
-    // Sample tray with sandpaper, and crucible tongs
-    const tray = svg("g", {}, pic);
-    svg("rect", {x: 890, y: 360, width: 88, height: 16, rx: 4, fill: "#e2e8f0", stroke: "#94a3b8"}, tray);
-    if (s.contents === "none") {
-      if (run.metal === "sn") [[908, 357], [916, 355], [924, 357], [932, 356]].forEach(([cx, cy]) => svg("circle", {cx, cy, r: 3.6, fill: "#8b949c", stroke: "#4b5563"}, tray));
-      else svg("path", {d: "M900 357h52", stroke: "#9aa5ae", "stroke-width": 3.2, "stroke-linecap": "round"}, tray);
-    }
-    if (run.metal === "mg") svg("rect", {x: 950, y: 346, width: 24, height: 18, rx: 2, fill: "#b45309", opacity: 0.75, transform: "rotate(-8 962 355)"}, tray);
-    svg("path", {d: "M770 392l80 6M770 392l78 13", stroke: "url(#zsa-cox-metal)", "stroke-width": 6, "stroke-linecap": "round"}, pic);
-    // Lid on the bench while it is off the crucible
-    if (s.lid === "off") {
-      const lid = svg("g", {transform: "translate(380 372)"}, pic);
-      svg("ellipse", {cx: 0, cy: 0, rx: 31, ry: 6, fill: "url(#zsa-cox-ceramic)", stroke: "#8c9da5", "stroke-width": 1.5}, lid);
-    }
-    crucible(pic, s);
-    // Labels
-    const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-cox-svglabel", "aria-hidden": "true"}, pic, text);
-    label(132, t("Balance"));
-    label(510, t("Bunsen burner"));
-    label(700, t("Desiccator"));
-    label(992, sampleName(run.metal), "end");
+    const box = el("div", {class: "zsa-cox-scenebox"}, bench);
+    const heading = el("h2", {class: "zsa-cox-benchtitle"}, box, t("Lab bench"));
+    el("span", {}, heading, s.where === "balance" ? t("Balance") : s.where === "burner" ? t("Bunsen burner")
+      : s.where === "desiccator" ? t("Desiccator") : sampleName(run.metal));
+    const pic = svg("svg", {viewBox: "0 0 600 440", class: "zsa-cox-scene", role: "img", "aria-labelledby": "zsa-cox-scene-title"}, box);
+    svg("title", {id: "zsa-cox-scene-title"}, pic, sceneText(s));
+    materials(pic);
+    backdrop(pic);
+    if (onBalance) balance(pic, s, g3(shown));
+    else if (s.where === "burner") burner(pic, s);
+    else if (s.where === "desiccator") desiccator(pic, s);
+    else preparation(pic, s);
     // The balance display, in words for everyone (the drawing's display is hidden from screen readers).
     const meter = el("div", {class: "zsa-cox-meter"}, box);
     el("p", {class: "zsa-cox-meterlabel", id: "zsa-cox-meterlabel"}, meter, t("Balance display"));
@@ -474,29 +620,39 @@
     el("p", {class: "zsa-cox-eyebrow"}, task, t("Part {n} of 4", {n}));
     el("h2", {id: "zsa-cox-task-title", tabindex: "-1"}, task, phaseName(n));
     if (n === 4) { stepFormula(task); return; }
+    const a = busy || nextAction();
+    const decide = run.mode === 2 && !busy && st.done >= PREP + 3 && (st.done - PREP) % 3 === 0;
+    if (decide) { stepDecide(task, a); return; }
+    const row = el("div", {class: "zsa-cox-row"}, task);
+    const iconName = a.id === "weigh" ? "scale" : a.id === "cool" ? "snow" : a.id === "add" ? "plus" : "flame";
+    const b = button(busy ? t("Working. Please wait.") : actionLabel(a), iconName, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
+    if (busy) b.classList.add("zsa-cox-busy");
+    // The action comes first. While the button shows the busy message,
+    // keep the full procedure wording beside it.
+    const next = el("p", {class: "zsa-cox-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
+    if (!busy) {
+      next.classList.add("zsa-sr-only");
+      if (st.done) {
+        const last = action(st.done - 1);
+        const observation = reduced && last.glow ? startText(last) + " " : "";
+        el("p", {class: "zsa-cox-result"}, task, observation + doneText(last));
+      }
+    }
     if (st.done === 0) {
       el("p", {}, task, cfg.mode === 1
         ? t("Burn a weighed piece of magnesium ribbon in a crucible. The magnesium combines with oxygen from the air, so the crucible gets heavier. The gain is the oxygen.")
         : t("Heat a weighed metal in a crucible until it stops gaining mass. Each heating lets more metal combine with oxygen from the air. When two readings in a row agree, the reaction is complete."));
     }
-    const a = busy || nextAction();
-    const decide = run.mode === 2 && !busy && st.done >= PREP + 3 && (st.done - PREP) % 3 === 0;
-    if (decide) { stepDecide(task, a); return; }
-    el("p", {class: "zsa-cox-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
     const note = actionNote(a);
     if (note) el("p", {class: "zsa-cox-small"}, task, note);
-    const row = el("div", {class: "zsa-cox-row"}, task);
-    const iconName = a.id === "weigh" ? "scale" : a.id === "cool" ? "snow" : a.id === "add" ? "plus" : "flame";
-    const b = button(busy ? t("Working. Please wait.") : actionLabel(a), iconName, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
-    if (busy) b.classList.add("zsa-cox-busy");
   }
   // Mode 2, after each weighing: heat again or stop at constant mass.
   function stepDecide(task, a) {
     const n = heatingsWeighed();
+    const row = el("div", {class: "zsa-cox-row"}, task);
     el("p", {}, task, n === 1
       ? t("You have one reading after heating. Constant mass needs two readings in a row that agree within 0.002 g.")
       : t("Compare your last two readings, after heating {a} and {b}. If they agree within 0.002 g, the mass is constant.", {a: n - 1, b: n}));
-    const row = el("div", {class: "zsa-cox-row"}, task);
     if (a) button(t("Heat, cool and weigh again"), "flame", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "again"}, row, perform);
     button(t("Stop: the mass is constant"), "stop", {"data-zsa-key": "stop"}, row, stopHeating);
     if (st.stop && st.stop.n === n) feedback(task, {ok: false, text: stopText()}, "zsa-cox-stopfb");
@@ -623,7 +779,7 @@
     const more = el("div", {class: "zsa-cox-row"}, done);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
       startNew();
-      $("bench").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
+      root.querySelector(".zsa-cox-scenebox").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
     });
   }
   function dataRows() {
@@ -648,8 +804,28 @@
   }
 
   // ---- Whole page ----
-  // On a phone, the formula part puts the task above the bench.
-  function layoutOrder() { root.querySelector(".zsa-cox-layout").classList.toggle("zsa-cox-layout--task-first", phase() === 4); }
+  // Keep the station, readout and current action together on focus and
+  // after the task is rebuilt. Do not interrupt students reading elsewhere.
+  function showStation() {
+    const active = document.activeElement;
+    if (!active || !active.matches("#zsa-cox-task-title, [data-zsa-key=act], [data-zsa-key=again], [data-zsa-key=stop]")) return;
+    const station = root.querySelector(".zsa-cox-scenebox").getBoundingClientRect();
+    // After weighing in Mode 2 the student needs both choices. Keep the
+    // focused control first if zoom leaves too little space for the row.
+    const row = active.closest(".zsa-cox-row");
+    const choices = row && row.getBoundingClientRect();
+    const control = choices && Math.max(station.bottom, choices.bottom) - Math.min(station.top, choices.top) + 20 <= innerHeight
+      ? choices : active.getBoundingClientRect();
+    const top = Math.min(station.top, control.top) - 10;
+    const bottom = Math.max(station.bottom, control.bottom) + 10;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top, behavior: "instant"});
+    }
+  }
+  $("task").addEventListener("focusin", () => {
+    if (document.activeElement.matches(":focus-visible")) showStation();
+  });
+  function layoutOrder() { root.querySelector(".zsa-cox-layout").classList.toggle("zsa-cox-layout--formula", phase() === 4); }
   function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(); drawTask(); }
   function setBackLink() { $("back").href = kit.backLink(LESSONS[cfg.mode], i18n.lang, params.get("from")); }
   i18n.onChange = () => {
