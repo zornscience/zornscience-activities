@@ -23,3 +23,5 @@ Version: 1.2.6
 Run `npx playwright test tests/e2e/phone-drawings.spec.js -g inclined-plane` from the repository root. The tests use English and Mexican Spanish at 320 x 640, 360 x 640, 390 x 844 and 844 x 390. They check viewport bounds and hit testing after keyboard and touch actions.
 
 Change the angle by keyboard and by touch. Keep the angle value, block and explanation in view. Check the track label at 320 px and the 44 px target for Explore the physics.
+
+Pause the block and set 5, 20 and 45 degrees. Check all five force labels stay separate and inside the drawing in both languages.

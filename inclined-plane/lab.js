@@ -16,14 +16,26 @@ function svg(tag,attrs,text){const n=document.createElementNS(ns,tag);Object.ent
 for(let i=0;i<=120;i+=2){const x=-700+i/120*650;$('ruler').append(svg('path',{d:`M${x} 0v${i%10===0?-10:-5}`,stroke:'#54412e','stroke-width':1}));if(i%20===0)$('ruler').append(svg('text',{x,y:12,fill:'#3d3023','font-size':8,'text-anchor':'middle'},String(i)));}
 for(let a=0;a<=50;a+=5){let r=a*Math.PI/180;$('protractor').append(svg('path',{d:`M${870-82*Math.cos(r)} ${470-82*Math.sin(r)}L${870-(a%10===0?72:77)*Math.cos(r)} ${470-(a%10===0?72:77)*Math.sin(r)}`,stroke:'#c4d7df','stroke-width':1}));}
 function setup(){theta=Number($('angle').value);mass=Number($('mass').value);s=v=t=0;moving=ended=false;draw();wake();}
-function arrow(x,y,dx,dy,color,label,dashed,left=dx<0){let len=Math.hypot(dx,dy);if(len<2)return;const ex=x+dx,ey=y+dy,ux=dx/len,uy=dy/len,head=Math.min(11,len*.6),half=head*5/11;const g=svg('g',{});g.append(svg('path',{d:`M${x} ${y}L${ex} ${ey}`,stroke:color,'stroke-width':dashed?2:4,'stroke-dasharray':dashed?'6 5':'none'}));g.append(svg('path',{d:`M${ex} ${ey}L${ex-ux*head-uy*half} ${ey-uy*head+ux*half}L${ex-ux*head+uy*half} ${ey-uy*head-ux*half}Z`,fill:color}));g.append(svg('text',{x:ex+(left?-8:8),y:ey+(dy>0?20:-9),fill:color,'font-size':14,'font-weight':600,'text-anchor':left?'end':'start','paint-order':'stroke',stroke:'#173143','stroke-width':4,'stroke-linejoin':'round'},label));$('vectors').append(g);}
+function arrow(x,y,dx,dy,color,label,role,dashed,left=dx<0){let len=Math.hypot(dx,dy);if(len<2)return;const ex=x+dx,ey=y+dy,ux=dx/len,uy=dy/len,head=Math.min(11,len*.6),half=head*5/11;const g=svg('g',{});g.append(svg('path',{d:`M${x} ${y}L${ex} ${ey}`,stroke:color,'stroke-width':dashed?2:4,'stroke-dasharray':dashed?'6 5':'none'}));g.append(svg('path',{d:`M${ex} ${ey}L${ex-ux*head-uy*half} ${ey-uy*head+ux*half}L${ex-ux*head+uy*half} ${ey-uy*head-ux*half}Z`,fill:color}));let tx=ex+(left?-8:8),ty=ey+(dy>0?20:-9);
+if(phone.matches){
+  // Leave room for the two components between the upper forces and weight.
+  // Keep text inside the viewBox as the block travels toward the stop.
+  switch(role){
+    case 'normal': tx=Math.min(790,Math.max(x+42,ex+14));ty=Math.max(-155,Math.min(y-50,ey-10));break;
+    case 'friction': tx=Math.max(190,ex-18);ty=Math.min(y-46,ey-10);break;
+    case 'parallel': tx=Math.min(820,Math.max(x+50,ex+12));ty=Math.min(470,ey+10);break;
+    case 'perpendicular': tx=Math.max(177,ex-18);ty=Math.min(487,ey+35);break;
+    case 'weight': tx=Math.min(770,x+24);ty=Math.min(550,Math.max(y+82,ey+40));break;
+  }
+}
+g.append(svg('text',{x:tx,y:ty,fill:color,'font-size':14,'font-weight':600,'text-anchor':left?'end':'start','paint-order':'stroke',stroke:'#173143','stroke-width':4,'stroke-linejoin':'round'},label));$('vectors').append(g);}
 function draw(){const r=theta*Math.PI/180,c=Math.cos(r),sn=Math.sin(r),[mus,muk]=surfaces[$('surface').value],weight=mass*G,N=weight*c,down=weight*sn,f=moving?muk*N:down,a=moving&&!ended?G*(sn-muk*c):0;
 put('angle-value',fixed1(theta)+'°');put('mass-value',fixed2(mass)+' kg');put('scale-angle',fixed1(theta)+'°');$('ramp').setAttribute('transform',`translate(870 470) rotate(${theta})`);const pos=-700+s/1.2*650;$('block').setAttribute('transform',`translate(${pos} -5)`);$('weights').removeAttribute('hidden');$('weights').setAttribute('visibility',mass>.5?'visible':'hidden');$('support').setAttribute('d',`M${870-650*c} 480V${470-650*sn+12}`);
 put('state',tr(ended?'END STOP':moving?'KINETIC / SLIDING':'STATIC / AT REST'));put('explanation',tr(ended?'Return the block to the top to repeat.':moving?'Gravity overcomes kinetic friction. The block accelerates downhill.':'Static friction balances downhill gravity.'));
 put('accel',fixed2(ended?0:a)+' m/s²');put('speed',fixed2(v)+' m/s');put('distance',fixed2(s)+' m');put('clock',fixed2(t)+' s');put('coefficients',tr('{surface}: μₛ = {mus}, μₖ = {muk}. Critical angle: {angle}°. g = 9.81 m/s².',{surface:$('surface').selectedOptions[0].text,mus:fixed2(mus),muk:fixed2(muk),angle:fixed1(Math.atan(mus)*180/Math.PI)}));
 $('vectors').replaceChildren();if(!$('forces').checked||ended)return;const x=870+pos*c+30*sn,y=470+pos*sn-30*c,scale=7;
-arrow(x,y,N*sn*scale,-N*c*scale,'#74e5e6',`N ${fixed2(N)} N`);arrow(x,y,0,weight*scale,'#ff9aa5',`mg ${fixed2(weight)} N`);arrow(x,y,-f*c*scale,-f*sn*scale,'#ffd081',`${moving?'fₖ':'fₛ'} ${fixed2(f)} N`);
-if($('components').checked){arrow(x,y,down*c*scale,down*sn*scale,'#bac5ff',tr('mg sin θ'),true);arrow(x,y,-N*sn*scale,N*c*scale,'#bac5ff','mg cos θ',true,true);}}
+arrow(x,y,N*sn*scale,-N*c*scale,'#74e5e6',`N ${fixed2(N)} N`,'normal');arrow(x,y,0,weight*scale,'#ff9aa5',`mg ${fixed2(weight)} N`,'weight');arrow(x,y,-f*c*scale,-f*sn*scale,'#ffd081',`${moving?'fₖ':'fₛ'} ${fixed2(f)} N`,'friction');
+if($('components').checked){arrow(x,y,down*c*scale,down*sn*scale,'#bac5ff',tr('mg sin θ'),'parallel',true);arrow(x,y,-N*sn*scale,N*c*scale,'#bac5ff','mg cos θ','perpendicular',true,true);}}
 // The frame loop runs only while the block slides. wake() (from setup() and Resume) asks for one frame, which starts
 // the block if gravity beats static friction; at rest, paused or at the end stop no frame is asked for, so an idle lab
 // costs nothing. setup() and the controls redraw everything else.
@@ -64,6 +76,7 @@ function placeRamp(){
 if(narrow.matches)placeRamp();
 narrow.addEventListener('change',placeRamp);
 phone.addEventListener('change',showRamp);
+phone.addEventListener('change',draw);
 $('angle').addEventListener('focus',()=>{if($('angle').matches(':focus-visible'))showRamp();});
 $('angle').addEventListener('input',showRamp);
 document.addEventListener('visibilitychange',()=>{last=performance.now();});setup();

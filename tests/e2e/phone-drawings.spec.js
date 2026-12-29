@@ -135,6 +135,25 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await angle.tap();
       await together(page, ...ramp);
       if (width === 320) expect(await labelSize(page, ".scene-topline span")).toBeGreaterThanOrEqual(14);
+
+      // Hold the block at the top even above the critical angle.
+      await page.locator("#pause").tap();
+      for (const degrees of [5, 20, 45]) {
+        await angle.fill(String(degrees));
+        const labels = page.locator("#vectors text");
+        await expect(labels).toHaveCount(5);
+        const overlaps = await labels.evaluateAll(nodes => {
+          const frame = document.querySelector("#apparatus").getBoundingClientRect();
+          const boxes = nodes.map(n => n.getBoundingClientRect());
+          return nodes.filter((n, i) => {
+            const a = boxes[i];
+            return a.left < frame.left || a.top < frame.top || a.right > frame.right ||
+              a.bottom > frame.bottom || boxes.some((b, j) => i !== j &&
+                a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+          }).map(n => n.textContent);
+        });
+        expect(overlaps, degrees + " degrees").toEqual([]);
+      }
     });
   }
 }
