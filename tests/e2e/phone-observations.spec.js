@@ -50,13 +50,14 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await page.evaluate(() => document.fonts.ready);
     }
 
-
     test("water-potential-lab soak, balances and keyboard focus" + size, async ({page}) => {
       await open(page, "water-potential-lab");
       const soak = key(page, "soak");
+      await large(page, '.zsa-wp-controls button');
       await soak.tap();
       await expect(page.locator("#zsa-wp-read-bag")).toContainText("%");
       await together(page, ".zsa-wp-scene", "#zsa-wp-read-bag", '[data-zsa-key="soak"]');
+      await separate(page, ".zsa-wp-plot text");
       await expect(soak).toBeFocused();
       await expect(soak).toBeDisabled();
       await page.keyboard.press("Enter");
