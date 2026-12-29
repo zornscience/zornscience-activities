@@ -2,6 +2,8 @@
 
 Version: 1.0.6
 
+Version 1.0.6 shows one station at a time. The current action sits beside the drawing or directly below it on a phone. The balance display stays in view when a step runs. The original readings table still records every weighing.
+
 Version 1.0.5: the action button keeps white text on its dark background while a step runs, so students can read it.
 
 Version 1.0.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
@@ -31,7 +33,7 @@ Answers are chosen, never typed. A Lab check (`?check=1`) gives a completion cod
 
 Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` and `zsa-header.js` (Instructions and Share dialogs), `zsa-i18n.js` (language), `zsa-labkit.js` (Copy my data, the back link check, a fresh seed and the in-place language switch), `zsa-codes.js`, `zsa-labcheck.js` and `zsa-labcheck.css` (Lab check and completion code), `zsa-embed.js` (`?embed=1`) and `zsa-about.js` (About this activity).
 
-The crucible, lid, clay triangle, Bunsen burner, balance and desiccator drawings and the dry, cool and weigh routine come from the Gravimetric Analysis Lab (`gravimetric-lab`). Here they are drawn by `lab.js` so their labels and the scene description can switch language in place.
+The dry, cool and weigh routine follows the Gravimetric Analysis Lab. The original SVG drawings in `lab.js` show the crucible on a clay triangle over the burner, inside the desiccator, on the balance or on the bench for sample preparation. The scene uses the current action, lid position and contents. The digital display shows zero off the balance. On the balance, the illustrated display and the text reading use the same recorded mass.
 
 ## The science
 
@@ -72,7 +74,8 @@ The procedure runs in order. Each mode, metal and error keeps its own progress w
 - Mode, metal and the error are toggle buttons (`aria-pressed`) and a checkbox. The progress track is a list with `aria-current="step"` and "(done)" in words.
 - One polite live region announces each action, each reading and each check. Feedback is also text with ✓ or ↻ and a hidden "Correct." or "Not yet.". While an action runs, its button stays focused and says "Working. Please wait.".
 - Burning magnesium comes with a warning in words: never look straight at it.
-- With `prefers-reduced-motion`, actions finish at once and the flame, glow and smoke do not move.
+- With `prefers-reduced-motion`, actions finish at once. The result includes the existing magnesium warning and, in the lid error run, the smoke observation.
+- Forced colors use system colors for the vessel, lid, flame, magnesium flash, glass edges and balance digits. The action button still works by keyboard, tap or drag onto the drawing.
 - 44 px targets, no sideways scrolling at 320 px. Contrast meets WCAG AA (axe in both languages).
 
 ## Copy my data

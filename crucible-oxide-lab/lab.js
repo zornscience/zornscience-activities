@@ -450,10 +450,10 @@
     }
     if (s.lid !== "off") lid(g, s.lid === "ajar" ? "rotate(-13 -102 0)" : "translate(0 -4)");
     if (s.glow) {
-      const flash = group(g, "translate(58 -10)", "zsa-cox-detail");
-      oval(flash, 0, 0, 119, 68, paint("flare"));
-      path(flash, "M-68 8L-9 -3L-24 -21L-3 -6L16 -41L6 -6L88 -14L8 1L19 13L3 5L-16 32L-5 4Z", "#fff");
-      oval(flash, 0, 0, 27, 8, "#fff");
+      const flash = group(g, "translate(58 -10)", "zsa-cox-flash");
+      oval(flash, 0, 0, 119, 68, paint("flare"), detail);
+      path(flash, "M-68 8L-9 -3L-24 -21L-3 -6L16 -41L6 -6L88 -14L8 1L19 13L3 5L-16 32L-5 4Z", "#fff", solid);
+      oval(flash, 0, 0, 27, 8, "#fff", detail);
     }
     if (s.smoke) {
       const smoke = group(g, null, "zsa-cox-smoke");
@@ -620,43 +620,39 @@
     el("p", {class: "zsa-cox-eyebrow"}, task, t("Part {n} of 4", {n}));
     el("h2", {id: "zsa-cox-task-title", tabindex: "-1"}, task, phaseName(n));
     if (n === 4) { stepFormula(task); return; }
+    const a = busy || nextAction();
+    const decide = run.mode === 2 && !busy && st.done >= PREP + 3 && (st.done - PREP) % 3 === 0;
+    if (decide) { stepDecide(task, a); return; }
+    const row = el("div", {class: "zsa-cox-row"}, task);
+    const iconName = a.id === "weigh" ? "scale" : a.id === "cool" ? "snow" : a.id === "add" ? "plus" : "flame";
+    const b = button(busy ? t("Working. Please wait.") : actionLabel(a), iconName, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
+    if (busy) b.classList.add("zsa-cox-busy");
+    // The action comes first. While the button shows the busy message,
+    // keep the full procedure wording beside it.
+    const next = el("p", {class: "zsa-cox-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
+    if (!busy) {
+      next.classList.add("zsa-sr-only");
+      if (st.done) {
+        const last = action(st.done - 1);
+        const observation = reduced && last.glow ? startText(last) + " " : "";
+        el("p", {class: "zsa-cox-result"}, task, observation + doneText(last));
+      }
+    }
     if (st.done === 0) {
       el("p", {}, task, cfg.mode === 1
         ? t("Burn a weighed piece of magnesium ribbon in a crucible. The magnesium combines with oxygen from the air, so the crucible gets heavier. The gain is the oxygen.")
         : t("Heat a weighed metal in a crucible until it stops gaining mass. Each heating lets more metal combine with oxygen from the air. When two readings in a row agree, the reaction is complete."));
     }
-    const a = busy || nextAction();
-    const decide = run.mode === 2 && !busy && st.done >= PREP + 3 && (st.done - PREP) % 3 === 0;
-    if (decide) { stepDecide(task, a); return; }
-    el("p", {class: "zsa-cox-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
     const note = actionNote(a);
     if (note) el("p", {class: "zsa-cox-small"}, task, note);
-    const row = el("div", {class: "zsa-cox-row"}, task);
-    const iconName = a.id === "weigh" ? "scale" : a.id === "cool" ? "snow" : a.id === "add" ? "plus" : "flame";
-    const b = button(busy ? t("Working. Please wait.") : actionLabel(a), iconName, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
-    if (busy) b.classList.add("zsa-cox-busy");
-    // Keep the action next to the drawing. While it runs, keep its full
-    // wording visible too, since the button now shows the busy message.
-    $("task-title").after(row);
-    const next = task.querySelector(".zsa-cox-next");
-    if (busy) row.after(next);
-    else {
-      next.classList.add("zsa-sr-only");
-      if (st.done) {
-        const last = action(st.done - 1);
-        const observation = reduced && last.glow ? startText(last) + " " : "";
-        row.after(el("p", {class: "zsa-cox-result"}, null, observation + doneText(last)));
-      }
-    }
   }
   // Mode 2, after each weighing: heat again or stop at constant mass.
   function stepDecide(task, a) {
     const n = heatingsWeighed();
+    const row = el("div", {class: "zsa-cox-row"}, task);
     el("p", {}, task, n === 1
       ? t("You have one reading after heating. Constant mass needs two readings in a row that agree within 0.002 g.")
       : t("Compare your last two readings, after heating {a} and {b}. If they agree within 0.002 g, the mass is constant.", {a: n - 1, b: n}));
-    const row = el("div", {class: "zsa-cox-row"}, task);
-    $("task-title").after(row);
     if (a) button(t("Heat, cool and weigh again"), "flame", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "again"}, row, perform);
     button(t("Stop: the mass is constant"), "stop", {"data-zsa-key": "stop"}, row, stopHeating);
     if (st.stop && st.stop.n === n) feedback(task, {ok: false, text: stopText()}, "zsa-cox-stopfb");

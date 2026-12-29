@@ -101,6 +101,7 @@ body:has(.zsa-cox) {background:#eef2f5;}
   .zsa-cox-scene :is(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:3;}
   .zsa-cox-scene .zsa-cox-glass, .zsa-cox-scene [fill="none"] {fill:none;}
   .zsa-cox-scene .zsa-cox-solid {fill:CanvasText;}
+  .zsa-cox-flash .zsa-cox-solid {stroke:Canvas; stroke-width:2;}
   .zsa-cox-detail {display:none;}
   .zsa-cox-readout {fill:CanvasText;}
   .zsa-cox-flame, .zsa-cox-glow, .zsa-cox-smoke {animation:none;}
@@ -158,4 +159,4 @@ body:has(.zsa-cox) {background:#eef2f5;}
 .zsa-cox-scene.zsa-dd-hot{outline:3px solid #3ddc97;outline-offset:-3px;box-shadow:0 0 0 4px rgba(61,220,151,.3),0 0 28px rgba(61,220,151,.45);animation:none}
 .zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
-@media (prefers-reduced-motion:reduce){.zsa-cox-scene.zsa-dd-drop{animation:none}}
+@media (prefers-reduced-motion:reduce){.zsa-cox-scene{transition:none}.zsa-cox-scene.zsa-dd-drop{animation:none}}

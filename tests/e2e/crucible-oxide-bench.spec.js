@@ -21,7 +21,7 @@ async function open(page, lang, width, height, media, query = "") {
 // Check the current viewport, without scrolling any element into view.
 async function station(page, tool, mass = 0, control = act) {
   const reading = (mass / 1000).toFixed(3);
-  const state = await page.evaluate(({tool, control}) => {
+  const state = await page.evaluate(control => {
     const one = selector => document.querySelector(selector);
     const bounds = selector => one(selector).getBoundingClientRect();
     const scene = bounds(".zsa-cox-scene");
@@ -44,7 +44,7 @@ async function station(page, tool, mass = 0, control = act) {
       lcdSize: lcd && parseFloat(getComputedStyle(lcd).fontSize) * lcd.getScreenCTM().a,
       active: document.activeElement.matches(control)
     };
-  }, {tool, control});
+  }, control);
   expect(state).toMatchObject({hidden: [], overflow: false, tools: ["zsa-cox-" + tool],
     cupFits: true, active: true, reading: reading + " g", lcd: mass ? reading + " g" : null});
   expect(state.cupWidth).toBeGreaterThan(.2);
@@ -66,6 +66,22 @@ for (const lang of ["en", "es"]) {
           await station(page, tool);
           await expect(page.locator(".zsa-cox-flame")).toHaveCount(tool === "burner" ? 1 : 0);
           await expect(page.locator(".zsa-cox-glow")).toHaveCount(i === 6 ? 1 : 0);
+          if (i === 6) {
+            // Keep the white flash distinct from the lid when gradients disappear.
+            for (const colorScheme of ["light", "dark"]) {
+              await page.emulateMedia({forcedColors: "active", colorScheme});
+              const paper = await page.locator(".zsa-cox-scene").evaluate(n => getComputedStyle(n).backgroundColor);
+              const ink = await page.locator(".zsa-cox-crucible > path").first().evaluate(n => getComputedStyle(n).stroke);
+              const flash = page.locator(".zsa-cox-flash path");
+              expect(ink).not.toBe(paper);
+              await expect(flash).toBeVisible();
+              await expect(flash).toHaveCSS("fill", ink);
+              await expect(flash).toHaveCSS("stroke", paper);
+              await expect(page.locator(".zsa-cox-flame path").first()).toHaveCSS("stroke", ink);
+              await station(page, tool);
+            }
+            await page.emulateMedia({forcedColors: "none", colorScheme: "light"});
+          }
           await page.clock.fastForward(2500);
         }
         await station(page, tool, masses[i], i === 8 ? title : act);
