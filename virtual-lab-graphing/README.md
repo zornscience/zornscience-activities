@@ -1,6 +1,8 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.10
+Version: 1.2.11
+
+On phones, the lesson example selector and Load sit beside the original chart. The plot title wraps above it and the remove buttons have 44 px targets. Downloaded graphs keep their SVG titles.
 
 Version 1.2.10: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

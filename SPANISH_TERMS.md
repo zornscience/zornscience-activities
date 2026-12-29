@@ -3165,6 +3165,7 @@ Row {row}: {x} = {xValue}, {y} = {yValue} | Fila {row}: {x} = {xValue}, {y} = {y
 - Spelled-out units stay as the Style Kit writes them (volts, hertz, newtons, nanocoulombs), while centimeters is spelled centímetros, as earlier labs spelled gramos and metros.
 - Scientific Calculator Practice keeps every key label, menu item and display symbol as printed on a real scientific calculator (2nd, DRG, LOG, LN, SIN, ENTER, DATA, STATVAR, DEG, RAD, nPr, nCr, 1-VAR and the statistics names). The error words on the display (SYNTAX, DOMAIN, DIVIDE BY 0 and the rest) also stay in English, as a real calculator shows them. Only the words around them are translated, including the menu prompts on the display. Arrow keys in a lesson's key sequence read derecha, izquierda, arriba and abajo.
 - The calculator's ready line reads Cuando quieras, which avoids agreeing with la calculadora.
+- The phone layout in virtual-lab-graphing 1.2.11 reuses the translated chart title.
 - The Virtual Lab Graphing Tool's English counts some things in the plural even for one point (1 measurements plotted). Spanish uses the singular through separate templates whose count is filled as {one}, which read exactly the same in English.
 - DRY MIX is an English mnemonic. Spanish states the rule instead (Qué va en cada eje: lo que cambias va en x y lo que mides va en y).
 - Student variable names are filled into sentences without an article (Cuando Tiempo aumenta), since they can be any word a student types.
@@ -3875,7 +3876,7 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | inverse sine / inverse tangent | seno inverso / tangente inversa | Question 4 feedback. |
 | surroundings | lo que lo rodea | Question 3. |
 
-## Standing Waves lab check (standing-waves-lab 1.2.0)
+## Standing Waves lab check (standing-waves-lab 1.2.3)
 
 The shared Lab check labels are the Gas lab pilot's. Readout and control names follow the lab: la lectura FUNDAMENTAL f₁, la lectura RAPIDEZ DE LA ONDA, Medición de la cuerda, Colocar los cursores en nodos adyacentes, Marcar nodos y antinodos, armónico, masa colgante, cuerda media y cuerda pesada. Loops are "segmentos" and wave speed is "rapidez de la onda". Not yet proofread by a native speaker.
 
@@ -4177,7 +4178,7 @@ Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de 
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
 
-### Ion system (equilibrium-lab 1.5.1)
+### Ion system (equilibrium-lab 1.5.4)
 
 Words the lesson and the glossary already use: ion común, tubo de ensayo, sólido, se desvanece, se oscurece, desplazamiento, Kps. Plain wording: Sistema de reacción; Gases en un recipiente; Iones en agua; Agrega una sal; INICIO / AHORA (tube labels); VISTA DE PARTÍCULAS; rojo más claro / más oscuro que al inicio; el Ag⁺ se une con el SCN⁻.
 
@@ -4193,7 +4194,7 @@ Shared labels as the Gas lab pilot. Lab words: Avanzar un paso, Iniciar la celda
 
 Shared Lab check labels word for word. Lab words: Mezclar reactivos, Mezclado, Mostrar la química, vaso de precipitados, recubrimiento, tira de zinc, café rojizo, No hay reacción iónica neta. Terms in file: ecuación iónica neta, ecuación molecular, ion espectador, desplaza. Plain wording: Balanceo y estados físicos, ion metálico, espera a que diga Mezclado. No new science terms.
 
-### Equilibrium Sandbox lab check (equilibrium-lab 1.4.0)
+### Equilibrium Sandbox lab check (equilibrium-lab 1.5.4)
 
 tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuadro); slider = el control deslizante Volumen / Temperatura; Home / End = la tecla Inicio (Home) / Fin (End); substance menu = el menú Agregar o quitar sustancia; rate panel = el panel de velocidades; Reverse / Forward = Inversa / Directa (the lab's own labels); la Kc, el Qc; bottom of Qc = el denominador de Qc. Titles: Agrega reactivo, Comprime el recipiente, Calienta la reacción, Equilibrio dinámico, Constante o cociente. No new science terms.
 
@@ -4744,7 +4745,7 @@ Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas
 | closer together | más cercanas entre sí | Plain wording | |
 | dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |
 
-## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.0, equipotential-lab 1.3.0, faraday-lab 1.3.0)
+## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.0, faraday-lab 1.3.0)
 
 Mexican Spanish, tú. The Lab check strings are in each lab's data.js; the shared Lab check labels match the other lab checks. Each lab keeps its own existing terms: Physics Graphing (control deslizante Tiempo, lectura de Posición / Velocidad / Tiempo, carrito), Circuit Builder (pila, foco, resistor, multímetro, modo Corriente / Voltaje, en serie, en paralelo, rama), Equipotential (punta, voltímetro, campo eléctrico, punto medio, Shift, flechas), Faraday (Soltar los imanes, Revisar la caída, cobre con ranura, corrientes parásitas, rapidez terminal, intensidad del imán).
 

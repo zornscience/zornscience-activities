@@ -1,6 +1,8 @@
 # Verification
 
-Version: 1.5.3
+Version: 1.5.4
+
+Run `npx playwright test tests/e2e/phone-bench-controls.spec.js --grep equilibrium-lab` for English and Spanish at 320x640, 360x640, 390x844 and 844x390. Add gas and then switch to ions and add a salt. Check each view with its state, the range targets and the two sets of scale labels.
 
 ## Ion system (1.5.0)
 
