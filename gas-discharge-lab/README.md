@@ -1,6 +1,8 @@
 # Gas Discharge Tube Lab
 
-Version: 1.0.3
+Version: 1.0.4
+
+On phones the tube, spectroscope and power button share the task card. The same reference tables follow the task.
 
 Version 1.0.3: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

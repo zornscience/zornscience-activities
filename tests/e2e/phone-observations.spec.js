@@ -4,6 +4,26 @@ const {test, expect} = require("@playwright/test");
 test.use({hasTouch:true, isMobile:true});
 const key = (page, name) => page.locator('[data-zsa-key="' + name + '"]');
 
+async function large(page, selector) {
+  const targets = page.locator(selector);
+  expect(await targets.count()).toBeGreaterThan(0);
+  expect(await targets.evaluateAll(items => items.filter(item => {
+    const box = item.getBoundingClientRect();
+    return box.width < 44 || box.height < 44;
+  }).map(item => item.id || item.outerHTML.slice(0, 70)))).toEqual([]);
+}
+
+async function separate(page, selector) {
+  const collisions = await page.locator(selector).evaluateAll(items => {
+    const boxes = items.map(item => item.getBoundingClientRect());
+    return items.filter((item,i) => boxes.slice(i+1).some(other => {
+      const a = boxes[i];
+      return a.top < other.bottom && other.top < a.bottom && a.left < other.right && other.left < a.right;
+    })).map(item => item.textContent);
+  });
+  expect(collisions).toEqual([]);
+}
+
 // Inspect the viewport the student sees without scrolling to any of the targets.
 async function together(page, ...selectors) {
   await expect.poll(() => page.evaluate(list => {
@@ -58,6 +78,17 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await together(page, ".zsa-wp-scene", "#zsa-wp-read-bag", '[data-zsa-key="soak"]');
       await page.keyboard.press("Tab");
       await expect(page.locator(".zsa-wp-tablewrap").first()).toBeFocused();
+    });
+
+    test("gas-discharge-lab tube, spectrum and power" + size, async ({page}) => {
+      await open(page, "gas-discharge-lab");
+      await key(page,"power").tap();
+      await together(page, ".zsa-gd-scene", "#zsa-gd-spectrum", '[data-zsa-key="power"]', ".zsa-gd-observetitle");
+      await large(page, '[data-zsa-key="power"], #zsa-gd-marker, .zsa-gd-toggle button');
+      await separate(page,"#zsa-gd-spectrum text");
+      await key(page,"power").press("Enter");
+      await expect(page.locator(".zsa-gd-observe")).toHaveCount(0);
+      await together(page, ".zsa-gd-scene", "#zsa-gd-spectrum", '[data-zsa-key="power"]');
     });
   }
 }

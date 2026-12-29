@@ -1,6 +1,8 @@
 # Gas Discharge Tube Lab: testing
 
-Version: 1.0.3
+Version: 1.0.4
+
+Run `npx playwright test tests/e2e/phone-observations.spec.js -g gas-discharge-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Turn on the power. Check the tube, line spectrum, power control and observation together. Check wavelength labels and marker controls.
 
 Run from the repository root: `node --test tests/unit/gas-discharge-lab.test.js tests/unit/gas-discharge-labcheck.test.js` and `npx playwright test tests/e2e/gas-discharge-lab.spec.js tests/e2e/gas-discharge-labcheck.spec.js`.
 

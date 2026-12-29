@@ -303,16 +303,53 @@
     }
     range.setAttribute("aria-valuetext", markerText());
   }
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  // Return the scene to its original home before either card is rebuilt.
+  function restoreScene() {
+    const box = $("task").querySelector(".zsa-gd-scenebox");
+    if (!box) return;
+    box.before(...box.querySelectorAll(":scope > .zsa-gd-row, :scope > .zsa-gd-observe"));
+    $("bench").querySelector(".zsa-gd-benchtitle").after(box);
+  }
+  function placeScene() {
+    const box = $("bench").querySelector(".zsa-gd-scenebox");
+    const button = $("task").querySelector('[data-zsa-key="power"]');
+    if (!phone.matches || !box || !button) return;
+    const row = button.parentElement, observation = $("task").querySelector(".zsa-gd-observe");
+    row.before(box);
+    const before = box.querySelector(".zsa-gd-marker");
+    box.insertBefore(row, before);
+    if (observation) box.insertBefore(observation, before);
+  }
+  phone.addEventListener("change", () => { restoreScene(); placeScene(); });
+  function showTrial() {
+    const box = $("task").querySelector(".zsa-gd-scenebox");
+    if (!box) return;
+    const scene = box.querySelector(".zsa-gd-scene").getBoundingClientRect();
+    const button = box.querySelector('[data-zsa-key="power"]').getBoundingClientRect();
+    const result = box.querySelector(".zsa-gd-observetitle");
+    const scale = $("spectrum").getBoundingClientRect();
+    const top = Math.min(scene.top, button.top) - 8;
+    const bottom = Math.max(scene.bottom, button.bottom, scale.bottom, result ? result.getBoundingClientRect().bottom : 0) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top, behavior:"instant"});
+    }
+  }
+  $("task").addEventListener("focusin", event => {
+    if (event.target.matches('[data-zsa-key="power"]:focus-visible')) showTrial();
+  });
   function drawBench(key) {
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
+    restoreScene();
     bench.replaceChildren();
     if (part === 3) { drawDrops(bench); return; }
     el("h2", {class: "zsa-gd-benchtitle"}, bench, part === 4 ? t("Your results") : t("Lab bench"));
     if (part <= 2) drawInstrument(bench);
     referenceTable(bench);
     if (part >= 2) unknownTable(bench);
+    placeScene();
     if (keep) focusKey(keep);
   }
   function referenceTable(parent) {
@@ -388,6 +425,7 @@
     const active = document.activeElement;
     const inside = active && (task.contains(active) || active === document.body);
     const keep = key || (active && task.contains(active) ? active.getAttribute("data-zsa-key") : null);
+    restoreScene();
     task.replaceChildren();
     el("p", {class: "zsa-gd-eyebrow"}, task, t("Part {n} of 4", {n: part}));
     el("h2", {id: "zsa-gd-task-title", tabindex: "-1"}, task, t(PARTS[part]));
@@ -395,7 +433,9 @@
     else if (part === 2) stepUnknown(task);
     else if (part === 3) stepEnergy(task);
     else stepExplain(task);
+    placeScene();
     if (inside && keep) focusKey(keep);
+    if (keep === "power") showTrial();
   }
   function toggle(parent, label, items, current, keyName, onPick) {
     const g = el("div", {class: "zsa-gd-toggle", role: "group", "aria-label": label}, parent);
