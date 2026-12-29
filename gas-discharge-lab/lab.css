@@ -164,7 +164,7 @@ body:has(.zsa-gd) {background:#eef2f5;}
   /* Give the scale its own lower margin so nm clears the last tick. */
   #zsa-gd-spectrum {background:#05070c;padding-bottom:8%;border-radius:10px;}
   #zsa-gd-spectrum .zsa-gd-spectrum {overflow:visible;}
-  #zsa-gd-spectrum .zsa-gd-scale {font-size:29px;transform:translateY(18px);}
+  #zsa-gd-spectrum .zsa-gd-scale {color:#e2e8f0;font-size:29px;transform:translateY(18px);}
   #zsa-gd-spectrum .zsa-gd-scale[y="114"] {transform:translateY(42px);}
 }
 @media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
