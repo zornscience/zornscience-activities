@@ -1,6 +1,8 @@
 # Verification
 
-Version: 1.2.2
+Version: 1.2.3
+
+Run `npx playwright test tests/e2e/phone-bench-controls.spec.js --grep standing-waves-lab` for English and Spanish at 320x640, 360x640, 390x844 and 844x390. Tab from the apparatus to A. Check the focus outline, change the separation, set the cursors to the same reading and tap near the right edge of each thumb. Drag each thumb diagonally and back without scrolling. Check the summary targets and both ends of the ruler.
 
 - `tests/e2e/labs-a11y.spec.js` (all labs): axe-core in English and Spanish at laptop and phone size, one pass through the Tab order with an accessible name and a visible focus indicator at every stop (compared pixel by pixel), roles, names and states of custom controls, arrow keys on every slider, text alternatives for drawings, and the Instructions dialog from the keyboard. `tests/unit/focus-css.test.js`: no stylesheet removes a focus outline without a named replacement.
 - `node --test tests/unit/static.test.js`: versions, asset queries, markup and no en or em dashes.

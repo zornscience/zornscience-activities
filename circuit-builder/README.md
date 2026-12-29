@@ -1,5 +1,7 @@
 # Circuit Builder
-Version: 1.2.1
+Version: 1.2.2
+
+On phones, the parts buttons sit next to the circuit board. The full board still fits the screen. The spot picker and placement buttons give access to every small grid spot through a target at least 44 px tall and wide.
 
 Version 1.2.1: In the downloaded readings, From and To follow the current, so voltage and current are positive as in the table. A battery runs from its − end to its + end.
 
