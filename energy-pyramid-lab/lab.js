@@ -403,6 +403,19 @@
     if (e.target.matches(":focus-visible")) showTrial();
   });
 
+  // A label can be wider in Spanish than the space it has in the drawing: narrow it just enough to fit.
+  function fitLabels(box) {
+    const fit = () => box.querySelectorAll("svg.zsa-ep-scene text").forEach(node => {
+      node.removeAttribute("textLength");
+      const x = Number(node.getAttribute("x")), wide = node.getBBox().width;
+      const room = (node.getAttribute("text-anchor") === "middle" ? 2 * Math.min(x, 600 - x) : 600 - x) - 6;
+      if (wide <= room || room <= 0) return;
+      node.setAttribute("textLength", String(Math.floor(room)));
+      node.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    });
+    fit();
+    document.fonts.ready.then(fit);
+  }
   function drawBench(key) {
     if (sceneBox) sceneBox.remove();
     const bench = $("bench");
@@ -413,6 +426,7 @@
     const box = el("div", {class: "zsa-ep-scenebox"}, bench);
     sceneBox = box;
     if (part <= 2) drawPyramid(box, part); else if (part === 3) drawBay(box, part); else drawShore(box, part);
+    fitLabels(box);
     resultsTable(bench, part);
     if (keep) focusKey(keep);
   }

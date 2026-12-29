@@ -259,7 +259,11 @@
     render();
     announce(t("New sample: {name}, {n} atoms.", {name: elementName(), n: s.size}));
     const first = root.querySelector('[data-zsa-key^="atom:"][tabindex="0"]');
-    if (first) restoreFocus(first);
+    if (!first) return;
+    restoreFocus(first);
+    // On a phone the tray is below the screen: bring the focused atom into view for keyboard users.
+    const at = first.getBoundingClientRect();
+    if (first.matches(":focus-visible") && (at.top < 0 || at.bottom > innerHeight)) first.scrollIntoView({block: "center", behavior: "instant"});
   }
   const STEPS = ["Sort", "Count", "Percent abundance", "Average atomic mass", "Compare", "Reflect"];
   function renderTrack() {
