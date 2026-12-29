@@ -46,6 +46,30 @@
     [3,'Confirm constant mass','Repeat one more drying, cooling, and weighing cycle. Two consecutive matching readings establish constant mass at this balance resolution.','Repeat the drying cycle','5 minutes in the oven, then cooling','The mass decreased as the remaining moisture evaporated.','oven',function () { show('balance-paper',true); show('balance-solid',true); mass(reading.constant); }],
     [3,'The evidence is ready','The final reading matches the previous reading. The precipitate is dry to constant mass.','Inspect the result','No measurements are stored','Two consecutive balance readings agree to 0.001 g.','finish',function () { el('result').hidden=false; el('result-text').textContent=t('Dry carbonate: 2.000 g. Subtract the filter paper mass (0.598 g) from the final balance reading to find the CaCO₃ mass. Each mole of CaCO₃ represents one mole of the original carbonate.'); }]
   ];
+  // Move only the existing equipment, so the target ring still follows it.
+  var phone=matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+  var bench=root.querySelector('.bench-card');
+  function showStep() {
+    if(!phone.matches || document.activeElement!==action) return;
+    var scene=el('bench').getBoundingClientRect(), button=action.getBoundingClientRect();
+    var top=Math.min(scene.top,button.top)-8;
+    var bottom=Math.max(el('balance-display').getBoundingClientRect().bottom,button.bottom)+8;
+    if(bottom-top<=innerHeight && (top<0 || bottom>innerHeight)) {
+      scrollBy({top:top<0 ? top : bottom-innerHeight,behavior:'instant'});
+    }
+  }
+  function placeBench() {
+    if(phone.matches) action.before(bench);
+    else root.querySelector('.control-card').before(bench);
+    showStep();
+  }
+  if(phone.matches) placeBench();
+  phone.addEventListener('change',placeBench);
+  matchMedia('(orientation: landscape)').addEventListener('change',showStep);
+  action.addEventListener('focus',function () {
+    if(action.matches(':focus-visible')) showStep();
+  });
+
   function render() {
     var s=steps[index];
     el('step-counter').textContent=t('STEP {n} / {total}',{n:String(index+1).padStart(2,'0'),total:steps.length});
@@ -57,19 +81,24 @@
   }
   action.addEventListener('click',function () {
     if (busy || swallow) return;
-    var s=steps[index]; busy=true; aim(); action.disabled=true; action.textContent=t('In progress…');
+    var s=steps[index]; busy=true; aim(); action.setAttribute('aria-disabled','true'); action.textContent=t('In progress…');
     root.classList.add('busy'); root.classList.toggle('heating',s[6]==='oven'); root.classList.toggle('stirring',s[6]==='stir'); root.classList.toggle('filtering',s[6]==='filter'); root.classList.toggle('measuring',s[6]==='weigh');
     if(s[6]==='burn') show('flame-shape',true);
     if(s[6]==='oven' && index>=17) { show('oven-sample',true); show('balance-paper',false); show('balance-solid',false); }
     if(index===0) crucibleAt('oven');
     if(s[6]==='cool') crucibleAt('cool');
     el('observation').textContent=t(s[4])+'.'; el('scene-caption').textContent=t(s[3])+'…';
+    if(phone.matches) action.focus({preventScroll:true});
+    showStep();
     timer=setTimeout(function () {
       s[7](); root.classList.remove('busy','heating','stirring','filtering','measuring');
       if(index>=19) show('oven-sample',false);
-      busy=false; action.disabled=false;
+      busy=false; action.removeAttribute('aria-disabled');
       if(index<steps.length-1) { index++; render(); }
-      else { action.hidden=true; el('observation').textContent=t('Constant mass confirmed. Use the balance evidence to identify the unknown.'); el('scene-caption').textContent=t('Analysis complete. A dry precipitate, a constant mass, and evidence for your unknown.'); }
+      else {
+        if(document.activeElement===action) el('reveal').focus();
+        action.hidden=true; el('observation').textContent=t('Constant mass confirmed. Use the balance evidence to identify the unknown.'); el('scene-caption').textContent=t('Analysis complete. A dry precipitate, a constant mass, and evidence for your unknown.'); }
+      showStep();
     }, s[6]==='finish'?150:s[6]==='weigh'?750:1800);
   });
   // ---- Drag the step chip onto the glowing equipment (the button still works with a click or the keyboard). ----
@@ -84,7 +113,7 @@
   var drag=null, swallow=false;
   function overRing(x,y){ var r=ring.getBoundingClientRect(); return ring.getAttribute('visibility')==='visible' && x>=r.left && x<=r.right && y>=r.top && y<=r.bottom; }
   action.addEventListener('pointerdown',function (e) {
-    if(busy||e.button>0||action.disabled) return;
+    if(busy||e.button>0) return;
     drag={pid:e.pointerId,x:e.clientX,y:e.clientY,on:false,ghost:null};
     if(action.setPointerCapture) { try { action.setPointerCapture(e.pointerId); } catch (x) {} }
   });
@@ -108,6 +137,10 @@
   action.addEventListener('pointercancel',function (e) { drop(e,false); });
   el('reveal').addEventListener('click',function () {
     el('identity').textContent=t('{name} ({formula}). The model yields {mass} g CaCO₃; the inferred molar mass is approximately {molar} g/mol.',{name:t(carbonate.name),formula:carbonate.formula,mass:solid.toFixed(3),molar:carbonate.molar.toFixed(2)});
+    if(document.activeElement===el('reveal')) {
+      el('identity').tabIndex=-1;
+      el('identity').focus();
+    }
     el('reveal').hidden=true;
   });
   function reset() {
@@ -116,7 +149,7 @@
     carbonate.molar=model.molar[carbonate.unknown]; reading=model.readings(carbonate.unknown); solid=reading.solid;
     ['oven-sample','crucible-powder','flame-shape','balance-object','solution','cloud','sediment','filtrate','filter-paper','filter-cake','balance-paper','balance-solid'].forEach(function (id) { show(id,false); });
     crucibleAt('burner'); mass(0); root.classList.remove('busy','heating','stirring','filtering','measuring');
-    el('sample').textContent=t('Unknown {letter}',{letter:String.fromCharCode(65+(trial-1)%26)}); el('identity').textContent=''; el('result').hidden=true; el('reveal').hidden=false; action.hidden=false; action.disabled=false; render();
+    el('sample').textContent=t('Unknown {letter}',{letter:String.fromCharCode(65+(trial-1)%26)}); el('identity').textContent=''; el('result').hidden=true; el('reveal').hidden=false; action.hidden=false; action.removeAttribute('aria-disabled'); render();
   }
   // ---- Lab check (labcheck.js and ../shared/zsa-labcheck.js) ----
   // setup({unknown: "Na" | "K", step: 0 to 22}) starts the procedure over with that unknown (odd trials are sodium,

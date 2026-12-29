@@ -157,7 +157,7 @@ test("homeostasis: Style Kit, lesson and new Spanish terms are used, and are in 
   assert.equal(es["Homeostasis Feedback Loop Lab"], "Laboratorio de homeostasis y retroalimentación");
   assert.equal(es["Lab check"], "Comprobación del laboratorio");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Homeostasis Feedback Loop Lab \(homeostasis-lab 1\.0\.0\)/);
+  assert.match(terms, /## Homeostasis Feedback Loop Lab \(homeostasis-lab 1\.0\.1\)/);
   for (const term of ["Laboratorio de homeostasis y retroalimentación", "receptor", "azúcar en la sangre", "rango normal", "insulina / glucagón",
     "escalofríos (fuertes)", "sudoración (leve, abundante)", "temperatura corporal", "ciclo de retroalimentación"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -187,14 +187,14 @@ test("homeostasis: no dashes in the lab's files and the page is wired like the o
   const html = read("homeostasis-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("homeostasis-lab/README.md"), /^Version: 1\.0\.0$/m);
-  assert.match(read("homeostasis-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("homeostasis-lab/README.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("homeostasis-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-hm-check"/g) || []).length, 1);

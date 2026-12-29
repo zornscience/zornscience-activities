@@ -42,5 +42,29 @@ $('mass').addEventListener('input',()=>{if(massResumes&&paused)setPaused(false);
 // table, g its 9.81 m/s², and format its readout formatters.
 function labSetup(q){$('angle').value=String(q.angle);$('surface').value=q.surface;$('mass').value=String(q.mass);$('slow').checked=!!q.slow;$('forces').checked=true;$('components').checked=true;massResumes=!!q.massResumes;paused=false;$('pause').textContent=tr('Pause');$('pause').setAttribute('aria-pressed','false');setup();}
 if(root)root.addEventListener('zsa-ip:request-lab',e=>e.detail.receive({setup:labSetup,surfaces,g:G,format:{fixed2,fixed1}}));
+// Put the existing ramp under the angle slider in portrait. In landscape
+// the same two cards fit side by side, with the ramp at the top.
+const phone=matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+const narrow=matchMedia('screen and (max-width:600px)');
+const bench=root.querySelector('.bench-card');
+function showRamp(){
+  if(!phone.matches || document.activeElement!==$('angle'))return;
+  const scene=bench.querySelector('.scene').getBoundingClientRect();
+  const top=Math.min(scene.top,$('angle-value').getBoundingClientRect().top)-8;
+  const bottom=Math.max(scene.bottom,$('angle').getBoundingClientRect().bottom)+8;
+  if(bottom-top<=innerHeight && (top<0 || bottom>innerHeight)){
+    window.scrollBy({top:top<0 ? top : bottom-innerHeight,behavior:'instant'});
+  }
+}
+function placeRamp(){
+  if(narrow.matches)root.querySelector('.range-ends').after(bench);
+  else root.querySelector('.controls').after(bench);
+  showRamp();
+}
+if(narrow.matches)placeRamp();
+narrow.addEventListener('change',placeRamp);
+phone.addEventListener('change',showRamp);
+$('angle').addEventListener('focus',()=>{if($('angle').matches(':focus-visible'))showRamp();});
+$('angle').addEventListener('input',showRamp);
 document.addEventListener('visibilitychange',()=>{last=performance.now();});setup();
 }());

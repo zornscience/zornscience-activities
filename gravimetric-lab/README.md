@@ -1,4 +1,6 @@
-Version: 1.2.4
+Version: 1.2.5
+
+On phones the existing bench and balance reading sit beside the current action. The busy button keeps keyboard focus and ignores repeat presses. On completion focus follows the result if the student stayed on the button.
 
 Version 1.2.4 redraws the glassware: the beaker, Büchner flask and funnel with a rubber stopper, reagent bottle, graduated cylinder and desiccator now have thick glass, highlights, liquid surfaces that appear only while the liquid is there, and blue desiccant beads. Steps, readings and the Lab check are unchanged.
 

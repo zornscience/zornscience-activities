@@ -309,7 +309,51 @@
       svg("text", {x: X1 + 20, y: ly + 5, "text-anchor": "middle", class: "zsa-hm-svgnum", fill: "#ffffff", "aria-hidden": "true"}, pic, String(i + 1));
     });
   }
+  // On phones keep one copy of the graph, next to the current
+  // trial or its result. The full results table follows the task card.
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  let sceneBox;
+  function placeScene() {
+    const task = $("task"), bench = $("bench");
+    if (phone.matches !== (task.nextElementSibling === bench)) {
+      if (bench.contains(document.activeElement)) {
+        if (phone.matches) bench.before(task); else bench.after(task);
+      } else if (phone.matches) task.after(bench); else task.before(bench);
+    }
+    if (!phone.matches) {
+      if (sceneBox.parentNode !== bench) bench.querySelector(".zsa-hm-loop").after(sceneBox);
+      return;
+    }
+    const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
+    const result = task.querySelector(".zsa-hm-observe") || task.querySelector(".zsa-hm-example-box");
+    const anchor = action ? action.parentElement : result;
+    if (anchor) anchor.before(sceneBox);
+    return result;
+  }
+  function showTrial() {
+    if (!phone.matches || !sceneBox) return;
+    const active = document.activeElement;
+    if (!["example", "run"].includes(active.dataset.zsaKey) &&
+        !active.matches(".zsa-hm-example-box, .zsa-hm-observe")) return;
+    const scene = sceneBox.getBoundingClientRect();
+    const top = Math.min(scene.top, active.getBoundingClientRect().top) - 8;
+    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    if (bottom - top > innerHeight) {
+      active.scrollIntoView({block: "nearest", behavior: "instant"});
+      return;
+    }
+    if (top < 0 || bottom > innerHeight) {
+      window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
+    }
+  }
+  phone.addEventListener("change", () => { placeScene(); showTrial(); });
+  matchMedia("(orientation: landscape)").addEventListener("change", showTrial);
+  $("task").addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) showTrial();
+  });
+
   function drawBench(key) {
+    if (sceneBox) sceneBox.remove();
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
@@ -317,6 +361,7 @@
     el("h2", {class: "zsa-hm-benchtitle"}, bench, t("Body dashboard"));
     drawLoop(bench, part);
     const box = el("div", {class: "zsa-hm-scenebox"}, bench);
+    sceneBox = box;
     drawGraph(box, part);
     resultsTable(bench, part);
     if (keep) focusKey(keep);
@@ -362,7 +407,7 @@
   }
 
   // ---- The task card ----
-  function drawTask(key) {
+  function drawTask(key, trial) {
     const task = $("task");
     const active = document.activeElement;
     const inside = active && (task.contains(active) || active === document.body);
@@ -371,7 +416,15 @@
     el("p", {class: "zsa-hm-eyebrow"}, task, t("Part {n} of 5", {n: part}));
     el("h2", {id: "zsa-hm-task-title", tabindex: "-1"}, task, t(PARTS[part]));
     stepPart(task, part);
-    if (inside && keep) focusKey(keep);
+    const result = placeScene();
+    if (trial && result && key !== "run") {
+      result.tabIndex = -1;
+      result.focus({preventScroll:true});
+      showTrial();
+    } else if (inside && keep) {
+      focusKey(keep);
+      showTrial();
+    }
   }
   const HOW = {
     1: w("A volunteer eats a meal. Sensor cells in the pancreas check blood sugar. When it rises, the pancreas releases insulin. Watch blood sugar for 3 hours."),
@@ -509,7 +562,7 @@
   }
 
   // ---- Whole page ----
-  function drawAll(key) { drawBench(); drawTrack(); drawTask(key); drawData(); }
+  function drawAll(key) { drawBench(); drawTrack(); drawTask(key, true); drawData(); }
   function render() { drawBar(); drawTerms(); drawTrack(); drawBench(); drawTask(); drawData(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
