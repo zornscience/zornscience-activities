@@ -1,6 +1,8 @@
 # Water Potential and Transpiration Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+The bag balances, selected mass and soak controls stay together on phones. The soak button keeps keyboard focus while unavailable, and Tab reaches the mass table.
 
 AP® Biology virtual lab for Unit 2 (Cell Structure and Function), 2.7 Tonicity and Osmoregulation, also listed under 2.5 Membrane Transport, 2.4 Membrane Permeability and the Biology lesson Passive Transport. Four animated benches. Four bags of dialysis tubing hold distilled water, sucrose or NaCl and soak for 30 minutes in beakers of other solutions on balances; students find solute potentials with ΨS = −iCRT and explain which way water moved, including a bag of NaCl that gains water from a beaker of sucrose with a higher molarity and a bag with no net change because its NaCl makes as many particles as the sucrose outside. Red onion epidermis on seven NaCl slides is counted under the microscope; the concentration at which half of the cells have plasmolyzed gives the cells' ΨS and, in distilled water, their turgor pressure. A potometer times a leafy shoot in room air, with a fan, a lamp, a clear plastic bag, and petroleum jelly on the lower or upper leaf surfaces, and students find the rate of transpiration per leaf area and explain each change. Nail polish peels of both leaf surfaces give the stomatal density. A claim, evidence and reasoning builder explains why the fan raised the rate, beside a figure of the water potentials from soil to air. Master To Do row 245, candidate 2 (water potential and transpiration lab).
 

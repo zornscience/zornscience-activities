@@ -4895,7 +4895,7 @@ Source check (December 22, 2026): Universidad de Guanajuato (UGTO) and Universid
 | lane | carril | UGTO, UPRM | |
 | Plasmid X; Sample A; Suspect 1 | Plásmido X; Muestra A; Sospechoso 1 | Plain wording, as with Planeta X and Carrito X in the physics labs | |
 
-## Water Potential and Transpiration Lab (water-potential-lab 1.0.0)
+## Water Potential and Transpiration Lab (water-potential-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in water-potential-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: vaso de precipitados, balanza, portaobjetos, campo visual (as in the Virtual Microscope lab), microscopio, sacarosa, solución (never disolución for a solution), unidad fórmula, células guardianas, xilema, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 2.7 of AP® Biology was read and its words come first: potencial hídrico, potencial osmótico for ΨS, potencial de presión for ΨP, bares, constante de ionización, turgente and plasmólisis; transpiración and estomas as in the live Unit 2 and Unit 8 lessons.
 

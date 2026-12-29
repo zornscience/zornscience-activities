@@ -207,7 +207,7 @@ test("water-potential: Style Kit, lesson and new Spanish terms are used, and are
   }
   assert.doesNotMatch(all, /campo de visión|células oclusivas|células guarda\b|cebolla roja|petrolato|osmolaridad|estomata\b/, "the chosen terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Water Potential and Transpiration Lab \(water-potential-lab 1\.0\.0\)/);
+  assert.match(terms, /## Water Potential and Transpiration Lab \(water-potential-lab 1\.0\.1\)/);
   for (const term of ["Laboratorio de potencial hídrico y transpiración", "tubo de diálisis", "potómetro", "vaselina", "esmalte de uñas transparente",
     "densidad estomática", "células guardianas", "cebolla morada", "envés (cara inferior)", "área foliar", "savia celular"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -229,15 +229,15 @@ test("water-potential: no dashes in the lab's files and the page is wired like t
   const html = read("water-potential-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("water-potential-lab/README.md"), /^Version: 1\.0\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("water-potential-lab/README.md"), /^Version: 1\.0\.1$/m);
   assert.match(read("water-potential-lab/README.md"), /## Build gate/);
-  assert.match(read("water-potential-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
+  assert.match(read("water-potential-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-wp-check"/g) || []).length, 1);
