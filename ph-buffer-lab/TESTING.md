@@ -1,6 +1,8 @@
 # pH & Buffer Lab validation
 
-Version: 1.2.5
+Version: 1.2.6
+
+Run `npx playwright test tests/e2e/phone-observations.spec.js -g ph-buffer-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Change concentration by touch and with the keyboard. Check the beaker, concentration and meter result together and compare the meter with the numerical pH.
 
 Run from the repository root:
 

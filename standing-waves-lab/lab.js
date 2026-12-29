@@ -34,7 +34,22 @@ if($('nodes').checked&&!m.resonant)notes.push(tr('Tune to a resonance to reveal 
 $('view-note').textContent=notes.join(' ');
 }
 function ruler(){const m=model();$('ruler').replaceChildren();svg('rect',{x:326,y:230,width:514,height:40,rx:3,fill:'#dbd5b6',stroke:'#857e60'},$('ruler'));const cm=Math.round(m.L*100);for(let i=0;i<=cm;i++){const x=326+514*i/cm;svg('path',{d:`M${x} 230v${i%10===0?17:i%5===0?12:6}`,stroke:'#4e5146','stroke-width':.8},$('ruler'));if(i%10===0)svg('text',{x,y:262,'text-anchor':i===0?'start':i===cm?'end':'middle',fill:'#343e39','font-size':10},$('ruler'),i);}svg('text',{x:845,y:263,fill:'#c0d4de','font-size':10},$('ruler'),'cm');}
-function cursors(){const m=model();$('cursors').replaceChildren();['a','b'].forEach((k,i)=>{const val=+$('cursor-'+k).value,x=326+514*val/m.L,color=i?'#ecb677':'#77d8e3';const g=svg('g',{'data-cursor':k,role:'slider',tabindex:0,'aria-label':tr('Ruler cursor {letter}',{letter:k.toUpperCase()}),'aria-valuemin':0,'aria-valuemax':m.L,'aria-valuenow':val,'aria-valuetext':tr('{value} meters',{value:val.toFixed(3)})},$('cursors'));svg('path',{d:`M${x} 162V285`,stroke:color,'stroke-dasharray':'4 4'},g);svg('path',{d:`M${x-9} 281h18v24h-18z`,fill:color,stroke:'#173547'},g);svg('text',{x,y:298,'text-anchor':'middle',fill:'#163241','font-size':12,'pointer-events':'none'},g,k.toUpperCase());svg('rect',{x:x-15,y:272,width:30,height:44,fill:'transparent'},g);svg('rect',{class:'focus-ring',x:x-16,y:271,width:32,height:46,rx:5,fill:'none'},g);svg('rect',{class:'focus-ring focus-ring-inner',x:x-13.5,y:273.5,width:27,height:41,rx:3,fill:'none'},g);$('cursor-'+k+'-value').textContent=val.toFixed(3)+' m';});$('separation').textContent=Math.abs(+$('cursor-b').value-+$('cursor-a').value).toFixed(3)+' m';measurementFeedback();}
+const phone = matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+function cursors(){const m=model();$('cursors').replaceChildren();['a','b'].forEach((k,i)=>{const val=+$('cursor-'+k).value,x=326+514*val/m.L,color=i?'#ecb677':'#77d8e3';const g=svg('g',{'data-cursor':k,role:'slider',tabindex:0,'aria-label':tr('Ruler cursor {letter}',{letter:k.toUpperCase()}),'aria-valuemin':0,'aria-valuemax':m.L,'aria-valuenow':val,'aria-valuetext':tr('{value} meters',{value:val.toFixed(3)})},$('cursors'));
+// Separate thumb lanes below the hanger keep both letters and hit areas
+// available even when A and B mark the very same point on the ruler.
+const mobile=phone.matches, y=mobile ? 360+i*59 : 293;
+const w=mobile ? 56 : 30, h=mobile ? 56 : 44, cy=mobile ? y : 294;
+svg('path',{d:`M${x} 162V${mobile ? 279 : 285}`,stroke:color,'stroke-dasharray':'4 4'},g);
+svg('rect',{x:x-(mobile?17:9),y:y-(mobile?17:12),width:mobile?34:18,height:mobile?34:24,fill:color,stroke:'#173547'},g);
+svg('text',{x,y:y+(mobile?7:5),'text-anchor':'middle',fill:'#163241','font-size':mobile?20:12,'pointer-events':'none'},g,k.toUpperCase());
+svg('rect',{class:'cursor-hit',x:x-w/2,y:cy-h/2,width:w,height:h,fill:'transparent'},g);
+// Chromium can still pan from SVG. Listen on the handle itself because a
+// pointerdown redraws the cursors before the matching touchstart arrives.
+if(mobile)g.addEventListener('touchstart',event=>{if(event.cancelable)event.preventDefault();},{passive:false});
+svg('rect',{class:'focus-ring',x:x-w/2-1,y:cy-h/2-1,width:w+2,height:h+2,rx:5,fill:'none'},g);
+svg('rect',{class:'focus-ring focus-ring-inner',x:x-w/2+1.5,y:cy-h/2+1.5,width:w-3,height:h-3,rx:3,fill:'none'},g);
+$('cursor-'+k+'-value').textContent=val.toFixed(3)+' m';});$('separation').textContent=Math.abs(+$('cursor-b').value-+$('cursor-a').value).toFixed(3)+' m';measurementFeedback();}
 function update(rebuild=true){const m=model();for(const k of ['cursor-a','cursor-b']){$(k).max=m.L;if(+$(k).value>m.L)$(k).value=m.L;}
 $('frequency-value').textContent=m.f.toFixed(2)+' Hz';$('display').textContent=m.f.toFixed(2)+' Hz';$('amplitude-value').textContent=$('amplitude').value+'%';$('mass-value').textContent=$('mass').value+' g';$('weight-label').textContent=$('mass').value+' g';$('length-value').textContent=m.L.toFixed(2)+' m';$('phase-value').textContent=$('phase').value+'°';$('tension').textContent=tr('TENSION {t} N',{t:m.T.toFixed(2)});$('velocity').textContent=m.v.toFixed(2)+' m/s';$('fundamental').textContent=m.f1.toFixed(2)+' Hz';$('harmonic').textContent='n = '+m.n;$('resonance').textContent=tr(m.resonant?'Tuned':'Detuned');$('badge').textContent=tr(!running?'OSCILLATOR OFF':locked?'STROBE LOCKED':'SLOW MOTION');$('state').textContent=!running?tr('READY TO DRIVE THE STRING'):m.resonant?tr(m.n===1?'HARMONIC {n} · {n} LOOP':'HARMONIC {n} · {n} LOOPS',{n:m.n}):tr('TUNE THE GENERATOR TO BUILD A STANDING WAVE');$('view-label').textContent=tr(locked?'STROBE · SYNCHRONIZED PHASE':'SLOW MOTION · 1/40 SPEED');$('power').textContent=tr(running?'■ Stop oscillator':'▶ Start oscillator');$('power').setAttribute('aria-pressed',running);$('strobe').textContent=tr(locked?'Strobe lock: on':'Strobe lock: off');$('strobe').setAttribute('aria-pressed',locked);$('phase').disabled=!locked;
 $('insight').textContent=!running?tr('Start the oscillator, then tune the frequency to make the string resonate.'):+$('amplitude').value===0?tr('Drive amplitude is zero: the string is at rest.'):m.resonant?tr('Harmonic {n}: {nodes} nodes, {n} antinodes. Adjacent nodes are {spacing} m apart; wavelength is {wavelength} m.',{n:m.n,nodes:m.n+1,spacing:(m.L/m.n).toFixed(3),wavelength:(2*m.L/m.n).toFixed(3)}):tr('Between resonances: the response is smaller and interior points do not form exact stationary nodes. Try a harmonic preset or fine-tune the frequency.');
@@ -71,7 +86,36 @@ apparatus.addEventListener('keydown',e=>{const target=e.target.closest('[data-cu
 // Keep setup controls close to the apparatus without filling a phone screen.
 const narrow=matchMedia('(max-width: 760px)'),setupControls=document.querySelector('.controls'),workspace=document.querySelector('.workspace');
 function placeControls(){if(narrow.matches){$('mobile-controls').appendChild(setupControls);$('apparatus').setAttribute('viewBox','280 65 660 300');}else{workspace.insertBefore(setupControls,workspace.firstChild);$('apparatus').setAttribute('viewBox','0 0 1000 490');}}
-narrow.addEventListener('change',placeControls);placeControls();
+const measurement=root.querySelector('.measurement');
+const home=document.createComment('measurement');
+measurement.before(home);
+const scene=root.querySelector('.scene'), viewport=root.querySelector('.apparatus-viewport');
+function placeBench(){
+ placeControls();
+ if(phone.matches){
+  scene.after(measurement);
+  apparatus.setAttribute('viewBox','280 48 710 402');
+ }else home.after(measurement);
+ cursors();
+}
+function showCursor(event){
+ if(!phone.matches)return;
+ const key=event.target.dataset.cursor || event.target.id.split('-')[1];
+ if(key!=='a' && key!=='b')return;
+ const thumb=root.querySelector('[data-cursor="'+key+'"] .cursor-hit').getBoundingClientRect();
+ const frame=viewport.getBoundingClientRect();
+ if(thumb.left<frame.left+4 || thumb.right>frame.right-4){
+  viewport.scrollLeft+=(thumb.left+thumb.right-frame.left-frame.right)/2;
+ }
+ const top=scene.getBoundingClientRect().top-4;
+ const bottom=Math.max(frame.bottom,$('separation').getBoundingClientRect().bottom)+6;
+ if(top<0 || bottom>innerHeight)window.scrollBy({top:Math.max(top,bottom-innerHeight),behavior:'instant'});
+}
+root.addEventListener('input',showCursor);
+root.addEventListener('focusin',showCursor);
+narrow.addEventListener('change',placeBench);
+phone.addEventListener('change',placeBench);
+placeBench();
 // One animation loop at most, only while the string vibrates unlocked with the workspace on screen; update() wakes it
 // (from its first frame, as after a hidden tab). Off, strobe locked or scrolled away, the page asks for no frames.
 let frameId=0,onScreen=true;

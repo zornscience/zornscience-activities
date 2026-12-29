@@ -1,6 +1,8 @@
 # Metals Reactivity Lab
 
-Version: 1.0.6
+Version: 1.0.7
+
+On phones the existing reaction scene and stopwatch now sit beside the trial button and the time observation. The results table stays below the task.
 
 Version 1.0.6: the action button keeps white text on its dark background while a step runs, so students can read it.
 

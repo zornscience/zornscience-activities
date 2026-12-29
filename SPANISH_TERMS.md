@@ -3165,6 +3165,7 @@ Row {row}: {x} = {xValue}, {y} = {yValue} | Fila {row}: {x} = {xValue}, {y} = {y
 - Spelled-out units stay as the Style Kit writes them (volts, hertz, newtons, nanocoulombs), while centimeters is spelled centímetros, as earlier labs spelled gramos and metros.
 - Scientific Calculator Practice keeps every key label, menu item and display symbol as printed on a real scientific calculator (2nd, DRG, LOG, LN, SIN, ENTER, DATA, STATVAR, DEG, RAD, nPr, nCr, 1-VAR and the statistics names). The error words on the display (SYNTAX, DOMAIN, DIVIDE BY 0 and the rest) also stay in English, as a real calculator shows them. Only the words around them are translated, including the menu prompts on the display. Arrow keys in a lesson's key sequence read derecha, izquierda, arriba and abajo.
 - The calculator's ready line reads Cuando quieras, which avoids agreeing with la calculadora.
+- The phone layout in virtual-lab-graphing 1.2.11 reuses the translated chart title.
 - The Virtual Lab Graphing Tool's English counts some things in the plural even for one point (1 measurements plotted). Spanish uses the singular through separate templates whose count is filled as {one}, which read exactly the same in English.
 - DRY MIX is an English mnemonic. Spanish states the rule instead (Qué va en cada eje: lo que cambias va en x y lo que mides va en y).
 - Student variable names are filled into sentences without an article (Cuando Tiempo aumenta), since they can be any word a student types.
@@ -3875,7 +3876,7 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | inverse sine / inverse tangent | seno inverso / tangente inversa | Question 4 feedback. |
 | surroundings | lo que lo rodea | Question 3. |
 
-## Standing Waves lab check (standing-waves-lab 1.2.0)
+## Standing Waves lab check (standing-waves-lab 1.2.3)
 
 The shared Lab check labels are the Gas lab pilot's. Readout and control names follow the lab: la lectura FUNDAMENTAL f₁, la lectura RAPIDEZ DE LA ONDA, Medición de la cuerda, Colocar los cursores en nodos adyacentes, Marcar nodos y antinodos, armónico, masa colgante, cuerda media y cuerda pesada. Loops are "segmentos" and wave speed is "rapidez de la onda". Not yet proofread by a native speaker.
 
@@ -4177,7 +4178,7 @@ Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de 
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
 
-### Ion system (equilibrium-lab 1.5.1)
+### Ion system (equilibrium-lab 1.5.4)
 
 Words the lesson and the glossary already use: ion común, tubo de ensayo, sólido, se desvanece, se oscurece, desplazamiento, Kps. Plain wording: Sistema de reacción; Gases en un recipiente; Iones en agua; Agrega una sal; INICIO / AHORA (tube labels); VISTA DE PARTÍCULAS; rojo más claro / más oscuro que al inicio; el Ag⁺ se une con el SCN⁻.
 
@@ -4193,7 +4194,7 @@ Shared labels as the Gas lab pilot. Lab words: Avanzar un paso, Iniciar la celda
 
 Shared Lab check labels word for word. Lab words: Mezclar reactivos, Mezclado, Mostrar la química, vaso de precipitados, recubrimiento, tira de zinc, café rojizo, No hay reacción iónica neta. Terms in file: ecuación iónica neta, ecuación molecular, ion espectador, desplaza. Plain wording: Balanceo y estados físicos, ion metálico, espera a que diga Mezclado. No new science terms.
 
-### Equilibrium Sandbox lab check (equilibrium-lab 1.4.0)
+### Equilibrium Sandbox lab check (equilibrium-lab 1.5.4)
 
 tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuadro); slider = el control deslizante Volumen / Temperatura; Home / End = la tecla Inicio (Home) / Fin (End); substance menu = el menú Agregar o quitar sustancia; rate panel = el panel de velocidades; Reverse / Forward = Inversa / Directa (the lab's own labels); la Kc, el Qc; bottom of Qc = el denominador de Qc. Titles: Agrega reactivo, Comprime el recipiente, Calienta la reacción, Equilibrio dinámico, Constante o cociente. No new science terms.
 
@@ -4201,7 +4202,7 @@ tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuad
 
 status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
 
-### pH & Buffer Lab check (ph-buffer-lab 1.2.0)
+### pH & Buffer Lab check (ph-buffer-lab 1.2.6)
 
 Shared Lab check labels word for word. pH readout = lectura de pH; formula unit = unidad fórmula; square root = raíz cuadrada; ratio = razón (the lab's own word); substitution line = línea de sustitución; buffer = solución amortiguadora (the lab's own word). No new science terms.
 
@@ -4408,7 +4409,7 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
 
-## Metals Reactivity Lab (metals-reactivity-lab 1.0.6)
+## Metals Reactivity Lab (metals-reactivity-lab 1.0.7)
 
 Mexican Spanish, tú. All strings are in metals-reactivity-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: carga nuclear efectiva and its symbol Zeff (eff as a true subscript on the page; the Lab check writes the words out), electrones internos, electrones de valencia, electrones externos, nivel de energía, radio atómico, primera energía de ionización, ley de Coulomb, modelo de Bohr, grupo, periodo (no accent), fenolftaleína, ácido clorhídrico, hidróxido, vaso de precipitados, cronómetro, charola, lentes de seguridad, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson titles from the live Spanish pages: Tendencias periódicas (periodos), Tendencias periódicas (grupos). Metal names are lowercase with the article in sentences (el sodio) and capitalized in buttons and tables. The table below is in the Style Kit glossary too, since v1.83.
 
@@ -4579,7 +4580,7 @@ Source check (December 3, 2026): sources were found through web search and read 
 | upside down, tap the tube, close-up | boca abajo, dar golpecitos al tubo, vista de cerca | Plain wording | |
 | Collect the hydrogen / Read the conditions / Find the molar volume (part names) | Recolectar el hidrógeno / Leer las condiciones / Encontrar el volumen molar | Plain wording | |
 | Molar volume (landing page topic) | Volumen molar | Style Kit glossary | |
-## Gas Discharge Tube Lab (gas-discharge-lab 1.0.3)
+## Gas Discharge Tube Lab (gas-discharge-lab 1.0.4)
 
 Mexican Spanish, tú. All strings are in gas-discharge-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: tubo de descarga, espectroscopio, espectro de líneas, línea brillante, espectro de emisión, longitud de onda, frecuencia, fotón, constante de Planck, velocidad de la luz, nivel de energía, caída, diferencia de energía, vapor de mercurio, Desconocido X (here Desconocido A and Desconocido B), escala, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). The lesson title Espectros de emisión is from the live Spanish page. Gas names are lowercase in sentences (el tubo de hidrógeno) and capitalized in buttons and tables. Una línea is feminine, so the color words that describe a line agree with it (una línea roja, amarilla, roja oscura). Unknown B's claim is two sentences ("contiene neón. También contiene sodio.") so it never reads "y hidrógeno", and the Lab check sorts each pair so hydrogen comes first. The table below is in the Style Kit glossary too, since v1.88.
 
@@ -4744,7 +4745,7 @@ Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas
 | closer together | más cercanas entre sí | Plain wording | |
 | dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |
 
-## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.0, equipotential-lab 1.3.0, faraday-lab 1.3.0)
+## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.0, faraday-lab 1.3.0)
 
 Mexican Spanish, tú. The Lab check strings are in each lab's data.js; the shared Lab check labels match the other lab checks. Each lab keeps its own existing terms: Physics Graphing (control deslizante Tiempo, lectura de Posición / Velocidad / Tiempo, carrito), Circuit Builder (pila, foco, resistor, multímetro, modo Corriente / Voltaje, en serie, en paralelo, rama), Equipotential (punta, voltímetro, campo eléctrico, punto medio, Shift, flechas), Faraday (Soltar los imanes, Revisar la caída, cobre con ranura, corrientes parásitas, rapidez terminal, intensidad del imán).
 
@@ -4895,7 +4896,7 @@ Source check (December 22, 2026): Universidad de Guanajuato (UGTO) and Universid
 | lane | carril | UGTO, UPRM | |
 | Plasmid X; Sample A; Suspect 1 | Plásmido X; Muestra A; Sospechoso 1 | Plain wording, as with Planeta X and Carrito X in the physics labs | |
 
-## Water Potential and Transpiration Lab (water-potential-lab 1.0.0)
+## Water Potential and Transpiration Lab (water-potential-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in water-potential-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: vaso de precipitados, balanza, portaobjetos, campo visual (as in the Virtual Microscope lab), microscopio, sacarosa, solución (never disolución for a solution), unidad fórmula, células guardianas, xilema, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 2.7 of AP® Biology was read and its words come first: potencial hídrico, potencial osmótico for ΨS, potencial de presión for ΨP, bares, constante de ionización, turgente and plasmólisis; transpiración and estomas as in the live Unit 2 and Unit 8 lessons.
 

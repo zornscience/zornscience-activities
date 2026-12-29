@@ -127,3 +127,9 @@ test("past 2^53, where neighboring whole numbers cannot all be told apart, ticks
   }
   assert.equal(M.axis([1e15, 1e15 + 1, 1e15 + 2], false).step, 0.5, "steps the numbers can show are unchanged");
 });
+
+test("the graphing page and all versioned assets ship together", () => {
+  const html = require("node:fs").readFileSync(require.resolve("../../virtual-lab-graphing/index.html"), "utf8");
+  assert.match(html, /name="zsa-version" content="1\.2\.11"/);
+  assert.deepEqual([...new Set(Array.from(html.matchAll(/\?v=([^"]+)/g), m => m[1]))], ["1.2.11"]);
+});

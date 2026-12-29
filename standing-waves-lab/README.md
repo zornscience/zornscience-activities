@@ -4,7 +4,9 @@ Virtual standing-wave lab. A function generator drives a mechanical vibrator, an
 
 The model uses tension T = mg, wave speed v = √(T/μ), harmonics fₙ = nv/(2L) and wavelengths λₙ = 2L/n. Within 0.5% of a resonance a single ideal harmonic gives exactly stationary nodes; away from resonance a lightly damped modal sum gives the forced response. Normal playback is 1/40 of real time, and the generator shows the physical frequency.
 
-Version: 1.2.2
+Version: 1.2.3
+
+On phones, the measurement controls sit next to the apparatus. The ruler thumbs have separate touch areas below the equipment even at the same reading. The view follows the selected cursor when students use the sliders or keys.
 
 Version 1.2.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
