@@ -11,6 +11,31 @@ async function large(page, selector) {
   }).map(item => item.id || item.outerHTML.slice(0, 70)))).toEqual([]);
 }
 
+// Chromium recognizes real touch gestures through CDP. Exercise the same
+// out-and-back motion with the mouse on engines without a touch drag API.
+async function dragThumb(page, browserName, hit, input) {
+  const box = await hit.boundingBox(), x = box.x + box.width/2, y = box.y + box.height/2;
+  const scroll = await page.evaluate(() => scrollY);
+  const cdp = browserName === "chromium" ? await page.context().newCDPSession(page) : null;
+  async function move(type, dx, dy) {
+    if (cdp) return cdp.send("Input.dispatchTouchEvent", {type,
+      touchPoints:type === "touchEnd" ? [] : [{x:x+dx,y:y+dy,id:1}]});
+    if (type === "touchEnd") return page.mouse.up();
+    await page.mouse.move(x+dx,y+dy);
+    if (type === "touchStart") await page.mouse.down();
+  }
+  await move("touchStart",0,0);
+  await move("touchMove",24,-24);
+  await move("touchMove",40,-48);
+  await expect.poll(async () => Number(await input.inputValue())).toBeGreaterThan(0.08);
+  await move("touchMove",14,-18);
+  await move("touchMove",4,0);
+  await move("touchEnd");
+  await expect.poll(async () => Number(await input.inputValue())).toBeLessThan(0.04);
+  expect(await page.evaluate(() => scrollY)).toBe(scroll);
+  if (cdp) await cdp.detach();
+}
+
 async function separate(page, selector) {
   const collisions = await page.locator(selector).evaluateAll(items => {
     const boxes = items.map(item => item.getBoundingClientRect());
@@ -50,12 +75,15 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
 
     test("virtual-lab-graphing Load keeps the named chart and result in sight" + size, async ({page}) => {
       await open(page, "virtual-lab-graphing");
+      page.on("dialog", dialog => dialog.accept());
       const chart = page.locator("#zsa-vlg-chart");
       expect(await chart.evaluate(el => parseFloat(getComputedStyle(el,"::before").fontSize))).toBeGreaterThanOrEqual(14);
       for (const example of ["water","gas","candle"]) {
         await page.locator("#zsa-vlg-example").selectOption(example);
+        const previous = await page.locator("#zsa-vlg-title").inputValue();
         await page.locator("#zsa-vlg-load").tap();
         await together(page, "#zsa-vlg-load", "#zsa-vlg-chart", "#zsa-vlg-chartnote");
+        await expect(page.locator("#zsa-vlg-title")).not.toHaveValue(previous);
         await expect(chart).toHaveAttribute("data-zsa-title", await page.locator("#zsa-vlg-title").inputValue());
         await large(page, ".zsa-vlg-remove");
       }
@@ -76,9 +104,10 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await separate(page, "#ion-graph text");
     });
 
-    test("standing-waves-lab focus, cursor targets and separation" + size, async ({page}) => {
+    test("standing-waves-lab focus, cursor targets and separation" + size, async ({page, browserName}) => {
       await open(page, "standing-waves-lab");
-      await large(page, ".investigation summary, .model-note summary, .cursor-hit");
+      if (await page.locator("#mobile-setup").isVisible()) await page.locator("#mobile-setup > summary").tap();
+      await large(page, ".investigation summary, .model-note summary, .cursor-hit, #frequency-up, #frequency-down, [data-harmonic]");
       await page.locator(".apparatus-viewport").focus();
       await page.keyboard.press("Tab");
       const handle = page.locator('[data-cursor="a"]');
@@ -94,6 +123,10 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await separate(page, ".cursor-hit");
       for (const letter of ["a","b"]) {
         const hit = page.locator('[data-cursor="'+letter+'"] .cursor-hit');
+        const input = page.locator("#cursor-"+letter);
+        await input.press("Home");
+        await dragThumb(page, browserName, hit, input);
+        await input.press("Home");
         await hit.tap({position:{x:40,y:22}});
         expect(Number(await page.locator("#cursor-"+letter).inputValue())).toBeGreaterThan(0);
         await page.locator("#cursor-"+letter).press("End");

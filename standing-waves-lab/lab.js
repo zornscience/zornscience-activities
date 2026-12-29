@@ -44,6 +44,9 @@ svg('path',{d:`M${x} 162V${mobile ? 279 : 285}`,stroke:color,'stroke-dasharray':
 svg('rect',{x:x-(mobile?17:9),y:y-(mobile?17:12),width:mobile?34:18,height:mobile?34:24,fill:color,stroke:'#173547'},g);
 svg('text',{x,y:y+(mobile?7:5),'text-anchor':'middle',fill:'#163241','font-size':mobile?20:12,'pointer-events':'none'},g,k.toUpperCase());
 svg('rect',{class:'cursor-hit',x:x-w/2,y:cy-h/2,width:w,height:h,fill:'transparent'},g);
+// Chromium can still pan from SVG. Listen on the handle itself because a
+// pointerdown redraws the cursors before the matching touchstart arrives.
+if(mobile)g.addEventListener('touchstart',event=>{if(event.cancelable)event.preventDefault();},{passive:false});
 svg('rect',{class:'focus-ring',x:x-w/2-1,y:cy-h/2-1,width:w+2,height:h+2,rx:5,fill:'none'},g);
 svg('rect',{class:'focus-ring focus-ring-inner',x:x-w/2+1.5,y:cy-h/2+1.5,width:w-3,height:h-3,rx:3,fill:'none'},g);
 $('cursor-'+k+'-value').textContent=val.toFixed(3)+' m';});$('separation').textContent=Math.abs(+$('cursor-b').value-+$('cursor-a').value).toFixed(3)+' m';measurementFeedback();}

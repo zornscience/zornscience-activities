@@ -103,7 +103,7 @@
     var e = M.ends(p), s = g.s, A = at(e.a), Bp = at(e.b), mx = (A.x + Bp.x) / 2, my = (A.y + Bp.y) / 2, off = reach(p, s) + 6, pt = M.coords(e.a);
     var cls = "zsa-cb-tag" + (bad ? " zsa-cb-tag-bad" : "");
     // The two probe heads sit just above the line. Leave room for the tag between them on compact boards.
-    if (phone.matches && s < 55 && pt.r > 0 && e.dir === "h" && [meter.red, meter.black].some(function (point) {
+    if (phone.matches && s < 68 && pt.r > 0 && e.dir === "h" && [meter.red, meter.black].some(function (point) {
       return point === e.a || point === e.b;
     })) off = Math.max(off, 24);
     if (e.dir === "h") return svg("text", {x: mx, y: pt.r === 0 ? my + off + 12 : my - off, "text-anchor": "middle", class: cls}, words);
