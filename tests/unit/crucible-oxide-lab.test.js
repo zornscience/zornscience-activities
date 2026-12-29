@@ -159,7 +159,7 @@ test("crucible: Style Kit and new Spanish terms are used, and are in SPANISH_TER
   }
   assert.doesNotMatch(all, /\bión\b/, "ion has no accent");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Crucible Oxide Lab \(crucible-oxide-lab 1\.0\.5\)/);
+  assert.match(terms, /## Crucible Oxide Lab \(crucible-oxide-lab 1\.0\.6\)/);
   for (const term of ["tapa del crisol", "triángulo de porcelana", "pinzas para crisol", "cinta de magnesio", "granalla de estaño", "humo blanco", "óxido de estaño(IV)"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -172,12 +172,12 @@ test("crucible: no dashes in the lab's files and the page is wired like the othe
   const html = read("crucible-oxide-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.5"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.6"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.5"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.5"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.5">/);
-  assert.match(read("crucible-oxide-lab/README.md"), /^Version: 1\.0\.5$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.6"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.6"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.6">/);
+  assert.match(read("crucible-oxide-lab/README.md"), /^Version: 1\.0\.6$/m);
   assert.match(html, /connect-src 'none'/);
   // The Lab check loads after the lab, which answers its zsa-cox:request-lab event.
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));

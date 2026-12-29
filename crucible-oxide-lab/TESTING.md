@@ -1,8 +1,8 @@
 # Crucible Oxide Lab: testing
 
-Version: 1.0.5
+Version: 1.0.6
 
-Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js tests/unit/crucible-oxide-labcheck.test.js` and `npx playwright test tests/e2e/crucible-oxide-lab.spec.js tests/e2e/crucible-oxide-labcheck.spec.js`.
+Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js tests/unit/crucible-oxide-labcheck.test.js` and `npx playwright test tests/e2e/crucible-oxide-bench.spec.js tests/e2e/crucible-oxide-lab.spec.js tests/e2e/crucible-oxide-labcheck.spec.js`.
 
 ## Unit tests (tests/unit/crucible-oxide-lab.test.js)
 
@@ -23,6 +23,15 @@ Run from the repository root: `node --test tests/unit/crucible-oxide-lab.test.js
 - The COLC registry entry (id 44, 15 payload characters) and all 32 first-try patterns with every Show me count round-trip through the teacher checker. The example code `COLC-0378-SG02-2KG1-0C0V-5` is pinned, and COLC is a new prefix that no other code starts with or is started by.
 - The lab hands the check its model and a setup that only changes the mode, metal and error; the adapter writes no answer, seed or random number.
 
+## Bench tests (tests/e2e/crucible-oxide-bench.spec.js)
+
+- Use the worksheet seed and pause the browser clock before loading the page. Walk through the nine actions by keyboard and touch at 320 x 640, 360 x 640, 390 x 844, 844 x 390 and 1366 x 768 in English and Mexican Spanish.
+- Check the viewport without scrolling to the drawing. One station, the focused action or final heading and the balance display must fit together. Check the crucible and lid bounds, the size of both readouts and all masses against the model.
+- During heating check the flame, and during magnesium burning check the flash against the lid in both light and dark forced colors. After heating, both effects must be gone.
+- With reduced motion and forced colors, check the glass, the scale digits and the warning about white smoke in the lid error run. The scene must have no animations. After weighing in Mode 2 at 320 px, check that both choices and the reading stay visible before and after pressing Tab.
+
+For a manual check, drag the first button onto the burner, use Tab and Enter for the remaining steps, and compare the balance digits with the table. Repeat with the language switched. In Mode 2 compare magnesium with tin, which should have no magnesium flash.
+
 ## Browser tests (tests/e2e/crucible-oxide-lab.spec.js)
 
 Every test fails on a console error or warning, a page error, a CSP violation, or any text sent to the translator without Spanish.
@@ -42,6 +51,8 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 - Without `?check=1` there is no Lab check.
 - Layout and axe at 360 and 1366 px in both languages.
 
-## Latest results
+## Verification
+
+Version 1.0.6 passed the 14 bench tests in Chromium and the 23 unit checks across the two lab files and the static house rules. The private worksheet key was unavailable. These checks do not replace a screen reader test.
 
 December 2, 2026: all unit tests and both browser specs pass in Chromium.

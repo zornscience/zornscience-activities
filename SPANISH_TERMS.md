@@ -4380,7 +4380,7 @@ Source check (November 30, 2026): sources were found through web search and read
 | Sand and water / Salt water / Sugar water | Arena y agua / Agua con sal / Agua con azúcar | SEP Educación Básica card ("agua y arena") | |
 | Solutions, colloids and suspensions (landing page topic) | Soluciones, coloides y suspensiones | Live Spanish lesson heading | |
 
-## Crucible Oxide Lab (crucible-oxide-lab 1.0.5)
+## Crucible Oxide Lab (crucible-oxide-lab 1.0.6)
 
 Mexican Spanish, tú. All strings are in crucible-oxide-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js) and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: balanza, mechero Bunsen, masa constante (from secado hasta masa constante), relación molar, fórmula empírica, ensayo. The table below is in the Style Kit glossary too: triángulo de porcelana since v1.76 and the other terms since v1.77. Lesson titles from the live Spanish pages: Compuestos binarios, Fórmulas empíricas, Análisis gravimétrico. The steps follow the live Empirical Formulas lesson ("Divide entre el menor", "la relación más simple en números enteros"). "ion" has no accent.
 
