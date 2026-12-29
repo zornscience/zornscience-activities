@@ -115,6 +115,8 @@
     if (!points.length) {text(415,235,say("Start with your measurements"),{"text-anchor":"middle","font-size":21,fill:"#0b2a5b"});text(415,267,say("Enter x and y pairs, or load a lesson example."),{"text-anchor":"middle","font-size":14});}
     text(110,540,counted("ZornScience · {count} points","ZornScience · {one} points",points.length),{"font-size":11,fill:"#526178"});
     if (points.length && (!value("xname") || !value("yname"))) text(720,540,say("Remember to name both axes"),{"text-anchor":"end","font-size":11,fill:"#526178"});
+    // The phone title wraps outside the plot. Keep the original SVG for exports.
+    el("chart").setAttribute("data-zsa-title", title);
     el("chart").replaceChildren(svg);
   }
   function equation() {return "y = "+model.format(result.slope)+"x "+(result.intercept<0?"− ":"+ ")+model.format(Math.abs(result.intercept));}
@@ -206,5 +208,24 @@
     var typed=rows().some(function(pair){return pair.some(function(v){return v.trim()!=="";});})||fields.some(function(id){return value(id)!=="";})||value("paste")!=="";
     return typed?"data":false;
   });
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  const exampleBox = root.querySelector(".zsa-vlg-example");
+  function placeExample() {
+    if (phone.matches) el("chart").before(exampleBox);
+    else root.querySelector(".zsa-vlg-privacy").before(exampleBox);
+  }
+  function showExample() {
+    if (!phone.matches) return;
+    const controls = exampleBox.getBoundingClientRect();
+    const chart = el("chart").getBoundingClientRect();
+    const note = el("chartnote").getBoundingClientRect();
+    const top = Math.min(chart.top, controls.top) - 10;
+    const bottom = (note.bottom - top <= innerHeight - 10 ? note.bottom : chart.bottom) + 10;
+    if (top < 0 || bottom > innerHeight) window.scrollBy({top, behavior:"instant"});
+  }
+  phone.addEventListener("change", placeExample);
+  placeExample();
+  el("load").addEventListener("click", showExample);
+  exampleBox.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) showExample(); });
   replaceRows([]);update();
 }());

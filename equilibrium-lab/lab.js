@@ -137,6 +137,43 @@ document.querySelector('.thermo').addEventListener('zsa-eq2:request-lab',ev=>ev.
  setup(){resetEq();$('species').value='a';if(playing)$('pause').click();}
 }));
 if(typeof IntersectionObserver!=='undefined'){const reactor=document.querySelector('.thermo .reactor'),seen=new IntersectionObserver(list=>{list.forEach(x=>{if(x.target===reactor)reactorIn=x.isIntersecting;else graphIn=x.isIntersecting;});document.querySelector('.thermo').classList.toggle('is-away',!reactorIn);if((reactorIn||graphIn)&&stale)renderEq();});seen.observe(reactor);seen.observe(document.querySelector('.thermo .graph-card'));}
+// Keep the original observed reactor mounted. Only the detailed readings
+// move past the controls on phones, so the reaction stays in view.
+const phone = matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+document.querySelectorAll('#eq > .layout').forEach(layout => {
+ const reactor = layout.querySelector('.reactor');
+ const controls = layout.querySelector('aside');
+ const readings = document.createElement('div');
+ readings.className = 'zsa-card phone-readings';
+ const metrics = reactor.querySelector('.metrics');
+ const rates = reactor.querySelector('.rate-panel');
+ const chart = layout.querySelector('.graph-card svg');
+ function arrange() {
+  if (phone.matches) {
+   reactor.after(readings);
+   readings.append(metrics, rates);
+  } else {
+   reactor.append(metrics, rates);
+   readings.remove();
+  }
+  chart.setAttribute('viewBox', phone.matches ? '-60 -20 760 350' : '0 0 640 280');
+ }
+ function reveal(event) {
+  if (!phone.matches || !event.target.matches('button,input,select')) return;
+  if (event.type === 'focusin' && !event.target.matches(':focus-visible')) return;
+  const vessel = reactor.querySelector('svg').getBoundingClientRect();
+  const state = reactor.querySelector('.pill').getBoundingClientRect();
+  const action = event.target.getBoundingClientRect();
+  const top = Math.min(state.top, vessel.top, action.top) - 8;
+  const bottom = Math.max(vessel.bottom, state.bottom, action.bottom) + 8;
+  if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+   window.scrollBy({top,behavior:'instant'});
+  }
+ }
+ phone.addEventListener('change', arrange);
+ arrange();
+ for (const event of ['focusin','click','input']) controls.addEventListener(event, reveal);
+});
 resetEq();setInterval(()=>{if(system!=='gas'||document.hidden||!playing||eh.length>=3600)return;tick(.25,!reactorIn&&!graphIn);},250);
 // Deep link: ?system=ions opens the ion system.
 if(new URLSearchParams(location.search).get('system')==='ions')showSystem('ions');

@@ -1,6 +1,6 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.10
+Version: 1.2.11
 
 Version 1.2.10: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

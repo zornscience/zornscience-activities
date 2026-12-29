@@ -1,5 +1,5 @@
 # Circuit Builder
-Version: 1.2.1
+Version: 1.2.2
 
 Version 1.2.1: In the downloaded readings, From and To follow the current, so voltage and current are positive as in the table. A battery runs from its − end to its + end.
 
