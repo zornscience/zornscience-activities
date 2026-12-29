@@ -64,9 +64,9 @@
  phone.addEventListener('change',placeRun);
  function showRun(){
   if(!phone.matches)return;
-  var button=$('run').getBoundingClientRect(), panel=root.querySelector('.zsa-ek-bench');
-  var top=button.top-8, bottom=panel.querySelector('.zsa-ek-bench-status').getBoundingClientRect().bottom+8;
-  if(bottom-top<=innerHeight && (top<0 || bottom>innerHeight))window.scrollBy({top:top,behavior:'instant'});
+  // Leave room for the longer result that replaces the step count.
+  var top=$('run').getBoundingClientRect().top-8;
+  if(Math.abs(top)>1)window.scrollBy({top:top,behavior:'instant'});
  }
  function explore(host,isQ){var panels=grid(host),left=panels[0],right=panels[1];title(left,isQ?'Set a mixture':'Your reaction');
  select(left,'Reaction',Object.keys(M.REACTIONS).map(function(id){return [id,equation(M.REACTIONS[id])];}),rxn,function(){stop();rxn=this.value;r=M.REACTIONS[rxn];k=r.k;c=r.initial.slice();temp=298.15;revealed=false;prediction='';rows=[];sync();render();},'reaction');

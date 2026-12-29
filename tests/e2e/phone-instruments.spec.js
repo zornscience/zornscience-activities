@@ -121,5 +121,19 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
           getComputedStyle(n, "::after").position)).toBe("static");
       }
     });
+
+    test("equilibrium-k-lab animated run with motion controls" + size, async ({page}) => {
+      await page.setViewportSize({width,height});
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      await page.goto("/equilibrium-k-lab/?seed=1234&lang="+lang);
+      await page.evaluate(() => document.fonts.ready);
+      await large(page, "#run, #reset, #bench-motion");
+      await page.locator("#run").press("Enter");
+      await together(page, "#run", "#reset", "#bench-motion", "#bench-vessel", "#bench-balance");
+      await expect(page.locator("#data-table tbody tr")).toHaveCount(81, {timeout:60000});
+      await together(page, "#run", "#reset", "#bench-motion", "#bench-vessel", ".zsa-ek-bench-key",
+        "#bench-balance", ".zsa-ek-bench-verdict", ".zsa-ek-bench-status");
+      await separate(page, "#run, #reset, #bench-motion");
+    });
   }
 }
