@@ -87,5 +87,20 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await together(page, selector, "#zsa-cm-preset-note", "#zsa-cm-plot");
       }
     });
+
+    test("stoichiometry-yield-lab weighing and next step" + size, async ({page}) => {
+      await open(page, "stoichiometry-yield-lab");
+      const act = key(page,"act");
+      await large(page, '[data-zsa-key="act"]');
+      await separate(page, ".zsa-sy-scene text");
+      await act.tap();
+      await together(page, ".zsa-sy-scene", ".zsa-sy-meter", '[data-zsa-key="act"]');
+      const mass = await key(page,"reading").textContent();
+      await expect(page.locator(".zsa-sy-table tbody")).toContainText(mass);
+      await expect(page.locator(".zsa-sy-readout")).toContainText(mass);
+      await separate(page, ".zsa-sy-scene text");
+      await act.press("Enter");
+      await together(page, ".zsa-sy-scene", ".zsa-sy-meter", '[data-zsa-key="act"]');
+    });
   }
 }

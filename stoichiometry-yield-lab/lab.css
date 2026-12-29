@@ -168,3 +168,20 @@ body:has(.zsa-sy) {background:#eef2f5;}
   .zsa-sy-fold[open] > .zsa-sy-options {margin-top:10px;}
   .zsa-sy-fold .zsa-sy-barside {margin-top:10px; justify-content:flex-start;}
 }
+
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+ .zsa-sy-layout:has(.zsa-sy-taskcard .zsa-sy-scenebox) .zsa-sy-bench {order:1;}
+ .zsa-sy-taskcard .zsa-sy-scenebox {background:#101842;gap:6px;padding:6px;grid-template-columns:minmax(0,1fr);}
+ .zsa-sy-taskcard .zsa-sy-scene {max-height:54vh;}
+ .zsa-sy-taskcard .zsa-sy-meter {padding:6px 10px;gap:2px 8px;}
+ .zsa-sy-taskcard .zsa-sy-meterlabel {flex:0 1 auto;letter-spacing:normal;}
+ .zsa-sy-taskcard .zsa-sy-meternote {font-size:14px;line-height:1.35;}
+ .zsa-sy-scenebox + .zsa-sy-row {margin:8px 0 0;}
+ .zsa-sy-scenebox + .zsa-sy-row .zsa-btn {padding:8px 10px;}
+ .zsa-sy-taskcard .zsa-sy-readout {font-size:22px;}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+ .zsa-sy-taskcard .zsa-sy-scenebox {grid-template-columns:minmax(0,1fr) 190px;align-items:center;}
+ .zsa-sy-taskcard .zsa-sy-scene {max-height:none;}
+ .zsa-sy-taskcard .zsa-sy-display {font-size:28px;}
+}

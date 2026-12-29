@@ -1,6 +1,8 @@
 # Stoichiometry Yield Lab
 
-Version: 1.0.8
+Version: 1.0.9
+
+Phone procedure steps keep the equipment and balance reading with the current action. The readings table follows the task.
 
 Version 1.0.8: the action button keeps white text on its dark background while a step runs, so students can read it.
 

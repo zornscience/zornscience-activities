@@ -167,7 +167,7 @@
     drawTask();
     if (!inside) return;
     const found = [key, fallback, "again"].map(k => k && task.querySelector('[data-zsa-key="' + k + '"]')).find(Boolean);
-    if (found) found.focus();
+    if (found) { found.focus(); showStep(); }
   }
   function perform() {
     const a = nextAction();
@@ -401,7 +401,31 @@
   // Every station is a group drawn at its row position and moved by a transform, so the logic below is the same for both.
   let sceneTall = null;
   function benchIsNarrow() { const b = $("bench"); return !!b && b.clientWidth > 0 && b.clientWidth < 600; }
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  // The bench and task are redrawn independently during a reaction.
+  function placeScene() {
+    const box = root.querySelector(".zsa-sy-scenebox");
+    if (!box) return;
+    const button = $("task").querySelector('[data-zsa-key="act"], [data-zsa-key="again"]');
+    if (phone.matches && button) button.parentElement.before(box);
+    else if ($("task").contains(box)) $("bench").querySelector(".zsa-sy-benchtitle").after(box);
+  }
+  phone.addEventListener("change", placeScene);
+  function showStep() {
+    const box = $("task").querySelector(".zsa-sy-scenebox");
+    if (!box) return;
+    const top = box.getBoundingClientRect().top - 8;
+    const bottom = box.nextElementSibling.getBoundingClientRect().bottom + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top, behavior:"instant"});
+    }
+  }
+  $("task").addEventListener("focusin", event => {
+    if (event.target.matches(".zsa-sy-row button:focus-visible")) showStep();
+  });
   function drawBench() {
+    const previous = $("task").querySelector(".zsa-sy-scenebox");
+    if (previous) previous.remove();
     const bench = $("bench");
     bench.replaceChildren();
     el("h2", {class: "zsa-sy-benchtitle"}, bench, t("Lab bench"));
@@ -529,6 +553,7 @@
     el("span", {"data-zsa-key": "reading"}, display, g3(shown));
     el("span", {class: "zsa-sy-unit"}, display, " g");
     el("p", {class: "zsa-sy-small zsa-sy-meternote"}, meter, s.weighing ? t("On the balance: {what}.", {what: readingLabel(s.weighing)}) : t("The balance is empty."));
+    placeScene();
     // Balance readings
     const wrap = el("div", {class: "zsa-sy-tablewrap", tabindex: "0", role: "region", "aria-label": t("Balance readings")}, bench);
     const table = el("table", {class: "zsa-sy-table"}, wrap);
@@ -544,6 +569,12 @@
 
   // ---- The task card ----
   function drawTask() {
+    const box = $("task").querySelector(".zsa-sy-scenebox");
+    if (box) $("bench").querySelector(".zsa-sy-benchtitle").after(box);
+    buildTask();
+    placeScene();
+  }
+  function buildTask() {
     const task = $("task");
     task.replaceChildren();
     layoutOrder();
