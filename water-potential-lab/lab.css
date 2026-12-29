@@ -173,3 +173,34 @@ body:has(.zsa-wp) {background:#eef7f3;}
 @media (max-width:640px) { .zsa-wp-baglist {grid-template-columns:repeat(2,minmax(0,1fr));} }
 .zsa-wp-pkey {display:flex; flex-wrap:wrap; gap:4px 16px; list-style:none; margin:0; padding:0; font-size:15px; color:#e2e8f0;}
 .zsa-wp-pkey li {display:inline-flex; align-items:center; gap:6px;}
+
+/* Match the native unavailable state while keeping the soak action focusable. */
+.zsa-wp .zsa-wp-controls .zsa-btn--primary[aria-disabled="true"],
+.zsa-wp .zsa-wp-controls .zsa-btn--primary[aria-disabled="true"]:hover {
+  color:white; background:#0f766e; border-color:#5eead4; opacity:.75; cursor:not-allowed;
+}
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+  .zsa-wp-scenebox:has(#zsa-wp-read-bag) {grid-template-columns:minmax(0,1fr);gap:8px;}
+  #zsa-wp-reads:has(#zsa-wp-read-bag), .zsa-wp-readouts:has(#zsa-wp-read-bag) {display:contents;}
+  #zsa-wp-read-bag {padding:0 6px;}
+  .zsa-wp-baglist, .zsa-wp-scenebox:has(#zsa-wp-read-bag) .zsa-wp-pkey {order:1;grid-column:1/-1;}
+  .zsa-wp-controls:has([data-zsa-key="soak"]) .zsa-wp-toggle {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .zsa-wp-controls:has([data-zsa-key="soak"]) .zsa-wp-legend {grid-column:1/-1;}
+  .zsa-wp-controls:has([data-zsa-key="soak"]) .zsa-btn {padding:7px;min-height:44px;}
+  /* Leave room on the left for the rotated axis title and the signed ticks. */
+  .zsa-wp-bench:has(#zsa-wp-read-bag) .zsa-wp-plot {width:89%;margin:14px 0 24px 10%;overflow:visible;}
+  .zsa-wp-bench:has(#zsa-wp-read-bag) .zsa-wp-axis {font-size:26px;}
+  .zsa-wp-bench:has(#zsa-wp-read-bag) .zsa-wp-axislabel {font-size:22px;}
+  .zsa-wp-bench:has(#zsa-wp-read-bag) .zsa-wp-axislabel[transform] {
+    transform-origin:16px 138px;transform:translateX(-38px) rotate(-90deg);font-size:20px;
+  }
+  .zsa-wp-bench:has(#zsa-wp-read-bag) .zsa-wp-axislabel:not([transform]) {transform:translateY(28px);}
+  .zsa-wp-loss {transform:translateY(11px);}
+  .zsa-wp-gain {transform:translateY(-4px);}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+  .zsa-wp-scenebox:has(#zsa-wp-read-bag) {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;}
+  .zsa-wp-scenebox:has(#zsa-wp-read-bag) #zsa-wp-scenebox {grid-row:1/3;align-self:start;}
+  #zsa-wp-read-bag {align-self:end;}
+  .zsa-wp-controls:has([data-zsa-key="soak"]) {align-self:start;}
+}

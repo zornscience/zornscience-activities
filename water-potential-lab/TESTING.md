@@ -1,6 +1,8 @@
 # Water Potential and Transpiration Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
+
+Run `npx playwright test tests/e2e/phone-observations.spec.js -g water-potential-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Soak the bags and check the scene, selected mass and button together. Test focus during and after a soak, including reduced motion. Tab to the table and check the graph labels.
 
 Run from the repository root: `node --test tests/unit/water-potential-lab.test.js tests/unit/water-potential-labcheck.test.js` and `npx playwright test tests/e2e/water-potential-lab.spec.js tests/e2e/water-potential-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

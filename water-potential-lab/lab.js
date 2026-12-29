@@ -372,6 +372,7 @@
     startLoop();
   }
   function startSoak() {
+    if (soaking || soaked) return;
     soaking = {el: 0, done: false};
     note = [w("Soaking. Water crosses the tubing for 30 minutes."), {}];
     if (reduced()) { finishSoak(true); return; }
@@ -393,6 +394,19 @@
     drawBench(key); drawTask(key);
     announce(t("Close-up: {bag}", {bag: t(BAG_NAMES[name])}));
   }
+  // The controls are rebuilt as the clock starts and stops. Keep the
+  // selected mass and balances visible when focus returns to the button.
+  const phone = matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+  function showBags() {
+    if (!phone.matches) return;
+    const scene = $("scenebox").getBoundingClientRect();
+    const controls = root.querySelector(".zsa-wp-controls").getBoundingClientRect();
+    const top = scene.top - 8;
+    const bottom = Math.max(scene.bottom, controls.bottom) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top, behavior: "instant"});
+    }
+  }
   function bagControls(parent) {
     const box = el("div", {class: "zsa-wp-controls"}, parent);
     const g1 = el("div", {class: "zsa-wp-toggle", role: "group", "aria-labelledby": "zsa-wp-baglabel"}, box);
@@ -400,8 +414,9 @@
     model.BAGS.forEach(n => button(t(BAG_NAMES[n]), null, {"aria-pressed": bagName === n ? "true" : "false", class: "zsa-btn zsa-wp-togglebtn",
       "data-zsa-key": "bag:" + n, disabled: busy() ? true : null}, g1, () => setBag(n, "bag:" + n)));
     const row = el("div", {class: "zsa-wp-row"}, box);
+    box.addEventListener("focusin", event => { if (event.target.matches(":focus-visible")) showBags(); });
     button(soaking ? t("Soaking") : soaked ? t("Soaked") : t("Soak the bags for 30 minutes"), "drop", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "soak",
-      disabled: soaking || soaked ? true : null}, row, startSoak);
+      "aria-disabled": soaking || soaked ? "true" : null}, row, startSoak);
   }
   function bagReadouts(parent) {
     const box = el("div", {class: "zsa-wp-readouts"}, parent);
@@ -460,7 +475,7 @@
       if (soaked) {
         const v = Math.max(-MAX, Math.min(MAX, b.pct));
         svg("rect", {x: x0 - 26, y: Math.min(Y(0), Y(v)), width: 52, height: Math.max(1.5, Math.abs(Y(v) - Y(0))), fill: v >= 0 ? "#2563eb" : "#f59e0b", stroke: "#0f172a", "stroke-width": 1.2}, pic);
-        svg("text", {x: x0, y: v >= 0 ? Y(v) - 6 : Y(v) + 18, "text-anchor": "middle", class: "zsa-wp-axis", "aria-hidden": "true"}, pic, (b.pct > 0 ? "+" : "") + f1(b.pct));
+        svg("text", {x: x0, y: v >= 0 ? Y(v) - 6 : Y(v) + 18, "text-anchor": "middle", class: "zsa-wp-axis " + (v < 0 ? "zsa-wp-loss" : "zsa-wp-gain"), "aria-hidden": "true"}, pic, (b.pct > 0 ? "+" : "") + f1(b.pct));
       }
       svg("text", {x: x0, y: H - Bm + 24, "text-anchor": "middle", class: "zsa-wp-axislabel", "aria-hidden": "true"}, pic, t(BAG_NAMES[b.name]));
     });
@@ -1066,6 +1081,7 @@
       potTable(bench);
     }
     if (keep) focusKey(keep);
+    if (part === 1 && key === "soak") showBags();
   }
 
   // ---- The task card ----

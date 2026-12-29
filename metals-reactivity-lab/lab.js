@@ -329,8 +329,42 @@
     }
   }
   function setWatch(lab) { const r = root.querySelector('[data-zsa-key="watch"]'); if (r) r.textContent = lab.toFixed(1); }
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  // Return the scene to its original home before either card is rebuilt.
+  function restoreScene() {
+    const box = $("task").querySelector(".zsa-mr-scenebox");
+    if (!box) return;
+    box.before(...box.querySelectorAll(":scope > .zsa-mr-row, :scope > .zsa-mr-observe"));
+    $("bench").querySelector(".zsa-mr-benchtitle").after(box);
+  }
+  function placeScene() {
+    const box = $("bench").querySelector(".zsa-mr-scenebox");
+    const button = $("task").querySelector('[data-zsa-key="act"]');
+    if (!phone.matches || !box || !button) return;
+    const row = button.parentElement, observation = $("task").querySelector(".zsa-mr-observe");
+    row.before(box);
+    box.append(row);
+    if (observation) box.append(observation);
+  }
+  phone.addEventListener("change", () => { restoreScene(); placeScene(); });
+  function showTrial() {
+    const box = $("task").querySelector(".zsa-mr-scenebox");
+    if (!box) return;
+    const scene = box.querySelector(".zsa-mr-scene").getBoundingClientRect();
+    const button = box.querySelector('[data-zsa-key="act"]').getBoundingClientRect();
+    const result = box.querySelector(".zsa-mr-observetitle") || box.querySelector(".zsa-mr-display");
+    const top = Math.min(scene.top, button.top) - 8;
+    const bottom = Math.max(scene.bottom, button.bottom, result.getBoundingClientRect().bottom) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
+      window.scrollBy({top, behavior:"instant"});
+    }
+  }
+  $("task").addEventListener("focusin", event => {
+    if (event.target.matches('[data-zsa-key="act"]:focus-visible')) showTrial();
+  });
   function drawBench() {
     const bench = $("bench");
+    restoreScene();
     bench.replaceChildren();
     if (part === 3) { drawAtoms(bench); return; }
     el("h2", {class: "zsa-mr-benchtitle"}, bench, part === 4 ? t("Your results") : t("Lab bench"));
@@ -349,6 +383,7 @@
     }
     resultsTable(bench);
     if (part === 4) atomTable(bench);
+    placeScene();
   }
   function resultsTable(parent) {
     const wrap = el("div", {class: "zsa-mr-tablewrap", tabindex: "0", role: "region", "aria-label": t("Reaction results")}, parent);
@@ -455,6 +490,7 @@
     const active = document.activeElement;
     const inside = active && (task.contains(active) || active === document.body);
     const key = focusKey || (active && task.contains(active) ? active.getAttribute("data-zsa-key") : null);
+    restoreScene();
     task.replaceChildren();
     el("p", {class: "zsa-mr-eyebrow"}, task, t("Part {n} of 4", {n: part}));
     el("h2", {id: "zsa-mr-task-title", tabindex: "-1"}, task, t(PARTS[part]));
@@ -462,9 +498,11 @@
     else if (part === 2) stepPeriod(task);
     else if (part === 3) stepAtoms(task);
     else stepExplain(task);
+    placeScene();
     if (!inside || !key) return;
     const found = task.querySelector('[data-zsa-key="' + key + '"]');
     if (found) found.focus();
+    if (key === "act") showTrial();
   }
   function metalToggle(parent, ids, which) {
     const g = el("div", {class: "zsa-mr-toggle", role: "group", "aria-label": t("Metal")}, parent);

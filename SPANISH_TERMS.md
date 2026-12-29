@@ -4202,7 +4202,7 @@ tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuad
 
 status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
 
-### pH & Buffer Lab check (ph-buffer-lab 1.2.0)
+### pH & Buffer Lab check (ph-buffer-lab 1.2.6)
 
 Shared Lab check labels word for word. pH readout = lectura de pH; formula unit = unidad fórmula; square root = raíz cuadrada; ratio = razón (the lab's own word); substitution line = línea de sustitución; buffer = solución amortiguadora (the lab's own word). No new science terms.
 
@@ -4409,7 +4409,7 @@ Source check (December 2, 2026): sources were found through web search (IPN CECy
 | balance display, balance readings | pantalla de la balanza, lecturas de la balanza | Plain wording; balanza from the glossary | |
 | Formulas of oxides (landing page topic) | Fórmulas de los óxidos | Plain wording | |
 
-## Metals Reactivity Lab (metals-reactivity-lab 1.0.6)
+## Metals Reactivity Lab (metals-reactivity-lab 1.0.7)
 
 Mexican Spanish, tú. All strings are in metals-reactivity-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: carga nuclear efectiva and its symbol Zeff (eff as a true subscript on the page; the Lab check writes the words out), electrones internos, electrones de valencia, electrones externos, nivel de energía, radio atómico, primera energía de ionización, ley de Coulomb, modelo de Bohr, grupo, periodo (no accent), fenolftaleína, ácido clorhídrico, hidróxido, vaso de precipitados, cronómetro, charola, lentes de seguridad, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson titles from the live Spanish pages: Tendencias periódicas (periodos), Tendencias periódicas (grupos). Metal names are lowercase with the article in sentences (el sodio) and capitalized in buttons and tables. The table below is in the Style Kit glossary too, since v1.83.
 
@@ -4580,7 +4580,7 @@ Source check (December 3, 2026): sources were found through web search and read 
 | upside down, tap the tube, close-up | boca abajo, dar golpecitos al tubo, vista de cerca | Plain wording | |
 | Collect the hydrogen / Read the conditions / Find the molar volume (part names) | Recolectar el hidrógeno / Leer las condiciones / Encontrar el volumen molar | Plain wording | |
 | Molar volume (landing page topic) | Volumen molar | Style Kit glossary | |
-## Gas Discharge Tube Lab (gas-discharge-lab 1.0.3)
+## Gas Discharge Tube Lab (gas-discharge-lab 1.0.4)
 
 Mexican Spanish, tú. All strings are in gas-discharge-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: tubo de descarga, espectroscopio, espectro de líneas, línea brillante, espectro de emisión, longitud de onda, frecuencia, fotón, constante de Planck, velocidad de la luz, nivel de energía, caída, diferencia de energía, vapor de mercurio, Desconocido X (here Desconocido A and Desconocido B), escala, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). The lesson title Espectros de emisión is from the live Spanish page. Gas names are lowercase in sentences (el tubo de hidrógeno) and capitalized in buttons and tables. Una línea is feminine, so the color words that describe a line agree with it (una línea roja, amarilla, roja oscura). Unknown B's claim is two sentences ("contiene neón. También contiene sodio.") so it never reads "y hidrógeno", and the Lab check sorts each pair so hydrogen comes first. The table below is in the Style Kit glossary too, since v1.88.
 
@@ -4896,7 +4896,7 @@ Source check (December 22, 2026): Universidad de Guanajuato (UGTO) and Universid
 | lane | carril | UGTO, UPRM | |
 | Plasmid X; Sample A; Suspect 1 | Plásmido X; Muestra A; Sospechoso 1 | Plain wording, as with Planeta X and Carrito X in the physics labs | |
 
-## Water Potential and Transpiration Lab (water-potential-lab 1.0.0)
+## Water Potential and Transpiration Lab (water-potential-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in water-potential-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: vaso de precipitados, balanza, portaobjetos, campo visual (as in the Virtual Microscope lab), microscopio, sacarosa, solución (never disolución for a solution), unidad fórmula, células guardianas, xilema, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lesson 2.7 of AP® Biology was read and its words come first: potencial hídrico, potencial osmótico for ΨS, potencial de presión for ΨP, bares, constante de ionización, turgente and plasmólisis; transpiración and estomas as in the live Unit 2 and Unit 8 lessons.
 
