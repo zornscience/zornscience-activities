@@ -46,6 +46,7 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
     async function open(page, slug, reducedMotion = "no-preference") {
       await page.setViewportSize({width, height});
       await page.emulateMedia({reducedMotion});
+      await page.addInitScript(seedRandom, 1234);
       await page.goto("/" + slug + "/?seed=1234&lang=" + lang);
       await page.evaluate(() => document.fonts.ready);
     }
@@ -64,7 +65,13 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await expect(page.locator("#status")).toContainText(lang === "es" ? "Evento 12 de 12" : "Event 12 of 12");
       await together(page, ...controls);
       await separate(page, ".vessel-caption");
-      await page.locator("#builder summary").click();
+      // Reverse the cell to put the plural on the other half of the sentence.
+      await page.locator("#mode").selectOption("electrolytic");
+      for (let i = 1; i <= 12; i++) await page.locator("#step").press("Enter");
+      await expect(page.locator("#status")).toContainText(lang === "es" ? "Evento 12 de 12" : "Event 12 of 12");
+      await together(page, ...controls);
+      await separate(page, ".vessel-caption");
+      await expect(page.locator("#builder")).toHaveAttribute("open", "");
       await page.locator("#reset").click();
       await separate(page, ".vessel-caption");
     });
@@ -124,6 +131,12 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await page.locator(second).tap();
       await expect(page.locator("#indicators")).toContainText("2nd");
       await together(page, second, ".lcd", "#answer", "#indicators");
+      // The longest translated second-function prompt uses the same fixed LCD.
+      await page.locator('[data-key="0"]').evaluate(button => button.click());
+      await expect(page.locator("#answer")).toHaveText(lang === "es" ?
+        "¿Restablecer ajustes, memoria y entrada?" : "Reset settings, memory and entry?");
+      await together(page, second, ".lcd", "#answer", "#indicators");
+      await page.locator('[data-key="CLEAR"]').evaluate(button => button.click());
       await page.locator("#fullscreen").tap();
       await expect(page.locator("body")).toHaveClass(/calculator-fullscreen/);
       await large(page, second);
