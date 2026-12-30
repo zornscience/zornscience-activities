@@ -67,6 +67,24 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await expect(page.locator(replay)).toBeVisible({timeout:15000});
         await together(page, scene, observation, replay, "#zsa-fy-guide");
       });
+
+      test("ion-charge-trainer keeps eight groups in view for the longest element name", async ({page}) => {
+        await open(page, "ion-charge-trainer", lang);
+        const buttons = page.locator("button[data-symbol]");
+        const longest = await buttons.evaluateAll(nodes => nodes.reduce((a,b) =>
+          a.getAttribute("aria-label").length >= b.getAttribute("aria-label").length ? a : b).dataset.symbol);
+        for (const symbol of ["Li", longest]) {
+          const button = page.locator('button[data-symbol="' + symbol + '"]');
+          await button.tap();
+          await expect(button).toHaveAttribute("aria-pressed", "true");
+          expect(await button.evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length)).toBe(8);
+          expect(await buttons.evaluateAll(nodes => nodes.every(n => {
+            const box = n.getBoundingClientRect();
+            return box.left >= 0 && box.right <= innerWidth && box.height >= 44 && n.scrollWidth <= n.clientWidth + 1;
+          }))).toBe(true);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        }
+      });
     });
   }
 }
