@@ -305,7 +305,7 @@
     gradient(defs, "zsa-csq-bench-g", [[0, "#fef3c7"], [1, "#e7c58f"]]);
     gradient(defs, "zsa-csq-husk-g", [[0, "#a3c46b"], [1, "#5f7f2a"]], 1, 1);
     gradient(defs, "zsa-csq-band-g", [[0, "#ffffff", 0], [0.5, "#ffffff", 0.75], [1, "#ffffff", 0]], 1, 0);
-    svg("rect", {x: 0, y: 0, width: 760, height: 470, fill: "url(#zsa-csq-bench-g)"}, pic);
+    svg("rect", {x: 0, y: 0, width: 760, height: small ? 590 : 470, fill: "url(#zsa-csq-bench-g)"}, pic);
     svg("rect", {x: 0, y: 380, width: 760, height: small ? 210 : 90, fill: "#c79a5b", opacity: 0.45}, pic);
     // Husk and stalk at the base.
     svg("path", {d: "M20 230C40 200 80 190 132 196L132 240C80 246 40 252 20 230Z", fill: "#8a6a3b"}, pic);
