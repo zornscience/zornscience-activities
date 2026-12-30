@@ -1,6 +1,8 @@
 # Population Growth Lab
 
-Version: 1.0.1
+Version: 1.0.2
+
+Version 1.0.2: On phones the graphs' numbers and the names on the displays are larger, and the Spanish close-up caption no longer runs off the drawing. Keyboard focus stays on the button that starts a run, through its result. No numbers, questions or codes changed.
 
 Version 1.0.1: The count in each hemocytometer square sits in the corner nearest the middle of the view, where the round edge used to hide one of the five. In Spanish, dashed lines are "discontinua", the Style Kit word.
 

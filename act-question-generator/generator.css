@@ -54,3 +54,4 @@ body{background:#edf2f7}.zsa.generator{--zsa-max-width:1120px;max-width:1120px;p
 /* Compact activity header; subject selection is the first content row. */
 .generator .subjects{margin-top:24px}
 @media(max-width:650px){.generator .subjects{margin-top:20px}.generator .zsa-th-identity{flex:1 1 100%}.generator .zsa-th-identity>div{min-width:0}.generator h1{overflow-wrap:break-word}.generator .zsa-th-header-buttons{flex-wrap:wrap}.generator .zsa-th-share-link input{flex-basis:100%}}
+@media screen and (max-width:650px){.tip-label{font-size:12px}}

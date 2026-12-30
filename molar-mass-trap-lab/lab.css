@@ -1094,3 +1094,14 @@ body {
     grid-column: 1 / -1;
   }
 }
+
+/* The long 1-octanol chain is drawn at about two thirds size on a phone, so its letters are larger there. */
+@media screen and (max-width: 540px) {
+  .zsa-mmt-stations {
+    scroll-margin-top: 8px;
+  }
+
+  .zsa-mmt-lewis[viewBox="0 0 396 110"] .zsa-mmt-lewis-atoms {
+    font-size: 19px;
+  }
+}

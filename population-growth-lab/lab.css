@@ -14,8 +14,8 @@ body:has(.zsa-pop) {background:#eef7f3;}
 .zsa-pop-icon {width:20px; height:20px; flex:0 0 20px;}
 .zsa-pop .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-pop .zsa-btn--primary {background:var(--pop-blue); border-color:var(--pop-blue);}
-.zsa-pop .zsa-btn--primary:hover:not(:disabled) {background:var(--pop-deep);}
-.zsa-pop .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-pop .zsa-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {background:var(--pop-deep);}
+.zsa-pop .zsa-btn:is(:disabled, [aria-disabled="true"]) {opacity:.75; cursor:not-allowed;}
 .zsa-pop-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-pop-small {font-size:15px; color:#475569;}
 .zsa-pop .zsa-pop-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--pop-blue); margin:0 0 2px;}
@@ -54,7 +54,7 @@ body:has(.zsa-pop) {background:#eef7f3;}
 .zsa-pop-scenebox {display:grid; gap:10px; background:#0b2e27; border:1px solid #1d5446; border-radius:14px; padding:8px; color:#e2e8f0;
   box-shadow:0 10px 26px #063b3133;}
 .zsa-pop-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-pop-svgtiny {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-pop-svgtiny, .zsa-pop-svgtitle {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
 .zsa-pop-svgsmall {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
 .zsa-pop-svglabel {font-size:16px; font-weight:650; font-family:var(--zsa-font);}
 .zsa-pop-lcd {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
@@ -69,7 +69,8 @@ body:has(.zsa-pop) {background:#eef7f3;}
 .zsa-pop .zsa-pop-togglebtn {min-width:56px; background:white; color:var(--pop-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
 .zsa-pop .zsa-pop-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
 .zsa-pop .zsa-pop-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
-.zsa-pop-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-pop-controls .zsa-btn--primary,
+.zsa-pop-controls .zsa-btn--primary[aria-disabled="true"] {background:#0f766e; border-color:#5eead4; color:white;}
 .zsa-pop-graph .zsa-pop-togglebtn[aria-pressed="true"] {background:var(--pop-ink); border-color:var(--pop-ink); color:white; box-shadow:none;}
 
 /* Slow motion toggle in the run bar */
@@ -157,6 +158,9 @@ body:has(.zsa-pop) {background:#eef7f3;}
 @media (max-width:640px) {
   .zsa-pop-table thead th {white-space:normal;}
   .zsa-pop-svgtiny {font-size:19px;}
+  .zsa-pop-svgtitle {font-size:25px;}
+  .zsa-pop-axis {font-size:22px;}
+  .zsa-pop-axislabel {font-size:20px;}
   .zsa-pop-svgsmall, .zsa-pop-svglabel {font-size:21px;}
   .zsa-pop-lcdsmall {font-size:22px;}
   .zsa-pop-lcd {font-size:26px;}

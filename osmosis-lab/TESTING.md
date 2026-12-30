@@ -1,6 +1,8 @@
 # Testing
 
-Version: 1.1.2
+Version: 1.1.3
+
+Run the osmosis-lab cases in `tests/e2e/phone-labels.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 
 No build step. From the repository root:
 

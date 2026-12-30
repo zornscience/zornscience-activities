@@ -1,6 +1,8 @@
 # Freezing Point Depression Lab: testing
 
-Version: 1.0.4
+Version: 1.0.5
+
+Run the freezing-point-lab cases in `tests/e2e/phone-labels.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 
 Run from the repository root: `node --test tests/unit/freezing-point-lab.test.js` and `npx playwright test tests/e2e/freezing-point-lab.spec.js`.
 

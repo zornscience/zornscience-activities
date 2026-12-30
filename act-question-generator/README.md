@@ -1,6 +1,8 @@
 # ACT Question Generator
 
-Version: 1.2.7
+Version: 1.2.8
+
+Version 1.2.8: The small label above the study tip is larger on phones. No questions changed.
 
 Version 1.2.7 writes whole-number Math choices without ".0" (for example 15, not 15.0) in the unit conversion, mixture and geometric series questions. The extra ".0" on some choices could give away the answer. No question, correct answer or choice order changed.
 

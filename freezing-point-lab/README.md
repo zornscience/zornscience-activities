@@ -1,6 +1,8 @@
 # Freezing Point Depression Lab
 
-Version: 1.0.4
+Version: 1.0.5
+
+Version 1.0.5: On phones Start cooling brings the tube, the thermometer and the button into one view, and the graphs' words are larger. No readings, questions or answers changed.
 
 Version 1.0.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

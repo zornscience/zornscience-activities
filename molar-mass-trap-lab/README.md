@@ -1,6 +1,8 @@
 # The Molar Mass Trap Lab
 
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3: On phones Start the lab opens on the test buttons, so the whole wax paper shows below them, and the letters of the 1-octanol structure are larger. No measurements, questions or codes changed.
 
 Version 1.3.2: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

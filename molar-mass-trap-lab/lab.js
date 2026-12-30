@@ -401,6 +401,8 @@
     showIntro(false);
     renderBench();
     buttons.find((button) => button.getAttribute("aria-pressed") === "true").focus();
+    // On a phone the page would open on its header, with the wax paper partly below the screen.
+    if (matchMedia("screen and (max-width: 600px)").matches) $("stations").scrollIntoView({block: "start", behavior: "instant"});
   });
   $("intro-open").addEventListener("click", () => {
     if (state.station === "shot") shotStation.pause(clock());

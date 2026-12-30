@@ -191,6 +191,7 @@
   .zsa-os .zsa-os-axis-label {font-size:22px;}
   .zsa-os .zsa-os-svg-label {font-size:22px;}
   .zsa-os .zsa-os-svg-small {font-size:19px;}
+  .zsa-os .zsa-os-hook-art .zsa-os-svg-small {font-size:25px;}
 }
 @media (prefers-reduced-motion:reduce) {
   .zsa-os *, .zsa-os *::before, .zsa-os *::after {animation:none !important;transition:none !important;scroll-behavior:auto !important;}
