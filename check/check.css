@@ -43,7 +43,9 @@
 /* Stale results stay at full contrast for reference; a dashed border, the notice and the disabled Copy results mark them. */
 .zsa-chk-results--stale .zsa-chk-scroll {border-style:dashed;border-color:var(--zsa-slate);}
 
-/* Keep assignment URLs tappable, with room for trailing punctuation. */
+/* Assignment URLs are full-height tap targets and still wrap inside their sentence. The space between items
+   keeps one target off the next. */
 @media screen and (max-width:600px), screen and (max-width:900px) and (max-height:500px) {
-  .zsa-chk-help li a {display:inline-block;padding-block:10px;min-height:var(--zsa-tap);max-width:calc(100% - 1ch);}
+  .zsa-chk-help li a {padding-block:13px;}
+  .zsa-chk-help li + li {margin-top:20px;}
 }

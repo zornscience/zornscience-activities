@@ -29,7 +29,11 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
 
       test("check assignment URLs fit and have full tap height", async ({page}) => {
         await open(page, "check", lang);
-        await targets(page.locator("section[aria-labelledby=zsa-chk-help-title] li a"));
+        const links = page.locator("section[aria-labelledby=zsa-chk-help-title] li a");
+        await targets(links);
+        // No target reaches into the next one.
+        expect(await links.evaluateAll(nodes => nodes.filter((node, i) => i > 0 &&
+          node.getBoundingClientRect().top < nodes[i - 1].getBoundingClientRect().bottom).map(node => node.textContent))).toEqual([]);
         await fits(page);
       });
 
