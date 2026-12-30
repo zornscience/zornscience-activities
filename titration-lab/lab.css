@@ -253,3 +253,26 @@
   }
   .zsa-ti-redox .zsa-ti-stage .zsa-ti-lab {max-width:none;}
 }
+
+/* Leave room for both the full burette and the current reading above Add one drop. */
+@media screen and (max-width:600px), screen and (max-width:900px) and (max-height:500px) {
+  .zsa-ti-stage .zsa-ti-bench {padding:10px;}
+  .zsa-ti-stage .zsa-ti-apparatus {height:clamp(274px,45vh,360px);margin-bottom:6px;}
+  .zsa-ti-stage .zsa-ti-readouts {padding:5px 0;gap:5px 0;line-height:1.2;}
+  .zsa-ti-stage .zsa-ti-readouts > div {padding:0 6px;}
+  .zsa-ti-stage .zsa-ti-readouts dt {font-size:14px;letter-spacing:normal;}
+  .zsa-ti-stage .zsa-ti-readouts dd {font-size:16px;}
+  .zsa-ti-stopcock {margin-top:4px;}
+  .zsa-ti-stopcock .zsa-ti-field {margin:0 0 3px;line-height:1.2;}
+  .zsa-ti-stage .zsa-ti-flow, .zsa-ti-stage .zsa-ti-actions .zsa-btn {padding:3px 5px;line-height:1.2;min-height:44px;}
+  .zsa-ti-actions {margin-top:6px;gap:5px;}
+  .zsa-ti-stage .zsa-ti-band-label {font-size:14px;}
+  .zsa-ti-stage .zsa-ti-grad-label {font-size:13px;}
+  .zsa-ti-stage .zsa-ti-graphcard {padding-inline:8px;}
+}
+@media screen and (min-width:640px) and (max-width:900px) and (max-height:500px) {
+  .zsa-ti-stage .zsa-ti-bench {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:12px;align-content:start;}
+  .zsa-ti-stage .zsa-ti-bench > * {grid-column:2;}
+  .zsa-ti-stage .zsa-ti-bench > .zsa-eyebrow, .zsa-ti-stage .zsa-ti-bench > h2 {grid-column:1 / -1;}
+  .zsa-ti-stage .zsa-ti-bench > .zsa-ti-apparatus {grid-column:1;grid-row:3 / span 4;position:static;align-self:start;height:min(346px,94vh);margin:0;}
+}

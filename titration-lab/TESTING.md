@@ -1,5 +1,7 @@
 # Verification record
-Version: 1.3.12
+Version: 1.3.13
+
+Run the titration-lab cases in `tests/e2e/phone-actions-results.spec.js` in English and Spanish at 320, 360, 390 and 844 px. Check the acid-base and redox benches after adding a drop, including the long no-indicator color reading.
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
 
