@@ -1,6 +1,8 @@
 # Work and Energy Lab: testing
 
-Version: 1.0.2
+Version: 1.0.3
+
+Run the work-energy-lab cases in `tests/e2e/phone-actions-results.spec.js` in English and Spanish at 320, 360, 390 and 844 px. Launch from both places, including a 10 cm push and the longer sub-1 m/s reading. Check focus after the speed appears and Tab to the trial table with motion on and reduced.
 
 Run from the repository root: `node --test tests/unit/work-energy-lab.test.js tests/unit/work-energy-labcheck.test.js` and `npx playwright test tests/e2e/work-energy-lab.spec.js tests/e2e/work-energy-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

@@ -85,6 +85,35 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         }
       });
+
+      test("work-energy-lab both Launch buttons keep focus through the gate reading", async ({page}) => {
+        await open(page, "work-energy-lab", lang);
+        const key = name => '[data-zsa-key="' + name + '"]';
+        const gate = page.locator("#zsa-we-read-v");
+        for (const [start, mass, push] of [["launch", 750, 4], ["launch-task", 750, 10]]) {
+          await page.locator(key("m:" + mass)).tap();
+          await page.locator(key("x:" + push)).tap();
+          const source = page.locator(key(start));
+          await source.focus();
+          await page.keyboard.press("Enter");
+          await expect(gate).toContainText("m/s", {timeout:15000});
+          if (push === 4) await expect(gate).toHaveText(/0[.]\d{3} m\/s/);
+          await expect(page.locator(key("launch"))).toBeFocused();
+          await expect(page.locator(key("launch"))).toBeEnabled();
+          await expect(page.locator("#zsa-we-live")).toContainText("m/s");
+          await together(page, "#zsa-we-scenebox", "#zsa-we-reads", key("launch"));
+          const symbols = page.locator("#zsa-we-scenebox .zsa-we-svgsym");
+          await expect(symbols).toHaveCount(2);
+          expect(await symbols.evaluateAll(nodes => {
+            const panel = nodes[0].parentElement.querySelector("rect").getBoundingClientRect();
+            const [spring, kinetic] = nodes.map(n => n.getBoundingClientRect());
+            return spring.left >= panel.left && spring.right < kinetic.left &&
+              kinetic.right <= panel.right && Math.max(spring.bottom, kinetic.bottom) <= panel.bottom + 1;
+          })).toBe(true);
+          await page.keyboard.press("Tab");
+          await expect(page.locator("#zsa-we-bench [role=region]").first()).toBeFocused();
+        }
+      });
     });
   }
 }
