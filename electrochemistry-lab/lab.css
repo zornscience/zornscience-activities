@@ -73,3 +73,23 @@
 .zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){#cell-scene.zsa-dd-drop{animation:none}}
+
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+ .zsa-ec .zsa-ec-layout {display:flex;flex-direction:column;}
+ .zsa-ec .zsa-ec-work {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;}
+ .zsa-ec .zsa-ec-heading {display:contents;}
+ .zsa-ec-playback {justify-content:flex-start;max-width:none;}
+ .zsa-ec .zsa-ec-playback .zsa-btn {min-height:44px;}
+ .zsa-ec #status {margin:8px 0;font-size:14px;line-height:1.35;padding:8px 10px;}
+ .zsa-ec .zsa-ec-view-controls {grid-row:5;}
+ .zsa-ec-apparatus .vessel-caption {font-size:26px;transform:translateY(18px);}
+ .zsa-ec-apparatus .vessel-empty {font-size:19px;}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+ .zsa-ec .zsa-ec-work {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:12px;}
+ .zsa-ec-work > *,.zsa-ec-heading > div {grid-column:1/-1;}
+ .zsa-ec .zsa-ec-playback {grid-area:2/2;align-self:end;}
+ .zsa-ec #status {grid-area:3/2;}
+ .zsa-ec .zsa-ec-apparatus {grid-area:2/1/4/2;}
+ .zsa-ec .zsa-ec-view-controls {grid-row:4;}
+}

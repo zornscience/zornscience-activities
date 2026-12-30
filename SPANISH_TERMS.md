@@ -4186,7 +4186,7 @@ Words the lesson and the glossary already use: ion común, tubo de ensayo, sóli
 
 shared labels word for word; lab words: muestra desconocida, conductímetro, puntas, sonda, NULA / ALTA / MUY ALTA / ABIERTO, parrilla, EN LA MESA, disolvente no polar, maleable, quebradizo, mar de electrones, lo semejante disuelve a lo semejante; "marca" for what the tester reads. New term: sólido iónico / sólido molecular (sources: UNAM Facultad de Química course material amyd.quimica.unam.mx; UNAM "13 Líquidos y sólidos" notes epaginapersonal.unam.mx; OpenStax Química 2e 10.5).
 
-### Electrochemistry Cell Builder lab check (electrochemistry-lab 1.5.0)
+### Electrochemistry Cell Builder lab check (electrochemistry-lab 1.5.6)
 
 Shared labels as the Gas lab pilot. Lab words: Avanzar un paso, Iniciar la celda, vaso de precipitados, puente salino, potencial de reducción, fuente de poder, voltímetro, conteos de partículas, átomos de Zn perdidos / átomos de Ag depositados; Más de 0.46 V, magnitud de E°, sentido inverso. No new science terms.
 

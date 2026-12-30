@@ -1,6 +1,8 @@
 # Electrochemistry Cell Builder
 
-Version: 1.5.5
+Version: 1.5.6
+
+Phone layouts keep playback, status and the same cell drawing together. Solution captions have larger type.
 
 Version 1.5.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

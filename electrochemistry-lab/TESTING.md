@@ -1,6 +1,8 @@
 # Electrochemistry verification
 
-Version: 1.5.5
+Version: 1.5.6
+
+Run `npx playwright test tests/e2e/phone-measurements.spec.js -g electrochemistry-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Run the cell, step through a zinc and silver sample and check the two-digit event message, including the last event. Check captions again on the empty bench.
 
 ## Lab check (1.5.0)
 
