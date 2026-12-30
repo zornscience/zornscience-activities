@@ -74,6 +74,7 @@ phones("population-growth-lab", async page => {
     await runFrom(page, run);
     await expect(page.locator("#zsa-pop-read-" + read)).toContainText(last, {timeout:60_000});
     await expect(key(page, run)).toBeFocused();
+    if (part === 2) await key(page, "yaxis:gain").tap();
     const graph = await words(plot);
     expect(graph.outside).toEqual([]);
     expect(graph.touching).toEqual([]);

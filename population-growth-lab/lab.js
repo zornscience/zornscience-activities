@@ -400,7 +400,10 @@
   // A frame with axes and gridlines. o: {W, H, L, B, xMax, yMax, xTicks, yTicks, xLabel, yLabel, title}.
   function frame(box, id, o) {
     // On a phone the graph is drawn at about half size, so its numbers are larger and it leaves more room for them.
-    const small = phone.matches, W = o.W || 560, H = (o.H || 320) + (small ? 40 : 0), L = (o.L || 70) + (small ? 20 : 0), B = small ? 64 : 48, R = 20, TOP = 16;
+    const small = phone.matches, W = o.W || 560, H = (o.H || 320) + (small ? 40 : 0), B = small ? 64 : 48, R = small ? 26 : 20, TOP = 16;
+    // A long name for the upright axis goes on two lines there, broken before its units.
+    const cut = small && o.yLabel.length > 24 ? o.yLabel.indexOf(" (") : -1, names = cut > 0 ? [o.yLabel.slice(0, cut), o.yLabel.slice(cut + 1)] : [o.yLabel];
+    const L = (o.L || 70) + (small ? names.length > 1 ? 32 : 20 : 0);
     const yMin = o.yMin || 0;
     const X = v => L + v / o.xMax * (W - L - R), Y = v => H - B - (v - yMin) / (o.yMax - yMin) * (H - B - TOP);
     const pic = svg("svg", {viewBox: `0 0 ${W} ${H}`, class: "zsa-pop-plot", role: "img", "aria-labelledby": id + "-title"}, box);
@@ -415,7 +418,10 @@
     if (yMin < 0) svg("path", {d: `M${L} ${Y(0)}H${W - R}`, stroke: "#64748b", "stroke-width": 1.5}, pic);
     svg("path", {d: `M${L} ${TOP}V${H - B}H${W - R}`, stroke: "#334155", "stroke-width": 2, fill: "none"}, pic);
     svg("text", {x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", class: "zsa-pop-axislabel", "aria-hidden": "true"}, pic, o.xLabel);
-    svg("text", {x: 16, y: (TOP + H - B) / 2, "text-anchor": "middle", class: "zsa-pop-axislabel", transform: `rotate(-90 16 ${(TOP + H - B) / 2})`, "aria-hidden": "true"}, pic, o.yLabel);
+    names.forEach((name, i) => {
+      const x = small ? 21 + i * 24 : 16, y = (TOP + H - B) / 2;
+      svg("text", {x, y, "text-anchor": "middle", class: "zsa-pop-axislabel", transform: `rotate(-90 ${x} ${y})`, "aria-hidden": "true"}, pic, name);
+    });
     return {pic, X, Y, W, H, L, B, R, TOP};
   }
   // Marker shapes, so a series is never told apart by color alone.

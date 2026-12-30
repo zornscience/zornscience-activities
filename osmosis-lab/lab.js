@@ -124,9 +124,14 @@
     // On a phone each caption wraps onto two lines when it is too long for its half of the panel.
     const small = phone.matches;
     const under = (x, text) => {
-      const cut = small && text.length > 9 ? text.lastIndexOf(" ", Math.ceil(text.length / 2) + 1) : -1;
-      (cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text]).forEach((line, i) =>
-        svg("text", {x, y: small ? 180 + i * 27 : 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, line));
+      const words = text.split(" "), lines = [text];
+      if (small && text.length > 9) {
+        // Break where the longer line is shortest.
+        const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
+        const longest = pair => Math.max(pair[0].length, pair[1].length);
+        lines.splice(0, 1, ...cuts.reduce((best, pair) => longest(pair) < longest(best) ? pair : best));
+      }
+      lines.forEach((line, i) => svg("text", {x, y: small ? 180 + i * 27 : 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, line));
     };
     const node = svg("svg", {viewBox: small ? "0 0 640 232" : "0 0 640 200", role: "img", "aria-label": s("hook.picture")}, host);
     svg("title", {}, node, s("hook.picture"));
@@ -139,7 +144,7 @@
     svg("ellipse", {cx: 248, cy: 118, rx: 42, ry: 36, fill: "#7b3d66", stroke: "#3a1830", "stroke-width": 2}, node);
     svg("ellipse", {cx: 234, cy: 104, rx: 12, ry: 7, fill: "#b17aa0", opacity: ".8"}, node);
     under(100, s("hook.before"));
-    under(248, s("hook.after"));
+    under(small ? 244 : 248, s("hook.after"));
     // Cucumber in brine: smooth, then shriveled.
     svg("rect", {x: 332, y: 20, width: 300, height: small ? 198 : 160, rx: 16, fill: "#f4f1e3", stroke: "#b9ad7a"}, node);
     svg("text", {x: 482, y: 46, "text-anchor": "middle", class: "zsa-os-svg-label"}, node, s("hook.cucumber"));
