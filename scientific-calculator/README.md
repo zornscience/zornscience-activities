@@ -1,6 +1,8 @@
 # Scientific Calculator Practice
 
-Version: 1.2.11
+Version: 1.2.12
+
+On phones the normal keypad has 44 px targets, including 2nd and the direction pad. Calculator-only mode also reserves room for 2nd.
 
 Version 1.2.11 fixes four results. A sum that overflows (10^400+1) shows DOMAIN / OVERFLOW instead of 0. sin, cos and tan count an angle as exact (sin 180° = 0, tan 90° undefined) only to within floating-point rounding, so tan(89.9999999999°) is a large number instead of DOMAIN and sin(180.0000000001°) is a tiny number instead of 0. ►DMS rounds the seconds before splitting, so 12.99999999999 reads 13°0′0″ instead of 12°59′60″. ENG display works from the E form, so 5E-324 reads 4.940656458e-324 instead of Infinitye-324. The header ZornScience link goes to the Spanish home in Spanish.
 

@@ -111,5 +111,24 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await touch("touchEnd");
       });
     }
+
+    test("scientific-calculator keypad and second function indicator" + size, async ({page}) => {
+      await open(page, "scientific-calculator");
+      const second = '[data-key="2nd"]';
+      await large(page, ".keypad [data-key]");
+      await separate(page, ".keypad [data-key], .key > span:not(:empty)");
+      await page.locator("#expression").click();
+      await page.keyboard.type("1/7");
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#answer")).toHaveText("0.1428571429");
+      await page.locator(second).tap();
+      await expect(page.locator("#indicators")).toContainText("2nd");
+      await together(page, second, ".lcd", "#answer", "#indicators");
+      await page.locator("#fullscreen").tap();
+      await expect(page.locator("body")).toHaveClass(/calculator-fullscreen/);
+      await large(page, second);
+      await together(page, second, "#indicators", "#answer");
+      await expect(page.locator("#answer")).toHaveText("0.1428571429");
+    });
   }
 }
