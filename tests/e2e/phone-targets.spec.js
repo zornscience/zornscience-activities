@@ -32,6 +32,49 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await targets(page.locator("section[aria-labelledby=zsa-chk-help-title] li a"));
         await fits(page);
       });
+
+      for (const [folder, control] of [["chemical-bonding-lab", "#equipment-control"]]) {
+        test(folder + " light slider and all equipment captions", async ({page}) => {
+          await open(page, folder, lang);
+          const slider = page.locator(control);
+          // The watch glass ends at y=383 in Bonding and y=394 in Metals.
+          const glass = page.locator("#apparatus text").filter({hasText:/BOROSILICATE|BOROSILICATO/});
+          await expect(glass).toBeVisible();
+          expect(await glass.evaluate(label => {
+            const box = label.getBBox();
+            const root = label.ownerSVGElement;
+            const bounds = label.getBoundingClientRect();
+            const point = root.createSVGPoint();
+            point.x = bounds.left;
+            point.y = bounds.top;
+            const start = point.matrixTransform(root.getScreenCTM().inverse());
+            return start.x >= 0 && start.y > 394 && start.x + box.width <= 900 && start.y + box.height <= 460;
+          })).toBe(true);
+          for (const sample of await page.locator("button[data-sample]").all()) {
+            await sample.tap();
+            await targets(slider);
+            const before = await slider.inputValue();
+            await slider.tap({position:{x:(await slider.boundingBox()).width * (Number(before) > 50 ? 0.2 : 0.8), y:6}});
+            await expect(slider).not.toHaveValue(before);
+            await expect(page.locator("#observation")).not.toBeEmpty();
+            await fits(page);
+          }
+          // Exercise every translation, including the longest station name.
+          for (const station of await page.locator("button[data-station]").all()) {
+            await station.tap();
+            await expect(station).toHaveAttribute("aria-pressed", "true");
+            const caption = page.locator("#equipment");
+            expect(await caption.evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(14);
+            expect(await caption.evaluate(node => {
+              const label = node.getBoundingClientRect();
+              const scene = document.getElementById("apparatus").getBoundingClientRect();
+              return label.bottom <= scene.top && label.left >= scene.left - 1 &&
+                label.right <= scene.right + 1 && node.scrollWidth <= node.clientWidth + 1;
+            })).toBe(true);
+            await fits(page);
+          }
+        });
+      }
     });
   }
 }

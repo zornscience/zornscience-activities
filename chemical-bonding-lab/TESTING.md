@@ -1,6 +1,8 @@
 # Chemical Bonding Lab checks
 
-Version: 1.3.6
+Version: 1.3.7
+
+Run the chemical-bonding-lab cases in `tests/e2e/phone-targets.spec.js` in English and Spanish at 320, 360, 390 and 844 px. Check every equipment caption and move the light over every sample.
 
 Run `npx playwright test tests/e2e/chemical-bonding-lab.spec.js tests/e2e/chemical-bonding-labcheck.spec.js` and `node --test tests/unit/static.test.js tests/unit/chemical-bonding-labcheck.test.js`.
 
