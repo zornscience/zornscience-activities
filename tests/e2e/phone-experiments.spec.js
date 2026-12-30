@@ -67,5 +67,22 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await together(page, "#zsa-ld-scene svg", "#zsa-ld-run", "#zsa-ld-result");
       });
     }
+
+    for (const motion of ["no-preference","reduce"]) {
+      test("faraday-lab strength and release focus " + motion + size, async ({page}) => {
+        await open(page, "faraday-lab", motion);
+        await large(page, "#strength, #release");
+        await page.locator("#strength").press("ArrowRight");
+        await together(page, "#strength", "#strength-value", "#apparatus");
+        await page.locator("#strength").press("ArrowLeft");
+        const release = page.locator("#release");
+        await release.press("Enter");
+        await expect(release).toHaveText(lang === "es" ? "Soltar de nuevo" : "Release again", {timeout:60000});
+        await expect(release).toBeEnabled();
+        await expect(release).toBeFocused();
+        await together(page, "#apparatus", "#state", "#release", "#observation");
+        await separate(page, ".scene-bottom span");
+      });
+    }
   }
 }

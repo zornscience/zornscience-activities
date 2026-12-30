@@ -1,6 +1,8 @@
 # Verification
 
-Version: 1.3.1
+Version: 1.3.2
+
+Run `npx playwright test tests/e2e/phone-experiments.spec.js -g faraday-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Use the strength slider, press Enter on Release magnets and wait until both magnets are caught. Check the observation, focus and Release again with both motion settings.
 
 Automated browser coverage: `tests/e2e/faraday-lab.spec.js`. Checks Instructions, sharing URL, pause/resume, copper drop completion, faster plastic completion, pole reversal, mobile overflow and runtime errors.
 
