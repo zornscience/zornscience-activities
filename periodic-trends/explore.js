@@ -58,7 +58,7 @@
     if (!small) pitch = Math.max(64, Math.min(pitch, (window.innerHeight - 306 - tall - 24 - foot) / 3));
     var h = tall + 24 + 3 * pitch + foot, ball = Math.min(cw * 0.5, (h - foot) / 7.1);
     var first = font + 12 + 2 * ball * els.Li.radius / top.radius;
-    return {w: w, cw: cw, font: font, ball: ball, wide: Math.min(cw * 0.66, 62), tall: tall, h: h,
+    return {w: w, cw: cw, small: small, font: font, ball: ball, wide: Math.min(cw * 0.66, 62), tall: tall, h: h,
       column: {first: tall + 24, pitch: pitch}, ballRow: {first: first, pitch: (h - foot - first) / 3}};
   }
   function place(e) { return {x: 6 + geo.cw * (col(e) + 0.5), y: tiles[e.symbol].now.y}; }
@@ -112,7 +112,10 @@
     [t.body, t.shade, t.lid, t.lidShine].forEach(function (x) { x.setAttribute("display", column ? "inline" : "none"); });
     [t.ball, t.shine].forEach(function (x) { x.setAttribute("display", ball ? "inline" : "none"); });
     set(t.pad, {cx: p.x, cy: p.y, rx: geo.cw * 0.44, ry: Math.min(geo.cw * 0.15, 13)});
-    set(t.hit, {x: p.x - geo.cw / 2, y: p.y - geo.column.pitch * 0.62, width: geo.cw, height: geo.column.pitch * 0.62 + geo.cw * 0.15 + 4});
+    // Eight columns fit a phone only at about 31 to 45 pixels wide, so there the tap area takes the whole height of its row.
+    var foot = geo.cw * 0.15 + 4, rows = state.prop === "radius" ? geo.ballRow : geo.column;
+    var above = geo.small ? Math.min(p.y, rows.pitch - foot) : geo.column.pitch * 0.62;
+    set(t.hit, {x: p.x - geo.cw / 2, y: p.y - above, width: geo.cw, height: above + foot});
     if (column) {
       set(t.body, {d: d, fill: fill}); set(t.shade, {d: d});
       set(t.lid, {cx: p.x, cy: y, rx: w, ry: ry, fill: fill}); set(t.lidShine, {cx: p.x, cy: y, rx: w, ry: ry});

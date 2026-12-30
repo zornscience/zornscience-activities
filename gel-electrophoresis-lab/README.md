@@ -1,6 +1,8 @@
 # Gel Electrophoresis and Restriction Mapping Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3: On phones the power supply is a little larger, so its words are too. Keyboard focus stays on the button that starts a run, a stain or a measurement, through the result. No numbers, questions or codes changed.
 
 Version 1.0.2: The top electrode wire sits above the lane labels, where it used to cross them. In Spanish, dashed lines are "discontinua", the Style Kit word.
 

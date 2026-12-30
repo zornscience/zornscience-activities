@@ -56,7 +56,8 @@
 
 /* Phones: the cards shrink to one row of chips (symbol, atom and value); the words are in the picture's label. */
 @media(max-width:599px) {
-  .zsa-ptr-pair {min-height:0;}
+  /* Scrolling stops on whole pixels, so one spare pixel keeps the top of the question strip from being cut. */
+  .zsa-ptr-pair {min-height:0;scroll-margin-top:1px;}
   .zsa-ptr .zsa-ptr-title {font-size:1.15rem;}
   .zsa-ptr .zsa-choice {font-size:14px;padding:4px 3px;}
   .zsa-ptr .zsa-progress {font-size:13px;line-height:1.4;}
@@ -175,6 +176,8 @@
   .zsa-ptr-world, .zsa-ptr-duel {padding:8px;border-radius:16px;}
   .zsa-ptr-modes {display:flex;}
   .zsa-ptr .zsa-ptr-mode {flex:1;min-width:0;padding:4px 8px;}
+  .zsa-ptr #zsa-ptr-mode-challenges {flex:1.9;padding:4px 14px;}
+  .zsa-ptr .zsa-ptr-mode-code {font-size:14px;line-height:14.4px;}
   .zsa-ptr-trends {gap:5px;}
   .zsa-ptr .zsa-ptr-see {display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;text-align:center;}
   .zsa-ptr-see svg {width:24px;height:24px;}
