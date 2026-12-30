@@ -175,6 +175,8 @@
   .zsa-ptr-world, .zsa-ptr-duel {padding:8px;border-radius:16px;}
   .zsa-ptr-modes {display:flex;}
   .zsa-ptr .zsa-ptr-mode {flex:1;min-width:0;padding:4px 8px;}
+  .zsa-ptr #zsa-ptr-mode-challenges {flex:1.5;}
+  .zsa-ptr .zsa-ptr-mode-code {font-size:14px;}
   .zsa-ptr-trends {gap:5px;}
   .zsa-ptr .zsa-ptr-see {display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 2px;text-align:center;}
   .zsa-ptr-see svg {width:24px;height:24px;}

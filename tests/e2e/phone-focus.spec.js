@@ -71,3 +71,95 @@ phones("building-elements-lab", async (page, width) => {
   expect(clipped).toEqual([]);
   await expect(key(page, "z")).toHaveText("1");
 });
+
+// The smallest and largest size, in screen pixels, of a scene's words, and whether each one is inside its drawing.
+async function words(locator) {
+  return locator.evaluateAll(nodes => {
+    const sizes = nodes.map(n => parseFloat(getComputedStyle(n).fontSize) * n.getScreenCTM().a);
+    return {least:Math.min(...sizes), outside:nodes.filter(n => {
+      const a = n.getBoundingClientRect(), b = n.ownerSVGElement.getBoundingClientRect();
+      return a.left < b.left || a.right > b.right || a.top < b.top || a.bottom > b.bottom;
+    }).map(n => n.textContent)};
+  });
+}
+// Start a run from the keyboard. Focus stays on its button through the run and the result.
+async function runFrom(page, name, done) {
+  await key(page, name).focus();
+  await page.keyboard.press("Enter");
+  await expect(key(page, name)).toHaveAttribute("aria-disabled", "true");
+  await expect(key(page, name)).toBeFocused();
+  await done();
+  await expect(key(page, name)).toBeFocused();
+}
+
+phones("chi-square-genetics-lab", async (page, width) => {
+  const scene = page.locator(".zsa-csq-scene").first(), names = scene.locator(".zsa-csq-svgfit, .zsa-csq-tally, .zsa-csq-lcd");
+  await runFrom(page, "count", () => expect(page.locator("#zsa-csq-read-ear")).toContainText(/Counted|Contad/, {timeout:20_000}));
+  await expect(key(page, "count")).not.toHaveAttribute("aria-disabled", "true");
+  if (width < 844) {
+    await together(page, ".zsa-csq-scene, #zsa-csq-read-ear, [data-zsa-key=count]");
+    await separate(names);
+  }
+  let size = await words(names);
+  expect(size.outside).toEqual([]);
+  expect(size.least).toBeGreaterThan(9.5);
+  await key(page, "part:2").tap();
+  await runFrom(page, "sort", () => expect(page.locator("#zsa-csq-read-flies")).toContainText(/Sorted|Clasificad/, {timeout:20_000}));
+  const flies = page.locator("#zsa-csq-scenebox").locator(".zsa-csq-svgfit, .zsa-csq-svgsmall");
+  if (width < 844) {
+    await together(page, "#zsa-csq-scenebox .zsa-csq-scene, #zsa-csq-read-flies, [data-zsa-key=sort]");
+    await separate(flies);
+  }
+  size = await words(flies);
+  expect(size.outside).toEqual([]);
+  expect(size.least).toBeGreaterThan(8);
+  // Tab goes on from the finished button instead of starting again at the top of the page.
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => Boolean(document.activeElement.closest("#zsa-csq-bench, #zsa-csq-task")))).toBe(true);
+});
+
+phones("gel-electrophoresis-lab", async (page, width) => {
+  const panel = page.locator(".zsa-ge-svgpanel");
+  const fits = async count => {
+    await expect(panel).toHaveCount(count);
+    const size = await words(panel);
+    expect(size.outside).toEqual([]);
+    expect(size.least).toBeGreaterThan(9);
+    if (width < 844) await separate(page.locator(".zsa-ge-svgpanel, .zsa-ge-lcd"));
+  };
+  if (width < 844) await fits(6);
+  await runFrom(page, "run", () => expect(key(page, "stain")).not.toHaveAttribute("aria-disabled", "true", {timeout:20_000}));
+  await page.keyboard.press("Tab");
+  await expect(key(page, "stain")).toBeFocused();
+  await runFrom(page, "stain", () => expect(key(page, "pour")).toBeEnabled({timeout:20_000}));
+  if (width < 844) await fits(5);
+  await page.keyboard.press("Tab");
+  await expect(key(page, "pour")).toBeFocused();
+});
+
+phones("periodic-trends", async (page, width) => {
+  const atoms = page.locator("[data-zsa-atom]");
+  await expect(atoms).toHaveCount(32);
+  if (width < 844) await expect(page.locator(".zsa-ptr-mode-code")).toHaveCSS("font-size", "14px");
+  for (const trend of ["radius", "en"]) {
+    await page.locator("#zsa-ptr-see-" + trend).tap();
+    if (width === 844) continue;
+    const boxes = await atoms.evaluateAll(nodes => nodes.map(n => {
+      const b = n.querySelector("rect").getBoundingClientRect();
+      return {x:b.left + b.width / 2, y:b.top + 3, w:b.width, h:b.height, name:n.dataset.zsaAtom};
+    }));
+    expect(boxes.filter(b => b.h < 44 || b.w < 30)).toEqual([]);
+    // The rows' tap areas meet but do not overlap.
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b => {
+      if (Math.abs(a.x - b.x) < 2) expect(Math.abs(a.y - b.y), a.name + " " + b.name).toBeGreaterThanOrEqual(Math.min(a.h, b.h) - 1);
+    }));
+  }
+  if (width < 844) {
+    // A tap well above a small atom's ball still picks it.
+    await page.locator("#zsa-ptr-see-radius").tap();
+    await page.waitForTimeout(1500);
+    const box = await page.locator('[data-zsa-atom="Kr"] rect').boundingBox();
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + 4);
+    await expect(page.locator('[data-zsa-atom="Kr"]')).toHaveClass(/is-pick-/);
+  }
+});

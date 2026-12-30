@@ -1,5 +1,7 @@
 # Verification record
-Version: 1.3.1
+Version: 1.3.2
+
+Run the periodic-trends cases in `tests/e2e/phone-focus.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 Date: 2026-12-22
 Reviewer: Claude (1.3.0 tested as recorded in the next table; older versions as recorded below)
 

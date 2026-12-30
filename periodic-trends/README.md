@@ -1,5 +1,7 @@
 # Periodic Trends Practice
-Version: 1.3.1
+Version: 1.3.2
+
+Version 1.3.2: On phones each atom in Explore can be tapped anywhere in its row, at least 44 pixels tall, and the completion code line on the Challenges tab is larger. No values, questions or codes changed.
 
 Version 1.3.1 adds one line to Explore, in English and Spanish: the radii are covalent radii, and lessons may list the larger metallic radii for metals. No values, questions or codes changed.
 
