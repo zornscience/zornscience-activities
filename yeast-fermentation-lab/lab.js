@@ -234,6 +234,18 @@
     const i = SCREENS.indexOf(state.screen);
     if (i > 0) go(SCREENS[i - 1], true);
   });
+  // Once the opening action is over, its sticky guide would cover the choices.
+  // Keep the same prompt in the flow until a prediction enables the next action.
+  const hookPhone = matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)");
+  function placeGuide() {
+    const guide = $("guide");
+    if (hookPhone.matches && state.screen === "hook" && action.hidden) {
+      screens.hook.card.after(guide);
+    } else if (guide.parentElement !== $("stage")) {
+      $("stage").appendChild(guide);
+    }
+  }
+  hookPhone.addEventListener("change", placeGuide);
   function renderGuide() {
     const g = guides[state.screen]();
     setText(guideText, g.text);
@@ -254,6 +266,7 @@
       if (hadFocus) focusInside(guideTarget) || guideText.focus();
     }
     prev.hidden = state.screen === "hook";
+    placeGuide();
   }
   // When the guide button goes away, focus moves to the heading of the area to work in (not into a control).
   function focusInside(node) {
@@ -824,7 +837,7 @@
     }});
   };
   function revealHook(scr, next) {
-    if (matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)").matches) {
+    if (hookPhone.matches) {
       scr.card.scrollIntoView({block: "start"});
     } else {
       reveal(next);

@@ -2,7 +2,7 @@
 
 Version: 1.1.2
 
-On phones Watch them rise keeps the dough and balloon with the observation and replay button. In landscape the observation sits beside the drawing.
+On phones Watch them rise keeps the dough and balloon with the observation and replay button. In landscape the observation sits beside the drawing. The prediction prompt sits above the choices until a prediction is made.
 
 Grade 9 Biology virtual lab. Students feed yeast different foods, measure the carbon dioxide they make with balloons
 and a virtual tape, test how much glucose yeast can use, and zoom into a yeast cell to connect fermentation with
