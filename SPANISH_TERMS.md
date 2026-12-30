@@ -4218,7 +4218,7 @@ Shared Lab check labels word for word. Controls and readouts follow the lab (Per
 
 Shared Lab check labels word for word, except that the lab's own buttons stay "Verificar" when a question names them (the Lab check's own button is "Comprobar"). Wording: temperatura de cruce, lectura, magnitud de ΔG, joules, "divide entre 1000". No new science terms.
 
-### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.0)
+### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.4)
 
 Shared Lab check labels word for word. Titles: Ajuste a cero con el blanco (Zero with the blank), Lejos del pico (Away from the peak), La pendiente de la línea de calibración, Concentración desconocida (the lab's own words). readout = lectura. Existing terms: blanco, absortividad molar, ordenada al origen, luz parásita, transmitancia, celda, línea de mejor ajuste. No new science terms.
 

@@ -98,5 +98,23 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await together(page, "#apparatus", "#release", "#reset", "#state", "#clock", "#direction");
       await separate(page, ".scene-bottom span");
     });
+
+    test("beers-law-lab instrument and measurements" + size, async ({page}) => {
+      await open(page, "beers-law-lab", "no-preference");
+      const instrument = "#zsa-bl-instrument";
+      await large(page, ".zsa-bl-steps button, #zsa-bl-conc");
+      await page.locator("#zsa-bl-zero").tap();
+      await expect(page.locator("#zsa-bl-a-value")).toHaveText("0.000");
+      await expect(page.locator("#zsa-bl-instrument .zsa-bl-lcd-big")).toHaveText("A 0.000");
+      await together(page, instrument, ".zsa-bl-readouts", "#zsa-bl-zero", "#zsa-bl-status");
+      await separate(page, instrument + " text");
+      await separate(page, ".zsa-bl-label-dark, .zsa-bl-knob, .zsa-bl-lcd");
+      await page.locator("#zsa-bl-conc").fill("0.1");
+      await page.locator("#zsa-bl-standard").press("Enter");
+      await expect(page.locator("#zsa-bl-a-value")).not.toHaveText("0.000");
+      await together(page, instrument, ".zsa-bl-readouts", "#zsa-bl-standard", "#zsa-bl-status");
+      await page.locator("#zsa-bl-unknown").tap();
+      await together(page, instrument, ".zsa-bl-readouts", "#zsa-bl-unknown", "#zsa-bl-status");
+    });
   }
 }

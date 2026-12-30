@@ -1,5 +1,7 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.2.3
+Version: 1.2.4
+
+Phone measurements keep the spectrophotometer, its readings and the blank, standard and unknown controls together.
 
 Version 1.2.3 makes the drag controls work with a finger: the dragged controls no longer start a page scroll, and dragging near the top or bottom of the screen scrolls the page so a far target can be reached. Nothing else changes.
 
