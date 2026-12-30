@@ -3685,7 +3685,7 @@ Mexican Spanish, tú, decimal points unchanged. Published December 5, 2026 (mito
 | sentence starter | inicio de oración | checked Dec 5, 2026 |
 | Biology lessons (lesson link placeholder, shared with other Biology labs) | Lecciones de Biología | checked Dec 5, 2026 |
 
-## Atwood Machine lab check (atwood-machine 1.2.0)
+## Atwood Machine lab check (atwood-machine 1.2.4)
 
 The shared Lab check labels are the Gas lab pilot's (Comprobación del laboratorio, Preparar el laboratorio, Comprobar, Muéstrame, Empezar de nuevo, Código de finalización). Readout and button names follow the lab: fuerza neta (NET DRIVING FORCE), tensión de la cuerda, portapesas, Pasar 25 g →, Masas iguales, Soltar las masas, Recorrido completo, Flechas de gravedad y tensión, n/d.
 

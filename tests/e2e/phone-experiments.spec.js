@@ -84,5 +84,19 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await separate(page, ".scene-bottom span");
       });
     }
+
+    test("atwood-machine sliders and travel limit" + size, async ({page}) => {
+      await open(page, "atwood-machine", "no-preference");
+      await large(page, "#m1, #m2, #release, #reset");
+      for (const id of ["#m1", "#m2"]) {
+        await page.locator(id).press("ArrowRight");
+        await together(page, id, id + "-value", "#apparatus", "#direction");
+        await page.locator(id).press("ArrowLeft");
+      }
+      await page.locator("#release").tap();
+      await expect(page.locator("#release")).toHaveText(lang === "es" ? "Recorrido completo" : "Travel complete", {timeout:30000});
+      await together(page, "#apparatus", "#release", "#reset", "#state", "#clock", "#direction");
+      await separate(page, ".scene-bottom span");
+    });
   }
 }
