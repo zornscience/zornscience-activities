@@ -102,6 +102,14 @@
     if (onClick) node.addEventListener("click", onClick);
     return node;
   }
+  // The button that starts a run keeps keyboard focus through the run and its result. While it can't be used it does
+  // nothing and Tab skips it; a disabled button would drop focus to the top of the page.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    const off = attrs.disabled;
+    delete attrs.disabled;
+    if (off) { attrs["aria-disabled"] = "true"; attrs.tabindex = "-1"; }
+    return button(label, iconName, attrs, parent, off ? null : onClick);
+  }
   function announce(text) { const live = $("live"); live.textContent = ""; requestAnimationFrame(() => { live.textContent = plain(text); }); }
   // A note is stored as [English template, values] and translated when drawn, so it follows a language switch.
   const say = note => note ? t(note[0], note[1] || {}) : "";
@@ -243,9 +251,10 @@
   // A display with a label above a value.
   function lcd(pic, x, y, wd, title, value) {
     svg("rect", {x, y, width: wd, height: 62, rx: 10, fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5}, pic);
-    svg("text", {x: x + 12, y: y + 22, class: "zsa-pop-svgtiny", fill: "#cbd5e1", "aria-hidden": "true"}, pic, title);
+    svg("text", {x: x + 12, y: y + 22, class: "zsa-pop-svgtitle", fill: "#cbd5e1", "aria-hidden": "true"}, pic, title);
     return svg("text", {x: x + wd - 12, y: y + 52, "text-anchor": "end", class: "zsa-pop-lcd", fill: "#86efac", "aria-hidden": "true"}, pic, value);
   }
+  const phone = window.matchMedia("screen and (max-width:640px)");
   function sceneSvg(box, prefix, title) {
     const pic = svg("svg", {viewBox: "0 0 760 470", class: "zsa-pop-scene", role: "img", "aria-labelledby": prefix + "-title"}, box);
     svg("title", {id: prefix + "-title"}, pic, title);
@@ -307,12 +316,14 @@
     const sun = svg("circle", {cx: 600, cy: 98, r: 11, fill: "#fde047", stroke: "#fef08a", "stroke-width": 4, "stroke-opacity": 0.5}, pic);
     const dayText = lcd(pic, 586, 122, 160, t("Day"), String(day));
     const countText = lcd(pic, 586, 196, 160, t("Fronds"), String(run.pond.counts[day]));
-    svg("circle", {cx: 666, cy: 342, r: 62, fill: "#155e75", stroke: "#e2e8f0", "stroke-width": 3}, pic);
-    const close = svg("g", {transform: "translate(666 340)"}, pic);
+    // On a phone the caption is larger, so the close-up sits a little higher to leave room for three lines.
+    const lift = phone.matches ? 14 : 0;
+    svg("circle", {cx: 666, cy: 342 - lift, r: 62, fill: "#155e75", stroke: "#e2e8f0", "stroke-width": 3}, pic);
+    const close = svg("g", {transform: `translate(666 ${340 - lift})`}, pic);
     svg("ellipse", {cx: -10, cy: 0, rx: 30, ry: 20, fill: "url(#zsa-pop-frond)", stroke: "#1a2e05", "stroke-width": 1.5}, close);
     svg("ellipse", {cx: 26, cy: 10, rx: 16, ry: 11, fill: "url(#zsa-pop-frond)", stroke: "#1a2e05", "stroke-width": 1.2, transform: "rotate(25 26 10)"}, close);
     svg("path", {d: "M-10 18q2 16 -4 28M24 20q3 12 0 22", stroke: "#e2e8f0", "stroke-width": 1.2, fill: "none", opacity: 0.8}, close);
-    caption(pic, 666, 428, t("Close-up: a frond buds a new frond"), {fill: "#ecfccb"}, 20);
+    caption(pic, 666, 428 - lift, t("Close-up: a frond buds a new frond"), {fill: "#ecfccb"}, 20);
     function place(tau) {
       fronds.forEach(fr => {
         const k = Math.max(0, Math.min(1, tau - (fr.f.day - 1)));
@@ -361,8 +372,8 @@
     const box = el("div", {class: "zsa-pop-controls"}, parent);
     const row = el("div", {class: "zsa-pop-row"}, box);
     const full = day >= model.DAYS;
-    button(t("Grow 1 day"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow1", disabled: full || busy() ? true : null}, row, () => startGrowing(1, day + 1));
-    button(t("Grow to day 12"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow12", disabled: full || busy() ? true : null}, row, () => startGrowing(1, model.DAYS));
+    runButton(t("Grow 1 day"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow1", disabled: full || busy() ? true : null}, row, () => startGrowing(1, day + 1));
+    runButton(t("Grow to day 12"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow12", disabled: full || busy() ? true : null}, row, () => startGrowing(1, model.DAYS));
   }
   function pondReadout(parent) {
     const box = el("div", {class: "zsa-pop-readouts"}, parent);
@@ -388,7 +399,11 @@
   // ---- Graphs ----
   // A frame with axes and gridlines. o: {W, H, L, B, xMax, yMax, xTicks, yTicks, xLabel, yLabel, title}.
   function frame(box, id, o) {
-    const W = o.W || 560, H = o.H || 320, L = o.L || 70, B = 48, R = 20, TOP = 16;
+    // On a phone the graph is drawn at about half size, so its numbers are larger and it leaves more room for them.
+    const small = phone.matches, W = o.W || 560, H = (o.H || 320) + (small ? 40 : 0), B = small ? 64 : 48, R = small ? 26 : 20, TOP = 16;
+    // A long name for the upright axis goes on two lines there, broken before its units.
+    const cut = small && o.yLabel.length > 24 ? o.yLabel.indexOf(" (") : -1, names = cut > 0 ? [o.yLabel.slice(0, cut), o.yLabel.slice(cut + 1)] : [o.yLabel];
+    const L = (o.L || 70) + (small ? names.length > 1 ? 32 : 20 : 0);
     const yMin = o.yMin || 0;
     const X = v => L + v / o.xMax * (W - L - R), Y = v => H - B - (v - yMin) / (o.yMax - yMin) * (H - B - TOP);
     const pic = svg("svg", {viewBox: `0 0 ${W} ${H}`, class: "zsa-pop-plot", role: "img", "aria-labelledby": id + "-title"}, box);
@@ -396,14 +411,17 @@
     svg("rect", {x: 0, y: 0, width: W, height: H, fill: "#ffffff"}, pic);
     o.yTicks.forEach(v => {
       svg("path", {d: `M${L} ${Y(v)}H${W - R}`, stroke: "#e2e8f0"}, pic);
-      svg("text", {x: L - 8, y: Y(v) + 5, "text-anchor": "end", class: "zsa-pop-axis", "aria-hidden": "true"}, pic, String(v));
+      svg("text", {x: L - 8, y: Y(v) + (small ? 8 : 5), "text-anchor": "end", class: "zsa-pop-axis", "aria-hidden": "true"}, pic, String(v));
     });
-    o.xTicks.forEach(v => svg("text", {x: X(v), y: H - B + 22, "text-anchor": "middle", class: "zsa-pop-axis", "aria-hidden": "true"}, pic, String(v)));
+    o.xTicks.forEach(v => svg("text", {x: X(v), y: H - B + (small ? 26 : 22), "text-anchor": "middle", class: "zsa-pop-axis", "aria-hidden": "true"}, pic, String(v)));
     // With negative values (a sample lower than the one before it), a darker line marks zero.
     if (yMin < 0) svg("path", {d: `M${L} ${Y(0)}H${W - R}`, stroke: "#64748b", "stroke-width": 1.5}, pic);
     svg("path", {d: `M${L} ${TOP}V${H - B}H${W - R}`, stroke: "#334155", "stroke-width": 2, fill: "none"}, pic);
     svg("text", {x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", class: "zsa-pop-axislabel", "aria-hidden": "true"}, pic, o.xLabel);
-    svg("text", {x: 16, y: (TOP + H - B) / 2, "text-anchor": "middle", class: "zsa-pop-axislabel", transform: `rotate(-90 16 ${(TOP + H - B) / 2})`, "aria-hidden": "true"}, pic, o.yLabel);
+    names.forEach((name, i) => {
+      const x = small ? 21 + i * 24 : 16, y = (TOP + H - B) / 2;
+      svg("text", {x, y, "text-anchor": "middle", class: "zsa-pop-axislabel", transform: `rotate(-90 ${x} ${y})`, "aria-hidden": "true"}, pic, name);
+    });
     return {pic, X, Y, W, H, L, B, R, TOP};
   }
   // Marker shapes, so a series is never told apart by color alone.
@@ -583,8 +601,8 @@
       disabled: busy() ? true : null}, g1, () => { view = s; drawBench("view:" + s); announce(t("The microscope shows the {flask} flask.", {flask: t(SUGAR_NAMES[s])})); }));
     const row = el("div", {class: "zsa-pop-row"}, box);
     const full = hour >= model.HOURS;
-    button(t("Grow 2 hours"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow2", disabled: full || busy() ? true : null}, row, () => startGrowing(2, hour + model.STEP_H));
-    button(t("Grow to 24 hours"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow24", disabled: full || busy() ? true : null}, row, () => startGrowing(2, model.HOURS));
+    runButton(t("Grow 2 hours"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow2", disabled: full || busy() ? true : null}, row, () => startGrowing(2, hour + model.STEP_H));
+    runButton(t("Grow to 24 hours"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "grow24", disabled: full || busy() ? true : null}, row, () => startGrowing(2, model.HOURS));
   }
   function yeastReadout(parent) {
     const box = el("div", {class: "zsa-pop-readouts"}, parent), s = sample(view, hour);
@@ -748,9 +766,9 @@
     const box = el("div", {class: "zsa-pop-controls"}, parent);
     const row = el("div", {class: "zsa-pop-row"}, box);
     const full = year >= model.YEARS, dis = full || busy() ? true : null;
-    button(t("Run 1 year"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "year1", disabled: dis}, row, () => startGrowing(3, year + 1));
-    button(t("Run 10 years"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "year10", disabled: dis}, row, () => startGrowing(3, Math.min(model.YEARS, year + 10)));
-    button(t("Run to year 40"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "year40", disabled: dis}, row, () => startGrowing(3, model.YEARS));
+    runButton(t("Run 1 year"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "year1", disabled: dis}, row, () => startGrowing(3, year + 1));
+    runButton(t("Run 10 years"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "year10", disabled: dis}, row, () => startGrowing(3, Math.min(model.YEARS, year + 10)));
+    runButton(t("Run to year 40"), "forward", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "year40", disabled: dis}, row, () => startGrowing(3, model.YEARS));
   }
   function islandReadout(parent) {
     const box = el("div", {class: "zsa-pop-readouts"}, parent), h = run.island.herd;
@@ -871,7 +889,7 @@
   function trioControls(parent) {
     const box = el("div", {class: "zsa-pop-controls"}, parent);
     const row = el("div", {class: "zsa-pop-row"}, box);
-    button(wintering ? t("Winter going on") : winter ? t("Winter done") : t("Run the winter"), "snow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "winter",
+    runButton(wintering ? t("Winter going on") : winter ? t("Winter done") : t("Run the winter"), "snow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "winter",
       disabled: winter || busy() ? true : null}, row, startWinter);
   }
   const share = (n, c) => t("{n} ({p}%)", {n: run.islands[n].lost[c], p: run.islands[n].pct[c]});
@@ -1283,6 +1301,7 @@
     if (wintering) finishWinter(true);
   }
   function render() { drawBar(); drawTrack(); drawBench(); drawTask(); }
+  phone.addEventListener("change", () => drawBench());
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);

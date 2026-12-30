@@ -159,6 +159,11 @@ body:has(.zsa-fpd) {background:#eef2f7;}
   .zsa-fpd-table th, .zsa-fpd-table td {padding:5px 5px;}
   .zsa-fpd-table--wide {font-size:14px;}
 }
+/* On a phone both graphs are drawn at about half size, so their words are set larger. */
+@media screen and (max-width:640px) {
+  .zsa-fpd-graph .zsa-fpd-tick, .zsa-fpd-graph .zsa-fpd-axis, .zsa-fpd-graph .zsa-fpd-endlabel {font-size:23px;}
+  .zsa-fpd-bars .zsa-fpd-tick, .zsa-fpd-bars .zsa-fpd-axis {font-size:17px;}
+}
 
 /* Drag the action buttons onto the equipment (see lab.js). */
 .zsa-fpd-row .zsa-btn, .zsa-fpd-tube{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}

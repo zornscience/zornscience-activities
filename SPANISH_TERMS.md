@@ -4801,7 +4801,7 @@ Source check (December 12, 2026): the live ZornScience lessons named above, in S
 | lobby (ground floor) | planta baja | Plain wording (Mexican usage) | limited check |
 | the forces balance | las fuerzas están equilibradas | Hooke's Law Lab (equilibrada) | |
 
-## Population Growth Lab (population-growth-lab 1.0.1)
+## Population Growth Lab (population-growth-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in population-growth-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: levadura, microscopio, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 8.3 and 8.4 of AP® Biology were read and their words come first: capacidad de carga, crecimiento exponencial y logístico, curva en forma de J y en forma de S, tasa de crecimiento per cápita, tasa máxima de crecimiento per cápita, densidad de población, factores dependientes e independientes de la densidad, retroalimentación negativa, aglomerada, heladas fuertes, inundaciones, eventos abióticos, venados, manada, caldo and rebasar K. Lenteja de agua for duckweed is the site's word (the Road Salt and Duckweed lab). The symbols r_max, N, K and dN/dt stay as written; the page shows r_max with a subscript, and the plain text notes and the Lab check write rmax.
 

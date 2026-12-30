@@ -144,12 +144,19 @@
   // ---- Cooling a tube ----
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
   const lastIndex = () => run.trials[0].points.length - 1;
+  // On a phone, bring the tube, the thermometer and the button into one view before the cooling starts.
+  const phone = window.matchMedia("screen and (max-width:640px)");
+  function showStation() {
+    const station = root.querySelector(".zsa-fpd-station"), box = station.getBoundingClientRect();
+    if (!phone.matches || box.top >= 8 && box.bottom <= innerHeight - 8) return;
+    window.scrollBy({top: box.top - Math.max(8, (innerHeight - box.height) / 2), behavior: "instant"});
+  }
   function startCooling() {
     const id = state.current;
     if (timer) return;
     state.shown[id] = 0;
     state.done[id] = false;
-    if (reduced) { finishCooling(id); return; }
+    if (reduced) { finishCooling(id); showStation(); return; }
     announce(t("Cooling the {sample} tube. The graph and the thermometer update every 10 seconds of lab time.", {sample: name(id)}));
     timer = setInterval(() => {
       state.shown[id] += 1;
@@ -157,6 +164,7 @@
       updateLive();
     }, 90);
     drawBench("skip");
+    showStation();
   }
   // Redraw the task card without losing the student's place: focus goes back to the same control if it still exists.
   function redrawTask() {
@@ -363,7 +371,8 @@
   }
   // The graph: temperature against time for every tube cooled so far. The tube in the bath is drawn on top.
   function graph(parent) {
-    const W = 640, H = 340, L = 58, R = 92, T = 14, B = 46;
+    // On a phone the graph is drawn at about half size, so its words are larger and it leaves more room for them.
+    const small = phone.matches, W = 640, H = small ? 420 : 340, L = small ? 92 : 58, R = small ? 104 : 92, T = small ? 20 : 14, B = small ? 78 : 46;
     const x0 = state.zoom ? 120 : 0, x1 = model.RUN_S;
     const y0 = state.zoom ? -6 : -8, y1 = state.zoom ? 2 : 24, yStep = state.zoom ? 1 : 4;
     const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
@@ -377,15 +386,15 @@
     // Grid and axes
     for (let v = y0; v <= y1 + 1e-9; v += yStep) {
       svg("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v === 0 ? "#64748b" : "#e2e8f0", "stroke-width": v === 0 ? 1.5 : 1}, s);
-      svg("text", {x: L - 8, y: Y(v) + 5, "text-anchor": "end", class: "zsa-fpd-tick", "aria-hidden": "true"}, s, deg(v).replace(".0", ""));
+      svg("text", {x: L - 8, y: Y(v) + (small ? 8 : 5), "text-anchor": "end", class: "zsa-fpd-tick", "aria-hidden": "true"}, s, deg(v).replace(".0", ""));
     }
     for (let v = x0; v <= x1; v += state.zoom ? 60 : 100) {
       svg("line", {x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: "#e2e8f0"}, s);
-      svg("text", {x: X(v), y: H - B + 18, "text-anchor": "middle", class: "zsa-fpd-tick", "aria-hidden": "true"}, s, String(v));
+      svg("text", {x: X(v), y: H - B + (small ? 28 : 18), "text-anchor": "middle", class: "zsa-fpd-tick", "aria-hidden": "true"}, s, String(v));
     }
     svg("rect", {x: L, y: T, width: W - L - R, height: H - T - B, fill: "none", stroke: "#94a3b8"}, s);
-    svg("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "zsa-fpd-axis", "aria-hidden": "true"}, s, t("Time (s)"));
-    svg("text", {x: 14, y: (T + H - B) / 2, "text-anchor": "middle", class: "zsa-fpd-axis", transform: `rotate(-90 14 ${(T + H - B) / 2})`, "aria-hidden": "true"}, s, t("Temperature (°C)"));
+    svg("text", {x: (L + W - R) / 2, y: H - (small ? 10 : 6), "text-anchor": "middle", class: "zsa-fpd-axis", "aria-hidden": "true"}, s, t("Time (s)"));
+    svg("text", {x: small ? 26 : 14, y: (T + H - B) / 2, "text-anchor": "middle", class: "zsa-fpd-axis", transform: `rotate(-90 ${small ? 26 : 14} ${(T + H - B) / 2})`, "aria-hidden": "true"}, s, t("Temperature (°C)"));
     const order = drawn.filter(id => id !== state.current).concat(drawn.includes(state.current) ? [state.current] : []);
     const plot = svg("g", {"clip-path": "url(#zsa-fpd-clip)"}, s);
     order.forEach(id => {
@@ -398,9 +407,13 @@
       shape(plot, st.marker, X(last.t), Y(last.temp), 4.5, st.color);
     });
     // End labels to the right of the plot, nudged apart so they never overlap.
+    const gap = small ? 26 : 15;
     const labels = order.filter(id => state.shown[id] >= trialOf(id).points.length - 1)
       .map(id => ({id, y: Math.max(T + 8, Math.min(H - B, Y(trialOf(id).endReading)))})).sort((a, b) => a.y - b.y);
-    for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
+    for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < gap) labels[i].y = labels[i - 1].y + gap;
+    // The larger names on a phone move up together if the lowest one would reach the time numbers under the plot.
+    const over = small && labels.length ? labels[labels.length - 1].y - (H - B - 16) : 0;
+    if (over > 0) labels.forEach(lb => { lb.y -= over; });
     labels.forEach(lb => svgName(s, {x: W - R + 8, y: lb.y + 4, class: "zsa-fpd-endlabel", fill: STYLE[lb.id].color, "aria-hidden": "true"}, lb.id));
   }
 
@@ -772,6 +785,7 @@
   // On a phone, steps 3 to 5 put the task above the bench (the bench is needed to cool the tubes).
   function layoutOrder() { root.querySelector(".zsa-fpd-layout").classList.toggle("zsa-fpd-layout--task-first", state.step > 2); }
   function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(false); drawTask(); }
+  phone.addEventListener("change", updateLive);
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);

@@ -115,28 +115,46 @@
   }
 
   // ---------- 1. hook and prediction ----------
+  const phone = window.matchMedia("screen and (max-width:560px)");
+  let hookHost = null;
+  phone.addEventListener("change", () => { if (hookHost) drawHook(hookHost); });
   function drawHook(host) {
-    const node = svg("svg", {viewBox: "0 0 640 200", role: "img", "aria-label": s("hook.picture")}, host);
+    hookHost = host;
+    host.replaceChildren();
+    // On a phone each caption wraps onto two lines when it is too long for its half of the panel.
+    const small = phone.matches;
+    const under = (x, text) => {
+      const words = text.split(" "), lines = [text];
+      if (small && text.length > 9) {
+        // Break where the longer line is shortest.
+        const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
+        const longest = pair => Math.max(pair[0].length, pair[1].length);
+        lines.splice(0, 1, ...cuts.reduce((best, pair) => longest(pair) < longest(best) ? pair : best));
+      }
+      lines.forEach((line, i) => svg("text", {x, y: small ? 180 + i * 27 : 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, line));
+    };
+    const node = svg("svg", {viewBox: small ? "0 0 640 232" : "0 0 640 200", role: "img", "aria-label": s("hook.picture")}, host);
     svg("title", {}, node, s("hook.picture"));
     // Raisin in water: wrinkled, then plump.
-    svg("rect", {x: 8, y: 20, width: 300, height: 160, rx: 16, fill: "#e6f3fb", stroke: "#7aa9c7"}, node);
+    svg("rect", {x: 8, y: 20, width: 300, height: small ? 198 : 160, rx: 16, fill: "#e6f3fb", stroke: "#7aa9c7"}, node);
     svg("text", {x: 158, y: 46, "text-anchor": "middle", class: "zsa-os-svg-label"}, node, s("hook.raisin"));
     svg("path", {d: "M60 120c-6-18 10-34 26-30 6-14 30-14 34 2 18-2 26 18 16 30 8 14-6 30-22 26-8 12-30 12-36-2-16 2-26-14-18-26z", fill: "#5b2a4a", stroke: "#3a1830", "stroke-width": 2}, node);
     svg("path", {d: "M72 116q12-8 24 2M90 130q14-10 28 0M84 102q8 6 18 0", fill: "none", stroke: "#a0628a", "stroke-width": 2.5, "stroke-linecap": "round"}, node);
     svg("path", {d: "M150 118h40m-12-10 12 10-12 10", fill: "none", stroke: "#24435a", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round"}, node);
     svg("ellipse", {cx: 248, cy: 118, rx: 42, ry: 36, fill: "#7b3d66", stroke: "#3a1830", "stroke-width": 2}, node);
     svg("ellipse", {cx: 234, cy: 104, rx: 12, ry: 7, fill: "#b17aa0", opacity: ".8"}, node);
-    svg("text", {x: 100, y: 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, s("hook.before"));
-    svg("text", {x: 248, y: 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, s("hook.after"));
+    under(100, s("hook.before"));
+    // The Spanish caption is longer, so it sits a little further from the panel's edge.
+    under(small ? 244 : s("hook.after").length > 12 ? 240 : 248, s("hook.after"));
     // Cucumber in brine: smooth, then shriveled.
-    svg("rect", {x: 332, y: 20, width: 300, height: 160, rx: 16, fill: "#f4f1e3", stroke: "#b9ad7a"}, node);
+    svg("rect", {x: 332, y: 20, width: 300, height: small ? 198 : 160, rx: 16, fill: "#f4f1e3", stroke: "#b9ad7a"}, node);
     svg("text", {x: 482, y: 46, "text-anchor": "middle", class: "zsa-os-svg-label"}, node, s("hook.cucumber"));
     svg("rect", {x: 352, y: 96, width: 104, height: 44, rx: 22, fill: "#3f8f3a", stroke: "#235a20", "stroke-width": 2}, node);
     [372, 392, 412, 432].forEach(x => svg("circle", {cx: x, cy: 110 + (x % 3), r: 2.5, fill: "#9ccf73"}, node));
     svg("path", {d: "M470 118h40m-12-10 12 10-12 10", fill: "none", stroke: "#24435a", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round"}, node);
     svg("path", {d: "M524 112q8-8 16 0t16 0 16 0 16 0 12 2q8 10 0 18-8 6-16 0t-16 0-16 0-16 0-14 0q-8-10 2-20z", fill: "#6c8a2f", stroke: "#3c531a", "stroke-width": 2}, node);
-    svg("text", {x: 404, y: 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, s("hook.before"));
-    svg("text", {x: 560, y: 172, "text-anchor": "middle", class: "zsa-os-svg-small"}, node, s("hook.after"));
+    under(404, s("hook.before"));
+    under(560, s("hook.after"));
   }
   const PREDICTIONS = [
     {key: "water", legend: "pred.water.q", options: [["gain", "pred.gain"], ["lose", "pred.lose"], ["same", "pred.same"]]},

@@ -1,6 +1,8 @@
 # Population Growth Lab: testing
 
-Version: 1.0.1
+Version: 1.0.2
+
+Run the population-growth-lab cases in `tests/e2e/phone-labels.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 
 Run from the repository root: `node --test tests/unit/population-growth-lab.test.js tests/unit/population-growth-labcheck.test.js` and `npx playwright test tests/e2e/population-growth-lab.spec.js tests/e2e/population-growth-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 
