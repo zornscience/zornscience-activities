@@ -130,5 +130,32 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await together(page, second, "#indicators", "#answer");
       await expect(page.locator("#answer")).toHaveText("0.1428571429");
     });
+
+    test("video-analysis-lab next frame and ruler ends" + size, async ({page}) => {
+      await open(page, "video-analysis-lab");
+      const next = page.locator("#zsa-va-next");
+      const visible = ["#zsa-va-overlay", "#zsa-va-frame-read", "#zsa-va-next", "#zsa-va-slider"];
+      for (const [clip,last] of [["drop",42], ["projectile",37]]) {
+        await page.locator('input[name="zsa-va-clip"][value="' + clip + '"]').check();
+        await next.tap();
+        await expect(page.locator("#zsa-va-slider")).toHaveValue("1");
+        await together(page, ...visible);
+        await large(page, ".zsa-va-ruler .zsa-va-hit");
+        await separate(page, ".zsa-va-overlay text");
+        for (const key of ["a","b"]) {
+          const end = page.locator('[data-zsa-va-handle="' + key + '"]');
+          const box = await end.boundingBox();
+          // A tap 20 CSS pixels from the center is beyond the old hit area.
+          await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2 + 20);
+          await expect(end).toBeFocused();
+          await expect(page.locator("#zsa-va-slider")).toHaveValue("1");
+        }
+        await page.locator("#zsa-va-slider").fill(String(last - 1));
+        await next.press("Enter");
+        await expect(page.locator("#zsa-va-frame-read")).toContainText(lang === "es" ? "Cuadro " + last + " de " + last : "Frame " + last + " of " + last);
+        await together(page, ...visible);
+        await separate(page, ".zsa-va-gaxes text");
+      }
+    });
   }
 }

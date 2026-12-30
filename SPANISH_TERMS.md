@@ -5081,7 +5081,7 @@ Source check (December 8, 2026): Universidad Autónoma del Estado de Hidalgo, Qu
 | tile (an element in the collection, 2.0.0) | ficha | Plain wording | |
 | colored glow (where the electrons are likely to be, 2.0.0) | brillo de color | Plain wording that describes the picture; not a new science term | |
 
-## Video Analysis Lab (video-analysis-lab 1.0.0)
+## Video Analysis Lab (video-analysis-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in video-analysis-lab/data.js; the header and Share strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: regla de un metro (Pendulum Lab), cuadro and cámara lenta (Collision Carts: "avanza un cuadro o usa la cámara lenta"), aceleración, velocidad, gráfica, pendiente. Axis letters (x, y, t) and the unit symbols stay as they are.
 
