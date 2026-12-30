@@ -33,7 +33,7 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await fits(page);
       });
 
-      for (const [folder, control] of [["chemical-bonding-lab", "#equipment-control"]]) {
+      for (const [folder, control] of [["chemical-bonding-lab", "#equipment-control"], ["metals-lab", "#light-angle"]]) {
         test(folder + " light slider and all equipment captions", async ({page}) => {
           await open(page, folder, lang);
           const slider = page.locator(control);
