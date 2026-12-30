@@ -336,24 +336,55 @@
     el("li", t("10 prepared spinach disks, 45 min"), list);
     if (mode === "distance") el("li", t("White light, except the dark comparison"), list);
   }
+  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  function placePreparation() {
+    const bench = phone.matches && mode === "meet";
+    if (bench) $("scene").after($("preparation"), $("run"), $("result"));
+    else if (!root.querySelector(".zsa-ld-setup").contains($("preparation"))) {
+      $("prediction").before($("preparation"));
+      $("kept").after($("run"), $("result"));
+    }
+  }
+  function showPreparation() {
+    if (!phone.matches || mode !== "meet") return;
+    const top = $("scene").getBoundingClientRect().top - 8;
+    const bottom = Math.max($("scene").getBoundingClientRect().bottom, $("preparation").getBoundingClientRect().bottom,
+      $("run").getBoundingClientRect().bottom, $("result").getBoundingClientRect().bottom) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) window.scrollBy({top, behavior:"instant"});
+  }
+  phone.addEventListener("change", placePreparation);
+  $("preparation").addEventListener("focusin", event => {
+    if (event.target.matches(":focus-visible")) showPreparation();
+  });
   function renderPreparation() {
-    $("preparation").replaceChildren();
-    if (mode !== "meet" || preparation >= 3) return;
+    if (mode !== "meet" || preparation >= 3) { $("preparation").replaceChildren(); return; }
     const labels = ["Remove the air", "Add bicarbonate solution", "Turn on the lamp"];
+    // Keep the same control through the animation, even if the student tabs away.
+    const current = $("preparation").querySelector("button");
+    if (current) {
+      current.removeAttribute("aria-disabled");
+      current.textContent = t(labels[preparation]);
+      return;
+    }
     const button = el("button", t(labels[preparation]), $("preparation"), {class: "zsa-btn zsa-btn--primary", type: "button"});
     button.addEventListener("click", () => {
+      if (preparing) return;
+      showPreparation();
       if (preparation > 0) {
+        const focused = document.activeElement === button;
         preparation++; renderPreparation(); renderControls(); paintScene();
         $("result").textContent = t(preparation === 2 ? "Bicarbonate solution is ready. It gives the leaf carbon dioxide." : "The lamp is on. Run a trial to watch oxygen build up.");
+        if (focused && preparation === 3) $("run").focus({preventScroll:true});
+        showPreparation();
         return;
       }
-      button.disabled = true; preparing = true;
+      button.setAttribute("aria-disabled", "true"); preparing = true;
       const started = performance.now();
       function prepare(now) {
         preparationProgress = reduced ? 1 : Math.min(1, (now - started) / 1400);
         paintScene();
         if (preparationProgress < 1) frame = requestAnimationFrame(prepare);
-        else { preparing = false; preparation = 1; renderPreparation(); renderControls(); paintScene(); $("result").textContent = t("Air is removed. Solution enters the air spaces, and the disks sink."); }
+        else { preparing = false; preparation = 1; renderPreparation(); renderControls(); paintScene(); $("result").textContent = t("Air is removed. Solution enters the air spaces, and the disks sink."); if (document.activeElement === button) showPreparation(); }
       }
       frame = requestAnimationFrame(prepare);
     });
@@ -373,7 +404,7 @@
     $("data-title").closest("section").hidden = mode === "check";
     $("check").hidden = mode !== "check";
     $("scene").closest("section").hidden = mode === "check";
-    renderPreparation(); renderControls(); paintScene(); renderData();
+    placePreparation(); renderPreparation(); renderControls(); paintScene(); renderData();
     if (mode === "check") renderQuiz();
   }
   const questions = [

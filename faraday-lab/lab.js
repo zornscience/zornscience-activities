@@ -51,13 +51,13 @@ function updateReadout(){
   setAttr(canvas,'aria-label',describe()+' '+(!$('flux-panel').hidden?info:''));
 }
 function reset(){
-  prepareReplay();sample(0);phase='ready';$('release').disabled=false;$('release').textContent=tr('Release magnets');
+  prepareReplay();sample(0);phase='ready';$('release').removeAttribute('aria-disabled');$('release').textContent=tr('Release magnets');
   $('pause').disabled=true;$('pause').textContent=tr('Pause');$('replay').disabled=true;
   $('state').textContent=tr('READY TO RELEASE');$('observation').textContent=describe();draw();
 }
 function step(dt){
   sample(clock+dt);
-  if(clock>=duration){phase='done';$('pause').disabled=true;$('release').disabled=false;$('release').textContent=tr('Release again');$('state').textContent=tr('BOTH MAGNETS CAUGHT');}
+  if(clock>=duration){phase='done';$('pause').disabled=true;$('release').removeAttribute('aria-disabled');$('release').textContent=tr('Release again');$('state').textContent=tr('BOTH MAGNETS CAUGHT');}
   const message=describe();if($('observation').textContent!==message)$('observation').textContent=message;
 }
 function grad(x,w,colors){let g=c.createLinearGradient(x,0,x+w,0);colors.forEach(([s,col])=>g.addColorStop(s,col));return g;}
@@ -114,11 +114,40 @@ c.restore();
 let frameId=0,onScreen=true;
 function wake(){if(!frameId&&phase==='running'&&onScreen){last=0;frameId=requestAnimationFrame(frame);}}
 function frame(now){frameId=0;if(phase!=='running'||!onScreen)return;let dt=last?Math.min((now-last)/1000,.05):0;last=now;step(dt*($('slow').checked?.25:1));draw();frameId=requestAnimationFrame(frame);}
-$('release').onclick=()=>{reset();phase='running';$('release').disabled=true;$('pause').disabled=false;$('replay').disabled=false;$('state').textContent=tr('MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
+const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+const strengthLabel = document.querySelector('label[for="strength"]');
+const scene = document.querySelector('.scene');
+function placeStrength(){
+  if(phone.matches) scene.before(strengthLabel, $('strength'));
+  else $('flip').before(strengthLabel, $('strength'));
+}
+function showDrop(){
+  if(!phone.matches) return;
+  window.scrollBy({top:scene.getBoundingClientRect().top - 5,behavior:'instant'});
+}
+phone.addEventListener('change',placeStrength);
+placeStrength();
+function showStrength(){
+  if(!phone.matches) return;
+  const top = Math.min(strengthLabel.getBoundingClientRect().top,scene.getBoundingClientRect().top);
+  if(top < 0 || $('apparatus').getBoundingClientRect().bottom > innerHeight)
+    window.scrollBy({top:top-5,behavior:'instant'});
+}
+$('strength').addEventListener('focus',()=>{
+  if($('strength').matches(':focus-visible')) showStrength();
+});
+$('strength').addEventListener('change',showStrength);
+$('release').addEventListener('focus',()=>{
+  if($('release').matches(':focus-visible')) showDrop();
+});
+$('release').onclick=()=>{
+  if($('release').hasAttribute('aria-disabled')) return;
+  showDrop();
+  reset();phase='running';$('release').setAttribute('aria-disabled','true');$('pause').disabled=false;$('replay').disabled=false;$('state').textContent=tr('MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
 $('pause').onclick=()=>{phase=phase==='running'?'paused':'running';$('pause').textContent=tr(phase==='paused'?'Resume':'Pause');$('state').textContent=tr(phase==='paused'?'PAUSED · SIMULATED TIME FROZEN':'MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
 $('replay').addEventListener('input',()=>{
   sample(Number($('replay').value)/1000*duration);phase='paused';
-  $('pause').disabled=false;$('pause').textContent=tr('Resume');$('release').disabled=false;
+  $('pause').disabled=false;$('pause').textContent=tr('Resume');$('release').removeAttribute('aria-disabled');
   $('state').textContent=tr('PAUSED · SIMULATED TIME FROZEN');$('observation').textContent=describe();draw();
 });
 $('reset').onclick=reset;

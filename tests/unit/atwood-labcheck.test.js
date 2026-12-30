@@ -5,6 +5,12 @@ var test = require("node:test"), assert = require("node:assert/strict");
 var fs = require("node:fs"), vm = require("node:vm");
 var physics = require("../../atwood-machine/physics.js"), adapter = require("../../atwood-machine/labcheck.js");
 var codes = require("../../shared/zsa-codes.js"), data = require("../support/load-data").loadData("atwood-machine/data.js").check;
+test("Atwood loads the current Lab check with the matching page version", function () {
+  var html = fs.readFileSync("atwood-machine/index.html", "utf8");
+  assert.match(html, /name="zsa-version" content="1\.2\.4"/);
+  assert.match(html, /src="labcheck\.js\?v=1\.2\.4"/);
+});
+
 // The formatters as lab.js defines them, so a change to the readout rounding changes these assertions too.
 var source = fs.readFileSync("atwood-machine/lab.js", "utf8");
 var line = /const fixed3=[^\n]*;/.exec(source);

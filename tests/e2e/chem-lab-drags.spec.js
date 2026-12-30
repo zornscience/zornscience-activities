@@ -193,6 +193,13 @@ test.describe("touch drags (Chromium only)", () => {
       landed = await page.evaluate(() => { const r = document.getElementById("vessel").getBoundingClientRect(); return r.top > 150 && r.bottom < 600; });
     }
     expect(landed, "the page scrolled until the vessel was on screen").toBe(true);
+    // The page keeps scrolling while the finger is near the edge. Move it to the middle of the screen, as a person would,
+    // and measure the vessel only once the page has stopped, or a slow machine drops where the vessel used to be.
+    await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: at(a.x, 422)});
+    await page.waitForFunction(() => new Promise(done => {
+      const y = window.scrollY;
+      requestAnimationFrame(() => requestAnimationFrame(() => done(window.scrollY === y)));
+    }));
     const v = await center(page, "#vessel");
     for (let j = 0; j < 5; j++) { await cdp.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: at(v.x + j, v.y)}); await page.waitForTimeout(16); }
     await cdp.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
