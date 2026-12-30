@@ -229,7 +229,7 @@ test("building elements: Style Kit and new Spanish terms are used, and are in SP
   }
   assert.doesNotMatch(all, /configuración de electrones|\bión\b|subcapa/, "glossary terms, not the alternatives");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Building Elements Lab \(building-elements-lab 2\.0\.0\)/);
+  assert.match(terms, /## Building Elements Lab \(building-elements-lab 2\.0\.1\)/);
   for (const term of ["subnivel", "regla de Hund", "principio de exclusión de Pauli", "electrones desapareados", "espín", "casilla", "semilleno", "construcción libre"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -249,12 +249,12 @@ test("building elements: no dashes in the lab's files and the page is wired like
   const html = read("building-elements-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "scene.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=2.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=2.0.1"'), asset);
   }
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=2.0.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=2.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="2\.0\.0">/);
-  assert.match(read("building-elements-lab/README.md"), /^Version: 2\.0\.0$/m);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=2.0.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=2.0.1"'));
+  assert.match(html, /<meta name="zsa-version" content="2\.0\.1">/);
+  assert.match(read("building-elements-lab/README.md"), /^Version: 2\.0\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-be-check"/g) || []).length, 1);

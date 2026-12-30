@@ -1,6 +1,8 @@
 # Building Elements Lab
 
-Version: 2.0.0
+Version: 2.0.1
+
+On phones, using the particle buttons brings the atom and its counts into view. In phone landscape the tray sits alongside the atom. The collection keeps its ten columns with larger atomic numbers on narrow screens.
 
 Chemistry virtual lab for Unit 2 (Quantum), Orbital Filling Diagrams, also listed under Models of the Atom, Shorthand Notation, Noble Gas Notation and Ions and Exceptions. The page opens on Free build, a sandbox in the style of a PhET simulation: a glowing atom, protons, neutrons and electrons to drag in or add with buttons, the orbital filling diagram as an energy ladder (1s at the bottom, 4p at the top), and a periodic table to krypton that lights up each element the student builds. Challenges holds the lab itself: students build a nucleus, fill three orbital filling diagrams one electron at a time, write the full electron configuration and the noble gas notation, and explain chromium's exception, one short step at a time for up to 3 stars each. Master To Do row 193 (guide learning event: build elements from protons, neutrons and electrons and see the configuration).
 
