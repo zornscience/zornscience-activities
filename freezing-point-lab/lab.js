@@ -411,6 +411,9 @@
     const labels = order.filter(id => state.shown[id] >= trialOf(id).points.length - 1)
       .map(id => ({id, y: Math.max(T + 8, Math.min(H - B, Y(trialOf(id).endReading)))})).sort((a, b) => a.y - b.y);
     for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < gap) labels[i].y = labels[i - 1].y + gap;
+    // The larger names on a phone move up together if the lowest one would reach the time numbers under the plot.
+    const over = small && labels.length ? labels[labels.length - 1].y - (H - B - 16) : 0;
+    if (over > 0) labels.forEach(lb => { lb.y -= over; });
     labels.forEach(lb => svgName(s, {x: W - R + 8, y: lb.y + 4, class: "zsa-fpd-endlabel", fill: STYLE[lb.id].color, "aria-hidden": "true"}, lb.id));
   }
 
