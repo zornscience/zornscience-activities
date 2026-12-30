@@ -693,7 +693,8 @@ test("kinetics-lab runs, pauses, compares runs and checks answers in Mexican Spa
   await expect(page.locator("#zsa-kn-runs li").first()).toHaveText(/^Corrida 1: 0\.10 M, 600 K, Ea 2\.0 kJ\/mol\. La mitad de A se consumió a los \d+\.\d s\.$/);
   await page.getByRole("button", {name:"Agregar un catalizador", exact:true}).click();
   await expect(page.locator("#zsa-kn-catalyst-text")).toHaveText("Hay un catalizador en la caja: la Ea baja de 2.0 a 1.0 kJ/mol.");
-  await page.clock.runFor(1000);
+  // Pause early: collisions are random, and once half of A has reacted (0.6 s in a fast run) the line says so as well.
+  await page.clock.runFor(200);
   await page.getByRole("button", {name:"Pausar", exact:true}).click();
   await expect(page.locator("#zsa-kn-status")).toHaveText("En pausa.");
   await page.clock.runFor(100);
