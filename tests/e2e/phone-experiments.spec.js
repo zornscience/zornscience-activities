@@ -49,6 +49,33 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await page.evaluate(() => document.fonts.ready);
     }
 
+    if (width === 360) {
+      test("leaf-disk-lab preparation respects a focus change" + size, async ({page}) => {
+        await open(page, "leaf-disk-lab", "no-preference");
+        const action = page.locator("#zsa-ld-preparation button");
+        // Move away in the same task, before the first animation frame.
+        await action.evaluate(button => {
+          button.focus();
+          button.click();
+          document.getElementById("zsa-ld-speed").focus();
+        });
+        await expect(action).toHaveText(lang === "es" ? "Agregar solución de bicarbonato" : "Add bicarbonate solution", {timeout:30000});
+        await expect(page.locator("#zsa-ld-speed")).toBeFocused();
+      });
+
+      test("faraday-lab drop respects a focus change" + size, async ({page}) => {
+        await open(page, "faraday-lab", "no-preference");
+        const release = page.locator("#release");
+        await release.evaluate(button => {
+          button.focus();
+          button.click();
+          document.getElementById("reset").focus();
+        });
+        await expect(release).toHaveText(lang === "es" ? "Soltar de nuevo" : "Release again", {timeout:60000});
+        await expect(page.locator("#reset")).toBeFocused();
+      });
+    }
+
     for (const motion of ["no-preference","reduce"]) {
       test("leaf-disk-lab preparation and focus " + motion + size, async ({page}) => {
         await open(page, "leaf-disk-lab", motion);
