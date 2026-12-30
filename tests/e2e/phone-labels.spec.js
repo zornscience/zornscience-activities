@@ -31,13 +31,15 @@ async function onScreen(page, selector) {
 async function words(locator, room = 0) {
   return locator.evaluateAll((nodes, room) => {
     const boxes = nodes.map(n => n.getBoundingClientRect());
+    // A line box is about 1.2 em tall and its letters about 0.9 em, so only the letters' part of each box may not touch.
+    const letters = boxes.map(b => ({left:b.left, right:b.right, top:b.top + b.height * 0.12, bottom:b.bottom - b.height * 0.12}));
     return {least:Math.min(...nodes.map(n => parseFloat(getComputedStyle(n).fontSize) * n.ownerSVGElement.getScreenCTM().a)),
       outside:nodes.filter((n, i) => {
         const a = boxes[i], b = n.ownerSVGElement.getBoundingClientRect();
         return a.left < b.left - room || a.right > b.right + room || a.top < b.top - room || a.bottom > b.bottom + room;
       }).map(n => n.textContent),
-      touching:nodes.filter((n, i) => boxes.slice(i + 1).some((b, k) => {
-        const a = boxes[i];
+      touching:nodes.filter((n, i) => letters.slice(i + 1).some((b, k) => {
+        const a = letters[i];
         return nodes[i + 1 + k].ownerSVGElement === n.ownerSVGElement && a.top < b.bottom - 1 && b.top < a.bottom - 1 && a.left < b.right - 1 && b.left < a.right - 1;
       })).map(n => n.textContent)};
   }, room);

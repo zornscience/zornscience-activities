@@ -144,7 +144,8 @@
     svg("ellipse", {cx: 248, cy: 118, rx: 42, ry: 36, fill: "#7b3d66", stroke: "#3a1830", "stroke-width": 2}, node);
     svg("ellipse", {cx: 234, cy: 104, rx: 12, ry: 7, fill: "#b17aa0", opacity: ".8"}, node);
     under(100, s("hook.before"));
-    under(small ? 244 : 248, s("hook.after"));
+    // The Spanish caption is longer, so it sits a little further from the panel's edge.
+    under(small ? 244 : s("hook.after").length > 12 ? 240 : 248, s("hook.after"));
     // Cucumber in brine: smooth, then shriveled.
     svg("rect", {x: 332, y: 20, width: 300, height: small ? 198 : 160, rx: 16, fill: "#f4f1e3", stroke: "#b9ad7a"}, node);
     svg("text", {x: 482, y: 46, "text-anchor": "middle", class: "zsa-os-svg-label"}, node, s("hook.cucumber"));

@@ -372,7 +372,7 @@
   // The graph: temperature against time for every tube cooled so far. The tube in the bath is drawn on top.
   function graph(parent) {
     // On a phone the graph is drawn at about half size, so its words are larger and it leaves more room for them.
-    const small = phone.matches, W = 640, H = small ? 420 : 340, L = small ? 88 : 58, R = small ? 104 : 92, T = 14, B = small ? 74 : 46;
+    const small = phone.matches, W = 640, H = small ? 420 : 340, L = small ? 92 : 58, R = small ? 104 : 92, T = small ? 20 : 14, B = small ? 78 : 46;
     const x0 = state.zoom ? 120 : 0, x1 = model.RUN_S;
     const y0 = state.zoom ? -6 : -8, y1 = state.zoom ? 2 : 24, yStep = state.zoom ? 1 : 4;
     const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
@@ -393,8 +393,8 @@
       svg("text", {x: X(v), y: H - B + (small ? 28 : 18), "text-anchor": "middle", class: "zsa-fpd-tick", "aria-hidden": "true"}, s, String(v));
     }
     svg("rect", {x: L, y: T, width: W - L - R, height: H - T - B, fill: "none", stroke: "#94a3b8"}, s);
-    svg("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "zsa-fpd-axis", "aria-hidden": "true"}, s, t("Time (s)"));
-    svg("text", {x: small ? 20 : 14, y: (T + H - B) / 2, "text-anchor": "middle", class: "zsa-fpd-axis", transform: `rotate(-90 ${small ? 20 : 14} ${(T + H - B) / 2})`, "aria-hidden": "true"}, s, t("Temperature (°C)"));
+    svg("text", {x: (L + W - R) / 2, y: H - (small ? 10 : 6), "text-anchor": "middle", class: "zsa-fpd-axis", "aria-hidden": "true"}, s, t("Time (s)"));
+    svg("text", {x: small ? 26 : 14, y: (T + H - B) / 2, "text-anchor": "middle", class: "zsa-fpd-axis", transform: `rotate(-90 ${small ? 26 : 14} ${(T + H - B) / 2})`, "aria-hidden": "true"}, s, t("Temperature (°C)"));
     const order = drawn.filter(id => id !== state.current).concat(drawn.includes(state.current) ? [state.current] : []);
     const plot = svg("g", {"clip-path": "url(#zsa-fpd-clip)"}, s);
     order.forEach(id => {

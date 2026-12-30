@@ -96,7 +96,7 @@ until the osmosis lesson's address is confirmed. ?from= accepts only an HTTPS zo
 
 ## Changelog
 
-- 1.1.3: On phones the captions under the raisin and the cucumber are larger and stay inside their panels in Spanish. No masses, questions or answers changed.
+- 1.1.3: On phones the captions under the raisin and the cucumber are larger, and in Spanish they stay inside their panels at every size. No masses, questions or answers changed.
 - 1.1.2: Works in older school browsers that lack Object.hasOwn (Safari before 15.4, Chrome before 93): its own-key lookups use Object.prototype.hasOwnProperty.call instead. Nothing else changes.
 - 1.1.1: Fast-forward redraws only what changes during its 1.8 seconds (the clock, the hours and how swollen each
   core looks) instead of the whole bench, its tables and every drop target in every frame; the bench is drawn in full
