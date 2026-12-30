@@ -1,6 +1,8 @@
 # Faraday’s Law · Magnet Drop
 
-Version: 1.3.1
+Version: 1.3.2
+
+On phones the strength control, magnet drop and observation share the bench. Release keeps keyboard focus through the drop.
 
 Version 1.3.1: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

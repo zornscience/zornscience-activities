@@ -57,7 +57,29 @@ $('transfer').onclick=()=>{if(Number($('m1').value)>50&&Number($('m2').value)<50
 function transferState(){$('transfer').disabled=mass(1)<=.05||mass(2)>=.5;}
 for(const id of ['m1','m2'])$(id).addEventListener('input',transferState);
 for(const id of ['swap','equal','transfer'])$(id).addEventListener('click',transferState);
-$('reset').onclick=reset;$('release').onclick=()=>{if(!ended){running=!running;last=null;draw();wake();}};
+const phone=matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+const scene=root.querySelector('.scene'), runControls=root.querySelector('.run-controls');
+const firstLabel=root.querySelector('label[for="m1"]');
+function placeApparatus(){
+  if(phone.matches) $('swap').before(scene,runControls);
+  else root.querySelector('.readouts').before(scene,runControls);
+}
+function showApparatus(){
+  if(!phone.matches) return;
+  const top=Math.min(firstLabel.getBoundingClientRect().top,scene.getBoundingClientRect().top)-6;
+  const bottom=Math.max(scene.getBoundingClientRect().bottom,runControls.getBoundingClientRect().bottom)+6;
+  if(top<0 || bottom>innerHeight) window.scrollBy({top,behavior:'instant'});
+}
+phone.addEventListener('change',placeApparatus);
+placeApparatus();
+for(const id of ['m1','m2','release','reset']){
+  $(id).addEventListener('focus',()=>{
+    if($(id).matches(':focus-visible')) showApparatus();
+  });
+}
+for(const id of ['m1','m2']) $(id).addEventListener('change',showApparatus);
+$('reset').onclick=()=>{reset();showApparatus();};
+$('release').onclick=()=>{if(!ended){showApparatus();running=!running;last=null;draw();wake();}};
 for(const id of ['accel','forces'])$(id).onchange=draw;
 document.addEventListener('visibilitychange',()=>{last=null;});
 // One animation loop at most, only while the masses move with the workspace on screen; Release and coming back into

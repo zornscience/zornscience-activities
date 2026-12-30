@@ -206,6 +206,19 @@
   function status(text) { $("status").textContent = text; }
 
   // ---------- Measuring ----------
+  var phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  function revealMeasurement() {
+    if (!phone.matches) return;
+    var top = Math.min($("instrument").getBoundingClientRect().top, $("blank-label").getBoundingClientRect().top) - 6;
+    var bottom = Math.max($("unknown").getBoundingClientRect().bottom, $("status").getBoundingClientRect().bottom);
+    if (top < 0 || bottom > innerHeight - 6) window.scrollBy({top: top, behavior: "instant"});
+  }
+  root.querySelector(".zsa-bl-steps").addEventListener("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) revealMeasurement();
+  });
+  root.querySelector(".zsa-bl-steps").addEventListener("click", function (event) {
+    if (event.target.closest("button")) revealMeasurement();
+  });
   $("zero").addEventListener("click", function () {
     zeroed = true;
     cuvette = {kind: "blank"};

@@ -3685,7 +3685,7 @@ Mexican Spanish, tú, decimal points unchanged. Published December 5, 2026 (mito
 | sentence starter | inicio de oración | checked Dec 5, 2026 |
 | Biology lessons (lesson link placeholder, shared with other Biology labs) | Lecciones de Biología | checked Dec 5, 2026 |
 
-## Atwood Machine lab check (atwood-machine 1.2.0)
+## Atwood Machine lab check (atwood-machine 1.2.4)
 
 The shared Lab check labels are the Gas lab pilot's (Comprobación del laboratorio, Preparar el laboratorio, Comprobar, Muéstrame, Empezar de nuevo, Código de finalización). Readout and button names follow the lab: fuerza neta (NET DRIVING FORCE), tensión de la cuerda, portapesas, Pasar 25 g →, Masas iguales, Soltar las masas, Recorrido completo, Flechas de gravedad y tensión, n/d.
 
@@ -4218,7 +4218,7 @@ Shared Lab check labels word for word. Controls and readouts follow the lab (Per
 
 Shared Lab check labels word for word, except that the lab's own buttons stay "Verificar" when a question names them (the Lab check's own button is "Comprobar"). Wording: temperatura de cruce, lectura, magnitud de ΔG, joules, "divide entre 1000". No new science terms.
 
-### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.0)
+### Beer's Law Spectrophotometer Lab check (beers-law-lab 1.2.4)
 
 Shared Lab check labels word for word. Titles: Ajuste a cero con el blanco (Zero with the blank), Lejos del pico (Away from the peak), La pendiente de la línea de calibración, Concentración desconocida (the lab's own words). readout = lectura. Existing terms: blanco, absortividad molar, ordenada al origen, luz parásita, transmitancia, celda, línea de mejor ajuste. No new science terms.
 
@@ -4732,7 +4732,7 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Meiosis; 
 | wrong number (of chromosomes) | número incorrecto | Plain wording; the live lesson says "no tiene el número usual" | limited check |
 | from the mother / from the father | de la madre / del padre | Plain wording; progenitor in the lesson text | |
 
-## Leaf Disk Lab and Population Sampling Lab checks (leaf-disk-lab 1.2.0, population-sampling-lab 1.5.0)
+## Leaf Disk Lab and Population Sampling Lab checks (leaf-disk-lab 1.2.3, population-sampling-lab 1.5.0)
 
 Mexican Spanish, tú. The Lab check strings are in leaf-disk-lab/data.js and population-sampling-lab/data.js; the shared Lab check labels match the other lab checks. Both labs keep their own existing terms (Leaf Disk: ensayo, discos, bicarbonato; Population Sampling: cuadro, marcados, captura, al azar, prado, estanque; the lab now says marcar, marcados and marcas to match the Style Kit glossary).
 
@@ -4745,7 +4745,7 @@ Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas
 | closer together | más cercanas entre sí | Plain wording | |
 | dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |
 
-## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.0, faraday-lab 1.3.0)
+## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.0, faraday-lab 1.3.2)
 
 Mexican Spanish, tú. The Lab check strings are in each lab's data.js; the shared Lab check labels match the other lab checks. Each lab keeps its own existing terms: Physics Graphing (control deslizante Tiempo, lectura de Posición / Velocidad / Tiempo, carrito), Circuit Builder (pila, foco, resistor, multímetro, modo Corriente / Voltaje, en serie, en paralelo, rama), Equipotential (punta, voltímetro, campo eléctrico, punto medio, Shift, flechas), Faraday (Soltar los imanes, Revisar la caída, cobre con ranura, corrientes parásitas, rapidez terminal, intensidad del imán).
 

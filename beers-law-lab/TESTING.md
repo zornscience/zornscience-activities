@@ -1,5 +1,7 @@
 # Verification record
-Version: 1.2.3
+Version: 1.2.4
+
+Run `npx playwright test tests/e2e/phone-experiments.spec.js -g beers-law-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Zero with the blank, measure a standard and then the unknown. Check the screen, readings, controls and knob label in both orientations with animation enabled.
 Date: 2026-11-30
 Reviewer: Claude (built and tested 1.0.0)
 

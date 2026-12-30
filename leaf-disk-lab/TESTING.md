@@ -1,6 +1,8 @@
 # Validation
 
-Version: 1.2.2
+Version: 1.2.3
+
+Run `npx playwright test tests/e2e/phone-experiments.spec.js -g leaf-disk-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Remove the air with Enter, wait for Add bicarbonate solution and check focus. Try again with reduced motion. Check that the lamp step leads to Run.
 
 Run npm ci, npm run test:unit, and the relevant Playwright specs. This activity
 has no production build step. Regenerate registrations with node tools/build-seo.js
