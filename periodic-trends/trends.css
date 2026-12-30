@@ -56,7 +56,8 @@
 
 /* Phones: the cards shrink to one row of chips (symbol, atom and value); the words are in the picture's label. */
 @media(max-width:599px) {
-  .zsa-ptr-pair {min-height:0;}
+  /* Scrolling stops on whole pixels, so one spare pixel keeps the top of the question strip from being cut. */
+  .zsa-ptr-pair {min-height:0;scroll-margin-top:1px;}
   .zsa-ptr .zsa-ptr-title {font-size:1.15rem;}
   .zsa-ptr .zsa-choice {font-size:14px;padding:4px 3px;}
   .zsa-ptr .zsa-progress {font-size:13px;line-height:1.4;}
