@@ -15,6 +15,8 @@ npm run serve                       # the site at http://127.0.0.1:8000/
 
 ## What is checked
 
+`tests/e2e/phone-targets.spec.js` checks all assignment links in the completion code checker at 320, 360, 390 and 844 px, including wrapped URLs and landscape.
+
 Tests never select by class name. They use roles, ids, ARIA states and visible or spoken text, so they test what students see and hear, and they ran unchanged on the activities before and after the move to the shared engine.
 
 Expected answers come from `tests/support/reference.js`, written from the chemistry and the README rules without reading the activities' code or data. A mistake in either side shows up as a disagreement.
