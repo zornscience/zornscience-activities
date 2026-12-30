@@ -4745,7 +4745,7 @@ Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas
 | closer together | más cercanas entre sí | Plain wording | |
 | dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |
 
-## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.0, faraday-lab 1.3.2)
+## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.2, faraday-lab 1.3.2)
 
 Mexican Spanish, tú. The Lab check strings are in each lab's data.js; the shared Lab check labels match the other lab checks. Each lab keeps its own existing terms: Physics Graphing (control deslizante Tiempo, lectura de Posición / Velocidad / Tiempo, carrito), Circuit Builder (pila, foco, resistor, multímetro, modo Corriente / Voltaje, en serie, en paralelo, rama), Equipotential (punta, voltímetro, campo eléctrico, punto medio, Shift, flechas), Faraday (Soltar los imanes, Revisar la caída, cobre con ranura, corrientes parásitas, rapidez terminal, intensidad del imán).
 

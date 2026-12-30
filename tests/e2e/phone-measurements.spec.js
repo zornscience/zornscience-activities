@@ -68,5 +68,48 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
       await page.locator("#reset").click();
       await separate(page, ".vessel-caption");
     });
+
+    test("equipotential-lab map, strength and long readings" + size, async ({page}) => {
+      await open(page, "equipotential-lab");
+      const probe = page.locator("#probe");
+      await large(page, "#probe, #strength");
+      await page.locator("#strength").press("End");
+      await together(page, "#strength", "#charge-value", "#board", "#voltage");
+      await page.locator("#strength").press("Home");
+      await page.locator("#strength").press("ArrowRight");
+      await probe.press("ArrowUp");
+      const visible = ["#board", "#probe", "#voltage", "#position", "#field-value", "#probe-insight"];
+      await expect(page.locator("#probe-insight")).toContainText(lang === "es" ? "voltaje casi cero" : "Near-zero voltage");
+      await together(page, ...visible);
+      await page.locator("#preset").selectOption("like");
+      await probe.press("ArrowDown");
+      await expect(page.locator("#probe-insight")).toContainText(lang === "es" ? "campo es cero" : "Zero field");
+      await together(page, ...visible);
+      await separate(page, ".meter-top span, .lcd, .probe-info > *");
+    });
+    if (width === 360) {
+      test("equipotential-lab two real touches keep the first probe owner" + size, async ({page}) => {
+        await open(page, "equipotential-lab");
+        const probe = page.locator("#probe"), position = page.locator("#position");
+        await probe.focus();
+        const box = await probe.boundingBox();
+        const contact = (id,dx,dy) => ({id, x:box.x+box.width/2+dx, y:box.y+box.height/2+dy});
+        const session = await page.context().newCDPSession(page);
+        const touch = (type,...touchPoints) => session.send("Input.dispatchTouchEvent", {type,touchPoints});
+        const before = await position.textContent();
+        await touch("touchStart",contact(1,0,0));
+        const first = contact(1,24,-30);
+        await touch("touchMove",first);
+        await expect(position).not.toHaveText(before);
+        const held = await position.textContent(), reading = await page.locator("#voltage").textContent();
+        await touch("touchStart",first,contact(2,-60,48));
+        await touch("touchMove",first,contact(2,-75,57));
+        expect(await position.textContent()).toBe(held);
+        expect(await page.locator("#voltage").textContent()).toBe(reading);
+        await touch("touchMove",contact(1,35,-45),contact(2,-75,57));
+        await expect(position).not.toHaveText(held);
+        await touch("touchEnd");
+      });
+    }
   }
 }

@@ -159,7 +159,7 @@ series-plating-lab/        Series Plating Lab, v1.0.4 (copper and silver plating
 equilibrium-k-lab/         Equilibrium Constant Lab, v1.2.6 (a reaction vessel whose particles convert as the run plays, a Q versus K balance, K expressions, Q versus K, ICE and RICE tables, K rules, Ksp and the common-ion effect; English and Mexican Spanish)
 solutions-lab/             Solutions Lab, v1.2.6 (make solutions in a volumetric flask, serial dilutions and solubility curves with supersaturation and a seed crystal; English and Mexican Spanish)
 faraday-lab/               Faraday’s Law · Magnet Drop, v1.3.2 (realistic tube apparatus, free-fall comparison, eddy currents, induced fields, pause and slow motion; no data recording; Lab check with completion code (`FLC`); English and Mexican Spanish)
-equipotential-lab/         Equipotential & Electric Field Mapping, v1.3.1 (point charges, a voltage probe, equipotential lines and field vectors; Lab check with completion code (`ELC`); English and Mexican Spanish)
+equipotential-lab/         Equipotential & Electric Field Mapping, v1.3.2 (point charges, a voltage probe, equipotential lines and field vectors; Lab check with completion code (`ELC`); English and Mexican Spanish)
 standing-waves-lab/        Standing Waves on a String, v1.2.3 (oscillator harmonics, string tension, strobe and ruler for node spacing; English and Mexican Spanish)
 snells-law-lab/            Snell’s Law & Refraction, v1.2.3 (laser through optical blocks, snapping protractor and total internal reflection; English and Mexican Spanish)
 hookes-law-lab/            Hooke’s Law & Harmonic Motion, v1.3.4 (slotted masses on a spring, ruler extension and a live position graph; optional Lab check with an HLC completion code; English and Mexican Spanish)
