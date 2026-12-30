@@ -3592,7 +3592,7 @@ Fixed words retain Instrucciones, Compartir, Laboratorio virtual, tabla de datos
 vaso de precipitados, jeringa, ensayo and Ritmo de reproducción. Each explanatory
 sentence is translated as one template in leaf-disk-lab/data.js.
 
-## Feed the Yeast: Fermentation and Energy (pending proofreading)
+## Feed the Yeast: Fermentation and Energy (yeast-fermentation-lab 1.1.2, pending proofreading)
 
 Mexican Spanish, tú, decimal points and unchanged units and formulas (CO₂, ATP). All of this lab's Spanish waits for a proofread before `spanishReady` is turned on; until then the lab opens in English. Reviewers can see it with `?lang=es&preview=1`.
 
@@ -4242,7 +4242,7 @@ Shared Lab check labels word for word. reactivo limitante, en exceso, sobrante (
 
 Shared Lab check labels word for word; the restart button uses its own key, "Lab check: Start over" = Empezar de nuevo, because the lab's own Start over is Volver a empezar. Names follow the lab: Colocar la navecilla de pesaje y tarar, Fijar la masa, Transferir el soluto al matraz, Agregar un poco de agua y agitar, Chorro grande, Una gota, Tapar e invertir para mezclar, Molaridad (M), Volumen (L), Medir 1.00 L de agua en su lugar, Medir y transferir V₁, Moles antes, Agregar 10 g, Masa agregada (g), Cristales formados (g), Gas liberado (g), Enfriar suavemente (sin cristales). Slider = el control deslizante. Plain wording: marca, más diluida, cristalizan. No new science terms.
 
-### Virtual Titration Simulator Lab check (titration-lab 1.2.0)
+### Virtual Titration Simulator Lab check (titration-lab 1.3.13)
 
 Shared Lab check labels word for word. the pink endpoint = el punto final rosa; The ratio is upside down. = La relación está invertida.; a pOH mix-up = una confusión con el pOH. Lab words for buttons, the Indicator menu and Key points as in the lab. No new science terms.
 
@@ -4438,7 +4438,7 @@ Source check (December 3, 2026): the live Spanish lesson Tendencias periódicas 
 | Down a group / Across a period (part names) | Hacia abajo en un grupo / A lo largo de un periodo | The live Spanish lesson Tendencias periódicas (grupos) uses both ("Reactividad de los metales hacia abajo en un grupo", "disminuye a lo largo de un periodo") | |
 | Periodic trends (landing page topic) | Tendencias periódicas | Live lesson titles | |
 
-## Virtual Titration Simulator, Redox mode (titration-lab 1.3.0)
+## Virtual Titration Simulator, Redox mode (titration-lab 1.3.13)
 
 Mexican Spanish, tú. All strings are in titration-lab/data.js. The user supplied titulación, punto final, permanganato de potasio and sulfato de hierro(II); the rest below are new.
 
@@ -4967,7 +4967,7 @@ Source check (December 21, 2026): Universidad Distrital (Colombia), Mesa con coj
 | counterclockwise | en sentido contrario a las manecillas del reloj | Usual Mexican wording (manecillas, not agujas) | |
 | Picture A to D (force pictures) | Imagen A a D | Plain wording | |
 
-## Work and Energy Lab (work-energy-lab 1.0.2)
+## Work and Energy Lab (work-energy-lab 1.0.3)
 
 Mexican Spanish, tú. All strings are in work-energy-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: energía cinética, trabajo, energía potencial gravitacional, energía potencial elástica, constante del resorte, energía térmica, energía mecánica, fricción cinética, potencia, gráfica de barras de energía, sistema, carrito, carga, cronómetro, fotocompuerta, sensor de rapidez, cámara lenta, pendiente, línea de mejor ajuste, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 3.1 to 3.5 of Physics 1 were read and their words come first: trabajo externo and fricción cinética from lesson 3.4, and the subscript tér (ΔE_tér = f_k d in lesson 3.4). Coeficiente de fricción cinética follows the glossary's fricción cinética.
 

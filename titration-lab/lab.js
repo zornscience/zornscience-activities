@@ -539,11 +539,24 @@
     b.addEventListener("click", function () { setFlow(f.id); });
     $("flows").appendChild(b);
   });
+  function showDropBench() {
+    if (!matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)").matches) return;
+    var scene = $("apparatus").getBoundingClientRect(), button = $("drop").getBoundingClientRect();
+    var bottom = Math.max(scene.bottom, button.bottom);
+    var top = Math.min(scene.top, $("ph-item").parentElement.getBoundingClientRect().top);
+    if (bottom - top <= innerHeight && (top < 8 || bottom > innerHeight - 8)) {
+      window.scrollBy(0, (top + bottom - innerHeight) / 2);
+    }
+  }
+  $("drop").addEventListener("focus", function () {
+    if (this.matches(":focus-visible")) showDropBench();
+  });
   $("drop").addEventListener("click", function () {
     if (!deliver(M.DROP, true)) { announce(t("The burette is empty. Refill it first.")); return; }
     drop = {start: window.performance.now()};
     loop();
     show();
+    showDropBench();
     printSummary();
     announce(redox ? t("One drop. {v} mL added, {color}.", stateValues()) : t(noColor() ? "One drop. {v} mL added, pH {pH}." : "One drop. {v} mL added, pH {pH}, {color}.", stateValues()));
   });

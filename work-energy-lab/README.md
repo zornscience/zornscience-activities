@@ -1,6 +1,8 @@
 # Work and Energy Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+On phones both Launch the cart buttons bring the launch bench and speed gate into view. The bench button keeps focus through the motion and the result.
 
 Version 1.0.2: Graph axis numbers are no longer rounded: a gridline at 1.25 now says 1.25, where it said 1.3.
 

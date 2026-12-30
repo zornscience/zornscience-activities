@@ -1,5 +1,7 @@
 # Virtual Titration Simulator
-Version: 1.3.12
+Version: 1.3.13
+
+On phones Add one drop brings the burette, flask and live readings into view together. The phone layout keeps the stopcock controls between the readings and the action.
 
 Version 1.3.12: on laptop and desktop widths the drawn bench stays in view beside the controls while the page scrolls (it is no longer cut off below the fold at 1366 x 768). Nothing else changes.
 
