@@ -1,5 +1,6 @@
 "use strict";
 const {test, expect} = require("@playwright/test");
+const {seedRandom} = require("./fixtures");
 
 test.use({hasTouch:true, isMobile:true});
 
@@ -74,6 +75,20 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
         await expect(release).toHaveText(lang === "es" ? "Soltar de nuevo" : "Release again", {timeout:60000});
         await expect(page.locator("#reset")).toBeFocused();
       });
+    }
+
+    // The unknown is random, and its color name sets how many lines the reading takes.
+    if (width === 360) {
+      for (const [seed, en, es] of [[7,"pale pink","rosa pálido"], [1,"pink","rosa"], [4,"deep pink","rosa intenso"]]) {
+        test("beers-law-lab message stays on screen with a " + en + " unknown" + size, async ({page}) => {
+          await page.addInitScript(seedRandom, seed);
+          await open(page, "beers-law-lab");
+          await page.locator("#zsa-bl-zero").tap();
+          await page.locator("#zsa-bl-unknown").tap();
+          await expect(page.locator("#zsa-bl-cuvette-value")).toHaveText(lang === "es" ? "Muestra desconocida (" + es + ")" : "Unknown (" + en + ")");
+          await together(page, "#zsa-bl-instrument", ".zsa-bl-readouts", "#zsa-bl-unknown", "#zsa-bl-status");
+        });
+      }
     }
 
     for (const motion of ["no-preference","reduce"]) {

@@ -1,5 +1,7 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5 gives the In the cuvette reading more room on upright phones, so in Spanish a pale or deep unknown no longer pushes the last line of the message below a short screen.
 
 Phone measurements keep the spectrophotometer, its readings and the blank, standard and unknown controls together.
 
