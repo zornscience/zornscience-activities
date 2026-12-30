@@ -562,7 +562,7 @@
   }
   function drawFlyScene(box, x, done, which) {
     const small = phone.matches;
-    const {pic, defs} = sceneSvg(box, "zsa-csq-" + which, flyTitle(x, done), 0, small ? "34 50 652 432" : null);
+    const {pic, defs} = sceneSvg(box, "zsa-csq-" + which, flyTitle(x, done), 0, small ? "26 50 664 436" : null);
     gradient(defs, "zsa-csq-lab-g", [[0, "#e0f2fe"], [1, "#f8fafc"]]);
     gradient(defs, "zsa-csq-glass-g", [[0, "#ffffff", 0.55], [0.5, "#e2e8f0", 0.2], [1, "#ffffff", 0.55]], 1, 0);
     svg("rect", {x: 0, y: 0, width: 760, height: 470, fill: "url(#zsa-csq-lab-g)"}, pic);
