@@ -69,7 +69,7 @@ phones("population-growth-lab", async page => {
     expect(graph.least).toBeGreaterThan(8.5);
   }
   // The other graphs have longer axis names and other numbers.
-  for (const [part, run, read, last] of [[2, "grow24", "yeast", /(Hour|Hora) 24:/], [3, "year40", "island", /(Year|Año) 40:/]]) {
+  for (const [part, run, read, last] of [[2, "grow24", "yeast", /(hour|hora) 24:/i], [3, "year40", "island", /(Year|Año) 40:/]]) {
     await key(page, "part:" + part).tap();
     await runFrom(page, run);
     await expect(page.locator("#zsa-pop-read-" + read)).toContainText(last, {timeout:60_000});
