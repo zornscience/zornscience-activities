@@ -439,9 +439,6 @@ html:has(.zsa-fy) {scroll-padding-bottom:140px;}
   #zsa-fy-screen-hook .zsa-fy-cols, #zsa-fy-screen-hook .zsa-fy-main {gap:10px;}
   #zsa-fy-screen-hook .zsa-fy-guide {position:static;margin:0;}
   .zsa-fy-hook-scene .zsa-fy-scene-label {font-size:21px;}
-  /* The Spanish bottle caption needs more of the counter than the dough caption. */
-  .zsa-fy-hook-scene:lang(es) .zsa-fy-scene-label {letter-spacing:-.03em;transform:translateX(-42px);}
-  .zsa-fy-hook-scene:lang(es) .zsa-fy-scene-label:last-child {transform:translateX(-30px);}
 }
 @media screen and (min-width:601px) and (max-width:900px) and (max-height:500px) {
   #zsa-fy-screen-hook .zsa-fy-scene-card {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;}

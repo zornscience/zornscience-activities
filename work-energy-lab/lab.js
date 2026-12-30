@@ -406,8 +406,9 @@
     if (!shot) return;
     shot.done = true;
     launchNote = [w("The speed gate read v = {v} m/s."), {v: fx(launchNow().v)}];
-    const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
-    drawBench(key || (quiet ? "launch" : null)); drawTask(key || (quiet ? "launch" : null)); drawTrack();
+    // With reduced motion the launch ends at once. Focus goes to the bench's Launch button, as it does after an animated launch.
+    const active = document.activeElement, key = quiet ? "launch" : active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
+    drawBench(key); drawTask(key); drawTrack();
     announce(say(launchNote));
   }
   function launchReadouts(parent) {
