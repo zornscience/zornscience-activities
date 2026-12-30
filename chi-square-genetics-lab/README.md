@@ -73,5 +73,5 @@ Back to the lesson goes to 5.4 Non-Mendelian Genetics, or its `/es/` twin in Spa
 
 ## Changelog
 
-- 1.0.1: On phones the ear and the flies fill the scene, with the tallies below the ear and larger words. Keyboard focus stays on the button that starts a count or a sort, through the run and its result. No numbers, questions or codes changed.
+- 1.0.1: On phones the ear and the flies fill the scene, with the tallies below the ear and larger words, and starting a count or a sort brings the scene and its button into one view. Keyboard focus stays on the button that starts a count or a sort, through the run and its result. No numbers, questions or codes changed.
 - 1.0.0: First version. An F2 corn ear with a 9:3:3:1 chi-square test and a Punnett square, a fruit fly test cross with chi-square rejecting 1:1:1:1 and the recombination frequency, a three-gene map of chromosome 2 with a crossover viewer, the claim, evidence and reasoning builder, Copy my data, the Lab check (CSLC); English and Mexican Spanish.

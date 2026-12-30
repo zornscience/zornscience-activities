@@ -31,12 +31,13 @@ async function together(page, selector) {
   if (page.viewportSize().width === 360) expect(stats.spare).toBeGreaterThanOrEqual(20);
 }
 
+// Line boxes are rounded to whole pixels, so neighbors may share up to 1.5 px of empty space above or below their letters.
 async function separate(labels) {
   const collisions = await labels.evaluateAll(nodes => {
     const boxes = nodes.map(n => n.getBoundingClientRect());
     return nodes.filter((n,i) => boxes.slice(i+1).some(b => {
       const a = boxes[i];
-      return a.top < b.bottom && b.top < a.bottom && a.left < b.right && b.left < a.right;
+      return a.top < b.bottom - 1.5 && b.top < a.bottom - 1.5 && a.left < b.right && b.left < a.right;
     })).map(n => n.textContent);
   });
   expect(await labels.count()).toBeGreaterThan(1);

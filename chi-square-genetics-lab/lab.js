@@ -365,12 +365,21 @@
     }};
     startLoop();
   }
+  // On a phone, bring the scene and its button into one view when a run starts, so the counting can be watched.
+  function showScene(key) {
+    const scene = root.querySelector("#zsa-csq-scenebox .zsa-csq-scene"), run = root.querySelector('[data-zsa-key="' + key + '"]');
+    if (!phone.matches || !scene || !run) return;
+    const top = scene.getBoundingClientRect().top, bottom = run.getBoundingClientRect().bottom, spare = innerHeight - (bottom - top);
+    if (spare < 0 || top >= 8 && bottom <= innerHeight - 8) return;
+    window.scrollBy({top: top - spare / 2, behavior: "instant"});
+  }
   function startCounting() {
     if (busy()) return;
     counting = {phase: "sweep", s: 0, cols: 0, t: 0};
     side = "front";
-    if (reduced()) { finishCounting(); return; }
+    if (reduced()) { finishCounting(); showScene("count"); return; }
     drawBench("count");
+    showScene("count");
     announce(t("Counting the ear."));
   }
   function finishCounting(quiet) {
@@ -627,8 +636,9 @@
   function startSorting(which) {
     if (busy()) return;
     sorting = {which, p: 0};
-    if (reduced()) { finishSorting(); return; }
+    if (reduced()) { finishSorting(); showScene("sort"); return; }
     drawBench("sort");
+    showScene("sort");
     announce(t("Sorting the flies."));
   }
   function finishSorting(quiet) {

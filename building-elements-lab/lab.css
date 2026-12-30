@@ -252,6 +252,10 @@ body:has(.zsa-be) {background:#f3f2fb;}
 @media screen and (max-width:600px) {
   .zsa-be-elz {font-size:14px;}
 }
+/* Ten columns at 320 px leave about 26 px each, so the widest symbols (Na, Mg) are a little smaller to stay apart. */
+@media screen and (max-width:340px) {
+  .zsa-be-elsym {font-size:16px;}
+}
 @media screen and (max-width:360px) {
   .zsa-be--free .zsa-be-stage {padding-inline:6px;}
   .zsa-be--free .zsa-be-tray {gap:3px;}
