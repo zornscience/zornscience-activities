@@ -1,6 +1,10 @@
 # Verification
 
-Version: 1.2.4
+Version: 1.2.5
+
+## The unknown stays hidden (1.2.5)
+
+Run `npx playwright test tests/e2e/flame-unknown-hidden.spec.js`. In English and Spanish, with each of the eight salts as the unknown, testing the unknown must leave every symbol under the flame unmarked, before and after all eight known samples have been tested. The page's text, labels and descriptions must not change from one unknown to another except for the flame color text. Each known sample must still lift its own symbol, and Clear flame must lower it.
 
 ## Forced colors and sample observations
 

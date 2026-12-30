@@ -25,7 +25,8 @@ const scene=$('dropzone'),sw=$('swatches');
 salts.forEach(s=>{const c=document.createElement('span');c.className='swatch';c.dataset.sw=s.id;const l=document.createElement('b');l.textContent=s.symbol;c.append(l);sw.append(c)});
 const burst=document.createElement('div');burst.className='sparks';burst.setAttribute('aria-hidden','true');for(let i=0;i<12;i++)burst.append(document.createElement('i'));scene.append(burst);
 function pop(){scene.classList.remove('dip');void scene.offsetWidth;scene.classList.add('dip')}
-function markSwatches(){document.querySelectorAll('.swatch').forEach(c=>{c.classList.toggle('got',observed.has(c.dataset.sw));c.classList.toggle('now',scene.dataset.flame===c.dataset.sw)})}
+// The lifted chip follows the bottle in the flame, not the flame color, so testing the unknown never points at its salt.
+function markSwatches(){const known=document.querySelector('#samples .sample.selected');document.querySelectorAll('.swatch').forEach(c=>{c.classList.toggle('got',observed.has(c.dataset.sw));c.classList.toggle('now',!!known&&known.dataset.sample===c.dataset.sw)})}
 const baseTest=test,baseClear=clearFlame,baseReset=reset;
 // Describe the image with the same translated color the live readout shows, only after a test.
 test=function(id){baseTest(id);scene.setAttribute('aria-describedby','observation');pop();markSwatches()};

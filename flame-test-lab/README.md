@@ -1,6 +1,8 @@
 # Virtual Flame Test Lab
 
-Version: 1.2.4
+Version: 1.2.5
+
+Version 1.2.5 stops the row of symbols under the flame from giving away the unknown. Testing the unknown used to lift the symbol of its salt. Now a symbol lifts only while its own known sample is in the flame. The flame, its color text, the Lab check and its codes are unchanged.
 
 Version 1.2.4 uses the system palette in forced colors for the burner, hose, flame, wire loop and bottles. The chamber caption can wrap above the drawing. A selected bottle has a double border. Testing an unknown does not lift a matching symbol in forced colors. After a test the drawing uses the translated flame observation as its accessible description. Clear flame and New investigation remove the description. The usual colors and artwork are unchanged.
 
