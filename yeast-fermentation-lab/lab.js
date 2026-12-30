@@ -823,18 +823,25 @@
       setText(choices.note, t("predictionSaved"));
     }});
   };
+  function revealHook(scr, next) {
+    if (matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)").matches) {
+      scr.card.scrollIntoView({block: "start"});
+    } else {
+      reveal(next);
+    }
+  }
   function playHook() {
     const scr = screens.hook, hk = state.hook;
     if (hk.playing) return;
     hk.playing = true; busy = true;
     scr.sync(); refresh();
-    reveal(scr.card);
+    revealHook(scr, scr.card);
     tween(4200, p => scr.draw(p), easeInOut).then(function () {
       hk.playing = false; hk.played = true; busy = false;
       scr.sync();
       announce(t("hookObserved"));
       refresh();
-      reveal(scr.choices.fieldset);
+      revealHook(scr, scr.choices.fieldset);
       if (document.activeElement === action || document.activeElement === document.body) focusInside(scr.choices.fieldset);
     });
   }

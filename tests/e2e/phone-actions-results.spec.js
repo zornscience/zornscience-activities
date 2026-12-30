@@ -46,6 +46,27 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
           await together(page, "#zsa-ti-apparatus", "#zsa-ti-bench-title ~ dl", "#zsa-ti-flows", "#zsa-ti-drop");
         }
       });
+
+      test("yeast-fermentation-lab opening scene, observation and replay", async ({page}) => {
+        await open(page, "yeast-fermentation-lab", lang);
+        const hook = "#zsa-fy-screen-hook";
+        const scene = hook + " svg[role=img]", replay = hook + " button";
+        const observation = hook + " .zsa-fy-observed";
+        const action = page.locator("#zsa-fy-action");
+        await action.tap();
+        await expect(page.locator(observation)).toBeVisible({timeout:15000});
+        await together(page, scene, observation, replay, hook + " legend", "#zsa-fy-guide");
+        const labels = page.locator(scene + " text");
+        expect(await labels.evaluateAll(nodes => {
+          const bounds = nodes[0].ownerSVGElement.getBoundingClientRect();
+          const [clock, dough, bottle] = nodes.map(n => n.getBoundingClientRect());
+          return clock.bottom < dough.top && dough.left >= bounds.left && dough.right < bottle.left &&
+            bottle.right <= bounds.right && bottle.bottom <= bounds.bottom;
+        })).toBe(true);
+        await page.locator(replay).tap();
+        await expect(page.locator(replay)).toBeVisible({timeout:15000});
+        await together(page, scene, observation, replay, "#zsa-fy-guide");
+      });
     });
   }
 }

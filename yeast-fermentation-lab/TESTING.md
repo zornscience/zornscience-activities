@@ -1,6 +1,8 @@
 # Validation
 
-Version: 1.1.1
+Version: 1.1.2
+
+Run the yeast-fermentation-lab cases in `tests/e2e/phone-actions-results.spec.js` in English and Spanish at 320, 360, 390 and 844 px. Play and replay the opening scene, checking the guide, drawing labels, observation and prediction prompt.
 
 Run `npm ci`, `npm run test:unit` and the Playwright specs below. No build step. After any change to registrations,
 run `node tools/build-seo.js` and `node tools/build-about.js`; both `--check` modes must pass.

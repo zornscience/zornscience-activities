@@ -3592,7 +3592,7 @@ Fixed words retain Instrucciones, Compartir, Laboratorio virtual, tabla de datos
 vaso de precipitados, jeringa, ensayo and Ritmo de reproducción. Each explanatory
 sentence is translated as one template in leaf-disk-lab/data.js.
 
-## Feed the Yeast: Fermentation and Energy (pending proofreading)
+## Feed the Yeast: Fermentation and Energy (yeast-fermentation-lab 1.1.2, pending proofreading)
 
 Mexican Spanish, tú, decimal points and unchanged units and formulas (CO₂, ATP). All of this lab's Spanish waits for a proofread before `spanishReady` is turned on; until then the lab opens in English. Reviewers can see it with `?lang=es&preview=1`.
 
