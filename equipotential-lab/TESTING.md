@@ -1,6 +1,8 @@
 # Verification
 
-Version: 1.3.1
+Version: 1.3.2
+
+Run `npx playwright test tests/e2e/phone-measurements.spec.js -g equipotential-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Move the probe with the keyboard and by touch. While holding it down, touch the grid elsewhere with another finger and verify that the reading stays put until the first finger moves. Check both the near-zero and the zero-field observations.
 
 Run `node tests/unit/equipotential.test.js` from the repository root. Tests independently verify Coulomb magnitude, inverse-distance potential, inverse-square field, dipole symmetry, negative potential gradient, empty space, and singularity detection.
 

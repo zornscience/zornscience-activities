@@ -1,6 +1,8 @@
 # Video Analysis Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
+
+Run `npx playwright test tests/e2e/phone-measurements.spec.js -g video-analysis-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Step through both practice clips with Next frame. Check the last unmarked frame, drag each ruler end from its outer edge and check the graph labels.
 
 Run from the repository root: `node --test tests/unit/video-analysis-lab.test.js` and `npx playwright test tests/e2e/video-analysis-lab.spec.js`.
 

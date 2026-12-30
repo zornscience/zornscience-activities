@@ -16,16 +16,37 @@ function choose(id){selected=id;const c=charges.find(c=>c.id===id);$('strength')
 function updatePositions(){for(const c of charges){const b=$('charges').querySelector('[data-id="'+c.id+'"]');b.style.setProperty('left',c.x/60*100+'%');b.style.setProperty('top',c.y/40*100+'%');b.textContent=c.q>0?'+':'−';b.classList.toggle('neg',c.q<0);b.setAttribute('aria-label',tr(c.q>0?'Positive charge {q} nanocoulombs at {x}, {y} centimeters. Use arrow keys to move.':'Negative charge {q} nanocoulombs at {x}, {y} centimeters. Use arrow keys to move.',{q:Math.abs(c.q).toFixed(2),x:c.x.toFixed(1),y:(40-c.y).toFixed(1)}));}
 $('probe').style.setProperty('left',probe.x/60*100+'%');$('probe').style.setProperty('top',probe.y/40*100+'%');const f=sample(probe.x,probe.y);$('voltage').value=f.near?'OL':FieldModel.format.voltage(f.v);$('position').textContent='x: '+probe.x.toFixed(1)+' cm · y: '+(40-probe.y).toFixed(1)+' cm';$('field-value').textContent=f.near?tr('Too close to a point charge'):tr('Electric field: {e} V/m',{e:FieldModel.format.field(f.ex,f.ey)});$('probe-insight').textContent=tr($('investigation').value!=='free'&&$('explanation').hidden?'Compare both readouts, then reveal the explanation.':f.near?'Too close: move the probe away to measure.':Math.abs(f.v)<.005&&Math.hypot(f.ex,f.ey)>.1?'Near-zero voltage can still have a nonzero electric field.':Math.hypot(f.ex,f.ey)<.01&&Math.abs(f.v)>.005?'Zero field here, but the electric potential is not zero.':'');$('probe').setAttribute('aria-label',f.near?tr('Voltage probe, too close to a charge. Use arrow keys to move.'):tr('Voltage probe, {v} volts. Use arrow keys to move.',{v:f.v.toFixed(2)}));}
 function schedule(changed=true){mapDirty=mapDirty||changed;updatePositions();wire();if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
-function wire(){const surface=document.querySelector('.lab-surface'),r=surface.getBoundingClientRect(),tip=$('probe').getBoundingClientRect(),red=document.querySelector('.socket.red').getBoundingClientRect(),black=document.querySelector('.socket.black').getBoundingClientRect(),ref=document.querySelector('.reference-terminal').getBoundingClientRect();const mobile=innerWidth<=720,tx=tip.left+tip.width/2-r.left+(mobile?25:34),ty=tip.top+tip.height/2-r.top-(mobile?54:75),rx=red.left+red.width/2-r.left,ry=red.bottom-r.top,bx=black.left+black.width/2-r.left,by=black.bottom-r.top,fx=ref.right-r.left,fy=ref.top+ref.height/2-r.top,edge=r.width-7;const d=`M${tx} ${ty} C${tx+70} ${ty-30} ${edge} ${ty+50} ${edge} ${ty+110} L${edge} ${ry-15} C${edge} ${ry+35} ${rx} ${ry+35} ${rx} ${ry}`;$('red-wire').setAttribute('d',d);$('red-wire-shadow').setAttribute('d',d);$('black-wire').setAttribute('d',`M${bx} ${by} C${bx} ${by+45} ${fx+25} ${by+35} ${fx+25} ${fy} L${fx} ${fy}`);}
+function wire(){const surface=document.querySelector('.lab-surface'),r=surface.getBoundingClientRect(),tip=$('probe').getBoundingClientRect(),red=document.querySelector('.socket.red').getBoundingClientRect(),black=document.querySelector('.socket.black').getBoundingClientRect(),ref=document.querySelector('.reference-terminal').getBoundingClientRect();const mobile=innerWidth<=720,tx=tip.left+tip.width/2-r.left+(mobile?25:34),ty=tip.top+tip.height/2-r.top-(mobile?54:75),rx=red.left+red.width/2-r.left,ry=red.bottom-r.top,bx=black.left+black.width/2-r.left,by=black.bottom-r.top,fx=ref.right-r.left,fy=ref.top+ref.height/2-r.top,edge=r.width-7;if(phone.matches){
+  // Keep the lead in the gutter between the board and meter, clear of the readings.
+  const side = board.getBoundingClientRect().right-r.left+7;
+  const gap = document.querySelector('.meter').getBoundingClientRect().bottom-r.top+8;
+  const cable = `M${tx} ${ty} Q${side} ${Math.max(ty-30,35)} ${side} ${ty+25} V${gap} H${rx} V${ry}`;
+  for(const id of ['red-wire','red-wire-shadow']) $(id).setAttribute('d',cable);
+  $('black-wire').setAttribute('d',`M${bx} ${by} V${gap+8} H${fx-12} V${fy}`);
+  return;
+}
+const d=`M${tx} ${ty} C${tx+70} ${ty-30} ${edge} ${ty+50} ${edge} ${ty+110} L${edge} ${ry-15} C${edge} ${ry+35} ${rx} ${ry+35} ${rx} ${ry}`;$('red-wire').setAttribute('d',d);$('red-wire-shadow').setAttribute('d',d);$('black-wire').setAttribute('d',`M${bx} ${by} C${bx} ${by+45} ${fx+25} ${by+35} ${fx+25} ${fy} L${fx} ${fy}`);}
 new ResizeObserver(wire).observe(document.querySelector('.lab-surface'));
-function renderCharges(){const focusId=document.activeElement.dataset?.id;$('charges').replaceChildren();for(const c of charges){const b=document.createElement('button');b.className='field-charge';b.dataset.id=c.id;b.type='button';b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.stopPropagation();choose(c.id);drag={kind:'charge',id:c.id};b.setPointerCapture(e.pointerId);});b.addEventListener('pointermove',move);b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);b.addEventListener('focus',()=>choose(c.id));b.addEventListener('click',()=>choose(c.id));b.addEventListener('keydown',e=>keyMove(e,c));$('charges').append(b);}choose(selected);schedule();if(focusId)$('charges').querySelector('[data-id="'+focusId+'"]')?.focus();}
+function renderCharges(){
+  // Adding a charge replaces the buttons but keeps the original charge alive.
+  if(drag?.kind==='charge'&&!charges.some(c=>c.id===drag.id)){
+    const pointerId=drag.pointerId;
+    drag=null;
+    if(board.hasPointerCapture(pointerId))board.releasePointerCapture(pointerId);
+  }
+  const focusId=document.activeElement.dataset?.id;$('charges').replaceChildren();for(const c of charges){const b=document.createElement('button');b.className='field-charge';b.dataset.id=c.id;b.type='button';b.addEventListener('pointerdown',e=>{if(drag||e.button!==0||!e.isPrimary)return;e.stopPropagation();choose(c.id);drag={pointerId:e.pointerId,kind:'charge',id:c.id};board.setPointerCapture(e.pointerId);});b.addEventListener('focus',()=>choose(c.id));b.addEventListener('click',()=>choose(c.id));b.addEventListener('keydown',e=>keyMove(e,c));$('charges').append(b);}choose(selected);schedule();if(focusId)$('charges').querySelector('[data-id="'+focusId+'"]')?.focus();}
 function add(sign,p){freeInquiry();if(charges.length>=12){announce(tr('The grid holds up to 12 charges. Remove one to add another.'));return;}const c={id:nextId++,x:p?.x??30+(charges.length%3-1)*5,y:p?.y??12,q:sign*.1};charges.push(c);selected=c.id;renderCharges();announce(tr(sign>0?'Positive charge added. Drag it to arrange your field.':'Negative charge added. Drag it to arrange your field.'));}
 function remove(){freeInquiry();if(selected===null)return;charges=charges.filter(c=>c.id!==selected);selected=charges[0]?.id??null;renderCharges();announce(tr('Charge removed.'));$('remove').disabled?$('add-positive').focus():$('remove').focus();}
 function load(name){charges=FieldModel.preset(name).map(c=>({...c,id:nextId++}));selected=charges[0]?.id??null;renderCharges();}
-function move(e){if(!drag)return;const p=coords(e);if(drag.kind==='probe')probe=p;else{const c=charges.find(c=>c.id===drag.id);if(c)Object.assign(c,p);freeInquiry();}schedule(drag.kind!=='probe');}
-function end(){if(!drag)return;drag=null;const f=sample(probe.x,probe.y);announce(f.near?tr('Move the probe away from the charge to read voltage.'):tr('Probe reads {v} V.',{v:f.v.toFixed(2)}));}
+function move(e){if(!drag||drag.pointerId!==e.pointerId)return;const p=coords(e);if(drag.kind==='probe')probe=p;else{const c=charges.find(c=>c.id===drag.id);if(c)Object.assign(c,p);freeInquiry();}schedule(drag.kind!=='probe');}
+function end(e){if(!drag||drag.pointerId!==e.pointerId)return;drag=null;showMapping();const f=sample(probe.x,probe.y);announce(f.near?tr('Move the probe away from the charge to read voltage.'):tr('Probe reads {v} V.',{v:f.v.toFixed(2)}));}
 function keyMove(e,c){if(c!==probe&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();choose(c.id);remove();return;}const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const step=e.shiftKey?2:.5;c.x=clamp(c.x+d[0]*step,1,59);c.y=clamp(c.y+d[1]*step,1,39);if(c!==probe)freeInquiry();schedule(c!==probe);}
-$('probe').addEventListener('pointerdown',e=>{if(e.button!==0)return;e.stopPropagation();drag={kind:'probe'};$('probe').setPointerCapture(e.pointerId);});$('probe').addEventListener('pointermove',move);$('probe').addEventListener('pointerup',end);$('probe').addEventListener('pointercancel',end);$('probe').addEventListener('keydown',e=>keyMove(e,probe));board.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;probe=coords(e);schedule(false);});
+// The board keeps pointer capture even when renderCharges replaces every button.
+board.addEventListener('pointermove',move);
+board.addEventListener('pointerup',end);
+board.addEventListener('pointercancel',end);
+board.addEventListener('lostpointercapture',end);
+$('probe').addEventListener('pointerdown',e=>{if(drag||e.button!==0||!e.isPrimary)return;e.stopPropagation();drag={pointerId:e.pointerId,kind:'probe'};$('probe').setPointerCapture(e.pointerId);});$('probe').addEventListener('keydown',e=>keyMove(e,probe));board.addEventListener('pointerdown',e=>{if(drag||e.button!==0||!e.isPrimary||e.target.closest('button'))return;probe=coords(e);schedule(false);});
 for(const [id,sign] of [['add-positive',1],['add-negative',-1]]){$(id).addEventListener('click',()=>add(sign));$(id).addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(sign));e.dataTransfer.effectAllowed='copy';});}
 board.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';});board.addEventListener('drop',e=>{e.preventDefault();const sign=Number(e.dataTransfer.getData('text/plain'));if(sign===1||sign===-1)add(sign,coords(e));});
 $('strength').addEventListener('input',()=>{const c=charges.find(c=>c.id===selected);if(c){freeInquiry();c.q=Math.sign(c.q)*Number($('strength').value);choose(c.id);schedule();}});$('remove').addEventListener('click',remove);$('preset').addEventListener('change',()=>{freeInquiry();load($('preset').value);announce(tr('Configuration changed.'));});for(const id of ['contours','vectors','heat','spacing','local-vector','probe-contour'])$(id).addEventListener('input',()=>{$('spacing-value').value=$('spacing').value+' V';schedule();});$('reset').addEventListener('click',()=>{freeInquiry();$('local-vector').checked=true;$('probe-contour').checked=false;probe={x:30,y:20};$('preset').value='dipole';$('contours').checked=true;$('vectors').checked=false;$('heat').checked=false;$('spacing').value=2;$('spacing-value').value='2 V';load('dipole');announce(tr('Lab reset to a dipole.'));});
@@ -61,6 +82,28 @@ function freeInquiry(){if(!$('investigation'))return;$('investigation').value='f
 $('investigation').addEventListener('change',()=>{const mode=inquiries[$('investigation').value];$('inquiry-content').hidden=!mode;if(!mode)return;$('question').textContent=tr(mode.question);$('try-it').textContent=tr(mode.task);$('explanation').hidden=true;$('explanation').textContent=tr(mode.explain);$('reveal').hidden=false;$('preset').value=mode.preset;probe={...mode.probe};$('contours').checked=false;$('vectors').checked=false;$('local-vector').checked=false;$('probe-contour').checked=false;$('heat').checked=false;$('spacing').value=2;$('spacing-value').value='2 V';load(mode.preset);announce(tr('Predict first, explore with the probe, then reveal the explanation.'));});
 $('reveal').addEventListener('click',()=>{$('explanation').hidden=false;$('explanation').tabIndex=-1;$('reveal').hidden=true;$('explanation').focus({preventScroll:true});$('contours').checked=true;$('local-vector').checked=true;$('vectors').checked=true;$('probe-contour').checked=$('investigation').value==='along';schedule();announce(tr('Map revealed. Keep moving the probe to test the explanation.'));});
 function drawProbeOverlay(){const f=sample(probe.x,probe.y),m=Math.hypot(f.ex,f.ey);if(f.near)return;if($('probe-contour').checked&&charges.length)contours(f.v);if(!$('local-vector').checked||m<.01)return;const x=probe.x*15,y=probe.y*15,dx=f.ex/m,dy=f.ey/m,len=46,tx=x+dx*len,ty=y+dy*len;ctx.strokeStyle='#ffe39a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.moveTo(tx-dx*10-dy*6,ty-dy*10+dx*6);ctx.lineTo(tx,ty);ctx.lineTo(tx-dx*10+dy*6,ty-dy*10-dx*6);ctx.stroke();}
+const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+const strengthLabel = document.querySelector('label[for="strength"]');
+const surface = document.querySelector('.lab-surface');
+function placeStrength(){
+  if(phone.matches) surface.before(strengthLabel,$('strength'));
+  else $('remove').before(strengthLabel,$('strength'));
+  wire();
+}
+function showMapping(){
+  if(!phone.matches || drag) return;
+  const top = strengthLabel.getBoundingClientRect().top;
+  const bottom = Math.max(board.getBoundingClientRect().bottom,document.querySelector('.probe-info').getBoundingClientRect().bottom);
+  if(top < 6 || bottom > innerHeight-20) window.scrollBy({top:top-8,behavior:'instant'});
+}
+phone.addEventListener('change',placeStrength);
+placeStrength();
+for(const id of ['probe','strength']){
+  $(id).addEventListener('focus',e=>{if(e.target.matches(':focus-visible'))showMapping();});
+}
+$('strength').addEventListener('change',showMapping);
+$('probe').addEventListener('keydown',showMapping);
+board.addEventListener('pointerup',e=>{if(e.target===canvas && e.isPrimary)showMapping();});
 load('dipole');
 // The Lab check's Set up the lab button (labcheck.js) loads a starting setup as the menu does and puts the probe where a
 // question starts. s = {preset, probe: {x, y}} with x and y as the position readout shows them (y up from the bottom;

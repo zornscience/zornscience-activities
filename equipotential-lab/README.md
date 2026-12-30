@@ -1,6 +1,8 @@
 # Equipotential & Electric Field Mapping
 
-Version: 1.3.1
+Version: 1.3.2
+
+On phones the selected charge slider, grid and voltmeter share the bench. Only the pointer that started a drag can move or release it.
 
 Version 1.3.1: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

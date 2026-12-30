@@ -1,6 +1,8 @@
 # Video Analysis Lab
 
-Version: 1.0.0
+Version: 1.0.1
+
+The phone view groups the video, frame controls and reading. The ruler ends have larger invisible touch areas. Short graph tick labels use larger type.
 
 Physics virtual lab for Unit 1 (Linear Motion), Kinematic Equations, also listed under Acceleration and Horizontal Projectiles. Students step through a video frame by frame, line a yellow ruler up with the meter stick in the video to set the scale, place the origin, and click the ball in each frame. The lab turns the marks into a data table (t, x, y) and two graphs (x versus t and y versus t), and fits a straight line (the slope is the velocity) or a parabola (the acceleration is 2A). Master To Do row 76 (video analysis trial: real projectile or falling-object video, draggable ruler, frame-by-frame slider; expand only if students like it).
 

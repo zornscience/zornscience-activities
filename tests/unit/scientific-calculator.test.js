@@ -64,3 +64,11 @@ test('huge combinations and permutations stop at overflow instead of looping', (
   assert.equal(evaluate('50nCr25'), 126410606437752);
   assert.equal(evaluate('1e15nCr1'), 1e15);
 });
+
+test('calculator loads the current keypad stylesheet and documents the same version', () => {
+  const read = file => require('node:fs').readFileSync(file,'utf8');
+  const html = read('scientific-calculator/index.html');
+  assert.match(html, /name="zsa-version" content="1\.2\.12"/);
+  assert.match(html, /href="style\.css\?v=1\.2\.12"/);
+  assert.match(read('SPANISH_TERMS.md'), /scientific-calculator 1\.2\.12/);
+});

@@ -93,6 +93,7 @@
   }
 
   // ---------- The marking area ----------
+  var phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
   var layer = {}, drag = null;
   function handleSize() {
     var box = overlay.getBoundingClientRect();
@@ -135,11 +136,14 @@
     // Axes through the origin, with arrows toward positive x (right) and positive y (up).
     while (layer.axes.firstChild) layer.axes.removeChild(layer.axes.firstChild);
     var o = S.origin;
+    // On a small screen put +y on the clear side of the falling clip's meter stick.
+    var leftLabel = phone.matches && S.id === "drop" && o[0] > 2.2 * r;
     layer.axes.append(
       svg("line", {x1: 0, y1: o[1], x2: S.width, y2: o[1], "class": "zsa-va-axis"}),
       svg("line", {x1: o[0], y1: 0, x2: o[0], y2: S.height, "class": "zsa-va-axis"}),
       svg("text", {x: Math.min(S.width - r, o[0] + 3 * r), y: o[1] - r * 0.6, "class": "zsa-va-axislabel", "font-size": r * 1.5}, "+x"),
-      svg("text", {x: o[0] + r * 0.6, y: Math.max(r * 1.6, o[1] - 3 * r), "class": "zsa-va-axislabel", "font-size": r * 1.5}, "+y"));
+      svg("text", {x: leftLabel ? o[0] - 0.25 * r : o[0] + r * 0.6,
+        "text-anchor": leftLabel ? "end" : "start", y: Math.max(r * 1.6, o[1] - 3 * r), "class": "zsa-va-axislabel", "font-size": r * 1.5}, "+y"));
     // The marks: a trail of every frame, the current frame's mark larger.
     while (layer.trail.firstChild) layer.trail.removeChild(layer.trail.firstChild);
     Object.keys(S.points).forEach(function (f) {
@@ -157,7 +161,7 @@
     layer.ends.forEach(function (g) {
       var key = g.getAttribute("data-zsa-va-handle"), p = handlePoint(key);
       g.setAttribute("transform", "translate(" + p[0] + " " + p[1] + ")");
-      g.firstChild.setAttribute("r", r * 1.6);
+      g.firstChild.setAttribute("r", r * (phone.matches ? 2.05 : 1.6));
       g.lastChild.setAttribute("r", r * 0.6);
       g.setAttribute("aria-label", handleLabel(key));
     });
@@ -284,6 +288,18 @@
 
   // ---------- Frames ----------
   var slider = $("slider");
+  function showFrame() {
+    if (!phone.matches) return;
+    var top = Math.min(overlay.getBoundingClientRect().top, slider.getBoundingClientRect().top);
+    var bottom = Math.max(overlay.getBoundingClientRect().bottom, $("frame-read").getBoundingClientRect().bottom);
+    if (top < 8 || bottom > innerHeight - 20) window.scrollBy({top: top - 10, behavior: "instant"});
+  }
+  var frameControls = root.querySelector(".zsa-va-frames");
+  frameControls.addEventListener("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) showFrame();
+  });
+  frameControls.addEventListener("click", showFrame);
+  slider.addEventListener("change", showFrame);
   function go(frame, speak) {
     S.frame = Math.max(0, Math.min(S.frames - 1, frame));
     slider.value = String(S.frame);
@@ -429,6 +445,10 @@
     axes.append(svg("rect", {x: PAD.l, y: PAD.t, width: PW, height: PH, "class": "zsa-va-frame"}),
       svg("text", {x: PAD.l + PW / 2, y: 246, "text-anchor": "middle", "class": "zsa-va-axisname"}, "t (s)"),
       svg("text", {x: 14, y: PAD.t + PH / 2, "text-anchor": "middle", "class": "zsa-va-axisname", transform: "rotate(-90 14 " + (PAD.t + PH / 2) + ")"}, g.key + " (m)"));
+    // Longer values need the existing space at the right and left edges.
+    axes.querySelectorAll("text:not(.zsa-va-axisname)").forEach(function (label) {
+      if (label.textContent.length <= 3) label.classList.add("zsa-va-short-tick");
+    });
     plot.appendChild(axes);
     if (f && list.length) {
       var t0 = list[0][1], t1 = list[list.length - 1][1], d = "";

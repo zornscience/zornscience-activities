@@ -1,6 +1,8 @@
 # Scientific Calculator Practice checks
 
-Version: 1.2.11
+Version: 1.2.12
+
+Run `npx playwright test tests/e2e/phone-measurements.spec.js -g scientific-calculator` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Check 2nd next to its indicator with a recurring decimal on screen. Verify the keys, secondary legends and fullscreen fit.
 
 Run `node --test tests/unit/scientific-calculator.test.js` for arithmetic, scientific operations, fractions, angle modes and invalid expression checks. Run `npx playwright test tests/e2e/scientific-calculator.spec.js` for all six guided exercises, memory, statistics, keyboard entry, site navigation and mobile layout under the production content security policy.
 

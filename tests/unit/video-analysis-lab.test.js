@@ -160,7 +160,7 @@ test("video analysis: the Spanish terms are used and listed in SPANISH_TERMS.md"
   for (const term of ["cuadro", "cuadros por segundo", "cámara lenta", "regla", "origen", "ajuste", "parábola", "línea recta", "cruz",
     "aceleración", "velocidad", "copiar datos", "descargar csv"]) assert.ok(all.includes(term), term);
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Video Analysis Lab \(video-analysis-lab 1\.0\.0\)/);
+  assert.match(terms, /## Video Analysis Lab \(video-analysis-lab 1\.0\.1\)/);
   const section = terms.slice(terms.indexOf("## Video Analysis Lab"));
   for (const term of ["Laboratorio de análisis de video", "cuadro", "cuadros por segundo", "cámara lenta", "calibrar la escala", "origen",
     "ajuste lineal", "ajuste cuadrático", "cruz"]) assert.ok(section.includes("| " + term), term);
@@ -171,11 +171,11 @@ test("video analysis: no dashes in the lab's files, versions agree, and the page
     assert.doesNotMatch(read("video-analysis-lab/" + f), /[—–]/, f);
   }
   const html = read("video-analysis-lab/index.html");
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  assert.match(read("video-analysis-lab/README.md"), /^Version: 1\.0\.0$/m);
-  assert.match(read("video-analysis-lab/TESTING.md"), /^Version: 1\.0\.0$/m);
-  assert.match(read("README.md"), /video-analysis-lab\/\s+Video Analysis Lab, v1\.0\.0/);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.1"]);
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.1">/);
+  assert.match(read("video-analysis-lab/README.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("video-analysis-lab/TESTING.md"), /^Version: 1\.0\.1$/m);
+  assert.match(read("README.md"), /video-analysis-lab\/\s+Video Analysis Lab, v1\.0\.1/);
   // Only a video the student opens is a blob: URL; nothing goes over the network.
   assert.match(html, /media-src blob:/);
   assert.match(html, /connect-src 'none'/);
