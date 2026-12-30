@@ -234,6 +234,18 @@
     const i = SCREENS.indexOf(state.screen);
     if (i > 0) go(SCREENS[i - 1], true);
   });
+  // Once the opening action is over, its sticky guide would cover the choices.
+  // Keep the same prompt in the flow until a prediction enables the next action.
+  const hookPhone = matchMedia("(max-width:600px), (max-width:900px) and (max-height:500px)");
+  function placeGuide() {
+    const guide = $("guide");
+    if (hookPhone.matches && state.screen === "hook" && action.hidden) {
+      screens.hook.card.after(guide);
+    } else if (guide.parentElement !== $("stage")) {
+      $("stage").appendChild(guide);
+    }
+  }
+  hookPhone.addEventListener("change", placeGuide);
   function renderGuide() {
     const g = guides[state.screen]();
     setText(guideText, g.text);
@@ -254,6 +266,7 @@
       if (hadFocus) focusInside(guideTarget) || guideText.focus();
     }
     prev.hidden = state.screen === "hook";
+    placeGuide();
   }
   // When the guide button goes away, focus moves to the heading of the area to work in (not into a control).
   function focusInside(node) {
@@ -788,7 +801,19 @@
     s("rect", {x: -14, y: -4, width: 28, height: 9, rx: 3, class: "zsa-fy-band"}, holder);
     const clockText = s("text", {x: 24, y: 40, class: "zsa-fy-scene-clock"}, svg);
     s("text", {x: 140, y: 278, "text-anchor": "middle", class: "zsa-fy-scene-label"}, svg).textContent = t("hookDough");
-    s("text", {x: 352, y: 278, "text-anchor": "middle", class: "zsa-fy-scene-label"}, svg).textContent = t("hookBottle");
+    // On a phone the bottle's caption takes two lines, so a wide system font cannot push it into the dough's caption.
+    const bottleLabel = s("text", {x: 352, y: 278, "text-anchor": "middle", class: "zsa-fy-scene-label"}, svg);
+    const bottleWords = t("hookBottle"), cut = bottleWords.indexOf("+") + 1;
+    s("tspan", {}, bottleLabel).textContent = bottleWords.slice(0, cut);
+    const bottleRest = s("tspan", {}, bottleLabel);
+    bottleRest.textContent = bottleWords.slice(cut);
+    function placeBottleLabel() {
+      bottleLabel.setAttribute("y", hookPhone.matches ? 264 : 278);
+      if (hookPhone.matches) { bottleRest.setAttribute("x", 352); bottleRest.setAttribute("dy", 23); }
+      else { bottleRest.removeAttribute("x"); bottleRest.removeAttribute("dy"); }
+    }
+    hookPhone.addEventListener("change", placeBottleLabel);
+    placeBottleLabel();
     const replay = h("button", {type: "button", class: "zsa-fy-btn zsa-fy-btn--small zsa-fy-btn--secondary", text: t("hookReplay"), hidden: true, on: {click: () => playHook()}});
     const observed = h("p", {class: "zsa-fy-observed", hidden: true, text: t("hookObserved")});
     card.appendChild(svg);
@@ -823,18 +848,25 @@
       setText(choices.note, t("predictionSaved"));
     }});
   };
+  function revealHook(scr, next) {
+    if (hookPhone.matches) {
+      scr.card.scrollIntoView({block: "start"});
+    } else {
+      reveal(next);
+    }
+  }
   function playHook() {
     const scr = screens.hook, hk = state.hook;
     if (hk.playing) return;
     hk.playing = true; busy = true;
     scr.sync(); refresh();
-    reveal(scr.card);
+    revealHook(scr, scr.card);
     tween(4200, p => scr.draw(p), easeInOut).then(function () {
       hk.playing = false; hk.played = true; busy = false;
       scr.sync();
       announce(t("hookObserved"));
       refresh();
-      reveal(scr.choices.fieldset);
+      revealHook(scr, scr.choices.fieldset);
       if (document.activeElement === action || document.activeElement === document.body) focusInside(scr.choices.fieldset);
     });
   }

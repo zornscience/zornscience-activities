@@ -376,19 +376,39 @@
     }};
     startLoop();
   }
+  // Keep the focused launch button across redraws, even while a shot is in flight.
+  // An unavailable button has no handler and is outside the Tab order.
+  function launchButton(label, iconName, attrs, parent) {
+    const busy = shot && !shot.done;
+    if (busy) {
+      attrs["aria-disabled"] = "true";
+      attrs.tabindex = "-1";
+    }
+    return button(label, iconName, attrs, parent, busy ? null : startLaunch);
+  }
+  function showLaunch() {
+    if (!matchMedia("(max-width:600px), (min-width:640px) and (max-width:900px) and (max-height:500px)").matches) return;
+    const bench = $("scenebox").parentElement;
+    const box = bench.getBoundingClientRect();
+    if (box.height <= innerHeight && (box.top < 8 || box.bottom > innerHeight - 8)) {
+      bench.scrollIntoView({block:"center"});
+    }
+  }
   function startLaunch() {
     shot = {m: pad.m, x: pad.x, el: 0, done: false};
     launchNote = [w("Launched. Watch the energy bars as the spring pushes."), {}];
-    if (reduced()) { finishLaunch(true); return; }
+    if (reduced()) { finishLaunch(true); showLaunch(); return; }
     drawBench("launch"); drawTask("launch");
+    showLaunch();
     announce(t("Launched. Watch the energy bars as the spring pushes."));
   }
   function finishLaunch(quiet) {
     if (!shot) return;
     shot.done = true;
     launchNote = [w("The speed gate read v = {v} m/s."), {v: fx(launchNow().v)}];
-    const active = document.activeElement, key = active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
-    drawBench(key || (quiet ? "launch" : null)); drawTask(key || (quiet ? "launch" : null)); drawTrack();
+    // With reduced motion the launch ends at once. Focus goes to the bench's Launch button, as it does after an animated launch.
+    const active = document.activeElement, key = quiet ? "launch" : active && root.contains(active) ? active.getAttribute("data-zsa-key") : null;
+    drawBench(key); drawTask(key); drawTrack();
     announce(say(launchNote));
   }
   function launchReadouts(parent) {
@@ -416,7 +436,7 @@
     model.PUSHES.forEach(x => button(String(x), null, {"aria-pressed": pad.x === x ? "true" : "false", class: "zsa-btn zsa-we-togglebtn", "data-zsa-key": "x:" + x,
       "aria-label": t("Spring pushed in {x} cm", {x}), disabled: busy ? true : null}, g2, () => setPad(null, x, "x:" + x)));
     const row = el("div", {class: "zsa-we-row"}, box);
-    button(busy ? t("Moving") : t("Launch the cart"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "launch", disabled: busy ? true : null}, row, startLaunch);
+    launchButton(busy ? t("Moving") : t("Launch the cart"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "launch"}, row);
   }
   function launchTable(parent) {
     const wrap = el("div", {class: "zsa-we-tablewrap", tabindex: "0", role: "region", "aria-label": t("Launch trials")}, parent);
@@ -1052,6 +1072,7 @@
     el("h2", {class: "zsa-we-benchtitle"}, bench, part === 5 ? t("Your results") : part === 4 ? t("Energy bar charts") : part === 3 ? t("Lift bench") : part === 2 ? t("Hill bench") : t("Launch bench"));
     if (part === 1) {
       const box = el("div", {class: "zsa-we-scenebox"}, bench);
+      box.classList.add("zsa-we-launch");
       drawLaunchScene(el("div", {id: "zsa-we-scenebox"}, box));
       launchReadouts(el("div", {id: "zsa-we-reads"}, box));
       launchControls(box);
@@ -1178,7 +1199,7 @@
     const row = el("div", {class: "zsa-we-row"}, task);
     button(t("Set 500 g and 8 cm"), null, {"data-zsa-key": "preset:l", class: "zsa-btn zsa-we-preset"}, row, () => setPad(model.PRESET.m, model.PRESET.x, "preset:l"));
     const rec = el("div", {class: "zsa-we-row"}, task);
-    button(t("Launch the cart"), "play", {class: "zsa-btn", "data-zsa-key": "launch-task", disabled: shot && !shot.done ? true : null}, rec, startLaunch);
+    launchButton(t("Launch the cart"), "play", {class: "zsa-btn", "data-zsa-key": "launch-task"}, rec);
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record-launch"}, rec, recordLaunch);
     el("p", {class: "zsa-we-note", id: "zsa-we-note"}, task, say(launchNote));
     el("p", {class: "zsa-we-small"}, task, t("Trials recorded: {n}.", {n: launches.length}));
