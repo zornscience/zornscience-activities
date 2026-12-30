@@ -1,6 +1,8 @@
 # Chemical Bonding Lab
 
-Version: 1.3.6
+Version: 1.3.7
+
+On phones the inspection light slider has a 44 px touch target. The equipment caption can wrap above the drawing at a readable size.
 
 Version 1.3.6 lets the student act on the drawing at the water, cyclohexane and melting stations: a glowing outline marks the equipment, and tapping it (or dragging the step button to it) does the step. The buttons and keys still work. The science is unchanged.
 

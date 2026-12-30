@@ -4174,7 +4174,7 @@ Words the site already uses: vaso de espuma, tapa, vaso de precipitados, vaso de
 
 Shared Lab check labels as the Gas lab pilot's. Names follow the lab: botón de acción, lectura de la balanza, crisol vacío, papel filtro, pesada, masa constante, Pesa el crisol vacío, Enfría y pesa papel + sólido, Seca, enfría y vuelve a pesar, muestra desconocida B, relación molar, masa molar. Titles: Masa por diferencia / Masa constante / Masa del precipitado / Moles a partir de la relación molar / Identifica la muestra desconocida; dos lecturas seguidas; 1 a 1. No new science terms.
 
-### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.4)
+### Metals, Nonmetals & Metalloids Lab check (metals-lab 1.2.5)
 
 Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, DÉBIL, NULA, ABIERTO, EL SÓLIDO SE FRACTURA / SE APLANA, the button names, MUESTRA DESCONOCIDA C). Buttons quoted as Presiona el botón “…”. Silvery gray / Dark gray / Yellow = Gris plateado / Gris oscuro / Amarillo; shiny / dull = brillante / opaco; {color} y {luster}; bench note = nota de la mesa; status line = línea de estado; tester = conductímetro; insulator = aislante. No new science terms.
 
@@ -4182,7 +4182,7 @@ Shared Lab check labels are the Gas lab pilot's. Names follow the lab (FUERTE, D
 
 Words the lesson and the glossary already use: ion común, tubo de ensayo, sólido, se desvanece, se oscurece, desplazamiento, Kps. Plain wording: Sistema de reacción; Gases en un recipiente; Iones en agua; Agrega una sal; INICIO / AHORA (tube labels); VISTA DE PARTÍCULAS; rojo más claro / más oscuro que al inicio; el Ag⁺ se une con el SCN⁻.
 
-### Chemical Bonding Lab check (chemical-bonding-lab 1.2.0)
+### Chemical Bonding Lab check (chemical-bonding-lab 1.3.7)
 
 shared labels word for word; lab words: muestra desconocida, conductímetro, puntas, sonda, NULA / ALTA / MUY ALTA / ABIERTO, parrilla, EN LA MESA, disolvente no polar, maleable, quebradizo, mar de electrones, lo semejante disuelve a lo semejante; "marca" for what the tester reads. New term: sólido iónico / sólido molecular (sources: UNAM Facultad de Química course material amyd.quimica.unam.mx; UNAM "13 Líquidos y sólidos" notes epaginapersonal.unam.mx; OpenStax Química 2e 10.5).
 

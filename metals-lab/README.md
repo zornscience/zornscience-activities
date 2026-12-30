@@ -1,6 +1,8 @@
 # Metals, Nonmetals & Metalloids Lab
 
-Version: 1.2.4
+Version: 1.2.5
+
+On phones the inspection light slider has a 44 px touch target. The equipment caption can wrap above the drawing at a readable size.
 
 Version 1.2.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

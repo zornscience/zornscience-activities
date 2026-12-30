@@ -46,7 +46,7 @@
   }
   function appearanceScene() {
     var x = 310 + light * 2.2;
-    return dish(410, 322) + solid(selected, 410, 309, 1.6) + '<ellipse cx="' + x + '" cy="280" rx="200" ry="140" fill="url(#light)"/><ellipse cx="715" cy="348" rx="60" ry="15" fill="url(#shadow)"/><path d="M670 342Q715 306 760 342Z" fill="url(#steel)"/><path d="M715 331V210L650 141" fill="none" stroke="url(#steel)" stroke-width="11"/><circle cx="715" cy="210" r="12" fill="url(#steel)"/><path d="m633 112 50 51-64 36-44-43Z" fill="url(#steel)" stroke="#b7cbd2"/><ellipse cx="598" cy="181" rx="37" ry="12" transform="rotate(43 598 181)" fill="#fff4bd"/>' + label("BOROSILICATE WATCH GLASS", 410, 425);
+    return dish(410, 322) + solid(selected, 410, 309, 1.6) + '<ellipse cx="' + x + '" cy="280" rx="200" ry="140" fill="url(#light)"/><ellipse cx="715" cy="348" rx="60" ry="15" fill="url(#shadow)"/><path d="M670 342Q715 306 760 342Z" fill="url(#steel)"/><path d="M715 331V210L650 141" fill="none" stroke="url(#steel)" stroke-width="11"/><circle cx="715" cy="210" r="12" fill="url(#steel)"/><path d="m633 112 50 51-64 36-44-43Z" fill="url(#steel)" stroke="#b7cbd2"/><ellipse cx="598" cy="181" rx="37" ry="12" transform="rotate(43 598 181)" fill="#fff4bd"/>' + label("BOROSILICATE WATCH GLASS", 410, 425, "svg-label watch-glass-label");
   }
   function solidScene() {
     var py = probeY !== null ? probeY : (phase > 0 ? 309 : 236), down = py >= 300;
