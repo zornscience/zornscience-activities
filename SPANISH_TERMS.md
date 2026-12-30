@@ -4732,7 +4732,7 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Meiosis; 
 | wrong number (of chromosomes) | número incorrecto | Plain wording; the live lesson says "no tiene el número usual" | limited check |
 | from the mother / from the father | de la madre / del padre | Plain wording; progenitor in the lesson text | |
 
-## Leaf Disk Lab and Population Sampling Lab checks (leaf-disk-lab 1.2.0, population-sampling-lab 1.5.0)
+## Leaf Disk Lab and Population Sampling Lab checks (leaf-disk-lab 1.2.3, population-sampling-lab 1.5.0)
 
 Mexican Spanish, tú. The Lab check strings are in leaf-disk-lab/data.js and population-sampling-lab/data.js; the shared Lab check labels match the other lab checks. Both labs keep their own existing terms (Leaf Disk: ensayo, discos, bicarbonato; Population Sampling: cuadro, marcados, captura, al azar, prado, estanque; the lab now says marcar, marcados and marcas to match the Style Kit glossary).
 

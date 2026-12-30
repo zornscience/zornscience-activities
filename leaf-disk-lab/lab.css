@@ -81,3 +81,17 @@
 
 /* Lab check (?check=1) */
 .zsa-ld-labcheck:not(:empty) {margin:18px 0 0;}
+
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+ .zsa-ld-layout:has(.zsa-ld-bench #zsa-ld-preparation) .zsa-ld-setup {order:-1;margin-bottom:0;}
+ .zsa-ld-bench #zsa-ld-preparation:not(:empty),.zsa-ld-bench #zsa-ld-run,.zsa-ld-bench #zsa-ld-result {margin:10px 12px;}
+ .zsa-ld-bench #zsa-ld-preparation button {width:100%;line-height:1.35;padding:10px;}
+ .zsa-ld #zsa-ld-scene svg > text[y="438"] {font-size:29px;transform:translateY(4px);}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+ .zsa-ld-bench:has(#zsa-ld-preparation) {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;}
+ .zsa-ld-bench .zsa-ld-card-head,.zsa-ld-bench .zsa-ld-instrument-panel {grid-column:1/-1;}
+ .zsa-ld-bench:has(#zsa-ld-preparation) #zsa-ld-scene {grid-area:2/1/4/2;margin-top:0;}
+ .zsa-ld-bench #zsa-ld-preparation,.zsa-ld-bench #zsa-ld-run {grid-area:2/2;align-self:end;}
+ .zsa-ld-bench #zsa-ld-result {grid-area:3/2;align-self:start;}
+}

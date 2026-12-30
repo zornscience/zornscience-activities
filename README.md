@@ -149,7 +149,7 @@ mitosis-lab/               Mitosis Detective: Inside an Onion Root Tip, v1.1.4 (
 btb-carbon-cycle-lab/      BTB Carbon Cycle Lab, v1.0.4 (grade 9 Biology, spinach and bromothymol blue in light, dark and control tubes over 24 hours; English and Mexican Spanish)
 alka-seltzer-reaction-lab/ The Alka-Seltzer Reaction, v1.0.0 (grade 9 Biology, three tablet preparations, manual timing and BTB observations recorded on the lab worksheet; English and Mexican Spanish)
 natural-selection-lab/     Natural Selection Lab, v1.1.0 (grade 9 Biology, beetle generations, camouflage, environmental change and variation; English and Mexican Spanish)
-leaf-disk-lab/             Leaf Disk Lab, v1.2.2 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; Lab check with completion code (`LDLC`); English and Mexican Spanish)
+leaf-disk-lab/             Leaf Disk Lab, v1.2.3 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; Lab check with completion code (`LDLC`); English and Mexican Spanish)
 yeast-fermentation-lab/    Feed the Yeast: Fermentation and Energy, v1.1.1 (grade 9 Biology: which foods yeast can use, a fair test checker, a glucose saturation curve, plotted graphs, an animated yeast cell, five checks and tab-separated data to copy; English and Mexican Spanish)
 net-ionic-lab/             Net Ionic Reactions Lab, v1.2.5 (ten reagent pairs: precipitates, metal displacement and no visible reaction; English and Mexican Spanish)
 flame-test-lab/            Virtual Flame Test Lab, v1.2.4 (eight known metal salts and an unknown in a Bunsen burner; English and Mexican Spanish)

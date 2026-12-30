@@ -1,0 +1,71 @@
+"use strict";
+const {test, expect} = require("@playwright/test");
+
+test.use({hasTouch:true, isMobile:true});
+
+async function large(page, selector) {
+  const targets = page.locator(selector);
+  expect(await targets.count()).toBeGreaterThan(0);
+  expect(await targets.evaluateAll(items => items.filter(item => {
+    const box = item.getBoundingClientRect();
+    return box.width < 44 || box.height < 44;
+  }).map(item => item.id || item.outerHTML.slice(0, 70)))).toEqual([]);
+}
+
+async function separate(page, selector) {
+  const collisions = await page.locator(selector).evaluateAll(items => {
+    const boxes = items.map(item => item.getBoundingClientRect());
+    return items.filter((item,i) => boxes.slice(i+1).some(other => {
+      const a = boxes[i];
+      return a.top < other.bottom && other.top < a.bottom && a.left < other.right && other.left < a.right;
+    })).map(item => item.textContent);
+  });
+  expect(collisions).toEqual([]);
+}
+
+// Inspect the viewport the student sees without scrolling to any of the targets.
+async function together(page, ...selectors) {
+  await expect.poll(() => page.evaluate(list => {
+    const hidden = list.filter(selector => {
+      const nodes = document.querySelectorAll(selector);
+      if (nodes.length !== 1) return true;
+      const node = nodes[0], r = node.getBoundingClientRect();
+      if (!r.width || !r.height || r.top < -1 || r.bottom > innerHeight + 1 ||
+          r.left < -1 || r.right > innerWidth + 1) return true;
+      return !node.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    });
+    if (document.documentElement.scrollWidth > innerWidth + 1) hidden.push("sideways scroll");
+    return hidden;
+  }, selectors)).toEqual([]);
+}
+
+for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
+  for (const lang of ["en", "es"]) {
+    const size = " " + lang + " " + width + "x" + height;
+    async function open(page, slug, reducedMotion = "reduce") {
+      await page.setViewportSize({width, height});
+      await page.emulateMedia({reducedMotion});
+      await page.goto("/" + slug + "/?seed=1234&lang=" + lang);
+      await page.evaluate(() => document.fonts.ready);
+    }
+
+    for (const motion of ["no-preference","reduce"]) {
+      test("leaf-disk-lab preparation and focus " + motion + size, async ({page}) => {
+        await open(page, "leaf-disk-lab", motion);
+        const selector = "#zsa-ld-preparation button", action = page.locator(selector);
+        await large(page, selector);
+        await action.press("Enter");
+        await expect(action).toHaveText(lang === "es" ? "Agregar solución de bicarbonato" : "Add bicarbonate solution", {timeout:30000});
+        await expect(action).toBeFocused();
+        await expect(action).toBeEnabled();
+        await together(page, "#zsa-ld-scene svg", selector, "#zsa-ld-result");
+        await separate(page, "#zsa-ld-scene svg > text");
+        await action.press("Enter");
+        await expect(action).toBeFocused();
+        await action.press("Enter");
+        await expect(page.locator("#zsa-ld-run")).toBeFocused();
+        await together(page, "#zsa-ld-scene svg", "#zsa-ld-run", "#zsa-ld-result");
+      });
+    }
+  }
+}

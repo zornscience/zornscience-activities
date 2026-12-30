@@ -1,6 +1,8 @@
 # Leaf Disk Lab
 
-Version: 1.2.2
+Version: 1.2.3
+
+In Meet the disks on phones, the preparation actions and their results sit next to the beaker. Focus stays on the current step as the disks sink.
 
 Version 1.2.2: The Spanish links to related lessons use the lesson titles on zornscience.org, without the note "(needs review)". Nothing else changed.
 
