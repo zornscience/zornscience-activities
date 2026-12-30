@@ -172,3 +172,76 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
     });
   }
 }
+
+// A tablet viewport keeps the charge controls and board in reach at the same time.
+test.describe("equipotential-lab drag recovery", () => {
+  test.use({viewport:{width:1024, height:1024}});
+
+  async function center(node) {
+    const box = await node.boundingBox();
+    return {x:box.x + box.width/2, y:box.y + box.height/2};
+  }
+
+  async function checkDrags(page, drag) {
+    for (const selector of ["#probe", ".field-charge"]) {
+      const item = page.locator(selector).first();
+      const start = await center(item);
+      await drag(start, {x:start.x, y:start.y-50});
+      await expect.poll(async () => (await center(item)).y, {message:selector + " can move again"})
+        .toBeLessThan(start.y-25);
+    }
+    const map = await center(page.locator("#map"));
+    const position = page.locator("#position"), before = await position.textContent();
+    await page.touchscreen.tap(map.x, map.y+70);
+    await expect(position).not.toHaveText(before);
+  }
+
+  for (const lang of ["en", "es"]) {
+    test("Delete while holding a charge with the mouse " + lang, async ({page}) => {
+      await page.goto("/equipotential-lab/?seed=1234&lang=" + lang);
+      const charges = page.locator(".field-charge");
+      const start = await center(charges.first());
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      await page.keyboard.press("Delete");
+      await expect(charges).toHaveCount(1);
+      await page.mouse.up();
+      await checkDrags(page, async (from, to) => {
+        await page.mouse.move(from.x, from.y);
+        await page.mouse.down();
+        await page.mouse.move(to.x, to.y);
+        await page.mouse.up();
+      });
+    });
+
+    for (const [control, release] of [["add-positive", "touchEnd"], ["add-positive", "touchCancel"], ["remove", "touchEnd"]]) {
+      test("two touches rebuild the charge buttons via " + control + " and " + release + " " + lang, async ({page}) => {
+        await page.goto("/equipotential-lab/?seed=1234&lang=" + lang);
+        const session = await page.context().newCDPSession(page);
+        const touch = (type, ...touchPoints) => session.send("Input.dispatchTouchEvent", {type, touchPoints});
+        const charges = page.locator(".field-charge"), button = page.locator("#" + control);
+        const first = {id:1, ...await center(charges.first())};
+        const second = {id:2, ...await center(button)};
+        // Chromium suppresses click during multitouch. Activate the actual control
+        // on the second trusted contact while the first is still dragging.
+        await button.evaluate(node => node.addEventListener("pointerdown", event => {
+          if (event.isTrusted && !event.isPrimary) node.click();
+        }, {once:true}));
+        await touch("touchStart", first);
+        await touch("touchStart", first, second);
+        await expect(charges).toHaveCount(control === "remove" ? 1 : 3);
+        await touch("touchMove", {...first, y:first.y+50}, second);
+        if (control === "add-positive") {
+          // The original charge still exists, although its button was replaced.
+          await expect.poll(async () => (await center(charges.first())).y).toBeGreaterThan(first.y+25);
+        }
+        await touch(release);
+        await checkDrags(page, async (from, to) => {
+          await touch("touchStart", {id:1, ...from});
+          await touch("touchMove", {id:1, ...to});
+          await touch("touchEnd");
+        });
+      });
+    }
+  }
+});
