@@ -1,6 +1,6 @@
 # Chi-Square Genetics Lab
 
-Version: 1.0.0
+Version: 1.0.1
 
 AP® Biology virtual lab for Unit 5 (Heredity), 5.4 Non-Mendelian Genetics, also listed under 5.3 Mendelian Genetics and the lessons Null Hypothesis and Chi-Square (Quantitative Skills) and Punnett Squares (Biology). Three animated benches. Students count an F2 ear of corn with purple or yellow, smooth or wrinkled kernels, predict 9:3:3:1 with a Punnett square and test the ear with chi-square by hand. They sort the offspring of a fruit fly test cross (gray or black body, normal or vestigial wings), watch chi-square reject 1:1:1:1, pick out the parental and recombinant types and find the recombination frequency. Two more test crosses (b with cinnabar eyes, cn with vg) give a map of chromosome 2, and a crossover viewer shows why the b to vg distance is short of the sum. A claim, evidence and reasoning builder explains whether the body color and wing genes are linked. Master To Do row 245, candidate 5 (chi-square genetics: dihybrid crosses and linkage).
 
@@ -73,4 +73,5 @@ Back to the lesson goes to 5.4 Non-Mendelian Genetics, or its `/es/` twin in Spa
 
 ## Changelog
 
+- 1.0.1: On phones the ear and the flies fill the scene, with the tallies below the ear and larger words, and starting a count or a sort brings the scene and its button into one view. Keyboard focus stays on the button that starts a count or a sort, through the run and its result. No numbers, questions or codes changed.
 - 1.0.0: First version. An F2 corn ear with a 9:3:3:1 chi-square test and a Punnett square, a fruit fly test cross with chi-square rejecting 1:1:1:1 and the recombination frequency, a three-gene map of chromosome 2 with a crossover viewer, the claim, evidence and reasoning builder, Copy my data, the Lab check (CSLC); English and Mexican Spanish.

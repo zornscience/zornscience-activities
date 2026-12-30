@@ -15,8 +15,8 @@ body:has(.zsa-csq) {background:#eef7f3;}
 .zsa-csq-icon {width:20px; height:20px; flex:0 0 20px;}
 .zsa-csq .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-csq .zsa-btn--primary {background:var(--csq-blue); border-color:var(--csq-blue);}
-.zsa-csq .zsa-btn--primary:hover:not(:disabled) {background:var(--csq-deep);}
-.zsa-csq .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-csq .zsa-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {background:var(--csq-deep);}
+.zsa-csq .zsa-btn:is(:disabled, [aria-disabled="true"]) {opacity:.75; cursor:not-allowed;}
 .zsa-csq-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-csq-small {font-size:15px; color:#475569;}
 .zsa-csq .zsa-csq-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--csq-blue); margin:0 0 2px;}
@@ -71,7 +71,8 @@ body:has(.zsa-csq) {background:#eef7f3;}
 .zsa-csq .zsa-csq-togglebtn {min-width:56px; background:white; color:var(--csq-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
 .zsa-csq .zsa-csq-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
 .zsa-csq .zsa-csq-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
-.zsa-csq-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-csq-controls .zsa-btn--primary,
+.zsa-csq-controls .zsa-btn--primary[aria-disabled="true"] {background:#0f766e; border-color:#5eead4; color:white;}
 .zsa-csq-graph .zsa-csq-togglebtn[aria-pressed="true"] {background:var(--csq-ink); border-color:var(--csq-ink); color:white; box-shadow:none;}
 
 /* Slow motion toggle in the run bar */
@@ -180,5 +181,5 @@ body:has(.zsa-csq) {background:#eef7f3;}
 /* Part 3: crosses 2 and 3, one above the other so their labels stay readable */
 .zsa-csq-pair {display:grid; gap:10px; margin:10px 0 0;}
 .zsa-csq-mini {min-width:0;}
-/* The tally names, display titles and the vial label sit in fixed boxes, so they keep one size; the table repeats them. */
-@media (max-width:640px) { .zsa-csq-gene {font-size:28px;} .zsa-csq-svgfit {font-size:15px;} }
+/* The phone scenes leave room for larger tally names, display titles, vial and dish labels. */
+@media (max-width:640px) { .zsa-csq-gene {font-size:28px;} .zsa-csq-svgfit {font-size:20px;} .zsa-csq-tally {font-size:28px;} }

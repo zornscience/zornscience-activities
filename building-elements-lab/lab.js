@@ -420,6 +420,15 @@
     const k = i - model.START[model.SUBLEVELS.indexOf(sub)] + 1;
     announce(t("{sub} box {k}: {state}. Electrons placed: {e}.", {sub: sub.id, k, state: boxState(value), e: model.total(v.boxes)}) + (free.on ? " " + ui.status.textContent : ""));
   }
+  // Reveal the atom after a tap or keypress, without moving a held button under the finger.
+  function showNucleus() {
+    if (!matchMedia("(max-width:600px), (min-width:740px) and (max-width:900px) and (max-height:500px)").matches) return;
+    const info = ui.info.getBoundingClientRect(), tray = ui.tray.getBoundingClientRect();
+    const top = info.top < tray.bottom - innerHeight ? ui.atom.getBoundingClientRect().top : info.top;
+    if (top < 8 || tray.bottom > innerHeight - 8) {
+      window.scrollBy({top: (top + tray.bottom - innerHeight) / 2, behavior: "instant"});
+    }
+  }
   // Holding a − or + button down keeps going, so a big atom does not take a hundred taps.
   function hold(node, action) {
     let timer = 0, repeated = false;
@@ -429,7 +438,7 @@
     ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(type => node.addEventListener(type, stop));
     node.addEventListener("contextmenu", event => { if (timer || repeated) event.preventDefault(); });
     // The click that ends a hold adds nothing more; a click from the keyboard (detail 0) always counts.
-    node.addEventListener("click", event => { const held = repeated && event.detail > 0; repeated = false; if (!held) action(); });
+    node.addEventListener("click", event => { const held = repeated && event.detail > 0; repeated = false; if (!held) action(); showNucleus(); });
   }
   // Drag a ball from the tray: protons and neutrons go anywhere on the atom; an electron goes in a box, or in Free build
   // anywhere on the atom, where it finds its own box. A tap adds one too. The − and + buttons do the same without a drag.

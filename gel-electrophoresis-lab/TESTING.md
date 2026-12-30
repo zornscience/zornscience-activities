@@ -1,6 +1,8 @@
 # Gel Electrophoresis and Restriction Mapping Lab: testing
 
-Version: 1.0.2
+Version: 1.0.3
+
+Run the gel-electrophoresis-lab cases in `tests/e2e/phone-focus.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 
 Run from the repository root: `node --test tests/unit/gel-electrophoresis-lab.test.js tests/unit/gel-electrophoresis-labcheck.test.js` and `npx playwright test tests/e2e/gel-electrophoresis-lab.spec.js tests/e2e/gel-electrophoresis-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

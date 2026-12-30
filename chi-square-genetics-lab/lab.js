@@ -80,6 +80,14 @@
     if (onClick) node.addEventListener("click", onClick);
     return node;
   }
+  // The button that starts a run keeps keyboard focus through the run and its result. While it can't be used it does
+  // nothing and Tab skips it; a disabled button would drop focus to the top of the page.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    const off = attrs.disabled;
+    delete attrs.disabled;
+    if (off) { attrs["aria-disabled"] = "true"; attrs.tabindex = "-1"; }
+    return button(label, iconName, attrs, parent, off ? null : onClick);
+  }
   function announce(text) { const live = $("live"); live.textContent = ""; requestAnimationFrame(() => { live.textContent = text; }); }
   // A note is stored as [English template, values] and translated when drawn, so it follows a language switch.
   const say = note => note ? t(note[0], note[1] || {}) : "";
@@ -208,13 +216,16 @@
   }
   const label = (pic, x, y, text, attrs) => svg("text", Object.assign({x, y, class: "zsa-csq-svgtiny", fill: "#1f2937", "aria-hidden": "true"}, attrs || {}), pic, text);
   // A display with a label above a value.
-  function lcd(pic, x, y, wd, title, value) {
+  // titleY puts the label beside the value, for a wide display.
+  function lcd(pic, x, y, wd, title, value, titleY) {
     svg("rect", {x, y, width: wd, height: 54, rx: 9, fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5}, pic);
-    svg("text", {x: x + 10, y: y + 19, class: "zsa-csq-svgfit", fill: "#cbd5e1", "aria-hidden": "true"}, pic, title);
-    return svg("text", {x: x + wd - 10, y: y + 45, "text-anchor": "end", class: "zsa-csq-lcd", fill: "#86efac", "aria-hidden": "true"}, pic, value);
+    svg("text", {x: x + 10, y: y + (titleY || 19), class: "zsa-csq-svgfit", fill: "#cbd5e1", "aria-hidden": "true"}, pic, title);
+    return svg("text", {x: x + wd - 10, y: y + (titleY ? 37 : 45), "text-anchor": "end", class: "zsa-csq-lcd", fill: "#86efac", "aria-hidden": "true"}, pic, value);
   }
-  function sceneSvg(box, prefix, title, height) {
-    const pic = svg("svg", {viewBox: "0 0 760 " + (height || 470), class: "zsa-csq-scene", role: "img", "aria-labelledby": prefix + "-title"}, box);
+  // On a phone the ear and the flies fill the scene and their words are larger; the numbers and the animation are the same.
+  const phone = window.matchMedia("screen and (max-width:640px)");
+  function sceneSvg(box, prefix, title, height, view) {
+    const pic = svg("svg", {viewBox: view || "0 0 760 " + (height || 470), class: "zsa-csq-scene", role: "img", "aria-labelledby": prefix + "-title"}, box);
     svg("title", {id: prefix + "-title"}, pic, title);
     return {pic, defs: svg("defs", {}, pic)};
   }
@@ -289,12 +300,13 @@
     return out;
   }
   function drawEarScene(box) {
-    const {pic, defs} = sceneSvg(box, "zsa-csq-ear", earTitle());
+    const small = phone.matches;
+    const {pic, defs} = sceneSvg(box, "zsa-csq-ear", earTitle(), 0, small ? "56 82 540 508" : null);
     gradient(defs, "zsa-csq-bench-g", [[0, "#fef3c7"], [1, "#e7c58f"]]);
     gradient(defs, "zsa-csq-husk-g", [[0, "#a3c46b"], [1, "#5f7f2a"]], 1, 1);
     gradient(defs, "zsa-csq-band-g", [[0, "#ffffff", 0], [0.5, "#ffffff", 0.75], [1, "#ffffff", 0]], 1, 0);
-    svg("rect", {x: 0, y: 0, width: 760, height: 470, fill: "url(#zsa-csq-bench-g)"}, pic);
-    svg("rect", {x: 0, y: 380, width: 760, height: 90, fill: "#c79a5b", opacity: 0.45}, pic);
+    svg("rect", {x: 0, y: 0, width: 760, height: small ? 590 : 470, fill: "url(#zsa-csq-bench-g)"}, pic);
+    svg("rect", {x: 0, y: 380, width: 760, height: small ? 210 : 90, fill: "#c79a5b", opacity: 0.45}, pic);
     // Husk and stalk at the base.
     svg("path", {d: "M20 230C40 200 80 190 132 196L132 240C80 246 40 252 20 230Z", fill: "#8a6a3b"}, pic);
     svg("path", {d: `M134 ${EAR.cy - 96}C96 ${EAR.cy - 150} 46 ${EAR.cy - 150} 12 ${EAR.cy - 120}C60 ${EAR.cy - 110} 100 ${EAR.cy - 70} 134 ${EAR.cy - 30}Z`, fill: "url(#zsa-csq-husk-g)", stroke: "#4d6b1f", "stroke-width": 1.2}, pic);
@@ -312,18 +324,21 @@
     showSide(side === "front" ? 0 : 1);
     const band = svg("rect", {x: EAR.x0 - 30, y: EAR.cy - EAR.r - 8, width: 34, height: 2 * EAR.r + 16, fill: "url(#zsa-csq-band-g)", visibility: counting ? "visible" : "hidden"}, pic);
     label(pic, 330, 360, side === "front" ? t("Side 1 of 2") : t("Side 2 of 2"), {"text-anchor": "middle", class: "zsa-csq-svgsmall"});
-    // Tallies: one row for each kind of kernel.
+    // Tallies: one row for each kind of kernel, beside the ear, or two by two below it on a phone.
     const tallies = [];
-    svg("rect", {x: 596, y: 40, width: 150, height: 300, rx: 12, fill: "#ffffff", stroke: "#cbd5e1"}, pic);
-    label(pic, 671, 64, t("Tally"), {"text-anchor": "middle", class: "zsa-csq-svgsmall", "font-weight": 700});
+    svg("rect", small ? {x: 66, y: 370, width: 520, height: 150, rx: 12, fill: "#ffffff", stroke: "#cbd5e1"}
+      : {x: 596, y: 40, width: 150, height: 300, rx: 12, fill: "#ffffff", stroke: "#cbd5e1"}, pic);
+    label(pic, small ? 326 : 671, small ? 394 : 64, t("Tally"), {"text-anchor": "middle", class: "zsa-csq-svgsmall", "font-weight": 700});
     model.CORN.forEach((cls, i) => {
-      const y = 82 + i * 62;
-      kernel(pic, 606, y, 26, 32, cls, 0);
-      label(pic, 640, y + 13, t(CORN_NAMES[cls]).split(", ")[0] + ",", {class: "zsa-csq-svgfit"});
-      label(pic, 640, y + 28, t(CORN_NAMES[cls]).split(", ")[1], {class: "zsa-csq-svgfit"});
-      tallies.push(svg("text", {x: 736, y: y + 22, "text-anchor": "end", class: "zsa-csq-tally", fill: "#0f172a", "aria-hidden": "true"}, pic, counted ? String(e.counts[i]) : "0"));
+      const x = small ? 76 + (i % 2) * 260 : 606, y = small ? 402 + Math.floor(i / 2) * 58 : 82 + i * 62;
+      const names = t(CORN_NAMES[cls]).split(", ");
+      kernel(pic, x, small ? y + 8 : y, 26, 32, cls, 0);
+      label(pic, x + 34, y + (small ? 20 : 13), names[0] + ",", {class: "zsa-csq-svgfit"});
+      label(pic, x + 34, y + (small ? 45 : 28), names[1], {class: "zsa-csq-svgfit"});
+      tallies.push(svg("text", {x: small ? x + 240 : 736, y: y + (small ? 34 : 22), "text-anchor": "end", class: "zsa-csq-tally", fill: "#0f172a", "aria-hidden": "true"}, pic, counted ? String(e.counts[i]) : "0"));
     });
-    const total = lcd(pic, 596, 360, 150, t("Kernels counted"), counted ? String(e.N) : "0");
+    const total = small ? lcd(pic, 66, 526, 520, t("Kernels counted"), counted ? String(e.N) : "0", 34)
+      : lcd(pic, 596, 360, 150, t("Kernels counted"), counted ? String(e.N) : "0");
     if (!counting) return;
     // The count: sweep side 1, turn the ear, sweep side 2. Columns per second, and a turn of half a second.
     const COLS = 9, TURN = 0.5;
@@ -350,12 +365,21 @@
     }};
     startLoop();
   }
+  // On a phone, bring the scene and its button into one view when a run starts, so the counting can be watched.
+  function showScene(key) {
+    const scene = root.querySelector("#zsa-csq-scenebox .zsa-csq-scene"), run = root.querySelector('[data-zsa-key="' + key + '"]');
+    if (!phone.matches || !scene || !run) return;
+    const top = scene.getBoundingClientRect().top, bottom = run.getBoundingClientRect().bottom, spare = innerHeight - (bottom - top);
+    if (spare < 0 || top >= 8 && bottom <= innerHeight - 8) return;
+    window.scrollBy({top: top - spare / 2, behavior: "instant"});
+  }
   function startCounting() {
     if (busy()) return;
     counting = {phase: "sweep", s: 0, cols: 0, t: 0};
     side = "front";
-    if (reduced()) { finishCounting(); return; }
+    if (reduced()) { finishCounting(); showScene("count"); return; }
     drawBench("count");
+    showScene("count");
     announce(t("Counting the ear."));
   }
   function finishCounting(quiet) {
@@ -363,15 +387,19 @@
     counted = true;
     side = "back";
     if (quiet) return;
-    drawBench(); drawTask();
+    drawResult("count");
     const e = run.ear;
     announce(t("Counted {N} kernels: {a} purple, smooth; {b} purple, wrinkled; {c} yellow, smooth; {d} yellow, wrinkled.",
       {N: e.N, a: e.counts[0], b: e.counts[1], c: e.counts[2], d: e.counts[3]}));
-    if (!focusKey("count")) $("task-title").focus();
+  }
+  // Redraw with a finished result. Focus stays where the reader put it; if it was nowhere, it goes to the run button.
+  function drawResult(key) {
+    drawBench(); drawTask();
+    if (document.activeElement === document.body && !focusKey(key)) $("task-title").focus();
   }
   function earControls(parent) {
     const row = el("div", {class: "zsa-csq-row zsa-csq-controls"}, parent);
-    button(counted ? t("Count again") : t("Count the ear"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "count", disabled: busy()}, row, startCounting);
+    runButton(counted ? t("Count again") : t("Count the ear"), "play", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "count", disabled: busy()}, row, startCounting);
     button(t("Turn the ear"), "turn", {"data-zsa-key": "turn", disabled: busy()}, row, () => {
       side = side === "front" ? "back" : "front"; drawBench("turn");
       announce(side === "front" ? t("Side 1 of 2") : t("Side 2 of 2"));
@@ -384,7 +412,7 @@
 
   // ---- Tables and graphs ----
   function table(parent, id, caption, head, rows) {
-    const wrap = el("div", {class: "zsa-csq-tablewrap", tabindex: "0", role: "region", "aria-labelledby": id + "-cap"}, parent);
+    const wrap = el("div", {class: "zsa-csq-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table:" + id, "aria-labelledby": id + "-cap"}, parent);
     const tab = el("table", {class: "zsa-csq-table", id}, wrap);
     el("caption", {id: id + "-cap"}, tab, caption);
     const tr = el("tr", {}, el("thead", {}, tab));
@@ -533,16 +561,18 @@
       c: flyName(x.genes, "wm"), nc: x.counts.wm, d: flyName(x.genes, "mw"), nd: x.counts.mw});
   }
   function drawFlyScene(box, x, done, which) {
-    const {pic, defs} = sceneSvg(box, "zsa-csq-" + which, flyTitle(x, done));
+    const small = phone.matches;
+    const {pic, defs} = sceneSvg(box, "zsa-csq-" + which, flyTitle(x, done), 0, small ? "26 50 664 436" : null);
     gradient(defs, "zsa-csq-lab-g", [[0, "#e0f2fe"], [1, "#f8fafc"]]);
     gradient(defs, "zsa-csq-glass-g", [[0, "#ffffff", 0.55], [0.5, "#e2e8f0", 0.2], [1, "#ffffff", 0.55]], 1, 0);
     svg("rect", {x: 0, y: 0, width: 760, height: 470, fill: "url(#zsa-csq-lab-g)"}, pic);
-    svg("rect", {x: 0, y: 430, width: 760, height: 40, fill: "#cbd5e1"}, pic);
+    svg("rect", {x: 0, y: 430, width: 760, height: small ? 60 : 40, fill: "#cbd5e1"}, pic);
     // The vial: glass, food at the bottom and a foam plug.
     svg("rect", {x: 50, y: 92, width: 120, height: 330, rx: 18, fill: "#ffffff", "fill-opacity": 0.4, stroke: "#94a3b8", "stroke-width": 2}, pic);
     svg("rect", {x: 54, y: 352, width: 112, height: 66, rx: 14, fill: "#a16207", opacity: 0.85}, pic);
     svg("rect", {x: 44, y: 66, width: 132, height: 38, rx: 10, fill: "#fef9c3", stroke: "#ca8a04"}, pic);
-    label(pic, 110, 452, t("Offspring vial"), {"text-anchor": "middle", class: "zsa-csq-svgfit", "font-weight": 700});
+    const vial = t("Offspring vial"), cut = vial.lastIndexOf(" ");
+    (small ? [vial.slice(0, cut), vial.slice(cut + 1)] : [vial]).forEach((text, i) => label(pic, 110, small ? 448 + i * 25 : 452, text, {"text-anchor": "middle", class: "zsa-csq-svgfit", "font-weight": 700}));
     const rand = seeded(0x51f7 + which.length), left = done ? 0 : 26, classes = ["ww", "mm", "wm", "mw"];
     const share = classes.map(c => x.counts[c] / x.N);
     const pickClass = r => { let acc = 0; for (let i = 0; i < 4; i++) { acc += share[i]; if (r < acc) return classes[i]; } return "mm"; };
@@ -568,8 +598,8 @@
       }
       fly(pic, cx + 70, cy - 34, 1.4, k.body, k.wings, k.eye, 0);
       const words = flyName(x.genes, c).split(", ");
-      label(pic, cx, cy + 84, words[0] + ",", {"text-anchor": "middle", class: "zsa-csq-svgsmall"});
-      label(pic, cx, cy + 104, words[1], {"text-anchor": "middle", class: "zsa-csq-svgsmall"});
+      label(pic, cx, cy + (small ? 90 : 84), words[0] + ",", {"text-anchor": "middle", class: "zsa-csq-svgsmall"});
+      label(pic, cx, cy + (small ? 116 : 104), words[1], {"text-anchor": "middle", class: "zsa-csq-svgsmall"});
       svg("rect", {x: cx + 38, y: cy + 22, width: 62, height: 30, rx: 7, fill: "#0f172a"}, pic);
       numbers[c] = svg("text", {x: cx + 94, y: cy + 44, "text-anchor": "end", class: "zsa-csq-lcdsmall", fill: "#86efac", "aria-hidden": "true"}, pic, done ? String(x.counts[c]) : "0");
       shows[c] = list;
@@ -606,8 +636,9 @@
   function startSorting(which) {
     if (busy()) return;
     sorting = {which, p: 0};
-    if (reduced()) { finishSorting(); return; }
+    if (reduced()) { finishSorting(); showScene("sort"); return; }
     drawBench("sort");
+    showScene("sort");
     announce(t("Sorting the flies."));
   }
   function finishSorting(quiet) {
@@ -616,12 +647,11 @@
     if (which === "flies") sorted = true;
     if (which === "map") mapped = true;
     if (quiet) return;
-    drawBench(); drawTask();
+    drawResult("sort");
     if (which === "flies") {
       const x = run.flies.bvg;
       announce(t("Sorted {N} flies.", {N: x.N}) + " " + flyTitle(x, true));
     } else announce(t("Sorted crosses 2 and 3. Their recombination frequencies are in the table."));
-    if (!focusKey("sort")) $("task-title").focus();
   }
   function flyTable(parent) {
     const s = model.flySteps(run), x = run.flies.bvg, showE = ok(checks.expect), showType = ok(checks.parental);
@@ -767,7 +797,7 @@
       drawFlyScene(el("div", {id: "zsa-csq-scenebox"}, box), run.flies.bvg, sorted, "flies");
       el("p", {class: "zsa-csq-readout", id: "zsa-csq-read-flies"}, box, sorted ? t("Sorted: {N} offspring in four dishes.", {N: run.flies.bvg.N}) : t("Not sorted yet: {N} offspring in the vial.", {N: run.flies.bvg.N}));
       const row = el("div", {class: "zsa-csq-row zsa-csq-controls"}, box);
-      button(t("Sort the flies"), "sort", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "sort", disabled: busy() || sorted}, row, () => startSorting("flies"));
+      runButton(t("Sort the flies"), "sort", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "sort", disabled: busy() || sorted}, row, () => startSorting("flies"));
       flyTable(bench);
       if (sorted) barChart(bench, "zsa-csq-flybars", model.CLASSES.map(c => flyName(run.flies.bvg.genes, c)), model.CLASSES.map(c => run.flies.bvg.counts[c]),
         ok(checks.expect) ? [1, 2, 3, 4].map(() => run.flies.bvg.N / 4) : null, t("Graph: offspring counts"), t("Kind of offspring"));
@@ -777,7 +807,7 @@
       drawMapScene(el("div", {id: "zsa-csq-scenebox"}, box));
       viewerControls(box);
       const row = el("div", {class: "zsa-csq-row zsa-csq-controls"}, box);
-      button(t("Sort crosses 2 and 3"), "sort", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "sort", disabled: busy() || mapped}, row, () => startSorting("map"));
+      runButton(t("Sort crosses 2 and 3"), "sort", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "sort", disabled: busy() || mapped}, row, () => startSorting("map"));
       if (sorting && sorting.which === "map" || mapped) {
         const pair = el("div", {class: "zsa-csq-pair"}, bench);
         drawFlyScene(el("div", {class: "zsa-csq-mini"}, pair), run.flies.bcn, mapped, "map");
@@ -1128,6 +1158,7 @@
     if (sorting) finishSorting(true);
   }
   function render() { drawBar(); drawTrack(); drawBench(); drawTask(); }
+  phone.addEventListener("change", () => drawBench());
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);

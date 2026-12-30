@@ -1,6 +1,8 @@
 # Chi-Square Genetics Lab: testing
 
-Version: 1.0.0
+Version: 1.0.1
+
+Run the chi-square-genetics-lab cases in `tests/e2e/phone-focus.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 
 Run from the repository root: `node --test tests/unit/chi-square-genetics-lab.test.js tests/unit/chi-square-genetics-labcheck.test.js` and `npx playwright test tests/e2e/chi-square-genetics-lab.spec.js tests/e2e/chi-square-genetics-labcheck.spec.js`. Where Playwright's own Chromium download is blocked, set `ZSA_CHROMIUM_PATH` to an installed Chromium or Chrome.
 

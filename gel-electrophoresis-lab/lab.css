@@ -15,8 +15,8 @@ body:has(.zsa-ge) {background:#eef7f3;}
 .zsa-ge-icon {width:20px; height:20px; flex:0 0 20px;}
 .zsa-ge .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 16px; font-size:16px; line-height:1.25; border-radius:10px; text-align:left;}
 .zsa-ge .zsa-btn--primary {background:var(--ge-blue); border-color:var(--ge-blue);}
-.zsa-ge .zsa-btn--primary:hover:not(:disabled) {background:var(--ge-deep);}
-.zsa-ge .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
+.zsa-ge .zsa-btn--primary:hover:not(:disabled, [aria-disabled="true"]) {background:var(--ge-deep);}
+.zsa-ge .zsa-btn:is(:disabled, [aria-disabled="true"]) {opacity:.75; cursor:not-allowed;}
 .zsa-ge-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-ge-small {font-size:15px; color:#475569;}
 .zsa-ge .zsa-ge-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ge-blue); margin:0 0 2px;}
@@ -55,7 +55,7 @@ body:has(.zsa-ge) {background:#eef7f3;}
 .zsa-ge-scenebox {display:grid; gap:10px; background:#0b2e27; border:1px solid #1d5446; border-radius:14px; padding:8px; color:#e2e8f0;
   box-shadow:0 10px 26px #063b3133;}
 .zsa-ge-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-ge-svgtiny {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
+.zsa-ge-svgtiny, .zsa-ge-svgpanel {font-size:14px; font-weight:600; font-family:var(--zsa-font);}
 .zsa-ge-svgsmall {font-size:16px; font-weight:700; font-family:var(--zsa-font);}
 .zsa-ge-svglabel {font-size:16px; font-weight:650; font-family:var(--zsa-font);}
 .zsa-ge-lcd {font-size:22px; font-weight:700; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:.02em;}
@@ -70,7 +70,8 @@ body:has(.zsa-ge) {background:#eef7f3;}
 .zsa-ge .zsa-ge-togglebtn {min-width:56px; background:white; color:var(--ge-ink); border:2px solid #5f9e89; font-variant-numeric:tabular-nums;}
 .zsa-ge .zsa-ge-togglebtn:hover:not(:disabled) {background:#e8f5ef;}
 .zsa-ge .zsa-ge-togglebtn[aria-pressed="true"] {background:#5eead4; border-color:#99f6e4; color:#042f2e; box-shadow:0 0 0 2px #0b2e27, 0 0 0 4px #5eead4;}
-.zsa-ge-controls .zsa-btn--primary {background:#0f766e; border-color:#5eead4;}
+.zsa-ge-controls .zsa-btn--primary,
+.zsa-ge-controls .zsa-btn--primary[aria-disabled="true"] {background:#0f766e; border-color:#5eead4; color:white;}
 .zsa-ge-graph .zsa-ge-togglebtn[aria-pressed="true"] {background:var(--ge-ink); border-color:var(--ge-ink); color:white; box-shadow:none;}
 
 /* Slow motion toggle in the run bar */
@@ -158,6 +159,7 @@ body:has(.zsa-ge) {background:#eef7f3;}
 @media (max-width:640px) {
   .zsa-ge-table thead th {white-space:normal;}
   .zsa-ge-svgtiny {font-size:19px;}
+  .zsa-ge-svgpanel {font-size:26px;}
   .zsa-ge-svgsmall, .zsa-ge-svglabel {font-size:21px;}
   .zsa-ge-lcdsmall {font-size:22px;}
   .zsa-ge-lcd {font-size:26px;}

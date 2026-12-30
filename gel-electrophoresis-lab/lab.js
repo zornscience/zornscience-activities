@@ -82,6 +82,14 @@
     if (onClick) node.addEventListener("click", onClick);
     return node;
   }
+  // The button that starts a run keeps keyboard focus through the run and its result. While it can't be used it does
+  // nothing and Tab skips it; a disabled button would drop focus to the top of the page.
+  function runButton(label, iconName, attrs, parent, onClick) {
+    const off = attrs.disabled;
+    delete attrs.disabled;
+    if (off) { attrs["aria-disabled"] = "true"; attrs.tabindex = "-1"; }
+    return button(label, iconName, attrs, parent, off ? null : onClick);
+  }
   function announce(text) { const live = $("live"); live.textContent = ""; requestAnimationFrame(() => { live.textContent = String(text); }); }
   // A note is stored as [English template, values] and translated when drawn, so it follows a language switch.
   const say = note => note ? t(note[0], note[1] || {}) : "";
@@ -219,11 +227,13 @@
     return node;
   }
   // A display with a label above a value.
-  function lcd(pic, x, y, wd, title, value) {
-    svg("rect", {x, y, width: wd, height: 62, rx: 10, fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5}, pic);
-    svg("text", {x: x + 12, y: y + 22, class: "zsa-ge-svgtiny", fill: "#cbd5e1", "aria-hidden": "true"}, pic, title);
-    return svg("text", {x: x + wd - 12, y: y + 52, "text-anchor": "end", class: "zsa-ge-lcd", fill: "#7dd3fc", "aria-hidden": "true"}, pic, value);
+  function lcd(pic, x, y, wd, title, value, height) {
+    svg("rect", {x, y, width: wd, height: height || 62, rx: 10, fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5}, pic);
+    svg("text", {x: x + 12, y: y + (height ? 28 : 22), class: height ? "zsa-ge-svgpanel" : "zsa-ge-svgtiny", fill: "#cbd5e1", "aria-hidden": "true"}, pic, title);
+    return svg("text", {x: x + wd - 12, y: y + (height ? height - 11 : 52), "text-anchor": "end", class: "zsa-ge-lcd", fill: "#7dd3fc", "aria-hidden": "true"}, pic, value);
   }
+
+  const phone = window.matchMedia("screen and (max-width:640px)");
 
   // ---- The gel, drawn from above ----
   // o: {x, y, w, h: the buffer chamber; lanes: [{key, label, bands: [{d, double}]}]; wells: "neg" or "pos";
@@ -350,7 +360,7 @@
     const g = gelPic(pic, defs, prefix, {x: stained ? 110 : 30, y: 22, w: stained ? 380 : 440, h: 400, lanes: lanes1(model.RUN_MIN), wells: gel.wells,
       view: stained ? "stained" : "run", f: running ? 0 : f, lost: gel.lost, labels: true, labelX: 100, labelInk: "#1e293b"});
     // Leads first, so they run behind the power supply (the black lead goes to the black electrode, the red to the red)
-    const PX = 520;
+    const PX = 520, small = phone.matches;
     const reversed = gel.wells === "pos";
     if (!stained) {
       const topY = 22 + TOP_WIRE, bottomY = 22 + 400 - 16, endX = 30 + 440 - 12;
@@ -359,20 +369,25 @@
       svg("path", {d: `M${PX + 150} 310C${PX + 150} 380 ${endX + 60} ${redTo} ${endX} ${redTo}`, stroke: "#dc2626", "stroke-width": 5, fill: "none", "stroke-linecap": "round"}, pic);
     }
     // The power supply, with a key to its leads
-    svg("rect", {x: PX, y: 50, width: 220, height: 236, rx: 14, fill: "#334155", stroke: "#0f172a", "stroke-width": 2}, pic);
-    label(pic, PX + 110, 74, t("Power supply"), {"text-anchor": "middle", fill: "#f8fafc"});
-    lcd(pic, PX + 14, 84, 192, t("Voltage"), running ? "100 V" : "0 V");
-    const clock = lcd(pic, PX + 14, 152, 192, t("Timer"), (gel.state === "loaded" && !running ? 0 : gel.time) + " min");
+    // On a phone it is a little larger, so its words can be.
+    const at = small ? {x: 498, y: 8, w: 254, h: 278, title: 36, lcd: [48, 128], lead: 222, step: 38}
+      : {x: PX, y: 50, w: 220, h: 236, title: 74, lcd: [84, 152], lead: 235, step: 28};
+    svg("rect", {x: at.x, y: at.y, width: at.w, height: at.h, rx: 14, fill: "#334155", stroke: "#0f172a", "stroke-width": 2}, pic);
+    label(pic, at.x + at.w / 2, at.title, t("Power supply"), {"text-anchor": "middle", class: "zsa-ge-svgpanel", fill: "#f8fafc"});
+    const show = (i, title, value) => small ? lcd(pic, at.x + 10, at.lcd[i], at.w - 20, title, value, 74) : lcd(pic, at.x + 14, at.lcd[i], 192, title, value);
+    show(0, t("Voltage"), running ? "100 V" : "0 V");
+    const clock = show(1, t("Timer"), (gel.state === "loaded" && !running ? 0 : gel.time) + " min");
     if (running) clock.textContent = "0 min";
     [[w("Black lead (−)"), "#0b0f19"], [w("Red lead (+)"), "#ef4444"]].forEach(([text, color], i) => {
-      svg("path", {d: `M${PX + 16} ${235 + i * 28}h20`, stroke: "#cbd5e1", "stroke-width": 9, "stroke-linecap": "round"}, pic);
-      svg("path", {d: `M${PX + 16} ${235 + i * 28}h20`, stroke: color, "stroke-width": 5, "stroke-linecap": "round"}, pic);
-      label(pic, PX + 46, 240 + i * 28, t(text), {fill: "#f8fafc"});
+      const x0 = at.x + (small ? 12 : 16), y0 = at.lead + i * at.step, long = small ? 12 : 20;
+      svg("path", {d: `M${x0} ${y0}h${long}`, stroke: "#cbd5e1", "stroke-width": 9, "stroke-linecap": "round"}, pic);
+      svg("path", {d: `M${x0} ${y0}h${long}`, stroke: color, "stroke-width": 5, "stroke-linecap": "round"}, pic);
+      label(pic, x0 + long + 10, y0 + (small ? 8 : 5), t(text), {class: "zsa-ge-svgpanel", fill: "#f8fafc"});
     });
     if (!stained) {
       const jack = (x, color) => svg("circle", {cx: x, cy: 300, r: 10, fill: color, stroke: "#0f172a", "stroke-width": 2}, pic);
       jack(PX + 70, "#111827"); jack(PX + 150, "#dc2626");
-      if (!gel.lost) label(pic, 250, 455, t("Purple and teal: loading dyes"), {"text-anchor": "middle", fill: "#fef3c7"});
+      if (!gel.lost) label(pic, small ? 380 : 250, 455, t("Purple and teal: loading dyes"), {"text-anchor": "middle", class: "zsa-ge-svgpanel", fill: "#fef3c7"});
     } else {
       caption(pic, PX + 110, 330, t("Stained gel on a blue light"), {class: "zsa-ge-svgsmall", fill: "#0f172a"}, 16);
     }
@@ -463,8 +478,8 @@
     toggles(box, "wells", t("Wells at the"), [["neg", t("Black (−) electrode")], ["pos", t("Red (+) electrode")]], gel.wells, (v, k) => setGel("wells", v, k), locked);
     toggles(box, "time", t("Run time"), model.TIMES.map(n => [n, t("{n} min", {n})]), gel.time, (v, k) => setGel("time", v, k), locked);
     const row = el("div", {class: "zsa-ge-row"}, box);
-    button(running ? t("Running") : t("Run the gel"), "bolt", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "run", disabled: gel.state !== "loaded" || busy() ? true : null}, row, startRun);
-    button(t("Stain the gel"), "stain", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "stain", disabled: gel.state !== "ran" || busy() ? true : null}, row, startStain);
+    runButton(running ? t("Running") : t("Run the gel"), "bolt", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "run", disabled: gel.state !== "loaded" || busy() ? true : null}, row, startRun);
+    runButton(t("Stain the gel"), "stain", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "stain", disabled: gel.state !== "ran" || busy() ? true : null}, row, startStain);
     button(t("Pour a new gel"), "refresh", {class: "zsa-btn zsa-ge-preset", "data-zsa-key": "pour", disabled: gel.state === "loaded" || busy() ? true : null}, row, pour);
   }
   function gelReadouts(parent) {
@@ -479,7 +494,7 @@
       : t("The wells are at the red (+) electrode.") + " " + t("Run time: {n} minutes.", {n: gel.time});
   }
   function gelTable(parent) {
-    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "aria-labelledby": "zsa-ge-cap-gel"}, parent);
+    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table:gel", "aria-labelledby": "zsa-ge-cap-gel"}, parent);
     const table = el("table", {class: "zsa-ge-table"}, wrap);
     el("caption", {id: "zsa-ge-cap-gel"}, table, t("Your gel: distance each sample moved from its well"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -561,11 +576,11 @@
   function curveControls(parent) {
     const box = el("div", {class: "zsa-ge-controls"}, parent);
     const row = el("div", {class: "zsa-ge-row"}, box);
-    button(measuring ? t("Measuring") : measured ? t("Measured") : t("Measure the bands"), "ruler", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "measure",
+    runButton(measuring ? t("Measuring") : measured ? t("Measured") : t("Measure the bands"), "ruler", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "measure",
       disabled: measured || busy() ? true : null}, row, startMeasure);
   }
   function curveTable(parent) {
-    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "aria-labelledby": "zsa-ge-cap-curve"}, parent);
+    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table:curve", "aria-labelledby": "zsa-ge-cap-curve"}, parent);
     const table = el("table", {class: "zsa-ge-table"}, wrap);
     el("caption", {id: "zsa-ge-cap-curve"}, table, t("Standard curve data: 45 minutes at 100 V"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -708,11 +723,11 @@
   function plasmidControls(parent) {
     const box = el("div", {class: "zsa-ge-controls"}, parent);
     const row = el("div", {class: "zsa-ge-row"}, box);
-    button(going ? t("Running") : digested ? t("Ran") : t("Digest and run the gel"), "cut", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "go",
+    runButton(going ? t("Running") : digested ? t("Ran") : t("Digest and run the gel"), "cut", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "go",
       disabled: digested || busy() ? true : null}, row, () => startGoing(3));
   }
   function plasmidTable(parent) {
-    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "aria-labelledby": "zsa-ge-cap-plasmid"}, parent);
+    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table:plasmid", "aria-labelledby": "zsa-ge-cap-plasmid"}, parent);
     const table = el("table", {class: "zsa-ge-table"}, wrap);
     el("caption", {id: "zsa-ge-cap-plasmid"}, table, t("Plasmid X digests: bands and sizes from the standard curve"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -774,11 +789,11 @@
       guides = v; drawBench(k); announce(v ? t("Guide lines run across the gel from the evidence's bands.") : t("Guide lines are off."));
     }, !printed || busy());
     const row = el("div", {class: "zsa-ge-row"}, box);
-    button(going ? t("Running") : printed ? t("Ran") : t("Run the gel"), "bolt", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "go",
+    runButton(going ? t("Running") : printed ? t("Ran") : t("Run the gel"), "bolt", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "go",
       disabled: printed || busy() ? true : null}, row, () => startGoing(4));
   }
   function printTable(parent) {
-    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "aria-labelledby": "zsa-ge-cap-print"}, parent);
+    const wrap = el("div", {class: "zsa-ge-tablewrap", tabindex: "0", role: "region", "data-zsa-key": "table:print", "aria-labelledby": "zsa-ge-cap-print"}, parent);
     const table = el("table", {class: "zsa-ge-table"}, wrap);
     el("caption", {id: "zsa-ge-cap-print"}, table, t("DNA fingerprint: band sizes from the standard curve (bp)"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -1163,6 +1178,7 @@
     if (going) { if (going.which === 3) digested = true; else printed = true; going = null; }
   }
   function render() { drawBar(); drawTrack(); drawBench(); drawTask(); }
+  phone.addEventListener("change", () => drawBench());
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);

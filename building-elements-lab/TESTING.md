@@ -1,6 +1,8 @@
 # Building Elements Lab: testing
 
-Version: 2.0.0
+Version: 2.0.1
+
+Run the building-elements-lab cases in `tests/e2e/phone-focus.spec.js` in English and Spanish at 320, 360, 390 and 844 px. Use Add a proton in Challenges and Free build. Check the atom, tray and counts together, then check that the collection numbers are separate from the symbols.
 
 Run from the repository root: `node --test tests/unit/building-elements-lab.test.js tests/unit/building-elements-labcheck.test.js` and `npx playwright test tests/e2e/building-elements-lab.spec.js tests/e2e/building-elements-labcheck.spec.js`.
 

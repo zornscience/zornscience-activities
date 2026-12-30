@@ -4845,7 +4845,7 @@ Source check (December 22, 2026): a UNAM DGB thesis on tachometers (tacómetro, 
 | pull (of the string) | jalón | Style Kit glossary (jalón, v1.79) | |
 | turntable | tornamesa | Style Kit glossary. Differed: plato giratorio, plataforma giratoria (not used) | |
 
-## Chi-Square Genetics Lab (chi-square-genetics-lab 1.0.0)
+## Chi-Square Genetics Lab (chi-square-genetics-lab 1.0.1)
 
 Mexican Spanish, tú. All strings are in chi-square-genetics-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: chi cuadrada, grados de libertad, valor crítico, no se rechaza la hipótesis nula, cruza dihíbrida, cruza de prueba, genes ligados, frecuencia de recombinación, unidad de mapa, tipos parentales, descendientes, cámara lenta, banco de palabras, afirmación, evidencia y razonamiento, número de ensayo. The live Spanish lessons 5.3 and 5.4 of AP® Biology were read and their words come first: se distribuyen de forma independiente, entrecruzamiento, descendientes recombinantes, mapas de genes, progenitores, cuadro de Punnett, 9:3:3:1. Alas vestigiales and alas normales are the Fruit Fly Genetics Lab's words, and entrecruzamiento is also the Meiosis Lab's. Gene symbols (b, vg, cn, pr, R, Su) and alleles (b+, vg+) stay as written.
 
@@ -5055,7 +5055,7 @@ Source check (December 8, 2026): the live ZornScience lessons; a UNAM teaching p
 | Metal X (unknown metal) | Metal X | Same pattern as Desconocido A in the Gas Discharge Tube Lab; a label, not translated | |
 | ultraviolet, invisible | ultravioleta, invisible | Live lessons (luz ultravioleta) | |
 
-## Building Elements Lab (building-elements-lab 2.0.0)
+## Building Elements Lab (building-elements-lab 2.0.1)
 
 Mexican Spanish, tú. All strings are in building-elements-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: átomo, núcleo, protón, neutrón, electrón, número atómico, número de masa, isótopo, ion (no accent), gases nobles, nivel de energía, diagrama de llenado de orbitales, notación abreviada, notación de gas noble, configuración electrónica, orbital atómico, principio de Aufbau, estado fundamental, notación con guion (nitrógeno-14), metal de transición, número de ensayo. Element names match the Periodic Table activity (periodic-table/data.js). Configurations, symbols and numbers stay as written.
 
