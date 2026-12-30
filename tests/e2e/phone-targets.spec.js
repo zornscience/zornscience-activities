@@ -75,6 +75,29 @@ for (const [width, height] of [[320,640], [360,640], [390,844], [844,390]]) {
           }
         });
       }
+
+      test("equilibrium-thermo-lab whole cards respond and show keyboard focus", async ({page}) => {
+        await open(page, "equilibrium-thermo-lab", lang);
+        const links = page.locator("li h2 a");
+        await expect(links).toHaveCount(2);
+        await page.locator("header a").last().focus();
+        for (const link of await links.all()) {
+          await page.keyboard.press("Tab");
+          await expect(link).toBeFocused();
+          expect(await link.evaluate(a => {
+            const card = a.closest("li");
+            card.scrollIntoView({block:"center", behavior:"instant"});
+            const style = getComputedStyle(card);
+            const rect = card.getBoundingClientRect();
+            // The title link's pseudo-element covers the artwork and the open prompt.
+            const points = [rect.top + 36, rect.bottom - 36];
+            return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2 &&
+              rect.width >= 44 && rect.height >= 44 &&
+              points.every(y => document.elementFromPoint(rect.left + 40, y)?.closest("a") === a);
+          })).toBe(true);
+        }
+        await fits(page);
+      });
     });
   }
 }
