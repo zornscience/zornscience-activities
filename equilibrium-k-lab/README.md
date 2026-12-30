@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab
 
-Version: 1.2.5
+Version: 1.2.6
+
+On phones Run and Reset share the vessel and balance panel. The drag hint has its own line below the particle key.
 
 Version 1.2.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

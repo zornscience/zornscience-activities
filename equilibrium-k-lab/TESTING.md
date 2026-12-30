@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab testing
 
-Version: 1.2.5
+Version: 1.2.6
+
+Run `npx playwright test tests/e2e/phone-instruments.spec.js -g equilibrium-k-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Run the default mixture by touch and by keyboard. Check both instruments, the balance verdict, and all particle counts, including the one above the drag hint.
 
 ## Lab check (1.2.0)
 

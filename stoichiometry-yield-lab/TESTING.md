@@ -1,6 +1,8 @@
 # Stoichiometry Yield Lab: testing
 
-Version: 1.0.8
+Version: 1.0.9
+
+Run `npx playwright test tests/e2e/phone-instruments.spec.js -g stoichiometry-yield-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Weigh the copper(II) chloride. Check the balance against the table, then dissolve the sample by keyboard and check the next action.
 
 Run from the repository root: `node --test tests/unit/stoichiometry-yield-lab.test.js tests/unit/stoichiometry-yield-labcheck.test.js` and `npx playwright test tests/e2e/stoichiometry-yield-lab.spec.js tests/e2e/stoichiometry-yield-labcheck.spec.js`.
 

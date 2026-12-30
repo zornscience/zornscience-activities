@@ -51,7 +51,7 @@ function renderControls() {
 function lockConditions(locked) { $('volume-controls').disabled = locked || mode === 'temperature'; $('bath-controls').disabled = locked; }
 function reset() {
  runToken++; cancelAnimationFrame(frame); busy = false; elapsed = 0; paused = false; stage = 'stock'; actualTemp = 22;
- $('stopwatch').textContent = '0.00'; $('action').textContent = t('Measure KIO₃'); $('action').disabled = false;
+ $('stopwatch').textContent = '0.00'; $('action').textContent = t('Measure KIO₃'); $('action').removeAttribute('aria-disabled');
  $('phase').textContent = t('Ready to prepare'); $('pause').hidden = true; $('pause').textContent = t('Pause');
  $('clock-state').textContent = t('Not started'); $('a-temp').textContent = '22.0 °C'; $('a-volume').textContent = '0.0 mL'; $('mix-volume').textContent = '-';
  $('live-dot').className = 'live-dot'; $('beaker-label').textContent = t('SOLUTION A · empty');
@@ -63,13 +63,13 @@ function reset() {
 }
 // Preparation animations never advance the reaction clock. Token invalidates callbacks on reset/mode changes.
 function animate(duration, draw, complete) {
- const token = runToken; const start = performance.now(); busy = true; $('action').disabled = true;
+ const token = runToken; const start = performance.now(); busy = true; $('action').setAttribute('aria-disabled', 'true');
  function tick(now) {
   if (token !== runToken) return;
   // A frame's timestamp can be a little earlier than start, so p is clamped at 0 (a negative p drew negative heights).
   const p = Math.max(0, Math.min(1, (now - start) / duration)); draw(p);
   if (p < 1) frame = requestAnimationFrame(tick);
-  else { busy = false; $('action').disabled = false; complete(); }
+  else { busy = false; $('action').removeAttribute('aria-disabled'); complete(); if (document.activeElement === $('action')) showMeasurement(); }
  }
  frame = requestAnimationFrame(tick);
 }
@@ -105,7 +105,7 @@ function condition() {
 }
 function finish() {
  busy = false; stage = 'done'; elapsed = endTime; $('stopwatch').textContent = elapsed.toFixed(2); liquid(22.4, true);
- $('swirl').setAttribute('opacity', '0'); $('pause').hidden = true; $('action').disabled = false; $('action').textContent = t('Prepare another trial');
+ $('swirl').setAttribute('opacity', '0'); $('pause').hidden = true; $('action').removeAttribute('aria-disabled'); $('action').textContent = t('Prepare another trial');
  $('phase').textContent = t('Blue endpoint'); $('clock-state').textContent = t('Stopped'); $('live-dot').className = 'live-dot done'; $('beaker-label').textContent = t('IODINE-STARCH COMPLEX');
  const delta = elapsed - 20, miss = {delta: Math.abs(delta).toFixed(2)}, time = {time: elapsed.toFixed(2)};
  say(mode === 'challenge' ? (Math.abs(delta) <= 1 ? t('Challenge met! The clock turned blue near 20 s.') : (delta < 0 ? t('{delta} s early - adjust your next mixture.', miss) : t('{delta} s late - adjust your next mixture.', miss))) : t('The blue endpoint has appeared.'), mode === 'challenge' && Math.abs(delta) > 1 ? (delta > 0 ? t('Clock stopped at {time} s. Try more potassium iodate.', time) : t('Clock stopped at {time} s. Try less potassium iodate.', time)) : t('Clock stopped at {time} s. Iodine now persists and forms a dark blue complex with starch.', time));
@@ -145,13 +145,30 @@ function mix() {
  }, () => {
   $('pour-stream').setAttribute('opacity', '0'); $('b-beaker').removeAttribute('transform'); $('b-liquid').setAttribute('opacity', '0');
   liquid(22.4); temperature(mixedTemp); $('mix-volume').textContent = '22.4 mL'; $('beaker-label').textContent = t('REACTION MIXTURE · 22.4 mL');
-  stage = 'running'; busy = true; $('action').disabled = true; $('action').textContent = t('Reaction in progress'); $('pause').hidden = false; $('swirl').setAttribute('opacity', '.65');
+  stage = 'running'; busy = true; $('action').setAttribute('aria-disabled', 'true'); $('action').textContent = t('Reaction in progress'); $('pause').hidden = false; $('swirl').setAttribute('opacity', '.65');
   $('phase').textContent = t('Reaction running');
   say(t('Watch closely for the blue endpoint.'), t('The mixture is clear. Initial mixed temperature: {temp} °C.', {temp: mixedTemp.toFixed(1)}));
   last = performance.now(); frame = requestAnimationFrame(tick);
  });
 }
-$('action').addEventListener('click', () => { if (busy) return; if (stage === 'stock') measure(false); else if (stage === 'water') measure(true); else if (stage === 'condition') condition(); else if (stage === 'mix') mix(); else reset(); });
+// Keep the same buttons and drag target when changing orientation.
+const phone = matchMedia('screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)');
+function placeActions() {
+ const anchor = document.querySelector(phone.matches ? '.clock .scene' : '.clock .challenge-note');
+ anchor.after($('action'), $('reset'));
+}
+function showMeasurement() {
+ if (!phone.matches) return;
+ const bench = $('bench').getBoundingClientRect();
+ const action = $('action').getBoundingClientRect();
+ const top = Math.min(bench.top, action.top) - 8;
+ const bottom = Math.max(bench.bottom, $('status').getBoundingClientRect().bottom, $('a-volume').getBoundingClientRect().bottom) + 8;
+ if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) window.scrollBy({top, behavior:'instant'});
+}
+phone.addEventListener('change', placeActions);
+if (phone.matches) placeActions();
+$('action').addEventListener('focus', event => { if (event.target.matches(':focus-visible')) showMeasurement(); });
+$('action').addEventListener('click', () => { if (busy) return; showMeasurement(); if (stage === 'stock') measure(false); else if (stage === 'water') measure(true); else if (stage === 'condition') condition(); else if (stage === 'mix') mix(); else reset(); });
 $('reset').addEventListener('click', reset);
 $('stock').addEventListener('input', () => { stock = Number($('stock').value); renderControls(); });
 document.querySelectorAll('[data-volume]').forEach(b => b.addEventListener('click', () => { stock = Number(b.dataset.volume); renderControls(); }));

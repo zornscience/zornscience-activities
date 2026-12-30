@@ -1,4 +1,4 @@
-# Iodine Clock Lab · v1.2.0
+# Iodine Clock Lab · v1.2.6
 
 Self-contained simulation of the supplied U8.A1 Summative Lab Iodine Clock handout. Uses existing shared ZornScience branding, local font, logo, embed support, and a copy of the equilibrium lab's share behavior. No student data entry, storage, accounts, network requests or export. Only the Lab check (`?check=1`) has answer choices and issues a completion code, kept in memory on the page.
 
@@ -44,7 +44,9 @@ Use `?lang=es` or the shared EN / ES header links. English is the fallback, and 
 - 1.1.1: The Spanish instructions call the playback speed "ritmo de reproducción", matching the Physics labs, so velocidad keeps its rate meaning.
 - 1.1.0: Mexican Spanish with `?lang=es` and the shared EN / ES header links.
 
-Version: 1.2.5
+Version: 1.2.6
+
+On phones the preparation action sits beside the bench and its result. Keyboard focus stays on the action as it changes from measuring stock to adding water.
 
 Version 1.2.5: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 

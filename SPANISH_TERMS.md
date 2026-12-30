@@ -4198,7 +4198,7 @@ Shared Lab check labels word for word. Lab words: Mezclar reactivos, Mezclado, M
 
 tile = recuadro (el recuadro de Kc, el recuadro Presión, la etiqueta del recuadro); slider = el control deslizante Volumen / Temperatura; Home / End = la tecla Inicio (Home) / Fin (End); substance menu = el menú Agregar o quitar sustancia; rate panel = el panel de velocidades; Reverse / Forward = Inversa / Directa (the lab's own labels); la Kc, el Qc; bottom of Qc = el denominador de Qc. Titles: Agrega reactivo, Comprime el recipiente, Calienta la reacción, Equilibrio dinámico, Constante o cociente. No new science terms.
 
-### Iodine Clock Lab check (iodine-clock-lab 1.2.0)
+### Iodine Clock Lab check (iodine-clock-lab 1.2.6)
 
 status line = mensaje de estado; target (20.0 s) = meta; weight by volume = promedio ponderado por volumen; "{x} s early / late" choices = "Llegó {x} s antes / tarde" (the lab's own status line). No new science terms.
 
@@ -4210,7 +4210,7 @@ Shared Lab check labels word for word. pH readout = lectura de pH; formula unit 
 
 Shared Lab check labels word for word. Lab words: tramo (segment), q total, Calculadora de tramos, calor de fusión, condensación, Invertir / Multiplicador, reacción objetivo, reacción neta, enlaces rotos / formados, ΔH medido, alrededores, liberó / absorbió energía, joules. No new science terms.
 
-### Equilibrium Constant Lab check (equilibrium-k-lab 1.2.0)
+### Equilibrium Constant Lab check (equilibrium-k-lab 1.2.6)
 
 Shared Lab check labels word for word. Controls and readouts follow the lab (Perturbación de la mezcla, Especie, Agregar 0.050 M, Iniciar, Tabla de datos, Calentar +25 K, línea Equilibrio). Wording: readout = lectura; top of Q = numerador de Q; multiplier = factor; ratio = razón; takes in heat = absorbe calor. No new science terms.
 
@@ -4534,7 +4534,7 @@ Source check (December 3, 2026): the live Spanish lesson Propiedades debidas a l
 | cooled the probe the most / the least | enfrió más el sensor / lo enfrió menos | Plain wording | |
 | Like dissolves like (Lab check title) | Lo semejante disuelve a lo semejante | Glossary form | |
 | Lab check (LPLC) | Comprobación del laboratorio (same label as the other Lab checks) | Shared Lab check labels word for word | |
-## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.8)
+## Stoichiometry Yield Lab (stoichiometry-yield-lab 1.0.9)
 
 Mexican Spanish, tú. All strings are in stoichiometry-yield-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: reactivo limitante, reactivo en exceso, rendimiento teórico, rendimiento real, rendimiento porcentual, secado hasta masa constante, balanza, tarar, navecilla de pesaje, piseta, papel filtro, vaso de precipitados, relación molar, masa molar, ensayo. Lesson wording from the live Spanish lesson Reactivo limitante y en exceso (sobrante, se acaba primero, convierte a moles). Colors as in the other labs: verde azulado, café rojizo, incolora. The new terms below are in the Style Kit glossary too.
 
@@ -5171,7 +5171,7 @@ Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis
 | setting (current and time) | ajuste | Plain wording | limited check |
 | Same; Different (table column) | Igual; Diferente | Igual as in other labs | |
 
-## Cosmology Model (cosmology-model 1.0.0)
+## Cosmology Model (cosmology-model 1.0.1)
 
 Mexican Spanish, tú. All strings are in cosmology-model/copy.js; the header and share strings match the other tools word for word. Style Kit glossary terms used as listed (section 6, Research page, v1.148): factor de escala, constante cosmológica, energía oscura, tamaño de paso; Runge-Kutta and Big Bang stay in English form there, and Big Crunch follows them. In Spanish, "billion" is mil millones (a Spanish billón is a million million), so every age reads "mil millones de años" with a decimal point.
 

@@ -56,3 +56,16 @@
 .zsa-cm-check label {font-weight:600; color:var(--zsa-navy);}
 .zsa-cm-equation {font-size:1.1rem; font-weight:600; color:var(--zsa-navy); background:var(--zsa-sky); border:1px solid var(--zsa-border); border-radius:var(--zsa-radius); padding:10px 14px; overflow-wrap:anywhere;}
 @media (max-width:480px) {.zsa-cm-table, .zsa-cm-details {padding:0 12px;}}
+
+@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+ .zsa-cm-presetrow {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .zsa-cm .zsa-cm-preset {min-height:44px;padding:6px 8px;font-size:14px;line-height:1.35;}
+ .zsa-cm #zsa-cm-preset-note {font-size:15px;line-height:1.4;}
+}
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+ #zsa-cm-run {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start;}
+ #zsa-cm-run > * {grid-column:1/-1;}
+ #zsa-cm-run .zsa-cm-presets {grid-column:1;}
+ #zsa-cm-run .zsa-cm-plotbox {grid-column:2;}
+ .zsa-cm-plotbox canvas {aspect-ratio:20/17;max-width:420px;}
+}
