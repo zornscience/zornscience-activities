@@ -81,7 +81,7 @@
     var w = Math.max(260, el("chart").clientWidth || 300), sideways = innerWidth > 600, wide = w >= 400;
     function longest(axis) {return Math.max.apply(null,axis.ticks.map(function (n) {return model.tickFormat(n,axis.step).length*7.3;}));}
     var yWide = Math.min(longest(ya), w*.3), xWide = Math.min(longest(xa), w*.4);
-    var shape = {w:w, h:sideways ? 240 : Math.min(Math.round(w*.9), 360), left:Math.round(34+yWide), top:fitShown&&!wide ? 48 : 30, wide:wide, yWide:yWide, xWide:xWide};
+    var shape = {w:w, h:sideways ? 240 : Math.min(Math.round(w*.9), 360), left:Math.round(34+yWide), top:fitShown&&!wide ? 52 : 30, wide:wide, yWide:yWide, xWide:xWide};
     shape.reminder = points.length>0 && (!value("xname") || !value("yname"));
     shape.width = w-shape.left-Math.max(14,Math.round(xWide/2)+4);
     shape.height = shape.h-shape.top-(shape.reminder&&!wide ? 78 : 62);
@@ -152,9 +152,10 @@
       var navy={"text-anchor":"middle","font-size":14,fill:"#0b2a5b"},middle=top+height/2,below=top+height+40;
       fit(left+width/2,below,xLabel,Math.min(width+20,2*(shape.w-left-width/2)-8),navy);
       fit(15,middle,yLabel,height+(shape.top-6),Object.assign({transform:"rotate(-90 15 "+middle+")"},navy));
-      svg.appendChild(node("circle",{cx:left+4,cy:14,r:4,fill:"#1d4ed8"}));fit(left+14,18.5,say("Measurements"),120);
+      var key=shape.wide ? left : 12;
+      svg.appendChild(node("circle",{cx:key+11,cy:14,r:4,fill:"#1d4ed8"}));fit(key+28,18.5,say("Measurements"),120);
       if (fitShown) {
-        var at=shape.wide ? left+124 : 12, row=shape.wide ? 14 : 33;
+        var at=shape.wide ? key+140 : key, row=shape.wide ? 14 : 33;
         line(at,row,at+22,row,{stroke:"#bf5b16","stroke-width":2,"stroke-dasharray":"6 4"});
         fit(at+28,row+4.5,equation()+"; R² = "+(result.r2===null?say("undefined"):model.format(result.r2)),shape.w-at-34);
       }
