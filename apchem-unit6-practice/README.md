@@ -1,6 +1,6 @@
 # AP Chemistry Unit 6 Practice
 
-Version: 1.2.1
+Version: 1.2.2
 
 Version 1.0.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -59,4 +59,4 @@ Uses the exact supplied topic titles and AP glossary terms, including sistema, a
 
 ## Question wording fixes, December 31, 2026
 
-Questions 6.1-5, 6.1-6, 6.3-6, 6.4-6, 6.5-5, 6.5-6 and 6.6-5 name the unit of the answer (J or kJ). The checker does not convert units, so a right answer in the other unit was marked wrong. Question 6.1-5 gives 850. J, and its worked solution writes the result as +8.50 × 10² J, because "+850. J" was cut into two steps. No keyed answer changed.
+In version 1.2.2. Questions 6.1-5, 6.1-6, 6.3-6, 6.4-6, 6.5-5, 6.5-6 and 6.6-5 name the unit of the answer (J or kJ). The checker does not convert units, so a right answer in the other unit was marked wrong. Question 6.1-5 gives 850. J, and its worked solution writes the result as +8.50 × 10² J, because "+850. J" was cut into two steps. No keyed answer changed.

@@ -1,6 +1,6 @@
 # AP Chemistry Unit 9 Practice
 
-Version: 1.2.2
+Version: 1.2.3
 
 Version 1.2.2: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
@@ -66,4 +66,4 @@ ZornScience. CC BY-NC-SA 4.0.
 
 ## Question wording fixes, December 31, 2026
 
-The worked solutions of 9.3-4 and 9.11-1 write 100. J/(mol·K), 600. C and 300. s as powers of ten, because "Show the steps" cut the line after "100." and "600." No keyed answer changed.
+In version 1.2.3. The worked solutions of 9.3-4 and 9.11-1 write 100. J/(mol·K), 600. C and 300. s as powers of ten, because "Show the steps" cut the line after "100." and "600." No keyed answer changed.

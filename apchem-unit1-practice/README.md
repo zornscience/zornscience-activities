@@ -1,6 +1,6 @@
 # AP Chemistry Unit 1 Practice
 
-Version: 1.2.3
+Version: 1.2.4
 
 Version 1.2.3: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
@@ -63,4 +63,4 @@ ZornScience. CC BY-NC-SA 4.0.
 
 ## Question wording fixes, December 31, 2026
 
-Question 1.1-3 names the unit to choose (atoms), because the unit list also has "count" and that choice was marked wrong. No keyed answer changed.
+In version 1.2.4. Question 1.1-3 names the unit to choose (atoms), because the unit list also has "count" and that choice was marked wrong. No keyed answer changed.

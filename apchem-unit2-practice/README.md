@@ -1,6 +1,6 @@
 # AP Chemistry Unit 2 Practice
 
-Version: 1.2.1
+Version: 1.2.2
 
 Version 1.2.1: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
@@ -61,4 +61,4 @@ ZornScience. CC BY-NC-SA 4.0.
 
 ## Question wording fixes, December 31, 2026
 
-Questions 2.2-1 to 2.2-3 write the well depth as −350. kJ/mol. The questions ask for three significant figures, and a copied "350" got a significant figures note. No keyed answer changed.
+In version 1.2.2. Questions 2.2-1 to 2.2-3 write the well depth as −350. kJ/mol. The questions ask for three significant figures, and a copied "350" got a significant figures note. No keyed answer changed.

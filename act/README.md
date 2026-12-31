@@ -1,5 +1,5 @@
 # ACT Practice
-Version: 1.12.3
+Version: 1.12.4
 
 Version 1.12.3 changes one line under the lead: scores are saved only with a practice code and PIN, "and ZornScience never asks for your name." It said they "are never linked to your name," but a teacher can keep a list of which student has which code. No question, answer or score changed.
 
@@ -337,4 +337,4 @@ Each question in the answer review has a Show with passage button (Show question
 
 ## Reading passage corrections, December 31, 2026
 
-The 1938 Fair Labor Standards Act required "many employers" to pay overtime, not "most" (the U.S. Department of Labor says it covered about one-fifth of the labor force), and the answer to that question says "many workers" to match. Human eyes have three types of cone cells, "the cells that sense color," not three types of light-sensitive cell, since they also have rods. No answer key changed.
+In version 1.12.4. The 1938 Fair Labor Standards Act required "many employers" to pay overtime, not "most" (the U.S. Department of Labor says it covered about one-fifth of the labor force), and the answer to that question says "many workers" to match. Human eyes have three types of cone cells, "the cells that sense color," not three types of light-sensitive cell, since they also have rods. No answer key changed.

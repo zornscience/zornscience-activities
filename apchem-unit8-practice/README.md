@@ -1,6 +1,6 @@
 # AP Chemistry Unit 8 Practice
 
-Version: 1.2.2
+Version: 1.2.3
 
 Version 1.2.2: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
@@ -64,4 +64,4 @@ ZornScience. CC BY-NC-SA 4.0.
 
 ## Question wording fixes, December 31, 2026
 
-Spanish only: the worked solutions of 8.1-5 and 8.6-6 say "La respuesta no lleva unidades." in place of "Usa sin unidades." No keyed answer changed.
+In version 1.2.3. Spanish only: the worked solutions of 8.1-5 and 8.6-6 say "La respuesta no lleva unidades." in place of "Usa sin unidades." No keyed answer changed.

@@ -1,6 +1,6 @@
 # AP Chemistry Unit 3 Practice
 
-Version: 1.3.2
+Version: 1.3.3
 
 Version 1.3.2: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
@@ -73,4 +73,4 @@ ZornScience. CC BY-NC-SA 4.0.
 
 ## Question wording fixes, December 31, 2026
 
-Questions 3.1-6, 3.4-2 and 3.5-5 name the unit of the answer (kJ, atm, J/mol). The checker does not convert units, so a right answer in another unit was marked wrong. Question 3.4-2 also gives R = 0.08206 L·atm/(mol·K), because 0.0821 rounds to 2.55 atm instead of 2.54 atm. No keyed answer changed.
+In version 1.3.3. Questions 3.1-6, 3.4-2 and 3.5-5 name the unit of the answer (kJ, atm, J/mol). The checker does not convert units, so a right answer in another unit was marked wrong. Question 3.4-2 also gives R = 0.08206 L·atm/(mol·K), because 0.0821 rounds to 2.55 atm instead of 2.54 atm. No keyed answer changed.
