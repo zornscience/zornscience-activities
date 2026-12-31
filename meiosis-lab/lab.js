@@ -327,7 +327,7 @@
     model.STAGES.forEach((stage, k) => {
       const x = 80 + k * 160, now = k === i && fresh;
       if (k > 0) line(pic, "M" + (x - 90) + " 138h20m-8 -8l8 8-8 8", k > i ? "#5d7a92" : "#96fdd7", 4);
-      const name = wrap(t(STAGES[stage]), 13);
+      const name = wrap(t(STAGES[stage]).replace(/ (II?)$/, "\u00a0$1"), 13);
       name.forEach((words, m) => text(pic, x, 288 + m * 21, "zsa-ms-svgsmall", words, "middle"));
       if (k > i) {
         rect(pic, x - 56, 82, 112, 112, 22, "#bfe6ff", {"fill-opacity": .07, stroke: "#8fb0c8", "stroke-width": 2.5, "stroke-dasharray": "7 6"});
@@ -335,8 +335,8 @@
         return;
       }
       const r = result(n, k), o = {fresh: now};
-      if (k === 0) cell(pic, x, 138, 68, both(false), o);
-      else if (k === 1) cell(pic, x, 138, 68, both(true), o);
+      if (k === 0) cell(pic, x, 138, 62, both(false), o);
+      else if (k === 1) cell(pic, x, 138, 62, both(true), o);
       else if (k === 2) [true, false].forEach((first, m) => cell(pic, x, 78 + m * 124, 55, half(first, true), o));
       else [true, false].forEach((first, m) => [0, 1].forEach(c => cell(pic, x, 38 + (m * 2 + c) * 67, 30, half(first, false), o)));
       text(pic, x, 344, "zsa-ms-svglabel", r.chromosomes === 1 ? t("1 chromosome") : t("{c} chromosomes", {c: r.chromosomes}), "middle");
@@ -386,7 +386,7 @@
     if (i < 0) return t("A chromosome pair: not run yet.");
     return t("A chromosome pair, {trial}.", {trial: low(rowName(n, i))}) + " " + resultText(n, result(n, i)) + ".";
   }
-  const SQUARE = 8, LEFT = 18, GENE_A = 5;
+  const SQUARE = 7.8, LEFT = 18, GENE_A = 5;
   const sx = square => LEFT + square * SQUARE;
   function drawCross(parent, n) {
     const i = done[n] - 1, r = i >= 0 ? result(n, i) : null, pic = scene(parent, crossTitle(n, i));
