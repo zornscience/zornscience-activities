@@ -220,7 +220,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-item--done {background:#f3f7f5; padding:8px 12px 2px 18px; animation:zsa-tsp-pop .35s ease-out;}
 .zsa-tsp-item--done h4 {font-size:17px;}
 .zsa-tsp .zsa-tsp-donemark {display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-height:44px; font-size:15px; font-weight:650; color:#166534;}
-.zsa-tsp-donemark .zsa-tsp-link {margin-left:auto;}
+.zsa-tsp-donemark .zsa-tsp-link {margin-left:auto; min-width:44px; text-align:right;}
 .zsa-tsp-dayfoot {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; margin-top:12px;}
 .zsa-tsp-stepper {display:flex; align-items:center; gap:8px; font-size:16px;}
 .zsa-tsp-stepper strong {min-width:58px; text-align:center; font-variant-numeric:tabular-nums;}

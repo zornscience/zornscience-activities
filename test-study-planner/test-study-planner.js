@@ -186,7 +186,7 @@
       input.addEventListener("change", function () {
         draft.course = course.id; draft.topics = wholeUnit(course.units[0].id); draft.log = [];
         if (draft.exam) { draft.test = now + 10; draft.exam = false; }
-        renderSetup(); redraw(); box.querySelector("input:checked").focus();
+        renderSetup(); redraw(); $("courses").querySelector("input:checked").focus();
       });
       label.append(input, node("span", "", courseName(course)));
       box.appendChild(label);
