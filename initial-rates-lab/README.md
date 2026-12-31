@@ -1,6 +1,8 @@
 # Initial Rates Lab
 
-Version: 1.1.5
+Version: 1.1.6
+
+Version 1.1.6 makes the Instructions and Share windows readable: their text was light on white and is dark on white again. Look only; the model and questions are unchanged.
 
 The flask scrolls with the page while keyboard focus is visible. It stays available as a drop target during a drag.
 

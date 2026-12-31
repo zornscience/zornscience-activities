@@ -1,0 +1,37 @@
+# Two cancer drugs
+Researchers grew cancer cells with no drug, with Drug X, or with Drug Y for 24 hours. Then they measured the amount of DNA in each cell. A cell in G_{1} has 1 unit of DNA. The table shows the percent of cells with each amount of DNA.
+@table
+Treatment ;; 1 unit of DNA (%) ;; Between 1 and 2 units (%) ;; 2 units of DNA (%)
+No drug ;; 60 ;; 25 ;; 15
+Drug X ;; 12 ;; 8 ;; 80
+Drug Y ;; 90 ;; 5 ;; 5
+@end
+--- A
+<b>Identify</b> the phase of the cell cycle of a cell that has between 1 and 2 units of DNA.
++1 know | S phase
+~y S phase, because the DNA is only partly copied
+~n Interphase, because the DNA is being copied
+~w Interphase has three phases: G_{1}, S, and G_{2}. DNA is copied in S phase, so name that one.
+= The cell is in S phase, because its DNA is partly copied.
+--- B
+<b>Describe</b> the effect of Drug X on the percent of cells with 2 units of DNA.
++1 data | Saying that Drug X increases the percent (from 15% to 80%)
+~y Drug X raises the percent of these cells from 15% to 80%.
+~n 80% of the cells have 2 units of DNA with Drug X.
+~w An effect is a comparison. Say that the percent goes up from 15% with no drug.
+= Drug X increases the percent of cells with 2 units of DNA from 15% to 80%.
+--- C
+A researcher claims that Drug Y stops the cell cycle before S phase. <b>Use the data to support</b> the claim.
++1 data | Using the data to show that most cells have 1 unit of DNA (90% compared with 60%), and few cells are copying or have copied their DNA (5% and 5%)
+~y With Drug Y, 90% of the cells still have 1 unit of DNA, but only 60% do with no drug. Only 5% are copying their DNA, and only 5% have finished.
+~n Drug Y stops the cells, so they can't get to S phase and copy their DNA.
+~w This repeats the claim. Use numbers from the table: 90% against 60%, and 5% in S phase.
+= With Drug Y, 90% of the cells have 1 unit of DNA, compared with 60% with no drug. Only 5% are copying their DNA and only 5% have finished, so most cells stop in G_{1}.
+--- D
+<b>Explain</b> how a drug that prevents spindle fibers from forming could cause the results for Drug X.
++1 why | Explaining that the DNA is copied, but without spindle fibers the sister chromatids cannot be separated, so the cell stops in mitosis (at the M checkpoint) with 2 units of DNA
+~y The DNA gets copied, but with no spindle fibers the sister chromatids can't be pulled apart. The cell is stuck in mitosis with 2 units of DNA.
+~n Without spindle fibers the cell can't copy its DNA.
+~w Spindle fibers do not copy DNA. They separate sister chromatids, after the DNA is already copied.
+= The cells copy their DNA and enter mitosis. Without spindle fibers, the chromosomes cannot line up and the sister chromatids cannot separate. The cells stop at the M checkpoint, so they still have 2 units of DNA.
+! Cells in G_{2} and cells in early mitosis both have 2 units of DNA. This measurement cannot tell them apart.

@@ -1,5 +1,7 @@
 # Beer's Law Spectrophotometer Lab
-Version: 1.2.5
+Version: 1.2.6
+
+Version 1.2.6 makes the Instructions and Share windows readable: their text was light on white and is dark on white again. Look only; the model and questions are unchanged.
 
 Version 1.2.5 gives the In the cuvette reading more room on upright phones, so in Spanish a pale or deep unknown no longer pushes the last line of the message below a short screen.
 

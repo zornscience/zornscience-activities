@@ -1,6 +1,8 @@
 # Solutions Lab
 
-Version: 1.2.6
+Version: 1.2.7
+
+Version 1.2.7 makes the Instructions and Share windows readable: their text was light on white and is dark on white again. Look only; the model and questions are unchanged.
 
 In forced colors both flasks show a dashed fill line and a solid meniscus. The existing solution color words appear once liquid is in the flask and clear on reset.
 

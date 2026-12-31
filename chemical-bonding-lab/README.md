@@ -1,6 +1,8 @@
 # Chemical Bonding Lab
 
-Version: 1.3.7
+Version: 1.3.8
+
+Version 1.3.8 makes the Instructions and Share windows readable: their text was light on white and is dark on white again. Look only; the model and questions are unchanged.
 
 On phones the inspection light slider has a 44 px touch target. The equipment caption can wrap above the drawing at a readable size.
 
