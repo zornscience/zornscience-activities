@@ -889,10 +889,11 @@
     [[60, 70, 16], [540, 300, 22], [90, 300, 11], [520, 90, 9], [40, 190, 8], [470, 340, 12]].forEach(([cx, cy, r]) => svg("circle", {cx, cy, r, fill: "#bfe6ff", "fill-opacity": .1}, scene));
     const enzyme = svg("path", {d: blob(NATIVE), fill: shade(scene, "zoom-enzyme", ["#d8ffe9", "#8fdcb2", "#3f9d70", "#1f6f4a"], "ball"), stroke: "#c9ffe2", "stroke-width": 3}, scene);
     svg("text", {x: ZOOM.cx, y: ZOOM.cy + 30, "text-anchor": "middle", "font-size": 27, "font-weight": 750, class: "zsa-ez-ink"}, scene, t("zoom-enzyme"));
+    const layer = svg("g", {}, scene);
     const siteLabel = svg("g", {}, scene);
     svg("path", {d: "M396 70L330 108", stroke: "#d9e6f0", "stroke-width": 2.5}, siteLabel);
-    svg("text", {x: 400, y: 64, "font-size": 24, "font-weight": 650}, siteLabel, t("zoom-active-site"));
-    const layer = svg("g", {}, scene);
+    svg("rect", {x: 392, y: 38, width: 176, height: 36, rx: 10, fill: "#0f2c42", "fill-opacity": .88}, siteLabel);
+    svg("text", {x: 480, y: 64, "text-anchor": "middle", "font-size": 24, "font-weight": 650}, siteLabel, t("zoom-active-site"));
     const status = svg("text", {x: 16, y: 368, "font-size": 24, "font-weight": 650}, scene, "");
     const rng = model.random(session.seed ^ 0x5bd1e995);
     zoom = {scene, enzyme, siteLabel, layer, status, rng, morph: zoomInfo[state.zoom].denatured, items: [], count: 0, last: 0, frame: 0, spawn: 0};
