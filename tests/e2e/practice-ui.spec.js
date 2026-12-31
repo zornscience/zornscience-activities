@@ -188,6 +188,9 @@ for (const slug of ["qs-percents-practice", "qs-rearranging-equations-practice",
       await noOverflow(pg); await targets(pg); await audit(pg);
       // From the results heading, Tab reaches Practice my misses, then New numbers or Try again, then Choose.
       await el("results-title").focus();
+      // A set with next steps puts each lesson link in the Tab order, above the buttons as on the screen.
+      const lessons = el("breakdown").locator(".zsa-practice-next a");
+      for (let i = 0, n = await lessons.count(); i < n; i++) { await pg.keyboard.press("Tab"); await expect(lessons.nth(i)).toBeFocused(); }
       await pg.keyboard.press("Tab");
       await expect(el("misses")).toBeFocused(); await expect(el("misses")).toHaveText(w.misses);
       await pg.keyboard.press("Tab"); await expect(el("retry")).toBeFocused(); await expect(el("retry")).toHaveText(a.generated ? w.newNumbers : w.tryAgain);
