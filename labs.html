@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Labs</title><style>body{margin:14px;background:#0f2540;font:700 20px Inter,system-ui,sans-serif;color:#fff}#f{display:flex;gap:18px;align-items:flex-start}iframe{border:0;background:#fff;display:block}.b{overflow:hidden;border-radius:10px}h2{font:inherit;margin:0 0 8px}</style><div id="f"></div><script>
+// ?v=label:lab:lang:WxH:clicks:scrollSelector,...&zoom=1
+const P=new URLSearchParams(location.search),z=+(P.get("zoom")||1),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function one(v){const[label,lab,lang,size,clicks,top]=v.split(":"),[W,H]=size.split("x").map(Number),col=document.createElement("div"),h=document.createElement("h2"),box=document.createElement("div"),f=document.createElement("iframe");
+ h.textContent=label;box.className="b";box.style.width=W*z+"px";box.style.height=H*z+"px";f.width=W;f.height=H;f.style.transform="scale("+z+")";f.style.transformOrigin="0 0";box.append(f);col.append(h,box);document.getElementById("f").append(col);
+ await new Promise(r=>{f.onload=r;f.src=lab+"/index.html?still=1&lang="+lang});await sleep(700);const d=f.contentDocument,w=f.contentWindow;d.styleSheets[0].insertRule("html{scrollbar-width:none}",0);
+ for(const c of clicks.split("|").filter(Boolean)){d.querySelector(c).click();await sleep(150)}await sleep(500);w.scrollTo(0,d.querySelector(top).getBoundingClientRect().top+w.scrollY-10)}
+P.get("v").split(",").forEach(one);
+</script>
