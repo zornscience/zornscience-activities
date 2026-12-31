@@ -1,5 +1,6 @@
 /* Photoelectric Effect Lab. Classes are zsa-pe-. Load after zsa-base.css and zsa-lab-a11y.css.
-   A lab bench holds a lamp, a vacuum phototube with a metal plate, an electron counter and a speed bar. What the
+   A large drawing holds a lamp, a vacuum phototube with a metal plate and an electron counter, with the readouts, a
+   speed bar and the lamp's controls beside or under it. What the
    drawing shows is also told in words (the drawing's title and the readouts), the tables repeat every trial, and
    feedback has a check mark or a circle arrow and words, so nothing relies on color or the picture alone. Text contrast
    is at least 4.5:1 (checked by axe in the tests). */
@@ -42,22 +43,52 @@ body:has(.zsa-pe) {background:#eef2f5;}
 .zsa-pe-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
 .zsa-pe-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--pe-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-pe-trackdone .zsa-pe-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:640px) { .zsa-pe-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-pe-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-pe-tracknum {flex-basis:24px; height:24px;} }
+/* On phones the four parts take one row: the open part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-pe-track {display:flex;}
+  .zsa-pe-track > li {flex:0 0 46px;}
+  .zsa-pe-track > li:has([aria-current]) {flex:1 1 0;}
+  .zsa-pe-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:15px; overflow-wrap:anywhere;}
+  .zsa-pe-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
+  .zsa-pe-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-pe-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-pe-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+/* Layout. Phones: the drawing, the readouts and controls, the task, then the tables (moved by the script). From 601 px
+   the drawing is on the left and stays on the screen beside the controls and the task. From 980 px the controls and the
+   tables sit under the drawing, with the task on the right. */
+.zsa-pe-layout {display:flex; flex-direction:column; gap:12px;}
+.zsa-pe-bench {display:contents;}
+@media (max-width:600px) {
+  .zsa-pe-layout--live .zsa-pe-scenebox {position:sticky; top:0; z-index:3;}
+  html:has(.zsa-pe-layout--live) {scroll-padding-top:36vh;}
+}
+@media (min-width:601px) {
+  .zsa-pe-layout {display:grid; align-items:start; gap:14px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto 1fr auto;}
+  .zsa-pe-scenebox {grid-column:1; grid-row:1 / 3; position:sticky; top:8px;}
+  .zsa-pe-panel {grid-column:2; grid-row:1;}
+  .zsa-pe-taskcard {grid-column:2; grid-row:2;}
+  .zsa-pe-tables {grid-column:1 / -1; grid-row:3;}
+}
+@media (min-width:980px) {
+  .zsa-pe-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto auto 1fr;}
+  .zsa-pe-scenebox {grid-row:1; position:static;}
+  .zsa-pe-panel {grid-column:1; grid-row:2;}
+  .zsa-pe-taskcard {grid-row:1 / 4;}
+  .zsa-pe-tables {grid-column:1;}
+}
 
 /* The bench */
-.zsa-pe-bench {min-width:0; background:var(--pe-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--pe-ink);}
-.zsa-pe .zsa-pe-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-pe-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--pe-line); border-radius:14px; padding:8px;}
-.zsa-pe-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-pe-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
+.zsa-pe-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-pe .zsa-pe-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
+.zsa-pe-benchtitle span {font-weight:700; color:white;}
+.zsa-pe-scene {display:block; width:100%; height:auto; max-height:56vh; background:#14233a;}
+.zsa-pe-panel {min-width:0; background:white; border:1px solid var(--pe-line); border-radius:16px; padding:10px 14px 12px; box-shadow:0 6px 18px #0f25400f;}
+.zsa-pe-tables {display:grid; gap:12px; min-width:0; grid-template-columns:minmax(0,1fr);}
+.zsa-pe .zsa-pe-resultstitle {font-size:20px; margin:0;}
 
 /* Tables */
-.zsa-pe-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--pe-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-pe-tablewrap {overflow-x:auto; margin:0; max-width:100%; background:white; border:1px solid var(--pe-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-pe-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
 .zsa-pe-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--pe-ink);}
 .zsa-pe-table th, .zsa-pe-table td {padding:6px 8px; border-top:1px solid var(--pe-line); text-align:left; vertical-align:middle;}
@@ -67,7 +98,7 @@ body:has(.zsa-pe) {background:#eef2f5;}
 .zsa-pe-table thead th {background:#f1f5f9; color:var(--pe-ink); font-size:14px;}
 
 /* Task card */
-.zsa-pe-taskcard {background:white; border:1px solid var(--pe-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-pe-taskcard {background:white; border:1px solid var(--pe-line); border-radius:16px; padding:12px 18px 16px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
 .zsa-pe-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-pe-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--pe-line); border-radius:12px;}
 .zsa-pe-choices legend {font-weight:650; color:var(--pe-ink); padding:0 4px;}
@@ -111,25 +142,52 @@ body:has(.zsa-pe) {background:#eef2f5;}
 .zsa-pe-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--pe-ink);}
 @media (max-width:480px) {
   .zsa-pe {padding-left:10px; padding-right:10px;}
-  .zsa-pe-bench {padding:10px;}
   .zsa-pe-taskcard {padding:12px;}
   .zsa-pe-table th, .zsa-pe-table td {padding:5px 5px;}
   .zsa-pe-barside {margin-left:0;}
 }
 
-/* The instrument: the lamp, the phototube, the readouts and the lamp controls */
-.zsa-pe-svglabel {font-size:18px; font-weight:650; fill:#f8fafc;}
-.zsa-pe-svgsmall {font-size:15px; font-weight:650;}
-.zsa-pe-readouts {display:grid; gap:2px; padding:2px 6px;}
-.zsa-pe .zsa-pe-readout {margin:0; font-weight:650; font-variant-numeric:tabular-nums; min-height:1.4em;}
+/* The drawing's text and motion */
+.zsa-pe-svglabel {font-size:25px; font-weight:650; fill:#dbe8f3;}
+.zsa-pe-svgvalue {font-size:28px; font-weight:750; fill:white; font-variant-numeric:tabular-nums;}
+.zsa-pe-digits {font:700 38px ui-monospace,monospace; fill:#96fdd7;}
+.zsa-pe-digits--off {fill:#5c7f7a;}
+/* After the lamp is switched or set, the electrons cross from the plate once. Slower electrons take longer. */
+.zsa-pe-fly {animation:zsa-pe-cross 1s ease-out;}
+.zsa-pe-fly--medium {animation-duration:1.5s;}
+.zsa-pe-fly--slow {animation-duration:2.2s;}
+.zsa-pe-fly--very-slow {animation-duration:3s;}
+@keyframes zsa-pe-cross {from {transform:translateX(-186px);} to {transform:translateX(0);}}
+@media (prefers-reduced-motion:reduce) { .zsa-pe .zsa-pe-fly {animation:none;} }
+@media (forced-colors:active) {
+  .zsa-pe-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-pe-scene :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-pe-scene [fill="none"] {fill:none;}
+  .zsa-pe-scene .zsa-pe-ray [fill="none"], .zsa-pe-scene .zsa-pe-electron [fill="none"] {stroke-width:3.5;}
+  .zsa-pe-scene .zsa-pe-solid {fill:CanvasText;}
+  .zsa-pe-scene .zsa-pe-detail {display:none;}
+  .zsa-pe-scene text {fill:CanvasText;}
+  .zsa-pe-fly {animation:none;}
+}
+
+/* The readouts and the lamp's controls */
+.zsa-pe-readouts {display:grid; gap:0 18px;}
+.zsa-pe .zsa-pe-readout {margin:0; font-weight:650; font-size:16px; line-height:1.4; font-variant-numeric:tabular-nums;}
 .zsa-pe-speedbar {display:block; width:100%; height:12px; margin:4px 0 2px; border-radius:6px; background:#e2e8f0; border:1px solid #94a3b8; box-sizing:border-box;}
 .zsa-pe-speedfill {fill:var(--pe-teal);}
-.zsa-pe-controls {display:grid; gap:4px; padding:2px 6px 6px;}
-.zsa-pe-controls label {font-weight:650; font-size:15px; margin-top:6px;}
-.zsa-pe-controls input[type="range"] {width:100%; min-height:44px; accent-color:var(--pe-ink); margin:0;}
-.zsa-pe-controls .zsa-pe-row {margin:6px 0 0;}
-.zsa-pe-steps .zsa-btn {min-width:76px; font-variant-numeric:tabular-nums;}
-.zsa-pe .zsa-pe-legend {flex:1 1 100%; margin:6px 0 4px; font-weight:650; color:var(--pe-ink); font-size:15px;}
+.zsa-pe-controls {display:grid; gap:8px 22px; margin-top:8px;}
+.zsa-pe-power, .zsa-pe-tune {min-width:0;}
+.zsa-pe-power .zsa-btn[data-zsa-key="lamp"] {width:100%;}
+.zsa-pe-controls label {display:block; font-weight:650; font-size:15px; margin:0 0 4px;}
+.zsa-pe-spectrum {display:block; width:calc(100% - 16px); height:14px; margin:0 8px; border-radius:5px;}
+.zsa-pe-controls input[type="range"] {display:block; width:100%; min-height:44px; accent-color:var(--pe-ink); margin:0;}
+.zsa-pe-controls .zsa-pe-row {margin:0;}
+.zsa-pe-steps {gap:6px;}
+.zsa-pe-steps .zsa-btn {flex:1 1 0; min-width:62px; padding:8px 4px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.zsa-pe-controls .zsa-pe-togglebtn {flex:1 1 0; min-width:44px; padding:8px 4px;}
+.zsa-pe .zsa-pe-legend {flex:1 1 100%; margin:6px 0 0; font-weight:650; color:var(--pe-ink); font-size:15px;}
+@media (min-width:980px) { .zsa-pe-controls {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);} }
+.zsa-pe-presets {display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
 .zsa-pe .zsa-pe-note {margin:4px 0; font-size:15px; color:#334155; min-height:1.3em;}
 .zsa-pe .zsa-pe-preset {background:white; color:var(--pe-ink); border:2px solid #7d93ad;}
 .zsa-pe .zsa-pe-preset:hover {background:#f1f6fc;}
@@ -147,3 +205,15 @@ body:has(.zsa-pe) {background:#eef2f5;}
 .zsa-dd-ghost{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(calc(var(--gx,0px) - 50%),calc(var(--gy,0px) - 50%));padding:10px 16px;border-radius:14px;background:linear-gradient(90deg,#3ddc97,#38bdf8);color:#06223a;font:700 16px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){.zsa-pe-scene.zsa-dd-drop{animation:none}}
+
+@media (max-width:600px) {
+  .zsa-pe-scenebox {margin:0 -10px; border-width:1px 0; border-radius:0;}
+  .zsa-pe .zsa-pe-benchtitle {display:none;}
+  .zsa-pe-scene {max-height:34vh;}
+  .zsa-pe-panel {padding:8px 12px 12px;}
+  .zsa-pe .zsa-pe-readout {font-size:15px;}
+}
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-pe .zsa-pe-benchtitle {padding:5px 12px;}
+  .zsa-pe-scene {max-height:calc(100vh - 52px);}
+}
