@@ -1,6 +1,8 @@
 # Equilibrium Constant Lab
 
-Version: 1.2.7
+Version: 1.2.8
+
+Version 1.2.8: typed answers can be written the usual ways. 3.60 x 10^-3, 3.60*10^-3 and 3.60 × 10⁻³ are read like 3.60e-3, and −1,420 (with a typeset minus and a comma for thousands) like -1420. Before, they were marked wrong. A decimal comma (0,0036) is still not accepted, and the feedback now says to use a decimal point. The reader is one shared file, `shared/zsa-number.js`. The questions, answers and tolerances did not change.
 
 Version 1.2.7: the drag hint has its own line below the particle key at every size. On laptops it covered the HI count.
 

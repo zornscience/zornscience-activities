@@ -1,6 +1,8 @@
 # Reaction Energy Lab
 
-Version: 1.3.4
+Version: 1.3.5
+
+Version 1.3.5: typed answers can be written the usual ways. 3.60 x 10^-3, 3.60*10^-3 and 3.60 × 10⁻³ are read like 3.60e-3, and −1,420 (with a typeset minus and a comma for thousands) like -1420. Before, they were marked wrong. A decimal comma (−890,3) is still not accepted, and the feedback now says to use a decimal point. The reader is one shared file, `shared/zsa-number.js`. The questions, answers and tolerances did not change.
 
 The energy axis, grid, arrows and pathway labels use system colors. The catalyst path stays dashed and the reaction stage is still described in words.
 

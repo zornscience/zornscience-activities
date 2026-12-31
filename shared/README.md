@@ -14,6 +14,8 @@ shared/
   zsa-practice-model.js numeric practice checking, units, precision, shuffling and lesson links; exact numbers, reading typed answers and judging for generated sets
   zsa-practice.js     question-set practice sessions, interface, feedback and results
   zsa-formula.js      typed equations for practice questions (q.type "formula"): reads what was typed and compares it as algebra with exact fractions; only on pages that load it
+  zsa-number.js       reads a typed number for the Equilibrium K, Reaction Energy and Free Energy labs: x 10^n, a typeset minus and comma
+                      thousands; says why an entry is not a number, and never guesses at a decimal comma
   zsa-practice.css    responsive question-set practice layout, scoped to .zsa-practice
   zsa-codes.js        completion codes: the activity registry, writing and reading codes
   zsa-about.css       styles for the "About this activity" section, in the page's own colors (its words are in tools/about-data.js)

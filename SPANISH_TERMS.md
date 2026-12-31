@@ -66,6 +66,7 @@ first number (coefficient) | primer número
 Check the sign. | Revisa el signo.
 rounded too far | demasiado redondeada
 Use a decimal point, not a comma, like 3.5. | Usa punto decimal, no coma, como en 3.5.
+Type only the number, like 3.2e4 or 3.2 x 10^4. (three labs, shared/zsa-number.js) | Escribe solo el número, como 3.2e4 o 3.2 x 10^4.
 Write the power of 10 with ^, like 3.2 x 10^4. | Escribe la potencia de 10 con ^, como en 3.2 x 10^4.
 Type the unit after the number. | Escribe la unidad después del número.
 
