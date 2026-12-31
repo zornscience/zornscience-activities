@@ -1,6 +1,6 @@
 # BTB Carbon Cycle Lab: testing
 
-Version: 1.0.4
+Version: 1.1.0
 
 ## Phone layout
 

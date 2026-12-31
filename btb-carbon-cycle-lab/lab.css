@@ -1,17 +1,32 @@
-.zsa-bt {--zsa-max-width:1280px;font-size:16px;background:#f5f8f5;}
+.zsa-bt {--zsa-max-width:1200px;font-size:17px;background:#eef2f5;}
+body:has(.zsa-bt) {background:#eef2f5;}
+.zsa-bt .zsa-btn--primary {background:#0d6466;border-color:#0d6466;}
+.zsa-bt .zsa-btn--primary:hover:not(:disabled) {background:#0a4a4c;}
 .zsa-bt h2 {font-size:24px;line-height:1.25;margin:0 0 12px;letter-spacing:-.4px;}
 .zsa-bt h3 {font-size:18px;margin:16px 0 8px;}
 .zsa-bt p {margin:10px 0;}
 .zsa-bt .zsa-eyebrow {color:#35664f;font-size:11px;letter-spacing:1.8px;font-weight:700;}
-.zsa-bt-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px;}
-.zsa-bt-card {min-width:0;background:white;border:1px solid #d0ded4;border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 4px 18px #213e2d06;}
-.zsa-bt .zsa-bt-bench {padding:0;overflow:hidden;}
-.zsa-bt-card-head {padding:18px 24px 0;}
-.zsa-bt-card-head h2 {font-size:26px;}
-.zsa-bt-steps {border-top:4px solid #3c7455;}
+/* Layout. Phones: one column. From 601 px the drawing is on the left and stays on the screen beside the steps. */
+.zsa-bt-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;margin-top:12px;}
+@media(min-width:601px) { .zsa-bt-layout {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);} }
+@media(min-width:980px) { .zsa-bt-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+.zsa-bt-card {min-width:0;background:white;border:1px solid #cbd5e1;border-radius:16px;padding:14px 18px 18px;margin:0;box-shadow:0 6px 18px #0f25400f;}
+.zsa-bt .zsa-bt-bench {padding:0;overflow:hidden;background:#101e32;border-color:#30445b;border-radius:18px;}
+@media(min-width:601px) { .zsa-bt .zsa-bt-bench {position:sticky;top:8px;} }
+.zsa-bt-card-head {padding:12px 16px 11px;}
+.zsa-bt .zsa-bt-card-head h2 {font-size:20px;color:white;margin:0;letter-spacing:-.01em;}
+.zsa-bt .zsa-bt-card-head .zsa-eyebrow {color:#96fdd7;margin:0 0 3px;}
 .zsa-bt svg {display:block;width:100%;height:auto;overflow:visible;}
-.zsa-bt svg text {font-family:var(--zsa-font);fill:#1f3a2c;}
-.zsa-bt #zsa-bt-scene {overflow:hidden;margin-top:14px;}
+.zsa-bt #zsa-bt-scene {overflow:hidden;background:#1b334a;}
+.zsa-bt svg.zsa-bt-drawing {overflow:hidden;max-height:58vh;}
+.zsa-bt-svglabel {font-size:24px;font-weight:650;fill:white;}
+@media(forced-colors:active) {
+  .zsa-bt-drawing {forced-color-adjust:none;background:Canvas;}
+  .zsa-bt-drawing :where(path,rect,ellipse):where(:not(.zsa-bt-liquid)) {fill:Canvas;stroke:CanvasText;stroke-width:2.5;}
+  .zsa-bt-drawing [fill="none"]:not(.zsa-bt-liquid), .zsa-bt-drawing [fill="url(#zsa-bt-glass)"] {fill:none;}
+  .zsa-bt-drawing .zsa-bt-detail {display:none;}
+  .zsa-bt-drawing text {fill:CanvasText;}
+}
 .zsa-bt-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .zsa-bt .zsa-bt-progress-label {font-size:12px;color:#486351;margin:8px 0 4px;}
 .zsa-bt progress {display:block;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:#e1e9e2;accent-color:#3c7455;}
@@ -25,7 +40,7 @@
 .zsa-bt .zsa-bt-reset {min-height:44px;min-width:44px;padding:0 6px;border:0;background:none;color:#486351;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;}
 /* Tabbing to a control scrolls it clear of the 77 px bar below, with room for the focus ring (WCAG 2.4.11). */
 html:has(.zsa-bt) {scroll-padding-bottom:100px;}
-.zsa-bt-nav {display:flex;gap:10px;position:sticky;bottom:0;z-index:2;margin:18px -22px -22px;padding:12px 22px;background:white;border-top:1px solid #dce5dd;border-radius:0 0 14px 14px;}
+.zsa-bt-nav {display:flex;gap:10px;position:sticky;bottom:0;z-index:2;margin:18px -18px -18px;padding:12px 18px;background:white;border-top:1px solid #dce5dd;border-radius:0 0 14px 14px;}
 .zsa-bt-nav .zsa-btn {flex:1 1 0;}
 .zsa-bt-nav .zsa-btn--primary {flex:2 1 0;}
 .zsa-bt fieldset {min-width:0;border:1px solid #d0ded4;border-radius:10px;margin:14px 0;padding:10px 12px;}
@@ -65,17 +80,8 @@ html:has(.zsa-bt) {scroll-padding-bottom:100px;}
 .zsa-bt .zsa-th-share-options a {display:inline-flex;align-items:center;min-height:44px;}
 .zsa-bt input[type=text] {width:100%;max-width:100%;min-height:44px;border:1px solid #829c8b;border-radius:8px;padding:9px;background:white;color:var(--zsa-slate);font:inherit;font-size:15px;}
 .zsa-bt button:disabled {opacity:.55;}
-@media(min-width:901px) and (min-height:640px) {
-  .zsa-bt .zsa-bt-bench {position:sticky;top:12px;}
-}
-@media(max-width:900px) {
-  .zsa-bt-layout {grid-template-columns:1fr;}
-}
 @media(max-width:420px) {
-  .zsa-bt-card {padding:16px;}
-  .zsa-bt-nav {margin:18px -16px -16px;padding:12px 16px;}
   .zsa-bt h2 {font-size:21px;}
-  .zsa-bt-card-head {padding:14px 16px 0;}
   .zsa-bt th,.zsa-bt td {padding:8px 4px;font-size:12px;}
 }
 @media(max-width:600px) {
@@ -86,11 +92,12 @@ html:has(.zsa-bt) {scroll-padding-bottom:100px;}
 }
 .zsa-bt-setup {margin:10px 0;padding-left:20px;}
 .zsa-bt-setup li {margin:6px 0;}
-.zsa-bt-key {margin:0 24px 20px;padding:12px 16px;border:1px solid #d0ded4;border-radius:12px;background:#fbfdfb;}
-.zsa-bt-steps .zsa-bt-key {margin:14px 0;}
+.zsa-bt-key {padding:12px 16px 14px;}
+.zsa-bt-bench .zsa-bt-key, .zsa-bt .zsa-bt-bench .zsa-bt-key :is(h3,p) {color:#dbe7f0;}
+.zsa-bt-steps .zsa-bt-key {margin:14px 0;border:1px solid #d0ded4;border-radius:12px;background:#f8fafc;}
 .zsa-bt-key h3 {margin:0 0 8px;font-size:15px;}
 .zsa-bt-key ul {list-style:none;margin:0;padding:0;display:grid;gap:6px;}
-.zsa-bt-key li {display:flex;align-items:center;gap:10px;font-size:14px;}
+.zsa-bt-key li {display:flex;align-items:center;gap:10px;font-size:15px;}
 .zsa-bt-key .zsa-bt-hint {margin:8px 0 0;font-size:13px;}
 .zsa-bt svg.zsa-bt-swatch {width:24px;height:24px;flex:0 0 24px;}
 .zsa-bt-clues {margin:6px 0 14px;padding-left:20px;font-size:15px;}
@@ -122,12 +129,26 @@ html:has(.zsa-bt) {scroll-padding-bottom:100px;}
 }
 @keyframes zsa-bt-pop {from {opacity:0;transform:scale(.96);} to {opacity:1;transform:none;}}
 @keyframes zsa-bt-rise {0% {opacity:0;transform:translateY(0);} 20% {opacity:.9;} 100% {opacity:0;transform:translateY(-60px);}}
+/* Phones: the drawing runs from edge to edge. In step 1 it sits above the button, clear of the bar with Next. */
 @media(max-width:600px) {
-  .zsa-bt-key {margin:0 16px 16px;}
+  .zsa-bt {padding-left:10px;padding-right:10px;}
+  .zsa-bt-card {padding:10px 12px 12px;}
+  .zsa-bt-nav {margin:14px -12px -12px;padding:10px 12px;}
+  .zsa-bt svg.zsa-bt-drawing {max-height:36vh;}
+  .zsa-bt-steps #zsa-bt-scene {margin:8px -13px;}
+  .zsa-bt-bench:not(:has(#zsa-bt-scene)) .zsa-bt-key {padding-top:0;}
 }
-
-/* Keep the flask, breath controls and color sentence clear of the footer. */
+@media(max-width:600px) and (min-height:600px) {
+  .zsa-bt-layout--watch .zsa-bt-bench {position:sticky;top:0;z-index:3;border-radius:0 0 14px 14px;}
+  .zsa-bt-layout--watch .zsa-bt-card-head {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;}
+  html:has(.zsa-bt-layout--watch) {scroll-padding-top:calc(36vh + 10px);}
+}
+@media(max-height:500px) and (min-width:601px) {
+  .zsa-bt-card-head {padding:6px 12px;}
+  .zsa-bt .zsa-bt-card-head h2 {font-size:16px;}
+  .zsa-bt .zsa-bt-card-head .zsa-eyebrow {display:none;}
+  .zsa-bt svg.zsa-bt-drawing {max-height:calc(100vh - 60px);}
+}
 .zsa-bt-steps:has(#zsa-bt-scene) .zsa-bt-nav {position:static;}
-.zsa-bt-steps #zsa-bt-scene svg {max-height:34vh;}
-.zsa-bt-steps #zsa-bt-scene + .zsa-bt-actions {margin:6px 0;}
-.zsa-bt-steps:has(#zsa-bt-scene) :is(.zsa-bt-readout, .zsa-bt-note) {margin:6px 0; line-height:1.35;}
+.zsa-bt-steps .zsa-bt-actions {margin:8px 0;}
+.zsa-bt-steps :is(.zsa-bt-readout, .zsa-bt-note) {margin:6px 0; line-height:1.35;}

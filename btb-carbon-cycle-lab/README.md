@@ -1,6 +1,6 @@
 # BTB Carbon Cycle Lab
 
-Version: 1.0.4
+Version: 1.1.0
 
 On phones the first step puts the flask with the breath buttons, count and color note. The navigation bar scrolls with that step. Later steps use the original bench.
 

@@ -64,7 +64,7 @@
   }
   function svg(tag, attrs, parent, text) {
     const node = document.createElementNS(SVGNS, tag);
-    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    Object.entries(attrs).forEach(([key, value]) => { if (value !== null && value !== undefined) node.setAttribute(key, value); });
     if (text !== undefined) node.textContent = text;
     if (parent) parent.append(node);
     return node;
@@ -87,68 +87,115 @@
   function colorName(id) { return t(id); }
   function tableColor(id) { return t(colorLabels[id]); }
   function startColorId() { return model.colorClass(model.ph(state.startDIC)); }
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-bt-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-bt-detail"}, wet = {class: "zsa-bt-liquid"}; // The liquids keep their colors: they are the data.
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-bt-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("glass", "ffffff/.65 ffffff/.1 ffffff/0 8fb3c9/.35");
+    gradient("wood", "c58b52 9a6532 6d441d", down);
+    gradient("rubber", "7d1f1a d8564d a5312a 6a1814");
+    gradient("foil", "eef2f4 aab4bb f7fafb 8f9aa2 dfe5e8 a3adb4");
+    gradient("shade", "f6c945 c98a10", down);
+    gradient("ray", "fff2a6/.75 fff2a6/.05", down);
+    gradient("leaf", "6fbf5f 2f7d38 1b5a28", {x2: 1, y2: 1});
+    return defs;
+  }
+  // The wall and the table run past the picture on every side, so a wide or short card has no empty edges.
+  function room(pic, table, width) {
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("wall"));
+    oval(pic, width / 2, table * .5, width * .56, table * .66, paint("glow"), detail);
+    rect(pic, -1500, table, 4000, 800, 0, paint("table"));
+    line(pic, `M-1500 ${table}H2500`, "#8ea0ae", 2.5, detail);
+  }
   // The bench drawing. Colors are SVG attributes, never inline styles.
   let flaskLiquid, flaskPattern, tubeParts = [], defsNode, bubbles;
   function buildScene() {
     const host = $("scene");
     host.replaceChildren();
-    const scene = svg("svg", {viewBox: "0 0 760 420", role: "img", "aria-label": t("A flask of BTB, a straw, and three test tubes on a rack")}, host);
+    const scene = svg("svg", {viewBox: "0 0 720 430", role: "img", class: "zsa-bt-drawing", "aria-label": t("A flask of BTB, a straw, and three test tubes on a rack")}, host);
     svg("title", {}, scene, t("A flask of BTB, a straw, and three test tubes on a rack"));
-    defsNode = svg("defs", {}, scene);
+    defsNode = materials(scene);
     colorIds.forEach(id => {
-      const p = svg("pattern", {id: "zsa-bt-pat-" + id, width: 8, height: 8, patternUnits: "userSpaceOnUse"}, defsNode);
-      svg("path", {d: patternTiles[id], fill: id === "blue" || id === "yellow" ? "#1f2a2a" : "none", stroke: "#1f2a2a", "stroke-width": 1.2, "stroke-opacity": .7}, p);
+      const p = svg("pattern", {id: "zsa-bt-pat-" + id, width: 14, height: 14, patternUnits: "userSpaceOnUse", patternTransform: "scale(1.75)", viewBox: "0 0 8 8"}, defsNode);
+      svg("path", {d: patternTiles[id], fill: id === "blue" || id === "yellow" ? "#101d2b" : "none", stroke: "#101d2b", "stroke-width": 1.2, "stroke-opacity": .8, class: "zsa-bt-liquid"}, p);
     });
-    const glow = svg("radialGradient", {id: "zsa-bt-glow"}, defsNode);
-    svg("stop", {offset: "0%", "stop-color": "#fff3a8", "stop-opacity": .85}, glow);
-    svg("stop", {offset: "100%", "stop-color": "#fff3a8", "stop-opacity": 0}, glow);
-    const glass = svg("linearGradient", {id: "zsa-bt-glass", x2: "1", y2: "0"}, defsNode);
-    [["0%", .55], ["20%", .08], ["80%", .04], ["100%", .5]].forEach(([o, a]) => svg("stop", {offset: o, "stop-color": "#ffffff", "stop-opacity": a}, glass));
-    svg("rect", {width: 760, height: 420, fill: "#eef4f0"}, scene);
-    svg("rect", {y: 350, width: 760, height: 70, fill: "#d5e0d8"}, scene);
-    svg("path", {d: "M0 350H760", stroke: "#a9c0b3"}, scene);
-    // Flask with a straw.
-    const flaskPath = "M95 120V150L50 300Q42 335 78 335H162Q198 335 190 300L145 150V120Z";
-    const flaskClip = svg("clipPath", {id: "zsa-bt-flask-clip"}, defsNode);
-    svg("path", {d: flaskPath}, flaskClip);
-    flaskLiquid = svg("rect", {x: 30, y: 215, width: 180, height: 130, "clip-path": "url(#zsa-bt-flask-clip)", fill: "#2a5cc0"}, scene);
-    flaskPattern = svg("rect", {x: 30, y: 215, width: 180, height: 130, "clip-path": "url(#zsa-bt-flask-clip)", fill: "none"}, scene);
-    svg("path", {d: flaskPath, fill: "url(#zsa-bt-glass)", stroke: "#5f8089", "stroke-width": 2.5}, scene);
-    svg("path", {d: "M110 84L128 270", stroke: "#e3544a", "stroke-width": 7, "stroke-linecap": "round"}, scene);
-    svg("path", {d: "M108 84L112 110", stroke: "#b53a31", "stroke-width": 7, "stroke-linecap": "round"}, scene);
-    bubbles = svg("g", {class: "zsa-bt-bubbles"}, scene);
-    [[116, 262, 4], [124, 270, 3], [132, 258, 5], [120, 276, 3], [128, 252, 4]].forEach(([x, y, r]) => svg("circle", {cx: x, cy: y, r, fill: "#ffffff", stroke: "#8fb0b8", "stroke-width": 1, opacity: 0}, bubbles));
-    svg("text", {x: 120, y: 372, "text-anchor": "middle", "font-size": 16}, scene, t("Flask"));
-    svg("text", {x: 150, y: 76, "font-size": 15}, scene, t("Straw"));
-    // Rack with three tubes.
-    svg("path", {d: "M260 300H730V318H260Z", fill: "#8d6b4b", stroke: "#654b33"}, scene);
-    svg("path", {d: "M274 318V350M716 318V350", stroke: "#654b33", "stroke-width": 6}, scene);
+    room(scene, 356, 720);
+    // The flask, with a bent straw in it. The liquid's top is at the same height as in a filled 250 mL flask.
+    const flask = "M90 112V166L26 338Q16 372 52 372H184Q220 372 210 338L146 166V112Z";
+    const clip = (id, d) => path(svg("clipPath", {id}, defsNode), d, "white");
+    clip("zsa-bt-flask-clip", flask);
+    oval(scene, 118, 376, 112, 9, "#07101a", {opacity: .4, ...detail});
+    path(scene, flask, "#dff1fb", {"fill-opacity": .16, ...detail});
+    const inFlask = {x: 10, y: 232, width: 216, height: 146, "clip-path": "url(#zsa-bt-flask-clip)", ...wet};
+    flaskLiquid = svg("rect", {...inFlask, fill: "#2a5cc0"}, scene);
+    flaskPattern = svg("rect", {...inFlask, fill: "none"}, scene);
+    line(scene, "M68 232H168", "#ffffff", 3, {opacity: .7, ...detail});
+    line(scene, "M112 338L128 92Q132 66 158 58L200 46", "#f7fbfd", 13);
+    line(scene, "M112 338L128 92Q132 66 158 58L200 46", "#e3544a", 13, {"stroke-dasharray": "12 14", "stroke-linecap": "butt", ...detail});
+    bubbles = group(scene, {class: "zsa-bt-bubbles"});
+    [[104, 336, 8], [122, 344, 6], [134, 330, 10], [94, 346, 6], [116, 326, 7]].forEach(([cx, cy, r]) => svg("circle", {cx, cy, r, fill: "#ffffff", "fill-opacity": .75, stroke: "#ffffff", "stroke-width": 2, opacity: 0}, bubbles));
+    path(scene, flask, paint("glass"), {"fill-opacity": .5, stroke: "#e4f1f8", "stroke-width": 4});
+    rect(scene, 82, 104, 72, 12, 6, "#eef6fb", {stroke: "#6d8494", "stroke-width": 2});
+    line(scene, "M46 334L92 206", "#ffffff", 7, {opacity: .55, ...detail});
+    caption(scene, 118, 410, "zsa-bt-svglabel", t("Flask"));
+    caption(scene, 166, 96, "zsa-bt-svglabel", t("Straw"), "start");
+    // The rack with three tubes
+    rect(scene, 262, 356, 446, 18, 4, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
+    rect(scene, 268, 216, 16, 144, 3, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
+    rect(scene, 686, 216, 16, 144, 3, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
     tubeParts = [];
     for (let i = 0; i < TUBES; i++) {
-      const x = 330 + i * 150, group = svg("g", {}, scene);
-      const clip = svg("clipPath", {id: "zsa-bt-clip-" + i}, defsNode);
-      svg("path", {d: "M" + (x - 28) + " 80V285Q" + (x - 28) + " 312 " + x + " 312Q" + (x + 28) + " 312 " + (x + 28) + " 285V80Z"}, clip);
-      const liquid = svg("rect", {x: x - 30, y: 150, width: 60, height: 165, "clip-path": "url(#zsa-bt-clip-" + i + ")", fill: "#2a5cc0", opacity: 0}, group);
-      const pattern = svg("rect", {x: x - 30, y: 150, width: 60, height: 165, "clip-path": "url(#zsa-bt-clip-" + i + ")", fill: "none"}, group);
-      const strips = svg("g", {}, group);
-      [[x - 6, 239, -18, "#2f6b3a"], [x + 6, 266, 14, "#38803f"]].forEach(([cx, cy, rot, fill]) => {
-        const leaf = svg("g", {transform: "rotate(" + rot + " " + cx + " " + cy + ")"}, strips);
-        svg("ellipse", {cx, cy, rx: 15, ry: 5.5, fill, stroke: "#1b4a26"}, leaf);
-        svg("path", {d: "M" + (cx - 13) + " " + cy + "H" + (cx + 13), stroke: "#a5d6a1", "stroke-width": 1.2}, leaf);
+      const x = 344 + i * 141, g = group(scene, {}), body = `M${x - 36} 92V318a36 36 0 0 0 72 0V92Z`;
+      clip("zsa-bt-clip-" + i, body);
+      // A lamp over each tube that stands in the light
+      const lamp = group(g, {});
+      path(lamp, `M${x - 22} 44H${x + 22}L${x + 58} 356H${x - 58}Z`, paint("ray"), detail);
+      line(lamp, `M${x} -20V14`, "#0c141c", 5);
+      path(lamp, `M${x - 13} 12H${x + 13}L${x + 34} 44H${x - 34}Z`, paint("shade"), {stroke: "#7a5406", "stroke-width": 2.5});
+      path(lamp, `M${x - 17} 44a17 13 0 0 0 34 0Z`, "#fffbe0", {stroke: "#c99a1a", "stroke-width": 2});
+      path(g, body, "#dff1fb", {"fill-opacity": .14, ...detail});
+      const inTube = {x: x - 38, y: 150, width: 76, height: 206, "clip-path": "url(#zsa-bt-clip-" + i + ")", ...wet};
+      const liquid = svg("rect", {...inTube, fill: "#2a5cc0", opacity: 0}, g);
+      const pattern = svg("rect", {...inTube, fill: "none"}, g);
+      const strips = group(g, {});
+      [[x - 7, 288, -24], [x + 8, 322, 16]].forEach(([cx, cy, turn]) => {
+        const leaf = group(strips, {transform: `translate(${cx} ${cy}) rotate(${turn})`});
+        path(leaf, "M-25 0Q-14 -15 4 -13T25 0Q16 14 -2 13T-25 0Z", paint("leaf"), {stroke: "#0f3d1a", "stroke-width": 2});
+        line(leaf, "M-22 0H20M-10 0L-3 -8M0 0L8 -8M-8 0L-1 8M3 0L10 7", "#c9efbd", 1.8, detail);
       });
-      svg("path", {d: "M" + (x - 28) + " 80V285Q" + (x - 28) + " 312 " + x + " 312Q" + (x + 28) + " 312 " + (x + 28) + " 285V80Z", fill: "url(#zsa-bt-glass)", stroke: "#5f8089", "stroke-width": 2.5}, group);
-      const cap = svg("rect", {x: x - 32, y: 70, width: 64, height: 16, rx: 5, fill: "#e8e2d4", stroke: "#8d8a7e"}, group);
-      const foil = svg("g", {}, group);
-      svg("rect", {x: x - 33, y: 100, width: 66, height: 150, rx: 6, fill: "#aeb7bd", stroke: "#6e7a82", "stroke-width": 2}, foil);
-      svg("path", {d: "M" + (x - 22) + " 118L" + (x - 8) + " 236M" + (x + 6) + " 112L" + (x + 20) + " 232", stroke: "#e3e8ea", "stroke-width": 3, "stroke-linecap": "round"}, foil);
-      svg("text", {x, y: 345, "text-anchor": "middle", "font-size": 17, "font-weight": 650}, scene, t("Tube {n}", {n: i + 1}));
-      const sun = svg("g", {}, scene);
-      svg("circle", {cx: x, cy: 40, r: 46, fill: "url(#zsa-bt-glow)"}, sun);
-      svg("path", {d: "M" + (x - 14) + " 62L" + (x - 20) + " 98M" + x + " 62V100M" + (x + 14) + " 62L" + (x + 20) + " 98", stroke: "#f0c419", "stroke-width": 2, "stroke-dasharray": "2 7", "stroke-linecap": "round", opacity: .8}, sun);
-      svg("circle", {cx: x, cy: 40, r: 9, fill: "#ffd84a", stroke: "#b58a00", "stroke-width": 1.5}, sun);
-      [0, 45, 90, 135, 180, 225, 270, 315].forEach(a => svg("path", {d: "M" + (x + 13 * Math.cos(a * Math.PI / 180)) + " " + (40 + 13 * Math.sin(a * Math.PI / 180)) + "L" + (x + 18 * Math.cos(a * Math.PI / 180)) + " " + (40 + 18 * Math.sin(a * Math.PI / 180)), stroke: "#b58a00", "stroke-width": 2, "stroke-linecap": "round"}, sun));
-      tubeParts.push({liquid, pattern, strips, cap, foil, sun});
+      path(g, body, paint("glass"), {"fill-opacity": .5, stroke: "#e4f1f8", "stroke-width": 4});
+      line(g, `M${x - 24} 112V306`, "#ffffff", 6, {opacity: .45, ...detail});
+      rect(g, x - 42, 86, 84, 9, 4.5, "#eef6fb", {stroke: "#6d8494", "stroke-width": 2});
+      const cap = group(g, {});
+      path(cap, `M${x - 40} 66H${x + 40}L${x + 33} 108H${x - 33}Z`, paint("rubber"), {stroke: "#4a0f0c", "stroke-width": 2.5});
+      const foil = group(g, {});
+      path(foil, `M${x - 42} 116L${x - 20} 111L${x + 4} 117L${x + 24} 111L${x + 42} 116V262L${x + 26} 268L${x + 6} 262L${x - 16} 269L${x - 42} 262Z`, paint("foil"), {stroke: "#67737c", "stroke-width": 2.5});
+      line(foil, `M${x - 30} 126L${x - 12} 168L${x - 34} 206L${x - 8} 254M${x + 8} 122L${x + 30} 160L${x + 10} 200L${x + 32} 246M${x - 12} 168L${x + 10} 200`, "#ffffff", 3, {opacity: .8, ...detail});
+      line(foil, `M${x - 26} 130L${x - 7} 170L${x - 29} 208M${x + 13} 126L${x + 34} 162`, "#7d8992", 2, {opacity: .7, ...detail});
+      caption(g, x, 410, "zsa-bt-svglabel", t("Tube {n}", {n: i + 1}));
+      tubeParts.push({liquid, pattern, strips, cap, foil, sun: lamp});
     }
+    // The front bar of the rack holds the tubes.
+    rect(scene, 262, 206, 446, 20, 4, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
   }
   // Painted in every frame while playing: each attribute is written only when it changes.
   function paintLiquid(node, patternNode, pH, visible) {
@@ -330,17 +377,21 @@
     }
     startRound(questions.map((_, i) => i));
   }
-  // Bring the same flask into step 1. Later steps share the original bench.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:900px) and (max-height:500px)");
+  // On phones step 1 has the drawing right above its button. In step 4 the bench stays at the top of the screen while the
+  // hours pass, so the color key moves below the readings.
+  const phone = matchMedia("screen and (max-width:600px)");
   function placeFlask() {
     if (phone.matches && state.step === 0) nodes.blow.parentElement.before($("scene"));
     else $("status").before($("scene"));
+    root.querySelector(".zsa-bt-layout").classList.toggle("zsa-bt-layout--watch", state.step === 3);
+    const bench = root.querySelector(".zsa-bt-bench"), home = phone.matches && state.step === 3 ? nodes.panels[3] : bench;
+    if (nodes.benchKey.parentElement !== home) home.append(nodes.benchKey);
   }
   function showFlask() {
-    if (!phone.matches || state.step !== 0) return;
-    const top = $("scene").getBoundingClientRect().top - 8;
-    const bottom = nodes.flaskNote.getBoundingClientRect().bottom + 8;
-    if (top < 0 || bottom > innerHeight) {
+    if (state.step !== 0) return;
+    const scene = $("scene").getBoundingClientRect(), blow = nodes.blow.getBoundingClientRect(), note = nodes.flaskNote.getBoundingClientRect();
+    const top = Math.min(scene.top, blow.top) - 8, bottom = Math.max(scene.bottom, note.bottom) + 8;
+    if (bottom - top <= innerHeight && (top < 0 || bottom > innerHeight)) {
       window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
     }
   }

@@ -3894,7 +3894,7 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | a factor of √2 | un factor de √2 | Question 4 explanation. |
 | harder to move | cuesta más mover | Question 5 feedback. |
 
-## BTB Carbon Cycle Lab (btb-carbon-cycle-lab 1.0.4)
+## BTB Carbon Cycle Lab (btb-carbon-cycle-lab 1.1.0)
 
 Strings in `btb-carbon-cycle-lab/data.js`.
 
