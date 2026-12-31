@@ -1,8 +1,8 @@
 # Elevator Scale Lab: testing
 
-Version: 1.0.0
+Version: 1.1.0
 
-Run from the repository root: `node --test tests/unit/elevator-lab.test.js` and `npx playwright test tests/e2e/elevator-lab.spec.js`.
+Run from the repository root: `node --test tests/unit/elevator-lab.test.js` and `npx playwright test tests/e2e/elevator-lab.spec.js tests/e2e/elevator-bench.spec.js`.
 
 ## Unit tests (tests/unit/elevator-lab.test.js)
 
@@ -23,6 +23,13 @@ Every test fails on a console error or warning, a page error, a CSP violation, o
 - The language switches in place keeping the rides, the table and the answers, and the back link follows.
 - Links: back to the lesson, a safe `?from=` and an unsafe one.
 - Layout and axe at 360, 390 and 1366 px in both languages: no sideways scrolling and 44 px targets.
+
+## Drawing tests (tests/e2e/elevator-bench.spec.js)
+
+- All six rides by keyboard at 320 x 640, 360 x 640, 390 x 844, 844 x 390 and 1366 x 768 in English and Spanish: right after a ride, without scrolling, the rider and the scale are on the screen, the digits match the model and are at least 12 px tall, both arrows are inside the drawing, and focus stays on the Ride button.
+- The arrows point the way the model's velocity and acceleration do.
+- The shaft wall moves once after a ride, not when the bench is redrawn, and never with reduced motion.
+- High contrast (light and dark) keeps the car, rider, scale digits and arrows.
 
 ## Latest results
 
