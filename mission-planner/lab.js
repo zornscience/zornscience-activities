@@ -417,7 +417,7 @@
   }
   function drawMapTools() {
     const box = $("maptools");
-    box.replaceChildren();
+    box.replaceChildren(); $("map").classList.toggle("zsa-mp-map--key", state.arrows);
     button(t("Forces"), "arrows", {class: "zsa-btn zsa-mp-tool", "aria-pressed": state.arrows ? "true" : "false", "data-zsa-key": "arrows", "aria-describedby": state.arrows ? "zsa-mp-arrowkey" : null}, box, () => {
       state.arrows = !state.arrows; drawMapTools(); paint(); focusKey("arrows");
       announce(state.arrows ? t("Arrows on: velocity, v, and the force of gravity, Fg, show while the ship flies.") : t("Arrows off."));
