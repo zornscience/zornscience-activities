@@ -221,6 +221,8 @@ body:has(.zsa-hm) {background:#eef2f5;}
   .zsa-hm-taskcard .zsa-hm-scenebox {margin:8px -13px 0; border-width:1px 0; border-radius:0;}
   .zsa-hm-taskcard .zsa-hm-benchtitle {display:none;}
   .zsa-hm-scene {max-height:36vh;}
+  .zsa-hm-scene .zsa-hm-svgtick {font-size:21px;}
+  .zsa-hm-scene .zsa-hm-svgsmall {font-size:19px;}
   .zsa-hm-row {margin:8px 0 4px;}
 }
 @media (max-height:500px) and (min-width:601px) {

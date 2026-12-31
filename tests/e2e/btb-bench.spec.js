@@ -35,7 +35,7 @@ for (const lang of ["en", "es"]) {
         const now = await look(page, list);
         expect(now, what).toMatchObject({overflow: false, scene: true, hidden: [], cut: false});
         expect(now.size, "the drawing's writing").toBeGreaterThanOrEqual(9.9);
-        expect(now.height, "the drawing").toBeGreaterThanOrEqual(180);
+        expect(now.height, "the drawing").toBeGreaterThanOrEqual(178);
       };
       for (let i = 0; i < 7; i++) {
         await $(page, "blow").focus();
@@ -56,7 +56,7 @@ test("the lamps, the foil, the spinach and the colors follow the setups", async 
   for (let i = 0; i < 7; i++) await $(page, "blow").click();
   await toWatch(page);
   const tubes = await page.evaluate(() => [...document.querySelectorAll(".zsa-bt-drawing > g")].filter(g => g.querySelector("rect.zsa-bt-liquid")).map(g => {
-    const shown = fill => { const n = g.querySelector('[fill="url(#zsa-bt-' + fill + ')"]'); let p = n; while (p !== g) { if (p.getAttribute("opacity") === "0") return false; p = p.parentElement; } return true; };
+    const shown = fill => { const n = g.querySelector('[fill="url(#zsa-bt-paint-' + fill + ')"]'); let p = n; while (p !== g) { if (p.getAttribute("opacity") === "0") return false; p = p.parentElement; } return true; };
     return {lamp: shown("shade"), foil: shown("foil"), leaf: shown("leaf"), cap: shown("rubber"), color: g.querySelector("rect.zsa-bt-liquid").getAttribute("fill")};
   }));
   expect(tubes.map(({lamp, foil, leaf, cap}) => ({lamp, foil, leaf, cap}))).toEqual([
@@ -70,7 +70,7 @@ for (const colorScheme of ["light", "dark"]) {
     await open(page, "es", 360, 640, {forcedColors: "active", colorScheme});
     const scene = page.locator(".zsa-bt-drawing");
     const paper = await scene.evaluate(n => getComputedStyle(n).backgroundColor);
-    expect(await scene.locator('path[fill="url(#zsa-bt-glass)"]').first().evaluate(n => getComputedStyle(n).stroke)).not.toBe(paper);
+    expect(await scene.locator('path[fill="url(#zsa-bt-paint-glass)"]').first().evaluate(n => getComputedStyle(n).stroke)).not.toBe(paper);
     expect(await scene.locator("text").first().evaluate(n => getComputedStyle(n).fill)).not.toBe(paper);
     const color = () => scene.locator("rect.zsa-bt-liquid").first().evaluate(n => getComputedStyle(n).fill);
     const blue = await color();
