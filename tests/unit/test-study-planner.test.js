@@ -350,6 +350,27 @@ test("the words never blame: no behind, late, failed or should have", function (
   assert.doesNotMatch(english, /\b(behind|late|failed|failing|should have|lazy|must|overdue)\b/i);
 });
 
+// ---------- A plan that changes after work is done ----------
+test("work already done today counts against today's time when the day gets shorter", function () {
+  var plan = make("chem", [1], "2026-12-31", 2, everyDay(30)); plan.topics = plan.topics.slice(0, 2);
+  var first = M.build(plan, infoFor(plan), plan.start).days[0].items;
+  assert.equal(first.length, 2);
+  plan.log = [{d: plan.start, k: first[1].kind, id: first[1].id, ok: true, m: first[1].minutes}];
+  assert.deepEqual(M.build(plan, infoFor(plan), plan.start).days[0].items.map(function (i) { return i.done; }), [false, true], "nothing moves while the time stays the same");
+  plan.dates[plan.start] = 15;
+  var out = M.build(plan, infoFor(plan), plan.start);
+  assert.deepEqual(out.days[0].items.map(function (i) { return [i.id, i.done]; }), [[first[1].id, true]]);
+  assert.ok(out.days[1].items.some(function (i) { return i.id === first[0].id && !i.done; }), "the other topic moves to the next day");
+  assert.deepEqual(out.missing, []);
+});
+test("a plan link cannot make the page walk through years of empty days", function () {
+  var plan = M.decode("1~chem~g2k~g2a~2222222~~dw~ldw_-zzzz_1_f");
+  assert.ok(plan); assert.deepEqual(plan.log, []);
+  var real = make("chem", [1], "2026-12-31", 10, everyDay(30));
+  real.log = [-2 * M.MAX_DAYS - 1, -2 * M.MAX_DAYS, -40, 0, 10, 11].map(function (n) { return {d: real.start + n, k: "l", id: real.topics[0].id, ok: true, m: 15}; });
+  assert.deepEqual(M.check(real).log.map(function (e) { return e.d - real.start; }), [-2 * M.MAX_DAYS, -40, 0, 10]);
+});
+
 // ---------- Privacy ----------
 test("only store.js touches storage, one key, and the rest never reads the clock twice or reaches the network", function () {
   ["model.js", "data.js", "copy.js", "test-study-planner.js"].forEach(function (f) {
