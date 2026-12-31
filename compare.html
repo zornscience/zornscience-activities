@@ -17,5 +17,5 @@ async function one(base,lab,steps,y,into){
     for(let i=0;i<30;i++){n=d.querySelector(sel);if(n&&!n.disabled&&n.getAttribute("aria-disabled")!=="true")break;await sleep(150)}
     if(!n)break;n.focus({preventScroll:true});n.click();await sleep(120)}
   await sleep(+(P.get("settle")||1500));if(d.activeElement)d.activeElement.blur();win.scrollTo(0,+y||0)}
-(async()=>{await sleep(1200);const jobs=[];for(const row of P.get("rows").split(";")){const [lab,name,steps,yb,ya]=row.split("~"),r=document.createElement("div");r.className="r";for(const t of["Before: "+name,"After: "+name]){const h=document.createElement("div");h.textContent=t;r.append(h)}document.getElementById("f").append(r);jobs.push(one(P.get("before"),lab,steps||"",yb,r),one(P.get("after"),lab,steps||"",ya,r))}await Promise.all(jobs);document.title="DONE"})();
+(async()=>{await sleep(6000);const jobs=[];for(const row of P.get("rows").split(";")){const [lab,name,steps,yb,ya]=row.split("~"),r=document.createElement("div");r.className="r";for(const t of["Before: "+name,"After: "+name]){const h=document.createElement("div");h.textContent=t;r.append(h)}document.getElementById("f").append(r);jobs.push(one(P.get("before"),lab,steps||"",yb,r),one(P.get("after"),lab,steps||"",ya,r))}await Promise.all(jobs);document.title="DONE"})();
 </script>
