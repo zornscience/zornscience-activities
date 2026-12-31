@@ -92,15 +92,16 @@
       g.marks.push({x: x, y: py(m.mean), base: base, bw: bw, has: has, flat: has && m.lo === m.hi,
         lo: off[i].lo ? p.y + p.h : py(finite(m.lo) ? m.lo : m.mean), hi: off[i].hi ? p.y : py(finite(m.hi) ? m.hi : m.mean), openLo: off[i].lo, openHi: off[i].hi,
         // Trials sit side by side on a bar, and to the left and right of a point, so none hides behind the mean.
-        trials: m.trials.map(function (v, j) { return {x: x + (bars ? (count > 1 ? (j / (count - 1) - 0.5) * 2 * spread : 0) : (j % 2 ? 1 : -1) * (near + (count > 2 ? Math.floor(j / 2) / Math.floor((count - 1) / 2) * (spread - near) : 0))), y: py(v)}; }),
+        trials: m.trials.map(function (v, j) { if (!bars && x - spread < p.x + 4) return {x: x + near + (count > 1 ? j / (count - 1) * (spread - near) * 1.6 : 0), y: py(v)}; return {x: x + (bars ? (count > 1 ? (j / (count - 1) - 0.5) * 2 * spread : 0) : (j % 2 ? 1 : -1) * (near + (count > 2 ? Math.floor(j / 2) / Math.floor((count - 1) / 2) * (spread - near) : 0))), y: py(v)}; }),
         hue: m.hue, label: m.label || "", tip: m.tip || [], names: names[i] || []});
     });
     if (spec.fit && marks.length) {
       var x1 = Math.min.apply(null, marks.map(function (m) { return m.x; })), x2 = Math.max.apply(null, marks.map(function (m) { return m.x; }));
       g.line = {x1: px(x1), y1: py(spec.fit.at(x1)), x2: px(x2), y2: py(spec.fit.at(x2)), x0: spec.zeroX && xa.min === 0 ? px(0) : px(x1), y0: spec.zeroX && xa.min === 0 ? py(spec.fit.at(0)) : py(spec.fit.at(x1))};
       if (spec.triangle && !small) {
-        var a = x1 + (x2 - x1) * 0.42, b = x1 + (x2 - x1) * 0.8;
-        if (Math.abs(py(spec.fit.at(a)) - py(spec.fit.at(b))) > 34) g.triangle = {x1: px(a), y1: py(spec.fit.at(a)), x2: px(b), y2: py(spec.fit.at(b)), run: spec.triangle(b - a), rise: spec.triangle(spec.fit.at(b) - spec.fit.at(a))};
+        // Rise over run, from one grid line to another, so the run is a round number.
+        var on = xa.ticks.filter(function (v) { return v >= x1 && v <= x2; }), last = on.length > 3 ? on.length - 2 : on.length - 1, a = on[Math.max(0, last - Math.max(1, Math.round(on.length * 0.35)))], b = on[last];
+        if (on.length > 1 && Math.abs(py(spec.fit.at(a)) - py(spec.fit.at(b))) > 34) g.triangle = {x1: px(a), y1: py(spec.fit.at(a)), x2: px(b), y2: py(spec.fit.at(b)), run: spec.triangle(M.tick(b - a, xa), "x"), rise: spec.triangle(M.sig(spec.fit.at(b) - spec.fit.at(a), 3), "y")};
       }
     }
     g.xLabel = wrap(spec.xLabel, p.w + (small ? 20 : 0), small ? 13 : 15, 1)[0] || "";

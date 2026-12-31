@@ -191,7 +191,7 @@
           tip: [longName(d), changed(state.x, name("x")) + " = " + M.sig(p.x, 3), changed(state.y, name("y")) + " = " + M.sig(p.y, 3)]};
       });
       out.fit = $("line").checked ? M.fit(made.points) : null;
-      out.triangle = function (v) { return M.sig(v, 3); };
+      out.triangle = function (v, axis) { var u = unitOf(axis, state[axis]); return v + (u ? " " + u : ""); };
       out.key.push(["mean", t("Mean")]);
     }
     if (anyBar) out.key.push(["error", barText()]);
