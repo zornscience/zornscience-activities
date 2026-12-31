@@ -2,6 +2,8 @@
 
 Version: 1.1.0
 
+Version 1.1.0 draws the elevator large: a cutaway of the car with the rider standing on a bathroom scale whose digits are easy to read. The drawing is the first thing on the page, the ride choices sit beside it (under it on a phone), and the shaft wall slides past for a moment after a ride. The physics, numbers, questions and words are the same as in 1.0.0.
+
 Physics virtual lab for Unit 2 (Forces and Newton's Laws): Newton's Second Law, Net Force, Free-Body Diagrams and Mass and Weight, also listed under Physics 1 Topic 2.6 (Gravitational Force), whose Apparent Weight section uses the same elevator. A rider of mass 50.0 kg stands on a bathroom scale in an elevator. Students choose a ride with two independent choices (the direction the elevator moves; whether it speeds up, keeps a steady speed or slows down), predict whether the scale reads more than, the same as or less than at rest, then ride. Each ride shows the signed velocity and acceleration, the two forces on the rider and the scale reading in newtons. Two rides at a time are pinned to a comparison table, first with the same direction and different accelerations, then with opposite directions and the same acceleration, and students pick which quantity explains the change. A transfer case reverses the direction of the first comparison's ride.
 
 - The scale reads the normal force, F_N = m(g + a). It follows the acceleration, never the direction of the velocity. The weight, mg = 490 N, never changes.
@@ -16,7 +18,7 @@ English and Mexican Spanish. No login, no storage and no network calls. Plain HT
 | --- | --- |
 | `model.js` | The physics, with no DOM: the six rides, their signed velocity and acceleration, the normal force, net force and scale reading, the worked equation, the prediction and comparison checks and the transfer case. No random numbers, clock or storage. Runs in Node (`module.exports`) and in the page through the `zsa-ev:request-model` event. |
 | `data.js` | Every student-facing string: English keys with their Mexican Spanish. Reaches the page through the `zsa-ev:request-data` event and is passed to the shared `zsa-i18n.js`. |
-| `lab.js` | The ride choices, the prediction, the still drawing of the elevator, the velocity, acceleration and force cards, the comparison table, the two comparisons, the transfer case, the summary and Copy my data. |
+| `lab.js` | The ride choices, the prediction, the drawing of the elevator, the velocity, acceleration and force cards, the comparison table, the two comparisons, the transfer case, the summary and Copy my data. |
 | `lab.css` | Styles, prefixed `zsa-ev-` (from the Photoelectric Effect Lab). |
 | `TEACHER_NOTES.md` | How to assign the lab and classroom notes. The answer keys are kept out of this public repository; the notes say how teachers can get them. |
 | `TESTING.md` | What the tests cover and the latest results. |
@@ -50,6 +52,8 @@ Shared files: `zsa-base.css`, `zsa-lab-a11y.css` (focus ring), `zsa-header.css` 
 
 - The elevator drawing is an SVG image whose title tells the ride, which way the velocity and the acceleration point and the reading. The cards and the comparison table say the same in text, with F_N, F_g and F_net written with real subscripts.
 - The velocity arrow is solid and the acceleration arrow dashed, each with its letter, so color is never the only cue. The choice buttons use `aria-pressed`.
+- The only motion is the shaft wall sliding past the car for 2.4 seconds after a ride: down when the car goes up, starting slowly when it speeds up and ending slowly when it slows down. With `prefers-reduced-motion` it stays still.
+- Forced colors use system colors for the car, rider, scale and arrows, and leave the shading out.
 - One polite live region announces each choice, ride, pin and check. Feedback is also text with ✓ or ↻ and a hidden "Correct." or "Not yet.". Nothing moves focus on first load; after a right answer, focus moves to the next part's heading.
 - 44 px targets, no sideways scrolling at 360 px. Contrast meets WCAG AA.
 
@@ -67,4 +71,5 @@ Back to the lesson goes to Newton's Second Law, or its `/es/` twin in Spanish. `
 
 ## Changelog
 
+- 1.1.0: New drawing of the elevator, rider and scale, and a layout that keeps the drawing beside the ride choices. No change to the physics, numbers, questions or words.
 - 1.0.0: First version. Six rides with predictions, the arrow cards and free-body diagram, two comparisons, the transfer case, Copy my data; English and Mexican Spanish.

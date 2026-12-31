@@ -228,6 +228,7 @@
     gradient("panel", "8c9dab c3cfd8 dfe7ec c3cfd8 8496a5");
     gradient("shade", "0b1626/.55 0b1626/0 0b1626/0 0b1626/.38", down);
     gradient("glow", "fff7dc/.95 fff1c4/.4 ffeeb8/0", {cx: ".5", cy: "0", r: ".95"}, true);
+    gradient("halo", "ffe9ab/.5 ffe9ab/.16 ffe9ab/0", {}, true);
     gradient("floor", "6f7f8d 495865 34424f", down);
     gradient("scaletop", "ffffff dbe4ea a9b7c2", down);
     gradient("scalefront", "f2f6f8 bcc8d1 7f8f9c", down);
@@ -285,7 +286,7 @@
       line(moving, `M-500 ${y + 86}H1100M-500 ${y + 146}H1100M-500 ${y + 206}H1100`, "#9db6c9", 1, {opacity: .13, ...detail});
       for (const x of [-60, 660]) {
         rect(moving, x - 9, y + 60, 18, 34, 5, "#ffe9ab", detail);
-        oval(moving, x, y + 77, 62, 74, paint("glow"), {opacity: .3, ...detail});
+        oval(moving, x, y + 77, 70, 80, paint("halo"), detail);
       }
     }
     for (const x of [108, 482]) rect(pic, x, -10, 10, 500, 0, paint("steel"), {class: "zsa-ev-rail"});

@@ -44,7 +44,7 @@ body:has(.zsa-ev) {background:#eef2f5;}
 .zsa-ev-picker {display:grid; gap:4px;}
 .zsa-ev .zsa-ev-legend {margin:4px 0; font-weight:650; color:var(--ev-ink); font-size:15px;}
 .zsa-ev-togglerow {display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px;}
-.zsa-ev .zsa-ev-togglebtn {min-width:48px; padding:8px 6px; background:white; color:var(--ev-ink); border:2px solid #7d93ad; text-align:center;}
+.zsa-ev .zsa-ev-togglebtn {min-width:48px; padding:8px 6px; background:white; color:var(--ev-ink); border:2px solid #7d93ad; text-align:center; overflow-wrap:anywhere;}
 .zsa-ev .zsa-ev-togglebtn:hover {background:#f1f6fc;}
 .zsa-ev .zsa-ev-togglebtn[aria-pressed="true"] {background:var(--ev-ink); border-color:var(--ev-ink); color:white;}
 .zsa-ev .zsa-ev-ridetext {margin:8px 0 4px; font-weight:650;}
@@ -106,7 +106,7 @@ body:has(.zsa-ev) {background:#eef2f5;}
   .zsa-ev-controls, .zsa-ev-pins {padding:10px 12px 12px;}
 }
 @media (max-width:420px) {
-  .zsa-ev .zsa-ev-togglebtn {font-size:15px;}
+  .zsa-ev .zsa-ev-togglebtn {font-size:15px; padding:8px 3px;}
   .zsa-ev-controls > .zsa-ev-choices .zsa-ev-choice {font-size:15px; padding:6px; gap:6px;}
   .zsa-ev-card {padding:8px 10px; column-gap:8px;}
   .zsa-ev-card--f {grid-template-columns:minmax(0,1fr);}
