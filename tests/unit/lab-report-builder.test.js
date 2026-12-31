@@ -249,7 +249,7 @@ test("lrb: every word has Mexican Spanish with the same placeholders, none is un
   gather("var STEPS = {", "}[copied]"); gather("var STATUS = {", "};");
   [/\["frames", "(Starters)"\], \["example", "(Example)"\], \["check", "(Check)"\]/, /\["frames", "(Sentence frames)"\], \["words", "(Connecting words)"\], \["none", "(On my own)"\]/, /\["weak", "(Not there yet)"\], \["strong", "(Strong)"\]/, /\["data", "(Data)"\], \["claim", "(Claim)"\]/].forEach((re) => { const m = re.exec(js); assert.ok(m, String(re)); m.slice(1).forEach((w) => need.add(w)); });
   for (const m of /\[\["\u00B0", [^\n]+?\]\]/.exec(js)[0].matchAll(/\["[^"]+", "([^"]+)"\]/g)) need.add(m[1]);
-  const walk = (v) => { if (typeof v === "string") need.add(v); else Object.values(v).forEach(walk); };
+  const walk = (v) => { if (typeof v === "string") { if (/\p{L}|_/u.test(v)) need.add(v); } else Object.values(v).forEach(walk); };
   walk(content);
   const html = read("index.html").replace(/^[\s\S]*?<main/, "<main").replace(/<noscript>[\s\S]*?<\/noscript>|<!-- zsa-about -->[\s\S]*?<!-- \/zsa-about -->/g, "");
   for (const m of html.matchAll(/(?:aria-label|placeholder|title)="([^"]+)"/g)) need.add(m[1]);

@@ -105,7 +105,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa .zsa-lrb-step[data-status="started"] .zsa-lrb-stepdot {border-color:#f59e0b; background:#f59e0b; color:#1b1747;}
 .zsa .zsa-lrb-step[data-status="done"] .zsa-lrb-stepdot {border-color:#10a06b; background:#0b7a51; color:white;}
 .zsa-lrb-stepdot .zsa-lrb-icon {width:17px; height:17px; flex-basis:17px; stroke-width:3;}
-.zsa-lrb-step--report {background:#5b3fd0;}
+.zsa .zsa-lrb-step--report:not([aria-current="step"]) {background:#5b3fd0;}
 @media (max-width:979px) {
   .zsa-lrb-steps {display:flex; overflow-x:auto; gap:8px; scrollbar-width:thin; scrollbar-color:#8a82cc transparent; padding-bottom:6px; position:relative;}
   .zsa-lrb-steps li {flex:none;} .zsa .zsa-lrb-step {padding-right:14px; white-space:nowrap;}
@@ -114,7 +114,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 @media (max-width:479px) {.zsa-lrb-stage {padding:0 10px 10px; border-radius:20px;} #zsa-lrb-bridge {margin:0 -10px 8px;} .zsa-lrb-label {font-size:16px;} .zsa-lrb .zsa-lrb-line {font-size:15px; padding:8px 12px;}}
 @media (min-width:980px) {
   .zsa-lrb-work {grid-template-columns:minmax(360px,420px) minmax(0,1fr);}
-  .zsa-lrb-stage {position:sticky; top:12px;}
+  .zsa-lrb-work {grid-template-rows:auto 1fr;} .zsa-lrb-stage {position:sticky; top:12px; grid-row:1 / span 2;} .zsa-lrb-card, .zsa-lrb-sheet {grid-column:2;}
 }
 
 /* The writing card */
@@ -162,7 +162,6 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb-evidencetop {display:flex; align-items:center; justify-content:space-between; min-height:44px;}
 .zsa-lrb-remove {display:inline-flex; align-items:center; justify-content:center; width:44px; border:0; border-radius:50%; background:transparent; color:var(--lrb-muted);}
 .zsa-lrb-remove:hover {background:#f1edff;}
-.zsa-lrb-evidence + .zsa-lrb-small {margin-top:10px;}
 .zsa-lrb-picker {margin-top:10px; padding:2px 14px 12px; border-radius:16px; background:#f6f4fe; border:1px solid var(--lrb-line);}
 .zsa-lrb-picker:not([open]) {padding-bottom:2px;}
 .zsa-lrb-picker summary {min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:650; color:var(--lrb-violet); font-size:16px;}
@@ -171,9 +170,9 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb-picker .zsa-lrb-tablewrap {margin-top:2px; max-height:260px; overflow:auto; background:white;}
 .zsa-lrb-picktable {border-collapse:collapse; width:100%; font-size:15px;}
 .zsa-lrb-picktable th {padding:7px 10px; text-align:left; color:var(--lrb-ink); background:#ece8fb; line-height:1.25;}
-.zsa-lrb-picktable td {padding:2px;}
-.zsa .zsa-lrb-pick {width:100%; min-width:44px; border:1px solid transparent; border-radius:9px; padding:4px 8px; background:transparent; color:var(--lrb-violet); font-size:16px; font-weight:650; text-align:left; font-variant-numeric:tabular-nums;}
-.zsa .zsa-lrb-pick:hover {background:#ede9fe; border-color:#a78bfa;}
+.zsa-lrb-picktable td {padding:3px 8px;}
+.zsa .zsa-lrb-pick {min-width:72px; border:1px solid #cdbff6; border-radius:10px; padding:4px 12px; background:#faf8ff; color:var(--lrb-violet); font-size:16px; font-weight:700; font-variant-numeric:tabular-nums;}
+.zsa .zsa-lrb-pick:hover {background:#ede9fe; border-color:#7c5ce0;}
 
 /* Starters, Example, Check */
 .zsa-lrb-help {margin-top:14px; padding-top:12px; border-top:1px solid var(--lrb-line);}
@@ -194,6 +193,11 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb-example {margin:10px 0 0; padding:12px 16px; border-radius:14px; border:1px solid; font-size:17px; line-height:1.5; overflow-wrap:anywhere;}
 .zsa-lrb-example--weak {background:#fff7ed; border-color:#fdba74; color:#5c2408;}
 .zsa-lrb-example--strong {background:#f0fdf4; border-color:#86efac; color:#14432a;}
+.zsa-lrb-exampletablewrap {overflow-x:auto;}
+.zsa-lrb-exampletable {border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums;}
+.zsa-lrb-exampletable caption {text-align:left; font-style:italic; margin-bottom:6px;}
+.zsa-lrb-exampletable th, .zsa-lrb-exampletable td {border:1px solid #6fbf8c; padding:5px 12px; text-align:left;}
+.zsa-lrb-exampletable th {background:#dcfce7;}
 .zsa-lrb-findings {list-style:none; margin:0; padding:0; display:grid; gap:8px;}
 .zsa-lrb-findings li {display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:12px; background:#fff7ed; border:1px solid #fdba74; color:#5c2408; font-size:16px; line-height:1.35;}
 .zsa-lrb-findings li > span {flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
@@ -201,7 +205,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb .zsa-lrb-clear {display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:#f0fdf4; border:1px solid #86efac; color:#14432a; font-weight:650; font-size:16px;}
 .zsa-lrb-checks {margin:12px 0 0; padding:0; border:0; min-width:0;}
 .zsa-lrb-checks legend {padding:0; font-weight:700; font-size:16px; color:var(--lrb-ink);}
-.zsa .zsa-lrb-checkrow {display:flex; align-items:center; gap:12px; min-height:44px; margin:0; font-size:16px; line-height:1.35; cursor:pointer;}
+.zsa .zsa-lrb-checkrow, .zsa .zsa-header-dialog .zsa-lrb-checkrow {display:flex; align-items:center; gap:12px; min-height:44px; margin:0; font-size:16px; line-height:1.35; cursor:pointer;}
 .zsa-lrb-checkrow input {width:22px; height:22px; min-height:0; margin:0; flex:none; accent-color:var(--lrb-violet);}
 .zsa .zsa-lrb-shared {margin-top:10px; font-size:15px; color:var(--lrb-muted);}
 .zsa-header-dialog .zsa-lrb-shared {color:#1e293b;}
@@ -216,7 +220,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb-notes {margin-top:16px; padding-top:14px; border-top:1px solid var(--lrb-line);}
 .zsa-lrb .zsa-lrb-noteshead {font-size:19px; font-weight:700; color:var(--lrb-ink); margin-bottom:8px;}
 .zsa-lrb-missing {display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:16px;}
-.zsa-lrb-sheet {margin:18px 0 0; padding:26px 16px; border-radius:24px; background:#dedaf0;}
+.zsa-lrb-sheet {min-width:0; padding:24px 16px; border-radius:24px; background:#dedaf0;}
 .zsa-lrb-paper {max-width:760px; margin:0 auto; padding:clamp(20px,6vw,64px) clamp(18px,6vw,68px); background:white; color:#111827; box-shadow:0 10px 30px #1b174733; font:400 16px/1.6 Arial,sans-serif; overflow-wrap:anywhere;}
 .zsa-lrb-paper .zsa-lrb-papertitle {margin:0 0 10px; font:700 27px/1.25 Arial,sans-serif; color:#111827;}
 .zsa-lrb-paper .zsa-lrb-paperhead {margin:24px 0 6px; font:700 19px/1.3 Arial,sans-serif; color:#111827;}
@@ -252,8 +256,9 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
   @page {margin:1in;}
   body:has(.zsa-lrb) {background:white;}
   .zsa-lrb {max-width:none; padding:0; background:white;}
-  .zsa-lrb > :not(.zsa-lrb-sheet) {display:none!important;}
-  .zsa-lrb > .zsa-lrb-sheet {display:block!important; margin:0; padding:0; background:none;}
+  .zsa-lrb > :not(.zsa-lrb-work), .zsa-lrb-work > :not(.zsa-lrb-sheet) {display:none!important;}
+  .zsa-lrb-work {display:block;}
+  .zsa-lrb-work > .zsa-lrb-sheet {display:block!important; margin:0; padding:0; background:none;}
   .zsa-lrb-paper {max-width:none; padding:0; box-shadow:none; font-size:11.5pt; color:black;}
   .zsa-lrb-paper .zsa-lrb-nameline {display:block; margin:0 0 14pt; white-space:pre-wrap; font-size:10.5pt;}
   .zsa-lrb-paperhead, .zsa-lrb-papercaption {break-after:avoid;} .zsa-lrb-papertable tr, .zsa-lrb-paperimg {break-inside:avoid;}

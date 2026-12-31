@@ -337,7 +337,8 @@
     });
     var more = iconButton("plus", t("Add evidence"), "zsa-lrb-small", function () { state.evidence.push(""); changed(); render(); $("f-evidence-" + (state.evidence.length - 1)).focus(); });
     more.id = "zsa-lrb-addevidence"; more.hidden = state.evidence.length >= model.LIMIT.evidence;
-    add(card, list, more, toolbar(), numberPicker());
+    var bar = toolbar(); bar.insertBefore(more, bar.firstChild);
+    add(card, list, bar, numberPicker());
   }
   function writeCard(card, id) {
     if (id === "data") { dataCard(card); return; }
@@ -406,7 +407,9 @@
         var b = button(t(x[1]), "zsa-lrb-dialbtn", function () { exampleSide = x[0]; renderHelp(); $("ex-" + x[0]).focus(); }); b.id = "zsa-lrb-ex-" + x[0]; b.setAttribute("aria-pressed", String(exampleSide === x[0])); add(pair, b);
       });
       pair.setAttribute("role", "group"); pair.setAttribute("aria-label", t("Example")); pair.classList.add("zsa-lrb-dial");
-      add(panel, pair, node("blockquote", "example zsa-lrb-example--" + exampleSide, t(part[exampleSide])));
+      var quote = node("blockquote", "example zsa-lrb-example--" + exampleSide, part.table && exampleSide === "strong" ? undefined : t(part[exampleSide]));
+      if (part.table && exampleSide === "strong") add(quote, exampleTable(part));
+      add(panel, pair, quote);
       add(panel, node("p", "note", exampleSide === "weak" ? t("What is missing? Decide, then look at the strong one.") : t(part.why)));
     } else {
       var found2 = model.check(state, id), empty = found2.length && found2[0].key === "empty";
@@ -421,6 +424,16 @@
       });
       add(panel, set, add(node("p", "further"), node("strong", "", t("Go further") + ": "), document.createTextNode(t(part.further))));
     }
+  }
+  function exampleTable(part) {
+    var table = node("table", "exampletable"), body = document.createElement("tbody"), head = document.createElement("thead");
+    add(table, node("caption", "", t(part.strong)), head, body);
+    part.table.forEach(function (r, n) {
+      var tr = document.createElement("tr");
+      r.forEach(function (c) { var el = document.createElement(n ? "td" : "th"); el.textContent = t(c); if (!n) el.scope = "col"; add(tr, el); });
+      add(n ? body : head, tr);
+    });
+    return add(node("div", "exampletablewrap"), table);
   }
   function findingList(list, id) {
     var ul = node("ul", "findings");
