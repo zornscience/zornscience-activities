@@ -320,6 +320,7 @@
       rect(pic, 40, 343, 520, 9, 4, "#ff7a3c", detail);
       oval(pic, 552, 373, 11, 11, paint("steel"), {stroke: "#0f1821", "stroke-width": 2, ...detail});
       oval(pic, 40, 373, 5, 5, "#ff8a4c", detail);
+      svg("text", {x: 300, y: 382, "text-anchor": "middle", class: "zsa-bm-svglabel", "aria-hidden": "true"}, pic, t("Hot-water bath"));
       path(pic, "M16 176V328q0 14 14 14H570q14 0 14-14V176Z", paint("water"), {stroke: "#4f7f9f", "stroke-width": 4});
       line(pic, "M18 180Q90 174 160 180T302 180T444 180T582 180", "#ffffff", 3, {opacity: .8, ...detail});
       for (const [x, y, r] of [[52, 300, 5], [62, 256, 3.5], [138, 312, 4], [146, 236, 3], [246, 304, 5], [354, 290, 3.5], [362, 244, 4.5], [462, 314, 5], [454, 262, 3], [556, 296, 4]])
