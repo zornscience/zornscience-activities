@@ -102,8 +102,8 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
   background:repeating-linear-gradient(to top,#e4e9f8 0 15px,#d3dbf1 15px 17px); overflow:visible;}
 .zsa-tsp-bar:focus-visible {outline:var(--zsa-focus-ring); outline-offset:2px;}
 .zsa-tsp-barfill {position:absolute; left:0; right:0; bottom:0; height:0; min-height:14px; border-radius:16px; background:linear-gradient(to top,#2b4fd8,#38bdf8); transition:height .14s;}
-.zsa-tsp-knob {position:absolute; left:50%; top:-15px; width:46px; height:44px; margin-left:-23px; touch-action:none; cursor:ns-resize;}
-.zsa-tsp-knob::after {content:""; position:absolute; left:9px; right:9px; top:15px; height:14px; border-radius:99px; background:white; border:3px solid #1b338f; box-shadow:0 2px 6px #13204a50;}
+.zsa-tsp-knob {position:absolute; left:0; right:0; top:-15px; height:44px; touch-action:none; cursor:ns-resize;}
+.zsa-tsp-knob::after {content:""; position:absolute; left:22%; right:22%; top:15px; height:14px; border-radius:99px; background:white; border:3px solid #1b338f; box-shadow:0 2px 6px #13204a50;}
 .zsa-tsp-bar[data-level="0"] .zsa-tsp-barfill {background:#a5b0d2;}
 .zsa-tsp-bar[data-level="1"] .zsa-tsp-barfill {height:17px;} .zsa-tsp-bar[data-level="2"] .zsa-tsp-barfill {height:34px;}
 .zsa-tsp-bar[data-level="3"] .zsa-tsp-barfill {height:51px;} .zsa-tsp-bar[data-level="4"] .zsa-tsp-barfill {height:68px;}
