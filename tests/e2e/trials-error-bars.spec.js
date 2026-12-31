@@ -90,6 +90,23 @@ test("straighten the pendulum: pick the straight graph and read 4π²/g with its
   await expect(page.locator(id("slope"))).toHaveText("2030 kPa·mL");
 });
 
+test("going back to Averages puts the slope away, and the caption counts only the points on the graph", async ({page, problems}) => {
+  void problems;
+  await open(page);
+  await own(page, {xname: "Dose", xunit: "mg", yname: "Rate", yunit: "bpm"}, [["0", "5"], ["1", "9", "10", "11"], ["2", "7", "8", "9"], ["3", "6", "7", "8"]]);
+  await straighten(page);
+  await expect(page.locator(id("slope-card"))).toBeVisible();
+  await expect(page.locator(id("caption"))).toContainText("Each mean is from 1 to 3 trials");
+  await tile(page, "y vs. 1/x");
+  await expect(page.locator(id("straight-note"))).toHaveText("Left out, because this math has no answer there: Dose = 0.");
+  await expect(page.locator(id("caption"))).toContainText("Each mean is from 3 trials");
+  await page.getByRole("button", {name: "Averages", exact: true}).click();
+  await expect(page.locator(id("slope-card"))).toBeHidden();
+  await page.getByRole("button", {name: "Plants"}).click();
+  await expect(page.locator(id("slope-card"))).toBeHidden();
+  await expect(page.locator(id("details"))).toBeVisible();
+});
+
 test("a student's own numbers: units, one trial, blanks, text and commas, and a point with no logarithm", async ({page, problems}) => {
   void problems;
   await open(page);
