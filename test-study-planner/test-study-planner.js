@@ -186,7 +186,7 @@
       input.addEventListener("change", function () {
         draft.course = course.id; draft.topics = wholeUnit(course.units[0].id); draft.log = [];
         if (draft.exam) { draft.test = now + 10; draft.exam = false; }
-        renderSetup(); redraw(); box.querySelector("input:checked").focus();
+        renderSetup(); redraw(); $("courses").querySelector("input:checked").focus();
       });
       label.append(input, node("span", "", courseName(course)));
       box.appendChild(label);
@@ -430,19 +430,27 @@
     if (had) { var f = cells.querySelector('[data-day="' + (focusDay === undefined ? dayShown : focusDay) + '"]'); if (f) f.focus({preventScroll: true}); }
     trace();
   }
+  function picture(el) { el.setAttribute("aria-hidden", "true"); return el; }
   function cell(day, plan, tabStop, isStart) {
     var info = dayOf(day), isTest = day === plan.test, c = M.civil(day), b = button("zsa-tsp-cell", undefined, function () { choose(day); });
     b.setAttribute("data-day", String(day));
     b.tabIndex = tabStop ? 0 : -1;
     b.setAttribute("aria-pressed", String(day === dayShown));
     if (day === now) b.setAttribute("aria-current", "date");
-    b.appendChild(node("span", "zsa-tsp-cellday", c.d === 1 || isStart ? monthDay(day) : String(c.d)));
+    // The spoken name below says the whole date and time in words, so only the day number counts as the button's visible words.
+    var num = node("span", "zsa-tsp-cellday", String(c.d));
+    if (c.d === 1 || isStart) {
+      var parts = monthDay(day).split(String(c.d));   // "Jan 1" or "1 ene": the month goes before or after the number
+      if (parts[0]) num.prepend(picture(node("span", "", parts[0])));
+      if (parts[1]) num.append(picture(node("span", "", parts[1])));
+    }
+    b.appendChild(num);
     var label = capital(longDate(day)) + ". ";
     if (day === now) label += t("Today.") + " ";
     if (isTest) {
       b.classList.add("zsa-tsp-cell--test");
       var flag = node("span", "zsa-tsp-flag"); flag.append(icon("star"), node("span", "", t("Test")));
-      b.appendChild(flag);
+      b.appendChild(picture(flag));
       label += t("Test day.");
     } else {
       var items = info ? info.items : [], done = items.filter(function (i) { return i.done; }).length, blocks = node("span", "zsa-tsp-blocks");
@@ -453,7 +461,7 @@
         blocks.appendChild(s);
       });
       if (items.length > 6) blocks.appendChild(node("span", "zsa-tsp-more", "+" + (items.length - 6)));
-      b.appendChild(blocks);
+      b.appendChild(picture(blocks));
       if (items.length && done === items.length && day <= now) { b.classList.add("zsa-tsp-cell--done"); b.appendChild(icon("check")); }
       if (!items.length) { b.classList.add("zsa-tsp-cell--off"); label += day < now ? t("Nothing marked done.") : info && info.minutes ? t("Free day.") : t("Day off."); }
       else {
@@ -461,7 +469,7 @@
         label += plural(items.length, "1 thing to do, {time}.", "{n} things to do, {time}.", {time: duration(sum)});
         if (done) label += " " + t("{n} done.", {n: done});
         var time = node("span", "zsa-tsp-celltime", t("{m} min", {m: sum}));
-        b.appendChild(time);
+        b.appendChild(picture(time));
       }
     }
     b.setAttribute("aria-label", label.trim());

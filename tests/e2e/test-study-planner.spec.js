@@ -184,7 +184,12 @@ test("two tests at once, saving turned off, a full store, and Delete leaves noth
   await start(page);
   await page.getByRole("button", {name: "New test"}).click();
   await expect(page.locator("#zsa-tsp-setup-title")).toBeFocused();
-  await page.getByLabel("Physics", {exact: true}).check();
+  // The arrow keys walk through the classes, and the focus stays on the chosen one.
+  await page.getByLabel("Chemistry", {exact: true}).focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByLabel("Physics", {exact: true})).toBeChecked();
+  await expect(page.getByLabel("Physics", {exact: true})).toBeFocused();
   await page.locator("#zsa-tsp-go").click();
   await expect(page.locator("#zsa-tsp-tabs button")).toHaveCount(3);
   await page.getByRole("button", {name: /^Chemistry: Unit 1/}).click();
