@@ -2,6 +2,12 @@
 
 Version: 1.1.0
 
+## Bench drawing (tests/e2e/microscope-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, in all four parts: the drawing is on the screen with the worked example, the Run button, the focus knob and each result, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The knob on the microscope turns with the slider, the scale bar is as long as the field width says, and the packets leaving the cell match the protein sent out.
+- High contrast (light and dark) keeps the microscope, the view and the cell.
+
 Run `npx playwright test tests/e2e/labels-fit.spec.js` in Chromium. In Spanish, every word in the drawings and step buttons must be whole at 360, 500, 768, 861 and 1366 px.
 
 ## Phone layout

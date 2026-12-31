@@ -51,6 +51,14 @@ body:has(.zsa-vm) {background:#eef2f5;}
   .zsa-vm-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:14px; overflow-wrap:anywhere;}
   .zsa-vm-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
   .zsa-vm-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  .zsa-vm-trackstep[aria-current="step"] > .zsa-vm-tracknum {display:none;}
+}
+/* The smallest phones have no room for the name, which is also the title right below. */
+@media (max-width:359px) {
+  .zsa-vm-track > li, .zsa-vm-track > li:has([aria-current="step"]) {flex:1 1 0;}
+  .zsa-vm-trackstep[aria-current="step"] {justify-content:center;}
+  .zsa-vm-trackstep[aria-current="step"] > .zsa-vm-tracknum {display:inline-flex;}
+  .zsa-vm-trackstep > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
 }
 
 /* Layout. Phones: one column, and the script moves the drawing into the task card. From 601 px the drawing is on the
@@ -225,4 +233,5 @@ body:has(.zsa-vm) {background:#eef2f5;}
 @media (max-height:500px) and (min-width:601px) {
   .zsa-vm .zsa-vm-display {font-size:19px;}
   .zsa-vm-focus {padding:0 12px 5px;}
+  .zsa-vm-scenebox:not(:has(.zsa-vm-focus)) .zsa-vm-scene {max-height:calc(100vh - 140px);}
 }

@@ -500,7 +500,7 @@
     [[398, 70], [440, 78], [414, 104]].forEach(([x, y]) => svg("circle", {cx: x, cy: y, r: 16, fill: paint(off("lysosomes") ? "off" : "lyso"), stroke: off("lysosomes") ? "#6b7280" : "#1d6b37", "stroke-width": 3}, pic));
     if (off("lysosomes")) cross(418, 84);
     label(470, off("lysosomes") ? 130 : 140, t("Lysosomes"), "lysosomes");
-    if (r && r.buildup === "wastes") [[96, 104], [160, 78], [330, 60], [500, 250], [120, 318], [330, 226], [486, 292]].forEach(([x, y]) =>
+    if (r && r.buildup === "wastes") [[96, 104], [160, 78], [330, 60], [500, 250], [120, 318], [194, 292], [486, 292]].forEach(([x, y]) =>
       path(pic, `M${x - 15} ${y}q-2 -14 12 -13q14 -7 17 6q8 14 -7 17q-16 7 -22 -10Z`, "#7c7468", {stroke: "#3f3a33", "stroke-width": 2, class: "zsa-vm-solid"}));
     // Packets carry the protein out through the membrane: one for every 5 packages per hour.
     const count = r ? Math.round(r.out / 5) : 0, moving = group(pic, {class: fresh ? "zsa-vm-packets" : null});
