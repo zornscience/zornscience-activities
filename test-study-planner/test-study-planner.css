@@ -129,7 +129,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-map {min-width:0;}
 .zsa-tsp-maphead {display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:30px; margin-bottom:6px;}
 .zsa-tsp-pager {display:flex; gap:6px;}
-.zsa-tsp .zsa-tsp-round {display:inline-grid; place-items:center; width:44px; height:44px; min-height:44px; padding:0; border:0; border-radius:50%; background:#e3e9fb; color:var(--tsp-ink); font-size:24px; font-weight:700; line-height:1;}
+.zsa-tsp .zsa-tsp-round {display:inline-grid; place-items:center; flex:none; width:44px; height:44px; min-height:44px; padding:0; border:0; border-radius:50%; background:#e3e9fb; color:var(--tsp-ink); font-size:24px; font-weight:700; line-height:1;}
 .zsa-tsp .zsa-tsp-round:hover:not(:disabled) {background:#cdd8f8;}
 .zsa-tsp .zsa-tsp-round:disabled {opacity:.4;}
 .zsa-tsp .zsa-tsp-round svg {width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;}
@@ -274,7 +274,10 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
   .zsa-tsp .zsa-tsp-unit {grid-template-columns:minmax(0,1fr); align-content:start; gap:6px; padding:8px 10px 10px;}
   .zsa-tsp-unitnum {height:30px; font-size:18px;} .zsa-tsp-unitpart {grid-column:1;}
   .zsa-tsp-tabdate {display:none;} .zsa-tsp .zsa-tsp-tab {padding:8px 12px; font-size:14px; letter-spacing:-.01em;}
-  .zsa-tsp-head {gap:12px; align-items:flex-start;}
+  .zsa-tsp-head {display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto 1fr auto; gap:2px 12px;}
+  .zsa-tsp-headtext {display:contents;} .zsa-tsp-tile {grid-row:1 / span 2;} .zsa-tsp-head h2 {align-self:end;}
+  .zsa-tsp .zsa-tsp-status {grid-column:1 / -1; justify-self:start; margin-top:8px!important;}
+  .zsa-tsp-dayhead h3 {font-size:19px;}
   .zsa-tsp-tile {width:84px; min-height:88px; border-radius:18px;} .zsa-tsp-tilenum {font-size:38px;} .zsa-tsp-tiletext {font-size:12px;}
   .zsa-tsp-weekdays, .zsa-tsp-cells {gap:4px;}
   .zsa-tsp .zsa-tsp-cell {min-height:62px; padding:4px 3px 5px; border-radius:11px;}
