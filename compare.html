@@ -29,7 +29,7 @@ async function play(sha,slug,lang){
     if(n%6===0)snap();
     const was=$("count").textContent;$("next").click();
     if($("count").textContent===was&&!$("play").hidden){// not accepted: try a plain number
-      if($("value").getClientRects().length){$("value").value="1.0";$("check").click()}
+      if($("value").getClientRects().length){$("value").value="1.0";$("check").click();if(!$("check").disabled){$("value").value="1.0 m";$("check").click()}}
       if($("equation")&&$("equation").getClientRects().length){$("equation").value="1=1";$("check").click();const lhs=($("error").textContent.match(/(?:Get|Deja) (\S+)/)||[])[1];$("equation").value=lhs+" = 1";$("check").click()}
       $("next").click();if($("count").textContent===was&&!$("play").hidden){seen.push(["STUCK",$("error").textContent,""]);break}}
     n++}
