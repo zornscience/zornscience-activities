@@ -228,20 +228,65 @@
     view = {w: rect.width, h: rect.height, dpr: dpr};
     drawBox();
   }
-  var COLORS = {a: "#1d4ed8", b: "#c2410c", p: "#047857", hit: "#94a3b8", win: "#d97706", glow: "#fde68a", piston: "#e2e8f0", edge: "#475569"};
+  var COLORS = {a: ["#cfe4ff", "#4c97ff", "#1748b5"], b: ["#ffd9b8", "#fb8a3c", "#b4470c"], p: ["#c4ffe4", "#2fcf94", "#04724c"],
+    hit: "#a9bbd1", win: "#ffb020", glow: "#fff0b3", gold: "#e8c25a"};
+  // One picture of each kind of particle, drawn once at the box's size and stamped wherever a particle is: a shaded
+  // ball for A and C, a ring with a pale middle for B and D, so the kinds differ in shape as well as color.
+  var stamps = [], stampSize = 0;
+  function makeStamps(r) {
+    stampSize = r;
+    stamps = [["a", true], ["b", false], ["p", true], ["p", false]].map(function (k) {
+      var size = Math.ceil((r + 1) * 2 * view.dpr), el = document.createElement("canvas"), g = el.getContext("2d"), m = r + 1, tones = COLORS[k[0]];
+      el.width = el.height = size;
+      g.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+      var shade = g.createRadialGradient(m - r * 0.35, m - r * 0.4, r * 0.1, m, m, r);
+      shade.addColorStop(0, tones[0]);
+      shade.addColorStop(0.45, tones[1]);
+      shade.addColorStop(1, k[1] ? tones[2] : tones[1]);
+      g.beginPath();
+      g.arc(m, m, r, 0, 2 * Math.PI);
+      g.fillStyle = shade;
+      g.fill();
+      if (!k[1]) {
+        g.beginPath();
+        g.arc(m, m, r * 0.5, 0, 2 * Math.PI);
+        g.fillStyle = "#ffffff";
+        g.fill();
+      }
+      return el;
+    });
+  }
   function drawBox() {
     if (!view.w || !run) return;
     var c = ctx, s = view.w / M.BOX.w, r = M.RADIUS * s, i;
+    if (stampSize !== r) makeStamps(r);
     c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     c.clearRect(0, 0, view.w, view.h);
-    // A smaller volume: the piston fills the box from the right, with a thick edge where it meets the particles.
+    // A catalyst: fine gold grains that stay where they are.
+    if (settings.catalyst) {
+      c.fillStyle = COLORS.gold;
+      for (i = 0; i < 46; i++) {
+        var gx = (i * 137.5 + 20) % (M.BOX.w - 20), gy = (i * 89.3 + 14) % (M.BOX.h - 16);
+        if (gx > run.width - 8) continue;
+        c.fillRect(gx * s, gy * s, 3.4 * s, 3.4 * s);
+      }
+    }
+    // A smaller volume: the steel piston fills the box from the right, with a thick head where it meets the particles.
     if (run.width < M.BOX.w) {
-      var edge = run.width * s;
-      c.fillStyle = COLORS.piston;
+      var edge = run.width * s, steel = function (y, tall, tones) {
+        var g = c.createLinearGradient(0, y, 0, y + tall);
+        tones.forEach(function (color, k) { g.addColorStop(k / (tones.length - 1), color); });
+        return g;
+      };
+      c.fillStyle = "#1b2430";
       c.fillRect(edge, 0, view.w - edge, view.h);
-      c.fillStyle = COLORS.edge;
-      c.fillRect(edge, 0, Math.max(4, 8 * s), view.h);
-      c.fillRect(edge, view.h / 2 - 10 * s, view.w - edge, 20 * s);
+      c.fillStyle = steel(view.h / 2 - 17 * s, 34 * s, ["#7d8794", "#f1f3f6", "#8b95a2", "#4d5661"]);
+      c.fillRect(edge, view.h / 2 - 17 * s, view.w - edge, 34 * s);
+      c.fillStyle = steel(0, view.h, ["#78828f", "#e4e8ed", "#a5aeb9", "#5a636f"]);
+      c.fillRect(edge, 0, 26 * s, view.h);
+      c.fillStyle = "#2a323d";
+      c.fillRect(edge + 8 * s, 0, 3 * s, view.h);
+      c.fillRect(edge + 15 * s, 0, 3 * s, view.h);
     }
     // Collisions first, under the particles: a gray ring for a bounce (0.25 s), an amber burst for a reaction (0.6 s).
     flashes = flashes.filter(function (f) { return run.t - f.t < (f.ok ? 0.6 : 0.25); });
@@ -250,44 +295,94 @@
       c.globalAlpha = 1 - k;
       c.beginPath();
       if (f.ok) {
-        c.arc(x, y, r * (1 + 1.6 * k), 0, 2 * Math.PI);
+        c.arc(x, y, r * (1.3 + 2 * k), 0, 2 * Math.PI);
         c.fillStyle = COLORS.glow;
         c.fill();
         c.lineWidth = 3;
         c.strokeStyle = COLORS.win;
       } else {
-        c.arc(x, y, r * (0.5 + 0.8 * k), 0, 2 * Math.PI);
+        c.arc(x, y, r * (0.8 + 0.9 * k), 0, 2 * Math.PI);
         c.lineWidth = 2;
         c.strokeStyle = COLORS.hit;
       }
       c.stroke();
     });
     c.globalAlpha = 1;
-    // Solid disks for A and C, rings for B and D, so the kinds differ in shape as well as color.
-    [[0, COLORS.a, true], [2, COLORS.p, true], [1, COLORS.b, false], [3, COLORS.p, false]].forEach(function (k) {
-      c.beginPath();
-      for (i = 0; i < run.n; i++) {
-        if (run.kind[i] !== k[0]) continue;
-        var x = run.x[i] * s, y = run.y[i] * s, rr = k[2] ? r : r - Math.max(1.5, r * 0.22);
-        c.moveTo(x + rr, y);
-        c.arc(x, y, rr, 0, 2 * Math.PI);
-      }
-      if (k[2]) { c.fillStyle = k[1]; c.fill(); }
-      else { c.fillStyle = "#ffffff"; c.fill(); c.lineWidth = Math.max(3, r * 0.45); c.strokeStyle = k[1]; c.stroke(); }
+    var side = (r + 1) * 2;
+    for (i = 0; i < run.n; i++) c.drawImage(stamps[run.kind[i]], run.x[i] * s - r - 1, run.y[i] * s - r - 1, side, side);
+    showFrame();
+  }
+  // The apparatus around the box: a glass cylinder between steel ends, the piston's rod and handle on the right, a
+  // thermometer on the left and a heating plate below. Only what a setting moves is written again.
+  var frame = {};
+  function shape(g, tag, attrs, cls) {
+    attrs.class = cls;
+    var el = svg(tag, attrs);
+    g.appendChild(el);
+    return el;
+  }
+  function buildFrame() {
+    var el = $("frame"), defs = svg("defs"), i;
+    [["steel", ["#68727f", "#eef1f4", "#9aa4b0", "#4a535e"]], ["plate", ["#3a4656", "#1d2733"]], ["room", ["#17304f", "#0c1a2e"]]].forEach(function (c) {
+      var g = svg("linearGradient", {id: "zsa-kn-" + c[0], x1: 0, y1: 0, x2: 0, y2: 1});
+      c[1].forEach(function (color, k) { g.appendChild(svg("stop", {offset: k / (c[1].length - 1), "stop-color": color})); });
+      defs.appendChild(g);
     });
+    el.appendChild(defs);
+    // The heating plate and its coil.
+    shape(el, "rect", {x: 104, y: 434, width: 632, height: 26, rx: 6}, "zsa-kn-plate");
+    frame.glow = shape(el, "rect", {x: 112, y: 427, width: 616, height: 12, rx: 6}, "zsa-kn-heat");
+    frame.coil = shape(el, "path", {d: "M124 447" + new Array(20).join("q8 -9 16 0t16 0") + ""}, "zsa-kn-coil");
+    // The piston's rod and handle.
+    frame.rod = svg("g");
+    shape(frame.rod, "rect", {x: -120, y: 201, width: 132, height: 34}, "zsa-kn-steel");
+    shape(frame.rod, "rect", {x: 8, y: 172, width: 20, height: 92, rx: 8}, "zsa-kn-grip");
+    el.appendChild(frame.rod);
+    // The glass cylinder and its steel ends.
+    shape(el, "rect", {x: 112, y: 10, width: 616, height: 416, rx: 10}, "zsa-kn-glass");
+    shape(el, "rect", {x: 98, y: 2, width: 22, height: 432, rx: 5}, "zsa-kn-steel");
+    shape(el, "rect", {x: 720, y: 2, width: 22, height: 432, rx: 5}, "zsa-kn-steel");
+    shape(el, "rect", {x: 738, y: 190, width: 14, height: 56, rx: 3}, "zsa-kn-steel");
+    [22, 412].forEach(function (y) { [109, 731].forEach(function (x) { shape(el, "circle", {cx: x, cy: y, r: 4.5}, "zsa-kn-bolt"); }); });
+    // The thermometer, from 200 K to 600 K.
+    shape(el, "rect", {x: 40, y: 26, width: 20, height: 340, rx: 10}, "zsa-kn-tube");
+    shape(el, "circle", {cx: 50, cy: 378, r: 21}, "zsa-kn-tube");
+    shape(el, "circle", {cx: 50, cy: 378, r: 15}, "zsa-kn-fill");
+    frame.fill = shape(el, "rect", {x: 45, width: 10}, "zsa-kn-fill");
+    for (i = 0; i <= 4; i++) {
+      var y = 340 - i * 72;
+      shape(el, "line", {x1: 62, y1: y, x2: 72, y2: y}, "zsa-kn-notch");
+      if (i % 2 === 0) el.appendChild(svg("text", {x: 36, y: y + 5, "text-anchor": "end", class: "zsa-kn-notch-label"}, String(M.TEMP.min + i * (M.TEMP.max - M.TEMP.min) / 4)));
+    }
+    el.appendChild(svg("text", {x: 50, y: 422, "text-anchor": "middle", class: "zsa-kn-notch-label"}, "K"));
+  }
+  function showFrame() {
+    if (!frame.fill) buildFrame();
+    var warm = (settings.T - M.TEMP.min) / (M.TEMP.max - M.TEMP.min), key = settings.T + " " + run.width;
+    if (key === frame.key) return;
+    frame.key = key;
+    var top = 340 - 288 * warm;
+    frame.fill.setAttribute("y", top.toFixed(1));
+    frame.fill.setAttribute("height", (368 - top).toFixed(1));
+    frame.glow.setAttribute("opacity", (0.15 + 0.85 * warm).toFixed(2));
+    frame.coil.setAttribute("stroke", "hsl(" + Math.round(8 + 32 * warm) + " " + Math.round(35 + 65 * warm) + "% " + Math.round(34 + 28 * warm) + "%)");
+    frame.rod.setAttribute("transform", "translate(" + Math.round(770 + 76 * (2 * run.width / M.BOX.w - 1)) + " 0)");
   }
   function describeBox() { canvas.setAttribute("aria-label", M.describeBox(run)); }
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(canvas);
 
-  // Keep the live canvas, key and play controls with the temperature slider.
+  // On phones the box comes first in the conditions card, with the temperature slider and the play controls under it.
   // A separate observer entry keeps the simulation running here, above the graph.
   var phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  var legend = root.querySelector(".zsa-kn-legend"), actions = root.querySelector(".zsa-kn-actions");
+  var chamber = $("chamber"), actions = root.querySelector(".zsa-kn-actions");
   var slider = $("temp").parentElement;
   function placeBox() {
     var active = document.activeElement;
-    if (phone.matches) slider.after(canvas, legend, actions);
-    else $("box-title").after(canvas, legend, actions);
+    if (phone.matches) { $("setup-title").after(chamber); slider.after(actions); }
+    else root.querySelector(".zsa-kn-bar").after(chamber, actions);
+    // The thermometer and the piston's handle need a wide screen: a phone shows the cylinder and the heating plate.
+    $("frame").setAttribute("viewBox", phone.matches ? "94 0 652 466" : "0 0 880 466");
+    chamber.classList.toggle("zsa-kn-narrow", phone.matches);
     resize();
     if (actions.contains(active)) active.focus();
     showBox();
@@ -296,8 +391,8 @@
     if (!phone.matches) return;
     var playback = actions.contains(document.activeElement);
     if (!playback && document.activeElement !== $("temp")) return;
-    var top = (playback ? canvas : slider).getBoundingClientRect().top - 8;
-    var bottom = (playback ? actions : canvas).getBoundingClientRect().bottom + 8;
+    var top = canvas.getBoundingClientRect().top - 8;
+    var bottom = Math.max(canvas.getBoundingClientRect().bottom, (playback ? actions : slider).getBoundingClientRect().bottom) + 8;
     if (bottom - top > innerHeight) {
       document.activeElement.scrollIntoView({block: "nearest", behavior: "instant"});
       return;

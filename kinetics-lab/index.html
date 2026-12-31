@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.3.4">
+<meta name="zsa-version" content="1.4.0">
 <title>Kinetics and Collision Theory Sandbox | ZornScience</title>
 <meta name="description" content="Watch particles collide in a box. Change temperature, concentration, surface area, pressure or activation energy, add a catalyst, and see the rate respond." data-zsa-es="Observa cómo chocan las partículas. Cambia la temperatura, la concentración, el área superficial o la presión, agrega un catalizador y ve la velocidad.">
 <link rel="canonical" href="https://activities.zornscience.org/kinetics-lab/">
@@ -20,19 +20,19 @@
 <meta property="og:image:alt" content="Kinetics and Collision Theory Sandbox | ZornScience">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.3.4"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.3.4">
-<link rel="stylesheet" href="lab.css?v=1.3.4">
-<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.3.4">
-<script src="../shared/zsa-embed.js?v=1.3.4" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.3.4" defer></script>
-<script src="data.js?v=1.3.4" defer></script>
-<script src="sim.js?v=1.3.4" defer></script>
-<script src="../shared/zsa-dragdrop.js?v=1.3.4" defer></script>
-<script src="lab.js?v=1.3.4" defer></script>
-<script src="../shared/zsa-codes.js?v=1.3.4" defer></script>
-<script src="../shared/zsa-labcheck.js?v=1.3.4" defer></script>
-<script src="labcheck.js?v=1.3.4" defer></script>
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.3.4"><script src="../shared/zsa-header.js?v=1.3.4" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.3.4" defer></script><script src="../shared/zsa-report.js?v=1.3.4" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.3.4"></head>
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.4.0"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.4.0">
+<link rel="stylesheet" href="lab.css?v=1.4.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.4.0">
+<script src="../shared/zsa-embed.js?v=1.4.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.4.0" defer></script>
+<script src="data.js?v=1.4.0" defer></script>
+<script src="sim.js?v=1.4.0" defer></script>
+<script src="../shared/zsa-dragdrop.js?v=1.4.0" defer></script>
+<script src="lab.js?v=1.4.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.4.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.4.0" defer></script>
+<script src="labcheck.js?v=1.4.0" defer></script>
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.4.0"><script src="../shared/zsa-header.js?v=1.4.0" defer></script><link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.4.0" defer></script><script src="../shared/zsa-report.js?v=1.4.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.4.0"></head>
 <body>
 <main class="zsa zsa-kn" data-zsa-activity="kinetics-lab">
 <header data-zsa-header class="zsa-kn-header">
@@ -42,10 +42,6 @@
 </div>
 </header><dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title"><div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div><p class="zsa-kn-lede">A and B react only when they collide hard enough. Change the temperature, the concentration and the activation energy, add a catalyst, squeeze the box, or start with A as a solid, and watch the rate of successful collisions and the concentration graph respond.</p><ol><li>Change one variable at a time: temperature, concentration, activation energy, catalyst, volume, or how A starts.</li><li>Compare successful collisions with the concentration graph.</li><li>Use the controls to pause, reset, and compare runs. Explain which changes affect the reaction rate.</li></ol></dialog><dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title"><div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div><p>Share a fresh activity. Your answers and experiment data are not included.</p><label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div><a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p></dialog>
 <noscript><p class="zsa-panel">This sandbox needs JavaScript. Enable it to run the particles and draw the graph.</p></noscript>
-<div class="zsa-kn-toolbar">
-<p class="zsa-kn-small zsa-kn-toolbar-note">A + B → C + D in one step. Each particle of A stands for 0.01 M in the full 1.00 L box. Energies are scaled down so reactions happen in seconds.</p>
-<button class="zsa-btn zsa-kn-print" id="zsa-kn-print" type="button">Print lab</button>
-</div>
 <p class="zsa-kn-print-only" id="zsa-kn-print-summary"></p>
 <div class="zsa-kn-layout">
 <aside class="zsa-kn-side" aria-label="Conditions">
@@ -84,11 +80,13 @@
 </aside>
 <div class="zsa-kn-work">
 <div class="zsa-kn-lab">
-<section class="zsa-card zsa-kn-boxcard" aria-labelledby="zsa-kn-box-title">
-<p class="zsa-eyebrow">2. Watch the particles</p>
-<h2 id="zsa-kn-box-title">The reaction box</h2>
-<canvas class="zsa-kn-canvas" id="zsa-kn-canvas" role="img" aria-label="Reaction box"></canvas>
+<section class="zsa-kn-boxcard" aria-labelledby="zsa-kn-box-title">
+<div class="zsa-kn-bar"><p class="zsa-eyebrow">2. Watch the particles</p>
+<h2 id="zsa-kn-box-title">The reaction box</h2></div>
+<div class="zsa-kn-chamber" id="zsa-kn-chamber">
+<div class="zsa-kn-vessel"><svg class="zsa-kn-frame" id="zsa-kn-frame" viewBox="0 0 880 466" aria-hidden="true" focusable="false"></svg><canvas class="zsa-kn-canvas" id="zsa-kn-canvas" role="img" aria-label="Reaction box"></canvas></div>
 <p class="zsa-kn-legend" aria-hidden="true"><span class="zsa-kn-key-a"></span>A <span class="zsa-kn-key-b"></span>B <span class="zsa-kn-key-c"></span>C <span class="zsa-kn-key-d"></span>D <span class="zsa-kn-key-hit"></span>Bounce <span class="zsa-kn-key-win"></span>Reaction</p>
+</div>
 <div class="zsa-kn-actions">
 <button class="zsa-btn zsa-btn--primary" id="zsa-kn-play" type="button">Pause</button>
 <button class="zsa-btn" id="zsa-kn-new" type="button">New run</button>
@@ -156,6 +154,10 @@
 </div>
 </section>
 </div>
+</div>
+<div class="zsa-kn-toolbar">
+<p class="zsa-kn-small zsa-kn-toolbar-note">A + B → C + D in one step. Each particle of A stands for 0.01 M in the full 1.00 L box. Energies are scaled down so reactions happen in seconds.</p>
+<button class="zsa-btn zsa-kn-print" id="zsa-kn-print" type="button">Print lab</button>
 </div>
 <div class="zsa-kn-checkmount" id="zsa-kt-check"></div>
 <p class="zsa-sr-only" id="zsa-kn-live" aria-live="polite" aria-atomic="true"></p>

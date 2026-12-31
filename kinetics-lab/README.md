@@ -1,7 +1,9 @@
 # Kinetics and Collision Theory Sandbox
-Version: 1.3.4
+Version: 1.4.0
 
-On phones the particle box, key and playback buttons follow Temperature. The same canvas is observed while visible, even when the graph is outside the viewport.
+Version 1.4.0 redraws the reaction box as a piece of equipment: a glass cylinder between steel ends, with a heating plate that glows with the temperature, a thermometer from 200 to 600 K, and a steel piston with a rod and handle that moves with the volume. The particles are shaded balls (A and C) and rings (B and D) on a dark background, a reaction flashes brighter, and a catalyst shows as fine gold grains. The box is large on the left from 980 px, with the conditions on its right and the graph under it, and it opens the conditions card on phones. The canvas still shows the same 600 by 400 model box. The model, numbers, settings, wording, questions and completion codes are unchanged.
+
+On phones the particle box and its key open the conditions card, with Temperature and the playback buttons under them. The same canvas is observed while visible, even when the graph is outside the viewport.
 
 Version 1.3.3: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
