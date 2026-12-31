@@ -1,8 +1,8 @@
 # La célula que bombea agua
 Un protista de agua dulce es una sola célula sin pared celular. Tiene una vacuola contráctil, un organelo que se llena de agua y luego se contrae para expulsar el agua de la célula. Cada vez que expulsa agua es una contracción.
-Un grupo de investigación colocó protistas en agua con diferentes concentraciones de sacarosa. La sacarosa no puede cruzar la membrana celular de este protista. El grupo contó las contracciones durante 10 minutos y calculó la rapidez promedio. También probó un grupo más en 0 mM de sacarosa con un veneno que impide que las células produzcan ATP.
-@fig b2-vac | Gráfica de barras de contracciones por minuto. En 0 milimolar de sacarosa: 6.0. En 30 milimolar: 4.4. En 60 milimolar: 2.6. En 90 milimolar: 0.8. En 0 milimolar con veneno: 0.7. Las barras de error son de 0.3 a 0.5.
-Figura 1. Rapidez promedio de contracción de la vacuola contráctil. Las barras de error muestran ±2 errores estándar (EE) de la media.
+Un equipo de investigación colocó grupos de protistas en agua con diferentes concentraciones de sacarosa. La sacarosa no puede cruzar la membrana celular de este protista. El equipo contó las contracciones durante 10 minutos y calculó la frecuencia promedio. También probó un grupo más en 0 mM de sacarosa con un veneno que impide que las células produzcan ATP.
+@fig b2-vac | Gráfica de barras de contracciones por minuto. En 0 milimolar de sacarosa: 6.0. En 30 milimolar: 4.4. En 60 milimolar: 2.6. En 90 milimolar: 0.8. En 0 milimolar con veneno: 0.7. Las barras de error, en el mismo orden, son de más o menos 0.5, 0.4, 0.4, 0.3 y 0.3.
+Figura 1. Frecuencia promedio de contracción de la vacuola contráctil. Las barras de error muestran ±2 errores estándar (EE) de la media.
 --- A.i
 <b>Describe</b> el movimiento neto del agua a través de la membrana celular de un protista en 0 mM de sacarosa.
 +1 know | Decir que el agua entra a la célula por ósmosis, de mayor potencial hídrico afuera a menor potencial hídrico adentro (o de menor a mayor concentración de soluto)
@@ -37,16 +37,16 @@ Figura 1. Rapidez promedio de contracción de la vacuola contráctil. Las barras
 ~y Para saber si la vacuola necesita ATP para contraerse
 ~n Para ver qué les hace el veneno a los protistas
 ~w Es muy vago. El veneno impide producir ATP, así que el grupo pone a prueba si las contracciones necesitan ATP.
-= El grupo con veneno pone a prueba si la vacuola necesita ATP para contraerse. Si las contracciones no usaran ATP, el veneno no cambiaría la rapidez.
+= El grupo con veneno pone a prueba si la vacuola necesita ATP para contraerse. Si las contracciones no usaran ATP, el veneno no cambiaría la frecuencia.
 --- C.i
-<b>Describe</b> la relación entre la concentración de sacarosa y la rapidez de contracción en los grupos sin veneno.
-+1 data | Decir que la rapidez disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)
-~y Cuando sube la concentración de sacarosa, la rapidez de contracción baja.
-~n La concentración de sacarosa afecta la rapidez de contracción.
-~w ¿Cómo la afecta? Da la dirección: la rapidez disminuye cuando aumenta la concentración.
-= La rapidez de contracción disminuye cuando aumenta la concentración de sacarosa, de 6.0 por minuto en 0 mM a 0.8 por minuto en 90 mM.
+<b>Describe</b> la relación entre la concentración de sacarosa y la frecuencia de contracción en los grupos sin veneno.
++1 data | Decir que la frecuencia disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)
+~y Cuando sube la concentración de sacarosa, la frecuencia de contracción baja.
+~n La concentración de sacarosa afecta la frecuencia de contracción.
+~w ¿Cómo la afecta? Da la dirección: la frecuencia disminuye cuando aumenta la concentración.
+= La frecuencia de contracción disminuye cuando aumenta la concentración de sacarosa, de 6.0 por minuto en 0 mM a 0.8 por minuto en 90 mM.
 --- C.ii
-<b>Usa los datos</b> para determinar si la rapidez en 90 mM es significativamente diferente de la rapidez del grupo con veneno.
+<b>Usa los datos</b> para determinar si la frecuencia en 90 mM es significativamente diferente de la frecuencia del grupo con veneno.
 +1 data | Decir que no son significativamente diferentes, porque las barras de error de ±2EE se traslapan (0.5 a 1.1 y 0.4 a 1.0)
 ~y No son significativamente diferentes. Las barras de error se traslapan: 0.5 a 1.1 en 90 mM y 0.4 a 1.0 con el veneno.
 ~n Son diferentes, porque 0.8 es mayor que 0.7.
@@ -66,4 +66,4 @@ Figura 1. Rapidez promedio de contracción de la vacuola contráctil. Las barras
 ~n Sin ATP la vacuola deja de contraerse.
 ~w Esa es la mitad de la razón. Di también que el agua sigue entrando por ósmosis, porque la ósmosis no necesita ATP.
 = La ósmosis no necesita ATP, así que el agua sigue entrando a la célula. La vacuola contráctil sí necesita ATP, así que ya no puede bombear el agua hacia afuera.
-! La rapidez es baja en 90 mM y en el grupo con veneno por razones diferentes. En 90 mM entra poca agua. Con el veneno, el agua entra pero no se expulsa.
+! La frecuencia es baja en 90 mM y en el grupo con veneno por razones diferentes. En 90 mM entra poca agua. Con el veneno, el agua entra pero no se expulsa.

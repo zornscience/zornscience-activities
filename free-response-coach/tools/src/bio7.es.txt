@@ -32,6 +32,6 @@ En este campo, los caracoles oscuros se aparean sobre todo con caracoles oscuros
 +1 why | Explicar que el apareamiento no es aleatorio, así que las cruzas *AA* × *AA* y *aa* × *aa* son más comunes, y estas no producen descendencia heterocigota
 ~y El apareamiento no es aleatorio. Oscuro con oscuro y pálido con pálido solo producen descendencia homocigota, así que nacen menos caracoles con rayas.
 ~n Los caracoles eligen parejas que se parecen a ellos, así que el apareamiento no es aleatorio.
-~w Es cierto, pero termina la relación. Estas cruzas solo producen descendencia homocigota, así que hay menos caracoles *Aa*.
+~w Es cierto, pero completa la explicación. Estas cruzas solo producen descendencia homocigota, así que hay menos caracoles *Aa*.
 = El equilibrio de Hardy-Weinberg necesita apareamiento aleatorio. Cuando los oscuros se aparean con oscuros y los pálidos con pálidos, toda su descendencia es homocigota, así que hay menos caracoles *Aa* de lo esperado.
 ! El apareamiento no aleatorio cambia las frecuencias genotípicas. Por sí solo, no cambia las frecuencias alélicas.

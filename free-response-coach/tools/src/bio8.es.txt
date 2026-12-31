@@ -1,7 +1,7 @@
 # La red trófica de una pradera
 El modelo muestra parte de la red trófica de una pradera. Cada flecha va del alimento al organismo que se lo come.
 @fig b8-web | Red trófica de una pradera. Las flechas van del pasto a los saltamontes, del pasto a los ratones, de los saltamontes a los gorriones, de los ratones a las serpientes, de los gorriones a los halcones y de las serpientes a los halcones. Las flechas van de todos los organismos a los descomponedores.
-Figura 1. Modelo de la red trófica de una pradera. La flecha punteada representa el material muerto y los desechos de todos los organismos.
+Figura 1. Modelo de la red trófica de una pradera. La flecha discontinua representa el material muerto y los desechos de todos los organismos.
 --- A
 <b>Identifica</b> un consumidor primario y el consumidor terciario del modelo.
 +1 data | Los saltamontes o los ratones como consumidor primario, y los halcones como consumidor terciario

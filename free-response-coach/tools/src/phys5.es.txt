@@ -1,8 +1,8 @@
 # El letrero y el cable
-Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra une un extremo de la viga a una pared. Un cable que va de la pared al otro extremo mantiene la viga horizontal y forma un ángulo de 37° con la viga. Un letrero de 12 kg cuelga de la viga a 2.0 m de la bisagra. Usa sen 37° = 0.60 y cos 37° = 0.80.
+Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra une un extremo de la viga a una pared. Un cable que va de la pared al otro extremo mantiene la viga horizontal y forma un ángulo de 37° con la viga. Un letrero de 12 kg cuelga de la viga a 2.0 m de la bisagra. Usa *g* = 10 m/s^{2}, sen 37° = 0.60 y cos 37° = 0.80.
 @fig p5-beam | Una viga horizontal unida a una pared por una bisagra en su extremo izquierdo. Un cable baja desde la pared hasta el extremo derecho de la viga y forma un ángulo de 37° con ella. La viga mide 3.0 m. Un letrero de 12 kg cuelga a 2.0 m de la bisagra.
 --- A
-<b>Dibuja</b> la viga como una línea. <b>Dibuja e identifica</b> una flecha para cada fuerza que se ejerce sobre la viga. Cada flecha debe empezar en el punto donde actúa la fuerza.
+<b>Bosqueja</b> la viga como una línea. <b>Dibuja y rotula</b> una flecha para cada fuerza que se ejerce sobre la viga. Cada flecha debe empezar en el punto donde actúa la fuerza.
 +1 draw | Flechas hacia abajo para el peso de la viga a 1.5 m y para el jalón del letrero a 2.0 m de la bisagra
 ~y @fig p5-beam-a | La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared.
 ~n @fig p5-n1 | La viga con cuatro fuerzas. El peso de la viga está dibujado en el extremo lejano y no en el centro. El jalón del letrero actúa hacia abajo a 2.0 m de la bisagra.
@@ -13,16 +13,16 @@ Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra un
 ~w El cable está bien, pero la bisagra también empuja la viga. Agrega una fuerza que empiece en la pared.
 =@fig p5-beam-a | La viga con cuatro fuerzas. El peso de la viga, de 80 N, actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable T actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra F B actúa en la pared, hacia arriba y a la derecha.
 --- B
-<b>Calcula</b> la tensión en el cable.
+<b>Calcula</b> la tensión en el cable. Incluye unidades.
 +1 know | Igualar a cero la suma de las torcas respecto a la bisagra
 ~y La viga no gira, así que las torcas respecto a la bisagra suman cero.
-~n Las fuerzas están equilibradas, así que *T* = 80 N + 120 N.
+~n Las fuerzas están equilibradas, así que *T* sen 37° = 80 N + 120 N.
 ~w Esto se salta la fuerza de la bisagra. Usa torcas respecto a la bisagra, para que esa fuerza no aparezca.
 +1 know | Brazos de palanca correctos: 1.5 m para el peso de la viga, 2.0 m para el letrero y (3.0 m) sen 37° para el cable
 ~y *T*(3.0)(0.60) = (80)(1.5) + (120)(2.0)
 ~n *T*(3.0) = (80)(1.5) + (120)(2.0)
 ~w El lado derecho es correcto. El cable jala en ángulo, así que su brazo de palanca es (3.0 m) sen 37°.
-+1 calc | *T* = 200 N
++1 calc | *T* = 200 N, con unidades
 ~y *T* = 360/1.8 = 200 N
 ~n *T* = 200
 ~w El número es correcto, pero falta la unidad. Una fuerza necesita newtons.
@@ -30,9 +30,9 @@ Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra un
 = *T*(1.8 m) = 120 N·m + 240 N·m = 360 N·m, así que *T* = 200 N.
 --- C
 <b>Calcula</b> las componentes horizontal y vertical de la fuerza que ejerce la bisagra sobre la viga.
-+1 calc | Una componente horizontal de 160 N, alejándose de la pared
-~y El cable jala la viga hacia la pared con 200(0.80) = 160 N, así que la bisagra empuja alejándose de la pared con 160 N.
-~n La componente horizontal es 200(0.60) = 120 N, alejándose de la pared.
++1 calc | Una componente horizontal de 160 N, en dirección opuesta a la pared
+~y El cable jala la viga hacia la pared con 200(0.80) = 160 N, así que la bisagra empuja la viga en dirección opuesta a la pared con 160 N.
+~n La componente horizontal es 200(0.60) = 120 N, en dirección opuesta a la pared.
 ~w El ángulo está entre el cable y la viga horizontal, así que la parte horizontal usa cos 37° = 0.80.
 +1 calc | Una componente vertical de 80 N hacia arriba
 ~y *F*_{y} = 80 + 120 − 120 = 80 N, hacia arriba
@@ -41,12 +41,12 @@ Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra un
 = Horizontal: el cable jala la viga hacia la pared con (200 N)(0.80) = 160 N, así que la bisagra la empuja alejándola de la pared con 160 N.
 = Vertical: *F*_{y} + (200 N)(0.60) − 80 N − 120 N = 0, así que *F*_{y} = 80 N hacia arriba.
 --- D
-Se quita el letrero. Luego el cable se rompe y la viga empieza a girar alrededor de la bisagra. La inercia rotacional de la viga respecto a la bisagra es ⅓*ML*^{2}. <b>Calcula</b> la aceleración angular de la viga justo después de que se rompe el cable.
+Se quita el letrero. Luego el cable se rompe y la viga empieza a girar alrededor de la bisagra. La inercia rotacional de la viga respecto a la bisagra es ⅓*ML*^{2}. <b>Calcula</b> la aceleración angular de la viga justo después de que se rompe el cable. Incluye unidades.
 +1 know | Usar *τ*_{neta} = *Iα* con una torca de (80 N)(1.5 m) = 120 N·m e *I* = ⅓(8.0 kg)(3.0 m)^{2} = 24 kg·m^{2}
 ~y *τ* = (80)(1.5) = 120 N·m e *I* = ⅓(8.0)(3.0)^{2} = 24 kg·m^{2}, con *τ* = *Iα*
 ~n *τ* = (80)(3.0) = 240 N·m e *I* = 24 kg·m^{2}, con *τ* = *Iα*
 ~w La inercia rotacional es correcta. El peso actúa en el centro de la viga, así que su brazo de palanca es 1.5 m.
-+1 calc | *α* = 5.0 rad/s^{2}
++1 calc | *α* = 5.0 rad/s^{2}, con las unidades correctas
 ~y *α* = 120/24 = 5.0 rad/s^{2}
 ~n *α* = 120/24 = 5.0 m/s^{2}
 ~w El número es correcto, pero m/s^{2} es de la aceleración lineal. La aceleración angular se mide en rad/s^{2}.

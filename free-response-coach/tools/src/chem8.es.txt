@@ -13,7 +13,7 @@ La leche se agria cuando las bacterias convierten su azúcar en ácido láctico,
 ~y *K*_{a} = [H_{3}O^{+}][C_{3}H_{5}O_{3}^{−}]/[HC_{3}H_{5}O_{3}], así que 1.4 × 10^{−4} = *x*^{2}/0.100
 ~n [H_{3}O^{+}] = 0.100 M, porque el ácido es 0.100 M
 ~w Solo un ácido fuerte se ioniza por completo. Con un ácido débil, usa *K*_{a} para encontrar [H_{3}O^{+}].
-+1 calc | pH = 2.43, o un valor congruente con el planteamiento
++1 calc | pH = 2.43 (2.44 sin la aproximación), o un valor congruente con el planteamiento
 ~y *x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, así que pH = −log(3.7 × 10^{−3}) = 2.43
 ~n *x* = 3.7 × 10^{−3}
 ~w Eso es [H_{3}O^{+}]. La pregunta pide el pH, así que calcula el logaritmo negativo.
@@ -23,8 +23,8 @@ La leche se agria cuando las bacterias convierten su azúcar en ácido láctico,
 <b>Determina</b> el pH después de agregar 12.50 mL de NaOH. <b>Justifica</b> tu respuesta.
 +1 why | pH = p*K*_{a} = 3.85, porque reaccionó la mitad del ácido y [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]
 ~y Reaccionó la mitad del ácido, así que [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] y pH = p*K*_{a} = 3.85.
-~n pH = p*K*_{a} = 3.85
-~w El valor es correcto, pero la pregunta pide una razón. Di que reaccionó la mitad del ácido, así que las dos concentraciones son iguales.
+~n Queda la mitad del ácido, así que [H_{3}O^{+}] es la mitad: 1.85 × 10^{−3} M. El pH es 2.73.
+~w Queda la mitad del ácido, pero ahora también hay C_{3}H_{5}O_{3}^{−} en el matraz. Las dos concentraciones son iguales, así que pH = p*K*_{a} = 3.85.
 = 12.50 mL es la mitad de los 25.00 mL que se necesitan para llegar al punto de equivalencia. La mitad del ácido se volvió C_{3}H_{5}O_{3}^{−}, así que [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] y pH = p*K*_{a} = −log(1.4 × 10^{−4}) = 3.85.
 --- D.i
 En los ejes, <b>bosqueja</b> la curva de titulación de 0 a 40 mL de NaOH.
@@ -59,17 +59,17 @@ Fenolftaleína ;; 8.2 a 10.0
 ~w Los tres se usan. Compara los intervalos con 8.28, el pH en el punto de equivalencia.
 = Fenolftaleína. Cambia de color entre pH 8.2 y 10.0, y el pH en el punto de equivalencia, 8.28, está en ese intervalo.
 --- F
-La estudiante mezcla volúmenes iguales de ácido láctico 0.100 M y lactato de sodio 0.100 M, NaC_{3}H_{5}O_{3}. Se agregan unas gotas de HCl diluido y el pH cambia muy poco. <b>Explica</b> por qué. Incluye una ecuación iónica neta.
-+1 why | C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, y por explicar que C_{3}H_{5}O_{3}^{−} consume el ácido agregado
+La estudiante mezcla volúmenes iguales de ácido láctico 0.100 M y lactato de sodio 0.100 M, NaC_{3}H_{5}O_{3}. Se agregan unas gotas de HCl diluido y el pH cambia muy poco. <b>Explica</b> por qué. <b>Incluye una ecuación iónica neta</b>.
++1 why | C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, y explicar que C_{3}H_{5}O_{3}^{−} consume el ácido agregado
 ~y C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. El ion lactato reacciona con el ácido agregado, así que [H_{3}O^{+}] casi no cambia.
-~n La mezcla es un amortiguador, y los amortiguadores resisten los cambios de pH.
-~w Esa es la definición de amortiguador. Muestra lo que pasa: C_{3}H_{5}O_{3}^{−} reacciona con el H_{3}O^{+} agregado.
+~n La mezcla es una solución amortiguadora, y estas soluciones resisten los cambios de pH.
+~w Esa es la definición de solución amortiguadora. Muestra lo que pasa: C_{3}H_{5}O_{3}^{−} reacciona con el H_{3}O^{+} agregado.
 = C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. La base conjugada consume casi todo el ácido agregado. La razón entre el ácido y la base cambia muy poco, y el pH también.
 --- G
 La estudiante diluye parte del ácido láctico 0.100 M hasta 0.0100 M. ¿El porcentaje del ácido que está ionizado aumenta, disminuye o queda igual? <b>Justifica</b> tu respuesta.
-+1 why | "Aumenta", con una razón correcta: después de diluir, *Q* es menor que *K*_{a}, así que se ioniza más ácido (o valores calculados de cerca de 3.7% y 11%)
++1 why | "Aumenta", con una razón correcta: después de diluir, *Q* es menor que *K*_{a}, así que se ioniza más ácido (o valores calculados de cerca de 3.7% y 11% o 12%)
 ~y Aumenta. Al agregar agua, *Q* es menor que *K*_{a}, así que se ioniza más ácido para volver al equilibrio.
 ~n Disminuye, porque [H_{3}O^{+}] es menor en la solución diluida.
 ~w [H_{3}O^{+}] sí baja, pero se ioniza una parte mayor del ácido: cerca de 3.7% a 0.100 M y 11% a 0.0100 M.
 = Aumenta. Al agregar agua baja la concentración de cada partícula, así que *Q* es menor que *K*_{a} y se ioniza más ácido. El porcentaje pasa de cerca de 3.7% en el ácido 0.100 M a cerca de 11% en el ácido 0.0100 M.
-! Un ácido débil y una base fuerte no se encuentran en pH 7. En el punto de equivalencia, pregúntate qué queda en el matraz.
+! Con un ácido débil y una base fuerte, el punto de equivalencia no está en pH 7. En el punto de equivalencia, pregúntate qué queda en el matraz.

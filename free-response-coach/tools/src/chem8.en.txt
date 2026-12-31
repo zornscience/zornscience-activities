@@ -13,7 +13,7 @@ Milk turns sour when bacteria change its sugar into lactic acid, HC_{3}H_{5}O_{3
 ~y *K*_{a} = [H_{3}O^{+}][C_{3}H_{5}O_{3}^{−}]/[HC_{3}H_{5}O_{3}], so 1.4 × 10^{−4} = *x*^{2}/0.100
 ~n [H_{3}O^{+}] = 0.100 M, because the acid is 0.100 M
 ~w Only a strong acid ionizes completely. For a weak acid, use *K*_{a} to find [H_{3}O^{+}].
-+1 calc | pH = 2.43, or a value consistent with the setup
++1 calc | pH = 2.43 (2.44 without the approximation), or a value consistent with the setup
 ~y *x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, so pH = −log(3.7 × 10^{−3}) = 2.43
 ~n *x* = 3.7 × 10^{−3}
 ~w This is [H_{3}O^{+}]. The question asks for the pH, so take the negative log.
@@ -23,8 +23,8 @@ Milk turns sour when bacteria change its sugar into lactic acid, HC_{3}H_{5}O_{3
 <b>Determine</b> the pH after 12.50 mL of NaOH has been added. <b>Justify</b> your answer.
 +1 why | pH = p*K*_{a} = 3.85, because half of the acid has reacted and [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]
 ~y Half of the acid has reacted, so [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] and pH = p*K*_{a} = 3.85.
-~n pH = p*K*_{a} = 3.85
-~w The value is right, but the question asks for a reason. Say that half of the acid has reacted, so the two concentrations are equal.
+~n Half of the acid is left, so [H_{3}O^{+}] is half as large: 1.85 × 10^{−3} M. The pH is 2.73.
+~w Half of the acid is left, but now there is also C_{3}H_{5}O_{3}^{−} in the flask. The two concentrations are equal, so pH = p*K*_{a} = 3.85.
 = 12.50 mL is half of the 25.00 mL needed to reach the equivalence point. Half of the acid has become C_{3}H_{5}O_{3}^{−}, so [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] and pH = p*K*_{a} = −log(1.4 × 10^{−4}) = 3.85.
 --- D.i
 On the axes, <b>sketch</b> the titration curve from 0 to 40 mL of NaOH.
@@ -67,7 +67,7 @@ The student mixes equal volumes of 0.100 M lactic acid and 0.100 M sodium lactat
 = C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. The conjugate base uses up almost all of the added acid. The ratio of acid to base changes only slightly, so the pH does too.
 --- G
 The student dilutes some of the 0.100 M lactic acid to 0.0100 M. Does the percent of the acid that is ionized increase, decrease, or stay the same? <b>Justify</b> your answer.
-+1 why | "Increase," with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11%)
++1 why | "Increase," with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11% or 12%)
 ~y It increases. Adding water makes *Q* less than *K*_{a}, so more of the acid ionizes to get back to equilibrium.
 ~n It decreases, because [H_{3}O^{+}] is lower in the diluted solution.
 ~w [H_{3}O^{+}] does go down, but a larger share of the acid ionizes: about 3.7% at 0.100 M and 11% at 0.0100 M.

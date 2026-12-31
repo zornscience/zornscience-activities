@@ -9,8 +9,8 @@ Students have a hollow tube that is closed at the bottom. A few masses inside ma
 ~w Measure what, and how many times? Name the depth *d*, the ruler, and at least four or five masses.
 +1 plan | A valid step that reduces uncertainty, such as waiting until the tube is still, reading at eye level, or repeating and averaging
 ~y Wait until the tube stops moving, and read the ruler at eye level.
-~n Repeat the experiment.
-~w Repeating helps only if you use the results. Say that you take several readings at each mass and average them.
+~n Repeat the experiment in a different liquid.
+~w A different liquid has a different density, so the readings do not belong together. Keep the same liquid, take several readings at each mass, and average them.
 = Let the tube float upright and wait until it is still. Use the ruler to measure the depth *d* from the liquid surface to the bottom of the tube. Record *d* and the added mass *M*.
 = Read the ruler at eye level, and take three readings and average them. Repeat with at least five values of *M*.
 --- B
@@ -41,7 +41,7 @@ One group recorded the data in the table. <b>Complete</b> the table by convertin
 ~w Divide by 100, not by 10. A depth of 1.51 m is almost as tall as a person, which is a sign to check.
 = *d* (m): 0.051, 0.074, 0.101, 0.124, 0.151
 --- C.ii
-<b>Plot</b> *d* in meters as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. Draw a straight line of best fit.
+<b>Plot</b> *d* in meters as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. <b>Draw</b> a straight line of best fit.
 @fig grid | Blank grid, 10 large squares wide and 8 large squares tall, with no labels.
 +1 draw | Axes labeled with quantities and units, with a linear scale that uses at least half of the grid
 ~y @fig p8-lab-a | Graph with axes labeled depth in meters and added mass in kilograms, a scale that fills most of the grid, five points and a straight line of best fit.

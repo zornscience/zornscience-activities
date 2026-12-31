@@ -1,7 +1,7 @@
 # The cell that pumps water
 A freshwater protist is a single cell with no cell wall. It has a contractile vacuole, an organelle that fills with water and then squeezes the water out of the cell. Each squeeze is one contraction.
 Researchers placed groups of protists in water with different sucrose concentrations. Sucrose cannot cross the cell membrane of this protist. They counted contractions for 10 minutes and calculated the mean rate. They tested one more group in 0 mM sucrose with a poison that stops cells from making ATP.
-@fig b2-vac | Bar graph of contractions per minute. In 0 millimolar sucrose: 6.0. In 30 millimolar: 4.4. In 60 millimolar: 2.6. In 90 millimolar: 0.8. In 0 millimolar with poison: 0.7. Error bars are 0.3 to 0.5.
+@fig b2-vac | Bar graph of contractions per minute. In 0 millimolar sucrose: 6.0. In 30 millimolar: 4.4. In 60 millimolar: 2.6. In 90 millimolar: 0.8. In 0 millimolar with poison: 0.7. The error bars, in the same order, are plus or minus 0.5, 0.4, 0.4, 0.3 and 0.3.
 Figure 1. Mean contraction rate of the contractile vacuole. Error bars show ±2 standard errors (SE) of the mean.
 --- A.i
 <b>Describe</b> the net movement of water across the cell membrane of a protist in 0 mM sucrose.

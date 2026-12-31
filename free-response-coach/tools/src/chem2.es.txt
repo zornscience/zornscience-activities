@@ -18,7 +18,7 @@ El ion nitrito, NO_{2}^{−}, se usa para curar carnes como el jamón. En este i
 --- C
 Los dos enlaces N-O del ion miden 124 pm. Un enlace sencillo N-O típico mide unos 140 pm y un enlace doble N=O típico mide unos 120 pm. <b>Explica</b> por qué los dos enlaces tienen la misma longitud.
 +1 why | Explicar que el ion tiene dos estructuras de resonancia, así que los electrones se reparten entre los dos enlaces y cada enlace es un promedio entre uno sencillo y uno doble
-~y Hay dos estructuras de resonancia. El ion real es un promedio de ellas, así que los dos enlaces son iguales, entre sencillo y doble.
+~y Hay dos estructuras de resonancia. El ion real es un promedio de ellas, con los electrones repartidos entre los dos enlaces, así que los dos enlaces son iguales, entre sencillo y doble.
 ~n El enlace doble salta de un átomo de oxígeno al otro, así que los dos enlaces se ven iguales.
 ~w Nada salta. El ion siempre es una sola estructura, un promedio, con los electrones repartidos entre los dos enlaces.
 = Se pueden dibujar dos estructuras de resonancia equivalentes. El ion real es un promedio de las dos, con los electrones del segundo enlace repartidos entre los dos enlaces N-O. Cada enlace está entre uno sencillo y uno doble, así que las longitudes son iguales.

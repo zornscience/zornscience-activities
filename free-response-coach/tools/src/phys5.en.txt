@@ -1,5 +1,5 @@
 # The sign and the cable
-A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end of the beam to a wall. A cable from the wall to the other end holds the beam horizontal and makes an angle of 37° with the beam. A 12 kg sign hangs from the beam 2.0 m from the hinge. Use sin 37° = 0.60 and cos 37° = 0.80.
+A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end of the beam to a wall. A cable from the wall to the other end holds the beam horizontal and makes an angle of 37° with the beam. A 12 kg sign hangs from the beam 2.0 m from the hinge. Use *g* = 10 m/s^{2}, sin 37° = 0.60, and cos 37° = 0.80.
 @fig p5-beam | A horizontal beam attached to a wall by a hinge at its left end. A cable runs from the wall above down to the right end of the beam and makes a 37° angle with the beam. The beam is 3.0 m long. A 12 kg sign hangs 2.0 m from the hinge.
 --- A
 <b>Sketch</b> the beam as a line. <b>Draw and label</b> an arrow for each force exerted on the beam. Each arrow must start at the point where the force acts.
@@ -13,16 +13,16 @@ A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end 
 ~w The cable is right, but the hinge also pushes on the beam. Add a force that starts at the wall.
 =@fig p5-beam-a | The beam with four forces. The 80 N weight of the beam acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension T acts at the far end, up and to the left. The hinge force F H acts at the wall, up and to the right.
 --- B
-<b>Calculate</b> the tension in the cable.
+<b>Calculate</b> the tension in the cable. Include units.
 +1 know | Setting the sum of the torques about the hinge equal to zero
 ~y The beam is not rotating, so the torques about the hinge add up to zero.
-~n The forces are balanced, so *T* = 80 N + 120 N.
+~n The forces are balanced, so *T* sin 37° = 80 N + 120 N.
 ~w This skips the hinge force. Use torques about the hinge, so that the hinge force drops out.
 +1 know | Correct lever arms: 1.5 m for the beam's weight, 2.0 m for the sign, and (3.0 m) sin 37° for the cable
 ~y *T*(3.0)(0.60) = (80)(1.5) + (120)(2.0)
 ~n *T*(3.0) = (80)(1.5) + (120)(2.0)
 ~w The right side is correct. The cable pulls at an angle, so its lever arm is (3.0 m) sin 37°.
-+1 calc | *T* = 200 N
++1 calc | *T* = 200 N, with units
 ~y *T* = 360/1.8 = 200 N
 ~n *T* = 200
 ~w The number is right, but there is no unit. A force needs newtons.
@@ -41,12 +41,12 @@ A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end 
 = Horizontal: the cable pulls the beam toward the wall with (200 N)(0.80) = 160 N, so the hinge pushes away from the wall with 160 N.
 = Vertical: *F*_{y} + (200 N)(0.60) − 80 N − 120 N = 0, so *F*_{y} = 80 N upward.
 --- D
-The sign is removed. Then the cable breaks, and the beam begins to rotate about the hinge. The rotational inertia of the beam about the hinge is ⅓*ML*^{2}. <b>Calculate</b> the angular acceleration of the beam just after the cable breaks.
+The sign is removed. Then the cable breaks, and the beam begins to rotate about the hinge. The rotational inertia of the beam about the hinge is ⅓*ML*^{2}. <b>Calculate</b> the angular acceleration of the beam just after the cable breaks. Include units.
 +1 know | Using *τ*_{net} = *Iα* with a torque of (80 N)(1.5 m) = 120 N·m and *I* = ⅓(8.0 kg)(3.0 m)^{2} = 24 kg·m^{2}
 ~y *τ* = (80)(1.5) = 120 N·m and *I* = ⅓(8.0)(3.0)^{2} = 24 kg·m^{2}, with *τ* = *Iα*
 ~n *τ* = (80)(3.0) = 240 N·m and *I* = 24 kg·m^{2}, with *τ* = *Iα*
 ~w The rotational inertia is right. The weight acts at the center of the beam, so its lever arm is 1.5 m.
-+1 calc | *α* = 5.0 rad/s^{2}
++1 calc | *α* = 5.0 rad/s^{2}, with correct units
 ~y *α* = 120/24 = 5.0 rad/s^{2}
 ~n *α* = 120/24 = 5.0 m/s^{2}
 ~w The number is right, but m/s^{2} is for linear acceleration. Angular acceleration is in rad/s^{2}.

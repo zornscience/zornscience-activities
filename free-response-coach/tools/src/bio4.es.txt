@@ -1,5 +1,5 @@
 # Dos medicamentos contra el cáncer
-Un grupo de investigación cultivó células de cáncer sin medicamento, con el medicamento X o con el medicamento Y durante 24 horas. Luego midió la cantidad de ADN de cada célula. Una célula en G_{1} tiene 1 unidad de ADN. La tabla muestra el porcentaje de células con cada cantidad de ADN.
+Un grupo de investigación cultivó células cancerosas sin medicamento, con el medicamento X o con el medicamento Y durante 24 horas. Luego midió la cantidad de ADN de cada célula. Una célula en G_{1} tiene 1 unidad de ADN. La tabla muestra el porcentaje de células con cada cantidad de ADN.
 @table
 Tratamiento ;; 1 unidad de ADN (%) ;; Entre 1 y 2 unidades (%) ;; 2 unidades de ADN (%)
 Sin medicamento ;; 60 ;; 25 ;; 15
@@ -23,7 +23,7 @@ Medicamento Y ;; 90 ;; 5 ;; 5
 --- C
 Una investigadora afirma que el medicamento Y detiene el ciclo celular antes de la fase S. <b>Usa los datos para apoyar</b> la afirmación.
 +1 data | Usar los datos para mostrar que la mayoría de las células tiene 1 unidad de ADN (90% en comparación con 60%), y pocas células están copiando o ya copiaron su ADN (5% y 5%)
-~y Con el medicamento Y, 90% de las células todavía tiene 1 unidad de ADN, pero sin medicamento solo 60%. Solo 5% está copiando su ADN.
+~y Con el medicamento Y, 90% de las células todavía tiene 1 unidad de ADN, pero sin medicamento solo 60%. Solo 5% está copiando su ADN y solo 5% ya terminó.
 ~n El medicamento Y detiene las células, así que no pueden llegar a la fase S ni copiar su ADN.
 ~w Esto repite la afirmación. Usa números de la tabla: 90% contra 60%, y 5% en la fase S.
 = Con el medicamento Y, 90% de las células tiene 1 unidad de ADN, en comparación con 60% sin medicamento. Solo 5% está copiando su ADN y solo 5% ya terminó, así que la mayoría de las células se detiene en G_{1}.

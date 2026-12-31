@@ -35,13 +35,13 @@ One group recorded the data in the table. <b>Complete</b> the table.
 1.00 ;; 0.27 ;;
 1.25 ;; 0.23 ;;
 @end
-+1 calc | Five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m
++1 calc | Five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m (values rounded to two digits are also correct)
 ~y 1.89, 2.44, 3.13, 3.70, 4.35
 ~n 1.89, 2.44, 3.33, 3.70, 4.35
 ~w Four are right, but 1/0.32 = 3.13, not 3.33. All five are needed, so check each one on your calculator.
 = 1/*v* (s/m): 1.89, 2.44, 3.13, 3.70, 4.35
 --- C.ii
-<b>Plot</b> 1/*v* as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. Draw a straight line of best fit.
+<b>Plot</b> 1/*v* as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. <b>Draw</b> a straight line of best fit.
 @fig grid | Blank grid, 10 large squares wide and 8 large squares tall, with no labels.
 +1 draw | Axes labeled with quantities and units, with a linear scale that uses at least half of the grid
 ~y @fig p4-lab-a | Graph with axes labeled 1 over v in seconds per meter and M in kilograms, an even scale, five points in a rising line and a straight line of best fit.

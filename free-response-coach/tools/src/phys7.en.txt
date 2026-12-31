@@ -6,7 +6,7 @@ The block first moves from +*A* through *x* = 0 to −*A*. On the figure, <b>dra
 +1 draw | Net force arrows of equal length that point toward *x* = 0 at both ends
 ~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
 ~n @fig p7-n1 | At minus A the net force points left and at plus A the net force points right, both away from zero. The velocity row is correct.
-~w A stretched or squeezed spring pushes the block back. Both force arrows must point toward *x* = 0.
+~w A stretched spring pulls the block back, and a squeezed spring pushes it back. Both force arrows must point toward *x* = 0.
 +1 draw | Zero net force at *x* = 0
 ~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
 ~n @fig p7-n2 | The force arrows at minus A and plus A are correct. At zero there is also a net force arrow to the left, the same direction as the velocity.

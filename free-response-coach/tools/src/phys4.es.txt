@@ -14,7 +14,7 @@ Un lanzador de resorte siempre le da al carrito A la misma rapidez *v*_{0} sobre
 = Mide en la balanza la masa *M* del carrito B con sus masas agregadas. Pon el carrito B en reposo antes de la fotocompuerta. Lanza el carrito A para que los carritos queden pegados y anota la rapidez *v* de la fotocompuerta.
 = Haz tres ensayos y promedia *v*. Repite con al menos cinco valores de *M*. Revisa que el riel esté horizontal para que no haya una fuerza externa neta a lo largo de él.
 --- B
-Los estudiantes grafican 1/*v* en el eje vertical y *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para encontrar *v*_{0} y *m*_{A}.
+Los estudiantes grafican 1/*v* en el eje vertical y *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para <b>encontrar</b> *v*_{0} y *m*_{A}.
 +1 know | Usar la conservación de la cantidad de movimiento para mostrar que 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}
 ~y *m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, así que 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}. Tiene la forma *y* = *mx* + *b*.
 ~n *m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, así que la gráfica es una línea recta.
@@ -35,7 +35,7 @@ Un grupo anotó los datos de la tabla. <b>Completa</b> la tabla.
 1.00 ;; 0.27 ;;
 1.25 ;; 0.23 ;;
 @end
-+1 calc | Cinco valores correctos: 1.89, 2.44, 3.13, 3.70 y 4.35 s/m
++1 calc | Cinco valores correctos: 1.89, 2.44, 3.13, 3.70 y 4.35 s/m (los valores redondeados a dos cifras también son correctos)
 ~y 1.89, 2.44, 3.13, 3.70, 4.35
 ~n 1.89, 2.44, 3.33, 3.70, 4.35
 ~w Cuatro están bien, pero 1/0.32 = 3.13, no 3.33. Se necesitan los cinco, así que revisa cada uno en tu calculadora.
@@ -51,13 +51,13 @@ Un grupo anotó los datos de la tabla. <b>Completa</b> la tabla.
 ~y @fig p4-lab-a | Gráfica con cinco puntos en (0.25, 1.89), (0.50, 2.44), (0.75, 3.13), (1.00, 3.70) y (1.25, 4.35).
 ~n @fig p4-n2 | La misma gráfica con el tercer punto en (0.75, 2.1), muy abajo de la línea que forman los demás.
 ~w El tercer punto debe estar en 3.13 s/m. Cuando un punto queda lejos del patrón, compáralo con la tabla.
-+1 draw | Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen
++1 draw | Una línea recta de mejor ajuste que siga la tendencia, aunque no pase por el origen
 ~y @fig p4-lab-a | Gráfica con una línea recta de mejor ajuste que pasa cerca de los cinco puntos y cruza el eje vertical cerca de 1.2.
 ~n @fig p4-n3 | Gráfica con una línea recta que empieza en el origen y pasa por arriba o por abajo de la mayoría de los puntos.
 ~w Esta línea se forzó a pasar por el origen. Sigue los puntos y deja que la línea cruce el eje donde le toca, cerca de 1.2 s/m.
 =@fig p4-lab-a | Gráfica de 1 entre v en segundos por metro contra la masa del carrito B en kilogramos. Cinco puntos suben en línea recta de (0.25, 1.89) a (1.25, 4.35). La línea de mejor ajuste tiene una pendiente de aproximadamente 2.5 y cruza el eje vertical en aproximadamente 1.2 segundos por metro.
 --- D
-Usa tu línea de mejor ajuste para calcular *v*_{0} y *m*_{A}.
+Usa tu línea de mejor ajuste para <b>calcular</b> *v*_{0} y *m*_{A}.
 +1 calc | Calcular *v*_{0} con la ordenada al origen (ordenada de aproximadamente 1.2 s/m, *v*_{0} de aproximadamente 0.8 m/s)
 ~y La ordenada al origen es 1.24 s/m, así que *v*_{0} = 1/1.24 = 0.81 m/s.
 ~n La ordenada al origen es 1.24, así que *v*_{0} = 1.24 m/s.

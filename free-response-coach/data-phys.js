@@ -192,7 +192,7 @@
 {
 "id": "A",
 "ask": [
-"En los ejes, <b>dibuja e identifica</b> la gráfica de velocidad contra tiempo de cada carrito desde *t* = 0 hasta *t* = 6.0 s.",
+"En los ejes, <b>dibuja y rotula</b> la gráfica de velocidad contra tiempo de cada carrito desde *t* = 0 hasta *t* = 6.0 s.",
 {
 "fig": "p1-vt",
 "alt": "Ejes de velocidad contra tiempo en blanco. El tiempo va de 0 a 6 s y la velocidad va de −8 a 8 m/s."
@@ -204,11 +204,11 @@
 "text": "Una línea recta para el carrito 1 que empieza en +6.0 m/s y tiene pendiente negativa",
 "yes": {
 "fig": "p1-vt-a",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s."
 },
 "no": {
 "fig": "p1-n1",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que empieza en 0 m/s y baja hasta cerca de −8 m/s. El carrito 2 es una línea punteada horizontal en 2 m/s."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que empieza en 0 m/s y baja hasta cerca de −8 m/s. El carrito 2 es una línea discontinua horizontal en 2 m/s."
 },
 "why": "La pendiente es negativa, pero la línea empieza en 0. En *t* = 0, el carrito 1 se mueve a +6.0 m/s."
 },
@@ -217,11 +217,11 @@
 "text": "Una línea del carrito 1 que cruza el cero en 3.0 s y llega a −6.0 m/s en 6.0 s",
 "yes": {
 "fig": "p1-vt-a",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s."
 },
 "no": {
 "fig": "p1-n2",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea que va de 6 m/s en 0 s a 0 en 3 s, y luego se queda en cero. El carrito 2 es una línea punteada horizontal en 2 m/s."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea que va de 6 m/s en 0 s a 0 en 3 s, y luego se queda en cero. El carrito 2 es una línea discontinua horizontal en 2 m/s."
 },
 "why": "La aceleración es constante, así que el carrito 1 no se queda en reposo. Su velocidad sigue disminuyendo hasta −6.0 m/s."
 },
@@ -230,11 +230,11 @@
 "text": "Una línea horizontal para el carrito 2 en +2.0 m/s",
 "yes": {
 "fig": "p1-vt-a",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s."
 },
 "no": {
 "fig": "p1-n3",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta de 6 m/s a −6 m/s. El carrito 2 es una línea punteada que empieza en 0 y sube."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta de 6 m/s a −6 m/s. El carrito 2 es una línea discontinua que empieza en 0 y sube."
 },
 "why": "Una línea que sube significa que el carrito aumenta su rapidez. El carrito 2 tiene velocidad constante, así que su línea es horizontal en +2.0 m/s."
 }
@@ -242,7 +242,7 @@
 "sample": [
 {
 "fig": "p1-vt-a",
-"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s. Las líneas se cruzan en 2 s."
+"alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s. Las líneas se cruzan en 2 s."
 }
 ]
 },
@@ -306,9 +306,9 @@
 "points": [
 {
 "tag": "calc",
-"text": "Mostrar que el carrito 1 da la vuelta en *t* = 3.0 s, en *x* = 9.0 m",
+"text": "Mostrar que el carrito 1 cambia de sentido en *t* = 3.0 s, en *x* = 9.0 m",
 "yes": "El carrito 1 se detiene cuando 6.0 − 2.0*t* = 0, en 3.0 s. Ahí *x* = 18 − 9.0 = 9.0 m.",
-"no": "El carrito 1 da la vuelta durante el recorrido.",
+"no": "El carrito 1 cambia de sentido durante el recorrido.",
 "why": "Buena idea, pero muestra dónde. Encuentra el tiempo en el que *v* = 0 y la posición en ese tiempo."
 },
 {
@@ -343,7 +343,7 @@
 ]
 }
 ],
-"watch": "En la parte D, 8.0 m es el desplazamiento, no la distancia. El carrito 1 invierte su dirección antes de 4.0 s."
+"watch": "En la parte D, 8.0 m es el desplazamiento, no la distancia. El carrito 1 cambia de sentido antes de 4.0 s."
 }
 },
 {
@@ -575,7 +575,7 @@
 {
 "id": "A",
 "ask": [
-"El punto representa la moneda en la vista de lado, cuando está a la derecha del eje y se mueve en un círculo sin deslizarse. <b>Dibuja e identifica</b> las fuerzas que se ejercen sobre la moneda.",
+"El punto representa la moneda en la vista de lado, cuando está a la derecha del eje y se mueve en un círculo sin deslizarse. <b>Dibuja y rotula</b> las fuerzas que se ejercen sobre la moneda.",
 {
 "fig": "p2-coin",
 "alt": "Un solo punto con espacio vacío alrededor."
@@ -604,7 +604,7 @@
 },
 "no": {
 "fig": "p2-n2",
-"alt": "Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la derecha, lejos del eje."
+"alt": "Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la derecha, en dirección opuesta al eje."
 },
 "why": "La fricción es lo que mantiene la moneda en un círculo, así que tiene que apuntar hacia el eje, a la izquierda."
 },
@@ -619,7 +619,7 @@
 "fig": "p2-n3",
 "alt": "Diagrama de cuerpo libre. La fuerza normal, la fuerza gravitacional y la fuerza de fricción estática son correctas, y hay una cuarta flecha hacia la izquierda rotulada fuerza centrípeta."
 },
-"why": "\"Centrípeta\" describe la dirección de la fuerza neta. Aquí la fricción hace ese trabajo, así que no agregues otra flecha."
+"why": "\"Centrípeta\" describe la dirección de la fuerza neta. Aquí la fricción cumple esa función, así que no agregues otra flecha."
 }
 ],
 "sample": [
@@ -978,14 +978,14 @@
 {
 "tag": "why",
 "text": "Concluir que un término de fricción mayor da una *v* menor, así que la caja de la rampa más inclinada es más rápida, lo que coincide con la parte A",
-"yes": "En la rampa 2 se le resta un número mayor a 1, así que *v* es menor ahí. La caja de la rampa 1 es más rápida, como dije en la parte A.",
+"yes": "En la rampa 2 se resta de 1 un número más grande, así que *v* es menor ahí. La caja de la rampa 1 es más rápida, como dije en la parte A.",
 "no": "Esto coincide con mi respuesta de la parte A.",
 "why": "Muestra en qué coincide. Un término de fricción mayor hace menor a *v*, así que la caja de la rampa más inclinada es más rápida."
 }
 ],
 "sample": [
 "La altura *h* es la misma en las dos rampas, así que solo cambia el término de fricción. Un ángulo menor tiene un coseno mayor y un seno menor, así que cos *θ*/sen *θ* es mayor en la rampa 2.",
-"Se resta un número mayor a 1, así que *v* es menor en la rampa 2. La caja de la rampa 1 es más rápida, como en la parte A."
+"En la rampa 2 se resta de 1 un número más grande, así que *v* es menor. La caja de la rampa 1 es más rápida, como en la parte A."
 ]
 }
 ],
@@ -1107,7 +1107,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m",
+"text": "Five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m (values rounded to two digits are also correct)",
 "yes": "1.89, 2.44, 3.13, 3.70, 4.35",
 "no": "1.89, 2.44, 3.33, 3.70, 4.35",
 "why": "Four are right, but 1/0.32 = 3.13, not 3.33. All five are needed, so check each one on your calculator."
@@ -1120,7 +1120,7 @@
 {
 "id": "C.ii",
 "ask": [
-"<b>Plot</b> 1/*v* as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. Draw a straight line of best fit.",
+"<b>Plot</b> 1/*v* as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. <b>Draw</b> a straight line of best fit.",
 {
 "fig": "grid",
 "alt": "Blank grid, 10 large squares wide and 8 large squares tall, with no labels."
@@ -1243,7 +1243,7 @@
 {
 "id": "B",
 "ask": [
-"Los estudiantes grafican 1/*v* en el eje vertical y *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para encontrar *v*_{0} y *m*_{A}."
+"Los estudiantes grafican 1/*v* en el eje vertical y *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para <b>encontrar</b> *v*_{0} y *m*_{A}."
 ],
 "points": [
 {
@@ -1308,7 +1308,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Cinco valores correctos: 1.89, 2.44, 3.13, 3.70 y 4.35 s/m",
+"text": "Cinco valores correctos: 1.89, 2.44, 3.13, 3.70 y 4.35 s/m (los valores redondeados a dos cifras también son correctos)",
 "yes": "1.89, 2.44, 3.13, 3.70, 4.35",
 "no": "1.89, 2.44, 3.33, 3.70, 4.35",
 "why": "Cuatro están bien, pero 1/0.32 = 3.13, no 3.33. Se necesitan los cinco, así que revisa cada uno en tu calculadora."
@@ -1356,7 +1356,7 @@
 },
 {
 "tag": "draw",
-"text": "Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen",
+"text": "Una línea recta de mejor ajuste que siga la tendencia, aunque no pase por el origen",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Gráfica con una línea recta de mejor ajuste que pasa cerca de los cinco puntos y cruza el eje vertical cerca de 1.2."
@@ -1378,7 +1378,7 @@
 {
 "id": "D",
 "ask": [
-"Usa tu línea de mejor ajuste para calcular *v*_{0} y *m*_{A}."
+"Usa tu línea de mejor ajuste para <b>calcular</b> *v*_{0} y *m*_{A}."
 ],
 "points": [
 {
@@ -1420,7 +1420,7 @@
 "en": {
 "title": "The sign and the cable",
 "intro": [
-"A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end of the beam to a wall. A cable from the wall to the other end holds the beam horizontal and makes an angle of 37° with the beam. A 12 kg sign hangs from the beam 2.0 m from the hinge. Use sin 37° = 0.60 and cos 37° = 0.80.",
+"A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end of the beam to a wall. A cable from the wall to the other end holds the beam horizontal and makes an angle of 37° with the beam. A 12 kg sign hangs from the beam 2.0 m from the hinge. Use *g* = 10 m/s^{2}, sin 37° = 0.60, and cos 37° = 0.80.",
 {
 "fig": "p5-beam",
 "alt": "A horizontal beam attached to a wall by a hinge at its left end. A cable runs from the wall above down to the right end of the beam and makes a 37° angle with the beam. The beam is 3.0 m long. A 12 kg sign hangs 2.0 m from the hinge."
@@ -1470,14 +1470,14 @@
 {
 "id": "B",
 "ask": [
-"<b>Calculate</b> the tension in the cable."
+"<b>Calculate</b> the tension in the cable. Include units."
 ],
 "points": [
 {
 "tag": "know",
 "text": "Setting the sum of the torques about the hinge equal to zero",
 "yes": "The beam is not rotating, so the torques about the hinge add up to zero.",
-"no": "The forces are balanced, so *T* = 80 N + 120 N.",
+"no": "The forces are balanced, so *T* sin 37° = 80 N + 120 N.",
 "why": "This skips the hinge force. Use torques about the hinge, so that the hinge force drops out."
 },
 {
@@ -1489,7 +1489,7 @@
 },
 {
 "tag": "calc",
-"text": "*T* = 200 N",
+"text": "*T* = 200 N, with units",
 "yes": "*T* = 360/1.8 = 200 N",
 "no": "*T* = 200",
 "why": "The number is right, but there is no unit. A force needs newtons."
@@ -1529,7 +1529,7 @@
 {
 "id": "D",
 "ask": [
-"The sign is removed. Then the cable breaks, and the beam begins to rotate about the hinge. The rotational inertia of the beam about the hinge is ⅓*ML*^{2}. <b>Calculate</b> the angular acceleration of the beam just after the cable breaks."
+"The sign is removed. Then the cable breaks, and the beam begins to rotate about the hinge. The rotational inertia of the beam about the hinge is ⅓*ML*^{2}. <b>Calculate</b> the angular acceleration of the beam just after the cable breaks. Include units."
 ],
 "points": [
 {
@@ -1541,7 +1541,7 @@
 },
 {
 "tag": "calc",
-"text": "*α* = 5.0 rad/s^{2}",
+"text": "*α* = 5.0 rad/s^{2}, with correct units",
 "yes": "*α* = 120/24 = 5.0 rad/s^{2}",
 "no": "*α* = 120/24 = 5.0 m/s^{2}",
 "why": "The number is right, but m/s^{2} is for linear acceleration. Angular acceleration is in rad/s^{2}."
@@ -1576,7 +1576,7 @@
 "es": {
 "title": "El letrero y el cable",
 "intro": [
-"Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra une un extremo de la viga a una pared. Un cable que va de la pared al otro extremo mantiene la viga horizontal y forma un ángulo de 37° con la viga. Un letrero de 12 kg cuelga de la viga a 2.0 m de la bisagra. Usa sen 37° = 0.60 y cos 37° = 0.80.",
+"Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra une un extremo de la viga a una pared. Un cable que va de la pared al otro extremo mantiene la viga horizontal y forma un ángulo de 37° con la viga. Un letrero de 12 kg cuelga de la viga a 2.0 m de la bisagra. Usa *g* = 10 m/s^{2}, sen 37° = 0.60 y cos 37° = 0.80.",
 {
 "fig": "p5-beam",
 "alt": "Una viga horizontal unida a una pared por una bisagra en su extremo izquierdo. Un cable baja desde la pared hasta el extremo derecho de la viga y forma un ángulo de 37° con ella. La viga mide 3.0 m. Un letrero de 12 kg cuelga a 2.0 m de la bisagra."
@@ -1586,7 +1586,7 @@
 {
 "id": "A",
 "ask": [
-"<b>Dibuja</b> la viga como una línea. <b>Dibuja e identifica</b> una flecha para cada fuerza que se ejerce sobre la viga. Cada flecha debe empezar en el punto donde actúa la fuerza."
+"<b>Bosqueja</b> la viga como una línea. <b>Dibuja y rotula</b> una flecha para cada fuerza que se ejerce sobre la viga. Cada flecha debe empezar en el punto donde actúa la fuerza."
 ],
 "points": [
 {
@@ -1626,14 +1626,14 @@
 {
 "id": "B",
 "ask": [
-"<b>Calcula</b> la tensión en el cable."
+"<b>Calcula</b> la tensión en el cable. Incluye unidades."
 ],
 "points": [
 {
 "tag": "know",
 "text": "Igualar a cero la suma de las torcas respecto a la bisagra",
 "yes": "La viga no gira, así que las torcas respecto a la bisagra suman cero.",
-"no": "Las fuerzas están equilibradas, así que *T* = 80 N + 120 N.",
+"no": "Las fuerzas están equilibradas, así que *T* sen 37° = 80 N + 120 N.",
 "why": "Esto se salta la fuerza de la bisagra. Usa torcas respecto a la bisagra, para que esa fuerza no aparezca."
 },
 {
@@ -1645,7 +1645,7 @@
 },
 {
 "tag": "calc",
-"text": "*T* = 200 N",
+"text": "*T* = 200 N, con unidades",
 "yes": "*T* = 360/1.8 = 200 N",
 "no": "*T* = 200",
 "why": "El número es correcto, pero falta la unidad. Una fuerza necesita newtons."
@@ -1664,9 +1664,9 @@
 "points": [
 {
 "tag": "calc",
-"text": "Una componente horizontal de 160 N, alejándose de la pared",
-"yes": "El cable jala la viga hacia la pared con 200(0.80) = 160 N, así que la bisagra empuja alejándose de la pared con 160 N.",
-"no": "La componente horizontal es 200(0.60) = 120 N, alejándose de la pared.",
+"text": "Una componente horizontal de 160 N, en dirección opuesta a la pared",
+"yes": "El cable jala la viga hacia la pared con 200(0.80) = 160 N, así que la bisagra empuja la viga en dirección opuesta a la pared con 160 N.",
+"no": "La componente horizontal es 200(0.60) = 120 N, en dirección opuesta a la pared.",
 "why": "El ángulo está entre el cable y la viga horizontal, así que la parte horizontal usa cos 37° = 0.80."
 },
 {
@@ -1685,7 +1685,7 @@
 {
 "id": "D",
 "ask": [
-"Se quita el letrero. Luego el cable se rompe y la viga empieza a girar alrededor de la bisagra. La inercia rotacional de la viga respecto a la bisagra es ⅓*ML*^{2}. <b>Calcula</b> la aceleración angular de la viga justo después de que se rompe el cable."
+"Se quita el letrero. Luego el cable se rompe y la viga empieza a girar alrededor de la bisagra. La inercia rotacional de la viga respecto a la bisagra es ⅓*ML*^{2}. <b>Calcula</b> la aceleración angular de la viga justo después de que se rompe el cable. Incluye unidades."
 ],
 "points": [
 {
@@ -1697,7 +1697,7 @@
 },
 {
 "tag": "calc",
-"text": "*α* = 5.0 rad/s^{2}",
+"text": "*α* = 5.0 rad/s^{2}, con las unidades correctas",
 "yes": "*α* = 120/24 = 5.0 rad/s^{2}",
 "no": "*α* = 120/24 = 5.0 m/s^{2}",
 "why": "El número es correcto, pero m/s^{2} es de la aceleración lineal. La aceleración angular se mide en rad/s^{2}."
@@ -1929,7 +1929,7 @@
 {
 "id": "C",
 "ask": [
-"En una órbita, *r*_{Q} = 3*r*_{P}. Usa una relación de la parte B para encontrar *v*_{Q} en términos de *v*_{P} y <b>explica</b> cómo el resultado apoya tu respuesta de la parte A."
+"En una órbita, *r*_{Q} = 3*r*_{P}. Usa una relación de la parte B para <b>encontrar</b> *v*_{Q} en términos de *v*_{P} y <b>explica</b> cómo el resultado apoya tu respuesta de la parte A."
 ],
 "points": [
 {
@@ -1994,7 +1994,7 @@
 "fig": "p7-n1",
 "alt": "At minus A the net force points left and at plus A the net force points right, both away from zero. The velocity row is correct."
 },
-"why": "A stretched or squeezed spring pushes the block back. Both force arrows must point toward *x* = 0."
+"why": "A stretched spring pulls the block back, and a squeezed spring pushes it back. Both force arrows must point toward *x* = 0."
 },
 {
 "tag": "draw",
@@ -2192,7 +2192,7 @@
 },
 "no": {
 "fig": "p7-n1",
-"alt": "En menos A la fuerza neta apunta a la izquierda y en más A apunta a la derecha, las dos lejos de cero. La fila de la velocidad es correcta."
+"alt": "En menos A la fuerza neta apunta a la izquierda y en más A apunta a la derecha, las dos en dirección opuesta a cero. La fila de la velocidad es correcta."
 },
 "why": "Un resorte estirado o comprimido regresa el bloque. Las dos flechas de fuerza tienen que apuntar hacia *x* = 0."
 },
@@ -2266,7 +2266,7 @@
 {
 "id": "C",
 "ask": [
-"En los ejes, <b>bosqueja e identifica</b> la energía potencial elástica *U*_{s} y la energía cinética *K* en función de la posición desde −*A* hasta +*A*.",
+"En los ejes, <b>bosqueja y rotula</b> la energía potencial elástica *U*_{s} y la energía cinética *K* en función de la posición desde −*A* hasta +*A*.",
 {
 "fig": "p7-ku",
 "alt": "Ejes en blanco de energía contra posición. Están marcadas las posiciones menos A, cero y más A. La energía total E está marcada con una línea punteada horizontal."
@@ -2346,14 +2346,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Un periodo del doble, a partir de *T* = 2*π*√(*m*/*k*)",
+"text": "Un periodo dos veces mayor, a partir de *T* = 2*π*√(*m*/*k*)",
 "yes": "*T* = 2*π*√(*m*/*k*), así que con 4*m* el periodo es √4 = 2 veces mayor.",
 "no": "El periodo es 4 veces mayor, porque la masa es 4 veces mayor.",
 "why": "La masa está dentro de una raíz cuadrada en *T* = 2*π*√(*m*/*k*). La raíz cuadrada de 4 es 2."
 },
 {
 "tag": "calc",
-"text": "Una rapidez máxima de la mitad, a partir de *v*_{máx} = *A*√(*k*/*m*)",
+"text": "Una rapidez máxima igual a la mitad, a partir de *v*_{máx} = *A*√(*k*/*m*)",
 "yes": "*v*_{máx} = *A*√(*k*/*m*), así que con 4*m* la rapidez es la mitad.",
 "no": "La rapidez máxima es la misma, porque la energía es la misma.",
 "why": "La energía cinética es la misma, pero la masa es mayor, así que la rapidez tiene que ser menor. Usa *A*√(*k*/*m*)."
@@ -2406,8 +2406,8 @@
 "tag": "plan",
 "text": "A valid step that reduces uncertainty, such as waiting until the tube is still, reading at eye level, or repeating and averaging",
 "yes": "Wait until the tube stops moving, and read the ruler at eye level.",
-"no": "Repeat the experiment.",
-"why": "Repeating helps only if you use the results. Say that you take several readings at each mass and average them."
+"no": "Repeat the experiment in a different liquid.",
+"why": "A different liquid has a different density, so the readings do not belong together. Keep the same liquid, take several readings at each mass, and average them."
 }
 ],
 "sample": [
@@ -2496,7 +2496,7 @@
 {
 "id": "C.ii",
 "ask": [
-"<b>Plot</b> *d* in meters as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. Draw a straight line of best fit.",
+"<b>Plot</b> *d* in meters as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. <b>Draw</b> a straight line of best fit.",
 {
 "fig": "grid",
 "alt": "Blank grid, 10 large squares wide and 8 large squares tall, with no labels."
@@ -2607,8 +2607,8 @@
 "tag": "plan",
 "text": "Un paso válido que reduzca la incertidumbre, como esperar a que el tubo esté quieto, leer a la altura de los ojos o repetir y promediar",
 "yes": "Espera a que el tubo deje de moverse y lee la regla a la altura de los ojos.",
-"no": "Repite el experimento.",
-"why": "Repetir ayuda solo si usas los resultados. Di que tomas varias lecturas con cada masa y las promedias."
+"no": "Repite el experimento con otro líquido.",
+"why": "Otro líquido tiene otra densidad, así que las lecturas no van juntas. Usa el mismo líquido, toma varias lecturas con cada masa y promédialas."
 }
 ],
 "sample": [
@@ -2619,7 +2619,7 @@
 {
 "id": "B",
 "ask": [
-"Los estudiantes grafican *d* en el eje vertical y la masa agregada *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para encontrar *ρ* y *M*_{0}."
+"Los estudiantes grafican *d* en el eje vertical y la masa agregada *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para <b>encontrar</b> *ρ* y *M*_{0}."
 ],
 "points": [
 {
@@ -2732,7 +2732,7 @@
 },
 {
 "tag": "draw",
-"text": "Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen",
+"text": "Una línea recta de mejor ajuste que siga la tendencia, aunque no pase por el origen",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Gráfica con una sola línea recta de mejor ajuste que pasa cerca de los cinco puntos."
@@ -2754,7 +2754,7 @@
 {
 "id": "D",
 "ask": [
-"Usa tu línea de mejor ajuste para calcular la densidad del líquido y *M*_{0}."
+"Usa tu línea de mejor ajuste para <b>calcular</b> la densidad del líquido y *M*_{0}."
 ],
 "points": [
 {

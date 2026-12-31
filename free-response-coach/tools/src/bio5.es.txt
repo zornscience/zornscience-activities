@@ -5,14 +5,14 @@ Una especie de planta tiene hojas verdes. Algunas plantas tienen hojas pálidas 
 +1 know | Decir que los genes de los cloroplastos vienen de un solo progenitor (a través del gameto femenino), mientras que los genes del núcleo vienen de los dos progenitores (o que no siguen las proporciones de Mendel)
 ~y Los genes de los cloroplastos vienen solo del progenitor que produce el gameto femenino. Los genes del núcleo vienen de los dos progenitores.
 ~n Los genes de los cloroplastos están en el cloroplasto y los genes del núcleo están en el núcleo.
-~w Eso es dónde están los genes, no cómo se heredan. Di de qué progenitor viene cada tipo.
+~w Eso dice dónde están los genes, no cómo se heredan. Di de qué progenitor viene cada tipo.
 = Un descendiente recibe de cada progenitor un alelo de un gen del núcleo. Recibe los genes de los cloroplastos de un solo progenitor, a través del gameto femenino.
 --- B
 <b>Explica</b> por qué los cloroplastos tienen su propio ADN, de acuerdo con la teoría endosimbiótica.
 +1 why | Explicar que los cloroplastos vienen de procariotas fotosintéticos de vida libre que una célula más grande incorporó y que conservaron parte de su propio ADN
 ~y Los cloroplastos eran procariotas fotosintéticos de vida libre. Una célula más grande los incorporó y conservaron parte de su propio ADN.
 ~n Los cloroplastos necesitan su propio ADN para producir las proteínas de la fotosíntesis.
-~w Eso es para qué sirve el ADN. La teoría explica de dónde vino: de un procariota que una célula más grande incorporó.
+~w Eso dice para qué sirve el ADN. La teoría explica de dónde vino: de un procariota que una célula más grande incorporó.
 = Hace mucho tiempo, una célula más grande incorporó un procariota fotosintético que tenía su propio ADN. El procariota sobrevivió dentro de la célula, y sus descendientes se convirtieron en cloroplastos que todavía tienen parte de ese ADN.
 --- C
 Una flor de una planta verde recibe polen de una planta pálida. <b>Predice</b> los fenotipos de la descendencia.

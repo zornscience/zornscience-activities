@@ -19,7 +19,7 @@ Intensidad de la luz (µmol/(m^{2}·s)) ;; Liberación neta de O_{2}, hojas de s
 --- A.ii
 <b>Explica</b> por qué la liberación neta de oxígeno es negativa cuando no hay luz.
 +1 why | Explicar que la respiración celular usa oxígeno todo el tiempo, y la fotosíntesis no produce oxígeno en la oscuridad
-~y La hoja sigue haciendo respiración celular en la oscuridad, que usa oxígeno, y la fotosíntesis no está produciendo nada.
+~y La hoja sigue haciendo respiración celular en la oscuridad, que usa oxígeno, y la fotosíntesis no está produciendo oxígeno.
 ~n No hay luz, así que no hay fotosíntesis.
 ~w Eso explica un cero, no un número negativo. Algo usa oxígeno: la respiración celular.
 = Las células de la hoja realizan la respiración celular con luz y en la oscuridad, y la respiración usa oxígeno. En la oscuridad la fotosíntesis no produce oxígeno, así que la hoja toma oxígeno del aire.
@@ -63,7 +63,7 @@ El grupo mantiene una hoja de sol a una intensidad de 1,200 µmol/(m^{2}·s) y q
 --- D.ii
 <b>Justifica</b> tu predicción.
 +1 why | Razonar que con poco dióxido de carbono el ciclo de Calvin es más lento, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz, que entonces descomponen menos agua
-~y Sin CO_{2} el ciclo de Calvin es más lento, así que regresa menos NADP^{+} y ADP a las reacciones de la luz. Entonces se descompone menos agua y se produce menos oxígeno.
+~y Sin CO_{2} el ciclo de Calvin es más lento, así que regresa menos NADP^{+} y ADP a las reacciones dependientes de la luz. Entonces se descompone menos agua y se produce menos oxígeno.
 ~n Las plantas necesitan CO_{2} para la fotosíntesis, así que hay menos fotosíntesis.
 ~w Relaciona las dos etapas. El ciclo de Calvin es más lento, regresa menos ADP y NADP^{+}, y por eso se descompone menos agua.
 = El ciclo de Calvin necesita dióxido de carbono. Cuando es más lento, usa menos ATP y NADPH, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz. Los electrones no tienen a dónde ir y se descompone menos agua.

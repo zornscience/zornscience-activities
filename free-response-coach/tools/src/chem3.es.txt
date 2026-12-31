@@ -55,11 +55,11 @@ Etanol ;; CH_{3}CH_{2}OH ;; 78
 ~y Las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separar las moléculas y hacer hervir el líquido.
 ~n Los enlaces del etanol son más fuertes, así que se necesita más calor para romperlos.
 ~w ¿Cuáles enlaces? Hervir no rompe los enlaces dentro de una molécula. Di que las fuerzas entre las moléculas son más fuertes.
-= Las dos sustancias tienen fuerzas de dispersión y dipolo-dipolo. El etanol también tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene H unido a O.
+= Las dos sustancias tienen fuerzas de dispersión y dipolo-dipolo. Además, el etanol tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene H unido a O.
 = Las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separarlas, y el punto de ebullición es más alto.
 --- E.i
 La química junta todo el dióxido de carbono de una lata en un recipiente rígido de 2.00 L a 25 °C. La presión es de 0.612 atm. <b>Calcula</b> los moles de dióxido de carbono.
-+1 calc | *n* = *PV*/(*RT*) = 0.0501 mol, con la temperatura en kelvins
++1 calc | *n* = *PV*/(*RT*) = 0.0501 mol (0.0500 mol también es correcto), con la temperatura en kelvins
 ~y *n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol
 ~n *n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol
 ~w La temperatura tiene que estar en kelvins: 25 + 273 = 298 K.

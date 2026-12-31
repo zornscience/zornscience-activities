@@ -129,7 +129,7 @@
 "text": "El número de zapateros de agua que siguen de pie sobre la superficie después de 5 minutos",
 "yes": "Cuántos zapateros de agua siguen sobre la superficie después de 5 minutos",
 "no": "La cantidad de detergente de cada pecera",
-"why": "Eso es lo que la estudiante cambia, la variable independiente. La variable dependiente es lo que cuenta."
+"why": "Eso es lo que la estudiante cambia, la variable independiente. La variable dependiente es lo que la estudiante cuenta."
 }
 ],
 "sample": [
@@ -164,7 +164,7 @@
 "tag": "why",
 "text": "Razonar que las moléculas de detergente entre las moléculas de agua reducen los puentes de hidrógeno en la superficie, lo que baja la tensión superficial",
 "yes": "El detergente se mete entre las moléculas de agua, así que hay menos puentes de hidrógeno en la superficie. La tensión superficial baja y no puede sostener a los insectos.",
-"no": "El detergente les hace daño a los insectos, así que se hundirán más.",
+"no": "El detergente les hace daño a los insectos, así que se hundirán más insectos.",
 "why": "Esto no usa la información sobre el agua. Relaciona el detergente con menos puentes de hidrógeno y menor tensión superficial."
 }
 ],
@@ -194,7 +194,7 @@
 "Researchers placed groups of protists in water with different sucrose concentrations. Sucrose cannot cross the cell membrane of this protist. They counted contractions for 10 minutes and calculated the mean rate. They tested one more group in 0 mM sucrose with a poison that stops cells from making ATP.",
 {
 "fig": "b2-vac",
-"alt": "Bar graph of contractions per minute. In 0 millimolar sucrose: 6.0. In 30 millimolar: 4.4. In 60 millimolar: 2.6. In 90 millimolar: 0.8. In 0 millimolar with poison: 0.7. Error bars are 0.3 to 0.5."
+"alt": "Bar graph of contractions per minute. In 0 millimolar sucrose: 6.0. In 30 millimolar: 4.4. In 60 millimolar: 2.6. In 90 millimolar: 0.8. In 0 millimolar with poison: 0.7. The error bars, in the same order, are plus or minus 0.5, 0.4, 0.4, 0.3 and 0.3."
 },
 "Figure 1. Mean contraction rate of the contractile vacuole. Error bars show ±2 standard errors (SE) of the mean."
 ],
@@ -368,12 +368,12 @@
 "title": "La célula que bombea agua",
 "intro": [
 "Un protista de agua dulce es una sola célula sin pared celular. Tiene una vacuola contráctil, un organelo que se llena de agua y luego se contrae para expulsar el agua de la célula. Cada vez que expulsa agua es una contracción.",
-"Un grupo de investigación colocó protistas en agua con diferentes concentraciones de sacarosa. La sacarosa no puede cruzar la membrana celular de este protista. El grupo contó las contracciones durante 10 minutos y calculó la rapidez promedio. También probó un grupo más en 0 mM de sacarosa con un veneno que impide que las células produzcan ATP.",
+"Un equipo de investigación colocó grupos de protistas en agua con diferentes concentraciones de sacarosa. La sacarosa no puede cruzar la membrana celular de este protista. El equipo contó las contracciones durante 10 minutos y calculó la frecuencia promedio. También probó un grupo más en 0 mM de sacarosa con un veneno que impide que las células produzcan ATP.",
 {
 "fig": "b2-vac",
-"alt": "Gráfica de barras de contracciones por minuto. En 0 milimolar de sacarosa: 6.0. En 30 milimolar: 4.4. En 60 milimolar: 2.6. En 90 milimolar: 0.8. En 0 milimolar con veneno: 0.7. Las barras de error son de 0.3 a 0.5."
+"alt": "Gráfica de barras de contracciones por minuto. En 0 milimolar de sacarosa: 6.0. En 30 milimolar: 4.4. En 60 milimolar: 2.6. En 90 milimolar: 0.8. En 0 milimolar con veneno: 0.7. Las barras de error, en el mismo orden, son de más o menos 0.5, 0.4, 0.4, 0.3 y 0.3."
 },
-"Figura 1. Rapidez promedio de contracción de la vacuola contráctil. Las barras de error muestran ±2 errores estándar (EE) de la media."
+"Figura 1. Frecuencia promedio de contracción de la vacuola contráctil. Las barras de error muestran ±2 errores estándar (EE) de la media."
 ],
 "parts": [
 {
@@ -463,31 +463,31 @@
 }
 ],
 "sample": [
-"El grupo con veneno pone a prueba si la vacuola necesita ATP para contraerse. Si las contracciones no usaran ATP, el veneno no cambiaría la rapidez."
+"El grupo con veneno pone a prueba si la vacuola necesita ATP para contraerse. Si las contracciones no usaran ATP, el veneno no cambiaría la frecuencia."
 ]
 },
 {
 "id": "C.i",
 "ask": [
-"<b>Describe</b> la relación entre la concentración de sacarosa y la rapidez de contracción en los grupos sin veneno."
+"<b>Describe</b> la relación entre la concentración de sacarosa y la frecuencia de contracción en los grupos sin veneno."
 ],
 "points": [
 {
 "tag": "data",
-"text": "Decir que la rapidez disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)",
-"yes": "Cuando sube la concentración de sacarosa, la rapidez de contracción baja.",
-"no": "La concentración de sacarosa afecta la rapidez de contracción.",
-"why": "¿Cómo la afecta? Da la dirección: la rapidez disminuye cuando aumenta la concentración."
+"text": "Decir que la frecuencia disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)",
+"yes": "Cuando sube la concentración de sacarosa, la frecuencia de contracción baja.",
+"no": "La concentración de sacarosa afecta la frecuencia de contracción.",
+"why": "¿Cómo la afecta? Da la dirección: la frecuencia disminuye cuando aumenta la concentración."
 }
 ],
 "sample": [
-"La rapidez de contracción disminuye cuando aumenta la concentración de sacarosa, de 6.0 por minuto en 0 mM a 0.8 por minuto en 90 mM."
+"La frecuencia de contracción disminuye cuando aumenta la concentración de sacarosa, de 6.0 por minuto en 0 mM a 0.8 por minuto en 90 mM."
 ]
 },
 {
 "id": "C.ii",
 "ask": [
-"<b>Usa los datos</b> para determinar si la rapidez en 90 mM es significativamente diferente de la rapidez del grupo con veneno."
+"<b>Usa los datos</b> para determinar si la frecuencia en 90 mM es significativamente diferente de la frecuencia del grupo con veneno."
 ],
 "points": [
 {
@@ -539,7 +539,7 @@
 ]
 }
 ],
-"watch": "La rapidez es baja en 90 mM y en el grupo con veneno por razones diferentes. En 90 mM entra poca agua. Con el veneno, el agua entra pero no se expulsa."
+"watch": "La frecuencia es baja en 90 mM y en el grupo con veneno por razones diferentes. En 90 mM entra poca agua. Con el veneno, el agua entra pero no se expulsa."
 }
 },
 {
@@ -838,7 +838,7 @@
 {
 "tag": "why",
 "text": "Explicar que la respiración celular usa oxígeno todo el tiempo, y la fotosíntesis no produce oxígeno en la oscuridad",
-"yes": "La hoja sigue haciendo respiración celular en la oscuridad, que usa oxígeno, y la fotosíntesis no está produciendo nada.",
+"yes": "La hoja sigue haciendo respiración celular en la oscuridad, que usa oxígeno, y la fotosíntesis no está produciendo oxígeno.",
 "no": "No hay luz, así que no hay fotosíntesis.",
 "why": "Eso explica un cero, no un número negativo. Algo usa oxígeno: la respiración celular."
 }
@@ -967,7 +967,7 @@
 {
 "tag": "why",
 "text": "Razonar que con poco dióxido de carbono el ciclo de Calvin es más lento, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz, que entonces descomponen menos agua",
-"yes": "Sin CO_{2} el ciclo de Calvin es más lento, así que regresa menos NADP^{+} y ADP a las reacciones de la luz. Entonces se descompone menos agua y se produce menos oxígeno.",
+"yes": "Sin CO_{2} el ciclo de Calvin es más lento, así que regresa menos NADP^{+} y ADP a las reacciones dependientes de la luz. Entonces se descompone menos agua y se produce menos oxígeno.",
 "no": "Las plantas necesitan CO_{2} para la fotosíntesis, así que hay menos fotosíntesis.",
 "why": "Relaciona las dos etapas. El ciclo de Calvin es más lento, regresa menos ADP y NADP^{+}, y por eso se descompone menos agua."
 }
@@ -1070,7 +1070,7 @@
 {
 "tag": "data",
 "text": "Using the data to show that most cells have 1 unit of DNA (90% compared with 60%), and few cells are copying or have copied their DNA (5% and 5%)",
-"yes": "With Drug Y, 90% of the cells still have 1 unit of DNA, but only 60% do with no drug. Only 5% are copying their DNA.",
+"yes": "With Drug Y, 90% of the cells still have 1 unit of DNA, but only 60% do with no drug. Only 5% are copying their DNA, and only 5% have finished.",
 "no": "Drug Y stops the cells, so they can't get to S phase and copy their DNA.",
 "why": "This repeats the claim. Use numbers from the table: 90% against 60%, and 5% in S phase."
 }
@@ -1103,7 +1103,7 @@
 "es": {
 "title": "Dos medicamentos contra el cáncer",
 "intro": [
-"Un grupo de investigación cultivó células de cáncer sin medicamento, con el medicamento X o con el medicamento Y durante 24 horas. Luego midió la cantidad de ADN de cada célula. Una célula en G_{1} tiene 1 unidad de ADN. La tabla muestra el porcentaje de células con cada cantidad de ADN.",
+"Un grupo de investigación cultivó células cancerosas sin medicamento, con el medicamento X o con el medicamento Y durante 24 horas. Luego midió la cantidad de ADN de cada célula. Una célula en G_{1} tiene 1 unidad de ADN. La tabla muestra el porcentaje de células con cada cantidad de ADN.",
 {
 "table": [
 [
@@ -1179,7 +1179,7 @@
 {
 "tag": "data",
 "text": "Usar los datos para mostrar que la mayoría de las células tiene 1 unidad de ADN (90% en comparación con 60%), y pocas células están copiando o ya copiaron su ADN (5% y 5%)",
-"yes": "Con el medicamento Y, 90% de las células todavía tiene 1 unidad de ADN, pero sin medicamento solo 60%. Solo 5% está copiando su ADN.",
+"yes": "Con el medicamento Y, 90% de las células todavía tiene 1 unidad de ADN, pero sin medicamento solo 60%. Solo 5% está copiando su ADN y solo 5% ya terminó.",
 "no": "El medicamento Y detiene las células, así que no pueden llegar a la fase S ni copiar su ADN.",
 "why": "Esto repite la afirmación. Usa números de la tabla: 90% contra 60%, y 5% en la fase S."
 }
@@ -1319,7 +1319,7 @@
 "text": "Decir que los genes de los cloroplastos vienen de un solo progenitor (a través del gameto femenino), mientras que los genes del núcleo vienen de los dos progenitores (o que no siguen las proporciones de Mendel)",
 "yes": "Los genes de los cloroplastos vienen solo del progenitor que produce el gameto femenino. Los genes del núcleo vienen de los dos progenitores.",
 "no": "Los genes de los cloroplastos están en el cloroplasto y los genes del núcleo están en el núcleo.",
-"why": "Eso es dónde están los genes, no cómo se heredan. Di de qué progenitor viene cada tipo."
+"why": "Eso dice dónde están los genes, no cómo se heredan. Di de qué progenitor viene cada tipo."
 }
 ],
 "sample": [
@@ -1337,7 +1337,7 @@
 "text": "Explicar que los cloroplastos vienen de procariotas fotosintéticos de vida libre que una célula más grande incorporó y que conservaron parte de su propio ADN",
 "yes": "Los cloroplastos eran procariotas fotosintéticos de vida libre. Una célula más grande los incorporó y conservaron parte de su propio ADN.",
 "no": "Los cloroplastos necesitan su propio ADN para producir las proteínas de la fotosíntesis.",
-"why": "Eso es para qué sirve el ADN. La teoría explica de dónde vino: de un procariota que una célula más grande incorporó."
+"why": "Eso dice para qué sirve el ADN. La teoría explica de dónde vino: de un procariota que una célula más grande incorporó."
 }
 ],
 "sample": [
@@ -1556,7 +1556,7 @@
 "tag": "why",
 "text": "Explicar que más de un codón puede codificar el mismo aminoácido (redundancia), así que GCC también puede codificar Ala",
 "yes": "Codones diferentes pueden codificar el mismo aminoácido. Si GCC también codifica Ala, la proteína es la misma.",
-"no": "Solo cambió una base, y eso es muy poco para importar.",
+"no": "Solo cambió una base, y un cambio tan pequeño no importa.",
 "why": "Una base puede importar mucho, como en la parte C. Di que GCC puede codificar el mismo aminoácido, Ala."
 }
 ],
@@ -1779,7 +1779,7 @@
 "text": "Explicar que el apareamiento no es aleatorio, así que las cruzas *AA* × *AA* y *aa* × *aa* son más comunes, y estas no producen descendencia heterocigota",
 "yes": "El apareamiento no es aleatorio. Oscuro con oscuro y pálido con pálido solo producen descendencia homocigota, así que nacen menos caracoles con rayas.",
 "no": "Los caracoles eligen parejas que se parecen a ellos, así que el apareamiento no es aleatorio.",
-"why": "Es cierto, pero termina la relación. Estas cruzas solo producen descendencia homocigota, así que hay menos caracoles *Aa*."
+"why": "Es cierto, pero completa la explicación. Estas cruzas solo producen descendencia homocigota, así que hay menos caracoles *Aa*."
 }
 ],
 "sample": [
@@ -1895,7 +1895,7 @@
 "fig": "b8-web",
 "alt": "Red trófica de una pradera. Las flechas van del pasto a los saltamontes, del pasto a los ratones, de los saltamontes a los gorriones, de los ratones a las serpientes, de los gorriones a los halcones y de las serpientes a los halcones. Las flechas van de todos los organismos a los descomponedores."
 },
-"Figura 1. Modelo de la red trófica de una pradera. La flecha punteada representa el material muerto y los desechos de todos los organismos."
+"Figura 1. Modelo de la red trófica de una pradera. La flecha discontinua representa el material muerto y los desechos de todos los organismos."
 ],
 "parts": [
 {

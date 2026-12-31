@@ -51,18 +51,18 @@ Experimento ;; [NO] (M) ;; [Br_{2}] (M) ;; Velocidad inicial a la que se consume
 Se propone este mecanismo:
 Paso 1: NO + Br_{2} ⇌ NOBr_{2} (rápido)
 Paso 2: NOBr_{2} + NO → 2NOBr (lento)
-<b>Muestra que</b> los pasos suman la ecuación general e identifica el intermediario.
+<b>Muestra que</b> la suma de los pasos da la ecuación global e identifica el intermediario.
 +1 know | Sumar los pasos, cancelar NOBr_{2} e identificar NOBr_{2} como el intermediario
 ~y NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. Se cancela NOBr_{2}: 2NO + Br_{2} → 2NOBr. El intermediario es NOBr_{2}, que se forma en el paso 1 y se consume en el paso 2.
 ~n El intermediario es NOBr_{2}, porque se forma en el paso 1 y se consume en el paso 2.
-~w Bien, pero es la mitad de la respuesta. Muestra también que los pasos suman la ecuación general.
+~w Bien, pero es la mitad de la respuesta. Muestra también que la suma de los pasos da la ecuación global.
 = Suma los pasos: NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. NOBr_{2} está en los dos lados, así que se cancela: 2NO + Br_{2} → 2NOBr.
 = NOBr_{2} es el intermediario. Se forma en el paso 1 y se consume en el paso 2.
 --- D.ii
 <b>Muestra que</b> el mecanismo es congruente con la ley de velocidad de la parte B.
 +1 why | Usar el paso lento y sustituir [NOBr_{2}] con el equilibrio rápido para obtener velocidad = *k*[NO]^{2}[Br_{2}]
 ~y Paso lento: velocidad = *k*_{2}[NOBr_{2}][NO]. Del paso 1, [NOBr_{2}] = *K*[NO][Br_{2}]. Entonces velocidad = *k*_{2}*K*[NO]^{2}[Br_{2}].
-~n El paso lento da velocidad = *k*_{2}[NOBr_{2}][NO], así que el mecanismo es consistente.
+~n El paso lento da velocidad = *k*_{2}[NOBr_{2}][NO], así que el mecanismo es congruente.
 ~w Un intermediario no puede quedarse en la ley de velocidad. Usa el equilibrio rápido para sustituir [NOBr_{2}].
 = El paso lento determina la velocidad: velocidad = *k*_{2}[NOBr_{2}][NO].
 = El paso 1 es un equilibrio rápido, así que *K* = [NOBr_{2}]/([NO][Br_{2}]) y [NOBr_{2}] = *K*[NO][Br_{2}].
@@ -78,8 +78,8 @@ La estudiante repite el experimento 1 a una temperatura más alta y la velocidad
 El diagrama muestra un perfil de energía simplificado de la reacción sin catalizador. En los mismos ejes, <b>bosqueja</b> el perfil con un catalizador.
 @fig c5-ep | Perfil de energía. La curva empieza en la energía de los reactivos, sube hasta un máximo y baja hasta los productos, que tienen menos energía que los reactivos.
 +1 draw | Una curva con un máximo más bajo que empieza y termina en las mismas energías que la curva original
-~y @fig c5-ep-y | Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo.
-~n @fig c5-ep-n | Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza en la misma energía que la primera, su máximo es más bajo y termina en una energía menor.
+~y @fig c5-ep-y | Perfil de energía con una segunda curva, discontinua, para el catalizador. La curva discontinua empieza y termina en las mismas energías que la primera, y su máximo es más bajo.
+~n @fig c5-ep-n | Perfil de energía con una segunda curva, discontinua, para el catalizador. La curva discontinua empieza en la misma energía que la primera, su máximo es más bajo y termina en una energía menor.
 ~w El máximo más bajo está bien. Los productos tienen que quedar en la misma energía, porque un catalizador no cambia ΔH.
-=@fig c5-ep-y | Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo.
+=@fig c5-ep-y | Perfil de energía con una segunda curva, discontinua, para el catalizador. La curva discontinua empieza y termina en las mismas energías que la primera, y su máximo es más bajo.
 ! Los exponentes de una ley de velocidad vienen de experimentos. Coinciden con los coeficientes solo por casualidad o en un paso elemental.

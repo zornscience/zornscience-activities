@@ -155,7 +155,7 @@
 {
 "tag": "why",
 "text": "Explicar que el siguiente elemento tiene un protón más, así que su núcleo atrae los electrones 1*s* con más fuerza",
-"yes": "El siguiente elemento tiene un protón más. Una carga nuclear mayor sostiene sus electrones 1*s*, así que es más difícil quitarlos.",
+"yes": "El siguiente elemento tiene un protón más. Una carga nuclear mayor atrae sus electrones 1*s*, así que es más difícil quitarlos.",
 "no": "El siguiente elemento tiene un electrón más, así que se necesita más energía para quitar uno.",
 "why": "Un electrón extra no sujeta mejor a los electrones 1*s*. El protón extra sí."
 }
@@ -167,7 +167,7 @@
 {
 "id": "D",
 "ask": [
-"Cuando 1.35 g de X reaccionan por completo con cloro gaseoso, se forman 6.67 g de un cloruro de X. Usa estos datos para determinar la fórmula empírica del cloruro. Muestra tu trabajo."
+"Cuando 1.35 g de X reaccionan por completo con cloro gaseoso, se forman 6.67 g de un cloruro de X. <b>Usa estos datos</b> para determinar la fórmula empírica del cloruro. Muestra tu trabajo."
 ],
 "points": [
 {
@@ -260,7 +260,7 @@
 {
 "tag": "why",
 "text": "Explaining that the ion has two resonance structures, so the electrons are spread over both bonds and each bond is an average between a single and a double bond",
-"yes": "There are two resonance structures. The real ion is an average of them, so both bonds are the same, between single and double.",
+"yes": "There are two resonance structures. The real ion is an average of them, with the electrons spread over both bonds, so both bonds are the same, between single and double.",
 "no": "The double bond flips back and forth between the two oxygen atoms, so both bonds look the same.",
 "why": "Nothing flips. The ion is always one structure, an average, with the electrons spread over both bonds."
 }
@@ -351,7 +351,7 @@
 {
 "tag": "why",
 "text": "Explicar que el ion tiene dos estructuras de resonancia, así que los electrones se reparten entre los dos enlaces y cada enlace es un promedio entre uno sencillo y uno doble",
-"yes": "Hay dos estructuras de resonancia. El ion real es un promedio de ellas, así que los dos enlaces son iguales, entre sencillo y doble.",
+"yes": "Hay dos estructuras de resonancia. El ion real es un promedio de ellas, con los electrones repartidos entre los dos enlaces, así que los dos enlaces son iguales, entre sencillo y doble.",
 "no": "El enlace doble salta de un átomo de oxígeno al otro, así que los dos enlaces se ven iguales.",
 "why": "Nada salta. El ion siempre es una sola estructura, un promedio, con los electrones repartidos entre los dos enlaces."
 }
@@ -556,7 +556,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "*n* = *PV*/(*RT*) = 0.0501 mol, with the temperature in kelvins",
+"text": "*n* = *PV*/(*RT*) = 0.0501 mol (0.0500 mol is also correct), with the temperature in kelvins",
 "yes": "*n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol",
 "no": "*n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol",
 "why": "The temperature must be in kelvins: 25 + 273 = 298 K."
@@ -756,7 +756,7 @@
 }
 ],
 "sample": [
-"Las dos sustancias tienen fuerzas de dispersión y dipolo-dipolo. El etanol también tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene H unido a O.",
+"Las dos sustancias tienen fuerzas de dispersión y dipolo-dipolo. Además, el etanol tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene H unido a O.",
 "Las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separarlas, y el punto de ebullición es más alto."
 ]
 },
@@ -768,7 +768,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "*n* = *PV*/(*RT*) = 0.0501 mol, con la temperatura en kelvins",
+"text": "*n* = *PV*/(*RT*) = 0.0501 mol (0.0500 mol también es correcto), con la temperatura en kelvins",
 "yes": "*n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol",
 "no": "*n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol",
 "why": "La temperatura tiene que estar en kelvins: 25 + 273 = 298 K."
@@ -1357,7 +1357,7 @@
 "Se propone este mecanismo:",
 "Paso 1: NO + Br_{2} ⇌ NOBr_{2} (rápido)",
 "Paso 2: NOBr_{2} + NO → 2NOBr (lento)",
-"<b>Muestra que</b> los pasos suman la ecuación general e identifica el intermediario."
+"<b>Muestra que</b> la suma de los pasos da la ecuación global e identifica el intermediario."
 ],
 "points": [
 {
@@ -1365,7 +1365,7 @@
 "text": "Sumar los pasos, cancelar NOBr_{2} e identificar NOBr_{2} como el intermediario",
 "yes": "NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. Se cancela NOBr_{2}: 2NO + Br_{2} → 2NOBr. El intermediario es NOBr_{2}, que se forma en el paso 1 y se consume en el paso 2.",
 "no": "El intermediario es NOBr_{2}, porque se forma en el paso 1 y se consume en el paso 2.",
-"why": "Bien, pero es la mitad de la respuesta. Muestra también que los pasos suman la ecuación general."
+"why": "Bien, pero es la mitad de la respuesta. Muestra también que la suma de los pasos da la ecuación global."
 }
 ],
 "sample": [
@@ -1383,7 +1383,7 @@
 "tag": "why",
 "text": "Usar el paso lento y sustituir [NOBr_{2}] con el equilibrio rápido para obtener velocidad = *k*[NO]^{2}[Br_{2}]",
 "yes": "Paso lento: velocidad = *k*_{2}[NOBr_{2}][NO]. Del paso 1, [NOBr_{2}] = *K*[NO][Br_{2}]. Entonces velocidad = *k*_{2}*K*[NO]^{2}[Br_{2}].",
-"no": "El paso lento da velocidad = *k*_{2}[NOBr_{2}][NO], así que el mecanismo es consistente.",
+"no": "El paso lento da velocidad = *k*_{2}[NOBr_{2}][NO], así que el mecanismo es congruente.",
 "why": "Un intermediario no puede quedarse en la ley de velocidad. Usa el equilibrio rápido para sustituir [NOBr_{2}]."
 }
 ],
@@ -1426,11 +1426,11 @@
 "text": "Una curva con un máximo más bajo que empieza y termina en las mismas energías que la curva original",
 "yes": {
 "fig": "c5-ep-y",
-"alt": "Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo."
+"alt": "Perfil de energía con una segunda curva, discontinua, para el catalizador. La curva discontinua empieza y termina en las mismas energías que la primera, y su máximo es más bajo."
 },
 "no": {
 "fig": "c5-ep-n",
-"alt": "Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza en la misma energía que la primera, su máximo es más bajo y termina en una energía menor."
+"alt": "Perfil de energía con una segunda curva, discontinua, para el catalizador. La curva discontinua empieza en la misma energía que la primera, su máximo es más bajo y termina en una energía menor."
 },
 "why": "El máximo más bajo está bien. Los productos tienen que quedar en la misma energía, porque un catalizador no cambia ΔH."
 }
@@ -1438,7 +1438,7 @@
 "sample": [
 {
 "fig": "c5-ep-y",
-"alt": "Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo."
+"alt": "Perfil de energía con una segunda curva, discontinua, para el catalizador. La curva discontinua empieza y termina en las mismas energías que la primera, y su máximo es más bajo."
 }
 ]
 }
@@ -1860,7 +1860,7 @@
 },
 {
 "tag": "calc",
-"text": "pH = 2.43, or a value consistent with the setup",
+"text": "pH = 2.43 (2.44 without the approximation), or a value consistent with the setup",
 "yes": "*x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, so pH = −log(3.7 × 10^{−3}) = 2.43",
 "no": "*x* = 3.7 × 10^{−3}",
 "why": "This is [H_{3}O^{+}]. The question asks for the pH, so take the negative log."
@@ -1881,8 +1881,8 @@
 "tag": "why",
 "text": "pH = p*K*_{a} = 3.85, because half of the acid has reacted and [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]",
 "yes": "Half of the acid has reacted, so [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] and pH = p*K*_{a} = 3.85.",
-"no": "pH = p*K*_{a} = 3.85",
-"why": "The value is right, but the question asks for a reason. Say that half of the acid has reacted, so the two concentrations are equal."
+"no": "Half of the acid is left, so [H_{3}O^{+}] is half as large: 1.85 × 10^{−3} M. The pH is 2.73.",
+"why": "Half of the acid is left, but now there is also C_{3}H_{5}O_{3}^{−} in the flask. The two concentrations are equal, so pH = p*K*_{a} = 3.85."
 }
 ],
 "sample": [
@@ -2015,7 +2015,7 @@
 "points": [
 {
 "tag": "why",
-"text": "\"Increase,\" with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11%)",
+"text": "\"Increase,\" with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11% or 12%)",
 "yes": "It increases. Adding water makes *Q* less than *K*_{a}, so more of the acid ionizes to get back to equilibrium.",
 "no": "It decreases, because [H_{3}O^{+}] is lower in the diluted solution.",
 "why": "[H_{3}O^{+}] does go down, but a larger share of the acid ionizes: about 3.7% at 0.100 M and 11% at 0.0100 M."
@@ -2067,7 +2067,7 @@
 },
 {
 "tag": "calc",
-"text": "pH = 2.43, o un valor congruente con el planteamiento",
+"text": "pH = 2.43 (2.44 sin la aproximación), o un valor congruente con el planteamiento",
 "yes": "*x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, así que pH = −log(3.7 × 10^{−3}) = 2.43",
 "no": "*x* = 3.7 × 10^{−3}",
 "why": "Eso es [H_{3}O^{+}]. La pregunta pide el pH, así que calcula el logaritmo negativo."
@@ -2088,8 +2088,8 @@
 "tag": "why",
 "text": "pH = p*K*_{a} = 3.85, porque reaccionó la mitad del ácido y [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]",
 "yes": "Reaccionó la mitad del ácido, así que [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] y pH = p*K*_{a} = 3.85.",
-"no": "pH = p*K*_{a} = 3.85",
-"why": "El valor es correcto, pero la pregunta pide una razón. Di que reaccionó la mitad del ácido, así que las dos concentraciones son iguales."
+"no": "Queda la mitad del ácido, así que [H_{3}O^{+}] es la mitad: 1.85 × 10^{−3} M. El pH es 2.73.",
+"why": "Queda la mitad del ácido, pero ahora también hay C_{3}H_{5}O_{3}^{−} en el matraz. Las dos concentraciones son iguales, así que pH = p*K*_{a} = 3.85."
 }
 ],
 "sample": [
@@ -2199,15 +2199,15 @@
 {
 "id": "F",
 "ask": [
-"La estudiante mezcla volúmenes iguales de ácido láctico 0.100 M y lactato de sodio 0.100 M, NaC_{3}H_{5}O_{3}. Se agregan unas gotas de HCl diluido y el pH cambia muy poco. <b>Explica</b> por qué. Incluye una ecuación iónica neta."
+"La estudiante mezcla volúmenes iguales de ácido láctico 0.100 M y lactato de sodio 0.100 M, NaC_{3}H_{5}O_{3}. Se agregan unas gotas de HCl diluido y el pH cambia muy poco. <b>Explica</b> por qué. <b>Incluye una ecuación iónica neta</b>."
 ],
 "points": [
 {
 "tag": "why",
-"text": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, y por explicar que C_{3}H_{5}O_{3}^{−} consume el ácido agregado",
+"text": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, y explicar que C_{3}H_{5}O_{3}^{−} consume el ácido agregado",
 "yes": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. El ion lactato reacciona con el ácido agregado, así que [H_{3}O^{+}] casi no cambia.",
-"no": "La mezcla es un amortiguador, y los amortiguadores resisten los cambios de pH.",
-"why": "Esa es la definición de amortiguador. Muestra lo que pasa: C_{3}H_{5}O_{3}^{−} reacciona con el H_{3}O^{+} agregado."
+"no": "La mezcla es una solución amortiguadora, y estas soluciones resisten los cambios de pH.",
+"why": "Esa es la definición de solución amortiguadora. Muestra lo que pasa: C_{3}H_{5}O_{3}^{−} reacciona con el H_{3}O^{+} agregado."
 }
 ],
 "sample": [
@@ -2222,7 +2222,7 @@
 "points": [
 {
 "tag": "why",
-"text": "\"Aumenta\", con una razón correcta: después de diluir, *Q* es menor que *K*_{a}, así que se ioniza más ácido (o valores calculados de cerca de 3.7% y 11%)",
+"text": "\"Aumenta\", con una razón correcta: después de diluir, *Q* es menor que *K*_{a}, así que se ioniza más ácido (o valores calculados de cerca de 3.7% y 11% o 12%)",
 "yes": "Aumenta. Al agregar agua, *Q* es menor que *K*_{a}, así que se ioniza más ácido para volver al equilibrio.",
 "no": "Disminuye, porque [H_{3}O^{+}] es menor en la solución diluida.",
 "why": "[H_{3}O^{+}] sí baja, pero se ioniza una parte mayor del ácido: cerca de 3.7% a 0.100 M y 11% a 0.0100 M."
@@ -2233,7 +2233,7 @@
 ]
 }
 ],
-"watch": "Un ácido débil y una base fuerte no se encuentran en pH 7. En el punto de equivalencia, pregúntate qué queda en el matraz."
+"watch": "Con un ácido débil y una base fuerte, el punto de equivalencia no está en pH 7. En el punto de equivalencia, pregúntate qué queda en el matraz."
 }
 },
 {
@@ -2443,7 +2443,7 @@
 }
 ],
 "sample": [
-"Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. En la celda estándar *Q* = 1. Una *Q* mayor está más cerca de *K*, así que el voltaje es menor."
+"Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. En la celda estándar *Q* = 1. Una *Q* mayor está más cerca de *K*, así que la fuerza impulsora y el voltaje son menores."
 ]
 }
 ],

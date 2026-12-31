@@ -2,7 +2,7 @@
 Una moneda de masa *m* está sobre una tornamesa horizontal, a una distancia *r* del eje. La tornamesa parte del reposo y aumenta su rapidez muy despacio, así que la rapidez de la moneda es casi constante en cada vuelta. El coeficiente de fricción estática entre la moneda y la tornamesa es *μ*_{s}. Cuando la rapidez de la moneda es mayor que *v*_{máx}, la moneda se desliza.
 @fig p2-disk | Dos vistas de una tornamesa. La vista desde arriba muestra una moneda a una distancia r del centro. La vista de lado muestra la moneda encima de la tornamesa, a la derecha del eje vertical.
 --- A
-El punto representa la moneda en la vista de lado, cuando está a la derecha del eje y se mueve en un círculo sin deslizarse. <b>Dibuja e identifica</b> las fuerzas que se ejercen sobre la moneda.
+El punto representa la moneda en la vista de lado, cuando está a la derecha del eje y se mueve en un círculo sin deslizarse. <b>Dibuja y rotula</b> las fuerzas que se ejercen sobre la moneda.
 @fig p2-coin | Un solo punto con espacio vacío alrededor.
 +1 draw | Una fuerza normal hacia arriba y una fuerza gravitacional hacia abajo de igual longitud
 ~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
@@ -10,12 +10,12 @@ El punto representa la moneda en la vista de lado, cuando está a la derecha del
 ~w La moneda no se mueve hacia arriba ni hacia abajo, así que estas dos fuerzas se equilibran. Dibújalas de la misma longitud.
 +1 draw | Una fuerza de fricción estática que apunta a la izquierda, hacia el eje
 ~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
-~n @fig p2-n2 | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la derecha, lejos del eje.
+~n @fig p2-n2 | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la derecha, en dirección opuesta al eje.
 ~w La fricción es lo que mantiene la moneda en un círculo, así que tiene que apuntar hacia el eje, a la izquierda.
 +1 draw | No incluir otras fuerzas, como una fuerza hacia afuera o una "fuerza centrípeta" aparte
 ~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
 ~n @fig p2-n3 | Diagrama de cuerpo libre. La fuerza normal, la fuerza gravitacional y la fuerza de fricción estática son correctas, y hay una cuarta flecha hacia la izquierda rotulada fuerza centrípeta.
-~w "Centrípeta" describe la dirección de la fuerza neta. Aquí la fricción hace ese trabajo, así que no agregues otra flecha.
+~w "Centrípeta" describe la dirección de la fuerza neta. Aquí la fricción cumple esa función, así que no agregues otra flecha.
 =@fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
 --- B
 <b>Deduce</b> una expresión para *v*_{máx} en términos de *μ*_{s}, *r* y constantes físicas.

@@ -12,7 +12,7 @@ Los zapateros de agua son insectos que se paran sobre la superficie de los estan
 +1 data | El número de zapateros de agua que siguen de pie sobre la superficie después de 5 minutos
 ~y Cuántos zapateros de agua siguen sobre la superficie después de 5 minutos
 ~n La cantidad de detergente de cada pecera
-~w Eso es lo que la estudiante cambia, la variable independiente. La variable dependiente es lo que cuenta.
+~w Eso es lo que la estudiante cambia, la variable independiente. La variable dependiente es lo que la estudiante cuenta.
 = La variable dependiente es el número de zapateros de agua que siguen sobre la superficie después de 5 minutos.
 --- C
 <b>Enuncia</b> una hipótesis nula para el experimento.
@@ -25,7 +25,7 @@ Los zapateros de agua son insectos que se paran sobre la superficie de los estan
 La estudiante afirma que menos zapateros de agua se quedarán sobre la superficie cuando aumente la cantidad de detergente. <b>Justifica</b> la afirmación.
 +1 why | Razonar que las moléculas de detergente entre las moléculas de agua reducen los puentes de hidrógeno en la superficie, lo que baja la tensión superficial
 ~y El detergente se mete entre las moléculas de agua, así que hay menos puentes de hidrógeno en la superficie. La tensión superficial baja y no puede sostener a los insectos.
-~n El detergente les hace daño a los insectos, así que se hundirán más.
+~n El detergente les hace daño a los insectos, así que se hundirán más insectos.
 ~w Esto no usa la información sobre el agua. Relaciona el detergente con menos puentes de hidrógeno y menor tensión superficial.
 = Las moléculas de detergente se meten entre las moléculas de agua, así que se forman menos puentes de hidrógeno en la superficie. La tensión superficial disminuye y la superficie ya no puede sostener a los insectos.
 ! La hipótesis nula es un enunciado sobre las variables. "El experimento no va a funcionar" no gana el punto.

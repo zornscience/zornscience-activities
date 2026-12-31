@@ -23,7 +23,7 @@ Drug Y ;; 90 ;; 5 ;; 5
 --- C
 A researcher claims that Drug Y stops the cell cycle before S phase. <b>Use the data to support</b> the claim.
 +1 data | Using the data to show that most cells have 1 unit of DNA (90% compared with 60%), and few cells are copying or have copied their DNA (5% and 5%)
-~y With Drug Y, 90% of the cells still have 1 unit of DNA, but only 60% do with no drug. Only 5% are copying their DNA.
+~y With Drug Y, 90% of the cells still have 1 unit of DNA, but only 60% do with no drug. Only 5% are copying their DNA, and only 5% have finished.
 ~n Drug Y stops the cells, so they can't get to S phase and copy their DNA.
 ~w This repeats the claim. Use numbers from the table: 90% against 60%, and 5% in S phase.
 = With Drug Y, 90% of the cells have 1 unit of DNA, compared with 60% with no drug. Only 5% are copying their DNA and only 5% have finished, so most cells stop in G_{1}.

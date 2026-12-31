@@ -274,7 +274,7 @@
   // A data graph on a grid: points, a best-fit line and three ways to miss a point.
   function data(d, o) {
     d.size(400, 312);
-    var P = d.plot({x: o.x, y: o.y, xt: o.xt, yt: o.yt, xn: o.xn, yn: o.yn, xg: o.xg, yg: o.yg, grid: true, box: [62, 12, 324, 246], xl: o.xl, yl: o.yl});
+    var P = d.plot({x: o.x, y: o.y, xt: o.xt, yt: o.yt, xn: o.xn, yn: o.yn, xg: o.xg, yg: o.yg, grid: true, box: [62, 12, 314, 246], xl: o.xl, yl: o.yl});
     if (o.join) P.pts(o.pts, "f-a");
     if (o.fit) P.pts(o.fit, "f-a");
     P.dots(o.pts, "f-pt2");

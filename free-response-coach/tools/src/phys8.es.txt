@@ -9,12 +9,12 @@ Unos estudiantes tienen un tubo hueco cerrado por abajo. Unas cuantas masas en s
 ~w ¿Qué se mide y cuántas veces? Nombra la profundidad *d*, la regla y al menos cuatro o cinco masas.
 +1 plan | Un paso válido que reduzca la incertidumbre, como esperar a que el tubo esté quieto, leer a la altura de los ojos o repetir y promediar
 ~y Espera a que el tubo deje de moverse y lee la regla a la altura de los ojos.
-~n Repite el experimento.
-~w Repetir ayuda solo si usas los resultados. Di que tomas varias lecturas con cada masa y las promedias.
+~n Repite el experimento con otro líquido.
+~w Otro líquido tiene otra densidad, así que las lecturas no van juntas. Usa el mismo líquido, toma varias lecturas con cada masa y promédialas.
 = Deja que el tubo flote derecho y espera a que esté quieto. Usa la regla para medir la profundidad *d* desde la superficie del líquido hasta la base del tubo. Anota *d* y la masa agregada *M*.
 = Lee la regla a la altura de los ojos, toma tres lecturas y promédialas. Repite con al menos cinco valores de *M*.
 --- B
-Los estudiantes grafican *d* en el eje vertical y la masa agregada *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para encontrar *ρ* y *M*_{0}.
+Los estudiantes grafican *d* en el eje vertical y la masa agregada *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para <b>encontrar</b> *ρ* y *M*_{0}.
 +1 know | Usar *F*_{b} = *F*_{g} para mostrar que *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)
 ~y Flota, así que *F*_{b} = *F*_{g}: *ρAdg* = (*M* + *M*_{0})*g*. Entonces *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*), que es una línea.
 ~n Cuanto más se hunde el tubo, más masa tiene, así que la gráfica es una línea recta.
@@ -51,13 +51,13 @@ Un grupo anotó los datos de la tabla. <b>Completa</b> la tabla convirtiendo cad
 ~y @fig p8-lab-a | Gráfica con cinco puntos en (0, 0.051), (0.010, 0.074), (0.020, 0.101), (0.030, 0.124) y (0.040, 0.151).
 ~n @fig p8-n2 | La misma gráfica con solo cuatro puntos. Falta el punto de cero masa agregada.
 ~w La fila de 0 kg también es un dato. Grafícala en el eje vertical, en 0.051 m.
-+1 draw | Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen
++1 draw | Una línea recta de mejor ajuste que siga la tendencia, aunque no pase por el origen
 ~y @fig p8-lab-a | Gráfica con una sola línea recta de mejor ajuste que pasa cerca de los cinco puntos.
 ~n @fig p8-n3 | Gráfica con los cinco puntos unidos uno por uno, lo que forma un camino un poco quebrado.
 ~w No unas los puntos. Dibuja una sola línea recta que siga la tendencia.
 =@fig p8-lab-a | Gráfica de la profundidad d en metros contra la masa agregada en kilogramos. Cinco puntos suben en línea recta de (0, 0.051) a (0.040, 0.151). La línea de mejor ajuste tiene una pendiente de aproximadamente 2.5 metros por kilogramo y cruza el eje vertical en aproximadamente 0.050 m.
 --- D
-Usa tu línea de mejor ajuste para calcular la densidad del líquido y *M*_{0}.
+Usa tu línea de mejor ajuste para <b>calcular</b> la densidad del líquido y *M*_{0}.
 +1 calc | Calcular *ρ* con la pendiente (pendiente de aproximadamente 2.5 m/kg, *ρ* de aproximadamente 800 kg/m^{3})
 ~y Pendiente = 2.5 m/kg. *ρ* = 1/[(5.0 × 10^{−4})(2.5)] = 800 kg/m^{3}
 ~n Pendiente = 2.5 m/kg, así que *ρ* = 1/2.5 = 0.40 kg/m

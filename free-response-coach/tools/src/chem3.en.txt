@@ -59,7 +59,7 @@ Dimethyl ether ;; CH_{3}OCH_{3} ;; −24
 = The forces between ethanol molecules are stronger, so more energy is needed to separate them, and the boiling point is higher.
 --- E.i
 The chemist collects all of the carbon dioxide from one can in a rigid 2.00 L container at 25 °C. The pressure is 0.612 atm. <b>Calculate</b> the moles of carbon dioxide.
-+1 calc | *n* = *PV*/(*RT*) = 0.0501 mol, with the temperature in kelvins
++1 calc | *n* = *PV*/(*RT*) = 0.0501 mol (0.0500 mol is also correct), with the temperature in kelvins
 ~y *n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol
 ~n *n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol
 ~w The temperature must be in kelvins: 25 + 273 = 298 K.

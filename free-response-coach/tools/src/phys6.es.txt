@@ -36,7 +36,7 @@ Un satélite se mueve alrededor de un planeta de masa *M* en una órbita elípti
 = ½*v*_{P}^{2}(*r*_{Q} − *r*_{P})(*r*_{Q} + *r*_{P})/*r*_{Q}^{2} = *GM*(*r*_{Q} − *r*_{P})/(*r*_{P}*r*_{Q})
 = *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
 --- C
-En una órbita, *r*_{Q} = 3*r*_{P}. Usa una relación de la parte B para encontrar *v*_{Q} en términos de *v*_{P} y <b>explica</b> cómo el resultado apoya tu respuesta de la parte A.
+En una órbita, *r*_{Q} = 3*r*_{P}. Usa una relación de la parte B para <b>encontrar</b> *v*_{Q} en términos de *v*_{P} y <b>explica</b> cómo el resultado apoya tu respuesta de la parte A.
 +1 calc | *v*_{Q} = *v*_{P}/3 a partir de la conservación del momento angular
 ~y *v*_{Q} = *v*_{P}*r*_{P}/(3*r*_{P}) = *v*_{P}/3
 ~n *v*_{Q} = 3*v*_{P}, porque *r*_{Q} = 3*r*_{P}

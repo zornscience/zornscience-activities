@@ -46,7 +46,7 @@
     "Score": "Califica",
     "Judge your answer one point at a time.": "Revisa tu respuesta punto por punto.",
     "Fix": "Corrige",
-    "Add what is missing while it is fresh.": "Agrega lo que falta de inmediato.",
+    "Add what is missing while it is fresh.": "Agrega enseguida lo que falta.",
     "Pick a question": "Elige una pregunta",
     "Each one is original and scored with a rubric like the exam's.": "Todas son originales y se califican con una guía de calificación como la del examen.",
     "Unit {n}": "Unidad {n}",
@@ -75,7 +75,7 @@
     "Use the data": "Usar los datos",
     "Draw": "Dibujar",
     "Plan an experiment": "Planear un experimento",
-    "Know the idea": "Saber la idea",
+    "Know the idea": "Conocer la idea",
     // Write
     "All questions": "Todas las preguntas",
     "How will you answer?": "¿Cómo vas a responder?",

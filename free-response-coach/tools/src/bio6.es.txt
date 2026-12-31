@@ -27,7 +27,7 @@ Una mutación en el ADN cambia el tercer codón de UGG a UGA. <b>Usa el modelo</
 Otra mutación cambia el segundo codón de GCU a GCC. <b>Explica</b> cómo esta mutación podría no tener efecto en la proteína.
 +1 why | Explicar que más de un codón puede codificar el mismo aminoácido (redundancia), así que GCC también puede codificar Ala
 ~y Codones diferentes pueden codificar el mismo aminoácido. Si GCC también codifica Ala, la proteína es la misma.
-~n Solo cambió una base, y eso es muy poco para importar.
+~n Solo cambió una base, y un cambio tan pequeño no importa.
 ~w Una base puede importar mucho, como en la parte C. Di que GCC puede codificar el mismo aminoácido, Ala.
 = El código genético es redundante, así que varios codones pueden codificar el mismo aminoácido. GCC también codifica Ala, así que la secuencia de aminoácidos no cambia.
 ! El polipéptido se produce en el ribosoma a partir del ARNm. El ARNm mismo no se convierte en proteína.

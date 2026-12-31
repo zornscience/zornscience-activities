@@ -18,12 +18,12 @@ La gráfica es el espectro fotoelectrónico completo de un elemento puro, X. La 
 --- C
 El pico 1*s* del siguiente elemento de la tabla periódica está en 178 MJ/mol. <b>Explica</b> por qué es mayor que el pico 1 del espectro de X.
 +1 why | Explicar que el siguiente elemento tiene un protón más, así que su núcleo atrae los electrones 1*s* con más fuerza
-~y El siguiente elemento tiene un protón más. Una carga nuclear mayor sostiene sus electrones 1*s*, así que es más difícil quitarlos.
+~y El siguiente elemento tiene un protón más. Una carga nuclear mayor atrae sus electrones 1*s*, así que es más difícil quitarlos.
 ~n El siguiente elemento tiene un electrón más, así que se necesita más energía para quitar uno.
 ~w Un electrón extra no sujeta mejor a los electrones 1*s*. El protón extra sí.
 = El siguiente elemento tiene un protón más en el núcleo. Los electrones 1*s* siguen muy cerca del núcleo y casi sin apantallamiento, así que la carga positiva mayor los atrae con más fuerza.
 --- D
-Cuando 1.35 g de X reaccionan por completo con cloro gaseoso, se forman 6.67 g de un cloruro de X. Usa estos datos para determinar la fórmula empírica del cloruro. Muestra tu trabajo.
+Cuando 1.35 g de X reaccionan por completo con cloro gaseoso, se forman 6.67 g de un cloruro de X. <b>Usa estos datos</b> para determinar la fórmula empírica del cloruro. Muestra tu trabajo.
 +1 calc | Usar los moles que dan los datos: 0.0500 mol de Al y 0.150 mol de Cl, una razón de 1:3, así que AlCl_{3}
 ~y 1.35 ÷ 26.98 = 0.0500 mol de Al. 6.67 − 1.35 = 5.32 g de Cl, y 5.32 ÷ 35.45 = 0.150 mol de Cl. La razón es 1:3, así que AlCl_{3}.
 ~n AlCl_{3}, porque el aluminio forma iones 3+ y el cloro forma iones 1−.

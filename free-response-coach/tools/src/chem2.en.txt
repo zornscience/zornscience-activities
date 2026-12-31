@@ -18,7 +18,7 @@ Is the O-N-O bond angle greater than, less than, or equal to 120°? <b>Justify</
 --- C
 Both N-O bonds in the ion are 124 pm long. A typical N-O single bond is about 140 pm and a typical N=O double bond is about 120 pm. <b>Explain</b> why the two bonds are the same length.
 +1 why | Explaining that the ion has two resonance structures, so the electrons are spread over both bonds and each bond is an average between a single and a double bond
-~y There are two resonance structures. The real ion is an average of them, so both bonds are the same, between single and double.
+~y There are two resonance structures. The real ion is an average of them, with the electrons spread over both bonds, so both bonds are the same, between single and double.
 ~n The double bond flips back and forth between the two oxygen atoms, so both bonds look the same.
 ~w Nothing flips. The ion is always one structure, an average, with the electrons spread over both bonds.
 = Two equal resonance structures can be drawn. The real ion is an average of both, with the electrons of the second bond spread over both N-O bonds. Each bond is between a single and a double bond, so the lengths are equal.

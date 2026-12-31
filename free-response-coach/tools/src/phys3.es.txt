@@ -41,9 +41,9 @@ Una caja se desliza desde el reposo a una altura *h* hasta la parte de abajo de 
 ~n La expresión tiene *θ*, así que la rapidez depende del ángulo.
 ~w ¿Cómo depende? Di qué les pasa a cos *θ*, a sen *θ* y al término de fricción cuando *θ* es menor.
 +1 why | Concluir que un término de fricción mayor da una *v* menor, así que la caja de la rampa más inclinada es más rápida, lo que coincide con la parte A
-~y En la rampa 2 se le resta un número mayor a 1, así que *v* es menor ahí. La caja de la rampa 1 es más rápida, como dije en la parte A.
+~y En la rampa 2 se resta de 1 un número más grande, así que *v* es menor ahí. La caja de la rampa 1 es más rápida, como dije en la parte A.
 ~n Esto coincide con mi respuesta de la parte A.
 ~w Muestra en qué coincide. Un término de fricción mayor hace menor a *v*, así que la caja de la rampa más inclinada es más rápida.
 = La altura *h* es la misma en las dos rampas, así que solo cambia el término de fricción. Un ángulo menor tiene un coseno mayor y un seno menor, así que cos *θ*/sen *θ* es mayor en la rampa 2.
-= Se resta un número mayor a 1, así que *v* es menor en la rampa 2. La caja de la rampa 1 es más rápida, como en la parte A.
+= En la rampa 2 se resta de 1 un número más grande, así que *v* es menor. La caja de la rampa 1 es más rápida, como en la parte A.
 ! "Misma altura significa misma rapidez" solo es cierto cuando la fricción es despreciable.

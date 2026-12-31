@@ -33,5 +33,5 @@ El estudiante arma una segunda celda igual, pero con [Cu^{2+}] de 0.010 M. ¿El 
 ~y Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. *Q* es mayor que 1, así que la celda está más cerca del equilibrio y el voltaje es menor.
 ~n Menor que, porque hay menos Cu^{2+} para reaccionar.
 ~w La pregunta pide usar *Q*. Muestra que *Q* es mayor que 1, así que la celda está más cerca del equilibrio que la celda estándar.
-= Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. En la celda estándar *Q* = 1. Una *Q* mayor está más cerca de *K*, así que el voltaje es menor.
+= Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. En la celda estándar *Q* = 1. Una *Q* mayor está más cerca de *K*, así que la fuerza impulsora y el voltaje son menores.
 ! En el equilibrio *Q* = *K* y el voltaje es cero. Cuanto más cerca está *Q* de *K*, menor es el voltaje.

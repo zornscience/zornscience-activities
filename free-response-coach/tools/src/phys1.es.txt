@@ -2,21 +2,21 @@
 Dos carritos se mueven sobre rieles rectos y paralelos. Los dos pasan por *x* = 0 en el tiempo *t* = 0. El carrito 1 se mueve a +6.0 m/s y tiene una aceleración constante de −2.0 m/s^{2}. El carrito 2 se mueve con una velocidad constante de +2.0 m/s.
 @fig p1-carts | Dos carritos lado a lado en x = 0 sobre rieles paralelos. El carrito 1 tiene una flecha de velocidad hacia la derecha con la etiqueta 6.0 m/s. El carrito 2 tiene una flecha más corta hacia la derecha con la etiqueta 2.0 m/s. La derecha es la dirección positiva de x.
 --- A
-En los ejes, <b>dibuja e identifica</b> la gráfica de velocidad contra tiempo de cada carrito desde *t* = 0 hasta *t* = 6.0 s.
+En los ejes, <b>dibuja y rotula</b> la gráfica de velocidad contra tiempo de cada carrito desde *t* = 0 hasta *t* = 6.0 s.
 @fig p1-vt | Ejes de velocidad contra tiempo en blanco. El tiempo va de 0 a 6 s y la velocidad va de −8 a 8 m/s.
 +1 draw | Una línea recta para el carrito 1 que empieza en +6.0 m/s y tiene pendiente negativa
-~y @fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s.
-~n @fig p1-n1 | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que empieza en 0 m/s y baja hasta cerca de −8 m/s. El carrito 2 es una línea punteada horizontal en 2 m/s.
+~y @fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s.
+~n @fig p1-n1 | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que empieza en 0 m/s y baja hasta cerca de −8 m/s. El carrito 2 es una línea discontinua horizontal en 2 m/s.
 ~w La pendiente es negativa, pero la línea empieza en 0. En *t* = 0, el carrito 1 se mueve a +6.0 m/s.
 +1 draw | Una línea del carrito 1 que cruza el cero en 3.0 s y llega a −6.0 m/s en 6.0 s
-~y @fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s.
-~n @fig p1-n2 | Gráfica de velocidad contra tiempo. El carrito 1 es una línea que va de 6 m/s en 0 s a 0 en 3 s, y luego se queda en cero. El carrito 2 es una línea punteada horizontal en 2 m/s.
+~y @fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s.
+~n @fig p1-n2 | Gráfica de velocidad contra tiempo. El carrito 1 es una línea que va de 6 m/s en 0 s a 0 en 3 s, y luego se queda en cero. El carrito 2 es una línea discontinua horizontal en 2 m/s.
 ~w La aceleración es constante, así que el carrito 1 no se queda en reposo. Su velocidad sigue disminuyendo hasta −6.0 m/s.
 +1 draw | Una línea horizontal para el carrito 2 en +2.0 m/s
-~y @fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s.
-~n @fig p1-n3 | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta de 6 m/s a −6 m/s. El carrito 2 es una línea punteada que empieza en 0 y sube.
+~y @fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s.
+~n @fig p1-n3 | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta de 6 m/s a −6 m/s. El carrito 2 es una línea discontinua que empieza en 0 y sube.
 ~w Una línea que sube significa que el carrito aumenta su rapidez. El carrito 2 tiene velocidad constante, así que su línea es horizontal en +2.0 m/s.
-=@fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s. Las líneas se cruzan en 2 s.
+=@fig p1-vt-a | Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea discontinua horizontal en 2 m/s. Las líneas se cruzan en 2 s.
 --- B
 <b>Calcula</b> el tiempo *t* > 0 en el que los carritos vuelven a estar lado a lado y la posición *x* donde esto ocurre.
 +1 calc | Igualar las dos expresiones de posición: 6.0*t* − ½(2.0)*t*^{2} = 2.0*t*
@@ -43,9 +43,9 @@ Entre *t* = 0 y el tiempo que encontraste en la parte B, el carrito 1 va adelant
 = *x*_{1} = (6.0)(2.0) − (1.0)(2.0)^{2} = 8.0 m y *x*_{2} = (2.0)(2.0) = 4.0 m. La separación es de 4.0 m. (También es el área entre las dos líneas de la gráfica.)
 --- D
 <b>Calcula</b> la distancia total que recorre el carrito 1 desde *t* = 0 hasta *t* = 4.0 s.
-+1 calc | Mostrar que el carrito 1 da la vuelta en *t* = 3.0 s, en *x* = 9.0 m
++1 calc | Mostrar que el carrito 1 cambia de sentido en *t* = 3.0 s, en *x* = 9.0 m
 ~y El carrito 1 se detiene cuando 6.0 − 2.0*t* = 0, en 3.0 s. Ahí *x* = 18 − 9.0 = 9.0 m.
-~n El carrito 1 da la vuelta durante el recorrido.
+~n El carrito 1 cambia de sentido durante el recorrido.
 ~w Buena idea, pero muestra dónde. Encuentra el tiempo en el que *v* = 0 y la posición en ese tiempo.
 +1 calc | Sumar las dos partes del recorrido: 9.0 m + 1.0 m = 10 m
 ~y 9.0 m hacia adelante y 1.0 m de regreso son 10 m en total.
@@ -60,4 +60,4 @@ Un estudiante afirma: "Cuando los carritos están lado a lado en el tiempo de la
 ~n No tiene razón, porque estar en la misma posición no significa tener la misma velocidad.
 ~w Es cierto, pero la pregunta pide usar la gráfica. Lee las dos velocidades en 4.0 s.
 = El estudiante no tiene razón. Lado a lado significa que las posiciones son iguales, no las velocidades. En 4.0 s la gráfica muestra el carrito 1 a −2.0 m/s y el carrito 2 a +2.0 m/s. Las velocidades son iguales solo donde se cruzan las líneas, en 2.0 s.
-! En la parte D, 8.0 m es el desplazamiento, no la distancia. El carrito 1 invierte su dirección antes de 4.0 s.
+! En la parte D, 8.0 m es el desplazamiento, no la distancia. El carrito 1 cambia de sentido antes de 4.0 s.
