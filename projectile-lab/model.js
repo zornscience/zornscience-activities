@@ -108,7 +108,7 @@
   // under the ground. Height the flight does not need is cropped from the top (down to `minHeight`), and width it does
   // not need is split evenly on both sides. Returns the scale (pixels per meter), the scene height, the ground line
   // and the launch point in pixels.
-  var MARGIN = {left: 48, right: 14, top: 14, bottom: 30, ball: 8, label: 18};
+  var MARGIN = {left: 56, right: 14, top: 14, bottom: 48, ball: 8, label: 18};
   function fit(p, width, height, minHeight) {
     var T = flightTime(p), arrows = arrowScale(p, width, height), pts = [], n = 120;
     for (var i = 0; i <= n; i++) pts.push(stateAt(p, T * i / n));

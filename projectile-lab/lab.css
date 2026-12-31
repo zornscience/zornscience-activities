@@ -1,6 +1,6 @@
 /* Projectile Motion Vector Lab. Shared tokens and components come from ../shared/zsa-base.css; everything here is
-   zsa-pj-. Layout: one column on phones and tablets (settings, then the scene, graph, results, questions and
-   reflection); from 1100px the settings sit in a 280px column beside the work. */
+   zsa-pj-. Layout: one column on phones and tablets (the flight with its Launch button and readings, the settings, then
+   the vectors, graph, results, questions and reflection); from 980px the settings sit in a column on the right. */
 .zsa.zsa-pj {--zsa-max-width:1440px; --zsa-pj-v:#0b2a5b; --zsa-pj-vx:#0f766e; --zsa-pj-vy:#7e22ce; --zsa-pj-a:#c2410c;}
 .zsa-pj-header {margin-bottom:8px;}
 .zsa-pj-topline {display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;}
@@ -20,9 +20,11 @@
 .zsa-pj-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
 .zsa-pj-side,.zsa-pj-work {min-width:0;}
 .zsa-pj .zsa-card {margin:0 0 16px;background:var(--zsa-white);}
-@media(min-width:1100px) {
-  .zsa-pj-layout {grid-template-columns:280px minmax(0,1fr);column-gap:24px;align-items:start;}
+@media(min-width:980px) {
+  .zsa-pj-layout {grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;column-gap:20px;align-items:start;}
+  .zsa-pj-side {grid-column:2;grid-row:1 / span 2;}
   .zsa-pj .zsa-card {padding:20px 24px;}
+  .zsa-pj .zsa-pj-settings {padding:16px 20px;}
 }
 .zsa-pj-label {display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;}
 
@@ -39,7 +41,7 @@
 .zsa-pj-model h3 {margin-top:12px;}
 .zsa-pj-equations {color:var(--zsa-navy);line-height:1.9;margin:0;font-size:var(--zsa-text-sm);font-variant-numeric:tabular-nums;}
 .zsa-pj-wide {width:100%;margin-top:8px;}
-@media(min-width:600px) and (max-width:1099px) {
+@media(min-width:600px) and (max-width:979px) {
   .zsa-pj-settings {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;}
   .zsa-pj-settings > .zsa-eyebrow,.zsa-pj-settings > h2,.zsa-pj-settings > .zsa-pj-field,.zsa-pj-settings > select,.zsa-pj-settings > #zsa-pj-scenario-text,
   .zsa-pj-settings > .zsa-pj-components,.zsa-pj-settings > .zsa-pj-model,.zsa-pj-settings > .zsa-pj-wide {grid-column:1 / -1;}
@@ -58,23 +60,40 @@
 .zsa-pj-toggle-s .zsa-pj-swatch {width:10px;height:10px;border:2px solid #64748b;border-radius:50%;background:#e2e8f0;}
 .zsa-pj-options {display:flex;flex-wrap:wrap;gap:0 8px;margin-top:4px;}
 
-/* Scene */
-.zsa-pj-scene {display:block;width:100%;height:auto;margin:8px 0 4px;border:1px solid var(--zsa-border);border-radius:var(--zsa-radius);}
-.zsa-pj-sky {fill:#f5f9ff;}
-.zsa-pj-earth {fill:#e7efe0;}
+/* The flight: a dark station with the drawing, the Launch button and the live readings. */
+.zsa-pj-scenecard {min-width:0;overflow:hidden;background:#101e32;border-radius:14px;box-shadow:0 8px 24px rgba(11,42,91,.18);}
+.zsa-pj .zsa-pj-bar {margin:0;padding:10px 18px;font-size:1.1rem;color:#fff;background:#0b1626;}
+.zsa-pj-scene {display:block;width:100%;height:auto;margin:0;}
+.zsa-pj-sky {fill:url(#zsa-pj-sky);}
+.zsa-pj-glow {fill:#fff3c4;opacity:.55;}
+.zsa-pj-sun {fill:#ffe08a;}
+.zsa-pj-cloud {fill:#fff;opacity:.9;}
+.zsa-pj-farhill {fill:#b9d3dc;}
+.zsa-pj-hill {fill:#a3c9a0;}
+.zsa-pj-earth {fill:url(#zsa-pj-grass);}
 .zsa-pj-groundline {stroke:#4d7c0f;stroke-width:2;}
-.zsa-pj-tickline {stroke:#4d7c0f;stroke-width:1.5;}
-.zsa-pj-ticklabel {font-size:13px;fill:var(--zsa-slate);font-variant-numeric:tabular-nums;}
-.zsa-pj-ledge {fill:#cbd5e1;stroke:#94a3b8;stroke-width:1;}
-.zsa-pj-ledgelabel {font-size:13px;font-weight:600;fill:var(--zsa-navy);}
-.zsa-pj-peakline {stroke:#94a3b8;stroke-width:1;stroke-dasharray:4 4;}
-.zsa-pj-barrel {fill:#334155;}
-.zsa-pj-wheel {fill:#64748b;stroke:#334155;stroke-width:2;}
-.zsa-pj-hub {fill:#e2e8f0;}
-.zsa-pj-path {fill:none;stroke:#94a3b8;stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round;}
-.zsa-pj-ball {fill:#f59e0b;stroke:#78350f;stroke-width:1.5;}
+.zsa-pj-tickline {stroke:#fff;stroke-width:2;}
+.zsa-pj-ticklabel {font-size:13px;font-weight:600;fill:#0b1626;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px;font-variant-numeric:tabular-nums;}
+.zsa-pj-ledge {fill:url(#zsa-pj-rock);stroke:#7c5f3c;stroke-width:1;}
+.zsa-pj-turf {fill:#7fb458;stroke:#4d7c0f;stroke-width:1;}
+.zsa-pj-crack {fill:none;stroke:#7c5f3c;stroke-width:1.5;opacity:.55;}
+.zsa-pj-ledgelabel {font-size:13px;font-weight:700;fill:#0b1626;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:3px;}
+.zsa-pj-peakline {stroke:#475569;stroke-width:1.5;stroke-dasharray:4 4;}
+.zsa-pj-iron {fill:url(#zsa-pj-iron);stroke:#111a28;stroke-width:1;}
+.zsa-pj-brass {fill:url(#zsa-pj-brass);stroke:#6b4a12;stroke-width:.75;}
+.zsa-pj-wood {fill:url(#zsa-pj-wood);stroke:#4a2d12;stroke-width:1;}
+.zsa-pj-gleam {fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.4;}
+.zsa-pj-wheel {fill:none;stroke:#6b431d;stroke-width:5;}
+.zsa-pj-spoke {stroke:#8a5a2b;stroke-width:3;}
+.zsa-pj-hub {fill:url(#zsa-pj-brass);stroke:#4a2d12;stroke-width:1;}
+.zsa-pj-shade {fill:#0b1626;opacity:.28;}
+.zsa-pj-puff {fill:#f1ede4;stroke:#b9b0a0;stroke-width:.75;opacity:.92;}
+.zsa-pj-dust .zsa-pj-puff {fill:#d8c3a0;stroke:#94754f;}
+.zsa-pj-flash {fill:#ffb020;stroke:#fff3c4;stroke-width:2;}
+.zsa-pj-path {fill:none;stroke:#334155;stroke-width:2.5;stroke-dasharray:1 6;stroke-linecap:round;}
+.zsa-pj-ball {fill:url(#zsa-pj-shine);stroke:#5b2a06;stroke-width:1.5;}
 .zsa-pj-ghost {fill:#fde68a;stroke:#92400e;stroke-width:1;}
-.zsa-pj-arrow line {stroke-width:3.5;stroke-linecap:round;}
+.zsa-pj-arrow line {stroke-width:4;stroke-linecap:round;}
 .zsa-pj-snaps .zsa-pj-arrow {opacity:.5;}
 .zsa-pj-snaps .zsa-pj-arrow line {stroke-width:2.5;}
 .zsa-pj-arrow-v line {stroke:var(--zsa-pj-v);}
@@ -85,27 +104,54 @@
 .zsa-pj-arrow-vy path,.zsa-pj-arrow-vy text {fill:var(--zsa-pj-vy);}
 .zsa-pj-arrow-a line {stroke:var(--zsa-pj-a);}
 .zsa-pj-arrow-a path,.zsa-pj-arrow-a text {fill:var(--zsa-pj-a);}
-.zsa-pj-arrowlabel {font-size:16px;font-weight:700;font-style:italic;paint-order:stroke;stroke:#fff;stroke-width:3px;}
+.zsa-pj-arrowlabel {font-size:17px;font-weight:700;font-style:italic;paint-order:stroke;stroke:#fff;stroke-width:3px;}
 .zsa-pj-sub {font-size:12px;}
 .zsa-pj-scale-note {font-size:var(--zsa-text-label);line-height:1.4;margin:4px 0 0;}
 
 /* Playback and readouts */
-.zsa-pj-playback {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;}
-.zsa-pj-play {min-width:9.5em;}
-.zsa-pj-scrub {display:flex;align-items:center;gap:12px;flex:1 1 220px;font-size:var(--zsa-text-sm);font-weight:600;color:var(--zsa-navy);}
-.zsa-pj-readouts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;background:var(--zsa-sky);border-radius:var(--zsa-radius);padding:10px 0;row-gap:10px;}
-.zsa-pj-readouts > div {padding:0 12px;border-right:1px solid var(--zsa-border);min-width:0;}
+.zsa-pj-playback {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 18px;}
+.zsa-pj .zsa-pj-play {min-width:9.5em;background:#96fdd7;border-color:#96fdd7;color:#0b1626;font-weight:700;}
+.zsa-pj .zsa-pj-play:hover {background:#c5ffe9;border-color:#c5ffe9;}
+.zsa-pj .zsa-pj-play:disabled {background:#33475f;border-color:#5b7391;color:#dbe7f5;opacity:1;}
+.zsa-pj .zsa-pj-playback #zsa-pj-reset {background:transparent;border-color:#9fb6d1;color:#fff;}
+.zsa-pj .zsa-pj-playback #zsa-pj-reset:hover {background:#22364f;}
+.zsa-pj-scrub {display:flex;align-items:center;gap:12px;flex:1 1 220px;font-size:var(--zsa-text-sm);font-weight:600;color:#fff;}
+.zsa-pj-scrub .zsa-pj-range {accent-color:#96fdd7;}
+.zsa-pj-readouts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;background:#0b1626;padding:10px 6px;row-gap:8px;}
+.zsa-pj-readouts > div {padding:0 12px;border-right:1px solid #2b405b;min-width:0;}
 .zsa-pj-readouts > div:nth-child(4n) {border-right:0;}
-.zsa-pj-readouts dt {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.02em;color:var(--zsa-blue);}
-.zsa-pj-readouts dd {margin:0;font-size:1.1rem;font-weight:600;color:var(--zsa-navy);font-variant-numeric:tabular-nums;}
-.zsa-pj-readouts .zsa-pj-ro-vx dt {color:var(--zsa-pj-vx);}
-.zsa-pj-readouts .zsa-pj-ro-vy dt {color:var(--zsa-pj-vy);}
-.zsa-pj-readouts .zsa-pj-ro-a dt {color:var(--zsa-pj-a);}
+.zsa-pj-readouts dt {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.02em;color:#b9cce3;}
+.zsa-pj-readouts dd {margin:0;font-size:1.1rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
+.zsa-pj-readouts .zsa-pj-ro-vx dt {color:#7be8d4;}
+.zsa-pj-readouts .zsa-pj-ro-vy dt {color:#dcb8ff;}
+.zsa-pj-readouts .zsa-pj-ro-a dt {color:#ffb48a;}
 .zsa-pj-insight {border-left:6px solid var(--zsa-blue);background:var(--zsa-sky);border-radius:var(--zsa-radius);padding:10px 14px;margin:12px 0 0;font-size:var(--zsa-text-sm);color:var(--zsa-navy);}
 @media(max-width:599px) {
   .zsa-pj-readouts {grid-template-columns:repeat(2,minmax(0,1fr));}
   .zsa-pj-readouts > div:nth-child(2n) {border-right:0;}
   .zsa-pj-topline .zsa-eyebrow {display:none;}
+  .zsa-pj-scenecard {margin-inline:-8px;}
+  .zsa-pj .zsa-pj-bar {padding:8px 14px;}
+  .zsa-pj-playback {padding:10px 12px;}
+  .zsa-pj .zsa-pj-play {flex:1 1 auto;min-width:0;}
+  .zsa-pj-scrub {flex-basis:100%;}
+}
+/* High contrast: the scenery goes, and the cannon, the rock, the ground and every arrow keep a system color. */
+@media(forced-colors:active) {
+  .zsa-pj-scenecard {border:1px solid CanvasText;}
+  .zsa-pj-scene .zsa-pj-detail {display:none;}
+  .zsa-pj-sky,.zsa-pj-earth {fill:Canvas;}
+  .zsa-pj-ledge,.zsa-pj-turf,.zsa-pj-wood {fill:Canvas;stroke:CanvasText;}
+  .zsa-pj-iron,.zsa-pj-brass,.zsa-pj-hub {fill:CanvasText;stroke:Canvas;}
+  .zsa-pj-wheel,.zsa-pj-spoke,.zsa-pj-groundline,.zsa-pj-tickline,.zsa-pj-peakline,.zsa-pj-path {stroke:CanvasText;}
+  .zsa-pj-ball {fill:Highlight;stroke:CanvasText;}
+  .zsa-pj-ghost {fill:Canvas;stroke:CanvasText;}
+  .zsa-pj-arrow line {stroke:CanvasText;}
+  .zsa-pj-arrow path,.zsa-pj-arrow text {fill:CanvasText;}
+  .zsa-pj-arrowlabel {stroke:Canvas;}
+  .zsa-pj-arrow-v line {stroke:Highlight;}
+  .zsa-pj-arrow-v path {fill:Highlight;}
+  .zsa-pj-ticklabel,.zsa-pj-ledgelabel {fill:CanvasText;stroke:Canvas;}
 }
 
 /* Graph */
@@ -158,11 +204,13 @@
 .zsa-pj-checkmount .zsa-labcheck {margin:0;}
 @media print {
   .zsa.zsa-pj {max-width:none;padding:0;}
-  .zsa-pj-topline,.zsa-pj-lede,.zsa-pj-print,.zsa-pj-side,.zsa-pj-playback,.zsa-pj-options,.zsa-pj-toggles,.zsa-pj-actions,.zsa-pj-checkmount,.zsa-pj .zsa-footer,.zsa-pj-textarea,#zsa-pj-reflection-note {display:none!important;}
+  .zsa-pj-topline,.zsa-pj-lede,.zsa-pj-print,.zsa-pj-side,.zsa-pj-playback,.zsa-pj-options,.zsa-pj-toggles,.zsa-pj-watch > .zsa-eyebrow,.zsa-pj-actions,.zsa-pj-checkmount,.zsa-pj .zsa-footer,.zsa-pj-textarea,#zsa-pj-reflection-note {display:none!important;}
   .zsa-pj-print-only {display:block;}
   .zsa-pj-print-reflection {white-space:pre-wrap;border:1px solid #94a3b8;border-radius:6px;padding:8px 10px;min-height:6em;}
   .zsa-pj .zsa-pj-header h1 {font-size:1.6rem;margin:0 0 4px;}
   .zsa-pj-layout {display:block;}
   .zsa-pj-scenecard,.zsa-pj-graphcard,.zsa-pj-results,.zsa-pj-question {break-inside:avoid;}
   .zsa-pj-reflection {grid-template-columns:1fr;}
+  .zsa-pj-scenecard,.zsa-pj .zsa-pj-bar,.zsa-pj-readouts {background:none;box-shadow:none;}
+  .zsa-pj .zsa-pj-bar,.zsa-pj-readouts dt,.zsa-pj-readouts dd,.zsa-pj-readouts div dt {color:#0b1626!important;}
 }

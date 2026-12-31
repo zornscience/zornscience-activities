@@ -97,31 +97,97 @@
   var scene = {};
   function sceneSize() {
     var el = $("scene"), W = Math.round(Math.max(280, Math.min(1100, el.clientWidth || 900)));
-    return {W: W, H: Math.round(Math.max(300, Math.min(520, W * 0.6)))};
+    // On a laptop the drawing leaves room for its title and the Launch button on the same screen.
+    return {W: W, H: Math.round(Math.max(300, Math.min(520, W * 0.6, window.innerHeight - 235)))};
+  }
+  // Colors that shade a part from edge to edge: [id, stops, down (true) or across (false)].
+  var PAINT = [
+    ["sky", ["#a9d2f5", "#dcedfb", "#fdf6e6"], true], ["grass", ["#a5cf7c", "#7fb458", "#5f9640"], true],
+    ["rock", ["#d9c3a0", "#b99a70", "#94754f"], true], ["iron", ["#8d9db0", "#46566b", "#1d2838"], true],
+    ["brass", ["#fbe3a0", "#d9a441", "#8f6318"], true], ["wood", ["#c08a52", "#94612f", "#6b431d"], true]];
+  function shape(g, tag, attrs, cls) {
+    attrs.class = cls;
+    var el = svg(tag, attrs);
+    g.appendChild(el);
+    return el;
+  }
+  function paints() {
+    var defs = svg("defs");
+    PAINT.forEach(function (c) {
+      var grad = svg("linearGradient", {id: "zsa-pj-" + c[0], x1: 0, y1: 0, x2: c[2] ? 0 : 1, y2: c[2] ? 1 : 0});
+      c[1].forEach(function (color, i) { grad.appendChild(svg("stop", {offset: i / (c[1].length - 1), "stop-color": color})); });
+      defs.appendChild(grad);
+    });
+    var ball = svg("radialGradient", {id: "zsa-pj-shine", cx: 0.35, cy: 0.3, r: 0.75});
+    [["0", "#ffe9b8"], ["0.45", "#f59e0b"], ["1", "#a85408"]].forEach(function (c) { ball.appendChild(svg("stop", {offset: c[0], "stop-color": c[1]})); });
+    defs.appendChild(ball);
+    return defs;
+  }
+  // Far hills, clouds and the sun: scenery only, never to scale.
+  function scenery(bg, W, ground) {
+    var n = function (v) { return v.toFixed(1); };
+    shape(bg, "circle", {cx: n(W * 0.87), cy: 40, r: 34}, "zsa-pj-glow zsa-pj-detail");
+    shape(bg, "circle", {cx: n(W * 0.87), cy: 40, r: 19}, "zsa-pj-sun zsa-pj-detail");
+    [[0.3, 30, 1], [0.62, 62, 0.75]].forEach(function (c) {
+      shape(bg, "path", {d: "M0 18a11 11 0 0 1 9-16a17 17 0 0 1 32-2a13 13 0 0 1 21 7a9 9 0 0 1 2 11z", transform: "translate(" + n(W * c[0]) + " " + c[1] + ") scale(" + c[2] + ")"}, "zsa-pj-cloud zsa-pj-detail");
+    });
+    var ridge = function (tall, step, shift) {
+      var d = "M0 " + n(ground) + "V" + n(ground - tall * 0.6), x = 0, i = shift;
+      while (x < W) { d += "q" + n(step / 2) + " " + n(-tall * (i % 2 ? 0.75 : 0.35)) + " " + step + " " + (i % 2 ? n(-tall * 0.1) : n(tall * 0.1)); x += step; i++; }
+      return d + "V" + n(ground) + "z";
+    };
+    shape(bg, "path", {d: ridge(66, 260, 0)}, "zsa-pj-farhill zsa-pj-detail");
+    shape(bg, "path", {d: ridge(36, 170, 1)}, "zsa-pj-hill zsa-pj-detail");
+  }
+  // The rock the cannon stands on: a grass top, a layered face with cracks, and its foot in the field.
+  function cliff(bg, right, top, foot) {
+    var face = shape(bg, "path", {d: "M0 " + (top + 12) + "H" + (right + 7) + "l-5 16l4 " + ((foot - top - 28) / 2).toFixed(1) + "l-4 " + ((foot - top - 28) / 2).toFixed(1) + "H0z"}, "zsa-pj-ledge");
+    for (var y = top + 48, i = 0; y < foot - 8; y += 26, i++) shape(bg, "path", {d: "M" + (i % 2 ? 0 : 14) + " " + y + "q" + (right * 0.3).toFixed(1) + " " + (i % 2 ? 7 : -5) + " " + (right * (i % 2 ? 0.7 : 0.78)).toFixed(1) + " 2"}, "zsa-pj-crack zsa-pj-detail");
+    shape(bg, "path", {d: "M0 " + (top + 4) + "H" + (right + 4) + "q8 2 6 11q-6 7 -11 1q-6 8 -13 1q-8 7 -14 0q-9 8 -16 0H0z"}, "zsa-pj-turf");
+    return face;
+  }
+  // The cannon, about its pivot (0, 0), where the ball starts: the barrel turns to the launch angle, the wheel and
+  // the wooden trail stay on the ground 21 px below.
+  function cannonParts(angle) {
+    var g = svg("g"), i;
+    shape(g, "ellipse", {cx: -6, cy: 22, rx: 36, ry: 4.5}, "zsa-pj-shade zsa-pj-detail");
+    shape(g, "path", {d: "M6 -4L-37 16l-3 6h9L9 7z"}, "zsa-pj-wood");
+    var barrel = svg("g", {transform: "rotate(" + (-angle) + ")"});
+    shape(barrel, "circle", {cx: -21, cy: 0, r: 4.5}, "zsa-pj-iron");
+    shape(barrel, "path", {d: "M-17 -11.5q-4 11.5 0 23L48 8.5v-17z"}, "zsa-pj-iron");
+    [[-13, 24.5, 4], [12, 22, 4], [42, 20, 7]].forEach(function (b) { shape(barrel, "rect", {x: b[0], y: -b[1] / 2, width: b[2], height: b[1], rx: 1.5}, "zsa-pj-brass"); });
+    shape(barrel, "path", {d: "M-9 -7L41 -5"}, "zsa-pj-gleam zsa-pj-detail");
+    g.appendChild(barrel);
+    shape(g, "circle", {cx: 0, cy: 5, r: 15}, "zsa-pj-wheel");
+    for (i = 0; i < 4; i++) shape(g, "line", {x1: -14, y1: 5, x2: 14, y2: 5, transform: "rotate(" + i * 45 + " 0 5)"}, "zsa-pj-spoke");
+    shape(g, "circle", {cx: 0, cy: 5, r: 4.5}, "zsa-pj-hub");
+    return g;
   }
   function buildScene() {
-    var el = $("scene"), size = sceneSize(), W = size.W, f = M.fit(p, W, size.H, 180), H = f.height, k = f.scale;
+    var el = $("scene"), size = sceneSize(), W = size.W, f = M.fit(p, W, size.H, W < 500 ? 240 : 280), H = f.height, k = f.scale;
     el.setAttribute("viewBox", "0 0 " + W + " " + H);
     scene = {width: el.clientWidth, fit: f, X: function (x) { return f.left + x * k; }, Y: function (y) { return f.ground - y * k; }};
     var X = scene.X, Y = scene.Y;
     clear(el, 1);
+    el.appendChild(paints());
     var bg = svg("g", {"aria-hidden": "true"});
     bg.appendChild(svg("rect", {x: 0, y: 0, width: W, height: H, class: "zsa-pj-sky"}));
+    scenery(bg, W, f.ground);
     bg.appendChild(svg("rect", {x: 0, y: f.ground, width: W, height: H - f.ground, class: "zsa-pj-earth"}));
     bg.appendChild(svg("line", {x1: 0, y1: f.ground, x2: W, y2: f.ground, class: "zsa-pj-groundline"}));
+    // The rock under the launch point, and its height.
+    var top = Y(p.h0);
+    if (p.h0 > 0) {
+      cliff(bg, X(0) + 16, top + 8, f.ground + 24);
+      bg.appendChild(svg("text", {x: 6, y: (top + 42).toFixed(1), class: "zsa-pj-ledgelabel"}, "h₀ = " + fmt(p.h0, 0) + " m"));
+    }
     // Distance ticks along the ground, in meters from the launch point.
     var maxX = (W - f.left - 14) / k, s = M.niceScale(0, maxX, Math.max(2, Math.floor((W - f.left) / 90))), d = M.decimals(s.step);
     s.ticks.forEach(function (n) {
       if (X(n) > W - 16) return;
-      bg.appendChild(svg("line", {x1: X(n), y1: f.ground, x2: X(n), y2: f.ground + 6, class: "zsa-pj-tickline"}));
-      bg.appendChild(svg("text", {x: X(n), y: f.ground + 20, "text-anchor": "middle", class: "zsa-pj-ticklabel"}, fmt(n, d) + (n === 0 ? "" : " m")));
+      bg.appendChild(svg("line", {x1: X(n), y1: f.ground, x2: X(n), y2: f.ground + 24, class: "zsa-pj-tickline"}));
+      bg.appendChild(svg("text", {x: X(n), y: f.ground + 39, "text-anchor": "middle", class: "zsa-pj-ticklabel"}, fmt(n, d) + (n === 0 ? "" : " m")));
     });
-    // The ledge under the launch point, and its height.
-    var top = Y(p.h0);
-    if (p.h0 > 0) {
-      bg.appendChild(svg("rect", {x: 0, y: top + 10, width: X(0) + 12, height: f.ground - top - 10, class: "zsa-pj-ledge"}));
-      bg.appendChild(svg("text", {x: 6, y: Math.min(f.ground - 6, top + 28), class: "zsa-pj-ledgelabel"}, "h₀ = " + fmt(p.h0, 0) + " m"));
-    }
     // The highest point, once the ball has passed it.
     scene.peak = svg("g", {class: "zsa-pj-peak"});
     var peakY = Y(M.maxHeight(p));
@@ -133,16 +199,23 @@
     el.appendChild(bg);
     // The path flown so far and the snapshots.
     var fg = svg("g", {"aria-hidden": "true"});
+    // The ball's shadow on the field, and the dust where it lands.
+    scene.shadow = shape(fg, "ellipse", {cx: 0, cy: f.ground + 8, rx: 9, ry: 3}, "zsa-pj-shade zsa-pj-detail");
+    scene.dust = svg("g", {class: "zsa-pj-dust zsa-pj-detail", transform: "translate(" + X(M.stateAt(p, T()).x).toFixed(1) + " " + (f.ground + 6).toFixed(1) + ")"});
+    [[-19, 0, 7], [-10, -5, 8], [11, -5, 8], [20, 0, 7], [0, 2, 9]].forEach(function (c) { shape(scene.dust, "circle", {cx: c[0], cy: c[1], r: c[2]}, "zsa-pj-puff"); });
+    fg.appendChild(scene.dust);
     scene.path = svg("polyline", {points: "", class: "zsa-pj-path"});
     fg.appendChild(scene.path);
     scene.snaps = svg("g", {class: "zsa-pj-snaps"});
     fg.appendChild(scene.snaps);
-    // The cannon: a barrel turned to the launch angle on a wheel at the launch point.
-    var cannon = svg("g", {transform: "translate(" + X(0) + " " + top + ")"});
-    cannon.appendChild(svg("rect", {x: -6, y: -8, width: 44, height: 16, rx: 5, class: "zsa-pj-barrel", transform: "rotate(" + (-p.angle) + ")"}));
-    cannon.appendChild(svg("circle", {cx: 0, cy: 2, r: 11, class: "zsa-pj-wheel"}));
-    cannon.appendChild(svg("circle", {cx: 0, cy: 2, r: 3.5, class: "zsa-pj-hub"}));
-    fg.appendChild(cannon);
+    var at = svg("g", {transform: "translate(" + X(0) + " " + top + ")"});
+    at.appendChild(cannonParts(p.angle));
+    // The flash and smoke at the muzzle in the first moments of a flight, set by the time shown.
+    scene.smoke = svg("g", {class: "zsa-pj-smoke zsa-pj-detail"});
+    [[0, 0, 10], [12, -7, 8], [14, 7, 9], [25, 0, 8]].forEach(function (c) { shape(scene.smoke, "circle", {cx: c[0], cy: c[1], r: c[2]}, "zsa-pj-puff"); });
+    shape(scene.smoke, "path", {d: "M-6 -7L10 -13L6 -5L24 0L6 5L10 13L-6 7z"}, "zsa-pj-flash");
+    at.appendChild(scene.smoke);
+    fg.appendChild(at);
     scene.ball = svg("g", {class: "zsa-pj-ballgroup"});
     fg.appendChild(scene.ball);
     el.appendChild(fg);
@@ -150,6 +223,22 @@
     var a = f.arrows, landing = M.stateAt(p, T());
     $("scale-note").textContent = T() > 0 ? tr("Velocity arrows are to scale with each other: the longest is the landing speed, {v} m/s. The acceleration arrow, always 9.80 m/s² down, has its own scale.", {v: fmt(landing.speed, 1)}) : "";
     scene.long = a.long;
+  }
+  // Smoke, dust and the ball's shadow at the moment shown. They follow the flight time only, so a pause or the time
+  // slider shows the same picture every time.
+  var SMOKE = 0.45;
+  function showEffects(st) {
+    var f = T(), age = t / SMOKE, on = f > 0 && t > 0 && t < Math.min(SMOKE, f);
+    scene.smoke.classList.toggle("zsa-pj-hidden", !on);
+    if (on) {
+      attr(scene.smoke, "transform", "rotate(" + (-p.angle) + ") translate(" + (54 + 10 * age).toFixed(1) + " 0) scale(" + (0.7 + 0.8 * age).toFixed(2) + ")");
+      attr(scene.smoke, "opacity", (1 - age).toFixed(2));
+      scene.smoke.lastChild.classList.toggle("zsa-pj-hidden", age > 0.35);
+    }
+    scene.dust.classList.toggle("zsa-pj-hidden", !(f > 0 && t >= f));
+    var off = t <= 0 || (p.h0 > 0 && scene.X(st.x) < scene.X(0) + 24);
+    scene.shadow.classList.toggle("zsa-pj-hidden", off);
+    if (!off) attr(scene.shadow, "cx", scene.X(st.x).toFixed(1));
   }
   // An arrow from (x, y) by (dx, dy) pixels, with a head, and a label beside its tip. Nothing when it is too short.
   // arrowParts() is its geometry: the attributes of the line, the head and the label, or null when too short.
@@ -191,7 +280,7 @@
       arrow(g, X, Y, 0, -st.vy * k, "vy", labels ? "v" : "", labels ? "y" : "");
     }
     if (shown.v) arrow(g, X, Y, st.vx * k, -st.vy * k, "v", labels ? "v" : "");
-    g.appendChild(svg("circle", {cx: X.toFixed(1), cy: Y.toFixed(1), r: ghost ? 5 : 7, class: ghost ? "zsa-pj-ghost" : "zsa-pj-ball"}));
+    g.appendChild(svg("circle", {cx: X.toFixed(1), cy: Y.toFixed(1), r: ghost ? 5.5 : 9, class: ghost ? "zsa-pj-ghost" : "zsa-pj-ball"}));
   }
   // The moving ball: the same arrows and ball as drawBall(g, st, false), but its elements are kept (scene.live, made
   // again with the scene) and only moved. An arrow too short to draw is taken out and later put back in its place.
@@ -204,7 +293,7 @@
     want.concat([["ball"]]).forEach(function (w) {
       var el;
       if (w[0] === "ball") {
-        el = live.ball || (live.ball = svg("circle", {r: 7, class: "zsa-pj-ball"}));
+        el = live.ball || (live.ball = svg("circle", {r: 9, class: "zsa-pj-ball"}));
         attr(el, "cx", X.toFixed(1)); attr(el, "cy", Y.toFixed(1));
       } else {
         var parts = arrowParts(X, Y, w[1], w[2], w[3]);
@@ -321,6 +410,7 @@
       times.forEach(function (s) { drawBall(scene.snaps, M.stateAt(p, s), true); });
     }
     showBall(st);
+    showEffects(st);
     showGraph(st);
     var words = M.insight(p, t);
     if ($("insight").textContent !== words) $("insight").textContent = words;

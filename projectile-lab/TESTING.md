@@ -1,5 +1,7 @@
 # Verification record
-Version: 1.2.3
+Version: 1.3.0
+
+`tests/e2e/projectile-scene.spec.js` (1.3.0) checks at 320, 360, 390, 844, 1024 and 1366 px in both languages that the whole drawing and the Launch button share the first screen, that no writing in the drawing is cut off or smaller than 11 px, that the smoke, the shadow and the dust follow the flight time (the time slider shows the same picture as playback), and that high contrast keeps the cannon, the rock, the ground, the ball and the arrows.
 Date: 2026-11-23
 Reviewer: Claude (built and tested 1.0.0; Lab check added and tested in 1.2.0)
 
