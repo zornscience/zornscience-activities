@@ -21,7 +21,8 @@ Check reads for parts that are missing. It cannot tell if the science is right, 
 
 The report is kept in this browser, on this device, by `keep.js` (one `localStorage` entry), so a reload does not lose it. The page says so at the top, in the instructions and in the footer. Nothing is sent: the page's policy blocks every connection.
 
-- **Shared computer?** moves the report to the tab's own storage, which the browser erases when the tab closes.
+- **Shared computer?** moves the report to the tab's own storage, which the browser erases when the tab closes. A browser can bring back a closed tab, so the page also asks the student to press Erase.
+- Two tabs of one browser show the same report. A blank tab never erases a report; only Erase, or deleting every word, does.
 - A report that has not changed for 30 days is erased the next time the page opens.
 - **Erase** removes everything, after one question. Someone who opens a report that is not theirs is told so and can erase it at once.
 - **Save a file to finish later** makes a small `.json` file for another computer. An opened file is read as data and cleaned: text and small pictures only.

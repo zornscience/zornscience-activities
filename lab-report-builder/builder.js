@@ -49,28 +49,39 @@
 
   // ---------- The report, kept in this browser ----------
   var found = keep.load(), state = (found && model.clean(found.report)) || model.blank(), shared = !!(found && found.shared), welcome = !!found && !model.isEmpty(state);
-  var help = "frames", saved = "yes", saveTimer = null, active = null, exampleSide = "weak", copied = "";
+  var help = "frames", saved = "yes", saveTimer = null, active = null, exampleSide = "weak", copied = "", kept = !!found && !model.isEmpty(state);
   function save() {
     clearTimeout(saveTimer); saveTimer = null;
-    if (model.isEmpty(state)) { keep.erase(); saved = "yes"; } else saved = keep.save(state, shared);
+    if (!model.isEmpty(state)) { saved = keep.save(state, shared); kept = true; }
+    else { if (kept) keep.erase(shared); kept = false; saved = "yes"; }
     showSaved();
   }
   // Typing saves after a short pause, and at once when the page is hidden or closed.
   function changed() { if (saveTimer) clearTimeout(saveTimer); saveTimer = setTimeout(function () { save(); refresh(); }, 350); }
   function flush() { if (saveTimer) save(); }
   window.addEventListener("pagehide", flush);
+  // Another window may be next to this one: it gets this window's last words before the student types there.
+  window.addEventListener("blur", function () { if (saveTimer) { save(); refresh(); } });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
   // Only when the browser could not keep the report: ask before the page closes and loses it.
   window.addEventListener("beforeunload", function (e) { flush(); if (saved !== "yes" && !model.isEmpty(state)) e.preventDefault(); });
-  keep.watch(function (gone) {
-    if (shared || saveTimer) return;
-    if (gone) { state = model.blank(); welcome = false; render(); return; }
-    var other = keep.load(), next = other && model.clean(other.report);
-    if (next && document.visibilityState === "hidden") { next.step = state.step; if (next.step !== "report" && model.sections(next).indexOf(next.step) < 0) next.step = "question"; state = next; render(); }
-  });
+  // The same report open in two tabs stays the same in both. Erased in one means erased in both.
+  function emptied() { state = model.blank(); kept = false; welcome = false; copied = ""; saved = "yes"; render(); }
+  function follow() {
+    var other = keep.load(), next = other && !other.shared && model.clean(other.report), focus = document.activeElement && document.activeElement.id;
+    // A tab whose own report did not fit in the browser keeps it.
+    if (!next || saved !== "yes") return;
+    next.step = state.step; if (next.step !== "report" && model.sections(next).indexOf(next.step) < 0) next.step = "question";
+    if (JSON.stringify(next) === JSON.stringify(state)) return;
+    state = next; kept = true; render();
+    if (focus && document.getElementById(focus)) document.getElementById(focus).focus({preventScroll: true});
+  }
+  keep.watch(function (gone) { if (shared || saveTimer) return; if (gone) emptied(); else follow(); });
+  // The Back button can show this page as it was left, so it looks again.
+  window.addEventListener("pageshow", function (e) { if (!e.persisted || shared) return; if (keep.load()) follow(); else if (kept && saved === "yes") emptied(); });
   function showSaved() {
     var text = saved === "no" ? t("Not saved. Download your report before you leave.") : saved === "text" ? t("Pictures are too big to keep here. Download your report before you leave.") :
-      shared ? t("Saved only in this tab. Closing the tab erases it.") : t("Saved only in this browser.");
+      shared ? t("Saved only in this tab. Press Erase when you finish.") : t("Saved only in this browser.");
     $("saved").textContent = text; $("savedbar").setAttribute("data-state", saved);
     $("erase").hidden = model.isEmpty(state);
   }
@@ -174,9 +185,9 @@
     var start = box.selectionStart, end = box.selectionEnd;
     if (start === end) {
       // No selection: the digits and signs just typed, so H2 becomes H₂ with one tap.
-      var m = /[0-9+\-\u2212\u2080-\u208E\u2070\u00B9\u00B2\u00B3\u2074-\u207E]+$/.exec(box.value.slice(0, start));
-      if (!m) { speak(t("Type a number first, then tap this.")); $("toolnote").textContent = t("Type a number first, then tap this."); box.focus(); return; }
-      start -= m[0].length;
+      var back = model.reach(box.value.slice(0, start), kind);
+      if (!back) { speak(t("Type a number first, then tap this.")); $("toolnote").textContent = t("Type a number first, then tap this."); box.focus(); return; }
+      start -= back;
     }
     $("toolnote").textContent = "";
     var next = model.shift(box.value.slice(start, end), kind);
@@ -216,7 +227,7 @@
       function name() { i.setAttribute("aria-label", r < 0 ? t("Heading of column {n}", {n: c + 1}) : t("Row {r}, {column}", {r: r + 1, column: data.head[c].trim() || t("column {n}", {n: c + 1})})); }
       name(); if (r < 0) i.placeholder = c === 0 ? t("Time (s)") : c === 1 ? t("Height (cm)") : t("Name (unit)");
       i.addEventListener("focus", name);
-      i.addEventListener("input", function () { if (r < 0) data.head[c] = i.value; else data.rows[r][c] = i.value; changed(); });
+      i.addEventListener("input", function () { if (r < 0) data.head[c] = i.value; else data.rows[r][c] = i.value; limits(); changed(); });
       i.addEventListener("keydown", function (e) {
         if (e.key !== "Enter") return;
         e.preventDefault();
@@ -239,11 +250,18 @@
     data.rows.forEach(function (r, n) { var tr = document.createElement("tr"); r.forEach(function (v, c) { add(tr, add(document.createElement("td"), input(v, n, c))); }); add(body, tr); });
     var caption = node("caption", "", t("Your data table")); caption.className = "zsa-sr-only"; table.insertBefore(caption, table.firstChild);
     var bar = node("div", "tablebar");
-    function size(text, name, off, press) { var b = button(text, "zsa-lrb-small", press); b.disabled = off; if (name) b.setAttribute("aria-label", name); return b; }
-    add(bar, size("+ " + t("Row"), t("Add a row"), data.rows.length >= model.LIMIT.rows, function () { data.rows.push(data.head.map(function () { return ""; })); rebuild(data.rows.length - 1, 0); }),
-      size("+ " + t("Column"), t("Add a column"), data.head.length >= model.LIMIT.cols, function () { data.head.push(""); data.rows.forEach(function (r) { r.push(""); }); rebuild(-1, data.head.length - 1); }),
-      size("− " + t("Row"), t("Remove the last row"), data.rows.length <= 1 || data.rows[data.rows.length - 1].some(model.filled), function () { data.rows.pop(); rebuild(data.rows.length - 1, 0); }),
-      size("− " + t("Column"), t("Remove the last column"), data.head.length <= 1 || model.filled(data.head[data.head.length - 1]) || data.rows.some(function (r) { return model.filled(r[r.length - 1]); }), function () { data.head.pop(); data.rows.forEach(function (r) { r.pop(); }); rebuild(-1, data.head.length - 1); }));
+    function size(text, name, press) { var b = button(text, "zsa-lrb-small", press); b.setAttribute("aria-label", name); return add(bar, b).lastChild; }
+    var rowMore = size("+ " + t("Row"), t("Add a row"), function () { data.rows.push(data.head.map(function () { return ""; })); rebuild(data.rows.length - 1, 0); }),
+      colMore = size("+ " + t("Column"), t("Add a column"), function () { data.head.push(""); data.rows.forEach(function (r) { r.push(""); }); rebuild(-1, data.head.length - 1); }),
+      rowLess = size("− " + t("Row"), t("Remove the last row"), function () { data.rows.pop(); rebuild(data.rows.length - 1, 0); }),
+      colLess = size("− " + t("Column"), t("Remove the last column"), function () { data.head.pop(); data.rows.forEach(function (r) { r.pop(); }); rebuild(-1, data.head.length - 1); });
+    // Only an empty row or column can be removed, so this looks again after every key.
+    function limits() {
+      rowMore.disabled = data.rows.length >= model.LIMIT.rows; colMore.disabled = data.head.length >= model.LIMIT.cols;
+      rowLess.disabled = data.rows.length <= 1 || data.rows[data.rows.length - 1].some(model.filled);
+      colLess.disabled = data.head.length <= 1 || model.filled(data.head[data.head.length - 1]) || data.rows.some(function (r) { return model.filled(r[r.length - 1]); });
+    }
+    limits();
     return add(node("div", "tablebox"), add(wrap, table), bar);
   }
   // A picture is drawn again at a sensible size in the page. That keeps it small and drops what a phone hides in a
@@ -576,7 +594,7 @@
   // ---------- My work: where it is kept, a shared computer, a file, erase ----------
   function sharedSwitch(where) {
     var l = node("label", "checkrow zsa-lrb-shared"), i = document.createElement("input"); i.type = "checkbox"; i.id = "zsa-lrb-shared-" + where; i.checked = shared;
-    i.addEventListener("change", function () { shared = i.checked; save(); var other = $("shared-dialog"); if (other) other.checked = shared; speak($("saved").textContent); });
+    i.addEventListener("change", function () { shared = i.checked; save(); if (kept && (shared || saved !== "no")) keep.erase(!shared); ["card", "dialog"].forEach(function (w) { if ($("shared-" + w)) $("shared-" + w).checked = shared; }); speak($("saved").textContent); });
     return add(l, i, node("span", "", t("Shared computer? Erase my report when I close this tab.")));
   }
   var work = $("dialog-work"), eraser = $("dialog-erase"), partsDialog = $("dialog-parts");
@@ -612,7 +630,7 @@
   });
   root.querySelectorAll("[data-zsa-lrb-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
   $("erase-yes").addEventListener("click", function () {
-    clearTimeout(saveTimer); saveTimer = null; var mode = state.mode; state = model.blank(); state.mode = mode; welcome = false; copied = ""; keep.erase(); saved = "yes"; eraser.close(); render(); focusHeading(); speak(t("Your report is erased."));
+    clearTimeout(saveTimer); saveTimer = null; var mode = state.mode; state = model.blank(); state.mode = mode; welcome = false; copied = ""; keep.erase(shared); kept = false; saved = "yes"; eraser.close(); render(); focusHeading(); speak(t("Your report is erased."));
   });
 
   // ---------- Pictures pasted or dropped anywhere on the page ----------

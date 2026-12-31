@@ -228,14 +228,19 @@
   // ---- units through a formula ----
   // Works out the units of every part once and returns a copy of the tree that carries the number changes needed
   // (g and kg added together, and so on), the units of the answer and the changes made. Throws "units" when two parts
-  // that are added have different kinds of units.
+  // that are added have different kinds of units, and "scales" when some temperature readings are in °C and others in K:
+  // the two scales start 273.15 apart, so mixing them gives a wrong answer that looks fine.
   function withUnits(tree, units) {
-    var changes = [];
+    var changes = [], scales = {};
     function note(from, to) { if (!changes.some(function (c) { return c[0] === from && c[1] === to; })) changes.push([from, to]); }
     function plainNumber(n) { return n.t === "num" || (n.a && n.t !== "fn" && plainNumber(n.a) && (!n.b || plainNumber(n.b))); }
     function visit(n) {
       if (n.t === "num") return {n: n, u: {}};
-      if (n.t === "var") return {n: n, u: units[n.id] || {}};
+      if (n.t === "var") {
+        var own = units[n.id] || {};
+        ["\u00b0C", "K"].forEach(function (s) { var one = {}; one[s] = 1; if (same(own, one)) scales[s] = (scales[s] || 0) + 1; });
+        return {n: n, u: own};
+      }
       if (n.t === "neg") { var x = visit(n.a); return {n: {t: "neg", a: x.n}, u: x.u}; }
       if (n.t === "fn") {
         var arg = visit(n.a);
@@ -261,7 +266,10 @@
       if (n.t === "+" || n.t === "-") {
         // Celsius to kelvin: °C + 273 or 273.15 is a temperature in kelvins.
         var shift = n.t === "+" && [[a, n.b], [b, n.a]].filter(function (pair) { return same(pair[0].u, {"\u00b0C": 1}) && pair[1].t === "num" && (pair[1].v === 273 || pair[1].v === 273.15); })[0];
-        if (shift) return {n: {t: "+", a: a.n, b: b.n}, u: {K: 1}};
+        if (shift) {
+          if (shift[0].n.t === "var") { scales["\u00b0C"]--; scales.K = (scales.K || 0) + 1; }
+          return {n: {t: "+", a: a.n, b: b.n}, u: {K: 1}};
+        }
         if (same(a.u, b.u)) return {n: {t: n.t, a: a.n, b: b.n}, u: a.u};
         // A plain number next to a measurement (V - 5) is taken in that measurement's unit.
         if (plainNumber(n.a)) return {n: {t: n.t, a: a.n, b: b.n}, u: b.u};
@@ -277,7 +285,9 @@
       t.changed.forEach(function (c) { note(c[0], c[1]); });
       return {n: {t: n.t, a: a.n, b: b.n, k: t.k}, u: t.map};
     }
-    var out = visit(tree), named = NAMED.filter(function (pair) { return same(pair[0], out.u); })[0], k = 1, u = out.u;
+    var out = visit(tree);
+    if (scales["\u00b0C"] && scales.K) fail("scales");
+    var named = NAMED.filter(function (pair) { return same(pair[0], out.u); })[0], k = 1, u = out.u;
     if (named) {
       k = size(named[0]) / size(named[1]); u = named[1];
       if (named[0].mL) note("mL", "L");

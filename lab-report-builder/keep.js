@@ -29,16 +29,16 @@
       var kept = read("device");
       return kept ? {report: kept, shared: false} : null;
     },
-    // "yes", "text" (saved without the pictures, which did not fit) or "no". Only one copy is ever left.
+    // "yes", "text" (saved without the pictures, which did not fit) or "no".
     save: function (report, shared) {
       var kind = shared ? "tab" : "device";
-      drop(shared ? "device" : "tab");
       if (write(kind, report)) return "yes";
       var light = {};
       Object.keys(report).forEach(function (k) { light[k] = k === "pics" ? [] : report[k]; });
       return write(kind, light) ? "text" : "no";
     },
-    erase: function () { drop("tab"); drop("device"); },
+    // Erases one copy: the tab's (shared) or the browser's. Never both, because another tab can hold another report.
+    erase: function (shared) { drop(shared ? "tab" : "device"); },
     // Another tab of this browser changed or erased the kept report.
     watch: function (fn) { window.addEventListener("storage", function (event) { if (event.key === KEY || event.key === null) fn(event.newValue === null); }); }
   };

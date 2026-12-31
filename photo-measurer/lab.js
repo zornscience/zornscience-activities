@@ -883,8 +883,10 @@
   function concText(v, top) { return M.fmt(v, M.digitsFor(top)); }
   function colorSide(el) {
     var c = M.calibrate(readings()), x = c.unknowns[0], big = node("div", "zsa-pm-big");
-    if (x && c.state === "ready" && !x.dark) {
+    // Each unknown stands alone: one that is too dark gets no number and does not hide the others.
+    if (c.state === "ready" && c.unknowns.some(function (u) { return !u.dark; })) {
       c.unknowns.slice(0, 3).forEach(function (u) {
+        if (u.dark) { big.appendChild(node("p", "zsa-pm-how", tr("{name} is too dark for the camera. Dilute it and take a new photo.", {name: unknownName(byId(u.id))}))); return; }
         var v = node("p", "zsa-pm-value");
         v.append(node("span", "zsa-pm-symbol", unknownName(byId(u.id)) + " \u2248 "), node("strong", "", concText(u.conc, c.max)), node("span", "zsa-pm-unit", " " + D.unit));
         big.appendChild(v);
@@ -895,7 +897,7 @@
       big.append(node("p", "zsa-pm-bigname", tr("No answer yet.")), node("p", "zsa-pm-how", tr("Your known solutions don't make a straight line, so any answer would be a guess. See the photo check.")));
     } else if (c.state === "flat") {
       big.append(node("p", "zsa-pm-bigname", tr("No answer yet.")), node("p", "zsa-pm-how", tr("The color doesn't change steadily in this photo. Try a stronger or weaker set of solutions.")));
-    } else if (x && x.dark) {
+    } else if (x && c.state === "ready") {
       big.append(node("p", "zsa-pm-bigname", tr("No answer yet.")), node("p", "zsa-pm-how", tr("The unknown is too dark for the camera. Dilute it and take a new photo.")));
     } else {
       big.append(node("p", "zsa-pm-bigname", tr("The concentration shows up here.")), node("p", "zsa-pm-how", tr("Mark a blank, at least two known solutions, and the unknown. Five or more known solutions work best.")));
@@ -913,7 +915,7 @@
   function calChart(c) {
     var W = 340, H = 216, L = 48, R = 12, T = 12, B = 44, pw = W - L - R, ph = H - T - B;
     var fig = svg("svg", {viewBox: "0 0 " + W + " " + H, "class": "zsa-pm-chart", role: "img"});
-    var concs = D.solutions.map(function (s) { return s.conc || 0; }), top = Math.max.apply(null, concs.concat(c.unknowns.map(function (u) { return c.state === "ready" ? Math.min(u.conc, c.max * 1.6) : 0; }), [0])) || 1;
+    var concs = D.solutions.map(function (s) { return s.conc || 0; }), top = Math.max.apply(null, concs.concat(c.unknowns.map(function (u) { return c.state === "ready" && !u.dark ? Math.min(u.conc, c.max * 1.6) : 0; }), [0])) || 1;
     var ys = c.points.map(function (p) { return p.strength; }), high = Math.max.apply(null, ys.concat([0.1])) * 1.12;
     top *= 1.08;
     function X(v) { return L + v / top * pw; }
@@ -924,7 +926,7 @@
     fig.append(svg("text", {x: L + pw / 2, y: H - 4, "text-anchor": "middle", "class": "zsa-pm-cname"}, tr("Concentration ({unit})", {unit: D.unit})),
       svg("text", {x: 11, y: T + ph / 2, "text-anchor": "middle", "class": "zsa-pm-cname", transform: "rotate(-90 11 " + (T + ph / 2) + ")"}, tr("Color strength")));
     if (c.fit) {
-      var x1 = Math.min(top, Math.max(c.max, c.unknowns[0] ? c.unknowns[0].conc : 0) * 1.04);
+      var x1 = Math.min(top, Math.max(c.max, c.unknowns[0] && !c.unknowns[0].dark ? c.unknowns[0].conc : 0) * 1.04);
       fig.appendChild(svg("line", {x1: X(0), y1: Y(c.fit.b), x2: X(x1), y2: Y(c.fit.m * x1 + c.fit.b), "class": "zsa-pm-cline" + (c.state === "bent" ? " zsa-pm-cline--bent" : "")}));
     }
     if (c.state === "ready") c.unknowns.forEach(function (u) {
@@ -971,7 +973,7 @@
       else item(false, c.quality === "fair" ? tr("The line is a bit bent (R² = {r2}). Check the weakest and strongest solutions.", r2) : tr("The known solutions don't make a straight line (R² = {r2}).", r2));
       if (c.fit.n < 5) item(false, tr("Only {n} points on the line. Add more known solutions.", {n: c.fit.n}));
       if (c.state === "ready") c.unknowns.forEach(function (u) {
-        if (!u.inside) item(false, tr("{name} is outside your known solutions, so this is a guess.", {name: unknownName(byId(u.id))}));
+        if (!u.inside && !u.dark) item(false, tr("{name} is outside your known solutions, so this is a guess.", {name: unknownName(byId(u.id))}));
       });
     }
     return ul;
@@ -994,7 +996,7 @@
       a.append(ul, node("p", "zsa-pm-small", tr("Within 0.03 is a good match. R and Y have no pencil line at the solvent front, so he estimated theirs.")));
     } else if (mode === "rf") a.appendChild(node("p", "", tr("This picture was drawn with Rf values of {list}.", {list: D.sample.answers[0][1]})));
     else {
-      var u = c && c.state === "ready" && c.unknowns[0], t = {conc: String(D.sample.answer), unit: D.unit};
+      var u = c && c.state === "ready" && c.unknowns.filter(function (q) { return !q.dark; })[0], t = {conc: String(D.sample.answer), unit: D.unit};
       if (u) t.off = Math.round(Math.abs(u.conc - D.sample.answer) / D.sample.answer * 100);
       a.appendChild(node("p", "", u ? tr("The picture was made with X = {conc} {unit}. You are {off}% off.", t) : tr("The picture was made with X = {conc} {unit}.", t)));
     }

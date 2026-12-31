@@ -214,6 +214,14 @@ test("photo measurer: the photo check names glare, an edge, dark paper, a soluti
   assert.equal(M.calibrate(made([...base, ["unknown", 40]])).unknowns[0].dark, true);
 });
 
+test("photo measurer: one unknown that is too dark does not touch the others, and very dilute answers keep their figures", () => {
+  const two = M.calibrate(made([["blank", 0], ["known", 4], ["known", 8], ["known", 12], ["unknown", 40], ["unknown", 5]]));
+  assert.deepEqual(two.unknowns.map(u => u.dark), [true, false]); near(two.unknowns[1].conc, 5, 1e-6);
+  for (const [top, digits] of [[100, 0], [50, 0], [20, 1], [5, 1], [4, 2], [0.5, 2], [0.4, 3], [0.05, 3], [0.04, 4], [0.005, 4], [0.00002, 7]]) assert.equal(M.digitsFor(top), digits, "digits for " + top);
+  assert.equal(M.fmt(0.000015, M.digitsFor(0.00002)), "0.0000150");
+  assert.deepEqual([M.ticks(0.00002).digits, M.ticks(3e-7).digits, M.ticks(0.9).digits, M.ticks(30).digits], [5, 7, 2, 0]);
+});
+
 // ---- Photos, numbers and the table ----------------------------------------------------------------------------------
 test("photo measurer: any photo size becomes a working size a phone can hold, with its shape kept", () => {
   for (const [w, h] of [[4032, 3024], [3024, 4032], [8160, 6120], [16320, 12240], [12000, 2000], [640, 480], [1, 1]]) {

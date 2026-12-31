@@ -9,7 +9,9 @@
   function join(parts) {
     return parts.map(function (p) { return String(p).trim(); }).filter(Boolean).map(function (p) { return /[.!?:;\u2026)"\u201D]$/.test(p) ? p : p + "."; }).join(" ");
   }
-  function paragraphs(text) { return String(text).split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean); }
+  function paragraphs(text) { return String(text).split(/[\n\u000B\u2028\u2029]+/).map(function (p) { return p.trim(); }).filter(Boolean); }
+  // The page numbers tables and pictures itself, so a title typed as "Table 1. Mass" does not get two numbers.
+  function titled(name, title) { var rest = String(title).trim().replace(/^(?:table|tabla|figure|figura|fig)\.?\s*\d+\s*(?:[.:\-\u2013\u2014]\s*|$)/i, ""); return name + (rest ? " " + rest : ""); }
   function trimTable(table) {
     var filled = model.filled;
     var cols = table.head.map(function (h, c) { return c; }).filter(function (c) { return filled(table.head[c]) || table.rows.some(function (r) { return filled(r[c]); }); });
@@ -23,13 +25,13 @@
       if (id === "data") {
         if (model.tableFilled(state.table)) {
           var table = trimTable(state.table);
-          found.push({type: "caption", text: labels.table + " 1." + (model.filled(state.table.caption) ? " " + state.table.caption.trim() : "")});
+          found.push({type: "caption", text: titled(labels.table + " 1.", state.table.caption)});
           found.push({type: "table", head: table.head, rows: table.rows});
         }
         state.pics.forEach(function (p, i) {
           var name = labels.figure + " " + (i + 1) + ".";
           found.push({type: "picture", src: p.src, w: p.w, h: p.h, alt: p.alt.trim() || p.caption.trim() || name});
-          found.push({type: "caption", text: name + (model.filled(p.caption) ? " " + p.caption.trim() : "")});
+          found.push({type: "caption", text: titled(name, p.caption)});
         });
       } else {
         var texts = id === "evidence" ? state.evidence : id === "question" ? [t.question] : model.FIELDS[id].map(function (f) { return t[f]; });
@@ -43,7 +45,8 @@
   }
 
   // ---------- Rich text and plain text ----------
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  // Control characters are not allowed in a Word file, wherever they were pasted from.
+  function esc(s) { return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, " ").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function rich(text) { return model.runs(text).map(function (r) { return r.kind ? "<" + r.kind + ">" + esc(r.text) + "</" + r.kind + ">" : esc(r.text); }).join(""); }
   function shown(w, h, maxW, maxH) { var k = Math.min(1, maxW / w, maxH / h); return {w: Math.max(1, Math.round(w * k)), h: Math.max(1, Math.round(h * k))}; }
   function html(list, lang) {
