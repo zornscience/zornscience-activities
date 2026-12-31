@@ -5102,6 +5102,22 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
 
+## Photo Measurer (photo-measurer 1.0.0)
+
+Mexican Spanish, tú. All strings are in photo-measurer/data.js; the header and Share strings match the other labs word for word. Existing Style Kit terms used as listed: línea de partida, frente del disolvente, mancha, tira, colorante vegetal, blanco, solución conocida, muestra desconocida, curva de calibración, absorbancia, espectrofotómetro, longitud de onda, cruz (crosshair). "Rf", the unit symbols and the strip names stay as they are.
+
+| English | Mexican Spanish | Notes | Review |
+| --- | --- | --- | --- |
+| Photo Measurer (title) | Medidor de fotos | Noun-phrase title, plain wording | limited check |
+| color strength | intensidad del color | Plain wording; kept apart from absorbancia on purpose, because it is not an absorbance reading | limited check |
+| marker (pen) | plumón | Everyday Mexican word; rotulador is Spain, and marcador is already used for a marker on a scale | limited check |
+| glare / reflection | reflejo | Plain wording | |
+| photo check | revisión de la foto | Plain wording | |
+| uneven light / even light | luz dispareja / luz pareja | Everyday Mexican words | limited check |
+| crooked photo / photo taken at a slant | foto chueca / foto tomada con inclinación | chueca is everyday Mexican Spanish | limited check |
+| zoom in / zoom out | acercar / alejar | Matches the other labs | |
+| screenshot | captura de pantalla | Standard device wording | |
+
 ## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
@@ -5172,7 +5188,7 @@ Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis
 | setting (current and time) | ajuste | Plain wording | limited check |
 | Same; Different (table column) | Igual; Diferente | Igual as in other labs | |
 
-## Cosmology Model (cosmology-model 1.0.1)
+## Cosmology Model (cosmology-model 1.0.2)
 
 Mexican Spanish, tú. All strings are in cosmology-model/copy.js; the header and share strings match the other tools word for word. Style Kit glossary terms used as listed (section 6, Research page, v1.148): factor de escala, constante cosmológica, energía oscura, tamaño de paso; Runge-Kutta and Big Bang stay in English form there, and Big Crunch follows them. In Spanish, "billion" is mil millones (a Spanish billón is a million million), so every age reads "mil millones de años" with a decimal point.
 
@@ -5337,3 +5353,19 @@ caliper | vernier | UNAM, Guía de Laboratorio de Física
 tape measure | cinta métrica | Style Kit
 stopwatch / photogate | cronómetro / fotocompuerta | Style Kit
 lab report | reporte de laboratorio | other activities on this site
+
+## Lab Report Builder (lab-report-builder 1.0.0)
+
+Style Kit terms are reused: reporte de laboratorio, marco de oración, tabla de datos, ensayo, error porcentual, gráfica. The section names match the Spanish lab handouts. Terms marked plain wording have had a limited check.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+Lab Report Builder (title) | Arma tu reporte de laboratorio | plain wording
+Question / Background / Prediction / Procedure | Pregunta / Antecedentes / Predicción / Procedimiento | Spanish lab handouts
+Data / Calculations / Claim / Evidence / Reasoning | Datos / Cálculos / Afirmación / Evidencia / Razonamiento | Style Kit; Spanish lab handouts
+Sources of error / Works cited | Fuentes de error / Referencias | Spanish lab handouts; plain wording
+connecting words | conectores | plain wording (used in Mexican Spanish classes)
+Starters / Example / Check | Para empezar / Ejemplo / Revisar | plain wording
+subscript / superscript | subíndice / superíndice | standard pair
+Google Docs / Google Sheets | Documentos de Google / Hojas de cálculo de Google | Google's own Spanish names
+Shared computer | Computadora compartida | plain wording

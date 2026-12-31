@@ -67,6 +67,24 @@ test("each page has one description and one canonical link to its clean address,
   assert.match(page("ionic-formula-builder"), /<link rel="canonical" href="https:\/\/activities\.zornscience\.org\/ionic-reactions\/">/);
 });
 
+test("a shared link shows each page's own name, description and picture", function () {
+  Object.keys(pages).forEach(function (slug) {
+    var html = page(slug), tag = function (name) {
+      var found = html.match(new RegExp('<meta (?:property|name)="' + name + '" content="([^"]*)">', "g")) || [];
+      assert.equal(found.length, 1, slug + " " + name);
+      return found[0].match(/content="([^"]*)"/)[1];
+    };
+    assert.equal(tag("og:title"), html.match(/<title>([^<]*)<\/title>/)[1].replace(/"/g, "&quot;"), slug);
+    assert.equal(tag("og:description"), html.match(/<meta name="description" content="([^"]*)"/)[1], slug);
+    assert.equal(tag("og:url"), seo.address(slug), slug);
+    var image = tag("og:image");
+    assert.ok(image.startsWith("https://activities.zornscience.org/"), slug);
+    assert.ok(fs.existsSync(path.join(ROOT, image.slice("https://activities.zornscience.org/".length))), slug + " picture is published");
+    assert.ok(tag("og:image:alt"), slug);
+    assert.equal(tag("twitter:card"), /thumb\.webp$/.test(image) ? "summary_large_image" : "summary", slug);
+  });
+});
+
 test("the sitemap lists every page on the landing page, in each language, and nothing else", function () {
   var xml = read("sitemap.xml");
   var locs = (xml.match(/<loc>[^<]+<\/loc>/g) || []).map(function (l) { return l.slice(5, -6); });

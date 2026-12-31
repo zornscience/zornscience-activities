@@ -379,6 +379,10 @@ module.exports = {
     en: "Make a study plan for your science test. Pick units, a date and your free time, and get daily steps with lessons, videos and practice. No account.",
     es: "Haz un plan de estudio para tu examen de ciencias. Elige unidades, fecha y tiempo libre y recibe pasos diarios con lecciones, videos y práctica."
   },
+  "lab-report-builder": {
+    en: "Write a lab report from your own data, one step at a time: claim, evidence and reasoning, sentence frames, and a copy for Google Docs. No account.",
+    es: "Escribe un reporte de laboratorio con tus propios datos, paso a paso: afirmación, evidencia y razonamiento, con marcos de oración. Sin cuenta."
+  },
   "recall-check": {
     en: "A two minute Recall Check for the end of a lesson: write what you remember, compare it with the Big Ideas and fix what you missed. Nothing is saved.",
     es: "Un repaso de dos minutos al final de la lección: escribe lo que recuerdas, compáralo con las ideas clave y corrige lo que se te olvidó. Nada se guarda."
@@ -498,6 +502,10 @@ module.exports = {
   "stoichiometry-yield-lab": {
     en: "React copper(II) chloride with aluminum or iron, find the limiting reactant and theoretical yield, then dry the copper to constant mass for the percent yield.",
     es: "Haz reaccionar cloruro de cobre(II) con aluminio o hierro, encuentra el reactivo limitante y el rendimiento teórico, y seca el cobre hasta masa constante."
+  },
+  "photo-measurer": {
+    en: "Measure a photo of your lab work: tap a chromatography strip for Rf values, or compare colors to estimate a concentration. Photos stay on your device.",
+    es: "Mide una foto de tu laboratorio: toca una tira de cromatografía para obtener valores de Rf o compara colores para estimar una concentración."
   },
   "titration-lab": {
     en: "Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa.",

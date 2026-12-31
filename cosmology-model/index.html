@@ -4,24 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.0.1">
+<meta name="zsa-version" content="1.0.2">
 <title>Cosmology Model | ZornScience</title>
 <meta name="description" content="Model the scale factor of the universe with the Friedmann equation. Change matter, radiation and dark energy to see its age and future. Nothing is saved." data-zsa-es="Modela el factor de escala del universo con la ecuación de Friedmann. Cambia materia, radiación y energía oscura y mira su edad y su futuro. Nada se guarda.">
 <link rel="canonical" href="https://activities.zornscience.org/cosmology-model/">
 <link rel="alternate" hreflang="en" href="https://activities.zornscience.org/cosmology-model/">
 <link rel="alternate" hreflang="es" href="https://activities.zornscience.org/cosmology-model/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/cosmology-model/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZornScience">
+<meta property="og:title" content="Cosmology Model | ZornScience">
+<meta property="og:description" content="Model the scale factor of the universe with the Friedmann equation. Change matter, radiation and dark energy to see its age and future. Nothing is saved.">
+<meta property="og:url" content="https://activities.zornscience.org/cosmology-model/">
+<meta property="og:image" content="https://activities.zornscience.org/cosmology-model/thumb.webp">
+<meta property="og:image:alt" content="Cosmology Model | ZornScience">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.1">
-<link rel="stylesheet" href="cosmology-model.css?v=1.0.1">
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.1">
-<script src="../shared/zsa-embed.js?v=1.0.1" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.0.1" defer></script>
-<script src="model.js?v=1.0.1" defer></script>
-<script src="copy.js?v=1.0.1" defer></script>
-<script src="cosmology-model.js?v=1.0.1" defer></script>
-<script src="../shared/zsa-header.js?v=1.0.1" defer></script>
-<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.1" defer></script><script src="../shared/zsa-report.js?v=1.0.1" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.1"></head>
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.2">
+<link rel="stylesheet" href="cosmology-model.css?v=1.0.2">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.2">
+<script src="../shared/zsa-embed.js?v=1.0.2" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.2" defer></script>
+<script src="model.js?v=1.0.2" defer></script>
+<script src="copy.js?v=1.0.2" defer></script>
+<script src="cosmology-model.js?v=1.0.2" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.2" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.2" defer></script><script src="../shared/zsa-report.js?v=1.0.2" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.2"></head>
 <body>
 <main class="zsa zsa-cm" data-zsa-activity="cosmology-model">
 <header data-zsa-header>
@@ -133,7 +141,7 @@
 </details>
 <details class="zsa-cm-details" id="zsa-cm-paper">
 <summary>How it compares with the research paper</summary>
-<p>This model comes from a Python program written for a Physics 498 research project on the cosmological constant. The paper got 13.46 billion years for its first run, 13.73 when it tuned ΩΛ to 0.654, and 11.69 with no dark energy. This page gives about 0.03 to 0.04 billion years less in each case. The main reason is that the paper's program computed the middle stages of each backward step as if it were stepping forward. This page steps backward in every stage, and it finds the moment a reaches 0 between two steps instead of at the first step past it.</p>
+<p>This model comes from a Python program written for a Physics 498 research project on the cosmological constant. The paper got 13.46 billion years for its first run, 13.73 when it tuned ΩΛ to 0.654, and 11.69 with no dark energy. This page gives about 0.03 to 0.05 billion years less in each case. The main reason is that the paper's program computed the middle stages of each backward step as if it were stepping forward. This page steps backward in every stage, and it finds the moment a reaches 0 between two steps instead of at the first step past it.</p>
 <p>The age the paper compared against was 13.73 billion years, with a margin of +0.13 and −0.17. The most recent measurements put it near 13.8 billion years.</p>
 </details>
 </section>

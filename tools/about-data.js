@@ -16,7 +16,8 @@ var COURSES = {
   students: {en: "Students", es: "Estudiantes", path: "/students/"},
   labs: {en: "Physical Labs", es: "Laboratorios presenciales", path: "/teaching/physical-labs/"},
   strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"},
-  research: {en: "About", es: "Acerca de", path: "/research/"}
+  research: {en: "About", es: "Acerca de", path: "/research/"},
+  science: {en: "Science", es: "Ciencias", path: "/science/"}
 };
 // key: [course, path below the course, English title, Spanish title]
 var LESSONS = {
@@ -58,6 +59,7 @@ var LESSONS = {
   "students-hub": ["students", "", "Students", "Estudiantes"],
   "ahs-hub": ["students", "after-high-school/", "After High School", "Después de la preparatoria"],
   "research-cosmology": ["research", "", "Research", "Investigación"],
+  "nature-of-science": ["science", "how-science-works/", "Nature of Science", "La naturaleza de la ciencia"],
   "strategy-next-day-notes": ["strategies", "next-day-notes/", "Next-Day Notes", "Apuntes del día siguiente"],
   "ahs-paying": ["students", "after-high-school/paying-for-college/", "Paying for College", "Ayuda financiera para la universidad"],
   "ap-unit-1": ["ap", "unit-1-atomic-structure-and-properties/", "Unit 1: Atomic Structure and Properties", "Unidad 1: Estructura atómica y propiedades"],
@@ -75,6 +77,7 @@ var LESSONS = {
   "ap-2.7": ["ap", "unit-2-compound-structure-and-properties/2-7-vsepr-and-hybridization/", "2.7 VSEPR and Hybridization", "2.7 VSEPR e hibridación"],
   "ap-3.4": ["ap", "unit-3-properties-of-substances-and-mixtures/3-4-ideal-gas-law/", "3.4 Ideal Gas Law", "3.4 Ley de los gases ideales"],
   "ap-3.5": ["ap", "unit-3-properties-of-substances-and-mixtures/3-5-kinetic-molecular-theory/", "3.5 Kinetic Molecular Theory", "3.5 Teoría cinético-molecular"],
+  "ap-3.9": ["ap", "unit-3-properties-of-substances-and-mixtures/3-9-separation-of-solutions-and-mixtures/", "3.9 Separation of Solutions and Mixtures", "3.9 Separación de soluciones y mezclas"],
   "ap-3.12": ["ap", "unit-3-properties-of-substances-and-mixtures/3-12-properties-of-photons/", "3.12 Properties of Photons", "3.12 Propiedades de los fotones"],
   "ap-3.13": ["ap", "unit-3-properties-of-substances-and-mixtures/3-13-beer-lambert-law/", "3.13 Beer-Lambert Law", "3.13 Ley de Beer-Lambert"],
   "ap-4.5": ["ap", "unit-4-chemical-reactions/4-5-stoichiometry/", "4.5 Stoichiometry", "4.5 Estequiometría"],
@@ -574,12 +577,18 @@ var ACTIVITIES = {
   "test-study-planner": {lessons: ["students-hub", "strategy-next-day-notes"],
     en: "Get a study plan for your next science test. Pick the units, the date and the time you really have, and each day links you to the right lesson, video or practice. Topics come back until they stick. Your plan stays in your browser.",
     es: "Recibe un plan de estudio para tu próximo examen de ciencias. Elige las unidades, la fecha y el tiempo que tienes de verdad, y cada día te lleva a la lección, el video o la práctica que toca. Los temas regresan hasta que se te queden. Tu plan se queda en tu navegador."},
+  "lab-report-builder": {lessons: ["nature-of-science", "qs-reading-graphs"],
+    en: "Turn your own lab data into a report built on claim, evidence and reasoning. Get sentence frames, an example from another lab and a check for missing parts, then copy it into Google Docs. Your report stays in your browser.",
+    es: "Convierte tus propios datos de laboratorio en un reporte con afirmación, evidencia y razonamiento. Usa marcos de oración, un ejemplo de otro laboratorio y una revisión de lo que falta, y cópialo en Documentos de Google. Tu reporte se queda en tu navegador."},
   "recall-check": {lessons: ["strategy-next-day-notes"],
     en: "Close your notes and write what you remember from a lesson in two minutes. Then compare your own words with the lesson's Big Ideas and fix what you missed. Nothing you write is saved.",
     es: "Cierra tus apuntes y escribe en dos minutos lo que recuerdas de una lección. Luego compara tus propias palabras con las ideas clave de la lección y corrige lo que se te olvidó. Nada de lo que escribes se guarda."},
   "test-policy-checker": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Find the ACT and SAT policy of every public four-year university in the United States for fall 2027. Each school links to the admissions page that was checked.",
     es: "Consulta la política del ACT y el SAT de cada universidad pública de cuatro años de Estados Unidos para el otoño de 2027. Cada universidad tiene un enlace a la página de admisiones que se revisó."},
+  "photo-measurer": {lessons: ["ap-3.9", "ap-3.13", "chem-beers-law"],
+    en: "Measure a photo of your own lab work. Mark the start line, the solvent front and the spots on a chromatography strip to get Rf values, or compare an unknown's color with known solutions to estimate its concentration.",
+    es: "Mide una foto de tu propio trabajo de laboratorio. Marca la línea de partida, el frente del disolvente y las manchas de una tira de cromatografía para obtener valores de Rf, o compara el color de una muestra desconocida con soluciones conocidas para estimar su concentración."},
   "titration-lab": {lessons: ["chem-titrations", "ap-8.5"],
     en: "Titrate strong and weak acids and bases with a virtual burette, pH meter and indicators. Read the pH curve to find the equivalence point and the pKa.",
     es: "Titula ácidos y bases fuertes y débiles con una bureta virtual, un medidor de pH e indicadores. Interpreta la curva de pH para encontrar el punto de equivalencia y el pKa."},
