@@ -54,8 +54,11 @@
       if (b.type === "text") return "<p>" + rich(b.text) + "</p>";
       if (b.type === "caption") return "<p><i>" + rich(b.text) + "</i></p>";
       if (b.type === "picture") { var s = shown(b.w, b.h, 560, 620); return '<p><img src="' + esc(b.src) + '" alt="' + esc(b.alt) + '" width="' + s.w + '" height="' + s.h + '"></p>'; }
-      return '<table style="border-collapse:collapse"><thead><tr>' + b.head.map(function (c) { return '<th scope="col" style="' + cellStyle + 'text-align:left;font-weight:bold;background-color:#eef2f7">' + rich(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-        b.rows.map(function (r) { return "<tr>" + r.map(function (c) { return '<td style="' + cellStyle + '">' + rich(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+      // Google Docs reads the column widths (624 pixels is its 6.5 inch page) and keeps the rows tight without margins.
+      var each = Math.floor(624 / b.head.length), inCell = function (c, bold) { return '<p style="margin:0;line-height:1.2">' + (bold ? "<b>" : "") + rich(c) + (bold ? "</b>" : "") + "</p>"; };
+      return '<table style="border-collapse:collapse" width="' + each * b.head.length + '"><colgroup>' + b.head.map(function () { return '<col width="' + each + '">'; }).join("") + "</colgroup><thead><tr>" +
+        b.head.map(function (c) { return '<th scope="col" style="' + cellStyle + 'text-align:left;background-color:#eef2f7">' + inCell(c, true) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        b.rows.map(function (r) { return "<tr>" + r.map(function (c) { return '<td style="' + cellStyle + '">' + inCell(c, false) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
     }).join("") + "</div>";
   }
   function text(list) {
