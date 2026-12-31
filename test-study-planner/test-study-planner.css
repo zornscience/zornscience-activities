@@ -57,10 +57,10 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-course input:focus-visible + span {outline:var(--zsa-focus-ring); outline-offset:var(--zsa-focus-offset);}
 .zsa-tsp-unithead {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; margin:8px 0 2px;}
 .zsa-tsp-units {display:grid; grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:8px;}
-.zsa-tsp .zsa-tsp-unit {position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 10px; min-height:62px; padding:8px 10px; border:2px solid #ccd5ee; border-radius:16px; background:#f7f9ff; color:#39456f; text-align:left; transition:transform .12s;}
+.zsa-tsp .zsa-tsp-unit {position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 8px; min-height:62px; padding:8px; border:2px solid #ccd5ee; border-radius:16px; background:#f7f9ff; color:#39456f; text-align:left; transition:transform .12s;}
 .zsa-tsp .zsa-tsp-unit:hover {transform:translateY(-2px); border-color:#8fa0d8;}
-.zsa-tsp-unitnum {display:grid; place-items:center; width:34px; height:42px; border-radius:11px; background:#dfe5f7; font-size:20px; font-weight:800; color:#39456f;}
-.zsa-tsp-unitname {font-size:14px; font-weight:650; line-height:1.2; overflow-wrap:anywhere;}
+.zsa-tsp-unitnum {display:grid; place-items:center; width:30px; height:42px; border-radius:10px; background:#dfe5f7; font-size:20px; font-weight:800; color:#39456f;}
+.zsa-tsp-unitname {font-size:14px; font-weight:650; line-height:1.2; letter-spacing:-.01em; overflow-wrap:break-word; hyphens:auto;}
 .zsa-tsp-unitpart {grid-column:2; font-size:13px; font-weight:600;}
 .zsa-tsp .zsa-tsp-unit[aria-pressed="true"] {background:linear-gradient(160deg,#22347c,#101a47); border-color:#101a47; color:white; box-shadow:0 5px 14px #101a4740;}
 .zsa-tsp .zsa-tsp-unit[aria-pressed="true"] .zsa-tsp-unitnum {background:var(--c); color:#0a1233; box-shadow:0 0 14px -2px var(--c);}
@@ -138,7 +138,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-grid {position:relative;}
 .zsa-tsp-weekdays, .zsa-tsp-cells {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px;}
 .zsa-tsp-weekdays {margin-bottom:4px; font-size:13px; font-weight:650; color:var(--tsp-pale); text-align:center;}
-.zsa-tsp .zsa-tsp-cell {position:relative; display:flex; flex-direction:column; align-items:stretch; gap:4px; min-width:0; min-height:84px; padding:6px 7px 7px; border:1.5px solid #ffffff2e; border-radius:14px; background:#ffffff14; color:white; text-align:left; line-height:1.1; transition:background .15s,transform .12s;}
+.zsa-tsp .zsa-tsp-cell {position:relative; display:flex; flex-direction:column; align-items:stretch; gap:4px; min-width:0; min-height:92px; padding:6px 7px 7px; border:1.5px solid #ffffff2e; border-radius:14px; background:#ffffff14; color:white; text-align:left; line-height:1.1; transition:background .15s,transform .12s;}
 .zsa-tsp .zsa-tsp-cell:hover {background:#ffffff2b;}
 .zsa-tsp .zsa-tsp-cell--none {border-color:transparent; background:none; box-shadow:none;}
 .zsa-tsp .zsa-tsp-cell:focus-visible {outline:3px solid white; outline-offset:2px; z-index:3;}
@@ -185,15 +185,20 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp .zsa-tsp-daynote {margin:4px 0 10px; text-align:center; font-size:16px; font-weight:600; color:var(--tsp-soft);}
 .zsa-tsp-day[data-finished] .zsa-tsp-daynote {padding:10px 14px; border-radius:14px; background:#d1fae5; color:#064e3b; animation:zsa-tsp-pop .4s ease-out;}
 .zsa-tsp-items {display:grid; gap:10px; margin:0; padding:0; list-style:none;}
-.zsa-tsp-item {position:relative; padding:10px 12px 12px 18px; border:1px solid var(--tsp-line); border-radius:16px; background:white; overflow:hidden;}
+.zsa-tsp-item {position:relative; border:1px solid var(--tsp-line); border-radius:16px; background:white; overflow:hidden;}
 .zsa-tsp-item::before {content:""; position:absolute; left:0; top:0; bottom:0; width:7px; background:var(--d);}
-.zsa-tsp-item--next {border-color:var(--d); box-shadow:0 4px 14px #13204a1f;}
-.zsa-tsp-itemtop {display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px;}
-.zsa-tsp .zsa-tsp-kind {font-size:14px; font-weight:700; color:var(--d);}
-.zsa-tsp .zsa-tsp-pathbtn {margin:-6px -4px -6px 0; background:none; color:var(--d);}
-.zsa-tsp .zsa-tsp-pathbtn svg {stroke-width:2.4; }
+.zsa-tsp-item--open {border-color:var(--d); box-shadow:0 4px 14px #13204a1f;}
 .zsa-tsp-item h4 {margin:0; font-size:19px; font-weight:750; line-height:1.25; letter-spacing:-.01em; color:var(--tsp-ink); overflow-wrap:anywhere;}
-.zsa-tsp .zsa-tsp-how {margin:4px 0 10px; font-size:16px; line-height:1.4;}
+.zsa-tsp .zsa-tsp-fold {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 8px; width:100%; min-height:58px; padding:8px 12px 8px 18px; border:0; border-radius:16px; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:left;}
+.zsa-tsp .zsa-tsp-fold:hover {background:#f4f6fe;}
+.zsa-tsp .zsa-tsp-fold:focus-visible {outline-offset:-4px;}
+.zsa-tsp-kind {font-size:14px; font-weight:700; letter-spacing:0; color:var(--d);}
+.zsa-tsp-foldtitle {grid-column:1;}
+.zsa-tsp-fold .zsa-tsp-icon {grid-column:2; grid-row:1 / span 2; color:var(--tsp-soft); transition:transform .15s;}
+.zsa-tsp-fold[aria-expanded="true"] .zsa-tsp-icon {transform:rotate(180deg);}
+.zsa-tsp-item--open > :not(h4) {margin-left:18px!important; margin-right:12px!important;}
+.zsa-tsp-item--open > :last-child {margin-bottom:12px;}
+.zsa-tsp .zsa-tsp-how {margin:0 0 10px; font-size:16px; line-height:1.4;}
 .zsa-tsp-links {display:flex; flex-wrap:wrap; gap:6px 8px;}
 .zsa-tsp a.zsa-tsp-golink {display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 12px; border-radius:12px; background:#edf1fd; color:#1b338f; font-size:15px; font-weight:650; line-height:1.2; text-decoration:none;}
 .zsa-tsp a.zsa-tsp-golink:hover {background:#dbe4fc; text-decoration:underline;}
@@ -205,7 +210,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp .zsa-tsp-mark--yes:hover {background:#dcfce7;}
 .zsa-tsp .zsa-tsp-mark--no {border-color:#c2570c; color:#9a3412;}
 .zsa-tsp .zsa-tsp-mark--no:hover {background:#ffedd5;}
-.zsa-tsp-item--done {background:#f3f7f5; padding-bottom:6px; animation:zsa-tsp-pop .35s ease-out;}
+.zsa-tsp-item--done {background:#f3f7f5; padding:8px 12px 2px 18px; animation:zsa-tsp-pop .35s ease-out;}
 .zsa-tsp-item--done h4 {font-size:17px;}
 .zsa-tsp .zsa-tsp-donemark {display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-height:44px; font-size:15px; font-weight:650; color:#166534;}
 .zsa-tsp-donemark .zsa-tsp-link {margin-left:auto;}
@@ -246,15 +251,14 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-dialog p {margin:10px 0;}
 .zsa-tsp-dialog select {width:100%; padding:8px 12px; border:1.5px solid #8a94b8; border-radius:12px; background:white;}
 .zsa-tsp-dialog .zsa-btn--primary {margin-top:8px;}
-.zsa-tsp-mark {flex:1 1 100%; font-size:14px; color:var(--tsp-soft);}
-.zsa-tsp button.zsa-tsp-mark {flex:1 1 0;}
+.zsa-tsp-ap {flex:1 1 100%; font-size:14px; color:var(--tsp-soft);}
 .zsa-tsp-print {display:none;}
 
 /* Laptops: Set up beside the live plan; in My plan the day's list sits left of the calendar */
 @media (min-width:900px) {
   .zsa-tsp[data-mode="setup"] .zsa-tsp-layout {grid-template-columns:minmax(0,5fr) minmax(0,6fr);}
   .zsa-tsp[data-mode="setup"] .zsa-tsp-stage {position:sticky; top:12px;}
-  .zsa-tsp[data-mode="plan"] .zsa-tsp-stage {grid-template-columns:minmax(360px,5fr) minmax(0,7fr);}
+  .zsa-tsp[data-mode="plan"] .zsa-tsp-stage {grid-template-columns:minmax(360px,5fr) minmax(0,7fr); grid-template-rows:auto 1fr;}
   .zsa-tsp[data-mode="plan"] .zsa-tsp-head {grid-column:2; grid-row:1;}
   .zsa-tsp[data-mode="plan"] .zsa-tsp-day {grid-column:1; grid-row:1 / span 2;}
   .zsa-tsp[data-mode="plan"] .zsa-tsp-map {grid-column:2; grid-row:2;}

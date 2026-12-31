@@ -74,7 +74,7 @@
   }
   var ICONS = {check: "m5 13 4.5 4.5L19 7", again: "M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5", play: "M8 5.5v13l10.5-6.5z", list: "M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01", pencil: "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3",
     book: "M12 7c-2-1.6-4.6-2-8-2v13c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V5c-3.4 0-6 .4-8 2zM12 7v13", bulb: "M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.7.6-1 1.2-1 2h-5c0-.8-.3-1.4-1-2z",
-    star: "m12 4 2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z", moon: "M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z", path: "M5 18c0-6 14-6 14-12M5 18h.01M19 6h.01M12 12h.01"};
+    star: "m12 4 2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z", fold: "m6 9.5 6 6 6-6"};
   function icon(name) {
     var s = svg("svg", {viewBox: "0 0 24 24", "aria-hidden": "true", focusable: "false", class: "zsa-tsp-icon"});
     s.appendChild(svg("path", {d: ICONS[name]}));
@@ -114,7 +114,7 @@
   // ---------- State ----------
   var now = M.today(new Date());
   var state = {plans: [], active: null, keep: true};   // plans in this browser: {id, plan, opened}
-  var draft = null, editing = false, mode = "setup", dayShown = null, page = 0, traced = null, result = null;
+  var draft = null, editing = false, mode = "setup", dayShown = null, page = 0, traced = null, opened, result = null;   // opened: the card that is unfolded, undefined for the first one to do
   function active() { return state.plans.find(function (p) { return p.id === state.active; }) || null; }
   function known(plan) {
     if (!plan || !courses[plan.course]) return null;
@@ -448,7 +448,7 @@
       if (day < now) b.classList.add("zsa-tsp-cell--past");
       items.slice(0, 6).forEach(function (i) {
         var s = node("span", "zsa-tsp-blk " + (M.UNIT_KINDS[i.kind] ? "zsa-tsp-blk--mix" : i.kind === "l" ? "zsa-tsp-blk--new" : "zsa-tsp-blk--back") + (i.done ? " zsa-tsp-blk--done" : ""));
-        s.setAttribute("data-c", colorOf(i.id));
+        s.setAttribute("data-c", colorOf(i.id)); s.setAttribute("data-topic", String(i.id));
         blocks.appendChild(s);
       });
       if (items.length > 6) blocks.appendChild(node("span", "zsa-tsp-more", "+" + (items.length - 6)));
@@ -468,7 +468,7 @@
   }
   function choose(day, focusTitle) {
     var plan = current();
-    dayShown = Math.max(firstDay(plan), Math.min(day, plan.test)); traced = null;
+    dayShown = Math.max(firstDay(plan), Math.min(day, plan.test)); traced = null; opened = undefined;
     renderGrid(dayShown);
     if (mode === "plan") { renderDay(); if (focusTitle) $("daytitle").focus(); }
   }
@@ -506,21 +506,24 @@
     days.forEach(function (day) {
       var el = $("grid").querySelector('[data-day="' + day + '"]');
       if (!el) return;
-      var r = el.getBoundingClientRect();
+      var r = (el.querySelector('[data-topic="' + id + '"]') || el).getBoundingClientRect();
       points.push([r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]);
       el.classList.add("zsa-tsp-cell--lit"); el.setAttribute("data-c", colorOf(id));
     });
     if (points.length > 1) {
       var d = "M" + points[0].map(Math.round).join(" ");
       for (var i = 1; i < points.length; i++) {
-        var a = points[i - 1], b = points[i], bend = a[1] === b[1] ? -26 : 0;
+        var a = points[i - 1], b = points[i], bend = Math.abs(a[1] - b[1]) < 24 ? 22 : 0;
         d += " Q" + Math.round((a[0] + b[0]) / 2 + (bend ? 0 : 18)) + " " + Math.round((a[1] + b[1]) / 2 + bend) + " " + b.map(Math.round).join(" ");
       }
       lines.append(svg("path", {d: d, class: "zsa-tsp-glow"}), svg("path", {d: d, class: "zsa-tsp-line"}));
     }
     var ahead = days.filter(function (x) { return x > Math.max(now - 1, dayShown); });
-    text.textContent = ahead.length ? t("{topic} comes back {dates}.", {topic: title(topics[id]), dates: listOf(ahead.slice(0, 5).map(monthDay))})
-      : days.length ? t("{topic}: last visit {date}.", {topic: title(topics[id]), date: monthDay(days[days.length - 1])}) : t("{topic} does not fit yet.", {topic: title(topics[id])});
+    // In Set up, where no list is open, the line also says what the chosen day holds.
+    var on = mode === "setup" && dayOf(dayShown), names = on ? on.items.map(function (i) { return session(i).title; }) : [];
+    if (names.length > 5) names = names.slice(0, 4).concat(t("{n} more", {n: names.length - 4}));
+    text.textContent = (names.length ? capital(shortDate(dayShown)) + ": " + listOf(names) + ". " : "") + (ahead.length ? t("{topic} comes back {dates}.", {topic: title(topics[id]), dates: listOf(ahead.slice(0, 5).map(monthDay))})
+      : days.length ? t("{topic}: last visit {date}.", {topic: title(topics[id]), date: monthDay(days[days.length - 1])}) : t("{topic} does not fit yet.", {topic: title(topics[id])}));
   }
   if (typeof ResizeObserver === "function") new ResizeObserver(function () { if (result) trace(); }).observe($("grid"));
 
@@ -587,27 +590,38 @@
       $("day").setAttribute("data-finished", "");
       noteEl.textContent = plan.test === now + 1 ? t("That is everything. Now sleep. It helps more than one more hour.") : t("Done for today. See you next time.");
     } else noteEl.textContent = duration(sum) + (day === result.last && plan.test - day === 1 ? ". " + t("Keep it light, then get to bed.") : day > now ? ". " + t("Here is what is coming.") : "");
-    items.forEach(function (item) { list.appendChild(card(item, day, open[0] === item)); });
+    items.forEach(function (item) { list.appendChild(card(item, day, opened === undefined ? day === now && open[0] === item : opened === keyOf(item))); });
     if (day >= now && day < plan.test) dayTools(foot, d, day);
   }
-  function card(item, day, isNext) {
-    var s = session(item), li = node("li", "zsa-tsp-item"), top = node("div", "zsa-tsp-itemtop"), unitWide = !!M.UNIT_KINDS[item.kind];
+  function keyOf(item) { return item.kind + item.id; }
+  function card(item, day, isOpen) {
+    var s = session(item), li = node("li", "zsa-tsp-item"), unitWide = !!M.UNIT_KINDS[item.kind];
+    var kind = node("span", "zsa-tsp-kind", t(KIND[item.kind]) + " · " + t("{m} min", {m: item.minutes}));
     li.setAttribute("data-c", colorOf(item.id));
-    if (item.done) li.classList.add("zsa-tsp-item--done");
-    if (isNext && day === now) li.classList.add("zsa-tsp-item--next");
-    var kind = node("p", "zsa-tsp-kind", t(KIND[item.kind]) + " · " + t("{m} min", {m: item.minutes}));
-    top.append(kind);
-    li.append(top, node("h4", "", s.title));
     if (item.done) {
+      li.classList.add("zsa-tsp-item--done");
+      li.append(node("h4", "", s.title));
       var line = node("p", "zsa-tsp-donemark"); line.append(icon(item.ok ? "check" : "again"), node("span", "", unitWide ? t("Done") : item.ok ? t("Got it") : t("Not yet. It comes back tomorrow.")));
       li.appendChild(line);
       if (day === now) {
-        var undo = button("zsa-tsp-link", t("Undo"), function () { unlog(item, day); traced = null; redraw(); focusNext(); });
+        var undo = button("zsa-tsp-link", t("Undo"), function () { unlog(item, day); traced = null; opened = undefined; redraw(); focusNext(); });
         undo.appendChild(node("span", "zsa-sr-only", ": " + s.title));
         line.appendChild(undo);
       }
       return li;
     }
+    // Each card folds: the title says what is due, and one tap shows how to do it, with the links.
+    var head = node("h4", ""), fold = button("zsa-tsp-fold", undefined, function () {
+      opened = isOpen ? null : keyOf(item); traced = unitWide || isOpen ? null : item.id;
+      renderDay(); renderGrid();
+      var again = $("items").querySelector('[data-key="' + keyOf(item) + '"]'); if (again) again.focus({preventScroll: true});
+    });
+    fold.setAttribute("data-key", keyOf(item));
+    fold.setAttribute("aria-expanded", String(isOpen));
+    fold.append(kind, node("span", "zsa-tsp-foldtitle", s.title), icon("fold"));
+    head.appendChild(fold); li.appendChild(head);
+    if (!isOpen) return li;
+    li.classList.add("zsa-tsp-item--open");
     li.appendChild(node("p", "zsa-tsp-how", s.how));
     var links = node("div", "zsa-tsp-links");
     s.links.forEach(function (l, i) {
@@ -621,7 +635,7 @@
       var row = node("div", "zsa-tsp-marks");
       function mark(cls, text, name, ok) {
         var b = button(cls, undefined, function () {
-          log(item, day, ok); traced = unitWide ? null : item.id;
+          log(item, day, ok); traced = unitWide ? null : item.id; opened = undefined;
           redraw();
           var left = dayOf(now).items.filter(function (i) { return !i.done; }).length;
           speak(left ? plural(left, "Marked. 1 thing left today.", "Marked. {n} things left today.") : t("Done for today. See you next time."));
@@ -634,16 +648,10 @@
       else { mark("zsa-tsp-mark zsa-tsp-mark--yes", t("Got it"), "check", true); mark("zsa-tsp-mark zsa-tsp-mark--no", t("Not yet"), "again", false); }
       li.appendChild(row);
     }
-    if (!unitWide) {
-      var where = button("zsa-tsp-round zsa-tsp-pathbtn", undefined, function () { traced = item.id; renderGrid(); speak($("pathnote").textContent); });
-      where.setAttribute("aria-label", t("Show when {topic} comes back", {topic: s.title})); where.title = t("See when it comes back");
-      where.appendChild(icon("path"));
-      top.appendChild(where);
-    }
     return li;
   }
   // After a session is marked, focus goes to the next one to do, or to the day's title when nothing is left.
-  function focusNext() { ($("items").querySelector(".zsa-tsp-item--next .zsa-tsp-golink") || $("daytitle")).focus(); }
+  function focusNext() { ($("items").querySelector(".zsa-tsp-item--open .zsa-tsp-golink") || $("daytitle")).focus(); }
   function dayTools(foot, d, day) {
     var plan = current(), cap = d ? d.minutes : 0, time = node("div", "zsa-tsp-stepper");
     function setMinutes(m) { plan.dates[day] = M.clampMinutes(m); save(); traced = null; redraw(); }
@@ -691,12 +699,12 @@
       }), lights = node("span", "zsa-tsp-lights");
       b.setAttribute("data-c", colorOf(x.id));
       if (s.good >= 3) { strong++; b.classList.add("zsa-tsp-topictile--strong"); }
-      for (var i = 0; i < 4; i++) lights.appendChild(node("span", i < s.good ? "zsa-tsp-light zsa-tsp-light--on" : "zsa-tsp-light"));
+      for (var i = 0; i < 3; i++) lights.appendChild(node("span", i < s.good ? "zsa-tsp-light zsa-tsp-light--on" : "zsa-tsp-light"));
       lights.setAttribute("aria-hidden", "true");
       b.append(node("span", "zsa-tsp-topicname", title(topics[x.id])), lights);
       var says = result.missing.indexOf(x.id) >= 0 ? t("Does not fit yet") : s.missed ? t("Back tomorrow") : s.good >= 3 ? t("Strong") : "";
       if (says) b.appendChild(node("span", "zsa-tsp-topicsays", says));
-      b.appendChild(node("span", "zsa-sr-only", ". " + t("{n} of 4 lights.", {n: s.good})));
+      b.appendChild(node("span", "zsa-sr-only", ". " + t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
       li.appendChild(b); box.appendChild(li);
     });
     $("count").textContent = t("{n} of {total} strong", {n: strong, total: plan.topics.length});
