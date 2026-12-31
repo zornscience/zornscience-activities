@@ -95,8 +95,8 @@ body:has(.zsa-mp) {background:#f2f4fc;}
 
 @media (min-width:560px) {.zsa-mp-goallist {grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media (min-width:900px) {
-  .zsa-mp-stage {grid-template-columns:minmax(0,1fr) 372px; grid-template-rows:1fr auto;}
-  .zsa-mp-map {grid-column:1; grid-row:1; height:auto; min-height:clamp(400px,calc(100vh - 262px),600px);}
+  .zsa-mp-stage {grid-template-columns:minmax(0,1fr) 372px; grid-template-rows:auto 1fr;} /* the map keeps its size when the report beside it is long */
+  .zsa-mp-map {grid-column:1; grid-row:1; height:clamp(400px,calc(100vh - 262px),600px);}
   .zsa-mp-panel {grid-column:2; grid-row:1 / span 2; border-left:1px solid #ffffff2e; min-height:520px;}
   .zsa-mp-goals {grid-column:1; grid-row:2;}
   .zsa-mp-hud {left:14px; top:14px;} .zsa-mp-hud dt {font-size:13px;} .zsa-mp-hud dd {font-size:18px;}
