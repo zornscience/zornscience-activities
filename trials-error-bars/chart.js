@@ -71,6 +71,8 @@
     } else {
       var xs = marks.map(function (m) { return m.x; });
       xa = M.axis(xs.length ? Math.min.apply(null, xs) : 0, xs.length ? Math.max.apply(null, xs) : 10, Math.max(3, Math.min(8, Math.round(width / (small ? 64 : 90)))), spec.zeroX);
+      // A point right on the y-axis: its error bar cap needs room beside the axis numbers.
+      if (xs.some(function (x) { return (x - xa.min) / (xa.max - xa.min) * width < 8; })) { g.nudge = 6; left += 6; width -= 6; }
     }
     g.xLabel = wrap(spec.xLabel, width + (small ? 20 : 0), small ? 13 : 15, 2);
     bottom += (g.xLabel.length > 1 ? 17 : 0) + (g.note ? 16 : 0);
@@ -165,7 +167,7 @@
     // Grid and axes
     g.yTicks.forEach(function (t) {
       line(p.x, t.y, p.x + p.w, t.y, t.zero && g.kind !== "bars" ? th.axis : th.grid);
-      text(p.x - 8, t.y + size * 0.35, t.text, {"text-anchor": "end"});
+      text(p.x - 8 - (g.nudge || 0), t.y + size * 0.35, t.text, {"text-anchor": "end"});
     });
     g.xTicks.forEach(function (t) { line(t.x, p.y, t.x, p.y + p.h, th.grid); if (t.text) text(t.x, p.y + p.h + 19, t.text, {"text-anchor": "middle"}); });
     line(p.x, p.y, p.x, p.y + p.h, th.axis, 1.5);
