@@ -140,10 +140,10 @@ test("the tracker shows only the stages run, and the gamete, crossover and nondi
   await expect(page.locator(".zsa-ms-scene title")).toContainText("After meiosis I: 2 cells, each with " + P + " chromosomes");
   await key(page, "part:2").click();
   await key(page, "example").click();
-  await expect(page.locator(".zsa-ms-scene circle[r='23']")).toHaveCount(2);
+  await expect(page.locator(".zsa-ms-scene .zsa-ms-cell")).toHaveCount(2);
   await key(page, "predict:up").click(); await key(page, "run").click();
   await key(page, "predict:up").click(); await key(page, "run").click();
-  await expect(page.locator(".zsa-ms-scene circle[r='23']")).toHaveCount(8);
+  await expect(page.locator(".zsa-ms-scene .zsa-ms-cell")).toHaveCount(8);
   await expect(page.locator(".zsa-ms-scene title")).toHaveText("Kinds of gametes, 3 pairs of chromosomes. 8 kinds of gametes (2 × 2 × 2).");
   await key(page, "part:3").click();
   await key(page, "example").click();
@@ -152,11 +152,11 @@ test("the tracker shows only the stages run, and the gamete, crossover and nondi
   await expect(page.locator(".zsa-ms-scene")).toContainText("10 squares");
   await key(page, "part:4").click();
   await key(page, "example").click();
-  await expect(page.locator(".zsa-ms-scene circle[stroke='#b91c1c']")).toHaveCount(0);
+  await expect(page.locator(".zsa-ms-scene .zsa-ms-wrong")).toHaveCount(0);
   await key(page, "predict:up").click(); await key(page, "run").click();
-  await expect(page.locator(".zsa-ms-scene circle[stroke='#b91c1c']")).toHaveCount(2);
+  await expect(page.locator(".zsa-ms-scene .zsa-ms-wrong")).toHaveCount(2);
   await key(page, "predict:up").click(); await key(page, "run").click();
-  await expect(page.locator(".zsa-ms-scene circle[stroke='#b91c1c']")).toHaveCount(4);
+  await expect(page.locator(".zsa-ms-scene .zsa-ms-wrong")).toHaveCount(4);
   await expect(page.locator(".zsa-ms-scene title")).toHaveText("Four gametes, error in meiosis I. Gametes with " + [P + 1, P + 1, P - 1, P - 1].join(", ") + " chromosomes; 4 of 4 have the wrong number.");
   await finish(page);
 });

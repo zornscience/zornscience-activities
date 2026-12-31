@@ -111,7 +111,7 @@ test("the MELC entry is id 57 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15);
   const version = read("meiosis-lab/index.html").match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.0.2");
+  assert.equal(version, "1.1.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -121,7 +121,7 @@ test("the MELC entry is id 57 and all 32 first-try patterns with Show me counts 
       assert.match(code, /^MELC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "MELC"); assert.equal(d.activity.id, 57);
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.0"); assert.equal(d.date, "2026-12-05");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.1"); assert.equal(d.date, "2026-12-05");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }
