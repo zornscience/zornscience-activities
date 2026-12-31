@@ -349,10 +349,12 @@
 
   // ---- The map ----
   let scene = null;
-  function orbitHalf() {
-    const f = state.phase === "plan" ? null : state.flight, reach = high => Math.max(9500, Math.min(450000, (high + model.R.earth) * 1.12));
-    if (!f) return planned.kind === "escape" ? 60000 : reach(planned.high);
-    return f.kind === "escape" ? Math.max(20000, model.distance(view.now) * 1.26) : reach(f.high);
+  // An oval hangs below the launch point, so the camera moves down to its middle and every oval fits the map.
+  function orbitView(v) {
+    const f = state.phase === "plan" ? null : state.flight, plan = f || planned, top = model.R.earth + 300;
+    if (plan.kind === "escape") { v.half = f ? Math.max(20000, model.distance(view.now) * 1.26) : 60000; v.middle = 0; return; }
+    const low = Math.max(top, Math.min(400000, plan.high + model.R.earth));
+    v.half = Math.max(9500, (low + top) / 2 * ($("map").clientWidth < 640 ? 1.34 : 1.2)); v.middle = (top - low) / 2;
   }
   function paint() {
     if (!scene) return;
@@ -360,7 +362,7 @@
     const words = {earth: t("Earth"), moon: t("Moon"), mars: t("Mars"), sun: t("Sun"), zoom: t("Earth, zoomed in"), ghost: m === "moon" ? t("Moon on day {day}", {day: fmt(planned.time / model.DAY, 1)}) : t("Mars on day {day}", {day: fmt(planned.time)})};
     const v = {mission: m, words, old: state.old[m], plan: planning ? plannedPath : null, path: planning ? [] : f.path, index: view ? view.index : 0, now: planning ? null : view.now,
       flame: view && !planning ? view.flame : 0, fx: view && view.fx, fxTime: view ? view.fxTime : 0, party: view && !planning ? view.party : 0, arrows: state.arrows};
-    if (m === "orbit") { v.half = orbitHalf(); v.push = planning ? s.burn : 0; }
+    if (m === "orbit") { orbitView(v); v.push = planning ? s.burn : 0; }
     if (m === "moon") {
       const rm = planning ? Infinity : model.moonDistance(v.now), close = !planning && (f.stage === "brake" || f.closest < 45000);
       v.near = !close ? 0 : f.stage === "brake" ? 1 : ease((130000 - rm) / 100000);

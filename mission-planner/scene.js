@@ -228,7 +228,7 @@
     // ---- Mission 1 ----
     function drawOrbit(s) {
       const R = model.R.earth, now = s.now;
-      look(0, 0, s.half, W > 640 ? 34 : 0, W > 640 ? 0 : 20);
+      look(0, s.middle, s.half, W > 640 ? 34 : 0, W > 640 ? 0 : 20);
       const r = Math.max(R * cam.k, small() ? 9 : 12);
       body("earth", X(0), Y(0), r, 0.6 + (now ? now[0] : 0) / 86164 * TAU, 2.6, "#60a5fa");
       if (r > 60) { ring(X(0), Y(0), model.AIR * cam.k, "#93c5fd66", 1.5); }
