@@ -9,7 +9,7 @@ const data = require("../../physics-graphing-lab/data.js");
 const lc = require("../../physics-graphing-lab/labcheck.js");
 const common = require("../support/first-group-labcheck.js");
 const lab = fs.readFileSync("physics-graphing-lab/lab.js", "utf8");
-const o = {slug: "physics-graphing-lab", prefix: "PHLC", id: 16, name: "Physics Graphing Lab", version: "1.2.0",
+const o = {slug: "physics-graphing-lab", prefix: "PHLC", id: 16, name: "Physics Graphing Lab", version: "1.3.0",
   example: "PHLC-02R2-SG02-2MRH-GC8", mount: "zsa-pg-labcheck", data, words: lc.words,
   ids: ["steady", "speedup", "turn", "stop", "left"], resolve: (q, text) => lc.resolve(q, M, text)};
 const labels = id => Object.fromEntries(lc.resolve(data.check.questions.find(q => q.id === id), M, s => s).choices.map(c => [c[0], c[1]]));

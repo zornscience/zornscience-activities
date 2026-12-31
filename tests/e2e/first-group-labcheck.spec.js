@@ -15,7 +15,7 @@ const T = es => es ? {setup: "Preparar el laboratorio", check: "Comprobar", next
     correct: "Correct.", retry: "Try again.", shown: "Answer shown.", score: "5 of 5 right on the first try."};
 
 const LABS = [
-  {slug: "physics-graphing-lab", prefix: "PHLC", id: 16, version: "1.2", model: require("../../physics-graphing-lab/physics.js"),
+  {slug: "physics-graphing-lab", prefix: "PHLC", id: 16, version: "1.3", model: require("../../physics-graphing-lab/physics.js"),
     // Drag the Time slider to the question's time and read the named readout.
     act: {steady: ["x", 4], speedup: ["v", 5], turn: ["t", 5], stop: ["v", 10], left: ["x", 6]},
     async doIt(page, id, right) {

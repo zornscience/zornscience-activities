@@ -1,5 +1,7 @@
 # Verification record
-Version: 1.2.0
+Version: 1.3.0
+
+Version 1.3.0 (Dec 31, 2026): `tests/e2e/physics-graphing-bench.spec.js` checks that the cart points at its position on the scale at every scenario, that its wheels turn, that the track and Run motion are on the first screen at phone, Chromebook and laptop sizes in both languages, and that high contrast keeps the drawing.
 Date: 2026-10-18
 Reviewer: Claude (built and tested 1.0.0)
 
