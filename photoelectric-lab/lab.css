@@ -82,7 +82,7 @@ body:has(.zsa-pe) {background:#eef2f5;}
 .zsa-pe .zsa-pe-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
   color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
 .zsa-pe-benchtitle span {font-weight:700; color:white;}
-.zsa-pe-scene {display:block; width:100%; height:auto; max-height:56vh; background:#14233a;}
+.zsa-pe-scene {display:block; width:100%; height:auto; max-height:50vh; background:#14233a;}
 .zsa-pe-panel {min-width:0; background:white; border:1px solid var(--pe-line); border-radius:16px; padding:10px 14px 12px; box-shadow:0 6px 18px #0f25400f;}
 .zsa-pe-tables {display:grid; gap:12px; min-width:0; grid-template-columns:minmax(0,1fr);}
 .zsa-pe .zsa-pe-resultstitle {font-size:20px; margin:0;}

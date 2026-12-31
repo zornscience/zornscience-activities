@@ -253,22 +253,23 @@
       for (let k = 0; k < n; k++) d += "q" + (half / 2).toFixed(1) + " " + (k % 2 ? 11 : -11) + " " + half.toFixed(1) + " 0";
       const ray = group(pic, {transform: "translate(" + x0.toFixed(1) + " " + y0.toFixed(1) + ") rotate(" + AIM + ") translate(" + (long - n * half).toFixed(1) + " 0)", class: "zsa-pe-ray"});
       line(ray, d, "#05101e", 6.5, {opacity: .45, "stroke-dasharray": uv ? "9 7" : null, ...detail});
-      line(ray, d, uv ? "#c9bcff" : color, 3.6, {"stroke-dasharray": uv ? "9 7" : null});
+      line(ray, d, uv ? "#c9bcff" : color, 3.8, {"stroke-dasharray": uv ? "9 7" : null});
+      line(ray, d, "#ffffff", 1.2, {opacity: .45, "stroke-dasharray": uv ? "9 7" : null, ...detail});
       path(ray, "M" + (n * half + 12).toFixed(1) + " 0l-13 -7v14Z", uv ? "#c9bcff" : color, {class: "zsa-pe-solid"});
     }
   }
   function drawLamp(pic, color, uv) {
     // The lamp hangs from an arm and points down at the plate.
-    line(pic, "M424 28V-300", "#6c7f90", 12);
-    line(pic, "M421 28V-300", "#a9bac7", 2.5, detail);
+    line(pic, "M405 31V-300", "#6c7f90", 12);
+    line(pic, "M402 31V-300", "#a9bac7", 2.5, detail);
     const g = group(pic, {transform: "translate(318 92) rotate(" + (AIM - 180) + ")"});
-    rect(g, 20, -40, 118, 80, 14, paint("body"), {stroke: "#8296a8", "stroke-width": 2.5});
-    for (const x of [92, 104, 116, 128]) line(g, "M" + x + " -30V30", "#0a121b", 4, {opacity: .7, ...detail});
-    line(g, "M34 -33H128", "#a9bccb", 2.5, {opacity: .7, ...detail});
+    rect(g, 20, -36, 90, 72, 13, paint("body"), {stroke: "#8296a8", "stroke-width": 2.5});
+    for (const x of [72, 83, 94]) line(g, "M" + x + " -27V27", "#0a121b", 4, {opacity: .7, ...detail});
+    line(g, "M34 -30H100", "#a9bccb", 2.5, {opacity: .7, ...detail});
     path(g, "M22 -34L-2 -27V27L22 34Z", paint("steel"), {stroke: "#41505d", "stroke-width": 2.5});
     oval(g, -2, 0, 9, 25, lamp.on ? (uv ? "#a796e8" : color) : "#5d6f80", {stroke: "#e8eff4", "stroke-width": 3});
     if (lamp.on) oval(g, -4, -3, 3.5, 14, "#ffffff", {opacity: .75, ...detail});
-    oval(pic, 424, 24, 13, 13, paint("steel"), {stroke: "#41505d", "stroke-width": 2});
+    oval(pic, 405, 31, 12, 12, paint("steel"), {stroke: "#41505d", "stroke-width": 2});
     if (lamp.on && !uv) oval(pic, 314, 95, 46, 46, paint("glow"), {opacity: .55, ...detail});
   }
   function drawTube(pic) {
@@ -326,8 +327,8 @@
     drawEnds(pic);
     drawCounter(pic, r);
     svg("text", {x: 34, y: 156, class: "zsa-pe-svglabel", "aria-hidden": "true"}, pic, plateLabel());
-    svg("text", {x: 452, y: 72, class: "zsa-pe-svglabel", "aria-hidden": "true"}, pic, t("Lamp"));
-    svg("text", {x: 452, y: 106, class: "zsa-pe-svglabel zsa-pe-svgvalue", "aria-hidden": "true"}, pic, lamp.nm + " nm");
+    svg("text", {x: 454, y: 74, class: "zsa-pe-svglabel", "aria-hidden": "true"}, pic, t("Lamp"));
+    svg("text", {x: 454, y: 108, class: "zsa-pe-svglabel zsa-pe-svgvalue", "aria-hidden": "true"}, pic, lamp.nm + " nm");
   }
   function drawReadouts(parent) {
     const box = el("div", {class: "zsa-pe-readouts"}, parent);
