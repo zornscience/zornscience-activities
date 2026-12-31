@@ -5255,3 +5255,21 @@ Mexican Spanish, tú. All strings are in mission-planner/data.js. The live lesso
 | planned path | trayectoria planeada | trayectoria from the lessons |
 | Mars's path (its orbit as a line on the map) | el camino de Marte | Plain wording, so it is not confused with the ship's trayectoria |
 | supplies | provisiones | Plain wording |
+
+## Test Study Planner (test-study-planner 1.0.1)
+
+Style Kit section 5 terms are used as they are (Guía de estudio, Problemas de práctica, Ideas clave, Lo entendí, Todavía no, Recuerda lo aprendido). The choices below are new. Lesson and unit titles come from the live Spanish pages.
+
+English | Mexican Spanish
+--- | ---
+Test Study Planner | Planificador de estudio para tu examen
+Study tools (landing page section) | Herramientas de estudio
+Shaky (a topic that needs more work) | Me cuesta
+Quick check | Revisión rápida
+Mixed practice | Práctica mixta
+Whole unit | Toda la unidad
+Topic coming back | Tema que regresa
+Day off | Día libre
+Strong (three good visits) | Dominado
+Feeling behind? | ¿Sientes que vas atrasado?
+final exam | examen final

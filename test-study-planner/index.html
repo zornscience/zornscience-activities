@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.1">
+<title>Test Study Planner | ZornScience</title>
+<meta name="description" content="Make a study plan for your science test. Pick units, a date and your free time, and get daily steps with lessons, videos and practice. No account." data-zsa-es="Haz un plan de estudio para tu examen de ciencias. Elige unidades, fecha y tiempo libre y recibe pasos diarios con lecciones, videos y práctica.">
+<link rel="canonical" href="https://activities.zornscience.org/test-study-planner/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/test-study-planner/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/test-study-planner/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/test-study-planner/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.1">
+<link rel="stylesheet" href="test-study-planner.css?v=1.0.1">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.1">
+<script src="../shared/zsa-embed.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.1" defer></script>
+<script src="data.js?v=1.0.1" defer></script>
+<script src="model.js?v=1.0.1" defer></script>
+<script src="store.js?v=1.0.1" defer></script>
+<script src="copy.js?v=1.0.1" defer></script>
+<script src="test-study-planner.js?v=1.0.1" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.1" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.1" defer></script><script src="../shared/zsa-report.js?v=1.0.1" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.1"></head>
+<body>
+<main class="zsa zsa-tsp" data-zsa-activity="test-study-planner" data-mode="setup">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Test Study Planner</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>Pick your class, the units on your test, and the test date.</li>
+<li>Set how much time you really have each day. A small plan you do beats a big one you skip.</li>
+<li>Press Start my plan. Each day shows what to do, with links to the lesson, the video and the practice.</li>
+<li>After each topic, choose Got it or Not yet. Not yet brings it back tomorrow.</li>
+<li>Missed a day? Just open the plan. It moves everything into the days you have left.</li>
+</ol>
+<p>Your plan is saved only in this browser on this device. Nothing is sent to ZornScience.</p>
+<h3>For teachers</h3>
+<p>Set the topics and the date, start the plan, then choose Copy plan link. Post that link in Google Classroom and each student gets their own copy to change.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this tool</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a clean link to the tool. Your plan is not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This tool needs JavaScript. Turn it on to build your study plan.</p></noscript>
+
+<div class="zsa-tsp-top" id="zsa-tsp-top">
+<p class="zsa-tsp-tagline" id="zsa-tsp-tagline">Tell it about your test. It tells you what to do each day.</p>
+<div class="zsa-tsp-tabs" id="zsa-tsp-tabs" role="group" aria-label="My plans" hidden></div>
+</div>
+<div class="zsa-tsp-note" id="zsa-tsp-note" hidden><p id="zsa-tsp-note-text"></p><div class="zsa-tsp-noteactions" id="zsa-tsp-note-actions"></div></div>
+
+<div class="zsa-tsp-layout">
+<section class="zsa-tsp-setup" id="zsa-tsp-setup" aria-labelledby="zsa-tsp-setup-title">
+<h2 class="zsa-sr-only" id="zsa-tsp-setup-title">Set up your plan</h2>
+<div class="zsa-tsp-step">
+<h3><span class="zsa-tsp-num" aria-hidden="true">1</span>What is on the test?</h3>
+<fieldset class="zsa-tsp-courses" id="zsa-tsp-courses"><legend class="zsa-sr-only">Your class</legend></fieldset>
+<div class="zsa-tsp-unithead"><p class="zsa-tsp-hint" id="zsa-tsp-units-hint">Tap every unit on the test.</p><button class="zsa-tsp-link" type="button" id="zsa-tsp-all"></button></div>
+<div class="zsa-tsp-units" id="zsa-tsp-units" role="group" aria-label="Units on the test"></div>
+<details class="zsa-tsp-topics" id="zsa-tsp-topics"><summary id="zsa-tsp-topics-summary"></summary>
+<p class="zsa-tsp-hint">Untick a topic that is not on the test. Mark the ones that feel shaky and they come first.</p>
+<div id="zsa-tsp-topics-list"></div>
+</details>
+</div>
+<div class="zsa-tsp-step">
+<h3><span class="zsa-tsp-num" aria-hidden="true">2</span>When is it?</h3>
+<div class="zsa-tsp-when"><label class="zsa-tsp-datelabel" for="zsa-tsp-date">Test date</label><input type="date" id="zsa-tsp-date" aria-describedby="zsa-tsp-date-error"></div>
+<div class="zsa-tsp-chips" id="zsa-tsp-quick" role="group" aria-label="Quick dates"></div>
+<p class="zsa-tsp-error" id="zsa-tsp-date-error" hidden></p>
+</div>
+<div class="zsa-tsp-step">
+<h3><span class="zsa-tsp-num" aria-hidden="true">3</span>How much time do you really have?</h3>
+<p class="zsa-tsp-hint" id="zsa-tsp-bars-hint">Drag or tap a bar. Zero is fine on busy days.</p>
+<div class="zsa-tsp-bars" id="zsa-tsp-bars" role="group" aria-label="Minutes for each day of the week"></div>
+<div class="zsa-tsp-chips" id="zsa-tsp-presets" role="group" aria-label="Same time every day"></div>
+</div>
+</section>
+
+<section class="zsa-tsp-stage" id="zsa-tsp-stage" aria-labelledby="zsa-tsp-stage-title">
+<div class="zsa-tsp-head">
+<div class="zsa-tsp-tile" id="zsa-tsp-tile" aria-hidden="true"><span class="zsa-tsp-tilenum" id="zsa-tsp-tilenum"></span><span class="zsa-tsp-tiletext" id="zsa-tsp-tiletext"></span></div>
+<div class="zsa-tsp-headtext"><h2 id="zsa-tsp-stage-title"></h2><p class="zsa-tsp-when2" id="zsa-tsp-testday"></p><p class="zsa-tsp-status" id="zsa-tsp-status" role="status"></p></div>
+</div>
+<div class="zsa-tsp-day" id="zsa-tsp-day" hidden>
+<div class="zsa-tsp-dayhead">
+<button class="zsa-tsp-round" type="button" id="zsa-tsp-prev" aria-label="Day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<h3 id="zsa-tsp-daytitle" tabindex="-1"></h3>
+<button class="zsa-tsp-round" type="button" id="zsa-tsp-next" aria-label="Day after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<p class="zsa-tsp-daynote" id="zsa-tsp-daynote"></p>
+<ol class="zsa-tsp-items" id="zsa-tsp-items"></ol>
+<div class="zsa-tsp-dayfoot" id="zsa-tsp-dayfoot"></div>
+</div>
+<div class="zsa-tsp-map">
+<div class="zsa-tsp-maphead"><h3 id="zsa-tsp-maptitle">Your days</h3><div class="zsa-tsp-pager" id="zsa-tsp-pager" hidden><button class="zsa-tsp-round" type="button" id="zsa-tsp-earlier" aria-label="Earlier weeks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><button class="zsa-tsp-round" type="button" id="zsa-tsp-later" aria-label="Later weeks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+<div class="zsa-tsp-grid" id="zsa-tsp-grid" role="group" aria-labelledby="zsa-tsp-maptitle" aria-describedby="zsa-tsp-gridhelp"></div>
+<p class="zsa-sr-only" id="zsa-tsp-gridhelp">Use the arrow keys to move between days.</p>
+<p class="zsa-tsp-pathnote" id="zsa-tsp-pathnote"></p>
+<ul class="zsa-tsp-legend" aria-label="What the shapes mean"><li><span class="zsa-tsp-blk zsa-tsp-blk--new" aria-hidden="true"></span>New topic</li><li><span class="zsa-tsp-blk zsa-tsp-blk--back" aria-hidden="true"></span>Topic coming back</li><li><span class="zsa-tsp-blk zsa-tsp-blk--mix" aria-hidden="true"></span>Whole unit</li></ul>
+</div>
+<div class="zsa-tsp-start" id="zsa-tsp-start">
+<button class="zsa-btn zsa-btn--primary" type="button" id="zsa-tsp-go">Start my plan</button>
+<label class="zsa-tsp-check"><input type="checkbox" id="zsa-tsp-save" checked><span>Save it on this device</span></label>
+<button class="zsa-tsp-link zsa-tsp-link--light" type="button" id="zsa-tsp-cancel" hidden>Cancel</button>
+<p class="zsa-tsp-savehint" id="zsa-tsp-savehint">Nothing is sent anywhere. On a shared computer, untick this or delete the plan when you finish.</p>
+</div>
+</section>
+</div>
+
+<section class="zsa-tsp-below" id="zsa-tsp-below" aria-labelledby="zsa-tsp-below-title" hidden>
+<h2 class="zsa-sr-only" id="zsa-tsp-below-title">Change or keep your plan</h2>
+<div class="zsa-tsp-actions">
+<button class="zsa-btn" type="button" id="zsa-tsp-change">Change my plan</button>
+<button class="zsa-btn" type="button" id="zsa-tsp-behind" aria-expanded="false" aria-controls="zsa-tsp-help">Feeling behind?</button>
+<button class="zsa-btn" type="button" id="zsa-tsp-ics" aria-haspopup="dialog">Add to my calendar</button>
+<button class="zsa-btn" type="button" id="zsa-tsp-link">Copy plan link</button>
+<button class="zsa-btn" type="button" id="zsa-tsp-print">Print</button>
+<button class="zsa-btn zsa-tsp-danger" type="button" id="zsa-tsp-delete">Delete this plan</button>
+</div>
+<div class="zsa-tsp-help" id="zsa-tsp-help" hidden>
+<h3 id="zsa-tsp-help-title" tabindex="-1">Let's make it fit.</h3>
+<p>You do not have to do everything. Doing the first thing on today's list already helps.</p>
+<div class="zsa-tsp-options" id="zsa-tsp-options"></div>
+</div>
+<div class="zsa-tsp-mine"><div class="zsa-tsp-minehead"><h3>Your topics</h3><p class="zsa-tsp-count" id="zsa-tsp-count"></p></div>
+<p class="zsa-tsp-hint">Each light is a good visit on a different day. Tap a topic to see when it comes back.</p>
+<div id="zsa-tsp-tiles"></div></div>
+</section>
+<dialog class="zsa-header-dialog zsa-tsp-dialog" id="zsa-tsp-calendar" aria-labelledby="zsa-tsp-calendar-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-tsp-calendar-title">Add to my calendar</h2><button class="zsa-btn" type="button" id="zsa-tsp-calendar-close">Close</button></div>
+<p>This downloads a file with one event for each study day. Open it on a phone, or import it in Google Calendar on a computer (Settings, then Import and export).</p>
+<label for="zsa-tsp-time">When do you usually study?</label>
+<select id="zsa-tsp-time"></select>
+<p>If your plan changes, download it again.</p>
+<button class="zsa-btn zsa-btn--primary" type="button" id="zsa-tsp-download">Download the file</button>
+</dialog>
+<details class="zsa-tsp-why"><summary>Why topics come back</summary>
+<ul>
+<li><strong>Coming back beats studying once.</strong> A review works best after a few days away, and longer gaps suit a test that is further off. (Cepeda and others, 2008)</li>
+<li><strong>Testing yourself beats rereading.</strong> That is why most visits start with questions. (Roediger and Karpicke, 2006; Dunlosky and others, 2013)</li>
+<li><strong>Sleep counts.</strong> High school students who gave up sleep to study more were more likely to struggle the next day. (Gillen-O'Neel and others, 2013)</li>
+</ul>
+</details>
+<div class="zsa-tsp-print" id="zsa-tsp-printout" aria-hidden="true"></div>
+<p class="zsa-sr-only" id="zsa-tsp-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="test-study-planner" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Recibe un plan de estudio para tu próximo examen de ciencias. Elige las unidades, la fecha y el tiempo que tienes de verdad, y cada día te lleva a la lección, el video o la práctica que toca. Los temas regresan hasta que se te queden. Tu plan se queda en tu navegador.">Get a study plan for your next science test. Pick the units, the date and the time you really have, and each day links you to the right lesson, video or practice. Topics come back until they stick. Your plan stays in your browser.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="students-hub"><a href="https://zornscience.org/students/" data-zsa-es-href="https://zornscience.org/es/students/" data-zsa-es="Estudiantes">Students</a><span data-zsa-lesson-course data-zsa-es="Estudiantes">Students</span></li><li data-zsa-lesson="strategy-next-day-notes"><a href="https://zornscience.org/teaching/classroom-strategies/next-day-notes/" data-zsa-es-href="https://zornscience.org/es/teaching/classroom-strategies/next-day-notes/" data-zsa-es="Apuntes del día siguiente">Next-Day Notes</a><span data-zsa-lesson-course data-zsa-es="Estrategias para el aula">Classroom Strategies</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><a href="../">All activities</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="zsa-back" id="zsa-tsp-back" href="https://zornscience.org/science/" hidden>← Back to the lesson</a><span class="zsa-tsp-ap">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</span></footer>
+</main>
+</body>
+</html>

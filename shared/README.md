@@ -209,6 +209,7 @@ Add an entry to `ACTIVITIES` in `zsa-codes.js` and load `zsa-codes.js` on the ac
 ## House rules
 
 - No build step, no dependencies, no network calls, storage, cookies, analytics or globals. Completion codes keep to this: the code is computed in the page and copied by the student. Each script is a strict IIFE, and data and the engine reach the activity through one-use events on its root.
+- One exception to "no storage": `test-study-planner/store.js` keeps a student's own study plan in this browser (`localStorage`, one key), because a plan has to be there tomorrow. Nothing else in that activity touches storage, nothing is sent, and the student can turn saving off or delete the plan. `tests/unit/static.test.js` names the file.
 - No `innerHTML`, inline scripts or inline styles. Every page uses the same Content-Security-Policy. Drawings use SVG through `createElementNS`; sizes come from SVG attributes and classes, never from style attributes.
 - Charges are written number first with the Unicode minus sign (2−). No en or em dashes.
 - 44 by 44 px targets, visible focus, and nothing that moves focus on first load.

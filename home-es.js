@@ -403,6 +403,13 @@
   "Reading Graphs": "Lectura de gráficas",
   "Virtual Lab Graphing Tool": "Herramienta de gráficas para el laboratorio virtual",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
+  // Study tools
+  "Study tools": "Herramientas de estudio",
+  "Study tool": "Herramienta de estudio",
+  "Get ready for a test in the time you really have.": "Prepárate para un examen con el tiempo que tienes de verdad.",
+  "Study Plan": "Plan de estudio",
+  "Test Study Planner": "Planificador de estudio para tu examen",
+  "Pick your units, your test date and your free time. Get a plan for each day, with links to the lessons, videos and practice.": "Elige tus unidades, la fecha de tu examen y tu tiempo libre. Recibe un plan para cada día, con enlaces a las lecciones, los videos y la práctica.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",
