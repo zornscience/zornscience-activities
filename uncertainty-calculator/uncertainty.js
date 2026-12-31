@@ -371,7 +371,7 @@
     if (!problem) {
       result = M.solve({tree: parsed.tree, rule: state.rule, vars: readings.filter(function (r) { return !r.error; }).map(function (r) { return {id: r.v.id, value: r.value * r.k, u: r.u * r.k, unit: r.unit}; })});
       if (!result.ok) {
-        var SOLVE_ERROR = {none: "Put a measurement in your formula.", units: "You can't add or subtract {a} and {b}.", power: "A power has to be a plain number.", zero: "The formula divides by zero.", domain: "This formula has no answer for these numbers."};
+        var SOLVE_ERROR = {none: "Put a measurement in your formula.", units: "You can't add or subtract {a} and {b}.", scales: "Some temperatures are in °C and some are in K. Use the same one for all of them.", power: "A power has to be a plain number.", zero: "The formula divides by zero.", domain: "This formula has no answer for these numbers."};
         var words = {a: result.values.a || t("no unit"), b: result.values.b || t("no unit")};
         problem = {formula: own(), text: t(SOLVE_ERROR[result.reason], words)};
         result = null;
@@ -581,7 +581,10 @@
     var step = niceStep(2 * half / (w < 420 ? 4 : 6)), places = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)), first = Math.ceil((center - half) / step), last = Math.floor((center + half) / step), i;
     var power = r.power, unscale = power === null ? 1 : Math.pow(10, power);
     if (power !== null) places = Math.max(0, -Math.floor(Math.log10(step / unscale) + 1e-9));
-    for (i = first; i <= last; i++) {
+    // With a very tiny ± the tick numbers get too big to count one by one, so the axis goes without them.
+    var ticks = Math.abs(first) < 1e12 ? Math.min(20, last - first + 1) : 0, n;
+    for (n = 0; n < ticks; n++) {
+      i = first + n;
       var at = x(i * step);
       if (at < 20 || at > w - 20) continue;
       art.append(S.svg("path", {d: "M" + at + " " + floor + "v7", "class": "zsa-unc-axis"}), S.text(at, floor + 23, minus(M.plain(i * step / unscale, Math.min(8, places))), {"class": "zsa-unc-ticktext"}));
@@ -681,11 +684,11 @@
   // ---- the challenge ----
   function drawGoal() {
     var box = clear($("goal")), goal = state.lab.goal, res = current.result;
-    box.hidden = !goal;
-    if (!goal) return;
+    box.hidden = !goal || !res;
+    if (!goal || !res) return;
     if (state.weak === null && current.report) state.weak = res.terms.filter(function (x) { return x.most; })[0].id;
     var ok = !!(res && res.safe && res.total > 0 && res.percent !== null && res.percent < goal);
-    if (ok && !state.goalDone) { state.goalDone = true; }
+    state.goalDone = ok;
     box.classList.toggle("zsa-unc-goal--done", state.goalDone);
     add(box, el("span", "zsa-unc-star", state.goalDone ? "\u2605" : "\u2606"));
     box.querySelector("span").setAttribute("aria-hidden", "true");
