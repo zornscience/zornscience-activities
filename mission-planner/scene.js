@@ -258,7 +258,7 @@
     function drawMoon(s) {
       const t = s.now ? s.now[0] : 0, moon = model.moonAt(t), D0 = model.MOON_DISTANCE, km = 1 - (1 - s.near) * (1 - s.near);
       const [mx, my] = spin(moon[0], moon[1]), wide = D0 * 1.16, half = Math.exp((1 - km) * Math.log(wide) + km * Math.log(s.closeHalf));
-      look(mx * km, (1 - km) * D0 * 0.14 + my * km, half, 0, W > 640 ? 0 : -9 * (1 - km)); // room for the Moon's name above the Forces button
+      look(mx * km, (1 - km) * D0 * 0.14 + my * km, half, W > 640 ? W * 0.08 * (1 - km) : 0, W > 640 ? 0 : -9 * (1 - km)); // clear of the readouts on a laptop and of the Forces button on a phone
       // Close to the Moon the path is drawn as the Moon sees it: each old point moves along with the Moon.
       const place = q => { let x = q[1], y = q[2]; if (s.near > 0) { const m = model.moonAt(q[0]); x += s.near * (moon[0] - m[0]); y += s.near * (moon[1] - m[1]); } const p = spin(x, y); return [X(p[0]), Y(p[1])]; };
       if (s.near < 0.98) { g.save(); g.globalAlpha = 1 - s.near; ring(X(0), Y(0), D0 * cam.k, C.ring, 1.5, [2, 7]); g.restore(); }
