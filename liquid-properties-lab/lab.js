@@ -674,10 +674,13 @@
     button(t("Go on to {part}", {part: t(PARTS[n])}), "arrow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "next"}, el("div", {class: "zsa-lq-row"}, box), () => goPart(n));
   }
   function stepDrops(task) {
+    // The safety note stands above the first trial's button, and after that it follows the task.
+    const safety = () => el("p", {class: "zsa-lq-safety"}, task, t("Safety: acetone and isopropyl alcohol are flammable. Keep them away from flames, and wear goggles."));
+    if (!done.size) safety();
     liquidToggle(task, 1);
     trialButton(task, 1);
     el("p", {}, task, t("Cohesion is how strongly the molecules of a liquid attract each other. Add drops of each liquid to a clean, dry penny, one at a time, and count how many it holds before the liquid spills over the edge."));
-    el("p", {class: "zsa-lq-safety"}, task, t("Safety: acetone and isopropyl alcohol are flammable. Keep them away from flames, and wear goggles."));
+    if (done.size) safety();
     if (partDone(1)) nextPart(task, 2, t("All four liquids are done. Compare the drop counts in the table."));
   }
   function stepEvap(task, n) {
