@@ -1,5 +1,7 @@
 # Periodic Trends Practice
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3: Two explanations said each element across a period adds a proton "to the same energy level". Protons are in the nucleus, so they now say each element has one more proton in its nucleus and the outer electrons stay in the same energy level. English and Spanish. No question, answer or number changed.
 
 Version 1.3.2: On phones each atom in Explore can be tapped anywhere in its row, at least 44 pixels tall, and the completion code line on the Challenges tab is larger. No values, questions or codes changed.
 
@@ -92,7 +94,7 @@ A correct answer is always checked first. Wording lives in `data.js` under `ui.f
 |---|---|---|---|
 | 1 | The other of group or period | relation | Both elements' group and period, then "A group is a column; a period is a row." |
 | 1 | Neither | neither | "They do share a row or a column. Find both on the table: a group is a column, a period is a row." |
-| 2 | No change | stays the same | "It does change." with what changes across a period (a proton added to the same energy level) or down a group (an energy level added). |
+| 2 | No change | stays the same | "It does change." with what changes across a period (one more proton in the nucleus) or down a group (an energy level added). |
 | 2 | Opposite direction, atomic radius | radius confused with ionization energy | "That is the ionization energy trend. Atomic radius goes the opposite way." plus a pointer (effective nuclear charge, or energy levels). |
 | 2 | Opposite direction, ionization energy | ionization energy confused with radius | "That is the atomic radius trend. Ionization energy goes the opposite way." plus the pointer. |
 | 2 | Opposite direction, electronegativity | direction reversed | "That is backwards." plus the pointer. |

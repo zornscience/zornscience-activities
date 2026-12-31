@@ -66,6 +66,7 @@ first number (coefficient) | primer número
 Check the sign. | Revisa el signo.
 rounded too far | demasiado redondeada
 Use a decimal point, not a comma, like 3.5. | Usa punto decimal, no coma, como en 3.5.
+Type only the number, like 3.2e4 or 3.2 x 10^4. (three labs, shared/zsa-number.js) | Escribe solo el número, como 3.2e4 o 3.2 x 10^4.
 Write the power of 10 with ^, like 3.2 x 10^4. | Escribe la potencia de 10 con ^, como en 3.2 x 10^4.
 Type the unit after the number. | Escribe la unidad después del número.
 
@@ -3163,7 +3164,7 @@ Row {row}: {x} = {xValue}, {y} = {yValue} | Fila {row}: {x} = {xValue}, {y} = {y
 - The Simple Pendulum counts oscillations with separate singular and plural templates ({count} oscilación completa, {count} oscilaciones completas).
 - Standing Waves on a String puts its counts after labels (Nodos: 4. Antinodos: 3.) and gives LOOP / LOOPS separate singular and plural templates. Circuit Builder's insight labels (Con luz, Brillo igual, Mayor brillo, Sin luz) avoid agreeing with foco, pila or resistencia.
 - Spelled-out units stay as the Style Kit writes them (volts, hertz, newtons, nanocoulombs), while centimeters is spelled centímetros, as earlier labs spelled gramos and metros.
-- Scientific Calculator Practice (scientific-calculator 1.2.12) keeps every key label, menu item and display symbol as printed on a real scientific calculator (2nd, DRG, LOG, LN, SIN, ENTER, DATA, STATVAR, DEG, RAD, nPr, nCr, 1-VAR and the statistics names). The error words on the display (SYNTAX, DOMAIN, DIVIDE BY 0 and the rest) also stay in English, as a real calculator shows them. Only the words around them are translated, including the menu prompts on the display. Arrow keys in a lesson's key sequence read derecha, izquierda, arriba and abajo.
+- Scientific Calculator Practice (scientific-calculator 1.2.13) keeps every key label, menu item and display symbol as printed on a real scientific calculator (2nd, DRG, LOG, LN, SIN, ENTER, DATA, STATVAR, DEG, RAD, nPr, nCr, 1-VAR and the statistics names). The error words on the display (SYNTAX, DOMAIN, DIVIDE BY 0 and the rest) also stay in English, as a real calculator shows them. Only the words around them are translated, including the menu prompts on the display. Arrow keys in a lesson's key sequence read derecha, izquierda, arriba and abajo.
 - The calculator's ready line reads Cuando quieras, which avoids agreeing with la calculadora.
 - The phone layout in virtual-lab-graphing 1.2.12 reuses the translated chart title and the words of the full-size chart. No new Spanish text.
 - The Virtual Lab Graphing Tool's English counts some things in the plural even for one point (1 measurements plotted). Spanish uses the singular through separate templates whose count is filled as {one}, which read exactly the same in English.
@@ -5238,6 +5239,21 @@ English | Mexican Spanish | Source
 --- | --- | ---
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
+
+## Trials and Error Bars (trials-error-bars 1.0.0)
+
+Reused from the Statistics and Graphs lessons and the Style Kit: ensayo, media, rango, desviación estándar, error estándar (EE), barras de error, se traslapan, contra (vs.), pendiente, ordenada al origen, línea de mejor ajuste, tabla, reporte de laboratorio.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+straighten a curve | enderezar una curva | plain wording
+Which one looks straight? | ¿Cuál parece una recta? | recta, as in the Graphs lessons
+error bars show ±2 SE | las barras de error muestran ±2 EE | lesson (EE)
+figure caption | pie de figura | standard term in Mexican school reports
+y by group (graph title) | y según grupo | plain wording
+Each trial | Cada ensayo | lesson (ensayo)
+Made-up practice data | Datos inventados para practicar | plain wording
+When x goes up by 1 s, y goes up by 2 m | Por cada 1 s más de x, hay 2 m más de y | plain wording; needs no article before the student's own words
 
 ## Test Study Planner (test-study-planner 1.0.1)
 

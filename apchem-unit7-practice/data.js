@@ -634,7 +634,7 @@
       "type": "numeric",
       "prompt": {
         "en": "For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), an instant has [HI] = 0.600 M, [H<sub>2</sub>] = 0.200 M and [I<sub>2</sub>] = 0.300 M. Calculate Qc, using no units.",
-        "es": "Para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), en un instante [HI] = 0.600 M, [H<sub>2</sub>] = 0.200 M y [I<sub>2</sub>] = 0.300 M. Calcula Qc, usando sin unidades."
+        "es": "Para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), en un instante [HI] = 0.600 M, [H<sub>2</sub>] = 0.200 M y [I<sub>2</sub>] = 0.300 M. Calcula Qc, sin unidades."
       },
       "value": 6,
       "display": "6.00",
@@ -654,7 +654,7 @@
       "type": "numeric",
       "prompt": {
         "en": "For N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), [NO<sub>2</sub>] = 0.0400 M and [N<sub>2</sub>O<sub>4</sub>] = 0.0800 M at an instant. Calculate Qc, using no units.",
-        "es": "Para N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), [NO<sub>2</sub>] = 0.0400 M y [N<sub>2</sub>O<sub>4</sub>] = 0.0800 M en un instante. Calcula Qc, usando sin unidades."
+        "es": "Para N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), [NO<sub>2</sub>] = 0.0400 M y [N<sub>2</sub>O<sub>4</sub>] = 0.0800 M en un instante. Calcula Qc, sin unidades."
       },
       "value": 0.02,
       "display": "0.0200",
@@ -898,7 +898,7 @@
       "type": "numeric",
       "prompt": {
         "en": "At equilibrium for H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), P(HI) = 0.200 atm, P(H<sub>2</sub>) = 0.400 atm and P(I<sub>2</sub>) = 0.100 atm. Calculate Kp, using no units.",
-        "es": "En el equilibrio para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), P(HI) = 0.200 atm, P(H<sub>2</sub>) = 0.400 atm y P(I<sub>2</sub>) = 0.100 atm. Calcula Kp, usando sin unidades."
+        "es": "En el equilibrio para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), P(HI) = 0.200 atm, P(H<sub>2</sub>) = 0.400 atm y P(I<sub>2</sub>) = 0.100 atm. Calcula Kp, sin unidades."
       },
       "value": 1.0,
       "display": "1.00",
@@ -1162,7 +1162,7 @@
       "type": "numeric",
       "prompt": {
         "en": "At equilibrium for H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), [HI] = 0.600 M and [H<sub>2</sub>] = [I<sub>2</sub>] = 0.200 M. Calculate Kc, using no units.",
-        "es": "En el equilibrio para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), [HI] = 0.600 M y [H<sub>2</sub>] = [I<sub>2</sub>] = 0.200 M. Calcula Kc, usando sin unidades."
+        "es": "En el equilibrio para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), [HI] = 0.600 M y [H<sub>2</sub>] = [I<sub>2</sub>] = 0.200 M. Calcula Kc, sin unidades."
       },
       "value": 8.999999999999998,
       "display": "9.00",
@@ -1182,7 +1182,7 @@
       "type": "numeric",
       "prompt": {
         "en": "Initially only PCl<sub>5</sub> is present at 0.500 M for PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). At equilibrium [PCl<sub>3</sub>] = 0.100 M. Calculate Kc, using no units.",
-        "es": "Inicialmente solo hay PCl<sub>5</sub> a 0.500 M para PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). En el equilibrio [PCl<sub>3</sub>] = 0.100 M. Calcula Kc, usando sin unidades."
+        "es": "Inicialmente solo hay PCl<sub>5</sub> a 0.500 M para PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). En el equilibrio [PCl<sub>3</sub>] = 0.100 M. Calcula Kc, sin unidades."
       },
       "value": 0.025000000000000005,
       "display": "0.0250",
@@ -1690,7 +1690,7 @@
       "type": "numeric",
       "prompt": {
         "en": "N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g) has Kc = 0.0400. Calculate Kc for 2NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g) at the same temperature. Use no units.",
-        "es": "N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g) tiene Kc = 0.0400. Calcula Kc para 2NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g) a la misma temperatura. Usa sin unidades."
+        "es": "N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g) tiene Kc = 0.0400. Calcula Kc para 2NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g) a la misma temperatura. La respuesta no lleva unidades."
       },
       "value": 25.0,
       "display": "25.0",
@@ -1710,7 +1710,7 @@
       "type": "numeric",
       "prompt": {
         "en": "At the same temperature, A(g) ⇌ B(g) has K = 2.50 and B(g) ⇌ C(g) has K = 0.0400. Calculate K for A(g) ⇌ C(g), using no units.",
-        "es": "A la misma temperatura, A(g) ⇌ B(g) tiene K = 2.50 y B(g) ⇌ C(g) tiene K = 0.0400. Calcula K para A(g) ⇌ C(g), usando sin unidades."
+        "es": "A la misma temperatura, A(g) ⇌ B(g) tiene K = 2.50 y B(g) ⇌ C(g) tiene K = 0.0400. Calcula K para A(g) ⇌ C(g), sin unidades."
       },
       "value": 0.1,
       "display": "0.100",
@@ -2219,7 +2219,7 @@
       "type": "numeric",
       "prompt": {
         "en": "For A(g) ⇌ B(g), an equilibrium model has 2 A particles and 6 B particles. Each represents 0.100 M. Calculate Kc to three significant figures, using no units.",
-        "es": "Para A(g) ⇌ B(g), un modelo en equilibrio tiene 2 partículas de A y 6 de B. Cada una representa 0.100 M. Calcula Kc con tres cifras significativas, usando sin unidades."
+        "es": "Para A(g) ⇌ B(g), un modelo en equilibrio tiene 2 partículas de A y 6 de B. Cada una representa 0.100 M. Calcula Kc con tres cifras significativas, sin unidades."
       },
       "value": 3,
       "display": "3.00",
@@ -2504,7 +2504,7 @@
       "type": "numeric",
       "prompt": {
         "en": "For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), an equilibrium mixture has Kp = 9.00. At fixed temperature its volume is halved, doubling every reacting partial pressure. Calculate Qp immediately afterward, using no units.",
-        "es": "Para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), una mezcla en equilibrio tiene Kp = 9.00. A temperatura fija se reduce su volumen a la mitad, duplicando cada presión parcial de las especies que reaccionan. Calcula Qp inmediatamente después, usando sin unidades."
+        "es": "Para H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g), una mezcla en equilibrio tiene Kp = 9.00. A temperatura fija se reduce su volumen a la mitad, duplicando cada presión parcial de las especies que reaccionan. Calcula Qp inmediatamente después, sin unidades."
       },
       "value": 9,
       "display": "9.00",
@@ -2748,7 +2748,7 @@
       "type": "numeric",
       "prompt": {
         "en": "For N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), immediately after a perturbation [NO<sub>2</sub>] = 0.200 M and [N<sub>2</sub>O<sub>4</sub>] = 0.100 M. Kc = 0.200. Calculate Qc, using no units, then compare it with Kc.",
-        "es": "Para N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), inmediatamente después de una perturbación [NO<sub>2</sub>] = 0.200 M y [N<sub>2</sub>O<sub>4</sub>] = 0.100 M. Kc = 0.200. Calcula Qc, usando sin unidades, y luego compáralo con Kc."
+        "es": "Para N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g), inmediatamente después de una perturbación [NO<sub>2</sub>] = 0.200 M y [N<sub>2</sub>O<sub>4</sub>] = 0.100 M. Kc = 0.200. Calcula Qc, sin unidades, y luego compáralo con Kc."
       },
       "value": 0.4000000000000001,
       "display": "0.400",
@@ -2768,7 +2768,7 @@
       "type": "numeric",
       "prompt": {
         "en": "For A(aq) ⇌ B(aq) at fixed temperature, Kc = 3.00. After a stress [A] = 0.400 M and [B] = 0.600 M. Calculate Qc, using no units, then predict the shift.",
-        "es": "Para A(aq) ⇌ B(aq) a temperatura fija, Kc = 3.00. Después de una perturbación [A] = 0.400 M y [B] = 0.600 M. Calcula Qc, usando sin unidades, y luego predice el desplazamiento."
+        "es": "Para A(aq) ⇌ B(aq) a temperatura fija, Kc = 3.00. Después de una perturbación [A] = 0.400 M y [B] = 0.600 M. Calcula Qc, sin unidades, y luego predice el desplazamiento."
       },
       "value": 1.4999999999999998,
       "display": "1.50",

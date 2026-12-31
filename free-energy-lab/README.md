@@ -1,6 +1,8 @@
 # Free Energy Lab
 
-Version: 1.2.5
+Version: 1.2.6
+
+Version 1.2.6: typed answers can be written the usual ways. 3.60 x 10^-3, 3.60*10^-3 and 3.60 × 10⁻³ are read like 3.60e-3, and −1,420 (with a typeset minus and a comma for thousands) like -1420. Before, Check did nothing for them. When an entry is empty or not a number, Check now says what to type, and that message replaces the last feedback, so an old "Correct answer." no longer stays up. The reader is one shared file, `shared/zsa-number.js`. The questions, answers and tolerances did not change.
 
 The thermometer and its 273 K and 373 K marks use the system palette. The phase and temperature remain available in the readout.
 

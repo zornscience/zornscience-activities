@@ -117,11 +117,13 @@ test("population-growth: disease and starvation rise with crowding, the freeze a
     assert.ok(is.A.density < is.B.density && is.B.density < is.C.density);
     for (const name of ["A", "B", "C"]) {
       assert.equal(is[name].deer, is[name].density * 10);
-      for (const c of m.CAUSES) assert.equal(is[name].lost[c], Math.round(is[name].deer * is[name].pct[c] / 100));
+      for (const c of m.CAUSES) assert.equal(is[name].pct[c], Math.round(100 * is[name].lost[c] / is[name].deer), seed + " percent of the deer on " + name + ": " + c);
     }
     assert.ok(m.risesWithDensity(run, "disease") && m.risesWithDensity(run, "starve"), seed + " density-dependent");
     assert.ok(!m.risesWithDensity(run, "freeze") && !m.risesWithDensity(run, "flood"), seed + " density-independent");
-    for (const c of ["freeze", "flood"]) assert.ok(Math.abs(is.C.pct[c] - is.A.pct[c]) <= 2, seed + " " + c);
+    // Whole deer on a small herd move a share by up to a point or so, so 3 points apart is still about the same share.
+    for (const c of ["freeze", "flood"]) assert.ok(Math.abs(is.C.pct[c] - is.A.pct[c]) <= 3, seed + " " + c);
+    for (const c of ["disease", "starve"]) assert.ok(is.A.pct[c] <= is.B.pct[c] && is.B.pct[c] < is.C.pct[c], seed + " " + c);
     assert.ok(is.A.wolves <= is.B.wolves && is.B.wolves < is.C.wolves && is.C.wolves - is.A.wolves >= 4, seed + " wolves");
     // The flood still kills more deer on Island C, which is why its percent is what counts.
     assert.ok(is.C.lost.flood > is.A.lost.flood, seed + " more deer lost on C");
@@ -140,6 +142,9 @@ test("population-growth: the worksheet run (seed 1234) matches the answer key", 
   assert.deepEqual(m.deerRateSteps(run), {r: "0.35", K: "450", N: "90", factor: "0.80", right: "25", expo: "31", flip: "6", noN: "126"});
   assert.deepEqual(m.winterSteps(run), {year: 26, before: 457, after: 278, gainBefore: 12, gainAfter: 36});
   assert.deepEqual(["A", "B", "C"].map(n => run.islands[n].density), [5, 14, 30]);
+  assert.deepEqual(run.islands.A.lost, {disease: 2, starve: 1, freeze: 8, flood: 3});
+  assert.deepEqual(run.islands.A.pct, {disease: 4, starve: 2, freeze: 16, flood: 6});
+  assert.deepEqual(run.islands.B.pct, {disease: 7, starve: 3, freeze: 14, flood: 5});
   assert.deepEqual(run.islands.C.pct, {disease: 13, starve: 13, freeze: 14, flood: 6});
   const key = teacherKey("population-growth-lab");
   for (const s of ["| Part 1, step 2 | 0.25 per day", "| Part 2, step 1 | 180 million cells per mL", "| Part 3, step 1 | 450 deer",
@@ -217,15 +222,15 @@ test("population-growth: no dashes in the lab's files and the page is wired like
   const html = read("population-growth-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.2"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.0.3"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.2"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.2"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.2"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.2">/);
-  assert.match(read("population-growth-lab/README.md"), /^Version: 1\.0\.2$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.3"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.0.3"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.3"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.0\.3">/);
+  assert.match(read("population-growth-lab/README.md"), /^Version: 1\.0\.3$/m);
   assert.match(read("population-growth-lab/README.md"), /## Build gate/);
-  assert.match(read("population-growth-lab/TESTING.md"), /^Version: 1\.0\.2$/m);
+  assert.match(read("population-growth-lab/TESTING.md"), /^Version: 1\.0\.3$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-pop-check"/g) || []).length, 1);

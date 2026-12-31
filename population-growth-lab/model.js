@@ -23,7 +23,8 @@
   // and 33 to 36) kill 30% to 45% of it, whatever its size.
   // Part 4, crowded islands: three islands of 10 km² with few, more and many deer per km² go through the same winter.
   // Disease and starvation (density-dependent) take a larger share where deer are crowded; a hard freeze and a flood
-  // (density-independent) take about the same share on every island. Wolves (in the Lab check) are density-dependent.
+  // (density-independent) take about the same share on every island. Each percent is the deer lost out of that island's
+  // deer, counted in whole deer. Wolves (in the Lab check) are density-dependent.
 
   // ---- Part 1: duckweed ----
   const DAYS = 12;
@@ -232,7 +233,8 @@
       const pct = {disease: Math.round(d0 + kd * density), starve: Math.max(1, Math.round(ks * density * density)),
         freeze: freeze + int(rand, -1, 1), flood: flood + int(rand, -1, 1)};
       const lost = {};
-      CAUSES.forEach(c => { lost[c] = Math.round(deer * pct[c] / 100); });
+      // Whole deer die, so the percent shown is worked out from the count: 2 of 50 deer is 4%, whatever was drawn.
+      CAUSES.forEach(c => { lost[c] = Math.round(deer * pct[c] / 100); pct[c] = Math.round(100 * lost[c] / deer); });
       out[name] = {density, deer, pct, lost, wolves: Math.round(w0 + kw * density)};
     });
     return out;
