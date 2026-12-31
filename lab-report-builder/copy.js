@@ -54,7 +54,7 @@
     "All activities": "Todas las actividades",
     "Not saved. Download your report before you leave.": "Sin guardar. Descarga tu reporte antes de salir.",
     "Pictures are too big to keep here. Download your report before you leave.": "Las imágenes son muy grandes para guardarlas aquí. Descarga tu reporte antes de salir.",
-    "Saved only in this tab. Closing the tab erases it.": "Se guarda solo en esta pestaña. Si la cierras, se borra.",
+    "Saved only in this tab. Press Erase when you finish.": "Se guarda solo en esta pestaña. Presiona Borrar cuando termines.",
     "Saved only in this browser.": "Se guarda solo en este navegador.",
     "Your report": "Tu reporte",
     "not started": "sin empezar",

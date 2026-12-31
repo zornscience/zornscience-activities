@@ -79,6 +79,32 @@ test("lrb: the checks find a blank, a missing unit, a number that is not in the 
   assert.deepEqual(model.check(s, "data").map((f) => [f.key, f.values.name || f.values.n]), [["data-unit", "Length"], ["data-gap", 2], ["data-caption", undefined]]);
 });
 
+test("lrb: numbers are read the way students write them, and a sentence frame that is filled in passes its own check", () => {
+  const bare = (t) => model.numbers(t).filter((n) => !n.unit && !n.label).map((n) => n.raw);
+  ["The pressure was 1,200 kPa.", "It was 12,3 \u00B0C.", "It was 12.3 \u00B1 0.2 \u00B0C.", "The speed was 3.0 \u00D7 10\u2078 m/s.", "The final pH was 7.2.", "The pH rose from 3.1 to 7.2.", "The rises were 12.3, 12.1 and 4.1 \u00B0C.", "On day 5, it grew 3 cm.",
+    "In test tube 3, 5 mL was used.", "Trials 1, 2, and 3 gave 5 s.", "Los ensayos 1, 2 y 3 dieron 5 s.", "The ratio was 1:3.", "The volume was 25cm3.", "2H2O and CO2"].forEach((t) => assert.deepEqual(bare(t), [], t));
+  assert.deepEqual(bare("The mass was 5."), ["5"]); assert.deepEqual(bare("The mass was 5, and it fell."), ["5"]);
+  assert.deepEqual(model.numbers("1,200 kPa, 12,3 cm, 0,500 g").map((n) => n.value), [1200, 12.3, .5]);
+  ["1,200", "12,3", "-4.5", "3.0 \u00D7 10\u2078"].forEach((t) => assert.ok(model.isNumber(t), t)); assert.ok(!model.isNumber("1,2,3"));
+  assert.equal(model.valueWithUnit({head: ["Pressure (kPa)"], rows: [["1,200"]]}, 0, 0), "1,200 kPa");
+  // A number rounded from the table is not a typo.
+  const r = report(); r.evidence = ["The period was 1.4 s at 50 cm.", "It was 2.01 s at 100 cm."]; assert.deepEqual(keys(r, "evidence"), []);
+  [false, true].forEach((es) => {
+    const s = report(), fill = (f) => (es ? copy.es[f] : f).replace(/___/g, "luz");
+    content.sections.reasoning.linkFrames.forEach((f) => { s.text.link = fill(f); assert.deepEqual(keys(s, "reasoning"), [], fill(f)); });
+    content.sections.claim.frames.forEach((f) => { s.text.claim = fill(f); assert.deepEqual(keys(s, "claim").filter((k) => k !== "claim-topic"), [], fill(f)); });
+    content.sections.prediction.frames.forEach((f) => { s.text.prediction = fill(f); assert.deepEqual(keys(s, "prediction"), [], fill(f)); });
+  });
+  ["This made the volume too large. It could be fixed.", "This underestimated the mass. It could be fixed.", "Sali\u00F3 demasiado grande. Se puede repetir."].forEach((t) => { r.text.error = t; assert.deepEqual(keys(r, "error"), [], t); });
+});
+
+test("lrb: a heading such as Trial 1 still needs a unit, and Trial, Day or a unit in the table's title does not", () => {
+  const s = report(); s.table = {caption: "Mass of each sample", head: ["Day", "Trial 1"], rows: [["1", "2.5"], ["2", "2.6"]]};
+  assert.deepEqual(model.check(s, "data").map((f) => [f.key, f.values.name]), [["data-unit", "Trial 1"]]);
+  s.table.caption = "Mass of each sample (g)"; assert.deepEqual(keys(s, "data"), []);
+  s.table = {caption: "Mass", head: ["Trial", "Percent error"], rows: [["1", "2.5"]]}; assert.deepEqual(keys(s, "data"), []);
+});
+
 test("lrb: the checks read Spanish the same way", () => {
   const s = report();
   s.text.question = "\u00BFC\u00F3mo afecta la longitud de un p\u00E9ndulo a su periodo?";
@@ -115,6 +141,10 @@ test("lrb: a pasted table is read from a spreadsheet or a CSV file, one value is
   assert.deepEqual(model.parseTable('a,b\n"1,000",2\n"say ""hi""",3'), [["a", "b"], ["1,000", "2"], ['say "hi"', "3"]]);
   assert.deepEqual(model.parseTable("1\n2\n3"), [["1"], ["2"], ["3"]]);
   assert.equal(model.parseTable("12.5"), null); assert.equal(model.parseTable("Red, white"), null); assert.equal(model.parseTable(""), null);
+  assert.deepEqual(model.parseTable("1,200\n1,350"), [["1,200"], ["1,350"]]); assert.deepEqual(model.parseTable("It turned blue, then clear\nBubbles formed, and it got hot").length, 2); assert.equal(model.parseTable("It turned blue, then clear\nBubbles formed, and it got hot")[0].length, 1);
+  // A long observation is kept whole, and a very long one says that it was cut.
+  const note = "The solution turned from clear to cloudy white and small bubbles formed on the metal", kept = model.placeRows(model.blank().table, [[note], ["x".repeat(400)]], 0, 0);
+  assert.equal(kept.table.rows[0][0], note); assert.equal(kept.cut, true); assert.equal(model.placeRows(model.blank().table, [[note]], 0, 0).cut, false);
   const placed = model.placeRows(model.blank().table, [["A", "B", "C", "D"], ["1", "2", "3", "4"]], -1, 0);
   assert.deepEqual(placed.table.head, ["A", "B", "C", "D"]); assert.deepEqual(placed.table.rows[0], ["1", "2", "3", "4"]); assert.equal(placed.cut, false);
   const big = model.placeRows(model.blank().table, Array.from({length: 60}, (x, i) => Array.from({length: 12}, () => String(i))), 0, 0);
@@ -153,6 +183,8 @@ test("lrb: the bridge follows the argument, says when reasoning has no evidence 
 
 test("lrb: subscripts and superscripts are typed, undone, and become real ones in the report", () => {
   assert.equal(model.shift("2", "sub"), "\u2082"); assert.equal(model.shift("2-", "sup"), "\u00B2\u207B"); assert.equal(model.shift("\u2082", "sub"), "2"); assert.equal(model.shift("\u2082", "sup"), "\u00B2");
+  // The 4 of a sulfate stays a subscript when its charge is typed after it, and the 10 of a power stays full size.
+  [["SO4", "sub", 1], ["SO\u20842-", "sup", 2], ["1.0 \u00D7 10-3", "sup", 2], ["3.0 \u00D7 105", "sup", 1], ["m\u2082", "sup", 1], ["SO\u2084\u00B2\u207B", "sup", 3], ["abc", "sub", 0]].forEach((x) => assert.equal(model.reach(x[0], x[1]), x[2], x[0]));
   assert.deepEqual(model.runs("H\u2082O m\u00B2"), [{text: "H", kind: ""}, {text: "2", kind: "sub"}, {text: "O m", kind: ""}, {text: "2", kind: "sup"}]);
 });
 
@@ -167,6 +199,10 @@ test("lrb: the copied report has headings, one table and the picture, every char
   const nasty = doc.html(doc.blocks(s, labels()), "en");
   assert.doesNotMatch(nasty, /<img src=x|<script|" onload=/);
   assert.match(doc.text(list), /Length \(cm\)\tPeriod \(s\)\n50\t1\.42\n100\t2\.01/);
+  // The table's own number is not doubled, and a control character pasted from slides cannot break the Word file.
+  const twice = report(); twice.table.caption = "Table 1. Period at each length"; twice.pics[0].caption = "Figura 2: Periodo"; twice.text.claim = "It\u0007 rose.\u000BIt fell.";
+  assert.deepEqual(doc.blocks(twice, labels()).filter((b) => b.type === "caption").map((b) => b.text), ["Table 1. Period at each length", "Figure 1. Periodo"]);
+  assert.doesNotMatch(Buffer.from(doc.docx(doc.blocks(twice, labels()), "en")).toString("utf8").split("<w:document")[1].split("</w:document>")[0], /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/);
   // Empty parts stay out of the report, and an untitled one still has a title.
   const bare = model.blank(); bare.text.claim = "It rose.";
   assert.deepEqual(doc.blocks(bare, labels()), [{type: "title", text: "Lab Report"}, {type: "heading", text: "Claim"}, {type: "text", text: "It rose."}]);
@@ -215,7 +251,8 @@ test("lrb: the report is kept in one place in this browser, a shared computer ke
   assert.equal(k.api.save({v: 1, pics: []}, false), "yes");
   assert.deepEqual([...k.device.keys()], [k.api.KEY]); assert.equal(k.tab.size, 0);
   assert.equal(k.api.load().shared, false);
-  k.api.save({v: 1, pics: []}, true);
+  // A tab on a shared computer saves without touching a report another tab keeps; ticking the box moves its own.
+  k.api.save({v: 1, pics: []}, true); assert.equal(k.device.size, 1); k.api.forget(false);
   assert.equal(k.device.size, 0, "the copy that others could open is gone"); assert.deepEqual([...k.tab.keys()], [k.api.KEY]); assert.equal(k.api.load().shared, true);
   k.api.erase(); assert.equal(k.device.size + k.tab.size, 0); assert.equal(k.api.load(), null);
 });
