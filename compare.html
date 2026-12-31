@@ -12,8 +12,10 @@ async function play(sha,slug,lang){
   const d=f.contentDocument,w=f.contentWindow,root=d.querySelector("[data-zsa-practice]"),pre=root.getAttribute("data-zsa-practice"),$=n=>d.getElementById(pre+"-"+n);
   for(let i=0;i<50&&!root.querySelector("fieldset[id$='-sure']");i++)await sleep(100);
   const st=d.createElement("style");await d.fonts.ready;
-  const seen=[];const snap=()=>{let h=root.outerHTML.split(sha).join("SHA").replace(/\?v=[\d.]+/g,"");
+  const seen=[];const snap=()=>{let h=root.outerHTML.split(sha).join("SHA").replace(/\?v=[\d.]+/g,"").replace(/version=[\d.]+/g,"");
     const boxes=[...root.querySelectorAll("*")].map(n=>{const b=n.getBoundingClientRect(),c=w.getComputedStyle(n);return [b.width.toFixed(1),b.height.toFixed(1),(b.top-root.getBoundingClientRect().top).toFixed(0),c.color,c.backgroundColor,c.fontSize].join()}).join(";");seen.push([hash(h),hash(boxes),h])};
+  const shape=()=>[...root.querySelectorAll("*")].map(n=>{const b=n.getBoundingClientRect();return b.width.toFixed(1)+","+b.height.toFixed(1)}).join();
+  for(let last="",calm=0,i=0;calm<6&&i<80;i++){await sleep(100);const now=shape();calm=now===last?calm+1:0;last=now}
   w.Math.random=rng(2026);const pick=rng(7);
   snap();root.querySelector('input[value="mixed"]').click();$("start").click();let n=0;
   while(!$("play").hidden&&n<200){
@@ -28,10 +30,10 @@ async function play(sha,slug,lang){
     const was=$("count").textContent;$("next").click();
     if($("count").textContent===was&&!$("play").hidden){// not accepted: try a plain number
       if($("value").getClientRects().length){$("value").value="1.0";$("check").click()}
-      if($("equation")&&$("equation").getClientRects().length){const lhs=(d.getElementById(pre+"-question").textContent.match(/for\s+(\S+)/)||[])[1];$("equation").value="1";$("check").click()}
+      if($("equation")&&$("equation").getClientRects().length){$("equation").value="1=1";$("check").click();const lhs=($("error").textContent.match(/(?:Get|Deja) (\S+)/)||[])[1];$("equation").value=lhs+" = 1";$("check").click()}
       $("next").click();if($("count").textContent===was&&!$("play").hidden){seen.push(["STUCK",$("error").textContent,""]);break}}
     n++}
-  for(const a of root.getAnimations({subtree:true}))a.finish();snap();const done=!$("results").hidden;const items=$("breakdown").children.length,notes=root.querySelectorAll(".zsa-practice-next").length;f.remove();return{seen,n,done,items,notes};
+  for(const a of root.getAnimations({subtree:true})){try{a.finish()}catch(e){a.cancel()}}snap();const done=!$("results").hidden;const items=$("breakdown").children.length,notes=root.querySelectorAll(".zsa-practice-next").length;f.remove();return{seen,n,done,items,notes};
 }
 (async()=>{let same=0,total=0;for(const slug of slugs)await Promise.all(["en","es"].map(async lang=>{total++;try{const[a,b]=await Promise.all([play(P.get("a"),slug,lang),play(P.get("b"),slug,lang)]);
   const diff=a.seen.findIndex((s,i)=>!b.seen[i]||s[0]!==b.seen[i][0]||s[1]!==b.seen[i][1]);const ok=diff<0&&a.seen.length===b.seen.length&&a.done&&b.done;if(ok)same++;
