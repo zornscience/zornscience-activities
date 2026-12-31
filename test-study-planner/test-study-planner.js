@@ -356,7 +356,7 @@
     var c = courses[plan.course], list = [];
     c.units.forEach(function (u) { if (plan.topics.some(function (x) { return topics[x.id].unit.id === u.id; })) list.push(u.n); });
     if (!list.length) return courseName(c);
-    var which = c.id === "qs" ? "" : list.length === c.units.length ? t("final exam") : list.length === 1 ? t("Unit {n}", {n: list[0]}) : t("Units {list}", {list: listOf(list)});
+    var which = c.id === "qs" ? "" : list.length === c.units.length ? AP_EXAM[c.id] && plan.test === M.fromIso(AP_EXAM[c.id]) ? t("AP® Exam") : t("final exam") : list.length === 1 ? t("Unit {n}", {n: list[0]}) : t("Units {list}", {list: listOf(list)});
     return courseName(c) + (which ? ": " + which : "");
   }
   // One sentence that says how the plan looks, and a mood for its color.
@@ -366,6 +366,7 @@
     if (plan.test < now) return [t("This test is done. Nice work getting through it."), "good"];
     if (out.last === null || out.last < now) return [t("Add some time to see your plan."), "off"];
     if (out.missing.length) {
+      if (!plan.topics.some(function (x) { return x.shaky; })) return [plural(out.covered, "1 of {total} topics fits. Mark the shaky ones and they go first.", "{n} of {total} topics fit. Mark the shaky ones and they go first.", {total: plan.topics.length}), "tight"];
       return [plural(out.covered, "1 of {total} topics fits. Your shaky ones go first.", "{n} of {total} topics fit. Your shaky ones go first.", {total: plan.topics.length}), "tight"];
     }
     var left = plan.test - now;
@@ -689,25 +690,40 @@
   $("next").addEventListener("click", function () { choose(dayShown + 1); if ($("next").disabled) $("daytitle").focus(); speak($("daytitle").textContent); });
 
   // ---------- Under the stage ----------
+  function topicTile(plan, x, list) {
+    var s = M.strength(plan, x.id), li = node("li", ""), b = button("zsa-tsp-topictile", undefined, function () {
+      traced = x.id; renderGrid(); speak($("pathnote").textContent);
+      $("stage").scrollIntoView({block: "nearest"});
+    }), lights = node("span", "zsa-tsp-lights");
+    b.setAttribute("data-c", colorOf(x.id));
+    if (s.good >= 3) b.classList.add("zsa-tsp-topictile--strong");
+    for (var i = 0; i < 3; i++) lights.appendChild(node("span", i < s.good ? "zsa-tsp-light zsa-tsp-light--on" : "zsa-tsp-light"));
+    lights.setAttribute("aria-hidden", "true");
+    b.append(node("span", "zsa-tsp-topicname", title(topics[x.id])), lights);
+    var due = dayOf(now) && dayOf(now).items.some(function (i) { return i.id === x.id && !i.done; });
+    var next = due ? now : result.visits[x.id].find(function (d) { return d > now; });
+    var says = result.missing.indexOf(x.id) >= 0 ? t("Does not fit yet") : s.missed && next !== undefined ? next === now ? t("Back today") : next === now + 1 ? t("Back tomorrow") : t("Back {date}", {date: monthDay(next)}) : s.good >= 3 ? t("Strong") : "";
+    if (says) b.appendChild(node("span", "zsa-tsp-topicsays", says));
+    b.appendChild(node("span", "zsa-sr-only", ". " + t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
+    li.appendChild(b); list.appendChild(li);
+    return s.good >= 3;
+  }
+  // Your topics, one fold for each unit. A long list starts folded, except the unit studied today.
+  var folds = {};
   function renderBelow() {
-    var plan = current(), box = $("tiles"), strong = 0;
+    var plan = current(), box = $("tiles"), strong = 0, today = dayOf(now);
     clear(box);
-    plan.topics.forEach(function (x) {
-      var s = M.strength(plan, x.id), li = node("li", ""), b = button("zsa-tsp-topictile", undefined, function () {
-        traced = x.id; renderGrid(); speak($("pathnote").textContent);
-        $("stage").scrollIntoView({block: "nearest"});
-      }), lights = node("span", "zsa-tsp-lights");
-      b.setAttribute("data-c", colorOf(x.id));
-      if (s.good >= 3) { strong++; b.classList.add("zsa-tsp-topictile--strong"); }
-      for (var i = 0; i < 3; i++) lights.appendChild(node("span", i < s.good ? "zsa-tsp-light zsa-tsp-light--on" : "zsa-tsp-light"));
-      lights.setAttribute("aria-hidden", "true");
-      b.append(node("span", "zsa-tsp-topicname", title(topics[x.id])), lights);
-      var due = dayOf(now) && dayOf(now).items.some(function (i) { return i.id === x.id && !i.done; });
-      var next = due ? now : result.visits[x.id].find(function (d) { return d > now; });
-      var says = result.missing.indexOf(x.id) >= 0 ? t("Does not fit yet") : s.missed && next !== undefined ? next === now ? t("Back today") : next === now + 1 ? t("Back tomorrow") : t("Back {date}", {date: monthDay(next)}) : s.good >= 3 ? t("Strong") : "";
-      if (says) b.appendChild(node("span", "zsa-tsp-topicsays", says));
-      b.appendChild(node("span", "zsa-sr-only", ". " + t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
-      li.appendChild(b); box.appendChild(li);
+    courses[plan.course].units.forEach(function (u) {
+      var mine = plan.topics.filter(function (x) { return topics[x.id].unit.id === u.id; }), good = 0;
+      if (!mine.length) return;
+      var fold = document.createElement("details"), sum = node("summary"), list = node("ul", "zsa-tsp-tiles");
+      mine.forEach(function (x) { if (topicTile(plan, x, list)) good++; });
+      strong += good;
+      sum.append(node("span", "", unitLabel({unit: u, course: courses[plan.course]}) + ": " + title(u)), node("span", "zsa-tsp-unitcount", t("{n} of {total}", {n: good, total: mine.length})));
+      fold.append(sum, list);
+      fold.open = folds[u.id] !== undefined ? folds[u.id] : plan.topics.length <= 24 || !!(today && today.items.some(function (i) { return topics[i.id] && topics[i.id].unit.id === u.id; }));
+      sum.addEventListener("click", function () { folds[u.id] = !fold.open; });
+      box.appendChild(fold);
     });
     $("count").textContent = t("{n} of {total} strong", {n: strong, total: plan.topics.length});
     if (!$("help").hidden) renderHelp();
