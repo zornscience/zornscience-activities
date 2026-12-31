@@ -520,7 +520,7 @@
     }
     var ahead = days.filter(function (x) { return x > Math.max(now - 1, dayShown); });
     // In Set up, where no list is open, the line also says what the chosen day holds.
-    var on = mode === "setup" && dayOf(dayShown), names = on ? on.items.map(function (i) { return session(i).title; }) : [];
+    var on = mode === "setup" && dayOf(dayShown), names = on && !(on.items.length === 1 && on.items[0].id === id) ? on.items.map(function (i) { return session(i).title; }) : [];
     if (names.length > 5) names = names.slice(0, 4).concat(t("{n} more", {n: names.length - 4}));
     text.textContent = (names.length ? capital(shortDate(dayShown)) + ": " + listOf(names) + ". " : "") + (ahead.length ? t("{topic} comes back {dates}.", {topic: title(topics[id]), dates: listOf(ahead.slice(0, 5).map(monthDay))})
       : days.length ? t("{topic}: last visit {date}.", {topic: title(topics[id]), date: monthDay(days[days.length - 1])}) : t("{topic} does not fit yet.", {topic: title(topics[id])}));
