@@ -101,7 +101,7 @@ for (const id of ["copper", "drink"]) {
     await open(page, "?mode=color");
     if (id === "drink") { await page.locator("#zsa-pm-photo-drink").click(); await ready(page); }
     for (const v of T[id].vials.slice(2)) await tap(page, SIZE[id], [v.x + 8, v.y]);
-    await expect(page.locator("#zsa-pm-say")).toHaveText("All marked. Compare your number with the answer.");
+    await expect(page.locator("#zsa-pm-say")).toHaveText("All marked. Compare with the answer.");
     const x = Number(await big(page).textContent());
     expect(Math.abs(x - T[id].unknown) / T[id].unknown).toBeLessThan(0.06);
     await expect(page.locator(".zsa-pm-estimate")).toHaveText("An estimate from a photo, not an absorbance reading.");
@@ -221,6 +221,7 @@ test("in the student's own photo, color mode asks for each kind and each concent
   }, "photos/copper.webp").then(s => Buffer.from(s, "base64")));
   await expect(page.locator("#zsa-pm-photo-own-color")).toHaveAttribute("aria-pressed", "true"); await ready(page);
   await expect(page.locator("#zsa-pm-say")).toHaveText("Tap the blank, the container with plain water.");
+  expect(await page.locator("#zsa-pm-side .zsa-pm-chart").evaluate(el => el.outerHTML)).not.toContain("NaN");
   await tap(page, SIZE.copper, [T.copper.vials[0].x + 8, 480]);
   for (const v of T.copper.vials.slice(1, 6)) {
     await tap(page, SIZE.copper, [v.x + 8, 480]);

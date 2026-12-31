@@ -667,7 +667,7 @@
     if (n === 0) return tr("Tap the blank, the container with plain water.");
     var open_ = D.solutions.filter(function (s) { return s.kind === "known" && !(s.conc > 0); })[0];
     if (open_) return tr("Type the concentration of this known solution.");
-    if (n === 3) return D.sample ? tr("All marked. Compare your number with the answer.") : tr("All marked. Read the photo check, then copy your data.");
+    if (n === 3) return D.sample ? tr("All marked. Compare with the answer.") : tr("All marked. Read the photo check, then copy your data.");
     if (n === 1) return tr("Tap the next known solution.");
     return D.solutions.some(function (s) { return s.kind === "unknown"; }) ? tr("Add more known solutions for a better line.") : tr("Tap more known solutions, then the unknown.");
   }
@@ -911,7 +911,7 @@
   function calChart(c) {
     var W = 340, H = 216, L = 48, R = 12, T = 12, B = 44, pw = W - L - R, ph = H - T - B;
     var fig = svg("svg", {viewBox: "0 0 " + W + " " + H, "class": "zsa-pm-chart", role: "img"});
-    var concs = D.solutions.map(function (s) { return s.conc || 0; }), top = Math.max.apply(null, concs.concat(c.unknowns.map(function (u) { return c.state === "ready" ? Math.min(u.conc, c.max * 1.6) : 0; }))) || 1;
+    var concs = D.solutions.map(function (s) { return s.conc || 0; }), top = Math.max.apply(null, concs.concat(c.unknowns.map(function (u) { return c.state === "ready" ? Math.min(u.conc, c.max * 1.6) : 0; }), [0])) || 1;
     var ys = c.points.map(function (p) { return p.strength; }), high = Math.max.apply(null, ys.concat([0.1])) * 1.12;
     top *= 1.08;
     function X(v) { return L + v / top * pw; }
