@@ -89,7 +89,7 @@ body:has(.zsa-pg) {background:#eef2f5;}
   .zsa-pg-trackcard .zsa-pg-label {display:none;}
   .zsa-pg-track {height:170px;}
   .zsa-pg-panel {padding:8px 12px 10px;}
-  .zsa-pg-readouts {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2px 14px;flex-basis:100%;}
+  .zsa-pg-readouts {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:2px 12px;flex-basis:100%;}
   .zsa-pg-readouts > div {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 6px;}
   .zsa-pg-readouts dd {font-size:17px;}
   .zsa-pg-playback {flex-basis:100%;}
