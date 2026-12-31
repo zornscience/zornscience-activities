@@ -1,6 +1,6 @@
 # Feed the Yeast: Fermentation and Energy
 
-Version: 1.1.2
+Version: 1.1.3
 
 On phones Watch them rise keeps the dough and balloon with the observation and replay button. In landscape the observation sits beside the drawing. The prediction prompt sits above the choices until a prediction is made.
 
