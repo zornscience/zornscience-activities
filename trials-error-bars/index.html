@@ -98,6 +98,17 @@
 <button class="zsa-teb-view" id="zsa-teb-view-straighten" type="button" aria-pressed="false">Straighten a curve</button>
 </div>
 <div id="zsa-teb-need" class="zsa-teb-need" hidden><p id="zsa-teb-need-text"></p><button class="zsa-btn zsa-teb-light" id="zsa-teb-need-go" type="button" data-example="pendulum" aria-pressed="false">Try the pendulum</button></div>
+<div id="zsa-teb-straighten" hidden>
+<div id="zsa-teb-gallery-box">
+<h3 id="zsa-teb-stage-title">Which one looks straight?</h3>
+<div id="zsa-teb-gallery" class="zsa-teb-gallery" role="group" aria-labelledby="zsa-teb-stage-title"></div>
+<details class="zsa-teb-own"><summary>Choose your own axes</summary>
+<div class="zsa-teb-ownrow">
+<label for="zsa-teb-pick-y">y-axis<select id="zsa-teb-pick-y"><option value="same">y</option><option value="sq">y²</option><option value="sqrt">√y</option><option value="inv">1/y</option><option value="ln">ln y</option></select></label>
+<label for="zsa-teb-pick-x">x-axis<select id="zsa-teb-pick-x"><option value="same">x</option><option value="sq">x²</option><option value="sqrt">√x</option><option value="inv">1/x</option><option value="inv2">1/x²</option><option value="ln">ln x</option></select></label>
+</div></details>
+</div>
+</div>
 <div id="zsa-teb-chart" class="zsa-teb-chart"></div>
 <div class="zsa-teb-under">
 <div id="zsa-teb-averages">
@@ -114,18 +125,7 @@
 <label id="zsa-teb-line-box" hidden><input type="checkbox" id="zsa-teb-line" checked>Best fit</label>
 </div>
 </div>
-<div id="zsa-teb-straighten" hidden>
-<div id="zsa-teb-gallery-box">
-<h3 id="zsa-teb-stage-title"></h3>
-<div id="zsa-teb-gallery" class="zsa-teb-gallery" role="group" aria-labelledby="zsa-teb-stage-title"></div>
-<details class="zsa-teb-own"><summary>Choose your own axes</summary>
-<div class="zsa-teb-ownrow">
-<label for="zsa-teb-pick-y">y-axis<select id="zsa-teb-pick-y"><option value="same">y</option><option value="sq">y²</option><option value="sqrt">√y</option><option value="inv">1/y</option><option value="ln">ln y</option></select></label>
-<label for="zsa-teb-pick-x">x-axis<select id="zsa-teb-pick-x"><option value="same">x</option><option value="sq">x²</option><option value="sqrt">√x</option><option value="inv">1/x</option><option value="inv2">1/x²</option><option value="ln">ln x</option></select></label>
-</div></details>
-<div class="zsa-teb-hero"><span>Slope</span><strong id="zsa-teb-slope"></strong><span id="zsa-teb-slope-unit"></span></div>
-</div>
-</div>
+<div class="zsa-teb-hero" id="zsa-teb-slope-box" hidden><span>Slope</span><strong id="zsa-teb-slope"></strong><span id="zsa-teb-slope-unit"></span></div>
 </section>
 </div>
 

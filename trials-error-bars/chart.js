@@ -70,7 +70,7 @@
       g.tilt = tilt;
     } else {
       var xs = marks.map(function (m) { return m.x; });
-      xa = M.axis(xs.length ? Math.min.apply(null, xs) : 0, xs.length ? Math.max.apply(null, xs) : 10, Math.max(3, Math.min(8, Math.round(width / 90))), spec.zeroX);
+      xa = M.axis(xs.length ? Math.min.apply(null, xs) : 0, xs.length ? Math.max.apply(null, xs) : 10, Math.max(3, Math.min(8, Math.round(width / (small ? 64 : 90)))), spec.zeroX);
     }
     g.xLabel = wrap(spec.xLabel, width + (small ? 20 : 0), small ? 13 : 15, 2);
     bottom += (g.xLabel.length > 1 ? 17 : 0) + (g.note ? 16 : 0);

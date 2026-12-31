@@ -322,7 +322,7 @@
   }
   function drawSlope() {
     var ok = ready(), fit = ok ? M.fit(spec.made.points) : null, yl = changed(state.y, name("y")), xl = changed(state.x, name("x")), yu = unitOf("y", state.y), xu = unitOf("x", state.x);
-    $("need").hidden = ok; $("gallery-box").hidden = !ok; $("slope-card").hidden = !ok; $("chart").hidden = state.view === "straighten" && !ok;
+    $("need").hidden = ok; $("gallery-box").hidden = !ok; $("slope-box").hidden = !ok; $("slope-card").hidden = !ok; $("chart").hidden = state.view === "straighten" && !ok;
     if (!ok) { $("need-text").textContent = now.numeric ? t("Straightening needs at least 3 different x values.") : t("Straightening needs a number for x in every row."); return; }
     $("pick-y").value = state.y; $("pick-x").value = state.x;
     var notes = [], hot = /°\s*[CF]|^[CF]$|celsius|fahrenheit/i;
@@ -423,7 +423,7 @@
     root.classList.toggle("zsa-teb--straight", straight);
     placeTable(straight);
     $("view-averages").setAttribute("aria-pressed", String(!straight)); $("view-straighten").setAttribute("aria-pressed", String(straight));
-    $("averages").hidden = straight; $("details").hidden = straight; $("straighten").hidden = !straight;
+    $("averages").hidden = straight; $("details").hidden = straight; $("straighten").hidden = !straight; if (!straight) { $("slope-box").hidden = true; $("need").hidden = true; }
     $("shape-box").hidden = straight || !now.numeric; $("shape").checked = state.shape === "bars";
     $("zero-box").hidden = straight ? !ready() : asBars(); $("line-box").hidden = !straight || !ready(); $("trials-box").hidden = straight && !ready();
     spec = straight && !ready() ? {kind: "points", title: "", xLabel: "", yLabel: "", marks: [], key: []} : makeSpec();
@@ -431,7 +431,6 @@
     // Only a change of view, axes or error bars slides; typing redraws at once.
     var key = [state.view, state.y, state.x, state.bars].join();
     drawChart(animate && key !== shownKey); shownKey = key;
-    $("stage-title").textContent = straight ? t("Which one looks straight?") : "";
     $("title").placeholder = autoTitle();
     $("caption").textContent = caption();
     ["png", "copy", "table", "csv", "copy-caption"].forEach(function (id) { $(id).disabled = !spec.marks.length; });

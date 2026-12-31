@@ -39,10 +39,14 @@ body:has(.zsa-teb) {background:#eaf0f9;}
 /* Straightening: the graph and the mini graphs share the stage, and the table waits below the slope. */
 @media (min-width:1000px) {
   .zsa-teb--straight .zsa-teb-work {grid-template-columns:minmax(0,1fr);}
-  .zsa-teb--straight .zsa-teb-stage {display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:24px;}
+  .zsa-teb--straight .zsa-teb-stage {display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); grid-template-rows:auto 1fr auto; column-gap:24px;}
   .zsa-teb--straight .zsa-teb-stage>* {grid-column:1;}
-  .zsa-teb--straight .zsa-teb-stage>.zsa-teb-need {grid-column:1 / -1;}
-  .zsa-teb--straight #zsa-teb-straighten {grid-column:2; grid-row:1 / 5; margin:0; padding:6px 0 0; border:0;}
+  .zsa-teb--straight .zsa-teb-stage>.zsa-teb-need {grid-column:1 / -1; grid-row:2;}
+  .zsa-teb--straight .zsa-teb-switch {grid-row:1;}
+  .zsa-teb--straight .zsa-teb-chart {grid-row:2;}
+  .zsa-teb--straight .zsa-teb-under {grid-row:3;}
+  .zsa-teb--straight #zsa-teb-straighten {grid-column:2; grid-row:1 / 3; margin:0; padding:6px 0 0;}
+  .zsa-teb--straight .zsa-teb-hero {grid-column:2; grid-row:3; align-self:end; margin:0;}
   .zsa-teb--straight .zsa-teb-data {margin-top:16px;}
   .zsa-teb--straight .zsa-teb-fields {grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 92px;}
   .zsa-teb--straight .zsa-teb-rows {grid-template-columns:repeat(auto-fill,minmax(400px,1fr)); column-gap:24px;}
@@ -104,7 +108,7 @@ body:has(.zsa-teb) {background:#eaf0f9;}
 .zsa-teb .zsa-teb-stage .zsa-teb-light {background:#ffffff; border-color:#ffffff;}
 
 /* The mini graphs */
-#zsa-teb-straighten {margin-top:12px; padding-top:14px; border-top:1px solid #ffffff2e;}
+#zsa-teb-straighten {margin-top:14px;}
 .zsa-teb .zsa-teb-stage h3 {color:#ffffff;}
 .zsa-teb-gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px;}
 @media (min-width:600px) and (max-width:999px) {.zsa-teb-gallery {grid-template-columns:repeat(auto-fit,minmax(118px,1fr));}}
@@ -186,7 +190,8 @@ body:has(.zsa-teb) {background:#eaf0f9;}
   .zsa-teb-seg label {flex:1;}
   #zsa-teb-averages, .zsa-teb-seg {width:100%;}
   .zsa-teb-table th, .zsa-teb-table td {padding:8px 5px; font-size:15px;}
-  .zsa-teb-table tbody th {max-width:104px;}
+  .zsa-teb-table tbody th {max-width:96px;}
+  .zsa-teb-table thead th {white-space:normal; vertical-align:bottom;}
   .zsa-teb-table .zsa-teb-dot {margin-right:5px;}
   #zsa-teb-table-card .zsa-teb-scroll th:last-child, #zsa-teb-table-card .zsa-teb-scroll td:last-child {white-space:normal; min-width:58px;}
 }
