@@ -702,7 +702,8 @@
       for (var i = 0; i < 3; i++) lights.appendChild(node("span", i < s.good ? "zsa-tsp-light zsa-tsp-light--on" : "zsa-tsp-light"));
       lights.setAttribute("aria-hidden", "true");
       b.append(node("span", "zsa-tsp-topicname", title(topics[x.id])), lights);
-      var next = result.visits[x.id].find(function (d) { return d >= now; });
+      var due = dayOf(now) && dayOf(now).items.some(function (i) { return i.id === x.id && !i.done; });
+      var next = due ? now : result.visits[x.id].find(function (d) { return d > now; });
       var says = result.missing.indexOf(x.id) >= 0 ? t("Does not fit yet") : s.missed && next !== undefined ? next === now ? t("Back today") : next === now + 1 ? t("Back tomorrow") : t("Back {date}", {date: monthDay(next)}) : s.good >= 3 ? t("Strong") : "";
       if (says) b.appendChild(node("span", "zsa-tsp-topicsays", says));
       b.appendChild(node("span", "zsa-sr-only", ". " + t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
