@@ -1,6 +1,6 @@
 # Elevator Scale Lab
 
-Version: 1.0.0
+Version: 1.1.0
 
 Physics virtual lab for Unit 2 (Forces and Newton's Laws): Newton's Second Law, Net Force, Free-Body Diagrams and Mass and Weight, also listed under Physics 1 Topic 2.6 (Gravitational Force), whose Apparent Weight section uses the same elevator. A rider of mass 50.0 kg stands on a bathroom scale in an elevator. Students choose a ride with two independent choices (the direction the elevator moves; whether it speeds up, keeps a steady speed or slows down), predict whether the scale reads more than, the same as or less than at rest, then ride. Each ride shows the signed velocity and acceleration, the two forces on the rider and the scale reading in newtons. Two rides at a time are pinned to a comparison table, first with the same direction and different accelerations, then with opposite directions and the same acceleration, and students pick which quantity explains the change. A transfer case reverses the direction of the first comparison's ride.
 

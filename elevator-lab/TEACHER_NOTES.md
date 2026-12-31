@@ -1,6 +1,6 @@
 # Elevator Scale Lab: teacher notes
 
-Version: 1.0.0
+Version: 1.1.0
 
 Open the lab at `https://activities.zornscience.org/elevator-lab/` (add `?lang=es` for Spanish). There are no runs or seeds: every student sees the same six rides. Nothing is saved, so students copy their data into a worksheet before they close the page.
 

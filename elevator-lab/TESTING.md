@@ -1,6 +1,6 @@
 # Elevator Scale Lab: testing
 
-Version: 1.0.0
+Version: 1.1.0
 
 Run from the repository root: `node --test tests/unit/elevator-lab.test.js` and `npx playwright test tests/e2e/elevator-lab.spec.js`.
 
