@@ -1,0 +1,33 @@
+# Ribosome at work
+The model shows a ribosome during translation. AUG codes for Met, GCU for Ala, UGG for Trp, and GAA for Glu. UAA and UGA are stop codons.
+@fig b6-ribo | Model of translation. The mRNA reads, from 5 prime to 3 prime, A U G, G C U, U G G, G A A, U A A. A ribosome covers the second and third codons. A tRNA on the second codon holds a chain of two amino acids, Met and Ala, and its anticodon is shown as three question marks. A tRNA on the third codon has the anticodon A C C and holds the amino acid Trp.
+Figure 1. Model of translation. The circles are amino acids.
+--- A
+<b>Identify</b> the three bases of the anticodon marked "???" in the order in which they pair with the codon from left to right.
++1 know | For CGA
+~y CGA
+~n CGT
+~w Close. A tRNA is made of RNA, which has no T. The base that pairs with U is A.
+= The codon is GCU, so the anticodon bases are C, G, and A.
+--- B
+<b>Explain</b> how tRNA molecules make sure that the amino acids are added in the correct order.
++1 why | For explaining that each tRNA carries a specific amino acid, and its anticodon pairs only with the matching codon on the mRNA
+~y Each tRNA carries one kind of amino acid, and its anticodon only pairs with the matching codon. So the codons set the order.
+~n The tRNA brings amino acids to the ribosome.
+~w That is its job, but not how the order is set. Add the match between the anticodon and the codon.
+= Each tRNA carries one kind of amino acid. Its anticodon pairs with the matching codon, so the order of the codons on the mRNA sets the order of the amino acids.
+--- C
+A mutation in the DNA changes the third codon from UGG to UGA. <b>Use the model</b> to determine the amino acids in the polypeptide that will be made.
++1 data | For Met and Ala only, because UGA is a stop codon
+~y Just Met and Ala, because UGA is a stop codon
+~n Met, Ala, and Glu, because the third codon is skipped
+~w The ribosome does not skip a stop codon. Translation ends there, so Glu is never added.
+= UGA is a stop codon, so translation ends there. The polypeptide has only two amino acids: Met and Ala.
+--- D
+A different mutation changes the second codon from GCU to GCC. <b>Explain</b> how this mutation could have no effect on the protein.
++1 why | For explaining that more than one codon can code for the same amino acid (redundancy), so GCC can also code for Ala
+~y Different codons can code for the same amino acid. If GCC also codes for Ala, the protein is the same.
+~n Only one base changed, which is too small to matter.
+~w One base can matter a lot, as in part C. Say that GCC can code for the same amino acid, Ala.
+= The genetic code is redundant, so several codons can code for the same amino acid. GCC also codes for Ala, so the amino acid sequence does not change.
+! The polypeptide is made on the ribosome from the mRNA. The mRNA itself does not turn into protein.

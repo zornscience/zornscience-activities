@@ -1,0 +1,37 @@
+# Dos medicamentos contra el cáncer
+Un grupo de investigación cultivó células de cáncer sin medicamento, con el medicamento X o con el medicamento Y durante 24 horas. Luego midió la cantidad de ADN de cada célula. Una célula en G_{1} tiene 1 unidad de ADN. La tabla muestra el porcentaje de células con cada cantidad de ADN.
+@table
+Tratamiento ;; 1 unidad de ADN (%) ;; Entre 1 y 2 unidades (%) ;; 2 unidades de ADN (%)
+Sin medicamento ;; 60 ;; 25 ;; 15
+Medicamento X ;; 12 ;; 8 ;; 80
+Medicamento Y ;; 90 ;; 5 ;; 5
+@end
+--- A
+<b>Identifica</b> la fase del ciclo celular de una célula que tiene entre 1 y 2 unidades de ADN.
++1 know | Por la fase S
+~y La fase S, porque el ADN está copiado solo en parte
+~n La interfase, porque el ADN se está copiando
+~w La interfase tiene tres fases: G_{1}, S y G_{2}. El ADN se copia en la fase S, así que nombra esa.
+= La célula está en la fase S, porque su ADN está copiado en parte.
+--- B
+<b>Describe</b> el efecto del medicamento X en el porcentaje de células con 2 unidades de ADN.
++1 data | Por decir que el medicamento X aumenta el porcentaje (de 15% a 80%)
+~y El medicamento X sube el porcentaje de estas células de 15% a 80%.
+~n Con el medicamento X, 80% de las células tiene 2 unidades de ADN.
+~w Un efecto es una comparación. Di que el porcentaje sube desde 15% sin medicamento.
+= El medicamento X aumenta el porcentaje de células con 2 unidades de ADN de 15% a 80%.
+--- C
+Una investigadora afirma que el medicamento Y detiene el ciclo celular antes de la fase S. <b>Usa los datos para apoyar</b> la afirmación.
++1 data | Por usar los datos para mostrar que la mayoría de las células tiene 1 unidad de ADN (90% en comparación con 60%), y pocas células están copiando o ya copiaron su ADN (5% y 5%)
+~y Con el medicamento Y, 90% de las células todavía tiene 1 unidad de ADN, pero sin medicamento solo 60%. Solo 5% está copiando su ADN.
+~n El medicamento Y detiene las células, así que no pueden llegar a la fase S ni copiar su ADN.
+~w Esto repite la afirmación. Usa números de la tabla: 90% contra 60%, y 5% en la fase S.
+= Con el medicamento Y, 90% de las células tiene 1 unidad de ADN, en comparación con 60% sin medicamento. Solo 5% está copiando su ADN y solo 5% ya terminó, así que la mayoría de las células se detiene en G_{1}.
+--- D
+<b>Explica</b> cómo un medicamento que impide que se formen las fibras del huso podría causar los resultados del medicamento X.
++1 why | Por explicar que el ADN se copia, pero sin fibras del huso las cromátidas hermanas no se pueden separar, así que la célula se detiene en la mitosis (en el punto de control M) con 2 unidades de ADN
+~y El ADN se copia, pero sin fibras del huso las cromátidas hermanas no se pueden separar. La célula se queda en la mitosis con 2 unidades de ADN.
+~n Sin fibras del huso la célula no puede copiar su ADN.
+~w Las fibras del huso no copian el ADN. Separan las cromátidas hermanas, después de que el ADN ya se copió.
+= Las células copian su ADN y entran a la mitosis. Sin fibras del huso, los cromosomas no se pueden alinear y las cromátidas hermanas no se pueden separar. Las células se detienen en el punto de control M, así que todavía tienen 2 unidades de ADN.
+! Las células en G_{2} y las células al inicio de la mitosis tienen 2 unidades de ADN. Esta medición no las puede distinguir.

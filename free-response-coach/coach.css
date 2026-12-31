@@ -1,0 +1,353 @@
+/* Free-Response Coach. Classes are zsa-frc-; the parts of a figure (figs.js) are f-. Load after zsa-base.css and
+   zsa-lab-a11y.css. The two sample answers are sheets of paper on the dark stage; picking one stamps +1 or 0 on them.
+   Right and wrong always show as a word, a number or an icon as well as a color. */
+.zsa-frc {--zsa-max-width:1200px; --fr-ink:#1b1747; --fr-violet:#5b21d6; --fr-line:#dcd8f2; --fr-green:#166534; --fr-gold:#92400e; --fr-soft:#475569;
+  background:#f3f2fb; color:#1e293b; font-size:17px; padding-top:16px;}
+body:has(.zsa-frc) {background:#f3f2fb;}
+.zsa-frc [hidden] {display:none!important;}
+.zsa-frc h2 {font-size:clamp(22px,2.2vw,28px); font-weight:750; line-height:1.2; margin:0; letter-spacing:-.02em; color:var(--fr-ink);}
+.zsa-frc h3 {font-size:19px; font-weight:700; line-height:1.3; margin:0; color:var(--fr-ink);}
+.zsa-frc p {margin:0;}
+.zsa-frc [data-zsa-header] {margin-bottom:10px!important;}
+.zsa-frc [data-zsa-header-row] {padding-bottom:12px!important;}
+.zsa-frc--open .zsa-frc-tagline {display:none;}
+.zsa-frc .zsa-frc-tagline {margin:0 0 14px; font-size:18px; color:var(--fr-soft);}
+.zsa-frc-icon {width:20px; height:20px; flex:0 0 20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+.zsa-frc .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 18px; font-size:16px; font-weight:650; line-height:1.25; border-radius:999px; border-color:#b9b3dc; color:var(--fr-ink);}
+.zsa-frc .zsa-btn--primary {background:var(--fr-violet); border-color:var(--fr-violet); color:white; box-shadow:0 4px 0 #3b0f9c;}
+.zsa-frc .zsa-btn--primary:hover:not(:disabled) {background:#4c1bb8;}
+.zsa-frc .zsa-btn--primary:active:not(:disabled) {transform:translateY(3px); box-shadow:0 1px 0 #3b0f9c;}
+.zsa-frc .zsa-btn:disabled {color:#64748b; border-color:#d5d3e6; background:#f1f0f8;}
+.zsa-frc .zsa-frc-big {min-height:56px; padding:12px 26px; font-size:18px;}
+.zsa-frc-row {display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center;}
+.zsa-frc .zsa-frc-small {font-size:15px; line-height:1.5; color:var(--fr-soft);}
+.zsa-frc .zsa-frc-eyebrow {font-size:14px; font-weight:700; line-height:1.3; color:var(--fr-violet);}
+.zsa-frc-pill {display:inline-flex; align-items:center; min-height:26px; padding:2px 11px; border-radius:99px; background:#eceaf6; color:#3f3a6b; font-size:14px; font-weight:650; line-height:1.3; white-space:nowrap;}
+.zsa-frc-pill--done {background:#d1fae5; color:#064e3b;}
+.zsa-frc-pill--now {background:#fef3c7; color:#78350f;}
+
+/* Course switch and the Type or Paper switch */
+.zsa-frc-switch {display:inline-flex; flex-wrap:wrap; gap:4px; padding:4px; border-radius:26px; background:#dedaf5; max-width:100%;}
+.zsa-frc-tab {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 20px; border:0; border-radius:999px; background:transparent; color:var(--fr-ink); font-size:16px; font-weight:700; line-height:1.2;}
+.zsa-frc-tab:hover:not([aria-pressed="true"]) {background:#ffffff90;}
+.zsa-frc-tab[aria-pressed="true"] {background:var(--fr-ink); color:white; box-shadow:0 3px 10px #1b174755;}
+
+/* The dark stage */
+.zsa-frc-stage {position:relative; min-width:0; display:grid; gap:14px; align-content:start; padding:22px; border-radius:24px; color:white; overflow:hidden; background-color:#0d0b2b;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffffff90 50%,transparent),radial-gradient(1.5px 1.5px at 91% 71%,#ffffff70 50%,transparent),radial-gradient(2px 2px at 67% 8%,#ffffff80 50%,transparent),
+    radial-gradient(1.5px 1.5px at 38% 94%,#ffffff70 50%,transparent),radial-gradient(2px 2px at 97% 24%,#ffffff70 50%,transparent),radial-gradient(ellipse at 40% 10%,#3a2a8c 0,#1c1650 48%,#0d0b2b 100%); box-shadow:0 14px 34px #1b174740;}
+.zsa-frc-stage h2, .zsa-frc-stage h3 {color:white;}
+.zsa-frc-stagehead {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px;}
+.zsa-frc .zsa-frc-lead {font-size:17px; font-weight:550; line-height:1.45; color:#dcd9f7;}
+.zsa-frc .zsa-frc-prompt {font-size:clamp(19px,2vw,24px); font-weight:700; line-height:1.35; max-width:34em;}
+.zsa-frc .zsa-frc-streak {display:inline-flex; align-items:center; gap:6px; padding:4px 14px; border-radius:99px; background:#fef3c7; color:#78350f; font-size:16px; font-weight:750;}
+.zsa-frc-streak .zsa-frc-icon {fill:#fbbf24; stroke:#b45309; stroke-width:1.6;}
+.zsa-frc-tag {padding:4px 14px; border-radius:99px; background:#ffffff1f; border:1px solid #ffffff40; font-size:15px; font-weight:650; line-height:1.4;}
+.zsa-frc .zsa-frc-go {background:#fbbf24; border-color:#fbbf24; color:#1b1747; box-shadow:0 4px 0 #b45309;}
+.zsa-frc .zsa-frc-go:hover:not(:disabled) {background:#fcd34d;}
+.zsa-frc .zsa-frc-go:active:not(:disabled) {transform:translateY(3px); box-shadow:0 1px 0 #b45309;}
+.zsa-frc .zsa-frc-ghost {background:#ffffff1c; border-color:#ffffff60; color:white;}
+.zsa-frc .zsa-frc-ghost:hover:not(:disabled) {background:#ffffff38;}
+
+/* Two answers on paper */
+.zsa-frc-duel {display:grid; gap:16px; grid-template-columns:minmax(0,1fr);}
+@media (min-width:700px) {.zsa-frc-duel {grid-template-columns:repeat(2,minmax(0,1fr));}}
+.zsa-frc-paper {position:relative; display:flex; flex-direction:column; justify-content:flex-start; gap:8px; min-width:0; min-height:132px; padding:14px 16px 16px 40px; border:0; border-radius:6px 18px 18px 6px; color:#1e293b; text-align:left; font-size:17px; line-height:1.5;
+  background:linear-gradient(90deg,transparent 28px,#fda4af 28px,#fda4af 29.5px,transparent 29.5px),#fffdf5; box-shadow:0 8px 0 -3px #d9d3bd,0 14px 24px #0008;}
+button.zsa-frc-paper {transition:transform .15s;}
+button.zsa-frc-paper:hover {transform:translateY(-4px) rotate(-.4deg); background:linear-gradient(90deg,transparent 28px,#fda4af 28px,#fda4af 29.5px,transparent 29.5px),#ffffff;}
+button.zsa-frc-paper:active {transform:translateY(1px);}
+.zsa-frc-letter {font-size:14px; font-weight:750; line-height:1.3; color:#5b5677;}
+.zsa-frc-answer {display:block; overflow-wrap:anywhere;}
+.zsa-frc-paper--yes {box-shadow:0 0 0 4px #34d399,0 14px 24px #0008;}
+.zsa-frc-paper--no {box-shadow:0 0 0 3px #fbbf24,0 14px 24px #0008;}
+.zsa-frc-paper--yes, .zsa-frc-paper--no {padding-right:74px;}
+.zsa-frc-duel--fig .zsa-frc-paper {padding-right:16px;}
+.zsa-frc-duel--fig .zsa-frc-paper--yes .zsa-frc-letter, .zsa-frc-duel--fig .zsa-frc-paper--no .zsa-frc-letter {min-height:44px;}
+.zsa-frc-paper--mine .zsa-frc-letter::after {content:" ●"; color:var(--fr-violet);}
+.zsa-frc-stamp {position:absolute; top:10px; right:12px; display:grid; place-items:center; width:54px; height:54px; border:4px solid currentColor; border-radius:50%; background:#fffdf5; font-size:22px; font-weight:850; line-height:1; transform:rotate(-12deg); animation:zsa-frc-stamp .35s cubic-bezier(.2,1.6,.5,1) backwards;}
+.zsa-frc-paper--yes .zsa-frc-stamp {color:#15803d;}
+.zsa-frc-paper--no .zsa-frc-stamp {color:#b45309; animation-delay:.12s;}
+@keyframes zsa-frc-stamp {from {transform:rotate(16deg) scale(2.4); opacity:0;} to {transform:rotate(-12deg) scale(1); opacity:1;}}
+.zsa-frc-why {display:block; padding:9px 12px; border-radius:10px; background:#fef3c7; color:#6b2c06; font-size:16px; line-height:1.45;}
+.zsa-frc-paper--no .zsa-frc-why {margin-right:-58px;}
+.zsa-frc-duel--fig .zsa-frc-paper--no .zsa-frc-why {margin-right:0;}
+.zsa-frc .zsa-frc-verdict {display:flex; align-items:center; gap:10px; flex:1 1 300px; padding:10px 16px; border-radius:14px; font-size:17px; font-weight:700; line-height:1.35;}
+.zsa-frc .zsa-frc-verdict--right {background:#065f46; color:white;}
+.zsa-frc .zsa-frc-verdict--wrong {background:#7c2d12; color:white;}
+
+/* Home */
+.zsa-frc-home {display:grid; gap:18px;}
+.zsa-frc-home > .zsa-frc-switch {justify-self:start;}
+.zsa-frc-steps {display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; margin:0; padding:0;}
+.zsa-frc-steps li {display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:18px; background:white; border:1px solid var(--fr-line); line-height:1.35;}
+.zsa-frc-steps strong {display:block; color:var(--fr-ink); font-size:18px;}
+.zsa-frc-steps div span {font-size:15px; color:var(--fr-soft);}
+.zsa-frc-stepicon {display:grid; place-items:center; flex:0 0 46px; height:46px; border-radius:14px; background:#ede9fe; color:var(--fr-violet);}
+.zsa-frc-steps li:nth-child(2) .zsa-frc-stepicon {background:#d1fae5; color:#065f46;}
+.zsa-frc-steps li:nth-child(3) .zsa-frc-stepicon {background:#fef3c7; color:#92400e;}
+.zsa-frc-cards {display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); list-style:none; margin:12px 0 0; padding:0;}
+.zsa-frc-cards li {display:grid;}
+.zsa-frc-card {display:flex; flex-direction:column; gap:6px; width:100%; padding:14px 16px 16px; border:1px solid var(--fr-line); border-radius:18px; background:white; color:inherit; text-align:left; transition:transform .15s,box-shadow .15s;}
+.zsa-frc-card:hover {transform:translateY(-3px); border-color:#a899ee; box-shadow:0 10px 22px #1b17471f;}
+.zsa-frc-unit {font-size:14px; font-weight:650; line-height:1.35; color:var(--fr-violet);}
+.zsa-frc-cardtitle {font-size:20px; font-weight:750; line-height:1.25; color:var(--fr-ink);}
+.zsa-frc-meta {display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px;}
+
+/* A question: title bar, tools, the question beside its parts */
+.zsa-frc-topbar {display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-bottom:12px;}
+.zsa-frc-titles {min-width:0; flex:1 1 260px;}
+.zsa-frc-titles h2:focus-visible {outline:none; box-shadow:none;}
+.zsa-frc .zsa-frc-backbtn {min-height:44px; padding:8px 16px 8px 12px;}
+.zsa-frc-tools {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; margin-bottom:14px;}
+.zsa-frc-timer {display:inline-flex; align-items:center; gap:10px; padding:4px 4px 4px 14px; border-radius:99px; background:white; border:1px solid var(--fr-line); color:var(--fr-soft);}
+.zsa-frc-clock {min-width:3.1em; font-size:20px; font-weight:750; font-variant-numeric:tabular-nums; color:var(--fr-ink);}
+.zsa-frc-clock--low {color:#b91c1c;}
+.zsa-frc .zsa-frc-timer .zsa-btn {min-height:44px; padding:8px 16px;}
+.zsa-frc-grid {display:grid; gap:16px; align-items:start;}
+.zsa-frc-left {display:grid; gap:10px; min-width:0;}
+.zsa-frc-question {display:grid; gap:12px; min-width:0; padding:18px; border-radius:20px; background:white; border:1px solid var(--fr-line); line-height:1.55;}
+@media (min-width:960px) {
+  .zsa-frc-grid {grid-template-columns:minmax(0,5fr) minmax(0,6fr);}
+  .zsa-frc-left {position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto;}
+}
+.zsa-frc-parts {display:grid; gap:14px; min-width:0;}
+.zsa-frc-part {display:grid; gap:10px; min-width:0; padding:16px 18px 18px; border-radius:20px; background:white; border:1px solid var(--fr-line); line-height:1.5;}
+.zsa-frc-parthead {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.zsa-frc-part h3 {display:inline-flex; padding:3px 14px; border-radius:99px; background:var(--fr-ink); color:white; font-size:16px;}
+.zsa-frc strong {font-weight:750;}
+.zsa-frc .zsa-frc-eq {font-weight:600; overflow-wrap:anywhere;}
+.zsa-frc sub, .zsa-frc sup {font-size:.72em; line-height:0;}
+.zsa-frc-tablewrap {max-width:100%; overflow-x:auto;}
+.zsa-frc-table {border-collapse:collapse; width:100%; font-size:15px; line-height:1.35; font-variant-numeric:tabular-nums;}
+.zsa-frc-table th, .zsa-frc-table td {padding:7px 8px; border:1px solid #cbc7e4; text-align:center;}
+.zsa-frc-table th {background:#eceaf6; color:var(--fr-ink); font-weight:700;}
+.zsa-frc-emptycell {background:#fffbeb;}
+.zsa-frc-papernote {display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 18px; border-radius:18px; background:#fef3c7; border:1px solid #fcd34d; color:#5f2a08; line-height:1.45;}
+.zsa-frc-papernote p {flex:1 1 280px;}
+.zsa-frc-field {display:grid; gap:6px; min-width:0;}
+.zsa-frc-fieldhead {display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.zsa-frc-field label {font-size:15px; font-weight:650; color:#3f3a6b;}
+.zsa-frc textarea {display:block; width:100%; min-width:0; padding:10px 14px; border:2px solid #8f88bd; border-radius:14px; background:#fffdf5; color:#1e293b; font:inherit; font-size:17px; line-height:1.55; resize:vertical;}
+.zsa-frc textarea:focus-visible {border-color:var(--fr-violet);}
+.zsa-frc-symbolbtn {min-height:44px; padding:6px 14px; border:1px solid #b9b3dc; border-radius:99px; background:white; color:var(--fr-ink); font-size:15px; font-weight:650; white-space:nowrap;}
+.zsa-frc-symbolbtn[aria-expanded="true"] {background:#ede9fe; border-color:var(--fr-violet);}
+.zsa-frc-symbols {display:flex; flex-wrap:wrap; gap:6px;}
+.zsa-frc-symbol {min-width:44px; min-height:44px; padding:4px 8px; border:1px solid #b9b3dc; border-radius:12px; background:white; color:var(--fr-ink); font-size:18px; font-weight:600;}
+.zsa-frc-symbol:hover, .zsa-frc-symbolbtn:hover {background:#ede9fe;}
+.zsa-frc-end {display:grid; gap:12px; justify-items:start;}
+.zsa-frc .zsa-frc-confirm {padding:12px 16px; border-radius:14px; background:#fff7ed; border:1px solid #fdba74; color:#7c2d12; line-height:1.45;}
+
+/* Drawing on the page */
+.zsa-frc-pad {display:grid; gap:10px; justify-items:start; min-width:0;}
+.zsa-frc-padtools {display:flex; flex-wrap:wrap; gap:8px;}
+.zsa-frc .zsa-frc-padtools .zsa-btn {min-height:44px; padding:8px 16px;}
+.zsa-frc-sheet {position:relative; display:grid; width:100%; max-width:440px; border:2px dashed #a49ccc; border-radius:14px; background:#fffdf5; overflow:hidden;}
+.zsa-frc-sheet > svg {grid-area:1 / 1; display:block; width:100%; height:auto;}
+.zsa-frc-over {position:relative;}
+.zsa-frc-pad--on .zsa-frc-sheet {border:2px solid var(--fr-violet); box-shadow:0 0 0 4px #ede9fe;}
+.zsa-frc-pad--on .zsa-frc-over {touch-action:none; cursor:crosshair;}
+.zsa-frc-pad--on .zsa-frc-draw {background:var(--fr-violet); border-color:var(--fr-violet); color:white;}
+.zsa-frc-pad--on .zsa-frc-draw:hover:not(:disabled) {background:#4c1bb8;}
+.zsa-frc-sheet--small {max-width:340px;}
+.zsa-frc-ink {fill:none; stroke:#1d4ed8; stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+
+/* Score one point at a time */
+.zsa-frc-scoregrid {display:grid; gap:16px; align-items:start;}
+@media (min-width:1000px) {.zsa-frc-scoregrid {grid-template-columns:minmax(0,1fr) 340px;} .zsa-frc-yours {position:sticky; top:12px;}}
+.zsa-frc-pips {display:flex; gap:5px; list-style:none; margin:0; padding:0;}
+.zsa-frc-pip {flex:1 1 0; height:12px; border-radius:99px; background:#4a4580;}
+.zsa-frc-pip--yes {background:#34d399;}
+.zsa-frc-pip--fixed {background:#fbbf24;}
+.zsa-frc-pip--no {background:#8f94ad;}
+.zsa-frc-pip--now {outline:3px solid white; outline-offset:2px;}
+.zsa-frc-asked {display:grid; gap:6px; font-size:16px; line-height:1.5; color:#dcd9f7;}
+.zsa-frc-asked strong {color:white;}
+.zsa-frc .zsa-frc-askedid {font-weight:750; color:white;}
+.zsa-frc-rubric {padding:12px 16px 14px; border-radius:16px; background:#2f2873; border:1px solid #6d64c4;}
+.zsa-frc .zsa-frc-rubriclabel {font-size:14px; font-weight:700; color:#fde68a;}
+.zsa-frc .zsa-frc-rubrictext {font-size:18px; font-weight:600; line-height:1.45; overflow-wrap:anywhere;}
+.zsa-frc-yours {display:grid; gap:12px; min-width:0; padding:18px; border-radius:22px; background:white; border:1px solid var(--fr-line);}
+.zsa-frc-mine {min-width:0; display:grid; gap:8px;}
+.zsa-frc .zsa-frc-typed {padding:12px 14px; border-radius:12px; background:#fffdf5; border:1px solid #e4dcc0; font-size:16px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere;}
+.zsa-frc-yours .zsa-frc-typed {max-height:300px; overflow:auto;}
+.zsa-frc .zsa-frc-nothing, .zsa-frc .zsa-frc-onpaper {display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:#f1f0f8; color:#3f3a6b; font-size:16px; line-height:1.4;}
+.zsa-frc .zsa-frc-ask {font-size:17px; font-weight:700; color:var(--fr-ink);}
+.zsa-frc-choose {display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr));}
+.zsa-frc .zsa-frc-self {min-height:54px; padding:8px 10px; border-width:2px; border-radius:16px;}
+.zsa-frc .zsa-frc-self--yes {border-color:#15803d; color:#14532d;}
+.zsa-frc .zsa-frc-self--no {border-color:#b45309; color:#78350f;}
+.zsa-frc .zsa-frc-self--yes[aria-pressed="true"] {background:#166534; color:white;}
+.zsa-frc .zsa-frc-self--no[aria-pressed="true"] {background:#92400e; color:white; border-color:#92400e;}
+.zsa-frc .zsa-frc-doubt {padding:11px 14px; border-radius:12px; background:#fff7ed; border:1px solid #fdba74; color:#7c2d12; font-size:16px; line-height:1.45;}
+.zsa-frc-fix {display:grid; gap:10px; justify-items:start; padding:14px; border-radius:16px; background:#fffbeb; border:1px solid #fcd34d;}
+.zsa-frc-fix .zsa-frc-field {width:100%;}
+.zsa-frc .zsa-frc-fixlead {font-size:16px; line-height:1.45; color:#5f2a08; font-weight:600;}
+.zsa-frc-scorefoot {margin-top:16px;}
+
+/* Results */
+.zsa-frc-doneview {display:grid; gap:16px;}
+.zsa-frc-doneview .zsa-frc-topbar {margin-bottom:0;}
+.zsa-frc-final {display:flex; flex-wrap:wrap; align-items:center; gap:20px 30px;}
+.zsa-frc-finaltext {display:grid; gap:8px; flex:1 1 320px; line-height:1.45;}
+.zsa-frc-finaltext h3 {font-size:clamp(23px,2.6vw,32px); line-height:1.2;}
+.zsa-frc-finaltext .zsa-frc-row {margin-top:8px;}
+.zsa-frc .zsa-frc-fixedline {font-weight:700; color:#fde68a;}
+.zsa-frc-ringbox {position:relative; width:168px; height:168px; flex:0 0 168px; margin:0 auto;}
+.zsa-frc-ring {width:100%; height:100%;}
+.zsa-frc-ring circle {fill:none; stroke-width:15;}
+.zsa-frc-ringback {stroke:#443e80;}
+.zsa-frc-ringfix {stroke:#fbbf24;}
+.zsa-frc-ringyes {stroke:#34d399;}
+.zsa-frc .zsa-frc-ringtext {position:absolute; inset:0; display:grid; place-content:center; text-align:center; line-height:1.1;}
+.zsa-frc-ringtext strong {font-size:52px; font-weight:850;}
+.zsa-frc-ringtext span {font-size:17px; font-weight:650; color:#dcd9f7;}
+.zsa-frc-two {display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));}
+.zsa-frc-panel {display:grid; gap:12px; align-content:start; min-width:0; padding:18px 20px 20px; border-radius:20px; background:white; border:1px solid var(--fr-line);}
+.zsa-frc-bars {display:grid; gap:12px; list-style:none; margin:0; padding:0;}
+.zsa-frc-bars li {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:center; font-size:16px; line-height:1.3;}
+.zsa-frc-barname {font-weight:650;}
+.zsa-frc-barnum {grid-column:2; grid-row:1; font-variant-numeric:tabular-nums; color:var(--fr-soft); font-size:15px;}
+.zsa-frc-boxes {grid-column:1 / -1; display:flex; gap:4px;}
+.zsa-frc-box {flex:1 1 0; height:14px; border-radius:5px; background:#e4e1f3; border:1px solid #a49ccc;}
+.zsa-frc-box--yes {background:#16a34a; border-color:#166534;}
+.zsa-frc-box--fixed {background:#fbbf24; border-color:#b45309;}
+.zsa-frc .zsa-frc-legend {font-size:14px; line-height:1.4; color:var(--fr-soft);}
+.zsa-frc a.zsa-frc-lesson {display:inline-flex; align-items:center; min-height:44px; font-weight:650; font-size:16px;}
+.zsa-frc-review {border:1px solid var(--fr-line); border-radius:16px; background:#faf9ff;}
+.zsa-frc-review summary {display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:8px 16px; cursor:pointer; border-radius:16px; color:var(--fr-ink);}
+.zsa-frc-review summary::before {content:""; width:9px; height:9px; border-right:2.5px solid currentColor; border-bottom:2.5px solid currentColor; transform:rotate(-45deg); transition:transform .15s;}
+.zsa-frc-review[open] summary::before {transform:rotate(45deg);}
+.zsa-frc-review summary strong {flex:1 1 auto;}
+.zsa-frc-reviewbody {display:grid; gap:12px; padding:4px 16px 16px;}
+.zsa-frc-reviewpoints {display:grid; gap:8px; list-style:none; margin:0; padding:0; font-size:16px; line-height:1.45;}
+.zsa-frc-rp {display:flex; gap:10px; align-items:flex-start;}
+.zsa-frc-rp > div {min-width:0; overflow-wrap:anywhere;}
+.zsa-frc-rp > .zsa-frc-icon {width:26px; height:26px; flex-basis:26px; padding:4px; border-radius:50%; background:#e2e8f0; color:#475569;}
+.zsa-frc-rp--yes > .zsa-frc-icon {background:#166534; color:white;}
+.zsa-frc-rp--fixed > .zsa-frc-icon {background:#fbbf24; color:#1b1747;}
+.zsa-frc .zsa-frc-myfix {margin-top:4px; padding:6px 10px; border-radius:10px; background:#fffbeb; border:1px solid #fcd34d; white-space:pre-wrap;}
+.zsa-frc .zsa-frc-samplelabel {font-size:15px; font-weight:750; color:var(--fr-violet);}
+.zsa-frc-sample {display:grid; gap:8px; line-height:1.55; overflow-wrap:anywhere;}
+.zsa-frc .zsa-frc-watch {padding:12px 16px; border-radius:14px; background:#fff7ed; border:1px solid #fdba74; color:#7c2d12; line-height:1.5;}
+
+/* The question in a dialog while scoring */
+.zsa-frc-dialog {max-width:760px;}
+.zsa-frc-dialog > div:last-child, .zsa-frc-dpart {display:grid; gap:10px;}
+.zsa-frc-dpart {padding-top:12px; border-top:1px solid var(--fr-line);}
+.zsa-frc .zsa-frc-tm {flex:1 1 100%; font-size:14px; line-height:1.5; color:var(--fr-soft);}
+
+/* Figures */
+.zsa-frc-fig {min-width:0; padding:6px; border-radius:12px; background:white;}
+.zsa-frc-svg {display:block; width:100%; height:auto; margin:0 auto; max-width:460px; font-family:var(--zsa-font);}
+.zsa-frc-fig--sample {padding:0; background:transparent;}
+.zsa-frc-duel--fig .zsa-frc-svg {max-height:300px;}
+.f-t {font-size:14px; font-weight:500; fill:#1b1747;}
+.f-t.f-n {font-size:13.5px;}
+.f-t.f-b {font-weight:750;}
+.f-t.f-atom {font-size:25px; font-weight:700;}
+.f-t.f-base {font-size:15px; font-weight:750;}
+.f-t.f-ta {fill:#5b21d6;}
+.f-t.f-tc {fill:#b45309;}
+.f-i {font-style:italic;}
+.f-sub {font-size:.75em;}
+.f-axis, .f-line, .f-bond, .f-wire, .f-thin, .f-dim, .f-dim2, .f-dash, .f-err, .f-grid, .f-grid2, .f-a, .f-c, .f-beamline, .f-cable, .f-gate, .f-orbit, .f-surface, .f-shaft {fill:none; stroke:#1b1747; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.f-bond {stroke-width:2.4;}
+.f-thin, .f-dim, .f-dim2 {stroke-width:1.4; stroke:#5b5677;}
+.f-dash {stroke-dasharray:5 5; stroke:#6b6690; stroke-width:1.5;}
+.f-grid, .f-grid2 {stroke:#d5d1ea; stroke-width:1; stroke-linecap:butt;}
+.f-grid2 {stroke:#8f88bd;}
+.f-err {stroke-width:1.9;}
+.f-a {stroke:#5b21d6; stroke-width:3.2;}
+.f-c {stroke:#b45309; stroke-width:3.2; stroke-dasharray:9 7;}
+.f-peak {fill:#a78bfa; stroke:#5b21d6; stroke-width:1.5;}
+.f-gap {fill:white;}
+.f-e, .f-dot {fill:#1b1747;}
+.f-pt {fill:#5b21d6; stroke:white; stroke-width:1.2;}
+.f-pt2 {fill:#b45309; stroke:white; stroke-width:1.2;}
+.f-shape {fill:#eceaf6; stroke:#1b1747; stroke-width:1.6;}
+.f-frame {fill:none; stroke:#1b1747; stroke-width:1.8;}
+.f-bar {fill:#8b6fe8; stroke:#3b0f9c; stroke-width:1.5;}
+.f-bar2 {fill:#fbbf24; stroke:#92400e; stroke-width:1.5;}
+.f-brown {fill:#e3b98a; stroke:#1b1747; stroke-width:1.8;}
+.f-noline {stroke:none;}
+.f-mol {fill:#8a4b17;}
+.f-mol2 {fill:white; stroke:#8a4b17; stroke-width:1.3;}
+.f-ni {fill:#b6bcc9; stroke:#3b4256; stroke-width:1.5;}
+.f-nis {fill:#c9ecd2;}
+.f-cu {fill:#d98a55; stroke:#7c3a12; stroke-width:1.5;}
+.f-cus {fill:#bfe0fb;}
+.f-meter {fill:white; stroke:#1b1747; stroke-width:2;}
+.f-bridge {fill:#f5ecd0; stroke:#1b1747; stroke-width:1.5;}
+.f-ribo {fill:#ddd6fe; stroke:#5b21d6; stroke-width:1.8;}
+.f-mrna {fill:#fde68a; stroke:#92400e; stroke-width:1.5;}
+.f-trna {fill:#a7f3d0; stroke:#065f46; stroke-width:1.6;}
+.f-aa {fill:#fecdd3; stroke:#9f1239; stroke-width:1.6;}
+.f-aa2 {fill:#bae6fd; stroke:#075985; stroke-width:1.6;}
+.f-node {fill:#ede9fe; stroke:#5b21d6; stroke-width:1.6;}
+.f-node2 {fill:#d1fae5; stroke:#065f46; stroke-width:1.6;}
+.f-node3 {fill:#fde8d0; stroke:#92400e; stroke-width:1.6;}
+.f-cart1 {fill:#a78bfa; stroke:#1b1747; stroke-width:1.6;}
+.f-cart2 {fill:#fcd34d; stroke:#1b1747; stroke-width:1.6;}
+.f-ghostbox {fill:none; stroke:#5b21d6; stroke-width:1.6; stroke-dasharray:4 4;}
+.f-wheel {fill:#1b1747; stroke:white; stroke-width:1.5;}
+.f-mass {fill:#64748b; stroke:#1b1747; stroke-width:1.2;}
+.f-disk {fill:#cbd5e1; stroke:#334155; stroke-width:1.6;}
+.f-coin {fill:#fbbf24; stroke:#92400e; stroke-width:1.6;}
+.f-ramp {fill:#e2dffa; stroke:#1b1747; stroke-width:1.8;}
+.f-wall {fill:#94a3b8; stroke:#334155; stroke-width:1.5;}
+.f-beam {fill:#d6a672; stroke:#7c3a12; stroke-width:1.5;}
+.f-beamline {stroke:#7c3a12; stroke-width:6;}
+.f-cable {stroke-width:2.4;}
+.f-sign {fill:#bae6fd; stroke:#075985; stroke-width:1.6;}
+.f-gate {stroke-width:4;}
+.f-orbit {stroke:#5b21d6; stroke-width:2.2;}
+.f-planet {fill:#38bdf8; stroke:#075985; stroke-width:1.8;}
+.f-liquid {fill:#cfe8fc;}
+.f-surface {stroke:#075985; stroke-width:2;}
+.f-tube {fill:#ffffffb0; stroke:#1b1747; stroke-width:2;}
+.f-shaft {stroke-width:3;}
+.f-v.f-shaft {stroke:#5b21d6;} .f-v.f-head {fill:#5b21d6;}
+.f-f1.f-shaft {stroke:#1d4ed8;} .f-f1.f-head {fill:#1d4ed8;}
+.f-f2.f-shaft {stroke:#be123c;} .f-f2.f-head {fill:#be123c;}
+.f-f3.f-shaft {stroke:#047857;} .f-f3.f-head {fill:#047857;}
+.f-f4.f-shaft {stroke:#b45309;} .f-f4.f-head {fill:#b45309;}
+.f-axis.f-head {fill:#1b1747; stroke:none;}
+
+@media (max-width:699px) {
+  .zsa-frc-steps {grid-template-columns:minmax(0,1fr);}
+  .zsa-frc-stage {padding:16px 14px 18px; border-radius:20px;}
+  .zsa-frc-paper {min-height:0;}
+  .zsa-frc .zsa-frc-end .zsa-frc-big, .zsa-frc-yours .zsa-frc-big {width:100%;}
+}
+@media (max-width:480px) {
+  .zsa-frc {padding-left:10px; padding-right:10px;}
+  .zsa-frc-tab {padding:8px 13px; font-size:15px;}
+  .zsa-frc-part, .zsa-frc-question, .zsa-frc-yours, .zsa-frc-panel {padding-left:14px; padding-right:14px;}
+  .zsa-frc-table {font-size:14px;}
+  .zsa-frc-table th, .zsa-frc-table td {padding:6px 5px;}
+}
+@media (forced-colors:active) {
+  .zsa-frc-tab[aria-pressed="true"], .zsa-frc-self[aria-pressed="true"] {outline:3px solid Highlight;}
+  .zsa-frc-paper, .zsa-frc-card, .zsa-frc-pip, .zsa-frc-box {border:1px solid CanvasText;}
+  .zsa-frc-paper--yes {border:4px solid Highlight;}
+  .zsa-frc-pip--yes, .zsa-frc-pip--fixed, .zsa-frc-box--yes, .zsa-frc-box--fixed {forced-color-adjust:none;}
+  .zsa-frc-fig, .zsa-frc-sheet, .zsa-frc-ringbox {forced-color-adjust:none;}
+}
+
+/* Print the question or the student's work: only the print box shows */
+.zsa-frc-print {display:none;}
+@media print {
+  @page {margin:16mm;}
+  body, .zsa-frc {background:white!important;}
+  .zsa-frc > *:not(.zsa-frc-print) {display:none!important;}
+  .zsa-frc .zsa-frc-print {display:grid; gap:10px; font-size:12pt; line-height:1.45; color:black;}
+  .zsa-frc-print h2 {font-size:18pt; color:black;}
+  .zsa-frc-print h3 {font-size:13pt; color:black;}
+  .zsa-frc .zsa-frc-printsub {font-size:10pt; color:#333;}
+  .zsa-frc-printpart {display:grid; gap:7px; break-inside:avoid; padding-top:8px; border-top:1px solid #999;}
+  .zsa-frc .zsa-frc-printlabel {font-weight:700;}
+  .zsa-frc-lineout {height:9mm; border-bottom:1px solid #999;}
+  .zsa-frc-print .zsa-frc-svg {max-width:100mm; margin:0;}
+  .zsa-frc-print .zsa-frc-sheet {max-width:100mm; border:0;}
+}

@@ -1,0 +1,70 @@
+# Block on a spring
+A block of mass *m* is attached to a horizontal spring with spring constant *k* on a frictionless surface. The block is pulled to *x* = +*A* and released from rest at time *t* = 0. It moves with simple harmonic motion with period *T* and total energy *E*. Right is positive.
+--- A
+The block first moves from +*A* through *x* = 0 to −*A*. On the figure, <b>draw</b> arrows that start on the dots to show the net force on the block and the velocity of the block at each position during this first trip. If a quantity is zero, write "0" next to the dot.
+@fig p7-arrows | A spring attached to a wall on the left, with the block shown at three positions: minus A, zero, and plus A. Below each position is a dot for net force and a dot for velocity.
++1 draw | For net force arrows of equal length that point toward *x* = 0 at both ends
+~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
+~n @fig p7-n1 | At minus A the net force points left and at plus A the net force points right, both away from zero. The velocity row is correct.
+~w A stretched or squeezed spring pushes the block back. Both force arrows must point toward *x* = 0.
++1 draw | For zero net force at *x* = 0
+~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
+~n @fig p7-n2 | The force arrows at minus A and plus A are correct. At zero there is also a net force arrow to the left, the same direction as the velocity.
+~w The block is moving left there, but the spring is not stretched. No stretch means no force, so write 0.
++1 draw | For zero velocity at both ends and a velocity arrow to the left at *x* = 0
+~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
+~n @fig p7-n3 | The net force row is correct. The velocity is zero at both ends and points right at zero.
+~w The question is about the first trip, from +*A* to −*A*. The block is moving left as it passes *x* = 0.
+=@fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero. The two force arrows have equal length.
+--- B
+<b>Derive</b> an expression for the maximum speed of the block in terms of *A*, *k*, and *m*.
++1 know | For using conservation of energy between *x* = *A* and *x* = 0
+~y There is no friction, so the total energy at *x* = *A* equals the total energy at *x* = 0.
+~n The force of the spring is *F* = *kx*.
+~w True, but the force changes along the way. Compare the energy at *x* = *A* with the energy at *x* = 0.
++1 know | For setting ½*kA*^{2} equal to ½*mv*_{max}^{2}
+~y ½*kA*^{2} = ½*mv*_{max}^{2}
+~n *kA* = ½*mv*_{max}^{2}
+~w *kA* is a force, not an energy. The energy in the spring is ½*kA*^{2}.
++1 calc | For a correct final expression: *v*_{max} = *A*√(*k*/*m*)
+~y *v*_{max} = *A*√(*k*/*m*)
+~n *v*_{max} = √(*kA*/*m*)
+~w *A* is squared in the energy equation, so it comes out of the square root: *A*√(*k*/*m*).
+= At *x* = *A* all of the energy is in the spring, and at *x* = 0 all of it is kinetic.
+= ½*kA*^{2} = ½*mv*_{max}^{2}, so *v*_{max} = *A*√(*k*/*m*).
+--- C
+On the axes, <b>sketch and label</b> the spring potential energy *U*_{s} and the kinetic energy *K* as functions of position from −*A* to +*A*.
+@fig p7-ku | Blank axes for energy against position. Positions minus A, zero, and plus A are marked. The total energy E is marked with a horizontal dotted line.
++1 draw | For a *U*_{s} curve that is zero at *x* = 0, curves upward, and reaches *E* at both ends
+~y @fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends.
+~n @fig p7-c1 | The spring potential energy is a V made of two straight lines, zero at the center and E at both ends. The kinetic energy curve is correct.
+~w The energy depends on *x*^{2}, so the graph is a curve, not a V.
++1 draw | For a *K* curve that is *E* at *x* = 0, curves downward, and reaches zero at both ends
+~y @fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends.
+~n @fig p7-c2 | The spring potential energy curve is correct. The kinetic energy is an upside-down curve that reaches only about 60 percent of E at the center.
+~w At *x* = 0 the spring stores no energy, so all of it is kinetic. The *K* curve must reach *E*.
++1 draw | For curves that add up to *E* at every position (they cross at *E*/2)
+~y @fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends. The curves cross at half of E.
+~n @fig p7-c3 | The spring potential energy curve is correct. The kinetic energy is a narrow peak that is E at the center and falls quickly, so the curves cross far below half of E.
+~w Check a point between the center and an end. *U*_{s} + *K* must equal *E* there too, so the curves cross at *E*/2.
+=@fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at minus A and plus A. The kinetic energy is an upside-down curve that is E at the center and zero at both ends. The curves cross at half of E.
+--- D.i
+The block is replaced with a block of mass 4*m*. It is pulled to the same position +*A* and released from rest. <b>Describe</b> how the graph in part C changes, if at all. <b>Justify</b> your answer.
++1 why | For saying that the graph does not change, because *E* = ½*kA*^{2} and *U*_{s} = ½*kx*^{2} do not depend on mass
+~y It doesn't change. The spring and the stretch are the same, and ½*kA*^{2} has no mass in it.
+~n Both curves get higher, because the block has more mass and so more energy.
+~w The energy comes from stretching the spring, ½*kA*^{2}. Mass is not part of it, so nothing changes.
+= The graph does not change. The spring is the same and is stretched the same amount, so *E* = ½*kA*^{2} and *U*_{s} = ½*kx*^{2} are the same at every position. Then *K* = *E* − *U*_{s} is also the same.
+--- D.ii
+<b>Determine</b> how the period and the maximum speed of the block of mass 4*m* compare with those of the block of mass *m*.
++1 calc | For a period that is twice as long, from *T* = 2*π*√(*m*/*k*)
+~y *T* = 2*π*√(*m*/*k*), so with 4*m* the period is √4 = 2 times as long.
+~n The period is 4 times as long, because the mass is 4 times as large.
+~w The mass is inside a square root in *T* = 2*π*√(*m*/*k*). The square root of 4 is 2.
++1 calc | For a maximum speed that is half as large, from *v*_{max} = *A*√(*k*/*m*)
+~y *v*_{max} = *A*√(*k*/*m*), so with 4*m* the speed is half as large.
+~n The maximum speed is the same, because the energy is the same.
+~w The kinetic energy is the same, but the mass is larger, so the speed must be smaller. Use *A*√(*k*/*m*).
+= *T* is proportional to √*m*, so the new period is 2*T*.
+= *v*_{max} is proportional to 1/√*m*, so the new maximum speed is half of the first one. The kinetic energy at the center is the same, but the mass is four times as large.
+! The net force and the acceleration are greatest where the speed is zero, and zero where the speed is greatest.

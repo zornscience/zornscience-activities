@@ -1,0 +1,70 @@
+# Sun leaves and shade leaves
+Leaves at the top of a tree grow in full sun. Leaves near the trunk grow in shade. Researchers sealed one leaf at a time in a clear chamber, changed the light intensity, and measured the net release of oxygen. A negative value means that the leaf took in oxygen.
+@table
+Light intensity (µmol/(m^{2}·s)) ;; Net O_{2} release, sun leaves (µmol/(m^{2}·s)), mean ±2SE ;; Net O_{2} release, shade leaves (µmol/(m^{2}·s)), mean ±2SE
+0 ;; −2 ± 1 ;; −1 ± 1
+100 ;; 3 ± 1 ;; 4 ± 1
+200 ;; 9 ± 1 ;; 6 ± 1
+400 ;; 15 ± 1 ;; 7 ± 1
+800 ;; 20 ± 1 ;; 7 ± 1
+1,200 ;; 21 ± 1 ;; 7 ± 1
+@end
+--- A.i
+<b>Describe</b> the source of the oxygen that leaves release in the light.
++1 know | For saying that the oxygen comes from water, which is split during the light-dependent reactions
+~y It comes from water molecules that are split in the light-dependent reactions.
+~n It comes from the carbon dioxide that the leaf takes in.
+~w The oxygen atoms of CO_{2} end up in sugar and water. The O_{2} comes from splitting water.
+= The oxygen comes from water. Water is split at photosystem II during the light-dependent reactions.
+--- A.ii
+<b>Explain</b> why the net release of oxygen is negative when there is no light.
++1 why | For explaining that cellular respiration uses oxygen all the time, and no oxygen is made by photosynthesis in the dark
+~y The leaf still does cellular respiration in the dark, which uses oxygen, and photosynthesis isn't making any.
+~n There is no light, so there is no photosynthesis.
+~w That explains zero, not a negative number. Something uses oxygen: cellular respiration.
+= Leaf cells carry out cellular respiration in light and in the dark, and it uses oxygen. In the dark, photosynthesis makes no oxygen, so the leaf takes in oxygen from the air.
+--- B.i
+Using the data in the table, <b>construct</b> an appropriate graph on the grid. Include all labels and error bars.
+@fig grid | Blank grid, 10 large squares wide and 8 large squares tall, with no labels.
++1 draw | For axes labeled with quantities and units, with light intensity on the horizontal axis and even scales that include negative values
+~y @fig b3g-y1 | Graph with both axes labeled with quantities and units, an even scale from negative 5 to 25 on the vertical axis and light intensity from 0 to 1,200 on the horizontal axis.
+~n @fig b3g-n1 | Graph with axes labeled light and oxygen, with no units, and light intensities 0, 100, 200, 400, 800 and 1,200 at equal spaces.
+~w Two problems: the labels have no units, and the horizontal scale is not even. The step from 100 to 200 is as wide as the step from 400 to 800.
++1 draw | For a line graph with two separate lines that are identified by labels or a key
+~y @fig b3g-y2 | Line graph with two lines, one labeled sun and one labeled shade.
+~n @fig b3g-n2 | Line graph with two lines that look the same and have no labels or key.
+~w Which line is which? Label each line or add a key.
++1 draw | For correctly plotted means and ±2SE error bars
+~y @fig b3g-y3 | Line graph with every mean plotted at the correct value and an error bar of plus or minus 1 on every point.
+~n @fig b3g-n3 | Line graph with every mean plotted at the correct value and no error bars.
+~w The means are right, but the error bars are missing. Draw each one from 1 below the mean to 1 above it.
+=@fig b3-light-a | Line graph of net oxygen release against light intensity. Sun leaves rise from negative 2 to about 21 and begin to level off. Shade leaves rise from negative 1 and level off at 7.
+--- B.ii
+<b>Determine</b> the lowest light intensity tested at which sun leaves and shade leaves are significantly different.
++1 data | For 200 µmol/(m^{2}·s), because the ranges 8 to 10 and 5 to 7 do not overlap, but the ranges at 0 and 100 do
+~y 200 µmol/(m^{2}·s). The ranges are 8 to 10 and 5 to 7, so they don't overlap. At 0 and 100 they do.
+~n 0 µmol/(m^{2}·s), because −2 and −1 are different.
+~w Different means are not enough. At 0 the ranges, −3 to −1 and −2 to 0, overlap.
+= The lowest is 200 µmol/(m^{2}·s). Sun leaves cover 8 to 10 and shade leaves cover 5 to 7, so the error bars do not overlap. At 0 and 100 they overlap.
+--- C
+<b>Describe</b> how the response of shade leaves to increasing light is different from the response of sun leaves.
++1 data | For saying that shade leaves level off at a lower rate (7) and at a lower light intensity than sun leaves (about 21)
+~y Shade leaves stop increasing at about 7, by a light intensity of 400. Sun leaves keep going up to about 21 and level off much later.
+~n Shade leaves release less oxygen than sun leaves.
+~w Describe the response to more light: shade leaves level off sooner and at a lower rate.
+= Shade leaves level off near 7 µmol/(m^{2}·s) at a light intensity of about 400. Sun leaves keep rising to about 21 and level off at a much higher light intensity.
+--- D.i
+The researchers keep a sun leaf at a light intensity of 1,200 µmol/(m^{2}·s) and remove most of the carbon dioxide from the chamber. <b>Predict</b> the effect on oxygen release.
++1 why | For predicting that oxygen release decreases
+~y Oxygen release goes down.
+~n Oxygen release will change, because plants need carbon dioxide.
+~w Change how? A prediction needs a direction: it decreases.
+= The leaf will release less oxygen.
+--- D.ii
+<b>Justify</b> your prediction.
++1 why | For reasoning that with little carbon dioxide the Calvin cycle slows, so less ADP and NADP^{+} return to the light-dependent reactions, which then split less water
+~y Without CO_{2} the Calvin cycle slows down, so less NADP^{+} and ADP go back to the light reactions. Then less water is split and less oxygen is made.
+~n Plants need CO_{2} for photosynthesis, so there is less photosynthesis.
+~w Connect the two stages. The Calvin cycle slows, returns less ADP and NADP^{+}, and so less water is split.
+= The Calvin cycle needs carbon dioxide. When it slows, it uses less ATP and NADPH, so less ADP and NADP^{+} go back to the light-dependent reactions. Electrons have nowhere to go, and less water is split.
+! Net oxygen release is photosynthesis minus cellular respiration. A value of zero does not mean that photosynthesis has stopped.

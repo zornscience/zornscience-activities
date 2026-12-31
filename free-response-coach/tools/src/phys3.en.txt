@@ -1,0 +1,49 @@
+# Steep ramp or shallow ramp?
+Two identical boxes are released from rest at the same height *h* on two ramps. Ramp 1 is steep and Ramp 2 is shallow. The coefficient of kinetic friction *μ* is the same for both ramps, and both boxes slide to the bottom.
+@fig p3-two | Two ramps with the same height h. Ramp 1 is steep with angle theta 1. Ramp 2 is longer and shallow with angle theta 2. A box sits at the top of each ramp.
+--- A
+At the bottom, is the speed of the box on Ramp 1 <b>greater than</b>, <b>less than</b>, or <b>equal to</b> the speed of the box on Ramp 2? Without using or manipulating equations, <b>justify</b> your answer. Discuss both the gravitational potential energy and the friction force.
++1 why | For choosing "greater than" with an attempt at a relevant justification
+~y Greater than. The box on Ramp 1 loses less energy to friction, so it is faster at the bottom.
+~n Greater than.
+~w A choice with no reason does not earn the point. Add at least one relevant reason.
++1 why | For reasoning that both box-Earth systems lose the same amount of gravitational potential energy, because the boxes and the heights are the same
+~y The boxes are the same and start at the same height, so both systems lose the same amount of gravitational potential energy.
+~n The boxes start with gravitational potential energy that turns into kinetic energy.
+~w True for any ramp. Compare the two: same boxes and same height, so the same loss of potential energy.
++1 why | For reasoning that friction dissipates more energy on Ramp 2, because the friction force is larger on a shallow ramp and acts over a longer distance
+~y On the shallow ramp the friction force is larger and the box slides farther, so friction dissipates more energy there.
+~n Ramp 2 has more friction.
+~w More friction force, a longer distance, or both? Say both, and link them to the energy dissipated.
+= Greater than. Both boxes start at the same height, so both systems lose the same gravitational potential energy.
+= On the shallow ramp the box presses harder against the surface, so the friction force is larger. The box also slides a longer distance. More energy becomes thermal energy on Ramp 2, so less is left as kinetic energy. The box on Ramp 1 is faster.
+--- B
+A box slides from rest at height *h* to the bottom of a ramp with angle *θ*. <b>Derive</b> an expression for its speed *v* at the bottom in terms of *h*, *θ*, *μ*, and physical constants.
++1 know | For an energy equation that includes friction: *mgh* − *f*_{k}*d* = ½*mv*^{2}
+~y *mgh* − *f*_{k}*d* = ½*mv*^{2}
+~n *mgh* = ½*mv*^{2}
+~w This leaves out friction. Subtract the energy that friction dissipates, *f*_{k}*d*.
++1 know | For using *f*_{k} = *μmg* cos *θ* and *d* = *h*/sin *θ*
+~y *f*_{k} = *μF*_{N} = *μmg* cos *θ*, and *d* = *h*/sin *θ*
+~n *f*_{k} = *μmg*, and *d* = *h*/sin *θ*
+~w The distance is right. On a ramp the normal force is *mg* cos *θ*, not *mg*.
++1 calc | For a correct final expression: *v* = √[2*gh*(1 − *μ* cos *θ*/sin *θ*)]
+~y *v* = √[2*gh*(1 − *μ* cos *θ*/sin *θ*)]
+~n *v* = √[2(*gh* − *μgd* cos *θ*)]
+~w The physics is right, but *d* is not one of the allowed quantities. Replace it with *h*/sin *θ*.
+= *mgh* − *f*_{k}*d* = ½*mv*^{2}, with *f*_{k} = *μmg* cos *θ* and *d* = *h*/sin *θ*
+= *mgh* − *μmgh* cos *θ*/sin *θ* = ½*mv*^{2}
+= *v* = √[2*gh*(1 − *μ* cos *θ*/sin *θ*)]
+--- C
+<b>Explain</b> how your expression from part B supports your answer to part A.
++1 why | For stating that when *θ* gets smaller, cos *θ* increases and sin *θ* decreases, so the friction term *μ* cos *θ*/sin *θ* gets larger
+~y When the angle is smaller, cos *θ* goes up and sin *θ* goes down, so *μ* cos *θ*/sin *θ* is larger for Ramp 2.
+~n The expression has *θ* in it, so the speed depends on the angle.
+~w Depends on it how? Say what happens to cos *θ*, sin *θ*, and the friction term when *θ* gets smaller.
++1 why | For concluding that a larger friction term gives a smaller *v*, so the box on the steep ramp is faster, which agrees with part A
+~y A bigger number is subtracted from 1 for Ramp 2, so *v* is smaller there. The box on Ramp 1 is faster, like I said in part A.
+~n This agrees with my answer to part A.
+~w Show the agreement. A larger friction term makes *v* smaller, so the box on the steep ramp is faster.
+= The height *h* is the same for both ramps, so only the friction term is different. A smaller angle has a larger cosine and a smaller sine, so cos *θ*/sin *θ* is larger for Ramp 2.
+= A larger number is subtracted from 1, so *v* is smaller for Ramp 2. The box on Ramp 1 is faster, as stated in part A.
+! "Same height means same speed" is true only when friction is negligible.

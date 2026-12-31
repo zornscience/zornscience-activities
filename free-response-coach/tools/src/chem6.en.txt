@@ -1,0 +1,33 @@
+# Instant hand warmer
+A hand warmer holds a bag of water and solid calcium chloride. When the bag breaks, the salt dissolves and the pack gets warm. To test the idea, a student dissolves 5.55 g of CaCl_{2} (molar mass 110.98 g/mol) in water in a foam cup with no lid. The total mass of the solution is 100.0 g, and its temperature rises from 22.0 °C to 31.0 °C. The specific heat capacity of the solution is 4.18 J/(g·°C).
+--- A
+<b>Calculate</b> the heat, in kilojoules, gained by the solution.
++1 calc | For *q* = *mc*Δ*T* with the mass of the whole solution: 3.76 kJ (3.8 kJ is also correct)
+~y *q* = (100.0 g)(4.18 J/(g·°C))(9.0 °C) = 3,760 J = 3.76 kJ
+~n *q* = (5.55 g)(4.18 J/(g·°C))(9.0 °C) = 209 J = 0.209 kJ
+~w The whole solution warms up, not only the salt. Use 100.0 g.
+= Δ*T* = 31.0 °C − 22.0 °C = 9.0 °C
+= *q* = *mc*Δ*T* = (100.0 g)(4.18 J/(g·°C))(9.0 °C) = 3,760 J = 3.76 kJ
+--- B
+<b>Calculate</b> the enthalpy of solution of CaCl_{2} in kJ/mol. Include the sign.
++1 calc | For −75 kJ/mol, or a negative value consistent with part A
+~y 5.55 g ÷ 110.98 g/mol = 0.0500 mol. Δ*H* = −3.76 kJ/0.0500 mol = −75 kJ/mol
+~n Δ*H* = 3.76 kJ/0.0500 mol = 75 kJ/mol
+~w The solution got warmer, so dissolving released energy. Δ*H* must be negative.
+= Moles of CaCl_{2}: 5.55 g ÷ 110.98 g/mol = 0.0500 mol
+= The solution gained heat, so dissolving released it: Δ*H* = −3.76 kJ/0.0500 mol = −75 kJ/mol
+--- C
+<b>Explain</b>, in terms of the attractions between particles, why dissolving CaCl_{2} releases energy.
++1 why | For explaining that the attractions that form between the ions and water release more energy than it takes to separate the ions (and the water molecules)
+~y It takes energy to pull the ions apart, but more energy is released when the ions are attracted to water molecules.
+~n Energy is released when the ionic bonds in CaCl_{2} break.
+~w Breaking attractions always takes in energy. Energy is released when new attractions form between the ions and water.
+= Separating the ions from each other and making room between the water molecules takes in energy. The new attractions between the ions and water release more energy than that, so the overall process is exothermic.
+--- D
+Some heat was lost to the air during the experiment. Is the magnitude of the student's Δ*H* greater than, less than, or equal to the actual magnitude? <b>Justify</b> your answer.
++1 why | For "less than," because the measured temperature change is too small, so the calculated heat is too small
+~y Less than. With heat lost to the air, the temperature rises less than it should, so *q* and Δ*H* come out too small.
+~n Less than, because some heat was lost.
+~w Connect it to the data. Lost heat makes Δ*T* too small, and that makes the calculated *q* too small.
+= Less than. Heat that goes into the air does not warm the solution, so the measured Δ*T* is too small. The calculated *q* is too small, and so is the magnitude of Δ*H*.
+! The solution gains the heat that the salt releases. The two numbers have the same size and opposite signs.

@@ -1,0 +1,33 @@
+# La red trófica de una pradera
+El modelo muestra parte de la red trófica de una pradera. Cada flecha va del alimento al organismo que se lo come.
+@fig b8-web | Red trófica de una pradera. Las flechas van del pasto a los saltamontes, del pasto a los ratones, de los saltamontes a los gorriones, de los ratones a las serpientes, de los gorriones a los halcones y de las serpientes a los halcones. Las flechas van de todos los organismos a los descomponedores.
+Figura 1. Modelo de la red trófica de una pradera. La flecha punteada representa el material muerto y los desechos de todos los organismos.
+--- A
+<b>Identifica</b> un consumidor primario y el consumidor terciario del modelo.
++1 data | Por los saltamontes o los ratones como consumidor primario, y los halcones como consumidor terciario
+~y Consumidor primario: los saltamontes. Consumidor terciario: los halcones.
+~n Consumidor primario: el pasto. Consumidor terciario: los halcones.
+~w El pasto es un productor. Un consumidor primario se come al productor, como los ratones o los saltamontes.
+= Los ratones son consumidores primarios, porque comen pasto. Los halcones son el consumidor terciario. (Los saltamontes también son consumidores primarios.)
+--- B
+<b>Explica</b> por qué la masa total de los halcones de esta pradera es mucho menor que la masa total de los ratones y los saltamontes.
++1 why | Por explicar que solo alrededor de 10% de la energía pasa de un nivel trófico al siguiente, porque el resto se usa en la respiración celular, se libera como calor o no se come
+~y Solo alrededor de 10% de la energía pasa a cada nivel. El resto se usa en la respiración o se pierde como calor, así que no alcanza para muchos halcones.
+~n Los halcones están en lo más alto de la red trófica, así que hay menos.
+~w Eso dice dónde están, no por qué. Explica qué le pasa a la energía entre los niveles.
+= Los organismos usan la mayor parte de su energía en la respiración celular y la liberan como calor, y algunas partes no se comen. Solo alrededor de 10% de la energía pasa a cada nivel, así que queda poca para los halcones.
+--- C
+Una enfermedad mata a la mayoría de las serpientes. <b>Usa el modelo</b> para predecir el efecto en la cantidad de pasto.
++1 why | Por predecir que la cantidad de pasto disminuye, porque los ratones aumentan sin su depredador y comen más pasto
+~y El pasto disminuye. Con menos serpientes hay más ratones, y los ratones comen más pasto.
+~n El pasto disminuye, porque la red trófica pierde el equilibrio.
+~w "Pierde el equilibrio" no es una razón. Sigue las flechas: menos serpientes, más ratones, más pasto comido.
+= La cantidad de pasto disminuirá. Con pocas serpientes, sobreviven más ratones, y la población más grande de ratones come más pasto.
+--- D
+<b>Explica</b> cómo el nitrógeno del cuerpo de un halcón puede llegar a ser parte de una planta de pasto.
++1 why | Por explicar que los descomponedores descomponen los desechos o el cuerpo muerto del halcón y liberan compuestos de nitrógeno (como el amonio) en el suelo, y las raíces del pasto los toman
+~y Los descomponedores descomponen el halcón muerto y dejan compuestos de nitrógeno en el suelo. El pasto los toma por las raíces.
+~n El halcón muere y su nitrógeno pasa al suelo, donde el pasto lo usa.
+~w ¿Cómo sale el nitrógeno del cuerpo? Nombra a los descomponedores, que lo descomponen y lo liberan.
+= Cuando el halcón muere, los descomponedores descomponen sus proteínas y ácidos nucleicos. Liberan compuestos de nitrógeno en el suelo. Las raíces del pasto toman estos compuestos, y la planta los usa para construir sus propias proteínas.
+! La energía fluye por una red trófica y sale como calor. La materia, como el nitrógeno, se usa una y otra vez.

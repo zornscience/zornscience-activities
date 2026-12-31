@@ -1,0 +1,85 @@
+# ¿Qué tan rápido se forma el NOBr?
+El monóxido de nitrógeno y el bromo gaseoso reaccionan a temperatura constante:
+2NO(*g*) + Br_{2}(*g*) → 2NOBr(*g*)
+Una estudiante mide la velocidad inicial de la reacción en tres experimentos.
+@table
+Experimento ;; [NO] (M) ;; [Br_{2}] (M) ;; Velocidad inicial a la que se consume Br_{2} (M/s)
+1 ;; 0.100 ;; 0.100 ;; 0.0120
+2 ;; 0.100 ;; 0.200 ;; 0.0240
+3 ;; 0.300 ;; 0.100 ;; 0.108
+@end
+--- A.i
+<b>Determina</b> el orden de la reacción con respecto a NO. <b>Justifica</b> tu respuesta con los datos.
++1 data | Por segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 = 3^{2} veces mayor
+~y Segundo orden. Del experimento 1 al 3, [NO] se triplica y [Br_{2}] no cambia. La velocidad es 9 veces mayor, y 9 = 3^{2}.
+~n Segundo orden, porque el coeficiente de NO en la ecuación es 2.
+~w Los órdenes vienen de los datos, no de los coeficientes. Compara dos experimentos.
+= En los experimentos 1 y 3, [Br_{2}] es constante y [NO] se triplica. La velocidad aumenta por un factor de 0.108/0.0120 = 9 = 3^{2}, así que la reacción es de segundo orden en NO.
+--- A.ii
+<b>Determina</b> el orden de la reacción con respecto a Br_{2}. <b>Justifica</b> tu respuesta con los datos.
++1 data | Por primer orden, usando los experimentos 1 y 2: [Br_{2}] se duplica, [NO] es constante y la velocidad se duplica
+~y Primer orden. Del experimento 1 al 2, [Br_{2}] se duplica mientras [NO] sigue en 0.100 M, y la velocidad se duplica.
+~n Primer orden, porque no está al cuadrado.
+~w Eso repite la respuesta. Da la evidencia: nombra los dos experimentos y di qué cambió.
+= En los experimentos 1 y 2, [NO] es constante y [Br_{2}] se duplica. La velocidad también se duplica, de 0.0120 a 0.0240 M/s, así que la reacción es de primer orden en Br_{2}.
+--- B.i
+<b>Escribe</b> la ley de velocidad de la reacción.
++1 know | Por velocidad = *k*[NO]^{2}[Br_{2}], o una ley de velocidad congruente con la parte A
+~y velocidad = *k*[NO]^{2}[Br_{2}]
+~n velocidad = [NO]^{2}[Br_{2}]
+~w Falta la constante de velocidad, *k*. Una ley de velocidad siempre la incluye.
+= velocidad = *k*[NO]^{2}[Br_{2}]
+--- B.ii
+<b>Calcula</b> el valor de la constante de velocidad, *k*. Incluye las unidades.
++1 calc | Por el valor 12.0, o un valor congruente con la ley de velocidad
+~y *k* = velocidad/([NO]^{2}[Br_{2}]) = 0.0120/[(0.100)^{2}(0.100)] = 12.0
+~n *k* = (0.0120)(0.100)^{2}(0.100) = 1.20 × 10^{−5}
+~w Primero despeja *k*: divide la velocidad entre las concentraciones.
++1 calc | Por unidades que corresponden a la ley de velocidad: M^{−2} s^{−1}
+~y (M/s)/(M^{2} · M) = M^{−2} s^{−1}
+~n *k* = 12.0 M/s
+~w M/s es la unidad de la velocidad. Divídela entre M^{3} para obtener la unidad de *k*.
+= *k* = velocidad/([NO]^{2}[Br_{2}]) = (0.0120 M/s)/[(0.100 M)^{2}(0.100 M)] = 12.0 M^{−2} s^{−1}
+--- C
+<b>Calcula</b> la velocidad inicial a la que se forma NOBr en el experimento 1.
++1 calc | Por usar la razón 2:1: 0.0240 M/s
+~y Se forman 2 NOBr por cada Br_{2} que se consume, así que la velocidad es 2(0.0120) = 0.0240 M/s.
+~n La velocidad es 0.0120 M/s, porque todas las velocidades de una reacción son iguales.
+~w Mira los coeficientes. Se forman dos NOBr cada vez que se consume un Br_{2}, así que NOBr se forma al doble de velocidad.
+= Se forman 2 mol de NOBr por cada mol de Br_{2} que se consume: 2(0.0120 M/s) = 0.0240 M/s
+--- D.i
+Se propone este mecanismo:
+Paso 1: NO + Br_{2} ⇌ NOBr_{2} (rápido)
+Paso 2: NOBr_{2} + NO → 2NOBr (lento)
+<b>Muestra que</b> los pasos suman la ecuación general e identifica el intermediario.
++1 know | Por sumar los pasos, cancelar NOBr_{2} e identificar NOBr_{2} como el intermediario
+~y NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. Se cancela NOBr_{2}: 2NO + Br_{2} → 2NOBr. El intermediario es NOBr_{2}, que se forma en el paso 1 y se consume en el paso 2.
+~n El intermediario es NOBr_{2}, porque se forma en el paso 1 y se consume en el paso 2.
+~w Bien, pero es la mitad de la respuesta. Muestra también que los pasos suman la ecuación general.
+= Suma los pasos: NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. NOBr_{2} está en los dos lados, así que se cancela: 2NO + Br_{2} → 2NOBr.
+= NOBr_{2} es el intermediario. Se forma en el paso 1 y se consume en el paso 2.
+--- D.ii
+<b>Muestra que</b> el mecanismo es congruente con la ley de velocidad de la parte B.
++1 why | Por usar el paso lento y sustituir [NOBr_{2}] con el equilibrio rápido para obtener velocidad = *k*[NO]^{2}[Br_{2}]
+~y Paso lento: velocidad = *k*_{2}[NOBr_{2}][NO]. Del paso 1, [NOBr_{2}] = *K*[NO][Br_{2}]. Entonces velocidad = *k*_{2}*K*[NO]^{2}[Br_{2}].
+~n El paso lento da velocidad = *k*_{2}[NOBr_{2}][NO], así que el mecanismo es consistente.
+~w Un intermediario no puede quedarse en la ley de velocidad. Usa el equilibrio rápido para sustituir [NOBr_{2}].
+= El paso lento determina la velocidad: velocidad = *k*_{2}[NOBr_{2}][NO].
+= El paso 1 es un equilibrio rápido, así que *K* = [NOBr_{2}]/([NO][Br_{2}]) y [NOBr_{2}] = *K*[NO][Br_{2}].
+= Sustituye: velocidad = *k*_{2}*K*[NO]^{2}[Br_{2}] = *k*[NO]^{2}[Br_{2}], que coincide con la parte B.
+--- E
+La estudiante repite el experimento 1 a una temperatura más alta y la velocidad aumenta. <b>Explica</b> por qué, en términos de los choques y la energía de activación.
++1 why | Por explicar que una fracción mayor de los choques tiene al menos la energía de activación
+~y A mayor temperatura, una fracción mayor de los choques tiene suficiente energía para superar la energía de activación, así que más choques forman producto.
+~n Las moléculas se mueven más rápido, así que chocan más seguido.
+~w Eso es solo una parte pequeña. La razón principal es que más choques tienen al menos la energía de activación.
+= A mayor temperatura las moléculas tienen, en promedio, más energía cinética. Una fracción mayor de los choques tiene al menos la energía de activación, así que cada segundo hay más choques que producen una reacción.
+--- F
+El diagrama muestra un perfil de energía simplificado de la reacción sin catalizador. En los mismos ejes, <b>bosqueja</b> el perfil con un catalizador.
+@fig c5-ep | Perfil de energía. La curva empieza en la energía de los reactivos, sube hasta un máximo y baja hasta los productos, que tienen menos energía que los reactivos.
++1 draw | Por una curva con un máximo más bajo que empieza y termina en las mismas energías que la curva original
+~y @fig c5-ep-y | Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo.
+~n @fig c5-ep-n | Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza en la misma energía que la primera, su máximo es más bajo y termina en una energía menor.
+~w El máximo más bajo está bien. Los productos tienen que quedar en la misma energía, porque un catalizador no cambia ΔH.
+=@fig c5-ep-y | Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo.
+! Los exponentes de una ley de velocidad vienen de experimentos. Coinciden con los coeficientes solo por casualidad o en un paso elemental.

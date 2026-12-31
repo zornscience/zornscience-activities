@@ -1,0 +1,34 @@
+# El metal misterioso
+La gráfica es el espectro fotoelectrónico completo de un elemento puro, X. La altura de cada pico muestra el número relativo de electrones.
+@fig c1-pes | Espectro fotoelectrónico del elemento X con cinco picos. De la mayor energía de ligadura a la menor: pico 1 en 151 megajoules por mol, altura 2. Pico 2 en 12.1, altura 2. Pico 3 en 7.79, altura 6. Pico 4 en 1.09, altura 2. Pico 5 en 0.58, altura 1.
+--- A
+<b>Identifica</b> el elemento X. <b>Justifica</b> tu respuesta con el espectro.
++1 data | Por el aluminio, con evidencia de los picos: 2 + 2 + 6 + 2 + 1 = 13 electrones, o 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}
+~y Aluminio. Las alturas de los picos suman 2 + 2 + 6 + 2 + 1 = 13 electrones, así que el átomo tiene 13 protones.
+~n Aluminio, porque coincide con el espectro.
+~w ¿En qué coincide? Señala la evidencia: las alturas de los picos suman 13 electrones.
+= X es aluminio. Los picos muestran 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}, es decir, 13 electrones. Un átomo neutro con 13 electrones tiene 13 protones.
+--- B
+<b>Explica</b>, usando la ley de Coulomb, por qué el pico 1 tiene una energía de ligadura mucho mayor que el pico 4.
++1 why | Por explicar que los electrones 1*s* están más cerca del núcleo (y menos apantallados), así que el núcleo los atrae con más fuerza
+~y Los electrones 1*s* están mucho más cerca del núcleo que los electrones 3*s*, así que la atracción es más fuerte y se necesita más energía para quitarlos.
+~n Los electrones 1*s* están en el primer nivel de energía, así que tienen una energía de ligadura mayor.
+~w Esto nombra el nivel, pero no da una razón. Di qué cambia en la ley de Coulomb: una distancia menor y, por eso, una atracción más fuerte.
+= El pico 1 viene de los electrones 1*s* y el pico 4, de los electrones 3*s*. Los electrones 1*s* están mucho más cerca del núcleo y menos apantallados. Según la ley de Coulomb, la atracción es más fuerte a menor distancia, así que se necesita más energía para quitarlos.
+--- C
+El pico 1*s* del siguiente elemento de la tabla periódica está en 178 MJ/mol. <b>Explica</b> por qué es mayor que el pico 1 del espectro de X.
++1 why | Por explicar que el siguiente elemento tiene un protón más, así que su núcleo atrae los electrones 1*s* con más fuerza
+~y El siguiente elemento tiene un protón más. Una carga nuclear mayor sostiene sus electrones 1*s*, así que es más difícil quitarlos.
+~n El siguiente elemento tiene un electrón más, así que se necesita más energía para quitar uno.
+~w Un electrón extra no sujeta mejor a los electrones 1*s*. El protón extra sí.
+= El siguiente elemento tiene un protón más en el núcleo. Los electrones 1*s* siguen muy cerca del núcleo y casi sin apantallamiento, así que la carga positiva mayor los atrae con más fuerza.
+--- D
+Cuando 1.35 g de X reaccionan por completo con cloro gaseoso, se forman 6.67 g de un cloruro de X. Usa estos datos para determinar la fórmula empírica del cloruro. Muestra tu trabajo.
++1 calc | Por usar los moles que dan los datos: 0.0500 mol de Al y 0.150 mol de Cl, una razón de 1:3, así que AlCl_{3}
+~y 1.35 ÷ 26.98 = 0.0500 mol de Al. 6.67 − 1.35 = 5.32 g de Cl, y 5.32 ÷ 35.45 = 0.150 mol de Cl. La razón es 1:3, así que AlCl_{3}.
+~n AlCl_{3}, porque el aluminio forma iones 3+ y el cloro forma iones 1−.
+~w La fórmula es correcta, pero la pregunta pide usar los datos. Muestra los moles de cada elemento.
+= Al: 1.35 g ÷ 26.98 g/mol = 0.0500 mol.
+= Cl: 6.67 g − 1.35 g = 5.32 g, y 5.32 g ÷ 35.45 g/mol = 0.150 mol.
+= 0.150 ÷ 0.0500 = 3, así que la fórmula empírica es AlCl_{3}.
+! La ley de Coulomb tiene dos partes, la carga y la distancia. Di cuál cambia y luego di qué le pasa a la atracción.

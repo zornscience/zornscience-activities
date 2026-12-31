@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0">
+<title>Free-Response Coach | ZornScience</title>
+<meta name="description" content="Practice free-response questions in chemistry, biology and physics: write an answer, score it one point at a time with sample answers, then fix it." data-zsa-es="Practica preguntas de respuesta libre de química, biología y física: escribe una respuesta, califícala punto por punto y corrige lo que le falta.">
+<link rel="canonical" href="https://activities.zornscience.org/free-response-coach/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-response-coach/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-response-coach/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/free-response-coach/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="coach.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="copy.js?v=1.0.0" defer></script>
+<script src="figs.js?v=1.0.0" defer></script>
+<script src="data-chem.js?v=1.0.0" defer></script>
+<script src="data-bio.js?v=1.0.0" defer></script>
+<script src="data-phys.js?v=1.0.0" defer></script>
+<script src="coach.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><script src="../shared/zsa-report.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head>
+<body>
+<main class="zsa zsa-frc" data-zsa-activity="free-response-coach">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" width="34" height="33" alt=""></a><h1>Free-Response Coach</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions">Instructions</button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>Pick your course and a question. The timer is optional.</li>
+<li>Write your answer here, draw on the page, or use paper.</li>
+<li>Score it one point at a time. For each point, pick the sample answer that earns it, then decide whether yours does.</li>
+<li>If yours misses the point, fix it right away.</li>
+<li>Your work stays on this page. It is not saved or sent anywhere, so copy or print it before you close the page.</li>
+</ol>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this tool</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a clean link to the tool. Your answers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This tool needs JavaScript. Turn it on to use the Free-Response Coach.</p></noscript>
+<p class="zsa-frc-tagline">Write an answer, score it like a scorer, then fix it.</p>
+<div id="zsa-frc-app"></div>
+<dialog class="zsa-header-dialog zsa-frc-dialog" id="zsa-frc-question" aria-labelledby="zsa-frc-question-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-frc-question-title">The question</h2><button class="zsa-btn" type="button" id="zsa-frc-question-close" aria-label="Close the question" autofocus>Close</button></div>
+<div id="zsa-frc-question-body"></div>
+</dialog>
+<p class="zsa-sr-only" id="zsa-frc-live" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="free-response-coach" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Practica con 25 preguntas originales de respuesta libre, una de cada unidad de Química AP®, Biología AP® y Física 1 AP®. Escribe una respuesta, califícala punto por punto con ejemplos de respuesta y corrige lo que falta. Nada de lo que escribes se guarda.">Practice 25 original free-response questions, one for each unit of AP® Chemistry, AP® Biology and AP® Physics 1. Write an answer, score it one point at a time with sample answers, then fix what is missing. Nothing you write is saved.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="ap-unit-5"><a href="https://zornscience.org/science/ap-chemistry/unit-5-kinetics/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-5-kinetics/" data-zsa-es="Unidad 5: Cinética">Unit 5: Kinetics</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li><li data-zsa-lesson="ap-unit-8"><a href="https://zornscience.org/science/ap-chemistry/unit-8-acids-and-bases/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-8-acids-and-bases/" data-zsa-es="Unidad 8: Ácidos y bases">Unit 8: Acids and Bases</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li><li data-zsa-lesson="cbio-2.7"><a href="https://zornscience.org/science/college-biology/unit-2-cells/2-7-tonicity-and-osmoregulation/" data-zsa-es-href="https://zornscience.org/es/science/college-biology/unit-2-cells/2-7-tonicity-and-osmoregulation/" data-zsa-es="2.7 Tonicidad y osmorregulación">2.7 Tonicity and Osmoregulation</a><span data-zsa-lesson-course data-zsa-es="Biología AP®">AP® Biology</span></li><li data-zsa-lesson="cbio-7.5"><a href="https://zornscience.org/science/college-biology/unit-7-natural-selection/7-5-hardy-weinberg-equilibrium/" data-zsa-es-href="https://zornscience.org/es/science/college-biology/unit-7-natural-selection/7-5-hardy-weinberg-equilibrium/" data-zsa-es="7.5 Equilibrio de Hardy-Weinberg">7.5 Hardy-Weinberg Equilibrium</a><span data-zsa-lesson-course data-zsa-es="Biología AP®">AP® Biology</span></li><li data-zsa-lesson="p1-2.9"><a href="https://zornscience.org/science/physics-1/unit-2-force-and-translational-dynamics/2-9-circular-motion/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-2-force-and-translational-dynamics/2-9-circular-motion/" data-zsa-es="2.9 Movimiento circular">2.9 Circular Motion</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li><li data-zsa-lesson="p1-3.4"><a href="https://zornscience.org/science/physics-1/unit-3-work-energy-and-power/3-4-conservation-of-energy/" data-zsa-es-href="https://zornscience.org/es/science/physics-1/unit-3-work-energy-and-power/3-4-conservation-of-energy/" data-zsa-es="3.4 Conservación de la energía">3.4 Conservation of Energy</a><span data-zsa-lesson-course data-zsa-es="Física 1">Physics 1</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience</span><span>No account needed. Your answers never leave this page.</span><a href="../">All activities</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="zsa-back" id="zsa-frc-back" href="https://zornscience.org/" hidden>← Back to the lesson</a><p class="zsa-frc-tm">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p></footer>
+<div id="zsa-frc-print" class="zsa-frc-print" aria-hidden="true"></div>
+</main>
+</body>
+</html>

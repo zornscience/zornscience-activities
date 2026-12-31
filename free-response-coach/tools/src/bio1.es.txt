@@ -1,0 +1,31 @@
+# Insectos que caminan sobre el agua
+Los zapateros de agua son insectos que se paran sobre la superficie de los estanques. Una estudiante quiere saber si el detergente que llega a un estanque cuando se lavan autos cerca podría afectarlos. Las moléculas de detergente se colocan entre las moléculas de agua en la superficie. La estudiante llena cinco peceras con agua del estanque, agrega una cantidad diferente de detergente a cada una (0, 1, 2, 3 o 4 mL), coloca diez zapateros de agua en cada pecera y cuenta cuántos siguen de pie sobre la superficie después de 5 minutos.
+--- A
+<b>Describe</b> la propiedad del agua que permite que un zapatero de agua se pare sobre la superficie, y la interacción entre moléculas que la causa.
++1 know | Por la tensión superficial (cohesión) causada por los puentes de hidrógeno entre las moléculas de agua
+~y La tensión superficial. Las moléculas de agua de la superficie se unen entre sí con puentes de hidrógeno.
+~n La tensión superficial, porque la superficie del agua es como una piel.
+~w Esto nombra la propiedad, pero no la causa. Agrega la interacción: los puentes de hidrógeno entre las moléculas de agua.
+= La propiedad es la tensión superficial. Las moléculas de agua de la superficie forman puentes de hidrógeno entre sí, así que la superficie resiste sin romperse.
+--- B
+<b>Identifica</b> la variable dependiente del experimento.
++1 data | Por el número de zapateros de agua que siguen de pie sobre la superficie después de 5 minutos
+~y Cuántos zapateros de agua siguen sobre la superficie después de 5 minutos
+~n La cantidad de detergente de cada pecera
+~w Eso es lo que la estudiante cambia, la variable independiente. La variable dependiente es lo que cuenta.
+= La variable dependiente es el número de zapateros de agua que siguen sobre la superficie después de 5 minutos.
+--- C
+<b>Enuncia</b> una hipótesis nula para el experimento.
++1 plan | Por enunciar que la cantidad de detergente no tiene efecto en el número de zapateros de agua que se quedan sobre la superficie
+~y El detergente no tiene efecto en cuántos zapateros de agua se quedan sobre la superficie.
+~n Si se agrega detergente, menos zapateros de agua se quedarán sobre la superficie.
+~w Eso predice un efecto. Una hipótesis nula dice que no hay efecto.
+= La cantidad de detergente no tiene efecto en el número de zapateros de agua que se quedan sobre la superficie.
+--- D
+La estudiante afirma que menos zapateros de agua se quedarán sobre la superficie cuando aumente la cantidad de detergente. <b>Justifica</b> la afirmación.
++1 why | Por razonar que las moléculas de detergente entre las moléculas de agua reducen los puentes de hidrógeno en la superficie, lo que baja la tensión superficial
+~y El detergente se mete entre las moléculas de agua, así que hay menos puentes de hidrógeno en la superficie. La tensión superficial baja y no puede sostener a los insectos.
+~n El detergente les hace daño a los insectos, así que se hundirán más.
+~w Esto no usa la información sobre el agua. Relaciona el detergente con menos puentes de hidrógeno y menor tensión superficial.
+= Las moléculas de detergente se meten entre las moléculas de agua, así que se forman menos puentes de hidrógeno en la superficie. La tensión superficial disminuye y la superficie ya no puede sostener a los insectos.
+! La hipótesis nula es un enunciado sobre las variables. "El experimento no va a funcionar" no gana el punto.
