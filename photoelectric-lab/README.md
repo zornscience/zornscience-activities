@@ -2,7 +2,9 @@
 
 Version: 1.1.0
 
-Version 1.0.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
+The first thing on the page is a large drawing: a lamp that hangs over a glass vacuum tube, the metal plate and the collector inside it, and an electron counter with lit digits. The light is drawn in its own color, with one wavy ray for each brightness level and longer waves for longer wavelengths (ultraviolet is dashed). There is one electron for each brightness level, and a longer arrow is a faster electron. When the lamp is switched or set, the electrons cross the tube once, slower ones more slowly (not with reduced motion). The readouts, the speed bar and the lamp's controls sit under the drawing, with a spectrum over the wavelength slider. On phones the drawing stays at the top of the screen while the student works with the lamp, and the tables follow the task card. On a phone held sideways the drawing stays beside the controls and the task.
+
+Since version 1.0.4 the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
 Version 1.0.3: a second finger can no longer move or end a drag another finger started.
 

@@ -213,6 +213,7 @@ body:has(.zsa-pe) {background:#eef2f5;}
   .zsa-pe-panel {padding:8px 12px 12px;}
   .zsa-pe .zsa-pe-readout {font-size:15px;}
 }
+@media (max-width:359px) { .zsa-pe .zsa-pe-steps .zsa-btn {font-size:15px; min-width:56px; padding:8px 0;} }
 @media (max-height:500px) and (min-width:601px) {
   .zsa-pe .zsa-pe-benchtitle {padding:5px 12px;}
   .zsa-pe-scene {max-height:calc(100vh - 52px);}
