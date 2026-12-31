@@ -83,7 +83,11 @@ for (const lang of ["en", "es"]) for (const lab of labs) {
       await send("touchMove", again.low);
       await expect.poll(() => reading(page, lab)).toBe(lab.low);
       await send("touchEnd");
-      if (lab.tool === "#hanger") await expect(page.locator("#pause")).toHaveAttribute("aria-pressed", "false");
+      // This device asks for less motion, so letting go shows the finished run at once instead of playing it.
+      if (lab.tool === "#hanger") {
+        await expect(page.locator("#status")).toContainText(lang === "es" ? "cuatro ciclos" : "four cycles");
+        await expect(page.locator("#pause")).toBeDisabled();
+      }
       else expect(await reading(page, lab)).toBe(lab.low);
     });
 

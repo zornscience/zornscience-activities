@@ -73,3 +73,9 @@ body:has(.faraday){background:#edf2f7}.faraday{--zsa-max-width:1400px;max-width:
   .actions {grid-area:5/2;align-self:end;}
   .observation {grid-area:6/2;align-self:start;}
 }
+
+/* Shown only when the device asks for reduced motion. */
+.motion-note {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;margin:0 0 14px;padding:10px 16px;background:#f0f5fb;border:1px solid #c9d7e5;border-radius:10px;}
+.faraday .motion-note p {flex:1 1 300px;margin:0;font-size:14px;line-height:1.5;color:#27435c;}
+.faraday .motion-choice {display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-size:14px;font-weight:600;color:#17415f;cursor:pointer;}
+.motion-choice input {flex:none;width:20px;height:20px;margin:0;accent-color:#187566;}

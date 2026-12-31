@@ -91,6 +91,10 @@
   "Equilibrium extension": "Elongación en equilibrio",
   "Weight, mg": "Peso, mg",
   "Displacement ↓": "Desplazamiento ↓",
+  // Reduced motion
+  "Show the motion anyway": "Mostrar el movimiento de todos modos",
+  "Your device asks for less motion, so Pull & release goes straight to a graph of four cycles. Step 0.02 s moves the mass from there.": "Tu dispositivo pide menos movimiento, así que Jalar y soltar pasa directo a una gráfica de cuatro ciclos. Avanzar 0.02 s mueve la masa desde ahí.",
+  "Released. The graph shows four cycles. Compare the peaks, or step forward to inspect the spring.": "Se soltó la masa. La gráfica muestra cuatro ciclos. Compara los picos o avanza paso a paso para observar el resorte.",
   // Forces (each a full sentence; the lab joins whole sentences with spaces)
   "Weight: {w} N down.": "Peso: {w} N hacia abajo.",
   "Spring force: {s} N up.": "Fuerza del resorte: {s} N hacia arriba.",
