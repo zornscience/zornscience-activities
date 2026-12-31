@@ -1,6 +1,8 @@
 # Population Sampling Lab
 
-Version: 1.5.2
+Version: 1.6.0
+
+Version 1.6.0 redraws the first tab. The meadow is a field of grass where a counted square is a white frame with its plants in it, and the pond has banks, a net with its mesh, and fish whose tags are rings; tagged fish that were released are spread over the pond. The drawing sits beside the controls from 960 px, and the pond comes first on phones. The big idea and the formulas follow the controls. The model, random numbers, questions, words, Lab check and the ladybug drawings did not change.
 
 Standalone Grade 9 Biology activity for the Population Sampling lesson. This is an illustrative teaching model, not real field data. It uses only its own files and the shared site chrome. There are no runtime dependencies on other activity folders, remote resources, accounts, saved answers, or runtime requests. An optional Lab check (`?check=1`) gives a completion code (PSLC); nothing is stored.
 

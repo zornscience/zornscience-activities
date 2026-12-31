@@ -142,7 +142,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Population Sampling Lab");
     expect(d.activity.id).toBe(40);
-    expect(d.version).toBe("1.5");
+    expect(d.version).toBe("1.6");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({meadow: 1, error: 0, recap: 1, spread: 1, wear: 1});
     expect(d.show).toBe(0);
   });
