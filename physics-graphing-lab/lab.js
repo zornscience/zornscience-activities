@@ -73,7 +73,7 @@
 
   // ---------- The track ----------
   // The cart rolls along a steel track with a position scale fitted to this experiment. The SVG is drawn at its own width
-  // (170 units tall), so labels keep their real size on phones; it is redrawn when that width changes.
+  // (190 units tall, 170 on a phone), so labels keep their real size on phones; it is redrawn when that width changes.
   var track = {}, WHEEL = 10;
   var SHADES = {wall: "14253a 22405b 1b334a", glow: "bfe6ff/.3 bfe6ff/.08 bfe6ff/0", table: "5b6c7b 34434f 1f2b36", steel: "f7fafc c3d0d9 7c8d99 aebcc6",
     body: "5fd4e6 1b8ba6 0d5873", mass: "ffe3a1 dba13a 95641a", tire: "5a6875 25303b 0f161d"};
@@ -91,8 +91,8 @@
   }
   function buildTrack() {
     var b = M.bounds(x0, v0, a, "x"), s = M.niceScale(b[0], b[1]), el = $("track");
-    var TW = Math.round(Math.max(280, Math.min(1100, el.clientWidth || 900))), PAD = TW < 500 ? 46 : 62, TL = PAD, TR = TW - PAD;
-    el.setAttribute("viewBox", "0 0 " + TW + " 170");
+    var TW = Math.round(Math.max(280, Math.min(1100, el.clientWidth || 900))), wide = TW >= 500, PAD = wide ? 62 : 46, TL = PAD, TR = TW - PAD, TH = wide ? 190 : 170;
+    el.setAttribute("viewBox", "0 0 " + TW + " " + TH);
     track.width = el.clientWidth;
     var X = function (n) { return TL + (n - s.lo) / (s.hi - s.lo) * (TR - TL); };
     while (el.lastChild && el.lastChild.nodeName !== "title") el.removeChild(el.lastChild);
@@ -100,23 +100,26 @@
     var g = svg("g", {"aria-hidden": "true"});
     function put(tag, attrs, parent) { var made = svg(tag, attrs); (parent || g).appendChild(made); return made; }
     // The room, the table, and the track on its feet. They run past the picture, so a wide screen has no empty edge.
-    put("rect", {x: -900, y: 0, width: 3000, height: 170, fill: "url(#zsa-pg-wall)", class: "zsa-pg-room"});
+    put("rect", {x: -900, y: 0, width: 3000, height: TH, fill: "url(#zsa-pg-wall)", class: "zsa-pg-room"});
     put("ellipse", {cx: TW / 2, cy: 60, rx: TW * .55, ry: 90, fill: "url(#zsa-pg-glow)", class: "zsa-pg-detail"});
-    put("rect", {x: -900, y: 150, width: 3000, height: 20, fill: "url(#zsa-pg-table)", class: "zsa-pg-detail"});
-    [TL - 20, TR + 4].forEach(function (x) { put("path", {d: "M" + x + " 136h16l4 18h-24z", fill: "url(#zsa-pg-tire)", class: "zsa-pg-detail"}); });
-    put("rect", {x: TL - 42, y: 104, width: TR - TL + 84, height: 34, rx: 4, fill: "#0e1b2b", stroke: "#7c8d99", "stroke-width": 1.5, class: "zsa-pg-rail"});
-    put("rect", {x: TL - 42, y: 98, width: TR - TL + 84, height: 8, rx: 3, fill: "url(#zsa-pg-steel)", class: "zsa-pg-rail"});
+    // The table, the track and the cart keep their heights; a wide drawing has more room above them.
+    var bench = put("g", {transform: "translate(0 " + (TH - 170) + ")"});
+    put("rect", {x: -900, y: 150, width: 3000, height: 20, fill: "url(#zsa-pg-table)", class: "zsa-pg-detail"}, bench);
+    [TL - 20, TR + 4].forEach(function (x) { put("path", {d: "M" + x + " 136h16l4 18h-24z", fill: "url(#zsa-pg-tire)", class: "zsa-pg-detail"}, bench); });
+    put("rect", {x: TL - 42, y: 104, width: TR - TL + 84, height: 34, rx: 4, fill: "#0e1b2b", stroke: "#7c8d99", "stroke-width": 1.5, class: "zsa-pg-rail"}, bench);
+    put("rect", {x: TL - 42, y: 98, width: TR - TL + 84, height: 8, rx: 3, fill: "url(#zsa-pg-steel)", class: "zsa-pg-rail"}, bench);
     var decimals = M.decimals(s.step);
     // On a narrow track, label every other tick (always 0) so the labels do not run together.
     var every = (TR - TL) / (s.ticks.length - 1) < 60 ? 2 : 1, zero = s.ticks.indexOf(0);
     s.ticks.forEach(function (n, i) {
-      put("line", {x1: X(n), y1: 107, x2: X(n), y2: 116, class: "zsa-pg-track-tick"});
-      if ((i - zero) % every === 0) g.appendChild(svg("text", {x: X(n), y: 131, "text-anchor": "middle", class: "zsa-pg-track-label"}, M.fmt(n, decimals) + " m"));
+      put("line", {x1: X(n), y1: 107, x2: X(n), y2: 116, class: "zsa-pg-track-tick"}, bench);
+      if ((i - zero) % every === 0) bench.appendChild(svg("text", {x: X(n), y: 131, "text-anchor": "middle", class: "zsa-pg-track-label"}, M.fmt(n, decimals) + " m"));
     });
-    put("line", {x1: X(0), y1: 26, x2: X(0), y2: 98, class: "zsa-pg-track-origin"});
+    put("line", {x1: X(0), y1: 26, x2: X(0), y2: TH - 72, class: "zsa-pg-track-origin"});
     g.appendChild(svg("text", {x: X(0), y: 19, "text-anchor": "middle", class: "zsa-pg-track-label"}, tr("origin")));
     // The cart, drawn around its own position (x = 0): a brass mass on a blue body, bumpers, and wheels that turn.
-    var cart = svg("g", {class: "zsa-pg-cart"}), wheels = [];
+    var place = svg("g", {class: "zsa-pg-cart"}), wheels = [], size = wide ? 1.3 : 1;
+    var cart = put("g", {transform: "translate(0 " + (TH - 72 - 98 * size) + ") scale(" + size + ")"}, place);
     put("ellipse", {cx: 0, cy: 99, rx: 40, ry: 3, fill: "#000000", "fill-opacity": .35, class: "zsa-pg-detail"}, cart);
     put("rect", {x: -16, y: 48, width: 32, height: 16, rx: 3, fill: "url(#zsa-pg-mass)", stroke: "#5e3c08", "stroke-width": 1.2}, cart);
     put("path", {d: "M-40 72h-3M40 72h3", fill: "none", stroke: "#dfe8ee", "stroke-width": 6, "stroke-linecap": "round", class: "zsa-pg-detail"}, cart);
@@ -132,10 +135,10 @@
     // The pointer marks the cart's position on the scale.
     put("path", {d: "M-6 101H6L0 112Z", fill: "#96fdd7", stroke: "#06281f", "stroke-width": 1, class: "zsa-pg-pointer"}, cart);
     var arrow = svg("path", {class: "zsa-pg-arrow", d: ""});
-    g.appendChild(cart);
+    g.appendChild(place);
     g.appendChild(arrow);
     el.appendChild(g);
-    track = {X: X, cart: cart, arrow: arrow, wheels: wheels, width: track.width};
+    track = {X: X, cart: place, arrow: arrow, wheels: wheels, roll: WHEEL * size, width: track.width};
   }
   if (typeof ResizeObserver !== "undefined") {
     new ResizeObserver(function () {
@@ -147,7 +150,7 @@
   function moveCart(st) {
     var cx = track.X(st.x);
     track.cart.setAttribute("transform", "translate(" + cx.toFixed(2) + " 0)");
-    track.wheels.forEach(function (wheel) { wheel.setAttribute("transform", "rotate(" + ((cx - track.X(0)) / WHEEL * 180 / Math.PI % 360).toFixed(1) + ")"); });
+    track.wheels.forEach(function (wheel) { wheel.setAttribute("transform", "rotate(" + ((cx - track.X(0)) / track.roll * 180 / Math.PI % 360).toFixed(1) + ")"); });
     // The velocity arrow: 52 units long, pointing the way the cart moves; none when it is (nearly) at rest.
     if (Math.abs(st.v) > 0.02) {
       var dir = st.v > 0 ? 1 : -1, end = cx + dir * 52;
