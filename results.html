@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Results</title><style>body{margin:14px;background:#0f2540;font:700 20px Inter,system-ui,sans-serif;color:#fff}#f{display:flex;gap:18px;align-items:flex-start}iframe{border:0;background:#fff;display:block}.b{overflow:hidden;border-radius:10px}pre{font:12px monospace;margin:0}h2{font:inherit;margin:0 0 8px}</style><div id="f"></div><pre id="log"></pre><script>
+// ?v=label:SHA:lang:WxH,...&zoom=1&hc=1&from=topicIndex : plays a mixed Unit 5 set with some topics right, some partly, some wrong
+const P=new URLSearchParams(location.search),zoom=+(P.get("zoom")||1),out=t=>{document.getElementById("log").textContent+=t+"\n"},sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function rng(a){return()=>{a=(a+0x6D2B79F5)|0;let x=Math.imul(a^(a>>>15),1|a);x=(x+Math.imul(x^(x>>>7),61|x))^x;return((x^(x>>>14))>>>0)/4294967296}}
+const plain=h=>{const e=document.createElement("div");e.innerHTML=h;return e.textContent.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"")};
+async function one(v){const[label,sha,lang,size]=v.split(":"),[W,H]=size.split("x").map(Number);
+  const col=document.createElement("div"),h=document.createElement("h2"),box=document.createElement("div"),f=document.createElement("iframe");h.textContent=label;box.className="b";box.style.width=W*zoom+"px";box.style.height=H*zoom+"px";f.width=W;f.height=H;f.style.transform="scale("+zoom+")";f.style.transformOrigin="0 0";box.append(f);col.append(h,box);document.getElementById("f").append(col);
+  const base="/zornscience/zornscience-activities/"+sha+"/apchem-unit5-practice/";await new Promise(r=>{f.onload=r;f.src=base+"index.html"+(lang==="es"?"?lang=es":"")});
+  const m={exports:{}};new Function("module","document",await(await fetch(base+"data.js")).text())(m,undefined);const bank=m.exports;
+  const d=f.contentDocument,w=f.contentWindow,root=d.querySelector("[data-zsa-practice]"),$=n=>d.getElementById("zsa-u5-"+n);
+  for(let i=0;i<50&&!root.querySelector("fieldset[id$='-sure']");i++)await sleep(100);await sleep(600);
+  d.styleSheets[0].insertRule("html{scrollbar-width:none}",0);
+  if(P.get("hc"))for(const s of d.styleSheets){let rules;try{rules=s.cssRules}catch(e){continue}for(let i=0;i<rules.length;i++){const r=rules[i];if(r.media&&/forced-colors:\s*active/.test(r.conditionText||r.media.mediaText)){s.insertRule("@media all{"+[...r.cssRules].map(x=>x.cssText).join("\n").replace(/\bCanvasText\b/g,"#fff").replace(/\bCanvas\b/g,"#000").replace(/\bHighlight\b/g,"#0ff").replace(/\bLinkText\b/g,"#ff0")+"}",rules.length)}}}
+  if(P.get("hc")){const s=d.createElement("style");s.textContent="*{background-color:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}a,a *{color:#ff0!important}";d.head.append(s)}
+  const got={};w.Math.random=rng(2026);root.querySelector('input[value="mixed"]').click();$("start").click();let n=0,miss=0;
+  while(!$("play").hidden&&n<200){const now=plain($("question").innerHTML),q=bank.questions.find(q=>plain(q.prompt[lang])===now)||bank.questions.find(q=>now.includes(plain(q.prompt[lang]))||plain(q.prompt[lang]).includes(now));if(!q)miss++;
+    const ti=q?bank.topics.findIndex(t=>t.id===q.topic):0,want=[6,4,1][ti%3],k=got[ti]=(got[ti]||0)+1,good=k<=want;
+    const o=[...$("options").querySelectorAll("input")];if(!$("choices").hidden&&o.length){(o.find(x=>q&&(Number(x.value)===q.answer)===good)||o[0]).click()}else{$("value").value=good&&q?q.display:"1.0";$("unit").value=q?q.unit:"";if($("unit").selectedIndex<1)$("unit").selectedIndex=1}
+    $("check").click();$("next").click();n++}
+  await sleep(1200);w.scrollTo(0,0);const list=$("breakdown").children,from=P.get("from"),t=from===null?$("results"):list[+from];w.scrollTo(0,t.getBoundingClientRect().top+w.scrollY-10);
+  const side=d.documentElement.scrollWidth>W?" SIDEWAYS":"";const small=[...root.querySelectorAll(".zsa-practice-next a")].filter(a=>a.scrollWidth>a.parentNode.clientWidth).length;
+  out(label+" "+size+" played "+n+" unmatched "+miss+" results height "+Math.round($("results").getBoundingClientRect().height)+side+" wide links "+small+" "+[...list].map(l=>l.querySelector(".zsa-practice-breakdown-score").textContent).join(","))}
+Promise.all(P.get("v").split(",").map(one)).catch(e=>out("FAIL "+e.message));
+</script>
