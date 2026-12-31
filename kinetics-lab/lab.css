@@ -60,6 +60,8 @@
 .zsa-kn-narrow .zsa-kn-vessel {width:100%;aspect-ratio:652 / 466;}
 .zsa-kn .zsa-kn-narrow .zsa-kn-vessel .zsa-kn-canvas {left:3.988%;width:92.025%;}
 .zsa-kn-chamber .zsa-kn-legend {justify-content:center;}
+.zsa-kn-narrow .zsa-kn-legend {gap:4px;}
+.zsa-kn-narrow .zsa-kn-legend span:not(:first-child) {margin-left:3px;}
 .zsa-kn-steel {fill:url(#zsa-kn-steel);stroke:#333c47;stroke-width:1;}
 .zsa-kn-grip {fill:#c2410c;stroke:#5b1f06;stroke-width:1.5;}
 .zsa-kn-glass {fill:#0b1729;stroke:#a9cdf0;stroke-width:3;}

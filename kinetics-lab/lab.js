@@ -266,7 +266,7 @@
     if (settings.catalyst) {
       c.fillStyle = COLORS.gold;
       for (i = 0; i < 46; i++) {
-        var gx = (i * 137.5 + 20) % (M.BOX.w - 20), gy = (i * 89.3 + 14) % (M.BOX.h - 16);
+        var gx = 8 + (i * 0.7549) % 1 * (M.BOX.w - 20), gy = 8 + (i * 0.5698) % 1 * (M.BOX.h - 20);
         if (gx > run.width - 8) continue;
         c.fillRect(gx * s, gy * s, 3.4 * s, 3.4 * s);
       }
