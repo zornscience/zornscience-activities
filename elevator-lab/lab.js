@@ -9,7 +9,8 @@
   //   Comparison 2: opposite directions, the same acceleration. Which quantity sets the reading?
   //   Transfer: the first comparison's ride with the direction reversed (going down while slowing down).
   // All text comes from data.js through shared/zsa-i18n.js (English is the key, Mexican Spanish the value). Answers are
-  // chosen, never typed. Nothing is stored or sent, and nothing moves: every drawing is a still picture told in words.
+  // chosen, never typed. Nothing is stored or sent. Every drawing is told in words. The only motion is the shaft wall
+  // sliding past the car for a moment after a ride, and reduced motion turns it off.
   const root = document.querySelector('[data-zsa-activity="elevator-lab"]');
   if (!root) return;
   let model, data, i18n, kit;
@@ -112,7 +113,8 @@
   // pick: the ride being set up. prediction: the student's prediction for it. shown: the ride that was ridden, with its
   // prediction (cleared whenever the ride is changed). log: the latest prediction for every ride ridden. pinned: up to
   // two ride ids in the comparison table. answers: the two comparison questions and the transfer case.
-  let pick, prediction, shown, log, pinned, answers, note, pinNote;
+  // riding: true only while the bench is drawn for a ride just taken, so the shaft moves once and not on every redraw.
+  let pick, prediction, shown, log, pinned, answers, note, pinNote, riding = false;
   function blankAnswer() { return {value: null, result: null, tries: 0}; }
   function clearAll() {
     pick = {dir: null, change: null}; prediction = null; shown = null; log = {}; pinned = []; note = null; pinNote = null;
@@ -151,7 +153,7 @@
       input.checked = prediction === value;
       if (shown) input.disabled = true;
       input.addEventListener("change", () => { prediction = value; note = null; const n = $("note"); if (n) n.textContent = ""; });
-      el("span", {}, lab, t(PREDICT[value], {n: REST}));
+      el("span", {}, lab, t(PREDICT[value], {n: REST.replace(" ", "\u00a0")}));
     });
     const row = el("div", {class: "zsa-ev-row"}, parent);
     button(t("Ride the elevator"), "ride", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "ride"}, row, rideNow);
@@ -167,11 +169,24 @@
       shown = {ride: r, prediction, matched: model.judgePrediction(prediction, r)};
       log[r.id] = {prediction, matched: shown.matched};
     }
+    riding = !!shown && !note;
     drawBench("ride"); drawTask();
+    riding = false;
+    if (shown && !note) showStation();
     announce(shown && !note ? sceneText() + " " + t(shown.matched ? "Your prediction matched." : "Your prediction did not match.") : say(note));
   }
 
-  // ---- The elevator drawing and the arrow cards (still pictures, each told in words) ----
+  // On a phone the Ride button can sit well below the drawing. Bring the scale into view when a ride starts, and keep the
+  // button on the screen when both fit.
+  function showStation() {
+    const station = root.querySelector(".zsa-ev-scenebox").getBoundingClientRect();
+    if (station.top >= 0 && station.bottom <= innerHeight) return;
+    const ride = root.querySelector('[data-zsa-key="ride"]').getBoundingClientRect();
+    const both = ride.top > station.top && ride.bottom - station.top + 20 <= innerHeight;
+    window.scrollBy({top: both && ride.bottom > innerHeight ? ride.bottom - innerHeight + 12 : station.top - 8, behavior: "instant"});
+  }
+
+  // ---- The elevator drawing and the arrow cards (each told in words) ----
   function sceneText() {
     if (!shown) return t("The elevator is at rest. The rider stands on a bathroom scale that reads {n}.", {n: REST});
     const r = shown.ride;
@@ -180,37 +195,155 @@
       r.a > 0 ? t("The acceleration points up.") : r.a < 0 ? t("The acceleration points down.") : t("There is no acceleration."),
       t("The scale reads {n}.", {n: model.force(r.reading)})].join(" ");
   }
-  // An arrow from (x, y) of length len, up (dy < 0) or down. dashed for the acceleration, so it is not told by color alone.
-  function arrow(parent, x, y, len, up, cls, dashed) {
-    const end = up ? y - len : y + len, head = up ? -1 : 1;
-    svg("path", {d: `M${x} ${y}V${(end - head * 9).toFixed(1)}`, class: cls, "stroke-width": 5, "stroke-dasharray": dashed ? "8 5" : null, fill: "none"}, parent);
-    svg("path", {d: `M${x} ${end}l-9 ${(-head * 13)}h18Z`, class: cls + "-head"}, parent);
+  // ---- Drawing helpers. All sizes are drawing units; nothing here feeds the physics. ----
+  const paint = name => "url(#zsa-ev-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-ev-detail"};
+  // An arrow from (x, y) of length len, up or down. dashed for the acceleration, so it is not told by color alone.
+  function arrow(parent, x, y, len, up, cls, dashed, wide = 5) {
+    const head = up ? -1 : 1, end = y + head * len, tip = wide * 2.8;
+    svg("path", {d: `M${x} ${y}V${(end - head * tip * .8).toFixed(1)}`, class: cls, "stroke-width": wide, "stroke-dasharray": dashed ? `${wide * 1.7} ${wide}` : null, fill: "none"}, parent);
+    svg("path", {d: `M${x} ${end}l${-tip * .75} ${(-head * tip)}h${tip * 1.5}Z`, class: cls + "-head"}, parent);
+  }
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-ev-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("shaft", "0b1626 1b2f43 24405a 1b2f43 0b1626");
+    gradient("slab", "8d9cab 5d6d7e 33424f", down);
+    gradient("steel", "2a3947 9fb1bf e9f1f5 a4b4c0 4c5d6b 24323f");
+    gradient("frame", "51616f c6d3db f4f8fa aebdc8 5b6b79");
+    gradient("frametop", "f4f8fa b4c2cc 667684", down);
+    gradient("panel", "8c9dab c3cfd8 dfe7ec c3cfd8 8496a5");
+    gradient("shade", "0b1626/.55 0b1626/0 0b1626/0 0b1626/.38", down);
+    gradient("glow", "fff7dc/.95 fff1c4/.4 ffeeb8/0", {cx: ".5", cy: "0", r: ".95"}, true);
+    gradient("halo", "ffe9ab/.5 ffe9ab/.16 ffe9ab/0", {}, true);
+    gradient("floor", "6f7f8d 495865 34424f", down);
+    gradient("scaletop", "ffffff dbe4ea a9b7c2", down);
+    gradient("scalefront", "f2f6f8 bcc8d1 7f8f9c", down);
+    gradient("skin", "e0a57c c98a60 b0734c", {x2: ".9", y2: "1"});
+    gradient("hoodie", "0f8b8d 0f7478 0a5257", {x2: ".9", y2: "1"});
+    gradient("jeans", "48699b 34507d 263c62", {x2: ".6", y2: "1"});
+    gradient("dark", "020917/.55 020917/.3 020917/0", {}, true);
+  }
+  // The rider faces the student, feet on the scale. The drawing is original.
+  function rider(pic) {
+    const g = group(pic, {class: "zsa-ev-person"});
+    // Shoes and jeans
+    for (const side of [-1, 1]) {
+      const leg = group(g, {transform: "translate(300 0) scale(" + side + " 1)"});
+      path(leg, "M2 268L42 266Q46 322 40 384H11Q6 330 2 300Z", paint("jeans"), {stroke: "#1b2d4b", "stroke-width": 1.5});
+      line(leg, "M31 290Q34 330 30 374", "#7f9cc8", 2, {opacity: .5, ...detail});
+      path(leg, "M8 382H42Q55 388 54 401H6Q5 390 8 382Z", "#f8fafc", {stroke: "#1e293b", "stroke-width": 2});
+      path(leg, "M6 397H54V402Q30 406 6 402Z", "#0f8b8d", {stroke: "#1e293b", "stroke-width": 1.5});
+      line(leg, "M18 387H31M17 391H33", "#64748b", 1.8, detail);
+    }
+    // Arms behind the body, then the hoodie
+    for (const side of [-1, 1]) {
+      const arm = group(g, {transform: "translate(300 0) scale(" + side + " 1)"});
+      oval(arm, 63, 283, 10, 12, paint("skin"), {stroke: "#7c4a2d", "stroke-width": 1.5});
+      path(arm, "M36 178Q61 181 66 214L74 272Q64 280 53 274L42 226Z", paint("hoodie"), {stroke: "#073b3f", "stroke-width": 1.5});
+      line(arm, "M53 266Q63 270 73 264", "#073b3f", 3, detail);
+    }
+    path(g, "M300 170Q262 170 252 190L255 274Q300 288 345 274L348 190Q338 170 300 170Z", paint("hoodie"), {stroke: "#073b3f", "stroke-width": 1.5});
+    path(g, "M268 236H332L338 266Q300 276 262 266Z", "#0a5257", {opacity: .55, ...detail});
+    path(g, "M256 262Q300 276 344 262V274Q300 288 256 274Z", "#073b3f", {opacity: .55, ...detail});
+    // Backpack straps
+    line(g, "M269 176Q262 204 266 232M331 176Q338 204 334 232", "#f2b84b", 9);
+    line(g, "M269 176Q262 204 266 232M331 176Q338 204 334 232", "#ffe0a0", 2, detail);
+    // Neck, hood and head
+    path(g, "M287 146H313V170Q300 184 287 170Z", "#b0734c");
+    path(g, "M274 172Q300 200 326 172L320 163Q300 184 280 163Z", "#0a5257", {stroke: "#073b3f", "stroke-width": 1.5});
+    line(g, "M292 186V206M308 186V206", "#e2e8f0", 2.5, detail);
+    for (const x of [270, 330]) oval(g, x, 128, 6, 9, "#b0734c");
+    path(g, "M271 116Q271 92 300 92Q329 92 329 116V130Q327 158 300 161Q273 158 271 130Z", paint("skin"), {stroke: "#7c4a2d", "stroke-width": 1.5});
+    path(g, "M268 122Q262 80 300 78Q338 80 332 122Q328 108 318 104Q298 110 282 102Q273 108 268 122Z", "#2b1d16");
+    path(g, "M276 96Q288 82 306 84Q290 88 284 100Z", "#6b4c3a", {opacity: .8, ...detail});
+    for (const x of [288, 312]) { oval(g, x, 127, 5, 4, "#ffffff"); oval(g, x, 127.5, 2.7, 3, "#1e293b"); }
+    line(g, "M281 118Q288 115 294 118M306 118Q312 115 319 118", "#2b1d16", 2.6);
+    line(g, "M300 130L297 139H302", "#8a5636", 1.8, detail);
+    line(g, "M290 147Q300 154 310 147", "#7a3524", 2.6);
+  }
+  // The shaft wall slides past the car for a moment after a ride: down when the car goes up, and faster and faster,
+  // evenly or slower and slower as the ride says. It ends where it began, and reduced motion leaves it still.
+  function shaft(pic, r) {
+    const wall = rect(pic, -500, 0, 1600, 480, 0, paint("shaft"));
+    wall.setAttribute("class", "zsa-ev-detail");
+    const moving = group(pic, {class: "zsa-ev-walls" + (r && riding ? " zsa-ev-walls--" + r.id : "")});
+    for (let y = -1140; y < 1700; y += 240) {
+      rect(moving, -500, y, 1600, 26, 0, paint("slab"), {class: "zsa-ev-slab"});
+      line(moving, `M-500 ${y + 86}H1100M-500 ${y + 146}H1100M-500 ${y + 206}H1100`, "#9db6c9", 1, {opacity: .13, ...detail});
+      for (const x of [-60, 660]) {
+        rect(moving, x - 9, y + 60, 18, 34, 5, "#ffe9ab", detail);
+        oval(moving, x, y + 77, 70, 80, paint("halo"), detail);
+      }
+    }
+    for (const x of [108, 482]) rect(pic, x, -10, 10, 500, 0, paint("steel"), {class: "zsa-ev-rail"});
+    line(pic, "M291 -4V30M309 -4V30", "#a9bccb", 5);
+  }
+  function car(pic, dir) {
+    const g = group(pic, {class: "zsa-ev-car"});
+    rect(g, 262, 10, 76, 20, 5, paint("steel"));
+    rect(g, 128, 22, 344, 448, 12, paint("frame"), {stroke: "#101e32", "stroke-width": 2});
+    rect(g, 128, 22, 344, 26, 12, paint("frametop"), detail);
+    rect(g, 142, 38, 316, 418, 4, paint("panel"));
+    // Back wall panels, handrail and ceiling light
+    line(g, "M221 40V404M379 40V404", "#5d6f7e", 2.5, detail);
+    line(g, "M224 40V404M382 40V404", "#ffffff", 1.5, {opacity: .6, ...detail});
+    rect(g, 142, 38, 316, 418, 4, paint("shade"), detail);
+    rect(g, 142, 38, 316, 190, 4, paint("glow"), detail);
+    rect(g, 176, 38, 248, 8, 3, "#fffbe9", detail);
+    for (const x of [166, 434]) rect(g, x - 4, 296, 8, 18, 2, "#596a78", detail);
+    rect(g, 150, 286, 300, 13, 6, paint("frametop"), {class: "zsa-ev-handrail"});
+    path(g, "M142 404H458V456H142Z", paint("floor"), {class: "zsa-ev-floor"});
+    // The direction sign over the rider
+    rect(g, 256, 50, 88, 24, 6, "#0a1522", {stroke: "#5d6f7e", "stroke-width": 2, class: "zsa-ev-sign"});
+    for (const up of [true, false]) {
+      const on = !!dir && (dir === "up") === up, x = up ? 281 : 319;
+      path(g, up ? `M${x} 55L${x + 11} 69H${x - 11}Z` : `M${x} 69L${x + 11} 55H${x - 11}Z`, on ? "#ffc53d" : "#33475a", {class: on ? "zsa-ev-solid" : "zsa-ev-detail"});
+    }
+  }
+  function bathroomScale(pic, reading) {
+    const g = group(pic, {class: "zsa-ev-scale"});
+    oval(g, 300, 456, 150, 9, paint("dark"), detail);
+    path(g, "M204 394H396L424 412H176Z", paint("scaletop"), {stroke: "#475569", "stroke-width": 1.5});
+    path(g, "M210 398H278L272 408H193ZM322 398H390L407 408H328Z", "#8b9ba8", {opacity: .55, ...detail});
+    rect(g, 174, 411, 252, 45, 9, paint("scalefront"), {stroke: "#334155", "stroke-width": 2});
+    rect(g, 219, 414, 162, 39, 6, "#061523", {class: "zsa-ev-display", stroke: "#5b7484", "stroke-width": 2});
+    svg("text", {x: 300, y: 445, "text-anchor": "middle", class: "zsa-ev-displaytext", "aria-hidden": "true"}, g, reading);
   }
   function drawScene(box) {
     const r = shown ? shown.ride : null;
-    const pic = svg("svg", {viewBox: "0 0 360 300", class: "zsa-ev-scene", role: "img", "aria-labelledby": "zsa-ev-scene-title"}, box);
+    const pic = svg("svg", {viewBox: "0 0 600 480", class: "zsa-ev-scene", role: "img", "aria-labelledby": "zsa-ev-scene-title"}, box);
     svg("title", {id: "zsa-ev-scene-title"}, pic, sceneText());
-    svg("rect", {x: 0, y: 0, width: 360, height: 300, class: "zsa-ev-shaft"}, pic);
-    svg("path", {d: "M180 0V34", class: "zsa-ev-cable"}, pic);
-    // The car, the rider and the scale
-    svg("rect", {x: 105, y: 34, width: 150, height: 236, rx: 6, class: "zsa-ev-car"}, pic);
-    svg("path", {d: "M180 40V264", class: "zsa-ev-door"}, pic);
-    svg("rect", {x: 105, y: 262, width: 150, height: 8, class: "zsa-ev-floor"}, pic);
-    svg("circle", {cx: 180, cy: 104, r: 17, class: "zsa-ev-rider"}, pic);
-    svg("path", {d: "M180 121V186M180 136L156 166M180 136L204 166M180 186L166 234M180 186L194 234", class: "zsa-ev-limbs"}, pic);
-    svg("rect", {x: 146, y: 234, width: 68, height: 28, rx: 5, class: "zsa-ev-scale"}, pic);
-    svg("rect", {x: 156, y: 238, width: 48, height: 18, rx: 3, class: "zsa-ev-display"}, pic);
-    svg("text", {x: 180, y: 252, "text-anchor": "middle", class: "zsa-ev-displaytext", "aria-hidden": "true"}, pic, model.force(r ? r.reading : model.REST));
+    materials(pic);
+    shaft(pic, r);
+    car(pic, pick.dir);
+    bathroomScale(pic, model.force(r ? r.reading : model.REST));
+    rider(pic);
     if (!r) return;
     // Velocity on the left (solid), acceleration on the right (dashed), each with its letter.
-    arrow(pic, 58, r.dir === "up" ? 190 : 110, 80, r.dir === "up", "zsa-ev-varrow", false);
-    svg("text", {x: 58, y: r.dir === "up" ? 214 : 98, "text-anchor": "middle", class: "zsa-ev-svglabel", "aria-hidden": "true"}, pic, "v");
+    const label = (x, y, text) => svg("text", {x, y, "text-anchor": "middle", class: "zsa-ev-svglabel", "aria-hidden": "true"}, pic, text);
+    const up = r.dir === "up";
+    arrow(pic, 56, up ? 320 : 150, 170, up, "zsa-ev-varrow", false, 13);
+    label(56, up ? 366 : 134, "v");
     if (r.a !== 0) {
-      arrow(pic, 302, r.a > 0 ? 190 : 110, 80, r.a > 0, "zsa-ev-aarrow", true);
-      svg("text", {x: 302, y: r.a > 0 ? 214 : 98, "text-anchor": "middle", class: "zsa-ev-svglabel", "aria-hidden": "true"}, pic, "a");
+      arrow(pic, 544, r.a > 0 ? 320 : 150, 170, r.a > 0, "zsa-ev-aarrow", true, 13);
+      label(544, r.a > 0 ? 366 : 134, "a");
     } else {
-      svg("circle", {cx: 302, cy: 150, r: 7, class: "zsa-ev-aarrow-head"}, pic);
-      svg("text", {x: 302, y: 182, "text-anchor": "middle", class: "zsa-ev-svglabel", "aria-hidden": "true"}, pic, "a = 0");
+      oval(pic, 544, 218, 13, 13, null, {class: "zsa-ev-aarrow-head"});
+      label(544, 268, "a = 0");
     }
   }
   function card(parent, title, cls) {
@@ -220,17 +353,18 @@
   }
   // The free-body diagram: the rider as a box, the normal force up and the weight down, lengths to scale.
   function drawForces(parent, r) {
-    const pic = svg("svg", {viewBox: "0 0 160 170", class: "zsa-ev-fbd", "aria-hidden": "true", focusable: "false"}, parent);
-    svg("rect", {x: 60, y: 70, width: 40, height: 30, rx: 4, class: "zsa-ev-box"}, pic);
-    arrow(pic, 80, 70, model.forceLength(r.normal), true, "zsa-ev-farrow", false);
-    arrow(pic, 80, 100, model.forceLength(r.weight), false, "zsa-ev-garrow", false);
+    const pic = svg("svg", {viewBox: "0 0 230 196", class: "zsa-ev-fbd", "aria-hidden": "true", focusable: "false"}, parent);
+    const size = 1.2;
+    rect(pic, 32, 80, 56, 40, 7, null, {class: "zsa-ev-box"});
+    arrow(pic, 60, 80, model.forceLength(r.normal) * size, true, "zsa-ev-farrow", false, 8);
+    arrow(pic, 60, 120, model.forceLength(r.weight) * size, false, "zsa-ev-garrow", false, 8);
     const label = (x, y, sub, n) => {
       const txt = svg("text", {x, y, class: "zsa-ev-fbdtext"}, pic, "F");
-      svg("tspan", {"baseline-shift": "sub", class: "zsa-ev-fbdsub"}, txt, sub);
-      svg("tspan", {}, txt, " " + model.force(n));
+      svg("tspan", {dy: 6, class: "zsa-ev-fbdsub"}, txt, sub);
+      svg("tspan", {dy: -6}, txt, " " + model.force(n));
     };
-    label(94, 70 - model.forceLength(r.normal) / 2 + 4, "N", r.normal);
-    label(94, 100 + model.forceLength(r.weight) / 2 + 4, "g", r.weight);
+    label(92, 80 - model.forceLength(r.normal) * size / 2 + 7, "N", r.normal);
+    label(92, 120 + model.forceLength(r.weight) * size / 2 + 7, "g", r.weight);
   }
   function drawCards(parent) {
     const r = shown.ride;
@@ -238,22 +372,22 @@
     const motion = (title, cls, text, dir, dashed) => {
       const c = card(grid, title, cls);
       const pic = svg("svg", {viewBox: "0 0 60 100", class: "zsa-ev-mini", "aria-hidden": "true", focusable: "false"}, c);
-      if (dir) arrow(pic, 30, dir === "up" ? 88 : 12, 76, dir === "up", dashed ? "zsa-ev-aarrow" : "zsa-ev-varrow", dashed);
-      else svg("circle", {cx: 30, cy: 50, r: 7, class: "zsa-ev-aarrow-head"}, pic);
+      if (dir) arrow(pic, 30, dir === "up" ? 94 : 6, 88, dir === "up", dashed ? "zsa-ev-aarrow" : "zsa-ev-varrow", dashed, 10);
+      else svg("circle", {cx: 30, cy: 50, r: 11, class: "zsa-ev-aarrow-head"}, pic);
       el("p", {class: "zsa-ev-cardvalue"}, c, text);
     };
     motion(t("Velocity, v"), "zsa-ev-card--v", vText(r), r.dir, false);
     motion(t("Acceleration, a"), "zsa-ev-card--a", aText(r), r.a > 0 ? "up" : r.a < 0 ? "down" : null, true);
     const f = card(grid, t("Forces on the rider"), "zsa-ev-card--f");
     drawForces(f, r);
-    rich(el("p", {class: "zsa-ev-cardvalue"}, f), t("Normal force, F_N: {n} up", {n: model.force(r.normal)}));
-    rich(el("p", {class: "zsa-ev-cardvalue"}, f), t("Weight, F_g: {n} down", {n: model.force(r.weight)}));
-    rich(el("p", {class: "zsa-ev-cardvalue"}, f), t("Net force, F_net = ma: {n}", {n: netWords(r)}));
+    const words = el("div", {class: "zsa-ev-forcewords"}, f);
+    rich(el("p", {class: "zsa-ev-cardvalue"}, words), t("Normal force, F_N: {n} up", {n: model.force(r.normal)}));
+    rich(el("p", {class: "zsa-ev-cardvalue"}, words), t("Weight, F_g: {n} down", {n: model.force(r.weight)}));
+    rich(el("p", {class: "zsa-ev-cardvalue"}, words), t("Net force, F_net = ma: {n}", {n: netWords(r)}));
   }
-  function drawResult(parent) {
+  // Why the scale reads what it reads: right under the Ride button, next to the drawing.
+  function drawWhy(parent) {
     const r = shown.ride;
-    el("p", {class: "zsa-ev-reading", id: "zsa-ev-reading"}, parent, t("Scale reading: {reading}", {reading: readingText(r)}));
-    drawCards(parent);
     const text = t(shown.matched ? "Your prediction matched." : "Your prediction did not match.") + " " + t(WHY[r.compare]);
     feedback(parent, shown.matched, text, "zsa-ev-fb-ride", true);
     const eq = el("p", {class: "zsa-ev-equation", id: "zsa-ev-equation"}, parent);
@@ -294,20 +428,27 @@
       el("td", {class: "zsa-ev-num"}, tr, aText(r));
       el("td", {class: "zsa-ev-num"}, tr, model.force(r.reading));
     });
-    el("p", {class: "zsa-ev-small"}, parent, t("At rest, the scale reads {n}. The rider's weight is {n} on every ride.", {n: REST}));
   }
   function drawBench(key) {
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
-    el("h2", {class: "zsa-ev-benchtitle"}, bench, t("Choose a ride"));
-    picker(bench);
-    predictor(bench);
-    const box = el("div", {class: "zsa-ev-scenebox"}, bench);
-    drawScene(box);
-    if (shown) drawResult(box);
-    table(bench);
+    // The elevator comes first: it is what students see, and it stays beside the controls.
+    const station = el("div", {class: "zsa-ev-scenebox"}, bench);
+    const heading = el("h2", {class: "zsa-ev-benchtitle"}, station, t("Elevator"));
+    if (chosen()) el("span", {}, heading, rideName(chosen()));
+    drawScene(station);
+    const meter = el("div", {class: "zsa-ev-meter"}, station);
+    if (shown) el("p", {class: "zsa-ev-reading", id: "zsa-ev-reading"}, meter, t("Scale reading: {reading}", {reading: readingText(shown.ride)}));
+    el("p", {class: "zsa-ev-restnote"}, meter, t("At rest, the scale reads {n}. The rider's weight is {n} on every ride.", {n: REST}));
+    const controls = el("div", {class: "zsa-ev-controls"}, bench);
+    el("h2", {}, controls, t("Choose a ride"));
+    picker(controls);
+    predictor(controls);
+    if (shown) drawWhy(controls);
+    if (shown) drawCards(el("div", {class: "zsa-ev-results"}, bench));
+    table(el("div", {class: "zsa-ev-pins"}, bench));
     if (keep) focusKey(keep);
   }
 

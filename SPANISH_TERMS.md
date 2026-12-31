@@ -4780,7 +4780,7 @@ Source check (December 7, 2026): the US EPA Spanish fact sheet on the Lead and C
 | calibrate the colorimeter; Calibrated | calibra el colorímetro; Calibrado | Beer's Law Lab (curva de calibración) | |
 | sentence frames | inicios de oración | Plain wording | limited check |
 
-## Elevator Scale Lab (elevator-lab 1.0.0)
+## Elevator Scale Lab (elevator-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in elevator-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) and the header strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: velocidad, rapidez, aceleración, fuerza normal, peso, fuerza neta, diagrama de cuerpo libre, peso aparente, en reposo, hacia arriba, hacia abajo. Velocity and speed stay apart: velocidad is the signed vector, and a change in speed is aumenta su rapidez or disminuye su rapidez, as in the Physics Graphing Lab. The live Spanish lessons Segunda ley de Newton, Fuerza neta, Diagramas de cuerpo libre and Masa y peso (Física) and 2.5 Segunda ley de Newton and 2.6 Fuerza gravitacional (Física 1) were read and their words come first: báscula (Física 1: "Una báscula marca la fuerza normal", báscula de baño), elevador, peso aparente, fuerza normal. The scale's number is always the lectura de la báscula; peso aparente appears only in the final summary, after the reading is understood as the normal force. Balanza (a pan balance) and dinamómetro (a spring scale) are not used for the bathroom scale. F_N, F_g and F_net keep their subscripts.
 
