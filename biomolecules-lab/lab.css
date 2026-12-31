@@ -91,7 +91,7 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm-table thead th {background:#f1f5f9; color:var(--bm-ink); font-size:14px;}
 
 /* Task card */
-.zsa-bm-taskcard {background:white; border:1px solid var(--bm-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-bm-taskcard {background:white; border:1px solid var(--bm-line); border-radius:16px; padding:12px 18px 16px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
 .zsa-bm-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-bm-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--bm-line); border-radius:12px;}
 .zsa-bm-choices legend {font-weight:650; color:var(--bm-ink); padding:0 4px;}
@@ -182,13 +182,13 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm-badge {display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; border:2px solid #7d93ad; color:#475569; background:white;}
 .zsa-bm-badge--done {background:var(--bm-green); border-color:var(--bm-green); color:white;}
 .zsa-bm-badge--now {background:var(--bm-teal); border-color:var(--bm-teal); color:white; box-shadow:0 0 0 3px #99d5d6;}
-.zsa-bm .zsa-bm-rowtitle {margin:16px 0 4px;}
+.zsa-bm .zsa-bm-rowtitle {margin:12px 0 4px;}
 .zsa-bm-example-box {margin:10px 0; padding:8px 12px; border:2px dashed #7d93ad; border-radius:12px; background:#f8fafc;}
 .zsa-bm .zsa-bm-example-title {margin:0 0 4px; font-weight:700; color:var(--bm-ink);}
 .zsa-bm-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--bm-line); border-radius:12px;}
-.zsa-bm .zsa-bm-legend {margin:0 0 8px; font-weight:650; color:var(--bm-ink);}
+.zsa-bm .zsa-bm-legend {margin:0 0 8px; font-weight:650; font-size:16px; line-height:1.4; color:var(--bm-ink);}
 .zsa-bm-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
-.zsa-bm .zsa-bm-predbtn {flex:1 1 110px; justify-content:center; background:white; color:var(--bm-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-bm .zsa-bm-predbtn {flex:1 1 0; min-width:80px; justify-content:center; background:white; color:var(--bm-ink); border:2px solid #7d93ad; font-weight:650;}
 .zsa-bm .zsa-bm-predbtn:hover {background:#f1f6fc;}
 .zsa-bm .zsa-bm-predbtn[aria-pressed="true"] {background:var(--bm-ink); border-color:var(--bm-ink); color:white;}
 .zsa-bm-arrow {font-size:22px; line-height:1;}
@@ -199,7 +199,8 @@ body:has(.zsa-bm) {background:#eef2f5;}
 
 /* On phones the drawing fills the task card from edge to edge, above the last result and the next trial. */
 .zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
-.zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe) p {margin:4px 0;}
+.zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe) p {margin:3px 0; line-height:1.45;}
+.zsa-bm-taskcard .zsa-bm-badges {margin:10px 0;}
 @media screen and (max-width:600px) {
   .zsa-bm .zsa-bm-taskcard {padding:10px 12px 12px;}
   .zsa-bm-taskcard .zsa-bm-scenebox {margin:8px -13px 10px; border-width:1px 0; border-radius:0;}
@@ -207,7 +208,7 @@ body:has(.zsa-bm) {background:#eef2f5;}
   .zsa-bm-scene {max-height:36vh;}
   .zsa-bm .zsa-bm-badges {margin:8px 0;}
   .zsa-bm-predictbtns {gap:6px;}
-  .zsa-bm .zsa-bm-predbtn {flex:1 1 0; padding:8px 6px; gap:4px;}
+  .zsa-bm .zsa-bm-predbtn {padding:8px 6px; gap:4px;}
   .zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe) {font-size:16px; line-height:1.4;}
 }
 @media (max-height:500px) and (min-width:601px) {

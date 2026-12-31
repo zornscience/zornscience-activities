@@ -325,7 +325,7 @@
       line(pic, "M18 180Q90 174 160 180T302 180T444 180T582 180", "#ffffff", 3, {opacity: .8, ...detail});
       for (const [x, y, r] of [[52, 300, 5], [62, 256, 3.5], [138, 312, 4], [146, 236, 3], [246, 304, 5], [354, 290, 3.5], [362, 244, 4.5], [462, 314, 5], [454, 262, 3], [556, 296, 4]])
         oval(pic, x, y, r, r, "none", {stroke: "#ffffff", "stroke-width": 1.8, opacity: .85, ...detail});
-      for (const x of [56, 554]) line(pic, `M${x} 164c-10-14 10-24 0-40s8-22 0-34`, "#a9bdcb", 5, {opacity: .55, ...detail});
+      for (const x of [138, 246, 354, 462]) line(pic, `M${x} 120c-9-10 9-18 0-28s7-16 0-26`, "#9fb4c3", 5, {opacity: .6, ...detail});
     } else {
       for (const x of [30, 552]) rect(pic, x, 116, 18, 252, 4, paint("steel"), {stroke: "#51626f", "stroke-width": 2});
     }
