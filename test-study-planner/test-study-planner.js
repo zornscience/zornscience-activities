@@ -437,14 +437,8 @@
     b.tabIndex = tabStop ? 0 : -1;
     b.setAttribute("aria-pressed", String(day === dayShown));
     if (day === now) b.setAttribute("aria-current", "date");
-    // The spoken name below says the whole date and time in words, so only the day number counts as the button's visible words.
-    var num = node("span", "zsa-tsp-cellday", String(c.d));
-    if (c.d === 1 || isStart) {
-      var parts = monthDay(day).split(String(c.d));   // "Jan 1" or "1 ene": the month goes before or after the number
-      if (parts[0]) num.prepend(picture(node("span", "", parts[0])));
-      if (parts[1]) num.append(picture(node("span", "", parts[1])));
-    }
-    b.appendChild(num);
+    // The square is a small picture. The hidden line at the end says the same in words: the date, what is on it, and how long.
+    b.appendChild(picture(node("span", "zsa-tsp-cellday", c.d === 1 || isStart ? monthDay(day) : String(c.d))));
     var label = capital(longDate(day)) + ". ";
     if (day === now) label += t("Today.") + " ";
     if (isTest) {
@@ -472,7 +466,7 @@
         b.appendChild(picture(time));
       }
     }
-    b.setAttribute("aria-label", label.trim());
+    b.appendChild(node("span", "zsa-sr-only", label.trim()));
     return b;
   }
   function choose(day, focusTitle) {
