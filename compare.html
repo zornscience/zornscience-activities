@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Compare sets</title><style>body{margin:8px;font:13px sans-serif}iframe{width:390px;height:844px;border:0;position:absolute;left:-3000px}</style><pre id="log">working</pre><script>
+// ?a=SHA&b=SHA&only=slug,slug : plays the same seeded mixed set on both versions of every practice page and compares every step.
+const P=new URLSearchParams(location.search),lines=[],out=t=>{lines.push(t);document.getElementById("log").textContent=lines.join("\n")};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const qs=["dimensional-analysis","direct-and-inverse-relationships","exponents-and-logarithms","metric-prefixes","percent-error-and-percent-change","percents","ratios-and-proportions","reading-formulas","rearranging-equations","scientific-notation","significant-figures","substituting-with-units","trigonometry-basics","unit-conversions","vectors"].map(s=>"qs-"+s+"-practice");
+const slugs=P.get("only")?P.get("only").split(","):[1,2,3,4,5,6,7,8,9].map(n=>"apchem-unit"+n+"-practice").concat(qs);
+function rng(a){return()=>{a=(a+0x6D2B79F5)|0;let x=Math.imul(a^(a>>>15),1|a);x=(x+Math.imul(x^(x>>>7),61|x))^x;return((x^(x>>>14))>>>0)/4294967296}}
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(Math.imul(h,33)^s.charCodeAt(i))|0;return h>>>0};
+async function play(sha,slug,lang){
+  const f=document.createElement("iframe");document.body.append(f);
+  await new Promise(r=>{f.onload=r;f.src="/zornscience/zornscience-activities/"+sha+"/"+slug+"/index.html"+(lang==="es"?"?lang=es":"")});
+  const d=f.contentDocument,w=f.contentWindow,root=d.querySelector("[data-zsa-practice]"),pre=root.getAttribute("data-zsa-practice"),$=n=>d.getElementById(pre+"-"+n);
+  for(let i=0;i<50&&!root.querySelector("fieldset[id$='-sure']");i++)await sleep(100);
+  const st=d.createElement("style");await d.fonts.ready;
+  const seen=[];const snap=()=>{let h=root.outerHTML.split(sha).join("SHA").replace(/\?v=[\d.]+/g,"");
+    const boxes=[...root.querySelectorAll("*")].map(n=>{const b=n.getBoundingClientRect(),c=w.getComputedStyle(n);return [b.width.toFixed(1),b.height.toFixed(1),(b.top-root.getBoundingClientRect().top).toFixed(0),c.color,c.backgroundColor,c.fontSize].join()}).join(";");seen.push([hash(h),hash(boxes),h])};
+  w.Math.random=rng(2026);const pick=rng(7);
+  snap();root.querySelector('input[value="mixed"]').click();$("start").click();let n=0;
+  while(!$("play").hidden&&n<200){
+    const boxes=[...$("options").querySelectorAll("input")];
+    if(!$("choices").hidden&&boxes.length)boxes[Math.floor(pick()*boxes.length)].click();
+    else if($("equation")&&$("equation").getClientRects().length){$("equation").value="x = 1"}
+    else{$("value").value="1.0 ";if($("unit").getClientRects().length)$("unit").selectedIndex=1+Math.floor(pick()*($("unit").options.length-1))}
+    if(n%3===0)root.querySelector('input[value="very"]').click();
+    $("check").click();
+    const rf=d.getElementById(pre+"-reason");if(rf&&!rf.hidden&&$("next").hidden!==false){const r=[...rf.querySelectorAll("input")];if(r.length&&!r.some(x=>x.checked)){r[Math.floor(pick()*r.length)].click();$("check").click()}}
+    if(n%6===0)snap();
+    const was=$("count").textContent;$("next").click();
+    if($("count").textContent===was&&!$("play").hidden){// not accepted: try a plain number
+      if($("value").getClientRects().length){$("value").value="1.0";$("check").click()}
+      if($("equation")&&$("equation").getClientRects().length){const lhs=(d.getElementById(pre+"-question").textContent.match(/for\s+(\S+)/)||[])[1];$("equation").value="1";$("check").click()}
+      $("next").click();if($("count").textContent===was&&!$("play").hidden){seen.push(["STUCK",$("error").textContent,""]);break}}
+    n++}
+  for(const a of root.getAnimations({subtree:true}))a.finish();snap();const done=!$("results").hidden;const items=$("breakdown").children.length,notes=root.querySelectorAll(".zsa-practice-next").length;f.remove();return{seen,n,done,items,notes};
+}
+(async()=>{let same=0,total=0;for(const slug of slugs)await Promise.all(["en","es"].map(async lang=>{total++;try{const[a,b]=await Promise.all([play(P.get("a"),slug,lang),play(P.get("b"),slug,lang)]);
+  const diff=a.seen.findIndex((s,i)=>!b.seen[i]||s[0]!==b.seen[i][0]||s[1]!==b.seen[i][1]);const ok=diff<0&&a.seen.length===b.seen.length&&a.done&&b.done;if(ok)same++;
+  let why="";if(diff>=0&&b.seen[diff]){const x=a.seen[diff][2],y=b.seen[diff][2];let i=0;while(i<x.length&&x[i]===y[i])i++;why=" at screen "+diff+"/"+a.seen.length+": "+(i<x.length?x.slice(i-20,i+60)+" <> "+y.slice(i-20,i+60):"layout only")}
+  out((ok?"SAME ":"DIFF ")+slug+" "+lang+" questions "+a.n+"/"+b.n+" finished "+a.done+"/"+b.done+" topics "+a.items+" notes "+a.notes+"/"+b.notes+why)}catch(e){out("FAIL "+slug+" "+lang+" "+e.message)}}));out("DONE same "+same+" of "+total)})();
+</script>
