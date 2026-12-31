@@ -128,8 +128,8 @@ body:has(.zsa-mp) {background:#f2f4fc;}
 @media (min-width:900px) {.zsa-mp-cards {grid-template-columns:repeat(2,minmax(0,1fr));}}
 .zsa-mp-card {background:white; border:1px solid #d5daf2; border-radius:16px; min-width:0;}
 .zsa-mp-card summary {display:flex; align-items:center; min-height:54px; padding:10px 16px; cursor:pointer; font-size:17px; font-weight:700; color:var(--mp-ink); border-radius:16px;}
-.zsa-mp-card summary::before {content:"+"; flex:0 0 28px; width:28px; height:28px; margin-right:12px; display:grid; place-items:center; border-radius:50%; background:#e4e8fb; font-size:20px; line-height:1;}
-.zsa-mp-card[open] summary::before {content:"\2212";}
+.zsa-mp-card summary::before,.zsa-mp-model summary::before {content:"+"; flex:0 0 28px; width:28px; height:28px; margin-right:12px; display:grid; place-items:center; border-radius:50%; background:#e4e8fb; font-size:20px; line-height:1;}
+.zsa-mp-card[open] summary::before,.zsa-mp-model[open] summary::before {content:"\2212";}
 .zsa-mp-card summary:hover {background:#f5f7ff;}
 .zsa-mp-cardbody {padding:0 16px 14px;}
 .zsa-mp-cardbody p {font-size:16px; line-height:1.5;}
@@ -152,7 +152,7 @@ body:has(.zsa-mp) {background:#f2f4fc;}
 .zsa-mp-datatable th {width:30%; color:var(--mp-ink);}
 .zsa-mp-copystatus {font-size:15px; color:#166534; min-height:1.4em;}
 .zsa-mp > .zsa-mp-model {margin:14px 0 0; padding:4px 16px; background:white; border:1px solid #d5daf2; border-radius:16px;}
-.zsa-mp-model summary {cursor:pointer; min-height:46px; display:flex; align-items:center; font-weight:700; color:var(--mp-ink);}
+.zsa-mp-model summary {cursor:pointer; min-height:46px; display:flex; align-items:center; font-size:17px; font-weight:700; color:var(--mp-ink);}
 .zsa-mp-model ul {margin:4px 0 12px; padding-left:22px; font-size:16px; line-height:1.5;}
 .zsa-mp-model li {margin:6px 0;}
 
