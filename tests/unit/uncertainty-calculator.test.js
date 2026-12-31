@@ -163,6 +163,13 @@ test("uncertainty: units combine, matching kinds are converted, and mixed kinds 
   assert.equal(M.unitText(solve("sqrt(A/B)", {A: [2, 0.1, "m"], B: [9.8, 0.1, "m/s²"]}).unit), "s");
   assert.equal(M.unitText(solve("A/B", {A: [9, 0.1, "V"], B: [2, 0.1, "A"]}).unit), "Ω");
   assert.equal(solve("A^B", {A: [2, 0.1, "m"], B: [2, 0.1, "s"]}).reason, "power");
+  // 28.0 °C is 301.15 K. Taking 21.5 °C from 301.15 K would give 279.65 instead of 6.5, so mixed scales are refused.
+  const water = (a, au, b, bu) => solve("m*C*(A-B)", {m: [50, 0.1, "g"], C: [4.18, 0, "J/(g·°C)"], A: [a, 0.5, au], B: [b, 0.5, bu]});
+  assert.equal(water(301.15, "K", 21.5, "°C").reason, "scales"); assert.equal(water(28, "°C", 294.65, "K").reason, "scales");
+  r = water(301.15, "K", 294.65, "K"); near(r.value, 1358.5, 1e-9); near(r.total, 211.717, 1e-9);
+  assert.equal(solve("A/B", {A: [25, 0.5, "°C"], B: [300, 0.5, "K"]}).reason, "scales");
+  // 25 °C + 273.15 is already in kelvins, so it can meet a reading in kelvins: 300.15 - 298.15 = 2 has a fair answer.
+  near(solve("A+273.15-B", {A: [27, 0.1, "°C"], B: [298.15, 0.1, "K"]}).value, 2, 1e-9);
 });
 
 // ---- Rounding -------------------------------------------------------------------------------------------------------------
