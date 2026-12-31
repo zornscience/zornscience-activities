@@ -77,7 +77,7 @@
     "Type the concentration of this known solution.": "Escribe la concentración de esta solución conocida.",
     "Tap more known solutions, then the unknown.": "Toca más soluciones conocidas y luego la desconocida.",
     "Add more known solutions for a better line.": "Agrega más soluciones conocidas para mejorar la recta.",
-    "All marked. Compare your number with the answer.": "Todo marcado. Compara tu número con la respuesta.",
+    "All marked. Compare with the answer.": "Todo marcado. Compara con la respuesta.",
     "All marked. Read the photo check, then copy your data.": "Todo marcado. Lee la revisión de la foto y luego copia tus datos.",
     // Labels on the photo and names of the marks
     "Start": "Inicio",
