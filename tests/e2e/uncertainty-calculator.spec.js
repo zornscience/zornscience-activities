@@ -182,6 +182,16 @@ test("the accepted value is compared with the range", async ({page}) => {
   await page.locator(id("accepted")).fill("1.40");
   await expect(page.locator(id("accepted-note"))).toContainText("It doesn't agree. 1.40 is outside your range, 1.22 to 1.30.");
   await expect(page.locator(id("accepted-note"))).toContainText("Percent error: 9.8%");
+  // The same mass in kilograms and volume in liters: the density stays in g/mL, so 1.26 is still a fair comparison.
+  await page.goto(PATH);
+  await page.locator(id("m-unit")).selectOption("kg"); await page.locator(id("m-value")).fill("0.02021"); await page.locator(id("m-u")).fill("0.00001");
+  await page.locator(id("V-unit")).selectOption("L"); await page.locator(id("V-value")).fill("0.0160"); await page.locator(id("V-u")).fill("0.0005");
+  await answer(page, "1.26 ± 0.04 g/mL");
+  await expect(page.locator(id("accepted-note"))).toContainText("It agrees.");
+  await page.goto(PATH + "?lab=gravity");
+  await page.locator(id("t-unit")).selectOption("ms"); await page.locator(id("t-value")).fill("17950"); await page.locator(id("t-u")).fill("50");
+  await answer(page, "9.80 ± 0.07 m/s²");
+  await expect(page.locator(id("accepted-note"))).toContainText("It agrees.");
 });
 test("copy for my report copies the three sentences, and selects them when copying is refused", async ({page}) => {
   await page.goto(PATH);

@@ -1,6 +1,6 @@
 # Uncertainty Calculator checks
 
-Version: 1.0.0
+Version: 1.0.1
 
 Run `node --test tests/unit/uncertainty-calculator.test.js` and `npx playwright test tests/e2e/uncertainty-calculator.spec.js`.
 
