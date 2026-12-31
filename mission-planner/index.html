@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Mission Planner | ZornScience</title>
+<meta name="description" content="Plan a space mission: choose when and how hard to burn, launch from Earth orbit, and try to reach the Moon or Mars with real gravity and real dates." data-zsa-es="Planea una misión espacial: elige cuándo y con qué fuerza encender el motor e intenta llegar a la Luna o a Marte con gravedad y fechas reales.">
+<link rel="canonical" href="https://activities.zornscience.org/mission-planner/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mission-planner/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mission-planner/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mission-planner/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.0.0" defer></script>
+<script src="scene.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+</head><body><main class="zsa zsa-mp" data-zsa-activity="mission-planner">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Mission Planner</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>Pick a mission: Orbit, Moon or Mars. You can switch any time.</li>
+<li>Move the sliders to choose when to burn and how hard. The dotted line is your plan.</li>
+<li>Press Launch and watch. If you miss, the report says what happened and what to change.</li>
+<li>Each mission has three patches to earn. Fly as many times as you like.</li>
+</ol>
+<p>You can play without seeing the map. Every plan and every flight is also written out in words.</p>
+<p>Nothing is graded, saved or sent.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh activity. Your flights and patches are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<div class="zsa-mp-bar">
+<div class="zsa-mp-tabs" id="zsa-mp-tabs" role="group" aria-label="Missions"></div>
+<a class="zsa-back" id="zsa-mp-back" data-zsa-chrome href="https://zornscience.org/science/physics/unit-6-fields/gravitational-fields-and-orbits/">Back to the lesson</a>
+</div>
+<section class="zsa-mp-stage" id="zsa-mp-stage" aria-label="Mission map and controls">
+<div class="zsa-mp-map" id="zsa-mp-map">
+<canvas class="zsa-mp-canvas" id="zsa-mp-canvas" role="img" aria-label="Map"></canvas>
+<dl class="zsa-mp-hud" id="zsa-mp-hud"></dl>
+<div class="zsa-mp-maptools" id="zsa-mp-maptools"></div>
+</div>
+<div class="zsa-mp-panel" id="zsa-mp-panel"></div>
+<div class="zsa-mp-goals" id="zsa-mp-goals"></div>
+</section>
+<section class="zsa-mp-physics" id="zsa-mp-physics" aria-labelledby="zsa-mp-physics-title">
+<h2 id="zsa-mp-physics-title">The physics behind it</h2>
+<div class="zsa-mp-cards">
+<details class="zsa-mp-card" id="zsa-mp-card-push"><summary>What pushes the ship?</summary>
+<div class="zsa-mp-cardbody"><div class="zsa-mp-figure" id="zsa-mp-fig-push"></div>
+<p>The engine throws hot gas out the back. The gas pushes the ship forward just as hard. That is Newton's third law. No air is needed, because the ship pushes on its own gas.</p>
+<p>Momentum tells the same story. The gas gains momentum one way, the ship gains the same amount the other way, and the total does not change.</p>
+<p class="zsa-mp-yours" id="zsa-mp-yours-push"></p>
+<p class="zsa-mp-lesson" id="zsa-mp-lesson-push"></p></div></details>
+<details class="zsa-mp-card" id="zsa-mp-card-gravity"><summary>Is there gravity in orbit?</summary>
+<div class="zsa-mp-cardbody"><div class="zsa-mp-figure" id="zsa-mp-fig-gravity"></div>
+<p>Yes, and plenty. At 300 km up, gravity is still about 91% as strong as on the ground. Without it, the ship would fly away in a straight line.</p>
+<p>Things float inside a ship in orbit because the ship and everything in it are falling around Earth together.</p>
+<p class="zsa-mp-equation" id="zsa-mp-eq-gravity"></p>
+<p class="zsa-mp-yours" id="zsa-mp-yours-gravity"></p>
+<p class="zsa-mp-lesson" id="zsa-mp-lesson-gravity"></p></div></details>
+<details class="zsa-mp-card" id="zsa-mp-card-aim"><summary>Why not aim straight at the Moon?</summary>
+<div class="zsa-mp-cardbody"><div class="zsa-mp-figure" id="zsa-mp-fig-aim"></div>
+<p>The Moon will not wait. It moves about 1 km every second, or 13° along its path each day, and your trip takes days.</p>
+<p>So you aim at the place where the Moon will be, the way you throw a ball ahead of a running friend.</p>
+<p class="zsa-mp-yours" id="zsa-mp-yours-aim"></p>
+<p class="zsa-mp-lesson" id="zsa-mp-lesson-aim"></p></div></details>
+<details class="zsa-mp-card" id="zsa-mp-card-oval"><summary>Why is the path an oval?</summary>
+<div class="zsa-mp-cardbody"><div class="zsa-mp-figure" id="zsa-mp-fig-oval"></div>
+<p>After the burn the engine is off, and gravity does the rest. It slows the ship on the way out and speeds it up on the way back in, so the ship is fastest where it is closest.</p>
+<p>Two things never change on the way around one planet: the total energy and the angular momentum.</p>
+<p class="zsa-mp-equation" id="zsa-mp-eq-oval"></p>
+<p class="zsa-mp-yours" id="zsa-mp-yours-oval"></p>
+<p class="zsa-mp-lesson" id="zsa-mp-lesson-oval"></p></div></details>
+<details class="zsa-mp-card" id="zsa-mp-card-window"><summary>Why wait 26 months for Mars?</summary>
+<div class="zsa-mp-cardbody"><div class="zsa-mp-figure" id="zsa-mp-fig-window"></div>
+<p>Earth goes around the Sun faster than Mars does. Every day it gains about half a degree. The two planets are in the right places for a launch only once in about 26 months, so real missions wait for the window too.</p>
+<p class="zsa-mp-yours" id="zsa-mp-yours-window"></p>
+<p class="zsa-mp-lesson" id="zsa-mp-lesson-window"></p></div></details>
+</div>
+</section>
+<section class="zsa-mp-log" id="zsa-mp-log" aria-labelledby="zsa-mp-log-title"></section>
+<p class="zsa-sr-only" id="zsa-mp-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-mp-model"><summary>What is real here, and what is simplified</summary>
+<ul>
+<li>Real: the masses, sizes, distances and speeds of the Sun, Earth, the Moon and Mars, from NASA and JPL.</li>
+<li>Real: Mars and Earth are where they will be on each date, from 2027 to 2031.</li>
+<li>Paths and distances are to scale. The ship is not, and planets are drawn bigger when they would be too small to see. Time runs fast, and faster when the ship is far from everything.</li>
+<li>The map is flat and seen from above the north pole. Real paths tilt a little.</li>
+<li>Each burn happens in an instant. A real burn takes minutes. The climb from the ground to 300 km is left out, and so is Earth's spin.</li>
+<li>On the Moon trip, Earth and the Moon both pull on the ship the whole way. The Moon's path is a perfect circle here. The real one is slightly oval.</li>
+<li>On the Mars trip, only the Sun pulls on the ship after it leaves Earth. Coming within 3 million km of Mars counts, because the sliders move in steps. Real missions aim much better and fix small misses with course corrections on the way.</li>
+<li>The share of mass thrown out as gas assumes the gas leaves the engine at 4.4 km/s, as in a good hydrogen engine.</li>
+<li>The pictures are drawings by ZornScience, not photos.</li>
+</ul>
+</details>
+<footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

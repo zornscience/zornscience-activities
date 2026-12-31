@@ -1,0 +1,163 @@
+/* Mission Planner. Classes are zsa-mp-. Load after zsa-base.css and zsa-lab-a11y.css.
+   One dark stage holds the map (a canvas, scene.js), the panel with the sliders and the Launch button, and the three
+   patches to earn. Below it, on the light page, are the physics cards and the flight log. States never rely on color
+   alone: a pressed button says so, an earned patch changes its picture and has hidden text, and the report is words. */
+.zsa-mp {--zsa-max-width:1240px; --mp-ink:#1b1747; --mp-line:#cbd5e1; --mp-night:#070a20; --mp-edge:#4a55a0; --mp-soft:#c7d2fe; --mp-gold:#fcd34d; --mp-flame:#fdba74; background:#f2f4fc; color:#1e293b; font-size:17px; padding-top:14px;}
+body:has(.zsa-mp) {background:#f2f4fc;}
+.zsa-mp [hidden] {display:none!important;}
+.zsa-mp h2 {font-size:clamp(21px,2vw,26px); font-weight:700; margin:0 0 8px; letter-spacing:-.02em; color:var(--mp-ink);}
+.zsa-mp h3 {font-size:18px; font-weight:650; margin:0 0 6px; color:var(--mp-ink);}
+.zsa-mp p {margin:8px 0;}
+.zsa-mp [data-zsa-header] {margin-bottom:10px!important;}
+.zsa-mp [data-zsa-header-row] {padding-bottom:12px!important;}
+.zsa-mp-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-mp .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:9px 18px; font-size:16px; font-weight:650; line-height:1.25; border-radius:999px;}
+
+/* Mission tabs: a number, a name and one dot for each patch */
+.zsa-mp-bar {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 18px; margin:0 0 10px;}
+.zsa-mp-tabs {display:flex; gap:6px; padding:5px; border-radius:999px; background:#dfe3f8;}
+.zsa-mp .zsa-mp-tab {display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:6px 18px 6px 8px; border:2px solid transparent; border-radius:999px; background:transparent; color:var(--mp-ink); font-size:17px; font-weight:700; line-height:1.1;}
+.zsa-mp .zsa-mp-tab:hover:not([aria-pressed="true"]) {background:#ffffffa0;}
+.zsa-mp .zsa-mp-tab[aria-pressed="true"] {background:var(--mp-ink); color:white; box-shadow:0 3px 10px #1b174755;}
+.zsa-mp-tabnumber {display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#2563eb; color:white; font-size:16px; font-weight:800;}
+.zsa-mp-tab--moon .zsa-mp-tabnumber {background:#6d28d9;} .zsa-mp-tab--mars .zsa-mp-tabnumber {background:#c2410c;}
+.zsa-mp-pips {display:inline-flex; gap:4px;}
+.zsa-mp-pip {width:11px; height:11px; border-radius:50%; border:2px solid #64709f; background:transparent;}
+.zsa-mp-tab[aria-pressed="true"] .zsa-mp-pip {border-color:#a5b0e6;}
+.zsa-mp .zsa-mp-pip--on {background:#f59e0b; border-color:#b45309;}
+.zsa-mp-tab[aria-pressed="true"] .zsa-mp-pip--on {background:var(--mp-gold); border-color:white;}
+
+/* The stage */
+.zsa-mp-stage {display:grid; grid-template-columns:minmax(0,1fr); border-radius:24px; overflow:hidden; background:linear-gradient(160deg,#171d52,#0e1238 60%); color:white; box-shadow:0 14px 34px #1b174740; border:1px solid var(--mp-edge);}
+.zsa-mp-map {position:relative; min-width:0; height:min(92vw,380px); background:var(--mp-night); scroll-margin-top:0;}
+.zsa-mp-canvas {position:absolute; inset:0; display:block; width:100%; height:100%;}
+.zsa-mp-hud {position:absolute; left:10px; top:10px; margin:0; display:flex; flex-wrap:wrap; gap:4px 8px; max-width:calc(100% - 20px); pointer-events:none;}
+.zsa-mp-hud div {padding:4px 10px; border-radius:12px; background:#0b1030d9; border:1px solid #3b468f;}
+.zsa-mp-hud dt {font-size:12px; line-height:1.2; color:var(--mp-soft);}
+.zsa-mp-hud dd {margin:0; font-size:15px; font-weight:750; line-height:1.25; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.zsa-mp-maptools {position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column-reverse; align-items:flex-end; gap:6px;}
+.zsa-mp .zsa-mp-tool {min-height:44px; padding:7px 14px; font-size:14px; background:#0b1030d9; border-color:#6d7bd0; color:white;}
+.zsa-mp .zsa-mp-tool:hover {background:#27307a;}
+.zsa-mp .zsa-mp-tool[aria-pressed="true"] {background:white; color:var(--mp-ink); border-color:white;}
+.zsa-mp .zsa-mp-arrowkey {display:grid; gap:2px; margin:0; padding:5px 10px; border-radius:12px; background:#0b1030e6; font-size:13px; font-weight:650; line-height:1.35;}
+.zsa-mp-key--v {color:#67e8f9;} .zsa-mp-key--f {color:#fde047;}
+.zsa-mp-key sub {font-size:.75em;}
+
+/* The panel */
+.zsa-mp-panel {min-width:0; padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px;}
+.zsa-mp-words {padding:0;}
+.zsa-mp .zsa-mp-title {margin:0 0 4px; font-size:23px; line-height:1.2; color:white;}
+.zsa-mp-words p {margin:0 0 6px; font-size:16px; line-height:1.45; color:#e6eaff;}
+.zsa-mp-words--good, .zsa-mp-words--miss {padding:12px 14px; border-radius:16px; border:2px solid #34d399; background:#0b3b34;}
+.zsa-mp-words--miss {border-color:var(--mp-flame); background:#4a2512;}
+.zsa-mp .zsa-mp-words .zsa-mp-tip {font-weight:700; color:white;}
+.zsa-mp .zsa-mp-fresh {display:flex; align-items:center; gap:10px; margin:0 0 8px; font-weight:700; color:white;}
+.zsa-mp-fresh .zsa-mp-patch {width:52px; height:52px; flex:0 0 52px; animation:zsa-mp-pop .5s ease-out;}
+.zsa-mp-again {display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.zsa-mp .zsa-mp-chip {min-height:44px; padding:7px 14px; font-size:15px; background:transparent; border-color:#ffffffb0; color:white;}
+.zsa-mp .zsa-mp-chip:hover {background:#ffffff26;}
+.zsa-mp .zsa-mp-chip--go, .zsa-mp .zsa-mp-chip--go:hover {background:white; color:var(--mp-ink); border-color:white;}
+.zsa-mp-control {padding:8px 12px 6px; border-radius:16px; background:#ffffff12; border:1px solid #ffffff2e;}
+.zsa-mp-controlhead {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 10px;}
+.zsa-mp-controlhead label {font-size:15px; font-weight:650; color:#dfe4ff;}
+.zsa-mp-value {font-size:20px; font-weight:800; color:var(--mp-gold); font-variant-numeric:tabular-nums;}
+.zsa-mp-controlrow {display:flex; align-items:center; gap:6px;}
+.zsa-mp-controlrow input[type="range"] {flex:1 1 0; min-width:0; width:100%; height:46px; margin:0; background:transparent; accent-color:#fb923c; cursor:pointer; -webkit-appearance:none; appearance:none; touch-action:pan-y;}
+.zsa-mp-controlrow input::-webkit-slider-runnable-track {height:10px; border-radius:99px; background:#5964b8; border:1px solid #9aa5ee;}
+.zsa-mp-controlrow input::-webkit-slider-thumb {-webkit-appearance:none; width:30px; height:30px; margin-top:-11px; border-radius:50%; background:#fb923c; border:3px solid white; box-shadow:0 2px 8px #000a;}
+.zsa-mp-controlrow input::-moz-range-track {height:10px; border-radius:99px; background:#5964b8; border:1px solid #9aa5ee;}
+.zsa-mp-controlrow input::-moz-range-thumb {width:26px; height:26px; border-radius:50%; background:#fb923c; border:3px solid white; box-shadow:0 2px 8px #000a;}
+.zsa-mp .zsa-mp-nudge {flex:0 0 44px; width:44px; height:44px; padding:0; border:1px solid #9aa5ee; border-radius:14px; background:#2b3484; color:white; font-size:24px; font-weight:700; line-height:1; touch-action:manipulation;}
+.zsa-mp .zsa-mp-nudge:hover {background:#3f4bb0;}
+.zsa-mp .zsa-mp-nudge--big {font-size:26px;}
+.zsa-mp .zsa-mp-plan {margin:0; font-size:15px; line-height:1.4; color:#e6eaff; min-height:2.8em;}
+.zsa-mp .zsa-mp-launch {min-height:56px; font-size:20px; font-weight:800; color:#2a1200; background:linear-gradient(180deg,#ffc27a,#fb923c); border:0; box-shadow:0 5px 0 #b4500f, 0 12px 24px #0006;}
+.zsa-mp .zsa-mp-launch .zsa-mp-icon {width:24px; height:24px; flex-basis:24px;}
+.zsa-mp .zsa-mp-launch:hover {background:linear-gradient(180deg,#ffd09a,#fda253);}
+.zsa-mp .zsa-mp-launch:active {transform:translateY(4px); box-shadow:0 1px 0 #b4500f;}
+.zsa-mp .zsa-mp-launch--skip, .zsa-mp .zsa-mp-launch--skip:hover {background:#e6eaff; color:var(--mp-ink); box-shadow:0 5px 0 #7c88cf;}
+.zsa-mp .zsa-mp-second {min-height:46px; font-size:15px; background:transparent; border:1px solid #9aa5ee; color:white;}
+.zsa-mp .zsa-mp-second:hover {background:#ffffff1f;}
+.zsa-mp .zsa-mp-second[aria-pressed="true"] {background:white; color:var(--mp-ink); border-color:white;}
+.zsa-mp .zsa-mp-second--tip {border:2px solid var(--mp-gold); color:var(--mp-gold);}
+
+/* Patches */
+.zsa-mp-goals {padding:12px 16px 14px; border-top:1px solid #ffffff2e; background:#0b0f30;}
+.zsa-mp .zsa-mp-goalstitle {margin:0 0 6px; font-size:14px; font-weight:650; letter-spacing:0; color:var(--mp-soft);}
+.zsa-mp-goallist {display:grid; gap:8px; list-style:none; margin:0; padding:0;}
+.zsa-mp-goal {display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600; line-height:1.3; color:#e6eaff;}
+.zsa-mp-goal--on {color:white; font-weight:750;}
+.zsa-mp-patch {width:44px; height:44px; flex:0 0 44px;}
+.zsa-mp-goal--fresh .zsa-mp-patch {animation:zsa-mp-pop .5s ease-out;}
+@keyframes zsa-mp-pop {from {transform:scale(.2) rotate(-40deg);} 65% {transform:scale(1.25) rotate(6deg);} to {transform:none;}}
+
+@media (min-width:560px) {.zsa-mp-goallist {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (min-width:900px) {
+  .zsa-mp-stage {grid-template-columns:minmax(0,1fr) 372px; grid-template-rows:1fr auto;}
+  .zsa-mp-map {grid-column:1; grid-row:1; height:auto; min-height:clamp(400px,calc(100vh - 262px),600px);}
+  .zsa-mp-panel {grid-column:2; grid-row:1 / span 2; border-left:1px solid #ffffff2e; min-height:520px;}
+  .zsa-mp-goals {grid-column:1; grid-row:2;}
+  .zsa-mp-hud {left:14px; top:14px;} .zsa-mp-hud dt {font-size:13px;} .zsa-mp-hud dd {font-size:18px;}
+  .zsa-mp-hud div {padding:6px 14px;}
+  .zsa-mp-maptools {right:14px; bottom:14px;}
+}
+@media (max-width:480px) {
+  .zsa-mp {padding-left:10px; padding-right:10px;}
+  .zsa-mp-tabs {width:100%; gap:3px;}
+  .zsa-mp .zsa-mp-tab {flex:1 1 0; justify-content:center; padding:5px 6px; gap:6px; font-size:16px;}
+  .zsa-mp-tabnumber {display:none;}
+  .zsa-mp-pips {gap:2px;} .zsa-mp-pip {width:9px; height:9px;}
+  .zsa-mp-stage {border-radius:20px;}
+  .zsa-mp-panel {padding:12px 12px 16px;}
+  .zsa-mp-control {padding:8px 8px 4px;}
+  .zsa-mp-controlrow {gap:4px;}
+}
+/* A phone on its side: the map and the panel stand next to each other */
+@media (min-width:640px) and (max-width:899px) and (max-height:500px) {
+  .zsa-mp-stage {grid-template-columns:minmax(0,1fr) 320px;}
+  .zsa-mp-map {height:auto; min-height:300px; max-height:92vh; position:sticky; top:0;}
+  .zsa-mp-goals {grid-column:1 / -1;}
+}
+
+/* The physics cards */
+.zsa-mp-physics {margin:22px 0 0;}
+.zsa-mp-cards {display:grid; gap:10px; align-items:start;}
+@media (min-width:900px) {.zsa-mp-cards {grid-template-columns:repeat(2,minmax(0,1fr));}}
+.zsa-mp-card {background:white; border:1px solid #d5daf2; border-radius:16px; min-width:0;}
+.zsa-mp-card summary {display:flex; align-items:center; min-height:54px; padding:10px 16px; cursor:pointer; font-size:17px; font-weight:700; color:var(--mp-ink); border-radius:16px;}
+.zsa-mp-card summary::before {content:"+"; flex:0 0 28px; width:28px; height:28px; margin-right:12px; display:grid; place-items:center; border-radius:50%; background:#e4e8fb; font-size:20px; line-height:1;}
+.zsa-mp-card[open] summary::before {content:"\2212";}
+.zsa-mp-card summary:hover {background:#f5f7ff;}
+.zsa-mp-cardbody {padding:0 16px 14px;}
+.zsa-mp-cardbody p {font-size:16px; line-height:1.5;}
+.zsa-mp-drawing {display:block; width:100%; max-width:420px; margin:2px auto 8px; height:auto; background:#f5f7ff; border-radius:12px;}
+.zsa-mp-drawing text {font:600 13px Inter,system-ui,sans-serif; fill:#1e293b;}
+.zsa-mp-drawing .zsa-mp-strong {font-weight:800; font-size:15px;}
+.zsa-mp .zsa-mp-equation {padding:8px 12px; border-radius:12px; background:#eef1ff; color:var(--mp-ink); font-size:18px; font-weight:700; text-align:center;}
+.zsa-mp-equation sub {font-size:.7em;}
+.zsa-mp .zsa-mp-yours {padding:8px 12px; border-radius:12px; background:#fff7e6; border:1px solid #f3cf8b; color:#5b3206; font-weight:600;}
+.zsa-mp .zsa-mp-lesson {margin:6px 0 0;}
+.zsa-mp-lesson a {display:inline-flex; align-items:center; min-height:44px; font-weight:650;}
+
+/* The log and the notes on the model */
+.zsa-mp-log {margin:22px 0 0; padding:14px 16px 16px; background:white; border:1px solid #d5daf2; border-radius:16px;}
+.zsa-mp-small, .zsa-mp-small-text {font-size:15px; color:#475569;}
+.zsa-mp-row {display:flex; flex-wrap:wrap; gap:12px; margin:12px 0 0;}
+.zsa-mp .zsa-mp-log .zsa-btn--primary {background:#4338ca; border-color:#4338ca;}
+.zsa-mp-datatable {border-collapse:collapse; width:100%; font-size:15px;}
+.zsa-mp-datatable th, .zsa-mp-datatable td {padding:6px 8px; border-top:1px solid var(--mp-line); text-align:left; vertical-align:top; overflow-wrap:anywhere;}
+.zsa-mp-datatable th {width:30%; color:var(--mp-ink);}
+.zsa-mp-copystatus {font-size:15px; color:#166534; min-height:1.4em;}
+.zsa-mp > .zsa-mp-model {margin:14px 0 0; padding:4px 16px; background:white; border:1px solid #d5daf2; border-radius:16px;}
+.zsa-mp-model summary {cursor:pointer; min-height:46px; display:flex; align-items:center; font-weight:700; color:var(--mp-ink);}
+.zsa-mp-model ul {margin:4px 0 12px; padding-left:22px; font-size:16px; line-height:1.5;}
+.zsa-mp-model li {margin:6px 0;}
+
+/* Windows high contrast: the map keeps its own colors, and every pressed or filled control gets a system border */
+@media (forced-colors:active) {
+  .zsa-mp-canvas, .zsa-mp-patch, .zsa-mp-drawing {forced-color-adjust:none;}
+  .zsa-mp .zsa-btn, .zsa-mp .zsa-mp-tab, .zsa-mp .zsa-mp-nudge, .zsa-mp-control, .zsa-mp-words--good, .zsa-mp-words--miss {border:2px solid ButtonText;}
+  .zsa-mp .zsa-mp-tab[aria-pressed="true"], .zsa-mp .zsa-mp-tool[aria-pressed="true"], .zsa-mp .zsa-mp-second[aria-pressed="true"] {background:Highlight; color:HighlightText; border-color:Highlight; forced-color-adjust:none;}
+  .zsa-mp .zsa-mp-pip--on {background:Highlight; forced-color-adjust:none;}
+  .zsa-mp-controlrow input[type="range"] {-webkit-appearance:auto; appearance:auto; accent-color:auto;}
+}
