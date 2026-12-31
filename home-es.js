@@ -400,6 +400,9 @@
   "Reading Graphs": "Lectura de gráficas",
   "Virtual Lab Graphing Tool": "Herramienta de gráficas para el laboratorio virtual",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
+  "Error Bars": "Barras de error",
+  "Trials and Error Bars": "Ensayos y barras de error",
+  "Type in repeated trials and see the averages, standard deviation and error bars on a graph. Compare two groups, or straighten a curve to read its slope with units.": "Escribe ensayos repetidos y mira los promedios, la desviación estándar y las barras de error en una gráfica. Compara dos grupos o endereza una curva para leer su pendiente con unidades.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",

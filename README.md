@@ -60,6 +60,7 @@ deadline-decoder/           Deadline Decoder, v1.1.0 (pick Early Action, Restric
 test-policy-checker/       Test Policy Checker, v1.0.6 (US map of the ACT and SAT policies of 541 public four-year universities for fall 2027; data from the Google Sheet "ZornScience Test Policies" built by test-policy-checker/tools/build-data.js; English and Mexican Spanish)
 sticker-price-vs-your-price/ Sticker Price vs Your Price, v1.1.0 (compare up to 4 colleges: real Illinois colleges' published costs or your own, sticker price, renewable and one-time gift aid, net price, percent covered and a four-year estimate; loans and work-study shown apart; nothing stored; English and Mexican Spanish)
 scientific-calculator/     Scientific Calculator Practice, v1.2.12 (independent scientific calculator with six guided exercises; English and Mexican Spanish)
+trials-error-bars/         Trials and Error Bars, v1.0.0 (repeated trials to means, standard deviation, standard error and error bars; compare two groups with ±2 SE intervals; straighten a curve from a gallery of mini graphs and read the slope with units; graph, table, CSV and caption for a lab report; English and Mexican Spanish)
 virtual-lab-graphing/      Virtual Lab Graphing Tool, v1.2.12 (student data, scatter plots, linear best fit and graph downloads; English and Mexican Spanish)
 gas-laws/                  Gas Laws Sandbox, v1.2.3 (English and Mexican Spanish)
 polyatomic-ion-trainer/    Polyatomic Ion Trainer, v2.3.1 (English and Mexican Spanish)

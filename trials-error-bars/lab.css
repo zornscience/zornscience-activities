@@ -1,0 +1,179 @@
+/* Trials and Error Bars. Classes are zsa-teb-. Load after zsa-base.css and zsa-lab-a11y.css.
+   A white card holds the student's trials; the graph sits on a dark stage, like the chemistry labs. Graph colors live in
+   chart.js, because a downloaded graph has no style sheet. */
+.zsa-teb {--zsa-max-width:1240px; --teb-ink:#0c2140; --teb-soft:#475569; --teb-line:#cbd8ea; --teb-blue:#1d4ed8; --teb-page:#eaf0f9; background:var(--teb-page); color:#1e293b; font-size:16px; line-height:1.5; padding-top:16px;}
+body:has(.zsa-teb) {background:#eaf0f9;}
+.zsa-teb [hidden] {display:none!important;}
+.zsa-teb h2 {font-size:22px; font-weight:700; letter-spacing:-.02em; line-height:1.25; margin:0 0 12px; color:var(--teb-ink);}
+.zsa-teb h3 {font-size:17px; font-weight:650; margin:0; line-height:1.3;}
+.zsa-teb p {margin:8px 0;}
+.zsa-teb [data-zsa-header] {margin-bottom:12px!important;}
+.zsa-teb [data-zsa-header-row] {padding-bottom:12px!important;}
+.zsa-teb-icon {width:20px; height:20px; flex:0 0 20px;}
+.zsa-teb .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 16px; border-radius:999px; border-color:#9db4d6; font-size:15px; font-weight:600; line-height:1.25; color:#12305c; text-decoration:none;}
+.zsa-teb .zsa-btn:disabled {color:#5b6b82; border-color:#d5deeb; background:#f4f7fb;}
+.zsa-teb .zsa-btn--primary {background:var(--teb-blue); border-color:var(--teb-blue); color:#ffffff; box-shadow:0 3px 0 #15378f;}
+.zsa-teb .zsa-btn--primary:hover:not(:disabled) {background:#1a43bd; color:#ffffff;}
+.zsa-teb .zsa-btn--primary:active:not(:disabled) {transform:translateY(2px); box-shadow:0 1px 0 #15378f;}
+.zsa-teb .zsa-btn--primary:disabled {box-shadow:none;}
+.zsa-teb-small {font-size:14px; color:var(--teb-soft);}
+.zsa-teb input[type="text"], .zsa-teb select, .zsa-teb textarea {min-height:44px; min-width:0; width:100%; padding:8px 10px; border:1.5px solid #9db4d6; border-radius:10px; background:#ffffff; color:#0f1f3a; font:500 16px/1.3 var(--zsa-font);}
+.zsa-teb textarea {font-family:ui-monospace, Consolas, monospace; font-size:15px; resize:vertical;}
+.zsa-teb ::placeholder {color:#64748b; opacity:1; font-weight:400;}
+.zsa-teb label {font-size:14px; font-weight:600; color:#24364f;}
+.zsa-teb summary {display:flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:600; color:#1a43bd; cursor:pointer; list-style:none;}
+.zsa-teb summary::-webkit-details-marker {display:none;}
+.zsa-teb summary::before {content:""; width:8px; height:8px; margin:0 3px; border:solid currentColor; border-width:0 2.5px 2.5px 0; transform:rotate(-45deg); transition:transform .15s;}
+.zsa-teb details[open]>summary::before {transform:rotate(45deg);}
+
+/* Examples, and the button that starts a clean table */
+.zsa-teb-start {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:0 0 14px;}
+.zsa-teb-examples {display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:15px; font-weight:600; color:#24364f;}
+.zsa-teb .zsa-teb-chip {display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:7px 15px 7px 11px; border:1.5px solid #b9cae3; border-radius:999px; background:#ffffff; color:#12305c; font-size:15px; font-weight:600;}
+.zsa-teb .zsa-teb-chip:hover {border-color:var(--teb-blue); background:#f5f8ff;}
+.zsa-teb .zsa-teb-chip[aria-pressed="true"] {background:#dbe7ff; border-color:var(--teb-blue); color:#15378f;}
+
+/* The table and the stage, side by side on a laptop */
+.zsa-teb-work {display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start;}
+@media (min-width:1000px) {.zsa-teb-work {grid-template-columns:minmax(0,468px) minmax(0,1fr);}}
+.zsa-teb-card {min-width:0; padding:18px 20px; border-radius:20px; background:#ffffff; border:1px solid #d5e0ef; box-shadow:0 8px 24px #0c21400f;}
+.zsa-teb-fields {display:grid; grid-template-columns:minmax(0,1fr) 92px; gap:10px;}
+.zsa-teb-fields label {display:flex; flex-direction:column; justify-content:flex-end; gap:4px;}
+.zsa-teb-rows {margin:16px 0 0; display:grid; gap:8px;}
+.zsa-teb-row {display:grid; grid-template-columns:14px 100px minmax(0,1fr) 92px 32px; gap:6px; align-items:start; padding:8px; margin:0 -8px; border-radius:14px; background:#f3f7fd;}
+.zsa-teb-dot {margin-top:15px; flex:none;}
+.zsa-teb-row .zsa-teb-x {font-weight:650; padding:8px;}
+.zsa-teb-cells {display:grid; grid-template-columns:repeat(auto-fill,minmax(58px,1fr)); gap:6px;}
+.zsa-teb-row .zsa-teb-cell {padding:8px 4px; text-align:center; font-variant-numeric:tabular-nums;}
+.zsa-teb-row .zsa-teb-cell::placeholder {font-size:12.5px;}
+.zsa-teb-row .zsa-teb-cell[aria-invalid="true"] {border:2px solid #b91c1c; background:#fef2f2; color:#991b1b;}
+.zsa-teb-mean {align-self:center; font-size:15px; font-weight:700; color:var(--teb-ink); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.zsa-teb .zsa-teb-kill {display:grid; place-items:center; width:32px; min-height:44px; padding:0; border:0; border-radius:10px; background:transparent; color:#475569;}
+.zsa-teb .zsa-teb-kill:hover:not(:disabled) {background:#dfe8f5; color:#991b1b;}
+.zsa-teb .zsa-teb-kill:disabled {opacity:.35;}
+.zsa-teb-actions {display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.zsa-teb .zsa-teb-problems {margin:10px 0 0; font-size:14px; font-weight:600; color:#991b1b;}
+.zsa-teb-problems:empty {display:none;}
+.zsa-teb-undo {display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:6px 6px 6px 14px; border-radius:14px; background:#fff7e0; color:#5f3a04; font-size:15px; font-weight:600;}
+.zsa-teb-paste {margin-top:6px;}
+.zsa-teb-paste p {font-size:14px; margin:0 0 8px;}
+.zsa-teb-paste .zsa-btn {margin-top:8px;}
+
+/* The stage */
+.zsa-teb-stage {min-width:0; padding:16px; border-radius:24px; color:#ffffff; box-shadow:0 14px 34px #0c214040; background-color:#0c2140; background-image:radial-gradient(ellipse at 70% 12%,#1d4a86b0 0,transparent 55%),radial-gradient(ellipse at 8% 95%,#0f4a5c90 0,transparent 50%);}
+.zsa-teb-switch {display:flex; width:fit-content; max-width:100%; padding:4px; gap:4px; border-radius:999px; background:#ffffff1f;}
+.zsa-teb .zsa-teb-view {min-height:44px; padding:8px 20px; border:0; border-radius:999px; background:transparent; color:#ffffff; font-size:16px; font-weight:700; line-height:1.2;}
+.zsa-teb .zsa-teb-view:hover:not([aria-pressed="true"]) {background:#ffffff24;}
+.zsa-teb .zsa-teb-view[aria-pressed="true"] {background:#ffffff; color:var(--teb-ink);}
+.zsa-teb-chart {margin-top:10px; min-width:0;}
+.zsa-teb-chart svg {display:block; max-width:100%; height:auto; touch-action:pan-y;}
+.zsa-teb-under {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 18px; margin-top:10px;}
+.zsa-teb-seg {display:flex; flex-wrap:wrap; align-items:center; gap:4px; min-width:0; margin:0; padding:0; border:0;}
+.zsa-teb-seg legend {float:left; padding:0; margin-right:10px; font-size:15px; font-weight:600; color:#dbe7f7;}
+.zsa-teb-seg label {position:relative; color:#ffffff; cursor:pointer;}
+.zsa-teb-seg input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
+.zsa-teb-seg span {display:grid; place-items:center; min-height:44px; padding:6px 14px; border-radius:12px; border:1.5px solid #ffffff52; font-size:15px; font-weight:650;}
+.zsa-teb-seg input:hover+span {background:#ffffff1f;}
+.zsa-teb-seg input:checked+span {background:#fbbf24; border-color:#fbbf24; color:#1f1503;}
+.zsa-teb-seg input:focus-visible+span {outline:3px solid #1d4ed8; outline-offset:2px; box-shadow:0 0 0 2px #ffffff, 0 0 0 7px #ffffff;}
+.zsa-teb-checks {display:flex; flex-wrap:wrap; gap:0 18px;}
+.zsa-teb-checks label {display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:15px; color:#ffffff; cursor:pointer;}
+.zsa-teb-checks input {width:20px; height:20px; margin:0; accent-color:#fbbf24;}
+.zsa-teb-need {display:grid; justify-items:center; align-content:center; gap:10px; min-height:320px; padding:24px; text-align:center; font-size:18px; font-weight:600;}
+.zsa-teb .zsa-teb-stage .zsa-teb-light {background:#ffffff; border-color:#ffffff;}
+
+/* The mini graphs */
+#zsa-teb-straighten {margin-top:12px; padding-top:14px; border-top:1px solid #ffffff2e;}
+.zsa-teb .zsa-teb-stage h3 {color:#ffffff;}
+.zsa-teb-gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px;}
+@media (min-width:600px) {.zsa-teb-gallery {grid-template-columns:repeat(auto-fit,minmax(118px,1fr));}}
+.zsa-teb .zsa-teb-tile {display:grid; justify-items:center; gap:2px; min-width:0; padding:6px 4px 8px; border:2px solid #ffffff33; border-radius:16px; background:#ffffff12; color:#ffffff; font-size:15px; font-weight:650; line-height:1.2; transition:transform .15s, background-color .15s;}
+.zsa-teb-tile svg {max-width:100%; height:auto;}
+.zsa-teb .zsa-teb-tile:hover {background:#ffffff26; transform:translateY(-2px);}
+.zsa-teb .zsa-teb-tile[aria-pressed="true"] {border-color:#fbbf24; background:#fbbf2426; box-shadow:0 0 18px #fbbf2440;}
+.zsa-teb .zsa-teb-own summary {color:#dbe7f7; width:fit-content;}
+.zsa-teb-ownrow {display:flex; gap:12px; max-width:360px;}
+.zsa-teb-ownrow label {flex:1; color:#ffffff;}
+.zsa-teb-ownrow select {margin-top:4px;}
+
+/* Averages and the comparison */
+.zsa-teb-details {display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:16px; align-items:start;}
+@media (min-width:1000px) {.zsa-teb-details {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);}}
+.zsa-teb-scroll {overflow-x:auto; margin:10px -4px; padding:0 4px;}
+.zsa-teb-table {width:100%; border-collapse:collapse; font-size:16px; font-variant-numeric:tabular-nums;}
+.zsa-teb-table th, .zsa-teb-table td {padding:9px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid #dfe7f2;}
+.zsa-teb-table thead th {font-size:14px; font-weight:650; color:var(--teb-soft); border-bottom:2px solid #b9cae3;}
+.zsa-teb-table tbody th {max-width:220px; font-weight:650; color:var(--teb-ink); overflow:hidden; text-overflow:ellipsis;}
+#zsa-teb-table-card .zsa-teb-scroll th:first-child {text-align:left;}
+.zsa-teb-table .zsa-teb-dot {margin:0 8px 0 0; vertical-align:-1px;}
+.zsa-teb-strong {font-weight:750; color:var(--teb-ink);}
+.zsa-teb-few:empty {display:none;}
+.zsa-teb .zsa-teb-few {padding:9px 14px; border-radius:12px; background:#fff7e0; color:#5f3a04; font-size:15px;}
+.zsa-teb-math select {width:auto; max-width:240px; margin-left:10px;}
+.zsa-teb-mathgrid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:8px 24px; margin-top:8px; align-items:start;}
+.zsa-teb-steps {margin:4px 0; display:grid; gap:10px;}
+.zsa-teb-steps dt {font-size:14px; font-weight:650; color:var(--teb-soft);}
+.zsa-teb-steps dd {margin:0; font-weight:600; color:var(--teb-ink); overflow-wrap:anywhere;}
+.zsa-teb-pair {display:flex; align-items:center; gap:10px;}
+.zsa-teb-pair label {flex:1 1 0; min-width:0;}
+.zsa-teb-ranges {margin:12px 0; min-width:0;}
+.zsa-teb-ranges svg {display:block; max-width:100%; height:auto; margin:0 auto;}
+.zsa-teb-verdict {padding:12px 16px; border-radius:14px; border-left:6px solid #64748b; background:#f1f5f9; color:#1e293b;}
+.zsa-teb-verdict strong {font-size:19px; line-height:1.25;}
+.zsa-teb-verdict p {margin:4px 0 0;}
+.zsa-teb-verdict[data-kind="apart"] {border-color:#15803d; background:#e9f9ef;}
+.zsa-teb-verdict[data-kind="overlap"] {border-color:#d97706; background:#fff6e0;}
+
+/* The slope */
+.zsa-teb-slope {margin-top:16px;}
+.zsa-teb-slopegrid {display:grid; grid-template-columns:minmax(0,1fr); gap:14px 24px; align-items:start;}
+@media (min-width:860px) {.zsa-teb-slopegrid {grid-template-columns:minmax(210px,auto) minmax(0,1.5fr) minmax(0,1fr);}}
+.zsa-teb-hero {display:grid; gap:2px; padding:14px 20px; border-radius:16px; background:#fff3cf; color:#5f3a04; font-size:15px; font-weight:600;}
+.zsa-teb-hero strong {font-size:34px; line-height:1.15; letter-spacing:-.02em; color:#3b2503; overflow-wrap:anywhere;}
+.zsa-teb-slope .zsa-teb-equation {margin-top:0; font-size:20px; font-weight:700; color:var(--teb-ink); overflow-wrap:anywhere;}
+.zsa-teb-facts {display:flex; flex-wrap:wrap; gap:8px 28px; margin:10px 0;}
+.zsa-teb-facts dt {font-size:14px; font-weight:600; color:var(--teb-soft);}
+.zsa-teb-facts dd {margin:0; font-size:18px; font-weight:700; color:var(--teb-ink);}
+.zsa-teb .zsa-teb-hint {margin:0; padding:12px 16px; border-radius:14px; background:#eaf2ff; color:#12305c;}
+
+/* The lab report */
+.zsa-teb-report {margin-top:16px;}
+.zsa-teb-reportgrid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:16px 24px; align-items:start;}
+.zsa-teb-reportgrid input {margin-top:4px;}
+.zsa-teb-captionbox {padding:12px 16px; border-radius:14px; background:#f3f7fd;}
+.zsa-teb .zsa-teb-captionbox p {margin:0 0 10px;}
+.zsa-teb-status:empty {display:none;}
+.zsa-teb .zsa-teb-status {font-weight:600; color:#166534;}
+.zsa-teb-plain {max-height:200px; overflow:auto; padding:12px; border-radius:12px; background:#f1f5f9; font-size:14px;}
+.zsa-teb-other {margin:16px 4px!important;}
+
+@media (max-width:599px) {
+  .zsa-teb {padding-left:12px; padding-right:12px;}
+  .zsa-teb-card {padding:16px 14px;}
+  .zsa-teb-stage {padding:12px 10px; border-radius:20px;}
+  .zsa-teb-fields {grid-template-columns:minmax(0,1fr) 78px;}
+  .zsa-teb-examples>span {width:100%;}
+  .zsa-teb .zsa-teb-chip {padding:7px 13px 7px 10px;}
+  .zsa-teb-mine {width:100%;}
+  /* Each row becomes two lines: its name and mean, then its trials. */
+  .zsa-teb-row {grid-template-columns:14px minmax(0,1fr) auto 44px; margin:0 -4px;}
+  .zsa-teb-row .zsa-teb-cells {grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(auto-fill,minmax(56px,1fr));}
+  .zsa-teb .zsa-teb-kill {width:44px;}
+  .zsa-teb-switch {width:100%;}
+  .zsa-teb .zsa-teb-view {flex:1 1 auto; padding:8px 10px;}
+  .zsa-teb-seg legend {width:100%; margin:0 0 4px;}
+  .zsa-teb-seg label {flex:1;}
+  #zsa-teb-averages, .zsa-teb-seg {width:100%;}
+  .zsa-teb-table th, .zsa-teb-table td {padding:8px 6px; font-size:15px;}
+  .zsa-teb-table tbody th {max-width:110px;}
+}
+@media (forced-colors:active) {
+  .zsa-teb-chart svg, .zsa-teb-gallery svg, .zsa-teb-ranges svg, .zsa-teb-dot {forced-color-adjust:none;}
+  .zsa-teb-chart svg, .zsa-teb-gallery svg {background:#0c2140;}
+  .zsa-teb-ranges svg {background:#ffffff;}
+  .zsa-teb-seg input:checked+span, .zsa-teb .zsa-teb-view[aria-pressed="true"], .zsa-teb .zsa-teb-chip[aria-pressed="true"], .zsa-teb .zsa-teb-tile[aria-pressed="true"] {forced-color-adjust:none; background:Highlight; color:HighlightText; border:2px solid Highlight;}
+}
+@media print {
+  .zsa-teb-start, .zsa-teb-data, .zsa-teb-under, .zsa-teb-switch, .zsa-teb-report, .zsa-teb-other, .zsa-teb-own {display:none!important;}
+  .zsa-teb-stage {print-color-adjust:exact; -webkit-print-color-adjust:exact;}
+}
