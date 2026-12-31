@@ -707,26 +707,26 @@
     if (says) b.appendChild(node("span", "zsa-tsp-topicsays", says));
     b.appendChild(node("span", "zsa-sr-only", t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
     li.appendChild(b); list.appendChild(li);
-    return s.good >= 3;
+    return Math.min(3, s.good);
   }
   // Your topics, one fold for each unit. A long list starts folded, except the unit studied today.
   var folds = {};
   function renderBelow() {
-    var plan = current(), box = $("tiles"), strong = 0, today = dayOf(now);
+    var plan = current(), box = $("tiles"), lit = 0, today = dayOf(now);
     clear(box);
     courses[plan.course].units.forEach(function (u) {
       var mine = plan.topics.filter(function (x) { return topics[x.id].unit.id === u.id; }), good = 0;
       if (!mine.length) return;
       var fold = document.createElement("details"), sum = node("summary"), list = node("ul", "zsa-tsp-tiles");
-      mine.forEach(function (x) { if (topicTile(plan, x, list)) good++; });
-      strong += good;
-      sum.append(node("span", "", unitLabel({unit: u, course: courses[plan.course]}) + ": " + title(u)), node("span", "zsa-tsp-unitcount", t("{n} of {total}", {n: good, total: mine.length})));
+      mine.forEach(function (x) { good += topicTile(plan, x, list); });
+      lit += good;
+      sum.append(node("span", "", unitLabel({unit: u, course: courses[plan.course]}) + ": " + title(u)), node("span", "zsa-tsp-unitcount", t("{n} of {total} lights", {n: good, total: mine.length * 3})));
       fold.append(sum, list);
       fold.open = folds[u.id] !== undefined ? folds[u.id] : plan.topics.length <= 24 || !!(today && today.items.some(function (i) { return topics[i.id] && topics[i.id].unit.id === u.id; }));
       sum.addEventListener("click", function () { folds[u.id] = !fold.open; });
       box.appendChild(fold);
     });
-    $("count").textContent = t("{n} of {total} strong", {n: strong, total: plan.topics.length});
+    $("count").textContent = t("{n} of {total} lights", {n: lit, total: plan.topics.length * 3});
     if (!$("help").hidden) renderHelp();
   }
   function renderHelp() {
