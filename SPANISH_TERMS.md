@@ -5238,3 +5238,22 @@ English | Mexican Spanish | Source
 --- | --- | ---
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
+
+## Uncertainty Calculator (uncertainty-calculator 1.0.0)
+
+Words follow the Style Kit glossary (probeta graduada, bureta, vaso de precipitados, rapidez, rendimiento porcentual, error porcentual). The rest:
+
+English | Mexican Spanish | Source
+--- | --- | ---
+uncertainty | incertidumbre | live ZornScience pages; UNAM, Guía de Laboratorio de Física
+could be off by ± / Find my ± | puede variar ± / Buscar mi ± | plain wording
+reading (of a tool) | lectura | UNAM, Guía de Laboratorio de Física
+half of the smallest mark | la mitad de la marca más pequeña | plain wording for la mitad de la mínima división (UNAM)
+add them / square rule | sumarlos / regla de los cuadrados | plain wording
+accepted value | valor aceptado | Style Kit
+zeroed balance | balanza tarada | from tarar (Style Kit)
+volumetric flask | matraz aforado | Style Kit
+caliper | vernier | UNAM, Guía de Laboratorio de Física
+tape measure | cinta métrica | Style Kit
+stopwatch / photogate | cronómetro / fotocompuerta | Style Kit
+lab report | reporte de laboratorio | other activities on this site

@@ -399,6 +399,9 @@
   "Work with your own measurements and make clear graphs for your lab write-ups.": "Trabaja con tus propias mediciones y haz gráficas claras para tus reportes de laboratorio.",
   "Reading Graphs": "Lectura de gráficas",
   "Virtual Lab Graphing Tool": "Herramienta de gráficas para el laboratorio virtual",
+  "Measurement": "Medición",
+  "Uncertainty Calculator": "Calculadora de incertidumbre",
+  "Type your readings with their ±, and see how sure your answer is, which reading matters most, every step, and a line for your lab report.": "Escribe tus lecturas con su ± y mira qué tan segura es tu respuesta, qué lectura importa más, cada paso y una línea para tu reporte de laboratorio.",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
   // Teachers
   "For teachers": "Para docentes",
