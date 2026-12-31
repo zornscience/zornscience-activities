@@ -1,6 +1,10 @@
 // Lesson constants. Calculations retain unrounded values until display.
 (function () {
   "use strict";
+  // Typed numbers are read by the shared reader, shared/zsa-number.js, before this file's own parser.
+  let N = null;
+  if (typeof module === "object" && module.exports) N = require("../shared/zsa-number.js");
+  else document.querySelector('[data-zsa-activity="reaction-energy-lab"]').dispatchEvent(new CustomEvent("zsa:request-number", {detail: {receive: function (api) { N = api; }}}));
   const BONDS = {'H-H':436,'Cl-Cl':242,'H-Cl':431,'C-H':413,'O-H':463,'N-H':391,'O=O':495,'C=O':799,'N≡N':941};
   const STOICH = {
     ch4:{equation:'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)',dh:-890,species:['CH₄','O₂','CO₂','H₂O'],coeff:[1,2,1,2],mm:[16.04,32,44.01,18.016]},
@@ -96,11 +100,13 @@
   function equation(net){const side=sign=>Object.keys(net).filter(k=>net[k]*sign>0).map(k=>(Math.abs(net[k])===1?'':Math.abs(net[k])===.5?'½':Math.abs(net[k])===2.5?'5/2':Math.abs(net[k]))+(Math.abs(net[k])===1?'':' ')+k).join(' + ')||'0';return side(-1)+' → '+side(1);}
   function superscript(n){return String(n).split('').map(c=>({'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]||c)).join('');}
   function format(n,digits){digits=digits||3;if(!Number.isFinite(n))return '?';if(n===0)return '0';const rounded=Number(n.toPrecision(digits)),a=Math.abs(rounded);let out;if(a>=1000||a<.001){const p=rounded.toExponential(digits-1).split('e');out=p[0]+' × 10'+superscript(Number(p[1]));}else out=rounded.toFixed(Math.max(0,digits-1-Math.floor(Math.log10(a))));return out.replace(/^-/, '−');}
-  function parse(value){if(typeof value==='number')return value;if(typeof value!=='string'||!value.trim()||value.length>80)return NaN;const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const s=value.trim().replace(/−/g,'-').replace(/\s*×\s*10([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(_,p)=>'e'+p.split('').map(c=>c==='⁻'?'-':c==='⁺'?'+':sup.indexOf(c)).join(''));return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;}
+  function parse(value){if(typeof value==='number')return value;if(typeof value!=='string'||!value.trim()||value.length>80)return NaN;const s=N.tidy(value);return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;}
+  // What to tell a student whose entry is not a number. Empty when it can be read.
+  function numberProblem(value){return Number.isFinite(parse(value))?'':N.MESSAGES[N.issue(value)];}
   function matches(v,n,digits){v=parse(v);return Number.isFinite(v)&&(v===Number(n.toPrecision(digits||3))||Math.abs(v-n)<=Math.max(.051,Math.abs(n)*.00005));}
   function niceScale(max){max=max>0?max:1;const raw=max/5,power=10**Math.floor(Math.log10(raw)),step=(raw/power<=1?1:raw/power<=2?2:raw/power<=5?5:10)*power,top=Math.ceil(max/step)*step,ticks=[];for(let n=0;n<=Math.round(top/step);n++)ticks.push(Number((n*step).toPrecision(12)));return {max:top,step,ticks};}
   function lessonURL(value,lang){try{const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='zornscience.org'||u.port||u.username||u.password)return null;const path=u.pathname.replace(/^\/es(?=\/|$)/,'')||'/';u.pathname=lang==='es'?'/es'+path:path;return u.href;}catch(_){return null;}}
-  const api={BONDS,STOICH,BOND_RXNS,HF,FORMATION,HESS,PROCESSES,diagram,sketch,diagramMistake,surroundings,constants,energyAt,heating,particleState,COOL_STEP,COOL_FLAT_PER_GRAM,COOL_MASSES,COOLING,COOL_ANSWER,cooling,checkCooling,stoichiometry,stoichMistake,bonds,bondSum,checkBonds,formation,combine,sameNet,hessMistake,equation,format,parse,matches,niceScale,lessonURL};
+  const api={BONDS,STOICH,BOND_RXNS,HF,FORMATION,HESS,PROCESSES,diagram,sketch,diagramMistake,surroundings,constants,energyAt,heating,particleState,COOL_STEP,COOL_FLAT_PER_GRAM,COOL_MASSES,COOLING,COOL_ANSWER,cooling,checkCooling,stoichiometry,stoichMistake,bonds,bondSum,checkBonds,formation,combine,sameNet,hessMistake,equation,format,parse,numberProblem,matches,niceScale,lessonURL};
   if(typeof module==='object'&&module.exports)module.exports=api;
   if(typeof document!=='undefined'){const root=document.querySelector('[data-zsa-activity="reaction-energy-lab"]');if(root)root.addEventListener('zsa-re:request-model',e=>e.detail.receive(api));}
 }());

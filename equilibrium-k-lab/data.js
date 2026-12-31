@@ -1,6 +1,10 @@
 (function () {
   "use strict";
  var copy={title:'Equilibrium Constant Lab',es:{
+  // What to type when an entry is not a number (shared/zsa-number.js)
+  "Type only the number, like 3.2e4 or 3.2 x 10^4.": "Escribe solo el número, como 3.2e4 o 3.2 x 10^4.",
+  "Use a decimal point, not a comma, like 3.5.": "Usa punto decimal, no coma, como en 3.5.",
+  "Write the power of 10 with ^, like 3.2 x 10^4.": "Escribe la potencia de 10 con ^, como en 3.2 x 10^4.",
   "Equilibrium Constant Lab": "Laboratorio virtual de la constante de equilibrio",
   "Choose a reaction, predict its direction, and use equilibrium data to explain your answer.": "Elige una reacción, predice su dirección y usa los datos de equilibrio para explicar tu respuesta.",
   "Set initial concentrations and run the reaction.": "Establece las concentraciones iniciales e inicia la reacción.",
