@@ -127,7 +127,10 @@
   function estimateRows() {
     return ["chosen", "random"].flatMap(key => quad[key].estimates.map(r => [methodName(key), r.size, r.guess, meadow.total, model.percentError(r.guess, meadow.total) + "%"]));
   }
+  const narrow = matchMedia("(max-width:959px)");
   function renderQuadrat() {
+    // In one column the meadow comes right after its controls, so the explanation goes below it.
+    const bigIdea = parent => idea(parent, ["You can't count every plant in a big meadow. Scientists count a few small squares, find the average, and scale up. This meadow has 100 squares. (Scientists call these squares quadrats.)", "Your job: count plants in some squares, estimate the whole meadow, then check how close you got."]);
     const work = $("work"); work.replaceChildren();
     const setup = card(work, labels.quadrat, "mode-title");
     banner(setup);
@@ -155,7 +158,7 @@
     }
     el("p", t("The meadow is 20 m by 20 m, split into 100 squares. Each square is 2 m by 2 m. You can only see plants in squares you count."), setup);
     el("p", t("Estimate = average plants per square × 100 squares"), setup);
-    idea(setup, ["You can't count every plant in a big meadow. Scientists count a few small squares, find the average, and scale up. This meadow has 100 squares. (Scientists call these squares quadrats.)", "Your job: count plants in some squares, estimate the whole meadow, then check how close you got."]);
+    if (!narrow.matches) bigIdea(setup);
     const field = station(card(work, "The meadow", "meadow-title"));
     const grid = el("div", null, field, {class: "zsa-ps-grid", role: "grid", "aria-label": t("Meadow squares"), id: "zsa-ps-grid", tabindex: "-1", "aria-rowcount": 10, "aria-colcount": 10});
     const cells = [];
@@ -185,6 +188,7 @@
     }
     el("p", t("Striped squares look like good plant habitat, but you cannot see how many plants are there. Click a square to count it. Keyboard: arrow keys and Enter."), field, {class: "zsa-ps-caption"});
     const notes = el("div", null, work, {class: "zsa-ps-card zsa-ps-notes"});
+    if (narrow.matches) bigIdea(notes);
     table(notes, "Squares you counted", quadHeaders, quadRows(state));
     if (estimateRows().length) table(notes, "Estimates and true values", estimateHeaders, estimateRows());
     function place(index, usedMethod) {
