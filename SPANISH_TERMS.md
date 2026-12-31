@@ -5240,6 +5240,23 @@ English | Mexican Spanish | Source
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
 
+## Mission Planner (mission-planner 1.0.0)
+
+Mexican Spanish, tú. All strings are in mission-planner/data.js. The live lessons Tercera ley de Newton, Campos gravitacionales y órbitas, Gravitación universal and 6.6 Movimiento de satélites en órbita were read and their words come first: jalar and jalón for the pull of gravity, trayectoria, órbita, momento angular, energía total, cantidad de movimiento. Rapidez is speed and velocidad is the vector.
+
+| English | Mexican Spanish | Source |
+| --- | --- | --- |
+| Mission Planner | Planificador de misiones | Plain wording |
+| burn (one firing of the engine) | encendido | Common in Spanish space news (encendido del motor) |
+| How hard to burn | Fuerza del encendido | Plain wording |
+| to brake | frenar | Plain wording |
+| launch window | ventana de lanzamiento | Standard term |
+| patch (mission patch) | insignia | Common for mission patches (insignia de la misión) |
+| flight log | bitácora de vuelo | Bitácora is the usual word in Mexico |
+| planned path | trayectoria planeada | trayectoria from the lessons |
+| Mars's path (its orbit as a line on the map) | el camino de Marte | Plain wording, so it is not confused with the ship's trayectoria |
+| supplies | provisiones | Plain wording |
+
 ## Free-Response Coach (free-response-coach 1.0.0)
 
 New activity. The title follows the "Práctica de" pattern of the Style Kit. AP Chemistry, AP Biology and AP Physics 1 names and unit names are the ones on the live Spanish pages.
