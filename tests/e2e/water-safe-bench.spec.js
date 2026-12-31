@@ -55,13 +55,14 @@ for (const lang of ["en", "es"]) {
 }
 
 for (const [width, height] of [[360, 640], [390, 844], [844, 390], [1366, 768]]) {
-  test("the copper(II) sulfate warning is on the screen above the first action " + width, async ({page, problems}) => {
+  test("the copper(II) sulfate warning stands above the first action " + width, async ({page, problems}) => {
     await open(page, "es", width, height, {reducedMotion: "reduce"});
     await answer(page, "limit");
+    // The new part starts at its title, so a student meets the warning on the way down to the button.
     const note = await page.locator(".zsa-ws-safety").boundingBox(), button = await key(page, "act").boundingBox();
     expect(note.y).toBeGreaterThanOrEqual(-1);
+    expect(note.y).toBeLessThan(height);
     expect(note.y + note.height).toBeLessThanOrEqual(button.y);
-    expect(button.y + button.height).toBeLessThanOrEqual(height + 1);
     await act(page);
     await expect(page.locator(".zsa-ws-safety")).toHaveCount(0);
     expect(problems).toEqual([]);
