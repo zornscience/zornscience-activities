@@ -154,7 +154,7 @@ test("elevator: Style Kit and lesson terms are used, velocity and speed stay apa
   // Apparent weight comes only in the summary, after the reading.
   assert.deepEqual(Object.keys(es).filter(k => /apparent weight/i.test(k)), ["The scale reading is also called the apparent weight. It is more than the weight when the acceleration points up, and less when it points down."]);
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Elevator Scale Lab \(elevator-lab 1\.0\.0\)/);
+  assert.match(terms, /## Elevator Scale Lab \(elevator-lab 1\.1\.0\)/);
   for (const term of ["Laboratorio del elevador y la báscula", "báscula de baño", "lectura de la báscula", "peso aparente", "elevador", "recorrido"]) {
     assert.ok(terms.includes("| " + term), term);
   }
@@ -172,12 +172,12 @@ test("elevator: no dashes in the lab's files and the page is wired like the othe
   assert.equal(depth, 0, "lab.css leaves a block open");
   const html = read("elevator-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "model.js", "data.js", "lab.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.0.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.1.0"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.0.0"]);
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.0.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.0\.0">/);
-  for (const f of ["README.md", "TESTING.md", "TEACHER_NOTES.md"]) assert.match(read("elevator-lab/" + f), /^Version: 1\.0\.0$/m, f);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.0"]);
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.0"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.1\.0">/);
+  for (const f of ["README.md", "TESTING.md", "TEACHER_NOTES.md"]) assert.match(read("elevator-lab/" + f), /^Version: 1\.1\.0$/m, f);
   assert.match(html, /connect-src 'none'/);
   assert.doesNotMatch(html, /labcheck|zsa-codes/);
   assert.ok(html.indexOf('src="model.js') < html.indexOf('src="lab.js'));
