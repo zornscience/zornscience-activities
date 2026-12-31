@@ -5,63 +5,63 @@ Researchers placed groups of protists in water with different sucrose concentrat
 Figure 1. Mean contraction rate of the contractile vacuole. Error bars show ±2 standard errors (SE) of the mean.
 --- A.i
 <b>Describe</b> the net movement of water across the cell membrane of a protist in 0 mM sucrose.
-+1 know | For saying that water moves into the cell by osmosis, from higher water potential outside to lower water potential inside (or from lower to higher solute concentration)
++1 know | Saying that water moves into the cell by osmosis, from higher water potential outside to lower water potential inside (or from lower to higher solute concentration)
 ~y Water moves into the cell by osmosis, because the water potential is lower inside the cell.
 ~n Water moves by osmosis until both sides are equal.
 ~w Which way? Say that water moves into the cell, toward the lower water potential (more solutes).
 = Water moves into the cell by osmosis. The pond water has a higher water potential than the cytoplasm, because the cytoplasm has more solutes.
 --- A.ii
 <b>Explain</b> why a plant cell does not burst in fresh water, even though a protist without a working contractile vacuole does.
-+1 why | For explaining that the cell wall pushes back on the cell (turgor pressure), which limits how much water enters
++1 why | Explaining that the cell wall pushes back on the cell (turgor pressure), which limits how much water enters
 ~y The plant cell has a cell wall. The wall pushes back on the water that enters, so only so much water can get in.
 ~n The plant cell has a large central vacuole that stores the extra water.
 ~w A vacuole does not stop a cell from bursting. The cell wall does, because it pushes back.
 = A plant cell has a cell wall. As water enters, the wall pushes back, pressure builds up, and the net movement of water stops before the cell bursts. The protist has no wall.
 --- B.i
 <b>Identify</b> the independent variable in the four groups that did not get the poison.
-+1 plan | For the sucrose concentration of the water
++1 plan | The sucrose concentration of the water
 ~y The concentration of sucrose in the water
 ~n The number of contractions per minute
 ~w That is what the researchers measured, the dependent variable. They changed the sucrose concentration.
 = The independent variable is the sucrose concentration of the water.
 --- B.ii
 <b>Identify</b> the group that serves as the control for the effect of the poison.
-+1 plan | For the group in 0 mM sucrose without poison
++1 plan | The group in 0 mM sucrose without poison
 ~y The group in 0 mM sucrose that did not get the poison
 ~n The group in 90 mM sucrose
 ~w That group differs from the poison group in two ways, sucrose and poison. A control differs in only one.
 = The control is the group in 0 mM sucrose with no poison. The only difference between the two groups is the poison.
 --- B.iii
 <b>Justify</b> why the researchers included a group with the poison.
-+1 plan | For saying that the group tests whether contractions need ATP (cellular energy)
++1 plan | Saying that the group tests whether contractions need ATP (cellular energy)
 ~y To find out if the vacuole needs ATP to contract
 ~n To see what the poison does to the protists
 ~w Too vague. The poison stops ATP production, so the group tests whether contractions need ATP.
 = The poison group tests whether the vacuole needs ATP to contract. If contractions did not use ATP, the poison would not change the rate.
 --- C.i
 <b>Describe</b> the relationship between sucrose concentration and contraction rate in the groups without poison.
-+1 data | For saying that the rate decreases as the sucrose concentration increases (6.0 to 0.8 contractions/min)
++1 data | Saying that the rate decreases as the sucrose concentration increases (6.0 to 0.8 contractions/min)
 ~y As the sucrose concentration goes up, the contraction rate goes down.
 ~n The sucrose concentration affects the contraction rate.
 ~w Affects it how? Give the direction: the rate decreases as the concentration increases.
 = The contraction rate decreases as the sucrose concentration increases, from 6.0 per minute at 0 mM to 0.8 per minute at 90 mM.
 --- C.ii
 <b>Use the data</b> to determine whether the rate at 90 mM is significantly different from the rate in the poison group.
-+1 data | For saying that they are not significantly different, because the ±2SE error bars overlap (0.5 to 1.1 and 0.4 to 1.0)
++1 data | Saying that they are not significantly different, because the ±2SE error bars overlap (0.5 to 1.1 and 0.4 to 1.0)
 ~y Not significantly different. The error bars overlap: 0.5 to 1.1 for 90 mM and 0.4 to 1.0 with the poison.
 ~n They are different, because 0.8 is greater than 0.7.
 ~w Two means can differ by chance. Compare the error bars: they overlap, so the difference is not significant.
 = The error bars overlap: 0.8 ± 0.3 covers 0.5 to 1.1, and 0.7 ± 0.3 covers 0.4 to 1.0. The data do not show a significant difference.
 --- D.i
 <b>Predict</b> what will happen to the volume of the cells in the poison group during the next hour.
-+1 why | For predicting that the volume increases (the cells swell and may burst)
++1 why | Predicting that the volume increases (the cells swell and may burst)
 ~y The cells will get bigger, and some might burst.
 ~n The cells will be damaged by the poison.
 ~w The question asks about volume. Say whether it increases, decreases, or stays the same.
 = The cells will swell, and some may burst.
 --- D.ii
 <b>Justify</b> your prediction.
-+1 why | For reasoning that water keeps entering by osmosis, which needs no ATP, but the vacuole cannot remove it without ATP
++1 why | Reasoning that water keeps entering by osmosis, which needs no ATP, but the vacuole cannot remove it without ATP
 ~y Water keeps coming in by osmosis, which doesn't use ATP. Without ATP the vacuole can't pump it out.
 ~n Without ATP the vacuole stops contracting.
 ~w That is half of the reason. Also say that water keeps entering by osmosis, because osmosis needs no ATP.

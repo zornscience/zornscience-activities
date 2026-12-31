@@ -2,18 +2,18 @@
 Milk turns sour when bacteria change its sugar into lactic acid, HC_{3}H_{5}O_{3}. Lactic acid is a weak acid with one acidic hydrogen and *K*_{a} = 1.4 × 10^{−4} at 25 °C. A student titrates 25.00 mL of 0.100 M lactic acid with 0.100 M NaOH.
 --- A
 <b>Write</b> the balanced net ionic equation for the reaction between lactic acid and NaOH.
-+1 know | For HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O
++1 know | HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O
 ~y HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O
 ~n H^{+} + OH^{−} → H_{2}O
 ~w That is for a strong acid. Lactic acid is weak, so most of it is not ionized. Write the whole molecule, HC_{3}H_{5}O_{3}.
 = HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O
 --- B
 <b>Calculate</b> the pH of the 0.100 M lactic acid before any NaOH is added.
-+1 calc | For a correct setup: 1.4 × 10^{−4} = *x*^{2}/0.100, or with (0.100 − *x*) in the denominator
++1 calc | A correct setup: 1.4 × 10^{−4} = *x*^{2}/0.100, or with (0.100 − *x*) in the denominator
 ~y *K*_{a} = [H_{3}O^{+}][C_{3}H_{5}O_{3}^{−}]/[HC_{3}H_{5}O_{3}], so 1.4 × 10^{−4} = *x*^{2}/0.100
 ~n [H_{3}O^{+}] = 0.100 M, because the acid is 0.100 M
 ~w Only a strong acid ionizes completely. For a weak acid, use *K*_{a} to find [H_{3}O^{+}].
-+1 calc | For pH = 2.43, or a value consistent with the setup
++1 calc | pH = 2.43, or a value consistent with the setup
 ~y *x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, so pH = −log(3.7 × 10^{−3}) = 2.43
 ~n *x* = 3.7 × 10^{−3}
 ~w This is [H_{3}O^{+}]. The question asks for the pH, so take the negative log.
@@ -21,7 +21,7 @@ Milk turns sour when bacteria change its sugar into lactic acid, HC_{3}H_{5}O_{3
 = *x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, and pH = −log(3.7 × 10^{−3}) = 2.43
 --- C
 <b>Determine</b> the pH after 12.50 mL of NaOH has been added. <b>Justify</b> your answer.
-+1 why | For pH = p*K*_{a} = 3.85, because half of the acid has reacted and [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]
++1 why | pH = p*K*_{a} = 3.85, because half of the acid has reacted and [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]
 ~y Half of the acid has reacted, so [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] and pH = p*K*_{a} = 3.85.
 ~n pH = p*K*_{a} = 3.85
 ~w The value is right, but the question asks for a reason. Say that half of the acid has reacted, so the two concentrations are equal.
@@ -29,18 +29,18 @@ Milk turns sour when bacteria change its sugar into lactic acid, HC_{3}H_{5}O_{3
 --- D.i
 On the axes, <b>sketch</b> the titration curve from 0 to 40 mL of NaOH.
 @fig c8-axes | Blank axes for pH against volume of sodium hydroxide. The volume runs from 0 to 40 milliliters and the pH from 0 to 14.
-+1 draw | For a curve that starts near pH 2.4, rises slowly, and passes near pH 3.85 at 12.5 mL
++1 draw | A curve that starts near pH 2.4, rises slowly, and passes near pH 3.85 at 12.5 mL
 ~y @fig c8-y | Titration curve. It starts at pH 2.4, rises slowly through pH 3.85 at 12.5 milliliters, rises steeply at 25 milliliters through pH 8.3 and levels off near pH 12.4.
 ~n @fig c8-n1 | Titration curve. It starts at pH 1, stays near pH 1.5 at 12.5 milliliters, rises steeply at 25 milliliters and levels off near pH 12.4.
 ~w This start, pH 1, belongs to a strong acid. A weak acid starts higher, and here the curve must pass pH 3.85 at 12.5 mL.
-+1 draw | For a steep rise at 25.0 mL with the equivalence point above pH 7, and then a curve that levels off near pH 12
++1 draw | A steep rise at 25.0 mL with the equivalence point above pH 7, and then a curve that levels off near pH 12
 ~y @fig c8-y | Titration curve. It starts at pH 2.4, rises slowly through pH 3.85 at 12.5 milliliters, rises steeply at 25 milliliters through pH 8.3 and levels off near pH 12.4.
 ~n @fig c8-n2 | Titration curve. It starts at pH 2.4, rises slowly, rises steeply at 25 milliliters with the equivalence point marked at pH 7 and levels off near pH 12.4.
 ~w The volume is right, but the equivalence point is marked at pH 7. For a weak acid and a strong base it is above 7.
 =@fig c8-y | Titration curve. It starts at pH 2.4, rises slowly through pH 3.85 at 12.5 milliliters, rises steeply at 25 milliliters through pH 8.3 and levels off near pH 12.4.
 --- D.ii
 The pH at the equivalence point is 8.28. <b>Explain</b> why it is greater than 7.
-+1 why | For explaining that C_{3}H_{5}O_{3}^{−} is a weak base that reacts with water and makes OH^{−}
++1 why | Explaining that C_{3}H_{5}O_{3}^{−} is a weak base that reacts with water and makes OH^{−}
 ~y At the equivalence point all of the acid has become C_{3}H_{5}O_{3}^{−}. This ion is a weak base, and it reacts with water to make some OH^{−}.
 ~n It is greater than 7 because NaOH is a strong base.
 ~w At the equivalence point there is no extra NaOH. Look at what is left: C_{3}H_{5}O_{3}^{−}, a weak base.
@@ -53,21 +53,21 @@ Methyl red ;; 4.4 to 6.2
 Bromothymol blue ;; 6.0 to 7.6
 Phenolphthalein ;; 8.2 to 10.0
 @end
-+1 data | For phenolphthalein, because its range includes the pH at the equivalence point, 8.28
++1 data | Phenolphthalein, because its range includes the pH at the equivalence point, 8.28
 ~y Phenolphthalein. Its range, 8.2 to 10.0, includes 8.28, the pH at the equivalence point.
 ~n Phenolphthalein, because it is the one that is used for acid-base titrations.
 ~w All three are used. Compare the ranges with 8.28, the pH at the equivalence point.
 = Phenolphthalein. It changes color from pH 8.2 to 10.0, and the pH at the equivalence point, 8.28, is in that range.
 --- F
 The student mixes equal volumes of 0.100 M lactic acid and 0.100 M sodium lactate, NaC_{3}H_{5}O_{3}. A few drops of dilute HCl are added, and the pH changes very little. <b>Explain</b> why. <b>Include a net ionic equation</b>.
-+1 why | For C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, and explaining that the C_{3}H_{5}O_{3}^{−} uses up the added acid
++1 why | C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, and explaining that the C_{3}H_{5}O_{3}^{−} uses up the added acid
 ~y C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. The lactate ion reacts with the added acid, so [H_{3}O^{+}] stays almost the same.
 ~n The mixture is a buffer, and buffers resist changes in pH.
 ~w That is the definition of a buffer. Show what happens: C_{3}H_{5}O_{3}^{−} reacts with the added H_{3}O^{+}.
 = C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. The conjugate base uses up almost all of the added acid. The ratio of acid to base changes only slightly, so the pH does too.
 --- G
 The student dilutes some of the 0.100 M lactic acid to 0.0100 M. Does the percent of the acid that is ionized increase, decrease, or stay the same? <b>Justify</b> your answer.
-+1 why | For "increase," with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11%)
++1 why | "Increase," with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11%)
 ~y It increases. Adding water makes *Q* less than *K*_{a}, so more of the acid ionizes to get back to equilibrium.
 ~n It decreases, because [H_{3}O^{+}] is lower in the diluted solution.
 ~w [H_{3}O^{+}] does go down, but a larger share of the acid ionizes: about 3.7% at 0.100 M and 11% at 0.0100 M.

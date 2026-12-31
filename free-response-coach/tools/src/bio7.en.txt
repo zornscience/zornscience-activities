@@ -8,28 +8,28 @@ Genotype ;; Phenotype ;; Number of snails
 @end
 --- A
 <b>Calculate</b> the frequency of the *A* allele in this population.
-+1 calc | For [2(420) + 360]/2,000 = 0.60
++1 calc | [2(420) + 360]/2,000 = 0.60
 ~y (840 + 360)/2,000 = 0.60
 ~n 420/1,000 = 0.42
 ~w That is the frequency of the genotype *AA*. Count alleles: each dark snail has two *A* and each striped snail has one.
 = There are 1,000 snails, so there are 2,000 alleles. *p* = [2(420) + 360]/2,000 = 1,200/2,000 = 0.60.
 --- B
 <b>Calculate</b> the number of striped snails that is expected if the population is in Hardy-Weinberg equilibrium.
-+1 calc | For 2*pq*(1,000) = 2(0.60)(0.40)(1,000) = 480, or a value consistent with part A
++1 calc | 2*pq*(1,000) = 2(0.60)(0.40)(1,000) = 480, or a value consistent with part A
 ~y *q* = 0.40, so 2*pq* = 2(0.60)(0.40) = 0.48. 0.48 × 1,000 = 480 snails
 ~n *pq* = (0.60)(0.40) = 0.24, so 240 snails
 ~w The heterozygous term is 2*pq*, because a snail can get *A* from either parent. Multiply by 2.
 = *q* = 1 − 0.60 = 0.40. The expected number is 2(0.60)(0.40)(1,000) = 480 striped snails.
 --- C
 The chi-square value for these data is 62.5, and the critical value is 3.84 (*p* = 0.05, 1 degree of freedom). The scientist claims that the population is not in Hardy-Weinberg equilibrium. <b>Use the data to support</b> the claim.
-+1 data | For using the data to say that 62.5 is greater than 3.84, so the null hypothesis is rejected (there are fewer striped snails than expected)
++1 data | Using the data to say that 62.5 is greater than 3.84, so the null hypothesis is rejected (there are fewer striped snails than expected)
 ~y 62.5 is greater than the critical value, 3.84, so we reject the null hypothesis that the population is in equilibrium.
 ~n The chi-square value is 62.5, which is very high.
 ~w High compared with what? Compare it with the critical value, 3.84, and say that the null hypothesis is rejected.
 = The chi-square value of 62.5 is much greater than 3.84, so we reject the null hypothesis that the population is in equilibrium. There are 360 striped snails, but 480 are expected.
 --- D
 In this field, dark snails mate mostly with dark snails, and pale snails mate mostly with pale snails. <b>Explain</b> how this could cause the difference between the observed and expected numbers of striped snails.
-+1 why | For explaining that mating is not random, so *AA* × *AA* and *aa* × *aa* matings are more common, and these produce no heterozygous offspring
++1 why | Explaining that mating is not random, so *AA* × *AA* and *aa* × *aa* matings are more common, and these produce no heterozygous offspring
 ~y Mating isn't random. Dark with dark and pale with pale only make homozygous offspring, so fewer striped snails are born.
 ~n The snails choose mates that look like them, so mating is not random.
 ~w True, but finish the link. These matings produce only homozygous offspring, so there are fewer *Aa* snails.

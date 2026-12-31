@@ -8,28 +8,28 @@ Ni^{2+}(*aq*) + 2*e*^{−} → Ni(*s*) ;; −0.26
 @end
 --- A
 <b>Calcula</b> el potencial estándar de la celda, *E*°_{celda}.
-+1 calc | Por 0.34 V − (−0.26 V) = 0.60 V
++1 calc | 0.34 V − (−0.26 V) = 0.60 V
 ~y *E*°_{celda} = 0.34 V − (−0.26 V) = 0.60 V
 ~n *E*°_{celda} = 0.34 V + (−0.26 V) = 0.08 V
 ~w El níquel se oxida, así que su potencial de reducción se resta: 0.34 − (−0.26).
 = El cobre(II) tiene el potencial de reducción más alto, así que se reduce. *E*°_{celda} = 0.34 V − (−0.26 V) = 0.60 V
 --- B
 <b>Calcula</b> Δ*G*° de la reacción de la celda en kJ/mol_{rxn}.
-+1 calc | Por usar *n* = 2 en Δ*G*° = −*nFE*°: cerca de −120 kJ/mol_{rxn} (−116), o un valor congruente con la parte A
++1 calc | Usar *n* = 2 en Δ*G*° = −*nFE*°: cerca de −120 kJ/mol_{rxn} (−116), o un valor congruente con la parte A
 ~y Δ*G*° = −*nFE*° = −(2)(96,485 C/mol)(0.60 V) = −116,000 J = −116 kJ/mol_{rxn}
 ~n Δ*G*° = −*nFE*° = −(1)(96,485 C/mol)(0.60 V) = −58 kJ/mol_{rxn}
 ~w Cuenta los electrones de las semirreacciones. Se transfieren dos, así que *n* = 2.
 = Δ*G*° = −*nFE*° = −(2)(96,485 C/mol)(0.60 J/C) = −116,000 J/mol_{rxn}, o cerca de −120 kJ/mol_{rxn}
 --- C
 ¿Cuál electrodo pierde masa mientras funciona la celda? <b>Justifica</b> tu respuesta con una semirreacción.
-+1 why | Por el electrodo de níquel, porque Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, así que los átomos de níquel salen del metal como iones
++1 why | El electrodo de níquel, porque Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, así que los átomos de níquel salen del metal como iones
 ~y El electrodo de níquel. Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, así que los átomos de níquel salen del metal y pasan a la solución como iones.
 ~n El electrodo de níquel, porque es el ánodo.
 ~w Es cierto, pero la pregunta pide una semirreacción. Muestra el níquel metálico convirtiéndose en iones.
 = El electrodo de níquel pierde masa. El níquel se oxida en el ánodo: Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}. Los átomos del metal sólido se vuelven iones en la solución.
 --- D
 El estudiante arma una segunda celda igual, pero con [Cu^{2+}] de 0.010 M. ¿El potencial de esta celda es mayor que, menor que o igual a *E*°_{celda}? <b>Justifica</b> tu respuesta usando *Q*.
-+1 why | Por "menor que", porque *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 es mayor que 1, así que la celda está más cerca del equilibrio
++1 why | "Menor que", porque *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 es mayor que 1, así que la celda está más cerca del equilibrio
 ~y Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. *Q* es mayor que 1, así que la celda está más cerca del equilibrio y el voltaje es menor.
 ~n Menor que, porque hay menos Cu^{2+} para reaccionar.
 ~w La pregunta pide usar *Q*. Muestra que *Q* es mayor que 1, así que la celda está más cerca del equilibrio que la celda estándar.

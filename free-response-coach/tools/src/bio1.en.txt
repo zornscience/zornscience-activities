@@ -2,28 +2,28 @@
 Water striders are insects that stand on the surface of ponds. A student wants to know whether detergent from washing cars near a pond could affect them. Detergent molecules move between water molecules at the surface. The student fills five tanks with pond water, adds a different amount of detergent to each tank (0, 1, 2, 3, or 4 mL), places ten water striders in each tank, and counts how many are still standing on the surface after 5 minutes.
 --- A
 <b>Describe</b> the property of water that lets a water strider stand on the surface, and the interaction between molecules that causes it.
-+1 know | For surface tension (cohesion) caused by hydrogen bonds between water molecules
++1 know | Surface tension (cohesion) caused by hydrogen bonds between water molecules
 ~y Surface tension. Water molecules at the surface hold on to each other with hydrogen bonds.
 ~n Surface tension, because the surface of the water acts like a skin.
 ~w This names the property but not the cause. Add the interaction: hydrogen bonds between water molecules.
 = The property is surface tension. Water molecules at the surface form hydrogen bonds with each other, so the surface resists being broken.
 --- B
 <b>Identify</b> the dependent variable in the experiment.
-+1 data | For the number of water striders that are still standing on the surface after 5 minutes
++1 data | The number of water striders that are still standing on the surface after 5 minutes
 ~y How many water striders are still on the surface after 5 minutes
 ~n The amount of detergent in each tank
 ~w That is what the student changes, the independent variable. The dependent variable is what the student counts.
 = The dependent variable is the number of water striders still on the surface after 5 minutes.
 --- C
 <b>State</b> a null hypothesis for the experiment.
-+1 plan | For stating that the amount of detergent has no effect on the number of water striders that stay on the surface
++1 plan | Stating that the amount of detergent has no effect on the number of water striders that stay on the surface
 ~y Detergent has no effect on how many water striders stay on the surface.
 ~n If detergent is added, then fewer water striders will stay on the surface.
 ~w That is a prediction of an effect. A null hypothesis says that there is no effect.
 = The amount of detergent has no effect on the number of water striders that stay on the surface.
 --- D
 The student claims that fewer water striders will stay on the surface as the amount of detergent increases. <b>Justify</b> the claim.
-+1 why | For reasoning that detergent molecules between water molecules reduce hydrogen bonding at the surface, which lowers surface tension
++1 why | Reasoning that detergent molecules between water molecules reduce hydrogen bonding at the surface, which lowers surface tension
 ~y Detergent gets between the water molecules, so there are fewer hydrogen bonds at the surface. The surface tension drops and can't hold the insects.
 ~n Detergent is harmful to insects, so more of them will sink.
 ~w This does not use the information about the water. Link detergent to fewer hydrogen bonds and lower surface tension.

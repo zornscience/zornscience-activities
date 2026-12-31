@@ -3,11 +3,11 @@ Unos estudiantes tienen un tubo hueco cerrado por abajo. Unas cuantas masas en s
 @fig p8-lab | Un tubo con masas en su base flota derecho en un líquido. La base del tubo está a una profundidad d bajo la superficie.
 --- A
 <b>Describe</b> un procedimiento que los estudiantes podrían usar para obtener los datos que necesitan. Incluye las cantidades que deben medir, cómo medirlas y un paso que reduzca la incertidumbre experimental.
-+1 plan | Por medir con la regla la profundidad *d* de la base del tubo para al menos cuatro o cinco valores distintos de masa agregada
++1 plan | Medir con la regla la profundidad *d* de la base del tubo para al menos cuatro o cinco valores distintos de masa agregada
 ~y Agrega una masa conocida y mide con la regla la profundidad de la base del tubo. Hazlo con cinco masas agregadas distintas.
 ~n Agrega una masa al tubo y mide cómo flota.
 ~w ¿Qué se mide y cuántas veces? Nombra la profundidad *d*, la regla y al menos cuatro o cinco masas.
-+1 plan | Por un paso válido que reduzca la incertidumbre, como esperar a que el tubo esté quieto, leer a la altura de los ojos o repetir y promediar
++1 plan | Un paso válido que reduzca la incertidumbre, como esperar a que el tubo esté quieto, leer a la altura de los ojos o repetir y promediar
 ~y Espera a que el tubo deje de moverse y lee la regla a la altura de los ojos.
 ~n Repite el experimento.
 ~w Repetir ayuda solo si usas los resultados. Di que tomas varias lecturas con cada masa y las promedias.
@@ -15,11 +15,11 @@ Unos estudiantes tienen un tubo hueco cerrado por abajo. Unas cuantas masas en s
 = Lee la regla a la altura de los ojos, toma tres lecturas y promédialas. Repite con al menos cinco valores de *M*.
 --- B
 Los estudiantes grafican *d* en el eje vertical y la masa agregada *M* en el eje horizontal. <b>Muestra que</b> la gráfica debe ser una línea recta y <b>explica</b> cómo usarla para encontrar *ρ* y *M*_{0}.
-+1 know | Por usar *F*_{b} = *F*_{g} para mostrar que *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)
++1 know | Usar *F*_{b} = *F*_{g} para mostrar que *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)
 ~y Flota, así que *F*_{b} = *F*_{g}: *ρAdg* = (*M* + *M*_{0})*g*. Entonces *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*), que es una línea.
 ~n Cuanto más se hunde el tubo, más masa tiene, así que la gráfica es una línea recta.
 ~w Eso dice que *d* aumenta con *M*, no que sea una línea recta. Empieza con *F*_{b} = *F*_{g} y despeja *d*.
-+1 why | Por decir que la pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*) (o que *M*_{0} es la ordenada al origen entre la pendiente)
++1 why | Decir que la pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*) (o que *M*_{0} es la ordenada al origen entre la pendiente)
 ~y La pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*).
 ~n La pendiente es la densidad *ρ* y la ordenada al origen es *M*_{0}.
 ~w Compara tu ecuación con *y* = *mx* + *b*. La pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*).
@@ -35,7 +35,7 @@ Un grupo anotó los datos de la tabla. <b>Completa</b> la tabla convirtiendo cad
 0.030 ;; 12.4 ;;
 0.040 ;; 15.1 ;;
 @end
-+1 calc | Por cinco valores correctos: 0.051, 0.074, 0.101, 0.124 y 0.151 m
++1 calc | Cinco valores correctos: 0.051, 0.074, 0.101, 0.124 y 0.151 m
 ~y 0.051, 0.074, 0.101, 0.124, 0.151
 ~n 0.51, 0.74, 1.01, 1.24, 1.51
 ~w Divide entre 100, no entre 10. Una profundidad de 1.51 m es casi la estatura de una persona, señal de que hay que revisar.
@@ -43,26 +43,26 @@ Un grupo anotó los datos de la tabla. <b>Completa</b> la tabla convirtiendo cad
 --- C.ii
 <b>Grafica</b> *d* en metros en función de *M* en la cuadrícula. Rotula los ejes con cantidades, unidades y una escala numerada. <b>Dibuja</b> una línea recta de mejor ajuste.
 @fig grid | Cuadrícula en blanco, de 10 cuadros grandes de ancho y 8 cuadros grandes de alto, sin etiquetas.
-+1 draw | Por ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula
++1 draw | Ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula
 ~y @fig p8-lab-a | Gráfica con ejes rotulados profundidad en metros y masa agregada en kilogramos, una escala que ocupa casi toda la cuadrícula, cinco puntos y una línea recta de mejor ajuste.
 ~n @fig p8-n1 | Los mismos datos en una escala demasiado grande, con los cinco puntos en una esquina pequeña de la cuadrícula.
 ~w Los rótulos están bien, pero los datos tienen que ocupar al menos la mitad de la cuadrícula. Elige una escala que separe más los puntos.
-+1 draw | Por graficar correctamente los cinco puntos
++1 draw | Graficar correctamente los cinco puntos
 ~y @fig p8-lab-a | Gráfica con cinco puntos en (0, 0.051), (0.010, 0.074), (0.020, 0.101), (0.030, 0.124) y (0.040, 0.151).
 ~n @fig p8-n2 | La misma gráfica con solo cuatro puntos. Falta el punto de cero masa agregada.
 ~w La fila de 0 kg también es un dato. Grafícala en el eje vertical, en 0.051 m.
-+1 draw | Por una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen
++1 draw | Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen
 ~y @fig p8-lab-a | Gráfica con una sola línea recta de mejor ajuste que pasa cerca de los cinco puntos.
 ~n @fig p8-n3 | Gráfica con los cinco puntos unidos uno por uno, lo que forma un camino un poco quebrado.
 ~w No unas los puntos. Dibuja una sola línea recta que siga la tendencia.
 =@fig p8-lab-a | Gráfica de la profundidad d en metros contra la masa agregada en kilogramos. Cinco puntos suben en línea recta de (0, 0.051) a (0.040, 0.151). La línea de mejor ajuste tiene una pendiente de aproximadamente 2.5 metros por kilogramo y cruza el eje vertical en aproximadamente 0.050 m.
 --- D
 Usa tu línea de mejor ajuste para calcular la densidad del líquido y *M*_{0}.
-+1 calc | Por calcular *ρ* con la pendiente (pendiente de aproximadamente 2.5 m/kg, *ρ* de aproximadamente 800 kg/m^{3})
++1 calc | Calcular *ρ* con la pendiente (pendiente de aproximadamente 2.5 m/kg, *ρ* de aproximadamente 800 kg/m^{3})
 ~y Pendiente = 2.5 m/kg. *ρ* = 1/[(5.0 × 10^{−4})(2.5)] = 800 kg/m^{3}
 ~n Pendiente = 2.5 m/kg, así que *ρ* = 1/2.5 = 0.40 kg/m
 ~w La pendiente es 1/(*ρA*), así que el área va en el cálculo. La unidad kg/m es señal de que falta algo.
-+1 calc | Por calcular *M*_{0} con la ordenada al origen y la pendiente (aproximadamente 0.020 kg)
++1 calc | Calcular *M*_{0} con la ordenada al origen y la pendiente (aproximadamente 0.020 kg)
 ~y *M*_{0} = ordenada al origen/pendiente = 0.050/2.5 = 0.020 kg
 ~n *M*_{0} = ordenada al origen = 0.050 kg
 ~w La ordenada al origen es una profundidad, 0.050 m, no una masa. Divídela entre la pendiente.

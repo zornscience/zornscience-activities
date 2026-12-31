@@ -4,7 +4,7 @@ Fe^{2+}(*aq*) → Fe^{3+}(*aq*) + *e*^{−}
 MnO_{4}^{−}(*aq*) + 8H^{+}(*aq*) + 5*e*^{−} → Mn^{2+}(*aq*) + 4H_{2}O(*l*)
 --- A
 <b>Write</b> the balanced net ionic equation for the titration reaction.
-+1 know | For MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}
++1 know | MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}
 ~y MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}
 ~n MnO_{4}^{−} + 8H^{+} + Fe^{2+} → Mn^{2+} + 4H_{2}O + Fe^{3+}
 ~w The atoms balance, but the charge does not: 9+ on the left and 5+ on the right. Multiply the iron half-reaction by 5 so the electrons cancel.
@@ -12,18 +12,18 @@ MnO_{4}^{−}(*aq*) + 8H^{+}(*aq*) + 5*e*^{−} → Mn^{2+}(*aq*) + 4H_{2}O(*l*)
 = MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}
 --- B
 <b>Identify</b> the ion that is oxidized. <b>Justify</b> your answer using oxidation numbers.
-+1 why | For Fe^{2+}, because the oxidation number of iron increases from +2 to +3
++1 why | Fe^{2+}, because the oxidation number of iron increases from +2 to +3
 ~y Fe^{2+} is oxidized. The oxidation number of iron goes up from +2 to +3.
 ~n Fe^{2+} is oxidized, because it loses electrons.
 ~w True, but the question asks for oxidation numbers. Add them: iron goes from +2 to +3.
 = Fe^{2+} is oxidized. Its oxidation number increases from +2 to +3 as it loses an electron.
 --- C
 <b>Calculate</b> the mass of iron in the tablet, in milligrams.
-+1 calc | For the moles of Fe^{2+}, using the 1:5 ratio: (0.01165 L)(0.0200 M)(5) = 1.165 × 10^{−3} mol
++1 calc | The moles of Fe^{2+}, using the 1:5 ratio: (0.01165 L)(0.0200 M)(5) = 1.165 × 10^{−3} mol
 ~y (0.01165 L)(0.0200 mol/L) = 2.33 × 10^{−4} mol MnO_{4}^{−}. Times 5 is 1.165 × 10^{−3} mol Fe^{2+}.
 ~n (0.01165 L)(0.0200 mol/L) = 2.33 × 10^{−4} mol, so there are 2.33 × 10^{−4} mol of Fe^{2+}.
 ~w These are moles of MnO_{4}^{−}. Each one reacts with 5 Fe^{2+}, so multiply by 5.
-+1 calc | For the mass in milligrams: 65.1 mg, or a value consistent with the moles found
++1 calc | The mass in milligrams: 65.1 mg, or a value consistent with the moles found
 ~y (1.165 × 10^{−3} mol)(55.85 g/mol) = 0.0651 g = 65.1 mg
 ~n (1.165 × 10^{−3} mol)(55.85 g/mol) = 0.0651
 ~w No unit, and the question asks for milligrams. 0.0651 g is 65.1 mg.

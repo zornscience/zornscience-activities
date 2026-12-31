@@ -3,15 +3,15 @@ Un satélite se mueve alrededor de un planeta de masa *M* en una órbita elípti
 @fig p6-orbit | Una órbita elíptica alrededor de un planeta. El punto P es el más cercano, a la izquierda, a una distancia r P del centro del planeta. El punto Q es el más lejano, a la derecha, a una distancia r Q.
 --- A
 ¿*v*_{Q} es <b>mayor que</b>, <b>menor que</b> o <b>igual a</b> *v*_{P}? Sin usar ni manipular ecuaciones, <b>justifica</b> tu respuesta en términos de energía.
-+1 why | Por elegir "menor que" con un intento de justificación pertinente
++1 why | Elegir "menor que" con un intento de justificación pertinente
 ~y Menor que. El satélite tiene menos energía cinética cuando está lejos.
 ~n Menor que.
 ~w Una elección sin razón no gana el punto. Agrega al menos una razón pertinente sobre la energía.
-+1 know | Por decir que la energía mecánica total del sistema satélite-planeta es constante
++1 know | Decir que la energía mecánica total del sistema satélite-planeta es constante
 ~y La energía mecánica total del satélite y el planeta juntos no cambia.
 ~n El satélite tiene energía en los dos puntos.
 ~w Di qué pasa con el total: la energía mecánica del sistema satélite-planeta es constante.
-+1 why | Por razonar que la energía potencial gravitacional aumenta cuando el satélite se aleja, así que su energía cinética y su rapidez disminuyen
++1 why | Razonar que la energía potencial gravitacional aumenta cuando el satélite se aleja, así que su energía cinética y su rapidez disminuyen
 ~y Al alejarse, la energía potencial gravitacional aumenta, así que la energía cinética tiene que disminuir. Es más lento en Q.
 ~n Es más lento en Q, porque ahí la gravedad es más débil.
 ~w Una fuerza más débil no significa menor rapidez. Usa la energía: la potencial aumenta, así que la cinética disminuye.
@@ -19,15 +19,15 @@ Un satélite se mueve alrededor de un planeta de masa *M* en una órbita elípti
 = Cuando el satélite va de P a Q, se aleja del planeta y la energía potencial gravitacional del sistema aumenta. La energía cinética debe disminuir la misma cantidad, así que el satélite es más lento en Q.
 --- B
 <b>Deduce</b> una expresión para *v*_{P} en términos de *M*, *r*_{P}, *r*_{Q} y constantes físicas.
-+1 know | Por usar la conservación del momento angular: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}
++1 know | Usar la conservación del momento angular: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}
 ~y El momento angular se conserva: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}
 ~n La cantidad de movimiento se conserva: *mv*_{P} = *mv*_{Q}
 ~w La cantidad de movimiento lineal cambia, porque la gravedad jala al satélite. El momento angular respecto al planeta es constante, así que incluye *r*.
-+1 know | Por usar la conservación de la energía: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}
++1 know | Usar la conservación de la energía: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}
 ~y ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}
 ~n ½*mv*_{P}^{2} + *mgr*_{P} = ½*mv*_{Q}^{2} + *mgr*_{Q}
 ~w *mgh* solo funciona cerca de la superficie, donde *g* es constante. Para una órbita usa −*GMm*/*r*.
-+1 calc | Por una expresión final correcta: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
++1 calc | Una expresión final correcta: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
 ~y *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
 ~n *v*_{P} = √(*GM*/*r*_{P})
 ~w Esa es la rapidez de una órbita circular. Esta órbita es una elipse, así que la respuesta tiene que incluir *r*_{Q}.
@@ -37,11 +37,11 @@ Un satélite se mueve alrededor de un planeta de masa *M* en una órbita elípti
 = *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
 --- C
 En una órbita, *r*_{Q} = 3*r*_{P}. Usa una relación de la parte B para encontrar *v*_{Q} en términos de *v*_{P} y <b>explica</b> cómo el resultado apoya tu respuesta de la parte A.
-+1 calc | Por *v*_{Q} = *v*_{P}/3 a partir de la conservación del momento angular
++1 calc | *v*_{Q} = *v*_{P}/3 a partir de la conservación del momento angular
 ~y *v*_{Q} = *v*_{P}*r*_{P}/(3*r*_{P}) = *v*_{P}/3
 ~n *v*_{Q} = 3*v*_{P}, porque *r*_{Q} = 3*r*_{P}
 ~w El producto *vr* es constante. Cuando *r* es 3 veces mayor, *v* es un tercio.
-+1 why | Por decir que esto coincide con la parte A, porque el satélite es más lento (un tercio de la rapidez y un noveno de la energía cinética) en el punto más lejano
++1 why | Decir que esto coincide con la parte A, porque el satélite es más lento (un tercio de la rapidez y un noveno de la energía cinética) en el punto más lejano
 ~y En Q la rapidez es solo un tercio, así que el satélite es más lento en el punto más lejano. Es lo que dije en la parte A.
 ~n Las matemáticas apoyan mi respuesta de la parte A.
 ~w Di cómo. El resultado, *v*_{P}/3, muestra que el satélite es más lento en Q.

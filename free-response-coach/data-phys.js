@@ -35,7 +35,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For a straight line for Cart 1 that starts at +6.0 m/s and has a negative slope",
+"text": "A straight line for Cart 1 that starts at +6.0 m/s and has a negative slope",
 "yes": {
 "fig": "p1-vt-a",
 "alt": "Velocity-time graph. Cart 1 is a straight line from 6 m/s at 0 s, through 0 at 3 s, to −6 m/s at 6 s. Cart 2 is a horizontal dashed line at 2 m/s."
@@ -48,7 +48,7 @@
 },
 {
 "tag": "draw",
-"text": "For a Cart 1 line that crosses zero at 3.0 s and reaches −6.0 m/s at 6.0 s",
+"text": "A Cart 1 line that crosses zero at 3.0 s and reaches −6.0 m/s at 6.0 s",
 "yes": {
 "fig": "p1-vt-a",
 "alt": "Velocity-time graph. Cart 1 is a straight line from 6 m/s at 0 s, through 0 at 3 s, to −6 m/s at 6 s. Cart 2 is a horizontal dashed line at 2 m/s."
@@ -61,7 +61,7 @@
 },
 {
 "tag": "draw",
-"text": "For a horizontal line for Cart 2 at +2.0 m/s",
+"text": "A horizontal line for Cart 2 at +2.0 m/s",
 "yes": {
 "fig": "p1-vt-a",
 "alt": "Velocity-time graph. Cart 1 is a straight line from 6 m/s at 0 s, through 0 at 3 s, to −6 m/s at 6 s. Cart 2 is a horizontal dashed line at 2 m/s."
@@ -88,14 +88,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For setting the two position expressions equal: 6.0*t* − ½(2.0)*t*^{2} = 2.0*t*",
+"text": "Setting the two position expressions equal: 6.0*t* − ½(2.0)*t*^{2} = 2.0*t*",
 "yes": "6.0*t* − 1.0*t*^{2} = 2.0*t*",
 "no": "6.0 − 2.0*t* = 2.0",
 "why": "This sets the velocities equal. Side by side means equal positions, so set the position expressions equal."
 },
 {
 "tag": "calc",
-"text": "For *t* = 4.0 s and *x* = 8.0 m",
+"text": "*t* = 4.0 s and *x* = 8.0 m",
 "yes": "4.0*t* = *t*^{2}, so *t* = 4.0 s. *x* = (2.0)(4.0) = 8.0 m",
 "no": "*t* = 4.0 s",
 "why": "The question also asks for the position. Put *t* = 4.0 s into either position expression."
@@ -114,14 +114,14 @@
 "points": [
 {
 "tag": "why",
-"text": "For stating or using that the gap is largest when the velocities are equal, at *t* = 2.0 s",
+"text": "Stating or using that the gap is largest when the velocities are equal, at *t* = 2.0 s",
 "yes": "The gap grows until both carts have the same velocity. 6.0 − 2.0*t* = 2.0 gives *t* = 2.0 s.",
 "no": "Cart 1 is farthest ahead at *t* = 3.0 s, when it stops.",
 "why": "Cart 1 is slower than Cart 2 before it stops, so Cart 2 is already catching up. Use equal velocities."
 },
 {
 "tag": "calc",
-"text": "For a gap of 4.0 m",
+"text": "A gap of 4.0 m",
 "yes": "*x*_{1} = 8.0 m and *x*_{2} = 4.0 m, so Cart 1 is 4.0 m ahead.",
 "no": "*x*_{1} = (6.0)(2.0) − (1.0)(2.0)^{2} = 8.0 m, so Cart 1 is 8.0 m ahead.",
 "why": "That is the position of Cart 1. How far ahead means the difference: subtract the position of Cart 2, 4.0 m."
@@ -140,14 +140,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For showing that Cart 1 turns around at *t* = 3.0 s, at *x* = 9.0 m",
+"text": "Showing that Cart 1 turns around at *t* = 3.0 s, at *x* = 9.0 m",
 "yes": "Cart 1 stops when 6.0 − 2.0*t* = 0, at 3.0 s. There *x* = 18 − 9.0 = 9.0 m.",
 "no": "Cart 1 turns around during the trip.",
 "why": "Good idea, but show where. Find the time when *v* = 0 and the position at that time."
 },
 {
 "tag": "calc",
-"text": "For adding the two parts of the trip: 9.0 m + 1.0 m = 10 m",
+"text": "Adding the two parts of the trip: 9.0 m + 1.0 m = 10 m",
 "yes": "9.0 m forward and 1.0 m back is 10 m in total.",
 "no": "*x* = (6.0)(4.0) − (1.0)(4.0)^{2} = 8.0 m, so the distance is 8.0 m.",
 "why": "That is the displacement. Distance counts the trip back too: 9.0 m + 1.0 m."
@@ -166,7 +166,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For saying the student is incorrect, with evidence that the velocities differ at 4.0 s (−2.0 m/s and +2.0 m/s), or that the lines cross at 2.0 s and not at 4.0 s",
+"text": "Saying the student is incorrect, with evidence that the velocities differ at 4.0 s (−2.0 m/s and +2.0 m/s), or that the lines cross at 2.0 s and not at 4.0 s",
 "yes": "Not correct. On my graph the lines cross at 2.0 s, not at 4.0 s. At 4.0 s Cart 1 is at −2.0 m/s and Cart 2 is at +2.0 m/s.",
 "no": "Not correct, because being at the same position does not mean that they have the same velocity.",
 "why": "True, but the question asks you to use the graph. Read the two velocities at 4.0 s."
@@ -201,7 +201,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por una línea recta para el carrito 1 que empieza en +6.0 m/s y tiene pendiente negativa",
+"text": "Una línea recta para el carrito 1 que empieza en +6.0 m/s y tiene pendiente negativa",
 "yes": {
 "fig": "p1-vt-a",
 "alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s."
@@ -214,7 +214,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una línea del carrito 1 que cruza el cero en 3.0 s y llega a −6.0 m/s en 6.0 s",
+"text": "Una línea del carrito 1 que cruza el cero en 3.0 s y llega a −6.0 m/s en 6.0 s",
 "yes": {
 "fig": "p1-vt-a",
 "alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s."
@@ -227,7 +227,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una línea horizontal para el carrito 2 en +2.0 m/s",
+"text": "Una línea horizontal para el carrito 2 en +2.0 m/s",
 "yes": {
 "fig": "p1-vt-a",
 "alt": "Gráfica de velocidad contra tiempo. El carrito 1 es una línea recta que va de 6 m/s en 0 s, pasa por 0 en 3 s y llega a −6 m/s en 6 s. El carrito 2 es una línea punteada horizontal en 2 m/s."
@@ -254,14 +254,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por igualar las dos expresiones de posición: 6.0*t* − ½(2.0)*t*^{2} = 2.0*t*",
+"text": "Igualar las dos expresiones de posición: 6.0*t* − ½(2.0)*t*^{2} = 2.0*t*",
 "yes": "6.0*t* − 1.0*t*^{2} = 2.0*t*",
 "no": "6.0 − 2.0*t* = 2.0",
 "why": "Esto iguala las velocidades. Lado a lado significa posiciones iguales, así que iguala las expresiones de posición."
 },
 {
 "tag": "calc",
-"text": "Por *t* = 4.0 s y *x* = 8.0 m",
+"text": "*t* = 4.0 s y *x* = 8.0 m",
 "yes": "4.0*t* = *t*^{2}, así que *t* = 4.0 s. *x* = (2.0)(4.0) = 8.0 m",
 "no": "*t* = 4.0 s",
 "why": "La pregunta también pide la posición. Sustituye *t* = 4.0 s en cualquiera de las dos expresiones de posición."
@@ -280,14 +280,14 @@
 "points": [
 {
 "tag": "why",
-"text": "Por afirmar o usar que la separación es máxima cuando las velocidades son iguales, en *t* = 2.0 s",
+"text": "Afirmar o usar que la separación es máxima cuando las velocidades son iguales, en *t* = 2.0 s",
 "yes": "La separación aumenta hasta que los dos carritos tienen la misma velocidad. 6.0 − 2.0*t* = 2.0 da *t* = 2.0 s.",
 "no": "El carrito 1 lleva la mayor ventaja en *t* = 3.0 s, cuando se detiene.",
 "why": "El carrito 1 ya es más lento que el carrito 2 antes de detenerse, así que el carrito 2 ya se acerca. Usa velocidades iguales."
 },
 {
 "tag": "calc",
-"text": "Por una separación de 4.0 m",
+"text": "Una separación de 4.0 m",
 "yes": "*x*_{1} = 8.0 m y *x*_{2} = 4.0 m, así que el carrito 1 va 4.0 m adelante.",
 "no": "*x*_{1} = (6.0)(2.0) − (1.0)(2.0)^{2} = 8.0 m, así que el carrito 1 va 8.0 m adelante.",
 "why": "Esa es la posición del carrito 1. La ventaja es la diferencia: resta la posición del carrito 2, 4.0 m."
@@ -306,14 +306,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por mostrar que el carrito 1 da la vuelta en *t* = 3.0 s, en *x* = 9.0 m",
+"text": "Mostrar que el carrito 1 da la vuelta en *t* = 3.0 s, en *x* = 9.0 m",
 "yes": "El carrito 1 se detiene cuando 6.0 − 2.0*t* = 0, en 3.0 s. Ahí *x* = 18 − 9.0 = 9.0 m.",
 "no": "El carrito 1 da la vuelta durante el recorrido.",
 "why": "Buena idea, pero muestra dónde. Encuentra el tiempo en el que *v* = 0 y la posición en ese tiempo."
 },
 {
 "tag": "calc",
-"text": "Por sumar las dos partes del recorrido: 9.0 m + 1.0 m = 10 m",
+"text": "Sumar las dos partes del recorrido: 9.0 m + 1.0 m = 10 m",
 "yes": "9.0 m hacia adelante y 1.0 m de regreso son 10 m en total.",
 "no": "*x* = (6.0)(4.0) − (1.0)(4.0)^{2} = 8.0 m, así que la distancia es 8.0 m.",
 "why": "Ese es el desplazamiento. La distancia también cuenta el regreso: 9.0 m + 1.0 m."
@@ -332,7 +332,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por decir que el estudiante no tiene razón, con evidencia de que las velocidades son distintas en 4.0 s (−2.0 m/s y +2.0 m/s) o de que las líneas se cruzan en 2.0 s y no en 4.0 s",
+"text": "Decir que el estudiante no tiene razón, con evidencia de que las velocidades son distintas en 4.0 s (−2.0 m/s y +2.0 m/s) o de que las líneas se cruzan en 2.0 s y no en 4.0 s",
 "yes": "No tiene razón. En mi gráfica las líneas se cruzan en 2.0 s, no en 4.0 s. En 4.0 s el carrito 1 va a −2.0 m/s y el carrito 2 a +2.0 m/s.",
 "no": "No tiene razón, porque estar en la misma posición no significa tener la misma velocidad.",
 "why": "Es cierto, pero la pregunta pide usar la gráfica. Lee las dos velocidades en 4.0 s."
@@ -379,7 +379,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For an upward normal force and a downward gravitational force of equal length",
+"text": "An upward normal force and a downward gravitational force of equal length",
 "yes": {
 "fig": "p2-coin-a",
 "alt": "Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis."
@@ -392,7 +392,7 @@
 },
 {
 "tag": "draw",
-"text": "For a static friction force that points left, toward the axis",
+"text": "A static friction force that points left, toward the axis",
 "yes": {
 "fig": "p2-coin-a",
 "alt": "Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis."
@@ -405,7 +405,7 @@
 },
 {
 "tag": "draw",
-"text": "For no other forces, such as an outward force or a separate \"centripetal force\"",
+"text": "No other forces, such as an outward force or a separate \"centripetal force\"",
 "yes": {
 "fig": "p2-coin-a",
 "alt": "Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis."
@@ -432,21 +432,21 @@
 "points": [
 {
 "tag": "know",
-"text": "For using friction as the net force toward the center: *f*_{s} = *mv*^{2}/*r*",
+"text": "Using friction as the net force toward the center: *f*_{s} = *mv*^{2}/*r*",
 "yes": "Friction is the only horizontal force, so *f*_{s} = *mv*^{2}/*r*.",
 "no": "*F* = *ma*, so *f*_{s} = *ma*.",
 "why": "Go one step further. The coin moves in a circle, so its acceleration is *v*^{2}/*r*."
 },
 {
 "tag": "know",
-"text": "For using the maximum static friction force *μ*_{s}*F*_{N} with *F*_{N} = *mg*",
+"text": "Using the maximum static friction force *μ*_{s}*F*_{N} with *F*_{N} = *mg*",
 "yes": "At *v*_{max} the friction is at its maximum, *μ*_{s}*F*_{N}, and *F*_{N} = *mg*. So *f*_{s} = *μ*_{s}*mg*.",
 "no": "*f*_{s} = *μ*_{s}*F*_{N}",
 "why": "Good start, but *F*_{N} is not a given quantity. The turntable is level, so *F*_{N} = *mg*."
 },
 {
 "tag": "calc",
-"text": "For a correct final expression: *v*_{max} = √(*μ*_{s}*gr*)",
+"text": "A correct final expression: *v*_{max} = √(*μ*_{s}*gr*)",
 "yes": "*v*_{max} = √(*μ*_{s}*gr*)",
 "no": "*v*_{max}^{2} = *μ*_{s}*gr*",
 "why": "One step left. The question asks for *v*_{max}, so take the square root."
@@ -470,7 +470,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For a curve that starts at zero force at zero speed",
+"text": "A curve that starts at zero force at zero speed",
 "yes": {
 "fig": "p2-fv-a",
 "alt": "The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g."
@@ -483,7 +483,7 @@
 },
 {
 "tag": "draw",
-"text": "For a curve that gets steeper as speed increases",
+"text": "A curve that gets steeper as speed increases",
 "yes": {
 "fig": "p2-fv-a",
 "alt": "The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g."
@@ -496,7 +496,7 @@
 },
 {
 "tag": "draw",
-"text": "For a curve that ends at *v*_{max} with the force labeled *μ*_{s}*mg*",
+"text": "A curve that ends at *v*_{max} with the force labeled *μ*_{s}*mg*",
 "yes": {
 "fig": "p2-fv-a",
 "alt": "The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g."
@@ -523,7 +523,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"equal to,\" because mass cancels: doubling *m* doubles both the friction force needed and the maximum friction force available",
+"text": "\"Equal to,\" because mass cancels: doubling *m* doubles both the friction force needed and the maximum friction force available",
 "yes": "Equal to. A coin with twice the mass needs twice the friction, but the maximum friction doubles too, so the mass cancels.",
 "no": "Less than, because the heavier coin is harder to keep in a circle.",
 "why": "It does need more force, but the maximum friction force also doubles. The two effects cancel."
@@ -541,14 +541,14 @@
 "points": [
 {
 "tag": "why",
-"text": "For saying that both coins have the same period, so the coin at 2*r* always moves twice as fast",
+"text": "Saying that both coins have the same period, so the coin at 2*r* always moves twice as fast",
 "yes": "Both coins go around in the same time, but the outer one travels twice as far. So it moves twice as fast.",
 "no": "Both coins are on the same turntable, so they have the same speed.",
 "why": "They have the same period, not the same speed. The outer coin covers a bigger circle in the same time."
 },
 {
 "tag": "why",
-"text": "For concluding that the coin at 2*r* slips first, because it needs twice the friction force (*mv*^{2}/*r* with 2*v* and 2*r*) while both coins have the same maximum friction force",
+"text": "Concluding that the coin at 2*r* slips first, because it needs twice the friction force (*mv*^{2}/*r* with 2*v* and 2*r*) while both coins have the same maximum friction force",
 "yes": "The outer coin slips first. It needs *m*(2*v*)^{2}/(2*r*), twice as much friction, but both coins have the same maximum friction.",
 "no": "The outer coin slips first, because it is moving faster.",
 "why": "It is faster, but its circle is also bigger. Compare the force needed, twice as much, with the maximum friction, the same for both."
@@ -584,7 +584,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por una fuerza normal hacia arriba y una fuerza gravitacional hacia abajo de igual longitud",
+"text": "Una fuerza normal hacia arriba y una fuerza gravitacional hacia abajo de igual longitud",
 "yes": {
 "fig": "p2-coin-a",
 "alt": "Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje."
@@ -597,7 +597,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una fuerza de fricción estática que apunta a la izquierda, hacia el eje",
+"text": "Una fuerza de fricción estática que apunta a la izquierda, hacia el eje",
 "yes": {
 "fig": "p2-coin-a",
 "alt": "Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje."
@@ -610,7 +610,7 @@
 },
 {
 "tag": "draw",
-"text": "Por no incluir otras fuerzas, como una fuerza hacia afuera o una \"fuerza centrípeta\" aparte",
+"text": "No incluir otras fuerzas, como una fuerza hacia afuera o una \"fuerza centrípeta\" aparte",
 "yes": {
 "fig": "p2-coin-a",
 "alt": "Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje."
@@ -637,21 +637,21 @@
 "points": [
 {
 "tag": "know",
-"text": "Por usar la fricción como la fuerza neta hacia el centro: *f*_{s} = *mv*^{2}/*r*",
+"text": "Usar la fricción como la fuerza neta hacia el centro: *f*_{s} = *mv*^{2}/*r*",
 "yes": "La fricción es la única fuerza horizontal, así que *f*_{s} = *mv*^{2}/*r*.",
 "no": "*F* = *ma*, así que *f*_{s} = *ma*.",
 "why": "Da un paso más. La moneda se mueve en un círculo, así que su aceleración es *v*^{2}/*r*."
 },
 {
 "tag": "know",
-"text": "Por usar la fuerza de fricción estática máxima *μ*_{s}*F*_{N} con *F*_{N} = *mg*",
+"text": "Usar la fuerza de fricción estática máxima *μ*_{s}*F*_{N} con *F*_{N} = *mg*",
 "yes": "En *v*_{máx} la fricción es máxima, *μ*_{s}*F*_{N}, y *F*_{N} = *mg*. Entonces *f*_{s} = *μ*_{s}*mg*.",
 "no": "*f*_{s} = *μ*_{s}*F*_{N}",
 "why": "Buen inicio, pero *F*_{N} no es una cantidad dada. La tornamesa es horizontal, así que *F*_{N} = *mg*."
 },
 {
 "tag": "calc",
-"text": "Por una expresión final correcta: *v*_{máx} = √(*μ*_{s}*gr*)",
+"text": "Una expresión final correcta: *v*_{máx} = √(*μ*_{s}*gr*)",
 "yes": "*v*_{máx} = √(*μ*_{s}*gr*)",
 "no": "*v*_{máx}^{2} = *μ*_{s}*gr*",
 "why": "Falta un paso. La pregunta pide *v*_{máx}, así que saca la raíz cuadrada."
@@ -675,7 +675,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por una curva que empieza en fuerza cero cuando la rapidez es cero",
+"text": "Una curva que empieza en fuerza cero cuando la rapidez es cero",
 "yes": {
 "fig": "p2-fv-a",
 "alt": "La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g."
@@ -688,7 +688,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una curva cada vez más inclinada al aumentar la rapidez",
+"text": "Una curva cada vez más inclinada al aumentar la rapidez",
 "yes": {
 "fig": "p2-fv-a",
 "alt": "La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g."
@@ -701,7 +701,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una curva que termina en *v*_{máx} con la fuerza rotulada *μ*_{s}*mg*",
+"text": "Una curva que termina en *v*_{máx} con la fuerza rotulada *μ*_{s}*mg*",
 "yes": {
 "fig": "p2-fv-a",
 "alt": "La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g."
@@ -728,7 +728,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"igual a\", porque la masa se cancela: al duplicar *m* se duplican tanto la fuerza de fricción necesaria como la fuerza de fricción máxima disponible",
+"text": "\"Igual a\", porque la masa se cancela: al duplicar *m* se duplican tanto la fuerza de fricción necesaria como la fuerza de fricción máxima disponible",
 "yes": "Igual a. Una moneda con el doble de masa necesita el doble de fricción, pero la fricción máxima también se duplica, así que la masa se cancela.",
 "no": "Menor que, porque es más difícil mantener en un círculo la moneda más pesada.",
 "why": "Sí necesita más fuerza, pero la fuerza de fricción máxima también se duplica. Los dos efectos se cancelan."
@@ -746,14 +746,14 @@
 "points": [
 {
 "tag": "why",
-"text": "Por decir que las dos monedas tienen el mismo periodo, así que la moneda en 2*r* siempre se mueve al doble de rapidez",
+"text": "Decir que las dos monedas tienen el mismo periodo, así que la moneda en 2*r* siempre se mueve al doble de rapidez",
 "yes": "Las dos monedas dan la vuelta en el mismo tiempo, pero la de afuera recorre el doble. Así que se mueve al doble de rapidez.",
 "no": "Las dos monedas están en la misma tornamesa, así que tienen la misma rapidez.",
 "why": "Tienen el mismo periodo, no la misma rapidez. La moneda de afuera recorre un círculo más grande en el mismo tiempo."
 },
 {
 "tag": "why",
-"text": "Por concluir que la moneda en 2*r* se desliza primero, porque necesita el doble de fuerza de fricción (*mv*^{2}/*r* con 2*v* y 2*r*) y las dos monedas tienen la misma fuerza de fricción máxima",
+"text": "Concluir que la moneda en 2*r* se desliza primero, porque necesita el doble de fuerza de fricción (*mv*^{2}/*r* con 2*v* y 2*r*) y las dos monedas tienen la misma fuerza de fricción máxima",
 "yes": "La moneda de afuera se desliza primero. Necesita *m*(2*v*)^{2}/(2*r*), el doble de fricción, pero las dos monedas tienen la misma fricción máxima.",
 "no": "La moneda de afuera se desliza primero, porque se mueve más rápido.",
 "why": "Más rápido, pero en un círculo más grande. Compara la fuerza necesaria, el doble, con la fricción máxima, igual para las dos."
@@ -797,21 +797,21 @@
 "points": [
 {
 "tag": "why",
-"text": "For choosing \"greater than\" with an attempt at a relevant justification",
+"text": "Choosing \"greater than\" with an attempt at a relevant justification",
 "yes": "Greater than. The box on Ramp 1 loses less energy to friction, so it is faster at the bottom.",
 "no": "Greater than.",
 "why": "A choice with no reason does not earn the point. Add at least one relevant reason."
 },
 {
 "tag": "why",
-"text": "For reasoning that both box-Earth systems lose the same amount of gravitational potential energy, because the boxes and the heights are the same",
+"text": "Reasoning that both box-Earth systems lose the same amount of gravitational potential energy, because the boxes and the heights are the same",
 "yes": "The boxes are the same and start at the same height, so both systems lose the same amount of gravitational potential energy.",
 "no": "The boxes start with gravitational potential energy that turns into kinetic energy.",
 "why": "True for any ramp. Compare the two: same boxes and same height, so the same loss of potential energy."
 },
 {
 "tag": "why",
-"text": "For reasoning that friction dissipates more energy on Ramp 2, because the friction force is larger on a shallow ramp and acts over a longer distance",
+"text": "Reasoning that friction dissipates more energy on Ramp 2, because the friction force is larger on a shallow ramp and acts over a longer distance",
 "yes": "On the shallow ramp the friction force is larger and the box slides farther, so friction dissipates more energy there.",
 "no": "Ramp 2 has more friction.",
 "why": "More friction force, a longer distance, or both? Say both, and link them to the energy dissipated."
@@ -830,21 +830,21 @@
 "points": [
 {
 "tag": "know",
-"text": "For an energy equation that includes friction: *mgh* − *f*_{k}*d* = ½*mv*^{2}",
+"text": "An energy equation that includes friction: *mgh* − *f*_{k}*d* = ½*mv*^{2}",
 "yes": "*mgh* − *f*_{k}*d* = ½*mv*^{2}",
 "no": "*mgh* = ½*mv*^{2}",
 "why": "This leaves out friction. Subtract the energy that friction dissipates, *f*_{k}*d*."
 },
 {
 "tag": "know",
-"text": "For using *f*_{k} = *μmg* cos *θ* and *d* = *h*/sin *θ*",
+"text": "Using *f*_{k} = *μmg* cos *θ* and *d* = *h*/sin *θ*",
 "yes": "*f*_{k} = *μF*_{N} = *μmg* cos *θ*, and *d* = *h*/sin *θ*",
 "no": "*f*_{k} = *μmg*, and *d* = *h*/sin *θ*",
 "why": "The distance is right. On a ramp the normal force is *mg* cos *θ*, not *mg*."
 },
 {
 "tag": "calc",
-"text": "For a correct final expression: *v* = √[2*gh*(1 − *μ* cos *θ*/sin *θ*)]",
+"text": "A correct final expression: *v* = √[2*gh*(1 − *μ* cos *θ*/sin *θ*)]",
 "yes": "*v* = √[2*gh*(1 − *μ* cos *θ*/sin *θ*)]",
 "no": "*v* = √[2(*gh* − *μgd* cos *θ*)]",
 "why": "The physics is right, but *d* is not one of the allowed quantities. Replace it with *h*/sin *θ*."
@@ -864,14 +864,14 @@
 "points": [
 {
 "tag": "why",
-"text": "For stating that when *θ* gets smaller, cos *θ* increases and sin *θ* decreases, so the friction term *μ* cos *θ*/sin *θ* gets larger",
+"text": "Stating that when *θ* gets smaller, cos *θ* increases and sin *θ* decreases, so the friction term *μ* cos *θ*/sin *θ* gets larger",
 "yes": "When the angle is smaller, cos *θ* goes up and sin *θ* goes down, so *μ* cos *θ*/sin *θ* is larger for Ramp 2.",
 "no": "The expression has *θ* in it, so the speed depends on the angle.",
 "why": "Depends on it how? Say what happens to cos *θ*, sin *θ*, and the friction term when *θ* gets smaller."
 },
 {
 "tag": "why",
-"text": "For concluding that a larger friction term gives a smaller *v*, so the box on the steep ramp is faster, which agrees with part A",
+"text": "Concluding that a larger friction term gives a smaller *v*, so the box on the steep ramp is faster, which agrees with part A",
 "yes": "A bigger number is subtracted from 1 for Ramp 2, so *v* is smaller there. The box on Ramp 1 is faster, like I said in part A.",
 "no": "This agrees with my answer to part A.",
 "why": "Show the agreement. A larger friction term makes *v* smaller, so the box on the steep ramp is faster."
@@ -903,21 +903,21 @@
 "points": [
 {
 "tag": "why",
-"text": "Por elegir \"mayor que\" con un intento de justificación pertinente",
+"text": "Elegir \"mayor que\" con un intento de justificación pertinente",
 "yes": "Mayor que. La caja de la rampa 1 pierde menos energía por la fricción, así que es más rápida abajo.",
 "no": "Mayor que.",
 "why": "Una elección sin razón no gana el punto. Agrega al menos una razón pertinente."
 },
 {
 "tag": "why",
-"text": "Por razonar que los dos sistemas caja-Tierra pierden la misma cantidad de energía potencial gravitacional, porque las cajas y las alturas son iguales",
+"text": "Razonar que los dos sistemas caja-Tierra pierden la misma cantidad de energía potencial gravitacional, porque las cajas y las alturas son iguales",
 "yes": "Las cajas son iguales y empiezan a la misma altura, así que los dos sistemas pierden la misma cantidad de energía potencial gravitacional.",
 "no": "Las cajas empiezan con energía potencial gravitacional que se convierte en energía cinética.",
 "why": "Eso es cierto en cualquier rampa. Compara las dos: cajas iguales y misma altura, así que pierden la misma energía potencial."
 },
 {
 "tag": "why",
-"text": "Por razonar que la fricción disipa más energía en la rampa 2, porque la fuerza de fricción es mayor en una rampa poco inclinada y actúa en una distancia más larga",
+"text": "Razonar que la fricción disipa más energía en la rampa 2, porque la fuerza de fricción es mayor en una rampa poco inclinada y actúa en una distancia más larga",
 "yes": "En la rampa poco inclinada la fuerza de fricción es mayor y la caja se desliza más lejos, así que ahí la fricción disipa más energía.",
 "no": "La rampa 2 tiene más fricción.",
 "why": "¿Más fuerza de fricción, más distancia o las dos? Di las dos y relaciónalas con la energía disipada."
@@ -936,21 +936,21 @@
 "points": [
 {
 "tag": "know",
-"text": "Por una ecuación de energía que incluye la fricción: *mgh* − *f*_{k}*d* = ½*mv*^{2}",
+"text": "Una ecuación de energía que incluye la fricción: *mgh* − *f*_{k}*d* = ½*mv*^{2}",
 "yes": "*mgh* − *f*_{k}*d* = ½*mv*^{2}",
 "no": "*mgh* = ½*mv*^{2}",
 "why": "Aquí falta la fricción. Resta la energía que disipa la fricción, *f*_{k}*d*."
 },
 {
 "tag": "know",
-"text": "Por usar *f*_{k} = *μmg* cos *θ* y *d* = *h*/sen *θ*",
+"text": "Usar *f*_{k} = *μmg* cos *θ* y *d* = *h*/sen *θ*",
 "yes": "*f*_{k} = *μF*_{N} = *μmg* cos *θ*, y *d* = *h*/sen *θ*",
 "no": "*f*_{k} = *μmg*, y *d* = *h*/sen *θ*",
 "why": "La distancia está bien. En una rampa la fuerza normal es *mg* cos *θ*, no *mg*."
 },
 {
 "tag": "calc",
-"text": "Por una expresión final correcta: *v* = √[2*gh*(1 − *μ* cos *θ*/sen *θ*)]",
+"text": "Una expresión final correcta: *v* = √[2*gh*(1 − *μ* cos *θ*/sen *θ*)]",
 "yes": "*v* = √[2*gh*(1 − *μ* cos *θ*/sen *θ*)]",
 "no": "*v* = √[2(*gh* − *μgd* cos *θ*)]",
 "why": "La física está bien, pero *d* no es una de las cantidades permitidas. Sustitúyela por *h*/sen *θ*."
@@ -970,14 +970,14 @@
 "points": [
 {
 "tag": "why",
-"text": "Por decir que cuando *θ* es menor, cos *θ* aumenta y sen *θ* disminuye, así que el término de fricción *μ* cos *θ*/sen *θ* es mayor",
+"text": "Decir que cuando *θ* es menor, cos *θ* aumenta y sen *θ* disminuye, así que el término de fricción *μ* cos *θ*/sen *θ* es mayor",
 "yes": "Cuando el ángulo es menor, cos *θ* aumenta y sen *θ* disminuye, así que *μ* cos *θ*/sen *θ* es mayor en la rampa 2.",
 "no": "La expresión tiene *θ*, así que la rapidez depende del ángulo.",
 "why": "¿Cómo depende? Di qué les pasa a cos *θ*, a sen *θ* y al término de fricción cuando *θ* es menor."
 },
 {
 "tag": "why",
-"text": "Por concluir que un término de fricción mayor da una *v* menor, así que la caja de la rampa más inclinada es más rápida, lo que coincide con la parte A",
+"text": "Concluir que un término de fricción mayor da una *v* menor, así que la caja de la rampa más inclinada es más rápida, lo que coincide con la parte A",
 "yes": "En la rampa 2 se le resta un número mayor a 1, así que *v* es menor ahí. La caja de la rampa 1 es más rápida, como dije en la parte A.",
 "no": "Esto coincide con mi respuesta de la parte A.",
 "why": "Muestra en qué coincide. Un término de fricción mayor hace menor a *v*, así que la caja de la rampa más inclinada es más rápida."
@@ -1021,14 +1021,14 @@
 "points": [
 {
 "tag": "plan",
-"text": "For measuring the total mass *M* of Cart B and the speed *v* of the joined carts for at least four or five different values of *M*",
+"text": "Measuring the total mass *M* of Cart B and the speed *v* of the joined carts for at least four or five different values of *M*",
 "yes": "Put Cart B on the balance to get *M*. Launch Cart A and read *v* of the joined carts from the photogate. Do this for five different masses.",
 "no": "Measure *M* with the balance, launch Cart A, and read *v* from the photogate.",
 "why": "One value of *M* gives one point, not a graph. Say that you repeat it for at least four or five masses."
 },
 {
 "tag": "plan",
-"text": "For a valid step that reduces uncertainty, such as several trials at each mass with the average of *v*, or checking that the track is level",
+"text": "A valid step that reduces uncertainty, such as several trials at each mass with the average of *v*, or checking that the track is level",
 "yes": "Do three trials with each mass and average the speeds.",
 "no": "Be careful and measure everything accurately.",
 "why": "Too vague to follow. Name one step, such as three trials at each mass and the average of *v*."
@@ -1047,14 +1047,14 @@
 "points": [
 {
 "tag": "know",
-"text": "For using conservation of momentum to show that 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}",
+"text": "Using conservation of momentum to show that 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}",
 "yes": "*m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, so 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}. This has the form *y* = *mx* + *b*.",
 "no": "*m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, so the graph is a straight line.",
 "why": "The starting equation is right, but the line is not shown yet. Solve for 1/*v* to get the form *y* = *mx* + *b*."
 },
 {
 "tag": "why",
-"text": "For stating that the vertical intercept is 1/*v*_{0} and the slope is 1/(*m*_{A}*v*_{0}) (or that *m*_{A} is the intercept divided by the slope)",
+"text": "Stating that the vertical intercept is 1/*v*_{0} and the slope is 1/(*m*_{A}*v*_{0}) (or that *m*_{A} is the intercept divided by the slope)",
 "yes": "The intercept is 1/*v*_{0}, and the slope is 1/(*m*_{A}*v*_{0}).",
 "no": "Use the slope and the intercept to find *v*_{0} and *m*_{A}.",
 "why": "Say what each one equals: the intercept is 1/*v*_{0}, and the slope is 1/(*m*_{A}*v*_{0})."
@@ -1107,7 +1107,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m",
+"text": "Five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m",
 "yes": "1.89, 2.44, 3.13, 3.70, 4.35",
 "no": "1.89, 2.44, 3.33, 3.70, 4.35",
 "why": "Four are right, but 1/0.32 = 3.13, not 3.33. All five are needed, so check each one on your calculator."
@@ -1129,7 +1129,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For axes labeled with quantities and units, with a linear scale that uses at least half of the grid",
+"text": "Axes labeled with quantities and units, with a linear scale that uses at least half of the grid",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Graph with axes labeled 1 over v in seconds per meter and M in kilograms, an even scale, five points in a rising line and a straight line of best fit."
@@ -1142,7 +1142,7 @@
 },
 {
 "tag": "draw",
-"text": "For correctly plotting the five points",
+"text": "Correctly plotting the five points",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Graph with five points at (0.25, 1.89), (0.50, 2.44), (0.75, 3.13), (1.00, 3.70) and (1.25, 4.35)."
@@ -1155,7 +1155,7 @@
 },
 {
 "tag": "draw",
-"text": "For a straight line of best fit that follows the trend and does not have to pass through the origin",
+"text": "A straight line of best fit that follows the trend and does not have to pass through the origin",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Graph with a straight line of best fit that passes close to all five points and crosses the vertical axis at about 1.2."
@@ -1182,14 +1182,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For calculating *v*_{0} from the intercept (intercept about 1.2 s/m, *v*_{0} about 0.8 m/s)",
+"text": "Calculating *v*_{0} from the intercept (intercept about 1.2 s/m, *v*_{0} about 0.8 m/s)",
 "yes": "The intercept is 1.24 s/m, so *v*_{0} = 1/1.24 = 0.81 m/s.",
 "no": "The intercept is 1.24, so *v*_{0} = 1.24 m/s.",
 "why": "The intercept is 1/*v*_{0}, in s/m. Take 1 divided by it."
 },
 {
 "tag": "calc",
-"text": "For calculating *m*_{A} from the slope and intercept (slope about 2.5 s/(m·kg), *m*_{A} about 0.5 kg)",
+"text": "Calculating *m*_{A} from the slope and intercept (slope about 2.5 s/(m·kg), *m*_{A} about 0.5 kg)",
 "yes": "Slope = (4.20 − 1.24)/1.20 = 2.47. *m*_{A} = 1.24/2.47 = 0.50 kg",
 "no": "*m*_{A} = slope = 2.47 kg",
 "why": "The slope is 1/(*m*_{A}*v*_{0}), not the mass. Divide the intercept by the slope."
@@ -1222,14 +1222,14 @@
 "points": [
 {
 "tag": "plan",
-"text": "Por medir la masa total *M* del carrito B y la rapidez *v* de los carritos unidos para al menos cuatro o cinco valores distintos de *M*",
+"text": "Medir la masa total *M* del carrito B y la rapidez *v* de los carritos unidos para al menos cuatro o cinco valores distintos de *M*",
 "yes": "Pon el carrito B en la balanza para obtener *M*. Lanza el carrito A y lee en la fotocompuerta la *v* de los carritos unidos. Hazlo con cinco masas distintas.",
 "no": "Mide *M* con la balanza, lanza el carrito A y lee *v* en la fotocompuerta.",
 "why": "Un valor de *M* da un punto, no una gráfica. Di que lo repites con al menos cuatro o cinco masas."
 },
 {
 "tag": "plan",
-"text": "Por un paso válido que reduzca la incertidumbre, como hacer varios ensayos con cada masa y promediar *v*, o revisar que el riel esté horizontal",
+"text": "Un paso válido que reduzca la incertidumbre, como hacer varios ensayos con cada masa y promediar *v*, o revisar que el riel esté horizontal",
 "yes": "Haz tres ensayos con cada masa y promedia las rapideces.",
 "no": "Ten cuidado y mide todo con exactitud.",
 "why": "Es muy vago para seguirlo. Nombra un paso, como hacer tres ensayos con cada masa y promediar *v*."
@@ -1248,14 +1248,14 @@
 "points": [
 {
 "tag": "know",
-"text": "Por usar la conservación de la cantidad de movimiento para mostrar que 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}",
+"text": "Usar la conservación de la cantidad de movimiento para mostrar que 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}",
 "yes": "*m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, así que 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}. Tiene la forma *y* = *mx* + *b*.",
 "no": "*m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, así que la gráfica es una línea recta.",
 "why": "La ecuación inicial está bien, pero falta mostrar la línea. Despeja 1/*v* para llegar a la forma *y* = *mx* + *b*."
 },
 {
 "tag": "why",
-"text": "Por decir que la ordenada al origen es 1/*v*_{0} y la pendiente es 1/(*m*_{A}*v*_{0}) (o que *m*_{A} es la ordenada al origen entre la pendiente)",
+"text": "Decir que la ordenada al origen es 1/*v*_{0} y la pendiente es 1/(*m*_{A}*v*_{0}) (o que *m*_{A} es la ordenada al origen entre la pendiente)",
 "yes": "La ordenada al origen es 1/*v*_{0} y la pendiente es 1/(*m*_{A}*v*_{0}).",
 "no": "Usa la pendiente y la ordenada al origen para encontrar *v*_{0} y *m*_{A}.",
 "why": "Di a qué es igual cada una: la ordenada al origen es 1/*v*_{0} y la pendiente es 1/(*m*_{A}*v*_{0})."
@@ -1308,7 +1308,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por cinco valores correctos: 1.89, 2.44, 3.13, 3.70 y 4.35 s/m",
+"text": "Cinco valores correctos: 1.89, 2.44, 3.13, 3.70 y 4.35 s/m",
 "yes": "1.89, 2.44, 3.13, 3.70, 4.35",
 "no": "1.89, 2.44, 3.33, 3.70, 4.35",
 "why": "Cuatro están bien, pero 1/0.32 = 3.13, no 3.33. Se necesitan los cinco, así que revisa cada uno en tu calculadora."
@@ -1330,7 +1330,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula",
+"text": "Ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Gráfica con ejes rotulados 1 entre v en segundos por metro y M en kilogramos, una escala uniforme, cinco puntos que suben en línea y una línea recta de mejor ajuste."
@@ -1343,7 +1343,7 @@
 },
 {
 "tag": "draw",
-"text": "Por graficar correctamente los cinco puntos",
+"text": "Graficar correctamente los cinco puntos",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Gráfica con cinco puntos en (0.25, 1.89), (0.50, 2.44), (0.75, 3.13), (1.00, 3.70) y (1.25, 4.35)."
@@ -1356,7 +1356,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen",
+"text": "Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen",
 "yes": {
 "fig": "p4-lab-a",
 "alt": "Gráfica con una línea recta de mejor ajuste que pasa cerca de los cinco puntos y cruza el eje vertical cerca de 1.2."
@@ -1383,14 +1383,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por calcular *v*_{0} con la ordenada al origen (ordenada de aproximadamente 1.2 s/m, *v*_{0} de aproximadamente 0.8 m/s)",
+"text": "Calcular *v*_{0} con la ordenada al origen (ordenada de aproximadamente 1.2 s/m, *v*_{0} de aproximadamente 0.8 m/s)",
 "yes": "La ordenada al origen es 1.24 s/m, así que *v*_{0} = 1/1.24 = 0.81 m/s.",
 "no": "La ordenada al origen es 1.24, así que *v*_{0} = 1.24 m/s.",
 "why": "La ordenada al origen es 1/*v*_{0}, en s/m. Divide 1 entre ella."
 },
 {
 "tag": "calc",
-"text": "Por calcular *m*_{A} con la pendiente y la ordenada al origen (pendiente de aproximadamente 2.5 s/(m·kg), *m*_{A} de aproximadamente 0.5 kg)",
+"text": "Calcular *m*_{A} con la pendiente y la ordenada al origen (pendiente de aproximadamente 2.5 s/(m·kg), *m*_{A} de aproximadamente 0.5 kg)",
 "yes": "Pendiente = (4.20 − 1.24)/1.20 = 2.47. *m*_{A} = 1.24/2.47 = 0.50 kg",
 "no": "*m*_{A} = pendiente = 2.47 kg",
 "why": "La pendiente es 1/(*m*_{A}*v*_{0}), no la masa. Divide la ordenada al origen entre la pendiente."
@@ -1435,7 +1435,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For downward arrows for the beam's weight at 1.5 m and for the pull of the sign at 2.0 m from the hinge",
+"text": "Downward arrows for the beam's weight at 1.5 m and for the pull of the sign at 2.0 m from the hinge",
 "yes": {
 "fig": "p5-beam-a",
 "alt": "The beam with four forces. The 80 N weight acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left. The hinge force acts at the wall."
@@ -1448,7 +1448,7 @@
 },
 {
 "tag": "draw",
-"text": "For an arrow for the cable at the far end that points up and toward the wall, and a hinge force at the wall",
+"text": "An arrow for the cable at the far end that points up and toward the wall, and a hinge force at the wall",
 "yes": {
 "fig": "p5-beam-a",
 "alt": "The beam with four forces. The 80 N weight acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left. The hinge force acts at the wall."
@@ -1475,21 +1475,21 @@
 "points": [
 {
 "tag": "know",
-"text": "For setting the sum of the torques about the hinge equal to zero",
+"text": "Setting the sum of the torques about the hinge equal to zero",
 "yes": "The beam is not rotating, so the torques about the hinge add up to zero.",
 "no": "The forces are balanced, so *T* = 80 N + 120 N.",
 "why": "This skips the hinge force. Use torques about the hinge, so that the hinge force drops out."
 },
 {
 "tag": "know",
-"text": "For correct lever arms: 1.5 m for the beam's weight, 2.0 m for the sign, and (3.0 m) sin 37° for the cable",
+"text": "Correct lever arms: 1.5 m for the beam's weight, 2.0 m for the sign, and (3.0 m) sin 37° for the cable",
 "yes": "*T*(3.0)(0.60) = (80)(1.5) + (120)(2.0)",
 "no": "*T*(3.0) = (80)(1.5) + (120)(2.0)",
 "why": "The right side is correct. The cable pulls at an angle, so its lever arm is (3.0 m) sin 37°."
 },
 {
 "tag": "calc",
-"text": "For *T* = 200 N",
+"text": "*T* = 200 N",
 "yes": "*T* = 360/1.8 = 200 N",
 "no": "*T* = 200",
 "why": "The number is right, but there is no unit. A force needs newtons."
@@ -1508,14 +1508,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For a horizontal component of 160 N, away from the wall",
+"text": "A horizontal component of 160 N, away from the wall",
 "yes": "The cable pulls the beam toward the wall with 200(0.80) = 160 N, so the hinge pushes away from the wall with 160 N.",
 "no": "The horizontal component is 200(0.60) = 120 N, away from the wall.",
 "why": "The angle is between the cable and the horizontal beam, so the horizontal part uses cos 37° = 0.80."
 },
 {
 "tag": "calc",
-"text": "For a vertical component of 80 N upward",
+"text": "A vertical component of 80 N upward",
 "yes": "*F*_{y} = 80 + 120 − 120 = 80 N, upward",
 "no": "*F*_{y} = 80 + 120 = 200 N, upward",
 "why": "The cable also holds the beam up, with 200(0.60) = 120 N. Subtract it."
@@ -1534,14 +1534,14 @@
 "points": [
 {
 "tag": "know",
-"text": "For using *τ*_{net} = *Iα* with a torque of (80 N)(1.5 m) = 120 N·m and *I* = ⅓(8.0 kg)(3.0 m)^{2} = 24 kg·m^{2}",
+"text": "Using *τ*_{net} = *Iα* with a torque of (80 N)(1.5 m) = 120 N·m and *I* = ⅓(8.0 kg)(3.0 m)^{2} = 24 kg·m^{2}",
 "yes": "*τ* = (80)(1.5) = 120 N·m and *I* = ⅓(8.0)(3.0)^{2} = 24 kg·m^{2}, with *τ* = *Iα*",
 "no": "*τ* = (80)(3.0) = 240 N·m and *I* = 24 kg·m^{2}, with *τ* = *Iα*",
 "why": "The rotational inertia is right. The weight acts at the center of the beam, so its lever arm is 1.5 m."
 },
 {
 "tag": "calc",
-"text": "For *α* = 5.0 rad/s^{2}",
+"text": "*α* = 5.0 rad/s^{2}",
 "yes": "*α* = 120/24 = 5.0 rad/s^{2}",
 "no": "*α* = 120/24 = 5.0 m/s^{2}",
 "why": "The number is right, but m/s^{2} is for linear acceleration. Angular acceleration is in rad/s^{2}."
@@ -1560,7 +1560,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For *a* = *αL* = (5.0 rad/s^{2})(3.0 m) = 15 m/s^{2}, which is greater than *g*, so the claim is incorrect",
+"text": "*a* = *αL* = (5.0 rad/s^{2})(3.0 m) = 15 m/s^{2}, which is greater than *g*, so the claim is incorrect",
 "yes": "*a* = *αL* = (5.0)(3.0) = 15 m/s^{2}. That is more than 10 m/s^{2}, so the claim is wrong.",
 "no": "The claim is wrong, because the beam rotates and does not fall freely.",
 "why": "The question asks for a calculation. Find *a* = *αL* for the free end and compare it with *g*."
@@ -1591,7 +1591,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por flechas hacia abajo para el peso de la viga a 1.5 m y para el jalón del letrero a 2.0 m de la bisagra",
+"text": "Flechas hacia abajo para el peso de la viga a 1.5 m y para el jalón del letrero a 2.0 m de la bisagra",
 "yes": {
 "fig": "p5-beam-a",
 "alt": "La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared."
@@ -1604,7 +1604,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una flecha del cable en el extremo lejano que apunta hacia arriba y hacia la pared, y una fuerza de la bisagra en la pared",
+"text": "Una flecha del cable en el extremo lejano que apunta hacia arriba y hacia la pared, y una fuerza de la bisagra en la pared",
 "yes": {
 "fig": "p5-beam-a",
 "alt": "La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared."
@@ -1631,21 +1631,21 @@
 "points": [
 {
 "tag": "know",
-"text": "Por igualar a cero la suma de las torcas respecto a la bisagra",
+"text": "Igualar a cero la suma de las torcas respecto a la bisagra",
 "yes": "La viga no gira, así que las torcas respecto a la bisagra suman cero.",
 "no": "Las fuerzas están equilibradas, así que *T* = 80 N + 120 N.",
 "why": "Esto se salta la fuerza de la bisagra. Usa torcas respecto a la bisagra, para que esa fuerza no aparezca."
 },
 {
 "tag": "know",
-"text": "Por brazos de palanca correctos: 1.5 m para el peso de la viga, 2.0 m para el letrero y (3.0 m) sen 37° para el cable",
+"text": "Brazos de palanca correctos: 1.5 m para el peso de la viga, 2.0 m para el letrero y (3.0 m) sen 37° para el cable",
 "yes": "*T*(3.0)(0.60) = (80)(1.5) + (120)(2.0)",
 "no": "*T*(3.0) = (80)(1.5) + (120)(2.0)",
 "why": "El lado derecho es correcto. El cable jala en ángulo, así que su brazo de palanca es (3.0 m) sen 37°."
 },
 {
 "tag": "calc",
-"text": "Por *T* = 200 N",
+"text": "*T* = 200 N",
 "yes": "*T* = 360/1.8 = 200 N",
 "no": "*T* = 200",
 "why": "El número es correcto, pero falta la unidad. Una fuerza necesita newtons."
@@ -1664,14 +1664,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por una componente horizontal de 160 N, alejándose de la pared",
+"text": "Una componente horizontal de 160 N, alejándose de la pared",
 "yes": "El cable jala la viga hacia la pared con 200(0.80) = 160 N, así que la bisagra empuja alejándose de la pared con 160 N.",
 "no": "La componente horizontal es 200(0.60) = 120 N, alejándose de la pared.",
 "why": "El ángulo está entre el cable y la viga horizontal, así que la parte horizontal usa cos 37° = 0.80."
 },
 {
 "tag": "calc",
-"text": "Por una componente vertical de 80 N hacia arriba",
+"text": "Una componente vertical de 80 N hacia arriba",
 "yes": "*F*_{y} = 80 + 120 − 120 = 80 N, hacia arriba",
 "no": "*F*_{y} = 80 + 120 = 200 N, hacia arriba",
 "why": "El cable también sostiene la viga, con 200(0.60) = 120 N. Réstalo."
@@ -1690,14 +1690,14 @@
 "points": [
 {
 "tag": "know",
-"text": "Por usar *τ*_{neta} = *Iα* con una torca de (80 N)(1.5 m) = 120 N·m e *I* = ⅓(8.0 kg)(3.0 m)^{2} = 24 kg·m^{2}",
+"text": "Usar *τ*_{neta} = *Iα* con una torca de (80 N)(1.5 m) = 120 N·m e *I* = ⅓(8.0 kg)(3.0 m)^{2} = 24 kg·m^{2}",
 "yes": "*τ* = (80)(1.5) = 120 N·m e *I* = ⅓(8.0)(3.0)^{2} = 24 kg·m^{2}, con *τ* = *Iα*",
 "no": "*τ* = (80)(3.0) = 240 N·m e *I* = 24 kg·m^{2}, con *τ* = *Iα*",
 "why": "La inercia rotacional es correcta. El peso actúa en el centro de la viga, así que su brazo de palanca es 1.5 m."
 },
 {
 "tag": "calc",
-"text": "Por *α* = 5.0 rad/s^{2}",
+"text": "*α* = 5.0 rad/s^{2}",
 "yes": "*α* = 120/24 = 5.0 rad/s^{2}",
 "no": "*α* = 120/24 = 5.0 m/s^{2}",
 "why": "El número es correcto, pero m/s^{2} es de la aceleración lineal. La aceleración angular se mide en rad/s^{2}."
@@ -1716,7 +1716,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por *a* = *αL* = (5.0 rad/s^{2})(3.0 m) = 15 m/s^{2}, que es mayor que *g*, así que la afirmación es incorrecta",
+"text": "*a* = *αL* = (5.0 rad/s^{2})(3.0 m) = 15 m/s^{2}, que es mayor que *g*, así que la afirmación es incorrecta",
 "yes": "*a* = *αL* = (5.0)(3.0) = 15 m/s^{2}. Es más que 10 m/s^{2}, así que la afirmación es incorrecta.",
 "no": "La afirmación es incorrecta, porque la viga gira y no cae libremente.",
 "why": "La pregunta pide un cálculo. Encuentra *a* = *αL* para el extremo libre y compárala con *g*."
@@ -1759,21 +1759,21 @@
 "points": [
 {
 "tag": "why",
-"text": "For choosing \"less than\" with an attempt at a relevant justification",
+"text": "Choosing \"less than\" with an attempt at a relevant justification",
 "yes": "Less than. The satellite has less kinetic energy when it is far away.",
 "no": "Less than.",
 "why": "A choice with no reason does not earn the point. Add at least one relevant reason about energy."
 },
 {
 "tag": "know",
-"text": "For saying that the total mechanical energy of the satellite-planet system is constant",
+"text": "Saying that the total mechanical energy of the satellite-planet system is constant",
 "yes": "The total mechanical energy of the satellite and the planet together stays the same.",
 "no": "The satellite has energy at both points.",
 "why": "Say what happens to the total: the mechanical energy of the satellite-planet system is constant."
 },
 {
 "tag": "why",
-"text": "For reasoning that the gravitational potential energy increases as the satellite moves away, so its kinetic energy and speed decrease",
+"text": "Reasoning that the gravitational potential energy increases as the satellite moves away, so its kinetic energy and speed decrease",
 "yes": "As it moves away, the gravitational potential energy goes up, so the kinetic energy has to go down. It is slower at Q.",
 "no": "It is slower at Q, because gravity is weaker there.",
 "why": "A weaker force does not mean a lower speed. Use energy: potential energy goes up, so kinetic energy goes down."
@@ -1792,21 +1792,21 @@
 "points": [
 {
 "tag": "know",
-"text": "For using conservation of angular momentum: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}",
+"text": "Using conservation of angular momentum: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}",
 "yes": "Angular momentum is conserved: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}",
 "no": "Momentum is conserved: *mv*_{P} = *mv*_{Q}",
 "why": "Linear momentum changes, because gravity pulls on the satellite. Angular momentum about the planet is constant, so include *r*."
 },
 {
 "tag": "know",
-"text": "For using conservation of energy: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}",
+"text": "Using conservation of energy: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}",
 "yes": "½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}",
 "no": "½*mv*_{P}^{2} + *mgr*_{P} = ½*mv*_{Q}^{2} + *mgr*_{Q}",
 "why": "*mgh* works only near the surface, where *g* is constant. For an orbit use −*GMm*/*r*."
 },
 {
 "tag": "calc",
-"text": "For a correct final expression: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}",
+"text": "A correct final expression: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}",
 "yes": "*v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}",
 "no": "*v*_{P} = √(*GM*/*r*_{P})",
 "why": "That is the speed for a circular orbit. This orbit is an ellipse, so the answer must include *r*_{Q}."
@@ -1827,14 +1827,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For *v*_{Q} = *v*_{P}/3 from conservation of angular momentum",
+"text": "*v*_{Q} = *v*_{P}/3 from conservation of angular momentum",
 "yes": "*v*_{Q} = *v*_{P}*r*_{P}/(3*r*_{P}) = *v*_{P}/3",
 "no": "*v*_{Q} = 3*v*_{P}, because *r*_{Q} = 3*r*_{P}",
 "why": "The product *vr* stays constant. When *r* is 3 times as large, *v* is one third as large."
 },
 {
 "tag": "why",
-"text": "For stating that this agrees with part A, because the satellite is slower (one third the speed and one ninth the kinetic energy) at the farthest point",
+"text": "Stating that this agrees with part A, because the satellite is slower (one third the speed and one ninth the kinetic energy) at the farthest point",
 "yes": "At Q the speed is only one third as large, so the satellite is slower at the farthest point. That is what I said in part A.",
 "no": "The math supports my answer to part A.",
 "why": "Say how. The result, *v*_{P}/3, shows that the satellite is slower at Q."
@@ -1866,21 +1866,21 @@
 "points": [
 {
 "tag": "why",
-"text": "Por elegir \"menor que\" con un intento de justificación pertinente",
+"text": "Elegir \"menor que\" con un intento de justificación pertinente",
 "yes": "Menor que. El satélite tiene menos energía cinética cuando está lejos.",
 "no": "Menor que.",
 "why": "Una elección sin razón no gana el punto. Agrega al menos una razón pertinente sobre la energía."
 },
 {
 "tag": "know",
-"text": "Por decir que la energía mecánica total del sistema satélite-planeta es constante",
+"text": "Decir que la energía mecánica total del sistema satélite-planeta es constante",
 "yes": "La energía mecánica total del satélite y el planeta juntos no cambia.",
 "no": "El satélite tiene energía en los dos puntos.",
 "why": "Di qué pasa con el total: la energía mecánica del sistema satélite-planeta es constante."
 },
 {
 "tag": "why",
-"text": "Por razonar que la energía potencial gravitacional aumenta cuando el satélite se aleja, así que su energía cinética y su rapidez disminuyen",
+"text": "Razonar que la energía potencial gravitacional aumenta cuando el satélite se aleja, así que su energía cinética y su rapidez disminuyen",
 "yes": "Al alejarse, la energía potencial gravitacional aumenta, así que la energía cinética tiene que disminuir. Es más lento en Q.",
 "no": "Es más lento en Q, porque ahí la gravedad es más débil.",
 "why": "Una fuerza más débil no significa menor rapidez. Usa la energía: la potencial aumenta, así que la cinética disminuye."
@@ -1899,21 +1899,21 @@
 "points": [
 {
 "tag": "know",
-"text": "Por usar la conservación del momento angular: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}",
+"text": "Usar la conservación del momento angular: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}",
 "yes": "El momento angular se conserva: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}",
 "no": "La cantidad de movimiento se conserva: *mv*_{P} = *mv*_{Q}",
 "why": "La cantidad de movimiento lineal cambia, porque la gravedad jala al satélite. El momento angular respecto al planeta es constante, así que incluye *r*."
 },
 {
 "tag": "know",
-"text": "Por usar la conservación de la energía: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}",
+"text": "Usar la conservación de la energía: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}",
 "yes": "½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}",
 "no": "½*mv*_{P}^{2} + *mgr*_{P} = ½*mv*_{Q}^{2} + *mgr*_{Q}",
 "why": "*mgh* solo funciona cerca de la superficie, donde *g* es constante. Para una órbita usa −*GMm*/*r*."
 },
 {
 "tag": "calc",
-"text": "Por una expresión final correcta: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}",
+"text": "Una expresión final correcta: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}",
 "yes": "*v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}",
 "no": "*v*_{P} = √(*GM*/*r*_{P})",
 "why": "Esa es la rapidez de una órbita circular. Esta órbita es una elipse, así que la respuesta tiene que incluir *r*_{Q}."
@@ -1934,14 +1934,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por *v*_{Q} = *v*_{P}/3 a partir de la conservación del momento angular",
+"text": "*v*_{Q} = *v*_{P}/3 a partir de la conservación del momento angular",
 "yes": "*v*_{Q} = *v*_{P}*r*_{P}/(3*r*_{P}) = *v*_{P}/3",
 "no": "*v*_{Q} = 3*v*_{P}, porque *r*_{Q} = 3*r*_{P}",
 "why": "El producto *vr* es constante. Cuando *r* es 3 veces mayor, *v* es un tercio."
 },
 {
 "tag": "why",
-"text": "Por decir que esto coincide con la parte A, porque el satélite es más lento (un tercio de la rapidez y un noveno de la energía cinética) en el punto más lejano",
+"text": "Decir que esto coincide con la parte A, porque el satélite es más lento (un tercio de la rapidez y un noveno de la energía cinética) en el punto más lejano",
 "yes": "En Q la rapidez es solo un tercio, así que el satélite es más lento en el punto más lejano. Es lo que dije en la parte A.",
 "no": "Las matemáticas apoyan mi respuesta de la parte A.",
 "why": "Di cómo. El resultado, *v*_{P}/3, muestra que el satélite es más lento en Q."
@@ -1985,7 +1985,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For net force arrows of equal length that point toward *x* = 0 at both ends",
+"text": "Net force arrows of equal length that point toward *x* = 0 at both ends",
 "yes": {
 "fig": "p7-arrows-a",
 "alt": "At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero."
@@ -1998,7 +1998,7 @@
 },
 {
 "tag": "draw",
-"text": "For zero net force at *x* = 0",
+"text": "Zero net force at *x* = 0",
 "yes": {
 "fig": "p7-arrows-a",
 "alt": "At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero."
@@ -2011,7 +2011,7 @@
 },
 {
 "tag": "draw",
-"text": "For zero velocity at both ends and a velocity arrow to the left at *x* = 0",
+"text": "Zero velocity at both ends and a velocity arrow to the left at *x* = 0",
 "yes": {
 "fig": "p7-arrows-a",
 "alt": "At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero."
@@ -2038,21 +2038,21 @@
 "points": [
 {
 "tag": "know",
-"text": "For using conservation of energy between *x* = *A* and *x* = 0",
+"text": "Using conservation of energy between *x* = *A* and *x* = 0",
 "yes": "There is no friction, so the total energy at *x* = *A* equals the total energy at *x* = 0.",
 "no": "The force of the spring is *F* = *kx*.",
 "why": "True, but the force changes along the way. Compare the energy at *x* = *A* with the energy at *x* = 0."
 },
 {
 "tag": "know",
-"text": "For setting ½*kA*^{2} equal to ½*mv*_{max}^{2}",
+"text": "Setting ½*kA*^{2} equal to ½*mv*_{max}^{2}",
 "yes": "½*kA*^{2} = ½*mv*_{max}^{2}",
 "no": "*kA* = ½*mv*_{max}^{2}",
 "why": "*kA* is a force, not an energy. The energy in the spring is ½*kA*^{2}."
 },
 {
 "tag": "calc",
-"text": "For a correct final expression: *v*_{max} = *A*√(*k*/*m*)",
+"text": "A correct final expression: *v*_{max} = *A*√(*k*/*m*)",
 "yes": "*v*_{max} = *A*√(*k*/*m*)",
 "no": "*v*_{max} = √(*kA*/*m*)",
 "why": "*A* is squared in the energy equation, so it comes out of the square root: *A*√(*k*/*m*)."
@@ -2075,7 +2075,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For a *U*_{s} curve that is zero at *x* = 0, curves upward, and reaches *E* at both ends",
+"text": "A *U*_{s} curve that is zero at *x* = 0, curves upward, and reaches *E* at both ends",
 "yes": {
 "fig": "p7-ku-a",
 "alt": "The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends."
@@ -2088,7 +2088,7 @@
 },
 {
 "tag": "draw",
-"text": "For a *K* curve that is *E* at *x* = 0, curves downward, and reaches zero at both ends",
+"text": "A *K* curve that is *E* at *x* = 0, curves downward, and reaches zero at both ends",
 "yes": {
 "fig": "p7-ku-a",
 "alt": "The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends."
@@ -2101,7 +2101,7 @@
 },
 {
 "tag": "draw",
-"text": "For curves that add up to *E* at every position (they cross at *E*/2)",
+"text": "Curves that add up to *E* at every position (they cross at *E*/2)",
 "yes": {
 "fig": "p7-ku-a",
 "alt": "The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends. The curves cross at half of E."
@@ -2128,7 +2128,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For saying that the graph does not change, because *E* = ½*kA*^{2} and *U*_{s} = ½*kx*^{2} do not depend on mass",
+"text": "Saying that the graph does not change, because *E* = ½*kA*^{2} and *U*_{s} = ½*kx*^{2} do not depend on mass",
 "yes": "It doesn't change. The spring and the stretch are the same, and ½*kA*^{2} has no mass in it.",
 "no": "Both curves get higher, because the block has more mass and so more energy.",
 "why": "The energy comes from stretching the spring, ½*kA*^{2}. Mass is not part of it, so nothing changes."
@@ -2146,14 +2146,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For a period that is twice as long, from *T* = 2*π*√(*m*/*k*)",
+"text": "A period that is twice as long, from *T* = 2*π*√(*m*/*k*)",
 "yes": "*T* = 2*π*√(*m*/*k*), so with 4*m* the period is √4 = 2 times as long.",
 "no": "The period is 4 times as long, because the mass is 4 times as large.",
 "why": "The mass is inside a square root in *T* = 2*π*√(*m*/*k*). The square root of 4 is 2."
 },
 {
 "tag": "calc",
-"text": "For a maximum speed that is half as large, from *v*_{max} = *A*√(*k*/*m*)",
+"text": "A maximum speed that is half as large, from *v*_{max} = *A*√(*k*/*m*)",
 "yes": "*v*_{max} = *A*√(*k*/*m*), so with 4*m* the speed is half as large.",
 "no": "The maximum speed is the same, because the energy is the same.",
 "why": "The kinetic energy is the same, but the mass is larger, so the speed must be smaller. Use *A*√(*k*/*m*)."
@@ -2185,7 +2185,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por flechas de fuerza neta de igual longitud que apuntan hacia *x* = 0 en los dos extremos",
+"text": "Flechas de fuerza neta de igual longitud que apuntan hacia *x* = 0 en los dos extremos",
 "yes": {
 "fig": "p7-arrows-a",
 "alt": "En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero."
@@ -2198,7 +2198,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una fuerza neta de cero en *x* = 0",
+"text": "Una fuerza neta de cero en *x* = 0",
 "yes": {
 "fig": "p7-arrows-a",
 "alt": "En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero."
@@ -2211,7 +2211,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una velocidad de cero en los dos extremos y una flecha de velocidad hacia la izquierda en *x* = 0",
+"text": "Una velocidad de cero en los dos extremos y una flecha de velocidad hacia la izquierda en *x* = 0",
 "yes": {
 "fig": "p7-arrows-a",
 "alt": "En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero."
@@ -2238,21 +2238,21 @@
 "points": [
 {
 "tag": "know",
-"text": "Por usar la conservación de la energía entre *x* = *A* y *x* = 0",
+"text": "Usar la conservación de la energía entre *x* = *A* y *x* = 0",
 "yes": "No hay fricción, así que la energía total en *x* = *A* es igual a la energía total en *x* = 0.",
 "no": "La fuerza del resorte es *F* = *kx*.",
 "why": "Es cierto, pero la fuerza cambia en el camino. Compara la energía en *x* = *A* con la energía en *x* = 0."
 },
 {
 "tag": "know",
-"text": "Por igualar ½*kA*^{2} con ½*mv*_{máx}^{2}",
+"text": "Igualar ½*kA*^{2} con ½*mv*_{máx}^{2}",
 "yes": "½*kA*^{2} = ½*mv*_{máx}^{2}",
 "no": "*kA* = ½*mv*_{máx}^{2}",
 "why": "*kA* es una fuerza, no una energía. La energía del resorte es ½*kA*^{2}."
 },
 {
 "tag": "calc",
-"text": "Por una expresión final correcta: *v*_{máx} = *A*√(*k*/*m*)",
+"text": "Una expresión final correcta: *v*_{máx} = *A*√(*k*/*m*)",
 "yes": "*v*_{máx} = *A*√(*k*/*m*)",
 "no": "*v*_{máx} = √(*kA*/*m*)",
 "why": "*A* está al cuadrado en la ecuación de energía, así que sale de la raíz: *A*√(*k*/*m*)."
@@ -2275,7 +2275,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por una curva de *U*_{s} que es cero en *x* = 0, se curva hacia arriba y llega a *E* en los dos extremos",
+"text": "Una curva de *U*_{s} que es cero en *x* = 0, se curva hacia arriba y llega a *E* en los dos extremos",
 "yes": {
 "fig": "p7-ku-a",
 "alt": "La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en los dos extremos. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos."
@@ -2288,7 +2288,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una curva de *K* que es *E* en *x* = 0, se curva hacia abajo y llega a cero en los dos extremos",
+"text": "Una curva de *K* que es *E* en *x* = 0, se curva hacia abajo y llega a cero en los dos extremos",
 "yes": {
 "fig": "p7-ku-a",
 "alt": "La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en los dos extremos. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos."
@@ -2301,7 +2301,7 @@
 },
 {
 "tag": "draw",
-"text": "Por curvas que suman *E* en cada posición (se cruzan en *E*/2)",
+"text": "Curvas que suman *E* en cada posición (se cruzan en *E*/2)",
 "yes": {
 "fig": "p7-ku-a",
 "alt": "La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en los dos extremos. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos. Las curvas se cruzan en la mitad de E."
@@ -2328,7 +2328,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por decir que la gráfica no cambia, porque *E* = ½*kA*^{2} y *U*_{s} = ½*kx*^{2} no dependen de la masa",
+"text": "Decir que la gráfica no cambia, porque *E* = ½*kA*^{2} y *U*_{s} = ½*kx*^{2} no dependen de la masa",
 "yes": "No cambia. El resorte y el estiramiento son los mismos, y ½*kA*^{2} no contiene la masa.",
 "no": "Las dos curvas suben, porque el bloque tiene más masa y por eso más energía.",
 "why": "La energía viene de estirar el resorte, ½*kA*^{2}. La masa no forma parte de ella, así que nada cambia."
@@ -2346,14 +2346,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por un periodo del doble, a partir de *T* = 2*π*√(*m*/*k*)",
+"text": "Un periodo del doble, a partir de *T* = 2*π*√(*m*/*k*)",
 "yes": "*T* = 2*π*√(*m*/*k*), así que con 4*m* el periodo es √4 = 2 veces mayor.",
 "no": "El periodo es 4 veces mayor, porque la masa es 4 veces mayor.",
 "why": "La masa está dentro de una raíz cuadrada en *T* = 2*π*√(*m*/*k*). La raíz cuadrada de 4 es 2."
 },
 {
 "tag": "calc",
-"text": "Por una rapidez máxima de la mitad, a partir de *v*_{máx} = *A*√(*k*/*m*)",
+"text": "Una rapidez máxima de la mitad, a partir de *v*_{máx} = *A*√(*k*/*m*)",
 "yes": "*v*_{máx} = *A*√(*k*/*m*), así que con 4*m* la rapidez es la mitad.",
 "no": "La rapidez máxima es la misma, porque la energía es la misma.",
 "why": "La energía cinética es la misma, pero la masa es mayor, así que la rapidez tiene que ser menor. Usa *A*√(*k*/*m*)."
@@ -2397,14 +2397,14 @@
 "points": [
 {
 "tag": "plan",
-"text": "For measuring the depth *d* of the bottom of the tube with the ruler for at least four or five different values of added mass",
+"text": "Measuring the depth *d* of the bottom of the tube with the ruler for at least four or five different values of added mass",
 "yes": "Add a known mass and use the ruler to measure the depth of the bottom of the tube. Do this for five different added masses.",
 "no": "Add a mass to the tube and measure how it floats.",
 "why": "Measure what, and how many times? Name the depth *d*, the ruler, and at least four or five masses."
 },
 {
 "tag": "plan",
-"text": "For a valid step that reduces uncertainty, such as waiting until the tube is still, reading at eye level, or repeating and averaging",
+"text": "A valid step that reduces uncertainty, such as waiting until the tube is still, reading at eye level, or repeating and averaging",
 "yes": "Wait until the tube stops moving, and read the ruler at eye level.",
 "no": "Repeat the experiment.",
 "why": "Repeating helps only if you use the results. Say that you take several readings at each mass and average them."
@@ -2423,14 +2423,14 @@
 "points": [
 {
 "tag": "know",
-"text": "For using *F*_{b} = *F*_{g} to show that *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)",
+"text": "Using *F*_{b} = *F*_{g} to show that *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)",
 "yes": "It floats, so *F*_{b} = *F*_{g}: *ρAdg* = (*M* + *M*_{0})*g*. Then *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*), which is a line.",
 "no": "The deeper the tube goes, the more mass it has, so the graph is a straight line.",
 "why": "That says that *d* goes up with *M*, not that it is a line. Start from *F*_{b} = *F*_{g} and solve for *d*."
 },
 {
 "tag": "why",
-"text": "For stating that the slope is 1/(*ρA*) and the vertical intercept is *M*_{0}/(*ρA*) (or that *M*_{0} is the intercept divided by the slope)",
+"text": "Stating that the slope is 1/(*ρA*) and the vertical intercept is *M*_{0}/(*ρA*) (or that *M*_{0} is the intercept divided by the slope)",
 "yes": "The slope is 1/(*ρA*) and the intercept is *M*_{0}/(*ρA*).",
 "no": "The slope is the density *ρ* and the intercept is *M*_{0}.",
 "why": "Compare your equation with *y* = *mx* + *b*. The slope is 1/(*ρA*), and the intercept is *M*_{0}/(*ρA*)."
@@ -2483,7 +2483,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For five correct values: 0.051, 0.074, 0.101, 0.124, and 0.151 m",
+"text": "Five correct values: 0.051, 0.074, 0.101, 0.124, and 0.151 m",
 "yes": "0.051, 0.074, 0.101, 0.124, 0.151",
 "no": "0.51, 0.74, 1.01, 1.24, 1.51",
 "why": "Divide by 100, not by 10. A depth of 1.51 m is almost as tall as a person, which is a sign to check."
@@ -2505,7 +2505,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For axes labeled with quantities and units, with a linear scale that uses at least half of the grid",
+"text": "Axes labeled with quantities and units, with a linear scale that uses at least half of the grid",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Graph with axes labeled depth in meters and added mass in kilograms, a scale that fills most of the grid, five points and a straight line of best fit."
@@ -2518,7 +2518,7 @@
 },
 {
 "tag": "draw",
-"text": "For correctly plotting the five points",
+"text": "Correctly plotting the five points",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Graph with five points at (0, 0.051), (0.010, 0.074), (0.020, 0.101), (0.030, 0.124) and (0.040, 0.151)."
@@ -2531,7 +2531,7 @@
 },
 {
 "tag": "draw",
-"text": "For a straight line of best fit that follows the trend and does not have to pass through the origin",
+"text": "A straight line of best fit that follows the trend and does not have to pass through the origin",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Graph with one straight line of best fit that passes close to all five points."
@@ -2558,14 +2558,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For calculating *ρ* from the slope (slope about 2.5 m/kg, *ρ* about 800 kg/m^{3})",
+"text": "Calculating *ρ* from the slope (slope about 2.5 m/kg, *ρ* about 800 kg/m^{3})",
 "yes": "Slope = 2.5 m/kg. *ρ* = 1/[(5.0 × 10^{−4})(2.5)] = 800 kg/m^{3}",
 "no": "Slope = 2.5 m/kg, so *ρ* = 1/2.5 = 0.40 kg/m",
 "why": "The slope is 1/(*ρA*), so the area belongs in the calculation. The unit kg/m is a sign that something is missing."
 },
 {
 "tag": "calc",
-"text": "For calculating *M*_{0} from the intercept and slope (about 0.020 kg)",
+"text": "Calculating *M*_{0} from the intercept and slope (about 0.020 kg)",
 "yes": "*M*_{0} = intercept/slope = 0.050/2.5 = 0.020 kg",
 "no": "*M*_{0} = intercept = 0.050 kg",
 "why": "The intercept is a depth, 0.050 m, not a mass. Divide it by the slope."
@@ -2598,14 +2598,14 @@
 "points": [
 {
 "tag": "plan",
-"text": "Por medir con la regla la profundidad *d* de la base del tubo para al menos cuatro o cinco valores distintos de masa agregada",
+"text": "Medir con la regla la profundidad *d* de la base del tubo para al menos cuatro o cinco valores distintos de masa agregada",
 "yes": "Agrega una masa conocida y mide con la regla la profundidad de la base del tubo. Hazlo con cinco masas agregadas distintas.",
 "no": "Agrega una masa al tubo y mide cómo flota.",
 "why": "¿Qué se mide y cuántas veces? Nombra la profundidad *d*, la regla y al menos cuatro o cinco masas."
 },
 {
 "tag": "plan",
-"text": "Por un paso válido que reduzca la incertidumbre, como esperar a que el tubo esté quieto, leer a la altura de los ojos o repetir y promediar",
+"text": "Un paso válido que reduzca la incertidumbre, como esperar a que el tubo esté quieto, leer a la altura de los ojos o repetir y promediar",
 "yes": "Espera a que el tubo deje de moverse y lee la regla a la altura de los ojos.",
 "no": "Repite el experimento.",
 "why": "Repetir ayuda solo si usas los resultados. Di que tomas varias lecturas con cada masa y las promedias."
@@ -2624,14 +2624,14 @@
 "points": [
 {
 "tag": "know",
-"text": "Por usar *F*_{b} = *F*_{g} para mostrar que *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)",
+"text": "Usar *F*_{b} = *F*_{g} para mostrar que *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*)",
 "yes": "Flota, así que *F*_{b} = *F*_{g}: *ρAdg* = (*M* + *M*_{0})*g*. Entonces *d* = [1/(*ρA*)]*M* + *M*_{0}/(*ρA*), que es una línea.",
 "no": "Cuanto más se hunde el tubo, más masa tiene, así que la gráfica es una línea recta.",
 "why": "Eso dice que *d* aumenta con *M*, no que sea una línea recta. Empieza con *F*_{b} = *F*_{g} y despeja *d*."
 },
 {
 "tag": "why",
-"text": "Por decir que la pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*) (o que *M*_{0} es la ordenada al origen entre la pendiente)",
+"text": "Decir que la pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*) (o que *M*_{0} es la ordenada al origen entre la pendiente)",
 "yes": "La pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*).",
 "no": "La pendiente es la densidad *ρ* y la ordenada al origen es *M*_{0}.",
 "why": "Compara tu ecuación con *y* = *mx* + *b*. La pendiente es 1/(*ρA*) y la ordenada al origen es *M*_{0}/(*ρA*)."
@@ -2684,7 +2684,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por cinco valores correctos: 0.051, 0.074, 0.101, 0.124 y 0.151 m",
+"text": "Cinco valores correctos: 0.051, 0.074, 0.101, 0.124 y 0.151 m",
 "yes": "0.051, 0.074, 0.101, 0.124, 0.151",
 "no": "0.51, 0.74, 1.01, 1.24, 1.51",
 "why": "Divide entre 100, no entre 10. Una profundidad de 1.51 m es casi la estatura de una persona, señal de que hay que revisar."
@@ -2706,7 +2706,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula",
+"text": "Ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Gráfica con ejes rotulados profundidad en metros y masa agregada en kilogramos, una escala que ocupa casi toda la cuadrícula, cinco puntos y una línea recta de mejor ajuste."
@@ -2719,7 +2719,7 @@
 },
 {
 "tag": "draw",
-"text": "Por graficar correctamente los cinco puntos",
+"text": "Graficar correctamente los cinco puntos",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Gráfica con cinco puntos en (0, 0.051), (0.010, 0.074), (0.020, 0.101), (0.030, 0.124) y (0.040, 0.151)."
@@ -2732,7 +2732,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen",
+"text": "Una línea recta de mejor ajuste que siga la tendencia y que no tiene que pasar por el origen",
 "yes": {
 "fig": "p8-lab-a",
 "alt": "Gráfica con una sola línea recta de mejor ajuste que pasa cerca de los cinco puntos."
@@ -2759,14 +2759,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por calcular *ρ* con la pendiente (pendiente de aproximadamente 2.5 m/kg, *ρ* de aproximadamente 800 kg/m^{3})",
+"text": "Calcular *ρ* con la pendiente (pendiente de aproximadamente 2.5 m/kg, *ρ* de aproximadamente 800 kg/m^{3})",
 "yes": "Pendiente = 2.5 m/kg. *ρ* = 1/[(5.0 × 10^{−4})(2.5)] = 800 kg/m^{3}",
 "no": "Pendiente = 2.5 m/kg, así que *ρ* = 1/2.5 = 0.40 kg/m",
 "why": "La pendiente es 1/(*ρA*), así que el área va en el cálculo. La unidad kg/m es señal de que falta algo."
 },
 {
 "tag": "calc",
-"text": "Por calcular *M*_{0} con la ordenada al origen y la pendiente (aproximadamente 0.020 kg)",
+"text": "Calcular *M*_{0} con la ordenada al origen y la pendiente (aproximadamente 0.020 kg)",
 "yes": "*M*_{0} = ordenada al origen/pendiente = 0.050/2.5 = 0.020 kg",
 "no": "*M*_{0} = ordenada al origen = 0.050 kg",
 "why": "La ordenada al origen es una profundidad, 0.050 m, no una masa. Divídela entre la pendiente."

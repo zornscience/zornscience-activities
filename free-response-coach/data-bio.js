@@ -27,7 +27,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For surface tension (cohesion) caused by hydrogen bonds between water molecules",
+"text": "Surface tension (cohesion) caused by hydrogen bonds between water molecules",
 "yes": "Surface tension. Water molecules at the surface hold on to each other with hydrogen bonds.",
 "no": "Surface tension, because the surface of the water acts like a skin.",
 "why": "This names the property but not the cause. Add the interaction: hydrogen bonds between water molecules."
@@ -45,7 +45,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For the number of water striders that are still standing on the surface after 5 minutes",
+"text": "The number of water striders that are still standing on the surface after 5 minutes",
 "yes": "How many water striders are still on the surface after 5 minutes",
 "no": "The amount of detergent in each tank",
 "why": "That is what the student changes, the independent variable. The dependent variable is what the student counts."
@@ -63,7 +63,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "For stating that the amount of detergent has no effect on the number of water striders that stay on the surface",
+"text": "Stating that the amount of detergent has no effect on the number of water striders that stay on the surface",
 "yes": "Detergent has no effect on how many water striders stay on the surface.",
 "no": "If detergent is added, then fewer water striders will stay on the surface.",
 "why": "That is a prediction of an effect. A null hypothesis says that there is no effect."
@@ -81,7 +81,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For reasoning that detergent molecules between water molecules reduce hydrogen bonding at the surface, which lowers surface tension",
+"text": "Reasoning that detergent molecules between water molecules reduce hydrogen bonding at the surface, which lowers surface tension",
 "yes": "Detergent gets between the water molecules, so there are fewer hydrogen bonds at the surface. The surface tension drops and can't hold the insects.",
 "no": "Detergent is harmful to insects, so more of them will sink.",
 "why": "This does not use the information about the water. Link detergent to fewer hydrogen bonds and lower surface tension."
@@ -108,7 +108,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por la tensión superficial (cohesión) causada por los puentes de hidrógeno entre las moléculas de agua",
+"text": "La tensión superficial (cohesión) causada por los puentes de hidrógeno entre las moléculas de agua",
 "yes": "La tensión superficial. Las moléculas de agua de la superficie se unen entre sí con puentes de hidrógeno.",
 "no": "La tensión superficial, porque la superficie del agua es como una piel.",
 "why": "Esto nombra la propiedad, pero no la causa. Agrega la interacción: los puentes de hidrógeno entre las moléculas de agua."
@@ -126,7 +126,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por el número de zapateros de agua que siguen de pie sobre la superficie después de 5 minutos",
+"text": "El número de zapateros de agua que siguen de pie sobre la superficie después de 5 minutos",
 "yes": "Cuántos zapateros de agua siguen sobre la superficie después de 5 minutos",
 "no": "La cantidad de detergente de cada pecera",
 "why": "Eso es lo que la estudiante cambia, la variable independiente. La variable dependiente es lo que cuenta."
@@ -144,7 +144,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "Por enunciar que la cantidad de detergente no tiene efecto en el número de zapateros de agua que se quedan sobre la superficie",
+"text": "Enunciar que la cantidad de detergente no tiene efecto en el número de zapateros de agua que se quedan sobre la superficie",
 "yes": "El detergente no tiene efecto en cuántos zapateros de agua se quedan sobre la superficie.",
 "no": "Si se agrega detergente, menos zapateros de agua se quedarán sobre la superficie.",
 "why": "Eso predice un efecto. Una hipótesis nula dice que no hay efecto."
@@ -162,7 +162,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por razonar que las moléculas de detergente entre las moléculas de agua reducen los puentes de hidrógeno en la superficie, lo que baja la tensión superficial",
+"text": "Razonar que las moléculas de detergente entre las moléculas de agua reducen los puentes de hidrógeno en la superficie, lo que baja la tensión superficial",
 "yes": "El detergente se mete entre las moléculas de agua, así que hay menos puentes de hidrógeno en la superficie. La tensión superficial baja y no puede sostener a los insectos.",
 "no": "El detergente les hace daño a los insectos, así que se hundirán más.",
 "why": "Esto no usa la información sobre el agua. Relaciona el detergente con menos puentes de hidrógeno y menor tensión superficial."
@@ -207,7 +207,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For saying that water moves into the cell by osmosis, from higher water potential outside to lower water potential inside (or from lower to higher solute concentration)",
+"text": "Saying that water moves into the cell by osmosis, from higher water potential outside to lower water potential inside (or from lower to higher solute concentration)",
 "yes": "Water moves into the cell by osmosis, because the water potential is lower inside the cell.",
 "no": "Water moves by osmosis until both sides are equal.",
 "why": "Which way? Say that water moves into the cell, toward the lower water potential (more solutes)."
@@ -225,7 +225,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the cell wall pushes back on the cell (turgor pressure), which limits how much water enters",
+"text": "Explaining that the cell wall pushes back on the cell (turgor pressure), which limits how much water enters",
 "yes": "The plant cell has a cell wall. The wall pushes back on the water that enters, so only so much water can get in.",
 "no": "The plant cell has a large central vacuole that stores the extra water.",
 "why": "A vacuole does not stop a cell from bursting. The cell wall does, because it pushes back."
@@ -243,7 +243,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "For the sucrose concentration of the water",
+"text": "The sucrose concentration of the water",
 "yes": "The concentration of sucrose in the water",
 "no": "The number of contractions per minute",
 "why": "That is what the researchers measured, the dependent variable. They changed the sucrose concentration."
@@ -261,7 +261,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "For the group in 0 mM sucrose without poison",
+"text": "The group in 0 mM sucrose without poison",
 "yes": "The group in 0 mM sucrose that did not get the poison",
 "no": "The group in 90 mM sucrose",
 "why": "That group differs from the poison group in two ways, sucrose and poison. A control differs in only one."
@@ -279,7 +279,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "For saying that the group tests whether contractions need ATP (cellular energy)",
+"text": "Saying that the group tests whether contractions need ATP (cellular energy)",
 "yes": "To find out if the vacuole needs ATP to contract",
 "no": "To see what the poison does to the protists",
 "why": "Too vague. The poison stops ATP production, so the group tests whether contractions need ATP."
@@ -297,7 +297,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For saying that the rate decreases as the sucrose concentration increases (6.0 to 0.8 contractions/min)",
+"text": "Saying that the rate decreases as the sucrose concentration increases (6.0 to 0.8 contractions/min)",
 "yes": "As the sucrose concentration goes up, the contraction rate goes down.",
 "no": "The sucrose concentration affects the contraction rate.",
 "why": "Affects it how? Give the direction: the rate decreases as the concentration increases."
@@ -315,7 +315,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For saying that they are not significantly different, because the ±2SE error bars overlap (0.5 to 1.1 and 0.4 to 1.0)",
+"text": "Saying that they are not significantly different, because the ±2SE error bars overlap (0.5 to 1.1 and 0.4 to 1.0)",
 "yes": "Not significantly different. The error bars overlap: 0.5 to 1.1 for 90 mM and 0.4 to 1.0 with the poison.",
 "no": "They are different, because 0.8 is greater than 0.7.",
 "why": "Two means can differ by chance. Compare the error bars: they overlap, so the difference is not significant."
@@ -333,7 +333,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For predicting that the volume increases (the cells swell and may burst)",
+"text": "Predicting that the volume increases (the cells swell and may burst)",
 "yes": "The cells will get bigger, and some might burst.",
 "no": "The cells will be damaged by the poison.",
 "why": "The question asks about volume. Say whether it increases, decreases, or stays the same."
@@ -351,7 +351,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For reasoning that water keeps entering by osmosis, which needs no ATP, but the vacuole cannot remove it without ATP",
+"text": "Reasoning that water keeps entering by osmosis, which needs no ATP, but the vacuole cannot remove it without ATP",
 "yes": "Water keeps coming in by osmosis, which doesn't use ATP. Without ATP the vacuole can't pump it out.",
 "no": "Without ATP the vacuole stops contracting.",
 "why": "That is half of the reason. Also say that water keeps entering by osmosis, because osmosis needs no ATP."
@@ -384,7 +384,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por decir que el agua entra a la célula por ósmosis, de mayor potencial hídrico afuera a menor potencial hídrico adentro (o de menor a mayor concentración de soluto)",
+"text": "Decir que el agua entra a la célula por ósmosis, de mayor potencial hídrico afuera a menor potencial hídrico adentro (o de menor a mayor concentración de soluto)",
 "yes": "El agua entra a la célula por ósmosis, porque el potencial hídrico es menor adentro de la célula.",
 "no": "El agua se mueve por ósmosis hasta que los dos lados quedan iguales.",
 "why": "¿Hacia dónde? Di que el agua entra a la célula, hacia el menor potencial hídrico (más solutos)."
@@ -402,7 +402,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que la pared celular empuja a la célula en sentido contrario (presión de turgencia), lo que limita cuánta agua entra",
+"text": "Explicar que la pared celular empuja a la célula en sentido contrario (presión de turgencia), lo que limita cuánta agua entra",
 "yes": "La célula vegetal tiene pared celular. La pared empuja en contra del agua que entra, así que solo puede entrar cierta cantidad.",
 "no": "La célula vegetal tiene una vacuola central grande que guarda el agua extra.",
 "why": "Una vacuola no evita que la célula se reviente. La pared celular sí, porque empuja en sentido contrario."
@@ -420,7 +420,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "Por la concentración de sacarosa del agua",
+"text": "La concentración de sacarosa del agua",
 "yes": "La concentración de sacarosa en el agua",
 "no": "El número de contracciones por minuto",
 "why": "Eso es lo que midieron, la variable dependiente. Lo que cambiaron fue la concentración de sacarosa."
@@ -438,7 +438,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "Por el grupo en 0 mM de sacarosa sin veneno",
+"text": "El grupo en 0 mM de sacarosa sin veneno",
 "yes": "El grupo en 0 mM de sacarosa que no recibió el veneno",
 "no": "El grupo en 90 mM de sacarosa",
 "why": "Ese grupo se diferencia del grupo con veneno en dos cosas, la sacarosa y el veneno. Un control se diferencia en una sola."
@@ -456,7 +456,7 @@
 "points": [
 {
 "tag": "plan",
-"text": "Por decir que el grupo pone a prueba si las contracciones necesitan ATP (energía celular)",
+"text": "Decir que el grupo pone a prueba si las contracciones necesitan ATP (energía celular)",
 "yes": "Para saber si la vacuola necesita ATP para contraerse",
 "no": "Para ver qué les hace el veneno a los protistas",
 "why": "Es muy vago. El veneno impide producir ATP, así que el grupo pone a prueba si las contracciones necesitan ATP."
@@ -474,7 +474,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por decir que la rapidez disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)",
+"text": "Decir que la rapidez disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)",
 "yes": "Cuando sube la concentración de sacarosa, la rapidez de contracción baja.",
 "no": "La concentración de sacarosa afecta la rapidez de contracción.",
 "why": "¿Cómo la afecta? Da la dirección: la rapidez disminuye cuando aumenta la concentración."
@@ -492,7 +492,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por decir que no son significativamente diferentes, porque las barras de error de ±2EE se traslapan (0.5 a 1.1 y 0.4 a 1.0)",
+"text": "Decir que no son significativamente diferentes, porque las barras de error de ±2EE se traslapan (0.5 a 1.1 y 0.4 a 1.0)",
 "yes": "No son significativamente diferentes. Las barras de error se traslapan: 0.5 a 1.1 en 90 mM y 0.4 a 1.0 con el veneno.",
 "no": "Son diferentes, porque 0.8 es mayor que 0.7.",
 "why": "Dos medias pueden ser distintas por azar. Compara las barras de error: se traslapan, así que la diferencia no es significativa."
@@ -510,7 +510,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por predecir que el volumen aumenta (las células se hinchan y se pueden reventar)",
+"text": "Predecir que el volumen aumenta (las células se hinchan y se pueden reventar)",
 "yes": "Las células se harán más grandes y algunas podrían reventarse.",
 "no": "El veneno dañará las células.",
 "why": "La pregunta es sobre el volumen. Di si aumenta, disminuye o queda igual."
@@ -528,7 +528,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por razonar que el agua sigue entrando por ósmosis, que no necesita ATP, pero la vacuola no puede expulsarla sin ATP",
+"text": "Razonar que el agua sigue entrando por ósmosis, que no necesita ATP, pero la vacuola no puede expulsarla sin ATP",
 "yes": "El agua sigue entrando por ósmosis, que no usa ATP. Sin ATP la vacuola no puede expulsarla.",
 "no": "Sin ATP la vacuola deja de contraerse.",
 "why": "Esa es la mitad de la razón. Di también que el agua sigue entrando por ósmosis, porque la ósmosis no necesita ATP."
@@ -606,7 +606,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For saying that the oxygen comes from water, which is split during the light-dependent reactions",
+"text": "Saying that the oxygen comes from water, which is split during the light-dependent reactions",
 "yes": "It comes from water molecules that are split in the light-dependent reactions.",
 "no": "It comes from the carbon dioxide that the leaf takes in.",
 "why": "The oxygen atoms of CO_{2} end up in sugar and water. The O_{2} comes from splitting water."
@@ -624,7 +624,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that cellular respiration uses oxygen all the time, and no oxygen is made by photosynthesis in the dark",
+"text": "Explaining that cellular respiration uses oxygen all the time, and no oxygen is made by photosynthesis in the dark",
 "yes": "The leaf still does cellular respiration in the dark, which uses oxygen, and photosynthesis isn't making any.",
 "no": "There is no light, so there is no photosynthesis.",
 "why": "That explains zero, not a negative number. Something uses oxygen: cellular respiration."
@@ -646,7 +646,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For axes labeled with quantities and units, with light intensity on the horizontal axis and even scales that include negative values",
+"text": "Axes labeled with quantities and units, with light intensity on the horizontal axis and even scales that include negative values",
 "yes": {
 "fig": "b3g-y1",
 "alt": "Graph with both axes labeled with quantities and units, an even scale from negative 5 to 25 on the vertical axis and light intensity from 0 to 1,200 on the horizontal axis."
@@ -659,7 +659,7 @@
 },
 {
 "tag": "draw",
-"text": "For a line graph with two separate lines that are identified by labels or a key",
+"text": "A line graph with two separate lines that are identified by labels or a key",
 "yes": {
 "fig": "b3g-y2",
 "alt": "Line graph with two lines, one labeled sun and one labeled shade."
@@ -672,7 +672,7 @@
 },
 {
 "tag": "draw",
-"text": "For correctly plotted means and ±2SE error bars",
+"text": "Correctly plotted means and ±2SE error bars",
 "yes": {
 "fig": "b3g-y3",
 "alt": "Line graph with every mean plotted at the correct value and an error bar of plus or minus 1 on every point."
@@ -699,7 +699,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For 200 µmol/(m^{2}·s), because the ranges 8 to 10 and 5 to 7 do not overlap, but the ranges at 0 and 100 do",
+"text": "200 µmol/(m^{2}·s), because the ranges 8 to 10 and 5 to 7 do not overlap, but the ranges at 0 and 100 do",
 "yes": "200 µmol/(m^{2}·s). The ranges are 8 to 10 and 5 to 7, so they don't overlap. At 0 and 100 they do.",
 "no": "0 µmol/(m^{2}·s), because −2 and −1 are different.",
 "why": "Different means are not enough. At 0 the ranges, −3 to −1 and −2 to 0, overlap."
@@ -717,7 +717,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For saying that shade leaves level off at a lower rate (7) and at a lower light intensity than sun leaves (about 21)",
+"text": "Saying that shade leaves level off at a lower rate (7) and at a lower light intensity than sun leaves (about 21)",
 "yes": "Shade leaves stop increasing at about 7, by a light intensity of 400. Sun leaves keep going up to about 21 and level off much later.",
 "no": "Shade leaves release less oxygen than sun leaves.",
 "why": "Describe the response to more light: shade leaves level off sooner and at a lower rate."
@@ -735,7 +735,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For predicting that oxygen release decreases",
+"text": "Predicting that oxygen release decreases",
 "yes": "Oxygen release goes down.",
 "no": "Oxygen release will change, because plants need carbon dioxide.",
 "why": "Change how? A prediction needs a direction: it decreases."
@@ -753,7 +753,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For reasoning that with little carbon dioxide the Calvin cycle slows, so less ADP and NADP^{+} return to the light-dependent reactions, which then split less water",
+"text": "Reasoning that with little carbon dioxide the Calvin cycle slows, so less ADP and NADP^{+} return to the light-dependent reactions, which then split less water",
 "yes": "Without CO_{2} the Calvin cycle slows down, so less NADP^{+} and ADP go back to the light reactions. Then less water is split and less oxygen is made.",
 "no": "Plants need CO_{2} for photosynthesis, so there is less photosynthesis.",
 "why": "Connect the two stages. The Calvin cycle slows, returns less ADP and NADP^{+}, and so less water is split."
@@ -819,7 +819,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por decir que el oxígeno viene del agua, que se descompone durante las reacciones dependientes de la luz",
+"text": "Decir que el oxígeno viene del agua, que se descompone durante las reacciones dependientes de la luz",
 "yes": "Viene de las moléculas de agua que se descomponen en las reacciones dependientes de la luz.",
 "no": "Viene del dióxido de carbono que toma la hoja.",
 "why": "Los átomos de oxígeno del CO_{2} terminan en el azúcar y el agua. El O_{2} viene de descomponer agua."
@@ -837,7 +837,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que la respiración celular usa oxígeno todo el tiempo, y la fotosíntesis no produce oxígeno en la oscuridad",
+"text": "Explicar que la respiración celular usa oxígeno todo el tiempo, y la fotosíntesis no produce oxígeno en la oscuridad",
 "yes": "La hoja sigue haciendo respiración celular en la oscuridad, que usa oxígeno, y la fotosíntesis no está produciendo nada.",
 "no": "No hay luz, así que no hay fotosíntesis.",
 "why": "Eso explica un cero, no un número negativo. Algo usa oxígeno: la respiración celular."
@@ -859,7 +859,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por ejes rotulados con cantidades y unidades, con la intensidad de la luz en el eje horizontal y escalas uniformes que incluyen valores negativos",
+"text": "Ejes rotulados con cantidades y unidades, con la intensidad de la luz en el eje horizontal y escalas uniformes que incluyen valores negativos",
 "yes": {
 "fig": "b3g-y1",
 "alt": "Gráfica con los dos ejes rotulados con cantidades y unidades, una escala uniforme de 5 negativo a 25 en el eje vertical e intensidad de la luz de 0 a 1,200 en el eje horizontal."
@@ -872,7 +872,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una gráfica de líneas con dos líneas separadas, identificadas con etiquetas o con una leyenda",
+"text": "Una gráfica de líneas con dos líneas separadas, identificadas con etiquetas o con una leyenda",
 "yes": {
 "fig": "b3g-y2",
 "alt": "Gráfica de líneas con dos líneas, una rotulada sol y otra rotulada sombra."
@@ -885,7 +885,7 @@
 },
 {
 "tag": "draw",
-"text": "Por medias y barras de error de ±2EE bien graficadas",
+"text": "Medias y barras de error de ±2EE bien graficadas",
 "yes": {
 "fig": "b3g-y3",
 "alt": "Gráfica de líneas con cada media en el valor correcto y una barra de error de más o menos 1 en cada punto."
@@ -912,7 +912,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por 200 µmol/(m^{2}·s), porque los intervalos de 8 a 10 y de 5 a 7 no se traslapan, pero los intervalos en 0 y 100 sí",
+"text": "200 µmol/(m^{2}·s), porque los intervalos de 8 a 10 y de 5 a 7 no se traslapan, pero los intervalos en 0 y 100 sí",
 "yes": "200 µmol/(m^{2}·s). Los intervalos son de 8 a 10 y de 5 a 7, así que no se traslapan. En 0 y 100 sí.",
 "no": "0 µmol/(m^{2}·s), porque −2 y −1 son diferentes.",
 "why": "No basta con que las medias sean diferentes. En 0 los intervalos, de −3 a −1 y de −2 a 0, se traslapan."
@@ -930,7 +930,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por decir que las hojas de sombra se estabilizan en un valor menor (7) y a una menor intensidad de la luz que las hojas de sol (alrededor de 21)",
+"text": "Decir que las hojas de sombra se estabilizan en un valor menor (7) y a una menor intensidad de la luz que las hojas de sol (alrededor de 21)",
 "yes": "Las hojas de sombra dejan de aumentar cerca de 7, a una intensidad de 400. Las hojas de sol siguen subiendo hasta cerca de 21 y se estabilizan mucho después.",
 "no": "Las hojas de sombra liberan menos oxígeno que las hojas de sol.",
 "why": "Describe la respuesta cuando aumenta la luz: las hojas de sombra se estabilizan antes y en un valor menor."
@@ -948,7 +948,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por predecir que la liberación de oxígeno disminuye",
+"text": "Predecir que la liberación de oxígeno disminuye",
 "yes": "La liberación de oxígeno baja.",
 "no": "La liberación de oxígeno cambiará, porque las plantas necesitan dióxido de carbono.",
 "why": "¿Cómo cambiará? Una predicción necesita una dirección: disminuye."
@@ -966,7 +966,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por razonar que con poco dióxido de carbono el ciclo de Calvin es más lento, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz, que entonces descomponen menos agua",
+"text": "Razonar que con poco dióxido de carbono el ciclo de Calvin es más lento, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz, que entonces descomponen menos agua",
 "yes": "Sin CO_{2} el ciclo de Calvin es más lento, así que regresa menos NADP^{+} y ADP a las reacciones de la luz. Entonces se descompone menos agua y se produce menos oxígeno.",
 "no": "Las plantas necesitan CO_{2} para la fotosíntesis, así que hay menos fotosíntesis.",
 "why": "Relaciona las dos etapas. El ciclo de Calvin es más lento, regresa menos ADP y NADP^{+}, y por eso se descompone menos agua."
@@ -1033,7 +1033,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For S phase",
+"text": "S phase",
 "yes": "S phase, because the DNA is only partly copied",
 "no": "Interphase, because the DNA is being copied",
 "why": "Interphase has three phases: G_{1}, S, and G_{2}. DNA is copied in S phase, so name that one."
@@ -1051,7 +1051,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For saying that Drug X increases the percent (from 15% to 80%)",
+"text": "Saying that Drug X increases the percent (from 15% to 80%)",
 "yes": "Drug X raises the percent of these cells from 15% to 80%.",
 "no": "80% of the cells have 2 units of DNA with Drug X.",
 "why": "An effect is a comparison. Say that the percent goes up from 15% with no drug."
@@ -1069,7 +1069,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For using the data to show that most cells have 1 unit of DNA (90% compared with 60%), and few cells are copying or have copied their DNA (5% and 5%)",
+"text": "Using the data to show that most cells have 1 unit of DNA (90% compared with 60%), and few cells are copying or have copied their DNA (5% and 5%)",
 "yes": "With Drug Y, 90% of the cells still have 1 unit of DNA, but only 60% do with no drug. Only 5% are copying their DNA.",
 "no": "Drug Y stops the cells, so they can't get to S phase and copy their DNA.",
 "why": "This repeats the claim. Use numbers from the table: 90% against 60%, and 5% in S phase."
@@ -1087,7 +1087,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the DNA is copied, but without spindle fibers the sister chromatids cannot be separated, so the cell stops in mitosis (at the M checkpoint) with 2 units of DNA",
+"text": "Explaining that the DNA is copied, but without spindle fibers the sister chromatids cannot be separated, so the cell stops in mitosis (at the M checkpoint) with 2 units of DNA",
 "yes": "The DNA gets copied, but with no spindle fibers the sister chromatids can't be pulled apart. The cell is stuck in mitosis with 2 units of DNA.",
 "no": "Without spindle fibers the cell can't copy its DNA.",
 "why": "Spindle fibers do not copy DNA. They separate sister chromatids, after the DNA is already copied."
@@ -1142,7 +1142,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por la fase S",
+"text": "La fase S",
 "yes": "La fase S, porque el ADN está copiado solo en parte",
 "no": "La interfase, porque el ADN se está copiando",
 "why": "La interfase tiene tres fases: G_{1}, S y G_{2}. El ADN se copia en la fase S, así que nombra esa."
@@ -1160,7 +1160,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por decir que el medicamento X aumenta el porcentaje (de 15% a 80%)",
+"text": "Decir que el medicamento X aumenta el porcentaje (de 15% a 80%)",
 "yes": "El medicamento X sube el porcentaje de estas células de 15% a 80%.",
 "no": "Con el medicamento X, 80% de las células tiene 2 unidades de ADN.",
 "why": "Un efecto es una comparación. Di que el porcentaje sube desde 15% sin medicamento."
@@ -1178,7 +1178,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por usar los datos para mostrar que la mayoría de las células tiene 1 unidad de ADN (90% en comparación con 60%), y pocas células están copiando o ya copiaron su ADN (5% y 5%)",
+"text": "Usar los datos para mostrar que la mayoría de las células tiene 1 unidad de ADN (90% en comparación con 60%), y pocas células están copiando o ya copiaron su ADN (5% y 5%)",
 "yes": "Con el medicamento Y, 90% de las células todavía tiene 1 unidad de ADN, pero sin medicamento solo 60%. Solo 5% está copiando su ADN.",
 "no": "El medicamento Y detiene las células, así que no pueden llegar a la fase S ni copiar su ADN.",
 "why": "Esto repite la afirmación. Usa números de la tabla: 90% contra 60%, y 5% en la fase S."
@@ -1196,7 +1196,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que el ADN se copia, pero sin fibras del huso las cromátidas hermanas no se pueden separar, así que la célula se detiene en la mitosis (en el punto de control M) con 2 unidades de ADN",
+"text": "Explicar que el ADN se copia, pero sin fibras del huso las cromátidas hermanas no se pueden separar, así que la célula se detiene en la mitosis (en el punto de control M) con 2 unidades de ADN",
 "yes": "El ADN se copia, pero sin fibras del huso las cromátidas hermanas no se pueden separar. La célula se queda en la mitosis con 2 unidades de ADN.",
 "no": "Sin fibras del huso la célula no puede copiar su ADN.",
 "why": "Las fibras del huso no copian el ADN. Separan las cromátidas hermanas, después de que el ADN ya se copió."
@@ -1235,7 +1235,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For saying that chloroplast genes come from only one parent (through the egg), while genes in the nucleus come from both parents (or do not follow Mendelian ratios)",
+"text": "Saying that chloroplast genes come from only one parent (through the egg), while genes in the nucleus come from both parents (or do not follow Mendelian ratios)",
 "yes": "Chloroplast genes come only from the parent that makes the egg. Genes in the nucleus come from both parents.",
 "no": "Chloroplast genes are in the chloroplast and nuclear genes are in the nucleus.",
 "why": "That is where the genes are, not how they are inherited. Say which parent each kind comes from."
@@ -1253,7 +1253,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that chloroplasts came from free-living photosynthetic prokaryotes that were taken in by a larger cell and kept some of their own DNA",
+"text": "Explaining that chloroplasts came from free-living photosynthetic prokaryotes that were taken in by a larger cell and kept some of their own DNA",
 "yes": "Chloroplasts used to be free-living photosynthetic prokaryotes. A bigger cell took them in, and they kept some of their own DNA.",
 "no": "Chloroplasts need their own DNA to make the proteins for photosynthesis.",
 "why": "That is what the DNA is for. The theory explains where it came from: a prokaryote that a larger cell took in."
@@ -1271,7 +1271,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For predicting that all of the offspring are green",
+"text": "Predicting that all of the offspring are green",
 "yes": "All of the offspring will be green.",
 "no": "Three out of four offspring will be green.",
 "why": "That ratio is for a gene in the nucleus. Chloroplasts come only from the egg cell, so all of the offspring are the same."
@@ -1289,7 +1289,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For reasoning that the offspring get chloroplasts only from the egg cell of the green plant, which has normal chloroplast DNA, and none from the pollen",
+"text": "Reasoning that the offspring get chloroplasts only from the egg cell of the green plant, which has normal chloroplast DNA, and none from the pollen",
 "yes": "The egg cell is from the green plant, so the seeds get normal chloroplasts. The pollen from the pale plant doesn't give any.",
 "no": "Green is dominant over pale.",
 "why": "Dominance is about two alleles in the nucleus. Here only the egg cell gives chloroplasts."
@@ -1316,7 +1316,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por decir que los genes de los cloroplastos vienen de un solo progenitor (a través del gameto femenino), mientras que los genes del núcleo vienen de los dos progenitores (o que no siguen las proporciones de Mendel)",
+"text": "Decir que los genes de los cloroplastos vienen de un solo progenitor (a través del gameto femenino), mientras que los genes del núcleo vienen de los dos progenitores (o que no siguen las proporciones de Mendel)",
 "yes": "Los genes de los cloroplastos vienen solo del progenitor que produce el gameto femenino. Los genes del núcleo vienen de los dos progenitores.",
 "no": "Los genes de los cloroplastos están en el cloroplasto y los genes del núcleo están en el núcleo.",
 "why": "Eso es dónde están los genes, no cómo se heredan. Di de qué progenitor viene cada tipo."
@@ -1334,7 +1334,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que los cloroplastos vienen de procariotas fotosintéticos de vida libre que una célula más grande incorporó y que conservaron parte de su propio ADN",
+"text": "Explicar que los cloroplastos vienen de procariotas fotosintéticos de vida libre que una célula más grande incorporó y que conservaron parte de su propio ADN",
 "yes": "Los cloroplastos eran procariotas fotosintéticos de vida libre. Una célula más grande los incorporó y conservaron parte de su propio ADN.",
 "no": "Los cloroplastos necesitan su propio ADN para producir las proteínas de la fotosíntesis.",
 "why": "Eso es para qué sirve el ADN. La teoría explica de dónde vino: de un procariota que una célula más grande incorporó."
@@ -1352,7 +1352,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por predecir que toda la descendencia es verde",
+"text": "Predecir que toda la descendencia es verde",
 "yes": "Toda la descendencia será verde.",
 "no": "Tres de cada cuatro descendientes serán verdes.",
 "why": "Esa proporción es para un gen del núcleo. Los cloroplastos vienen solo del gameto femenino, así que toda la descendencia es igual."
@@ -1370,7 +1370,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por razonar que la descendencia recibe cloroplastos solo del gameto femenino de la planta verde, que tiene ADN de cloroplastos normal, y ninguno del polen",
+"text": "Razonar que la descendencia recibe cloroplastos solo del gameto femenino de la planta verde, que tiene ADN de cloroplastos normal, y ninguno del polen",
 "yes": "El gameto femenino es de la planta verde, así que las semillas reciben cloroplastos normales. El polen de la planta pálida no aporta ninguno.",
 "no": "El verde es dominante sobre el pálido.",
 "why": "La dominancia es entre dos alelos del núcleo. Aquí solo el gameto femenino aporta cloroplastos."
@@ -1414,7 +1414,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For CGA",
+"text": "CGA",
 "yes": "CGA",
 "no": "CGT",
 "why": "Close. A tRNA is made of RNA, which has no T. The base that pairs with U is A."
@@ -1432,7 +1432,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that each tRNA carries a specific amino acid, and its anticodon pairs only with the matching codon on the mRNA",
+"text": "Explaining that each tRNA carries a specific amino acid, and its anticodon pairs only with the matching codon on the mRNA",
 "yes": "Each tRNA carries one kind of amino acid, and its anticodon only pairs with the matching codon. So the codons set the order.",
 "no": "The tRNA brings amino acids to the ribosome.",
 "why": "That is its job, but not how the order is set. Add the match between the anticodon and the codon."
@@ -1450,7 +1450,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For Met and Ala only, because UGA is a stop codon",
+"text": "Met and Ala only, because UGA is a stop codon",
 "yes": "Just Met and Ala, because UGA is a stop codon",
 "no": "Met, Ala, and Glu, because the third codon is skipped",
 "why": "The ribosome does not skip a stop codon. Translation ends there, so Glu is never added."
@@ -1468,7 +1468,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that more than one codon can code for the same amino acid (redundancy), so GCC can also code for Ala",
+"text": "Explaining that more than one codon can code for the same amino acid (redundancy), so GCC can also code for Ala",
 "yes": "Different codons can code for the same amino acid. If GCC also codes for Ala, the protein is the same.",
 "no": "Only one base changed, which is too small to matter.",
 "why": "One base can matter a lot, as in part C. Say that GCC can code for the same amino acid, Ala."
@@ -1500,7 +1500,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por CGA",
+"text": "CGA",
 "yes": "CGA",
 "no": "CGT",
 "why": "Casi. Un ARNt está hecho de ARN, que no tiene T. La base que se aparea con U es A."
@@ -1518,7 +1518,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que cada ARNt lleva un aminoácido específico, y su anticodón se aparea solo con el codón correspondiente del ARNm",
+"text": "Explicar que cada ARNt lleva un aminoácido específico, y su anticodón se aparea solo con el codón correspondiente del ARNm",
 "yes": "Cada ARNt lleva un tipo de aminoácido, y su anticodón solo se aparea con el codón correspondiente. Así, los codones determinan el orden.",
 "no": "El ARNt lleva aminoácidos al ribosoma.",
 "why": "Esa es su función, pero no dice cómo se determina el orden. Agrega el apareamiento entre el anticodón y el codón."
@@ -1536,7 +1536,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por Met y Ala solamente, porque UGA es un codón de terminación",
+"text": "Met y Ala solamente, porque UGA es un codón de terminación",
 "yes": "Solo Met y Ala, porque UGA es un codón de terminación",
 "no": "Met, Ala y Glu, porque el tercer codón se salta",
 "why": "El ribosoma no se salta un codón de terminación. La traducción termina ahí, así que Glu nunca se agrega."
@@ -1554,7 +1554,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que más de un codón puede codificar el mismo aminoácido (redundancia), así que GCC también puede codificar Ala",
+"text": "Explicar que más de un codón puede codificar el mismo aminoácido (redundancia), así que GCC también puede codificar Ala",
 "yes": "Codones diferentes pueden codificar el mismo aminoácido. Si GCC también codifica Ala, la proteína es la misma.",
 "no": "Solo cambió una base, y eso es muy poco para importar.",
 "why": "Una base puede importar mucho, como en la parte C. Di que GCC puede codificar el mismo aminoácido, Ala."
@@ -1617,7 +1617,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For [2(420) + 360]/2,000 = 0.60",
+"text": "[2(420) + 360]/2,000 = 0.60",
 "yes": "(840 + 360)/2,000 = 0.60",
 "no": "420/1,000 = 0.42",
 "why": "That is the frequency of the genotype *AA*. Count alleles: each dark snail has two *A* and each striped snail has one."
@@ -1635,7 +1635,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For 2*pq*(1,000) = 2(0.60)(0.40)(1,000) = 480, or a value consistent with part A",
+"text": "2*pq*(1,000) = 2(0.60)(0.40)(1,000) = 480, or a value consistent with part A",
 "yes": "*q* = 0.40, so 2*pq* = 2(0.60)(0.40) = 0.48. 0.48 × 1,000 = 480 snails",
 "no": "*pq* = (0.60)(0.40) = 0.24, so 240 snails",
 "why": "The heterozygous term is 2*pq*, because a snail can get *A* from either parent. Multiply by 2."
@@ -1653,7 +1653,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For using the data to say that 62.5 is greater than 3.84, so the null hypothesis is rejected (there are fewer striped snails than expected)",
+"text": "Using the data to say that 62.5 is greater than 3.84, so the null hypothesis is rejected (there are fewer striped snails than expected)",
 "yes": "62.5 is greater than the critical value, 3.84, so we reject the null hypothesis that the population is in equilibrium.",
 "no": "The chi-square value is 62.5, which is very high.",
 "why": "High compared with what? Compare it with the critical value, 3.84, and say that the null hypothesis is rejected."
@@ -1671,7 +1671,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that mating is not random, so *AA* × *AA* and *aa* × *aa* matings are more common, and these produce no heterozygous offspring",
+"text": "Explaining that mating is not random, so *AA* × *AA* and *aa* × *aa* matings are more common, and these produce no heterozygous offspring",
 "yes": "Mating isn't random. Dark with dark and pale with pale only make homozygous offspring, so fewer striped snails are born.",
 "no": "The snails choose mates that look like them, so mating is not random.",
 "why": "True, but finish the link. These matings produce only homozygous offspring, so there are fewer *Aa* snails."
@@ -1722,7 +1722,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por [2(420) + 360]/2,000 = 0.60",
+"text": "[2(420) + 360]/2,000 = 0.60",
 "yes": "(840 + 360)/2,000 = 0.60",
 "no": "420/1,000 = 0.42",
 "why": "Esa es la frecuencia del genotipo *AA*. Cuenta alelos: cada caracol oscuro tiene dos *A* y cada uno con rayas tiene uno."
@@ -1740,7 +1740,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por 2*pq*(1,000) = 2(0.60)(0.40)(1,000) = 480, o un valor congruente con la parte A",
+"text": "2*pq*(1,000) = 2(0.60)(0.40)(1,000) = 480, o un valor congruente con la parte A",
 "yes": "*q* = 0.40, así que 2*pq* = 2(0.60)(0.40) = 0.48. 0.48 × 1,000 = 480 caracoles",
 "no": "*pq* = (0.60)(0.40) = 0.24, así que 240 caracoles",
 "why": "El término de los heterocigotos es 2*pq*, porque un caracol puede recibir *A* de cualquiera de los dos progenitores. Multiplica por 2."
@@ -1758,7 +1758,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por usar los datos para decir que 62.5 es mayor que 3.84, así que se rechaza la hipótesis nula (hay menos caracoles con rayas de lo esperado)",
+"text": "Usar los datos para decir que 62.5 es mayor que 3.84, así que se rechaza la hipótesis nula (hay menos caracoles con rayas de lo esperado)",
 "yes": "62.5 es mayor que el valor crítico, 3.84, así que se rechaza la hipótesis nula de que la población está en equilibrio.",
 "no": "El valor de chi cuadrada es 62.5, que es muy alto.",
 "why": "¿Alto en comparación con qué? Compáralo con el valor crítico, 3.84, y di que se rechaza la hipótesis nula."
@@ -1776,7 +1776,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que el apareamiento no es aleatorio, así que las cruzas *AA* × *AA* y *aa* × *aa* son más comunes, y estas no producen descendencia heterocigota",
+"text": "Explicar que el apareamiento no es aleatorio, así que las cruzas *AA* × *AA* y *aa* × *aa* son más comunes, y estas no producen descendencia heterocigota",
 "yes": "El apareamiento no es aleatorio. Oscuro con oscuro y pálido con pálido solo producen descendencia homocigota, así que nacen menos caracoles con rayas.",
 "no": "Los caracoles eligen parejas que se parecen a ellos, así que el apareamiento no es aleatorio.",
 "why": "Es cierto, pero termina la relación. Estas cruzas solo producen descendencia homocigota, así que hay menos caracoles *Aa*."
@@ -1820,7 +1820,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For grasshoppers or mice as the primary consumer, and hawks as the tertiary consumer",
+"text": "Grasshoppers or mice as the primary consumer, and hawks as the tertiary consumer",
 "yes": "Primary consumer: grasshoppers. Tertiary consumer: hawks.",
 "no": "Primary consumer: grass. Tertiary consumer: hawks.",
 "why": "Grass is a producer. A primary consumer eats the producer, like the mice or the grasshoppers."
@@ -1838,7 +1838,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that only about 10% of the energy passes from one trophic level to the next, because the rest is used in cellular respiration, released as heat, or not eaten",
+"text": "Explaining that only about 10% of the energy passes from one trophic level to the next, because the rest is used in cellular respiration, released as heat, or not eaten",
 "yes": "Only about 10% of the energy moves up at each level. The rest is used in respiration or lost as heat, so there isn't enough energy for a lot of hawks.",
 "no": "Hawks are at the top of the food web, so there are fewer of them.",
 "why": "Being at the top is where they are, not why. Explain what happens to energy between levels."
@@ -1856,7 +1856,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For predicting that the amount of grass decreases, because mice increase without their predator and eat more grass",
+"text": "Predicting that the amount of grass decreases, because mice increase without their predator and eat more grass",
 "yes": "The grass goes down. With fewer snakes there are more mice, and the mice eat more grass.",
 "no": "The grass goes down, because the food web is out of balance.",
 "why": "\"Out of balance\" is not a reason. Follow the arrows: fewer snakes, more mice, more grass eaten."
@@ -1874,7 +1874,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that decomposers break down the wastes or dead body of the hawk and release nitrogen compounds (such as ammonium) into the soil, and the roots of the grass take them in",
+"text": "Explaining that decomposers break down the wastes or dead body of the hawk and release nitrogen compounds (such as ammonium) into the soil, and the roots of the grass take them in",
 "yes": "Decomposers break down the dead hawk and put nitrogen compounds in the soil. The grass takes them in through its roots.",
 "no": "The hawk dies, and its nitrogen goes into the soil, where the grass uses it.",
 "why": "How does the nitrogen get out of the body? Name the decomposers that break it down and release it."
@@ -1906,7 +1906,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por los saltamontes o los ratones como consumidor primario, y los halcones como consumidor terciario",
+"text": "Los saltamontes o los ratones como consumidor primario, y los halcones como consumidor terciario",
 "yes": "Consumidor primario: los saltamontes. Consumidor terciario: los halcones.",
 "no": "Consumidor primario: el pasto. Consumidor terciario: los halcones.",
 "why": "El pasto es un productor. Un consumidor primario se come al productor, como los ratones o los saltamontes."
@@ -1924,7 +1924,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que solo alrededor de 10% de la energía pasa de un nivel trófico al siguiente, porque el resto se usa en la respiración celular, se libera como calor o no se come",
+"text": "Explicar que solo alrededor de 10% de la energía pasa de un nivel trófico al siguiente, porque el resto se usa en la respiración celular, se libera como calor o no se come",
 "yes": "Solo alrededor de 10% de la energía pasa a cada nivel. El resto se usa en la respiración o se pierde como calor, así que no alcanza para muchos halcones.",
 "no": "Los halcones están en lo más alto de la red trófica, así que hay menos.",
 "why": "Eso dice dónde están, no por qué. Explica qué le pasa a la energía entre los niveles."
@@ -1942,7 +1942,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por predecir que la cantidad de pasto disminuye, porque los ratones aumentan sin su depredador y comen más pasto",
+"text": "Predecir que la cantidad de pasto disminuye, porque los ratones aumentan sin su depredador y comen más pasto",
 "yes": "El pasto disminuye. Con menos serpientes hay más ratones, y los ratones comen más pasto.",
 "no": "El pasto disminuye, porque la red trófica pierde el equilibrio.",
 "why": "\"Pierde el equilibrio\" no es una razón. Sigue las flechas: menos serpientes, más ratones, más pasto comido."
@@ -1960,7 +1960,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que los descomponedores descomponen los desechos o el cuerpo muerto del halcón y liberan compuestos de nitrógeno (como el amonio) en el suelo, y las raíces del pasto los toman",
+"text": "Explicar que los descomponedores descomponen los desechos o el cuerpo muerto del halcón y liberan compuestos de nitrógeno (como el amonio) en el suelo, y las raíces del pasto los toman",
 "yes": "Los descomponedores descomponen el halcón muerto y dejan compuestos de nitrógeno en el suelo. El pasto los toma por las raíces.",
 "no": "El halcón muere y su nitrógeno pasa al suelo, donde el pasto lo usa.",
 "why": "¿Cómo sale el nitrógeno del cuerpo? Nombra a los descomponedores, que lo descomponen y lo liberan."

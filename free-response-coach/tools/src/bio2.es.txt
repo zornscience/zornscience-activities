@@ -5,63 +5,63 @@ Un grupo de investigación colocó protistas en agua con diferentes concentracio
 Figura 1. Rapidez promedio de contracción de la vacuola contráctil. Las barras de error muestran ±2 errores estándar (EE) de la media.
 --- A.i
 <b>Describe</b> el movimiento neto del agua a través de la membrana celular de un protista en 0 mM de sacarosa.
-+1 know | Por decir que el agua entra a la célula por ósmosis, de mayor potencial hídrico afuera a menor potencial hídrico adentro (o de menor a mayor concentración de soluto)
++1 know | Decir que el agua entra a la célula por ósmosis, de mayor potencial hídrico afuera a menor potencial hídrico adentro (o de menor a mayor concentración de soluto)
 ~y El agua entra a la célula por ósmosis, porque el potencial hídrico es menor adentro de la célula.
 ~n El agua se mueve por ósmosis hasta que los dos lados quedan iguales.
 ~w ¿Hacia dónde? Di que el agua entra a la célula, hacia el menor potencial hídrico (más solutos).
 = El agua entra a la célula por ósmosis. El agua de afuera tiene un potencial hídrico mayor que el citoplasma, porque el citoplasma tiene más solutos.
 --- A.ii
 <b>Explica</b> por qué una célula vegetal no se revienta en agua dulce, aunque un protista sin una vacuola contráctil que funcione sí se revienta.
-+1 why | Por explicar que la pared celular empuja a la célula en sentido contrario (presión de turgencia), lo que limita cuánta agua entra
++1 why | Explicar que la pared celular empuja a la célula en sentido contrario (presión de turgencia), lo que limita cuánta agua entra
 ~y La célula vegetal tiene pared celular. La pared empuja en contra del agua que entra, así que solo puede entrar cierta cantidad.
 ~n La célula vegetal tiene una vacuola central grande que guarda el agua extra.
 ~w Una vacuola no evita que la célula se reviente. La pared celular sí, porque empuja en sentido contrario.
 = Una célula vegetal tiene pared celular. Cuando entra agua, la pared empuja de regreso, la presión aumenta y el movimiento neto de agua se detiene antes de que la célula se reviente. El protista no tiene pared.
 --- B.i
 <b>Identifica</b> la variable independiente en los cuatro grupos que no recibieron el veneno.
-+1 plan | Por la concentración de sacarosa del agua
++1 plan | La concentración de sacarosa del agua
 ~y La concentración de sacarosa en el agua
 ~n El número de contracciones por minuto
 ~w Eso es lo que midieron, la variable dependiente. Lo que cambiaron fue la concentración de sacarosa.
 = La variable independiente es la concentración de sacarosa del agua.
 --- B.ii
 <b>Identifica</b> el grupo que sirve de control para el efecto del veneno.
-+1 plan | Por el grupo en 0 mM de sacarosa sin veneno
++1 plan | El grupo en 0 mM de sacarosa sin veneno
 ~y El grupo en 0 mM de sacarosa que no recibió el veneno
 ~n El grupo en 90 mM de sacarosa
 ~w Ese grupo se diferencia del grupo con veneno en dos cosas, la sacarosa y el veneno. Un control se diferencia en una sola.
 = El control es el grupo en 0 mM de sacarosa sin veneno. La única diferencia entre los dos grupos es el veneno.
 --- B.iii
 <b>Justifica</b> por qué se incluyó un grupo con el veneno.
-+1 plan | Por decir que el grupo pone a prueba si las contracciones necesitan ATP (energía celular)
++1 plan | Decir que el grupo pone a prueba si las contracciones necesitan ATP (energía celular)
 ~y Para saber si la vacuola necesita ATP para contraerse
 ~n Para ver qué les hace el veneno a los protistas
 ~w Es muy vago. El veneno impide producir ATP, así que el grupo pone a prueba si las contracciones necesitan ATP.
 = El grupo con veneno pone a prueba si la vacuola necesita ATP para contraerse. Si las contracciones no usaran ATP, el veneno no cambiaría la rapidez.
 --- C.i
 <b>Describe</b> la relación entre la concentración de sacarosa y la rapidez de contracción en los grupos sin veneno.
-+1 data | Por decir que la rapidez disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)
++1 data | Decir que la rapidez disminuye cuando aumenta la concentración de sacarosa (de 6.0 a 0.8 contracciones/min)
 ~y Cuando sube la concentración de sacarosa, la rapidez de contracción baja.
 ~n La concentración de sacarosa afecta la rapidez de contracción.
 ~w ¿Cómo la afecta? Da la dirección: la rapidez disminuye cuando aumenta la concentración.
 = La rapidez de contracción disminuye cuando aumenta la concentración de sacarosa, de 6.0 por minuto en 0 mM a 0.8 por minuto en 90 mM.
 --- C.ii
 <b>Usa los datos</b> para determinar si la rapidez en 90 mM es significativamente diferente de la rapidez del grupo con veneno.
-+1 data | Por decir que no son significativamente diferentes, porque las barras de error de ±2EE se traslapan (0.5 a 1.1 y 0.4 a 1.0)
++1 data | Decir que no son significativamente diferentes, porque las barras de error de ±2EE se traslapan (0.5 a 1.1 y 0.4 a 1.0)
 ~y No son significativamente diferentes. Las barras de error se traslapan: 0.5 a 1.1 en 90 mM y 0.4 a 1.0 con el veneno.
 ~n Son diferentes, porque 0.8 es mayor que 0.7.
 ~w Dos medias pueden ser distintas por azar. Compara las barras de error: se traslapan, así que la diferencia no es significativa.
 = Las barras de error se traslapan: 0.8 ± 0.3 abarca de 0.5 a 1.1, y 0.7 ± 0.3 abarca de 0.4 a 1.0. Los datos no muestran una diferencia significativa.
 --- D.i
 <b>Predice</b> qué le pasará al volumen de las células del grupo con veneno durante la siguiente hora.
-+1 why | Por predecir que el volumen aumenta (las células se hinchan y se pueden reventar)
++1 why | Predecir que el volumen aumenta (las células se hinchan y se pueden reventar)
 ~y Las células se harán más grandes y algunas podrían reventarse.
 ~n El veneno dañará las células.
 ~w La pregunta es sobre el volumen. Di si aumenta, disminuye o queda igual.
 = Las células se hincharán y algunas se pueden reventar.
 --- D.ii
 <b>Justifica</b> tu predicción.
-+1 why | Por razonar que el agua sigue entrando por ósmosis, que no necesita ATP, pero la vacuola no puede expulsarla sin ATP
++1 why | Razonar que el agua sigue entrando por ósmosis, que no necesita ATP, pero la vacuola no puede expulsarla sin ATP
 ~y El agua sigue entrando por ósmosis, que no usa ATP. Sin ATP la vacuola no puede expulsarla.
 ~n Sin ATP la vacuola deja de contraerse.
 ~w Esa es la mitad de la razón. Di también que el agua sigue entrando por ósmosis, porque la ósmosis no necesita ATP.

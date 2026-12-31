@@ -31,7 +31,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For aluminum, with evidence from the peaks: 2 + 2 + 6 + 2 + 1 = 13 electrons, or 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}",
+"text": "Aluminum, with evidence from the peaks: 2 + 2 + 6 + 2 + 1 = 13 electrons, or 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}",
 "yes": "Aluminum. The peak heights add up to 2 + 2 + 6 + 2 + 1 = 13 electrons, so the atom has 13 protons.",
 "no": "Aluminum, because it matches the spectrum.",
 "why": "Matches how? Point to the evidence: the peak heights add up to 13 electrons."
@@ -49,7 +49,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the 1*s* electrons are closer to the nucleus (and less shielded), so the nucleus attracts them more strongly",
+"text": "Explaining that the 1*s* electrons are closer to the nucleus (and less shielded), so the nucleus attracts them more strongly",
 "yes": "The 1*s* electrons are much closer to the nucleus than the 3*s* electrons, so the attraction is stronger and it takes more energy to remove them.",
 "no": "The 1*s* electrons are in the first energy level, so they have a higher binding energy.",
 "why": "This names the level but gives no reason. Say what changes in Coulomb's law: a shorter distance, so a stronger attraction."
@@ -67,7 +67,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the next element has one more proton, so its nucleus attracts the 1*s* electrons more strongly",
+"text": "Explaining that the next element has one more proton, so its nucleus attracts the 1*s* electrons more strongly",
 "yes": "The next element has one more proton. Its 1*s* electrons are held by a larger nuclear charge, so they are harder to remove.",
 "no": "The next element has one more electron, so it takes more energy to remove one.",
 "why": "An extra electron does not hold the 1*s* electrons tighter. The extra proton does."
@@ -85,7 +85,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For using moles from the data: 0.0500 mol Al and 0.150 mol Cl, a 1:3 ratio, so AlCl_{3}",
+"text": "Using moles from the data: 0.0500 mol Al and 0.150 mol Cl, a 1:3 ratio, so AlCl_{3}",
 "yes": "1.35 ÷ 26.98 = 0.0500 mol Al. 6.67 − 1.35 = 5.32 g Cl, and 5.32 ÷ 35.45 = 0.150 mol Cl. The ratio is 1:3, so AlCl_{3}.",
 "no": "AlCl_{3}, because aluminum forms 3+ ions and chlorine forms 1− ions.",
 "why": "The formula is right, but the question says to use the data. Show the moles of each element."
@@ -118,7 +118,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por el aluminio, con evidencia de los picos: 2 + 2 + 6 + 2 + 1 = 13 electrones, o 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}",
+"text": "El aluminio, con evidencia de los picos: 2 + 2 + 6 + 2 + 1 = 13 electrones, o 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}",
 "yes": "Aluminio. Las alturas de los picos suman 2 + 2 + 6 + 2 + 1 = 13 electrones, así que el átomo tiene 13 protones.",
 "no": "Aluminio, porque coincide con el espectro.",
 "why": "¿En qué coincide? Señala la evidencia: las alturas de los picos suman 13 electrones."
@@ -136,7 +136,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que los electrones 1*s* están más cerca del núcleo (y menos apantallados), así que el núcleo los atrae con más fuerza",
+"text": "Explicar que los electrones 1*s* están más cerca del núcleo (y menos apantallados), así que el núcleo los atrae con más fuerza",
 "yes": "Los electrones 1*s* están mucho más cerca del núcleo que los electrones 3*s*, así que la atracción es más fuerte y se necesita más energía para quitarlos.",
 "no": "Los electrones 1*s* están en el primer nivel de energía, así que tienen una energía de ligadura mayor.",
 "why": "Esto nombra el nivel, pero no da una razón. Di qué cambia en la ley de Coulomb: una distancia menor y, por eso, una atracción más fuerte."
@@ -154,7 +154,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que el siguiente elemento tiene un protón más, así que su núcleo atrae los electrones 1*s* con más fuerza",
+"text": "Explicar que el siguiente elemento tiene un protón más, así que su núcleo atrae los electrones 1*s* con más fuerza",
 "yes": "El siguiente elemento tiene un protón más. Una carga nuclear mayor sostiene sus electrones 1*s*, así que es más difícil quitarlos.",
 "no": "El siguiente elemento tiene un electrón más, así que se necesita más energía para quitar uno.",
 "why": "Un electrón extra no sujeta mejor a los electrones 1*s*. El protón extra sí."
@@ -172,7 +172,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por usar los moles que dan los datos: 0.0500 mol de Al y 0.150 mol de Cl, una razón de 1:3, así que AlCl_{3}",
+"text": "Usar los moles que dan los datos: 0.0500 mol de Al y 0.150 mol de Cl, una razón de 1:3, así que AlCl_{3}",
 "yes": "1.35 ÷ 26.98 = 0.0500 mol de Al. 6.67 − 1.35 = 5.32 g de Cl, y 5.32 ÷ 35.45 = 0.150 mol de Cl. La razón es 1:3, así que AlCl_{3}.",
 "no": "AlCl_{3}, porque el aluminio forma iones 3+ y el cloro forma iones 1−.",
 "why": "La fórmula es correcta, pero la pregunta pide usar los datos. Muestra los moles de cada elemento."
@@ -213,7 +213,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For one N=O double bond, one N-O single bond, a lone pair on nitrogen, and complete octets (18 valence electrons)",
+"text": "One N=O double bond, one N-O single bond, a lone pair on nitrogen, and complete octets (18 valence electrons)",
 "yes": {
 "fig": "c2-y",
 "alt": "Lewis diagram of NO2 minus. Nitrogen in the center has one lone pair, a double bond to one oxygen with two lone pairs and a single bond to the other oxygen with three lone pairs."
@@ -241,7 +241,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"less than,\" because nitrogen has three electron domains and its lone pair repels the bonding pairs more strongly",
+"text": "\"Less than,\" because nitrogen has three electron domains and its lone pair repels the bonding pairs more strongly",
 "yes": "Less than 120°. Nitrogen has three electron domains, and the lone pair pushes the two bonds closer together.",
 "no": "Less than 120°, because the ion is bent.",
 "why": "Bent names the shape. It does not say why the angle is smaller. Name the lone pair and its repulsion."
@@ -259,7 +259,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the ion has two resonance structures, so the electrons are spread over both bonds and each bond is an average between a single and a double bond",
+"text": "Explaining that the ion has two resonance structures, so the electrons are spread over both bonds and each bond is an average between a single and a double bond",
 "yes": "There are two resonance structures. The real ion is an average of them, so both bonds are the same, between single and double.",
 "no": "The double bond flips back and forth between the two oxygen atoms, so both bonds look the same.",
 "why": "Nothing flips. The ion is always one structure, an average, with the electrons spread over both bonds."
@@ -277,7 +277,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"greater than,\" because Li^{+} is smaller than K^{+}, so the ions are closer together and attract more strongly",
+"text": "\"Greater than,\" because Li^{+} is smaller than K^{+}, so the ions are closer together and attract more strongly",
 "yes": "Greater than. Li^{+} is smaller than K^{+}, so the ions in LiNO_{2} are closer together and the attraction is stronger.",
 "no": "Greater than, because Li^{+} is smaller.",
 "why": "So close. Finish the thought: smaller ions sit closer together, so they attract more strongly."
@@ -304,7 +304,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por un enlace doble N=O, un enlace sencillo N-O, un par solitario en el nitrógeno y octetos completos (18 electrones de valencia)",
+"text": "Un enlace doble N=O, un enlace sencillo N-O, un par solitario en el nitrógeno y octetos completos (18 electrones de valencia)",
 "yes": {
 "fig": "c2-y",
 "alt": "Diagrama de Lewis de NO2 menos. El nitrógeno del centro tiene un par solitario, un enlace doble con un oxígeno que tiene dos pares solitarios y un enlace sencillo con el otro oxígeno, que tiene tres pares solitarios."
@@ -332,7 +332,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"menor que\", porque el nitrógeno tiene tres dominios de electrones y su par solitario repele con más fuerza a los pares enlazantes",
+"text": "\"Menor que\", porque el nitrógeno tiene tres dominios de electrones y su par solitario repele con más fuerza a los pares enlazantes",
 "yes": "Menor que 120°. El nitrógeno tiene tres dominios de electrones, y el par solitario empuja los dos enlaces y los acerca.",
 "no": "Menor que 120°, porque el ion es angular.",
 "why": "Angular es el nombre de la forma. No dice por qué el ángulo es menor. Nombra el par solitario y su repulsión."
@@ -350,7 +350,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que el ion tiene dos estructuras de resonancia, así que los electrones se reparten entre los dos enlaces y cada enlace es un promedio entre uno sencillo y uno doble",
+"text": "Explicar que el ion tiene dos estructuras de resonancia, así que los electrones se reparten entre los dos enlaces y cada enlace es un promedio entre uno sencillo y uno doble",
 "yes": "Hay dos estructuras de resonancia. El ion real es un promedio de ellas, así que los dos enlaces son iguales, entre sencillo y doble.",
 "no": "El enlace doble salta de un átomo de oxígeno al otro, así que los dos enlaces se ven iguales.",
 "why": "Nada salta. El ion siempre es una sola estructura, un promedio, con los electrones repartidos entre los dos enlaces."
@@ -368,7 +368,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"mayor que\", porque Li^{+} es más pequeño que K^{+}, así que los iones están más cerca y se atraen con más fuerza",
+"text": "\"Mayor que\", porque Li^{+} es más pequeño que K^{+}, así que los iones están más cerca y se atraen con más fuerza",
 "yes": "Mayor que. Li^{+} es más pequeño que K^{+}, así que los iones de LiNO_{2} están más cerca y la atracción es más fuerte.",
 "no": "Mayor que, porque Li^{+} es más pequeño.",
 "why": "Te falta muy poco. Termina la idea: los iones más pequeños quedan más cerca, así que se atraen con más fuerza."
@@ -431,7 +431,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For saying that a small change in concentration gives the largest change in absorbance, so the measurement is more sensitive",
+"text": "Saying that a small change in concentration gives the largest change in absorbance, so the measurement is more sensitive",
 "yes": "At 630 nm, even a small change in concentration makes a clear change in absorbance, so the measurement is more precise.",
 "no": "630 nm is good because the dye absorbs the most light there.",
 "why": "The question already says that. Add why it helps: small changes in concentration are easier to measure."
@@ -449,7 +449,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For 1.30 × 10^{5} M^{−1} cm^{−1}, with units",
+"text": "1.30 × 10^{5} M^{−1} cm^{−1}, with units",
 "yes": "*ε* = *A*/(*bc*) = 0.130/[(1.00 cm)(1.00 × 10^{−6} M)] = 1.30 × 10^{5} M^{−1} cm^{−1}",
 "no": "*ε* = 0.130/[(1.00)(1.00 × 10^{−6})] = 1.30 × 10^{5}",
 "why": "The number is right, but the question asks for units. Dividing by cm and M gives M^{−1} cm^{−1}."
@@ -467,14 +467,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For the concentration of the diluted sample: 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M, or a value consistent with part A",
+"text": "The concentration of the diluted sample: 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M, or a value consistent with part A",
 "yes": "*c* = *A*/(*εb*) = 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M in the diluted sample",
 "no": "*c* = *A* × *ε* = (0.325)(1.30 × 10^{5}) = 4.23 × 10^{4} M",
 "why": "Solve for *c* before you use numbers: divide by *ε*, not multiply. A concentration of 42,300 M is also impossible, which is a sign to check."
 },
 {
 "tag": "calc",
-"text": "For multiplying by the dilution factor of 10: 2.50 × 10^{−5} M in the drink, or a value consistent with the first step",
+"text": "Multiplying by the dilution factor of 10: 2.50 × 10^{−5} M in the drink, or a value consistent with the first step",
 "yes": "The sample was diluted from 5.00 mL to 50.00 mL, so the drink is 10 times more concentrated: 2.50 × 10^{−5} M.",
 "no": "The concentration of dye in the drink is 2.50 × 10^{−6} M.",
 "why": "That is the diluted sample. The drink was diluted 10 times, so multiply by 10."
@@ -493,7 +493,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"greater than,\" because the fingerprint blocks some light, so the measured absorbance is too high",
+"text": "\"Greater than,\" because the fingerprint blocks some light, so the measured absorbance is too high",
 "yes": "Greater than. The fingerprint blocks some of the light, so the absorbance reads too high, and so does the concentration.",
 "no": "Greater than, because the fingerprint affects the measurement.",
 "why": "Affects it how? Say that it blocks light, so the absorbance is too high."
@@ -530,14 +530,14 @@
 "points": [
 {
 "tag": "know",
-"text": "For stating that ethanol molecules form hydrogen bonds with each other (they have an O-H bond) and dimethyl ether molecules do not",
+"text": "Stating that ethanol molecules form hydrogen bonds with each other (they have an O-H bond) and dimethyl ether molecules do not",
 "yes": "Ethanol has an O-H bond, so its molecules form hydrogen bonds with each other. Dimethyl ether has no O-H bond, so it has only dipole-dipole and dispersion forces.",
 "no": "Ethanol has hydrogen bonds because it contains hydrogen and oxygen.",
 "why": "So does dimethyl ether. Hydrogen bonds between molecules need H bonded to N, O, or F. Say that ethanol has O-H and the ether does not."
 },
 {
 "tag": "why",
-"text": "For explaining that the forces between ethanol molecules are stronger, so more energy is needed to separate the molecules",
+"text": "Explaining that the forces between ethanol molecules are stronger, so more energy is needed to separate the molecules",
 "yes": "The forces between ethanol molecules are stronger, so it takes more energy to pull the molecules apart and boil the liquid.",
 "no": "The bonds in ethanol are stronger, so it takes more heat to break them.",
 "why": "Which bonds? Boiling does not break the bonds inside a molecule. Say that the forces between molecules are stronger."
@@ -556,7 +556,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For *n* = *PV*/(*RT*) = 0.0501 mol, with the temperature in kelvins",
+"text": "*n* = *PV*/(*RT*) = 0.0501 mol, with the temperature in kelvins",
 "yes": "*n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol",
 "no": "*n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol",
 "why": "The temperature must be in kelvins: 25 + 273 = 298 K."
@@ -574,7 +574,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the molecules move faster, so they hit the walls more often and with more force",
+"text": "Explaining that the molecules move faster, so they hit the walls more often and with more force",
 "yes": "At a higher temperature the molecules move faster. They hit the walls more often and harder, so the pressure goes up.",
 "no": "The pressure increases because pressure and temperature are directly proportional.",
 "why": "That is the gas law. The question asks about particles: how they move and how they hit the walls."
@@ -592,7 +592,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that attractions between the molecules reduce the force of their collisions with the walls",
+"text": "Explaining that attractions between the molecules reduce the force of their collisions with the walls",
 "yes": "The molecules are close together and slow, so they attract each other. That pulls them back a little, and they hit the walls with less force.",
 "no": "Real gases do not follow the ideal gas law at low temperatures.",
 "why": "This says that the gas is not ideal, but not why. Name the cause: attractions between the molecules."
@@ -643,7 +643,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por decir que un cambio pequeño de concentración da el mayor cambio de absorbancia, así que la medición es más sensible",
+"text": "Decir que un cambio pequeño de concentración da el mayor cambio de absorbancia, así que la medición es más sensible",
 "yes": "A 630 nm, hasta un cambio pequeño de concentración produce un cambio claro de absorbancia, así que la medición es más precisa.",
 "no": "630 nm es buena porque ahí el colorante absorbe más luz.",
 "why": "Eso ya lo dice la pregunta. Agrega por qué ayuda: los cambios pequeños de concentración son más fáciles de medir."
@@ -661,7 +661,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por 1.30 × 10^{5} M^{−1} cm^{−1}, con unidades",
+"text": "1.30 × 10^{5} M^{−1} cm^{−1}, con unidades",
 "yes": "*ε* = *A*/(*bc*) = 0.130/[(1.00 cm)(1.00 × 10^{−6} M)] = 1.30 × 10^{5} M^{−1} cm^{−1}",
 "no": "*ε* = 0.130/[(1.00)(1.00 × 10^{−6})] = 1.30 × 10^{5}",
 "why": "El número es correcto, pero la pregunta pide unidades. Al dividir entre cm y M queda M^{−1} cm^{−1}."
@@ -679,14 +679,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por la concentración de la muestra diluida: 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M, o un valor congruente con la parte A",
+"text": "La concentración de la muestra diluida: 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M, o un valor congruente con la parte A",
 "yes": "*c* = *A*/(*εb*) = 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M en la muestra diluida",
 "no": "*c* = *A* × *ε* = (0.325)(1.30 × 10^{5}) = 4.23 × 10^{4} M",
 "why": "Despeja *c* antes de usar números: divide entre *ε*, no multipliques. Además, una concentración de 42,300 M es imposible, señal de que hay que revisar."
 },
 {
 "tag": "calc",
-"text": "Por multiplicar por el factor de dilución, 10: 2.50 × 10^{−5} M en la bebida, o un valor congruente con el primer paso",
+"text": "Multiplicar por el factor de dilución, 10: 2.50 × 10^{−5} M en la bebida, o un valor congruente con el primer paso",
 "yes": "La muestra se diluyó de 5.00 mL a 50.00 mL, así que la bebida está 10 veces más concentrada: 2.50 × 10^{−5} M.",
 "no": "La concentración del colorante en la bebida es de 2.50 × 10^{−6} M.",
 "why": "Esa es la muestra diluida. La bebida se diluyó 10 veces, así que multiplica por 10."
@@ -705,7 +705,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"mayor que\", porque la huella bloquea parte de la luz, así que la absorbancia medida es demasiado alta",
+"text": "\"Mayor que\", porque la huella bloquea parte de la luz, así que la absorbancia medida es demasiado alta",
 "yes": "Mayor que. La huella bloquea parte de la luz, así que la absorbancia sale demasiado alta, y la concentración también.",
 "no": "Mayor que, porque la huella afecta la medición.",
 "why": "¿Cómo la afecta? Di que bloquea luz, así que la absorbancia es demasiado alta."
@@ -742,14 +742,14 @@
 "points": [
 {
 "tag": "know",
-"text": "Por decir que las moléculas de etanol forman puentes de hidrógeno entre sí (tienen un enlace O-H) y las de éter dimetílico no",
+"text": "Decir que las moléculas de etanol forman puentes de hidrógeno entre sí (tienen un enlace O-H) y las de éter dimetílico no",
 "yes": "El etanol tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene enlace O-H, así que solo tiene fuerzas dipolo-dipolo y de dispersión.",
 "no": "El etanol tiene puentes de hidrógeno porque contiene hidrógeno y oxígeno.",
 "why": "El éter dimetílico también. Un puente de hidrógeno entre moléculas necesita un H unido a N, O o F. Di que el etanol tiene O-H y el éter no."
 },
 {
 "tag": "why",
-"text": "Por explicar que las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separar las moléculas",
+"text": "Explicar que las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separar las moléculas",
 "yes": "Las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separar las moléculas y hacer hervir el líquido.",
 "no": "Los enlaces del etanol son más fuertes, así que se necesita más calor para romperlos.",
 "why": "¿Cuáles enlaces? Hervir no rompe los enlaces dentro de una molécula. Di que las fuerzas entre las moléculas son más fuertes."
@@ -768,7 +768,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por *n* = *PV*/(*RT*) = 0.0501 mol, con la temperatura en kelvins",
+"text": "*n* = *PV*/(*RT*) = 0.0501 mol, con la temperatura en kelvins",
 "yes": "*n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol",
 "no": "*n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol",
 "why": "La temperatura tiene que estar en kelvins: 25 + 273 = 298 K."
@@ -786,7 +786,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que las moléculas se mueven más rápido, así que chocan con las paredes más seguido y con más fuerza",
+"text": "Explicar que las moléculas se mueven más rápido, así que chocan con las paredes más seguido y con más fuerza",
 "yes": "A mayor temperatura las moléculas se mueven más rápido. Chocan con las paredes más seguido y más fuerte, así que la presión sube.",
 "no": "La presión aumenta porque la presión y la temperatura son directamente proporcionales.",
 "why": "Esa es la ley de los gases. La pregunta es sobre las partículas: cómo se mueven y cómo chocan con las paredes."
@@ -804,7 +804,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que las atracciones entre las moléculas reducen la fuerza de sus choques con las paredes",
+"text": "Explicar que las atracciones entre las moléculas reducen la fuerza de sus choques con las paredes",
 "yes": "Las moléculas están cerca y se mueven despacio, así que se atraen. Eso las jala un poco hacia atrás, y chocan con las paredes con menos fuerza.",
 "no": "Los gases reales no siguen la ley de los gases ideales a temperaturas bajas.",
 "why": "Esto dice que el gas no es ideal, pero no dice por qué. Nombra la causa: las atracciones entre las moléculas."
@@ -845,7 +845,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}",
+"text": "MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}",
 "yes": "MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}",
 "no": "MnO_{4}^{−} + 8H^{+} + Fe^{2+} → Mn^{2+} + 4H_{2}O + Fe^{3+}",
 "why": "The atoms balance, but the charge does not: 9+ on the left and 5+ on the right. Multiply the iron half-reaction by 5 so the electrons cancel."
@@ -864,7 +864,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For Fe^{2+}, because the oxidation number of iron increases from +2 to +3",
+"text": "Fe^{2+}, because the oxidation number of iron increases from +2 to +3",
 "yes": "Fe^{2+} is oxidized. The oxidation number of iron goes up from +2 to +3.",
 "no": "Fe^{2+} is oxidized, because it loses electrons.",
 "why": "True, but the question asks for oxidation numbers. Add them: iron goes from +2 to +3."
@@ -882,14 +882,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For the moles of Fe^{2+}, using the 1:5 ratio: (0.01165 L)(0.0200 M)(5) = 1.165 × 10^{−3} mol",
+"text": "The moles of Fe^{2+}, using the 1:5 ratio: (0.01165 L)(0.0200 M)(5) = 1.165 × 10^{−3} mol",
 "yes": "(0.01165 L)(0.0200 mol/L) = 2.33 × 10^{−4} mol MnO_{4}^{−}. Times 5 is 1.165 × 10^{−3} mol Fe^{2+}.",
 "no": "(0.01165 L)(0.0200 mol/L) = 2.33 × 10^{−4} mol, so there are 2.33 × 10^{−4} mol of Fe^{2+}.",
 "why": "These are moles of MnO_{4}^{−}. Each one reacts with 5 Fe^{2+}, so multiply by 5."
 },
 {
 "tag": "calc",
-"text": "For the mass in milligrams: 65.1 mg, or a value consistent with the moles found",
+"text": "The mass in milligrams: 65.1 mg, or a value consistent with the moles found",
 "yes": "(1.165 × 10^{−3} mol)(55.85 g/mol) = 0.0651 g = 65.1 mg",
 "no": "(1.165 × 10^{−3} mol)(55.85 g/mol) = 0.0651",
 "why": "No unit, and the question asks for milligrams. 0.0651 g is 65.1 mg."
@@ -920,7 +920,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}",
+"text": "MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}",
 "yes": "MnO_{4}^{−} + 8H^{+} + 5Fe^{2+} → Mn^{2+} + 4H_{2}O + 5Fe^{3+}",
 "no": "MnO_{4}^{−} + 8H^{+} + Fe^{2+} → Mn^{2+} + 4H_{2}O + Fe^{3+}",
 "why": "Los átomos están balanceados, pero la carga no: 9+ a la izquierda y 5+ a la derecha. Multiplica por 5 la semirreacción del hierro para que se cancelen los electrones."
@@ -939,7 +939,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por Fe^{2+}, porque el número de oxidación del hierro aumenta de +2 a +3",
+"text": "Fe^{2+}, porque el número de oxidación del hierro aumenta de +2 a +3",
 "yes": "Se oxida Fe^{2+}. El número de oxidación del hierro sube de +2 a +3.",
 "no": "Se oxida Fe^{2+}, porque pierde electrones.",
 "why": "Es cierto, pero la pregunta pide números de oxidación. Agrégalos: el hierro pasa de +2 a +3."
@@ -957,14 +957,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por los moles de Fe^{2+}, usando la razón 1:5: (0.01165 L)(0.0200 M)(5) = 1.165 × 10^{−3} mol",
+"text": "Los moles de Fe^{2+}, usando la razón 1:5: (0.01165 L)(0.0200 M)(5) = 1.165 × 10^{−3} mol",
 "yes": "(0.01165 L)(0.0200 mol/L) = 2.33 × 10^{−4} mol de MnO_{4}^{−}. Por 5 da 1.165 × 10^{−3} mol de Fe^{2+}.",
 "no": "(0.01165 L)(0.0200 mol/L) = 2.33 × 10^{−4} mol, así que hay 2.33 × 10^{−4} mol de Fe^{2+}.",
 "why": "Esos son los moles de MnO_{4}^{−}. Cada uno reacciona con 5 Fe^{2+}, así que multiplica por 5."
 },
 {
 "tag": "calc",
-"text": "Por la masa en miligramos: 65.1 mg, o un valor congruente con los moles encontrados",
+"text": "La masa en miligramos: 65.1 mg, o un valor congruente con los moles encontrados",
 "yes": "(1.165 × 10^{−3} mol)(55.85 g/mol) = 0.0651 g = 65.1 mg",
 "no": "(1.165 × 10^{−3} mol)(55.85 g/mol) = 0.0651",
 "why": "No tiene unidad, y la pregunta pide miligramos. 0.0651 g son 65.1 mg."
@@ -1035,7 +1035,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 times as large (9 = 3^{2})",
+"text": "Second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 times as large (9 = 3^{2})",
 "yes": "Second order. From experiment 1 to 3, [NO] triples and [Br_{2}] stays the same. The rate goes up 9 times, and 9 = 3^{2}.",
 "no": "Second order, because the coefficient of NO in the equation is 2.",
 "why": "Orders come from data, not from coefficients. Compare two experiments."
@@ -1053,7 +1053,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For first order, using experiments 1 and 2: [Br_{2}] doubles, [NO] is constant, and the rate doubles",
+"text": "First order, using experiments 1 and 2: [Br_{2}] doubles, [NO] is constant, and the rate doubles",
 "yes": "First order. From experiment 1 to 2, [Br_{2}] doubles while [NO] stays at 0.100 M, and the rate doubles.",
 "no": "First order, because it is not squared.",
 "why": "That repeats the answer. Give the evidence: name the two experiments and say what changed."
@@ -1071,7 +1071,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For rate = *k*[NO]^{2}[Br_{2}], or a rate law consistent with part A",
+"text": "Rate = *k*[NO]^{2}[Br_{2}], or a rate law consistent with part A",
 "yes": "rate = *k*[NO]^{2}[Br_{2}]",
 "no": "rate = [NO]^{2}[Br_{2}]",
 "why": "The rate constant *k* is missing. A rate law always includes it."
@@ -1089,14 +1089,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For the value 12.0, or a value consistent with the rate law",
+"text": "The value 12.0, or a value consistent with the rate law",
 "yes": "*k* = rate/([NO]^{2}[Br_{2}]) = 0.0120/[(0.100)^{2}(0.100)] = 12.0",
 "no": "*k* = (0.0120)(0.100)^{2}(0.100) = 1.20 × 10^{−5}",
 "why": "Solve for *k* first: divide the rate by the concentrations."
 },
 {
 "tag": "calc",
-"text": "For units that match the rate law: M^{−2} s^{−1}",
+"text": "Units that match the rate law: M^{−2} s^{−1}",
 "yes": "(M/s)/(M^{2} · M) = M^{−2} s^{−1}",
 "no": "*k* = 12.0 M/s",
 "why": "M/s is the unit of the rate. Divide it by M^{3} to get the unit of *k*."
@@ -1114,7 +1114,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For using the 2:1 ratio: 0.0240 M/s",
+"text": "Using the 2:1 ratio: 0.0240 M/s",
 "yes": "2 NOBr form for every 1 Br_{2} used, so the rate is 2(0.0120) = 0.0240 M/s.",
 "no": "The rate is 0.0120 M/s, because all of the rates in a reaction are the same.",
 "why": "Look at the coefficients. Two NOBr form each time one Br_{2} is used, so NOBr forms twice as fast."
@@ -1135,7 +1135,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For adding the steps, canceling NOBr_{2}, and identifying NOBr_{2} as the intermediate",
+"text": "Adding the steps, canceling NOBr_{2}, and identifying NOBr_{2} as the intermediate",
 "yes": "NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. Cancel NOBr_{2}: 2NO + Br_{2} → 2NOBr. The intermediate is NOBr_{2}, which forms in step 1 and is used in step 2.",
 "no": "The intermediate is NOBr_{2}, because it forms in step 1 and is used in step 2.",
 "why": "Good, but that is half of the answer. Also show that the steps add up to the overall equation."
@@ -1154,7 +1154,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For using the slow step and replacing [NOBr_{2}] with the fast equilibrium to get rate = *k*[NO]^{2}[Br_{2}]",
+"text": "Using the slow step and replacing [NOBr_{2}] with the fast equilibrium to get rate = *k*[NO]^{2}[Br_{2}]",
 "yes": "Slow step: rate = *k*_{2}[NOBr_{2}][NO]. From step 1, [NOBr_{2}] = *K*[NO][Br_{2}]. So rate = *k*_{2}*K*[NO]^{2}[Br_{2}].",
 "no": "The slow step gives rate = *k*_{2}[NOBr_{2}][NO], so the mechanism is consistent.",
 "why": "An intermediate cannot stay in the rate law. Use the fast equilibrium to replace [NOBr_{2}]."
@@ -1174,7 +1174,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that a larger fraction of the collisions have at least the activation energy",
+"text": "Explaining that a larger fraction of the collisions have at least the activation energy",
 "yes": "At a higher temperature, a larger fraction of the collisions have enough energy to get over the activation energy, so more of them make product.",
 "no": "The molecules move faster, so they collide more often.",
 "why": "That is only a small part of it. The main reason is that more of the collisions have at least the activation energy."
@@ -1196,7 +1196,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For a curve with a lower peak that starts and ends at the same energies as the original curve",
+"text": "A curve with a lower peak that starts and ends at the same energies as the original curve",
 "yes": {
 "fig": "c5-ep-y",
 "alt": "Energy profile with a second, dashed curve for the catalyst. The dashed curve starts and ends at the same energies as the first curve, and its peak is lower."
@@ -1262,7 +1262,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 veces mayor (9 = 3^{2})",
+"text": "Segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 veces mayor (9 = 3^{2})",
 "yes": "Segundo orden. Del experimento 1 al 3, [NO] se triplica y [Br_{2}] no cambia. La velocidad es 9 veces mayor, y 9 = 3^{2}.",
 "no": "Segundo orden, porque el coeficiente de NO en la ecuación es 2.",
 "why": "Los órdenes vienen de los datos, no de los coeficientes. Compara dos experimentos."
@@ -1280,7 +1280,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por primer orden, usando los experimentos 1 y 2: [Br_{2}] se duplica, [NO] es constante y la velocidad se duplica",
+"text": "Primer orden, usando los experimentos 1 y 2: [Br_{2}] se duplica, [NO] es constante y la velocidad se duplica",
 "yes": "Primer orden. Del experimento 1 al 2, [Br_{2}] se duplica mientras [NO] sigue en 0.100 M, y la velocidad se duplica.",
 "no": "Primer orden, porque no está al cuadrado.",
 "why": "Eso repite la respuesta. Da la evidencia: nombra los dos experimentos y di qué cambió."
@@ -1298,7 +1298,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por velocidad = *k*[NO]^{2}[Br_{2}], o una ley de velocidad congruente con la parte A",
+"text": "Velocidad = *k*[NO]^{2}[Br_{2}], o una ley de velocidad congruente con la parte A",
 "yes": "velocidad = *k*[NO]^{2}[Br_{2}]",
 "no": "velocidad = [NO]^{2}[Br_{2}]",
 "why": "Falta la constante de velocidad, *k*. Una ley de velocidad siempre la incluye."
@@ -1316,14 +1316,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por el valor 12.0, o un valor congruente con la ley de velocidad",
+"text": "El valor 12.0, o un valor congruente con la ley de velocidad",
 "yes": "*k* = velocidad/([NO]^{2}[Br_{2}]) = 0.0120/[(0.100)^{2}(0.100)] = 12.0",
 "no": "*k* = (0.0120)(0.100)^{2}(0.100) = 1.20 × 10^{−5}",
 "why": "Primero despeja *k*: divide la velocidad entre las concentraciones."
 },
 {
 "tag": "calc",
-"text": "Por unidades que corresponden a la ley de velocidad: M^{−2} s^{−1}",
+"text": "Unidades que corresponden a la ley de velocidad: M^{−2} s^{−1}",
 "yes": "(M/s)/(M^{2} · M) = M^{−2} s^{−1}",
 "no": "*k* = 12.0 M/s",
 "why": "M/s es la unidad de la velocidad. Divídela entre M^{3} para obtener la unidad de *k*."
@@ -1341,7 +1341,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por usar la razón 2:1: 0.0240 M/s",
+"text": "Usar la razón 2:1: 0.0240 M/s",
 "yes": "Se forman 2 NOBr por cada Br_{2} que se consume, así que la velocidad es 2(0.0120) = 0.0240 M/s.",
 "no": "La velocidad es 0.0120 M/s, porque todas las velocidades de una reacción son iguales.",
 "why": "Mira los coeficientes. Se forman dos NOBr cada vez que se consume un Br_{2}, así que NOBr se forma al doble de velocidad."
@@ -1362,7 +1362,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por sumar los pasos, cancelar NOBr_{2} e identificar NOBr_{2} como el intermediario",
+"text": "Sumar los pasos, cancelar NOBr_{2} e identificar NOBr_{2} como el intermediario",
 "yes": "NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. Se cancela NOBr_{2}: 2NO + Br_{2} → 2NOBr. El intermediario es NOBr_{2}, que se forma en el paso 1 y se consume en el paso 2.",
 "no": "El intermediario es NOBr_{2}, porque se forma en el paso 1 y se consume en el paso 2.",
 "why": "Bien, pero es la mitad de la respuesta. Muestra también que los pasos suman la ecuación general."
@@ -1381,7 +1381,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por usar el paso lento y sustituir [NOBr_{2}] con el equilibrio rápido para obtener velocidad = *k*[NO]^{2}[Br_{2}]",
+"text": "Usar el paso lento y sustituir [NOBr_{2}] con el equilibrio rápido para obtener velocidad = *k*[NO]^{2}[Br_{2}]",
 "yes": "Paso lento: velocidad = *k*_{2}[NOBr_{2}][NO]. Del paso 1, [NOBr_{2}] = *K*[NO][Br_{2}]. Entonces velocidad = *k*_{2}*K*[NO]^{2}[Br_{2}].",
 "no": "El paso lento da velocidad = *k*_{2}[NOBr_{2}][NO], así que el mecanismo es consistente.",
 "why": "Un intermediario no puede quedarse en la ley de velocidad. Usa el equilibrio rápido para sustituir [NOBr_{2}]."
@@ -1401,7 +1401,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que una fracción mayor de los choques tiene al menos la energía de activación",
+"text": "Explicar que una fracción mayor de los choques tiene al menos la energía de activación",
 "yes": "A mayor temperatura, una fracción mayor de los choques tiene suficiente energía para superar la energía de activación, así que más choques forman producto.",
 "no": "Las moléculas se mueven más rápido, así que chocan más seguido.",
 "why": "Eso es solo una parte pequeña. La razón principal es que más choques tienen al menos la energía de activación."
@@ -1423,7 +1423,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por una curva con un máximo más bajo que empieza y termina en las mismas energías que la curva original",
+"text": "Una curva con un máximo más bajo que empieza y termina en las mismas energías que la curva original",
 "yes": {
 "fig": "c5-ep-y",
 "alt": "Perfil de energía con una segunda curva, punteada, para el catalizador. La curva punteada empieza y termina en las mismas energías que la primera, y su máximo es más bajo."
@@ -1471,7 +1471,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For *q* = *mc*Δ*T* with the mass of the whole solution: 3.76 kJ (3.8 kJ is also correct)",
+"text": "*q* = *mc*Δ*T* with the mass of the whole solution: 3.76 kJ (3.8 kJ is also correct)",
 "yes": "*q* = (100.0 g)(4.18 J/(g·°C))(9.0 °C) = 3,760 J = 3.76 kJ",
 "no": "*q* = (5.55 g)(4.18 J/(g·°C))(9.0 °C) = 209 J = 0.209 kJ",
 "why": "The whole solution warms up, not only the salt. Use 100.0 g."
@@ -1490,7 +1490,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For −75 kJ/mol, or a negative value consistent with part A",
+"text": "−75 kJ/mol, or a negative value consistent with part A",
 "yes": "5.55 g ÷ 110.98 g/mol = 0.0500 mol. Δ*H* = −3.76 kJ/0.0500 mol = −75 kJ/mol",
 "no": "Δ*H* = 3.76 kJ/0.0500 mol = 75 kJ/mol",
 "why": "The solution got warmer, so dissolving released energy. Δ*H* must be negative."
@@ -1509,7 +1509,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that the attractions that form between the ions and water release more energy than it takes to separate the ions (and the water molecules)",
+"text": "Explaining that the attractions that form between the ions and water release more energy than it takes to separate the ions (and the water molecules)",
 "yes": "It takes energy to pull the ions apart, but more energy is released when the ions are attracted to water molecules.",
 "no": "Energy is released when the ionic bonds in CaCl_{2} break.",
 "why": "Breaking attractions always takes in energy. Energy is released when new attractions form between the ions and water."
@@ -1527,7 +1527,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"less than,\" because the measured temperature change is too small, so the calculated heat is too small",
+"text": "\"Less than,\" because the measured temperature change is too small, so the calculated heat is too small",
 "yes": "Less than. With heat lost to the air, the temperature rises less than it should, so *q* and Δ*H* come out too small.",
 "no": "Less than, because some heat was lost.",
 "why": "Connect it to the data. Lost heat makes Δ*T* too small, and that makes the calculated *q* too small."
@@ -1554,7 +1554,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por *q* = *mc*Δ*T* con la masa de toda la solución: 3.76 kJ (3.8 kJ también es correcto)",
+"text": "*q* = *mc*Δ*T* con la masa de toda la solución: 3.76 kJ (3.8 kJ también es correcto)",
 "yes": "*q* = (100.0 g)(4.18 J/(g·°C))(9.0 °C) = 3,760 J = 3.76 kJ",
 "no": "*q* = (5.55 g)(4.18 J/(g·°C))(9.0 °C) = 209 J = 0.209 kJ",
 "why": "Se calienta toda la solución, no solo la sal. Usa 100.0 g."
@@ -1573,7 +1573,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por −75 kJ/mol, o un valor negativo congruente con la parte A",
+"text": "−75 kJ/mol, o un valor negativo congruente con la parte A",
 "yes": "5.55 g ÷ 110.98 g/mol = 0.0500 mol. Δ*H* = −3.76 kJ/0.0500 mol = −75 kJ/mol",
 "no": "Δ*H* = 3.76 kJ/0.0500 mol = 75 kJ/mol",
 "why": "La solución se calentó, así que la disolución liberó energía. Δ*H* tiene que ser negativo."
@@ -1592,7 +1592,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que las atracciones que se forman entre los iones y el agua liberan más energía que la que se necesita para separar los iones (y las moléculas de agua)",
+"text": "Explicar que las atracciones que se forman entre los iones y el agua liberan más energía que la que se necesita para separar los iones (y las moléculas de agua)",
 "yes": "Se necesita energía para separar los iones, pero se libera más energía cuando los iones son atraídos por las moléculas de agua.",
 "no": "Se libera energía cuando se rompen los enlaces iónicos de CaCl_{2}.",
 "why": "Romper atracciones siempre absorbe energía. La energía se libera cuando se forman nuevas atracciones entre los iones y el agua."
@@ -1610,7 +1610,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"menor que\", porque el cambio de temperatura medido es demasiado pequeño, así que el calor calculado es demasiado pequeño",
+"text": "\"Menor que\", porque el cambio de temperatura medido es demasiado pequeño, así que el calor calculado es demasiado pequeño",
 "yes": "Menor que. Como se pierde calor hacia el aire, la temperatura sube menos de lo que debería, así que *q* y Δ*H* salen demasiado pequeños.",
 "no": "Menor que, porque se perdió algo de calor.",
 "why": "Relaciónalo con los datos. El calor perdido hace que Δ*T* sea demasiado pequeño, y por eso el *q* calculado también lo es."
@@ -1655,7 +1655,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90",
+"text": "*K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90",
 "yes": "*K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90",
 "no": "*K*_{p} = *P*_{NO₂}/*P*_{N₂O₄} = 0.60/0.40 = 1.5",
 "why": "The coefficient 2 becomes an exponent. Square the pressure of NO_{2}."
@@ -1673,7 +1673,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"darker,\" because the forward reaction is endothermic, so a higher temperature favors the product, NO_{2}",
+"text": "\"Darker,\" because the forward reaction is endothermic, so a higher temperature favors the product, NO_{2}",
 "yes": "Darker. The forward reaction is endothermic, so heating shifts the equilibrium toward the products and makes more brown NO_{2}.",
 "no": "Darker, because the equilibrium shifts to the right.",
 "why": "Why to the right? Use Δ*H*: it is positive, so the forward reaction takes in heat."
@@ -1691,7 +1691,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For *Q* = (0.50)^{2}/0.50 = 0.50, which is less than *K*_{p}, so the reaction proceeds toward the products",
+"text": "*Q* = (0.50)^{2}/0.50 = 0.50, which is less than *K*_{p}, so the reaction proceeds toward the products",
 "yes": "*Q* = (0.50)^{2}/0.50 = 0.50. *Q* is less than *K*_{p} (0.90), so the reaction goes toward the products.",
 "no": "The two pressures are equal, so the reaction is already at equilibrium.",
 "why": "Equilibrium does not mean equal amounts. Calculate *Q* and compare it with *K*_{p}."
@@ -1709,7 +1709,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"not correct,\" because the partial pressures of NO_{2} and N_{2}O_{4} do not change, so *Q* still equals *K*_{p}",
+"text": "\"Not correct,\" because the partial pressures of NO_{2} and N_{2}O_{4} do not change, so *Q* still equals *K*_{p}",
 "yes": "Not correct. The flask is rigid, so the partial pressures of NO_{2} and N_{2}O_{4} stay the same. *Q* still equals *K*_{p}, so nothing shifts.",
 "no": "Not correct, because argon is a noble gas and does not react.",
 "why": "True, but it does not finish the argument. Say that the partial pressures of NO_{2} and N_{2}O_{4} do not change."
@@ -1742,7 +1742,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90",
+"text": "*K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90",
 "yes": "*K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90",
 "no": "*K*_{p} = *P*_{NO₂}/*P*_{N₂O₄} = 0.60/0.40 = 1.5",
 "why": "El coeficiente 2 se vuelve un exponente. Eleva al cuadrado la presión de NO_{2}."
@@ -1760,7 +1760,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"más oscuro\", porque la reacción directa es endotérmica, así que una temperatura mayor favorece el producto, NO_{2}",
+"text": "\"Más oscuro\", porque la reacción directa es endotérmica, así que una temperatura mayor favorece el producto, NO_{2}",
 "yes": "Más oscuro. La reacción directa es endotérmica, así que al calentar el equilibrio se desplaza hacia los productos y se forma más NO_{2} café.",
 "no": "Más oscuro, porque el equilibrio se desplaza a la derecha.",
 "why": "¿Por qué a la derecha? Usa Δ*H*: es positivo, así que la reacción directa absorbe calor."
@@ -1778,7 +1778,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por *Q* = (0.50)^{2}/0.50 = 0.50, que es menor que *K*_{p}, así que la reacción avanza hacia los productos",
+"text": "*Q* = (0.50)^{2}/0.50 = 0.50, que es menor que *K*_{p}, así que la reacción avanza hacia los productos",
 "yes": "*Q* = (0.50)^{2}/0.50 = 0.50. *Q* es menor que *K*_{p} (0.90), así que la reacción avanza hacia los productos.",
 "no": "Las dos presiones son iguales, así que la reacción ya está en equilibrio.",
 "why": "Equilibrio no quiere decir cantidades iguales. Calcula *Q* y compárala con *K*_{p}."
@@ -1796,7 +1796,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"no tiene razón\", porque las presiones parciales de NO_{2} y N_{2}O_{4} no cambian, así que *Q* sigue siendo igual a *K*_{p}",
+"text": "\"No tiene razón\", porque las presiones parciales de NO_{2} y N_{2}O_{4} no cambian, así que *Q* sigue siendo igual a *K*_{p}",
 "yes": "No tiene razón. El matraz es rígido, así que las presiones parciales de NO_{2} y N_{2}O_{4} no cambian. *Q* sigue siendo igual a *K*_{p}, así que no hay desplazamiento.",
 "no": "No tiene razón, porque el argón es un gas noble y no reacciona.",
 "why": "Es cierto, pero no termina el argumento. Di que las presiones parciales de NO_{2} y N_{2}O_{4} no cambian."
@@ -1835,7 +1835,7 @@
 "points": [
 {
 "tag": "know",
-"text": "For HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O",
+"text": "HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O",
 "yes": "HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O",
 "no": "H^{+} + OH^{−} → H_{2}O",
 "why": "That is for a strong acid. Lactic acid is weak, so most of it is not ionized. Write the whole molecule, HC_{3}H_{5}O_{3}."
@@ -1853,14 +1853,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "For a correct setup: 1.4 × 10^{−4} = *x*^{2}/0.100, or with (0.100 − *x*) in the denominator",
+"text": "A correct setup: 1.4 × 10^{−4} = *x*^{2}/0.100, or with (0.100 − *x*) in the denominator",
 "yes": "*K*_{a} = [H_{3}O^{+}][C_{3}H_{5}O_{3}^{−}]/[HC_{3}H_{5}O_{3}], so 1.4 × 10^{−4} = *x*^{2}/0.100",
 "no": "[H_{3}O^{+}] = 0.100 M, because the acid is 0.100 M",
 "why": "Only a strong acid ionizes completely. For a weak acid, use *K*_{a} to find [H_{3}O^{+}]."
 },
 {
 "tag": "calc",
-"text": "For pH = 2.43, or a value consistent with the setup",
+"text": "pH = 2.43, or a value consistent with the setup",
 "yes": "*x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, so pH = −log(3.7 × 10^{−3}) = 2.43",
 "no": "*x* = 3.7 × 10^{−3}",
 "why": "This is [H_{3}O^{+}]. The question asks for the pH, so take the negative log."
@@ -1879,7 +1879,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For pH = p*K*_{a} = 3.85, because half of the acid has reacted and [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]",
+"text": "pH = p*K*_{a} = 3.85, because half of the acid has reacted and [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]",
 "yes": "Half of the acid has reacted, so [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] and pH = p*K*_{a} = 3.85.",
 "no": "pH = p*K*_{a} = 3.85",
 "why": "The value is right, but the question asks for a reason. Say that half of the acid has reacted, so the two concentrations are equal."
@@ -1901,7 +1901,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "For a curve that starts near pH 2.4, rises slowly, and passes near pH 3.85 at 12.5 mL",
+"text": "A curve that starts near pH 2.4, rises slowly, and passes near pH 3.85 at 12.5 mL",
 "yes": {
 "fig": "c8-y",
 "alt": "Titration curve. It starts at pH 2.4, rises slowly through pH 3.85 at 12.5 milliliters, rises steeply at 25 milliliters through pH 8.3 and levels off near pH 12.4."
@@ -1914,7 +1914,7 @@
 },
 {
 "tag": "draw",
-"text": "For a steep rise at 25.0 mL with the equivalence point above pH 7, and then a curve that levels off near pH 12",
+"text": "A steep rise at 25.0 mL with the equivalence point above pH 7, and then a curve that levels off near pH 12",
 "yes": {
 "fig": "c8-y",
 "alt": "Titration curve. It starts at pH 2.4, rises slowly through pH 3.85 at 12.5 milliliters, rises steeply at 25 milliliters through pH 8.3 and levels off near pH 12.4."
@@ -1941,7 +1941,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For explaining that C_{3}H_{5}O_{3}^{−} is a weak base that reacts with water and makes OH^{−}",
+"text": "Explaining that C_{3}H_{5}O_{3}^{−} is a weak base that reacts with water and makes OH^{−}",
 "yes": "At the equivalence point all of the acid has become C_{3}H_{5}O_{3}^{−}. This ion is a weak base, and it reacts with water to make some OH^{−}.",
 "no": "It is greater than 7 because NaOH is a strong base.",
 "why": "At the equivalence point there is no extra NaOH. Look at what is left: C_{3}H_{5}O_{3}^{−}, a weak base."
@@ -1979,7 +1979,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For phenolphthalein, because its range includes the pH at the equivalence point, 8.28",
+"text": "Phenolphthalein, because its range includes the pH at the equivalence point, 8.28",
 "yes": "Phenolphthalein. Its range, 8.2 to 10.0, includes 8.28, the pH at the equivalence point.",
 "no": "Phenolphthalein, because it is the one that is used for acid-base titrations.",
 "why": "All three are used. Compare the ranges with 8.28, the pH at the equivalence point."
@@ -1997,7 +1997,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, and explaining that the C_{3}H_{5}O_{3}^{−} uses up the added acid",
+"text": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, and explaining that the C_{3}H_{5}O_{3}^{−} uses up the added acid",
 "yes": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. The lactate ion reacts with the added acid, so [H_{3}O^{+}] stays almost the same.",
 "no": "The mixture is a buffer, and buffers resist changes in pH.",
 "why": "That is the definition of a buffer. Show what happens: C_{3}H_{5}O_{3}^{−} reacts with the added H_{3}O^{+}."
@@ -2015,7 +2015,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"increase,\" with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11%)",
+"text": "\"Increase,\" with a correct reason: after dilution *Q* is less than *K*_{a}, so more acid ionizes (or calculated values of about 3.7% and 11%)",
 "yes": "It increases. Adding water makes *Q* less than *K*_{a}, so more of the acid ionizes to get back to equilibrium.",
 "no": "It decreases, because [H_{3}O^{+}] is lower in the diluted solution.",
 "why": "[H_{3}O^{+}] does go down, but a larger share of the acid ionizes: about 3.7% at 0.100 M and 11% at 0.0100 M."
@@ -2042,7 +2042,7 @@
 "points": [
 {
 "tag": "know",
-"text": "Por HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O",
+"text": "HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O",
 "yes": "HC_{3}H_{5}O_{3} + OH^{−} → C_{3}H_{5}O_{3}^{−} + H_{2}O",
 "no": "H^{+} + OH^{−} → H_{2}O",
 "why": "Esa es para un ácido fuerte. El ácido láctico es débil, así que casi todo está sin ionizar. Escribe la molécula completa, HC_{3}H_{5}O_{3}."
@@ -2060,14 +2060,14 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por un planteamiento correcto: 1.4 × 10^{−4} = *x*^{2}/0.100, o con (0.100 − *x*) en el denominador",
+"text": "Un planteamiento correcto: 1.4 × 10^{−4} = *x*^{2}/0.100, o con (0.100 − *x*) en el denominador",
 "yes": "*K*_{a} = [H_{3}O^{+}][C_{3}H_{5}O_{3}^{−}]/[HC_{3}H_{5}O_{3}], así que 1.4 × 10^{−4} = *x*^{2}/0.100",
 "no": "[H_{3}O^{+}] = 0.100 M, porque el ácido es 0.100 M",
 "why": "Solo un ácido fuerte se ioniza por completo. Con un ácido débil, usa *K*_{a} para encontrar [H_{3}O^{+}]."
 },
 {
 "tag": "calc",
-"text": "Por pH = 2.43, o un valor congruente con el planteamiento",
+"text": "pH = 2.43, o un valor congruente con el planteamiento",
 "yes": "*x* = [H_{3}O^{+}] = 3.7 × 10^{−3} M, así que pH = −log(3.7 × 10^{−3}) = 2.43",
 "no": "*x* = 3.7 × 10^{−3}",
 "why": "Eso es [H_{3}O^{+}]. La pregunta pide el pH, así que calcula el logaritmo negativo."
@@ -2086,7 +2086,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por pH = p*K*_{a} = 3.85, porque reaccionó la mitad del ácido y [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]",
+"text": "pH = p*K*_{a} = 3.85, porque reaccionó la mitad del ácido y [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}]",
 "yes": "Reaccionó la mitad del ácido, así que [HC_{3}H_{5}O_{3}] = [C_{3}H_{5}O_{3}^{−}] y pH = p*K*_{a} = 3.85.",
 "no": "pH = p*K*_{a} = 3.85",
 "why": "El valor es correcto, pero la pregunta pide una razón. Di que reaccionó la mitad del ácido, así que las dos concentraciones son iguales."
@@ -2108,7 +2108,7 @@
 "points": [
 {
 "tag": "draw",
-"text": "Por una curva que empieza cerca de pH 2.4, sube despacio y pasa cerca de pH 3.85 a los 12.5 mL",
+"text": "Una curva que empieza cerca de pH 2.4, sube despacio y pasa cerca de pH 3.85 a los 12.5 mL",
 "yes": {
 "fig": "c8-y",
 "alt": "Curva de titulación. Empieza en pH 2.4, sube despacio y pasa por pH 3.85 a los 12.5 mililitros, sube casi vertical a los 25 mililitros pasando por pH 8.3 y se aplana cerca de pH 12.4."
@@ -2121,7 +2121,7 @@
 },
 {
 "tag": "draw",
-"text": "Por una subida casi vertical a los 25.0 mL con el punto de equivalencia arriba de pH 7, y luego una curva que se aplana cerca de pH 12",
+"text": "Una subida casi vertical a los 25.0 mL con el punto de equivalencia arriba de pH 7, y luego una curva que se aplana cerca de pH 12",
 "yes": {
 "fig": "c8-y",
 "alt": "Curva de titulación. Empieza en pH 2.4, sube despacio y pasa por pH 3.85 a los 12.5 mililitros, sube casi vertical a los 25 mililitros pasando por pH 8.3 y se aplana cerca de pH 12.4."
@@ -2148,7 +2148,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por explicar que C_{3}H_{5}O_{3}^{−} es una base débil que reacciona con el agua y forma OH^{−}",
+"text": "Explicar que C_{3}H_{5}O_{3}^{−} es una base débil que reacciona con el agua y forma OH^{−}",
 "yes": "En el punto de equivalencia todo el ácido se volvió C_{3}H_{5}O_{3}^{−}. Este ion es una base débil y reacciona con el agua para formar un poco de OH^{−}.",
 "no": "Es mayor que 7 porque NaOH es una base fuerte.",
 "why": "En el punto de equivalencia no sobra NaOH. Mira lo que queda: C_{3}H_{5}O_{3}^{−}, una base débil."
@@ -2186,7 +2186,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por la fenolftaleína, porque su intervalo incluye el pH en el punto de equivalencia, 8.28",
+"text": "La fenolftaleína, porque su intervalo incluye el pH en el punto de equivalencia, 8.28",
 "yes": "Fenolftaleína. Su intervalo, de 8.2 a 10.0, incluye 8.28, el pH en el punto de equivalencia.",
 "no": "Fenolftaleína, porque es la que se usa en las titulaciones ácido-base.",
 "why": "Los tres se usan. Compara los intervalos con 8.28, el pH en el punto de equivalencia."
@@ -2204,7 +2204,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, y por explicar que C_{3}H_{5}O_{3}^{−} consume el ácido agregado",
+"text": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O, y por explicar que C_{3}H_{5}O_{3}^{−} consume el ácido agregado",
 "yes": "C_{3}H_{5}O_{3}^{−} + H_{3}O^{+} → HC_{3}H_{5}O_{3} + H_{2}O. El ion lactato reacciona con el ácido agregado, así que [H_{3}O^{+}] casi no cambia.",
 "no": "La mezcla es un amortiguador, y los amortiguadores resisten los cambios de pH.",
 "why": "Esa es la definición de amortiguador. Muestra lo que pasa: C_{3}H_{5}O_{3}^{−} reacciona con el H_{3}O^{+} agregado."
@@ -2222,7 +2222,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"aumenta\", con una razón correcta: después de diluir, *Q* es menor que *K*_{a}, así que se ioniza más ácido (o valores calculados de cerca de 3.7% y 11%)",
+"text": "\"Aumenta\", con una razón correcta: después de diluir, *Q* es menor que *K*_{a}, así que se ioniza más ácido (o valores calculados de cerca de 3.7% y 11%)",
 "yes": "Aumenta. Al agregar agua, *Q* es menor que *K*_{a}, así que se ioniza más ácido para volver al equilibrio.",
 "no": "Disminuye, porque [H_{3}O^{+}] es menor en la solución diluida.",
 "why": "[H_{3}O^{+}] sí baja, pero se ioniza una parte mayor del ácido: cerca de 3.7% a 0.100 M y 11% a 0.0100 M."
@@ -2281,7 +2281,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For 0.34 V − (−0.26 V) = 0.60 V",
+"text": "0.34 V − (−0.26 V) = 0.60 V",
 "yes": "*E*°_{cell} = 0.34 V − (−0.26 V) = 0.60 V",
 "no": "*E*°_{cell} = 0.34 V + (−0.26 V) = 0.08 V",
 "why": "Nickel is oxidized, so its reduction potential is subtracted: 0.34 − (−0.26)."
@@ -2299,7 +2299,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "For using *n* = 2 in Δ*G*° = −*nFE*°: about −120 kJ/mol_{rxn} (−116), or a value consistent with part A",
+"text": "Using *n* = 2 in Δ*G*° = −*nFE*°: about −120 kJ/mol_{rxn} (−116), or a value consistent with part A",
 "yes": "Δ*G*° = −*nFE*° = −(2)(96,485 C/mol)(0.60 V) = −116,000 J = −116 kJ/mol_{rxn}",
 "no": "Δ*G*° = −*nFE*° = −(1)(96,485 C/mol)(0.60 V) = −58 kJ/mol_{rxn}",
 "why": "Count the electrons in the half-reactions. Two are transferred, so *n* = 2."
@@ -2317,7 +2317,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For the nickel electrode, because Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, so nickel atoms leave the metal as ions",
+"text": "The nickel electrode, because Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, so nickel atoms leave the metal as ions",
 "yes": "The nickel electrode. Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, so nickel atoms leave the metal and go into the solution as ions.",
 "no": "The nickel electrode, because it is the anode.",
 "why": "True, but the question asks for a half-reaction. Show nickel metal turning into ions."
@@ -2335,7 +2335,7 @@
 "points": [
 {
 "tag": "why",
-"text": "For \"less than,\" because *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 is greater than 1, so the cell is closer to equilibrium",
+"text": "\"Less than,\" because *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 is greater than 1, so the cell is closer to equilibrium",
 "yes": "Less than. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. *Q* is greater than 1, so the cell is closer to equilibrium and the voltage is lower.",
 "no": "Less than, because there is less Cu^{2+} to react.",
 "why": "The question asks you to use *Q*. Show that *Q* is greater than 1, so the cell is closer to equilibrium than the standard cell."
@@ -2382,7 +2382,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por 0.34 V − (−0.26 V) = 0.60 V",
+"text": "0.34 V − (−0.26 V) = 0.60 V",
 "yes": "*E*°_{celda} = 0.34 V − (−0.26 V) = 0.60 V",
 "no": "*E*°_{celda} = 0.34 V + (−0.26 V) = 0.08 V",
 "why": "El níquel se oxida, así que su potencial de reducción se resta: 0.34 − (−0.26)."
@@ -2400,7 +2400,7 @@
 "points": [
 {
 "tag": "calc",
-"text": "Por usar *n* = 2 en Δ*G*° = −*nFE*°: cerca de −120 kJ/mol_{rxn} (−116), o un valor congruente con la parte A",
+"text": "Usar *n* = 2 en Δ*G*° = −*nFE*°: cerca de −120 kJ/mol_{rxn} (−116), o un valor congruente con la parte A",
 "yes": "Δ*G*° = −*nFE*° = −(2)(96,485 C/mol)(0.60 V) = −116,000 J = −116 kJ/mol_{rxn}",
 "no": "Δ*G*° = −*nFE*° = −(1)(96,485 C/mol)(0.60 V) = −58 kJ/mol_{rxn}",
 "why": "Cuenta los electrones de las semirreacciones. Se transfieren dos, así que *n* = 2."
@@ -2418,7 +2418,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por el electrodo de níquel, porque Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, así que los átomos de níquel salen del metal como iones",
+"text": "El electrodo de níquel, porque Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, así que los átomos de níquel salen del metal como iones",
 "yes": "El electrodo de níquel. Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, así que los átomos de níquel salen del metal y pasan a la solución como iones.",
 "no": "El electrodo de níquel, porque es el ánodo.",
 "why": "Es cierto, pero la pregunta pide una semirreacción. Muestra el níquel metálico convirtiéndose en iones."
@@ -2436,7 +2436,7 @@
 "points": [
 {
 "tag": "why",
-"text": "Por \"menor que\", porque *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 es mayor que 1, así que la celda está más cerca del equilibrio",
+"text": "\"Menor que\", porque *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 es mayor que 1, así que la celda está más cerca del equilibrio",
 "yes": "Menor que. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. *Q* es mayor que 1, así que la celda está más cerca del equilibrio y el voltaje es menor.",
 "no": "Menor que, porque hay menos Cu^{2+} para reaccionar.",
 "why": "La pregunta pide usar *Q*. Muestra que *Q* es mayor que 1, así que la celda está más cerca del equilibrio que la celda estándar."

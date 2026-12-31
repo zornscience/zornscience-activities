@@ -494,7 +494,7 @@
   function headline(s) {
     var r = s.earned / s.total;
     if (r === 1) return t("Every point! Try a new question.");
-    if (r >= 0.7) return t("Strong work. A few points to grab.");
+    if (r >= 0.7) return t("Strong work. You are close to every point.");
     if (r >= 0.4) return t("Good start. You found where your points are.");
     return t("Now you know what each point needs.");
   }

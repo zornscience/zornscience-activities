@@ -148,7 +148,7 @@
     "Done. Your score is {earned} of {total}.": "Listo. Tu resultado es {earned} de {total}.",
     "of {total}": "de {total}",
     "Every point! Try a new question.": "¡Todos los puntos! Intenta otra pregunta.",
-    "Strong work. A few points to grab.": "Muy buen trabajo. Quedan unos puntos por ganar.",
+    "Strong work. You are close to every point.": "Muy buen trabajo. Ya casi tienes todos los puntos.",
     "Good start. You found where your points are.": "Buen comienzo. Ya sabes dónde están tus puntos.",
     "Now you know what each point needs.": "Ahora sabes qué necesita cada punto.",
     "Your score: {earned} of {total} points.": "Tu resultado: {earned} de {total} puntos.",
