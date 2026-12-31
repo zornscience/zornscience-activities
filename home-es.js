@@ -93,7 +93,7 @@
   // Header and navigation
   "ZornScience home": "Inicio de ZornScience",
   "Practice Activities": "Actividades de práctica",
-  "Each activity goes with a lesson on zornscience.org. No login needed, and nothing you enter leaves your device.": "Cada actividad acompaña una lección de zornscience.org. No necesitas iniciar sesión, y nada de lo que escribes sale de tu dispositivo.",
+  "Each activity goes with a lesson on zornscience.org. No login needed, and nothing you enter leaves your device, unless you save ACT Practice scores with a practice code.": "Cada actividad acompaña una lección de zornscience.org. No necesitas iniciar sesión, y nada de lo que escribes sale de tu dispositivo, a menos que guardes tus puntajes de la práctica del ACT con un código de práctica.",
   "Jump to a subject": "Ir a un tema",
   "Atoms and bonding": "Átomos y enlaces",
   "Reactions": "Reacciones",
