@@ -70,7 +70,8 @@ for (const lang of ["en", "es"]) for (const lab of labs) {
       }
       expect(await page.evaluate(() => window.contacts.some(([type]) => type === "pointercancel"))).toBe(false);
       await send("touchCancel");
-      expect(await page.evaluate(() => window.contacts.at(-1)[0])).toBe("pointercancel");
+      // The cancel can reach the page a frame after the last queued move.
+      await expect.poll(() => page.evaluate(() => window.contacts.at(-1)[0])).toBe("pointercancel");
       expect(await reading(page, lab)).toBe(lab.high);
       if (lab.tool === "#hanger") {
         await expect(page.locator("#pause")).toHaveAttribute("aria-pressed", "true");

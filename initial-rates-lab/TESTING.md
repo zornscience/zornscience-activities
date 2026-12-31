@@ -1,6 +1,6 @@
 # Initial Rates Lab: testing
 
-Version: 1.1.5
+Version: 1.1.6
 
 Also check 360 x 640. Shift+Tab through the rate laws, the summaries and the two case buttons. The flask must leave the focused control clear.
 

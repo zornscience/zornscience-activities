@@ -1,6 +1,6 @@
 # Verification
 
-Version: 1.2.5
+Version: 1.2.6
 
 ## The unknown stays hidden (1.2.5)
 

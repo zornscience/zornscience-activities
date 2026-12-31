@@ -1,6 +1,6 @@
 # Solutions Lab testing
 
-Version: 1.2.6
+Version: 1.2.7
 
 ## Forced colors
 
