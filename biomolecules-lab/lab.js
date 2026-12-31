@@ -413,11 +413,12 @@
   const phone = matchMedia("screen and (max-width:600px)");
   let sceneBox, fresh = -1;
   function placeScene() {
-    const task = $("task"), bench = $("bench");
-    if (phone.matches !== (task.nextElementSibling === bench)) {
+    // The task card and the key terms share a column, so they move together.
+    const task = $("task"), side = task.parentElement, bench = $("bench");
+    if (phone.matches !== (side.nextElementSibling === bench)) {
       if (bench.contains(document.activeElement)) {
-        if (phone.matches) bench.before(task); else bench.after(task);
-      } else if (phone.matches) task.after(bench); else task.before(bench);
+        if (phone.matches) bench.before(side); else bench.after(side);
+      } else if (phone.matches) side.after(bench); else side.before(bench);
     }
     const result = task.querySelector(".zsa-bm-observe") || task.querySelector(".zsa-bm-example-box");
     if (!phone.matches) {
@@ -589,15 +590,18 @@
     const rows = model.ROWS[test], next = done[test];
     el("p", {class: "zsa-bm-reagent"}, task, t("Reagent: {reagent}", {reagent: t(REAGENTS[test])}));
     badges(task, rows.length, next);
-    // The trial comes first, next to the drawing. How the test is done and the safety note follow it.
+    // The trial comes first, next to the drawing. How the test is done follows it. The safety note stands right above the
+    // first trial's button, and after that it stays with the method.
+    const safety = () => el("p", {class: "zsa-bm-safety"}, task, t(SAFETY[test]));
     const method = () => {
       if (next > 1) exampleBox(task, exampleText(test));
       el("p", {class: "zsa-bm-how"}, task, t(HOW[test]));
       el("p", {class: "zsa-bm-variable"}, task, t("Only the sample changes. Everything else stays the same."));
-      el("p", {class: "zsa-bm-safety"}, task, t(SAFETY[test]));
+      if (next) safety();
     };
     if (next === 0) {
       el("p", {class: "zsa-bm-intro"}, task, t("Start with the worked example. Row 1 is water, the negative control."));
+      safety();
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-bm-example", "data-zsa-key": "example"}, el("div", {class: "zsa-bm-row"}, task), () => {
         done[test] = 1; fresh = 0;
         drawAll("predict:up");

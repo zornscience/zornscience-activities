@@ -52,6 +52,28 @@ for (const lang of ["en", "es"]) {
   }
 }
 
+for (const lang of ["en", "es"]) {
+  for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1366, 768]]) {
+    test("the safety note is read before the first trial of each test " + lang + " " + width, async ({page, problems}) => {
+      await open(page, lang, width, height, {reducedMotion: "reduce"});
+      for (const n of [1, 2, 3, 4]) {
+        await press(page, "part:" + n);
+        await key(page, "example").focus();
+        await expect(page.locator(".zsa-bm-safety")).toHaveCount(1);
+        const seen = await page.evaluate(() => {
+          const note = document.querySelector(".zsa-bm-safety"), go = document.querySelector('[data-zsa-key="example"]');
+          const a = note.getBoundingClientRect(), b = go.getBoundingClientRect();
+          return {above: a.bottom <= b.top, first: !!(note.compareDocumentPosition(go) & Node.DOCUMENT_POSITION_FOLLOWING), note: a.top >= -1 && a.bottom <= innerHeight + 1, button: b.top >= -1 && b.bottom <= innerHeight + 1};
+        });
+        expect(seen, "part " + n).toEqual({above: true, first: true, note: true, button: true});
+      }
+      // The key terms follow the task card.
+      expect(await page.evaluate(() => document.getElementById("zsa-bm-task").nextElementSibling.id)).toBe("zsa-bm-terms");
+      expect(problems).toEqual([]);
+    });
+  }
+}
+
 test("every tube, spot and well shows the model's result, and only after its row", async ({page, problems}) => {
   await open(page, "en", 1366, 768, {reducedMotion: "reduce"});
   for (const n of [1, 2, 3]) {

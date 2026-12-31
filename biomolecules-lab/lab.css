@@ -59,17 +59,18 @@ body:has(.zsa-bm) {background:#eef2f5;}
    left and stays on the screen beside the task card. From 980 px the results table sits under the drawing. */
 .zsa-bm-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
 .zsa-bm-bench {display:contents;}
+.zsa-bm-side {display:grid; gap:14px; min-width:0;}
 .zsa-bm-bench > .zsa-bm-scenebox {position:sticky; top:8px;}
 @media (min-width:601px) {
   .zsa-bm-layout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
   .zsa-bm-bench > .zsa-bm-scenebox {grid-column:1; grid-row:1;}
-  .zsa-bm-taskcard {grid-column:2; grid-row:1;}
+  .zsa-bm-side {grid-column:2; grid-row:1;}
   .zsa-bm-bench > .zsa-bm-tablewrap {grid-column:1 / -1;}
 }
 @media (min-width:980px) {
   .zsa-bm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto 1fr;}
   .zsa-bm-bench > .zsa-bm-scenebox {position:static;}
-  .zsa-bm-taskcard {grid-row:1 / 3;}
+  .zsa-bm-side {grid-row:1 / 3;}
   .zsa-bm-bench > .zsa-bm-tablewrap {grid-column:1; grid-row:2;}
 }
 
@@ -132,7 +133,7 @@ body:has(.zsa-bm) {background:#eef2f5;}
 
 
 /* Key terms bar: six words, each opens a short gloss with the word in the other language */
-.zsa-bm-terms {margin:0 0 12px; padding:10px 14px 12px; background:white; border:1px solid var(--bm-line); border-radius:14px;}
+.zsa-bm-terms {margin:0; min-width:0; padding:10px 14px 12px; background:white; border:1px solid var(--bm-line); border-radius:14px;}
 .zsa-bm-termshead {display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--bm-ink);}
 .zsa-bm .zsa-bm-termshead h2 {font-size:18px; margin:0;}
 .zsa-bm .zsa-bm-termsnote {margin:0;}
