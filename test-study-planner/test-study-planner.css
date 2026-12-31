@@ -18,7 +18,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp .zsa-btn--primary:active:not(:disabled) {transform:translateY(3px); box-shadow:0 1px 0 var(--tsp-deep);}
 .zsa-tsp-icon {width:20px; height:20px; flex:0 0 20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
 .zsa-tsp-hint {font-size:15px; color:var(--tsp-soft); line-height:1.45;}
-.zsa-tsp .zsa-tsp-link {min-height:44px; padding:4px 6px; border:0; background:none; color:#1d4ed8; font-size:15px; font-weight:600; text-decoration:underline; text-underline-offset:4px;}
+.zsa-tsp .zsa-tsp-link {min-height:44px; padding:4px 0; text-align:left; border:0; background:none; color:#1d4ed8; font-size:15px; font-weight:600; text-decoration:underline; text-underline-offset:4px;}
 .zsa-tsp .zsa-tsp-link--light {color:white;}
 
 /* The eight lights: --c on the dark stage, --d as text or a stripe on white (both 4.5:1 or better on their own ground) */
@@ -270,6 +270,9 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
   .zsa-tsp-stage {padding:12px; border-radius:22px;}
   .zsa-tsp-step {padding:14px 14px 16px;}
   .zsa-tsp-units {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .zsa-tsp .zsa-tsp-unit {grid-template-columns:minmax(0,1fr); align-content:start; gap:6px; padding:8px 10px 10px;}
+  .zsa-tsp-unitnum {height:30px; font-size:18px;} .zsa-tsp-unitpart {grid-column:1;}
+  .zsa-tsp-tabdate {display:none;}
   .zsa-tsp-head {gap:12px; align-items:flex-start;}
   .zsa-tsp-tile {width:84px; min-height:88px; border-radius:18px;} .zsa-tsp-tilenum {font-size:38px;} .zsa-tsp-tiletext {font-size:12px;}
   .zsa-tsp-weekdays, .zsa-tsp-cells {gap:4px;}
@@ -284,6 +287,12 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
   .zsa-tsp-day {padding:12px 12px 14px;}
   .zsa-tsp .zsa-tsp-start .zsa-btn--primary {width:100%;}
   .zsa-tsp-actions .zsa-btn {flex:1 1 40%;}
+}
+
+@media (max-width:379px) {
+  .zsa-tsp-units {grid-template-columns:minmax(0,1fr);}
+  .zsa-tsp .zsa-tsp-unit {grid-template-columns:auto minmax(0,1fr); align-content:center; gap:0 10px; min-height:50px; padding:6px 10px;}
+  .zsa-tsp-unitname {font-size:15px;} .zsa-tsp-unitpart {grid-column:2;}
 }
 
 /* High contrast: shapes and borders carry what color did */
