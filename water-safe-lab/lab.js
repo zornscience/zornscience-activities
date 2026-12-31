@@ -357,9 +357,10 @@
     line(g, "M-38 -58Q-36 -84 -18 -96", "#ffffff", 6, {opacity: .75, ...detail});
     if (fill === 1) path(g, "M-13 -207H13L10 -190H-10ZM-9 -220H9V-207H-9Z", paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
     if (tag) {
-      const w = tag.length * 11 + 14;
-      rect(g, -w / 2, -56, w, 30, 5, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
-      caption(g, 0, -33, "zsa-ws-tag", tag);
+      const w = tag.length * 11 + 14, one = tag.length === 1;
+      if (one) rect(g, -22, -70, 44, 40, 5, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+      else rect(g, -w / 2, -56, w, 30, 5, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+      caption(g, 0, one ? -39 : -33, one ? "zsa-ws-bottlelabel" : "zsa-ws-tag", tag);
     }
   }
   // A tap water sample bottle. The small ones on the shelf have no letter.

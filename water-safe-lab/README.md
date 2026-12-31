@@ -2,6 +2,8 @@
 
 Version: 1.1.0
 
+Version 1.1.0: the lab opens on a large drawing of the bench. What the step uses stands on the table (the stock solution and its flask, then the four standards, then the four taps) and the rest waits on a shelf, with the colorimeter always in view. On phones the drawing sits right above the button; from 601 px it stays beside the task; from 980 px the data tables sit under it. The run bar is below the lab. The numbers, questions, data and words did not change.
+
 On phones the flasks and last reading sit above the active button. The data tables follow the task. After calibration and the last sample, focus goes to the first control of the new part so the reading stays visible.
 
 Version 1.0.6: the action button keeps white text on its dark background while a step runs, so students can read it.
