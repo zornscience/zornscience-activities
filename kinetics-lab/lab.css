@@ -53,7 +53,7 @@
 .zsa-kn .zsa-kn-bar .zsa-eyebrow {color:#96fdd7;}
 .zsa-kn-boxcard .zsa-kn-small {color:#dbe7f5;}
 .zsa-kn-chamber {padding:14px 12px 10px;background:linear-gradient(#1d3553,#101e32);color:#fff;}
-.zsa-kn-vessel {position:relative;width:min(100%, max(420px, (100vh - 250px) * 1.888));aspect-ratio:880 / 466;margin:0 auto;}
+.zsa-kn-vessel {position:relative;width:min(100%, max(420px, (100vh - 278px) * 1.888));aspect-ratio:880 / 466;margin:0 auto;}
 .zsa-kn-frame {position:absolute;inset:0;width:100%;height:100%;}
 .zsa-kn .zsa-kn-vessel .zsa-kn-canvas {position:absolute;left:13.636%;top:3.863%;width:68.182%;height:85.837%;background:linear-gradient(160deg,#1a3559,#0b1729 60%);border-radius:3px;}
 .zsa-kn-narrow {margin:0 -8px;border-radius:12px;padding:8px 6px;}
