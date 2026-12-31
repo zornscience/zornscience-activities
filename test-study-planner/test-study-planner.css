@@ -63,6 +63,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-unitname {font-size:13.75px; font-weight:650; line-height:1.2; letter-spacing:-.02em; overflow-wrap:break-word; hyphens:auto;}
 .zsa-tsp-unitpart {grid-column:2; font-size:13px; font-weight:600;}
 /* In a narrow panel the number sits above the name, so a long name such as Thermochemistry stays on one line */
+.zsa .zsa-header-dialog h3 {margin:18px 0 4px;}
 .zsa-tsp-step {container-type:inline-size;}
 @container (max-width:620px) {
   .zsa-tsp .zsa-tsp-unit {grid-template-columns:minmax(0,1fr); align-content:center; gap:5px; padding:7px 8px 8px 9px;}
