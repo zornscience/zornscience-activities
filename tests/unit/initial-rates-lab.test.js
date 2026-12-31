@@ -213,14 +213,14 @@ test("initial rates: no dashes in the lab's files and the page is wired like the
   const html = read("initial-rates-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js", "../shared/zsa-offline.js", "../shared/zsa-report.js",
     "model.js", "data.js", "lab.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.1.5"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.1.6"'), asset);
   }
   assert.ok(html.indexOf('src="data.js') < html.indexOf('src="lab.js') && html.indexOf('src="model.js') < html.indexOf('src="lab.js'));
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.5"]);
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.5"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.1\.5">/);
-  assert.match(read("initial-rates-lab/README.md"), /^Version: 1\.1\.5$/m);
-  assert.match(read("initial-rates-lab/TESTING.md"), /^Version: 1\.1\.5$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.6"]);
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.6"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.1\.6">/);
+  assert.match(read("initial-rates-lab/README.md"), /^Version: 1\.1\.6$/m);
+  assert.match(read("initial-rates-lab/TESTING.md"), /^Version: 1\.1\.6$/m);
   assert.match(html, /connect-src 'none'/);
   assert.doesNotMatch(html.replace(/<script src="[^"]+" defer><\/script>/g, ""), /<script|\sstyle=|\son[a-z]+="/);
   assert.equal((html.match(/id="zsa-ir-live"/g) || []).length, 1);

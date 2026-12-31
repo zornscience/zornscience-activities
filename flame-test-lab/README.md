@@ -1,6 +1,8 @@
 # Virtual Flame Test Lab
 
-Version: 1.2.5
+Version: 1.2.6
+
+Version 1.2.6 makes the hint in the Instructions window readable: it is a darker gray on white. Look only; the model and questions are unchanged.
 
 Version 1.2.5 stops the row of symbols under the flame from giving away the unknown. Testing the unknown used to lift the symbol of its salt. Now a symbol lifts only while its own known sample is in the flame. The flame, its color text, the Lab check and its codes are unchanged.
 
