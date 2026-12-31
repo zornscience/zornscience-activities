@@ -54,7 +54,7 @@ test("starting points set the numbers, and each gives its own age", async ({page
   await page.getByRole("button", {name: "Accepted values"}).click();
   await expect(page.locator("#zsa-cm-lead")).toContainText("13.86 billion years old");
   await page.getByRole("button", {name: "Dark energy tuned to 0.654"}).click();
-  await expect(page.locator("#zsa-cm-lead")).toContainText("13.69 billion years old");
+  await expect(page.locator("#zsa-cm-lead")).toContainText("13.68 billion years old");
   await page.getByRole("button", {name: "Big Crunch"}).click();
   await expect(page.locator("#zsa-cm-lead")).toContainText("the universe stops growing at t = 7.79 billion years");
   await expect(page.locator("#zsa-cm-lead")).toContainText("(a Big Crunch)");
@@ -64,6 +64,9 @@ test("starting points set the numbers, and each gives its own age", async ({page
 test("typing a number reruns the model, a bad number is named and the last good run stays", async ({page, problems}) => {
   void problems;
   await go(page);
+  // Before version 1.0.2 a step of 0.01 jumped over the Big Bang here and gave 16.80.
+  await commit(page, "OL", "0.2");
+  await expect(page.locator("#zsa-cm-lead")).toContainText("the universe is 11.86 billion years old");
   await commit(page, "OL", "0.654");
   await expect(page.getByRole("button", {name: "Original program"})).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("#zsa-cm-preset-note")).toHaveText("Your own numbers.");
@@ -139,6 +142,8 @@ test("the step size check compares five steps and says the biggest two are off",
   var rows = page.locator("#zsa-cm-study-body tr");
   await expect(rows).toHaveCount(5);
   await expect(rows.nth(2).locator("td")).toHaveText("13.426");
+  // A step of 0.1 still shows what a step that is too big does.
+  await expect(rows.nth(1).locator("td")).toHaveText("15.444");
   await expect(page.locator("#zsa-cm-study-note")).toContainText("Step sizes of 0.01 and smaller agree within 0.0");
   await page.getByText("How it compares with the research paper").click();
   await expect(page.getByText("computed the middle stages of each backward step")).toBeVisible();

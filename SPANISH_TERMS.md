@@ -5172,7 +5172,7 @@ Source check (December 12, 2026): the live ZornScience lesson 9.11 Electrólisis
 | setting (current and time) | ajuste | Plain wording | limited check |
 | Same; Different (table column) | Igual; Diferente | Igual as in other labs | |
 
-## Cosmology Model (cosmology-model 1.0.1)
+## Cosmology Model (cosmology-model 1.0.2)
 
 Mexican Spanish, tú. All strings are in cosmology-model/copy.js; the header and share strings match the other tools word for word. Style Kit glossary terms used as listed (section 6, Research page, v1.148): factor de escala, constante cosmológica, energía oscura, tamaño de paso; Runge-Kutta and Big Bang stay in English form there, and Big Crunch follows them. In Spanish, "billion" is mil millones (a Spanish billón is a million million), so every age reads "mil millones de años" with a decimal point.
 
