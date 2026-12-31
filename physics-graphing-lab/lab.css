@@ -100,6 +100,11 @@ body:has(.zsa-pg) {background:#eef2f5;}
   .zsa-pg-side .zsa-card {padding:10px 14px 14px;}
   .zsa-pg-control {margin-top:6px;}
 }
+/* On a phone turned sideways the whole track is on the first screen. */
+@media(max-height:500px) and (min-width:600px) {
+  .zsa-pg-trackcard .zsa-pg-label {padding:5px 15px;}
+  .zsa-pg-track {height:170px;}
+}
 @media (forced-colors:active) {
   .zsa-pg-track {forced-color-adjust:none;background:Canvas;}
   .zsa-pg-track :where(rect,path,circle) {fill:Canvas;stroke:CanvasText;stroke-width:2.5;}

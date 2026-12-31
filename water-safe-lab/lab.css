@@ -172,3 +172,4 @@ body:has(.zsa-ws) {background:#eef2f5;}
   .zsa-ws .zsa-ws-meternote {font-size:14px;}
   .zsa-ws-scene {max-height:calc(100vh - 146px);}
 }
+@media (max-width:340px) { .zsa-ws-tag {font-size:22px;} }

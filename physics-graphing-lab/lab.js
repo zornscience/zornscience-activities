@@ -73,7 +73,7 @@
 
   // ---------- The track ----------
   // The cart rolls along a steel track with a position scale fitted to this experiment. The SVG is drawn at its own width
-  // (190 units tall, 170 on a phone), so labels keep their real size on phones; it is redrawn when that width changes.
+  // (190 units tall, 170 on a phone, either way up), so labels keep their real size on phones; it is redrawn when that width changes.
   var track = {}, WHEEL = 10;
   var SHADES = {wall: "14253a 22405b 1b334a", glow: "bfe6ff/.3 bfe6ff/.08 bfe6ff/0", table: "5b6c7b 34434f 1f2b36", steel: "f7fafc c3d0d9 7c8d99 aebcc6",
     body: "5fd4e6 1b8ba6 0d5873", mass: "ffe3a1 dba13a 95641a", tire: "5a6875 25303b 0f161d"};
@@ -91,7 +91,7 @@
   }
   function buildTrack() {
     var b = M.bounds(x0, v0, a, "x"), s = M.niceScale(b[0], b[1]), el = $("track");
-    var TW = Math.round(Math.max(280, Math.min(1100, el.clientWidth || 900))), wide = TW >= 500, PAD = wide ? 62 : 46, TL = PAD, TR = TW - PAD, TH = wide ? 190 : 170;
+    var TW = Math.round(Math.max(280, Math.min(1100, el.clientWidth || 900))), wide = TW >= 500, PAD = wide ? 62 : 46, TL = PAD, TR = TW - PAD, TH = wide && innerHeight > 500 ? 190 : 170;
     el.setAttribute("viewBox", "0 0 " + TW + " " + TH);
     track.width = el.clientWidth;
     var X = function (n) { return TL + (n - s.lo) / (s.hi - s.lo) * (TR - TL); };

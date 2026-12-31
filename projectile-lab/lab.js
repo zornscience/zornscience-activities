@@ -166,7 +166,7 @@
   function buildScene() {
     var el = $("scene"), size = sceneSize(), W = size.W, f = M.fit(p, W, size.H, W < 500 ? 240 : 280), H = f.height, k = f.scale;
     el.setAttribute("viewBox", "0 0 " + W + " " + H);
-    scene = {width: el.clientWidth, fit: f, X: function (x) { return f.left + x * k; }, Y: function (y) { return f.ground - y * k; }};
+    scene = {width: el.clientWidth, height: H, fit: f, X: function (x) { return f.left + x * k; }, Y: function (y) { return f.ground - y * k; }};
     var X = scene.X, Y = scene.Y, big = W > 640 ? 1.3 : 1;
     clear(el, 1);
     el.appendChild(paints());
@@ -252,6 +252,7 @@
         "L" + (bx + uy * w).toFixed(1) + " " + (by - ux * w).toFixed(1) + "Z"}};
     if (label) {
       var lx = x2 + ux * 9 + (Math.abs(ux) < 0.3 ? 9 : 0), ly = y2 + uy * 9 + (Math.abs(uy) < 0.3 ? 13 : 4);
+      ly = Math.min(ly, scene.height - 11);  // beside the head when there is no room under it
       parts.text = {x: lx.toFixed(1), y: ly.toFixed(1), "text-anchor": ux < -0.3 ? "end" : Math.abs(ux) < 0.3 ? "start" : "start"};
     }
     return parts;
