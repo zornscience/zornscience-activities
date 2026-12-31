@@ -57,9 +57,10 @@
     marks.forEach(function (m, i) { if (finite(m.lo) && !off[i].lo) ends.push(m.lo); if (finite(m.hi) && !off[i].hi) ends.push(m.hi); });
     if (spec.fit && spec.zeroX) ends.push(spec.fit.at(0));
     var all = core.concat(ends);
-    var ya = M.axis(all.length ? Math.min.apply(null, all) : 0, all.length ? Math.max.apply(null, all) : 10, Math.max(3, Math.min(7, Math.round((h - top - 70) / 52))), bars || spec.zeroY);
+    var ya = M.axis(all.length ? Math.min.apply(null, all) : 0, all.length ? Math.max.apply(null, all) : 10, Math.max(3, Math.min(7, Math.round((h - top - 70) / (small ? 42 : 52)))), bars || spec.zeroY);
     var yText = ya.ticks.map(function (v) { return M.tick(v, ya); });
-    var left = Math.min(w * 0.3, 34 + Math.max.apply(null, yText.map(function (t) { return wide(t.replace(/[⁻⁰¹²³⁴-⁹]/g, ""), size); }))) + 4;
+    g.yLabel = wrap(spec.yLabel, h - top - 70, small ? 13 : 15, 2);
+    var left = (g.yLabel.length > 1 ? 15 : 0) + Math.min(w * 0.3, 34 + Math.max.apply(null, yText.map(function (t) { return wide(t.replace(/[⁻⁰¹²³⁴-⁹]/g, ""), size); }))) + 4;
     var right = small ? 12 : 22, width = w - left - right, xa = null, bottom = 48, names = [];
     var band = width / Math.max(1, marks.length);
     if (bars) {
@@ -71,7 +72,8 @@
       var xs = marks.map(function (m) { return m.x; });
       xa = M.axis(xs.length ? Math.min.apply(null, xs) : 0, xs.length ? Math.max.apply(null, xs) : 10, Math.max(3, Math.min(8, Math.round(width / 90))), spec.zeroX);
     }
-    if (g.note) bottom += 16;
+    g.xLabel = wrap(spec.xLabel, width + (small ? 20 : 0), small ? 13 : 15, 2);
+    bottom += (g.xLabel.length > 1 ? 17 : 0) + (g.note ? 16 : 0);
     var p = g.plot = {x: left, y: top + 10, w: width, h: h - top - 10 - bottom - (small ? 2 : 4)};
     function py(v) { return p.y + p.h - (v - ya.min) / (ya.max - ya.min) * p.h; }
     function px(v) { return p.x + (v - xa.min) / (xa.max - xa.min) * p.w; }
@@ -104,8 +106,6 @@
         if (on.length > 1 && Math.abs(py(spec.fit.at(a)) - py(spec.fit.at(b))) > 34) g.triangle = {x1: px(a), y1: py(spec.fit.at(a)), x2: px(b), y2: py(spec.fit.at(b)), run: spec.triangle(M.tick(b - a, xa), "x"), rise: spec.triangle(M.sig(spec.fit.at(b) - spec.fit.at(a), 3), "y")};
       }
     }
-    g.xLabel = wrap(spec.xLabel, p.w + (small ? 20 : 0), small ? 13 : 15, 1)[0] || "";
-    g.yLabel = wrap(spec.yLabel, p.h + 30, small ? 13 : 15, 1)[0] || "";
     return g;
   }
 
@@ -169,8 +169,8 @@
     line(p.x, p.y, p.x, p.y + p.h, th.axis, 1.5);
     line(p.x, g.base, p.x + p.w, g.base, th.axis, 1.5);
     var foot = g.h - (g.note ? 24 : 8);
-    text(p.x + p.w / 2, foot, g.xLabel, {"text-anchor": "middle", "font-size": g.small ? 13 : 15, "font-weight": 600, fill: th.ink});
-    text(15, p.y + p.h / 2, g.yLabel, {"text-anchor": "middle", "font-size": g.small ? 13 : 15, "font-weight": 600, fill: th.ink, transform: "rotate(-90 15 " + r(p.y + p.h / 2) + ")"});
+    g.xLabel.forEach(function (l, i) { text(p.x + p.w / 2, foot - (g.xLabel.length - 1 - i) * 17, l, {"text-anchor": "middle", "font-size": g.small ? 13 : 15, "font-weight": 600, fill: th.ink}); });
+    g.yLabel.forEach(function (l, i) { var lx = 15 + i * 16; text(lx, p.y + p.h / 2, l, {"text-anchor": "middle", "font-size": g.small ? 13 : 15, "font-weight": 600, fill: th.ink, transform: "rotate(-90 " + lx + " " + r(p.y + p.h / 2) + ")"}); });
     if (g.note) text(g.w - 12, g.h - 7, g.note, {"text-anchor": "end", "font-size": 12});
     // The line of best fit goes under the points; past the data it is dashed, back to the y-axis.
     if (g.line) {

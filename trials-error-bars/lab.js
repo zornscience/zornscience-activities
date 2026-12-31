@@ -30,7 +30,7 @@
   var MAX_ROWS = 20, MAX_TRIALS = 30, FIELDS = ["xname", "xunit", "yname", "yunit"];
   var state = {rows: [], cols: 3, example: null, view: "averages", bars: "2se", y: "same", x: "same", pair: [0, 1], math: 0, shape: ""};
   var before = null, now = null, spec = null, shown = null, shownKey = "", frame = 0, speakTimer = 0, lastCell = null;
-  var still = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(pointer: coarse)");
+  var still = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(pointer: coarse)"), roomy = matchMedia("(min-width: 1000px)");
 
   /* ---------- Words made from what the student typed ---------- */
   function val(id) { return $(id).value.trim(); }
@@ -120,7 +120,7 @@
       group.setAttribute("aria-label", row);
       x.setAttribute("aria-label", t("{x}, row {n}", {x: withUnit(val("xname") || t("What you changed"), val("xunit")), n: i + 1}));
       x.placeholder = t("x or group");
-      group.querySelectorAll(".zsa-teb-cell").forEach(function (c, j) { c.setAttribute("aria-label", t("{row}, trial {n}", {row: row, n: j + 1})); c.placeholder = t("trial {n}", {n: j + 1}); });
+      group.querySelectorAll(".zsa-teb-cell").forEach(function (c, j) { c.setAttribute("aria-label", t("{row}, trial {n}", {row: row, n: j + 1})); c.placeholder = state.cols > 3 ? "#" + (j + 1) : t("trial {n}", {n: j + 1}); });
       group.querySelector(".zsa-teb-kill").setAttribute("aria-label", t("Remove {row}", {row: row}));
       group.querySelector(".zsa-teb-kill").disabled = state.rows.length < 2;
     });
@@ -152,7 +152,7 @@
   /* ---------- The graph ---------- */
   function sizeOf() {
     var w = Math.max(280, Math.round($("chart").clientWidth || 640));
-    return {w: w, h: Math.round(w < 520 ? Math.max(300, w * 0.95) : Math.min(470, Math.max(360, w * 0.6)))};
+    return {w: w, h: Math.round(w < 520 ? Math.max(330, w * 1.02) : Math.min(470, Math.max(360, w * 0.6)))};
   }
   function tipFor(d, value, kind) {
     var u = val("yunit"), lines = [longName(d), "x̄ = " + value + (u ? " " + u : "")], e = M.reach(d.st, kind);
@@ -408,15 +408,20 @@
     if ($("problems").textContent !== text) $("problems").textContent = text;
     $("problems").hidden = !text;
   }
+  // On a laptop the table sits beside the graph. On a phone the graph comes first. Straightening is about the graphs, so
+  // there the table waits below the slope. The table really moves, so Tab follows what the eye sees.
+  function placeTable(straight) {
+    var card = $("data"), after = straight ? $("slope-card") : roomy.matches ? null : $("stage"), held = card.contains(document.activeElement) ? document.activeElement : null;
+    if (after ? card.previousElementSibling === after : card === $("work").firstElementChild) return;
+    if (after) after.after(card); else $("work").prepend(card);
+    if (held) held.focus();
+  }
   function update(animate) {
     now = read();
     touchCells(); problems();
     var straight = state.view === "straighten";
     root.classList.toggle("zsa-teb--straight", straight);
-    // Straightening is about the graphs, so there the table steps down below the slope.
-    var card = $("data"), home = straight ? $("slope-card") : $("work");
-    if (straight && card.previousElementSibling !== home) home.after(card);
-    if (!straight && card.parentElement !== home) home.prepend(card);
+    placeTable(straight);
     $("view-averages").setAttribute("aria-pressed", String(!straight)); $("view-straighten").setAttribute("aria-pressed", String(straight));
     $("averages").hidden = straight; $("details").hidden = straight; $("straighten").hidden = !straight;
     $("shape-box").hidden = straight || !now.numeric; $("shape").checked = state.shape === "bars";
@@ -574,6 +579,7 @@
   };
   $("sign").hidden = !touch.matches;
   load("plants"); drawRows(); update();
+  roomy.addEventListener("change", function () { update(); });
   var width = 0;
   new ResizeObserver(function () { var w = $("chart").clientWidth; if (!w || w === width) return; width = w; drawChart(false); if (state.view === "averages") drawCompare(val("yunit")); }).observe($("chart"));
 }());
