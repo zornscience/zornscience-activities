@@ -51,14 +51,14 @@
     // Each cloud is a row of soft puffs, so it has no hard edge.
     const puffs = [0.5, 0.8, 1].map(size => {
       const half = Math.round(26 * size), p = sheet(half * 2), q = p.getContext("2d"), soft = q.createRadialGradient(half, half, 0, half, half, half);
-      soft.addColorStop(0, "#ffffff70"); soft.addColorStop(0.5, "#ffffff38"); soft.addColorStop(1, "#ffffff00");
+      soft.addColorStop(0, "#ffffff30"); soft.addColorStop(0.5, "#ffffff1a"); soft.addColorStop(1, "#ffffff00");
       q.fillStyle = soft; q.fillRect(0, 0, half * 2, half * 2);
       return p;
     });
     for (let i = 0; i < 30; i++) {
-      const r = R * (0.34 + 0.6 * next()), a = next() * TAU, w = 0.14 + 0.5 * next(), lean = R * (0.2 * next() - 0.1), n = 8 + Math.round(26 * w);
+      const r = R * (0.34 + 0.6 * next()), a = next() * TAU, w = 0.14 + 0.5 * next(), lean = R * (0.2 * next() - 0.1), n = 20 + Math.round(70 * w);
       for (let k = 0; k <= n; k++) {
-        const at = k / n, q = r + lean * at + R * 0.05 * (next() - 0.5), b = a + w * at, p = puffs[Math.floor(3 * next() * Math.sin(Math.PI * (0.15 + 0.7 * at)))];
+        const at = k / n, q = r + lean * at + R * 0.07 * (next() - 0.5), b = a + w * at, p = puffs[Math.floor(3 * next() * Math.sin(Math.PI * (0.15 + 0.7 * at)))];
         g.drawImage(p, q * Math.cos(b) - p.width / 2, q * Math.sin(b) - p.width / 2);
       }
     }
@@ -228,7 +228,7 @@
     // ---- Mission 1 ----
     function drawOrbit(s) {
       const R = model.R.earth, now = s.now;
-      look(0, 0, s.half, W > 640 ? 34 : 0, W > 640 ? 0 : 14);
+      look(0, 0, s.half, W > 640 ? 34 : 0, W > 640 ? 0 : 20);
       const r = Math.max(R * cam.k, small() ? 9 : 12);
       body("earth", X(0), Y(0), r, 0.6 + (now ? now[0] : 0) / 86164 * TAU, 2.6, "#60a5fa");
       if (r > 60) { ring(X(0), Y(0), model.AIR * cam.k, "#93c5fd66", 1.5); }

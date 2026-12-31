@@ -388,15 +388,14 @@
   let hud = null;
   function drawHud(fresh) {
     const box = $("hud"), planning = state.phase === "plan";
-    box.hidden = planning && state.mission !== "mars";
+    box.hidden = planning; // while planning, the date stands at its slider
     if (box.hidden) { hud = null; box.replaceChildren(); return; }
     if (fresh || !hud) {
       box.replaceChildren(); hud = {};
-      (planning ? [["time", w("Date")]] : [["time", state.mission === "mars" ? w("Date") : w("Time")], ["speed", w("Speed")], ["far", w("Distance")]]).forEach(([key, label]) => {
+      [["time", state.mission === "mars" ? w("Date") : w("Time")], ["speed", w("Speed")], ["far", w("Distance")]].forEach(([key, label]) => {
         const row = el("div", {}, box); hud[key + "Label"] = el("dt", {}, row, t(label)); hud[key] = el("dd", {}, row);
       });
     }
-    if (planning) { hud.time.textContent = date(state.set.mars.when); return; }
     const p = view.now, f = state.flight;
     if (state.mission === "mars") {
       const day = p[0] / model.DAY, m = model.planetAt("mars", model.FIRST_DAY + f.when + day);
@@ -474,7 +473,6 @@
       queued = false;
       if (state.phase === "plan") replan();
       if (readouts) readouts.textContent = planWords();
-      if (state.phase === "plan") drawHud();
       mapLabel(); paint();
     });
   }
