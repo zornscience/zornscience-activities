@@ -1,6 +1,6 @@
 # Uncertainty Calculator
 
-Version: 1.0.0
+Version: 1.0.1
 
 A lab tool for high school students. They pick a lab (density, percent yield, molarity, speed, g from a pendulum, heat) or build their own formula, type each reading with its ±, and see the answer with its own ±, which reading that ± comes from, every step in plain words, and sentences for the lab report. It opens on a finished example, so there is something to change right away.
 
@@ -36,4 +36,5 @@ Nothing is stored, sent or put in the address. Switching language keeps what was
 
 ## Changelog
 
+- 1.0.1: A density stays in g/mL and g stays in m/s² when a reading is typed in kg, L, min or ms, so the accepted value is compared fairly.
 - 1.0.0: First version.
