@@ -136,7 +136,7 @@ test("the BMLC entry is id 53 and all 32 first-try patterns with Show me counts 
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "BMLC"); assert.equal(d.activity.id, 53);
       assert.equal(d.activity.name, "Biomolecules Food Testing Lab");
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.0"); assert.equal(d.date, "2026-12-05");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.1"); assert.equal(d.date, "2026-12-05");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }

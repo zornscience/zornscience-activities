@@ -158,7 +158,7 @@ body:has(.zsa-bm) {background:#eef2f5;}
 @media (prefers-reduced-motion:reduce) { .zsa-bm .zsa-bm-clear, .zsa-bm .zsa-bm-drop {animation:none;} }
 @media (forced-colors:active) {
   .zsa-bm-scene {forced-color-adjust:none; background:Canvas;}
-  .zsa-bm-scene :is(path,rect,ellipse):not(.zsa-bm-result) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-bm-scene :where(path,rect,ellipse):where(:not(.zsa-bm-result)) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
   .zsa-bm-scene [fill="none"], .zsa-bm-scene .zsa-bm-tube > path:first-child {fill:none;}
   .zsa-bm-scene .zsa-bm-result {stroke:CanvasText; stroke-width:2.5;}
   .zsa-bm-scene .zsa-bm-detail, .zsa-bm-scene :is(.zsa-bm-clear,.zsa-bm-drop) {display:none;}
