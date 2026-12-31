@@ -254,6 +254,9 @@
       "Después del encendido el motor se apaga, y la gravedad hace lo demás. Frena la nave de ida y la acelera de regreso, así que la nave va más rápido donde está más cerca.",
     "Two things never change on the way around one planet: the total energy and the angular momentum.":
       "Dos cosas nunca cambian al dar la vuelta a un planeta: la energía total y el momento angular.",
+    "A real one: Buran, the Soviet shuttle, reached orbit once, on November 15, 1988. It circled Earth twice with no crew and landed itself.":
+      "Un caso real: el Burán, el transbordador soviético, llegó a la órbita una sola vez, el 15 de noviembre de 1988. Dio dos vueltas a la Tierra sin tripulación y aterrizó solo.",
+    "Venus has windows too. It comes closer to Earth than Mars does, and it lines up for a launch about every 19 months.": "Venus también tiene ventanas. Se acerca más a la Tierra que Marte y se alinea para un lanzamiento cada 19 meses, más o menos.",
     "Why wait 26 months for Mars?": "¿Por qué esperar 26 meses para ir a Marte?",
     "Earth goes around the Sun faster than Mars does. Every day it gains about half a degree. The two planets are in the right places for a launch only once in about 26 months, so real missions wait for the window too.":
       "La Tierra le da la vuelta al Sol más rápido que Marte. Cada día le gana cerca de medio grado. Los dos planetas están en los lugares correctos para un lanzamiento solo una vez cada 26 meses, más o menos, así que las misiones reales también esperan la ventana.",
@@ -301,6 +304,8 @@
       "En el viaje a Marte, solo el Sol jala la nave después de salir de la Tierra. Pasar a menos de 3 millones de km de Marte cuenta, porque los controles se mueven por pasos. Las misiones reales apuntan mucho mejor y corrigen los errores pequeños en el camino.",
     "The share of mass thrown out as gas assumes the gas leaves the engine at 4.4 km/s, as in a good hydrogen engine.":
       "El porcentaje de masa expulsada como gas supone que el gas sale del motor a 4.4 km/s, como en un buen motor de hidrógeno.",
+    "Sources for Buran: the Smithsonian National Air and Space Museum and RussianSpaceWeb. Source for Venus: NASA's Venus fact sheet.":
+      "Fuentes sobre el Burán: el Museo Nacional del Aire y el Espacio del Smithsonian y RussianSpaceWeb. Fuente sobre Venus: la hoja de datos de Venus de la NASA.",
     "The pictures are drawings by ZornScience, not photos.": "Las imágenes son dibujos de ZornScience, no fotos."
   };
   const copy = Object.freeze({title: "Mission Planner", es: Object.freeze(es)});

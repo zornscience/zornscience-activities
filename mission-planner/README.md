@@ -49,4 +49,6 @@ What is simplified is said on the page, under What is real here, and what is sim
 - Mars launch windows about every 26 months and a cruise of about 200 days: NASA, https://science.nasa.gov/planetary-science/programs/mars-exploration/mission-timeline/
 - The Apollo 11 burn for the Moon, used as a check (35,545 ft/s, or 10.83 km/s): NASA SP-4029, Apollo by the Numbers
 - Artemis II, launched April 1, 2026 and home April 10, 2026 after a loop around the Moon: NASA, https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/
+- Buran, one flight on November 15, 1988, no crew, two orbits, automatic landing: Smithsonian National Air and Space Museum, https://airandspace.si.edu/stories/editorial/soviet-buran-shuttle-one-flight-long-history, and RussianSpaceWeb, https://www.russianspaceweb.com/buran.html
+- Venus, closest approach 38.2 million km and a synodic period of 583.92 days (19.2 months): NASA, https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html
 - Gas speed of a hydrogen engine: RS-25, 452 s in vacuum, or 4.43 km/s, L3Harris, https://www.l3harris.com/all-capabilities/rs-25-engine
