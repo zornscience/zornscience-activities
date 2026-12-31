@@ -118,6 +118,11 @@ for (const lang of ["en", "es"]) {
     await key(page, "winter").click();
     await expect(page.locator("#zsa-pop-bench")).toContainText(t(es, "After the winter, Island A lost {a}, Island B {b} and Island C {c} deer.", {a: 14, b: 41, c: 138}));
     await expect(page.locator("#zsa-pop-bench")).toContainText(t(es, "Lost {n} of {m}", {n: 138, m: 300}));
+    // Each percent is its count out of the island's deer: 2 of 50 is 4%.
+    const deer = page.locator(".zsa-pop-table tbody tr");
+    for (const [i, cells] of [["2 (4%)", "1 (2%)", "8 (16%)", "3 (6%)"], ["10 (7%)", "4 (3%)", "20 (14%)", "7 (5%)"], ["39 (13%)", "39 (13%)", "42 (14%)", "18 (6%)"]].entries()) {
+      for (const [j, cell] of cells.entries()) await expect(deer.nth(i).locator("td").nth(j + 2)).toHaveText(cell);
+    }
     await check(page, "which", "dep");
     await check(page, "flood", "dep");
     await expect(fb(page, "flood")).toContainText(tr(es, "It killed more deer on Island C, but as a share it was about the same everywhere. Compare percents, not numbers."));
