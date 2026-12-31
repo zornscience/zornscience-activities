@@ -137,6 +137,7 @@
     "No answer yet.": "Todavía no hay respuesta.",
     "Your known solutions don't make a straight line, so any answer would be a guess. See the photo check.": "Tus soluciones conocidas no forman una línea recta, así que cualquier respuesta sería adivinar. Mira la revisión de la foto.",
     "The color doesn't change steadily in this photo. Try a stronger or weaker set of solutions.": "El color no cambia de manera constante en esta foto. Prueba con soluciones más o menos concentradas.",
+    "{name} is too dark for the camera. Dilute it and take a new photo.": "{name} es demasiado oscura para la cámara. Dilúyela y toma otra foto.",
     "The unknown is too dark for the camera. Dilute it and take a new photo.": "La muestra desconocida es demasiado oscura para la cámara. Dilúyela y toma otra foto.",
     "The concentration shows up here.": "La concentración aparece aquí.",
     "Mark a blank, at least two known solutions, and the unknown. Five or more known solutions work best.": "Marca un blanco, al menos dos soluciones conocidas y la desconocida. Funciona mejor con cinco o más soluciones conocidas.",
