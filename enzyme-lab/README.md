@@ -1,6 +1,6 @@
 # Enzyme Activity Lab
 
-Version: 1.1.3
+Version: 1.2.0
 
 Version 1.1.3: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
