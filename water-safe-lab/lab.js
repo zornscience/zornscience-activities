@@ -502,11 +502,11 @@
       if (!pour) pipet(pic, 76, TABLE - 16, 0);
       stockBottle(pic, 76, TABLE, 1, true);
       taps(45, 46, SHELF, .5); standards(268, 48, SHELF, .42);
-      first(310, TABLE, 1, "100.0 mL");
+      first(310, TABLE, .93, "100.0 mL");
       if (pour) pipet(pic, 310, TABLE - 150, 1 - progress);
       washBottle(pic, 416, TABLE, busy && busy.id === "fill");
       words(10, 413, t("Stock"), "start"); words(340, 154, t("Standards")); words(114, 154, t("Tap water"));
-      if (s.stage >= 2) caption(pic, 310, 413, "zsa-ws-small-label", "1.00 × 10⁻³ M");
+      if (stepDone("step1")) caption(pic, 310, 413, "zsa-ws-small-label", "1.00 × 10⁻³ M");
     } else {
       stockBottle(pic, 46, SHELF, .5); first(116, SHELF, .42);
       words(14, 154, t("Stock"), "start");
