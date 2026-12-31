@@ -53,6 +53,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb-grass {fill:#34a374;}
 .zsa-lrb-label {fill:#d9d5f8; font:700 14px/1 var(--zsa-font); text-anchor:middle;}
 .zsa-lrb-label--water {fill:#e3f3ff;}
+.zsa-lrb-label--long {font-size:13px!important;}
 .zsa-lrb-post, .zsa-lrb-pole {fill:none; stroke:#a8a0dd; stroke-width:4; stroke-linecap:round;}
 .zsa-lrb-board {fill:#17133f; stroke:#8a82cc; stroke-width:2; stroke-dasharray:4 4; transition:fill .4s;}
 .zsa-lrb-bar {fill:#5a529b; transform-box:fill-box; transform-origin:bottom; transform:scaleY(.25); transition:transform .7s cubic-bezier(.3,1.5,.6,1), fill .4s;}
@@ -111,6 +112,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
   .zsa-lrb-steps li {flex:none;} .zsa .zsa-lrb-step {padding-right:14px; white-space:nowrap;}
   .zsa-lrb-bridge {max-height:230px;}
 }
+@media (max-width:639px) {.zsa-lrb-bridge {max-height:190px;}}
 @media (max-width:479px) {.zsa-lrb-stage {padding:0 10px 10px; border-radius:20px;} #zsa-lrb-bridge {margin:0 -10px 8px;} .zsa-lrb-label {font-size:16px;} .zsa-lrb .zsa-lrb-line {font-size:15px; padding:8px 12px;}}
 @media (min-width:980px) {
   .zsa-lrb-work {grid-template-columns:minmax(360px,420px) minmax(0,1fr);}
@@ -142,6 +144,7 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb .zsa-lrb-next {margin-left:auto;}
 .zsa-lrb-welcome {display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:0 0 14px; padding:10px 14px; border-radius:14px; background:#fef9e7; border:1px solid #f2d272; font-size:16px;}
 .zsa-lrb-welcome p {flex:1 1 260px;}
+.zsa-lrb-welcomebar {display:flex; flex-wrap:wrap; gap:8px;}
 
 /* Data */
 .zsa-lrb-tablewrap {overflow-x:auto; border-radius:14px; border:1px solid #c9c4e6; margin-top:10px;}

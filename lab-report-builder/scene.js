@@ -91,6 +91,7 @@
     }
     return function draw(parts, words) {
       drawPiers(parts.evidence);
+      p.claimText.classList.toggle("zsa-lrb-label--long", words.claim.length > 8);
       p.dataText.textContent = words.data; p.claimText.textContent = words.claim; p.evidenceText.textContent = words.evidence; p.reasoningText.textContent = words.reasoning;
       svg.setAttribute("aria-label", words.name);
       svg.setAttribute("class", "zsa-lrb-bridge" + ["data", "claim", "idea", "link"].map(function (k) { return parts[k] ? " zsa-lrb-has-" + k : ""; }).join("") + (parts.evidence ? " zsa-lrb-has-evidence" : "") +

@@ -75,7 +75,7 @@
   var STATUS = {empty: "not started", started: "in progress", done: "done"};
   function go(id, quiet) {
     if (steps().indexOf(id) < 0) return;
-    state.step = id; active = null; help = state.support === "none" ? "check" : "frames"; exampleSide = "weak"; copied = "";
+    state.step = id; active = null; welcome = false; help = state.support === "none" ? "check" : "frames"; exampleSide = "weak"; copied = "";
     changed(); render();
     if (quiet) return;
     var heading = $("card").querySelector("h2");
@@ -535,7 +535,7 @@
     root.classList.toggle("zsa-lrb--report", id === "report");
     if (welcome) {
       var hi = node("div", "welcome"); add(hi, node("p", "", t("Welcome back. This is the report from this browser. Not yours? Erase it.")),
-        button(t("Keep going"), "zsa-lrb-small", function () { welcome = false; render(); focusHeading(); }), button(t("Erase it"), "zsa-lrb-small", function () { askErase(); }));
+        add(node("div", "welcomebar"), button(t("Keep going"), "zsa-lrb-small", function () { welcome = false; render(); focusHeading(); }), button(t("Erase it"), "zsa-lrb-small", function () { askErase(); })));
       add(card, hi);
     }
     var head = node("div", "cardhead"), h = node("h2", "", nameOf(id)); h.tabIndex = -1;

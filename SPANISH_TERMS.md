@@ -5238,3 +5238,19 @@ English | Mexican Spanish | Source
 --- | --- | ---
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
+
+## Lab Report Builder (lab-report-builder 1.0.0)
+
+Style Kit terms are reused: reporte de laboratorio, marco de oración, tabla de datos, ensayo, error porcentual, gráfica. The section names match the Spanish lab handouts. Terms marked plain wording have had a limited check.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+Lab Report Builder (title) | Arma tu reporte de laboratorio | plain wording
+Question / Background / Prediction / Procedure | Pregunta / Antecedentes / Predicción / Procedimiento | Spanish lab handouts
+Data / Calculations / Claim / Evidence / Reasoning | Datos / Cálculos / Afirmación / Evidencia / Razonamiento | Style Kit; Spanish lab handouts
+Sources of error / Works cited | Fuentes de error / Referencias | Spanish lab handouts; plain wording
+connecting words | conectores | plain wording (used in Mexican Spanish classes)
+Starters / Example / Check | Para empezar / Ejemplo / Revisar | plain wording
+subscript / superscript | subíndice / superíndice | standard pair
+Google Docs / Google Sheets | Documentos de Google / Hojas de cálculo de Google | Google's own Spanish names
+Shared computer | Computadora compartida | plain wording
