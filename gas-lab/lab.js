@@ -376,7 +376,7 @@
     // Room for the volume numbers on the left, the lid and piston above the full volume, and the base plate below.
     // k is the thickness everything metal is drawn with.
     var k = box.k = Math.max(8, Math.min(20, rect.height * 0.045)), wall = k * 0.45 + 2;
-    var left = 26 + wall, right = 8 + wall, top = k * 2.4 + 3, bottom = k * 1.9;
+    var left = 38 + wall, right = 8 + wall, top = k * 2.4 + 3, bottom = k * 1.9;
     box.S = Math.max(40, Math.min(rect.width - left - right, rect.height - top - bottom));
     box.x0 = Math.max(left, (rect.width - box.S) / 2);
     box.y0 = top + box.S;
@@ -453,9 +453,8 @@
     for (var v = stepL; v <= Vfull + 1e-9; v += stepL) {
       var y = y0 - v / Vfull * S, labelled = Math.round(v / stepL) % 2 === 0;
       c.beginPath(); c.moveTo(edge - (labelled ? 7 : 4), y); c.lineTo(edge, y); c.stroke();
-      if (labelled) c.fillText(state.mode === "real" ? v.toFixed(1) : String(v), edge - 9, y);
+      if (labelled) c.fillText((state.mode === "real" ? v.toFixed(1) : String(v)) + (v > Vfull - stepL ? " " + ui.L : ""), edge - 9, y);
     }
-    c.fillText(ui.L, edge - 9, y0 - S / Vfull * stepL);
     // Liquid layer (real gas mode, condensed)
     var r = sim.r, rpx = Math.max(r * S, 1.6);
     if (sim.liquidCount) {

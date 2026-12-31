@@ -3,7 +3,7 @@
    Layout: one column on phones (the station holds the container with its gauge and buttons at its side, then the
    controls); from 700px the station and the controls sit side by side with the tools below; from 1200px the tools are a
    third column. The cylinder is drawn on the canvas by lab.js. */
-body:has(.zsa-gl) {background:#eef2f5;}
+body:has(.zsa-gl), .zsa.zsa-gl {background:#eef2f5;}
 .zsa.zsa-gl {--zsa-max-width:1440px; padding-top:8px; padding-bottom:16px;}
 .zsa-gl-header {display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin-bottom:6px;}
 .zsa-gl-topline {display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;}
@@ -18,7 +18,7 @@ body:has(.zsa-gl) {background:#eef2f5;}
   .zsa-gl-stage {position:sticky;top:8px;}
   .zsa-gl-controls {background:var(--zsa-white);border:1px solid #cfdbe5;border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px #0f25400f;}
 }
-@media(min-width:1200px) {.zsa-gl-layout {grid-template-columns:minmax(0,1.2fr) 350px minmax(0,1.1fr);} .zsa-gl-panel {grid-column:auto;} .zsa-gl-stage {position:static;}}
+@media(min-width:1200px) {.zsa-gl-layout {grid-template-columns:minmax(0,1.2fr) 368px minmax(0,1.1fr);} .zsa-gl-hold .zsa-gl-pill {padding:0 9px;} .zsa-gl-panel {grid-column:auto;} .zsa-gl-stage {position:static;}}
 
 /* The station: the cylinder on its canvas, the pressure gauge's display and the run buttons */
 .zsa-gl-stage {min-width:0;background:#101e32;border:1px solid #30445b;border-radius:18px;box-shadow:0 8px 20px #1026401a;overflow:hidden;}
@@ -169,7 +169,7 @@ body:has(.zsa-gl) {background:#eef2f5;}
    The gauge leaves room for Pause and Step beside the container on phones. */
 @media(max-width:699px) {
   .zsa-gl-stage {display:grid;grid-template-columns:minmax(0,1fr) 136px;grid-template-rows:auto 1fr;align-items:start;border-radius:14px;}
-  .zsa-gl-canvas {grid-column:1;grid-row:1 / span 2;height:196px;}
+  .zsa-gl-canvas {grid-column:1;grid-row:1 / span 2;height:192px;min-height:192px;}
   .zsa-gl-gauge {grid-column:2;grid-row:1;padding:8px 6px 0 10px;}
   .zsa-gl .zsa-gl-gauge .zsa-gl-gauge-label {font-size:13px;}
   .zsa-gl .zsa-gl-gauge .zsa-gl-gauge-value {font-size:19px;}
