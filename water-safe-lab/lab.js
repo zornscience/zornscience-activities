@@ -450,8 +450,12 @@
     const active = document.activeElement;
     if (!$("task").contains(active)) return;
     const scene = sceneBox.getBoundingClientRect(), control = active.getBoundingClientRect();
-    const top = Math.min(scene.top, control.top) - 8;
-    let bottom = Math.max(scene.bottom, control.bottom) + 8;
+    let top = Math.min(scene.top, control.top) - 8, bottom = Math.max(scene.bottom, control.bottom) + 8;
+    const safety = $("task").querySelector(".zsa-ws-safety");
+    if (safety) {
+      const above = Math.min(top, safety.getBoundingClientRect().top - 8);
+      if (bottom - above <= innerHeight) top = above;
+    }
     const row = (active.closest(".zsa-ws-current") || $("task")).querySelector(".zsa-ws-row").getBoundingClientRect();
     if (row.bottom + 8 - top <= innerHeight) bottom = Math.max(bottom, row.bottom + 8);
     const feedback = $("task").querySelector(".zsa-ws-current .zsa-ws-feedback");
@@ -735,10 +739,13 @@
     if (a.check) { before(); const wrap = el("div", {class: "zsa-ws-current"}, task); drawCheck(wrap, a); return; }
     // An action comes first, right by the drawing. The reading that goes with it follows.
     el("p", {class: "zsa-ws-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
+    // The warning about copper(II) sulfate stands above the button of the step that pipets it.
+    const warn = a.id === "pipet";
+    if (warn) el("p", {class: "zsa-ws-safety"}, task, actionNote(a));
     const row = el("div", {class: "zsa-ws-row"}, task);
     const b = button(busy ? t("Working. Please wait.") : actionLabel(a), a.icon, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
     if (busy) b.classList.add("zsa-ws-busy");
-    el("p", {class: "zsa-ws-small"}, task, actionNote(a));
+    if (!warn) el("p", {class: "zsa-ws-small"}, task, actionNote(a));
     before();
   }
   function drawCheck(parent, s) {

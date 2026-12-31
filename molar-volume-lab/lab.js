@@ -525,7 +525,7 @@
     if (!compact) {
       if (sceneBox.parentElement !== bench) bench.prepend(sceneBox);
     } else if (task.querySelector(".zsa-mv-vapor")) task.querySelector('[data-zsa-key="act"]').parentElement.before(sceneBox);
-    else $("task-title").after(sceneBox);
+    else (task.querySelector(".zsa-mv-safety") || $("task-title")).after(sceneBox);
   }
   // Keep the drawing, its last reading and the next button on the screen together.
   function showAction() {
@@ -533,7 +533,12 @@
     const active = document.activeElement;
     if (active.dataset.zsaKey !== "act" && !(finished() && active === $("task-title"))) return;
     const button = active.getBoundingClientRect(), scene = sceneBox.getBoundingClientRect();
-    const bottom = Math.max(button.bottom, scene.bottom) + 8, top = Math.min(button.top, scene.top) - 8;
+    const bottom = Math.max(button.bottom, scene.bottom) + 8, safety = $("task").querySelector(".zsa-mv-safety");
+    let top = Math.min(button.top, scene.top) - 8;
+    if (safety) {
+      const above = Math.min(top, safety.getBoundingClientRect().top - 8);
+      if (bottom - above <= innerHeight) top = above;
+    }
     if (bottom - top > innerHeight) active.scrollIntoView({block: "nearest", behavior: "instant"});
     else if (top < 0 || bottom > innerHeight) {
       window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
@@ -605,6 +610,9 @@
     el("h2", {id: "zsa-mv-task-title", tabindex: "-1"}, task, phaseName(n));
     if (n === 4) { stepFind(task); placeScene(); return; }
     const a = busy || nextAction();
+    // The acid warning stands above the button of the step that pours the acid.
+    const acid = a.id === "fill" && !run.bubble;
+    if (acid) el("p", {class: "zsa-mv-safety"}, task, actionNote(a));
     if (st.done === 9) el("p", {}, task, t("You have the volume of gas. Now read the conditions it was measured at."));
     el("p", {class: "zsa-mv-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
     if (a.id === "vapor") vaporTable(task);
@@ -612,7 +620,7 @@
     const b = button(busy ? t("Working. Please wait.") : actionLabel(a), a.icon, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
     if (busy) b.classList.add("zsa-mv-busy");
     // The reason for the step follows its button, so the drawing and the button stay together.
-    el("p", {class: "zsa-mv-small zsa-mv-reason"}, task, actionNote(a));
+    if (!acid) el("p", {class: "zsa-mv-small zsa-mv-reason"}, task, actionNote(a));
     if (st.done === 0) el("p", {}, task, t("Make hydrogen gas from a weighed piece of magnesium and collect it over water. Then find how many liters one mole of it takes up at STP."));
     placeScene();
   }

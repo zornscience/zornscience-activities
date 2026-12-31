@@ -43,6 +43,20 @@ for (const lang of ["en", "es"]) {
   }
 }
 
+for (const [width, height] of [[360, 640], [390, 844], [844, 390], [1366, 768]]) {
+  test("the acid warning is on the screen above the button that pours the acid " + width, async ({page, problems}) => {
+    await open(page, "&lang=es", width, height, {reducedMotion: "reduce"});
+    for (let n = 1; n <= 3; n++) await step(page);
+    const note = await page.locator(".zsa-mv-safety").boundingBox(), button = await key(page, "act").boundingBox();
+    expect(note.y).toBeGreaterThanOrEqual(-1);
+    expect(note.y + note.height).toBeLessThanOrEqual(button.y);
+    expect(button.y + button.height).toBeLessThanOrEqual(height + 1);
+    await step(page);
+    await expect(page.locator(".zsa-mv-safety")).toHaveCount(0);
+    expect(problems).toEqual([]);
+  });
+}
+
 for (const bubble of [false, true]) {
   test("the instruments agree with the run" + (bubble ? " with an air bubble" : ""), async ({page, problems}) => {
     const run = model.generate(1234, {bubble});

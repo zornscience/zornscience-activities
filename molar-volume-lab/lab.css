@@ -18,6 +18,7 @@ body:has(.zsa-mv) {background:#eef2f5;}
 .zsa-mv .zsa-btn.zsa-mv-busy:hover {background:#475569; border-color:#475569; color:white;}
 .zsa-mv-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-mv-small {font-size:15px; color:#475569;}
+.zsa-mv-safety {margin:8px 0; padding:8px 12px; border-left:4px solid #9a3412; background:#fff7ed; border-radius:0 10px 10px 0; color:#7c2d12; font-size:15px;}
 .zsa-mv-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mv-teal); margin:0 0 2px;}
 
 /* Run bar: run number, mode, metal and the lid error */
