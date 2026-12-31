@@ -1402,6 +1402,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/stoichiometry-yield-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/photo-measurer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/photo-measurer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/photo-measurer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/photo-measurer/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/photo-measurer/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/photo-measurer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/photo-measurer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/photo-measurer/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/titration-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/titration-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/titration-lab/?lang=es"/>

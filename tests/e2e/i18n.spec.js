@@ -26,6 +26,7 @@ const labs = {
   "molar-volume-lab":"Laboratorio de volumen molar del hidrógeno",
   "water-safe-lab":"¿Es segura esta agua? Laboratorio de dilución de cobre",
   "video-analysis-lab":"Laboratorio de análisis de video",
+  "photo-measurer":"Medidor de fotos",
   "building-elements-lab":"Laboratorio de construcción de elementos",
   "freezing-point-lab":"Laboratorio de descenso del punto de congelación",
   "mixture-sorting-lab":"Laboratorio de clasificación de mezclas",

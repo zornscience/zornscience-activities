@@ -487,6 +487,10 @@ module.exports = {
     en: "React copper(II) chloride with aluminum or iron, find the limiting reactant and theoretical yield, then dry the copper to constant mass for the percent yield.",
     es: "Haz reaccionar cloruro de cobre(II) con aluminio o hierro, encuentra el reactivo limitante y el rendimiento teórico, y seca el cobre hasta masa constante."
   },
+  "photo-measurer": {
+    en: "Measure a photo of your lab work: tap a chromatography strip for Rf values, or compare colors to estimate a concentration. Photos stay on your device.",
+    es: "Mide una foto de tu laboratorio: toca una tira de cromatografía para obtener valores de Rf o compara colores para estimar una concentración."
+  },
   "titration-lab": {
     en: "Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa.",
     es: "Titula ácidos y bases fuertes y débiles con una bureta virtual e indicadores, y relaciona la curva de pH con el punto de equivalencia y el pKa."

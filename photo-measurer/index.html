@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Photo Measurer | ZornScience</title>
+<meta name="description" content="Measure a photo of your lab work: tap a chromatography strip for Rf values, or compare colors to estimate a concentration. Photos stay on your device." data-zsa-es="Mide una foto de tu laboratorio: toca una tira de cromatografía para obtener valores de Rf o compara colores para estimar una concentración.">
+<link rel="canonical" href="https://activities.zornscience.org/photo-measurer/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/photo-measurer/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/photo-measurer/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/photo-measurer/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><script src="../shared/zsa-report.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-pm" data-zsa-activity="photo-measurer">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Photo Measurer</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<h3>Rf values</h3>
+<ol>
+<li>Tap the start line, right where the spot began.</li>
+<li>Tap the solvent front, straight up from there.</li>
+<li>Tap the middle of each spot. Its Rf shows up right away.</li>
+</ol>
+<h3>Concentration from color</h3>
+<ol>
+<li>Tap the blank, the container with plain water.</li>
+<li>Tap each known solution and type its concentration.</li>
+<li>Tap the unknown.</li>
+</ol>
+<p>Drag any mark to fix it. Zoom in for small spots.</p>
+<p>With a keyboard, Tab to the photo and move the crosshair with the arrow keys (hold Shift for bigger steps). Press Enter to place a mark. Tab to a mark and use the arrow keys to move it, or press Delete to remove it. Plus and minus zoom.</p>
+<p>Your photo stays on your device. Nothing is uploaded, saved or graded.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share the tool. Your photo and your marks are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<div class="zsa-pm-top">
+<div class="zsa-pm-switch" id="zsa-pm-modes" role="group" aria-label="Choose what to measure"></div>
+<a class="zsa-back" id="zsa-pm-back" data-zsa-chrome href="https://zornscience.org/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-9-separation-of-solutions-and-mixtures/">Back to the lesson</a>
+</div>
+<section class="zsa-pm-tray" aria-label="Choose a photo">
+<div class="zsa-pm-samples" id="zsa-pm-samples" role="group" aria-label="Sample photos"></div>
+<div class="zsa-pm-open"><input class="zsa-pm-file" id="zsa-pm-file" type="file" accept="image/*" aria-describedby="zsa-pm-private"><label class="zsa-pm-openlabel" for="zsa-pm-file"><svg class="zsa-pm-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2.2h6.2L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg><span>Use your own photo</span></label>
+<p class="zsa-pm-private" id="zsa-pm-private"><svg class="zsa-pm-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>It stays on your device.</span></p></div>
+</section>
+<section class="zsa-pm-stage" id="zsa-pm-stage" aria-label="Measure the photo">
+<div class="zsa-pm-work">
+<div class="zsa-pm-guide" id="zsa-pm-guide"></div>
+<div class="zsa-pm-view" id="zsa-pm-view" tabindex="0" role="application" aria-label="Photo. Move the crosshair with the arrow keys and press Enter to place a mark." aria-describedby="zsa-pm-say">
+<canvas class="zsa-pm-photo" id="zsa-pm-photo" aria-hidden="true"></canvas>
+<svg class="zsa-pm-marks" id="zsa-pm-marks" aria-hidden="true" focusable="false"></svg>
+<div class="zsa-pm-handles" id="zsa-pm-handles"></div>
+<canvas class="zsa-pm-loupe" id="zsa-pm-loupe" width="264" height="264" aria-hidden="true" hidden></canvas>
+<p class="zsa-pm-loading" id="zsa-pm-loading">Opening the photo.</p>
+</div>
+<div class="zsa-pm-bar" id="zsa-pm-bar" role="group" aria-label="Photo tools"></div>
+<div class="zsa-pm-picked" id="zsa-pm-picked"></div>
+</div>
+<div class="zsa-pm-side" id="zsa-pm-side"></div>
+</section>
+<section class="zsa-pm-card" aria-labelledby="zsa-pm-data-title">
+<div class="zsa-pm-cardhead"><h2 id="zsa-pm-data-title">Your data</h2><div class="zsa-pm-row" id="zsa-pm-data-tools"></div></div>
+<div class="zsa-pm-tablewrap" id="zsa-pm-tablewrap"></div>
+<p class="zsa-pm-small" id="zsa-pm-copied" role="status"></p>
+</section>
+<section class="zsa-pm-card" id="zsa-pm-tips" aria-labelledby="zsa-pm-tips-title">
+<h2 id="zsa-pm-tips-title">Take a photo you can measure</h2>
+<ul class="zsa-pm-tiplist" id="zsa-pm-tiplist"></ul>
+</section>
+<p class="zsa-sr-only" id="zsa-pm-live" aria-live="polite" aria-atomic="true"></p>
+<details class="zsa-pm-more"><summary>How it works, and how far to trust it</summary>
+<h3>Rf values</h3>
+<p>Rf = distance the spot traveled ÷ distance the solvent traveled. The tool measures both along the line from the start to the solvent front, so a crooked photo is fine. A photo taken at a slant is not: the far end looks shorter. Up to a slant of about 15° the Rf changes by about 0.02 or less.</p>
+<h3>Concentration from color</h3>
+<p>The tool compares the light in each circle with the white paper beside it, then with the blank: color strength = −log(solution ÷ blank). It uses the red, green or blue part of the photo, whichever changes most steadily. A line through the known solutions turns the unknown's color strength into a concentration.</p>
+<p>This works like absorbance, but it is not an absorbance reading. A spectrophotometer uses one wavelength. A phone camera mixes many wavelengths and changes the picture to make it look nice.</p>
+<p>The most common trap is uneven light. The points can still make a perfect line while the answer is 20% off or worse. That is why every circle comes with its own square of white paper.</p>
+<p>In our computer tests, a good photo gave an answer within about 5% half the time and within about 10% nine times out of ten. We have not tested it on photos of real solutions yet. In one published study that used a similar phone method, 4 of 8 high school groups got within 10%. Use it to estimate, and use a spectrophotometer when the number matters.</p>
+<h3>The sample photos</h3>
+<p>The food coloring strips are a real photo from the ZornScience chromatography lab. The marker ink, the copper(II) sulfate and the red drink were made on a computer, with known answers, so you can check yourself.</p>
+</details>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="photo-measurer" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Mide una foto de tu propio trabajo de laboratorio. Marca la línea de partida, el frente del disolvente y las manchas de una tira de cromatografía para obtener valores de Rf, o compara el color de una muestra desconocida con soluciones conocidas para estimar su concentración.">Measure a photo of your own lab work. Mark the start line, the solvent front and the spots on a chromatography strip to get Rf values, or compare an unknown's color with known solutions to estimate its concentration.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="ap-3.9"><a href="https://zornscience.org/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-9-separation-of-solutions-and-mixtures/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-9-separation-of-solutions-and-mixtures/" data-zsa-es="3.9 Separación de soluciones y mezclas">3.9 Separation of Solutions and Mixtures</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li><li data-zsa-lesson="ap-3.13"><a href="https://zornscience.org/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-13-beer-lambert-law/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-3-properties-of-substances-and-mixtures/3-13-beer-lambert-law/" data-zsa-es="3.13 Ley de Beer-Lambert">3.13 Beer-Lambert Law</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li><li data-zsa-lesson="chem-beers-law"><a href="https://zornscience.org/science/chemistry/unit-7-solutions/beers-law/" data-zsa-es-href="https://zornscience.org/es/science/chemistry/unit-7-solutions/beers-law/" data-zsa-es="Ley de Beer">Beer's Law</a><span data-zsa-lesson-course data-zsa-es="Química">Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

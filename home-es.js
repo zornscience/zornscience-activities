@@ -400,6 +400,10 @@
   "Reading Graphs": "Lectura de gráficas",
   "Virtual Lab Graphing Tool": "Herramienta de gráficas para el laboratorio virtual",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
+  "Rf and Beer's Law": "Rf y ley de Beer",
+  "Photo Measurer": "Medidor de fotos",
+  "Your own photo": "Tu propia foto",
+  "Measure a photo of your own lab work. Tap a chromatography strip to get Rf values, or compare colors to estimate a concentration. Sample photos included.": "Mide una foto de tu propio trabajo de laboratorio. Toca una tira de cromatografía para obtener valores de Rf o compara colores para estimar una concentración. Incluye fotos de ejemplo.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",
