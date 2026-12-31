@@ -1,6 +1,6 @@
 # Biomolecules Food Testing Lab
 
-Version: 1.0.1
+Version: 1.1.0
 
 On phones the rack, paper or plate appears beside the current trial in reading order. Running a row moves focus to its observation, with the results table below the task.
 

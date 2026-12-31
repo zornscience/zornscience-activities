@@ -1,6 +1,6 @@
 /* Biomolecules Food Testing Lab. Classes are zsa-bm-. Load after zsa-base.css and zsa-lab-a11y.css.
-   A lab bench holds a rack of test tubes (in a hot-water bath for the sugar test), a sheet of brown paper for the fat
-   test, or a spot plate for the mystery foods. Every color is also told in words (the drawing's title, the results
+   A large drawing of the bench holds a rack of test tubes (in a hot-water bath for the sugar test), a sheet of brown
+   paper for the fat test, or a spot plate for the mystery foods. Every color is also told in words (the drawing's title, the results
    table and the data panel), predictions show an arrow and a word, and feedback has a check mark or a circle arrow and
    words, so nothing relies on color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
 .zsa-bm {--zsa-max-width:1200px; --bm-ink:#0f2540; --bm-bench:#e4ebef; --bm-line:#cbd5e1; --bm-teal:#0d6466;
@@ -45,23 +45,43 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm-trackitem {min-width:0;}
 .zsa-bm-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--bm-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-bm-trackdone .zsa-bm-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:760px) { .zsa-bm-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
-@media (max-width:480px) { .zsa-bm-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-bm-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-bm-tracknum {flex-basis:24px; height:24px;} }
+/* On phones the five parts take one row: the open part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-bm-track {display:flex;}
+  .zsa-bm-trackitem {flex:0 0 46px;}
+  .zsa-bm-trackitem:has([aria-current]) {flex:1 1 0;}
+  .zsa-bm-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:15px; overflow-wrap:anywhere;}
+  .zsa-bm-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
+  .zsa-bm-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-bm-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-bm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+/* Layout. Phones: one column, and the script moves the drawing into the task card. From 601 px the drawing is on the
+   left and stays on the screen beside the task card. From 980 px the results table sits under the drawing. */
+.zsa-bm-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
+.zsa-bm-bench {display:contents;}
+.zsa-bm-bench > .zsa-bm-scenebox {position:sticky; top:8px;}
+@media (min-width:601px) {
+  .zsa-bm-layout {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .zsa-bm-bench > .zsa-bm-scenebox {grid-column:1; grid-row:1;}
+  .zsa-bm-taskcard {grid-column:2; grid-row:1;}
+  .zsa-bm-bench > .zsa-bm-tablewrap {grid-column:1 / -1;}
+}
+@media (min-width:980px) {
+  .zsa-bm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto 1fr;}
+  .zsa-bm-bench > .zsa-bm-scenebox {position:static;}
+  .zsa-bm-taskcard {grid-row:1 / 3;}
+  .zsa-bm-bench > .zsa-bm-tablewrap {grid-column:1; grid-row:2;}
+}
 
 /* The bench */
-.zsa-bm-bench {min-width:0; background:var(--bm-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--bm-ink);}
-.zsa-bm .zsa-bm-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-bm-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--bm-line); border-radius:14px; padding:8px;}
-.zsa-bm-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-bm-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
+.zsa-bm-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-bm .zsa-bm-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
+.zsa-bm-benchtitle span {font-weight:700; color:white;}
+.zsa-bm-scene {display:block; width:100%; height:auto; max-height:62vh; background:#1a3047;}
 
 /* Tables */
-.zsa-bm-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--bm-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-bm-tablewrap {overflow-x:auto; margin:0; max-width:100%; background:white; border:1px solid var(--bm-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-bm-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
 .zsa-bm-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--bm-ink);}
 .zsa-bm-table th, .zsa-bm-table td {padding:6px 8px; border-top:1px solid var(--bm-line); text-align:left; vertical-align:middle;}
@@ -105,7 +125,6 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--bm-ink);}
 @media (max-width:480px) {
   .zsa-bm {padding-left:10px; padding-right:10px;}
-  .zsa-bm-bench {padding:10px;}
   .zsa-bm-taskcard {padding:12px;}
   .zsa-bm-table th, .zsa-bm-table td {padding:5px 5px;}
   .zsa-bm-barside {margin-left:0;}
@@ -125,9 +144,28 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm .zsa-bm-gloss p {margin:0;}
 .zsa-bm-other {color:#334155;}
 
-/* The drawings */
-.zsa-bm-svgsmall {font-size:16px; font-weight:650; fill:#1e293b;}
-.zsa-bm-svgnum {font-size:17px; font-weight:700;}
+/* The drawing's text and motion */
+.zsa-bm-svglabel {font-size:25px; font-weight:650; fill:white;}
+.zsa-bm-svgnum {font-size:27px; font-weight:700; fill:#0f2540;}
+.zsa-bm-scene .zsa-bm-svgnum--now {fill:#04332f;}
+/* After a run: three drops fall, then the clear sample gives way to the color of the result. */
+.zsa-bm-clear {opacity:0; animation:zsa-bm-change 2.2s ease-in-out;}
+.zsa-bm-drop {opacity:0; animation:zsa-bm-fall .5s ease-in both;}
+.zsa-bm-drop--2 {animation-delay:.3s;}
+.zsa-bm-drop--3 {animation-delay:.6s;}
+@keyframes zsa-bm-change {0%, 40% {opacity:1;} 100% {opacity:0;}}
+@keyframes zsa-bm-fall {0% {opacity:1; transform:translateY(0);} 90% {opacity:1; transform:translateY(112px);} 100% {opacity:0; transform:translateY(118px);}}
+@media (prefers-reduced-motion:reduce) { .zsa-bm .zsa-bm-clear, .zsa-bm .zsa-bm-drop {animation:none;} }
+@media (forced-colors:active) {
+  .zsa-bm-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-bm-scene :is(path,rect,ellipse):not(.zsa-bm-result) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-bm-scene [fill="none"], .zsa-bm-scene .zsa-bm-tube > path:first-child {fill:none;}
+  .zsa-bm-scene .zsa-bm-result {stroke:CanvasText; stroke-width:2.5;}
+  .zsa-bm-scene .zsa-bm-detail, .zsa-bm-scene :is(.zsa-bm-clear,.zsa-bm-drop) {display:none;}
+  .zsa-bm-scene text {fill:CanvasText;}
+  .zsa-bm-scene .zsa-bm-solid {fill:CanvasText;}
+  .zsa-bm-scene .zsa-bm-svgnum--now {fill:Canvas;}
+}
 
 /* Color swatches in the tables (the color is also written next to each one) */
 .zsa-bm-swatch {display:inline-block; width:16px; height:16px; margin:0 6px -3px 0; border-radius:4px; border:1px solid #334155; vertical-align:baseline;}
@@ -159,10 +197,21 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm-picks .zsa-bm-legend {flex:1 1 100%;}
 .zsa-bm .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
 
-/* The active trial shares the phone viewport with its drawing. */
-.zsa-bm-taskcard .zsa-bm-scenebox {grid-template-columns:minmax(0,1fr); margin-top:10px;}
-.zsa-bm-taskcard .zsa-bm-scene {max-height:32vh;}
+/* On phones the drawing fills the task card from edge to edge, above the last result and the next trial. */
 .zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
-@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+.zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe) p {margin:4px 0;}
+@media screen and (max-width:600px) {
+  .zsa-bm .zsa-bm-taskcard {padding:10px 12px 12px;}
+  .zsa-bm-taskcard .zsa-bm-scenebox {margin:8px -13px 10px; border-width:1px 0; border-radius:0;}
+  .zsa-bm-taskcard .zsa-bm-benchtitle {display:none;}
+  .zsa-bm-scene {max-height:36vh;}
+  .zsa-bm .zsa-bm-badges {margin:8px 0;}
+  .zsa-bm-predictbtns {gap:6px;}
+  .zsa-bm .zsa-bm-predbtn {flex:1 1 0; padding:8px 6px; gap:4px;}
+  .zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe) {font-size:16px; line-height:1.4;}
+}
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-bm .zsa-bm-benchtitle {padding:5px 12px;}
+  .zsa-bm-scene {max-height:calc(100vh - 52px);}
   .zsa-bm-taskcard :is(.zsa-bm-example-box, .zsa-bm-observe) {font-size:16px; line-height:1.4;}
 }
