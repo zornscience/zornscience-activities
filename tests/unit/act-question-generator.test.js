@@ -138,7 +138,7 @@ test('new math keys solve their stated constraints', () => {
       case 'Conditional probability':{const [a,b]=value.split('/').map(Number);close(a/b,n/(n+n-1));break;}
       case 'Mixture equations':close((0.6*v+0.2*n)/(v+n),0.4);break;
       case 'Combined work rates':close(v/(3*n)+v/(6*n),1);break;
-      case 'Geometric series':close(v,[0,1,2,3].reduce((sum,p)=>sum+n*100/2**p,0));break;
+      case 'Geometric series':assert.ok(q.choices.every(c=>/^\$\d{1,3}(,\d{3})*\.\d{2}$/.test(c)));close(Number(value.replace(/[$,]/g,'')),[0,1,2,3].reduce((sum,p)=>sum+n*100/2**p,0));break;
       case 'Logarithmic equations':close(Math.log2(v-n)+Math.log2(4),5);break;
       case 'Quadratic optimization':{const areas=Array.from({length:4*n+1},(_,j)=>{const w=j/2;return w*(4*n-2*w);});close(v,Math.max(...areas));break;}
       case 'Parameter constraints':close(v/3,4/2);assert.notEqual((2*n+1)/n,2);break;

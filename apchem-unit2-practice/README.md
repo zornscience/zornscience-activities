@@ -1,6 +1,6 @@
 # AP Chemistry Unit 2 Practice
 
-Version: 1.2.1
+Version: 1.2.2
 
 Version 1.2.1: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
@@ -58,3 +58,7 @@ Numeric answers use exact equality for whole-number counts, signed formal charge
 Select count for electron and pair counts, no units for bond order and other dimensionless quantities, e for formal charges, and degrees for angles. Spanish shows cantidad, sin unidades and grados. The model accepts signed ASCII entries such as `-1` for formal charge. It also accepts a matching suffix such as `-1 e` or `109.5 grados` when the matching dropdown unit is selected.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+In version 1.2.2. Questions 2.2-1 to 2.2-3 write the well depth as −350. kJ/mol. The questions ask for three significant figures, and a copied "350" got a significant figures note. No keyed answer changed.

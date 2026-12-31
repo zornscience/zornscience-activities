@@ -1,6 +1,6 @@
 # AP Chemistry Unit 7 Practice
 
-Version: 1.2.1
+Version: 1.2.2
 
 Version 1.0.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -61,3 +61,7 @@ English: `/apchem-unit7-practice/`. Spanish: `/apchem-unit7-practice/?lang=es`. 
 1.0.0: Added twelve topics, 72 worked bilingual questions, individual distractor feedback, equilibrium reference, four accessible models and the directory entry after Unit 6.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+In version 1.2.2. Spanish only: eleven questions say "sin unidades" or "La respuesta no lleva unidades." in place of "usando sin unidades" and "Usa sin unidades." No keyed answer changed.
