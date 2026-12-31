@@ -63,7 +63,7 @@
     "Your graph appears here as you type.": "Tu gráfica aparece aquí mientras escribes.",
     "Empty graph. Type your trials to see it.": "Gráfica vacía. Escribe tus ensayos para verla.",
     // Averages
-    "Group": "Grupo", "Mean x̄": "Media x̄", "x̄ ± 2 SE": "x̄ ± 2 EE", "needs 2 trials": "necesita 2 ensayos",
+    "Table of averages": "Tabla de promedios", "Group": "Grupo", "Mean x̄": "Media x̄", "x̄ ± 2 SE": "x̄ ± 2 EE", "needs 2 trials": "necesita 2 ensayos",
     "n is the number of trials, s is the standard deviation, and SE is the standard error.": "n es el número de ensayos, s es la desviación estándar y EE es el error estándar.",
     "Type at least two trials in a row to see its error bar.": "Escribe al menos dos ensayos en una fila para ver su barra de error.",
     "Each bar runs 2 SE above and below the mean. We are about 95% confident the true mean is inside it.": "Cada barra abarca 2 EE por encima y por debajo de la media. Tenemos una confianza de aproximadamente 95% de que la media verdadera está dentro.",
