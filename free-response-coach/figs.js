@@ -120,7 +120,7 @@
     d.text(46, 141, "2NO + Br_{2}", "start", "f-n"); d.text(290, 152, "2NOBr", "middle", "f-n");
     if (second) {
       d.path(second === "good" ? "M52 122H92C132 122 140 82 172 82S212 160 256 160H318" : "M52 122H92C132 122 140 82 172 82S212 186 256 186H318", "f-c");
-      d.text(204, 40, "no catalyst", "start", "f-n f-ta"); d.text(180, 172, "with catalyst", "middle", "f-n f-tc");
+      d.text(204, 40, "no catalyst", "start", "f-n f-ta"); d.text(162, 172, "with catalyst", "middle", "f-n f-tc");
     }
   }
   function flask(d) {
@@ -156,7 +156,7 @@
     [[30, "f-ni", "f-nis", "Ni", "Ni^{2+}"], [254, "f-cu", "f-cus", "Cu", "Cu^{2+}"]].forEach(function (b) {
       d.path("M" + b[0] + " 142H" + (b[0] + 116) + "V222Q" + (b[0] + 116) + " 230 " + (b[0] + 108) + " 230H" + (b[0] + 8) + "Q" + b[0] + " 230 " + b[0] + " 222Z", b[2]);
       d.path("M" + b[0] + " 112V222Q" + b[0] + " 230 " + (b[0] + 8) + " 230H" + (b[0] + 108) + "Q" + (b[0] + 116) + " 230 " + (b[0] + 116) + " 222V112", "f-line");
-      d.rect(b[0] + 45, 98, 26, 104, b[1], 2); d.text(b[0] + 58, 92, b[3], "end", "f-b f-elec"); d.text(b[0] + 58, 221, "1.0 M " + b[4], "middle", "f-n");
+      d.rect(b[0] + 45, 98, 26, 104, b[1], 2); d.text(b[0] + 51, 91, b[3], "end", "f-b f-elec"); d.text(b[0] + 58, 221, "1.0 M " + b[4], "middle", "f-n");
     });
     d.path("M124 184V112Q124 88 148 88H252Q276 88 276 112V184H262V114Q262 102 250 102H150Q138 102 138 114V184Z", "f-bridge");
     d.text(200, 121, "salt bridge", "middle", "f-n");
