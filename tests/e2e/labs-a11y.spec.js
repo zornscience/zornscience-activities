@@ -15,7 +15,7 @@ var base = require("@playwright/test");
 var AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 var ROOT = path.resolve(__dirname, "../..");
-var EXTRA = ["gas-lab", "virtual-lab-graphing", "circuit-builder"];
+var EXTRA = ["gas-lab", "virtual-lab-graphing", "uncertainty-calculator", "circuit-builder"];
 var LABS = fs.readdirSync(ROOT).filter(function (d) {
   return fs.existsSync(path.join(ROOT, d, "index.html")) && (fs.existsSync(path.join(ROOT, d, "lab.js")) || EXTRA.indexOf(d) >= 0);
 }).sort();

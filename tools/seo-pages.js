@@ -507,6 +507,10 @@ module.exports = {
     en: "Turn repeated trials into a mean, standard deviation, standard error and error bars, then straighten a curve to read its slope with units.",
     es: "Convierte ensayos repetidos en media, desviación estándar, error estándar y barras de error, y endereza una curva para leer su pendiente con unidades."
   },
+  "uncertainty-calculator": {
+    en: "Find the uncertainty of your lab answer step by step. Enter readings with their ±, see which one matters most, and round it for your lab report.",
+    es: "Encuentra la incertidumbre de tu respuesta paso a paso. Escribe tus lecturas con su ±, mira cuál importa más y redondea para tu reporte."
+  },
   "video-analysis-lab": {
     en: "Mark a ball frame by frame in a falling-ball or rolling-ball video, set the scale with a ruler, and fit the graphs to measure g and velocity.",
     es: "Marca una pelota cuadro por cuadro en un video de caída libre o de un proyectil, calibra la escala con una regla y ajusta las gráficas para medir g."
