@@ -1,6 +1,8 @@
 # Series Plating Lab
 
-Version: 1.0.4
+Version: 1.1.0
+
+Version 1.1.0 redraws the bench: a power supply with a lit display and binding posts, colored leads with clips, two glass beakers with a blue copper solution and a clear silver solution, and a rough coat of metal that grows on each cathode with the mass it gained. Copper stays hatched and silver dotted. The drawing sits in a dark bench card with its readouts and settings, larger beside the task from 980 px. The science, numbers, wording, questions and Copy my data are unchanged.
 
 On phones the controls, circuit and readouts fit on one bench. Landscape phones show the settings beside the cells.
 
