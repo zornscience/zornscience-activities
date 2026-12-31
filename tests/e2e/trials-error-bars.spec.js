@@ -113,6 +113,22 @@ test("a student's own numbers: units, one trial, blanks, text and commas, and a 
   await expect(page.locator(id("slope-unit"))).toHaveText("Type both units to see the units of the slope.");
 });
 
+test("an empty table says what to do instead of drawing an empty graph", async ({page, problems}) => {
+  void problems;
+  await open(page);
+  await page.getByRole("button", {name: "Use my own data"}).click();
+  await expect(page.locator(id("xname"))).toBeFocused();
+  await expect(graph(page)).toContainText("Your graph appears here as you type.");
+  await expect(page.getByRole("button", {name: "Download graph"})).toBeDisabled();
+  await cell(page, 1, 1).fill("5");
+  await expect(graph(page)).not.toContainText("Your graph appears");
+  await expect(page.locator(id("few"))).toContainText("One trial has no spread");
+  // A long name gets the width of the row once it is typed.
+  await cell(page, 1, 0).fill("Sandy soil with compost");
+  await cell(page, 1, 2).focus();
+  expect(await cell(page, 1, 0).evaluate(n => n.scrollWidth <= n.clientWidth)).toBe(true);
+});
+
 test("rows and trials: Enter starts a row, arrows move, removing and replacing can be undone", async ({page, problems}) => {
   void problems;
   await open(page);

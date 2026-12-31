@@ -88,6 +88,7 @@
     var room = bars ? 0 : marks.map(function (m) { return px(m.x); }).sort(function (a, b) { return a - b; }).reduce(function (g0, v, i, list) { return i && v > list[i - 1] ? Math.min(g0, v - list[i - 1]) : g0; }, 1e9);
     var base = py(bars ? Math.min(Math.max(0, ya.min), ya.max) : ya.min);
     g.base = base;
+    if (spec.empty) { g.empty = wrap(spec.empty, p.w - 16, 17, 2); g.xTicks = []; g.yTicks = []; }
     marks.forEach(function (m, i) {
       var x = bars ? p.x + band * (i + 0.5) : px(m.x), bw = Math.min(small ? 64 : 92, band * 0.62), spread = bars ? Math.min(bw * 0.32, 26) : Math.max(9, Math.min(small ? 14 : 20, room * 0.4)), near = Math.min(spread, 11), count = m.trials.length;
       var has = finite(m.lo) || finite(m.hi) || off[i].lo || off[i].hi;
@@ -160,6 +161,7 @@
       if (k.type === "fit") line(x, y + 4, x + 17, y - 4, th.fit, 3);
       text(x + 24, y + size * 0.35, k.text, {fill: th.soft});
     });
+    (g.empty || []).forEach(function (l, i) { text(p.x + p.w / 2, p.y + p.h / 2 + 6 + i * 24, l, {"text-anchor": "middle", "font-size": 17, "font-weight": 600, fill: th.ink}); });
     // Grid and axes
     g.yTicks.forEach(function (t) {
       line(p.x, t.y, p.x + p.w, t.y, t.zero && g.kind !== "bars" ? th.axis : th.grid);

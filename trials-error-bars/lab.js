@@ -94,8 +94,11 @@
   }
   function forget() { before = null; $("undo-bar").hidden = true; }
   function cell(i, j) { return $("rows").querySelector('[data-row="' + i + '"][data-col="' + j + '"]'); }
+  // More than three trials, or a long name, give a row two lines. This runs when focus moves to another cell, so nothing
+  // jumps while a name is being typed or a button is being pressed.
+  function layRows() { $("rows").classList.toggle("zsa-teb-rows--two", state.cols > 3 || state.rows.some(function (r) { return r.x.trim().length > 9; })); }
   function drawRows() {
-    var host = $("rows"); host.replaceChildren(); host.classList.toggle("zsa-teb-rows--two", state.cols > 3); lastCell = null;
+    var host = $("rows"); host.replaceChildren(); lastCell = null; layRows();
     state.rows.forEach(function (row, i) {
       var group = el("div", {class: "zsa-teb-row", role: "group"}, host), dot = svg("svg", {class: "zsa-teb-dot", viewBox: "0 0 14 14", width: 14, height: 14, "aria-hidden": "true"}, group);
       svg("circle", {cx: 7, cy: 7, r: 6}, dot);
@@ -194,6 +197,7 @@
       out.triangle = function (v, axis) { var u = unitOf(axis, state[axis]); return v + (u ? " " + u : ""); };
       out.key.push(["mean", t("Mean")]);
     }
+    if (!out.marks.length) { out.key = []; out.empty = t("Your graph appears here as you type."); if (!val("title") && !val("xname") && !val("yname")) out.title = ""; return out; }
     if (anyBar) out.key.push(["error", barText()]);
     if (trials && out.marks.length) out.key.push(["trial", t("Each trial")]);
     if (out.fit) out.key.push(["fit", t("Best fit")]);
@@ -448,7 +452,7 @@
     if (j < 0) { state.rows[i].x = event.target.value; nameCells(); } else state.rows[i].trials[j] = event.target.value;
     edited(); update();
   });
-  $("rows").addEventListener("focusin", function (event) { if (event.target.classList.contains("zsa-teb-cell")) lastCell = event.target; });
+  $("rows").addEventListener("focusin", function (event) { if (event.target.classList.contains("zsa-teb-cell")) lastCell = event.target; layRows(); });
   $("rows").addEventListener("keydown", function (event) {
     var c = event.target;
     if (!c.hasAttribute("data-col") || event.ctrlKey || event.metaKey || event.altKey) return;

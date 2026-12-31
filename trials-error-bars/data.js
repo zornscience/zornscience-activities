@@ -60,6 +60,7 @@
     "Your graph": "Tu gráfica", "Choose a view": "Elige una vista", "Averages": "Promedios", "Straighten a curve": "Enderezar una curva", "Error bars show": "Las barras de error muestran",
     "±2 SE": "±2 EE", "±1 SE": "±1 EE", "±1 s": "±1 s", "SE": "EE", "Each trial": "Cada ensayo", "Bars": "Barras", "Start at zero": "Empezar en cero", "Best fit": "Mejor ajuste", "Mean": "Media",
     "{y} by {x}": "{y} según {x}", "{y} vs. {x}": "{y} contra {x}", "{low} to {high}": "{low} a {high}", "Made-up practice data": "Datos inventados para practicar",
+    "Your graph appears here as you type.": "Tu gráfica aparece aquí mientras escribes.",
     "Empty graph. Type your trials to see it.": "Gráfica vacía. Escribe tus ensayos para verla.",
     // Averages
     "Group": "Grupo", "Mean x̄": "Media x̄", "x̄ ± 2 SE": "x̄ ± 2 EE", "needs 2 trials": "necesita 2 ensayos",
