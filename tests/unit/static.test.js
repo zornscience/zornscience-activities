@@ -39,10 +39,13 @@ test("site JavaScript parses and follows the house rules", function () {
   // the offline service worker (sw.js) fetches this site's own files to store them (tests/unit/offline.test.js checks
   // that it never touches another origin).
   var fetchAllowed = ["act/history-api.js", "sw.js"];
+  // The Test Study Planner keeps the student's plan in this browser, on this device, because a plan has to be there
+  // tomorrow. One small file does it and nothing else in the activity may touch storage
+  // (tests/unit/test-study-planner.test.js checks what it keeps and that it erases it).
   // The Lab Report Builder keeps an unfinished report in this browser, on this device, so a reload does not lose an
   // hour of writing. One small file does it and nothing else in the activity may touch storage
   // (tests/unit/lab-report-builder.test.js checks what it keeps, where, and that it erases it).
-  var storageAllowed = [path.join("lab-report-builder", "keep.js")];
+  var storageAllowed = [path.join("test-study-planner", "store.js"), path.join("lab-report-builder", "keep.js")];
   siteJs.forEach(function (f) {
     var src = read(f);
     new vm.Script(src, {filename: f}); // syntax check

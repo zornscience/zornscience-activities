@@ -1,6 +1,10 @@
 // Ideal mass action model. Partial pressures use atm. K is dimensionless.
 (function () {
   "use strict";
+  // Typed numbers are read by the shared reader, shared/zsa-number.js, before this file's own parser.
+  var N = null;
+  if (typeof module === "object" && module.exports) N = require("../shared/zsa-number.js");
+  else document.querySelector('[data-zsa-activity="equilibrium-k-lab"]').dispatchEvent(new CustomEvent("zsa:request-number", {detail: {receive: function (api) { N = api; }}}));
   function reaction(species, nu, k, initial, extra) {
     return Object.assign({species:species,nu:nu,k:k,initial:initial,states:species.map(function(){return 'g';})},extra||{});
   }
@@ -88,12 +92,11 @@
     else out=rounded.toFixed(Math.max(0,digits-1-Math.floor(Math.log10(magnitude))));
     return out.replace(/^-/, '−');
   }
-  function sigDigits(value){var s=String(value).trim().split(/(?:[eE]|×)/)[0].trim().replace(/^[+\u2212-]/,'').replace('.','').replace(/^0+/,'');return Math.max(1,Math.min(6,s.length));}
+  function sigDigits(value){var s=N.tidy(value).split(/[eE]/)[0].trim().replace(/^[+-]/,'').replace('.','').replace(/^0+/,'');return Math.max(1,Math.min(6,s.length));}
   // Only sums of numeric constants and multiples of x are accepted. No code execution.
   function parseLinear(value){
     if(typeof value!=='string'||value.length>160)return null;
-    var sup={'⁻':'-','⁺':'+','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
-    var s=value.trim().replace(/[\u2212\u2013]/g,'-').replace(/\s*×\s*10([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,function(all,power){return 'e'+power.split('').map(function(c){return sup[c];}).join('');});
+    var s=N.tidy(value);
     if(!s)return null;
     var term=/([+-]?)\s*(?:(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d+))?(?:\s*(?:[*·×]\s*)?([xX]))?|([xX]))/y;
     var pos=0,count=0,a=0,b=0;
@@ -104,6 +107,10 @@
     return Number.isFinite(a)&&Number.isFinite(b)?{a:a,b:b}:null;
   }
   function parseNumber(value){if(typeof value==='number')return value;var parsed=parseLinear(value);return parsed&&parsed.b===0?parsed.a:NaN;}
+  // What to tell a student whose entry is not a number. Empty when it can be read.
+  function numberProblem(value){return Number.isFinite(parseNumber(value))?'':N.MESSAGES[N.issue(value)];}
+  // An ICE cell also takes an expression in x, so only a decimal comma or a power of ten without its ^ gets a message of its own.
+  function cellProblem(value){var why=N.issue(value);return !parseLinear(String(value))&&(why==='comma'||why==='power')?N.MESSAGES[why]:'';}
   function matchesNumber(value,expected,digits){var n=parseNumber(value);return Number.isFinite(n)&&(n===Number(expected.toPrecision(digits||3))||Math.abs(n-expected)<=Math.max(1e-12,Math.abs(expected)*.006));}
   function checkICECell(value,row,initial,coefficient,extent,digits){
     var parsed=parseLinear(String(value));if(!parsed)return false;
@@ -119,7 +126,7 @@
     if(power===0)return null;var s=Math.pow(saltData.k/(constant*factor),1/power),percent=Math.max(...initial.map(function(v,i){return v>0?100*saltData.nu[i]*s/v:0;}));
     return {s:s,percent:percent,valid:percent<5,initial:initial};
   }
-  var api={REACTIONS:REACTIONS,SALTS:SALTS,SOURCES:SOURCES,active:active,quotient:quotient,solve:solve,at:at,shift:shift,rates:rates,trajectory:trajectory,temperature:temperature,shortcut:shortcut,combine:combine,solubility:solubility,superscript:superscript,format:format,sigDigits:sigDigits,parseLinear:parseLinear,parseNumber:parseNumber,matchesNumber:matchesNumber,checkICECell:checkICECell,niceScale:niceScale,solubilityShortcut:solubilityShortcut};
+  var api={REACTIONS:REACTIONS,SALTS:SALTS,SOURCES:SOURCES,active:active,quotient:quotient,solve:solve,at:at,shift:shift,rates:rates,trajectory:trajectory,temperature:temperature,shortcut:shortcut,combine:combine,solubility:solubility,superscript:superscript,format:format,sigDigits:sigDigits,parseLinear:parseLinear,parseNumber:parseNumber,matchesNumber:matchesNumber,numberProblem:numberProblem,cellProblem:cellProblem,checkICECell:checkICECell,niceScale:niceScale,solubilityShortcut:solubilityShortcut};
   if(typeof module==='object'&&module.exports)module.exports=api;
   if(typeof document!=='undefined'){var root=document.querySelector('[data-zsa-activity="equilibrium-k-lab"]');if(root)root.addEventListener('zsa-ek:request-model',function(e){e.detail.receive(api);});}
 }());

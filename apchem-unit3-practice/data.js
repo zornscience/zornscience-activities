@@ -63,7 +63,7 @@
     o("CH<sub>4</sub> < H<sub>2</sub>O < NH<sub>3</sub>", "CH<sub>4</sub> < H<sub>2</sub>O < NH<sub>3</sub>", "Water forms a more extensive, stronger hydrogen bond network than ammonia under these conditions.", "El agua forma una red de puentes de hidrógeno más extensa e intensa que el amoniaco en estas condiciones.")],
     "Methane has only weak dispersion. Ammonia forms hydrogen bonds. Water's extensive hydrogen bond network requires still more energy to separate its molecules.",
     "El metano solo tiene dispersión débil. El amoniaco forma puentes de hidrógeno. La extensa red de puentes de hidrógeno del agua requiere aún más energía para separar sus moléculas.");
-  num("3.1-6", "At its boiling point, water requires 40.7 kJ/mol to vaporize. What energy vaporizes 0.250 mol without changing temperature?", "En su punto de ebullición, el agua requiere 40.7 kJ/mol para vaporizarse. ¿Qué energía vaporiza 0.250 mol sin cambiar la temperatura?",
+  num("3.1-6", "At its boiling point, water requires 40.7 kJ/mol to vaporize. What energy, in kJ, vaporizes 0.250 mol without changing temperature?", "En su punto de ebullición, el agua requiere 40.7 kJ/mol para vaporizarse. ¿Qué energía, en kJ, vaporiza 0.250 mol sin cambiar la temperatura?",
     40.7 * 0.250, "10.2", "kJ", {sf:3},
     "Multiply amount by energy per mole: 0.250 × 40.7 = 10.175 kJ, or 10.2 kJ. The energy overcomes intermolecular attractions rather than breaking O−H bonds.",
     "Multiplica la cantidad por la energía por mol: 0.250 × 40.7 = 10.175 kJ, es decir, 10.2 kJ. La energía vence atracciones intermoleculares en lugar de romper enlaces O−H.");
@@ -149,7 +149,7 @@
     0.500 * 0.08206 * 300 / 1.25, "9.85", "L", {sf:3},
     "Use kelvin and the L·atm value of R: V = nRT/P = 0.500 × 0.08206 × 300. / 1.25 = 9.8472 L, or 9.85 L.",
     "Usa kelvin y el valor de R en L·atm: V = nRT/P = 0.500 × 0.08206 × 300. / 1.25 = 9.8472 L, es decir, 9.85 L.");
-  num("3.4-2", "What pressure does 0.200 mol of an ideal gas exert in 2.00 L at 310. K?", "¿Qué presión ejerce 0.200 mol de un gas ideal en 2.00 L a 310. K?",
+  num("3.4-2", "What pressure, in atm, does 0.200 mol of an ideal gas exert in 2.00 L at 310. K? Use R = 0.08206 L·atm/(mol·K).", "¿Qué presión, en atm, ejerce 0.200 mol de un gas ideal en 2.00 L a 310. K? Usa R = 0.08206 L·atm/(mol·K).",
     0.200 * 0.08206 * 310 / 2.00, "2.54", "atm", {sf:3},
     "P = nRT/V = 0.200 × 0.08206 × 310. / 2.00 = 2.54386 atm. Use absolute temperature and round only at the end.",
     "P = nRT/V = 0.200 × 0.08206 × 310. / 2.00 = 2.54386 atm. Usa temperatura absoluta y redondea solo al final.");
@@ -204,7 +204,7 @@
     o("Strong attractions hold all particles at fixed sites", "Atracciones fuertes mantienen todas las partículas en sitios fijos", "Fixed sites describe a solid-like arrangement rather than an ideal gas.", "Los sitios fijos describen una distribución semejante a un sólido en lugar de un gas ideal.")],
     "The ideal model neglects volume and attractions and assumes elastic collisions. These approximations help connect molecular motion to PV = nRT.",
     "El modelo ideal desprecia el volumen y las atracciones y supone colisiones elásticas. Estas aproximaciones ayudan a relacionar el movimiento molecular con PV = nRT.");
-  num("3.5-5", "The molar average translational kinetic energy of an ideal gas is (3/2)RT. What is it at 300. K, using R = 8.314 J/(mol·K)?", "La energía cinética de traslación promedio molar de un gas ideal es (3/2)RT. ¿Cuánto vale a 300. K, usando R = 8.314 J/(mol·K)?",
+  num("3.5-5", "The molar average translational kinetic energy of an ideal gas is (3/2)RT. What is it, in J/mol, at 300. K, using R = 8.314 J/(mol·K)?", "La energía cinética de traslación promedio molar de un gas ideal es (3/2)RT. ¿Cuánto vale, en J/mol, a 300. K, usando R = 8.314 J/(mol·K)?",
     1.5 * 8.314 * 300, "3.74e3", "J/mol", {sf:3},
     "Multiply (3/2) × 8.314 × 300. = 3741.3 J/mol. This is energy per mole, not the much smaller energy of a single particle.",
     "Multiplica (3/2) × 8.314 × 300. = 3741.3 J/mol. Es energía por mol, no la energía mucho menor de una sola partícula.");

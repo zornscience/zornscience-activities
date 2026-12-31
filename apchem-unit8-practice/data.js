@@ -367,7 +367,7 @@
       "tolerance": 5.5000000000000006e-17,
       "explanation": {
         "en": "Kw = (2.00 × 10<sup>−7</sup>)(2.00 × 10<sup>−7</sup>) = 4.00 × 10<sup>−14</sup>. Use no units.",
-        "es": "Kw = (2.00 × 10<sup>−7</sup>)(2.00 × 10<sup>−7</sup>) = 4.00 × 10<sup>−14</sup>. Usa sin unidades."
+        "es": "Kw = (2.00 × 10<sup>−7</sup>)(2.00 × 10<sup>−7</sup>) = 4.00 × 10<sup>−14</sup>. La respuesta no lleva unidades."
       }
     },
     {
@@ -1710,7 +1710,7 @@
       "tolerance": 5.5e-12,
       "explanation": {
         "en": "For a conjugate pair, Ka × Kb = Kw. Kb = 1.0 × 10<sup>−14</sup> / (1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>. Use no units.",
-        "es": "Para un par conjugado, Ka × Kb = Kw. Kb = 1.0 × 10<sup>−14</sup> / (1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>. Usa sin unidades."
+        "es": "Para un par conjugado, Ka × Kb = Kw. Kb = 1.0 × 10<sup>−14</sup> / (1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>. La respuesta no lleva unidades."
       }
     },
     {

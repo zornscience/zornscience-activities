@@ -1,0 +1,216 @@
+/* Photo Measurer. Classes are zsa-pm-. Load after zsa-base.css and zsa-lab-a11y.css.
+   The stage is dark, like a light table: the photo with its marks on the left and the result on the right. Every mark on
+   the photo is drawn twice, dark under light, so it shows on white paper and on a dark bench. Marks differ in shape and
+   carry a word or a number, so color is never the only cue. */
+.zsa-pm {--zsa-max-width:1240px; --pm-ink:#10233f; --pm-line:#cbd5e1; --pm-pink:#be185d; --pm-pink-dark:#8d0f43; --pm-teal:#0f766e; --pm-start:#5eead4; --pm-front:#fcd34d; --pm-spot:#ff9ecb;
+  background:#f2f5f9; color:#1e293b; font-size:17px; padding-top:16px;}
+body:has(.zsa-pm) {background:#f2f5f9;}
+.zsa-pm [hidden] {display:none!important;}
+.zsa-pm h2 {font-size:clamp(20px,2vw,25px); font-weight:700; margin:0; letter-spacing:-.02em; color:var(--pm-ink);}
+.zsa-pm h3 {font-size:18px; font-weight:650; margin:14px 0 4px;}
+.zsa-pm p {margin:8px 0;}
+.zsa-pm-icon {width:20px; height:20px; flex:0 0 20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
+.zsa-pm .zsa-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 16px; font-size:15px; font-weight:600; line-height:1.25; border-radius:999px; border-color:#94a3b8;}
+.zsa-pm .zsa-btn--primary {background:var(--pm-pink); border-color:var(--pm-pink); box-shadow:0 3px 0 var(--pm-pink-dark);}
+.zsa-pm .zsa-btn--primary:hover:not(:disabled) {background:#a3134f; color:white;}
+.zsa-pm .zsa-btn--primary:active:not(:disabled) {transform:translateY(2px); box-shadow:0 1px 0 var(--pm-pink-dark);}
+.zsa-pm-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
+.zsa-pm-small {font-size:15px; color:#475569;}
+.zsa-pm [data-zsa-header] {margin-bottom:10px!important;}
+.zsa-pm [data-zsa-header-row] {padding-bottom:12px!important;}
+.zsa-pm-top {display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 12px;}
+.zsa-pm-switch {display:inline-flex; flex-wrap:wrap; padding:4px; gap:4px; border-radius:26px; background:#dbe4ef;}
+.zsa-pm .zsa-pm-mode {border:0; background:transparent; color:var(--pm-ink); font-size:16px; font-weight:700; padding:8px 16px;}
+.zsa-pm .zsa-pm-mode:hover:not([aria-pressed="true"]) {background:#ffffffa0;}
+.zsa-pm .zsa-pm-mode[aria-pressed="true"] {background:var(--pm-ink); color:white; box-shadow:0 3px 10px #10233f50;}
+
+/* Which photo */
+.zsa-pm-tray {display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-width:0;}
+.zsa-pm-samples {display:flex; flex-wrap:wrap; gap:10px; min-width:0;}
+.zsa-pm .zsa-pm-sample {gap:10px; padding:4px 12px 4px 4px; border:2px solid #d5deea; border-radius:14px; background:white; color:var(--pm-ink); text-align:left;}
+.zsa-pm .zsa-pm-sample:hover:not([aria-pressed="true"]) {border-color:#94a3b8; background:white;}
+.zsa-pm .zsa-pm-sample[aria-pressed="true"] {border-color:var(--pm-pink); background:#fff5f9;}
+.zsa-pm-sample > .zsa-pm-samplewords:first-child {padding-left:10px;}
+.zsa-pm-sample img {display:block; width:56px; height:48px; object-fit:cover; border-radius:9px;}
+.zsa-pm-samplewords {display:grid; line-height:1.25;}
+.zsa-pm-samplewords strong {font-size:15px; font-weight:700;}
+.zsa-pm-samplewords span {font-size:13px; font-weight:500; color:#475569;}
+.zsa-pm-open {position:relative;}
+.zsa-pm-file {position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;}
+.zsa-pm-openlabel {display:inline-flex; align-items:center; gap:10px; box-sizing:border-box; min-height:60px; padding:6px 16px 6px 12px; border:2px dashed var(--pm-pink); border-radius:14px; background:white; color:var(--pm-pink); cursor:pointer;}
+.zsa-pm-openlabel:hover {background:#fff0f6;}
+.zsa-pm-file:focus-visible + .zsa-pm-openlabel {outline:var(--zsa-focus-ring); outline-offset:2px;}
+.zsa-pm-openlabel .zsa-pm-icon {width:26px; height:26px; flex-basis:26px;}
+.zsa-pm .zsa-pm-error {margin:0 0 12px; font-size:15px; font-weight:600; color:#9a3412;}
+.zsa-pm .zsa-pm-error:empty {display:none;}
+
+/* The stage */
+.zsa-pm-stage {display:grid; gap:16px; padding:16px; border-radius:24px; color:white; background:#0b1730 radial-gradient(ellipse at 30% 0,#1d4a63 0,#12304c 42%,#0b1730 100%); box-shadow:0 14px 34px #10233f40; grid-template-columns:minmax(0,1fr);}
+@media (min-width:980px) {.zsa-pm-stage {grid-template-columns:minmax(0,1fr) 392px;}}
+.zsa-pm-work, .zsa-pm-side {min-width:0;}
+.zsa-pm-guide {display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:0 0 10px; scroll-margin-top:8px;}
+.zsa-pm-steps {display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0;}
+.zsa-pm-step {display:flex; align-items:center; gap:7px; padding:3px 12px 3px 4px; border-radius:99px; font-size:14px; font-weight:600; background:#ffffff1a; color:#d7e3f0;}
+.zsa-pm-stepn {display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#ffffff26; font-size:13px; font-weight:800;}
+.zsa-pm-step[aria-current="step"] {background:white; color:var(--pm-ink);}
+.zsa-pm-step[aria-current="step"] .zsa-pm-stepn {background:var(--pm-pink); color:white;}
+.zsa-pm .zsa-pm-say {flex:1 1 300px; margin:0; font-size:18px; font-weight:700; line-height:1.3;}
+.zsa-pm-view {position:relative; height:420px; border-radius:16px; overflow:hidden; background:#071022; cursor:crosshair; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+.zsa-pm-view--zoomed {touch-action:none;}
+.zsa-pm-photo, .zsa-pm-marks, .zsa-pm-handles {position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+.zsa-pm-photo {display:block;}
+.zsa-pm .zsa-pm-loading {position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:20px; color:white; font-weight:600; text-align:center;}
+.zsa-pm-handle {position:absolute; left:0; top:0; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:transparent; pointer-events:none;}
+.zsa .zsa-pm-handle:focus-visible {outline:3px solid #ffffff; outline-offset:0; box-shadow:0 0 0 6px #1d4ed8;}
+.zsa-pm-loupe {position:absolute; right:10px; top:10px; width:132px; height:132px; border-radius:50%; border:3px solid white; box-shadow:0 6px 20px #000a; background:#0b1730; pointer-events:none;}
+.zsa-pm-loupe--left {right:auto; left:10px;}
+@media (max-width:700px) {.zsa-pm-loupe {width:112px; height:112px;}}
+
+/* Marks on the photo */
+.zsa-pm-marks {overflow:hidden;}
+.zsa-pm-marks line, .zsa-pm-marks circle, .zsa-pm-marks rect, .zsa-pm-marks path {fill:none; stroke-linecap:round;}
+.zsa-pm-case {stroke:#0b1730; stroke-width:5; stroke-opacity:.8;}
+.zsa-pm-axis {stroke:#ffffff; stroke-width:1.8; stroke-dasharray:1 7;}
+.zsa-pm-start {stroke:var(--pm-start); stroke-width:2.6;}
+.zsa-pm-front {stroke:var(--pm-front); stroke-width:2.6;}
+.zsa-pm-spot {stroke:var(--pm-spot); stroke-width:2.6;}
+.zsa-pm-marks .zsa-pm-pin {fill:#0b1730; stroke:white; stroke-width:.8;}
+.zsa-pm-now {stroke:#ffffff; stroke-width:3.4;}
+.zsa-pm-strip:not(.zsa-pm-strip--on) {opacity:.72;}
+.zsa-pm-ruler {stroke:#fde047; stroke-width:2.6;}
+.zsa-pm-cross {stroke:#ffffff; stroke-width:2;}
+.zsa-pm-link {stroke:#ffffff; stroke-width:1.4; stroke-dasharray:1 6;}
+.zsa-pm-marks .zsa-pm-link.zsa-pm-case {stroke-width:4;}
+.zsa-pm-paper {stroke:#ffffff; stroke-width:2; stroke-dasharray:5 4;}
+.zsa-pm-ring {stroke:#ffffff; stroke-width:2.8;}
+.zsa-pm-sol--unknown .zsa-pm-ring {stroke:var(--pm-front);}
+.zsa-pm-marks .zsa-pm-flag rect {fill:#0b1730; stroke:#ffffff; stroke-width:1.2;}
+.zsa-pm-flag text {fill:#ffffff; font:700 13.5px/1 var(--zsa-font);}
+.zsa-pm-marks .zsa-pm-flag--start rect {stroke:var(--pm-start);}
+.zsa-pm-marks .zsa-pm-flag--front rect, .zsa-pm-marks .zsa-pm-flag--unknown rect {stroke:var(--pm-front);}
+.zsa-pm-marks .zsa-pm-flag--spot rect {stroke:var(--pm-spot);}
+.zsa-pm-marks .zsa-pm-flag--ruler rect {fill:#fde047; stroke:#0b1730;}
+.zsa-pm-flag--ruler text {fill:#0b1730;}
+
+/* Under the photo */
+.zsa-pm-bar, .zsa-pm-picked {display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0 0;}
+.zsa-pm-picked {align-items:end; min-height:44px;}
+.zsa-pm-zoom {display:flex; gap:6px; margin-left:auto;}
+.zsa-pm .zsa-pm-tool, .zsa-pm .zsa-pm-ghost {background:#ffffff1c; border-color:#ffffff50; color:white;}
+.zsa-pm .zsa-pm-tool:hover:not(:disabled), .zsa-pm .zsa-pm-ghost:hover:not(:disabled) {background:#ffffff38;}
+.zsa-pm-zoom .zsa-pm-tool {width:44px; padding:0;}
+.zsa-pm-field {display:grid; gap:4px; font-size:14px;}
+.zsa-pm-field label, .zsa-pm-kindslabel {font-size:14px; font-weight:600; color:#d7e3f0;}
+.zsa-pm-field input[type="text"], .zsa-pm-field select, .zsa-pm-concinput {box-sizing:border-box; min-height:44px; width:8.5em; padding:6px 12px; border:1px solid #64748b; border-radius:10px; background:white; color:#1e293b; font:500 16px/1.3 var(--zsa-font);}
+.zsa-pm-field--short input[type="text"] {width:6.5em;}
+.zsa-pm-field input[type="range"] {width:150px; height:44px; margin:0; accent-color:#f472b6;}
+.zsa-pm-field--inline {display:flex; align-items:center; gap:8px;}
+.zsa-pm-card .zsa-pm-field label {color:var(--pm-ink);}
+.zsa-pm-card .zsa-pm-field select {width:auto; padding-right:8px;}
+.zsa-pm-field input[aria-invalid="true"], .zsa-pm-concinput[aria-invalid="true"] {border:2px solid #b91c1c; background:#fef2f2;}
+.zsa-pm-check {display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:600; cursor:pointer;}
+.zsa-pm-check input {width:22px; height:22px; margin:0; accent-color:#f472b6;}
+.zsa-pm-kinds {display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+.zsa-pm .zsa-pm-kind {background:#ffffff1c; border-color:#ffffff50; color:white;}
+.zsa-pm .zsa-pm-kind[aria-pressed="true"] {background:white; color:var(--pm-ink); border-color:white;}
+
+/* The result */
+.zsa-pm-side {display:flex; flex-direction:column; gap:12px;}
+.zsa-pm-big {padding:12px 16px; border-radius:18px; background:#ffffff14; border:1px solid #ffffff2b; min-height:112px;}
+.zsa-pm .zsa-pm-bigname {margin:0; font-size:15px; font-weight:600; color:#d7e3f0;}
+.zsa-pm .zsa-pm-value {margin:0; line-height:1.15; font-variant-numeric:tabular-nums;}
+.zsa-pm-symbol {font-size:26px; font-weight:650; color:#d7e3f0;}
+.zsa-pm-value strong {font-size:46px; font-weight:800; letter-spacing:-.03em;}
+.zsa-pm-unit {font-size:22px; font-weight:650;}
+.zsa-pm .zsa-pm-how {margin:2px 0 0; font-size:16px; color:white; font-variant-numeric:tabular-nums;}
+.zsa-pm .zsa-pm-estimate {margin:6px 0 0; font-size:14px; color:#d7e3f0;}
+.zsa-pm-chart {display:block; width:100%; height:auto; box-sizing:border-box; padding:8px 6px; border-radius:18px; background:#ffffff; font-family:var(--zsa-font);}
+.zsa-pm-ctext {fill:#475569; font-size:11.5px; font-variant-numeric:tabular-nums;}
+.zsa-pm-cname {fill:var(--pm-ink); font-size:12.5px; font-weight:700;}
+.zsa-pm-cvalue {fill:var(--pm-ink); font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;}
+.zsa-pm-cgrid {stroke:#e2e8f0;}
+.zsa-pm-cedge {stroke:#94a3b8; stroke-width:1.3;}
+.zsa-pm-cstrip {fill:#fbfaf5; stroke:#cbd5e1; stroke-width:1.2;}
+.zsa-pm-cstrip--on {stroke:var(--pm-pink); stroke-width:2.4;}
+.zsa-pm-cghost {fill:none; stroke:#cbd5e1; stroke-dasharray:4 5;}
+.zsa-pm-cpencil {stroke:#64748b; stroke-width:1.4;}
+.zsa-pm-cspot {stroke:#0b173066; stroke-width:.8;}
+.zsa-pm-cline {stroke:var(--pm-pink); stroke-width:2.6; stroke-linecap:round;}
+.zsa-pm-cline--bent {stroke:#94a3b8; stroke-dasharray:6 6;}
+.zsa-pm-cdrop {fill:none; stroke:var(--pm-ink); stroke-width:1.6; stroke-dasharray:5 4;}
+.zsa-pm-cdot, .zsa-pm-cx {stroke:var(--pm-ink); stroke-width:1.8;}
+.zsa-pm-cdot--out {stroke:#94a3b8; stroke-dasharray:2 2;}
+.zsa-pm-checks {display:grid; gap:7px; list-style:none; margin:0; padding:0;}
+#zsa-pm-notes .zsa-pm-checks:not(:empty) {margin-top:12px;}
+.zsa-pm-checks:empty {display:none;}
+.zsa-pm-checkitem {display:flex; gap:9px; align-items:flex-start; font-size:15px; line-height:1.35;}
+.zsa-pm-checkitem .zsa-pm-icon {width:22px; height:22px; flex-basis:22px; padding:3px; box-sizing:border-box; border-radius:50%; stroke-width:2.6;}
+.zsa-pm-checkitem--ok .zsa-pm-icon {background:#a7f3d0; color:#064e3b;}
+.zsa-pm-checkitem--fix {font-weight:600;}
+.zsa-pm-checkitem--fix .zsa-pm-icon {border-radius:7px; background:#fde68a; color:#713f12;}
+.zsa-pm-answers {padding:10px 16px; border-radius:16px; background:#ffffff; color:#1e293b; font-size:15px;}
+.zsa-pm-answers ul {margin:4px 0; padding-left:20px;}
+.zsa-pm-answers p {margin:4px 0;}
+
+/* The data, the tips and the notes */
+.zsa-pm-card, .zsa-pm-more {margin:16px 0 0; padding:14px 18px 16px; border-radius:20px; background:white; border:1px solid #dbe4ef;}
+.zsa-pm-cardhead {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px;}
+.zsa-pm-tablewrap {position:relative; overflow-x:auto; margin:10px 0 0;}
+.zsa-pm-table {border-collapse:collapse; width:100%; font-size:16px; font-variant-numeric:tabular-nums;}
+.zsa-pm-table th, .zsa-pm-table td {padding:6px 12px; border-top:1px solid #e2e8f0; text-align:left; white-space:nowrap;}
+.zsa-pm-table thead th {border-top:0; background:#f1f5f9; color:var(--pm-ink); font-size:14px; white-space:normal;}
+.zsa-pm-table tbody th {font-weight:700;}
+.zsa-pm-table tr > :last-child {width:44px; text-align:right;}
+.zsa-pm-table .zsa-pm-concinput {width:6.5em;}
+.zsa-pm-chip {display:inline-block; width:18px; height:18px; margin-right:8px; border-radius:6px; border:1px solid #64748b; vertical-align:-3px;}
+.zsa-pm .zsa-pm-x {width:44px; padding:0; border-color:transparent; font-size:20px; background:transparent;}
+.zsa-pm .zsa-pm-x:hover {background:#f1f5f9;}
+.zsa-pm-copyarea {box-sizing:border-box; width:100%; min-height:110px; font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;}
+#zsa-pm-copied:empty {display:none;}
+.zsa-pm-tiplist {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; list-style:none; margin:10px 0 0; padding:0;}
+.zsa-pm-tip {display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:16px; background:#f4f7fb; line-height:1.35;}
+.zsa-pm-tip .zsa-pm-icon {width:44px; height:44px; flex-basis:44px; box-sizing:border-box; padding:9px; border-radius:13px; background:var(--pm-ink); color:#ffd1e5; stroke-width:1.8;}
+.zsa-pm-tip strong {display:block; color:var(--pm-ink); font-size:16px;}
+.zsa-pm-tip span {font-size:15px; color:#475569;}
+.zsa-pm-more {padding:4px 18px;}
+.zsa-pm-more summary {cursor:pointer; min-height:44px; display:flex; align-items:center; font-weight:650; color:var(--pm-ink);}
+.zsa-pm-more p {max-width:75ch;}
+.zsa-pm-more h3 {color:var(--pm-ink);}
+
+@media (max-width:700px) {
+  .zsa-pm-stage {margin:0 -8px; padding:12px; border-radius:20px;}
+  .zsa-pm-switch {display:grid; grid-template-columns:auto 1fr; width:100%; box-sizing:border-box;}
+  .zsa-pm .zsa-pm-mode {padding:8px 14px;}
+  .zsa-pm-tray, .zsa-pm-open {width:100%;}
+  .zsa-pm-samples {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;}
+  .zsa-pm .zsa-pm-sample {justify-content:flex-start; padding-right:6px; gap:8px;}
+  .zsa-pm-sample img {width:44px; height:44px;}
+  .zsa-pm-samplewords strong {font-size:14px;}
+  .zsa-pm-openlabel {display:flex; justify-content:center; min-height:52px;}
+  .zsa-pm-step:not([aria-current="step"]) .zsa-pm-stepname {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
+  .zsa-pm-step:not([aria-current="step"]) {padding:3px 4px;}
+  .zsa-pm .zsa-pm-say {flex-basis:100%; min-height:2.6em; font-size:17px;}
+  .zsa-pm-table th, .zsa-pm-table td {padding:5px 4px;}
+  .zsa-pm-table thead th {font-size:13px;}
+  .zsa-pm-table .zsa-pm-chip {margin-right:5px;}
+  .zsa-pm-table {font-size:15px;}
+  .zsa-pm-table .zsa-pm-concinput {width:4.6em; padding:6px 8px;}
+  .zsa-pm-card {padding:12px 12px 14px;}
+  .zsa-pm-bar {gap:6px;}
+  .zsa-pm-bar > .zsa-btn {padding:8px 11px;}
+  .zsa-pm-bar > .zsa-btn .zsa-pm-icon {display:none;}
+  .zsa-pm-tip {padding:10px 12px;}
+}
+@media (max-width:359px) {
+  .zsa-pm .zsa-pm-mode {padding:8px 12px;}
+  .zsa-pm-mode .zsa-pm-icon {display:none;}
+  .zsa-pm-samples {grid-template-columns:minmax(0,1fr);}
+}
+@media (forced-colors:active) {
+  .zsa-pm-stage {border:2px solid CanvasText;}
+  .zsa-pm .zsa-btn[aria-pressed="true"], .zsa-pm-step[aria-current="step"] {border:3px solid Highlight;}
+  .zsa-pm-chip, .zsa-pm-cspot, .zsa-pm-cdot, .zsa-pm-cx, .zsa-pm-marks, .zsa-pm-chart {forced-color-adjust:none;}
+}
+@media print {
+  .zsa-pm-top, .zsa-pm-tray, .zsa-pm-bar, .zsa-pm-picked, #zsa-pm-tips, .zsa-pm-more, #zsa-pm-data-tools, .zsa-pm-x {display:none!important;}
+}

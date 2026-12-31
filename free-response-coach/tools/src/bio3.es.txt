@@ -1,0 +1,70 @@
+# Hojas de sol y hojas de sombra
+Las hojas de la parte alta de un árbol crecen a pleno sol. Las hojas cercanas al tronco crecen en la sombra. Un grupo de investigación encerró una hoja a la vez en una cámara transparente, cambió la intensidad de la luz y midió la liberación neta de oxígeno. Un valor negativo significa que la hoja tomó oxígeno.
+@table
+Intensidad de la luz (µmol/(m^{2}·s)) ;; Liberación neta de O_{2}, hojas de sol (µmol/(m^{2}·s)), media ±2EE ;; Liberación neta de O_{2}, hojas de sombra (µmol/(m^{2}·s)), media ±2EE
+0 ;; −2 ± 1 ;; −1 ± 1
+100 ;; 3 ± 1 ;; 4 ± 1
+200 ;; 9 ± 1 ;; 6 ± 1
+400 ;; 15 ± 1 ;; 7 ± 1
+800 ;; 20 ± 1 ;; 7 ± 1
+1,200 ;; 21 ± 1 ;; 7 ± 1
+@end
+--- A.i
+<b>Describe</b> el origen del oxígeno que las hojas liberan con luz.
++1 know | Decir que el oxígeno viene del agua, que se descompone durante las reacciones dependientes de la luz
+~y Viene de las moléculas de agua que se descomponen en las reacciones dependientes de la luz.
+~n Viene del dióxido de carbono que toma la hoja.
+~w Los átomos de oxígeno del CO_{2} terminan en el azúcar y el agua. El O_{2} viene de descomponer agua.
+= El oxígeno viene del agua. El agua se descompone en el fotosistema II durante las reacciones dependientes de la luz.
+--- A.ii
+<b>Explica</b> por qué la liberación neta de oxígeno es negativa cuando no hay luz.
++1 why | Explicar que la respiración celular usa oxígeno todo el tiempo, y la fotosíntesis no produce oxígeno en la oscuridad
+~y La hoja sigue haciendo respiración celular en la oscuridad, que usa oxígeno, y la fotosíntesis no está produciendo oxígeno.
+~n No hay luz, así que no hay fotosíntesis.
+~w Eso explica un cero, no un número negativo. Algo usa oxígeno: la respiración celular.
+= Las células de la hoja realizan la respiración celular con luz y en la oscuridad, y la respiración usa oxígeno. En la oscuridad la fotosíntesis no produce oxígeno, así que la hoja toma oxígeno del aire.
+--- B.i
+Con los datos de la tabla, <b>construye</b> una gráfica adecuada en la cuadrícula. Incluye todas las etiquetas y las barras de error.
+@fig grid | Cuadrícula en blanco, de 10 cuadros grandes de ancho y 8 cuadros grandes de alto, sin etiquetas.
++1 draw | Ejes rotulados con cantidades y unidades, con la intensidad de la luz en el eje horizontal y escalas uniformes que incluyen valores negativos
+~y @fig b3g-y1 | Gráfica con los dos ejes rotulados con cantidades y unidades, una escala uniforme de 5 negativo a 25 en el eje vertical e intensidad de la luz de 0 a 1,200 en el eje horizontal.
+~n @fig b3g-n1 | Gráfica con ejes rotulados luz y oxígeno, sin unidades, y las intensidades 0, 100, 200, 400, 800 y 1,200 a espacios iguales.
+~w Dos problemas: los rótulos no tienen unidades y la escala horizontal no es uniforme. El paso de 100 a 200 es tan ancho como el paso de 400 a 800.
++1 draw | Una gráfica de líneas con dos líneas separadas, identificadas con etiquetas o con una leyenda
+~y @fig b3g-y2 | Gráfica de líneas con dos líneas, una rotulada sol y otra rotulada sombra.
+~n @fig b3g-n2 | Gráfica de líneas con dos líneas que se ven iguales y no tienen rótulos ni leyenda.
+~w ¿Cuál línea es cuál? Rotula cada línea o agrega una leyenda.
++1 draw | Medias y barras de error de ±2EE bien graficadas
+~y @fig b3g-y3 | Gráfica de líneas con cada media en el valor correcto y una barra de error de más o menos 1 en cada punto.
+~n @fig b3g-n3 | Gráfica de líneas con las medias de las dos hojas graficadas y sin barras de error.
+~w Las medias están bien, pero faltan las barras de error. Dibuja cada una desde 1 abajo de la media hasta 1 arriba.
+=@fig b3-light-a | Gráfica de líneas de la liberación neta de oxígeno contra la intensidad de la luz. Las hojas de sol suben de 2 negativo a alrededor de 21 y empiezan a estabilizarse. Las hojas de sombra suben de 1 negativo y se estabilizan en 7.
+--- B.ii
+<b>Determina</b> la menor intensidad de la luz probada en la que las hojas de sol y las hojas de sombra son significativamente diferentes.
++1 data | 200 µmol/(m^{2}·s), porque los intervalos de 8 a 10 y de 5 a 7 no se traslapan, pero los intervalos en 0 y 100 sí
+~y 200 µmol/(m^{2}·s). Los intervalos son de 8 a 10 y de 5 a 7, así que no se traslapan. En 0 y 100 sí.
+~n 0 µmol/(m^{2}·s), porque −2 y −1 son diferentes.
+~w No basta con que las medias sean diferentes. En 0 los intervalos, de −3 a −1 y de −2 a 0, se traslapan.
+= La menor es 200 µmol/(m^{2}·s). Las hojas de sol abarcan de 8 a 10 y las hojas de sombra de 5 a 7, así que las barras de error no se traslapan. En 0 y 100 sí se traslapan.
+--- C
+<b>Describe</b> en qué se diferencia la respuesta de las hojas de sombra de la respuesta de las hojas de sol cuando aumenta la luz.
++1 data | Decir que las hojas de sombra se estabilizan en un valor menor (7) y a una menor intensidad de la luz que las hojas de sol (alrededor de 21)
+~y Las hojas de sombra dejan de aumentar cerca de 7, a una intensidad de 400. Las hojas de sol siguen subiendo hasta cerca de 21 y se estabilizan mucho después.
+~n Las hojas de sombra liberan menos oxígeno que las hojas de sol.
+~w Describe la respuesta cuando aumenta la luz: las hojas de sombra se estabilizan antes y en un valor menor.
+= Las hojas de sombra se estabilizan cerca de 7 µmol/(m^{2}·s) a una intensidad de alrededor de 400. Las hojas de sol siguen subiendo hasta alrededor de 21 y se estabilizan a una intensidad mucho mayor.
+--- D.i
+El grupo mantiene una hoja de sol a una intensidad de 1,200 µmol/(m^{2}·s) y quita la mayor parte del dióxido de carbono de la cámara. <b>Predice</b> el efecto en la liberación de oxígeno.
++1 why | Predecir que la liberación de oxígeno disminuye
+~y La liberación de oxígeno baja.
+~n La liberación de oxígeno cambiará, porque las plantas necesitan dióxido de carbono.
+~w ¿Cómo cambiará? Una predicción necesita una dirección: disminuye.
+= La hoja liberará menos oxígeno.
+--- D.ii
+<b>Justifica</b> tu predicción.
++1 why | Razonar que con poco dióxido de carbono el ciclo de Calvin es más lento, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz, que entonces descomponen menos agua
+~y Sin CO_{2} el ciclo de Calvin es más lento, así que regresa menos NADP^{+} y ADP a las reacciones dependientes de la luz. Entonces se descompone menos agua y se produce menos oxígeno.
+~n Las plantas necesitan CO_{2} para la fotosíntesis, así que hay menos fotosíntesis.
+~w Relaciona las dos etapas. El ciclo de Calvin es más lento, regresa menos ADP y NADP^{+}, y por eso se descompone menos agua.
+= El ciclo de Calvin necesita dióxido de carbono. Cuando es más lento, usa menos ATP y NADPH, así que regresa menos ADP y NADP^{+} a las reacciones dependientes de la luz. Los electrones no tienen a dónde ir y se descompone menos agua.
+! La liberación neta de oxígeno es la fotosíntesis menos la respiración celular. Un valor de cero no significa que la fotosíntesis se detuvo.

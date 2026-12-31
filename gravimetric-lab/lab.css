@@ -117,3 +117,7 @@ main.grav [data-zsa-header] h1{color:#eaf1ff!important}
 }
 
 .grav #identity:focus-visible {outline:3px solid currentColor; outline-offset:3px;}
+/* The Instructions and Share windows are white, so their text takes back the dark-on-white colors. */
+.grav dialog{--zsa-navy:#132b43;--zsa-slate:#40546b;--zsa-border:#dce5ed;--zsa-border-strong:#b9c8d8;--zsa-sky:#eef4fb;--zsa-blue:#1d4ed8;color:#40546b}
+.grav dialog h2{color:#132b43}
+.grav dialog a{color:#1d4ed8}

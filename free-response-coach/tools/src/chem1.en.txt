@@ -1,0 +1,34 @@
+# The mystery metal
+The graph is the complete photoelectron spectrum of a pure element, X. The height of each peak shows the relative number of electrons.
+@fig c1-pes | Photoelectron spectrum of element X with five peaks. From the highest binding energy to the lowest: peak 1 at 151 megajoules per mole, height 2. Peak 2 at 12.1, height 2. Peak 3 at 7.79, height 6. Peak 4 at 1.09, height 2. Peak 5 at 0.58, height 1.
+--- A
+<b>Identify</b> element X. <b>Justify</b> your answer with the spectrum.
++1 data | Aluminum, with evidence from the peaks: 2 + 2 + 6 + 2 + 1 = 13 electrons, or 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}
+~y Aluminum. The peak heights add up to 2 + 2 + 6 + 2 + 1 = 13 electrons, so the atom has 13 protons.
+~n Aluminum, because it matches the spectrum.
+~w Matches how? Point to the evidence: the peak heights add up to 13 electrons.
+= X is aluminum. The peaks show 1*s*^{2} 2*s*^{2} 2*p*^{6} 3*s*^{2} 3*p*^{1}, which is 13 electrons. A neutral atom with 13 electrons has 13 protons.
+--- B
+<b>Explain</b>, using Coulomb's law, why peak 1 has a much higher binding energy than peak 4.
++1 why | Explaining that the 1*s* electrons are closer to the nucleus (and less shielded), so the nucleus attracts them more strongly
+~y The 1*s* electrons are much closer to the nucleus than the 3*s* electrons, so the attraction is stronger and it takes more energy to remove them.
+~n The 1*s* electrons are in the first energy level, so they have a higher binding energy.
+~w This names the level but gives no reason. Say what changes in Coulomb's law: a shorter distance, so a stronger attraction.
+= Peak 1 comes from 1*s* electrons and peak 4 from 3*s* electrons. The 1*s* electrons are much closer to the nucleus and are shielded less. By Coulomb's law the attraction is stronger at a shorter distance, so more energy is needed to remove them.
+--- C
+The 1*s* peak of the next element on the periodic table is at 178 MJ/mol. <b>Explain</b> why it is higher than peak 1 in the spectrum of X.
++1 why | Explaining that the next element has one more proton, so its nucleus attracts the 1*s* electrons more strongly
+~y The next element has one more proton. Its 1*s* electrons are held by a larger nuclear charge, so they are harder to remove.
+~n The next element has one more electron, so it takes more energy to remove one.
+~w An extra electron does not hold the 1*s* electrons tighter. The extra proton does.
+= The next element has one more proton in its nucleus. The 1*s* electrons are still very close to the nucleus with almost no shielding, so the larger positive charge attracts them more strongly.
+--- D
+When 1.35 g of X reacts completely with chlorine gas, 6.67 g of a chloride of X forms. <b>Use</b> these data to determine the empirical formula of the chloride. Show your work.
++1 calc | Using moles from the data: 0.0500 mol Al and 0.150 mol Cl, a 1:3 ratio, so AlCl_{3}
+~y 1.35 ÷ 26.98 = 0.0500 mol Al. 6.67 − 1.35 = 5.32 g Cl, and 5.32 ÷ 35.45 = 0.150 mol Cl. The ratio is 1:3, so AlCl_{3}.
+~n AlCl_{3}, because aluminum forms 3+ ions and chlorine forms 1− ions.
+~w The formula is right, but the question says to use the data. Show the moles of each element.
+= Al: 1.35 g ÷ 26.98 g/mol = 0.0500 mol.
+= Cl: 6.67 g − 1.35 g = 5.32 g, and 5.32 g ÷ 35.45 g/mol = 0.150 mol.
+= 0.150 ÷ 0.0500 = 3, so the empirical formula is AlCl_{3}.
+! Coulomb's law has two parts, charge and distance. Say which one changes, then say what happens to the attraction.

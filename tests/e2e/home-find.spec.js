@@ -71,6 +71,7 @@ test("Pick your class shows only that class, with AP Chemistry practice under Ch
   // Search and class together.
   await pick.selectOption("physics");
   await page.getByLabel("Search activities").fill("circuit");
+  await expect(page.locator("#study-tools")).toBeHidden();  // the search waits a moment after typing, so wait for it
   expect(await visibleCards(page).evaluateAll(list => list.every(c => c.closest("section").id === "physics" || c.closest("section").id === "lab-tools"))).toBe(true);
   await pick.selectOption("");
   await page.getByLabel("Search activities").fill("");

@@ -192,3 +192,7 @@ body:not(:has(.zsa-ir-ghost)) .zsa-ir:has(:focus-visible) .zsa-ir-stage {positio
 }
 .zsa-ir-stage svg {max-height:120px;}
 @media (max-width:480px) {.zsa-ir-stage svg {max-height:84px;} .zsa-ir-stage {padding-top:16px;}}
+/* The Instructions and Share windows are white, so their text takes back the dark-on-white colors. */
+.zsa-ir dialog{--zsa-navy:#132b43;--zsa-slate:#40546b;--zsa-border:#dce5ed;--zsa-border-strong:#b9c8d8;--zsa-sky:#eef4fb;--zsa-blue:#1d4ed8;color:#40546b}
+.zsa-ir dialog h2{color:#132b43}
+.zsa-ir dialog a{color:#1d4ed8}
