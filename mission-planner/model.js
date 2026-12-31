@@ -183,7 +183,7 @@
       path.push(p2);
       far = Math.max(far, r); low = Math.min(low, r);
       laps = Math.abs(turned) / 360;
-      if (r < R.moon) { kind = "crash"; break; }
+      if (r < R.moon) { kind = "crash"; path[path.length - 1] = meet(path[path.length - 2], p2, moonDistance, R.moon); break; }
       if (r > 66000) { kind = "loose"; break; }   // outside the region where the Moon's gravity wins
       if (laps >= 3) break;
     }
@@ -192,6 +192,8 @@
       speedBefore: v, speedAfter: v - brake, low: low - R.moon, high: far - R.moon, time: path[path.length - 1][0], first: flight};
   }
   const stepSize = (re, rm) => Math.max(0.5, Math.min(1800, 0.02 * Math.min(Math.sqrt(re * re * re / GM.earth), Math.sqrt(rm * rm * rm / GM.moon))));
+  // The last step of a flight can jump past the surface: cut it where it gets there.
+  function meet(a, b, far, limit) { const k = (far(a) - limit) / (far(a) - far(b)); return a.map((value, i) => value + k * (b[i] - value)); }
   function coast(start, info) {
     let st = toBary(start), p = start;
     const path = [p];
@@ -206,8 +208,8 @@
       if (m < closest) { closest = m; closestIndex = i; }
       if (e > 100000) left = true;
       if (left && i > highIndex) after = Math.min(after, e);
-      if (m < R.moon) { end = "moon"; break; }
-      if (left && e < AIR) { end = "earth"; break; }
+      if (m < R.moon) { end = "moon"; path[i] = p = meet(path[i - 1], p, moonDistance, R.moon); break; }
+      if (left && e < AIR) { end = "earth"; path[i] = p = meet(path[i - 1], p, distance, AIR); break; }
       if (e > 900000) { end = "away"; break; }
       // A flight that never came near the Moon is over once it has turned back or gone past.
       const near = closest < R.moon + LOOP;

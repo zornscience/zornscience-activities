@@ -114,6 +114,10 @@
     "Mars on day {day}": "Marte el día {day}",
     "Map of the {mission} mission.": "Mapa de la misión {mission}.",
     "The ship is flying.": "La nave va volando.",
+    "In flight": "En vuelo",
+    "The engine fired once. Now the ship coasts, and only gravity changes its path.": "El motor se encendió una vez. Ahora la nave avanza sin motor, y solo la gravedad cambia su trayectoria.",
+    "The engine stays off. Only gravity changes the ship's path.": "El motor sigue apagado. Solo la gravedad cambia la trayectoria de la nave.",
+    "The ship turned around and fired its engine forward. That push slowed it down. Now gravity bends its path.": "La nave se dio vuelta y encendió el motor hacia adelante. Ese empuje la frenó. Ahora la gravedad curva su trayectoria.",
 
     // The plan in words
     "straight at the Moon": "directo a la Luna",
@@ -172,8 +176,8 @@
     "You were still moving too fast for the Moon's gravity to hold you.": "Todavía ibas demasiado rápido para que la gravedad de la Luna te retuviera.",
     "Brake harder.": "Frena más.",
     "Home, with no fuel": "En casa, sin combustible",
-    "You passed {alt} above the Moon. Its gravity swung you around and sent you back to Earth. Four astronauts flew a loop like this on Artemis II in April 2026.":
-      "Pasaste a {alt} sobre la Luna. Su gravedad te hizo dar la vuelta y te mandó de regreso a la Tierra. Cuatro astronautas hicieron un recorrido así en Artemis II en abril de 2026.",
+    "You passed {alt} above the Moon. Its gravity bent your path, and Earth's gravity pulled you home. Four astronauts flew a loop like this on Artemis II in April 2026.":
+      "Pasaste a {alt} sobre la Luna. Su gravedad curvó tu trayectoria y la gravedad de la Tierra te jaló de regreso a casa. Cuatro astronautas hicieron un recorrido así en Artemis II en abril de 2026.",
     "Next, get closer than 10,000 km and use the brakes to stay.": "Ahora acércate a menos de 10,000 km y frena para quedarte.",
     "You reached the Moon, hard": "Llegaste a la Luna, de golpe",
     "You ran into it at {v} km/s, with no brakes.": "Chocaste con ella a {v} km/s, sin frenar.",

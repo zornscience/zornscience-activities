@@ -48,14 +48,18 @@
     g.beginPath();
     for (let i = 0; i <= 90; i++) { const a = i / 90 * TAU, r = R * (0.17 + 0.03 * Math.sin(3 * a + 1) + 0.018 * Math.sin(7 * a) + 0.008 * Math.sin(17 * a)); g.lineTo(r * Math.cos(a), r * Math.sin(a)); }
     g.fillStyle = "#f8fcffe6"; g.fill();
-    g.lineCap = "round";
-    for (let i = 0; i < 34; i++) {
-      const r = R * (0.36 + 0.58 * next()), a = next() * TAU, w = 0.18 + 0.5 * next(), lean = R * (0.16 * next() - 0.08), strength = 0.1 + 0.16 * next(), thick = 6 + 12 * next();
-      for (let layer = 0; layer < 3; layer++) { // a wide faint streak, then two narrower ones on top: a soft edge
-        g.strokeStyle = "rgba(255,255,255," + strength.toFixed(2) + ")"; g.lineWidth = thick * (1 - 0.3 * layer);
-        g.beginPath();
-        for (let k = 0; k <= 14; k++) { const at = k / 14, q = r + lean * at + 3 * Math.sin(at * 5 + i); g.lineTo(q * Math.cos(a + w * at), q * Math.sin(a + w * at)); }
-        g.stroke();
+    // Each cloud is a row of soft puffs, so it has no hard edge.
+    const puffs = [0.5, 0.8, 1].map(size => {
+      const half = Math.round(26 * size), p = sheet(half * 2), q = p.getContext("2d"), soft = q.createRadialGradient(half, half, 0, half, half, half);
+      soft.addColorStop(0, "#ffffff70"); soft.addColorStop(0.5, "#ffffff38"); soft.addColorStop(1, "#ffffff00");
+      q.fillStyle = soft; q.fillRect(0, 0, half * 2, half * 2);
+      return p;
+    });
+    for (let i = 0; i < 30; i++) {
+      const r = R * (0.34 + 0.6 * next()), a = next() * TAU, w = 0.14 + 0.5 * next(), lean = R * (0.2 * next() - 0.1), n = 8 + Math.round(26 * w);
+      for (let k = 0; k <= n; k++) {
+        const at = k / n, q = r + lean * at + R * 0.05 * (next() - 0.5), b = a + w * at, p = puffs[Math.floor(3 * next() * Math.sin(Math.PI * (0.15 + 0.7 * at)))];
+        g.drawImage(p, q * Math.cos(b) - p.width / 2, q * Math.sin(b) - p.width / 2);
       }
     }
     g.restore();
@@ -219,7 +223,7 @@
         }
       }
     }
-    const spread = f => 14 + 40 * Math.sqrt(Math.min(1, Math.max(0, f)));
+    const spread = f => 25 + 32 * Math.sqrt(Math.min(1, Math.max(0, f))); // never shorter than the ship is long
 
     // ---- Mission 1 ----
     function drawOrbit(s) {

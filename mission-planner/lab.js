@@ -172,11 +172,11 @@
     if (state.mission === "moon") {
       const first = p.reaches ? t("Planned path: aimed {aim}. It reaches the Moon's distance on day {day}.", {aim: aheadWords(p.aim), day: fmt(p.time / model.DAY, 1)})
         : t("Planned path: aimed {aim}. It turns back {high} from Earth, short of the Moon.", {aim: aheadWords(p.aim), high: km(p.high)});
-      return first + (state.ghost.moon && p.reaches ? " " + t(Math.abs(p.ahead) < 1 ? w("The Moon will be right there.") : p.ahead > 0 ? w("The Moon will be {n} past that place.") : w("The Moon will still be {n} short of that place."), {n: degrees(p.ahead)}) : "");
+      return first + (state.ghost.moon && p.reaches ? " " + t(Math.abs(p.ahead) < 0.5 ? w("The Moon will be right there.") : p.ahead > 0 ? w("The Moon will be {n} past that place.") : w("The Moon will still be {n} short of that place."), {n: degrees(p.ahead)}) : "");
     }
     const first = p.reaches ? t("Planned path: it reaches Mars's path on day {day}, {date}.", {day: fmt(p.time), date: date(state.set.mars.when + p.time)})
       : t("Planned path: it turns back {gap} million km short of Mars's path.", {gap: million(p.gap)});
-    return first + (state.ghost.mars && p.reaches ? " " + t(Math.abs(p.ahead) < 1 ? w("Mars will be right there.") : p.ahead > 0 ? w("Mars will be {n} past that place.") : w("Mars will still be {n} short of that place."), {n: degrees(p.ahead)}) : "");
+    return first + (state.ghost.mars && p.reaches ? " " + t(Math.abs(p.ahead) < 0.5 ? w("Mars will be right there.") : p.ahead > 0 ? w("Mars will be {n} past that place.") : w("Mars will still be {n} short of that place."), {n: degrees(p.ahead)}) : "");
   }
 
   // ---- The report: a title, what happened and what to try. The words are made again after a language switch. ----
@@ -197,7 +197,7 @@
         if (f.kind === "crash") return r(t("Too much brake"), t("You slowed down so much that the path runs into the Moon."), t("Brake less."), "oval");
         return r(t("The Moon let you go"), t("You were still moving too fast for the Moon's gravity to hold you."), t("Brake harder."), "oval");
       }
-      if (f.home) return r(t("Home, with no fuel"), t("You passed {alt} above the Moon. Its gravity swung you around and sent you back to Earth. Four astronauts flew a loop like this on Artemis II in April 2026.", {alt: km(f.closest)}), has("stay") ? "" : t("Next, get closer than 10,000 km and use the brakes to stay."), "aim", true);
+      if (f.home) return r(t("Home, with no fuel"), t("You passed {alt} above the Moon. Its gravity bent your path, and Earth's gravity pulled you home. Four astronauts flew a loop like this on Artemis II in April 2026.", {alt: km(f.closest)}), has("stay") ? "" : t("Next, get closer than 10,000 km and use the brakes to stay."), "aim", true);
       if (f.kind === "hit") return r(t("You reached the Moon, hard"), t("You ran into it at {v} km/s, with no brakes.", {v: fmt(f.closestSpeed, 1)}), t("Aim a little to one side, so you can slow down and stay."), "aim", true);
       if (f.kind === "pass") return r(t("Past the Moon"), f.end === "away" ? t("You came within {alt}. The Moon's gravity bent your path and sent you away from Earth.", {alt: km(f.closest)})
         : t("You came within {alt}. The Moon's gravity bent your path back toward Earth, but you missed the air and kept going around.", {alt: km(f.closest)}), t("To come home, burn a little less and pass in front of the Moon."), "aim", true);
@@ -293,7 +293,7 @@
     if (f.mission === "moon" && f.stage === "coast" && f.canBrake && !f.coasting) {
       state.phase = "brake";
       award(["reach"]);
-      drawAll();
+      drawAll(); showWords();
       announce(t("You are at the Moon!") + " " + brakeText(f) + " " + planWords());
       return;
     }
@@ -303,9 +303,15 @@
     award(model.earned(f, state.arrivals));
     if (f.mission === "mars" && f.kind === "arrive") state.arrivals.push(f.when);
     state.log.push(summary(f));
-    drawAll();
+    drawAll(); showWords();
     const r = report(f);
     announce([r.title + ".", r.text, r.tip].concat(state.fresh.map(goal => t("Patch earned: {goal}.", {goal: t(GOALS[goal])}))).filter(Boolean).join(" "));
+  }
+  // The report can start above or below the part of the page in sight, for example on a phone. Bring its first lines in.
+  function showWords() {
+    const box = $("panel").getBoundingClientRect(), room = Math.min(box.height, 230);
+    if (box.top < 0) scrollBy({top: box.top - 8, behavior: "auto"});
+    else if (box.top + room > innerHeight) scrollBy({top: box.top + room - innerHeight, behavior: still.matches ? "auto" : "smooth"});
   }
   // What the log keeps of a flight: everything the report needs, without the long list of points.
   function summary(f) {
@@ -421,7 +427,7 @@
   }
 
   // ---- The panel: brief or report, sliders, Launch ----
-  function focusKey(key) { const node = root.querySelector('[data-zsa-key="' + key + '"]'); if (node) node.focus(); return !!node; }
+  function focusKey(key) { const node = root.querySelector('[data-zsa-key="' + key + '"]'); if (node) node.focus({preventScroll: true}); return !!node; }
   const brakeText = f => t("You are {alt} above it, moving at {v} km/s. The Moon's gravity will not hold you unless you slow down.", {alt: km(f.closest), v: fmt(f.closestSpeed, 2)});
   const VALUE = {
     burn: value => fmt(value, 2) + " km/s",
@@ -434,9 +440,10 @@
   }
   let readouts = null;
   function control(parent, name, label, range, stops) {
-    const box = el("div", {class: "zsa-mp-control"}, parent), id = "zsa-mp-" + name, head = el("div", {class: "zsa-mp-controlhead"}, box);
+    const wide = stops.length > 2; // four step buttons: the value stands between them and the slider gets its own row
+    const box = el("div", {class: "zsa-mp-control" + (wide ? " zsa-mp-control--wide" : "")}, parent), id = "zsa-mp-" + name, head = el("div", {class: "zsa-mp-controlhead"}, box);
     el("label", {for: id}, head, label);
-    const out = el("output", {for: id, class: "zsa-mp-value"}, head), row = el("div", {class: "zsa-mp-controlrow"}, box);
+    const out = el("output", {for: id, class: "zsa-mp-value"}, head), row = el("div", {class: "zsa-mp-controlrow"}, box), under = wide ? el("div", {class: "zsa-mp-controlrow"}, box) : row;
     const input = el("input", {type: "range", id, min: range.min, max: range.max, step: range.step, "data-zsa-key": name});
     const set = (value, from) => {
       const next = model.snap(range, value);
@@ -448,7 +455,8 @@
     const nudge = (text, sign, amount, key) => el("button", {type: "button", class: "zsa-mp-nudge" + (amount > range.step ? " zsa-mp-nudge--big" : ""), "aria-label": key[1], "data-zsa-key": name + ":" + key[0]}, row, text)
       .addEventListener("click", () => { set(settings()[name] + sign * amount); announce(spoken(name, settings()[name]) + ". " + planWords()); });
     stops.filter(s => s.sign < 0).forEach(s => nudge(s.text, -1, s.amount, [s.key, s.name]));
-    row.append(input);
+    if (wide) row.append(out);
+    under.append(input);
     stops.filter(s => s.sign > 0).forEach(s => nudge(s.text, 1, s.amount, [s.key, s.name]));
     input.value = settings()[name]; out.textContent = VALUE[name](settings()[name]); input.setAttribute("aria-valuetext", spoken(name, settings()[name]));
     input.addEventListener("input", () => set(Number(input.value), input));
@@ -530,6 +538,12 @@
       return;
     }
     box.className = "zsa-mp-words";
+    if (state.phase === "fly") {
+      el("h2", {class: "zsa-mp-title"}, box, t("In flight"));
+      el("p", {}, box, state.flight.stage === "brake" ? t("The ship turned around and fired its engine forward. That push slowed it down. Now gravity bends its path.")
+        : state.flight.coasting ? t("The engine stays off. Only gravity changes the ship's path.") : t("The engine fired once. Now the ship coasts, and only gravity changes its path."));
+      return;
+    }
     el("h2", {class: "zsa-mp-title"}, box, t(TITLES[m]));
     el("p", {}, box, t(BRIEFS[m]));
   }
