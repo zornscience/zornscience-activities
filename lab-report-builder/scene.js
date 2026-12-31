@@ -27,24 +27,24 @@
       if (step) { g.setAttribute("data-step", step); g.addEventListener("click", function () { go(step); }); }
       p[name] = g; return g;
     }
-    // The moon and the far hills
+    // The moon and the far hills. The land runs past both sides, so a wide stage shows no edge.
     el(svg, "circle", {cx: 214, cy: 34, r: 15, "class": "zsa-lrb-moon"});
     el(svg, "path", {d: "M88 176 L142 118 L176 152 L228 98 L276 150 L306 126 L332 150 V206 H88 Z", "class": "zsa-lrb-hills"});
     var water = part("water");
     el(water, "rect", {x: 80, y: WATER, width: 260, height: 38, fill: "url(#zsa-lrb-water)"});
-    [[112, 216, 40], [196, 224, 54], [274, 214, 34], [150, 234, 30], [246, 236, 40]].forEach(function (w) { el(water, "path", {d: "M" + w[0] + " " + w[1] + " h" + w[2], "class": "zsa-lrb-wave"}); });
+    [[104, 215, 40], [286, 214, 36], [112, 233, 34], [262, 237, 44], [176, 212, 26]].forEach(function (w) { el(water, "path", {d: "M" + w[0] + " " + w[1] + " h" + w[2], "class": "zsa-lrb-wave"}); });
 
     var data = part("data", "data");
-    el(data, "path", {d: "M0 " + TOP + " H78 q10 0 10 10 L82 170 L90 206 L84 244 H0 Z", fill: "url(#zsa-lrb-rock)"});
-    el(data, "path", {d: "M0 " + TOP + " H78 q10 0 10 10 v2 H0 Z", "class": "zsa-lrb-grass"});
+    el(data, "path", {d: "M-700 " + TOP + " H78 q10 0 10 10 L82 170 L90 206 L84 244 H-700 Z", fill: "url(#zsa-lrb-rock)"});
+    el(data, "path", {d: "M-700 " + TOP + " H78 q10 0 10 10 v2 H-700 Z", "class": "zsa-lrb-grass"});
     el(data, "path", {d: "M20 " + TOP + " V104 M52 " + TOP + " V104", "class": "zsa-lrb-post"});
     el(data, "rect", {x: 8, y: 62, width: 56, height: 46, rx: 6, "class": "zsa-lrb-board"});
     [[16, 14], [28, 24], [40, 18], [52, 32]].forEach(function (b) { el(data, "rect", {x: b[0], y: 102 - b[1], width: 8, height: b[1], rx: 1.5, "class": "zsa-lrb-bar"}); });
     p.dataText = el(data, "text", {x: 40, y: 172, "class": "zsa-lrb-label"});
 
     var claim = part("claim", "claim");
-    el(claim, "path", {d: "M420 " + TOP + " H342 q-10 0 -10 10 L338 170 L330 206 L336 244 H420 Z", fill: "url(#zsa-lrb-rock)"});
-    el(claim, "path", {d: "M420 " + TOP + " H342 q-10 0 -10 10 v2 H420 Z", "class": "zsa-lrb-grass"});
+    el(claim, "path", {d: "M1120 " + TOP + " H342 q-10 0 -10 10 L338 170 L330 206 L336 244 H1120 Z", fill: "url(#zsa-lrb-rock)"});
+    el(claim, "path", {d: "M1120 " + TOP + " H342 q-10 0 -10 10 v2 H1120 Z", "class": "zsa-lrb-grass"});
     el(claim, "path", {d: "M388 " + TOP + " V52", "class": "zsa-lrb-pole"});
     el(claim, "path", {d: "M388 54 C372 46 360 62 342 54 V84 C360 92 372 76 388 84 Z", "class": "zsa-lrb-flag"});
     el(claim, "path", {d: "M356 68 l6 7 l12 -14", "class": "zsa-lrb-tick"});

@@ -181,7 +181,7 @@
     // Pressing a tool must not take the cursor out of the box.
     function tool(text, name, press) { var b = button(text, "zsa-lrb-tool", press); if (name) b.setAttribute("aria-label", name); b.addEventListener("mousedown", function (e) { e.preventDefault(); }); return b; }
     var sub = tool("", t("Subscript"), function () { shiftText("sub"); }), sup = tool("", t("Superscript"), function () { shiftText("sup"); });
-    add(sub, document.createTextNode("x"), node("sub", "", "2")); add(sup, document.createTextNode("x"), node("sup", "", "2"));
+    [[sub, "sub"], [sup, "sup"]].forEach(function (x) { add(x[0], add(node("span"), document.createTextNode("x"), node(x[1], "", "2"))); });
     var tray = node("span", "tray"); tray.id = "zsa-lrb-tray"; tray.hidden = !symbolsOpen;
     [["°", "degree"], ["Δ", "delta"], ["±", "plus or minus"], ["×", "times"], ["÷", "divided by"], ["→", "arrow"], ["µ", "micro"], ["λ", "lambda"]].forEach(function (s) {
       add(tray, tool(s[0], t(s[1]), function () { var box = field(); if (!box) return; if (active !== box) box.setSelectionRange(box.value.length, box.value.length); box.setRangeText(s[0], box.selectionStart, box.selectionEnd, "end"); active = box; box.focus(); box.dispatchEvent(new Event("input", {bubbles: true})); }));
