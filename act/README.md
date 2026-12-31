@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.12.1
+Version: 1.12.2
+
+Version 1.12.2 shows the data tables in the Science passages at full height on laptops. The passage pane has a fixed height there, and it squeezed every table to nothing.
 
 Version 1.12.1 corrects two Science passages: air pressure is defined as the force on each unit of area, and the 1.0 m pendulum released from 20° has a period of 2.02 s (it said 2.03 s). No question, answer or explanation changed.
 

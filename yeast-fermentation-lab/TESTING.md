@@ -1,6 +1,6 @@
 # Validation
 
-Version: 1.1.2
+Version: 1.1.3
 
 Run the yeast-fermentation-lab cases in `tests/e2e/phone-actions-results.spec.js` in English and Spanish at 320, 360, 390 and 844 px. Play and replay the opening scene, checking the guide, drawing labels, observation and prediction prompt. Check that the prompt clears the choices and the next action is available after picking one.
 
