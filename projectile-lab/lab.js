@@ -167,7 +167,7 @@
     var el = $("scene"), size = sceneSize(), W = size.W, f = M.fit(p, W, size.H, W < 500 ? 240 : 280), H = f.height, k = f.scale;
     el.setAttribute("viewBox", "0 0 " + W + " " + H);
     scene = {width: el.clientWidth, fit: f, X: function (x) { return f.left + x * k; }, Y: function (y) { return f.ground - y * k; }};
-    var X = scene.X, Y = scene.Y;
+    var X = scene.X, Y = scene.Y, big = W > 640 ? 1.3 : 1;
     clear(el, 1);
     el.appendChild(paints());
     var bg = svg("g", {"aria-hidden": "true"});
@@ -178,8 +178,8 @@
     // The rock under the launch point, and its height.
     var top = Y(p.h0);
     if (p.h0 > 0) {
-      cliff(bg, X(0) + 16, top + 8, f.ground + 24);
-      bg.appendChild(svg("text", {x: 6, y: (top + 42).toFixed(1), class: "zsa-pj-ledgelabel"}, "h₀ = " + fmt(p.h0, 0) + " m"));
+      cliff(bg, X(0) + 16 * big, top + 21 * big - 13, f.ground + 24);
+      bg.appendChild(svg("text", {x: 6, y: (top + 21 * big + 21).toFixed(1), class: "zsa-pj-ledgelabel"}, "h₀ = " + fmt(p.h0, 0) + " m"));
     }
     // Distance ticks along the ground, in meters from the launch point.
     var maxX = (W - f.left - 14) / k, s = M.niceScale(0, maxX, Math.max(2, Math.floor((W - f.left) / 90))), d = M.decimals(s.step);
@@ -208,7 +208,7 @@
     fg.appendChild(scene.path);
     scene.snaps = svg("g", {class: "zsa-pj-snaps"});
     fg.appendChild(scene.snaps);
-    var at = svg("g", {transform: "translate(" + X(0) + " " + top + ")"});
+    var at = svg("g", {transform: "translate(" + X(0) + " " + top + ") scale(" + big + ")"});
     at.appendChild(cannonParts(p.angle));
     // The flash and smoke at the muzzle in the first moments of a flight, set by the time shown.
     scene.smoke = svg("g", {class: "zsa-pj-smoke zsa-pj-detail"});
