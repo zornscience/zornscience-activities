@@ -400,6 +400,9 @@
   "Reading Graphs": "Lectura de gráficas",
   "Virtual Lab Graphing Tool": "Herramienta de gráficas para el laboratorio virtual",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
+  "Lab Reports": "Reportes de laboratorio",
+  "Lab Report Builder": "Arma tu reporte de laboratorio",
+  "Turn your own data into a report built on claim, evidence and reasoning, one step at a time. Then copy it into Google Docs.": "Convierte tus propios datos en un reporte con afirmación, evidencia y razonamiento, paso a paso. Después cópialo en Documentos de Google.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",

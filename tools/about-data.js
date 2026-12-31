@@ -16,7 +16,8 @@ var COURSES = {
   students: {en: "Students", es: "Estudiantes", path: "/students/"},
   labs: {en: "Physical Labs", es: "Laboratorios presenciales", path: "/teaching/physical-labs/"},
   strategies: {en: "Classroom Strategies", es: "Estrategias para el aula", path: "/teaching/classroom-strategies/"},
-  research: {en: "About", es: "Acerca de", path: "/research/"}
+  research: {en: "About", es: "Acerca de", path: "/research/"},
+  science: {en: "Science", es: "Ciencias", path: "/science/"}
 };
 // key: [course, path below the course, English title, Spanish title]
 var LESSONS = {
@@ -57,6 +58,7 @@ var LESSONS = {
   "ahs-four-year": ["students", "after-high-school/four-year-colleges/", "Four-Year Colleges", "Universidades de cuatro años"],
   "ahs-hub": ["students", "after-high-school/", "After High School", "Después de la preparatoria"],
   "research-cosmology": ["research", "", "Research", "Investigación"],
+  "nature-of-science": ["science", "how-science-works/", "Nature of Science", "La naturaleza de la ciencia"],
   "strategy-next-day-notes": ["strategies", "next-day-notes/", "Next-Day Notes", "Apuntes del día siguiente"],
   "ahs-paying": ["students", "after-high-school/paying-for-college/", "Paying for College", "Ayuda financiera para la universidad"],
   "ap-unit-1": ["ap", "unit-1-atomic-structure-and-properties/", "Unit 1: Atomic Structure and Properties", "Unidad 1: Estructura atómica y propiedades"],
@@ -558,6 +560,9 @@ var ACTIVITIES = {
   "deadline-decoder": {lessons: ["ahs-four-year", "ahs-hub"],
     en: "Learn what Early Action, Early Decision, Regular Decision, rolling admission and priority deadlines mean, which ones are binding, and what to do by when. Nothing you type is saved.",
     es: "Aprende qué significan Acción Temprana, Decisión Temprana, Decisión Regular, admisión continua y las fechas límite de prioridad, cuáles son vinculantes y qué hacer y para cuándo. Nada de lo que escribes se guarda."},
+  "lab-report-builder": {lessons: ["nature-of-science", "qs-reading-graphs"],
+    en: "Turn your own lab data into a report built on claim, evidence and reasoning. Get sentence frames, an example from another lab and a check for missing parts, then copy it into Google Docs. Your report stays in your browser.",
+    es: "Convierte tus propios datos de laboratorio en un reporte con afirmación, evidencia y razonamiento. Usa marcos de oración, un ejemplo de otro laboratorio y una revisión de lo que falta, y cópialo en Documentos de Google. Tu reporte se queda en tu navegador."},
   "recall-check": {lessons: ["strategy-next-day-notes"],
     en: "Close your notes and write what you remember from a lesson in two minutes. Then compare your own words with the lesson's Big Ideas and fix what you missed. Nothing you write is saved.",
     es: "Cierra tus apuntes y escribe en dos minutos lo que recuerdas de una lección. Luego compara tus propias palabras con las ideas clave de la lección y corrige lo que se te olvidó. Nada de lo que escribes se guarda."},

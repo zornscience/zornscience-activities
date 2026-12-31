@@ -39,12 +39,17 @@ test("site JavaScript parses and follows the house rules", function () {
   // the offline service worker (sw.js) fetches this site's own files to store them (tests/unit/offline.test.js checks
   // that it never touches another origin).
   var fetchAllowed = ["act/history-api.js", "sw.js"];
+  // The Lab Report Builder keeps an unfinished report in this browser, on this device, so a reload does not lose an
+  // hour of writing. One small file does it and nothing else in the activity may touch storage
+  // (tests/unit/lab-report-builder.test.js checks what it keeps, where, and that it erases it).
+  var storageAllowed = [path.join("lab-report-builder", "keep.js")];
   siteJs.forEach(function (f) {
     var src = read(f);
     new vm.Script(src, {filename: f}); // syntax check
     assert.match(src.replace(/^(\/\/[^\n]*\n)*/, ""), /^\(function \(\) \{\n {2}"use strict";/, f + " is a strict IIFE");
     forbidden.forEach(function (re) {
       if (fetchAllowed.indexOf(f) >= 0 && String(re) === String(/\bfetch\s*\(/)) return;
+      if (storageAllowed.indexOf(f) >= 0 && String(re) === String(/localStorage|sessionStorage|indexedDB/)) return;
       assert.doesNotMatch(src, re, f + " uses " + re);
     });
   });
@@ -92,12 +97,17 @@ test("pages have one CSP, no inline scripts or styles, and only the expected out
   // Its published costs cite each college's own cost of attendance page (https on the college's .edu site; the student
   // opens it from the source note, nothing is fetched).
   var priceData = path.join("sticker-price-vs-your-price", "model.js");
+  // The Lab Report Builder writes a Word file in the page. Inside that file, the XML names its parts by these standard
+  // identifiers; they are not links and nothing is fetched from them.
+  var wordFile = path.join("lab-report-builder", "doc.js");
+  var wordNames = /^http:\/\/(schemas\.openxmlformats\.org\/[\w\-\/]*|purl\.org\/dc\/elements\/1\.1\/)$/;
   pages.concat(siteJs).forEach(function (f) {
     (read(f).match(/https?:\/\/[^\s"'<>);]+/g) || []).forEach(function (url) {
       if (shareFiles.has(f) && shareLinks.has(url)) return;
       if (f === schoolData && schoolLink.test(url)) return;
       if (f === priceFile && priceLinks.has(url)) return;
       if (f === priceData && /^https:\/\/([a-z0-9-]+\.)+edu\/[^\s"'<>]*$/i.test(url)) return;
+      if (f === wordFile && wordNames.test(url)) return;
       assert.match(url, allowed, f + " links to " + url);
     });
   });
