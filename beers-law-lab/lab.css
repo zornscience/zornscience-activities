@@ -216,3 +216,8 @@ body:has(.zsa-bl){background:#0b1430}
   .zsa-bl-steps {grid-area:3/2;margin-top:0;}
   .zsa-bl-bench .zsa-bl-status {grid-area:4/2;}
 }
+/* The Instructions and Share windows are white, so their text takes back the dark-on-white colors. */
+.zsa-bl dialog{--zsa-navy:#132b43;--zsa-slate:#40546b;--zsa-border:#dce5ed;--zsa-border-strong:#b9c8d8;--zsa-sky:#eef4fb;--zsa-blue:#1d4ed8;color:#40546b}
+.zsa-bl dialog p,.zsa-bl dialog li,.zsa-bl dialog label{color:#40546b}
+.zsa-bl dialog h2{color:#132b43!important}
+.zsa-bl dialog a{color:#1d4ed8}
