@@ -1,6 +1,8 @@
 # Verification
 
-Version: 1.3.2
+Version: 1.3.3
+
+Reduced motion: `tests/e2e/physics-reduced-motion.spec.js` checks the lab in English and Spanish with the setting on: no animation frames after a release, every reading against the model, the Show the motion anyway box, the setting changing during a visit, 320, 390 and 1366 px, and axe.
 
 Run `npx playwright test tests/e2e/phone-experiments.spec.js -g faraday-lab` in English and Spanish at 320x640, 360x640, 390x844 and 844x390. Use the strength slider, press Enter on Release magnets and wait until both magnets are caught. Check the observation, focus and Release again with both motion settings.
 

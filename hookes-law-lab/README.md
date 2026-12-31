@@ -8,7 +8,9 @@ Use the controls or drag the hanger. Keyboard: focus hanger, arrow keys displace
 
 Version 1.2.0. Shared branding and top controls adapted from Metals Lab.
 
-Version: 1.3.4
+Version: 1.3.5
+
+Version 1.3.5: Reduced motion. When the device asks for less motion, a release (the button, the hanger or the keyboard) goes straight to four cycles on the graph, paused, with the measured period; Step 0.02 s moves on from there. The numbers come from the same integrator. Resume and Time speed are off, because nothing plays. A **Show the motion anyway** box under the controls brings the animation back for the visit. Nothing changes on a device without the setting.
 
 Dragging the hanger keeps control through a change of direction. Only the finger that grabbed it can release it. A canceled grab leaves the mass at rest at the last displacement with a fresh trace.
 

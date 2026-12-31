@@ -14,6 +14,11 @@
   // The readout formatters, shared with the lab check so its choices match the screen exactly.
   const fixed3 = x => x.toFixed(3), fixed1 = x => x.toFixed(1), clock = x => x.toFixed(2);
   const svg = $('apparatus'), ns = 'http://www.w3.org/2000/svg', h = P.h;
+  // Reduced motion: nothing plays by itself. Each press of the release button moves the bob a quarter of its trip and
+  // stops there, so the readings at the sides and the bottom, and the time of a full trip, are exact. Show the motion
+  // anyway turns the animated swing back on.
+  const less = matchMedia('(prefers-reduced-motion: reduce)');
+  function still() { return less.matches && !$('show-motion').checked; }
   let L, m, g, A, theta, w, t, running = false, started = false;
   let acc = 0, last = 0, dragId = null, side = 1, reference = null, experiment = '';
   function node(tag, attrs, text) {
@@ -36,7 +41,7 @@
   $('ruler').append(node('text', {x: 785, y: 340, fill: '#b5cbd6', 'font-size': 11}, 'cm'));
   function setRunning(value) {
     running = value;
-    $('release').textContent = tr(running ? 'Ⅱ Pause' : started ? '▶ Resume' : '▶ Release bob');
+    $('release').textContent = tr(running ? 'Ⅱ Pause' : started ? still() ? '▶ Next quarter trip' : '▶ Resume' : '▶ Release bob');
     $('step').disabled = running || !g || !A;
     wake();
   }
@@ -105,7 +110,9 @@
     $('theta').textContent = fixed1(theta * 180 / Math.PI) + '°';
     $('clock').textContent = clock(t) + ' s';
     say('state', running ? 'OSCILLATING' : started ? 'PAUSED' : 'READY TO RELEASE');
-    const T = period(L, g, A), fraction = T ? t / T : 0, count = Math.floor(fraction);
+    const T = period(L, g, A), trips = T ? t / T : 0;
+    // A full trip counts as full even when t / T lands a rounding error below the whole number.
+    const fraction = Math.abs(trips - Math.round(trips)) < 1e-9 ? Math.round(trips) : trips, count = Math.floor(fraction);
     say('cycles', count === 1 ? '{count} complete oscillation' : '{count} complete oscillations', {count: count});
     $('cycle').value = fraction - count;
     say('cycle-phase', !T ? 'No oscillation' : !started ? 'Release to start' : fraction % 1 < .5 ? 'Outbound: toward the opposite side' : 'Returning: toward the starting side');
@@ -119,6 +126,14 @@
     [theta, w] = integrate(theta, w, L, g, dt);
     if (reference) [reference.theta, reference.w] = integrate(reference.theta, reference.w, reference.L, reference.g, dt);
     t += dt;
+  }
+  // To the next quarter of the trip: whole steps, then the part of a step that ends exactly on it.
+  function nextQuarter() {
+    const quarter = period(L, g, A) / 4, n = Math.floor(t / quarter + 1e-6) + 1, end = n * quarter;
+    while (t + h < end) step(h);
+    step(end - t); t = end;
+    if (Math.abs(theta) < 1e-5) theta = 0; // no "-0.0°" at the bottom
+    return n % 4;
   }
   // One animation loop at most, only while the bob swings with the workspace on screen. setRunning(true) and coming
   // back into view start it from its first frame, as after a hidden tab; at rest, paused or scrolled away the page
@@ -141,6 +156,12 @@
   });
   $('release').addEventListener('click', () => {
     if (!g || !A) { $('status').textContent = tr(!g ? 'No restoring force in zero gravity. The bob remains at rest.' : 'Choose an angle above 0° to make the bob swing.'); return; }
+    if (still()) {
+      const n = nextQuarter();
+      started = true; setRunning(false); draw();
+      $('status').textContent = tr(n === 1 ? 'Quarter 1 of 4: at the lowest point, moving fastest.' : n === 2 ? 'Quarter 2 of 4: at the opposite side, stopped for an instant.' : n === 3 ? 'Quarter 3 of 4: at the lowest point again, on the way back.' : 'Quarter 4 of 4: back at the starting side. One full trip is complete.');
+      return;
+    }
     started = true; setRunning(!running);
     $('status').textContent = tr(running ? 'Released. Watch for a complete return trip.' : 'Motion paused. Step forward to inspect the swing.'); draw();
   });
@@ -180,7 +201,14 @@
     last = 0; acc = 0;
     if (document.hidden && running) { setRunning(false); draw(); $('status').textContent = tr('Paused while this tab was hidden. Resume when ready.'); }
   });
-  setup();
+  // Follows the device setting and the checkbox. A swing under way when motion is turned off pauses where it is.
+  function syncMotion() {
+    $('motion-note').hidden = !less.matches; $('speed').disabled = still();
+    setRunning(running && !still()); draw();
+  }
+  less.addEventListener('change', syncMotion);
+  $('show-motion').addEventListener('change', syncMotion);
+  setup(); syncMotion();
   // The lab check (labcheck.js) reaches the lab through this event, never a global. setup() does what Free
   // exploration does, puts the sliders and the Gravity menu at a question's starting state (mass in grams), swings
   // from the right (side 1) at real-time playback, then runs the lab's own setup() as a slider change does. On a

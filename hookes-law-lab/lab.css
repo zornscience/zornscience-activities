@@ -54,3 +54,9 @@ body{background:#edf2f7}.metals{max-width:1440px;padding:28px 36px;color:#40546b
 html[lang="es-MX"] #apparatus text[font-size="9"]{font-size:8px}
 /* Lab check (../shared/zsa-labcheck.css): below the workspace and above the model note, the full width of the lab. */
 .metals .labcheck-mount{margin-top:22px;min-width:0}.metals .labcheck-mount .zsa-labcheck{margin:0;border-color:#dce5ed;border-radius:12px}.metals .zsa-labcheck h2{font-size:1.15rem}
+
+/* Shown only when the device asks for reduced motion. */
+.motion-note {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;margin:14px 0 0;padding:10px 16px;background:#f0f5fb;border:1px solid #c9d7e5;border-radius:10px;}
+.metals .motion-note p {flex:1 1 300px;margin:0;font-size:14px;line-height:1.5;color:#27435c;}
+.metals .motion-choice {display:flex;align-items:center;gap:9px;min-height:44px;margin:0;font-size:14px;font-weight:600;color:#17415f;cursor:pointer;}
+.motion-choice input {flex:none;width:20px;height:20px;margin:0;accent-color:#187566;}

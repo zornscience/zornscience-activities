@@ -8,6 +8,10 @@ const root=document.querySelector('[data-zsa-activity="faraday-lab"]');
 if(root)root.dispatchEvent(new CustomEvent('zsa:request-i18n',{detail:{receive:api=>{i18n=api;}}}));
 // Every sentence is one full template from data.js, filled with values, so each language keeps its word order.
 function tr(s,values){values=values||{};return i18n?i18n.text(s,values):s.replace(/\{(\w+)\}/g,(m,k)=>values[k]===undefined?m:values[k]);}
+// Reduced motion: nothing plays by itself. A release goes straight to the caught magnets with the total time on the
+// readout, and the Inspect the drop slider shows any instant. Show the motion anyway turns the animated drop back on.
+const less=matchMedia('(prefers-reduced-motion: reduce)');
+function still(){return less.matches&&!$('show-motion').checked;}
 let y=0,v=0,fy=0,fv=0,phase='ready',north=1,last=0,clock=0;
 const top=135,scale=350,end=FaradayModel.END;
 // The drop model is physics.js (FaradayModel), shared with the Lab check, for the tube and strength on the controls.
@@ -143,11 +147,11 @@ $('release').addEventListener('focus',()=>{
 $('release').onclick=()=>{
   if($('release').hasAttribute('aria-disabled')) return;
   showDrop();
-  reset();phase='running';$('release').setAttribute('aria-disabled','true');$('pause').disabled=false;$('replay').disabled=false;$('state').textContent=tr('MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
+  reset();phase='running';$('release').setAttribute('aria-disabled','true');$('pause').disabled=false;$('replay').disabled=false;$('state').textContent=tr('MAGNETS FALLING');$('observation').textContent=describe();if(still())step(duration);draw();wake();};
 $('pause').onclick=()=>{phase=phase==='running'?'paused':'running';$('pause').textContent=tr(phase==='paused'?'Resume':'Pause');$('state').textContent=tr(phase==='paused'?'PAUSED · SIMULATED TIME FROZEN':'MAGNETS FALLING');$('observation').textContent=describe();draw();wake();};
 $('replay').addEventListener('input',()=>{
   sample(Number($('replay').value)/1000*duration);phase='paused';
-  $('pause').disabled=false;$('pause').textContent=tr('Resume');$('release').removeAttribute('aria-disabled');
+  $('pause').disabled=still();$('pause').textContent=tr('Resume');$('release').removeAttribute('aria-disabled');
   $('state').textContent=tr('PAUSED · SIMULATED TIME FROZEN');$('observation').textContent=describe();draw();
 });
 $('reset').onclick=reset;
@@ -163,6 +167,15 @@ $('observe-view').onclick=()=>{for(const id of ['currents','fields','forces'])$(
 $('explain-view').onclick=()=>{for(const id of ['currents','fields','forces','cutaway'])$(id).checked=true;syncView();};
 $('try-slot').onclick=()=>{$('material').value='slotted';$('material').onchange();$('challenge').textContent=tr('Predict: will breaking the circular path change the fall? Release again, then compare with intact copper using the same magnet strength.');};
 $('try-poles').onclick=()=>{$('flip').click();$('challenge').textContent=tr('Predict: will reversing the poles reverse the braking force? Use Explain and compare current directions before and after the flip, keeping the material and strength unchanged.');};
+// Follows the device setting and the checkbox. A drop under way when motion is turned off goes to its result.
+function syncMotion(){
+  $('motion-note').hidden=!less.matches;$('slow').disabled=still();
+  $('replay-help').textContent=tr(still()?'Release first. Then drag to see any instant.':'Release first. Then drag to pause at any instant; Resume continues from there.');
+  if(phase==='paused')$('pause').disabled=still();
+  if(still()&&phase==='running'){step(duration);draw();}
+}
+less.addEventListener('change',syncMotion);
+$('show-motion').onchange=syncMotion;
 $('slow').onchange=()=>{$('speed').textContent=tr($('slow').checked?'¼ SPEED':'REAL TIME');};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='running')$('pause').click();last=0;});
 // The canvas changes size only when the compact layout starts or ends; CSS scales it otherwise.
@@ -170,7 +183,7 @@ narrow.addEventListener('change',()=>{size();draw();});
 // Ruler numbers painted before Inter arrived are repainted once it has loaded.
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{benchKey='';draw();});
 if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{onScreen=entries[entries.length-1].isIntersecting;wake();}).observe(document.querySelector('.workspace'));
-size();reset();
+size();reset();syncMotion();
 // The Lab check's Set up the lab button (labcheck.js) sets the tube, the magnet strength and the pole pointing down,
 // as the controls do, and resets the drop. s = {material, strength, poles: "N" | "S"}. It releases nothing: the student
 // presses Release magnets and reads the Replay readout.
