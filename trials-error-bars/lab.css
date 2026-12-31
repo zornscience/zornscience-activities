@@ -36,6 +36,18 @@ body:has(.zsa-teb) {background:#eaf0f9;}
 /* The table and the stage, side by side on a laptop */
 .zsa-teb-work {display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start;}
 @media (min-width:1000px) {.zsa-teb-work {grid-template-columns:minmax(0,468px) minmax(0,1fr);}}
+/* Straightening: the graph and the mini graphs share the stage, and the table waits below the slope. */
+@media (min-width:1000px) {
+  .zsa-teb--straight .zsa-teb-work {grid-template-columns:minmax(0,1fr);}
+  .zsa-teb--straight .zsa-teb-stage {display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:24px;}
+  .zsa-teb--straight .zsa-teb-stage>* {grid-column:1;}
+  .zsa-teb--straight .zsa-teb-stage>.zsa-teb-need {grid-column:1 / -1;}
+  .zsa-teb--straight #zsa-teb-straighten {grid-column:2; grid-row:1 / 5; margin:0; padding:6px 0 0; border:0;}
+  .zsa-teb--straight .zsa-teb-data {margin-top:16px;}
+  .zsa-teb--straight .zsa-teb-fields {grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr) 92px;}
+  .zsa-teb--straight .zsa-teb-rows {grid-template-columns:repeat(auto-fill,minmax(400px,1fr)); column-gap:24px;}
+}
+@media (max-width:999px) {.zsa-teb--straight .zsa-teb-data {margin-top:16px;}}
 /* A long table scrolls past its graph, which stays in view. */
 @media (min-width:1000px) and (min-height:640px) {.zsa-teb:not(.zsa-teb--straight) .zsa-teb-stage {position:sticky; top:12px;}}
 .zsa-teb-card {min-width:0; padding:18px 20px; border-radius:20px; background:#ffffff; border:1px solid #d5e0ef; box-shadow:0 8px 24px #0c21400f;}
@@ -43,7 +55,7 @@ body:has(.zsa-teb) {background:#eaf0f9;}
 .zsa-teb-fields label {display:flex; flex-direction:column; justify-content:flex-end; gap:4px;}
 .zsa-teb-rows {margin:16px 0 0; display:grid; gap:8px;}
 /* Up to three trials sit beside the name on a laptop. With more, or on a phone, they get a line of their own. */
-.zsa-teb-row {display:grid; grid-template-columns:14px minmax(0,1fr) auto 32px; gap:6px; align-items:start; padding:8px; margin:0 -8px; border-radius:14px; background:#f3f7fd;}
+.zsa-teb-row {display:grid; grid-template-columns:14px minmax(0,1fr) auto 32px; gap:6px; align-items:start; padding:7px 8px; margin:0 -8px; border-radius:14px; background:#f3f7fd;}
 .zsa-teb-dot {margin-top:15px; flex:none;}
 .zsa-teb-row .zsa-teb-x {font-weight:650; padding:8px;}
 .zsa-teb-row .zsa-teb-x::placeholder {font-size:13.5px;}
@@ -95,7 +107,7 @@ body:has(.zsa-teb) {background:#eaf0f9;}
 #zsa-teb-straighten {margin-top:12px; padding-top:14px; border-top:1px solid #ffffff2e;}
 .zsa-teb .zsa-teb-stage h3 {color:#ffffff;}
 .zsa-teb-gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px;}
-@media (min-width:600px) {.zsa-teb-gallery {grid-template-columns:repeat(auto-fit,minmax(118px,1fr));}}
+@media (min-width:600px) and (max-width:999px) {.zsa-teb-gallery {grid-template-columns:repeat(auto-fit,minmax(118px,1fr));}}
 .zsa-teb .zsa-teb-tile {display:grid; justify-items:center; gap:2px; min-width:0; padding:6px 4px 8px; border:2px solid #ffffff33; border-radius:16px; background:#ffffff12; color:#ffffff; font-size:15px; font-weight:650; line-height:1.2; transition:transform .15s, background-color .15s;}
 .zsa-teb-tile svg {max-width:100%; height:auto;}
 .zsa-teb .zsa-teb-tile:hover {background:#ffffff26; transform:translateY(-2px);}

@@ -86,8 +86,10 @@
   function blank(cols) { return {x: "", trials: Array.from({length: cols}, function () { return ""; })}; }
   function used() { return state.rows.some(function (r) { return r.x.trim() || r.trials.some(function (v) { return v.trim(); }); }); }
   // Anything that replaces or removes data can be undone once.
-  function undoable(message, act) {
+  function undoable(message, act, top) {
     before = snapshot(); act();
+    // The bar shows up next to what was pressed: under the examples, or under the table.
+    if (top) root.querySelector(".zsa-teb-start").after($("undo-bar")); else $("paste").before($("undo-bar"));
     $("undo-text").textContent = message; $("undo-bar").hidden = false;
   }
   function forget() { before = null; $("undo-bar").hidden = true; }
@@ -334,7 +336,7 @@
     var map = state.y === "ln" ? {} : M.raise(M.unit(val("yunit")), M.CHANGE[state.y].pow), under = state.x === "ln" ? {} : M.raise(M.unit(val("xunit")), M.CHANGE[state.x].pow);
     var unit = M.writeUnit(M.over(map, under)), missing = (state.y !== "ln" && !val("yunit")) || (state.x !== "ln" && !val("xunit"));
     $("slope").textContent = M.sig(fit.slope, 3) + (unit && !missing ? " " + unit : "");
-    $("slope-unit").textContent = missing ? t("Type both units above to see the units of the slope.") : unit ? "" : t("This slope has no units.");
+    $("slope-unit").textContent = missing ? t("Type both units to see the units of the slope.") : unit ? "" : t("This slope has no units.");
     $("intercept").textContent = M.sig(fit.intercept, 3) + (yu ? " " + yu : "");
     $("r2").textContent = fit.r2 === null ? t("none (flat line)") : M.r2(fit.r2);
     $("equation").textContent = yl + " = " + M.sig(fit.slope, 3) + " × " + xl + (fit.intercept < 0 ? " − " : " + ") + M.sig(Math.abs(fit.intercept), 3);
@@ -411,6 +413,10 @@
     touchCells(); problems();
     var straight = state.view === "straighten";
     root.classList.toggle("zsa-teb--straight", straight);
+    // Straightening is about the graphs, so there the table steps down below the slope.
+    var card = $("data"), home = straight ? $("slope-card") : $("work");
+    if (straight && card.previousElementSibling !== home) home.after(card);
+    if (!straight && card.parentElement !== home) home.prepend(card);
     $("view-averages").setAttribute("aria-pressed", String(!straight)); $("view-straighten").setAttribute("aria-pressed", String(straight));
     $("averages").hidden = straight; $("details").hidden = straight; $("straighten").hidden = !straight;
     $("shape-box").hidden = straight || !now.numeric; $("shape").checked = state.shape === "bars";
@@ -500,14 +506,14 @@
     b.addEventListener("click", function () {
       var id = b.getAttribute("data-example"), mine = !state.example && used();
       function go() { load(id); state.y = "same"; state.x = "same"; $("title").value = ""; drawRows(); update(true); }
-      if (mine) undoable(t("Your data was replaced by an example."), go); else { forget(); go(); }
+      if (mine) undoable(t("Your data was replaced by an example."), go, true); else { forget(); go(); }
       if (b.id === "zsa-teb-need-go") $("view-straighten").focus();
     });
   });
   $("mine").addEventListener("click", function () {
     var had = used() && !state.example;
     function go() { put([blank(3), blank(3), blank(3)], 3); FIELDS.forEach(function (f) { $(f).value = ""; }); $("title").value = ""; state.example = null; state.view = "averages"; state.y = state.x = "same"; state.shape = ""; drawRows(); update(); }
-    if (had) undoable(t("Table cleared."), go); else { forget(); go(); }
+    if (had) undoable(t("Table cleared."), go, true); else { forget(); go(); }
     $("xname").focus();
   });
   FIELDS.forEach(function (f) { $(f).addEventListener("input", function () { edited(); nameCells(); update(); }); });

@@ -65,8 +65,8 @@
 <button class="zsa-btn zsa-btn--primary zsa-teb-mine" id="zsa-teb-mine" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg><span>Use my own data</span></button>
 </div>
 
-<div class="zsa-teb-work">
-<section class="zsa-teb-card zsa-teb-data" aria-labelledby="zsa-teb-data-title">
+<div class="zsa-teb-work" id="zsa-teb-work">
+<section class="zsa-teb-card zsa-teb-data" id="zsa-teb-data" aria-labelledby="zsa-teb-data-title">
 <h2 id="zsa-teb-data-title">Your trials</h2>
 <div class="zsa-teb-fields">
 <label for="zsa-teb-xname">What you changed (x)<input id="zsa-teb-xname" type="text" maxlength="40" autocomplete="off"></label>
@@ -140,7 +140,7 @@
 <details id="zsa-teb-math" class="zsa-teb-math"><summary>Show the math</summary>
 <label for="zsa-teb-math-pick">Row<select id="zsa-teb-math-pick"></select></label>
 <div class="zsa-teb-mathgrid">
-<table class="zsa-teb-table"><caption class="zsa-sr-only">How far each trial is from the mean</caption><thead><tr><th scope="col">x</th><th scope="col">x − x̄</th><th scope="col">(x − x̄)²</th></tr></thead><tbody id="zsa-teb-math-body"></tbody></table>
+<table class="zsa-teb-table"><caption class="zsa-sr-only">How far each trial is from the mean</caption><thead><tr><th scope="col">x (trial)</th><th scope="col">x − x̄</th><th scope="col">(x − x̄)²</th></tr></thead><tbody id="zsa-teb-math-body"></tbody></table>
 <dl id="zsa-teb-math-steps" class="zsa-teb-steps"></dl>
 </div>
 <p class="zsa-teb-small">The tool rounds only at the end. If you round along the way, your last digit can differ.</p>

@@ -82,15 +82,17 @@
       var need = Math.max.apply(null, g.xTicks.map(function (t) { return wide(t.text, size); })) + 10, gap = p.w / Math.max(1, g.xTicks.length - 1), every = Math.max(1, Math.ceil(need / gap));
       g.xTicks.forEach(function (t, i) { if (i % every) t.text = ""; });
     }
+    // The gap between the two closest points on the x-axis.
+    var room = bars ? 0 : marks.map(function (m) { return px(m.x); }).sort(function (a, b) { return a - b; }).reduce(function (g0, v, i, list) { return i && v > list[i - 1] ? Math.min(g0, v - list[i - 1]) : g0; }, 1e9);
     var base = py(bars ? Math.min(Math.max(0, ya.min), ya.max) : ya.min);
     g.base = base;
     marks.forEach(function (m, i) {
-      var x = bars ? p.x + band * (i + 0.5) : px(m.x), bw = Math.min(small ? 64 : 92, band * 0.62), spread = bars ? Math.min(bw * 0.32, 26) : small ? 9 : 12, count = m.trials.length;
+      var x = bars ? p.x + band * (i + 0.5) : px(m.x), bw = Math.min(small ? 64 : 92, band * 0.62), spread = bars ? Math.min(bw * 0.32, 26) : Math.max(9, Math.min(small ? 14 : 20, room * 0.4)), near = Math.min(spread, 11), count = m.trials.length;
       var has = finite(m.lo) || finite(m.hi) || off[i].lo || off[i].hi;
       g.marks.push({x: x, y: py(m.mean), base: base, bw: bw, has: has, flat: has && m.lo === m.hi,
         lo: off[i].lo ? p.y + p.h : py(finite(m.lo) ? m.lo : m.mean), hi: off[i].hi ? p.y : py(finite(m.hi) ? m.hi : m.mean), openLo: off[i].lo, openHi: off[i].hi,
-        // Trials sit side by side in the order they were typed, so equal values stay visible.
-        trials: m.trials.map(function (v, j) { return {x: x + (count > 1 ? (j / (count - 1) - 0.5) * 2 * spread : (bars ? 0 : spread)), y: py(v)}; }),
+        // Trials sit side by side on a bar, and to the left and right of a point, so none hides behind the mean.
+        trials: m.trials.map(function (v, j) { return {x: x + (bars ? (count > 1 ? (j / (count - 1) - 0.5) * 2 * spread : 0) : (j % 2 ? 1 : -1) * (near + (count > 2 ? Math.floor(j / 2) / Math.floor((count - 1) / 2) * (spread - near) : 0))), y: py(v)}; }),
         hue: m.hue, label: m.label || "", tip: m.tip || [], names: names[i] || []});
     });
     if (spec.fit && marks.length) {
