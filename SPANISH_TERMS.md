@@ -5166,7 +5166,7 @@ Source check (December 12, 2026): the live ZornScience lessons 5.2 Introducción
 | New reactions (button) | Reacciones nuevas | Plain wording | limited check |
 | Case 1, Case 2 | Caso 1, Caso 2 | Earlier entry case = caso | |
 
-## Series Plating Lab (series-plating-lab 1.0.4)
+## Series Plating Lab (series-plating-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in series-plating-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) and the header strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electrólisis, celda electrolítica, constante de Faraday, galvanoplastia, corriente, masa molar, semirreacción, ánodo, cátodo. The live Spanish lesson 9.11 Electrólisis y ley de Faraday was read and its words come first: ley de Faraday, carga, moles de electrones, semirreacción, fuente de poder, masa molar, galvanoplastia, se deposita. Words already in this file are reused: en serie, fuente de poder de CD, corrida, eficiencia de corriente.
 
