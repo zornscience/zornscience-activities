@@ -71,13 +71,15 @@
     var out = r.toFixed(Math.min(d, 100));
     return (v < 0 && Number(out) !== 0 ? "−" : "") + out;
   }
-  function power(v, sf) {
-    var m = clean(v).toExponential(Math.max(0, sf - 1)).split("e");
-    return m[0].replace("-", "−") + " × 10" + up(Number(m[1]));
+  // A number as [digits, power of ten], with the half rounded up as on paper: 0.0095 to one figure is 1 × 10⁻².
+  function parts(v, sf) {
+    var m = Math.abs(clean(v)).toExponential().split("e"), digits = fixed(Number(m[0]), Math.max(0, sf - 1)), ten = Number(digits) >= 10;
+    return [ten ? fixed(1, Math.max(0, sf - 1)) : digits, Number(m[1]) + (ten ? 1 : 0)];
   }
+  function power(v, sf) { var p = parts(v, sf); return (v < 0 ? "−" : "") + p[0] + " × 10" + up(p[1]); }
   function awkward(v) { return v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-4); }
   // The last decimal place kept when a number is rounded to sf significant figures.
-  function lastPlace(v, sf) { return v ? sf - 1 - Number(clean(v).toExponential(sf - 1).split("e")[1]) : 0; }
+  function lastPlace(v, sf) { return v ? sf - 1 - parts(v, sf)[1] : 0; }
   function sig(v, sf) {
     if (v === 0) return "0";
     if (awkward(v)) return power(v, sf);
@@ -92,6 +94,8 @@
   function level(v, st, typed) {
     if (!awkward(v) || !st) return fixed(v, meanPlaces(st, typed));
     var last = st.se ? lastPlace(2 * st.se, 2) : typed || 0;
+    // Ten million and two tenths keeps its tenths when the trials are that close together.
+    if (last > 0 && Math.abs(v) >= 1) return fixed(v, meanPlaces(st, typed));
     return power(v, Math.max(1, Math.min(8, Math.floor(Math.log10(Math.abs(clean(v)))) + 1 + last)));
   }
 

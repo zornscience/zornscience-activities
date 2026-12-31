@@ -6,7 +6,7 @@ A lab tool for a student's own repeated measurements. Type or paste the trials, 
 
 ## Build gate
 
-Checked December 30, 2026: PhET and ChemCollective have no tool that takes a student's own repeated trials (PhET's Curve Fitting and Least-Squares Regression fit points placed on a grid, with no trials, standard error or changed axes). It passes on two counts: no free simulation covers it, and it serves AP Biology Science Practice 5, the AP Chemistry kinetics plots and the AP Physics 1 linearized graphs.
+Checked December 30, 2026: PhET and ChemCollective have no tool that takes a student's own repeated trials. PhET's Curve Fitting fits a curve to points dragged onto a grid, with error bars set by hand, and its Mean: Share and Balance teaches the mean alone; neither finds a standard error or changes the axes to straighten a curve. It passes on two counts: no free simulation covers it, and it serves AP Biology Science Practice 5, the AP Chemistry kinetics plots and the AP Physics 1 linearized graphs.
 
 ## What it does
 
@@ -15,6 +15,7 @@ Checked December 30, 2026: PhET and ChemCollective have no tool that takes a stu
 - **Is the difference real?** Compares two rows by their ±2 SE intervals, with the wording of the lesson: no overlap means the difference is likely real; overlap means the data do not support a real difference.
 - **Show the math.** The deviations table and every step for one row.
 - **Straighten a curve.** Nine mini graphs of the student's own data. The student picks the one that looks straight, and the points slide to their new places. R² shows only for the chosen graph, so the eye judges first. Any other pair of axes is under Choose your own axes.
+- **Layout.** On a laptop the table sits beside the graph, and both fit the first screen of a Chromebook. Under 1000 px the graph comes first. While straightening, the graph and the mini graphs share the stage and the table waits below the slope. The table moves in the page itself, so Tab order follows what the eye sees.
 - **For your lab report.** PNG on white (1920 x 1240), copy the graph, copy the table, CSV with full precision, and a figure caption that says what the error bars show and how many trials there were.
 
 Four practice sets (Plants, Pendulum, Fading dye, Squeezed gas) hold made-up data, and the graph, caption and downloads say so. Plants uses the numbers of Examples 1 and 2 in the lesson.
@@ -29,7 +30,7 @@ Four practice sets (Plants, Pendulum, Fading dye, Squeezed gas) hold made-up dat
 
 ## Files
 
-`model.js` (math, units, pasting, CSV), `chart.js` (positions, the sliding change, the SVG in a dark and a light theme), `data.js` (words, Mexican Spanish, practice data, hints), `lab.js` (the page), `lab.css`. The scripts hand each other over with events on the page's root, as in the other labs; nothing is global.
+`model.js` (math, units, pasting, CSV), `chart.js` (positions, the slope triangle, the sliding change, the SVG in a dark and a light theme), `data.js` (words, Mexican Spanish, practice data, hints), `lab.js` (the page), `lab.css`. The scripts hand each other over with events on the page's root, as in the other labs; nothing is global.
 
 ## Language, keyboard and privacy
 
