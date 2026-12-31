@@ -58,7 +58,7 @@ test("a plan is there on first load and follows every choice", async ({page, pro
   await expect(page.getByRole("button", {name: /1\s*Atomic Structure/})).toContainText("5 of 6");
   await audit(page, "setup");
   // AP classes offer the exam date.
-  await page.getByLabel("AP® Biology").check();
+  await page.getByRole("radio", {name: "AP® Biology"}).check();
   await page.getByRole("button", {name: "AP® Exam, May 3"}).click();
   await page.getByRole("button", {name: "All units (final exam)"}).click();
   await expect(page.locator("#zsa-tsp-stage-title")).toHaveText("AP® Biology: AP® Exam");
@@ -317,7 +317,7 @@ test("Spanish has no English left, and switching language keeps an unsaved plan"
   await audit(page, "Spanish plan");
   // In place, from setup, before anything is saved.
   await page.getByRole("button", {name: "Examen nuevo"}).click();
-  await page.getByRole("button", {name: /4\s*Enlace covalente|4\s*\w/}).last().click();
+  await page.getByRole("button", {name: /^4\s*Enlace covalente/}).click();
   var title = await page.locator("#zsa-tsp-stage-title").textContent();
   expect(title).toMatch(/^Química: Unidades 1 y 4$/);
   await page.getByRole("link", {name: /EN\s*English/}).click();
