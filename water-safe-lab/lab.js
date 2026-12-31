@@ -180,7 +180,7 @@
     const task = $("task");
     // After calibration or the final sample, keep the instrument reading
     // with the first control of the new part. The live message names it.
-    if (newPart && !(phone.matches && phase() >= 3)) { $("task-title").focus(); return; }
+    if (newPart && !(small.matches && phase() >= 3)) { $("task-title").focus(); return; }
     const target = finished() ? task.querySelector('[data-zsa-key="copy"]') : task.querySelector('[data-zsa-key="act"]') || task.querySelector(".zsa-ws-current input");
     if (target) target.focus(); else $("task-title").focus();
     showStep();
@@ -301,34 +301,138 @@
     parts.push(t("The colorimeter shows: {display}.", {display: s.display}));
     return parts.join(" ");
   }
-  // A volumetric flask: a round bulb and a long neck with a line. fill is 0 to 1, color a CSS color, opacity its strength.
-  function flask(parent, x, base, size, fill, color, opacity) {
-    const g = svg("g", {}, parent);
-    const r = size, neck = size * 0.32, top = base - r * 2 - r * 1.7;
-    const shape = `M${x - neck} ${top}V${base - r * 1.9}C${x - r * 1.05} ${base - r * 1.5} ${x - r * 1.1} ${base} ${x - r * 0.75} ${base}H${x + r * 0.75}C${x + r * 1.1} ${base} ${x + r * 1.05} ${base - r * 1.5} ${x + neck} ${base - r * 1.9}V${top}`;
-    if (fill > 0) {
-      const level = base - (base - (top + r * 0.9)) * fill;
-      const clipId = "zsa-ws-clip-" + Math.round(x) + "-" + Math.round(base);
-      const clip = svg("clipPath", {id: clipId}, g);
-      svg("path", {d: shape + "Z"}, clip);
-      svg("rect", {x: x - r * 1.2, y: level, width: r * 2.4, height: base - level, fill: color, opacity, "clip-path": "url(#" + clipId + ")"}, g);
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-ws-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out. wet: every liquid.
+  const detail = {class: "zsa-ws-detail"}, wet = {class: "zsa-ws-liquid"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-ws-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
     }
-    svg("path", {d: shape, fill: "none", stroke: "#64748b", "stroke-width": 2}, g);
-    svg("path", {d: `M${x - neck} ${top + r * 0.9}h${neck * 2}`, stroke: "#334155", "stroke-width": 1.4}, g);
-    return g;
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("dark", "3c4a57 1f2b35 0f1821", down);
+    gradient("glass", "ffffff/.65 ffffff/.1 ffffff/0 8fb3c9/.35");
+    gradient("bottle", "d9f1ff/.9 a9d5ec/.75 7fb6d3/.85");
+    gradient("rubber", "7d1f1a d8564d a5312a 6a1814");
+    gradient("case", "eef3f6 c9d5dd 93a4b0", down);
+    gradient("board", "a9784a 7a4f28 55351a", down);
+    gradient("stock", "a9e1fb 6cc3f0 3f9fd6", down);
+    return defs;
   }
-  // A sample bottle with a label.
-  function bottle(parent, x, label, color, opacity) {
-    const g = svg("g", {}, parent);
-    svg("path", {d: `M${x - 16} 318h32v8q8 4 8 12v34h-48v-34q0-8 8-12Z`, fill: "#f8fafc", stroke: "#64748b", "stroke-width": 2}, g);
-    if (color) svg("path", {d: `M${x - 22} 340h44v31h-44Z`, fill: color, opacity}, g);
-    svg("rect", {x: x - 12, y: 310, width: 24, height: 9, rx: 2, fill: "#334155"}, g);
-    svg("text", {x, y: 362, "text-anchor": "middle", class: "zsa-ws-bottlelabel", "aria-hidden": "true"}, g, label);
-    return g;
+  // The wall and the table run past the picture on every side, so a wide or short card has no empty edges.
+  function room(pic, table, width) {
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("wall"));
+    oval(pic, width / 2, table * .5, width * .56, table * .66, paint("glow"), detail);
+    rect(pic, -1500, table, 4000, 800, 0, paint("table"));
+    line(pic, `M-1500 ${table}H2500`, "#8ea0ae", 2.5, detail);
   }
-  // The phone task holds the original drawing and meter. Keep the same
+  // A volumetric flask standing at x, base: a round bulb and a long neck with a line. fill is 0 to 1.
+  let clips = 0;
+  function flask(parent, x, base, k, fill, color, opacity, tag) {
+    const g = group(parent, {transform: `translate(${x} ${base}) scale(${k})`});
+    const shape = "M-11 -205V-122C-14 -106 -54 -92 -54 -44C-54 -14 -44 0 -30 0H30C44 0 54 -14 54 -44C54 -92 14 -106 11 -122V-205";
+    if (fill > 0) {
+      const id = "zsa-ws-clip-" + (clips += 1), level = 165 * fill;
+      path(svg("clipPath", {id}, g), shape + "Z", "white");
+      rect(g, -60, -level, 120, level, 0, "#ffffff", {"fill-opacity": .8, "clip-path": `url(#${id})`, ...detail});
+      rect(g, -60, -level, 120, level, 0, color, {"fill-opacity": opacity.toFixed(2), "clip-path": `url(#${id})`, ...wet});
+    }
+    path(g, shape, paint("glass"), {stroke: "#e4f1f8", "stroke-width": 3.5 / Math.sqrt(k)});
+    line(g, "M-13 -165H13", "#96fdd7", 3 / k);
+    line(g, "M-38 -58Q-36 -84 -18 -96", "#ffffff", 6, {opacity: .75, ...detail});
+    if (fill === 1) path(g, "M-13 -207H13L10 -190H-10ZM-9 -220H9V-207H-9Z", paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    if (tag) {
+      const w = tag.length * 11 + 14;
+      rect(g, -w / 2, -56, w, 30, 5, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+      caption(g, 0, -33, "zsa-ws-tag", tag);
+    }
+  }
+  // A tap water sample bottle. The small ones on the shelf have no letter.
+  function bottle(parent, x, base, k, letter, color, opacity) {
+    const g = group(parent, {transform: `translate(${x} ${base}) scale(${k})`});
+    path(g, "M-14 -150H14V-134Q38 -126 38 -104V-9Q38 0 29 0H-29Q-38 0 -38 -9V-104Q-38 -126 -14 -134Z", "#e8f4fa", {"fill-opacity": .55, stroke: "none", ...detail});
+    path(g, "M-35 -98H35V-9Q35 -3 29 -3H-29Q-35 -3 -35 -9Z", color, {"fill-opacity": opacity.toFixed(2), ...wet});
+    path(g, "M-14 -150H14V-134Q38 -126 38 -104V-9Q38 0 29 0H-29Q-38 0 -38 -9V-104Q-38 -126 -14 -134Z", paint("glass"), {stroke: "#e4f1f8", "stroke-width": 3.5});
+    rect(g, -19, -168, 38, 22, 4, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    line(g, "M-27 -88V-22", "#ffffff", 5, {opacity: .6, ...detail});
+    rect(g, -24, -66, 48, 42, 4, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+    if (letter) caption(g, 0, -34, "zsa-ws-bottlelabel", letter);
+  }
+  function stockBottle(parent, x, base, k, words) {
+    const g = group(parent, {transform: `translate(${x} ${base}) scale(${k})`});
+    path(g, "M-54 -108H54V-10Q54 -4 48 -4H-48Q-54 -4 -54 -10Z", paint("stock"), wet);
+    path(g, "M-20 -168H20V-150Q58 -142 58 -116V-11Q58 0 47 0H-47Q-58 0 -58 -11V-116Q-58 -142 -20 -150Z", paint("glass"), {stroke: "#e4f1f8", "stroke-width": 3.5});
+    rect(g, -26, -174, 52, 12, 5, "#eef6fb", {stroke: "#6d8494", "stroke-width": 2});
+    rect(g, -51, -84, 102, 62, 4, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+    if (words) { caption(g, 0, -58, "zsa-ws-tag", "0.0100 M"); caption(g, 0, -32, "zsa-ws-tag", "CuSO₄"); }
+  }
+  // A volumetric pipet with its bulb on top. y is the tip; full is how much of it still holds solution.
+  function pipet(pic, x, y, full) {
+    const g = group(pic, {transform: `translate(${x} ${y})`}), body = "M-2 0L-4 -34Q-13 -46 -13 -62T-4 -92V-152H4V-92Q13 -78 13 -62T4 -34L2 0Z";
+    path(g, body, "#f4fafd", {"fill-opacity": .5, ...detail});
+    if (full > 0) {
+      const id = "zsa-ws-clip-" + (clips += 1);
+      path(svg("clipPath", {id}, g), body, "white");
+      rect(g, -14, -130 * full, 28, 130 * full, 0, paint("stock"), {"clip-path": `url(#${id})`, ...wet});
+    }
+    path(g, body, paint("glass"), {stroke: "#e4f1f8", "stroke-width": 2.5});
+    path(g, "M-8 -146Q-19 -162 -17 -178Q-14 -196 0 -196T17 -178Q19 -162 8 -146Z", paint("rubber"), {stroke: "#4a0f0c", "stroke-width": 2.5});
+  }
+  function washBottle(pic, x, base, pouring) {
+    line(pic, `M${x} ${base - 128}V${base - 176}Q${x - 6} ${base - 214} ${x - 62} ${base - 218}Q${x - 78} ${base - 218} ${x - 82} ${base - 208}`, "#e4f1f8", 6);
+    path(pic, `M${x - 14} ${base - 124}H${x + 14}Q${x + 32} ${base - 108} ${x + 32} ${base - 88}V${base - 9}Q${x + 32} ${base} ${x + 23} ${base}H${x - 23}Q${x - 32} ${base} ${x - 32} ${base - 9}V${base - 88}Q${x - 32} ${base - 108} ${x - 14} ${base - 124}Z`, "#e6f1f7", {stroke: "#6d8494", "stroke-width": 2.5});
+    path(pic, `M${x - 28} ${base - 66}H${x + 28}V${base - 9}Q${x + 28} ${base - 4} ${x + 22} ${base - 4}H${x - 22}Q${x - 28} ${base - 4} ${x - 28} ${base - 9}Z`, "#a9d9f2", {"fill-opacity": .8, ...wet});
+    line(pic, `M${x - 20} ${base - 92}V${base - 18}`, "#ffffff", 5, {opacity: .8, ...detail});
+    rect(pic, x - 18, base - 138, 36, 16, 4, "#c0392f", {stroke: "#5c1512", "stroke-width": 2});
+    if (pouring) line(pic, `M${x - 82} ${base - 204}V${base - 60}`, "#a9d9f2", 4);
+  }
+  // The colorimeter: its display, and a sample tube standing in it once something has been measured.
+  function colorimeter(pic, s, shade) {
+    rect(pic, 612, 188, 58, 34, 6, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    if (shade !== null) {
+      rect(pic, 627, 140, 28, 62, 3, "#ffffff", {"fill-opacity": .8, ...detail});
+      rect(pic, 627, 154, 28, 48, 2, PURPLE, {"fill-opacity": shade.toFixed(2), ...wet});
+      rect(pic, 627, 140, 28, 62, 3, "none", {stroke: "#e4f1f8", "stroke-width": 3});
+    }
+    path(pic, "M484 210H676Q688 210 689 222L696 360Q696 374 682 374H478Q464 374 464 360L471 222Q472 210 484 210Z", paint("case"), {stroke: "#46596a", "stroke-width": 3});
+    rect(pic, 612, 204, 58, 9, 3, "#0f1821", detail);
+    rect(pic, 474, 226, 212, 56, 8, "#041512", {stroke: "#3b5160", "stroke-width": 3});
+    caption(pic, 580, 263, "zsa-ws-readout", s.display);
+    caption(pic, 480, 330, "zsa-ws-plate", t("Colorimeter"), "start");
+    oval(pic, 632, 322, 11, 11, "#1e8e5a", {stroke: "#0f4a2f", "stroke-width": 2});
+    oval(pic, 664, 322, 11, 11, "#33475a", {stroke: "#14212e", "stroke-width": 2});
+    line(pic, "M482 350H678M482 360H678", "#7b8d9a", 3, detail);
+  }
+  // A picture of the town's water tower on the wall.
+  function poster(pic) {
+    const g = group(pic, detail);
+    rect(g, 486, 14, 108, 114, 5, "#f4f8fa", {stroke: "#5b6c7b", "stroke-width": 3});
+    rect(g, 493, 21, 94, 100, 2, "#bfe2f5");
+    path(g, "M493 104Q520 92 545 102T587 98V121H493Z", "#6fae6a");
+    path(g, "M526 104L532 66M554 104L548 66M540 108V66M529 86H551", "none", {stroke: "#54697a", "stroke-width": 3});
+    path(g, "M516 46H564V58Q560 70 540 70T516 58Z", "#e9eff3", {stroke: "#54697a", "stroke-width": 2});
+    path(g, "M512 47L540 30L568 47Z", "#c0392f", {stroke: "#5c1512", "stroke-width": 2});
+  }
+
+  // On phones the task card holds the drawing and meter. Keep the same
   // container while the animation redraws it, even between task updates.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
+  const phone = matchMedia("screen and (max-width:600px)");
+  const small = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
   let sceneBox;
   function placeScene() {
     const task = $("task"), bench = $("bench");
@@ -339,15 +443,15 @@
     }
     const action = phone.matches && task.querySelector('[data-zsa-key="act"], .zsa-ws-current [data-zsa-key^="check-"]');
     if (action) action.parentElement.before(sceneBox);
-    else if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
+    else if (sceneBox.parentNode !== bench) bench.prepend(sceneBox);
   }
   function showStep() {
     const active = document.activeElement;
-    if (!phone.matches || !$("task").contains(sceneBox) || !$("task").contains(active)) return;
+    if (!$("task").contains(active)) return;
     const scene = sceneBox.getBoundingClientRect(), control = active.getBoundingClientRect();
     const top = Math.min(scene.top, control.top) - 8;
     let bottom = Math.max(scene.bottom, control.bottom) + 8;
-    const row = sceneBox.nextElementSibling.getBoundingClientRect();
+    const row = (active.closest(".zsa-ws-current") || $("task")).querySelector(".zsa-ws-row").getBoundingClientRect();
     if (row.bottom + 8 - top <= innerHeight) bottom = Math.max(bottom, row.bottom + 8);
     const feedback = $("task").querySelector(".zsa-ws-current .zsa-ws-feedback");
     if (feedback && feedback.getBoundingClientRect().bottom + 8 - top <= innerHeight) {
@@ -366,80 +470,63 @@
   function drawBench() {
     const bench = $("bench");
     bench.replaceChildren();
-    el("h2", {class: "zsa-ws-benchtitle"}, bench, t("Lab bench"));
     const s = scene();
     if (!sceneBox) sceneBox = el("div", {class: "zsa-ws-scenebox"}, bench);
     if (!sceneBox.isConnected) bench.append(sceneBox);
     const box = sceneBox;
     box.replaceChildren();
-    const pic = svg("svg", {viewBox: "0 40 1000 400", class: "zsa-ws-scene", role: "img", "aria-labelledby": "zsa-ws-scene-title"}, box);
+    const head = el("h2", {class: "zsa-ws-benchtitle"}, box, t("Lab bench") + " ");
+    el("span", {}, head, phaseName(phase()));
+    const pic = svg("svg", {viewBox: "0 0 700 430", class: "zsa-ws-scene", role: "img", "aria-labelledby": "zsa-ws-scene-title"}, box);
     svg("title", {id: "zsa-ws-scene-title"}, pic, sceneText(s));
-    const defs = svg("defs", {}, pic);
-    const lg = svg("linearGradient", {id: "zsa-ws-wall", x2: 0, y2: 1}, defs);
-    svg("stop", {offset: 0, "stop-color": "#eaf0f2"}, lg); svg("stop", {offset: 1, "stop-color": "#d6e2e7"}, lg);
-    svg("path", {d: "M0 40H1000V440H0Z", fill: "url(#zsa-ws-wall)"}, pic);
-    svg("path", {d: "M0 380H1000V405H0Z", fill: "#465c63"}, pic);
-    svg("path", {d: "M0 405H1000V440H0Z", fill: "#d5d9d2"}, pic);
+    materials(pic);
+    room(pic, 360, 700);
+    poster(pic);
+    rect(pic, 14, 118, 432, 11, 3, paint("board"), {stroke: "#3b2410", "stroke-width": 2});
+    path(pic, "M52 129H70L52 146ZM408 129H390L408 146Z", "#55351a", detail);
 
-    // Stock bottle and the first volumetric flask
-    const stock = svg("g", {}, pic);
-    svg("path", {d: "M40 250h44v14q16 8 16 24v84h-76v-84q0-16 16-24Z", fill: "#e0f2fe", stroke: "#64748b", "stroke-width": 2}, stock);
-    svg("path", {d: "M26 300h72v72h-72Z", fill: "#7dd3fc", opacity: 0.55}, stock);
-    svg("rect", {x: 30, y: 316, width: 64, height: 32, fill: "white", stroke: "#94a3b8"}, stock);
-    svg("text", {x: 62, y: 330, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, stock, "0.0100 M");
-    svg("text", {x: 62, y: 344, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, stock, "CuSO₄");
-    flask(pic, 160, 376, 26, s.stage === 0 ? 0 : s.stage < 2 ? 0.12 : 1, "#7dd3fc", s.stage < 2 ? 0.75 : 0.35);
-    svg("text", {x: 160, y: 228, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, pic, "100.0 mL");
-    if (s.stage >= 2) svg("text", {x: 160, y: 212, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, pic, "1.00 × 10⁻³ M");
-
-    // The four standards
-    const stds = svg("g", {}, pic);
-    model.STANDARDS.forEach((mL, i) => {
-      const x = 250 + i * 56;
-      flask(stds, x, 376, 18, s.standards ? 1 : 0, s.colored ? PURPLE : "#bae6fd", s.colored ? tint((i + 1) * 100) : 0.35);
-      svg("text", {x, y: 258, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, stds, String(i + 1) + ".00");
+    // What the step uses stands on the table. The rest waits on the shelf: first the stock solution and its flask, then
+    // the four standards with the colorimeter, then the four taps.
+    const TABLE = 376, SHELF = 118, BLUE = "#38b6ee";
+    const making = !stepDone("standards") && !(busy && busy.id === "standards"), testing = stepDone("calibrate");
+    const pour = busy && busy.id === "pipet";
+    const first = (x, base, k, tag) => flask(pic, x, base, k, s.stage === 0 ? 0 : s.stage < 2 ? .12 + (s.stage > 1 ? .7 * progress : 0) : 1, BLUE, s.stage < 2 ? .75 : .3, tag);
+    const standards = (x, step, base, k, tag) => model.STANDARDS.forEach((mL, i) =>
+      flask(pic, x + i * step, base, k, s.standards ? 1 : 0, s.colored ? PURPLE : BLUE, s.colored ? tint((i + 1) * 100) : .16, tag ? (i + 1) + ".00" : null));
+    const taps = (x, step, base, k, tag) => run.taps.forEach((tap, i) => {
+      const tested = s.tested.includes(tap.tap);
+      bottle(pic, x + i * step, base, k, tag ? tap.tap : null, tested ? PURPLE : BLUE, tested ? tint(tap.reading) : .16);
     });
-    svg("text", {x: 334, y: 242, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, stds, "× 10⁻⁵ M");
-
-    // Colorimeter with its display
-    const meter = svg("g", {}, pic);
-    svg("rect", {x: 470, y: 270, width: 200, height: 106, rx: 12, fill: "#334155", stroke: "#1e293b", "stroke-width": 2}, meter);
-    svg("rect", {x: 484, y: 284, width: 172, height: 40, rx: 4, fill: "#0b1d12"}, meter);
-    svg("text", {x: 646, y: 311, "text-anchor": "end", class: "zsa-ws-readout", "aria-hidden": "true"}, meter, s.display);
-    svg("rect", {x: 600, y: 336, width: 30, height: 30, rx: 3, fill: "#1e293b"}, meter);
-    const inside = s.tested.length || s.colored;
-    if (inside) svg("rect", {x: 606, y: 328, width: 18, height: 34, fill: PURPLE, opacity: 0.55, stroke: "#94a3b8"}, meter);
-    svg("text", {x: 540, y: 358, "text-anchor": "middle", class: "zsa-ws-tinylight", "aria-hidden": "true"}, meter, t("Colorimeter"));
-
+    const words = (x, y, text, anchor) => caption(pic, x, y, "zsa-ws-svglabel", text, anchor);
+    if (making) {
+      if (!pour) pipet(pic, 76, TABLE - 16, 0);
+      stockBottle(pic, 76, TABLE, 1, true);
+      taps(45, 46, SHELF, .5); standards(268, 48, SHELF, .42);
+      first(310, TABLE, 1, "100.0 mL");
+      if (pour) pipet(pic, 310, TABLE - 150, 1 - progress);
+      washBottle(pic, 416, TABLE, busy && busy.id === "fill");
+      words(10, 413, t("Stock"), "start"); words(340, 154, t("Standards")); words(114, 154, t("Tap water"));
+      if (s.stage >= 2) caption(pic, 310, 413, "zsa-ws-small-label", "1.00 × 10⁻³ M");
+    } else {
+      stockBottle(pic, 46, SHELF, .5); first(116, SHELF, .42);
+      words(14, 154, t("Stock"), "start");
+      if (testing) {
+        standards(248, 52, SHELF, .42); taps(48, 86, TABLE, 1, true);
+        words(330, 154, t("Standards")); words(177, 413, t("Tap water"));
+      } else {
+        standards(64, 110, TABLE, 1, true); taps(278, 46, SHELF, .5);
+        words(12, 413, t("Standards"), "start"); words(346, 154, t("Tap water"));
+        caption(pic, 446, 413, "zsa-ws-small-label", "× 10⁻⁵ M", "end");
+      }
+    }
     // Dilution flask (25.00 mL) when a sample has been diluted
     if (s.diluting) {
-      const x = tapOf(s.diluting);
-      const opacity = busy && busy.id === "dilute" ? 0.95 * (1 - progress) + tint(x.diluted) * progress : tint(x.diluted);
-      flask(pic, 712, 376, 16, busy && busy.id === "dilute" ? Math.max(0.2, progress) : 1, PURPLE, opacity);
-      svg("text", {x: 712, y: 262, "text-anchor": "middle", class: "zsa-ws-tiny", "aria-hidden": "true"}, pic, "25.00 mL");
+      const x = tapOf(s.diluting), now = busy && busy.id === "dilute";
+      flask(pic, 402, TABLE, .8, now ? Math.max(.2, progress) : 1, PURPLE, now ? .95 * (1 - progress) + tint(x.diluted) * progress : tint(x.diluted), s.diluting);
+      caption(pic, 402, 413, "zsa-ws-small-label", "25.00 mL");
     }
-
-    // Tap water samples
-    const taps = svg("g", {}, pic);
-    run.taps.forEach((x, i) => {
-      const tested = s.tested.includes(x.tap);
-      bottle(taps, 790 + i * 56, x.tap, tested ? PURPLE : "#e0f2fe", tested ? tint(x.reading) : 0.6);
-    });
-
-    // Labels
-    const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-ws-svglabel", "aria-hidden": "true"}, pic, text);
-    const stockLabel = label(12, t("Stock"), "start");
-    const stdLabel = label(334, t("Standards"));
-    label(992, t("Tap water"), "end");
-    // Long translations and wide fonts can make the stock label run into the standards label: squeeze it to fit.
-    try {
-      const a = stockLabel.getBBox(), b = stdLabel.getBBox();
-      const room = b.x - 16 - a.x;
-      if (room > 0 && a.width > room) {
-        stockLabel.setAttribute("textLength", String(Math.floor(room)));
-        stockLabel.setAttribute("lengthAdjust", "spacingAndGlyphs");
-      }
-    } catch (e) { /* not rendered yet */ }
+    const seen = st.steps.slice(0, st.done).filter(k => k.reading).pop(), sample = seen && tapOf(seen.tap);
+    colorimeter(pic, s, seen ? tint(seen.reading === "tap" ? sample.reading : sample.diluted) : s.colored ? tint(model.TOP) : null);
 
     // The last reading, in words for everyone (the drawing's display is hidden from screen readers).
     const meterBox = el("div", {class: "zsa-ws-meter"}, box);
@@ -449,9 +536,10 @@
     const display = el("p", {class: "zsa-ws-display", id: "zsa-ws-display"}, meterBox);
     el("span", {"data-zsa-key": "reading"}, display, last ? last.value : "--");
     el("p", {class: "zsa-ws-small zsa-ws-meternote"}, meterBox, last ? t("Every reading goes into the Data table.") : t("No readings yet."));
+    const tables = el("div", {class: "zsa-ws-tables"}, bench);
     // Calibration table
     if (stepDone("calibrate")) {
-      const wrap = el("div", {class: "zsa-ws-tablewrap", tabindex: "0", role: "region", "aria-label": t("Calibration")}, bench);
+      const wrap = el("div", {class: "zsa-ws-tablewrap", tabindex: "0", role: "region", "aria-label": t("Calibration")}, tables);
       const table = el("table", {class: "zsa-ws-table"}, wrap);
       el("caption", {}, table, t("Calibration"));
       const hr = el("tr", {}, el("thead", {}, table));
@@ -465,7 +553,7 @@
       });
     }
     // Data table
-    const wrap = el("div", {class: "zsa-ws-tablewrap", tabindex: "0", role: "region", "aria-label": t("Data")}, bench);
+    const wrap = el("div", {class: "zsa-ws-tablewrap", tabindex: "0", role: "region", "aria-label": t("Data")}, tables);
     const table = el("table", {class: "zsa-ws-table"}, wrap);
     el("caption", {}, table, t("Data"));
     const hr = el("tr", {}, el("thead", {}, table));
@@ -636,21 +724,21 @@
   function drawSteps() {
     const task = $("task");
     task.replaceChildren();
-    layoutOrder();
     const n = phase();
     el("p", {class: "zsa-ws-eyebrow"}, task, t("Part {n} of 4", {n}));
     el("h2", {id: "zsa-ws-task-title", tabindex: "-1"}, task, phaseName(n));
-    intro(task, n);
     // The checks already answered in this part stay in view, locked, with their feedback.
-    st.steps.slice(0, st.done).forEach(s => { if (s.check && s.phase === n) drawCheck(task, s); });
-    if (finished()) { report(task); return; }
+    const before = () => { intro(task, n); st.steps.slice(0, st.done).forEach(s => { if (s.check && s.phase === n) drawCheck(task, s); }); };
+    if (finished()) { before(); report(task); return; }
     const a = busy || current();
-    if (a.check) { const wrap = el("div", {class: "zsa-ws-current"}, task); drawCheck(wrap, a); return; }
+    if (a.check) { before(); const wrap = el("div", {class: "zsa-ws-current"}, task); drawCheck(wrap, a); return; }
+    // An action comes first, right by the drawing. The reading that goes with it follows.
     el("p", {class: "zsa-ws-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
-    el("p", {class: "zsa-ws-small"}, task, actionNote(a));
     const row = el("div", {class: "zsa-ws-row"}, task);
     const b = button(busy ? t("Working. Please wait.") : actionLabel(a), a.icon, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
     if (busy) b.classList.add("zsa-ws-busy");
+    el("p", {class: "zsa-ws-small"}, task, actionNote(a));
+    before();
   }
   function drawCheck(parent, s) {
     if (s.id === "verdict") return verdictSet(parent);
@@ -702,7 +790,7 @@
     const more = el("div", {class: "zsa-ws-row"}, done);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
       startNew();
-      (phone.matches ? $("task") : $("bench")).scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
+      (phone.matches ? $("task") : sceneBox).scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
     });
   }
   function dataRows() {
@@ -722,9 +810,7 @@
   }
 
   // ---- Whole page ----
-  // On a phone, the parts with checks put the task above the bench.
-  function layoutOrder() { root.querySelector(".zsa-ws-layout").classList.toggle("zsa-ws-layout--task-first", phase() === 1 || phase() === 4); }
-  function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(); drawTask(); }
+  function render() { drawBar(); drawTrack(); drawBench(); drawTask(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);
