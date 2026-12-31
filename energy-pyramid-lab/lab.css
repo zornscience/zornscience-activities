@@ -42,6 +42,8 @@ body:has(.zsa-ep) {background:#eef2f5;}
 .zsa-ep-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--ep-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-ep-trackdone .zsa-ep-icon {width:14px; height:14px; flex-basis:14px;}
 @media (max-width:860px) and (min-width:601px) { .zsa-ep-trackstep {font-size:14px; padding:6px 7px; gap:6px;} .zsa-ep-tracknum {flex-basis:24px; height:24px;} }
+.zsa-ep .zsa-ep-trackstep {height:100%; font-size:15px; line-height:1.25;}
+@media (max-width:860px) { .zsa-ep .zsa-ep-trackstep {font-size:14px;} }
 /* On phones the parts take one row: the current part shows its name, the others their number. */
 @media (max-width:600px) {
   .zsa-ep-track {display:flex; gap:5px;}

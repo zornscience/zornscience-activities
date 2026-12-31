@@ -232,7 +232,7 @@ body:has(.zsa-oe) {background:#eef2f7;}
   .zsa-oe-scene .zsa-oe-figure {grid-template-columns:auto auto; justify-content:center;}
   .zsa-oe-scene .zsa-oe-figure svg {width:auto; height:43vh;}
   .zsa-oe-scene .zsa-oe-svgsmall {font-size:21px;}
-  .zsa-oe-scene .zsa-oe-svglabel {font-size:20px;}
+  .zsa-oe-scene .zsa-oe-svglabel {font-size:19px;}
   .zsa-oe .zsa-oe-readout {padding:4px 12px 6px; font-size:15px; line-height:1.3;}
   .zsa-oe-bench > .zsa-oe-predict {margin:4px 0; padding:0 8px 4px;}
   .zsa-oe-predict legend {font-size:15px; line-height:1.2;}
