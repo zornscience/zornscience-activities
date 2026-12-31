@@ -10,7 +10,7 @@
   /* Reading what a student typed */
   // Accepts 1.5, -2, −2, 1.2e-3, 1.2 × 10^-3 and 1.2 × 10⁻³.
   function tidy(raw) {
-    var text = String(raw === undefined || raw === null ? "" : raw).replace(/[\u00a0\u202f]/g, " ").trim().replace(/[−–‒]/g, "-");
+    var text = String(raw === undefined || raw === null ? "" : raw).replace(/[\u00a0\u202f]/g, " ").trim().replace(/[\u2212\u2013\u2012]/g, "-");
     return text.replace(/\s*[×x*]\s*10\s*(?:\^\s*([+-]?\d+)|([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))$/, function (m, plain, raised) {
       if (plain) return "e" + plain;
       return "e" + raised.split("").map(function (c) { return c === "⁺" ? "" : Object.keys(UP).filter(function (k) { return UP[k] === c; })[0]; }).join("");
