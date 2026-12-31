@@ -21,6 +21,8 @@
     "Share a clean link to the tool. Your plan is not included.": "Comparte un enlace limpio a la herramienta. Tu plan no se incluye.",
     "Share link": "Enlace para compartir",
     "Copy link": "Copiar enlace",
+    "Link copied.": "Enlace copiado.",
+    "Link selected. Copy it with Ctrl+C or Command+C.": "Enlace seleccionado. Cópialo con Ctrl+C o Comando+C.",
     "Email": "Correo electrónico",
     "Pick your class, the units on your test, and the test date.": "Elige tu clase, las unidades de tu examen y la fecha.",
     "Set how much time you really have each day. A small plan you do beats a big one you skip.": "Indica cuánto tiempo tienes de verdad cada día. Un plan pequeño que cumples es mejor que uno grande que no haces.",
