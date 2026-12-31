@@ -45,7 +45,7 @@ test("each lab opens from its button and its ?lab= link, and keeps what was type
 });
 test("Find my ± fills in a tool, blocks tools that cannot take the reading, reaches the challenge and hints at matching places", async ({page}) => {
   await page.goto(PATH);
-  const open = page.getByRole("button", {name: "Find my ±: Volume"}), dialog = page.locator(id("tools"));
+  const open = page.getByRole("button", {name: /^Find my ±\s+Volume$/}), dialog = page.locator(id("tools"));
   await open.click();
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("button", {name: /^10 mL cylinder/})).toHaveAttribute("aria-disabled", "true");
@@ -118,6 +118,8 @@ test("build your own: letters, keys, units, errors in words, and nothing typed r
   await expect(formula).toHaveValue("A²");
   // 12.0² = 144, 2(12.0)(0.1) = 2.4
   await answer(page, "144 ± 2 cm²");
+  // 0.1/12.0 = 0.8333%, counted twice = 1.667%
+  await expect(page.locator(id("steplist"))).toContainText("2 times 0.83% ≈ 1.7%");
   await expect(page.locator(id("steplist"))).toContainText("counts twice");
   await expect(page.locator(id("B-note"))).toContainText("Not in your formula yet.");
   await page.locator(id("add")).click();
@@ -230,7 +232,8 @@ for (const width of [320, 360, 390, 768, 1366]) for (const lang of ["en", "es"])
     expect(small, state + ": small targets").toEqual([]);
     const cut = await page.locator("main").evaluate(main => Array.from(main.querySelectorAll("button,label,h2,h3,.zsa-unc-answer,.zsa-unc-work,.zsa-unc-card")).filter(n => n.getClientRects().length && !n.closest(".zsa-unc-labs") && n.getBoundingClientRect().right > innerWidth + 1).map(n => n.textContent.slice(0, 40)));
     expect(cut, state + ": past the edge").toEqual([]);
-    const found = await page.evaluate(async () => (await axe.run(document, {runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]}})).violations.map(v => v.id + ": " + v.nodes.map(n => n.target.join(" ")).join(", ")));
+    // The phone answer bar floats over whatever is under it while scrolling, so sizes are measured with the bar at rest above the answer.
+    const found = await page.evaluate(async () => { if (!document.querySelector("dialog[open]")) document.getElementById("zsa-unc-stage").scrollIntoView(); return (await axe.run(document, {runOnly: {type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]}})).violations.map(v => v.id + ": " + v.nodes.map(n => n.target.join(" ")).join(", ")); });
     expect(found, state).toEqual([]);
   };
   for (const lab of ["density", "yield", "gravity", "heat", "own"]) { await page.locator(id("lab-" + lab)).click(); await check(lab); }

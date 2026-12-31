@@ -265,7 +265,10 @@
     view.strip = el("div", "zsa-unc-strip");
     view.note = el("p", "zsa-unc-cardnote");
     view.note.id = id + "-note";
+    // The name is hidden text, not an aria-label, because the tool's picture has numbers on it.
     view.find = button("zsa-unc-find", t("Find my " + PM), function () { openTools(v); });
+    view.findname = el("span", "zsa-sr-only");
+    view.find.append(view.findname);
     view.art = el("span", "zsa-unc-findart");
     view.find.prepend(view.art);
     [value, u].forEach(function (n) { n.setAttribute("aria-describedby", view.note.id); });
@@ -276,7 +279,7 @@
       if (view.remove) view.remove.setAttribute("aria-label", t("Remove {name}", {name: n}));
       unit.setAttribute("aria-label", t("Unit of {name}", {name: n}));
       mode.setAttribute("aria-label", t("Give the " + PM + " of {name} in", {name: n}));
-      view.find.setAttribute("aria-label", t("Find my " + PM) + ": " + n);
+      view.findname.textContent = " " + n;
     }
     label();
     views[v.id] = view;
@@ -305,7 +308,7 @@
     function key(show, insert, name) {
       var b = button("zsa-unc-key", undefined, function () { insertText(insert); });
       if (typeof show === "string") b.textContent = show; else b.append(show);
-      if (name) b.setAttribute("aria-label", name);
+      if (name) b.setAttribute("aria-label", typeof show === "string" && /^x/.test(show) ? show + " " + name : name); // letters that show are in the name
       box.append(b);
       return b;
     }
@@ -435,7 +438,7 @@
     var w = Math.max(200, view.strip.clientWidth || 300), h = 46, mid = w / 2; // measured once it shows, since a hidden box has no width
     var pct = r.u / Math.abs(r.value) * 100, reach = mid - 24, half = Math.min(reach, pct / scale * reach), handle = view.handle, held = handle && document.activeElement === handle;
     if (!view.svg) {
-      view.svg = S.svg("svg", {"class": "zsa-unc-stripart", height: h});
+      view.svg = S.svg("svg", {"class": "zsa-unc-stripart", role: "presentation", height: h});
       view.scale = S.svg("path", {"class": "zsa-unc-striptick"});
       view.blur = S.svg("rect", {y: 9, height: 22, rx: 11, "class": "zsa-unc-blur"});
       view.line = S.svg("path", {"class": "zsa-unc-stripline"});
@@ -740,7 +743,8 @@
     else sum = "\u221a(" + sizes.map(function (s) { return /10/.test(s) && /\u00d7/.test(s) ? "(" + s + ")\u00b2" : s + "\u00b2"; }).join(" + ") + ") = " + total;
     three.append(el("p", "zsa-unc-work", sum));
     var quick = M.shortcut(tree);
-    if (quick && res.terms.length > 1) three.append(shortcutBox(quick, res, small, total, big));
+    // One reading needs no shortcut, unless a power makes its percent count more than once.
+    if (quick && (res.terms.length > 1 || quick.kind !== "plain" && res.terms.some(function (x) { return Math.abs(Math.abs(quick.powers[x.id]) - 1) > 1e-9; }))) three.append(shortcutBox(quick, res, small, total, big));
 
     var four = step(t("Round for your report"));
     four.append(el("p", "", r.digits === 2 ? t("A " + PM + " that starts with 1 keeps 2 digits: {from} becomes {to}.", {from: total, to: roundedU()}) : t("Keep 1 digit in the " + PM + ": {from} becomes {to}.", {from: total, to: roundedU()})));
@@ -756,7 +760,7 @@
       var p = Math.abs(quick.powers[x.id]), text = M.percentText(x.percent) + "%";
       return Math.abs(p - 1) < 1e-9 ? text : t("{n} times", {n: p === 0.5 ? "\u00bd" : String(Number(p.toPrecision(3)))}) + " " + text;
     });
-    var joined = state.rule === "add" ? parts.join(" + ") : "\u221a(" + parts.map(function (p) { return "(" + p + ")\u00b2"; }).join(" + ") + ")";
+    var joined = state.rule === "add" || parts.length === 1 ? parts.join(" + ") : "\u221a(" + parts.map(function (p) { return "(" + p + ")\u00b2"; }).join(" + ") + ")";
     add(box, el("p", "", t("Shortcut: with only \u00d7, \u00f7 and powers, combine the percents.")), el("p", "zsa-unc-work", joined + " \u2248 " + M.percentText(res.percent) + "%"),
       el("p", "", t("{percent} of {value} is about {total}.", {percent: M.percentText(res.percent) + "%", value: big(Math.abs(res.value)), total: total})));
     var powers = res.terms.map(function (x) { return Math.abs(quick.powers[x.id]); }).filter(function (n) { return Math.abs(n - 1) > 1e-9; });
