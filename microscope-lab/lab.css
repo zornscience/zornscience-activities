@@ -97,13 +97,13 @@ body:has(.zsa-vm) {background:#eef2f5;}
 @media (prefers-reduced-motion:reduce) { .zsa-vm .zsa-vm-view--fresh, .zsa-vm .zsa-vm-packets {animation:none;} }
 @media (forced-colors:active) {
   .zsa-vm-scene {forced-color-adjust:none; background:Canvas;}
-  .zsa-vm-scene :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-vm-scene :where(path,rect,ellipse):where(:not(.zsa-vm-view *, pattern *)) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
   .zsa-vm-scene [fill="none"] {fill:none;}
   .zsa-vm-scene [fill="url(#zsa-vm-glass)"] {fill:none;}
   .zsa-vm-scene .zsa-vm-liquid {fill:GrayText; stroke:none;}
   .zsa-vm-scene .zsa-vm-solid {fill:CanvasText;}
-  .zsa-vm-scene .zsa-vm-view {forced-color-adjust:none;}
-  .zsa-vm-scene circle {stroke:CanvasText;}
+  /* What the lens shows keeps its colors, like a photo. */
+  .zsa-vm-scene circle:where(:not(.zsa-vm-view *)) {stroke:CanvasText;}
   .zsa-vm-scene .zsa-vm-svgdark {fill:#0f2540;}
   .zsa-vm-scene .zsa-vm-detail {display:none;}
   .zsa-vm-scene text {fill:CanvasText;}
