@@ -42,7 +42,10 @@ test("site JavaScript parses and follows the house rules", function () {
   // The Test Study Planner keeps the student's plan in this browser, on this device, because a plan has to be there
   // tomorrow. One small file does it and nothing else in the activity may touch storage
   // (tests/unit/test-study-planner.test.js checks what it keeps and that it erases it).
-  var storageAllowed = [path.join("test-study-planner", "store.js")];
+  // The Lab Report Builder keeps an unfinished report in this browser, on this device, so a reload does not lose an
+  // hour of writing. One small file does it and nothing else in the activity may touch storage
+  // (tests/unit/lab-report-builder.test.js checks what it keeps, where, and that it erases it).
+  var storageAllowed = [path.join("test-study-planner", "store.js"), path.join("lab-report-builder", "keep.js")];
   siteJs.forEach(function (f) {
     var src = read(f);
     new vm.Script(src, {filename: f}); // syntax check
@@ -97,12 +100,17 @@ test("pages have one CSP, no inline scripts or styles, and only the expected out
   // Its published costs cite each college's own cost of attendance page (https on the college's .edu site; the student
   // opens it from the source note, nothing is fetched).
   var priceData = path.join("sticker-price-vs-your-price", "model.js");
+  // The Lab Report Builder writes a Word file in the page. Inside that file, the XML names its parts by these standard
+  // identifiers; they are not links and nothing is fetched from them.
+  var wordFile = path.join("lab-report-builder", "doc.js");
+  var wordNames = /^http:\/\/(schemas\.openxmlformats\.org\/[\w\-\/]*|purl\.org\/dc\/elements\/1\.1\/)$/;
   pages.concat(siteJs).forEach(function (f) {
     (read(f).match(/https?:\/\/[^\s"'<>);]+/g) || []).forEach(function (url) {
       if (shareFiles.has(f) && shareLinks.has(url)) return;
       if (f === schoolData && schoolLink.test(url)) return;
       if (f === priceFile && priceLinks.has(url)) return;
       if (f === priceData && /^https:\/\/([a-z0-9-]+\.)+edu\/[^\s"'<>]*$/i.test(url)) return;
+      if (f === wordFile && wordNames.test(url)) return;
       assert.match(url, allowed, f + " links to " + url);
     });
   });
