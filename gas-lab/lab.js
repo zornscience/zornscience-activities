@@ -435,8 +435,8 @@
     block(x0 + 1, top - k, S - 2, k, k * 0.15, shade(0, top - k, 0, top, ["#f2f7f9", "#a9bac5", "#5f707d"]), "#22333f");
     c.fillStyle = "#1b2831"; c.fillRect(x0 + 1, top - k * 0.72, S - 2, k * 0.14); c.fillRect(x0 + 1, top - k * 0.4, S - 2, k * 0.14);
     if (state.hold === "P") block(mid - S * 0.2, top - k * 1.75, S * 0.4, k * 0.78, k * 0.15, shade(mid - S * 0.2, 0, mid + S * 0.2, 0, ["#8a5a12", "#f6cf6b", "#d39a2c", "#7a4d0c"]), "#4a2f07");
-    if (state.hold === "V") [x0 - wall - k * 0.9, x0 + S - k * 0.5].forEach(function (x) {
-      block(x, top - k * 0.86, wall + k * 1.4, k * 0.72, k * 0.3, shade(0, top - k * 0.86, 0, top, ["#ff9a86", "#d8412f", "#8f1f14"]), "#4d0f09");
+    if (state.hold === "V") [x0 - wall - k * 0.3, x0 + S - k * 0.5].forEach(function (x) {
+      block(x, top - k * 0.86, wall + k * 0.8, k * 0.72, k * 0.3, shade(0, top - k * 0.86, 0, top, ["#ff9a86", "#d8412f", "#8f1f14"]), "#4d0f09");
     });
   }
   var jitter = 0;
