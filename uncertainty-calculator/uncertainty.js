@@ -688,7 +688,7 @@
     if (!goal || !res) return;
     if (state.weak === null && current.report) state.weak = res.terms.filter(function (x) { return x.most; })[0].id;
     var ok = !!(res && res.safe && res.total > 0 && res.percent !== null && res.percent < goal);
-    if (ok && !state.goalDone) { state.goalDone = true; }
+    state.goalDone = ok;
     box.classList.toggle("zsa-unc-goal--done", state.goalDone);
     add(box, el("span", "zsa-unc-star", state.goalDone ? "\u2605" : "\u2606"));
     box.querySelector("span").setAttribute("aria-hidden", "true");
