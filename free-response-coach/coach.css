@@ -328,6 +328,8 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 
 @media (max-width:699px) {
   .zsa-frc-steps {grid-template-columns:minmax(0,1fr);}
+  .zsa-frc-home > .zsa-frc-switch {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); justify-self:stretch;}
+  .zsa-frc-home > .zsa-frc-switch .zsa-frc-tab {justify-content:center; padding:8px 6px; font-size:15px; line-height:1.25; text-align:center;}
   .zsa-frc-stage {padding:16px 14px 18px; border-radius:20px;}
   .zsa-frc-paper {min-height:0;}
   .zsa-frc .zsa-frc-end .zsa-frc-big, .zsa-frc-yours .zsa-frc-big {width:100%;}
