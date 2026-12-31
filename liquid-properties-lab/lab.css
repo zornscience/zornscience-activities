@@ -37,7 +37,7 @@ body:has(.zsa-lq) {background:#eef2f5;}
 /* Progress track: five parts, each a button (the parts can be opened in any order) */
 .zsa-lq-tracknav {margin:0 0 14px;}
 .zsa-lq-track {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:0;}
-.zsa-lq-trackstep {position:relative; width:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
+.zsa-lq-trackstep {position:relative; width:100%; height:100%; min-height:52px; font:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 10px;
   border:2px solid var(--lq-line); border-radius:12px; background:white; color:var(--lq-ink); font-size:15px; line-height:1.2;}
 .zsa-lq-trackstep:hover {border-color:#7d93ad;}
 .zsa-lq-trackstep:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}

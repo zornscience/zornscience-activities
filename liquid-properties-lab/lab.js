@@ -344,7 +344,6 @@
     oval(pic, cx, face, rx, ry, paint("copper"), {stroke: "#5f2c10", "stroke-width": 2.5});
     oval(pic, cx, face, rx - 13, ry - 4, "none", {stroke: "#93491d", "stroke-width": 2.5});
     oval(pic, cx, face + 1, rx - 15, ry - 5, "none", {stroke: "#ffd9b8", "stroke-width": 1.5, opacity: .7, ...detail});
-    line(pic, `M${cx - 96} ${face + 6}q30 -22 64 -12M${cx + 96} ${face + 6}q-30 -22 -64 -12M${cx - 26} ${face + 15}h52`, "#93491d", 3.5, detail);
     // The liquid: a dome whose height depends on the liquid's cohesion and the share of drops added.
     const h = {water: 104, ipa: 44, acetone: 32, oil: 17}[id] * p.height;
     if (p.count > 0) {
@@ -467,7 +466,7 @@
       path(g, `M${left} ${full}H${right}V${water}H${left}Z`, paint("oil"), {class: "zsa-lq-oil"});
       line(g, `M${left} ${water}Q320 ${water + 8} ${right} ${water}`, "#8a5a0c", 4);
     } else if (share !== null && two) {
-      for (let i = 0; i < 16; i++) oval(g, left + 12 + (i * 23) % 66, full + 14 + (i * 47) % 150, 6 + i % 4 * 1.5, 6 + i % 4 * 1.5, "#fbe9b0", {stroke: "#8a5a0c", "stroke-width": 2, class: "zsa-lq-oil"});
+      for (let i = 0; i < 16; i++) oval(g, left + 13 + (i * .618 % 1) * 62, full + 15 + i * 10.5, 5 + i * 7 % 5, 5 + i * 7 % 5, "#fbe9b0", {stroke: "#8a5a0c", "stroke-width": 2, class: "zsa-lq-oil"});
     }
     line(g, `M${left} ${full}Q320 ${full + 8} ${right} ${full}`, "#ffffff", 3.5);
     path(g, `M${left} ${top}V${bottom - 44}a44 44 0 0 0 88 0V${top}`, paint("glass"), {stroke: "#e4f1f8", "stroke-width": 4.5});
