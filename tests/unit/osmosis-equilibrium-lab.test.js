@@ -199,7 +199,7 @@ test("osmosis equilibrium: house rules", () => {
   const html = read("osmosis-equilibrium-lab/index.html");
   assert.doesNotMatch(html, /\sstyle="|<script>|\son[a-z]+="/);
   const version = html.match(/name="zsa-version" content="([\d.]+)"/)[1];
-  assert.equal(version, "1.0.2");
+  assert.equal(version, "1.1.0");
   for (const v of html.matchAll(/\?v=([\d.]+)/g)) assert.equal(v[1], version);
   assert.match(read("osmosis-equilibrium-lab/README.md"), new RegExp("Version: " + version.replace(/\./g, "\\.")));
   assert.match(read("index.html"), /<a href="osmosis-equilibrium-lab\/">Osmosis at Equilibrium Lab<\/a>/);

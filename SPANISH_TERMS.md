@@ -5118,7 +5118,7 @@ Mexican Spanish, tú. All strings are in photo-measurer/data.js; the header and 
 | zoom in / zoom out | acercar / alejar | Matches the other labs | |
 | screenshot | captura de pantalla | Standard device wording | |
 
-## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
+## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
 
