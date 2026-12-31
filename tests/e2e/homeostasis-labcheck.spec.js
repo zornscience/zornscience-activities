@@ -111,7 +111,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Homeostasis Feedback Loop Lab");
     expect(d.activity.id).toBe(54);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({insulin: 1, glucagon: 1, cold: 1, sugarOff: 0, tempOff: 1});
     expect(d.show).toBe(0);
     await finish(page);

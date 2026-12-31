@@ -1,6 +1,8 @@
 # Homeostasis Feedback Loop Lab
 
-Version: 1.0.1
+Version: 1.1.0
+
+Version 1.1.0: the lab opens on a large body scan beside its graph. The scan shows what changed (the meal, the minutes of exercise or the room), the organ that senses it (crossed out when the sensor is off) and the response: the signal to the blood, shivering or sweating. A new line is drawn across the graph once after each trial (not with reduced motion). The feedback loop in words is under the drawing. On phones the drawing sits right by the trial; from 601 px it stays beside the task; from 980 px the loop and the results table sit under it. The key terms are under the task card and the run bar is below the lab. The numbers, questions, data and words did not change.
 
 On phones the graph sits beside the active trial or its result. Tab from the result goes to the next prediction. The feedback loop and results table follow the task.
 
