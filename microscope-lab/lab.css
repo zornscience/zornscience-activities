@@ -243,3 +243,4 @@ body:has(.zsa-vm) {background:#eef2f5;}
   .zsa-vm-taskcard .zsa-vm-focus:has(input:disabled) {display:none;}
   .zsa-vm-taskcard .zsa-vm-observe p {line-height:1.36;}
 }
+@media (max-width:860px) and (min-width:601px) { .zsa-vm .zsa-vm-predbtn {padding:8px 6px; gap:5px;} }
