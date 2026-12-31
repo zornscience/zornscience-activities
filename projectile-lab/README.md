@@ -1,5 +1,7 @@
 # Projectile Motion Vector Lab
-Version: 1.2.3
+Version: 1.3.0
+
+Version 1.3.0 redraws the flight. The drawing is now the first thing on the page at every size, large, with the Launch button and the live readings in the same dark station: a cannon with a bronze-banded barrel, spoked wheels and a wooden trail on a layered cliff, a field with distance lines, hills and sky, smoke at the muzzle, a shadow under the ball and dust where it lands. The hills, clouds and smoke are scenery and not to scale; the flight, the arrows and the distances are drawn to scale as before. The settings follow the flight on phones and sit on its right from 980 px. The physics, numbers, settings, wording, questions and completion codes are unchanged.
 
 Version 1.2.3 writes the sine as sen in the Spanish model equations, as Mexican textbooks do. English is unchanged.
 
