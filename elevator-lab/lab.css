@@ -56,6 +56,9 @@ body:has(.zsa-ev) {background:#eef2f5;}
 .zsa-ev-controls > .zsa-ev-row {margin:10px 0 0;}
 .zsa-ev-controls > .zsa-ev-row .zsa-btn {flex:1 1 200px;}
 
+.zsa-ev-pins > .zsa-ev-row {margin:0;}
+.zsa-ev-pins .zsa-ev-table caption {padding-top:0;}
+
 /* The drawing */
 .zsa-ev-displaytext {font:700 35px ui-monospace,monospace; fill:#96fdd7;}
 .zsa-ev-svglabel {font-size:38px; font-weight:700; font-style:italic; fill:white;}

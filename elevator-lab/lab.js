@@ -153,7 +153,7 @@
       input.checked = prediction === value;
       if (shown) input.disabled = true;
       input.addEventListener("change", () => { prediction = value; note = null; const n = $("note"); if (n) n.textContent = ""; });
-      el("span", {}, lab, t(PREDICT[value], {n: REST}));
+      el("span", {}, lab, t(PREDICT[value], {n: REST.replace(" ", "\u00a0")}));
     });
     const row = el("div", {class: "zsa-ev-row"}, parent);
     button(t("Ride the elevator"), "ride", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "ride"}, row, rideNow);
@@ -291,7 +291,7 @@
     for (const x of [108, 482]) rect(pic, x, -10, 10, 500, 0, paint("steel"), {class: "zsa-ev-rail"});
     line(pic, "M291 -4V30M309 -4V30", "#a9bccb", 5);
   }
-  function car(pic, r) {
+  function car(pic, dir) {
     const g = group(pic, {class: "zsa-ev-car"});
     rect(g, 262, 10, 76, 20, 5, paint("steel"));
     rect(g, 128, 22, 344, 448, 12, paint("frame"), {stroke: "#101e32", "stroke-width": 2});
@@ -309,7 +309,7 @@
     // The direction sign over the rider
     rect(g, 256, 50, 88, 24, 6, "#0a1522", {stroke: "#5d6f7e", "stroke-width": 2, class: "zsa-ev-sign"});
     for (const up of [true, false]) {
-      const on = r && (r.dir === "up") === up, x = up ? 281 : 319;
+      const on = !!dir && (dir === "up") === up, x = up ? 281 : 319;
       path(g, up ? `M${x} 55L${x + 11} 69H${x - 11}Z` : `M${x} 69L${x + 11} 55H${x - 11}Z`, on ? "#ffc53d" : "#33475a", {class: on ? "zsa-ev-solid" : "zsa-ev-detail"});
     }
   }
@@ -328,7 +328,7 @@
     svg("title", {id: "zsa-ev-scene-title"}, pic, sceneText());
     materials(pic);
     shaft(pic, r);
-    car(pic, r || chosen());
+    car(pic, pick.dir);
     bathroomScale(pic, model.force(r ? r.reading : model.REST));
     rider(pic);
     if (!r) return;
@@ -362,8 +362,8 @@
       svg("tspan", {dy: 6, class: "zsa-ev-fbdsub"}, txt, sub);
       svg("tspan", {dy: -6}, txt, " " + model.force(n));
     };
-    label(84, 80 - model.forceLength(r.normal) * size / 2 + 7, "N", r.normal);
-    label(84, 120 + model.forceLength(r.weight) * size / 2 + 7, "g", r.weight);
+    label(92, 80 - model.forceLength(r.normal) * size / 2 + 7, "N", r.normal);
+    label(92, 120 + model.forceLength(r.weight) * size / 2 + 7, "g", r.weight);
   }
   function drawCards(parent) {
     const r = shown.ride;
