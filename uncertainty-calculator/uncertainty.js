@@ -429,9 +429,10 @@
   }
   // The reading as a dark line in a blur as wide as its ±. The round handle is a slider for the ±.
   function drawStrip(view, r, scale) {
-    var usable = !r.error && r.value !== 0, w = Math.max(200, view.strip.clientWidth || 300), h = 46, mid = w / 2;
+    var usable = !r.error && r.value !== 0;
     view.strip.hidden = !usable;
     if (!usable) return;
+    var w = Math.max(200, view.strip.clientWidth || 300), h = 46, mid = w / 2; // measured once it shows, since a hidden box has no width
     var pct = r.u / Math.abs(r.value) * 100, reach = mid - 24, half = Math.min(reach, pct / scale * reach), handle = view.handle, held = handle && document.activeElement === handle;
     if (!view.svg) {
       view.svg = S.svg("svg", {"class": "zsa-unc-stripart", height: h});
@@ -641,7 +642,8 @@
   function wholeShares(shares) {
     var out = shares.map(Math.floor), left = 100 - out.reduce(function (a, b) { return a + b; }, 0);
     shares.map(function (s, i) { return [s - Math.floor(s), i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, left).forEach(function (x) { out[x[1]] += 1; });
-    return out;
+    // Readings that matter equally show the same number, even if the list then adds to 99.
+    return shares.some(function (s, i) { return shares.some(function (o, j) { return Math.abs(s - o) < 1e-6 && out[i] !== out[j]; }); }) ? shares.map(Math.round) : out;
   }
   function drawShare() {
     var box = clear($("share")), note = $("share-note"), res = current.result;
@@ -661,7 +663,8 @@
     });
     add(box, bar, list);
     if (terms.length < 2) return;
-    if (terms.length > 1 && Math.abs(terms[0].share - terms[1].share) < 0.5) note.textContent = t("{a} and {b} matter most, equally.", {a: varName(byId(terms[0].id)), b: varName(byId(terms[1].id))});
+    if (terms.length > 2 && terms[0].share - terms[2].share < 0.5) note.textContent = t("Several readings matter most, equally.");
+    else if (terms[0].share - terms[1].share < 0.5) note.textContent = t("{a} and {b} matter most, equally.", {a: varName(byId(terms[0].id)), b: varName(byId(terms[1].id))});
     else note.textContent = terms[0].share >= 60 ? t("{name} matters most. Improve that one first.", {name: varName(byId(terms[0].id))}) : t("{name} matters most, but not by much.", {name: varName(byId(terms[0].id))});
   }
   var RULE_NOTE = {add: "The simple rule: a safe, wide " + PM + ", as if every reading were off the wrong way at once.", square: "The college lab rule: readings are rarely all off the wrong way, so the " + PM + " is smaller."};
@@ -722,7 +725,8 @@
     res.terms.forEach(function (term) {
       var x = current.byVar[term.id], v = x.v, row = el("li", "zsa-unc-row " + tone(v)), unit = v.unit ? "\u00a0" + v.unit : "";
       add(row, add(el("span", "zsa-unc-badge"), symbol(v.id)),
-        add(el("span", "zsa-unc-rowtext"), el("strong", "", varName(v)), " ", el("span", "", t("{low} to {high}", {low: show(x.value - x.u, x.places), high: show(x.value + x.u, x.places) + unit})), el("br"), el("span", "zsa-unc-soft", t("Answer: {low} to {high}", {low: big(term.low), high: big(term.high)}))),
+        add(el("span", "zsa-unc-rowtext"), el("strong", "", varName(v)), " ", el("span", "", t("{low} to {high}", {low: show(x.value - x.u, x.places), high: show(x.value + x.u, x.places) + unit}))),
+        el("span", "zsa-unc-soft zsa-unc-rowanswer", t("Answer: {low} to {high}", {low: big(term.low), high: big(term.high)})),
         el("span", "zsa-unc-move", PM + small(term.size)));
       rows.append(row);
       if (term.uses > 1) row.append(el("span", "zsa-unc-soft zsa-unc-rownote", t("It is in the formula more than once, so every place changes together.")));

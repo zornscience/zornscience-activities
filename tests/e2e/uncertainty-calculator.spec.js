@@ -144,14 +144,21 @@ test("a ready-made lab can be turned into your own formula with its readings", a
 test("awkward readings: empty, comma, negative ±, zero and a bottom that could be zero", async ({page}) => {
   await page.goto(PATH);
   const v = page.locator(id("V-value")), u = page.locator(id("V-u")), note = page.locator(id("V-note"));
+  const strip = page.locator(".zsa-unc-stripart").nth(1), drawn = await strip.getAttribute("viewBox");
   await v.fill(""); await expect(note).toHaveText("Type a number."); await expect(page.locator(id("answer"))).toHaveText("Type a reading for Volume to see your answer.");
   await v.fill("1,6"); await expect(note).toHaveText("Write decimals with a point, like 1.5."); await expect(v).toHaveAttribute("aria-invalid", "true");
   await v.fill("0"); await expect(page.locator(id("answer"))).toHaveText("The formula divides by zero.");
   await v.fill("0.4"); await expect(page.locator(id("meaning"))).toContainText("so it could be zero"); await expect(page.locator(id("repeat"))).toBeDisabled();
-  await v.fill("16.0"); await u.fill("-1"); await expect(note).toHaveText("A ± can't be negative.");
+  await v.fill("16.0"); await expect(strip).toHaveAttribute("viewBox", drawn); // back at full width after an empty box hid it
+  await u.fill("-1"); await expect(note).toHaveText("A ± can't be negative.");
   await u.fill(""); await expect(note).toContainText("counts as exact");
   await answer(page, "1.2631 ± 0.0006 g/mL");
   await u.fill("3"); await page.locator(id("V-mode")).selectOption("%"); await expect(u).toHaveValue("18.8");
+});
+test("readings that matter equally show equal shares", async ({page}) => {
+  await page.goto(PATH + "?lab=heat");
+  await expect(page.locator(id("share"))).toContainText("Final temperature49%Starting temperature49%Mass of water1%");
+  await expect(page.locator(id("share-note"))).toHaveText("Final temperature and Starting temperature matter most, equally.");
 });
 test("the accepted value is compared with the range", async ({page}) => {
   await page.goto(PATH);

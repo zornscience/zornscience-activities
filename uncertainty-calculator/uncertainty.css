@@ -73,6 +73,7 @@ html:has(.zsa-unc) {scroll-padding:16px 0 84px;}
 .zsa-unc-field {min-width:0;}
 .zsa-unc label {display:block; white-space:nowrap; margin:0 0 2px; color:var(--soft); font-size:14px; font-weight:600; line-height:1.35;}
 .zsa-unc-strip {height:46px; margin:6px 0 0;}
+.zsa-unc-strip[hidden] + * {margin-top:8px;}
 .zsa-unc-stripart {display:block; width:100%; overflow:visible;}
 .zsa-unc-striptick {stroke:#a5a2c4; stroke-width:1.3; fill:none;}
 .zsa-unc-blur {fill:var(--tone); opacity:.75;}
@@ -183,6 +184,11 @@ html:has(.zsa-unc) {scroll-padding:16px 0 84px;}
 .zsa-unc-rows {display:grid; gap:8px; list-style:none; margin:0; padding:0;}
 .zsa-unc-row {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:2px 12px; padding:8px 12px; border-radius:14px; background:var(--wash); font-size:16px; font-variant-numeric:tabular-nums;}
 .zsa-unc-row .zsa-unc-soft {color:#334155;}
+/* The answer line runs under the change, so it stays on one line on a phone. */
+.zsa-unc-row > .zsa-unc-badge {grid-row:1 / 3;}
+.zsa-unc-rowtext {grid-area:1 / 2;}
+.zsa-unc-row > .zsa-unc-move {grid-area:1 / 3;}
+.zsa-unc-row > .zsa-unc-rowanswer {grid-row:2; grid-column:2 / -1;}
 .zsa-unc-rownote {grid-column:2 / -1;}
 .zsa-unc-move {font-size:19px; font-weight:800; color:var(--ink); white-space:nowrap;}
 .zsa-unc-shortcut {display:grid; gap:4px; padding:10px 14px; border-left:5px solid #a78bfa; border-radius:6px 14px 14px 6px; background:#f5f3ff; font-size:16px;}

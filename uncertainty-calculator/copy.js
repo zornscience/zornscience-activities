@@ -57,7 +57,7 @@
     "A number line with your answer, {answer}, and its range marked.": "Una recta numérica con tu respuesta, {answer}, y su rango marcado.", "accepted": "aceptado",
     "Repeat this lab 300 times": "Repetir este laboratorio 300 veces", "{n} of {all} labs landed inside your ±.": "{n} de {all} laboratorios cayeron dentro de tu ±.",
     "Each dot is one lab, with every reading off by a random amount inside its ±.": "Cada punto es un laboratorio en el que cada lectura varía al azar dentro de su ±.",
-    "What makes your ±": "De dónde viene tu ±", "Your ±s will show here.": "Aquí aparecerán tus ±.", "{a} and {b} matter most, equally.": "Lo que más importa, por igual: {a} y {b}.",
+    "What makes your ±": "De dónde viene tu ±", "Your ±s will show here.": "Aquí aparecerán tus ±.", "Several readings matter most, equally.": "Lo que más importa, por igual: varias lecturas.", "{a} and {b} matter most, equally.": "Lo que más importa, por igual: {a} y {b}.",
     "{name} matters most. Improve that one first.": "Lo que más importa: {name}. Mejora eso primero.", "{name} matters most, but not by much.": "Lo que más importa: {name}, pero por poco.",
     "How to combine the ±s": "Cómo combinar los ±", "Add them": "Sumarlos", "Square rule": "Regla de los cuadrados",
     "The simple rule: a safe, wide ±, as if every reading were off the wrong way at once.": "La regla simple: un ± amplio y seguro, como si todas las lecturas fallaran en la peor dirección a la vez.",
