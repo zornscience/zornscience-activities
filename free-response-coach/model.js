@@ -39,11 +39,11 @@
     return bits % 2 === 0;
   }
   // One question for a student who is about to give themselves a point: the box is empty, a reasoning point has only a
-  // few words, or a calculation has no number. It never says that an answer is wrong, since the page cannot read it.
+  // few words (fewer than six, or than a short sample), or a calculation has no number. It never says that an answer is wrong, since the page cannot read it.
   function doubt(tag, answer, earns) {
     var n = words(answer);
     if (!n) return "empty";
-    if ((tag === "why" || tag === "plan") && n < 6) return "short";
+    if ((tag === "why" || tag === "plan") && n < Math.min(6, typeof earns === "string" ? words(earns) : 6)) return "short";
     if ((tag === "calc" || tag === "data") && typeof earns === "string" && /\d/.test(earns.replace(/[_^]\{[^}]*\}/g, "")) && !/[\d₀-₉²³⁰-⁹]/.test(answer)) return "number";
     return "";
   }

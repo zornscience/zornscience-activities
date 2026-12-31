@@ -14,7 +14,7 @@ El punto representa la moneda en la vista de lado, cuando está a la derecha del
 ~w La fricción es lo que mantiene la moneda en un círculo, así que tiene que apuntar hacia el eje, a la izquierda.
 +1 draw | No incluir otras fuerzas, como una fuerza hacia afuera o una "fuerza centrípeta" aparte
 ~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
-~n @fig p2-n3 | Diagrama de cuerpo libre. La fuerza normal, la fuerza gravitacional y la fuerza de fricción estática son correctas, y hay una cuarta flecha hacia la izquierda rotulada fuerza centrípeta.
+~n @fig p2-n3 | Diagrama de cuerpo libre con cuatro flechas: la fuerza normal hacia arriba, la fuerza gravitacional hacia abajo, la fuerza de fricción estática a la izquierda y una más a la izquierda rotulada fuerza centrípeta.
 ~w "Centrípeta" describe la dirección de la fuerza neta. Aquí la fricción cumple esa función, así que no agregues otra flecha.
 =@fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
 --- B

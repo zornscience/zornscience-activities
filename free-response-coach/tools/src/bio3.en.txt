@@ -36,7 +36,7 @@ Using the data in the table, <b>construct</b> an appropriate graph on the grid. 
 ~w Which line is which? Label each line or add a key.
 +1 draw | Correctly plotted means and ±2SE error bars
 ~y @fig b3g-y3 | Line graph with every mean plotted at the correct value and an error bar of plus or minus 1 on every point.
-~n @fig b3g-n3 | Line graph with every mean plotted at the correct value and no error bars.
+~n @fig b3g-n3 | Line graph with the means of both leaves plotted and no error bars.
 ~w The means are right, but the error bars are missing. Draw each one from 1 below the mean to 1 above it.
 =@fig b3-light-a | Line graph of net oxygen release against light intensity. Sun leaves rise from negative 2 to about 21 and begin to level off. Shade leaves rise from negative 1 and level off at 7.
 --- B.ii

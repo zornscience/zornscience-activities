@@ -14,7 +14,7 @@ The dot represents the coin in the side view, when the coin is to the right of t
 ~w Friction is what keeps the coin in a circle, so it must point toward the axis, to the left.
 +1 draw | No other forces, such as an outward force or a separate "centripetal force"
 ~y @fig p2-coin-a | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis.
-~n @fig p2-n3 | Free-body diagram. The normal force, the gravitational force and the static friction force are correct, and there is a fourth arrow to the left labeled centripetal force.
+~n @fig p2-n3 | Free-body diagram with four arrows: the normal force up, the gravitational force down, the static friction force to the left, and one more to the left labeled centripetal force.
 ~w "Centripetal" describes the direction of the net force. Here friction does that job, so do not add another arrow.
 =@fig p2-coin-a | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis.
 --- B

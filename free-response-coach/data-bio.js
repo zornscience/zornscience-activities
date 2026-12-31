@@ -679,7 +679,7 @@
 },
 "no": {
 "fig": "b3g-n3",
-"alt": "Line graph with every mean plotted at the correct value and no error bars."
+"alt": "Line graph with the means of both leaves plotted and no error bars."
 },
 "why": "The means are right, but the error bars are missing. Draw each one from 1 below the mean to 1 above it."
 }
@@ -892,7 +892,7 @@
 },
 "no": {
 "fig": "b3g-n3",
-"alt": "Gráfica de líneas con cada media en el valor correcto y sin barras de error."
+"alt": "Gráfica de líneas con las medias de las dos hojas graficadas y sin barras de error."
 },
 "why": "Las medias están bien, pero faltan las barras de error. Dibuja cada una desde 1 abajo de la media hasta 1 arriba."
 }

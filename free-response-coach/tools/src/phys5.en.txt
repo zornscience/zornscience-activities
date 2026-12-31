@@ -5,11 +5,11 @@ A uniform beam is 3.0 m long and has a mass of 8.0 kg. A hinge attaches one end 
 <b>Sketch</b> the beam as a line. <b>Draw and label</b> an arrow for each force exerted on the beam. Each arrow must start at the point where the force acts.
 +1 draw | Downward arrows for the beam's weight at 1.5 m and for the pull of the sign at 2.0 m from the hinge
 ~y @fig p5-beam-a | The beam with four forces. The 80 N weight acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left. The hinge force acts at the wall.
-~n @fig p5-n1 | The beam with four forces. The weight of the beam is drawn at the far end instead of the middle. The pull of the sign acts down 2.0 m from the hinge.
+~n @fig p5-n1 | The beam with four forces. The 80 N weight acts down at the far end. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left. The hinge force acts at the wall.
 ~w The weight of a uniform beam acts at its center, 1.5 m from the hinge, not at its end.
 +1 draw | An arrow for the cable at the far end that points up and toward the wall, and a hinge force at the wall
 ~y @fig p5-beam-a | The beam with four forces. The 80 N weight acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left. The hinge force acts at the wall.
-~n @fig p5-n2 | The beam with three forces. The weight and the pull of the sign are correct, and the cable tension acts at the far end, up and to the left. There is no force at the hinge.
+~n @fig p5-n2 | The beam with three forces. The 80 N weight acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left.
 ~w The cable is right, but the hinge also pushes on the beam. Add a force that starts at the wall.
 =@fig p5-beam-a | The beam with four forces. The 80 N weight of the beam acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension T acts at the far end, up and to the left. The hinge force F H acts at the wall, up and to the right.
 --- B

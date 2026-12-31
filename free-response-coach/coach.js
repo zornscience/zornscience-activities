@@ -365,7 +365,7 @@
         var b = nav.children[p], on = current.mode === "type" && filled(p);
         if (b.classList.contains("zsa-frc-jump--on") === on) return;
         b.classList.toggle("zsa-frc-jump--on", on);
-        if (on) add(b, icon("check"), node("span", "zsa-sr-only", ", " + t("started"))); else { b.removeChild(b.lastChild); b.removeChild(b.lastChild); }
+        if (on) add(b, icon("check"), node("span", "zsa-sr-only", " " + t("started"))); else { b.removeChild(b.lastChild); b.removeChild(b.lastChild); }
       });
     };
     partMap.paint();
@@ -391,7 +391,7 @@
       add(card, head); blocks(card, part.ask, draws && typed);
       if (typed) {
         if (draws) add(card, pad(p, part), node("p", "zsa-frc-small", t("You can also draw on paper, or describe your drawing in words.")));
-        add(card, field([draws ? t("Notes or description") : t("Your answer"), ", " + t("part {id}", {id: part.id})], w.answers[p], function (v) { w.answers[p] = v; partMap.paint(); }, draws ? 2 : 4, true));
+        add(card, field([draws ? t("Notes or description") : t("Your answer"), " " + t("part {id}", {id: part.id})], w.answers[p], function (v) { w.answers[p] = v; partMap.paint(); }, draws ? 2 : 4, true));
       }
       add(parts, card);
     });

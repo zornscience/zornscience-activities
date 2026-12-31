@@ -5,15 +5,15 @@ The block first moves from +*A* through *x* = 0 to −*A*. On the figure, <b>dra
 @fig p7-arrows | A spring attached to a wall on the left, with the block shown at three positions: minus A, zero, and plus A. Below each position is a dot for net force and a dot for velocity.
 +1 draw | Net force arrows of equal length that point toward *x* = 0 at both ends
 ~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
-~n @fig p7-n1 | At minus A the net force points left and at plus A the net force points right, both away from zero. The velocity row is correct.
+~n @fig p7-n1 | At minus A the net force points left and at plus A it points right. At zero the net force is zero. At zero the velocity points left, and at both ends it is zero.
 ~w A stretched spring pulls the block back, and a squeezed spring pushes it back. Both force arrows must point toward *x* = 0.
 +1 draw | Zero net force at *x* = 0
 ~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
-~n @fig p7-n2 | The force arrows at minus A and plus A are correct. At zero there is also a net force arrow to the left, the same direction as the velocity.
+~n @fig p7-n2 | At minus A the net force points right and at plus A it points left. At zero the net force points left. At zero the velocity points left, and at both ends it is zero.
 ~w The block is moving left there, but the spring is not stretched. No stretch means no force, so write 0.
 +1 draw | Zero velocity at both ends and a velocity arrow to the left at *x* = 0
 ~y @fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero.
-~n @fig p7-n3 | The net force row is correct. The velocity is zero at both ends and points right at zero.
+~n @fig p7-n3 | At minus A the net force points right and at plus A it points left. At zero the net force is zero. At zero the velocity points right, and at both ends it is zero.
 ~w The question is about the first trip, from +*A* to −*A*. The block is moving left as it passes *x* = 0.
 =@fig p7-arrows-a | At minus A the net force points right and the velocity is zero. At zero the net force is zero and the velocity points left. At plus A the net force points left and the velocity is zero. The two force arrows have equal length.
 --- B
@@ -37,15 +37,15 @@ On the axes, <b>sketch and label</b> the spring potential energy *U*_{s} and the
 @fig p7-ku | Blank axes for energy against position. Positions minus A, zero, and plus A are marked. The total energy E is marked with a horizontal dotted line.
 +1 draw | A *U*_{s} curve that is zero at *x* = 0, curves upward, and reaches *E* at both ends
 ~y @fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends.
-~n @fig p7-c1 | The spring potential energy is a V made of two straight lines, zero at the center and E at both ends. The kinetic energy curve is correct.
+~n @fig p7-c1 | The spring potential energy is a V made of two straight lines, zero at the center and E at both ends. The kinetic energy is an upside-down curve, E at the center and zero at both ends.
 ~w The energy depends on *x*^{2}, so the graph is a curve, not a V.
 +1 draw | A *K* curve that is *E* at *x* = 0, curves downward, and reaches zero at both ends
 ~y @fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends.
-~n @fig p7-c2 | The spring potential energy curve is correct. The kinetic energy is an upside-down curve that reaches only about 60 percent of E at the center.
+~n @fig p7-c2 | The spring potential energy is a curve that is zero at the center and E at both ends. The kinetic energy is an upside-down curve that reaches only about 60 percent of E at the center.
 ~w At *x* = 0 the spring stores no energy, so all of it is kinetic. The *K* curve must reach *E*.
 +1 draw | Curves that add up to *E* at every position (they cross at *E*/2)
 ~y @fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at both ends. The kinetic energy is an upside-down curve that is E at the center and zero at both ends. The curves cross at half of E.
-~n @fig p7-c3 | The spring potential energy curve is correct. The kinetic energy is a narrow peak that is E at the center and falls quickly, so the curves cross far below half of E.
+~n @fig p7-c3 | The spring potential energy is a curve that is zero at the center and E at both ends. The kinetic energy is a narrow peak that is E at the center and falls quickly, so the curves cross far below half of E.
 ~w Check a point between the center and an end. *U*_{s} + *K* must equal *E* there too, so the curves cross at *E*/2.
 =@fig p7-ku-a | The spring potential energy is a U-shaped curve that is zero at the center and reaches E at minus A and plus A. The kinetic energy is an upside-down curve that is E at the center and zero at both ends. The curves cross at half of E.
 --- D.i

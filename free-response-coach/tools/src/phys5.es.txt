@@ -5,11 +5,11 @@ Una viga uniforme mide 3.0 m de largo y tiene una masa de 8.0 kg. Una bisagra un
 <b>Bosqueja</b> la viga como una línea. <b>Dibuja y rotula</b> una flecha para cada fuerza que se ejerce sobre la viga. Cada flecha debe empezar en el punto donde actúa la fuerza.
 +1 draw | Flechas hacia abajo para el peso de la viga a 1.5 m y para el jalón del letrero a 2.0 m de la bisagra
 ~y @fig p5-beam-a | La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared.
-~n @fig p5-n1 | La viga con cuatro fuerzas. El peso de la viga está dibujado en el extremo lejano y no en el centro. El jalón del letrero actúa hacia abajo a 2.0 m de la bisagra.
+~n @fig p5-n1 | La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el extremo lejano. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared.
 ~w El peso de una viga uniforme actúa en su centro, a 1.5 m de la bisagra, no en su extremo.
 +1 draw | Una flecha del cable en el extremo lejano que apunta hacia arriba y hacia la pared, y una fuerza de la bisagra en la pared
 ~y @fig p5-beam-a | La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared.
-~n @fig p5-n2 | La viga con tres fuerzas. El peso y el jalón del letrero son correctos, y la tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. No hay fuerza en la bisagra.
+~n @fig p5-n2 | La viga con tres fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda.
 ~w El cable está bien, pero la bisagra también empuja la viga. Agrega una fuerza que empiece en la pared.
 =@fig p5-beam-a | La viga con cuatro fuerzas. El peso de la viga, de 80 N, actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable T actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra F B actúa en la pared, hacia arriba y a la derecha.
 --- B

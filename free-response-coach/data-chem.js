@@ -1115,13 +1115,13 @@
 {
 "tag": "calc",
 "text": "Using the 2:1 ratio: 0.0240 M/s",
-"yes": "2 NOBr form for every 1 Br_{2} used, so the rate is 2(0.0120) = 0.0240 M/s.",
+"yes": "2 NOBr form for every Br_{2} used, so the rate is 2(0.0120) = 0.0240 M/s.",
 "no": "The rate is 0.0120 M/s, because all of the rates in a reaction are the same.",
 "why": "Look at the coefficients. Two NOBr form each time one Br_{2} is used, so NOBr forms twice as fast."
 }
 ],
 "sample": [
-"2 mol of NOBr form for each 1 mol of Br_{2} used: 2(0.0120 M/s) = 0.0240 M/s"
+"2 mol of NOBr form for each mol of Br_{2} used: 2(0.0120 M/s) = 0.0240 M/s"
 ]
 },
 {

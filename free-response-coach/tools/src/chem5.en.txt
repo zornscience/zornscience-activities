@@ -43,10 +43,10 @@ Experiment ;; [NO] (M) ;; [Br_{2}] (M) ;; Initial rate at which Br_{2} is used (
 --- C
 <b>Calculate</b> the initial rate at which NOBr forms in experiment 1.
 +1 calc | Using the 2:1 ratio: 0.0240 M/s
-~y 2 NOBr form for every 1 Br_{2} used, so the rate is 2(0.0120) = 0.0240 M/s.
+~y 2 NOBr form for every Br_{2} used, so the rate is 2(0.0120) = 0.0240 M/s.
 ~n The rate is 0.0120 M/s, because all of the rates in a reaction are the same.
 ~w Look at the coefficients. Two NOBr form each time one Br_{2} is used, so NOBr forms twice as fast.
-= 2 mol of NOBr form for each 1 mol of Br_{2} used: 2(0.0120 M/s) = 0.0240 M/s
+= 2 mol of NOBr form for each mol of Br_{2} used: 2(0.0120 M/s) = 0.0240 M/s
 --- D.i
 This mechanism is proposed:
 Step 1: NO + Br_{2} ⇌ NOBr_{2} (fast)

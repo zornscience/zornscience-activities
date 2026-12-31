@@ -36,7 +36,7 @@ Con los datos de la tabla, <b>construye</b> una gráfica adecuada en la cuadríc
 ~w ¿Cuál línea es cuál? Rotula cada línea o agrega una leyenda.
 +1 draw | Medias y barras de error de ±2EE bien graficadas
 ~y @fig b3g-y3 | Gráfica de líneas con cada media en el valor correcto y una barra de error de más o menos 1 en cada punto.
-~n @fig b3g-n3 | Gráfica de líneas con cada media en el valor correcto y sin barras de error.
+~n @fig b3g-n3 | Gráfica de líneas con las medias de las dos hojas graficadas y sin barras de error.
 ~w Las medias están bien, pero faltan las barras de error. Dibuja cada una desde 1 abajo de la media hasta 1 arriba.
 =@fig b3-light-a | Gráfica de líneas de la liberación neta de oxígeno contra la intensidad de la luz. Las hojas de sol suben de 2 negativo a alrededor de 21 y empiezan a estabilizarse. Las hojas de sombra suben de 1 negativo y se estabilizan en 7.
 --- B.ii

@@ -412,7 +412,7 @@
 },
 "no": {
 "fig": "p2-n3",
-"alt": "Free-body diagram. The normal force, the gravitational force and the static friction force are correct, and there is a fourth arrow to the left labeled centripetal force."
+"alt": "Free-body diagram with four arrows: the normal force up, the gravitational force down, the static friction force to the left, and one more to the left labeled centripetal force."
 },
 "why": "\"Centripetal\" describes the direction of the net force. Here friction does that job, so do not add another arrow."
 }
@@ -617,7 +617,7 @@
 },
 "no": {
 "fig": "p2-n3",
-"alt": "Diagrama de cuerpo libre. La fuerza normal, la fuerza gravitacional y la fuerza de fricción estática son correctas, y hay una cuarta flecha hacia la izquierda rotulada fuerza centrípeta."
+"alt": "Diagrama de cuerpo libre con cuatro flechas: la fuerza normal hacia arriba, la fuerza gravitacional hacia abajo, la fuerza de fricción estática a la izquierda y una más a la izquierda rotulada fuerza centrípeta."
 },
 "why": "\"Centrípeta\" describe la dirección de la fuerza neta. Aquí la fricción cumple esa función, así que no agregues otra flecha."
 }
@@ -1442,7 +1442,7 @@
 },
 "no": {
 "fig": "p5-n1",
-"alt": "The beam with four forces. The weight of the beam is drawn at the far end instead of the middle. The pull of the sign acts down 2.0 m from the hinge."
+"alt": "The beam with four forces. The 80 N weight acts down at the far end. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left. The hinge force acts at the wall."
 },
 "why": "The weight of a uniform beam acts at its center, 1.5 m from the hinge, not at its end."
 },
@@ -1455,7 +1455,7 @@
 },
 "no": {
 "fig": "p5-n2",
-"alt": "The beam with three forces. The weight and the pull of the sign are correct, and the cable tension acts at the far end, up and to the left. There is no force at the hinge."
+"alt": "The beam with three forces. The 80 N weight acts down at the middle. The 120 N pull of the sign acts down 2.0 m from the hinge. The cable tension acts at the far end, up and to the left."
 },
 "why": "The cable is right, but the hinge also pushes on the beam. Add a force that starts at the wall."
 }
@@ -1598,7 +1598,7 @@
 },
 "no": {
 "fig": "p5-n1",
-"alt": "La viga con cuatro fuerzas. El peso de la viga está dibujado en el extremo lejano y no en el centro. El jalón del letrero actúa hacia abajo a 2.0 m de la bisagra."
+"alt": "La viga con cuatro fuerzas. El peso de 80 N actúa hacia abajo en el extremo lejano. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. La fuerza de la bisagra actúa en la pared."
 },
 "why": "El peso de una viga uniforme actúa en su centro, a 1.5 m de la bisagra, no en su extremo."
 },
@@ -1611,7 +1611,7 @@
 },
 "no": {
 "fig": "p5-n2",
-"alt": "La viga con tres fuerzas. El peso y el jalón del letrero son correctos, y la tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda. No hay fuerza en la bisagra."
+"alt": "La viga con tres fuerzas. El peso de 80 N actúa hacia abajo en el centro. El jalón del letrero, de 120 N, actúa hacia abajo a 2.0 m de la bisagra. La tensión del cable actúa en el extremo lejano, hacia arriba y a la izquierda."
 },
 "why": "El cable está bien, pero la bisagra también empuja la viga. Agrega una fuerza que empiece en la pared."
 }
@@ -1992,7 +1992,7 @@
 },
 "no": {
 "fig": "p7-n1",
-"alt": "At minus A the net force points left and at plus A the net force points right, both away from zero. The velocity row is correct."
+"alt": "At minus A the net force points left and at plus A it points right. At zero the net force is zero. At zero the velocity points left, and at both ends it is zero."
 },
 "why": "A stretched spring pulls the block back, and a squeezed spring pushes it back. Both force arrows must point toward *x* = 0."
 },
@@ -2005,7 +2005,7 @@
 },
 "no": {
 "fig": "p7-n2",
-"alt": "The force arrows at minus A and plus A are correct. At zero there is also a net force arrow to the left, the same direction as the velocity."
+"alt": "At minus A the net force points right and at plus A it points left. At zero the net force points left. At zero the velocity points left, and at both ends it is zero."
 },
 "why": "The block is moving left there, but the spring is not stretched. No stretch means no force, so write 0."
 },
@@ -2018,7 +2018,7 @@
 },
 "no": {
 "fig": "p7-n3",
-"alt": "The net force row is correct. The velocity is zero at both ends and points right at zero."
+"alt": "At minus A the net force points right and at plus A it points left. At zero the net force is zero. At zero the velocity points right, and at both ends it is zero."
 },
 "why": "The question is about the first trip, from +*A* to −*A*. The block is moving left as it passes *x* = 0."
 }
@@ -2082,7 +2082,7 @@
 },
 "no": {
 "fig": "p7-c1",
-"alt": "The spring potential energy is a V made of two straight lines, zero at the center and E at both ends. The kinetic energy curve is correct."
+"alt": "The spring potential energy is a V made of two straight lines, zero at the center and E at both ends. The kinetic energy is an upside-down curve, E at the center and zero at both ends."
 },
 "why": "The energy depends on *x*^{2}, so the graph is a curve, not a V."
 },
@@ -2095,7 +2095,7 @@
 },
 "no": {
 "fig": "p7-c2",
-"alt": "The spring potential energy curve is correct. The kinetic energy is an upside-down curve that reaches only about 60 percent of E at the center."
+"alt": "The spring potential energy is a curve that is zero at the center and E at both ends. The kinetic energy is an upside-down curve that reaches only about 60 percent of E at the center."
 },
 "why": "At *x* = 0 the spring stores no energy, so all of it is kinetic. The *K* curve must reach *E*."
 },
@@ -2108,7 +2108,7 @@
 },
 "no": {
 "fig": "p7-c3",
-"alt": "The spring potential energy curve is correct. The kinetic energy is a narrow peak that is E at the center and falls quickly, so the curves cross far below half of E."
+"alt": "The spring potential energy is a curve that is zero at the center and E at both ends. The kinetic energy is a narrow peak that is E at the center and falls quickly, so the curves cross far below half of E."
 },
 "why": "Check a point between the center and an end. *U*_{s} + *K* must equal *E* there too, so the curves cross at *E*/2."
 }
@@ -2192,7 +2192,7 @@
 },
 "no": {
 "fig": "p7-n1",
-"alt": "En menos A la fuerza neta apunta a la izquierda y en más A apunta a la derecha, las dos en dirección opuesta a cero. La fila de la velocidad es correcta."
+"alt": "En menos A la fuerza neta apunta a la izquierda y en más A apunta a la derecha. En cero la fuerza neta es cero. En cero la velocidad apunta a la izquierda, y en los dos extremos es cero."
 },
 "why": "Un resorte estirado o comprimido regresa el bloque. Las dos flechas de fuerza tienen que apuntar hacia *x* = 0."
 },
@@ -2205,7 +2205,7 @@
 },
 "no": {
 "fig": "p7-n2",
-"alt": "Las flechas de fuerza en menos A y más A son correctas. En cero también hay una flecha de fuerza neta a la izquierda, en la misma dirección que la velocidad."
+"alt": "En menos A la fuerza neta apunta a la derecha y en más A apunta a la izquierda. En cero la fuerza neta apunta a la izquierda. En cero la velocidad apunta a la izquierda, y en los dos extremos es cero."
 },
 "why": "Ahí el bloque se mueve a la izquierda, pero el resorte no está estirado. Sin estiramiento no hay fuerza, así que escribe 0."
 },
@@ -2218,7 +2218,7 @@
 },
 "no": {
 "fig": "p7-n3",
-"alt": "La fila de la fuerza neta es correcta. La velocidad es cero en los dos extremos y apunta a la derecha en cero."
+"alt": "En menos A la fuerza neta apunta a la derecha y en más A apunta a la izquierda. En cero la fuerza neta es cero. En cero la velocidad apunta a la derecha, y en los dos extremos es cero."
 },
 "why": "La pregunta es sobre el primer recorrido, de +*A* a −*A*. El bloque se mueve a la izquierda al pasar por *x* = 0."
 }
@@ -2282,7 +2282,7 @@
 },
 "no": {
 "fig": "p7-c1",
-"alt": "La energía potencial elástica es una V de dos líneas rectas, cero en el centro y E en los dos extremos. La curva de la energía cinética es correcta."
+"alt": "La energía potencial del resorte es una V formada por dos rectas, cero en el centro y E en los dos extremos. La energía cinética es una curva invertida, E en el centro y cero en los dos extremos."
 },
 "why": "La energía depende de *x*^{2}, así que la gráfica es una curva, no una V."
 },
@@ -2295,7 +2295,7 @@
 },
 "no": {
 "fig": "p7-c2",
-"alt": "La curva de la energía potencial elástica es correcta. La energía cinética es una curva invertida que llega solo a cerca del 60 por ciento de E en el centro."
+"alt": "La energía potencial del resorte es una curva que es cero en el centro y E en los dos extremos. La energía cinética es una curva invertida que en el centro llega solo a cerca de 60 por ciento de E."
 },
 "why": "En *x* = 0 el resorte no guarda energía, así que toda es cinética. La curva de *K* tiene que llegar a *E*."
 },
@@ -2308,7 +2308,7 @@
 },
 "no": {
 "fig": "p7-c3",
-"alt": "La curva de la energía potencial elástica es correcta. La energía cinética es un pico angosto que es E en el centro y baja rápido, así que las curvas se cruzan muy abajo de la mitad de E."
+"alt": "La energía potencial del resorte es una curva que es cero en el centro y E en los dos extremos. La energía cinética es un pico angosto que es E en el centro y baja rápido, así que las curvas se cruzan muy por debajo de la mitad de E."
 },
 "why": "Revisa un punto entre el centro y un extremo. Ahí *U*_{s} + *K* también tiene que ser igual a *E*, así que las curvas se cruzan en *E*/2."
 }
