@@ -110,7 +110,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Virtual Microscope and Cell Structure Lab");
     expect(d.activity.id).toBe(55);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({power: 1, fit: 0, prokaryote: 1, plant: 1, mito: 1});
     expect(d.show).toBe(0);
     await axe(page, lang + " lab check");

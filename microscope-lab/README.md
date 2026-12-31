@@ -1,6 +1,6 @@
 # Virtual Microscope and Cell Structure Lab
 
-Version: 1.0.2
+Version: 1.1.0
 
 Drawing labels narrow just enough to fit when the Spanish words are longer. The step buttons use two columns up to 860 px wide.
 

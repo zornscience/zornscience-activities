@@ -234,11 +234,11 @@
   const viewRow = n => placed[n] ? done[n] : done[n] - 1;
   // A drawing stream for the cells' positions, so the same run always draws the same picture.
   const scatter = (n, i) => model.random((seed ^ (n * 7919 + i * 104729)) >>> 0);
-  const CX = 180, CY = 170, R = 150;
+  const CX = 452, CY = 192, R = 168;
   const COLORS = {
-    onion: {bg: "#fdf6e3", cell: "#f6e7c1", wall: "#a16207", nucleus: "#78350f"},
+    onion: {bg: "#fdf6e3", cell: "#f0d9a0", inner: "#f9ecc9", wall: "#a16207", nucleus: "#78350f"},
     cheek: {bg: "#eef6fb", cell: "#cfe3f3", wall: "#5b8db8", nucleus: "#1e3a8a"},
-    elodea: {bg: "#f2f9ee", cell: "#e3f2d6", wall: "#4d7c0f", nucleus: "#57534e", chloroplast: "#15803d"},
+    elodea: {bg: "#f2f9ee", cell: "#cde6b6", inner: "#e6f5d8", wall: "#4d7c0f", nucleus: "#57534e", chloroplast: "#15803d"},
     bacteria: {bg: "#faf7fd", cell: "#7e22ce"}
   };
   function viewTitle(n, i) {
@@ -254,22 +254,120 @@
     const wall = Math.max(0.6, Math.min(3, L / 50));
     [[0, 0], [-L / 2, H], [L / 2, H]].forEach(([x, y]) => {
       svg("rect", {x, y, width: L, height: H, fill: c.cell, stroke: c.wall, "stroke-width": wall}, p);
+      if (L > 40) svg("rect", {x: x + wall * 1.4, y: y + wall * 1.4, width: L - wall * 2.8, height: H - wall * 2.8, rx: wall * 1.6, fill: c.inner, stroke: c.wall, "stroke-width": wall * .35, "stroke-opacity": .55}, p);
       if (chloroplasts) for (let k = 0; k < 10; k++) {
         const along = (k % 5 + 0.5) / 5, top = k < 5;
         svg("ellipse", {cx: x + L * along, cy: y + (top ? H * 0.22 : H * 0.78), rx: chloroplasts * 1.3, ry: chloroplasts, fill: c.chloroplast}, p);
       }
       if (nucleus >= 1.2) svg("ellipse", {cx: x + L * 0.32, cy: y + H * 0.5, rx: nucleus, ry: nucleus * 0.85, fill: c.nucleus, opacity: chloroplasts ? 0.55 : 0.85}, p);
+      if (nucleus > 6) svg("ellipse", {cx: x + L * 0.32 - nucleus * .2, cy: y + H * 0.5 - nucleus * .15, rx: nucleus * .28, ry: nucleus * .24, fill: "#2b1207", opacity: .75}, p);
     });
   }
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-vm-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out. wet: every liquid.
+  const detail = {class: "zsa-vm-detail"}, wet = {class: "zsa-vm-liquid"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-vm-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("dark", "3c4a57 1f2b35 0f1821", down);
+    gradient("glass", "ffffff/.65 ffffff/.1 ffffff/0 8fb3c9/.35");
+    gradient("body", "f8fbfc dbe5eb a9b9c4 7b8d9a");
+    gradient("brass", "8a5c1c e9c36a b98a34 6f4a14");
+    gradient("lens", "d5e2ea ffffff 9fb1bd 62737f");
+    gradient("rim", "4b5c6b 1d2935 0b1119", down);
+    gradient("eye", "000000/0 000000/0 000000/0 06121f/.5", {}, true);
+    gradient("beam", "fff3b0/.75 fff3b0/.15");
+    gradient("cell", "fff8ec ffe6c7 f6bf8d", {}, true);
+    gradient("nucleus", "efe4ff b99af0 7c4fd0", {cx: ".38", cy: ".34"}, true);
+    gradient("mito", "ffe1d6 f39a86 c44f45", down);
+    gradient("lyso", "e3ffe6 7fd58f 2f9150", {cx: ".36", cy: ".32"}, true);
+    gradient("packet", "ffe3c2 f98a3c c2500c", {cx: ".36", cy: ".32"}, true);
+    gradient("off", "eef0f2 c7ccd1 9aa1a8", down);
+    return defs;
+  }
+  // The wall and the table run past the picture on every side, so a wide or short card has no empty edges.
+  function room(pic, table, width) {
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("wall"));
+    oval(pic, width / 2, table * .5, width * .56, table * .66, paint("glow"), detail);
+    rect(pic, -1500, table, 4000, 800, 0, paint("table"));
+    line(pic, `M-1500 ${table}H2500`, "#8ea0ae", 2.5, detail);
+  }
+  // The microscope: the lens that is in use points at the slide. turn is the focus knob, 0 to 100.
+  const LENSES = [[40, "#d23b34", 36], [100, "#e8b923", 48], [400, "#2f7fd6", 60]];
+  function microscope(pic, mag, slide, turn, waiting) {
+    oval(pic, 126, 368, 118, 12, "#07101a", {opacity: .4, ...detail});
+    path(pic, "M20 366V344Q20 324 44 324H206Q230 324 230 344V366Z", paint("steel"), {stroke: "#46596a", "stroke-width": 3});
+    path(pic, "M44 330C2 270 6 158 66 104L92 74L124 104L112 126C72 168 72 256 108 330Z", paint("body"), {stroke: "#46596a", "stroke-width": 3});
+    if (slide) path(pic, "M136 318L146 250H174L184 318Z", paint("beam"), detail);
+    path(pic, "M134 324Q134 306 160 306T186 324Z", slide ? "#ffe98a" : "#8c9aa5", {stroke: "#46596a", "stroke-width": 2.5});
+    // The stage, with the slide under its clips
+    rect(pic, 84, 246, 146, 15, 4, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    if (slide) {
+      rect(pic, 106, 239, 108, 7, 1.5, "#dff1fb", {stroke: "#7fa2b8", "stroke-width": 1.5});
+      rect(pic, 146, 237, 28, 5, 2, COLORS[slide].wall || COLORS[slide].cell, {class: "zsa-vm-solid"});
+      line(pic, "M100 246Q112 230 128 238M220 246Q208 230 192 238", "#c9d6df", 4);
+    }
+    // Eyepiece, body tube and the turning nosepiece with its three lenses
+    rect(pic, 144, 14, 34, 44, 5, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    rect(pic, 139, 8, 44, 12, 5, "#1b2733", {stroke: "#8fa3b4", "stroke-width": 2});
+    rect(pic, 138, 56, 46, 74, 5, paint("body"), {stroke: "#46596a", "stroke-width": 3});
+    const on = LENSES.findIndex(l => l[0] === mag), use = on < 0 ? 0 : on;
+    [-1, 1, 0].forEach(side => {
+      const [, band, len] = LENSES[(use + side + 3) % 3], g = group(pic, {transform: `translate(161 148) rotate(${-58 * side})`});
+      rect(g, -12, 4, 24, len * .62, 3, paint("lens"), {stroke: "#46596a", "stroke-width": 2});
+      path(g, `M-12 ${4 + len * .62}H12L7 ${len + 8}H-7Z`, paint("lens"), {stroke: "#46596a", "stroke-width": 2});
+      rect(g, -12, 14, 24, 7, 0, band, {class: "zsa-vm-solid"});
+    });
+    path(pic, "M128 130H194Q192 156 161 160T128 130Z", paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    if (mag) caption(pic, 226, 112, "zsa-vm-svglabel", mag + "x");
+    // The focus knob
+    if (waiting) oval(pic, 62, 262, 36, 36, "none", {stroke: "#96fdd7", "stroke-width": 4});
+    oval(pic, 62, 262, 29, 29, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 3});
+    const knobMark = group(pic, {id: "zsa-vm-knob", transform: `rotate(${turn * 2.7} 62 262)`});
+    line(knobMark, "M62 240V250", "#96fdd7", 5);
+    line(knobMark, "M62 284V274M40 262H50M84 262H74", "#6d8494", 3, detail);
+    oval(pic, 62, 262, 13, 13, paint("steel"), {stroke: "#46596a", "stroke-width": 2});
+  }
+  // The words under the drawing. The drawing's title already says them, so screen readers skip these.
+  function meter(parent, small, big, chip, good) {
+    const box = el("div", {class: "zsa-vm-meter", "aria-hidden": "true"}, parent);
+    if (big) el("p", {class: "zsa-vm-display"}, box, big);
+    if (chip) el("p", {class: "zsa-vm-chip" + (good ? " zsa-vm-chip--good" : "")}, box, chip);
+    const list = el("p", {class: "zsa-vm-meternote"}, box);
+    small.forEach(text => el("span", {}, list, text));
+  }
   function drawScope(parent, n) {
-    const i = viewRow(n), pic = svg("svg", {viewBox: "0 0 600 340", class: "zsa-vm-scene", role: "img", "aria-labelledby": "zsa-vm-view-title"}, parent);
+    const i = viewRow(n), pic = svg("svg", {viewBox: "0 0 640 400", class: "zsa-vm-scene", role: "img", "aria-labelledby": "zsa-vm-view-title"}, parent);
     svg("title", {id: "zsa-vm-view-title"}, pic, viewTitle(n, i));
-    svg("rect", {x: 0, y: 0, width: 600, height: 340, fill: "#ffffff"}, pic);
-    svg("circle", {cx: CX, cy: CY, r: R + 12, fill: "#1e293b"}, pic);
-    if (i < 0) {
-      svg("circle", {cx: CX, cy: CY, r: R, fill: "#f8fafc"}, pic);
-      svg("text", {x: CX, y: CY + 6, "text-anchor": "middle", class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("No slide yet"));
-      svg("text", {x: 370, y: 60, class: "zsa-vm-svgtext", "aria-hidden": "true"}, pic, t("Run Row 1 to start."));
+    materials(pic);
+    room(pic, 356, 640);
+    const none = i < 0, now = none ? null : result(n, i);
+    microscope(pic, none ? null : now.mag, none ? null : now.slide, none ? 0 : i < done[n] ? run.focus[n][i] : knob[n], placed[n]);
+    path(pic, `M180 14L${CX - 60} ${CY - R - 4}L${CX - R - 8} ${CY + 20}Z`, "#96fdd7", {opacity: .1, ...detail});
+    svg("circle", {cx: CX, cy: CY, r: R + 14, fill: paint("rim"), stroke: "#7f93a3", "stroke-width": 2.5}, pic);
+    if (none) {
+      svg("circle", {cx: CX, cy: CY, r: R, fill: "#dbe7ee"}, pic);
+      svg("circle", {cx: CX, cy: CY, r: R, fill: paint("eye")}, pic);
+      caption(pic, CX, CY - 4, "zsa-vm-svgdark", t("No slide yet"));
+      meter(parent, [], t("Run Row 1 to start."));
       return;
     }
     const r = result(n, i), c = COLORS[r.slide], s = 2 * R / r.field, L = r.size * s;
@@ -277,7 +375,7 @@
     const defs = svg("defs", {}, pic);
     svg("circle", {cx: CX, cy: CY, r: R}, svg("clipPath", {id: "zsa-vm-clip"}, defs));
     if (b > 0) svg("feGaussianBlur", {stdDeviation: b.toFixed(2)}, svg("filter", {id: "zsa-vm-blur", x: "-10%", y: "-10%", width: "120%", height: "120%"}, defs));
-    const g = svg("g", {"clip-path": "url(#zsa-vm-clip)", filter: b > 0 ? "url(#zsa-vm-blur)" : null}, pic);
+    const g = svg("g", {"clip-path": "url(#zsa-vm-clip)", filter: b > 0 ? "url(#zsa-vm-blur)" : null, class: "zsa-vm-view" + (fresh && sharpNow ? " zsa-vm-view--fresh" : "")}, pic);
     svg("rect", {x: CX - R, y: CY - R, width: 2 * R, height: 2 * R, fill: c.bg}, g);
     if (r.slide === "onion" || r.slide === "elodea") {
       const elodea = r.slide === "elodea", H = L / (elodea ? 2.4 : 3.2);
@@ -290,9 +388,11 @@
         const cx = x + (rand() - 0.5) * gap * 0.5, cy = y + (rand() - 0.5) * gap * 0.5, pts = [];
         for (let k = 0; k < 7; k++) {
           const a = k / 7 * 2 * Math.PI + rand() * 0.4, rr = L / 2 * (0.8 + rand() * 0.3);
-          pts.push((cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1));
+          pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]);
         }
-        svg("polygon", {points: pts.join(" "), fill: c.cell, stroke: c.wall, "stroke-width": 1.2, opacity: 0.9}, g);
+        // Round corners: a curve through the middle of each side.
+        const mid = k => { const p = pts[k % 7], q = pts[(k + 1) % 7]; return ((p[0] + q[0]) / 2).toFixed(1) + " " + ((p[1] + q[1]) / 2).toFixed(1); };
+        svg("path", {d: "M" + mid(6) + pts.map((p, k) => "Q" + p[0].toFixed(1) + " " + p[1].toFixed(1) + " " + mid(k)).join("") + "Z", fill: c.cell, stroke: c.wall, "stroke-width": 1.8, opacity: 0.92}, g);
         svg("circle", {cx: cx.toFixed(1), cy: cy.toFixed(1), r: Math.max(1.5, 4 * s).toFixed(1), fill: c.nucleus}, g);
       }
     } else {
@@ -304,18 +404,16 @@
           transform: "rotate(" + a.toFixed(0) + " " + x.toFixed(1) + " " + y.toFixed(1) + ")"}, g);
       }
     }
-    // The panel beside the view: slide, magnification, field width, a scale bar and whether the view is in focus.
-    const lines = [t("Slide: {slide}", {slide: t(SLIDES[r.slide])}), t("Magnification: {mag}x", {mag: r.mag}), t("Field width: {field} µm", {field: big(r.field)})];
-    lines.forEach((line, k) => svg("text", {x: 370, y: 44 + k * 30, class: k ? "zsa-vm-svgsmall" : "zsa-vm-svgtext", "aria-hidden": "true"}, pic, line));
-    const bar = {40: 1000, 100: 500, 400: 100}[r.mag], px = bar * s;
-    svg("line", {x1: 370, x2: 370 + px, y1: 150, y2: 150, stroke: "#0f2540", "stroke-width": 5}, pic);
-    [370, 370 + px].forEach(x => svg("line", {x1: x, x2: x, y1: 142, y2: 158, stroke: "#0f2540", "stroke-width": 2}, pic));
-    svg("text", {x: 370, y: 178, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("Scale bar: {n} µm", {n: big(bar)}));
-    svg("text", {x: 370, y: 222, class: sharpNow || b === 0 ? "zsa-vm-svgsharp" : "zsa-vm-svgblur", "aria-hidden": "true"}, pic,
-      sharpNow || b === 0 ? t("In focus") : t("Out of focus"));
-    if (sharpNow && n !== 3) svg("text", {x: 370, y: 252, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic,
-      n === 1 ? t("About {across} cells across", {across: r.across}) : t("One cell: {size} µm", {size: r.size}));
-    if (sharpNow && n === 3) svg("text", {x: 370, y: 252, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("{parts} of 3 parts found", {parts: r.parts}));
+    svg("circle", {cx: CX, cy: CY, r: R + 1, fill: paint("eye"), ...detail}, pic);
+    // A scale bar inside the view. What the view shows is written under the drawing.
+    const bar = {40: 1000, 100: 500, 400: 100}[r.mag], px = bar * s, left = CX - px / 2, low = CY + R - 34;
+    rect(pic, CX - 68, low - 34, 136, 48, 8, "#ffffff", {"fill-opacity": .93, stroke: "#1d2935", "stroke-width": 1.5});
+    line(pic, `M${left} ${low + 4}H${left + px}M${left} ${low - 3}v14M${left + px} ${low - 3}v14`, "#0f2540", 4);
+    caption(pic, CX, low - 12, "zsa-vm-svgdark", big(bar) + " µm");
+    const clear = sharpNow || b === 0;
+    meter(parent, [t("Slide: {slide}", {slide: t(SLIDES[r.slide])}), t("Magnification: {mag}x", {mag: r.mag}), t("Field width: {field} µm", {field: big(r.field)}), t("Scale bar: {n} µm", {n: big(bar)})],
+      !sharpNow ? "" : n === 1 ? t("About {across} cells across", {across: r.across}) : n === 2 ? t("One cell: {size} µm", {size: r.size}) : t("{parts} of 3 parts found", {parts: r.parts}),
+      clear ? t("In focus") : t("Out of focus"), clear);
   }
   // The focus knob: a slider from 0 to 100. Only the slide waiting on the stage can be focused.
   function drawKnob(parent, n) {
@@ -336,6 +434,8 @@
       if (model.sharp(run, n, i, knob[n])) { record(n, i); return; }
       // Only the blur changes while the knob turns, so the slider keeps focus and the drag is not interrupted.
       const blurNode = root.querySelector("#zsa-vm-blur feGaussianBlur");
+      const mark = $("knob");
+      if (mark) mark.setAttribute("transform", `rotate(${knob[n] * 2.7} 62 262)`);
       if (blurNode) blurNode.setAttribute("stdDeviation", model.blur(run, n, i, knob[n]).toFixed(2));
     });
   }
@@ -353,56 +453,66 @@
   }
   function drawCell(parent, n) {
     const i = viewRow(n), r = i >= 0 ? result(n, i) : null, broken = r ? r.broken : "none";
-    const pic = svg("svg", {viewBox: "0 0 600 340", class: "zsa-vm-scene", role: "img", "aria-labelledby": "zsa-vm-view-title"}, parent);
+    const pic = svg("svg", {viewBox: "0 0 640 400", class: "zsa-vm-scene", role: "img", "aria-labelledby": "zsa-vm-view-title"}, parent);
     svg("title", {id: "zsa-vm-view-title"}, pic, cellTitle(n, i));
-    svg("rect", {x: 0, y: 0, width: 600, height: 340, fill: "#ffffff"}, pic);
-    svg("rect", {x: 20, y: 40, width: 470, height: 280, rx: 60, fill: "#fff7ed", stroke: "#c2410c", "stroke-width": 4}, pic);
-    svg("text", {x: 30, y: 26, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("Cell model (too small to see with a light microscope)"));
+    materials(pic);
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("wall"));
+    oval(pic, 300, 202, 420, 270, paint("glow"), detail);
     const off = key => broken === key;
-    const fill = (key, color) => off(key) ? "#e5e7eb" : color;
-    const stroke = (key, color) => off(key) ? "#6b7280" : color;
-    const cross = (x, y) => { svg("path", {d: "M" + (x - 14) + " " + (y - 14) + "l28 28M" + (x + 14) + " " + (y - 14) + "l-28 28", stroke: "#b91c1c", "stroke-width": 4, "stroke-linecap": "round"}, pic); };
+    const cross = (x, y) => line(pic, `M${x - 17} ${y - 17}l34 34M${x + 17} ${y - 17}l-34 34`, "#b91c1c", 7);
     const label = (x, y, text, key) => {
-      svg("text", {x, y, "text-anchor": "middle", class: "zsa-vm-svglabel", "aria-hidden": "true"}, pic, text);
-      if (off(key)) svg("text", {x, y: y + 17, "text-anchor": "middle", class: "zsa-vm-svgstop", "aria-hidden": "true"}, pic, t("(stopped)"));
+      caption(pic, x, y, "zsa-vm-svglabel zsa-vm-svglabel--dark", text);
+      if (off(key)) caption(pic, x, y + 20, "zsa-vm-svgstop", t("(stopped)"));
     };
+    // The cell, with its double membrane line
+    oval(pic, 296, 200, 284, 188, paint("cell"), {stroke: "#b4541f", "stroke-width": 9});
+    oval(pic, 296, 200, 284, 188, "none", {stroke: "#ffd9b5", "stroke-width": 2.5, ...detail});
     // Nucleus
-    svg("circle", {cx: 110, cy: 180, r: 50, fill: "#ede9fe", stroke: "#6d28d9", "stroke-width": 3}, pic);
-    svg("circle", {cx: 120, cy: 172, r: 14, fill: "#c4b5fd"}, pic);
-    label(110, 250, t("Nucleus"), "nucleus");
-    // Rough ER: folded sacs beside the nucleus. With the Golgi stopped, protein (dots) piles up inside.
-    for (let k = 0; k < 3; k++) svg("path", {d: "M175 " + (130 + k * 34) + "q20 -14 40 0t40 0", fill: "none", stroke: "#0e7490", "stroke-width": 7, "stroke-linecap": "round"}, pic);
-    if (r && r.buildup === "protein") for (let k = 0; k < 9; k++) svg("circle", {cx: 185 + (k % 3) * 30, cy: 122 + Math.floor(k / 3) * 34, r: 5, fill: "#ea580c"}, pic);
-    label(215, 108, t("Rough ER"), "er");
+    svg("circle", {cx: 122, cy: 196, r: 64, fill: paint("nucleus"), stroke: "#5b32ab", "stroke-width": 4}, pic);
+    for (let k = 0; k < 14; k++) oval(pic, 122 + 64 * Math.cos(k * .449), 196 + 64 * Math.sin(k * .449), 3.2, 3.2, "#efe4ff", detail);
+    svg("circle", {cx: 138, cy: 182, r: 19, fill: "#5b32ab", opacity: .75}, pic);
+    label(122, 284, t("Nucleus"), "nucleus");
+    // Rough ER: folded sacs beside the nucleus, dotted with ribosomes. With the Golgi stopped, protein piles up inside.
+    for (let k = 0; k < 4; k++) {
+      const fold = `M206 ${130 + k * 32}q26 -20 50 0t50 0`;
+      line(pic, fold, "#0b6377", 17); line(pic, fold, "#7fd6e4", 9, detail);
+      for (let m = 0; m < 6; m++) oval(pic, 208 + m * 19, 118 + k * 32 + [2, -6, -2, 6, 14, 8][m], 2.8, 2.8, "#083c49", detail);
+    }
+    if (r && r.buildup === "protein") for (let k = 0; k < 12; k++) svg("circle", {cx: 222 + (k % 3) * 32, cy: 126 + Math.floor(k / 3) * 32 + [-3, 4, 4][k % 3], r: 7.5, fill: paint("packet"), stroke: "#7a2f06", "stroke-width": 1.5, class: "zsa-vm-solid"}, pic);
+    label(256, 104, t("Rough ER"), "er");
     // Golgi apparatus: stacked arcs.
-    for (let k = 0; k < 4; k++) svg("path", {d: "M300 " + (165 + k * 12) + "q30 -16 60 0", fill: "none", stroke: stroke("golgi", "#b45309"), "stroke-width": 6, "stroke-linecap": "round"}, pic);
-    if (off("golgi")) cross(330, 182);
-    label(330, 130, t("Golgi apparatus"), "golgi");
+    for (let k = 0; k < 5; k++) {
+      const arc = `M${350 + k * 3} ${168 + k * 15}q38 -20 ${76 - k * 6} 0`;
+      line(pic, arc, off("golgi") ? "#7b828a" : "#8a4b0a", 12); line(pic, arc, off("golgi") ? "#cfd4d9" : "#f4b04d", 6, detail);
+    }
+    if (off("golgi")) cross(388, 192);
+    label(388, 258, t("Golgi apparatus"), "golgi");
     // Mitochondria
-    [[180, 285], [280, 280], [380, 285]].forEach(([x, y]) => {
-      svg("ellipse", {cx: x, cy: y, rx: 30, ry: 13, fill: fill("mitochondria", "#fecaca"), stroke: stroke("mitochondria", "#b91c1c"), "stroke-width": 3}, pic);
-      svg("path", {d: "M" + (x - 20) + " " + y + "q5 -8 10 0t10 0t10 0t10 0", fill: "none", stroke: stroke("mitochondria", "#b91c1c"), "stroke-width": 2}, pic);
+    [[212, 338], [300, 350], [392, 338]].forEach(([x, y]) => {
+      const edge = off("mitochondria") ? "#6b7280" : "#8f241c";
+      oval(pic, x, y, 38, 17, paint(off("mitochondria") ? "off" : "mito"), {stroke: edge, "stroke-width": 3.5});
+      line(pic, `M${x - 27} ${y + 2}q5 -14 9 0t9 0t9 0t9 0t9 0t9 0`, edge, 2.8);
     });
-    if (off("mitochondria")) cross(280, 280);
-    label(280, 258, t("Mitochondria"), "mitochondria");
-    // Lysosomes. With them stopped, wastes (grey blobs) pile up.
-    [[400, 95], [432, 110], [398, 127]].forEach(([x, y]) => svg("circle", {cx: x, cy: y, r: 11, fill: fill("lysosomes", "#bbf7d0"), stroke: stroke("lysosomes", "#15803d"), "stroke-width": 3}, pic));
-    if (off("lysosomes")) cross(412, 110);
-    label(425, 160, t("Lysosomes"), "lysosomes");
-    if (r && r.buildup === "wastes") [[60, 90], [90, 300], [250, 70], [150, 70], [455, 280], [330, 300]].forEach(([x, y]) => svg("circle", {cx: x, cy: y, r: 9, fill: "#9ca3af"}, pic));
-    // Vesicles carry the protein out through the membrane: one dot for every 5 packages per hour.
-    const count = r ? Math.round(r.out / 5) : 0;
-    for (let k = 0; k < count; k++) svg("circle", {cx: 380 + k * 12, cy: 215 + (k % 2) * 14, r: 6, fill: "#ea580c", stroke: "#9a3412", "stroke-width": 1.5}, pic);
-    svg("path", {d: "M500 200h60m-12 -10l12 10l-12 10", fill: "none", stroke: "#0f2540", "stroke-width": 3}, pic);
-    svg("text", {x: 505, y: 236, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("Protein out"));
-    svg("text", {x: 505, y: 262, class: "zsa-vm-svgtext", "aria-hidden": "true"}, pic, r && i < done[n] ? t("{out} per hour", {out: r.out}) : t("Not run yet"));
-    svg("text", {x: 505, y: 60, class: "zsa-vm-svgsmall", "aria-hidden": "true"}, pic, t("Energy (ATP)"));
-    svg("text", {x: 505, y: 86, class: "zsa-vm-svgtext", "aria-hidden": "true"}, pic, r && i < done[n] ? t(ATP[r.atp]) : t("Not run yet"));
+    if (off("mitochondria")) cross(300, 350);
+    label(300, off("mitochondria") ? 298 : 312, t("Mitochondria"), "mitochondria");
+    // Lysosomes. With them stopped, wastes (gray lumps) pile up.
+    [[398, 70], [440, 78], [414, 104]].forEach(([x, y]) => svg("circle", {cx: x, cy: y, r: 16, fill: paint(off("lysosomes") ? "off" : "lyso"), stroke: off("lysosomes") ? "#6b7280" : "#1d6b37", "stroke-width": 3}, pic));
+    if (off("lysosomes")) cross(418, 84);
+    label(470, off("lysosomes") ? 130 : 140, t("Lysosomes"), "lysosomes");
+    if (r && r.buildup === "wastes") [[96, 104], [160, 78], [330, 60], [500, 250], [120, 318], [330, 226], [486, 292]].forEach(([x, y]) =>
+      path(pic, `M${x - 15} ${y}q-2 -14 12 -13q14 -7 17 6q8 14 -7 17q-16 7 -22 -10Z`, "#7c7468", {stroke: "#3f3a33", "stroke-width": 2, class: "zsa-vm-solid"}));
+    // Packets carry the protein out through the membrane: one for every 5 packages per hour.
+    const count = r ? Math.round(r.out / 5) : 0, moving = group(pic, {class: fresh ? "zsa-vm-packets" : null});
+    for (let k = 0; k < count; k++) svg("circle", {cx: 626 - k * 19, cy: 200 + (k % 2 ? 13 : -9), r: 9, fill: paint("packet"), stroke: "#7a2f06", "stroke-width": 2, class: "zsa-vm-solid"}, moving);
+    line(pic, "M592 240h36m-13 -12l13 12l-13 12", "#96fdd7", 5);
+    const ran = r && i < done[n], pending = t("Not run yet");
+    meter(parent, [t("Energy (ATP)") + ": " + (ran ? t(ATP[r.atp]) : pending), t("Cell model (too small to see with a light microscope)")],
+      t("Protein out") + ": " + (ran ? t("{out} per hour", {out: r.out}) : pending));
   }
-  // On phones keep one copy of the apparatus, next to the current
-  // trial or its result. The full results table follows the task card.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  let sceneBox;
+  // On phones keep one copy of the drawing in the task card, above the last result and the next trial. The full
+  // results table follows the task card. On wider screens the drawing stays beside the card.
+  const phone = matchMedia("screen and (max-width:600px)");
+  let sceneBox, fresh = false;
   function placeScene() {
     const task = $("task"), bench = $("bench");
     if (phone.matches !== (task.nextElementSibling === bench)) {
@@ -410,24 +520,25 @@
         if (phone.matches) bench.before(task); else bench.after(task);
       } else if (phone.matches) task.after(bench); else task.before(bench);
     }
+    const result = task.querySelector(".zsa-vm-observe") || task.querySelector(".zsa-vm-example-box");
     if (!phone.matches) {
-      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
-      return;
+      if (sceneBox.parentNode !== bench) bench.prepend(sceneBox);
+      return result;
     }
     const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
-    const result = task.querySelector(".zsa-vm-observe") || task.querySelector(".zsa-vm-example-box");
-    const anchor = action ? action.parentElement : result;
-    if (anchor) anchor.before(sceneBox);
+    const anchor = result || task.querySelector(".zsa-vm-intro");
+    anchor.before(sceneBox);
+    // When the last result and the next button do not fit on the screen with the drawing, the drawing goes to the button.
+    if (result && action && action.getBoundingClientRect().bottom - sceneBox.getBoundingClientRect().top > innerHeight - 16) action.parentElement.before(sceneBox);
     return result;
   }
   function showTrial() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (!["example", "run", "focus"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-vm-example-box, .zsa-vm-observe")) return;
-    const scene = sceneBox.getBoundingClientRect();
-    const top = scene.top - 8;
-    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    const scene = sceneBox.getBoundingClientRect(), box = active.getBoundingClientRect();
+    const top = Math.min(scene.top, box.top) - 8, bottom = Math.max(scene.bottom, box.bottom) + 8;
     if (bottom - top > innerHeight) {
       active.scrollIntoView({block: "nearest", behavior: "instant"});
       return;
@@ -452,7 +563,7 @@
     const fit = () => box.querySelectorAll("svg.zsa-vm-scene text").forEach(node => {
       node.removeAttribute("textLength");
       const x = Number(node.getAttribute("x")), wide = node.getBBox().width;
-      const room = (node.getAttribute("text-anchor") === "middle" ? 2 * Math.min(x, 600 - x) : 600 - x) - 6;
+      const room = (node.getAttribute("text-anchor") === "middle" ? 2 * Math.min(x, 640 - x) : 640 - x) - 6;
       if (wide <= room || room <= 0) return;
       node.setAttribute("textLength", String(Math.floor(room)));
       node.setAttribute("lengthAdjust", "spacingAndGlyphs");
@@ -466,12 +577,14 @@
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
-    el("h2", {class: "zsa-vm-benchtitle"}, bench, SCOPE(part) ? t("Microscope") : t("Cell model"));
     const box = el("div", {class: "zsa-vm-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-vm-benchtitle"}, box, (SCOPE(part) ? t("Microscope") : t("Cell model")) + " ");
+    el("span", {}, title, t(PARTS[part]));
     sceneBox = box;
     if (SCOPE(part)) { drawScope(box, part); drawKnob(box, part); } else drawCell(box, part);
     fitLabels(box);
     resultsTable(bench, part);
+    fresh = false;
     if (keep) focusKey(keep);
   }
   function predCell(row, n, i) {
@@ -600,21 +713,27 @@
   };
   function stepPart(task, n) {
     const rows = ROWS(n), next = done[n];
-    el("p", {}, task, t(HOW[n]));
-    el("p", {class: "zsa-vm-variable"}, task, t(VARIABLE[n]));
     badges(task, rows.length, next);
+    // The trial comes first, next to the drawing. How the test is done follows it.
+    const method = () => {
+      if (next > 1) exampleBox(task, exampleText(n));
+      el("p", {}, task, t(HOW[n]));
+      el("p", {class: "zsa-vm-variable"}, task, t(VARIABLE[n]));
+    };
     if (next === 0) {
-      el("p", {}, task, t("Start with the worked example in Row 1."));
+      el("p", {class: "zsa-vm-intro"}, task, t("Start with the worked example in Row 1."));
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-vm-example", "data-zsa-key": "example"}, el("div", {class: "zsa-vm-row"}, task), () => {
         done[n] = 1;
         placed[n] = false;
+        fresh = true;
         drawAll("predict:up");
         announce(exampleText(n));
       });
+      method();
       return;
     }
-    exampleBox(task, exampleText(n));
     if (next > 1) lastResult(task, n, next - 1);
+    else exampleBox(task, exampleText(n));
     if (next < rows.length) {
       el("h3", {class: "zsa-vm-rowtitle"}, task, t("Row {n}: {trial}", {n: next + 1, trial: rowName(n, next)}));
       if (placed[n]) {
@@ -622,6 +741,7 @@
         el("p", {class: "zsa-vm-observetitle"}, box, t("Now focus"));
         el("p", {}, box, t("The slide is on the stage. Turn the focus knob under the microscope view until the cells are sharp. The row is recorded when they are."));
         button(t("Go to the focus knob"), "arrow", {"data-zsa-key": "tofocus"}, el("div", {class: "zsa-vm-row"}, task), () => focusKey("focus"));
+        method();
         return;
       }
       predictRow(task, {
@@ -630,18 +750,20 @@
         words: PREDICT[n], value: preds[n][next], runLabel: SCOPE(n) ? t("Place the slide") : t("Run the trial"),
         onPick: dir => { preds[n][next] = dir; drawAll("run"); announce(t("Prediction: {word}. Run is unlocked.", {word: t(PREDICT[n][dir])})); },
         onRun: () => {
-          if (!SCOPE(n)) { done[n] = next + 1; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); return; }
+          if (!SCOPE(n)) { done[n] = next + 1; fresh = true; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); return; }
           placed[n] = true;
           knob[n] = 0;
           drawAll("focus");
           announce(t("The slide is on the stage and out of focus. Turn the focus knob until the cells are sharp."));
         }
       });
+      method();
       return;
     }
     const box = el("div", {class: "zsa-vm-done"}, task);
     el("p", {}, box, t(DONE_TEXT[n]));
     if (n < 4) button(t("Go on to {part}", {part: t(PARTS[n + 1])}), "arrow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "next"}, el("div", {class: "zsa-vm-row"}, box), () => goPart(n + 1));
+    method();
   }
 
   // ---- Copy my data: every row of every part, with its prediction ----
