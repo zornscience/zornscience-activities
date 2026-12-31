@@ -1,6 +1,6 @@
 # Trials and Error Bars
 
-Version: 1.0.0
+Version: 1.0.1
 
 A lab tool for a student's own repeated measurements. Type or paste the trials, see the averages with error bars, ask whether a difference is real, straighten a curved graph to read its slope with units, and take the graph, table and caption into a lab report. It pairs with [Standard Error and Error Bars](https://zornscience.org/science/quantitative-skills/statistics/standard-error-and-error-bars/) and [Mean, Range, and Standard Deviation](https://zornscience.org/science/quantitative-skills/statistics/mean-range-and-standard-deviation/), and it completes the [Virtual Lab Graphing Tool](../virtual-lab-graphing/), which takes one y for each x and fits one straight line.
 
@@ -38,4 +38,5 @@ EN / ES switches in place, so typed data stays. New terms are in [SPANISH_TERMS.
 
 ## Changelog
 
+- 1.0.1: Going back to Averages puts the slope card away, and the figure caption counts only the trials of points on the graph.
 - 1.0.0: First version.
