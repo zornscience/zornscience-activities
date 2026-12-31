@@ -113,7 +113,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Biomolecules Food Testing Lab");
     expect(d.activity.id).toBe(53);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({control: 1, sugar: 1, starch: 1, foodA: 0, foodB: 1});
     expect(d.show).toBe(0);
     await finish(page);
