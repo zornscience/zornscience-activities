@@ -802,14 +802,16 @@
     const clockText = s("text", {x: 24, y: 40, class: "zsa-fy-scene-clock"}, svg);
     s("text", {x: 140, y: 278, "text-anchor": "middle", class: "zsa-fy-scene-label"}, svg).textContent = t("hookDough");
     // On a phone the bottle's caption takes two lines, so a wide system font cannot push it into the dough's caption.
+    // The longer Spanish caption takes two lines at every size, so it stays inside the picture.
     const bottleLabel = s("text", {x: 352, y: 278, "text-anchor": "middle", class: "zsa-fy-scene-label"}, svg);
     const bottleWords = t("hookBottle"), cut = bottleWords.indexOf("+") + 1;
     s("tspan", {}, bottleLabel).textContent = bottleWords.slice(0, cut);
     const bottleRest = s("tspan", {}, bottleLabel);
     bottleRest.textContent = bottleWords.slice(cut);
     function placeBottleLabel() {
-      bottleLabel.setAttribute("y", hookPhone.matches ? 264 : 278);
-      if (hookPhone.matches) { bottleRest.setAttribute("x", 352); bottleRest.setAttribute("dy", 23); }
+      const twoLines = hookPhone.matches || bottleWords.length > 20;
+      bottleLabel.setAttribute("y", twoLines ? 264 : 278);
+      if (twoLines) { bottleRest.setAttribute("x", 352); bottleRest.setAttribute("dy", 23); }
       else { bottleRest.removeAttribute("x"); bottleRest.removeAttribute("dy"); }
     }
     hookPhone.addEventListener("change", placeBottleLabel);
