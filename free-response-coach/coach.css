@@ -143,6 +143,7 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 .zsa-frc textarea {display:block; width:100%; min-width:0; padding:10px 14px; border:2px solid #8f88bd; border-radius:14px; background:#fffdf5; color:#1e293b; font:inherit; font-size:17px; line-height:1.55; resize:vertical;}
 .zsa-frc textarea:focus-visible {border-color:var(--fr-violet);}
 .zsa-frc-symbolbtn {min-height:44px; padding:6px 14px; border:1px solid #b9b3dc; border-radius:99px; background:white; color:var(--fr-ink); font-size:15px; font-weight:650; white-space:nowrap;}
+.zsa-frc-symbolsign {margin-right:8px; color:var(--fr-violet);}
 .zsa-frc-symbolbtn[aria-expanded="true"] {background:#ede9fe; border-color:var(--fr-violet);}
 .zsa-frc-symbols {display:flex; flex-wrap:wrap; gap:6px;}
 .zsa-frc-symbol {min-width:44px; min-height:44px; padding:4px 8px; border:1px solid #b9b3dc; border-radius:12px; background:white; color:var(--fr-ink); font-size:18px; font-weight:600;}

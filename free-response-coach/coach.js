@@ -325,8 +325,8 @@
     area.addEventListener("input", function () { grow(); onInput(area.value); }); grow();
     var head = node("div", "zsa-frc-fieldhead"); add(head, l);
     if (symbols) {
-      var bar = symbolBar(area, id + "s"), tog = node("button", "zsa-frc-symbolbtn", "x₂ → Δ"); tog.type = "button";
-      tog.setAttribute("aria-expanded", "false"); tog.setAttribute("aria-controls", bar.id); tog.setAttribute("aria-label", t("Symbols"));
+      var bar = symbolBar(area, id + "s"), tog = node("button", "zsa-frc-symbolbtn", t("Symbols")), sign = node("span", "zsa-frc-symbolsign", "x₂ Δ"); tog.type = "button"; sign.setAttribute("aria-hidden", "true"); tog.insertBefore(sign, tog.firstChild);
+      tog.setAttribute("aria-expanded", "false"); tog.setAttribute("aria-controls", bar.id);
       tog.addEventListener("click", function () { bar.hidden = !bar.hidden; tog.setAttribute("aria-expanded", String(!bar.hidden)); });
       add(head, tog); add(box, head, bar, area);
     } else add(box, head, area);
