@@ -37,5 +37,5 @@ function next(i){
   setTimeout(function(){win.scrollTo(0,+s[2]||0);if(q.get("m"))measure(s.join(":"),doc,win);next(i+1);},250);};
  document.getElementById("row").appendChild(f);
 }
-setTimeout(function(){next(0);},+q.get("wait")||1500);
+setTimeout(function(){next(0);},+q.get("wait")||6000);
 }());
