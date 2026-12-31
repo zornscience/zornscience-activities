@@ -11,6 +11,7 @@ function put(ps,opened){localStorage.setItem(KEY,JSON.stringify({v:1,active:"p0"
 var S={
  setup:function(){localStorage.removeItem(KEY);},
  plan:function(){put([plan("chem",[1,2],now+21,null,now,[2,5])]);},
+ full:function(){put([plan("chem",[1,2],now+21,null,now),plan("phys",[3],now+18,null,now),plan("cbio",[1,2,3],now+30,null,now),plan("qs",[1],now+9,null,now)]);},
  mid:function(){var p=plan("chem",[1,2],now+11,null,now-10,[2,5]);live(p,now-10,now-1,[-2,-1]);put([p,plan("phys",[3],now+18,null,now)],now-2);},
  half:function(){var p=plan("chem",[1,2],now+11,null,now-10,[2,5]);live(p,now-10,now-1,[]);var d=M.build(p,info(p),now).days.find(function(x){return x.day===now;});if(d&&d.items[0])p.log.push({d:now,k:d.items[0].kind,id:d.items[0].id,ok:true,m:d.items[0].minutes});put([p]);},
  done:function(){var p=plan("chem",[1],now+6,null,now-6,[2]);live(p,now-6,now,[]);put([p]);},

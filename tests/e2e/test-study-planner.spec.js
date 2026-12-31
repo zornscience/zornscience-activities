@@ -58,7 +58,7 @@ test("a plan is there on first load and follows every choice", async ({page, pro
   await expect(page.getByRole("button", {name: /1\s*Atomic Structure/})).toContainText("5 of 6");
   await audit(page, "setup");
   // AP classes offer the exam date.
-  await page.getByLabel("AP® Biology").check();
+  await page.getByRole("radio", {name: "AP® Biology"}).check();
   await page.getByRole("button", {name: "AP® Exam, May 3"}).click();
   await page.getByRole("button", {name: "All units (final exam)"}).click();
   await expect(page.locator("#zsa-tsp-stage-title")).toHaveText("AP® Biology: AP® Exam");
@@ -213,6 +213,46 @@ test("two tests at once, saving turned off, a full store, and Delete leaves noth
   await expect(page.locator("#zsa-tsp-note")).toContainText("This browser is not saving your plan. Use Copy plan link or Print to keep it.");
 });
 
+test("a fifth plan asks which one to replace, and nothing disappears on its own", async ({page, problems}) => {
+  void problems;
+  await start(page);
+  for (var course of ["phys", "bio", "qs"]) await start(page, "?course=" + course);
+  var before = (await stored(page)).plans.map((p) => p.id);
+  expect(before.length).toBe(4);
+  await go(page, "?course=apchem");
+  await page.locator("#zsa-tsp-go").click();
+  var note = page.locator("#zsa-tsp-note");
+  await expect(note).toContainText("You have 4 plans, and this page has no room for more. Pick one to replace, or tap Not now.");
+  await expect(note.getByRole("button")).toHaveCount(5);
+  await expect(note.getByRole("button", {name: "Not now"})).toBeFocused();
+  await audit(page, "no room for a fifth plan");
+  await note.getByRole("button", {name: "Not now"}).click();
+  await expect(page.locator("#zsa-tsp-setup")).toBeVisible();
+  expect((await stored(page)).plans.map((p) => p.id)).toEqual(before);
+  await page.locator("#zsa-tsp-go").click();
+  await note.getByRole("button", {name: /^Replace Physics: Unit 1, Jan /}).click();
+  await expect(page.locator("#zsa-tsp-stage-title")).toHaveText("AP® Chemistry: Unit 1");
+  await go(page);
+  await expect(page.locator("#zsa-tsp-stage-title")).toHaveText("AP® Chemistry: Unit 1");
+  expect((await stored(page)).plans.map((p) => p.plan.course)).toEqual(["chem", "bio", "qs", "apchem"]);
+});
+
+test("a past day still opens after its topic was taken out of the plan", async ({page, problems}) => {
+  void problems;
+  await start(page);
+  await page.getByRole("button", {name: /^Got it/}).first().click();
+  await go(page, "", "2027-01-02");
+  await page.getByRole("button", {name: "Change my plan"}).click();
+  await page.getByRole("button", {name: /3\s*Ionic Bonding/}).click();
+  await page.getByRole("button", {name: /1\s*Atomic Structure/}).click();
+  await page.getByRole("button", {name: "Update my plan"}).click();
+  await expect(page.locator("#zsa-tsp-stage-title")).toHaveText("Chemistry: Unit 3");
+  await dayCell(page, /^Thursday, December 31\./).click();
+  await expect(page.locator("#zsa-tsp-daytitle")).toHaveText("Thu, Dec 31");
+  await expect(page.locator("#zsa-tsp-daynote")).toHaveText("What you did.");
+  await expect(items(page)).toHaveCount(1);
+});
+
 test("a plan link opens the same plan for someone else and leaves the address clean", async ({page, context, browser, problems}) => {
   void problems;
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -317,7 +357,7 @@ test("Spanish has no English left, and switching language keeps an unsaved plan"
   await audit(page, "Spanish plan");
   // In place, from setup, before anything is saved.
   await page.getByRole("button", {name: "Examen nuevo"}).click();
-  await page.getByRole("button", {name: /4\s*Enlace covalente|4\s*\w/}).last().click();
+  await page.getByRole("button", {name: /^4\s*Enlace covalente/}).click();
   var title = await page.locator("#zsa-tsp-stage-title").textContent();
   expect(title).toMatch(/^Química: Unidades 1 y 4$/);
   await page.getByRole("link", {name: /EN\s*English/}).click();

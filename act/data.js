@@ -199,7 +199,7 @@
     underlined: "Underlined part:",
     soloHeading: "{name} test",
     privacyOff: "Nothing is saved or sent anywhere.",
-    privacyOn: "Scores are saved only if you use a practice code and PIN, and they are never linked to your name.",
+    privacyOn: "Scores are saved only if you use a practice code and PIN, and ZornScience never asks for your name.",
     codeTitle: "Do you have a practice code and PIN?",
     codeIntro: "A practice code and PIN save your scores so you can see how they change over time. You do not need an account, and your name, email and school are never saved.",
     codeHaveTitle: "Yes, I have a code and PIN",
