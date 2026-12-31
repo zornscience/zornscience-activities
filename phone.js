@@ -1,0 +1,2 @@
+// ?w=390,320&h=844&p=<page and query, encoded>&s=<scroll y>
+var q=new URLSearchParams(location.search);(q.get("w")||"390,320").split(",").forEach(function(w,i){var f=document.createElement("iframe");f.style.width=w+"px";f.style.height=(q.get("h")||"844")+"px";f.src=(q.getAll("p")[i]||q.get("p")||"test-study-planner/index.html");f.title="p"+i;f.onload=function(){if(q.get("s"))f.contentWindow.scrollTo(0,+q.get("s").split(",")[i]||+q.get("s").split(",")[0]);};document.body.appendChild(f);});
