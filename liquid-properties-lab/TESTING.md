@@ -1,6 +1,6 @@
 # Properties of Liquids Lab: testing
 
-Version: 1.0.6
+Version: 1.1.0
 
 ## Phone actions
 

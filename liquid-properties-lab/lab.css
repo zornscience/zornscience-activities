@@ -1,5 +1,6 @@
 /* Properties of Liquids Lab. Classes are zsa-lq-. Load after zsa-base.css and zsa-lab-a11y.css.
-   A lab bench holds a penny and dropper, a temperature probe with its graph, or a test tube. What happens is also told
+   A large drawing holds a penny under a dropper, a temperature probe wired to its graph, or a test tube of blue water.
+   What happens is also told
    in words (the drawing's title and the What you saw list), the results are in tables, and feedback has a check mark
    or a circle arrow and words, so nothing relies on color or the picture alone. Text contrast is at least 4.5:1
    (checked by axe in the tests). */
@@ -44,24 +45,68 @@ body:has(.zsa-lq) {background:#eef2f5;}
 .zsa-lq-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
 .zsa-lq-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--lq-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-lq-trackdone .zsa-lq-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:760px) { .zsa-lq-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-lq-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-lq-tracknum {flex-basis:24px; height:24px;} }
+@media (max-width:979px) and (min-width:601px) { .zsa-lq-trackstep {font-size:14px; padding:6px 7px; gap:6px;} .zsa-lq-tracknum {flex-basis:24px; height:24px;} }
+/* On phones the five parts take one row: the current part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-lq-track {display:flex;}
+  .zsa-lq-track > li {flex:0 0 46px;}
+  .zsa-lq-track > li:has([aria-current="step"]) {flex:1 1 0; min-width:0;}
+  .zsa-lq-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:14px; overflow-wrap:anywhere;}
+  .zsa-lq-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
+  .zsa-lq-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-lq-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-lq-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+/* Layout. Phones: one column, and the script moves the drawing into the task card. From 601 px the drawing is on the
+   left and stays on the screen beside the task. From 980 px the data tables sit under the drawing. */
+.zsa-lq-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
+.zsa-lq-bench {display:contents;}
+.zsa-lq-bench--results {display:block; min-width:0; background:var(--lq-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--lq-ink);}
+.zsa-lq-tables {min-width:0;}
+.zsa-lq-tables > :first-child {margin-top:0;}
+.zsa-lq-bench > .zsa-lq-scenebox {position:sticky; top:8px;}
+@media (min-width:601px) {
+  .zsa-lq-layout {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
+  .zsa-lq-bench > .zsa-lq-scenebox, .zsa-lq-bench--results {grid-column:1; grid-row:1;}
+  .zsa-lq-taskcard {grid-column:2; grid-row:1;}
+  .zsa-lq-bench:not(.zsa-lq-bench--results) > .zsa-lq-tables {grid-column:1 / -1;}
+}
+@media (min-width:980px) {
+  .zsa-lq-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto 1fr;}
+  .zsa-lq-bench > .zsa-lq-scenebox {position:static;}
+  .zsa-lq-taskcard, .zsa-lq-bench--results {grid-row:1 / 3;}
+  .zsa-lq-bench:not(.zsa-lq-bench--results) > .zsa-lq-tables {grid-column:1; grid-row:2;}
+}
 
-/* The bench */
-.zsa-lq-bench {min-width:0; background:var(--lq-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--lq-ink);}
-.zsa-lq .zsa-lq-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-lq-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--lq-line); border-radius:14px; padding:8px;}
-.zsa-lq-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-lq-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
-.zsa-lq-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
-.zsa-lq .zsa-lq-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
-.zsa-lq .zsa-lq-display {margin:0; font-size:36px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
-.zsa-lq-unit {font-size:22px;}
-.zsa-lq .zsa-lq-meternote {margin:0; color:#d1fae5;}
+/* The bench: a title bar, the drawing and its readout */
+.zsa-lq-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-lq .zsa-lq-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
+.zsa-lq-benchtitle span {font-weight:700; color:white;}
+.zsa-lq-scene {display:block; width:100%; height:auto; max-height:56vh; background:#1b334a;}
+.zsa-lq-svglabel {font-size:23px; font-weight:650; fill:white;}
+.zsa-lq-svgsmall {font-size:20px; font-weight:650; fill:white;}
+.zsa-lq-svgaxis {font-size:20px; font-weight:700; fill:#0f2540;}
+.zsa-lq-svgtick {font-size:18px; font-weight:600; fill:#334155;}
+@media (forced-colors:active) {
+  .zsa-lq-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-lq-scene :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-lq-scene [fill="none"] {fill:none;}
+  .zsa-lq-scene [fill="url(#zsa-lq-glass)"] {fill:none;}
+  .zsa-lq-scene .zsa-lq-liquid {fill:GrayText; fill-opacity:.55;}
+  .zsa-lq-scene .zsa-lq-oil {fill:Canvas;}
+  .zsa-lq-scene .zsa-lq-paper {fill:none;}
+  .zsa-lq-scene .zsa-lq-solid {fill:CanvasText;}
+  .zsa-lq-scene .zsa-lq-curve {stroke:CanvasText; stroke-width:6;}
+  .zsa-lq-scene .zsa-lq-past {stroke:GrayText; stroke-width:2.5;}
+  .zsa-lq-scene .zsa-lq-grid {stroke:GrayText; stroke-width:.8;}
+  .zsa-lq-scene .zsa-lq-detail {display:none;}
+  .zsa-lq-scene text {fill:CanvasText;}
+}
+.zsa-lq-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; color:#96fdd7; padding:8px 15px 10px; font-variant-numeric:tabular-nums;}
+.zsa-lq .zsa-lq-meterlabel {margin:0; font-size:14px; line-height:1.35; color:#c2d5e6; flex:1 1 100%;}
+.zsa-lq .zsa-lq-display {margin:0; font-size:32px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#96fdd7;}
+.zsa-lq-unit {font-size:21px;}
+.zsa-lq .zsa-lq-meternote {margin:0; line-height:1.3; color:#c2d5e6;}
 
 /* Tables */
 .zsa-lq-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--lq-line); border-radius:12px; padding:0 10px 6px;}
@@ -74,7 +119,8 @@ body:has(.zsa-lq) {background:#eef2f5;}
 .zsa-lq-table thead th {background:#f1f5f9; color:var(--lq-ink); font-size:14px;}
 
 /* Task card */
-.zsa-lq-taskcard {background:white; border:1px solid var(--lq-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-lq-taskcard .zsa-btn[data-zsa-key="act"] {flex:1 1 auto; min-height:56px; font-weight:650;}
+.zsa-lq-taskcard {background:white; border:1px solid var(--lq-line); border-radius:16px; padding:12px 18px 16px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
 .zsa-lq-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-lq-choices {margin:12px 0; padding:8px 12px 10px; border:1px solid var(--lq-line); border-radius:12px;}
 .zsa-lq-choices legend {font-weight:650; color:var(--lq-ink); padding:0 4px;}
@@ -88,7 +134,6 @@ body:has(.zsa-lq) {background:#eef2f5;}
 .zsa-lq-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--lq-line);}
 /* The drawings */
 .zsa-lq-svgsymbol {font-size:22px; font-weight:700; fill:#334155;}
-.zsa-lq-svgsmall {font-size:16px; font-weight:600; fill:#334155;}
 .zsa-lq-safety {padding:8px 12px; border-left:4px solid var(--lq-amber); background:#fff7ed; border-radius:0 10px 10px 0; color:#7c2d12; font-size:15px;}
 .zsa-lq-tick {display:inline-flex; width:20px; height:20px; border-radius:50%; background:var(--lq-green); color:white; align-items:center; justify-content:center;}
 .zsa-lq-tick .zsa-lq-icon {width:14px; height:14px; flex-basis:14px;}
@@ -126,15 +171,11 @@ body:has(.zsa-lq) {background:#eef2f5;}
 .zsa-lq-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--lq-ink);}
 @media (max-width:480px) {
   .zsa-lq {padding-left:10px; padding-right:10px;}
-  .zsa-lq-bench {padding:10px;}
-  .zsa-lq-taskcard {padding:12px;}
-  .zsa-lq .zsa-lq-display {font-size:30px;}
   .zsa-lq-table th, .zsa-lq-table td {padding:5px 5px;}
   .zsa-lq-barside {margin-left:0;}
 }
 /* Drawings, readouts and the molecules table */
-.zsa-lq-svgtick {font-size:14px; fill:#475569;}
-.zsa-lq .zsa-lq-clock {margin:0; font-size:20px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#bbf7d0;}
+.zsa-lq .zsa-lq-clock {margin:0; font-size:20px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#96fdd7;}
 .zsa-lq-table td.zsa-lq-formula {white-space:nowrap;}
 .zsa-lq-table sub, .zsa-lq-sentence sub {font-size:.75em; line-height:0;}
 
@@ -148,13 +189,23 @@ body:has(.zsa-lq) {background:#eef2f5;}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){.zsa-lq-scene.zsa-dd-drop{animation:none}}
 
-/* The existing scene sits with the phone action. Short screens need room for the readout beside it. */
-.zsa-lq-taskcard .zsa-lq-scenebox {margin-top:10px; grid-template-columns:minmax(0,1fr);}
-.zsa-lq-taskcard .zsa-lq-scene {max-height:32vh;}
-.zsa-lq-taskcard .zsa-lq-meter {padding:6px 10px; gap:2px 8px;}
-.zsa-lq-taskcard .zsa-lq-display {font-size:26px;}
-.zsa-lq-taskcard .zsa-lq-scenebox + .zsa-lq-row {margin-top:8px;}
-@media (min-width:520px) and (max-height:500px) {
-  .zsa-lq-taskcard .zsa-lq-scenebox:has(.zsa-lq-meter) {grid-template-columns:minmax(0,1fr) 40%; align-items:center;}
-  .zsa-lq-taskcard .zsa-lq-scene {max-height:46vh;}
+/* On phones the drawing fills the task card from edge to edge, right above the button. */
+@media (max-width:600px) {
+  .zsa-lq .zsa-lq-taskcard {padding:10px 12px 12px;}
+  .zsa-lq-taskcard .zsa-lq-scenebox {margin:8px -13px 0; border-width:1px 0; border-radius:0;}
+  .zsa-lq-taskcard .zsa-lq-benchtitle {display:none;}
+  .zsa-lq-scene {max-height:36vh;}
+  .zsa-lq-meter {padding:5px 12px 7px; gap:0 10px;}
+  .zsa-lq .zsa-lq-display {font-size:25px;}
+  .zsa-lq .zsa-lq-meternote {font-size:14px;}
+  .zsa-lq-taskcard .zsa-lq-togglebtn {padding:8px 12px;}
+  .zsa-lq-row {margin:8px 0 4px;}
+}
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-lq .zsa-lq-benchtitle {padding:5px 12px;}
+  .zsa-lq-meter {padding:4px 12px 6px; gap:0 12px;}
+  .zsa-lq .zsa-lq-display {font-size:22px;}
+  .zsa-lq-unit {font-size:17px;}
+  .zsa-lq .zsa-lq-meternote {font-size:14px;}
+  .zsa-lq-scene {max-height:calc(100vh - 152px);}
 }
