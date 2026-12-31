@@ -58,3 +58,7 @@ One submitted answer per question. Empty or malformed input and a missing unit p
 Numeric answers accept half of the last requested place, with a 10% cushion for rounding, and exact equality for integer counts and ratios. Tolerance is calculated from the unrounded result and the requested significant figures or decimal places, so the displayed rounded answer always qualifies. All masses use the reference values rounded to two decimal places. Scientific notation with `e` is accepted. A correct value with a wrong unit earns no point, with explicit unit feedback. Correct values and units earn a point even if the requested significant figures or decimal places are wrong; the feedback states the precision issue and displays the properly rounded answer. Integer trailing zeros without a decimal point are treated as nonsignificant; use a decimal point or scientific notation to state precision explicitly.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+Question 1.1-3 names the unit to choose (atoms), because the unit list also has "count" and that choice was marked wrong. No keyed answer changed.

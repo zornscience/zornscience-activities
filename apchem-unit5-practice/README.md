@@ -61,3 +61,7 @@ Tab moves through native controls; arrows operate radios and selects. New questi
 1.0.0: Added 66 worked bilingual questions, four accessible models, kinetics reference, independent answer audits, browser coverage and the directory entry after Unit 4. Shared engine unchanged.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+Question 5.7-6 names the unit to choose (count), because "no units" fits a coefficient just as well and was marked wrong. No keyed answer changed.

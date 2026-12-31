@@ -60,3 +60,7 @@ English: `/apchem-unit7-practice/`. Spanish: `/apchem-unit7-practice/?lang=es`. 
 1.0.0: Added twelve topics, 72 worked bilingual questions, individual distractor feedback, equilibrium reference, four accessible models and the directory entry after Unit 6.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+Spanish only: eleven questions say "sin unidades" or "La respuesta no lleva unidades." in place of "usando sin unidades" and "Usa sin unidades." No keyed answer changed.

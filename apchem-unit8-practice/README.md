@@ -59,3 +59,7 @@ English: `/apchem-unit8-practice/`. Spanish: `/apchem-unit8-practice/?lang=es`. 
 1.0.0: Added eleven topics, 66 worked bilingual questions, 132 individual distractor explanations, acid-base reference, two accessible models, About and SEO metadata, sitemap entries and the directory entry after Unit 7.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+Spanish only: the worked solutions of 8.1-5 and 8.6-6 say "La respuesta no lleva unidades." in place of "Usa sin unidades." No keyed answer changed.

@@ -62,15 +62,15 @@
     "A polyatomic ion can contain covalent bonds while participating in an ionic lattice. Distinguish bonding within the ion from attraction between ions.",
     "Un ion poliatómico puede contener enlaces covalentes y participar en una red cristalina iónica. Distingue los enlaces dentro del ion de la atracción entre iones.");
 
-  num("2.2-1", "A model potential energy curve has its minimum at 154 pm and −350 kJ/mol, with separated atoms at 0 kJ/mol. What is the equilibrium bond length?", "Una curva modelo de energía potencial tiene su mínimo en 154 pm y −350 kJ/mol, con los átomos separados en 0 kJ/mol. ¿Cuál es la longitud de enlace de equilibrio?",
+  num("2.2-1", "A model potential energy curve has its minimum at 154 pm and −350. kJ/mol, with separated atoms at 0 kJ/mol. What is the equilibrium bond length?", "Una curva modelo de energía potencial tiene su mínimo en 154 pm y −350. kJ/mol, con los átomos separados en 0 kJ/mol. ¿Cuál es la longitud de enlace de equilibrio?",
     154, "154", "pm", {sf:3},
     "Read the horizontal coordinate of the minimum: 154 pm. At this separation, attractive and repulsive forces balance, so the net force is zero.",
     "Lee la coordenada horizontal del mínimo: 154 pm. A esta separación, las fuerzas de atracción y repulsión se equilibran, así que la fuerza neta es cero.");
-  num("2.2-2", "A model bond has minimum potential energy −350 kJ/mol at 154 pm. Separated atoms have energy 0 kJ/mol. How much energy per mole is needed to break these bonds from the minimum?", "Un enlace modelo tiene energía potencial mínima de −350 kJ/mol a 154 pm. Los átomos separados tienen energía de 0 kJ/mol. ¿Cuánta energía por mol se necesita para romper estos enlaces desde el mínimo?",
+  num("2.2-2", "A model bond has minimum potential energy −350. kJ/mol at 154 pm. Separated atoms have energy 0 kJ/mol. How much energy per mole is needed to break these bonds from the minimum?", "Un enlace modelo tiene energía potencial mínima de −350. kJ/mol a 154 pm. Los átomos separados tienen energía de 0 kJ/mol. ¿Cuánta energía por mol se necesita para romper estos enlaces desde el mínimo?",
     0 - (-350), "350.", "kJ/mol", {sf:3},
     "Bond dissociation requires energy input: ΔE = 0 − (−350) = +350 kJ/mol. The well depth is a positive energy magnitude, not the negative potential energy at the minimum.",
     "La disociación del enlace requiere un aporte de energía: ΔE = 0 − (−350) = +350 kJ/mol. La profundidad del pozo es una magnitud de energía positiva, no la energía potencial negativa del mínimo.");
-  num("2.2-3", "For a model bond with minimum −350 kJ/mol at 154 pm and separated-atom energy 0 kJ/mol, what energy is needed to dissociate 0.250 mol of bonds?", "Para un enlace modelo con mínimo de −350 kJ/mol a 154 pm y energía de los átomos separados de 0 kJ/mol, ¿qué energía se necesita para disociar 0.250 mol de enlaces?",
+  num("2.2-3", "For a model bond with minimum −350. kJ/mol at 154 pm and separated-atom energy 0 kJ/mol, what energy is needed to dissociate 0.250 mol of bonds?", "Para un enlace modelo con mínimo de −350. kJ/mol a 154 pm y energía de los átomos separados de 0 kJ/mol, ¿qué energía se necesita para disociar 0.250 mol de enlaces?",
     0.250 * 350, "87.5", "kJ", {sf:3},
     "The dissociation energy is 350 kJ/mol. Multiply by the amount of bonds: 0.250 mol × 350 kJ/mol = 87.5 kJ. The requested unit is energy, not energy per mole.",
     "La energía de disociación es 350 kJ/mol. Multiplica por la cantidad de enlaces: 0.250 mol × 350 kJ/mol = 87.5 kJ. La unidad solicitada es energía, no energía por mol.");

@@ -334,3 +334,7 @@ Each question in the answer review has a Show with passage button (Show question
 0.2.0: Test interface (milestone 2). Directions screen and Directions dialog; one question at a time with the passage beside it; top bar with section and passage label, timer, Hide timer and Directions; fixed bottom bar with Previous, a numbered navigator and Next across passages; Flag for review; review screen with links back and an on-page End section confirmation; countdown with a 5-minute notice and a clean end at 0 in mixed practice, count-up in one passage. Replaces the passage pages and the blank-question warning.
 
 0.1.0: Prototype ported into the repository (milestone 1). Question bank in `data.js`, scoring values in `config.js`, figures drawn from data, ZornScience branding, trademark footer, light and dark mode, local fonts.
+
+## Reading passage corrections, December 31, 2026
+
+The 1938 Fair Labor Standards Act required "many employers" to pay overtime, not "most" (the U.S. Department of Labor says it covered about one-fifth of the labor force), and the answer to that question says "many workers" to match. Human eyes have three types of cone cells, "the cells that sense color," not three types of light-sensitive cell, since they also have rods. No answer key changed.
