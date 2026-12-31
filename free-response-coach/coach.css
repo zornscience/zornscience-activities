@@ -194,6 +194,7 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 .zsa-frc .zsa-frc-doubt {padding:11px 14px; border-radius:12px; background:#fff7ed; border:1px solid #fdba74; color:#7c2d12; font-size:16px; line-height:1.45;}
 .zsa-frc-fix {display:grid; gap:10px; justify-items:start; padding:14px; border-radius:16px; background:#fffbeb; border:1px solid #fcd34d;}
 .zsa-frc-fix .zsa-frc-field {width:100%;}
+.zsa-frc-fix textarea {min-height:114px;}
 .zsa-frc .zsa-frc-fixlead {font-size:16px; line-height:1.45; color:#5f2a08; font-weight:600;}
 .zsa-frc-scorefoot {margin-top:16px;}
 
