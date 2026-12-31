@@ -561,6 +561,7 @@
   }
   function stepBrightness(task) {
     el("p", {}, task, t("A potassium plate sits in the vacuum tube. Shine light of different colors and brightness on it, and record each trial. Start with the three trials below, then try your own."));
+    el("p", {class: "zsa-pe-safety"}, task, t("Safety: a real ultraviolet lamp can burn your eyes and skin. Never look into it, and use the shield your teacher gives you."));
     const row = el("div", {class: "zsa-pe-row zsa-pe-presets"}, task);
     preset(row, t("Bright red: 650 nm, brightness 5"), "preset:red", 650, 5);
     preset(row, t("Dim violet: 400 nm, brightness 1"), "preset:dim", 400, 1);
@@ -569,7 +570,6 @@
     button(t("Record this trial"), "pin", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "record"}, rec, recordTrial);
     el("p", {class: "zsa-pe-note", id: "zsa-pe-note"}, task, say(lampNote));
     el("p", {class: "zsa-pe-small"}, task, t("Trials recorded: {n}.", {n: trials.length}));
-    el("p", {class: "zsa-pe-safety"}, task, t("Safety: a real ultraviolet lamp can burn your eyes and skin. Never look into it, and use the shield your teacher gives you."));
     if (!trialsReady()) {
       el("p", {class: "zsa-pe-small"}, task, t("Record at least three trials, with at least one that frees electrons and one that does not, to unlock the questions."));
       return;
