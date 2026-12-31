@@ -67,7 +67,8 @@
   }
   pictures();
   var CLASSES = {chemistry: ["chemistry"], reactions: ["chemistry"], labs: ["chemistry"], biology: ["biology"], physics: ["physics"],
-    "test-prep": ["test-prep"], "quantitative-skills": ["math"], "lab-tools": ["chemistry", "biology", "physics"]};
+    "test-prep": ["test-prep"], "quantitative-skills": ["math"], "lab-tools": ["chemistry", "biology", "physics"],
+    "study-tools": ["chemistry", "biology", "physics", "test-prep", "math"]};
   function plain(text) { return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   function find(spanish) {
     var box = root.querySelector(".zsa-home-find");

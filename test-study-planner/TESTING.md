@@ -1,0 +1,10 @@
+# Test Study Planner checks
+
+Version: 1.0.0
+
+- `node --test tests/unit/test-study-planner.test.js` (20 tests): day numbers for every day from 1999 to 2101; today's date in 10 time zones through clock changes and midnight; the gap before a review against the tested optimum; 3,000 random plans (nothing on test day, never more minutes than the student gave, no topic twice in a day, first visits before returns, shaky topics first when time is short); doing the plan never reshuffles it; skipped days, a week away, a moved test and Not yet; a test tomorrow; three weeks; days with no time; more time never covers fewer topics; plan links there and back, and damaged ones; saved plans checked before use; calendar files as valid iCalendar; the lesson list and its builder; every string in Mexican Spanish with the same placeholders, no dashes and none unused; no blaming words; storage only in `store.js`, which survives a blocked, full or damaged store; AP Exam dates.
+- `npx playwright test tests/e2e/test-study-planner.spec.js` on a fixed day (December 31, 2026): the live plan, topics and dates; the bars by keyboard, tap and dragging; a study day with Got it, Not yet, Undo and Do one more; missed days; days off, Feeling behind and changing the plan halfway; two plans, saving off, a full store and Delete; a plan link in another browser; the calendar file and the printout; the calendar by keyboard; a test tomorrow, test day and after; a lesson with no video; Spanish, also switched in place; privacy; 320, 390 and 1366 px in both languages with axe-core; high contrast; embed mode and the back link.
+- `node test-study-planner/tools/build-data.js --links` opens every lesson, unit and practice page in both languages. Run it after refreshing the list.
+- Shared checks that cover it: `tests/unit/static.test.js`, `tests/unit/home.test.js`, `tests/unit/locales.test.js`, `tests/e2e/about.spec.js`, `tests/e2e/seo.spec.js`, `tests/e2e/activity-headers.spec.js` and `tests/e2e/home-find.spec.js`.
+
+Not automated: real phones, real screen readers, Safari and Firefox date fields, school Chromebooks, importing the calendar file into Google Calendar, and paper printouts.
