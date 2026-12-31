@@ -8,6 +8,12 @@ Run `npx playwright test tests/e2e/phone-actions.spec.js -g liquid-properties-la
 
 Run from the repository root: `node --test tests/unit/liquid-properties-lab.test.js tests/unit/liquid-properties-labcheck.test.js` and `npx playwright test tests/e2e/liquid-properties-lab.spec.js tests/e2e/liquid-properties-labcheck.spec.js`.
 
+## Bench drawing (tests/e2e/liquid-properties-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, after trials in the first four parts: the drawing, its meter, the button and the result are on the screen, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The water dome is the tallest and the oil the flattest, the dot on the graph is at the probe's last temperature, and only mineral oil makes a second layer.
+- High contrast (light and dark) keeps the penny, the graph and the two layers.
+
 ## Unit tests (tests/unit/liquid-properties-lab.test.js)
 
 - 4,000 seeds: the room temperature, every drop count and every temperature drop are in their ranges, in tenths of a degree; water always holds the most drops and mineral oil the fewest; acetone always cools the probe the most of the four and mineral oil the least; methanol is always fastest and 1-butanol slowest in the series.

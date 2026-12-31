@@ -92,9 +92,9 @@ body:has(.zsa-lq) {background:#eef2f5;}
 .zsa-lq-benchtitle span {font-weight:700; color:white;}
 .zsa-lq-scene {display:block; width:100%; height:auto; max-height:56vh; background:#1b334a;}
 .zsa-lq-svglabel {font-size:23px; font-weight:650; fill:white;}
-.zsa-lq-svgsmall {font-size:20px; font-weight:650; fill:white;}
-.zsa-lq-svgaxis {font-size:20px; font-weight:700; fill:#0f2540;}
-.zsa-lq-svgtick {font-size:18px; font-weight:600; fill:#334155;}
+.zsa-lq-svgsmall {font-size:22px; font-weight:650; fill:white;}
+.zsa-lq-svgaxis {font-size:22px; font-weight:700; fill:#0f2540;}
+.zsa-lq-svgtick {font-size:21px; font-weight:600; fill:#334155;}
 @media (forced-colors:active) {
   .zsa-lq-scene {forced-color-adjust:none; background:Canvas;}
   .zsa-lq-scene :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}

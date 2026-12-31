@@ -2,9 +2,9 @@
 
 Version: 1.1.0
 
-Version 1.1.0: the action button keeps white text on its dark background while a step runs, so students can read it.
+Version 1.1.0: the lab opens on a large drawing of the bench: a penny under a dropper, a temperature probe wired to a screen with its graph, or a test tube of blue water. On phones it sits right above the button; from 601 px it stays beside the task; from 980 px the data tables sit under it. The run bar is below the lab. The numbers, questions, data and words did not change.
 
-During the first four parts the drawing, meter when present, trial button and result sentence are grouped above the results tables. Explain it keeps its original layout. This applies up to 600 px wide and on short screens up to 979 px wide and 500 px high. Larger layouts keep their existing arrangement.
+Version 1.0.6: the action button keeps white text on its dark background while a step runs, so students can read it.
 
 Version 1.0.4: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
