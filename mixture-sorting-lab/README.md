@@ -1,6 +1,8 @@
 # Mixture Sorting Lab
 
-Version: 1.0.3
+Version: 1.1.0
+
+Version 1.1.0 redraws the bench: one large picture of the test in a dark bench card, with a glass beaker, a striped card behind it and a wall clock for standing; a ring stand, funnel, filter paper and flask for the filter; and a flashlight, the beam and a card for the light. The six unknowns stand on a shelf of small beakers above it. The bench comes before the guesses on phones, the step track takes one row there, and the run bar is below the lab. The science, wording, checks and Copy my data are unchanged.
 
 Version 1.0.3: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
