@@ -1,6 +1,6 @@
 # AP Chemistry Unit 6 Practice testing
 
-Version: 1.2.1
+Version: 1.2.2
 
 ## Independent worked answers
 
@@ -12,7 +12,7 @@ ID | Work and reasoning | Expected answer
 6.1-2 | A dissolving salt cools the surrounding water. Heat enters the salt-dissolution system. | Endothermic, q(system) > 0, ΔH > 0
 6.1-3 | With heat exchange only between system and surroundings, conservation gives q(system) = −q(surroundings). | Equal magnitudes, opposite signs
 6.1-4 | At fixed pressure, exothermic heat leaves the system. A thermostat can hold its temperature constant. | ΔH < 0 does not require a system temperature increase
-6.1-5 | Surroundings lose 850 J. q(system) = −(−850 J). | +850 J
+6.1-5 | Surroundings lose 850. J. q(system) = −(−850 J). | +850 J
 6.1-6 | Surroundings gain 1.25 kJ. q(system) = −(+1.25 kJ). | −1.25 kJ
 6.2-1 | Exothermic model R40, peak100, P10, all kJ/mol. ΔH = 10 − 40. | −30 kJ/mol, exothermic
 6.2-2 | Reverse swaps R and P: 40 − 10. | +30 kJ/mol, endothermic

@@ -333,8 +333,8 @@
       "topic": "6.1",
       "type": "numeric",
       "prompt": {
-        "en": "The surroundings lose 850 J to a system. No other heat exchange occurs. Find q(system), including its sign, to three significant figures.",
-        "es": "Los alrededores pierden 850 J hacia un sistema. No ocurre otro intercambio de calor. Calcula q(sistema), con su signo, con tres cifras significativas."
+        "en": "The surroundings lose 850. J to a system. No other heat exchange occurs. Find q(system) in J, including its sign, to three significant figures.",
+        "es": "Los alrededores pierden 850. J hacia un sistema. No ocurre otro intercambio de calor. Calcula q(sistema) en J, con su signo, con tres cifras significativas."
       },
       "value": 850,
       "display": "+850.",
@@ -344,8 +344,8 @@
       },
       "tolerance": 0.55,
       "explanation": {
-        "en": "q(system) = −q(surroundings) = −(−850 J) = +850. J. The sign must be + because the system gains heat; a − sign is incorrect.",
-        "es": "q(sistema) = −q(alrededores) = −(−850 J) = +850. J. El signo debe ser + porque el sistema gana calor; un signo − es incorrecto."
+        "en": "q(system) = −q(surroundings) = −(−850 J) = +8.50 × 10<sup>2</sup> J. The sign must be + because the system gains heat; a − sign is incorrect.",
+        "es": "q(sistema) = −q(alrededores) = −(−850 J) = +8.50 × 10<sup>2</sup> J. El signo debe ser + porque el sistema gana calor; un signo − es incorrecto."
       }
     },
     {
@@ -353,8 +353,8 @@
       "topic": "6.1",
       "type": "numeric",
       "prompt": {
-        "en": "A system transfers heat to surroundings that gain 1.25 kJ. Find q(system), including its sign, to three significant figures.",
-        "es": "Un sistema transfiere calor a los alrededores, que ganan 1.25 kJ. Calcula q(sistema), con su signo, con tres cifras significativas."
+        "en": "A system transfers heat to surroundings that gain 1.25 kJ. Find q(system) in kJ, including its sign, to three significant figures.",
+        "es": "Un sistema transfiere calor a los alrededores, que ganan 1.25 kJ. Calcula q(sistema) en kJ, con su signo, con tres cifras significativas."
       },
       "value": -1.25,
       "display": "−1.25",
@@ -887,8 +887,8 @@
       "topic": "6.3",
       "type": "numeric",
       "prompt": {
-        "en": "A 25.0 g water sample cools from 30.0 °C to 20.0 °C. Use c = 4.18 J/(g·°C). Find q for the water with its sign and three significant figures.",
-        "es": "Una muestra de 25.0 g de agua se enfría de 30.0 °C a 20.0 °C. Usa c = 4.18 J/(g·°C). Calcula q del agua con su signo y tres cifras significativas."
+        "en": "A 25.0 g water sample cools from 30.0 °C to 20.0 °C. Use c = 4.18 J/(g·°C). Find q for the water in J, with its sign and three significant figures.",
+        "es": "Una muestra de 25.0 g de agua se enfría de 30.0 °C a 20.0 °C. Usa c = 4.18 J/(g·°C). Calcula q del agua en J, con su signo y tres cifras significativas."
       },
       "value": -1045,
       "display": "−1.05e3",
@@ -1151,8 +1151,8 @@
       "topic": "6.4",
       "type": "numeric",
       "prompt": {
-        "en": "A 50.0 g solution in a coffee-cup calorimeter cools from 30.00 °C to 24.00 °C. Use c = 4.18 J/(g·°C). Find q(solution), not q(reaction), with its sign and three significant figures.",
-        "es": "Una solución de 50.0 g en un calorímetro de vaso de espuma se enfría de 30.00 °C a 24.00 °C. Usa c = 4.18 J/(g·°C). Calcula q(solución), no q(reacción), con su signo y tres cifras significativas."
+        "en": "A 50.0 g solution in a coffee-cup calorimeter cools from 30.00 °C to 24.00 °C. Use c = 4.18 J/(g·°C). Find q(solution) in J, not q(reaction), with its sign and three significant figures.",
+        "es": "Una solución de 50.0 g en un calorímetro de vaso de espuma se enfría de 30.00 °C a 24.00 °C. Usa c = 4.18 J/(g·°C). Calcula q(solución) en J, no q(reacción), con su signo y tres cifras significativas."
       },
       "value": -1254,
       "display": "−1.25e3",
@@ -1397,8 +1397,8 @@
       "topic": "6.5",
       "type": "numeric",
       "prompt": {
-        "en": "Melt 0.250 mol of ice at its melting point without changing temperature. Use ΔH(fusion) = +6.01 kJ/mol. Find q for the water with its sign and three significant figures.",
-        "es": "Funde 0.250 mol de hielo en su punto de fusión sin cambiar la temperatura. Usa ΔH(fusión) = +6.01 kJ/mol. Calcula q del agua con su signo y tres cifras significativas."
+        "en": "Melt 0.250 mol of ice at its melting point without changing temperature. Use ΔH(fusion) = +6.01 kJ/mol. Find q for the water in kJ, with its sign and three significant figures.",
+        "es": "Funde 0.250 mol de hielo en su punto de fusión sin cambiar la temperatura. Usa ΔH(fusión) = +6.01 kJ/mol. Calcula q del agua en kJ, con su signo y tres cifras significativas."
       },
       "value": 1.5025,
       "display": "+1.50",
@@ -1417,8 +1417,8 @@
       "topic": "6.5",
       "type": "numeric",
       "prompt": {
-        "en": "Condense 0.100 mol of water vapor at its boiling point without changing temperature. Use ΔH(vaporization) = +40.7 kJ/mol. Find q for the water with its sign and three significant figures.",
-        "es": "Condensa 0.100 mol de vapor de agua en su punto de ebullición sin cambiar la temperatura. Usa ΔH(vaporización) = +40.7 kJ/mol. Calcula q del agua con su signo y tres cifras significativas."
+        "en": "Condense 0.100 mol of water vapor at its boiling point without changing temperature. Use ΔH(vaporization) = +40.7 kJ/mol. Find q for the water in kJ, with its sign and three significant figures.",
+        "es": "Condensa 0.100 mol de vapor de agua en su punto de ebullición sin cambiar la temperatura. Usa ΔH(vaporización) = +40.7 kJ/mol. Calcula q del agua en kJ, con su signo y tres cifras significativas."
       },
       "value": -4.07,
       "display": "−4.07",
@@ -1661,8 +1661,8 @@
       "topic": "6.6",
       "type": "numeric",
       "prompt": {
-        "en": "N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g) has ΔH = −92.2 kJ/mol of reaction. At constant pressure, what q accompanies formation of 0.300 mol NH<sub>3</sub>? Include its sign and three significant figures.",
-        "es": "N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g) tiene ΔH = −92.2 kJ/mol de reacción. A presión constante, ¿qué q acompaña la formación de 0.300 mol de NH<sub>3</sub>? Incluye su signo y tres cifras significativas."
+        "en": "N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g) has ΔH = −92.2 kJ/mol of reaction. At constant pressure, what q, in kJ, accompanies formation of 0.300 mol NH<sub>3</sub>? Include its sign and three significant figures.",
+        "es": "N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g) tiene ΔH = −92.2 kJ/mol de reacción. A presión constante, ¿qué q, en kJ, acompaña la formación de 0.300 mol de NH<sub>3</sub>? Incluye su signo y tres cifras significativas."
       },
       "value": -13.83,
       "display": "−13.8",

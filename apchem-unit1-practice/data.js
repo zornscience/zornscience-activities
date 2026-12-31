@@ -31,7 +31,7 @@
     0.250 * 44.01, "11.0", "g", {sf:3},
     "M(CO<sub>2</sub>) = 12.01 + 2(16.00) = 44.01 g/mol. Multiply: 0.250 mol × 44.01 g/mol = 11.0025 g, or 11.0 g.",
     "M(CO<sub>2</sub>) = 12.01 + 2(16.00) = 44.01 g/mol. Multiplica: 0.250 mol × 44.01 g/mol = 11.0025 g, es decir, 11.0 g.");
-  num("1.1-3", "How many N atoms are in 0.125 mol of N<sub>2</sub> molecules?", "¿Cuántos átomos de N hay en 0.125 mol de moléculas de N<sub>2</sub>?",
+  num("1.1-3", "How many N atoms are in 0.125 mol of N<sub>2</sub> molecules? Choose atoms as the unit.", "¿Cuántos átomos de N hay en 0.125 mol de moléculas de N<sub>2</sub>? Elige átomos como unidad.",
     0.125 * 6.022e23 * 2, "1.51e23", "atoms", {sf:3},
     "Each molecule has 2 N atoms. 0.125 mol × 6.022 × 10<sup>23</sup> molecules/mol × 2 atoms/molecule = 1.5055 × 10<sup>23</sup> atoms. Round to 1.51 × 10<sup>23</sup> atoms.",
     "Cada molécula tiene 2 átomos de N. 0.125 mol × 6.022 × 10<sup>23</sup> moléculas/mol × 2 átomos/molécula = 1.5055 × 10<sup>23</sup> átomos. Redondea a 1.51 × 10<sup>23</sup> átomos.");

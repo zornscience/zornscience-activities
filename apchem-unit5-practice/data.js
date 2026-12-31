@@ -1964,8 +1964,8 @@
       "topic": "5.7",
       "type": "numeric",
       "prompt": {
-        "en": "Proposed mechanism: Cl(g) + O<sub>3</sub>(g) → ClO(g) + O<sub>2</sub>(g); ClO(g) + O(g) → Cl(g) + O<sub>2</sub>(g). After canceling the catalyst and intermediate, what is the smallest whole-number coefficient of O<sub>2</sub> in the overall reaction?",
-        "es": "Mecanismo de reacción propuesto: Cl(g) + O<sub>3</sub>(g) → ClO(g) + O<sub>2</sub>(g); ClO(g) + O(g) → Cl(g) + O<sub>2</sub>(g). Después de cancelar el catalizador y el intermediario, ¿cuál es el menor coeficiente entero de O<sub>2</sub> en la reacción global?"
+        "en": "Proposed mechanism: Cl(g) + O<sub>3</sub>(g) → ClO(g) + O<sub>2</sub>(g); ClO(g) + O(g) → Cl(g) + O<sub>2</sub>(g). After canceling the catalyst and intermediate, what is the smallest whole-number coefficient of O<sub>2</sub> in the overall reaction? Choose count as the unit.",
+        "es": "Mecanismo de reacción propuesto: Cl(g) + O<sub>3</sub>(g) → ClO(g) + O<sub>2</sub>(g); ClO(g) + O(g) → Cl(g) + O<sub>2</sub>(g). Después de cancelar el catalizador y el intermediario, ¿cuál es el menor coeficiente entero de O<sub>2</sub> en la reacción global? Elige conteo como unidad."
       },
       "value": 2,
       "display": "2",
