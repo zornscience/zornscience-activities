@@ -831,8 +831,8 @@
         "es": "El modelo lineal usa ΔH° = +60.0 kJ/mol y ΔS° = +100. J/(mol·K), constantes. A 800. K, ¿qué ΔG° y conclusión son correctas?"
       },
       "explanation": {
-        "en": "Convert +100. J/(mol·K) to +0.100 kJ/(mol·K). ΔG° = +60.0 − 800.(+0.100) = −20.0 kJ/mol. With both ΔH° and ΔS° positive, the reaction becomes favorable above the 600 K crossing.",
-        "es": "Convierte +100. J/(mol·K) a +0.100 kJ/(mol·K). ΔG° = +60.0 − 800.(+0.100) = −20.0 kJ/mol. Con ΔH° y ΔS° positivas, la reacción se vuelve favorable por encima del cruce de 600 K."
+        "en": "Convert +1.00 × 10<sup>2</sup> J/(mol·K) to +0.100 kJ/(mol·K). ΔG° = +60.0 − 800.(+0.100) = −20.0 kJ/mol. With both ΔH° and ΔS° positive, the reaction becomes favorable above the 600 K crossing.",
+        "es": "Convierte +1.00 × 10<sup>2</sup> J/(mol·K) a +0.100 kJ/(mol·K). ΔG° = +60.0 − 800.(+0.100) = −20.0 kJ/mol. Con ΔH° y ΔS° positivas, la reacción se vuelve favorable por encima del cruce de 600 K."
       },
       "choices": [
         {
@@ -2781,8 +2781,8 @@
         "es": "Un circuito transfiere 600. C en 300. s. ¿Qué corriente fluye?"
       },
       "explanation": {
-        "en": "I = q/t = 600. C / 300. s = 2.00 A. An ampere is a coulomb per second.",
-        "es": "I = q/t = 600. C / 300. s = 2.00 A. Un ampere es un coulomb por segundo."
+        "en": "I = q/t = (6.00 × 10<sup>2</sup> C)/(3.00 × 10<sup>2</sup> s) = 2.00 A. An ampere is a coulomb per second.",
+        "es": "I = q/t = (6.00 × 10<sup>2</sup> C)/(3.00 × 10<sup>2</sup> s) = 2.00 A. Un ampere es un coulomb por segundo."
       },
       "choices": [
         {

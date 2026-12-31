@@ -126,7 +126,7 @@
     function conversion(params) {
       var x = params[0], a = params[1], b = params[2], base = params[3], n = sf(x), y = shift(x, RUNG[a].e - RUNG[b].e), answer = text(y, n);
       var ua = symbol(a, base), ub = symbol(b, base);
-      return {type:"numeric", answer:M.write(y, {sf:n}, "sci"), precision:{sf:n}, unit:ub, accept:accept(b, base), check:{sf:"advice", unit:"optional"},
+      return {type:"numeric", answer:M.write(y, {sf:n}, "sci"), precision:{sf:n}, unit:ub, accept:accept(b, base), check:{sf:"advice", unit:"optional", digits:"exact"},
         display:answer + " " + ub, answerText:p(show(answer) + " " + ub, show(answer) + " " + ub), traps:traps(x, a, b),
         instruction:fill(p("Keep {n}.", "Conserva {n}."), {n:figs(n)}),
         prompt:fill(p("Convert {x} {ua} to {ub}.", "Convierte {x} {ua} a {ub}."), {x:show(x), ua:ua, ub:ub}),

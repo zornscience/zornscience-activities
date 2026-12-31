@@ -102,3 +102,11 @@ test("Periodic Trends: data.js is exactly what tools/build-data.js writes", func
     console: {log: function () {}}, process: process, JSON: JSON, Math: Math});
   assert.equal(written, fs.readFileSync(path.join(ROOT, "periodic-trends/data.js"), "utf8"));
 });
+
+test("protons are in the nucleus: no text puts one in an energy level", function () {
+  var text = fs.readFileSync(path.join(ROOT, "periodic-trends/data.js"), "utf8");
+  assert.doesNotMatch(text, /proton to the same energy level|protón al mismo nivel/);
+  assert.equal(text.split("each element has one more proton in its nucleus, and the outer electrons stay in the same energy level").length, 2);
+  assert.equal(text.split("every element has one more proton in its nucleus").length, 2);
+  assert.equal(text.split("cada elemento tiene un protón más en su núcleo").length, 3);
+});

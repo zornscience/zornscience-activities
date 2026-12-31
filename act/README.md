@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.12.2
+Version: 1.12.4
+
+Version 1.12.3 changes one line under the lead: scores are saved only with a practice code and PIN, "and ZornScience never asks for your name." It said they "are never linked to your name," but a teacher can keep a list of which student has which code. No question, answer or score changed.
 
 Version 1.12.2 shows the data tables in the Science passages at full height on laptops. The passage pane has a fixed height there, and it squeezed every table to nothing.
 
@@ -332,3 +334,7 @@ Each question in the answer review has a Show with passage button (Show question
 0.2.0: Test interface (milestone 2). Directions screen and Directions dialog; one question at a time with the passage beside it; top bar with section and passage label, timer, Hide timer and Directions; fixed bottom bar with Previous, a numbered navigator and Next across passages; Flag for review; review screen with links back and an on-page End section confirmation; countdown with a 5-minute notice and a clean end at 0 in mixed practice, count-up in one passage. Replaces the passage pages and the blank-question warning.
 
 0.1.0: Prototype ported into the repository (milestone 1). Question bank in `data.js`, scoring values in `config.js`, figures drawn from data, ZornScience branding, trademark footer, light and dark mode, local fonts.
+
+## Reading passage corrections, December 31, 2026
+
+In version 1.12.4. The 1938 Fair Labor Standards Act required "many employers" to pay overtime, not "most" (the U.S. Department of Labor says it covered about one-fifth of the labor force), and the answer to that question says "many workers" to match. Human eyes have three types of cone cells, "the cells that sense color," not three types of light-sensitive cell, since they also have rods. No answer key changed.

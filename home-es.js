@@ -93,7 +93,7 @@
   // Header and navigation
   "ZornScience home": "Inicio de ZornScience",
   "Practice Activities": "Actividades de práctica",
-  "Each activity goes with a lesson on zornscience.org. No login needed, and nothing you enter leaves your device.": "Cada actividad acompaña una lección de zornscience.org. No necesitas iniciar sesión, y nada de lo que escribes sale de tu dispositivo.",
+  "Each activity goes with a lesson on zornscience.org. No login needed, and nothing you enter leaves your device, unless you save ACT Practice scores with a practice code.": "Cada actividad acompaña una lección de zornscience.org. No necesitas iniciar sesión, y nada de lo que escribes sale de tu dispositivo, a menos que guardes tus puntajes de la práctica del ACT con un código de práctica.",
   "Jump to a subject": "Ir a un tema",
   "Atoms and bonding": "Átomos y enlaces",
   "Reactions": "Reacciones",
@@ -403,6 +403,16 @@
   "Uncertainty Calculator": "Calculadora de incertidumbre",
   "Type your readings with their ±, and see how sure your answer is, which reading matters most, every step, and a line for your lab report.": "Escribe tus lecturas con su ± y mira qué tan segura es tu respuesta, qué lectura importa más, cada paso y una línea para tu reporte de laboratorio.",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
+  "Error Bars": "Barras de error",
+  "Trials and Error Bars": "Ensayos y barras de error",
+  "Type in repeated trials and see the averages, standard deviation and error bars on a graph. Compare two groups, or straighten a curve to read its slope with units.": "Escribe ensayos repetidos y mira los promedios, la desviación estándar y las barras de error en una gráfica. Compara dos grupos o endereza una curva para leer su pendiente con unidades.",
+  // Study tools
+  "Study tools": "Herramientas de estudio",
+  "Study tool": "Herramienta de estudio",
+  "Get ready for a test in the time you really have.": "Prepárate para un examen con el tiempo que tienes de verdad.",
+  "Study Plan": "Plan de estudio",
+  "Test Study Planner": "Planificador de estudio para tu examen",
+  "Pick your units, your test date and your free time. Get a plan for each day, with links to the lessons, videos and practice.": "Elige tus unidades, la fecha de tu examen y tu tiempo libre. Recibe un plan para cada día, con enlaces a las lecciones, los videos y la práctica.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",

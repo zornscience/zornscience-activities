@@ -1,6 +1,8 @@
 # AP Chemistry Unit 2 Practice
 
-Version: 1.2.0
+Version: 1.2.2
+
+Version 1.2.1: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
 Version 1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the topic bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
@@ -56,3 +58,7 @@ Numeric answers use exact equality for whole-number counts, signed formal charge
 Select count for electron and pair counts, no units for bond order and other dimensionless quantities, e for formal charges, and degrees for angles. Spanish shows cantidad, sin unidades and grados. The model accepts signed ASCII entries such as `-1` for formal charge. It also accepts a matching suffix such as `-1 e` or `109.5 grados` when the matching dropdown unit is selected.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+In version 1.2.2. Questions 2.2-1 to 2.2-3 write the well depth as −350. kJ/mol. The questions ask for three significant figures, and a copied "350" got a significant figures note. No keyed answer changed.

@@ -140,7 +140,7 @@ test("before practicing, students are asked for a code and PIN, with three choic
   void problems;
   var db = await fakeApi(page);
   await go(page, "science");
-  await expect(page.getByText("Scores are saved only if you use a practice code and PIN, and they are never linked to your name.")).toBeVisible();
+  await expect(page.getByText("Scores are saved only if you use a practice code and PIN, and ZornScience never asks for your name.")).toBeVisible();
   await page.getByRole("button", {name: /^One passage/}).click();
   await expect(codeHeading(page)).toBeFocused();
   await expect(page.getByRole("region", {name: "Yes, I have a code and PIN"})).toBeVisible();

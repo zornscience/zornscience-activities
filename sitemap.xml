@@ -1042,6 +1042,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/deadline-decoder/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/test-study-planner/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/test-study-planner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/test-study-planner/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/test-study-planner/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/test-study-planner/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/test-study-planner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/test-study-planner/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/test-study-planner/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/recall-check/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/recall-check/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/recall-check/?lang=es"/>
@@ -1412,6 +1424,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/titration-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/titration-lab/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/titration-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/trials-error-bars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/trials-error-bars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/trials-error-bars/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/trials-error-bars/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/trials-error-bars/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/trials-error-bars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/trials-error-bars/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/trials-error-bars/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/uncertainty-calculator/</loc>

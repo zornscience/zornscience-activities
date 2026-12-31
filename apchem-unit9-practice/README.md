@@ -1,6 +1,8 @@
 # AP Chemistry Unit 9 Practice
 
-Version: 1.2.1
+Version: 1.2.3
+
+Version 1.2.2: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
 Version 1.2.1: the Reference panel now lists hydrogen as 1.008, the AP periodic table value the worked solutions use (it still said 1.01). No question or answer changes.
 
@@ -61,3 +63,7 @@ English: `/apchem-unit9-practice/`. Spanish: `/apchem-unit9-practice/?lang=es`. 
 1.0.0: Added eleven topics, 66 worked bilingual questions, 132 individual distractor explanations, thermodynamics/electrochemistry reference, two accessible models, directory and translation entries, About/SEO/sitemap integration and question/browser audits.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+In version 1.2.3. The worked solutions of 9.3-4 and 9.11-1 write 100. J/(mol·K), 600. C and 300. s as powers of ten, because "Show the steps" cut the line after "100." and "600." No keyed answer changed.

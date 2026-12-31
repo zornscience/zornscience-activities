@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0">
+<title>Trials and Error Bars | ZornScience</title>
+<meta name="description" content="Turn repeated trials into a mean, standard deviation, standard error and error bars, then straighten a curve to read its slope with units." data-zsa-es="Convierte ensayos repetidos en media, desviación estándar, error estándar y barras de error, y endereza una curva para leer su pendiente con unidades.">
+<link rel="canonical" href="https://activities.zornscience.org/trials-error-bars/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/trials-error-bars/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/trials-error-bars/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/trials-error-bars/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0"><link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="lab.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="data.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="chart.js?v=1.0.0" defer></script>
+<script src="lab.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><script src="../shared/zsa-report.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head>
+<body>
+<main class="zsa zsa-teb" data-zsa-activity="trials-error-bars">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Trials and Error Bars</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<ol>
+<li>Name what you changed and what you measured, with units.</li>
+<li>Give each group or value its own row, and type every trial. You can also paste cells from a spreadsheet.</li>
+<li>Read the averages and error bars, then compare two groups.</li>
+<li>If your graph curves, open Straighten a curve and pick the graph that looks straight. Its slope has your answer.</li>
+<li>Download the graph and copy the table for your lab report.</li>
+</ol>
+<p>Your data stays in this browser tab. Closing or reloading the page clears it, so download it first.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share dialog" autofocus>Close</button></div>
+<p>The link opens a fresh copy. Your data is not included.</p>
+<label for="zsa-header-share-url">Activity link</label>
+<div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly value="https://activities.zornscience.org/trials-error-bars/"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a class="zsa-btn zsa-teb-email" data-zsa-share-email href="#">Email</a>
+<p data-zsa-share-status role="status"></p>
+</dialog>
+<noscript><p class="zsa-panel">Turn on JavaScript to use this tool. Your data stays in your browser. <span lang="es-MX">Activa JavaScript para usar esta herramienta. Tus datos se quedan en tu navegador.</span></p></noscript>
+
+<div class="zsa-teb-start">
+<div class="zsa-teb-examples" role="group" aria-labelledby="zsa-teb-try"><span id="zsa-teb-try">Try one:</span>
+<button class="zsa-teb-chip" type="button" data-example="plants" aria-pressed="false"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9M12 13C12 8 8.5 6 4 6c0 5 3 7 8 7ZM12 11c0-4 3-7 8-7 0 5-3 7-8 7ZM7 21h10"/></svg><span>Plants</span></button>
+<button class="zsa-teb-chip" type="button" data-example="pendulum" aria-pressed="false"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14M12 3l5 12"/><circle cx="18" cy="18" r="3"/><path d="M12 3v6" stroke-dasharray="2 3"/></svg><span>Pendulum</span></button>
+<button class="zsa-teb-chip" type="button" data-example="dye" aria-pressed="false"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg><span>Fading dye</span></button>
+<button class="zsa-teb-chip" type="button" data-example="gas" aria-pressed="false"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11v6H4zM15 12h6M21 9v6M9 9v6M4 12H2"/></svg><span>Squeezed gas</span></button>
+</div>
+<button class="zsa-btn zsa-btn--primary zsa-teb-mine" id="zsa-teb-mine" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg><span>Use my own data</span></button>
+</div>
+
+<div class="zsa-teb-work" id="zsa-teb-work">
+<section class="zsa-teb-card zsa-teb-data" id="zsa-teb-data" aria-labelledby="zsa-teb-data-title">
+<h2 id="zsa-teb-data-title">Your trials</h2>
+<div class="zsa-teb-fields">
+<label for="zsa-teb-xname">What you changed (x)<input id="zsa-teb-xname" type="text" maxlength="40" autocomplete="off"></label>
+<label for="zsa-teb-xunit">Unit<input id="zsa-teb-xunit" type="text" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<label for="zsa-teb-yname">What you measured (y)<input id="zsa-teb-yname" type="text" maxlength="40" autocomplete="off"></label>
+<label for="zsa-teb-yunit">Unit<input id="zsa-teb-yunit" type="text" maxlength="16" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+</div>
+<div id="zsa-teb-rows" class="zsa-teb-rows"></div>
+<p id="zsa-teb-problems" class="zsa-teb-problems" role="status" hidden></p>
+<div class="zsa-teb-actions">
+<button class="zsa-btn" id="zsa-teb-add-row" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Row</span></button>
+<button class="zsa-btn" id="zsa-teb-add-trial" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Trial</span></button>
+<button class="zsa-btn" id="zsa-teb-sign" type="button" aria-label="Change the sign of the last number" hidden>+/−</button>
+</div>
+<div id="zsa-teb-undo-bar" class="zsa-teb-undo" role="status" hidden><span id="zsa-teb-undo-text"></span><button class="zsa-btn" id="zsa-teb-undo" type="button">Undo</button></div>
+<details class="zsa-teb-paste" id="zsa-teb-paste"><summary>Paste from a spreadsheet</summary>
+<p id="zsa-teb-paste-help">First column: your groups or x values. Other columns: trials.</p>
+<label for="zsa-teb-paste-text">Copied cells</label>
+<textarea id="zsa-teb-paste-text" rows="4" spellcheck="false" aria-describedby="zsa-teb-paste-help zsa-teb-paste-error"></textarea>
+<p id="zsa-teb-paste-error" class="zsa-teb-problems" role="alert"></p>
+<button class="zsa-btn" id="zsa-teb-paste-use" type="button">Use this table</button>
+</details>
+</section>
+
+<section class="zsa-teb-stage" id="zsa-teb-stage" aria-labelledby="zsa-teb-stage-name">
+<h2 id="zsa-teb-stage-name" class="zsa-sr-only">Your graph</h2>
+<div class="zsa-teb-switch" role="group" aria-label="Choose a view">
+<button class="zsa-teb-view" id="zsa-teb-view-averages" type="button" aria-pressed="true">Averages</button>
+<button class="zsa-teb-view" id="zsa-teb-view-straighten" type="button" aria-pressed="false">Straighten a curve</button>
+</div>
+<div id="zsa-teb-need" class="zsa-teb-need" hidden><p id="zsa-teb-need-text"></p><button class="zsa-btn zsa-teb-light" id="zsa-teb-need-go" type="button" data-example="pendulum" aria-pressed="false">Try the pendulum</button></div>
+<div id="zsa-teb-straighten" hidden>
+<div id="zsa-teb-gallery-box">
+<h3 id="zsa-teb-stage-title">Which one looks straight?</h3>
+<div id="zsa-teb-gallery" class="zsa-teb-gallery" role="group" aria-labelledby="zsa-teb-stage-title"></div>
+<details class="zsa-teb-own"><summary>Choose your own axes</summary>
+<div class="zsa-teb-ownrow">
+<label for="zsa-teb-pick-y">y-axis<select id="zsa-teb-pick-y"><option value="same">y</option><option value="sq">y²</option><option value="sqrt">√y</option><option value="inv">1/y</option><option value="ln">ln y</option></select></label>
+<label for="zsa-teb-pick-x">x-axis<select id="zsa-teb-pick-x"><option value="same">x</option><option value="sq">x²</option><option value="sqrt">√x</option><option value="inv">1/x</option><option value="inv2">1/x²</option><option value="ln">ln x</option></select></label>
+</div></details>
+</div>
+</div>
+<div id="zsa-teb-chart" class="zsa-teb-chart"></div>
+<div class="zsa-teb-under">
+<div id="zsa-teb-averages">
+<fieldset class="zsa-teb-seg"><legend>Error bars show</legend>
+<label><input type="radio" name="zsa-teb-bars" value="2se" checked><span>±2 SE</span></label>
+<label><input type="radio" name="zsa-teb-bars" value="se"><span>±1 SE</span></label>
+<label><input type="radio" name="zsa-teb-bars" value="sd"><span>±1 s</span></label>
+</fieldset>
+</div>
+<div class="zsa-teb-checks">
+<label id="zsa-teb-trials-box"><input type="checkbox" id="zsa-teb-trials" checked>Each trial</label>
+<label id="zsa-teb-shape-box" hidden><input type="checkbox" id="zsa-teb-shape">Bars</label>
+<label id="zsa-teb-zero-box" hidden><input type="checkbox" id="zsa-teb-zero" checked>Start at zero</label>
+<label id="zsa-teb-line-box" hidden><input type="checkbox" id="zsa-teb-line" checked>Best fit</label>
+</div>
+</div>
+<div class="zsa-teb-hero" id="zsa-teb-slope-box" hidden><span>Slope</span><strong id="zsa-teb-slope"></strong><span id="zsa-teb-slope-unit"></span></div>
+</section>
+</div>
+
+<div id="zsa-teb-details" class="zsa-teb-details">
+<section class="zsa-teb-card" id="zsa-teb-table-card" aria-labelledby="zsa-teb-table-title">
+<h2 id="zsa-teb-table-title">Averages</h2>
+<p id="zsa-teb-reading" class="zsa-teb-reading"></p>
+<div class="zsa-teb-scroll" tabindex="0" role="region" aria-label="Table of averages"><table class="zsa-teb-table">
+<thead><tr><th scope="col" id="zsa-teb-table-x">Group</th><th scope="col">n</th><th scope="col">Mean x̄</th><th scope="col">s</th><th scope="col">SE</th><th scope="col">x̄ ± 2 SE</th></tr></thead>
+<tbody id="zsa-teb-table-body"></tbody></table></div>
+<p class="zsa-teb-small">n is the number of trials, s is the standard deviation, and SE is the standard error.</p>
+<p id="zsa-teb-few" class="zsa-teb-few"></p>
+<details id="zsa-teb-math" class="zsa-teb-math"><summary>Show the math</summary>
+<label for="zsa-teb-math-pick">Row<select id="zsa-teb-math-pick"></select></label>
+<div class="zsa-teb-mathgrid">
+<table class="zsa-teb-table"><caption class="zsa-sr-only">How far each trial is from the mean</caption><thead><tr><th scope="col">x (trial)</th><th scope="col">x − x̄</th><th scope="col">(x − x̄)²</th></tr></thead><tbody id="zsa-teb-math-body"></tbody></table>
+<dl id="zsa-teb-math-steps" class="zsa-teb-steps"></dl>
+</div>
+<p class="zsa-teb-small">The tool rounds only at the end. If you round along the way, your last digit can differ.</p>
+</details>
+</section>
+<section class="zsa-teb-card" id="zsa-teb-compare" aria-labelledby="zsa-teb-compare-title">
+<h2 id="zsa-teb-compare-title">Is the difference real?</h2>
+<div class="zsa-teb-pair"><label for="zsa-teb-pair-a"><span class="zsa-sr-only">First group</span><select id="zsa-teb-pair-a"></select></label><span aria-hidden="true">or</span><label for="zsa-teb-pair-b"><span class="zsa-sr-only">Second group</span><select id="zsa-teb-pair-b"></select></label></div>
+<div id="zsa-teb-ranges" class="zsa-teb-ranges"></div>
+<div id="zsa-teb-verdict" class="zsa-teb-verdict"><strong id="zsa-teb-verdict-title"></strong><p id="zsa-teb-verdict-text"></p></div>
+<p class="zsa-teb-small">This check always uses ±2 SE. Overlap does not prove the groups are the same.</p>
+</section>
+</div>
+
+<section class="zsa-teb-card zsa-teb-slope" id="zsa-teb-slope-card" aria-labelledby="zsa-teb-slope-title" hidden>
+<h2 id="zsa-teb-slope-title">Read the slope</h2>
+<p id="zsa-teb-straight-note" class="zsa-teb-few" role="status"></p>
+<div class="zsa-teb-slopegrid">
+<div id="zsa-teb-fit-ok">
+<p id="zsa-teb-equation" class="zsa-teb-equation"></p>
+<p id="zsa-teb-slope-words"></p>
+<dl class="zsa-teb-facts"><div><dt>y-intercept</dt><dd id="zsa-teb-intercept"></dd></div><div><dt>R²</dt><dd id="zsa-teb-r2"></dd></div></dl>
+<p class="zsa-teb-small">R² near 1 means a close fit, but trust your eyes too: the points should not bend away from the line.</p>
+</div>
+<p id="zsa-teb-hint" class="zsa-teb-hint"></p>
+</div>
+</section>
+
+<section class="zsa-teb-card zsa-teb-report" aria-labelledby="zsa-teb-report-title">
+<h2 id="zsa-teb-report-title">For your lab report</h2>
+<div class="zsa-teb-reportgrid">
+<div>
+<label for="zsa-teb-title">Graph title<input id="zsa-teb-title" type="text" maxlength="90" autocomplete="off"></label>
+<div class="zsa-teb-actions">
+<button class="zsa-btn zsa-btn--primary" id="zsa-teb-png" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download graph</span></button>
+<button class="zsa-btn" id="zsa-teb-copy" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy graph</span></button>
+<button class="zsa-btn" id="zsa-teb-table" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy table</span></button>
+<button class="zsa-btn" id="zsa-teb-csv" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download data (CSV)</span></button>
+</div>
+</div>
+<div class="zsa-teb-captionbox"><p id="zsa-teb-caption"></p><button class="zsa-btn" id="zsa-teb-copy-caption" type="button"><svg class="zsa-teb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy caption</span></button></div>
+</div>
+<p id="zsa-teb-report-status" class="zsa-teb-status" role="status"></p>
+<pre id="zsa-teb-plain" class="zsa-teb-plain" tabindex="0" hidden></pre>
+<p class="zsa-teb-small">Your data stays in this browser tab. Reloading clears it.</p>
+</section>
+<p class="zsa-teb-other">Only one measurement for each x? Use the <a href="../virtual-lab-graphing/">Virtual Lab Graphing Tool</a>.</p>
+<p class="zsa-sr-only" id="zsa-teb-live" role="status" aria-live="polite"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="trials-error-bars" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Escribe tus ensayos repetidos para obtener la media, la desviación estándar, el error estándar y una gráfica con barras de error. Compara dos grupos, endereza una gráfica curva para leer su pendiente con unidades y lleva la gráfica y la tabla a tu reporte de laboratorio.">Type in your repeated trials to get the mean, standard deviation, standard error and a graph with error bars. Compare two groups, straighten a curved graph to read its slope with units, and take the graph and table to your lab report.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="qs-standard-error"><a href="https://zornscience.org/science/quantitative-skills/statistics/standard-error-and-error-bars/" data-zsa-es-href="https://zornscience.org/es/science/quantitative-skills/statistics/standard-error-and-error-bars/" data-zsa-es="Error estándar y barras de error">Standard Error and Error Bars</a><span data-zsa-lesson-course data-zsa-es="Habilidades cuantitativas">Quantitative Skills</span></li><li data-zsa-lesson="qs-mean-sd"><a href="https://zornscience.org/science/quantitative-skills/statistics/mean-range-and-standard-deviation/" data-zsa-es-href="https://zornscience.org/es/science/quantitative-skills/statistics/mean-range-and-standard-deviation/" data-zsa-es="Media, rango y desviación estándar">Mean, Range, and Standard Deviation</a><span data-zsa-lesson-course data-zsa-es="Habilidades cuantitativas">Quantitative Skills</span></li><li data-zsa-lesson="qs-slope"><a href="https://zornscience.org/science/quantitative-skills/graphs-and-change/slope-and-rate-of-change/" data-zsa-es-href="https://zornscience.org/es/science/quantitative-skills/graphs-and-change/slope-and-rate-of-change/" data-zsa-es="Pendiente y razón de cambio">Slope and Rate of Change</a><span data-zsa-lesson-course data-zsa-es="Habilidades cuantitativas">Quantitative Skills</span></li><li data-zsa-lesson="ap-5.3"><a href="https://zornscience.org/science/ap-chemistry/unit-5-kinetics/5-3-concentration-changes-over-time/" data-zsa-es-href="https://zornscience.org/es/science/ap-chemistry/unit-5-kinetics/5-3-concentration-changes-over-time/" data-zsa-es="5.3 Cambios de concentración con el tiempo">5.3 Concentration Changes Over Time</a><span data-zsa-lesson-course data-zsa-es="Química AP">AP Chemistry</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main>
+</body>
+</html>
