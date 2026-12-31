@@ -27,6 +27,13 @@
   function node(tag, cls, text) { var el = document.createElement(tag); if (cls) el.className = "zsa-lrb-" + cls; if (text !== undefined) el.textContent = text; return el; }
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  // A button whose picture or number is spelled out for screen readers. Hidden words instead of aria-label, so what is
+  // read out never disagrees with what is printed on the button.
+  function spell(b, shown, words) { shown.setAttribute("aria-hidden", "true"); add(b, shown, node("span", "", words)); b.lastChild.className = "zsa-sr-only"; }
+  function checkTab(b, open) {
+    b.textContent = open ? "" : t("Check");
+    if (open) spell(b, add(node("span", "checkface"), node("span", "", t("Check")), node("span", "count", String(open))), open === 1 ? t("Check, 1 thing to look at") : t("Check, {n} things to look at", {n: open}));
+  }
   function button(text, cls, press) { var b = node("button", "", text); b.type = "button"; b.className = cls || "zsa-btn"; b.addEventListener("click", press); return b; }
   function label(text, field, cls) { var l = node("label", cls || "label", text); l.htmlFor = field.id; return l; }
   var ICONS = {copy: ["M9 9h10v12H9z", "M15 9V4H5v11h4"], down: ["M12 4v11m-5-5 5 5 5-5", "M5 20h14"], print: ["M7 9V4h10v5", "M7 17H4V9h16v8h-3", "M7 14h10v6H7z"], plus: ["M12 5v14M5 12h14"], x: ["M6 6l12 12M18 6 6 18"],
@@ -180,8 +187,8 @@
     var bar = node("div", "tools"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", t("Writing tools"));
     // Pressing a tool must not take the cursor out of the box.
     function tool(text, name, press) { var b = button(text, "zsa-lrb-tool", press); if (name) b.setAttribute("aria-label", name); b.addEventListener("mousedown", function (e) { e.preventDefault(); }); return b; }
-    var sub = tool("", t("Subscript"), function () { shiftText("sub"); }), sup = tool("", t("Superscript"), function () { shiftText("sup"); });
-    [[sub, "sub"], [sup, "sup"]].forEach(function (x) { add(x[0], add(node("span"), document.createTextNode("x"), node(x[1], "", "2"))); });
+    var sub = tool("", "", function () { shiftText("sub"); }), sup = tool("", "", function () { shiftText("sup"); });
+    [[sub, "sub", t("Subscript")], [sup, "sup", t("Superscript")]].forEach(function (x) { spell(x[0], add(node("span"), document.createTextNode("x"), node(x[1], "", "2")), x[2]); });
     var tray = node("span", "tray"); tray.id = "zsa-lrb-tray"; tray.hidden = !symbolsOpen;
     [["°", "degree"], ["Δ", "delta"], ["±", "plus or minus"], ["×", "times"], ["÷", "divided by"], ["→", "arrow"], ["µ", "micro"], ["λ", "lambda"]].forEach(function (s) {
       add(tray, tool(s[0], t(s[1]), function () { var box = field(); if (!box) return; if (active !== box) box.setSelectionRange(box.value.length, box.value.length); box.setRangeText(s[0], box.selectionStart, box.selectionEnd, "end"); active = box; box.focus(); box.dispatchEvent(new Event("input", {bubbles: true})); }));
@@ -377,7 +384,7 @@
     [["frames", "Starters"], ["example", "Example"], ["check", "Check"]].forEach(function (x) {
       if (x[0] === "frames" && !hasFrames) return;
       var b = button(t(x[1]), "zsa-lrb-helptab", function () { help = x[0]; renderHelp(); $("help-" + x[0]).focus(); }); b.id = "zsa-lrb-help-" + x[0]; b.setAttribute("aria-pressed", String(help === x[0]));
-      if (x[0] === "check" && open) { add(b, node("span", "count", String(open))); b.setAttribute("aria-label", open === 1 ? t("Check, 1 thing to look at") : t("Check, {n} things to look at", {n: open})); }
+      if (x[0] === "check") checkTab(b, open);
       add(tabs, b);
     });
     add(host, tabs);
@@ -563,10 +570,7 @@
     renderStage(); renderPaper();
     if (state.step === "report") { renderNotes(); return; }
     if (help === "check") { if (!$("help").contains(document.activeElement)) renderHelp(); return; }
-    var tab = $("help-check"), open = openCount(state.step); if (!tab) return;
-    var badge = tab.querySelector(".zsa-lrb-count");
-    if (badge) badge.remove();
-    if (open) { add(tab, node("span", "count", String(open))); tab.setAttribute("aria-label", open === 1 ? t("Check, 1 thing to look at") : t("Check, {n} things to look at", {n: open})); } else tab.removeAttribute("aria-label");
+    if ($("help-check")) checkTab($("help-check"), openCount(state.step));
   }
 
   // ---------- My work: where it is kept, a shared computer, a file, erase ----------
