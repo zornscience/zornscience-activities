@@ -112,6 +112,8 @@ body {background: var(--act-bg);}
 .zsa-act-passage {position: relative; border: 1px solid var(--act-line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; align-content: start; overflow: auto; min-height: 0; font-size: 17px;}
 .zsa-act .zsa-act-passage h1 {font-size: 1.3em; margin-top: -6px;}
 .zsa-act .zsa-act-passage h2 {font-size: 1em; margin-top: 4px;}
+/* Full-height rows. A table scrolls sideways in its own box, and without this the fixed-height pane squeezes that box to nothing. */
+.zsa-act-passage {grid-auto-rows: max-content;}
 .zsa-act-passage p {max-width: 68ch;}
 .zsa-act-view {background: var(--act-surface); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px;}
 .zsa-act-qpane {position: relative; overflow-y: auto; min-height: 0; padding: 4px 4px 4px 0; display: grid; gap: 14px; align-content: start;}
