@@ -103,6 +103,13 @@ body:has(.zsa-mp) {background:#f2f4fc;}
   .zsa-mp-hud div {padding:6px 14px;}
   .zsa-mp-maptools {right:14px; bottom:14px;}
 }
+/* On a narrow map the button is small and the arrow key stands under the map, so nothing covers the ship */
+@media (max-width:639px) {
+  .zsa-mp-maptools {right:8px; bottom:8px;}
+  .zsa-mp .zsa-mp-tool {flex-direction:column; gap:1px; min-width:58px; padding:5px 6px; border-radius:14px; font-size:12px; line-height:1.2;}
+  .zsa-mp-map--key {margin-bottom:26px;}
+  .zsa-mp .zsa-mp-arrowkey {position:absolute; right:-8px; bottom:-34px; width:max-content; grid-auto-flow:column; gap:14px; padding:4px 12px; border-radius:0; background:none;}
+}
 @media (max-width:480px) {
   .zsa-mp-hud {left:8px; top:8px; gap:4px; max-width:calc(100% - 16px);} .zsa-mp-hud div {padding:3px 8px;} .zsa-mp-hud dd {font-size:14px;}
   .zsa-mp {padding-left:10px; padding-right:10px;}
