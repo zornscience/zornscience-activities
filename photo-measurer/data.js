@@ -37,7 +37,7 @@
     "All activities": "Todas las actividades",
     // Choosing what to measure and a photo
     "Choose what to measure": "Elige qué medir",
-    "Color and concentration": "Color y concentración",
+    "Concentration": "Concentración",
     "Choose a photo": "Elige una foto",
     "Sample photos": "Fotos de ejemplo",
     "Food coloring strips": "Tiras de colorante vegetal",
@@ -77,6 +77,8 @@
     "Type the concentration of this known solution.": "Escribe la concentración de esta solución conocida.",
     "Tap more known solutions, then the unknown.": "Toca más soluciones conocidas y luego la desconocida.",
     "Add more known solutions for a better line.": "Agrega más soluciones conocidas para mejorar la recta.",
+    "All marked. Compare your number with the answer.": "Todo marcado. Compara tu número con la respuesta.",
+    "All marked. Read the photo check, then copy your data.": "Todo marcado. Lee la revisión de la foto y luego copia tus datos.",
     // Labels on the photo and names of the marks
     "Start": "Inicio",
     "Front": "Frente",
@@ -133,7 +135,7 @@
     "Likely between {low} and {high} {unit}": "Probablemente entre {low} y {high} {unit}",
     "An estimate from a photo, not an absorbance reading.": "Es una estimación con una foto, no una lectura de absorbancia.",
     "No answer yet.": "Todavía no hay respuesta.",
-    "Your known solutions don't make a straight line, so any answer would be a guess. Check the list below.": "Tus soluciones conocidas no forman una línea recta, así que cualquier respuesta sería adivinar. Revisa la lista de abajo.",
+    "Your known solutions don't make a straight line, so any answer would be a guess. See the photo check.": "Tus soluciones conocidas no forman una línea recta, así que cualquier respuesta sería adivinar. Mira la revisión de la foto.",
     "The color doesn't change steadily in this photo. Try a stronger or weaker set of solutions.": "El color no cambia de manera constante en esta foto. Prueba con soluciones más o menos concentradas.",
     "The unknown is too dark for the camera. Dilute it and take a new photo.": "La muestra desconocida es demasiado oscura para la cámara. Dilúyela y toma otra foto.",
     "The concentration shows up here.": "La concentración aparece aquí.",
