@@ -126,7 +126,13 @@ test("setups: which value goes on the bottom, the absolute value, and new minus 
     assert.equal(q.choices[0].text.en, "(" + nn + " − " + oo + ") ÷ " + oo + " × 100");
     assert.ok(choice(q, "(" + nn + " − " + oo + ") ÷ " + nn + " × 100").why.en.includes("original value always goes on the bottom"));
     assert.ok(choice(q, "(" + oo + " − " + nn + ") ÷ " + oo + " × 100").why.en.includes("new minus original"));
-    assert.ok(choice(q, "|" + nn + " − " + oo + "| ÷ " + oo + " × 100").why.en.includes("no absolute value"));
+    // For an increase the setup with bars gives the right number too, so only a decrease lists it as a wrong choice.
+    const bars = choice(q, "|" + nn + " − " + oo + "| ÷ " + oo + " × 100"), up = Number(nw) > Number(o);
+    if (up) { assert.equal(bars, undefined, q.id + " a second right choice"); assert.ok(choice(q, nn + " ÷ " + oo + " × 100").why.en.includes("skips the subtraction")); }
+    else assert.ok(bars.why.en.includes("no absolute value"));
+    // Worked out, no wrong choice gives the key's number.
+    const value = t => { const [, bar, x, y, one, z] = t.replace(/,/g, "").match(/^(?:([(|])([\d.]+) − ([\d.]+)[)|]|([\d.]+)) ÷ ([\d.]+) × 100$/); const top = one ? Number(one) : Number(x) - Number(y); return (bar === "|" ? Math.abs(top) : top) / Number(z) * 100; };
+    q.choices.slice(1).forEach(c => assert.ok(Math.abs(value(c.text.en) - value(q.choices[0].text.en)) > 1e-9, q.id + " " + c.text.en));
   }
   assert.equal(new Set(q.choices.map(c => c.text.en)).size, 4);
 }));

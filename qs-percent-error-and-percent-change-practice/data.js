@@ -163,6 +163,8 @@
           {text:p(ckey, ckey), why:p("", "")},
           {text:p("(" + N + " − " + O + ") ÷ " + N + " × 100", "(" + N + " − " + O + ") ÷ " + N + " × 100"), why:p("This divides by the new value. The original value always goes on the bottom.", "Esto divide entre el valor nuevo. El valor original siempre va abajo.")},
           {text:p("(" + O + " − " + N + ") ÷ " + O + " × 100", "(" + O + " − " + N + ") ÷ " + O + " × 100"), why:p("This subtracts in the wrong order, so the sign is flipped. Always use new minus original.", "Esto resta en el orden incorrecto, así que el signo queda invertido. Siempre usa nuevo menos original.")},
+          // When the value goes up, the bars change nothing and that setup is right too, so an increase gets another choice.
+          k.up ? {text:p(N + " ÷ " + O + " × 100", N + " ÷ " + O + " × 100"), why:p("This skips the subtraction. Percent change divides the difference by the original value.", "Esto omite la resta. El cambio porcentual divide la diferencia entre el valor original.")} :
           {text:p("|" + N + " − " + O + "| ÷ " + O + " × 100", "|" + N + " − " + O + "| ÷ " + O + " × 100"), why:p("Percent change uses no absolute value. Its sign shows whether the value went up or down.", "El cambio porcentual no usa valor absoluto. Su signo muestra si el valor aumentó o disminuyó.")}
         ],
         explanation:fill(p("The original value, {o}, goes on the bottom, and new minus original keeps the sign: {key} {calc}%.", "El valor original, {o}, va abajo, y nuevo menos original conserva el signo: {key} {calc}%."),
