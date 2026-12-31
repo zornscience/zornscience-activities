@@ -18,35 +18,34 @@ body:has(.zsa-pm) {background:#f2f5f9;}
 .zsa-pm-small {font-size:15px; color:#475569;}
 .zsa-pm [data-zsa-header] {margin-bottom:10px!important;}
 .zsa-pm [data-zsa-header-row] {padding-bottom:12px!important;}
-.zsa-pm-top {display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin:0 0 12px;}
+.zsa-pm-top {display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 12px;}
 .zsa-pm-switch {display:inline-flex; flex-wrap:wrap; padding:4px; gap:4px; border-radius:26px; background:#dbe4ef;}
-.zsa-pm .zsa-pm-mode {border:0; background:transparent; color:var(--pm-ink); font-size:16px; font-weight:700; padding:8px 18px;}
+.zsa-pm .zsa-pm-mode {border:0; background:transparent; color:var(--pm-ink); font-size:16px; font-weight:700; padding:8px 16px;}
 .zsa-pm .zsa-pm-mode:hover:not([aria-pressed="true"]) {background:#ffffffa0;}
 .zsa-pm .zsa-pm-mode[aria-pressed="true"] {background:var(--pm-ink); color:white; box-shadow:0 3px 10px #10233f50;}
 
 /* Which photo */
-.zsa-pm-tray {display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 12px;}
+.zsa-pm-tray {display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-width:0;}
 .zsa-pm-samples {display:flex; flex-wrap:wrap; gap:10px; min-width:0;}
-.zsa-pm .zsa-pm-sample {gap:10px; padding:5px 14px 5px 5px; border:2px solid #d5deea; border-radius:14px; background:white; color:var(--pm-ink); text-align:left;}
+.zsa-pm .zsa-pm-sample {gap:10px; padding:4px 12px 4px 4px; border:2px solid #d5deea; border-radius:14px; background:white; color:var(--pm-ink); text-align:left;}
 .zsa-pm .zsa-pm-sample:hover:not([aria-pressed="true"]) {border-color:#94a3b8; background:white;}
 .zsa-pm .zsa-pm-sample[aria-pressed="true"] {border-color:var(--pm-pink); background:#fff5f9;}
-.zsa-pm-sample img {display:block; width:64px; height:48px; object-fit:cover; border-radius:9px;}
+.zsa-pm-sample img {display:block; width:56px; height:48px; object-fit:cover; border-radius:9px;}
 .zsa-pm-samplewords {display:grid; line-height:1.25;}
 .zsa-pm-samplewords strong {font-size:15px; font-weight:700;}
 .zsa-pm-samplewords span {font-size:13px; font-weight:500; color:#475569;}
-.zsa-pm-open {display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px;}
+.zsa-pm-open {position:relative;}
 .zsa-pm-file {position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;}
-.zsa-pm-openlabel {display:inline-flex; align-items:center; gap:10px; min-height:58px; padding:8px 20px; border:2px dashed var(--pm-pink); border-radius:14px; background:white; color:var(--pm-pink); font-size:16px; font-weight:700; cursor:pointer;}
+.zsa-pm-openlabel {display:inline-flex; align-items:center; gap:10px; box-sizing:border-box; min-height:60px; padding:6px 16px 6px 12px; border:2px dashed var(--pm-pink); border-radius:14px; background:white; color:var(--pm-pink); cursor:pointer;}
 .zsa-pm-openlabel:hover {background:#fff0f6;}
 .zsa-pm-file:focus-visible + .zsa-pm-openlabel {outline:var(--zsa-focus-ring); outline-offset:2px;}
-.zsa-pm .zsa-pm-private {display:flex; align-items:center; gap:6px; margin:0; font-size:14px; color:#475569;}
-.zsa-pm-private .zsa-pm-icon {width:17px; height:17px; flex-basis:17px;}
-.zsa-pm .zsa-pm-error {flex:1 1 100%; margin:0; font-size:15px; font-weight:600; color:#9a3412;}
+.zsa-pm-openlabel .zsa-pm-icon {width:26px; height:26px; flex-basis:26px;}
+.zsa-pm .zsa-pm-error {margin:0 0 12px; font-size:15px; font-weight:600; color:#9a3412;}
 .zsa-pm .zsa-pm-error:empty {display:none;}
 
 /* The stage */
 .zsa-pm-stage {display:grid; gap:16px; padding:16px; border-radius:24px; color:white; background:#0b1730 radial-gradient(ellipse at 30% 0,#1d4a63 0,#12304c 42%,#0b1730 100%); box-shadow:0 14px 34px #10233f40; grid-template-columns:minmax(0,1fr);}
-@media (min-width:980px) {.zsa-pm-stage {grid-template-columns:minmax(0,1fr) 372px;}}
+@media (min-width:980px) {.zsa-pm-stage {grid-template-columns:minmax(0,1fr) 392px;}}
 .zsa-pm-work, .zsa-pm-side {min-width:0;}
 .zsa-pm-guide {display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:0 0 10px; scroll-margin-top:8px;}
 .zsa-pm-steps {display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0;}
@@ -141,6 +140,7 @@ body:has(.zsa-pm) {background:#f2f5f9;}
 .zsa-pm-cdot, .zsa-pm-cx {stroke:var(--pm-ink); stroke-width:1.8;}
 .zsa-pm-cdot--out {stroke:#94a3b8; stroke-dasharray:2 2;}
 .zsa-pm-checks {display:grid; gap:7px; list-style:none; margin:0; padding:0;}
+#zsa-pm-notes .zsa-pm-checks:not(:empty) {margin-top:12px;}
 .zsa-pm-checks:empty {display:none;}
 .zsa-pm-checkitem {display:flex; gap:9px; align-items:flex-start; font-size:15px; line-height:1.35;}
 .zsa-pm-checkitem .zsa-pm-icon {width:22px; height:22px; flex-basis:22px; padding:3px; box-sizing:border-box; border-radius:50%; stroke-width:2.6;}
@@ -178,18 +178,26 @@ body:has(.zsa-pm) {background:#f2f5f9;}
 
 @media (max-width:700px) {
   .zsa-pm-stage {margin:0 -8px; padding:12px; border-radius:20px;}
-  .zsa-pm-switch {display:grid; grid-template-columns:auto 1fr;}
-  .zsa-pm .zsa-pm-mode {padding:8px 12px; font-size:15px; line-height:1.15;}
+  .zsa-pm-switch {display:grid; grid-template-columns:auto 1fr; width:100%; box-sizing:border-box;}
+  .zsa-pm .zsa-pm-mode {padding:8px 14px;}
+  .zsa-pm-tray, .zsa-pm-open {width:100%;}
   .zsa-pm-samples {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%;}
   .zsa-pm .zsa-pm-sample {justify-content:flex-start; padding-right:6px; gap:8px;}
   .zsa-pm-sample img {width:44px; height:44px;}
   .zsa-pm-samplewords strong {font-size:14px;}
-  .zsa-pm-openlabel {min-height:48px;}
+  .zsa-pm-openlabel {display:flex; justify-content:center; min-height:52px;}
   .zsa-pm-step:not([aria-current="step"]) .zsa-pm-stepname {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
   .zsa-pm-step:not([aria-current="step"]) {padding:3px 4px;}
   .zsa-pm .zsa-pm-say {flex-basis:100%; min-height:2.6em; font-size:17px;}
-  .zsa-pm-table th, .zsa-pm-table td {padding:5px 7px;}
+  .zsa-pm-table th, .zsa-pm-table td {padding:5px 4px;}
+  .zsa-pm-table thead th {font-size:13px;}
+  .zsa-pm-table .zsa-pm-chip {margin-right:5px;}
   .zsa-pm-table {font-size:15px;}
+  .zsa-pm-table .zsa-pm-concinput {width:4.6em; padding:6px 8px;}
+  .zsa-pm-card {padding:12px 12px 14px;}
+  .zsa-pm-bar {gap:6px; flex-wrap:nowrap;}
+  .zsa-pm-bar > .zsa-btn {padding:8px 13px;}
+  .zsa-pm-bar > .zsa-btn .zsa-pm-icon {display:none;}
   .zsa-pm-tip {padding:10px 12px;}
 }
 @media (forced-colors:active) {

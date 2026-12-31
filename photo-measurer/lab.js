@@ -73,8 +73,8 @@
       answers: [["RA", "0.78, 0.94"], ["R", "0.23, 0.79"], ["B", "0.54, 0.10"], ["M", "0.79, 0.16"], ["Y", "0.27"]]},
     marker: {mode: "rf", file: "photos/marker.webp", title: "Marker ink", note: "Made on a computer", strips: [],
       ruler: {on: false, a: [980, 860], b: [980, 420], length: 10, unit: "cm"}, answers: [["", "0.83, 0.56, 0.37, 0.14"]]},
-    copper: {mode: "color", file: "photos/copper.webp", title: "Copper(II) sulfate", note: "Made on a computer", unit: "M", vials: COPPER, y: 590, start: 2, radius: 26, paper: [0, -390], answer: 0.34},
-    drink: {mode: "color", file: "photos/drink.webp", title: "Red drink, uneven light", note: "Made on a computer", unit: "mg/L", vials: DRINK, y: 590, start: 2, radius: 26, paper: [0, -390], answer: 12}
+    copper: {mode: "color", file: "photos/copper.webp", title: "Copper(II) sulfate", note: "Made on a computer", unit: "M", vials: COPPER, y: 480, start: 2, radius: 26, paper: [0, -390], answer: 0.34},
+    drink: {mode: "color", file: "photos/drink.webp", title: "Red drink, uneven light", note: "Made on a computer", unit: "mg/L", vials: DRINK, y: 480, start: 2, radius: 26, paper: [0, -390], answer: 12}
   };
   var ORDER = {rf: ["strips", "marker"], color: ["copper", "drink"]};
   var UNITS = ["M", "mM", "mg/L", "g/L", "ppm", "%"];
@@ -181,21 +181,18 @@
     };
     reader.readAsDataURL(file);
   }
-  var errorEl = node("p", "zsa-pm-error");
-  errorEl.setAttribute("role", "alert");
-  $("private").after(errorEl);
-  function fileError(text) { errorEl.textContent = text; }
+  function fileError(text) { $("error").textContent = text; }
 
   // ---------- The view ----------
   var viewEl = $("view"), photo = $("photo"), marks = $("marks"), handlesEl = $("handles"), loupe = $("loupe");
-  var phone = matchMedia("(max-width:700px)");
+  var phone = matchMedia("(max-width:700px)"), narrow = matchMedia("(max-width:979px)");
   function layout() {
-    // The stage takes the photo's shape, up to about two thirds of the window's height, so the marks and the result fit.
+    // The stage takes the photo's shape, but no taller than leaves room for the tools under it on the first screen.
     var w = viewEl.clientWidth;
     if (!w || !D) return;
     var shape = D.ready ? D.height / D.width : 0.75;
-    var most = Math.max(260, Math.min(window.innerHeight * (phone.matches ? 0.56 : 0.66), 640));
-    var h = Math.round(Math.max(phone.matches ? 250 : 300, Math.min(most, w * shape)));
+    var most = phone.matches ? Math.max(260, Math.min(window.innerHeight * 0.56, 640)) : Math.max(360, Math.min(window.innerHeight - 300, 680));
+    var h = Math.round(Math.max(phone.matches ? 190 : 300, Math.min(most, w * shape)));
     viewEl.style.setProperty("height", h + "px");
     box = {w: w, h: viewEl.clientHeight};
     if (!D.ready) return;
@@ -246,9 +243,9 @@
   function drawStrip(g, s, i) {
     var on = i === D.active, a = s.start && toView(s.start), b = s.front && toView(s.front);
     var group = svg("g", {"class": "zsa-pm-strip" + (on ? " zsa-pm-strip--on" : "")});
-    var ux = 0, uy = -1, half = 34;
+    var ux = 0, uy = -1, half = 34, n = 0;
     if (a && b) {
-      var n = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
+      n = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
       ux = (b[0] - a[0]) / n; uy = (b[1] - a[1]) / n;
       half = Math.max(14, Math.min(46, n * 0.12));
       cased(group, "line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1]}, "zsa-pm-axis");
@@ -256,16 +253,31 @@
     var side = ux > 0.75 || uy > 0.2 ? -1 : 1; // the side with room for the labels
     if (a) cased(group, "line", {x1: a[0] + uy * half, y1: a[1] - ux * half, x2: a[0] - uy * half, y2: a[1] + ux * half}, "zsa-pm-start");
     if (b) cased(group, "line", {x1: b[0] + uy * half, y1: b[1] - ux * half, x2: b[0] - uy * half, y2: b[1] + ux * half}, "zsa-pm-front");
-    s.spots.forEach(function (t, k) {
+    s.spots.forEach(function (t) {
       var q = toView(t.p);
       cased(group, "circle", {cx: q[0], cy: q[1], r: 9}, "zsa-pm-spot" + (D.picked === "p:" + i + ":" + t.id ? " zsa-pm-now" : ""));
       group.appendChild(svg("circle", {cx: q[0], cy: q[1], r: 1.6, "class": "zsa-pm-pin"}));
-      if (on) flag(group, q[0] - uy * 17 * side, q[1] + ux * 17 * side, String(k + 1), "zsa-pm-flag--spot", -uy * side < 0 ? "end" : "start");
     });
-    if (on && a) flag(group, a[0] - uy * (half + 6) * side, a[1] + ux * (half + 6) * side, tr("Start"), "zsa-pm-flag--start", -uy * side < 0 ? "end" : "start");
-    if (on && b) flag(group, b[0] - uy * (half + 6) * side, b[1] + ux * (half + 6) * side, tr("Front"), "zsa-pm-flag--front", -uy * side < 0 ? "end" : "start");
+    if (on) labels(group, s, a, b, ux, uy, n, half, side);
     if (b && !on) flag(group, b[0] + ux * 20, b[1] + uy * 20, s.name, "", "middle");
     g.appendChild(group);
+  }
+  function labels(group, s, a, b, ux, uy, n, half, side) {
+    // The Rf beside each spot and the two line names, pushed apart along the strip so none covers another.
+    var gap = Math.abs(uy) > 0.5 ? 25 : 54, end = -uy * side < 0 ? "end" : "start", list = [];
+    function put(p, out, t, text, cls) { flag(group, a[0] + ux * t - uy * out * side + (p ? p[0] : 0), a[1] + uy * t + ux * out * side + (p ? p[1] : 0), text, cls, end); }
+    if (!a) return;
+    put(null, half + 6, b ? -11 : 0, tr("Start"), "zsa-pm-flag--start");
+    if (!b) return;
+    put(null, half + 6, n + 11, tr("Front"), "zsa-pm-flag--front");
+    s.spots.forEach(function (t) {
+      var q = toView(t.p), along = (q[0] - a[0]) * ux + (q[1] - a[1]) * uy;
+      list.push({t: along, at: along, off: [q[0] - a[0] - ux * along, q[1] - a[1] - uy * along], text: rfText(M.rf(s, t.p))});
+    });
+    list.sort(function (x, y) { return x.t - y.t; });
+    list.forEach(function (l, i) { l.at = Math.max(l.t, i ? list[i - 1].at + gap : l.t < 0 ? l.t : gap - 11); });
+    list.reverse().forEach(function (l, i) { l.at = Math.min(l.at, i ? list[i - 1].at - gap : l.t > n ? l.at : n + 11 - gap); });
+    list.forEach(function (l) { put(l.off, 17, l.at, l.text, "zsa-pm-flag--spot"); });
   }
   function label(s) { return s.kind === "blank" ? tr("Blank") : s.kind === "unknown" ? unknownName(s) : s.text || "?"; }
   function unknownName(s) {
@@ -275,7 +287,8 @@
   function drawSolution(g, s, i) {
     var q = toView(s.p), r = Math.max(4, D.radius * view.k), w = toView([s.p[0] + D.paper[0], s.p[1] + D.paper[1]]), now = D.picked === "c:" + s.id;
     var group = svg("g", {"class": "zsa-pm-sol zsa-pm-sol--" + s.kind});
-    cased(group, "line", {x1: q[0], y1: q[1], x2: w[0], y2: w[1]}, "zsa-pm-link");
+    var far = Math.hypot(w[0] - q[0], w[1] - q[1]);
+    if (far > r * 2.6) { var ex = (w[0] - q[0]) / far * (r + 3), ey = (w[1] - q[1]) / far * (r + 3); cased(group, "line", {x1: q[0] + ex, y1: q[1] + ey, x2: w[0] - ex, y2: w[1] - ey}, "zsa-pm-link"); }
     cased(group, "rect", {x: w[0] - r, y: w[1] - r, width: r * 2, height: r * 2, rx: 2}, "zsa-pm-paper" + (D.picked === "w" ? " zsa-pm-now" : ""));
     cased(group, "circle", {cx: q[0], cy: q[1], r: r}, "zsa-pm-ring" + (now ? " zsa-pm-now" : ""));
     // On a small screen neighbors take turns above and below, so their labels never touch.
@@ -640,6 +653,8 @@
     if (mode === "rf") { var s = D.strips[D.active]; return !s || !s.start ? 0 : !s.front ? 1 : 2; }
     var has = {};
     D.solutions.forEach(function (s) { has[s.kind] = (has[s.kind] || 0) + 1; });
+    // Finished: every container of a sample, or a blank, four known solutions and an unknown in the student's own photo.
+    if (has.blank && has.unknown && (D.sample ? D.solutions.length >= D.sample.vials.length : has.known >= 4)) return 3;
     return !has.blank ? 0 : (has.known || 0) < 2 ? 1 : 2;
   }
   function guideText() {
@@ -652,6 +667,7 @@
     if (n === 0) return tr("Tap the blank, the container with plain water.");
     var open_ = D.solutions.filter(function (s) { return s.kind === "known" && !(s.conc > 0); })[0];
     if (open_) return tr("Type the concentration of this known solution.");
+    if (n === 3) return D.sample ? tr("All marked. Compare your number with the answer.") : tr("All marked. Read the photo check, then copy your data.");
     if (n === 1) return tr("Tap the next known solution.");
     return D.solutions.some(function (s) { return s.kind === "unknown"; }) ? tr("Add more known solutions for a better line.") : tr("Tap more known solutions, then the unknown.");
   }
@@ -681,7 +697,7 @@
       var z = node("div", "zsa-pm-zoom");
       z.append(button("zsa-pm-tool", "minus", tr("Zoom out"), function () { zoom(1 / 1.5); }, true), button("zsa-pm-tool", "fit", tr("Show the whole photo"), function () { fitted = true; layout(); paint(); bar(); }, true),
         button("zsa-pm-tool", "plus", tr("Zoom in"), function () { zoom(1.5); }, true));
-      el.append(button("zsa-pm-tool", "undo", tr("Undo"), undo), button("zsa-pm-tool", "trash", tr("Clear marks"), clearAll), z);
+      el.append(button("zsa-pm-tool", "undo", tr("Undo"), undo), button("zsa-pm-tool", "trash", tr("Clear"), clearAll), z);
     }
   }
   function inspector() {
@@ -859,6 +875,8 @@
       return {id: s.id, kind: s.kind, conc: s.conc, spot: s.spot, paper: s.paper};
     });
   }
+  // Only a perfect fit reads 1.000.
+  function r2Text(v) { return v < 1 && v >= 0.9995 ? M.fmt(Math.min(v, 0.9999), 4) : M.fmt(v, 3); }
   function byId(id) { return D.solutions.filter(function (s) { return s.id === id; })[0]; }
   function concText(v, top) { return M.fmt(v, M.digitsFor(top)); }
   function colorSide(el) {
@@ -872,7 +890,7 @@
       });
       big.appendChild(node("p", "zsa-pm-estimate", tr("An estimate from a photo, not an absorbance reading.")));
     } else if (x && c.state === "bent") {
-      big.append(node("p", "zsa-pm-bigname", tr("No answer yet.")), node("p", "zsa-pm-how", tr("Your known solutions don't make a straight line, so any answer would be a guess. Check the list below.")));
+      big.append(node("p", "zsa-pm-bigname", tr("No answer yet.")), node("p", "zsa-pm-how", tr("Your known solutions don't make a straight line, so any answer would be a guess. See the photo check.")));
     } else if (c.state === "flat") {
       big.append(node("p", "zsa-pm-bigname", tr("No answer yet.")), node("p", "zsa-pm-how", tr("The color doesn't change steadily in this photo. Try a stronger or weaker set of solutions.")));
     } else if (x && x.dark) {
@@ -882,7 +900,8 @@
     }
     el.appendChild(big);
     el.appendChild(calChart(c));
-    el.appendChild(checks(c));
+    // On a wide screen the photo check sits under the photo, and on a small one after the result.
+    (narrow.matches ? el : $("notes")).appendChild(checks(c));
     var row = node("div", "zsa-pm-row");
     answerButton(row);
     if (row.firstChild) el.appendChild(row);
@@ -890,7 +909,7 @@
     return c;
   }
   function calChart(c) {
-    var W = 340, H = 216, L = 44, R = 12, T = 12, B = 42, pw = W - L - R, ph = H - T - B;
+    var W = 340, H = 216, L = 48, R = 12, T = 12, B = 44, pw = W - L - R, ph = H - T - B;
     var fig = svg("svg", {viewBox: "0 0 " + W + " " + H, "class": "zsa-pm-chart", role: "img"});
     var concs = D.solutions.map(function (s) { return s.conc || 0; }), top = Math.max.apply(null, concs.concat(c.unknowns.map(function (u) { return c.state === "ready" ? Math.min(u.conc, c.max * 1.6) : 0; }))) || 1;
     var ys = c.points.map(function (p) { return p.strength; }), high = Math.max.apply(null, ys.concat([0.1])) * 1.12;
@@ -898,8 +917,8 @@
     function X(v) { return L + v / top * pw; }
     function Y(v) { return T + ph - Math.max(-0.05 * high, v) / high * ph; }
     var xt = M.ticks(top), yt = M.ticks(high);
-    xt.values.forEach(function (v) { fig.append(svg("line", {x1: X(v), x2: X(v), y1: T, y2: T + ph, "class": "zsa-pm-cgrid"}), svg("text", {x: X(v), y: T + ph + 16, "text-anchor": "middle", "class": "zsa-pm-ctext"}, M.fmt(v, xt.digits))); });
-    yt.values.forEach(function (v) { fig.append(svg("line", {x1: L, x2: L + pw, y1: Y(v), y2: Y(v), "class": "zsa-pm-cgrid"}), svg("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", "class": "zsa-pm-ctext"}, M.fmt(v, yt.digits))); });
+    xt.values.forEach(function (v) { fig.append(svg("line", {x1: X(v), x2: X(v), y1: T, y2: T + ph, "class": "zsa-pm-cgrid"}), svg("text", {x: X(v), y: T + ph + 18, "text-anchor": "middle", "class": "zsa-pm-ctext"}, M.fmt(v, xt.digits))); });
+    yt.values.forEach(function (v) { fig.append(svg("line", {x1: L, x2: L + pw, y1: Y(v), y2: Y(v), "class": "zsa-pm-cgrid"}), svg("text", {x: L - 10, y: Y(v) + 4, "text-anchor": "end", "class": "zsa-pm-ctext"}, M.fmt(v, yt.digits))); });
     fig.append(svg("text", {x: L + pw / 2, y: H - 4, "text-anchor": "middle", "class": "zsa-pm-cname"}, tr("Concentration ({unit})", {unit: D.unit})),
       svg("text", {x: 11, y: T + ph / 2, "text-anchor": "middle", "class": "zsa-pm-cname", transform: "rotate(-90 11 " + (T + ph / 2) + ")"}, tr("Color strength")));
     if (c.fit) {
@@ -921,7 +940,7 @@
         fig.appendChild(svg("circle", {cx: X(p.conc), cy: Y(p.strength), r: 6, fill: p.used ? M.css(s.spot.rgb) : "none", "class": p.used ? "zsa-pm-cdot" : "zsa-pm-cdot zsa-pm-cdot--out"}));
       }
     });
-    var words = c.fit ? tr("Calibration line: color strength rises {m} for each {unit}, R² = {r2}.", {m: M.fmt(c.fit.m, c.fit.m < 0.1 ? 4 : 2), unit: D.unit, r2: M.fmt(c.fit.r2, 3)}) : tr("Calibration line, not enough points yet.");
+    var words = c.fit ? tr("Calibration line: color strength rises {m} for each {unit}, R² = {r2}.", {m: M.fmt(c.fit.m, c.fit.m < 0.1 ? 4 : 2), unit: D.unit, r2: r2Text(c.fit.r2)}) : tr("Calibration line, not enough points yet.");
     fig.setAttribute("aria-label", words + " " + tr("The numbers are in the table below."));
     return fig;
   }
@@ -945,7 +964,7 @@
     if (!glare && !edge) item(true, tr("No glare in the circles."));
     if (dark) item(false, tr("Too dark for the camera, so left out: {list}", {list: dark}));
     if (c.fit && c.fit.n >= 3) {
-      var r2 = {r2: M.fmt(c.fit.r2, 3)};
+      var r2 = {r2: r2Text(c.fit.r2)};
       if (c.quality === "good") item(true, tr("The known solutions make a straight line (R² = {r2}).", r2));
       else item(false, c.quality === "fair" ? tr("The line is a bit bent (R² = {r2}). Check the weakest and strongest solutions.", r2) : tr("The known solutions don't make a straight line (R² = {r2}).", r2));
       if (c.fit.n < 5) item(false, tr("Only {n} points on the line. Add more known solutions.", {n: c.fit.n}));
@@ -990,10 +1009,10 @@
   }
   function colorTable(c) {
     var rows = D.solutions.map(function (s) { var p = c.points.filter(function (q) { return q.id === s.id; })[0]; return {s: s, p: p}; });
-    return {head: [tr("Solution"), tr("Concentration ({unit})", {unit: D.unit}), tr("Color strength"), tr("On the line?")], rows: rows, text: rows.map(function (r) {
+    return {head: [tr("Solution"), tr("Concentration ({unit})", {unit: D.unit}), tr("Color strength"), tr("Used?")], rows: rows, text: rows.map(function (r) {
       var u = c.unknowns.filter(function (q) { return q.id === r.s.id; })[0];
       var conc = r.s.kind === "blank" ? "0" : r.s.kind === "known" ? r.s.text : c.state === "ready" && !u.dark ? M.plain(u.conc, M.digitsFor(c.max)) : "";
-      return [r.s.kind === "blank" ? tr("Blank") : r.s.kind === "unknown" ? unknownName(r.s) : tr("Known"), conc, r.p ? M.plain(r.p.strength, 3) : "", r.s.kind === "unknown" ? "" : r.p && r.p.used ? tr("yes") : tr("no")];
+      return [r.s.kind === "blank" ? tr("Blank") : r.s.kind === "unknown" ? unknownName(r.s) : tr("Known"), conc, r.p ? M.plain(r.p.strength, 3) : "", r.s.kind === "unknown" || !c.fit ? "" : r.p && r.p.used ? tr("yes") : tr("no")];
     })};
   }
   var lastTable = null;
@@ -1127,7 +1146,7 @@
   function chooser() {
     var el = $("modes");
     clear(el);
-    [["rf", "strip", "Rf values"], ["color", "drop", "Color and concentration"]].forEach(function (m) {
+    [["rf", "strip", "Rf values"], ["color", "drop", "Concentration"]].forEach(function (m) {
       var b = button("zsa-pm-mode", m[1], tr(m[2]), function () { if (mode === m[0]) return; fileError(""); choose(m[0], current[m[0]]); $("mode-" + m[0]).focus(); announce(tr(m[2]) + ". " + guideText()); });
       b.id = "zsa-pm-mode-" + m[0]; b.setAttribute("aria-pressed", String(mode === m[0]));
       el.appendChild(b);
@@ -1137,7 +1156,7 @@
     ORDER[mode].concat(docs["own-" + mode] ? ["own-" + mode] : []).forEach(function (id) {
       var x = SAMPLES[id], b = node("button", "zsa-btn zsa-pm-sample"), words = node("span", "zsa-pm-samplewords");
       b.type = "button"; b.id = "zsa-pm-photo-" + id; b.setAttribute("aria-pressed", String(current[mode] === id));
-      if (x) { var img = node("img"); img.src = x.file; img.alt = ""; img.width = 64; img.height = 48; b.appendChild(img); }
+      if (x) { var img = node("img"); img.src = x.file; img.alt = ""; img.width = 56; img.height = 48; b.appendChild(img); }
       words.append(node("strong", "", x ? tr(x.title) : tr("Your photo")), node("span", "", x ? tr(x.note) : tr("On this device")));
       b.appendChild(words);
       b.addEventListener("click", function () { fileError(""); choose(mode, id); $("photo-" + id).focus(); announce(tr("{title} open. {step}", {title: x ? tr(x.title) : tr("Your photo"), step: guideText()})); });
@@ -1146,7 +1165,7 @@
   }
   function results(typing) {
     var el = $("side"), inSide = document.activeElement && el.contains(document.activeElement) ? document.activeElement.id : "", c = null;
-    clear(el);
+    clear(el); clear($("notes"));
     if (D.ready) { if (mode === "rf") rfSide(el); else c = colorSide(el); drawTable(c, typing && typing.id.indexOf("zsa-pm-tconc") === 0); }
     if (inSide && root.querySelector("#" + inSide)) root.querySelector("#" + inSide).focus({preventScroll: true});
   }
@@ -1176,12 +1195,14 @@
     var f = event.clipboardData && Array.from(event.clipboardData.files || []).filter(function (x) { return x.type.indexOf("image/") === 0; })[0];
     if (f) { event.preventDefault(); own(f); }
   });
-  var resized = 0;
+  var resized = 0, wasNarrow = narrow.matches;
   function onResize() {
     window.cancelAnimationFrame(resized);
-    resized = window.requestAnimationFrame(function () { layout(); paint(); });
+    resized = window.requestAnimationFrame(function () { layout(); paint(); if (narrow.matches !== wasNarrow) { wasNarrow = narrow.matches; results(); } });
   }
   window.addEventListener("resize", onResize);
+  // The stage can also change width with no window resize, for example when the page grows and a scroll bar appears.
+  if (window.ResizeObserver) new ResizeObserver(function () { if (viewEl.clientWidth !== box.w) onResize(); }).observe(viewEl);
 
   // ---------- Back link, language guard and the first photo ----------
   var from = M.safeFrom(new URLSearchParams(location.search).get("from"));

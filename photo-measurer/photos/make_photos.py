@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1400, 1050
+TOP, TALL = 110, 850  # the part of the solution pictures that is kept: less empty wall and table
 SS = 2  # drawn at twice the size, then scaled down
 WL = np.arange(400, 701, 10.0)
 
@@ -135,11 +136,11 @@ def vials(name, spectrum, top, labels, unknown, unit, light_left, light_right, s
         text = "X" if labels[i] is None else ("0" if conc == 0 else unit % conc)
         ink = mask(lambda d: d.text(s(cx, y1 + 88), text, font=font(33 if len(text) < 4 else 30), anchor="mm", fill=255))
         img = over(img, ink, [0.03, 0.05, 0.10])
-        truth.append({"label": text, "conc": conc, "unknown": labels[i] is None, "x": round(cx), "y": 590,
+        truth.append({"label": text, "conc": conc, "unknown": labels[i] is None, "x": round(cx), "y": 590 - TOP,
                       "through": [round(float(t), 4) for t in T]})
     out = camera(img * lamp[..., None], rng, 0.006)
-    Image.fromarray(out).save(os.path.join(HERE, name + ".webp"), quality=86, method=6)
-    return {"width": W, "height": H, "vials": truth, "unknown": unknown, "paper": [0, -390], "radius": 26}
+    Image.fromarray(out[TOP:TOP + TALL]).save(os.path.join(HERE, name + ".webp"), quality=86, method=6)
+    return {"width": W, "height": TALL, "vials": truth, "unknown": unknown, "paper": [0, -390], "radius": 26}
 
 
 # ---- A chromatography strip lying crooked on a lab bench ---------------------------------------------------------------
