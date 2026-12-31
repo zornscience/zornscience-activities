@@ -1,0 +1,34 @@
+# The brown gas
+In a sealed, rigid flask, colorless N_{2}O_{4} gas is in equilibrium with brown NO_{2} gas:
+N_{2}O_{4}(*g*) ⇌ 2NO_{2}(*g*)     Δ*H*° = +57 kJ/mol_{rxn}
+At a certain temperature, the equilibrium partial pressures are 0.40 atm for N_{2}O_{4} and 0.60 atm for NO_{2}.
+@fig c7-flask | A sealed round flask filled with a light brown gas.
+--- A
+<b>Write</b> the expression for *K*_{p} and calculate its value.
++1 calc | *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90
+~y *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90
+~n *K*_{p} = *P*_{NO₂}/*P*_{N₂O₄} = 0.60/0.40 = 1.5
+~w The coefficient 2 becomes an exponent. Square the pressure of NO_{2}.
+= *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90
+--- B
+The flask is placed in hot water. <b>Predict</b> whether the brown color becomes darker or lighter. <b>Justify</b> your prediction.
++1 why | "Darker," because the forward reaction is endothermic, so a higher temperature favors the product, NO_{2}
+~y Darker. The forward reaction is endothermic, so heating shifts the equilibrium toward the products and makes more brown NO_{2}.
+~n Darker, because the equilibrium shifts to the right.
+~w Why to the right? Use Δ*H*: it is positive, so the forward reaction takes in heat.
+= Darker. Δ*H*° is positive, so the forward reaction is endothermic. At a higher temperature the equilibrium shifts toward the products, and there is more brown NO_{2}.
+--- C
+At the original temperature, a second flask starts with 0.50 atm of N_{2}O_{4} and 0.50 atm of NO_{2}. <b>Determine</b> the direction in which the reaction proceeds to reach equilibrium. <b>Justify</b> your answer with a calculation.
++1 calc | *Q* = (0.50)^{2}/0.50 = 0.50, which is less than *K*_{p}, so the reaction proceeds toward the products
+~y *Q* = (0.50)^{2}/0.50 = 0.50. *Q* is less than *K*_{p} (0.90), so the reaction goes toward the products.
+~n The two pressures are equal, so the reaction is already at equilibrium.
+~w Equilibrium does not mean equal amounts. Calculate *Q* and compare it with *K*_{p}.
+= *Q* = (0.50)^{2}/0.50 = 0.50. *Q* < *K*_{p}, so the reaction proceeds toward the products until *Q* = 0.90.
+--- D
+Argon gas is added to the first flask at constant temperature. A student says, "The total pressure goes up, so the equilibrium shifts toward the side with fewer moles of gas." Is the student correct? <b>Justify</b> your answer.
++1 why | "Not correct," because the partial pressures of NO_{2} and N_{2}O_{4} do not change, so *Q* still equals *K*_{p}
+~y Not correct. The flask is rigid, so the partial pressures of NO_{2} and N_{2}O_{4} stay the same. *Q* still equals *K*_{p}, so nothing shifts.
+~n Not correct, because argon is a noble gas and does not react.
+~w True, but it does not finish the argument. Say that the partial pressures of NO_{2} and N_{2}O_{4} do not change.
+= The student is not correct. The volume of the flask is constant, so adding argon does not change the partial pressures of NO_{2} and N_{2}O_{4}. *Q* still equals *K*_{p}, and the equilibrium does not shift.
+! Compare *Q* with *K* before you predict a direction. The amounts do not have to be equal at equilibrium.

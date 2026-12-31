@@ -1,0 +1,32 @@
+# Dentro del ion nitrito
+El ion nitrito, NO_{2}^{−}, se usa para curar carnes como el jamón. En este ion, los dos átomos de oxígeno están unidos al átomo de nitrógeno.
+--- A
+<b>Dibuja</b> un diagrama de Lewis completo del ion nitrito. Muestra todos los electrones enlazantes y no enlazantes.
++1 draw | Un enlace doble N=O, un enlace sencillo N-O, un par solitario en el nitrógeno y octetos completos (18 electrones de valencia)
+~y @fig c2-y | Diagrama de Lewis de NO2 menos. El nitrógeno del centro tiene un par solitario, un enlace doble con un oxígeno que tiene dos pares solitarios y un enlace sencillo con el otro oxígeno, que tiene tres pares solitarios.
+~n @fig c2-n | Diagrama de Lewis de NO2 menos. El nitrógeno del centro no tiene par solitario, tiene un enlace doble con un oxígeno que tiene dos pares solitarios y un enlace sencillo con el otro oxígeno, que tiene tres pares solitarios.
+~w Cuenta los electrones: este dibujo tiene 16 y NO_{2}^{−} tiene 18. El par que falta va en el nitrógeno.
+= Electrones de valencia: 5 + 2(6) + 1 = 18.
+=@fig c2-y | Diagrama de Lewis de NO2 menos. El nitrógeno del centro tiene un par solitario, un enlace doble con un oxígeno que tiene dos pares solitarios y un enlace sencillo con el otro oxígeno, que tiene tres pares solitarios.
+--- B
+¿El ángulo de enlace O-N-O es mayor que, menor que o igual a 120°? <b>Justifica</b> tu respuesta usando la teoría VSEPR.
++1 why | "Menor que", porque el nitrógeno tiene tres dominios de electrones y su par solitario repele con más fuerza a los pares enlazantes
+~y Menor que 120°. El nitrógeno tiene tres dominios de electrones, y el par solitario empuja los dos enlaces y los acerca.
+~n Menor que 120°, porque el ion es angular.
+~w Angular es el nombre de la forma. No dice por qué el ángulo es menor. Nombra el par solitario y su repulsión.
+= Menor que 120°. El nitrógeno tiene tres dominios de electrones, que en principio están a 120° entre sí. El par solitario ocupa más espacio que un enlace y acerca los enlaces N-O.
+--- C
+Los dos enlaces N-O del ion miden 124 pm. Un enlace sencillo N-O típico mide unos 140 pm y un enlace doble N=O típico mide unos 120 pm. <b>Explica</b> por qué los dos enlaces tienen la misma longitud.
++1 why | Explicar que el ion tiene dos estructuras de resonancia, así que los electrones se reparten entre los dos enlaces y cada enlace es un promedio entre uno sencillo y uno doble
+~y Hay dos estructuras de resonancia. El ion real es un promedio de ellas, con los electrones repartidos entre los dos enlaces, así que los dos enlaces son iguales, entre sencillo y doble.
+~n El enlace doble salta de un átomo de oxígeno al otro, así que los dos enlaces se ven iguales.
+~w Nada salta. El ion siempre es una sola estructura, un promedio, con los electrones repartidos entre los dos enlaces.
+= Se pueden dibujar dos estructuras de resonancia equivalentes. El ion real es un promedio de las dos, con los electrones del segundo enlace repartidos entre los dos enlaces N-O. Cada enlace está entre uno sencillo y uno doble, así que las longitudes son iguales.
+--- D
+¿La magnitud de la energía reticular de LiNO_{2} es mayor que, menor que o igual a la de KNO_{2}? <b>Justifica</b> tu respuesta usando la ley de Coulomb.
++1 why | "Mayor que", porque Li^{+} es más pequeño que K^{+}, así que los iones están más cerca y se atraen con más fuerza
+~y Mayor que. Li^{+} es más pequeño que K^{+}, así que los iones de LiNO_{2} están más cerca y la atracción es más fuerte.
+~n Mayor que, porque Li^{+} es más pequeño.
+~w Te falta muy poco. Termina la idea: los iones más pequeños quedan más cerca, así que se atraen con más fuerza.
+= Mayor que. Las cargas son iguales en las dos sales, pero Li^{+} tiene un radio menor que K^{+}. Los iones de LiNO_{2} están más cerca, así que, según la ley de Coulomb, se atraen con más fuerza.
+! Resonancia no quiere decir que el ion cambie de una estructura a otra. Quiere decir que un solo dibujo no alcanza para mostrar dónde están los electrones.

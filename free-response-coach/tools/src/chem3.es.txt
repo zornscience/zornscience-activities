@@ -1,0 +1,81 @@
+# Bebida azul con gas
+Una empresa hace una bebida azul con gas. El color viene de un colorante, el sabor se agrega disuelto en etanol y las burbujas son de dióxido de carbono. Una química mide la absorbancia de cuatro soluciones del colorante a 630 nm en una celda con una longitud de trayectoria de 1.00 cm.
+@table
+Concentración del colorante (M) ;; Absorbancia
+1.00 × 10^{−6} ;; 0.130
+2.00 × 10^{−6} ;; 0.260
+3.00 × 10^{−6} ;; 0.390
+4.00 × 10^{−6} ;; 0.520
+@end
+--- A.i
+El colorante absorbe más luz a 630 nm que a cualquier otra longitud de onda. <b>Explica</b> por qué esto hace que 630 nm sea una buena longitud de onda para las mediciones.
++1 why | Decir que un cambio pequeño de concentración da el mayor cambio de absorbancia, así que la medición es más sensible
+~y A 630 nm, hasta un cambio pequeño de concentración produce un cambio claro de absorbancia, así que la medición es más precisa.
+~n 630 nm es buena porque ahí el colorante absorbe más luz.
+~w Eso ya lo dice la pregunta. Agrega por qué ayuda: los cambios pequeños de concentración son más fáciles de medir.
+= Donde el colorante absorbe más luz, un cambio pequeño de concentración da un cambio grande de absorbancia. Eso hace que la medición sea más sensible.
+--- A.ii
+<b>Calcula</b> la absortividad molar del colorante a 630 nm. Incluye las unidades.
++1 calc | 1.30 × 10^{5} M^{−1} cm^{−1}, con unidades
+~y *ε* = *A*/(*bc*) = 0.130/[(1.00 cm)(1.00 × 10^{−6} M)] = 1.30 × 10^{5} M^{−1} cm^{−1}
+~n *ε* = 0.130/[(1.00)(1.00 × 10^{−6})] = 1.30 × 10^{5}
+~w El número es correcto, pero la pregunta pide unidades. Al dividir entre cm y M queda M^{−1} cm^{−1}.
+= *A* = *εbc*, así que *ε* = *A*/(*bc*) = 0.130/[(1.00 cm)(1.00 × 10^{−6} M)] = 1.30 × 10^{5} M^{−1} cm^{−1}
+--- B
+La química le quita el gas a la bebida, agrega agua a 5.00 mL de la bebida hasta que el volumen es de 50.00 mL y mide una absorbancia de 0.325 en la muestra diluida. A 630 nm solo el colorante absorbe luz. <b>Calcula</b> la concentración del colorante en la bebida original.
++1 calc | La concentración de la muestra diluida: 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M, o un valor congruente con la parte A
+~y *c* = *A*/(*εb*) = 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M en la muestra diluida
+~n *c* = *A* × *ε* = (0.325)(1.30 × 10^{5}) = 4.23 × 10^{4} M
+~w Despeja *c* antes de usar números: divide entre *ε*, no multipliques. Además, una concentración de 42,300 M es imposible, señal de que hay que revisar.
++1 calc | Multiplicar por el factor de dilución, 10: 2.50 × 10^{−5} M en la bebida, o un valor congruente con el primer paso
+~y La muestra se diluyó de 5.00 mL a 50.00 mL, así que la bebida está 10 veces más concentrada: 2.50 × 10^{−5} M.
+~n La concentración del colorante en la bebida es de 2.50 × 10^{−6} M.
+~w Esa es la muestra diluida. La bebida se diluyó 10 veces, así que multiplica por 10.
+= Muestra diluida: *c* = 0.325/[(1.30 × 10^{5} M^{−1} cm^{−1})(1.00 cm)] = 2.50 × 10^{−6} M
+= Bebida: (2.50 × 10^{−6} M)(50.00 mL/5.00 mL) = 2.50 × 10^{−5} M
+--- C
+La celda tenía una huella digital cuando la química midió la bebida diluida. ¿La concentración calculada del colorante será mayor que, menor que o igual a la concentración real? <b>Justifica</b> tu respuesta.
++1 why | "Mayor que", porque la huella bloquea parte de la luz, así que la absorbancia medida es demasiado alta
+~y Mayor que. La huella bloquea parte de la luz, así que la absorbancia sale demasiado alta, y la concentración también.
+~n Mayor que, porque la huella afecta la medición.
+~w ¿Cómo la afecta? Di que bloquea luz, así que la absorbancia es demasiado alta.
+= Mayor que. La huella absorbe o dispersa parte de la luz, así que llega menos luz al detector. La absorbancia sale demasiado alta, y una absorbancia más alta da una concentración calculada mayor.
+--- D
+El etanol y el éter dimetílico tienen la misma fórmula molecular, C_{2}H_{6}O. <b>Explica</b> la diferencia entre sus puntos de ebullición en términos de las fuerzas intermoleculares.
+@table
+Sustancia ;; Estructura ;; Punto de ebullición (°C)
+Etanol ;; CH_{3}CH_{2}OH ;; 78
+Éter dimetílico ;; CH_{3}OCH_{3} ;; −24
+@end
++1 know | Decir que las moléculas de etanol forman puentes de hidrógeno entre sí (tienen un enlace O-H) y las de éter dimetílico no
+~y El etanol tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene enlace O-H, así que solo tiene fuerzas dipolo-dipolo y de dispersión.
+~n El etanol tiene puentes de hidrógeno porque contiene hidrógeno y oxígeno.
+~w El éter dimetílico también. Un puente de hidrógeno entre moléculas necesita un H unido a N, O o F. Di que el etanol tiene O-H y el éter no.
++1 why | Explicar que las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separar las moléculas
+~y Las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separar las moléculas y hacer hervir el líquido.
+~n Los enlaces del etanol son más fuertes, así que se necesita más calor para romperlos.
+~w ¿Cuáles enlaces? Hervir no rompe los enlaces dentro de una molécula. Di que las fuerzas entre las moléculas son más fuertes.
+= Las dos sustancias tienen fuerzas de dispersión y dipolo-dipolo. Además, el etanol tiene un enlace O-H, así que sus moléculas forman puentes de hidrógeno entre sí. El éter dimetílico no tiene H unido a O.
+= Las fuerzas entre las moléculas de etanol son más fuertes, así que se necesita más energía para separarlas, y el punto de ebullición es más alto.
+--- E.i
+La química junta todo el dióxido de carbono de una lata en un recipiente rígido de 2.00 L a 25 °C. La presión es de 0.612 atm. <b>Calcula</b> los moles de dióxido de carbono.
++1 calc | *n* = *PV*/(*RT*) = 0.0501 mol (0.0500 mol también es correcto), con la temperatura en kelvins
+~y *n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol
+~n *n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol
+~w La temperatura tiene que estar en kelvins: 25 + 273 = 298 K.
+= *n* = *PV*/(*RT*) = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol
+--- E.ii
+El recipiente se calienta a 50 °C. <b>Explica</b>, en términos del movimiento de las partículas, por qué aumenta la presión.
++1 why | Explicar que las moléculas se mueven más rápido, así que chocan con las paredes más seguido y con más fuerza
+~y A mayor temperatura las moléculas se mueven más rápido. Chocan con las paredes más seguido y más fuerte, así que la presión sube.
+~n La presión aumenta porque la presión y la temperatura son directamente proporcionales.
+~w Esa es la ley de los gases. La pregunta es sobre las partículas: cómo se mueven y cómo chocan con las paredes.
+= A 50 °C la energía cinética promedio de las moléculas es mayor, así que se mueven más rápido. Chocan con las paredes más seguido y con más fuerza, y por eso aumenta la presión.
+--- E.iii
+Cuando el gas se enfría y se comprime hasta que está cerca de volverse líquido, la presión medida es menor que la presión que da *PV* = *nRT*. <b>Explica</b> por qué.
++1 why | Explicar que las atracciones entre las moléculas reducen la fuerza de sus choques con las paredes
+~y Las moléculas están cerca y se mueven despacio, así que se atraen. Eso las jala un poco hacia atrás, y chocan con las paredes con menos fuerza.
+~n Los gases reales no siguen la ley de los gases ideales a temperaturas bajas.
+~w Esto dice que el gas no es ideal, pero no dice por qué. Nombra la causa: las atracciones entre las moléculas.
+= Cuando las moléculas son lentas y están cerca, las atracciones entre ellas importan. Las atracciones las jalan y las alejan de las paredes, así que los choques son más débiles y la presión es menor que el valor ideal.
+! Al hervir, las moléculas se separan unas de otras. No se rompen los enlaces covalentes dentro de ellas.

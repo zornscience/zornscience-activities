@@ -66,6 +66,7 @@ first number (coefficient) | primer número
 Check the sign. | Revisa el signo.
 rounded too far | demasiado redondeada
 Use a decimal point, not a comma, like 3.5. | Usa punto decimal, no coma, como en 3.5.
+Type only the number, like 3.2e4 or 3.2 x 10^4. (three labs, shared/zsa-number.js) | Escribe solo el número, como 3.2e4 o 3.2 x 10^4.
 Write the power of 10 with ^, like 3.2 x 10^4. | Escribe la potencia de 10 con ^, como en 3.2 x 10^4.
 Type the unit after the number. | Escribe la unidad después del número.
 
@@ -3163,7 +3164,7 @@ Row {row}: {x} = {xValue}, {y} = {yValue} | Fila {row}: {x} = {xValue}, {y} = {y
 - The Simple Pendulum counts oscillations with separate singular and plural templates ({count} oscilación completa, {count} oscilaciones completas).
 - Standing Waves on a String puts its counts after labels (Nodos: 4. Antinodos: 3.) and gives LOOP / LOOPS separate singular and plural templates. Circuit Builder's insight labels (Con luz, Brillo igual, Mayor brillo, Sin luz) avoid agreeing with foco, pila or resistencia.
 - Spelled-out units stay as the Style Kit writes them (volts, hertz, newtons, nanocoulombs), while centimeters is spelled centímetros, as earlier labs spelled gramos and metros.
-- Scientific Calculator Practice (scientific-calculator 1.2.12) keeps every key label, menu item and display symbol as printed on a real scientific calculator (2nd, DRG, LOG, LN, SIN, ENTER, DATA, STATVAR, DEG, RAD, nPr, nCr, 1-VAR and the statistics names). The error words on the display (SYNTAX, DOMAIN, DIVIDE BY 0 and the rest) also stay in English, as a real calculator shows them. Only the words around them are translated, including the menu prompts on the display. Arrow keys in a lesson's key sequence read derecha, izquierda, arriba and abajo.
+- Scientific Calculator Practice (scientific-calculator 1.2.13) keeps every key label, menu item and display symbol as printed on a real scientific calculator (2nd, DRG, LOG, LN, SIN, ENTER, DATA, STATVAR, DEG, RAD, nPr, nCr, 1-VAR and the statistics names). The error words on the display (SYNTAX, DOMAIN, DIVIDE BY 0 and the rest) also stay in English, as a real calculator shows them. Only the words around them are translated, including the menu prompts on the display. Arrow keys in a lesson's key sequence read derecha, izquierda, arriba and abajo.
 - The calculator's ready line reads Cuando quieras, which avoids agreeing with la calculadora.
 - The phone layout in virtual-lab-graphing 1.2.12 reuses the translated chart title and the words of the full-size chart. No new Spanish text.
 - The Virtual Lab Graphing Tool's English counts some things in the plural even for one point (1 measurements plotted). Spanish uses the singular through separate templates whose count is filled as {one}, which read exactly the same in English.
@@ -5254,3 +5255,101 @@ English | Mexican Spanish | Source
 --- | --- | ---
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
+
+## Mission Planner (mission-planner 1.0.0)
+
+Mexican Spanish, tú. All strings are in mission-planner/data.js. The live lessons Tercera ley de Newton, Campos gravitacionales y órbitas, Gravitación universal and 6.6 Movimiento de satélites en órbita were read and their words come first: jalar and jalón for the pull of gravity, trayectoria, órbita, momento angular, energía total, cantidad de movimiento. Rapidez is speed and velocidad is the vector.
+
+| English | Mexican Spanish | Source |
+| --- | --- | --- |
+| Mission Planner | Planificador de misiones | Plain wording |
+| burn (one firing of the engine) | encendido | Common in Spanish space news (encendido del motor) |
+| How hard to burn | Fuerza del encendido | Plain wording |
+| to brake | frenar | Plain wording |
+| launch window | ventana de lanzamiento | Standard term |
+| patch (mission patch) | insignia | Common for mission patches (insignia de la misión) |
+| flight log | bitácora de vuelo | Bitácora is the usual word in Mexico |
+| planned path | trayectoria planeada | trayectoria from the lessons |
+| Mars's path (its orbit as a line on the map) | el camino de Marte | Plain wording, so it is not confused with the ship's trayectoria |
+| supplies | provisiones | Plain wording |
+
+## Free-Response Coach (free-response-coach 1.0.0)
+
+New activity. The title follows the "Práctica de" pattern of the Style Kit. AP Chemistry, AP Biology and AP Physics 1 names and unit names are the ones on the live Spanish pages.
+
+English | Mexican Spanish
+--- | ---
+Free-Response Coach | Práctica de respuesta libre
+free-response question | pregunta de respuesta libre
+rubric | guía de calificación
+score (verb) | calificar
+earns the point / does not earn the point | gana el punto / no gana el punto
+You be the scorer | Ahora calificas tú
+sample answer | ejemplo de respuesta
+Why it misses: | Por qué no lo gana:
+Not yet | Todavía no
+My fix | Mi corrección
+timer | cronómetro
+sketch / draw and label | bosqueja / dibuja y rotula
+a value consistent with part A | un valor congruente con la parte A
+contractions per minute (rate of a repeated event) | frecuencia de contracción
+dashed line | línea discontinua
+turns around (motion) | cambia de sentido
+food web | red trófica
+overall equation | ecuación global
+buffer | solución amortiguadora
+driving force (cell) | fuerza impulsora
+
+Uncertain: "red trófica" follows the Style Kit; the published AP Biology Unit 8 free-response files say "red alimenticia".
+
+## Trials and Error Bars (trials-error-bars 1.0.0)
+
+Reused from the Statistics and Graphs lessons and the Style Kit: ensayo, media, rango, desviación estándar, error estándar (EE), barras de error, se traslapan, contra (vs.), pendiente, ordenada al origen, línea de mejor ajuste, tabla, reporte de laboratorio.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+straighten a curve | enderezar una curva | plain wording
+Which one looks straight? | ¿Cuál parece una recta? | recta, as in the Graphs lessons
+error bars show ±2 SE | las barras de error muestran ±2 EE | lesson (EE)
+figure caption | pie de figura | standard term in Mexican school reports
+y by group (graph title) | y según grupo | plain wording
+Each trial | Cada ensayo | lesson (ensayo)
+Made-up practice data | Datos inventados para practicar | plain wording
+When x goes up by 1 s, y goes up by 2 m | Por cada 1 s más de x, hay 2 m más de y | plain wording; needs no article before the student's own words
+
+## Test Study Planner (test-study-planner 1.0.1)
+
+Style Kit section 5 terms are used as they are (Guía de estudio, Problemas de práctica, Ideas clave, Lo entendí, Todavía no, Recuerda lo aprendido). The choices below are new. Lesson and unit titles come from the live Spanish pages.
+
+English | Mexican Spanish
+--- | ---
+Test Study Planner | Planificador de estudio para tu examen
+Study tools (landing page section) | Herramientas de estudio
+Shaky (a topic that needs more work) | Me cuesta
+Quick check | Revisión rápida
+Mixed practice | Práctica mixta
+Whole unit | Toda la unidad
+Topic coming back | Tema que regresa
+Day off | Día libre
+Strong (three good visits) | Dominado
+Feeling behind? | ¿Sientes que vas atrasado?
+final exam | examen final
+
+## Uncertainty Calculator (uncertainty-calculator 1.0.0)
+
+Words follow the Style Kit glossary (probeta graduada, bureta, vaso de precipitados, rapidez, rendimiento porcentual, error porcentual). The rest:
+
+English | Mexican Spanish | Source
+--- | --- | ---
+uncertainty | incertidumbre | live ZornScience pages; UNAM, Guía de Laboratorio de Física
+could be off by ± / Find my ± | puede variar ± / Buscar mi ± | plain wording
+reading (of a tool) | lectura | UNAM, Guía de Laboratorio de Física
+half of the smallest mark | la mitad de la marca más pequeña | plain wording for la mitad de la mínima división (UNAM)
+add them / square rule | sumarlos / regla de los cuadrados | plain wording
+accepted value | valor aceptado | Style Kit
+zeroed balance | balanza tarada | from tarar (Style Kit)
+volumetric flask | matraz aforado | Style Kit
+caliper | vernier | UNAM, Guía de Laboratorio de Física
+tape measure | cinta métrica | Style Kit
+stopwatch / photogate | cronómetro / fotocompuerta | Style Kit
+lab report | reporte de laboratorio | other activities on this site

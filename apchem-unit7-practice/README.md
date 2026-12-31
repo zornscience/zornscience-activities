@@ -1,6 +1,6 @@
 # AP Chemistry Unit 7 Practice
 
-Version: 1.2.0
+Version: 1.2.2
 
 Version 1.0.2 adds search engine tags to the page head: a canonical link to the clean activity address, English and Spanish hreflang links (Spanish is ?lang=es), and a English and Mexican Spanish meta description from `tools/seo-pages.js`. Run `node tools/build-seo.js` after changing them.
 
@@ -47,6 +47,7 @@ English: `/apchem-unit7-practice/`. Spanish: `/apchem-unit7-practice/?lang=es`. 
 
 ## Changelog
 
+1.2.1: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the topic bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
 
 1.1.1: Each of this unit's topics has a one-line summary in English and Mexican Spanish (`summary` in `data.js`), written from its six questions. The topic cards show it in place of the derived question counts, which were the same on every card. Questions, answers, scoring and feedback are unchanged.
@@ -60,3 +61,7 @@ English: `/apchem-unit7-practice/`. Spanish: `/apchem-unit7-practice/?lang=es`. 
 1.0.0: Added twelve topics, 72 worked bilingual questions, individual distractor feedback, equilibrium reference, four accessible models and the directory entry after Unit 6.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+In version 1.2.2. Spanish only: eleven questions say "sin unidades" or "La respuesta no lleva unidades." in place of "usando sin unidades" and "Usa sin unidades." No keyed answer changed.

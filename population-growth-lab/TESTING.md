@@ -1,6 +1,6 @@
 # Population Growth Lab: testing
 
-Version: 1.0.2
+Version: 1.0.3
 
 Run the population-growth-lab cases in `tests/e2e/phone-labels.spec.js` in English and Spanish at 320, 360, 390 and 844 px.
 
@@ -12,7 +12,7 @@ Run from the repository root: `node --test tests/unit/population-growth-lab.test
 - The yeast: the logistic curve worked by hand, each count within its scatter of the curve, millions per mL = (cells ÷ 5) × dilution × 0.25, the dilution rule, 20 to 320 cells in the 5 squares, the squares adding up to the count, and the two flasks matching in the first hours.
 - The island: the herd starts at 12, has reached 85% of K before each hard winter, is knocked down by each winter, grows faster after the first winter than before it and never runs far above K.
 - dN/dt = r_max N(K − N)/K worked by hand below and above K, and every set of choices (the rate, K, the yeast K, the fastest interval, dN/dt, the overshoot, new fronds per day, the hemocytometer) has four different values; the yeast's fastest interval sits in the middle of the S.
-- The three islands: disease and starvation rise with crowding, the freeze and the flood stay within 2 points, the wolves rise, and the numbers lost match the percents.
+- The three islands: disease and starvation rise with crowding, the freeze and the flood stay within 3 points, the wolves rise, and every percent is its count out of the island's deer (2 of 50 is 4%).
 - The worksheet run (seed 1234) matches the answer key (`teacher-keys/population-growth-lab.md`, kept out of this repository; skipped without it).
 - Seeds repeat and normalize; the model uses no random numbers of its own, clock, storage or network; every frond floats on the pond.
 - Every English string reached through t() or w(), the page and the Lab check has Mexican Spanish with the same placeholders, and every Spanish entry is used. No en or em dashes, no usted or vosotros, no decimal commas.

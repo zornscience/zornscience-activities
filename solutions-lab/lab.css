@@ -129,3 +129,8 @@ body:has(.zsa-sl){background:#0b1430}
   .zsa-sl-apparatus svg text {font-size:17px;}
   .zsa-sl-apparatus svg + svg {max-width:240px; margin:auto;}
 }
+/* The Instructions and Share windows are white, so their text takes back the dark-on-white colors. */
+.zsa-sl dialog{--zsa-navy:#132b43;--zsa-slate:#40546b;--zsa-border:#dce5ed;--zsa-border-strong:#b9c8d8;--zsa-sky:#eef4fb;--zsa-blue:#1d4ed8;color:#40546b}
+.zsa-sl dialog p,.zsa-sl dialog li,.zsa-sl dialog label{color:#40546b}
+.zsa-sl dialog h2{color:#132b43!important}
+.zsa-sl dialog a{color:#1d4ed8}

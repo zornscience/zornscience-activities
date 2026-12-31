@@ -1,0 +1,33 @@
+# A prairie food web
+The model shows part of the food web of a prairie. Each arrow points from the food to the organism that eats it.
+@fig b8-web | Food web of a prairie. Arrows go from grass to grasshoppers, from grass to mice, from grasshoppers to sparrows, from mice to snakes, from sparrows to hawks, and from snakes to hawks. Arrows go from all of the organisms to decomposers.
+Figure 1. Model of a prairie food web. The dashed arrow stands for dead material and wastes from all of the organisms.
+--- A
+<b>Identify</b> one primary consumer and the tertiary consumer in the model.
++1 data | Grasshoppers or mice as the primary consumer, and hawks as the tertiary consumer
+~y Primary consumer: grasshoppers. Tertiary consumer: hawks.
+~n Primary consumer: grass. Tertiary consumer: hawks.
+~w Grass is a producer. A primary consumer eats the producer, like the mice or the grasshoppers.
+= Mice are primary consumers, because they eat grass. Hawks are the tertiary consumer. (Grasshoppers are also primary consumers.)
+--- B
+<b>Explain</b> why the total mass of the hawks in this prairie is much smaller than the total mass of the mice and grasshoppers.
++1 why | Explaining that only about 10% of the energy passes from one trophic level to the next, because the rest is used in cellular respiration, released as heat, or not eaten
+~y Only about 10% of the energy moves up at each level. The rest is used in respiration or lost as heat, so there isn't enough energy for a lot of hawks.
+~n Hawks are at the top of the food web, so there are fewer of them.
+~w Being at the top is where they are, not why. Explain what happens to energy between levels.
+= Organisms use most of their energy for cellular respiration and release it as heat, and some parts are not eaten. Only about 10% of the energy passes to each level, so little is left for the hawks.
+--- C
+A disease kills most of the snakes. <b>Use the model</b> to predict the effect on the amount of grass.
++1 why | Predicting that the amount of grass decreases, because mice increase without their predator and eat more grass
+~y The grass goes down. With fewer snakes there are more mice, and the mice eat more grass.
+~n The grass goes down, because the food web is out of balance.
+~w "Out of balance" is not a reason. Follow the arrows: fewer snakes, more mice, more grass eaten.
+= The amount of grass will decrease. With few snakes, more mice survive, and the larger population of mice eats more grass.
+--- D
+<b>Explain</b> how nitrogen in the body of a hawk can become part of a grass plant.
++1 why | Explaining that decomposers break down the wastes or dead body of the hawk and release nitrogen compounds (such as ammonium) into the soil, and the roots of the grass take them in
+~y Decomposers break down the dead hawk and put nitrogen compounds in the soil. The grass takes them in through its roots.
+~n The hawk dies, and its nitrogen goes into the soil, where the grass uses it.
+~w How does the nitrogen get out of the body? Name the decomposers that break it down and release it.
+= When the hawk dies, decomposers break down its proteins and nucleic acids. They release nitrogen compounds into the soil. The roots of the grass take in these compounds, and the plant uses them to build its own proteins.
+! Energy flows through a food web and leaves as heat. Matter, such as nitrogen, is used again and again.

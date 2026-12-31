@@ -293,7 +293,7 @@
   // Checks one answer to a generated numeric question:
   //   answer      the exact value (any form exact() reads); precision {sf}, {decimals} or {exact:true}
   //   unit        the unit symbol shown in the answer, or null; accept: every spelling of it (symbols and names)
-  //   check       {sf:"strict" | "advice", form:"sci" | "plain" | "any", unit:"required" | "optional"}
+  //   check       {sf:"strict" | "advice", form:"sci" | "plain" | "any", unit:"required" | "optional", digits:"exact"}
   //   traps       [{answer, note:{en, es}}]: wrong values from known mistakes, each with its own feedback
   // A value is right when it equals the correctly rounded answer, or has more digits than asked that are either the
   // exact answer correctly rounded at their last digit, or within one unit of it and round to the right answer. Fewer digits that are the exact answer rounded there are "rounded too far".
@@ -320,11 +320,12 @@
     } else {
       // Right: the correctly rounded answer, or more digits that are the exact answer correctly rounded there (255 for
       // 254.79 when two figures were asked: rounding 255 again would give 260), or more digits within one unit of their
-      // last one that round to it (a cut-off calculator value).
+      // last one that round to it (a cut-off calculator value). Where only the decimal point moves (digits "exact"),
+      // nothing is cut off and every digit must match: 1.1 x 10^8 is not 1 x 10^8.
       // Rounded too far: fewer digits, but the exact answer rounded half up at that digit (9.5 to one figure is 10, not 9).
-      var equal = cmp(v, R.value) === 0, want = P.sf ? figures(P.sf) : places(P.decimals);
+      var equal = cmp(v, R.value) === 0, settled = check.digits === "exact", want = P.sf ? figures(P.sf) : places(P.decimals);
       var finer = P.sf ? r.sf > P.sf : r.place < -P.decimals, coarser = P.sf ? r.sf < P.sf : r.place > -P.decimals;
-      valueOK = equal || (finer && (cmp(roundAt(A, r.place), v) === 0 || (cmp(abs(sub(v, A)), scale(r.place)) <= 0 && cmp(rounded(v, P).value, R.value) === 0)));
+      valueOK = equal || (finer && !settled && (cmp(roundAt(A, r.place), v) === 0 || (cmp(abs(sub(v, A)), scale(r.place)) <= 0 && cmp(rounded(v, P).value, R.value) === 0)));
       precisionOK = P.sf ? r.sf === P.sf : r.place === -P.decimals;
       if (valueOK && !precisionOK) {
         if (finer) notes.push(note("many", {figures:want}));
@@ -341,6 +342,9 @@
     var correct = valueOK && unitOK && formOK && (check.sf !== "strict" || precisionOK);
     return {valid:true, correct:correct, valueOK:valueOK, unitOK:unitOK, formOK:formOK, precisionOK:precisionOK, notes:notes};
   }
+  // "A 11 kg cart" reads "An 11 kg cart": a number that starts with 8, and 11 or 18 on its own or before a point or comma,
+  // is said with a vowel. English only. A capital A is changed only where a sentence starts, never the symbol A (amperes).
+  function article(text) { return text.replace(/(^|[.?!]\s+)A (?=8|1[18](?!\d))/g, "$1An ").replace(/(\s)a (?=8|1[18](?!\d))/g, "$1an "); }
   function int(random, lo, hi) { return lo + Math.floor(random() * (hi - lo + 1)); }
   function pick(random, list) { return list[Math.floor(random() * list.length)]; }
   // A generated bank from {topics, generators, perTopic, mixedSize, lesson, copy}. A generator is {key, topic,
@@ -349,7 +353,11 @@
   function generatedBank(spec) {
     var byKey = {};
     spec.generators.forEach(function (g) { byKey[g.key] = g; });
-    function build(g, params) { return Object.assign({id:[g.key].concat(params).join("|"), topic:g.topic}, g.build(params)); }
+    function build(g, params) {
+      var q = Object.assign({id:[g.key].concat(params).join("|"), topic:g.topic}, g.build(params));
+      if (q.prompt) q.prompt = {en:article(q.prompt.en), es:q.prompt.es};
+      return q;
+    }
     function generate(topic, _model, random) {
       random = random || Math.random;
       var topics = topic === "mixed" ? spec.topics.map(function (t) { return t.id; }) : [topic], out = [], seen = {};
@@ -435,7 +443,7 @@
     exact:exact, add:add, sub:sub, mul:mul, div:div, neg:neg, abs:abs, cmp:cmp, sign:sign, toNumber:toNumber, scale:scale,
     magnitude:magnitude, roundAt:roundAt, rounded:rounded, fixed:fixed, write:write, pretty:pretty, spoken:spoken,
     read:read, unitKey:unitKey, unitSame:unitSame, judge:judge, figures:figures, places:places, interfaceEs:interfaceEs, engineEs:engineEs,
-    int:int, pick:pick, generatedBank:generatedBank};
+    article:article, int:int, pick:pick, generatedBank:generatedBank};
   if (typeof module === "object" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   document.querySelectorAll("[data-zsa-practice]").forEach(function (root) {

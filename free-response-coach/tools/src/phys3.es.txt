@@ -1,0 +1,49 @@
+# ¿Rampa muy inclinada o poco inclinada?
+Dos cajas idénticas se sueltan desde el reposo a la misma altura *h* en dos rampas. La rampa 1 es muy inclinada y la rampa 2 es poco inclinada. El coeficiente de fricción cinética *μ* es el mismo en las dos rampas y las dos cajas se deslizan hasta abajo.
+@fig p3-two | Dos rampas con la misma altura h. La rampa 1 es muy inclinada, con ángulo theta 1. La rampa 2 es más larga y poco inclinada, con ángulo theta 2. Hay una caja en la parte de arriba de cada rampa.
+--- A
+Abajo, ¿la rapidez de la caja de la rampa 1 es <b>mayor que</b>, <b>menor que</b> o <b>igual a</b> la rapidez de la caja de la rampa 2? Sin usar ni manipular ecuaciones, <b>justifica</b> tu respuesta. Habla tanto de la energía potencial gravitacional como de la fuerza de fricción.
++1 why | Elegir "mayor que" con un intento de justificación pertinente
+~y Mayor que. La caja de la rampa 1 pierde menos energía por la fricción, así que es más rápida abajo.
+~n Mayor que.
+~w Una elección sin razón no gana el punto. Agrega al menos una razón pertinente.
++1 why | Razonar que los dos sistemas caja-Tierra pierden la misma cantidad de energía potencial gravitacional, porque las cajas y las alturas son iguales
+~y Las cajas son iguales y empiezan a la misma altura, así que los dos sistemas pierden la misma cantidad de energía potencial gravitacional.
+~n Las cajas empiezan con energía potencial gravitacional que se convierte en energía cinética.
+~w Eso es cierto en cualquier rampa. Compara las dos: cajas iguales y misma altura, así que pierden la misma energía potencial.
++1 why | Razonar que la fricción disipa más energía en la rampa 2, porque la fuerza de fricción es mayor en una rampa poco inclinada y actúa en una distancia más larga
+~y En la rampa poco inclinada la fuerza de fricción es mayor y la caja se desliza más lejos, así que ahí la fricción disipa más energía.
+~n La rampa 2 tiene más fricción.
+~w ¿Más fuerza de fricción, más distancia o las dos? Di las dos y relaciónalas con la energía disipada.
+= Mayor que. Las dos cajas empiezan a la misma altura, así que los dos sistemas pierden la misma energía potencial gravitacional.
+= En la rampa poco inclinada la caja presiona más contra la superficie, así que la fuerza de fricción es mayor. La caja también se desliza una distancia más larga. En la rampa 2 más energía se convierte en energía térmica, así que queda menos energía cinética. La caja de la rampa 1 es más rápida.
+--- B
+Una caja se desliza desde el reposo a una altura *h* hasta la parte de abajo de una rampa con ángulo *θ*. <b>Deduce</b> una expresión para su rapidez *v* abajo en términos de *h*, *θ*, *μ* y constantes físicas.
++1 know | Una ecuación de energía que incluye la fricción: *mgh* − *f*_{k}*d* = ½*mv*^{2}
+~y *mgh* − *f*_{k}*d* = ½*mv*^{2}
+~n *mgh* = ½*mv*^{2}
+~w Aquí falta la fricción. Resta la energía que disipa la fricción, *f*_{k}*d*.
++1 know | Usar *f*_{k} = *μmg* cos *θ* y *d* = *h*/sen *θ*
+~y *f*_{k} = *μF*_{N} = *μmg* cos *θ*, y *d* = *h*/sen *θ*
+~n *f*_{k} = *μmg*, y *d* = *h*/sen *θ*
+~w La distancia está bien. En una rampa la fuerza normal es *mg* cos *θ*, no *mg*.
++1 calc | Una expresión final correcta: *v* = √[2*gh*(1 − *μ* cos *θ*/sen *θ*)]
+~y *v* = √[2*gh*(1 − *μ* cos *θ*/sen *θ*)]
+~n *v* = √[2(*gh* − *μgd* cos *θ*)]
+~w La física está bien, pero *d* no es una de las cantidades permitidas. Sustitúyela por *h*/sen *θ*.
+= *mgh* − *f*_{k}*d* = ½*mv*^{2}, con *f*_{k} = *μmg* cos *θ* y *d* = *h*/sen *θ*
+= *mgh* − *μmgh* cos *θ*/sen *θ* = ½*mv*^{2}
+= *v* = √[2*gh*(1 − *μ* cos *θ*/sen *θ*)]
+--- C
+<b>Explica</b> cómo tu expresión de la parte B apoya tu respuesta de la parte A.
++1 why | Decir que cuando *θ* es menor, cos *θ* aumenta y sen *θ* disminuye, así que el término de fricción *μ* cos *θ*/sen *θ* es mayor
+~y Cuando el ángulo es menor, cos *θ* aumenta y sen *θ* disminuye, así que *μ* cos *θ*/sen *θ* es mayor en la rampa 2.
+~n La expresión tiene *θ*, así que la rapidez depende del ángulo.
+~w ¿Cómo depende? Di qué les pasa a cos *θ*, a sen *θ* y al término de fricción cuando *θ* es menor.
++1 why | Concluir que un término de fricción mayor da una *v* menor, así que la caja de la rampa más inclinada es más rápida, lo que coincide con la parte A
+~y En la rampa 2 se resta de 1 un número más grande, así que *v* es menor ahí. La caja de la rampa 1 es más rápida, como dije en la parte A.
+~n Esto coincide con mi respuesta de la parte A.
+~w Muestra en qué coincide. Un término de fricción mayor hace menor a *v*, así que la caja de la rampa más inclinada es más rápida.
+= La altura *h* es la misma en las dos rampas, así que solo cambia el término de fricción. Un ángulo menor tiene un coseno mayor y un seno menor, así que cos *θ*/sen *θ* es mayor en la rampa 2.
+= En la rampa 2 se resta de 1 un número más grande, así que *v* es menor. La caja de la rampa 1 es más rápida, como en la parte A.
+! "Misma altura significa misma rapidez" solo es cierto cuando la fricción es despreciable.

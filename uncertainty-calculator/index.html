@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="zsa-version" content="1.0.0"><title>Uncertainty Calculator | ZornScience</title>
+<meta name="description" content="Find the uncertainty of your lab answer step by step. Enter readings with their ±, see which one matters most, and round it for your lab report." data-zsa-es="Encuentra la incertidumbre de tu respuesta paso a paso. Escribe tus lecturas con su ±, mira cuál importa más y redondea para tu reporte.">
+<link rel="canonical" href="https://activities.zornscience.org/uncertainty-calculator/">
+<link rel="alternate" hreflang="en" href="https://activities.zornscience.org/uncertainty-calculator/">
+<link rel="alternate" hreflang="es" href="https://activities.zornscience.org/uncertainty-calculator/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/uncertainty-calculator/">
+<link rel="icon" href="../favicon.png?v=1.0.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.0">
+<link rel="stylesheet" href="uncertainty.css?v=1.0.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.0">
+<script src="../shared/zsa-embed.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.0.0" defer></script>
+<script src="copy.js?v=1.0.0" defer></script>
+<script src="model.js?v=1.0.0" defer></script>
+<script src="presets.js?v=1.0.0" defer></script>
+<script src="scene.js?v=1.0.0" defer></script>
+<script src="uncertainty.js?v=1.0.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.0.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.0" defer></script><script src="../shared/zsa-report.js?v=1.0.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.0"></head><body><main class="zsa zsa-unc" data-zsa-activity="uncertainty-calculator">
+<header data-zsa-header>
+<div data-zsa-header-row>
+<div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Uncertainty Calculator</h1></div>
+<nav data-zsa-header-tools aria-label="Activity tools"><div>
+<button class="zsa-btn" type="button" data-zsa-dialog-open="zsa-header-instructions" aria-haspopup="dialog" aria-controls="zsa-header-instructions"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Instructions</span></button>
+<button class="zsa-btn" type="button" data-zsa-chrome data-zsa-dialog-open="zsa-header-share" aria-label="Share activity" aria-haspopup="dialog" aria-controls="zsa-header-share"><svg class="zsa-header-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button>
+</div></nav>
+</div>
+</header>
+<dialog class="zsa-header-dialog" id="zsa-header-instructions" aria-labelledby="zsa-header-instructions-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-instructions-title">Instructions</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close instructions" autofocus>Close</button></div>
+<p>No measurement is perfect. The ± says how far off yours could be. This tool shows how far off your answer could be.</p>
+<ol>
+<li>Pick your lab, or build your own.</li>
+<li>Type each reading and its ±. Not sure about the ±? Press Find my ±.</li>
+<li>Drag a round handle to make a ± wider, and watch your answer change.</li>
+<li>Read the steps, then copy the result into your lab report.</li>
+</ol>
+<p>Your numbers stay in this tab. Nothing is saved or sent, and closing the tab clears them.</p>
+</dialog>
+<dialog class="zsa-header-dialog" id="zsa-header-share" aria-labelledby="zsa-header-share-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-header-share-title">Share this activity</h2><button class="zsa-btn" type="button" data-zsa-dialog-close aria-label="Close share options" autofocus>Close</button></div>
+<p>Share a fresh calculator. Your numbers are not included.</p>
+<label for="zsa-header-share-url">Share link</label><div class="zsa-header-share-link"><input id="zsa-header-share-url" type="text" readonly spellcheck="false"><button class="zsa-btn" type="button" data-zsa-share-copy>Copy link</button></div>
+<a data-zsa-share-email href="#">Email</a><p data-zsa-share-status role="status" aria-live="polite"></p>
+</dialog>
+<noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
+<div class="zsa-unc-labs" id="zsa-unc-labs" role="group" aria-label="Pick your lab"></div>
+<div class="zsa-unc-main">
+<section class="zsa-unc-inputs" aria-labelledby="zsa-unc-inputs-title">
+<div class="zsa-unc-inputshead"><h2 id="zsa-unc-inputs-title">Your measurements</h2><button class="zsa-unc-link" id="zsa-unc-reset" type="button">Start over</button></div>
+<p class="zsa-unc-story" id="zsa-unc-story"></p>
+<div class="zsa-unc-formulabox" id="zsa-unc-formulabox" hidden>
+<label for="zsa-unc-formula">Your formula</label>
+<input id="zsa-unc-formula" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="zsa-unc-formula-error">
+<div class="zsa-unc-keys" id="zsa-unc-keys" role="group" aria-label="Add to your formula"></div>
+<p class="zsa-unc-error" id="zsa-unc-formula-error" role="status"></p>
+</div>
+<div class="zsa-unc-cards" id="zsa-unc-cards"></div>
+<div class="zsa-unc-inputactions" id="zsa-unc-inputactions"></div>
+<a class="zsa-unc-peek" id="zsa-unc-peek" href="#zsa-unc-stage"><span id="zsa-unc-peek-text"></span><span aria-hidden="true">↓</span></a>
+</section>
+<section class="zsa-unc-stage" id="zsa-unc-stage" aria-labelledby="zsa-unc-answer-title" tabindex="-1">
+<div class="zsa-unc-top">
+<h2 class="zsa-unc-answertitle" id="zsa-unc-answer-title">Your answer</h2>
+<div class="zsa-unc-formula" id="zsa-unc-pretty"></div>
+</div>
+<p class="zsa-unc-answer" id="zsa-unc-answer"></p>
+<p class="zsa-unc-meaning" id="zsa-unc-meaning"></p>
+<div class="zsa-unc-plot" id="zsa-unc-plot"></div>
+<div class="zsa-unc-repeatrow"><button class="zsa-btn zsa-unc-repeat" id="zsa-unc-repeat" type="button">Repeat this lab 300 times</button><p id="zsa-unc-repeat-note"></p></div>
+<div class="zsa-unc-panels">
+<div class="zsa-unc-panel"><h3 id="zsa-unc-why-title">What makes your ±</h3><div id="zsa-unc-share"></div><p id="zsa-unc-share-note"></p></div>
+<div class="zsa-unc-panel"><h3 id="zsa-unc-rule-title">How to combine the ±s</h3><div class="zsa-unc-switch" role="group" aria-labelledby="zsa-unc-rule-title"><button type="button" id="zsa-unc-rule-add" aria-pressed="true">Add them</button><button type="button" id="zsa-unc-rule-square" aria-pressed="false">Square rule</button></div><p id="zsa-unc-rule-note"></p></div>
+</div>
+<p class="zsa-unc-goal" id="zsa-unc-goal"></p>
+</section>
+</div>
+<section class="zsa-unc-steps" id="zsa-unc-steps" aria-labelledby="zsa-unc-steps-title"><h2 id="zsa-unc-steps-title">See every step</h2><ol id="zsa-unc-steplist"></ol></section>
+<section class="zsa-unc-report" id="zsa-unc-report" aria-labelledby="zsa-unc-report-title">
+<div class="zsa-unc-paper"><h2 id="zsa-unc-report-title">For your lab report</h2>
+<div id="zsa-unc-namebox" hidden><label for="zsa-unc-name">What did you find?</label><input id="zsa-unc-name" type="text" maxlength="40" autocomplete="off"></div>
+<div id="zsa-unc-reporttext"></div>
+<button class="zsa-btn zsa-btn--primary" id="zsa-unc-copy" type="button">Copy for my report</button><p class="zsa-unc-copied" id="zsa-unc-copied" role="status"></p></div>
+<div class="zsa-unc-compare"><h2>Does it match?</h2><label for="zsa-unc-accepted">Accepted value (optional)</label><div class="zsa-unc-acceptedrow"><input id="zsa-unc-accepted" type="text" inputmode="decimal" autocomplete="off" aria-describedby="zsa-unc-accepted-note"><span id="zsa-unc-accepted-unit"></span></div><div id="zsa-unc-accepted-note"></div></div>
+</section>
+<details class="zsa-unc-more"><summary>Which rule should I use?</summary>
+<p><strong>Add them</strong> is the simple rule. It pretends every measurement is off the wrong way at the same time, so your ± is a safe, wide one. Use it unless your teacher or lab sheet says otherwise.</p>
+<p><strong>Square rule</strong> is the one most college and research labs use. Separate measurements are rarely all off the wrong way together, so it squares the changes, adds them and takes the square root. The ± comes out smaller. It works only when one measurement's error has nothing to do with another's.</p>
+<p>Say in your report which rule you used. With both rules, the measurement with the biggest change matters most.</p>
+</details>
+<details class="zsa-unc-more"><summary>What the ± cannot tell you</summary>
+<p>The ± covers how finely you can read your tools. It does not cover mistakes, such as a balance that was not zeroed, a spill or wet copper. Those push every trial the same way.</p>
+<p>If you did several trials, their spread shows more than the ± of one reading. A quick way: subtract the smallest trial from the largest, divide by 2, and use that as the ± of the average.</p>
+<p>This tool changes one measurement at a time to the top and the bottom of its range and takes half of the distance between the two answers. For small ±s this matches the percent rules and the calculus method. When a ± is bigger than about a quarter of its reading, treat the result as a rough guide.</p>
+</details>
+<dialog class="zsa-header-dialog zsa-unc-tooldialog" id="zsa-unc-tools" aria-labelledby="zsa-unc-tools-title">
+<div class="zsa-header-dialog-heading"><h2 id="zsa-unc-tools-title"></h2><button class="zsa-btn" type="button" id="zsa-unc-tools-close" aria-label="Close Find my ±">Close</button></div>
+<div id="zsa-unc-toolbody"></div>
+</dialog>
+<p class="zsa-sr-only" id="zsa-unc-live" aria-live="polite" aria-atomic="true"></p>
+<!-- zsa-about --><section class="zsa-about" data-zsa-about="uncertainty-calculator" data-zsa-chrome data-zsa-lang aria-labelledby="zsa-about-heading"><h2 id="zsa-about-heading" data-zsa-about-heading data-zsa-es="Acerca de esta actividad">About this activity</h2><p data-zsa-about-intro data-zsa-es="Ingresa las lecturas de tu laboratorio con su incertidumbre y mira qué tan segura es tu respuesta. Se muestra cada paso, la lectura que más importa y una línea para tu reporte de laboratorio.">Enter your lab readings with their uncertainties and see how sure your answer is. Every step is shown, along with the reading that matters most and a line for your lab report.</p><p class="zsa-about-label" id="zsa-about-lessons" data-zsa-about-lessons-heading data-zsa-es="Lecciones relacionadas">Related lessons</p><ul aria-labelledby="zsa-about-lessons"><li data-zsa-lesson="qs-significant-figures"><a href="https://zornscience.org/science/quantitative-skills/numbers/significant-figures/" data-zsa-es-href="https://zornscience.org/es/science/quantitative-skills/numbers/significant-figures/" data-zsa-es="Cifras significativas">Significant Figures</a><span data-zsa-lesson-course data-zsa-es="Habilidades cuantitativas">Quantitative Skills</span></li><li data-zsa-lesson="qs-percent-error-and-percent-change"><a href="https://zornscience.org/science/quantitative-skills/ratios-and-percents/percent-error-and-percent-change/" data-zsa-es-href="https://zornscience.org/es/science/quantitative-skills/ratios-and-percents/percent-error-and-percent-change/" data-zsa-es="Error porcentual y cambio porcentual">Percent Error and Percent Change</a><span data-zsa-lesson-course data-zsa-es="Habilidades cuantitativas">Quantitative Skills</span></li></ul></section><!-- /zsa-about --><footer class="zsa-footer" data-zsa-chrome><span>ZornScience · CC BY-NC-SA 4.0</span><a href="../">All activities</a></footer>
+</main></body></html>

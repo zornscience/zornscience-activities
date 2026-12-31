@@ -33,7 +33,8 @@ var ALLOWED = {
   "periodic-trends/trends.css | .zsa-ptr-tile": "each atom (an SVG group) strokes the ellipse under it in thick white on :focus-visible (SVG groups do not paint outlines in every browser)",
   "snells-law-lab/lab.css | #laser,#protractor": "#laser:focus-visible and #protractor:focus-visible stroke their shapes white",
   "test-policy-checker/test-policy-checker.css | .zsa-tpc-state": "each map state (an SVG group) strokes its shape in thick orange on :focus-visible (SVG groups do not paint outlines in every browser)",
-  "standing-waves-lab/lab.css | #cursors [role=slider]": "the .focus-ring rectangles inside each cursor (white and dark) show on :focus-visible"
+  "standing-waves-lab/lab.css | #cursors [role=slider]": "the .focus-ring rectangles inside each cursor (white and dark) show on :focus-visible",
+  "uncertainty-calculator/uncertainty.css | .zsa .zsa-unc-strip .zsa-unc-handle:focus-visible": "the round handle (an SVG slider) turns dark with a thick blue edge on :focus-visible (SVG groups do not paint outlines in every browser)"
 };
 
 function removals() {
@@ -72,7 +73,7 @@ test("the shared lab stylesheet gives every kind of focusable element a visible 
 test("every virtual lab loads the shared lab stylesheet, after zsa-base.css and with the lab's version", function () {
   var labs = fs.readdirSync(ROOT).filter(function (d) {
     return fs.existsSync(path.join(ROOT, d, "index.html")) && fs.existsSync(path.join(ROOT, d, "lab.js"));
-  }).concat(["gas-lab", "virtual-lab-graphing", "circuit-builder"]);
+  }).concat(["gas-lab", "virtual-lab-graphing", "uncertainty-calculator", "circuit-builder"]);
   assert.ok(labs.length >= 30);
   labs.forEach(function (lab) {
     var html = fs.readFileSync(path.join(ROOT, lab, "index.html"), "utf8");

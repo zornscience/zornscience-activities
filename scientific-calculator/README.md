@@ -1,8 +1,10 @@
 # Scientific Calculator Practice
 
-Version: 1.2.12
+Version: 1.2.13
 
 On phones the normal keypad has 44 px targets, including 2nd and the direction pad. Calculator-only mode also reserves room for 2nd.
+
+Version 1.2.13 fixes four results that were not what the real calculator gives. The 10ˣ key and the variable E no longer join the number typed before them: 5, 10ˣ, 2 is 5×10^(2) = 500 (it read 510^(2) = 260100), and 3, E, + 2 with 5 stored in E is 17 (it read 3E+2 = 300). The (−) key after a result starts a new entry, so (−) 4 is −4; only the − key continues from Ans. STO after a result stores the number shown instead of working the entry out again. FIX rounds a 5 up in the decimal number, so 1.005 to 2 places is 1.01 and 4.39865 to 4 places is 4.3987. Checked against the guide for the TI-30X IIS, whose keys this page follows.
 
 Version 1.2.11 fixes four results. A sum that overflows (10^400+1) shows DOMAIN / OVERFLOW instead of 0. sin, cos and tan count an angle as exact (sin 180° = 0, tan 90° undefined) only to within floating-point rounding, so tan(89.9999999999°) is a large number instead of DOMAIN and sin(180.0000000001°) is a tiny number instead of 0. ►DMS rounds the seconds before splitting, so 12.99999999999 reads 13°0′0″ instead of 12°59′60″. ENG display works from the E form, so 5E-324 reads 4.940656458e-324 instead of Infinitye-324. The header ZornScience link goes to the Spanish home in Spanish.
 

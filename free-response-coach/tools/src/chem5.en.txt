@@ -1,0 +1,85 @@
+# How fast does NOBr form?
+Nitrogen monoxide and bromine gas react at constant temperature:
+2NO(*g*) + Br_{2}(*g*) → 2NOBr(*g*)
+A student measures the initial rate of the reaction in three experiments.
+@table
+Experiment ;; [NO] (M) ;; [Br_{2}] (M) ;; Initial rate at which Br_{2} is used (M/s)
+1 ;; 0.100 ;; 0.100 ;; 0.0120
+2 ;; 0.100 ;; 0.200 ;; 0.0240
+3 ;; 0.300 ;; 0.100 ;; 0.108
+@end
+--- A.i
+<b>Determine</b> the order of the reaction with respect to NO. <b>Justify</b> your answer with the data.
++1 data | Second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 times as large (9 = 3^{2})
+~y Second order. From experiment 1 to 3, [NO] triples and [Br_{2}] stays the same. The rate goes up 9 times, and 9 = 3^{2}.
+~n Second order, because the coefficient of NO in the equation is 2.
+~w Orders come from data, not from coefficients. Compare two experiments.
+= In experiments 1 and 3, [Br_{2}] is constant and [NO] triples. The rate increases by a factor of 0.108/0.0120 = 9 = 3^{2}, so the reaction is second order in NO.
+--- A.ii
+<b>Determine</b> the order of the reaction with respect to Br_{2}. <b>Justify</b> your answer with the data.
++1 data | First order, using experiments 1 and 2: [Br_{2}] doubles, [NO] is constant, and the rate doubles
+~y First order. From experiment 1 to 2, [Br_{2}] doubles while [NO] stays at 0.100 M, and the rate doubles.
+~n First order, because it is not squared.
+~w That repeats the answer. Give the evidence: name the two experiments and say what changed.
+= In experiments 1 and 2, [NO] is constant and [Br_{2}] doubles. The rate also doubles, from 0.0120 to 0.0240 M/s, so the reaction is first order in Br_{2}.
+--- B.i
+<b>Write</b> the rate law for the reaction.
++1 know | Rate = *k*[NO]^{2}[Br_{2}], or a rate law consistent with part A
+~y rate = *k*[NO]^{2}[Br_{2}]
+~n rate = [NO]^{2}[Br_{2}]
+~w The rate constant *k* is missing. A rate law always includes it.
+= rate = *k*[NO]^{2}[Br_{2}]
+--- B.ii
+<b>Calculate</b> the value of the rate constant, *k*. Include units.
++1 calc | The value 12.0, or a value consistent with the rate law
+~y *k* = rate/([NO]^{2}[Br_{2}]) = 0.0120/[(0.100)^{2}(0.100)] = 12.0
+~n *k* = (0.0120)(0.100)^{2}(0.100) = 1.20 × 10^{−5}
+~w Solve for *k* first: divide the rate by the concentrations.
++1 calc | Units that match the rate law: M^{−2} s^{−1}
+~y (M/s)/(M^{2} · M) = M^{−2} s^{−1}
+~n *k* = 12.0 M/s
+~w M/s is the unit of the rate. Divide it by M^{3} to get the unit of *k*.
+= *k* = rate/([NO]^{2}[Br_{2}]) = (0.0120 M/s)/[(0.100 M)^{2}(0.100 M)] = 12.0 M^{−2} s^{−1}
+--- C
+<b>Calculate</b> the initial rate at which NOBr forms in experiment 1.
++1 calc | Using the 2:1 ratio: 0.0240 M/s
+~y 2 NOBr form for every Br_{2} used, so the rate is 2(0.0120) = 0.0240 M/s.
+~n The rate is 0.0120 M/s, because all of the rates in a reaction are the same.
+~w Look at the coefficients. Two NOBr form each time one Br_{2} is used, so NOBr forms twice as fast.
+= 2 mol of NOBr form for each mol of Br_{2} used: 2(0.0120 M/s) = 0.0240 M/s
+--- D.i
+This mechanism is proposed:
+Step 1: NO + Br_{2} ⇌ NOBr_{2} (fast)
+Step 2: NOBr_{2} + NO → 2NOBr (slow)
+<b>Show that</b> the steps add up to the overall equation, and identify the intermediate.
++1 know | Adding the steps, canceling NOBr_{2}, and identifying NOBr_{2} as the intermediate
+~y NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. Cancel NOBr_{2}: 2NO + Br_{2} → 2NOBr. The intermediate is NOBr_{2}, which forms in step 1 and is used in step 2.
+~n The intermediate is NOBr_{2}, because it forms in step 1 and is used in step 2.
+~w Good, but that is half of the answer. Also show that the steps add up to the overall equation.
+= Add the steps: NO + Br_{2} + NOBr_{2} + NO → NOBr_{2} + 2NOBr. NOBr_{2} is on both sides, so it cancels: 2NO + Br_{2} → 2NOBr.
+= NOBr_{2} is the intermediate. It forms in step 1 and is used in step 2.
+--- D.ii
+<b>Show that</b> the mechanism is consistent with the rate law in part B.
++1 why | Using the slow step and replacing [NOBr_{2}] with the fast equilibrium to get rate = *k*[NO]^{2}[Br_{2}]
+~y Slow step: rate = *k*_{2}[NOBr_{2}][NO]. From step 1, [NOBr_{2}] = *K*[NO][Br_{2}]. So rate = *k*_{2}*K*[NO]^{2}[Br_{2}].
+~n The slow step gives rate = *k*_{2}[NOBr_{2}][NO], so the mechanism is consistent.
+~w An intermediate cannot stay in the rate law. Use the fast equilibrium to replace [NOBr_{2}].
+= The slow step sets the rate: rate = *k*_{2}[NOBr_{2}][NO].
+= Step 1 is a fast equilibrium, so *K* = [NOBr_{2}]/([NO][Br_{2}]) and [NOBr_{2}] = *K*[NO][Br_{2}].
+= Substitute: rate = *k*_{2}*K*[NO]^{2}[Br_{2}] = *k*[NO]^{2}[Br_{2}], which matches part B.
+--- E
+The student repeats experiment 1 at a higher temperature, and the rate increases. <b>Explain</b> why, in terms of collisions and activation energy.
++1 why | Explaining that a larger fraction of the collisions have at least the activation energy
+~y At a higher temperature, a larger fraction of the collisions have enough energy to get over the activation energy, so more of them make product.
+~n The molecules move faster, so they collide more often.
+~w That is only a small part of it. The main reason is that more of the collisions have at least the activation energy.
+= At a higher temperature the molecules have more kinetic energy on average. A larger fraction of the collisions have at least the activation energy, so more collisions each second lead to a reaction.
+--- F
+The diagram shows a simplified energy profile for the reaction without a catalyst. On the same axes, <b>sketch</b> the profile with a catalyst.
+@fig c5-ep | Energy profile. The curve starts at the energy of the reactants, rises to a peak and falls to products that are lower in energy than the reactants.
++1 draw | A curve with a lower peak that starts and ends at the same energies as the original curve
+~y @fig c5-ep-y | Energy profile with a second, dashed curve for the catalyst. The dashed curve starts and ends at the same energies as the first curve, and its peak is lower.
+~n @fig c5-ep-n | Energy profile with a second, dashed curve for the catalyst. The dashed curve starts at the same energy as the first curve, its peak is lower, and it ends at a lower energy.
+~w The lower peak is right. The products must stay at the same energy, because a catalyst does not change ΔH.
+=@fig c5-ep-y | Energy profile with a second, dashed curve for the catalyst. The dashed curve starts and ends at the same energies as the first curve, and its peak is lower.
+! The exponents in a rate law come from experiments. They match the coefficients only by chance, or in an elementary step.
