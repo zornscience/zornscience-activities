@@ -684,8 +684,8 @@
   // ---- the challenge ----
   function drawGoal() {
     var box = clear($("goal")), goal = state.lab.goal, res = current.result;
-    box.hidden = !goal;
-    if (!goal) return;
+    box.hidden = !goal || !res;
+    if (!goal || !res) return;
     if (state.weak === null && current.report) state.weak = res.terms.filter(function (x) { return x.most; })[0].id;
     var ok = !!(res && res.safe && res.total > 0 && res.percent !== null && res.percent < goal);
     if (ok && !state.goalDone) { state.goalDone = true; }
