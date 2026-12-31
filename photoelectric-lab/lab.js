@@ -99,7 +99,7 @@
   // lamp: the lamp's wavelength, brightness and switch (off whenever the part changes). trials: part 1's recorded
   // trials on potassium. threshold: part 2's recorded threshold wavelength. Everything else is the student's answers.
   let seed, run, part = 1, confirmNew = false;
-  let lamp = {nm: 550, level: 3, on: false}, lampNote = null;
+  let lamp = {nm: 550, level: 3, on: false}, lampNote = null, moving = false;
   let trials, threshold, checks, ident, cer;
   function blankAnswer() { return {value: null, result: null, tries: 0}; }
   function clearWork() {
@@ -207,46 +207,128 @@
     }
     return parts.join(" ");
   }
+  // ---- Drawing helpers. All sizes are drawing units; nothing here feeds the physics. ----
+  const paint = name => "url(#zsa-pe-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-pe-detail"};
+  function materials(pic, color) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-pe-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [tone, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + tone, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1}, hue = color.slice(1);
+    gradient("wall", "0a1220 14233a 101c2f", down);
+    gradient("table", "4d5d6c 2b3946 18222d", down);
+    gradient("glass", "ffffff/.34 ffffff/.06 7fb2d6/.05 ffffff/.03 ffffff/.2", down);
+    gradient("brass", "f6e3b0 d2a552 8a6426", down);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("body", "55677a 2c3a49 151f2a", down);
+    gradient("plate", "8c9aa7 e9f0f4 b7c4ce 6f7f8c");
+    gradient("dark", "34414d 1c2731 0f1821", down);
+    gradient("beam", hue + "/.62 " + hue + "/.34", {gradientUnits: "userSpaceOnUse", x1: 318, y1: 92, x2: 116, y2: 236});
+    gradient("glow", "ffffff/.95 " + hue + "/.6 " + hue + "/0", {}, true);
+    gradient("electron", "d8f3ff 58c4fb 1277b8", {cx: ".38", cy: ".32", r: ".75"}, true);
+  }
+  // The light leaves the lamp at L, reaches the plate at x = 116, and the electrons cross the tube to the collector.
+  const L = [318, 92], AIM = 145, PLATE_X = 116;
+  function drawLight(pic, color, uv) {
+    const turn = AIM * Math.PI / 180, ux = Math.cos(turn), uy = Math.sin(turn);
+    if (!uv) path(pic, "M330 106L306 72L116 186V286Z", paint("beam"), detail);
+    oval(pic, 118, 236, 30, 58, paint("glow"), {opacity: uv ? .35 : .75, ...detail});
+    // One wavy ray for each brightness level (more photons). A longer wavelength is a longer wave; ultraviolet is dashed.
+    const half = lamp.nm / 100 * 4.2;
+    for (let i = 0; i < lamp.level; i++) {
+      const off = (i - (lamp.level - 1) / 2) * 15.5, x0 = L[0] + uy * off, y0 = L[1] - ux * off, long = (PLATE_X - x0) / ux - 13;
+      const n = Math.max(1, Math.floor(long / half));
+      let d = "M0 0";
+      for (let k = 0; k < n; k++) d += "q" + (half / 2).toFixed(1) + " " + (k % 2 ? 11 : -11) + " " + half.toFixed(1) + " 0";
+      const ray = group(pic, {transform: "translate(" + x0.toFixed(1) + " " + y0.toFixed(1) + ") rotate(" + AIM + ") translate(" + (long - n * half).toFixed(1) + " 0)", class: "zsa-pe-ray"});
+      line(ray, d, "#05101e", 6.5, {opacity: .45, "stroke-dasharray": uv ? "9 7" : null, ...detail});
+      line(ray, d, uv ? "#c9bcff" : color, 3.8, {"stroke-dasharray": uv ? "9 7" : null});
+      line(ray, d, "#ffffff", 1.2, {opacity: .45, "stroke-dasharray": uv ? "9 7" : null, ...detail});
+      path(ray, "M" + (n * half + 12).toFixed(1) + " 0l-13 -7v14Z", uv ? "#c9bcff" : color, {class: "zsa-pe-solid"});
+    }
+  }
+  function drawLamp(pic, color, uv) {
+    // The lamp hangs from an arm and points down at the plate.
+    line(pic, "M405 31V-300", "#6c7f90", 12);
+    line(pic, "M402 31V-300", "#a9bac7", 2.5, detail);
+    const g = group(pic, {transform: "translate(318 92) rotate(" + (AIM - 180) + ")"});
+    rect(g, 20, -36, 90, 72, 13, paint("body"), {stroke: "#8296a8", "stroke-width": 2.5});
+    for (const x of [72, 83, 94]) line(g, "M" + x + " -27V27", "#0a121b", 4, {opacity: .7, ...detail});
+    line(g, "M34 -30H100", "#a9bccb", 2.5, {opacity: .7, ...detail});
+    path(g, "M22 -34L-2 -27V27L22 34Z", paint("steel"), {stroke: "#41505d", "stroke-width": 2.5});
+    oval(g, -2, 0, 9, 25, lamp.on ? (uv ? "#a796e8" : color) : "#5d6f80", {stroke: "#e8eff4", "stroke-width": 3});
+    if (lamp.on) oval(g, -4, -3, 3.5, 14, "#ffffff", {opacity: .75, ...detail});
+    oval(pic, 405, 31, 12, 12, paint("steel"), {stroke: "#41505d", "stroke-width": 2});
+    if (lamp.on && !uv) oval(pic, 314, 95, 46, 46, paint("glow"), {opacity: .55, ...detail});
+  }
+  function drawTube(pic) {
+    // Two clamps hold a glass tube with no air in it. The metal plate is at the left end, the collector at the right end.
+    for (const x of [196, 404]) {
+      rect(pic, x - 9, 292, 18, 40, 3, paint("steel"), {stroke: "#2b3844", "stroke-width": 2});
+      rect(pic, x - 34, 326, 68, 11, 4, paint("dark"), {stroke: "#5b6c7b", "stroke-width": 1.5});
+    }
+    rect(pic, 62, 170, 476, 130, 62, "#0a1626", {opacity: .55, ...detail});
+    rect(pic, 62, 170, 476, 130, 62, "none", {stroke: "#cfe3f2", "stroke-width": 4});
+  }
+  function drawEnds(pic) {
+    line(pic, "M40 235H104", "#d2a552", 6);
+    line(pic, "M560 235H500", "#c7d3dc", 6);
+    path(pic, "M100 180Q90 236 100 292H116Q108 236 116 180Z", paint("plate"), {stroke: "#f4f8fb", "stroke-width": 2});
+    rect(pic, 490, 184, 12, 104, 5, paint("steel"), {stroke: "#f4f8fb", "stroke-width": 2});
+    // The glass in front, with its shine and brass caps.
+    rect(pic, 64, 172, 472, 126, 60, paint("glass"), detail);
+    line(pic, "M118 184H470", "#ffffff", 5, {opacity: .5, ...detail});
+    line(pic, "M140 287H400", "#ffffff", 2.5, {opacity: .25, ...detail});
+    for (const x of [30, 536]) rect(pic, x, 208, 34, 54, 7, paint("brass"), {stroke: "#5b4014", "stroke-width": 2.5});
+  }
+  function drawElectrons(pic, r) {
+    // One electron for each brightness level. A longer arrow is a faster electron.
+    const len = 20 + 80 * model.barFraction(r.ke), speed = r.speed.replace(" ", "-");
+    for (let i = 0; i < lamp.level; i++) {
+      const y = 236 + (i - (lamp.level - 1) / 2) * 21.5, x = 296 + (i % 2 ? 26 : -8);
+      const g = group(group(pic, {transform: "translate(" + x + " " + y + ")"}), {class: "zsa-pe-electron" + (moving ? " zsa-pe-fly zsa-pe-fly--" + speed : "")});
+      line(g, "M13 0H" + (13 + len).toFixed(1), "#fde047", 4.5);
+      path(g, "M" + (22 + len).toFixed(1) + " 0l-15 -8.5v17Z", "#fde047", {class: "zsa-pe-solid"});
+      oval(g, 0, 0, 10, 10, paint("electron"), {stroke: "#eaf8ff", "stroke-width": 1.8});
+      line(g, "M-4.5 0H4.5", "#06233a", 2.8);
+    }
+  }
+  function drawCounter(pic, r) {
+    line(pic, "M46 262V352Q46 366 60 366H212", "#e2574c", 6);
+    line(pic, "M554 262V352Q554 366 540 366H388", "#7a8ea0", 6);
+    rect(pic, 206, 326, 188, 66, 10, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2.5});
+    rect(pic, 218, 336, 164, 46, 6, "#041512", {stroke: "#3b5160", "stroke-width": 1.5});
+    svg("text", {x: 300, y: 372, "text-anchor": "middle", class: "zsa-pe-digits" + (r ? "" : " zsa-pe-digits--off"), "aria-hidden": "true"}, pic, r ? String(r.count) : "0");
+  }
   function drawScene(box) {
     const r = now(), color = model.lightColor(lamp.nm), uv = lamp.nm < model.VISIBLE;
-    const pic = svg("svg", {viewBox: "0 0 600 230", class: "zsa-pe-scene", role: "img", "aria-labelledby": "zsa-pe-scene-title"}, box);
+    const pic = svg("svg", {viewBox: "0 0 600 400", class: "zsa-pe-scene", role: "img", "aria-labelledby": "zsa-pe-scene-title"}, box);
     svg("title", {id: "zsa-pe-scene-title"}, pic, sceneText());
-    svg("rect", {x: 0, y: 0, width: 600, height: 230, fill: lamp.on ? "#141a26" : "#26303f"}, pic);
-    svg("rect", {x: 0, y: 198, width: 600, height: 32, fill: "#3a4658"}, pic);
-    // The lamp
-    svg("rect", {x: 18, y: 70, width: 92, height: 64, rx: 10, fill: "#cbd5e1", stroke: "#475569", "stroke-width": 2}, pic);
-    svg("circle", {cx: 104, cy: 102, r: 16, fill: lamp.on ? color : "#64748b", stroke: "#1e293b", "stroke-width": 2}, pic);
-    svg("rect", {x: 40, y: 134, width: 12, height: 64, fill: "#94a3b8"}, pic);
-    svg("text", {x: 58, y: 64, "text-anchor": "middle", class: "zsa-pe-svgsmall", fill: "#e2e8f0", "aria-hidden": "true"}, pic, t("Lamp"));
-    // The beam: one wavy ray per brightness level (more photons), the color of the light; ultraviolet is dashed.
-    if (lamp.on) {
-      const waves = Math.max(4, Math.round(60 / (lamp.nm / 100)));
-      for (let i = 0; i < lamp.level; i++) {
-        const y0 = 88 + (i - (lamp.level - 1) / 2) * 9;
-        let d = "M122 " + (y0 + 14).toFixed(1);
-        for (let k = 1; k <= waves; k++) d += " Q" + (122 + (k - 0.5) * 200 / waves).toFixed(1) + " " + (y0 + 14 + (k % 2 ? -6 : 6)).toFixed(1) + " " + (122 + k * 200 / waves).toFixed(1) + " " + (y0 + 14).toFixed(1);
-        svg("path", {d, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-dasharray": uv ? "6 4" : null, opacity: 0.95}, pic);
-      }
-    }
-    // The phototube: a glass bulb with a curved metal plate on the left and a collector wire on the right
-    svg("ellipse", {cx: 400, cy: 104, rx: 92, ry: 70, fill: "#e2e8f0", "fill-opacity": 0.12, stroke: "#e2e8f0", "stroke-width": 2}, pic);
-    svg("path", {d: "M340 54 C324 84 324 124 340 154 L352 154 C338 124 338 84 352 54Z", fill: "#a8b3c2", stroke: "#f1f5f9", "stroke-width": 1.5}, pic);
-    svg("path", {d: "M462 66V142", stroke: "#f1f5f9", "stroke-width": 4}, pic);
-    svg("text", {x: 400, y: 24, "text-anchor": "middle", class: "zsa-pe-svglabel", "aria-hidden": "true"}, pic, plateLabel());
-    // Electrons: one per brightness level, the arrow length showing the speed
-    if (r && r.ejects) {
-      const len = 20 + 80 * model.barFraction(r.ke);
-      for (let i = 0; i < lamp.level; i++) {
-        const y = 64 + i * 20, x = 356;
-        svg("path", {d: `M${x} ${y}h${len.toFixed(1)}`, stroke: "#fde047", "stroke-width": 2}, pic);
-        svg("path", {d: `M${(x + len).toFixed(1)} ${y}l-7 -5v10Z`, fill: "#fde047"}, pic);
-        svg("circle", {cx: x + 4, cy: y, r: 5, fill: "#38bdf8", stroke: "#0f172a", "stroke-width": 1}, pic);
-      }
-    }
-    // The wire to the counter
-    svg("path", {d: "M462 142 C470 170 500 170 520 162M334 150 C300 196 360 206 420 204 L556 204 V184", fill: "none", stroke: "#ef4444", "stroke-width": 3}, pic);
-    svg("rect", {x: 520, y: 142, width: 72, height: 42, rx: 6, fill: "#0f172a", stroke: "#94a3b8"}, pic);
-    svg("text", {x: 556, y: 170, "text-anchor": "middle", class: "zsa-pe-svgsmall", fill: r && r.ejects ? "#86efac" : "#94a3b8", "aria-hidden": "true"}, pic, r ? String(r.count) : "0");
+    materials(pic, color);
+    // The dark room runs past the picture on both sides, so a wide or short card has no empty edges.
+    rect(pic, -1500, -300, 3600, 1000, 0, paint("wall"));
+    rect(pic, -1500, 334, 3600, 500, 0, paint("table"));
+    line(pic, "M-1500 334H2100", "#7f93a4", 2.5, detail);
+    drawTube(pic);
+    if (lamp.on) drawLight(pic, color, uv);
+    drawLamp(pic, color, uv);
+    if (r && r.ejects) drawElectrons(pic, r);
+    drawEnds(pic);
+    drawCounter(pic, r);
+    svg("text", {x: 34, y: 156, class: "zsa-pe-svglabel", "aria-hidden": "true"}, pic, plateLabel());
+    svg("text", {x: 454, y: 74, class: "zsa-pe-svglabel", "aria-hidden": "true"}, pic, t("Lamp"));
+    svg("text", {x: 454, y: 108, class: "zsa-pe-svglabel zsa-pe-svgvalue", "aria-hidden": "true"}, pic, lamp.nm + " nm");
   }
   function drawReadouts(parent) {
     const box = el("div", {class: "zsa-pe-readouts"}, parent);
@@ -261,19 +343,34 @@
     if (nm !== null) lamp.nm = Math.max(model.MIN, Math.min(model.MAX, nm));
     if (level !== null) lamp.level = level;
     lampNote = null;
-    drawBench(key); drawTask(key);
+    drawBench(key, true); drawTask(key);
     announce(lampText() + " " + (lamp.on ? counterText() + " " + speedText() : t("The lamp is off.")));
+  }
+  // The spectrum above the slider, from the drawing's own light colors. Ultraviolet is gray and hatched.
+  function spectrum(parent) {
+    const wide = model.MAX - model.MIN, pic = svg("svg", {class: "zsa-pe-spectrum", viewBox: "0 0 " + wide + " 14", preserveAspectRatio: "none", "aria-hidden": "true", focusable: "false"}, parent);
+    const g = svg("linearGradient", {id: "zsa-pe-rainbow"}, svg("defs", {}, pic));
+    for (let nm = model.VISIBLE; nm <= model.MAX; nm += 10) svg("stop", {offset: (nm - model.VISIBLE) / (model.MAX - model.VISIBLE), "stop-color": model.lightColor(nm)}, g);
+    rect(pic, 0, 0, wide, 14, 0, "#4c4a63");
+    for (let x = 4; x < model.VISIBLE - model.MIN; x += 12) line(pic, "M" + x + " 14L" + (x + 8) + " 0", "#9a93c4", 2);
+    rect(pic, model.VISIBLE - model.MIN, 0, model.MAX - model.VISIBLE, 14, 0, paint("rainbow"));
   }
   function lampControls(parent) {
     const box = el("div", {class: "zsa-pe-controls"}, parent);
-    const row0 = el("div", {class: "zsa-pe-row"}, box);
+    const side = el("div", {class: "zsa-pe-power"}, box), tune = el("div", {class: "zsa-pe-tune"}, box);
+    const row0 = el("div", {class: "zsa-pe-row"}, side);
     button(lamp.on ? t("Turn off the lamp") : t("Turn on the lamp"), "lamp", {class: "zsa-btn" + (lamp.on ? "" : " zsa-btn--primary"), "data-zsa-key": "lamp"}, row0, () => {
       lamp.on = !lamp.on; lampNote = null;
-      drawBench("lamp"); drawTask(); drawTrack();
+      drawBench("lamp", true); drawTask(); drawTrack();
       announce(lamp.on ? lampText() + " " + counterText() + " " + speedText() : t("The lamp is off."));
     });
-    el("label", {for: "zsa-pe-wave"}, box, t("Wavelength (nm)"));
-    const range = el("input", {type: "range", id: "zsa-pe-wave", min: model.MIN, max: model.MAX, step: 1, value: lamp.nm, "data-zsa-key": "wave"}, box);
+    const g = el("div", {class: "zsa-pe-toggle", role: "group", "aria-label": t("Brightness")}, side);
+    el("p", {class: "zsa-pe-legend"}, g, t("Brightness (1 = dim, 5 = bright)"));
+    model.LEVELS.forEach(n => button(String(n), null, {"aria-pressed": lamp.level === n ? "true" : "false", class: "zsa-btn zsa-pe-togglebtn", "data-zsa-key": "level:" + n,
+      "aria-label": t("Brightness {n}", {n})}, g, () => setLamp(null, n, "level:" + n)));
+    el("label", {for: "zsa-pe-wave"}, tune, t("Wavelength (nm)"));
+    spectrum(tune);
+    const range = el("input", {type: "range", id: "zsa-pe-wave", min: model.MIN, max: model.MAX, step: 1, value: lamp.nm, "data-zsa-key": "wave"}, tune);
     range.setAttribute("aria-valuetext", lampText());
     range.addEventListener("input", () => {
       lamp.nm = Number(range.value); lampNote = null;
@@ -282,31 +379,49 @@
       const reads = $("reads"); reads.replaceChildren(); drawReadouts(reads);
     });
     range.addEventListener("change", () => { drawTask(); announce(counterText() + " " + speedText()); });
-    const row = el("div", {class: "zsa-pe-row zsa-pe-steps"}, box);
+    const row = el("div", {class: "zsa-pe-row zsa-pe-steps"}, tune);
     [[-10, "−10 nm", "minus10"], [-1, "−1 nm", "minus1"], [1, "+1 nm", "plus1"], [10, "+10 nm", "plus10"]].forEach(([d, label, k]) => {
       button(label, null, {"data-zsa-key": k, "aria-label": t(d < 0 ? "Shorter wavelength by {n} nm" : "Longer wavelength by {n} nm", {n: Math.abs(d)})}, row, () => setLamp(lamp.nm + d, null, k));
     });
-    const g = el("div", {class: "zsa-pe-toggle", role: "group", "aria-label": t("Brightness")}, box);
-    el("p", {class: "zsa-pe-legend"}, g, t("Brightness (1 = dim, 5 = bright)"));
-    model.LEVELS.forEach(n => button(String(n), null, {"aria-pressed": lamp.level === n ? "true" : "false", class: "zsa-btn zsa-pe-togglebtn", "data-zsa-key": "level:" + n,
-      "aria-label": t("Brightness {n}", {n})}, g, () => setLamp(null, n, "level:" + n)));
   }
+  // On phones the tables come after the task card, so the drawing, the lamp and the task stay together.
+  const phone = matchMedia("(max-width:600px)");
+  let tables;
+  function placeTables() { if (phone.matches) $("task").after(tables); else $("bench").append(tables); }
+  phone.addEventListener("change", placeTables);
+  // On a phone held sideways, a focused control brings the whole drawing onto the screen beside it.
+  const sideways = matchMedia("(max-height:500px) and (min-width:601px)");
+  root.querySelector(".zsa-pe-layout").addEventListener("focusin", e => {
+    const scene = $("scenebox");
+    if (!sideways.matches || !scene) return;
+    const below = scene.getBoundingClientRect().bottom + 4 - innerHeight, room = e.target.getBoundingClientRect().top - 8;
+    if (below > 0 && room > 0) window.scrollBy({top: Math.min(below, room), behavior: "instant"});
+  });
   function drawInstrument(bench) {
     const box = el("div", {class: "zsa-pe-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-pe-benchtitle"}, box, t("Lab bench") + " ");
+    el("span", {}, title, t(PARTS[part]));
     drawScene(el("div", {id: "zsa-pe-scenebox"}, box));
-    drawReadouts(el("div", {id: "zsa-pe-reads"}, box));
-    lampControls(box);
+    const panel = el("div", {class: "zsa-pe-panel"}, bench);
+    drawReadouts(el("div", {id: "zsa-pe-reads"}, panel));
+    lampControls(panel);
   }
-  function drawBench(key) {
+  // fly: the lamp was just switched or set, so the electrons cross the tube once.
+  function drawBench(key, fly) {
     const bench = $("bench");
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
+    if (tables) tables.remove();
     bench.replaceChildren();
-    el("h2", {class: "zsa-pe-benchtitle"}, bench, part === 4 ? t("Your results") : t("Lab bench"));
+    moving = !!fly;
     if (part <= 3) drawInstrument(bench);
-    if (part === 1 || part === 4) trialTable(bench);
-    if (part >= 2) metalTable(bench);
-    if (part === 4) xTable(bench);
+    moving = false;
+    tables = el("div", {class: "zsa-pe-tables"});
+    if (part === 4) el("h2", {class: "zsa-pe-resultstitle"}, tables, t("Your results"));
+    if (part === 1 || part === 4) trialTable(tables);
+    if (part >= 2) metalTable(tables);
+    if (part === 4) xTable(tables);
+    placeTables();
     if (keep) focusKey(keep);
   }
   function trialTable(parent) {
@@ -369,6 +484,9 @@
     else if (part === 2) stepThreshold(task);
     else if (part === 3) stepEnergy(task);
     else stepExplain(task);
+    // On phones the drawing stays at the top of the screen while the student works with the lamp.
+    root.querySelector(".zsa-pe-layout").classList.toggle("zsa-pe-layout--live", part === 1 ? !trialsReady()
+      : part === 2 ? !ok(threshold) : part === 3 && lamp.on && (lamp.nm === run.long || !ok(checks.meters)));
     if (inside && keep) focusKey(keep);
   }
   function nextPart(parent, n, text) {
@@ -410,7 +528,7 @@
   function preset(parent, label, key, nm, level) {
     return button(label, null, {"data-zsa-key": key, class: "zsa-btn zsa-pe-preset"}, parent, () => {
       lamp.nm = nm; if (level) lamp.level = level; lamp.on = true; lampNote = null;
-      drawBench(key); drawTask(key); drawTrack();
+      drawBench(key, true); drawTask(key); drawTrack();
       announce(lampText() + " " + counterText() + " " + speedText());
     });
   }
@@ -444,7 +562,7 @@
   function stepBrightness(task) {
     el("p", {}, task, t("A potassium plate sits in the vacuum tube. Shine light of different colors and brightness on it, and record each trial. Start with the three trials below, then try your own."));
     el("p", {class: "zsa-pe-safety"}, task, t("Safety: a real ultraviolet lamp can burn your eyes and skin. Never look into it, and use the shield your teacher gives you."));
-    const row = el("div", {class: "zsa-pe-row"}, task);
+    const row = el("div", {class: "zsa-pe-row zsa-pe-presets"}, task);
     preset(row, t("Bright red: 650 nm, brightness 5"), "preset:red", 650, 5);
     preset(row, t("Dim violet: 400 nm, brightness 1"), "preset:dim", 400, 1);
     preset(row, t("Bright violet: 400 nm, brightness 5"), "preset:bright", 400, 5);
