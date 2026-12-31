@@ -165,6 +165,7 @@
 .zsa-pj-gend {stroke:#94a3b8;stroke-width:1;stroke-dasharray:4 4;}
 .zsa-pj-gtick {font-size:13px;fill:var(--zsa-slate);font-variant-numeric:tabular-nums;}
 .zsa-pj-gaxis {font-size:13px;fill:var(--zsa-slate);}
+@media(max-width:600px) {.zsa-pj-gtick,.zsa-pj-gaxis {font-size:18px;}}
 .zsa-pj-gline {fill:none;stroke-width:3;stroke-linejoin:round;}
 .zsa-pj-gline-vx {stroke:var(--zsa-pj-vx);}
 .zsa-pj-gline-vy {stroke:var(--zsa-pj-vy);}
