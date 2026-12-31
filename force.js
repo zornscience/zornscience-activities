@@ -1,0 +1,1 @@
+(function(){"use strict";if(!/[?&]still=1/.test(location.search))return;var real=window.matchMedia.bind(window);window.matchMedia=function(q){if(/prefers-reduced-motion:\s*reduce/.test(q))return {matches:true,media:q,addEventListener:function(){},removeEventListener:function(){},addListener:function(){}};return real(q);};}());
