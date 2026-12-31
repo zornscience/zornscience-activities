@@ -66,7 +66,7 @@
     }
     function toDecimal(params) {
       var pct = params[0], P = {sf:sfOf(pct)}, x = M.div(pct, "100"), dec = M.write(x, P, "plain");
-      return {type:"numeric", answer:frac(x), precision:P, unit:null, accept:[], check:{sf:"advice"},
+      return {type:"numeric", answer:frac(x), precision:P, unit:null, accept:[], check:{sf:"advice", digits:"exact"},
         display:dec, answerText:p(show(dec), show(dec)),
         traps:trapsFor(x, P, [[M.exact(pct), p("Divide by 100 to change a percent to a decimal: move the decimal point 2 places left.", "Divide entre 100 para cambiar un porcentaje a decimal: mueve el punto decimal 2 lugares a la izquierda.")],
           [M.div(pct, "10"), p("Move the decimal point 2 places, not 1.", "Mueve el punto decimal 2 lugares, no 1.")],
@@ -83,6 +83,7 @@
           [M.mul(dec, "10"), p("Move the decimal point 2 places, not 1.", "Mueve el punto decimal 2 lugares, no 1.")],
           [M.div(dec, "100"), p("Move the decimal point to the right, not to the left.", "Mueve el punto decimal a la derecha, no a la izquierda.")]],
         p("Write the answer as a percent.", "Escribe la respuesta como porcentaje."));
+      q.check.digits = "exact";
       return q;
     }
 

@@ -252,3 +252,25 @@ test('statistics data: blank or space-only lines are skipped, and an empty cell 
  for(const k of ['STATVAR','ENTER'])await key(page,k);
  await expect(page.locator('#answer')).toHaveText('2');
 });
+
+// Results that were not what the real calculator gives, pressed on the page itself.
+const FIXED=[
+ [['5','2nd','LOG','2',')','ENTER'],'5×10^(2)','500'],
+ [['5','+','3','ENTER','(−)','4','ENTER'],'−4','-4'],
+ [['5','+','3','ENTER','−','4','ENTER'],'Ans−4','4'],
+ [['2','ENTER','+','1','ENTER','STO►','ENTER','MEMVAR','ENTER','ENTER'],'A','3'],
+ [['2nd','.','right','right','right','ENTER','1','.','0','0','5','ENTER'],'1.005','1.01'],
+];
+for(const [lang,width,height] of [['en',1366,768],['es',1366,768],['en',360,640],['es',360,640]]){
+ test('10ˣ after a number, (−) and STO after a result, and FIX ('+lang+', '+width+' px)',async({page})=>{
+   await page.setViewportSize({width,height});
+   await page.goto('/scientific-calculator/'+(lang==='es'?'?lang=es':''));
+   for(const [keys,expression,answer] of FIXED){
+     await page.locator('#reset').click();
+     for(const k of keys)await page.locator('[data-key="'+k+'"]').click();
+     await expect(page.locator('#expression')).toHaveText(expression);
+     await expect(page.locator('#answer')).toHaveText(answer);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ });
+}
