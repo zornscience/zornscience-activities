@@ -500,7 +500,7 @@
       line(pic, `M${x - HALF + 1} ${y}h${v % 10 === 0 ? 15 : 9}`, "#0f2540", 2);
       if (v % 10 === 0) label(pic, x - HALF - 7, y + 7, "zsa-mv-mark10", String(v), "end");
     }
-    stopper(pic, x, end - 6);
+    stopper(pic, x, end - 17);
     // The clamp holds the tube to the ring stand.
     rect(pic, 226, y0 + 92, 20, 22, 4, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 1.5});
     line(pic, `M246 ${y0 + 103}H${x - 20}`, "#8fa3b4", 8);
