@@ -4760,7 +4760,7 @@ Source check (December 6, 2026): the RAE Diccionario panhispánico de dudas (bar
 | a stronger magnet | un imán más intenso | Matches the lab's "intensidad del imán" | |
 | What does the meter show? / the readout show? | ¿Qué marca el medidor? / ¿Qué marca la lectura? | Plain wording, as in the other Lab checks | |
 
-## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.7)
+## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in water-safe-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: solución concentrada (stock solution, not solución madre), matraz aforado, línea de aforo, pipeta volumétrica, solución estándar and estándares (not solución patrón), colorímetro, absorbancia, curva de calibración, alícuota, sulfato de cobre(II), agua destilada, menisco, vaso de precipitados, masa molar, número de ensayo. The Solutions Lab and the Beer's Law Lab already use línea de aforo, estándar, agua destilada and marcar for a reading, and this lab matches them.
 
