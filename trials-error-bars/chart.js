@@ -32,6 +32,14 @@
   }
   function finite(v) { return v !== null && v !== undefined && Number.isFinite(v); }
 
+  // The x-axis stops just past the data instead of running on to the next whole mark, so a phone wastes no width.
+  function snug(ax, lo, hi) {
+    var room = (hi - lo) * 0.07, min = ax.min, max = ax.max;
+    if (max - hi > ax.step * 0.4 && hi + room < max) max = hi + room;
+    if (lo - min > ax.step * 0.4 && lo - room > min && min !== 0) min = lo - room;
+    var ticks = ax.ticks.filter(function (v) { return v >= min && v <= max; });
+    return ticks.length < 3 || max <= min ? ax : {min: min, max: max, step: ax.step, ticks: ticks};
+  }
   // spec: {kind: "bars" or "points", title, xLabel, yLabel, zeroX, zeroY, marks: [{name, x, mean, lo, hi, openLo, openHi,
   // trials, hue, label, tip}], fit, key: [[type, text]], note, triangle: [run text, rise text]}
   function build(spec, w, h) {
@@ -57,7 +65,7 @@
     marks.forEach(function (m, i) { if (finite(m.lo) && !off[i].lo) ends.push(m.lo); if (finite(m.hi) && !off[i].hi) ends.push(m.hi); });
     if (spec.fit && spec.zeroX) ends.push(spec.fit.at(0));
     var all = core.concat(ends);
-    var ya = M.axis(all.length ? Math.min.apply(null, all) : 0, all.length ? Math.max.apply(null, all) : 10, Math.max(3, Math.min(7, Math.round((h - top - 70) / (small ? 42 : 52)))), bars || spec.zeroY);
+    var ya = M.axis(all.length ? Math.min.apply(null, all) : 0, all.length ? Math.max.apply(null, all) : 10, Math.max(3, Math.min(7, Math.round((h - top - 70) / (small ? 34 : 52)))), bars || spec.zeroY);
     var yText = ya.ticks.map(function (v) { return M.tick(v, ya); });
     g.yLabel = wrap(spec.yLabel, h - top - 70, small ? 13 : 15, 2);
     var left = (g.yLabel.length > 1 ? 15 : 0) + Math.min(w * 0.3, 34 + Math.max.apply(null, yText.map(function (t) { return wide(t.replace(/[⁻⁰¹²³⁴-⁹]/g, ""), size); }))) + 4;
@@ -70,7 +78,8 @@
       g.tilt = tilt;
     } else {
       var xs = marks.map(function (m) { return m.x; });
-      xa = M.axis(xs.length ? Math.min.apply(null, xs) : 0, xs.length ? Math.max.apply(null, xs) : 10, Math.max(3, Math.min(8, Math.round(width / (small ? 64 : 90)))), spec.zeroX);
+      xa = M.axis(xs.length ? Math.min.apply(null, xs) : 0, xs.length ? Math.max.apply(null, xs) : 10, Math.max(3, Math.min(8, Math.round(width / (small ? 50 : 90)))), spec.zeroX);
+      if (xs.length) xa = snug(xa, Math.min.apply(null, xs), Math.max.apply(null, xs));
       // A point right on the y-axis: its error bar cap needs room beside the axis numbers.
       if (xs.some(function (x) { return (x - xa.min) / (xa.max - xa.min) * width < 8; })) { g.nudge = 6; left += 6; width -= 6; }
     }

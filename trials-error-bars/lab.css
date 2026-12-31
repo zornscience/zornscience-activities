@@ -91,6 +91,10 @@ body:has(.zsa-teb) {background:#eaf0f9;}
 .zsa-teb .zsa-teb-view:hover:not([aria-pressed="true"]) {background:#ffffff24;}
 .zsa-teb .zsa-teb-view[aria-pressed="true"] {background:#ffffff; color:var(--teb-ink);}
 .zsa-teb-chart {margin-top:10px; min-width:0;}
+/* Before the scripts run: hold the graph's place, and keep it above the table on a phone, so nothing jumps. */
+.zsa-teb-chart:empty {height:350px;}
+@media (min-width:1000px) {.zsa-teb-chart:empty {height:440px;}}
+@media (max-width:999px) {.zsa-teb-stage:has(.zsa-teb-chart:empty) {order:-1;}}
 .zsa-teb-chart svg {display:block; max-width:100%; height:auto; touch-action:pan-y;}
 .zsa-teb-under {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 18px; margin-top:10px;}
 .zsa-teb-seg {display:flex; flex-wrap:wrap; align-items:center; gap:4px; min-width:0; margin:0; padding:0; border:0;}

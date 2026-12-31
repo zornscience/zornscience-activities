@@ -228,6 +228,15 @@ test("axes: round steps that hold every value, at any size", () => {
   }));
 });
 
+test("the x-axis stops just past the data and keeps every point on the graph", () => {
+  [[[0, 20, 40, 60, 80, 100], true], [[0.2, 0.4, 0.6, 0.8, 1], true], [[10, 15, 20, 25, 30], false], [[-3, -1, 2], false], [[5, 5.01, 5.02], false], [[7], false]].forEach(([xs, zeroX]) => [[345, 352], [760, 456]].forEach(([w, h]) => {
+    const g = C.build({kind: "points", title: "t", xLabel: "x", yLabel: "y", zeroX, key: [], marks: xs.map(x => ({name: "" + x, x, mean: 5, lo: 4, hi: 6, trials: [5, 5]}))}, w, h), end = g.plot.x + g.plot.w;
+    g.marks.forEach(m => assert.ok(m.x >= g.plot.x - 0.01 && m.x <= end + 0.01, xs + " at " + w));
+    assert.ok(g.xTicks.length >= 2 && g.xTicks.every(t => t.x >= g.plot.x - 0.01 && t.x <= end + 0.01), xs + " at " + w);
+    if (xs.length > 1) assert.ok(end - g.marks[g.marks.length - 1].x < g.plot.w * 0.25, "wasted width for " + xs + " at " + w);
+  }));
+});
+
 test("pasting: tabs, commas and semicolons, quoted cells, a header row, uneven rows", () => {
   const plain = value => JSON.parse(JSON.stringify(value));
   const t1 = M.table("Length (m)\tTrial 1\tTrial 2\n0.2\t0.9\t0.91\n0.4\t1.27\t\n");
