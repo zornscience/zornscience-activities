@@ -395,17 +395,21 @@
   "Classify data tables and graph shapes, use the ratio and product tests, and predict new values.": "Clasifica tablas de datos y formas de gráficas, encuentra la constante con y ÷ x o x × y, y predice valores nuevos.",
   "Exponents and Logarithms Practice": "Práctica de exponentes y logaritmos",
   "Use the exponent rules, work in scientific notation, find logs of powers of ten, and go between pH and hydrogen ion concentration.": "Usa las reglas de los exponentes, trabaja con notación científica, encuentra logaritmos de potencias de diez y pasa del pH a la concentración de iones de hidrógeno y de regreso.",
-  // Study tools
-  "Study tools": "Herramientas de estudio",
-  "Practice for tests and see what to work on next. No account needed.": "Practica para tus exámenes y ve qué te conviene repasar. No necesitas cuenta.",
-  "Free-Response Practice": "Práctica de respuesta libre",
-  "Free-Response Coach": "Práctica de respuesta libre",
-  "Write an answer to an original AP® Chemistry, AP® Biology or AP® Physics 1 question, score it one point at a time and fix what is missing.": "Responde una pregunta original de Química AP®, Biología AP® o Física 1 AP®, califica tu respuesta punto por punto y corrige lo que le falta.",
   // Lab tools
   "Work with your own measurements and make clear graphs for your lab write-ups.": "Trabaja con tus propias mediciones y haz gráficas claras para tus reportes de laboratorio.",
   "Reading Graphs": "Lectura de gráficas",
   "Virtual Lab Graphing Tool": "Herramienta de gráficas para el laboratorio virtual",
   "Enter or import your data, make a scatter plot with a linear best-fit line, and download your graph for a lab report. Explore slope, units and R².": "Escribe o importa tus datos, haz una gráfica de dispersión con una línea de mejor ajuste y descarga tu gráfica para un reporte de laboratorio. Explora la pendiente, las unidades y R².",
+  // Study tools
+  "Study tools": "Herramientas de estudio",
+  "Study tool": "Herramienta de estudio",
+  "Get ready for a test in the time you really have.": "Prepárate para un examen con el tiempo que tienes de verdad.",
+  "Study Plan": "Plan de estudio",
+  "Test Study Planner": "Planificador de estudio para tu examen",
+  "Pick your units, your test date and your free time. Get a plan for each day, with links to the lessons, videos and practice.": "Elige tus unidades, la fecha de tu examen y tu tiempo libre. Recibe un plan para cada día, con enlaces a las lecciones, los videos y la práctica.",
+  "Free-Response Practice": "Práctica de respuesta libre",
+  "Free-Response Coach": "Práctica de respuesta libre",
+  "Write an answer to an original AP® Chemistry, AP® Biology or AP® Physics 1 question, score it one point at a time and fix what is missing.": "Responde una pregunta original de Química AP®, Biología AP® o Física 1 AP®, califica tu respuesta punto por punto y corrige lo que le falta.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",

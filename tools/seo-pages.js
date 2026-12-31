@@ -371,6 +371,10 @@ module.exports = {
     en: "Decode Early Action, Early Decision, Regular, rolling and priority deadlines. See which are binding and what to do by when. Nothing is saved.",
     es: "Decodifica las fechas de Acción Temprana, Decisión Temprana, Regular y admisión continua. Mira cuáles son vinculantes y qué hacer y para cuándo. Nada se guarda."
   },
+  "test-study-planner": {
+    en: "Make a study plan for your science test. Pick units, a date and your free time, and get daily steps with lessons, videos and practice. No account.",
+    es: "Haz un plan de estudio para tu examen de ciencias. Elige unidades, fecha y tiempo libre y recibe pasos diarios con lecciones, videos y práctica."
+  },
   "recall-check": {
     en: "A two minute Recall Check for the end of a lesson: write what you remember, compare it with the Big Ideas and fix what you missed. Nothing is saved.",
     es: "Un repaso de dos minutos al final de la lección: escribe lo que recuerdas, compáralo con las ideas clave y corrige lo que se te olvidó. Nada se guarda."
