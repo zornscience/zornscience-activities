@@ -76,7 +76,7 @@ apchem-unit1-practice/     AP Chemistry Unit 1 Practice, v1.2.4 (48 original que
 apchem-unit2-practice/     AP Chemistry Unit 2 Practice, v1.2.2 (42 original questions across topics 2.1 to 2.7, instant feedback, topic scores; English and Mexican Spanish)
 apchem-unit3-practice/     AP Chemistry Unit 3 Practice, v1.3.3 (78 original questions across topics 3.1 to 3.13, instant feedback, topic scores, a reason step on 12 questions; English and Mexican Spanish)
 apchem-unit4-practice/     AP Chemistry Unit 4 Practice, v1.3.2 (54 original questions across topics 4.1 to 4.9, shared practice engine, a reason step on 12 questions; English and Mexican Spanish)
-apchem-unit5-practice/     AP Chemistry Unit 5 Practice, v1.2.3 (66 original questions across topics 5.1 to 5.11, shared practice engine; English and Mexican Spanish)
+apchem-unit5-practice/     AP Chemistry Unit 5 Practice, v1.3.0 (66 original questions across topics 5.1 to 5.11, shared practice engine, a next step for each topic on the results; English and Mexican Spanish)
 apchem-unit6-practice/     AP Chemistry Unit 6 Practice, v1.2.2 (54 original questions across topics 6.1 to 6.9, shared practice engine; English and Mexican Spanish)
 apchem-unit7-practice/     AP Chemistry Unit 7 Practice, v1.2.2 (72 original questions across topics 7.1 to 7.12, shared practice engine; English and Mexican Spanish)
 apchem-unit8-practice/     AP Chemistry Unit 8 Practice, v1.2.3 (66 original questions across topics 8.1 to 8.11, shared practice engine; English and Mexican Spanish)

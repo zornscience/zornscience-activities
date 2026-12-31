@@ -661,6 +661,22 @@
       if (lucky) reasonSummary.appendChild(node("p", t("Right answer, wrong reason: {n}. A right answer for a wrong reason can fail on the next question, so review these too. They are marked below.", {n:lucky}), "zsa-practice-sure-callout zsa-practice-reason-callout"));
       else if (both) reasonSummary.appendChild(node("p", t("Every right answer also had the right reason."), "zsa-practice-sure-good zsa-practice-reason-good"));
     }
+    // The next step (engine 1.4): one sentence under a topic's bar, for a bank whose topics carry next ({lesson, again,
+    // close, solid}). All right picks solid, half or more picks close, and less picks again. {braces} in the sentence
+    // are the link to the topic's lesson, which opens in a new tab so the results stay here. Nothing is stored or sent.
+    function nextStep(next, right, total) {
+      var p = node("p", undefined, "zsa-practice-next");
+      p.appendChild(node("strong", t("Next step:"))); p.appendChild(document.createTextNode(" "));
+      local(next[right === total ? "solid" : right * 2 >= total ? "close" : "again"]).split(/\{([^{}]+)\}/).forEach(function (part, i) {
+        if (i % 2 === 0) { chemistry(p, part); return; }
+        var a = node("a", part);
+        a.href = "https://zornscience.org" + (i18n.lang === "es" ? "/es" : "") + next.lesson;
+        a.target = "_blank"; a.rel = "noopener";
+        a.appendChild(node("span", " " + t("(opens in a new tab)"), "zsa-sr-only"));
+        p.appendChild(a);
+      });
+      return p;
+    }
     function finish() {
       show("results");
       var score = correctCount(), percent = Math.round(score / set.length * 100);
@@ -677,6 +693,7 @@
         li.appendChild(node("span", ": ", "zsa-sr-only"));
         li.appendChild(bar(right, group.length));
         li.appendChild(node("span", right + "/" + group.length, "zsa-practice-breakdown-score"));
+        if (topic.next) li.appendChild(nextStep(topic.next, right, group.length));
         $("breakdown").appendChild(li);
       });
       sureResults();

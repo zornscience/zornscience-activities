@@ -1,6 +1,6 @@
 # AP Chemistry Unit 5 Practice checks
 
-Version: 1.2.3
+Version: 1.3.0
 
 ## Answer audit, worked before authoring the question bank
 
@@ -96,3 +96,7 @@ Version 1.1.0: `tests/e2e/practice-ui.spec.js` checks the shared engine's start 
 Version 1.2.0: `tests/e2e/practice-ui.spec.js` checks the optional confidence rating: three named radios in a fieldset between the answer and Check, none chosen on each new question, answers still checked without a rating, the rating locked after Check, the Very sure and Guessing notes, the "How sure you were" bars and the Very sure badge and order in the review list, in English and Spanish, with no storage. `tests/unit/practice-engine.test.js` checks that its words have Mexican Spanish.
 
 Version 1.1.1: `tests/unit/practice-engine.test.js` checks that every topic has a distinct English and Spanish summary that fits one card line, and `tests/e2e/practice-ui.spec.js` checks that each topic card's description is exactly that summary and the question count, in both languages.
+
+## Next steps (1.3.0)
+
+`tests/unit/apchem-unit5-practice.test.js` checks that all 11 topics have three sentences in both languages, one sentence each and under 30 words, with a lesson link in the first two and the address of that topic's own lesson. `tests/e2e/apchem-unit5-practice.spec.js` scores 6, 3 and 2 out of 6 in English and Spanish and checks the sentence, the link, 320 and 1366 px and axe. The hints were read against the 11 live lessons on December 31, 2026, and all 22 lesson addresses opened. The three self-checks work out: a reverse Eₐ of 50 − 20 = 30 kJ/mol, rate = k[A]²[B] when A + B ⇌ I is fast and I + A → P is slow, and orders 1 and 2 for rate = k[A][B]².

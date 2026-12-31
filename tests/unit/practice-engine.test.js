@@ -421,3 +421,15 @@ test("fixed banks read a true minus, textbook powers of ten and a pasted compoun
   }
   assert.equal(numeric_, 190);
 });
+
+test("only the pilot set, AP Chemistry Unit 5, has next steps on its results", () => {
+  const root = path.join(__dirname, "../.."), withNext = [];
+  const slugs = fs.readdirSync(root).filter(d => /^(qs-.+-practice|apchem-unit\d-practice)$/.test(d));
+  assert.equal(slugs.length, 24);
+  for (const slug of slugs) {
+    let bank = require(path.join(root, slug, "data.js"));
+    if (typeof bank === "function") bank = bank(M);
+    if (bank.topics.some(topic => topic.next)) withNext.push(slug);
+  }
+  assert.deepEqual(withNext, ["apchem-unit5-practice"]);
+});

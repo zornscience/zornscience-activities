@@ -293,6 +293,15 @@ The second tier of the two-tier questions. A multiple-choice question in a fixed
 - **Words.** In `M.engineEs` (see `SPANISH_TERMS.md`). Nothing is stored or sent.
 - **Tests.** `tests/e2e/apchem-unit3-practice.spec.js` covers the lock, the hint and focus, the missing-reason error, both mixed outcomes, the marks, the results, the badge and order, Practice my misses, the keyboard, axe at 320 px, Spanish and no storage; `tests/unit/apchem-unit3-practice.test.js` checks the 12 reason sets and the shuffling. The Unit 4 spec and unit test check the same for its 12 sets.
 
+### Next steps (engine 1.4)
+
+A topic may carry `next: {lesson, again, close, solid}`, where `lesson` is the topic's path on zornscience.org and the other three are one sentence each as `{en, es}`. The results then show that sentence in a note under the topic's bar. Banks without it, which is every set but AP Chemistry Unit 5 (the pilot), draw exactly the same results as before.
+
+- **Which sentence.** Every question right shows `solid` (a challenge to try on paper or out loud). At least half right shows `close` (the idea most often missed). Less than half shows `again` (what to read, then what to practice). The same rule applies in Mixed review and Practice my misses.
+- **Link.** Words in `{braces}` link to the lesson, or its `/es/` twin in Spanish, in a new tab, so the results are still there when the student comes back. Sentences may use `<sub>` and `<sup>` like the questions, and square brackets stay free for concentrations.
+- **Words.** "Next step:" and "(opens in a new tab)" are in `M.engineEs`. Nothing is stored or sent.
+- **Tests.** The Unit 5 unit and browser tests cover the three sentences, and `tests/unit/practice-engine.test.js` checks that no other set has them.
+
 ### Generated question sets (Quantitative Skills)
 
 The Quantitative Skills practice pages (`qs-…-practice/`) use the same engine with a bank that makes new questions for every set. Everything below is opt-in: it runs only for a bank with a `generate` function and for questions with a `check` object, so the fixed AP banks behave exactly as before.

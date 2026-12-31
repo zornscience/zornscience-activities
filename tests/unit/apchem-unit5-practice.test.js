@@ -128,3 +128,23 @@ test("page follows the two-file contract with unit-owned translated models and k
   const ref=html.slice(html.indexOf('<details class="zsa-panel'));
   for (const formula of ["[A] = [A]<sub>0</sub> − kt","ln[A] = ln[A]<sub>0</sub> − kt","1/[A] = 1/[A]<sub>0</sub> + kt","t½ = 0.693/k","M<sup>1−(m+n)</sup> s<sup>−1</sup>"]) assert.ok(ref.includes(formula),formula);
 });
+
+const fs = require("node:fs");
+test("every topic has three next steps in both languages, with its own lesson linked in the first two", () => {
+  const lessons = fs.readFileSync("test-study-planner/data.js","utf8");
+  for (const topic of bank.topics) {
+    const next = topic.next, slug = next.lesson.match(/^\/science\/ap-chemistry\/unit-5-kinetics\/([a-z0-9-]+)\/$/)[1];
+    assert.deepEqual(Object.keys(next), ["lesson","again","close","solid"], topic.id);
+    assert.ok(slug.startsWith(topic.id.replace(".","-") + "-"), topic.id);
+    assert.ok(lessons.includes('"' + slug + '","' + topic.title.en + '","' + topic.title.es + '"'), slug + " is the live lesson's address");
+    for (const level of ["again","close","solid"]) for (const lang of ["en","es"]) {
+      const text = next[level][lang], where = [topic.id,level,lang].join(" ");
+      const links = text.match(/\{[^{}]*\}/g) || [];
+      assert.deepEqual(links, level === "solid" ? [] : [lang === "en" ? "{lesson " + topic.id + "}" : "{la lección " + topic.id + "}"], where);
+      assert.ok(text.endsWith(".") && !/[.!?]\s+[A-Z¿¡]/.test(text), where + " is one sentence");
+      assert.ok(text.replace(/<[^>]+>/g,"").split(" ").length < 30, where);
+      assert.doesNotMatch(text.replace(/<\/?su[bp]>/g,""), /[<>\u2013\u2014]/, where);
+    }
+    for (const level of ["again","close","solid"]) assert.equal((next[level].en.match(/<su[bp]>/g)||[]).length, (next[level].es.match(/<su[bp]>/g)||[]).length, topic.id + " " + level);
+  }
+});

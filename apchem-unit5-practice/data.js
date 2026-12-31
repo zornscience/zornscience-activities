@@ -12,6 +12,21 @@
       "summary": {
         "en": "Average and instantaneous rates, and the rate of each species from the coefficients.",
         "es": "Velocidades promedio e instantáneas, y la velocidad de cada especie según los coeficientes."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-1-reaction-rates/",
+        "again": {
+          "en": "Read {lesson 5.1}, then practice turning a change in concentration and a time into a positive rate.",
+          "es": "Lee {la lección 5.1} y luego practica cómo convertir un cambio de concentración y un tiempo en una velocidad positiva."
+        },
+        "close": {
+          "en": "When you compare two species, divide each rate by its coefficient first, as {lesson 5.1} shows.",
+          "es": "Cuando compares dos especies, primero divide cada velocidad entre su coeficiente, como muestra {la lección 5.1}."
+        },
+        "solid": {
+          "en": "Sketch [A] versus time for a reaction that slows down, and mark where the rate is greatest.",
+          "es": "Dibuja [A] contra tiempo para una reacción que se hace más lenta y marca dónde la velocidad es mayor."
+        }
       }
     },
     {
@@ -23,6 +38,21 @@
       "summary": {
         "en": "Orders from initial rates, overall order, the units of k and calculating k.",
         "es": "Órdenes a partir de velocidades iniciales, orden global, unidades de k y cálculo de k."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-2-introduction-to-rate-law/",
+        "again": {
+          "en": "Read {lesson 5.2}, then find each order by comparing two trials where only one concentration changes.",
+          "es": "Lee {la lección 5.2} y luego encuentra cada orden comparando dos ensayos en los que cambia una sola concentración."
+        },
+        "close": {
+          "en": "Check the units of k every time, because the overall order decides them, as {lesson 5.2} shows.",
+          "es": "Revisa siempre las unidades de k, porque dependen del orden global, como muestra {la lección 5.2}."
+        },
+        "solid": {
+          "en": "Make up a three-trial rate table for rate = k[A][B]<sup>2</sup>, then find the orders from it to check your table.",
+          "es": "Inventa una tabla de tres ensayos para velocidad = k[A][B]<sup>2</sup> y luego encuentra los órdenes para revisar tu tabla."
+        }
       }
     },
     {
@@ -34,6 +64,21 @@
       "summary": {
         "en": "Linear plots for each order, half-life, and concentration after a given time.",
         "es": "Gráficas lineales según el orden, vida media y concentración después de cierto tiempo."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-3-concentration-changes-over-time/",
+        "again": {
+          "en": "Read {lesson 5.3}, then match each order to the graph that is a straight line: [A], ln[A] or 1/[A] versus time.",
+          "es": "Lee {la lección 5.3} y luego relaciona cada orden con la gráfica que es una recta: [A], ln[A] o 1/[A] contra tiempo."
+        },
+        "close": {
+          "en": "Write the integrated rate law for that order before you put in numbers, using the table in {lesson 5.3}.",
+          "es": "Escribe la ley de velocidad integrada de ese orden antes de sustituir números, con la tabla de {la lección 5.3}."
+        },
+        "solid": {
+          "en": "Explain out loud why a first-order half-life stays the same as the concentration falls.",
+          "es": "Explica en voz alta por qué la vida media de primer orden no cambia cuando baja la concentración."
+        }
       }
     },
     {
@@ -45,6 +90,21 @@
       "summary": {
         "en": "Molecularity and rate laws written straight from elementary steps.",
         "es": "Molecularidad y leyes de velocidad escritas directamente de reacciones elementales."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-4-elementary-reactions/",
+        "again": {
+          "en": "Read {lesson 5.4}, then count the particles that react in one step to name its molecularity.",
+          "es": "Lee {la lección 5.4} y luego cuenta las partículas que reaccionan en un paso para nombrar su molecularidad."
+        },
+        "close": {
+          "en": "Use coefficients as orders only when the question says the step is elementary, as {lesson 5.4} explains.",
+          "es": "Usa los coeficientes como órdenes solo cuando la pregunta diga que el paso es elemental, como explica {la lección 5.4}."
+        },
+        "solid": {
+          "en": "Write the rate law for the elementary step 2A + B → C, then explain why a step like this is rare.",
+          "es": "Escribe la ley de velocidad del paso elemental 2A + B → C y luego explica por qué un paso así es poco común."
+        }
       }
     },
     {
@@ -56,6 +116,21 @@
       "summary": {
         "en": "Collision energy and orientation, temperature, concentration and the Arrhenius equation.",
         "es": "Energía y orientación de las colisiones, temperatura, concentración y ecuación de Arrhenius."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-5-collision-model/",
+        "again": {
+          "en": "Read {lesson 5.5}, then test each collision for two things: enough energy and the right orientation.",
+          "es": "Lee {la lección 5.5} y luego revisa dos cosas en cada colisión: energía suficiente y orientación correcta."
+        },
+        "close": {
+          "en": "For each change, ask if collisions happen more often or if more of them have enough energy, then check {lesson 5.5}.",
+          "es": "Con cada cambio, pregúntate si hay colisiones más seguido o si más de ellas tienen energía suficiente, y luego revisa {la lección 5.5}."
+        },
+        "solid": {
+          "en": "Sketch the energy curves for one gas at two temperatures, and shade the part past the activation energy.",
+          "es": "Dibuja las curvas de energía de un gas a dos temperaturas y sombrea la parte que pasa la energía de activación."
+        }
       }
     },
     {
@@ -67,6 +142,21 @@
       "summary": {
         "en": "The transition state, ΔH, and forward and reverse activation energies on a profile.",
         "es": "Estado de transición, ΔH y energías de activación directa e inversa en un perfil."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-6-reaction-energy-profile/",
+        "again": {
+          "en": "Read {lesson 5.6}, then draw a profile and label the reactants, products, transition state, E<sub>a</sub> and ΔH.",
+          "es": "Lee {la lección 5.6} y luego dibuja un perfil y rotula los reactivos, los productos, el estado de transición, E<sub>a</sub> y ΔH."
+        },
+        "close": {
+          "en": "Measure forward E<sub>a</sub> up from the reactants and reverse E<sub>a</sub> up from the products, as in Example 1 of {lesson 5.6}.",
+          "es": "Mide la E<sub>a</sub> directa desde los reactivos y la E<sub>a</sub> inversa desde los productos, como en el Ejemplo 1 de {la lección 5.6}."
+        },
+        "solid": {
+          "en": "Draw a profile with a forward E<sub>a</sub> of 50 kJ/mol and ΔH of +20 kJ/mol, and check that the reverse E<sub>a</sub> is 30 kJ/mol.",
+          "es": "Dibuja un perfil con E<sub>a</sub> directa de 50 kJ/mol y ΔH de +20 kJ/mol, y comprueba que la E<sub>a</sub> inversa es 30 kJ/mol."
+        }
       }
     },
     {
@@ -78,6 +168,21 @@
       "summary": {
         "en": "The overall reaction, intermediates and catalysts in proposed mechanisms.",
         "es": "Reacción global, intermediarios y catalizadores en mecanismos propuestos."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-7-introduction-to-reaction-mechanisms/",
+        "again": {
+          "en": "Read {lesson 5.7}, then add the steps and cancel only the amount that appears on both sides.",
+          "es": "Lee {la lección 5.7} y luego suma los pasos y cancela solo la cantidad que aparece en ambos lados."
+        },
+        "close": {
+          "en": "Look at the order: an intermediate is made and then used, but a catalyst is used and then made again, as {lesson 5.7} shows.",
+          "es": "Fíjate en el orden: un intermediario se forma y luego se consume, pero un catalizador se consume y luego se vuelve a formar, como muestra {la lección 5.7}."
+        },
+        "solid": {
+          "en": "Write your own two-step mechanism with one catalyst and one intermediate, and label both.",
+          "es": "Escribe tu propio mecanismo de dos pasos con un catalizador y un intermediario, e identifica los dos."
+        }
       }
     },
     {
@@ -89,6 +194,21 @@
       "summary": {
         "en": "Rate laws from a slow first step, and testing a mechanism against data.",
         "es": "Leyes de velocidad a partir de un primer paso lento y comparación del mecanismo con los datos."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-8-reaction-mechanism-and-rate-law/",
+        "again": {
+          "en": "Read {lesson 5.8}, then find the slow step and write the rate law from that step alone.",
+          "es": "Lee {la lección 5.8} y luego encuentra el paso lento y escribe la ley de velocidad solo con ese paso."
+        },
+        "close": {
+          "en": "Compare the rate law from the slow step with the experiment, one reactant at a time, as {lesson 5.8} does.",
+          "es": "Compara la ley de velocidad del paso lento con el experimento, un reactivo a la vez, como hace {la lección 5.8}."
+        },
+        "solid": {
+          "en": "Explain out loud why a reactant that is used only after a slow first step is zero order.",
+          "es": "Explica en voz alta por qué un reactivo que se usa solo después de un primer paso lento es de orden cero."
+        }
       }
     },
     {
@@ -100,6 +220,21 @@
       "summary": {
         "en": "Rate laws when a fast equilibrium comes before the slow step.",
         "es": "Leyes de velocidad cuando un equilibrio rápido precede al paso lento."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-9-pre-equilibrium-approximation/",
+        "again": {
+          "en": "Read {lesson 5.9}, then set the forward and reverse rates of the fast step equal and solve for the intermediate.",
+          "es": "Lee {la lección 5.9} y luego iguala las velocidades directa e inversa del paso rápido y despeja el intermediario."
+        },
+        "close": {
+          "en": "Before you finish, check that no intermediate is left in your rate law, as in the shortcut in {lesson 5.9}.",
+          "es": "Antes de terminar, revisa que no quede ningún intermediario en tu ley de velocidad, como en el atajo de {la lección 5.9}."
+        },
+        "solid": {
+          "en": "For fast A + B ⇌ I, then slow I + A → P, show that the rate law is second order in A.",
+          "es": "Para A + B ⇌ I rápido y luego I + A → P lento, demuestra que la ley de velocidad es de segundo orden en A."
+        }
       }
     },
     {
@@ -111,6 +246,21 @@
       "summary": {
         "en": "Steps, the intermediate, the rate-determining step and ΔH on a two-step profile.",
         "es": "Pasos, intermediario, paso determinante de la velocidad y ΔH en un perfil de dos pasos."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-10-multistep-reaction-energy-profile/",
+        "again": {
+          "en": "Read {lesson 5.10}, then count the hills to find the steps and the valleys to find the intermediates.",
+          "es": "Lee {la lección 5.10} y luego cuenta las colinas para encontrar los pasos y los valles para encontrar los intermediarios."
+        },
+        "close": {
+          "en": "Measure each E<sub>a</sub> from where that step starts, not from the start of the graph, as {lesson 5.10} shows.",
+          "es": "Mide cada E<sub>a</sub> desde donde empieza ese paso, no desde el inicio de la gráfica, como muestra {la lección 5.10}."
+        },
+        "solid": {
+          "en": "Sketch a two-step exothermic profile with a slow first step, and label both activation energies.",
+          "es": "Dibuja un perfil exotérmico de dos pasos con un primer paso lento y rotula las dos energías de activación."
+        }
       }
     },
     {
@@ -122,6 +272,21 @@
       "summary": {
         "en": "How a catalyst lowers the activation energy without changing ΔH or equilibrium.",
         "es": "Cómo un catalizador baja la energía de activación sin cambiar ΔH ni el equilibrio."
+      },
+      "next": {
+        "lesson": "/science/ap-chemistry/unit-5-kinetics/5-11-catalysis/",
+        "again": {
+          "en": "Read {lesson 5.11}, then list what a catalyst changes (the path, E<sub>a</sub>, the rate) and what it does not (ΔH, K).",
+          "es": "Lee {la lección 5.11} y luego haz una lista de lo que cambia un catalizador (la ruta, E<sub>a</sub>, la velocidad) y lo que no cambia (ΔH, K)."
+        },
+        "close": {
+          "en": "Draw both paths on one profile with the same start and end, then compare yours with Example 1 of {lesson 5.11}.",
+          "es": "Dibuja las dos rutas en un solo perfil con el mismo inicio y final, y luego compara el tuyo con el Ejemplo 1 de {la lección 5.11}."
+        },
+        "solid": {
+          "en": "Explain out loud why a catalyst speeds up the forward and reverse reactions but does not change K.",
+          "es": "Explica en voz alta por qué un catalizador acelera las reacciones directa e inversa, pero no cambia K."
+        }
       }
     }
   ],

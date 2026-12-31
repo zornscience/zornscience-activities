@@ -5354,6 +5354,17 @@ tape measure | cinta métrica | Style Kit
 stopwatch / photogate | cronómetro / fotocompuerta | Style Kit
 lab report | reporte de laboratorio | other activities on this site
 
+## Practice next steps (practice engine 1.4, apchem-unit5-practice 1.3.0)
+
+Chemistry words match the Spanish Unit 5 lessons (colina, valle, atajo, orden global, velocidad directa e inversa). Limited check on the rest.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+Next step: | Siguiente paso: | plain wording
+(opens in a new tab) | (se abre en una pestaña nueva) | plain wording
+explain out loud | explica en voz alta | Style Kit (pensar en voz alta)
+label (a drawing) | rotular | the lesson 5.6 example title, Rotulación de un perfil
+
 ## Lab Report Builder (lab-report-builder 1.0.0)
 
 Style Kit terms are reused: reporte de laboratorio, marco de oración, tabla de datos, ensayo, error porcentual, gráfica. The section names match the Spanish lab handouts. Terms marked plain wording have had a limited check.
