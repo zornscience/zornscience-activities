@@ -244,40 +244,132 @@
     });
     return parts.join(" ");
   }
-  function drawRack(box, test) {
-    const pic = svg("svg", {viewBox: "0 0 600 230", class: "zsa-bm-scene", role: "img", "aria-labelledby": "zsa-bm-scene-title"}, box);
-    svg("title", {id: "zsa-bm-scene-title"}, pic, benchTitle(test));
-    svg("rect", {x: 0, y: 0, width: 600, height: 230, fill: "#f4f7fa"}, pic);
-    if (test === "sugar") {
-      // The hot-water bath: a wide beaker of water around the bottoms of the tubes.
-      svg("rect", {x: 40, y: 108, width: 520, height: 96, rx: 10, fill: "#cfe6f7", stroke: "#7b9cb8", "stroke-width": 3}, pic);
-      [120, 300, 480].forEach(x => svg("path", {d: `M${x} 100c-8-10 8-16 0-26`, fill: "none", stroke: "#94a3b8", "stroke-width": 3, "stroke-linecap": "round"}, pic));
-      svg("text", {x: 300, y: 222, "text-anchor": "middle", class: "zsa-bm-svgsmall", "aria-hidden": "true"}, pic, t("Hot-water bath"));
+  // ---- Drawing helpers. All sizes are drawing units; nothing here feeds the science. ----
+  const paint = name => "url(#zsa-bm-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  // detail: shading that high contrast mode leaves out. data: a fill that shows a result, so high contrast keeps it.
+  const detail = {class: "zsa-bm-detail"}, result = {class: "zsa-bm-result"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-bm-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
     }
-    svg("rect", {x: 50, y: 60, width: 500, height: 12, rx: 4, fill: "#8a6a4a"}, pic);
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "16283d 23405a 1a3047", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("light", "ffffff f3f8fb d9e6ee", down);
+    gradient("steel", "f4f8fa b9c7d1 7f909d", down);
+    gradient("dark", "34414d 1c2731 0f1821", down);
+    gradient("glass", "ffffff/.75 ffffff/.1 ffffff/0 7d97ab/.3");
+    gradient("round", "ffffff/.42 ffffff/.06 ffffff/0 020917/.28");
+    gradient("water", "8fd0f2/.5 5fb1e0/.55 3f8fc4/.62", down);
+    gradient("heat", "ff9a4d/.95 ff6a2b/.5 ff6a2b/0", {}, true);
+    gradient("bulb", "ef6a5a c23f35 8d2622");
+    gradient("kraft", "d8b783 c8a46e b58f58", {x2: ".5", y2: 1});
+    gradient("warm", "2e2620 4a3b2a 3a2f24", down);
+    gradient("lamp", "fff6cf/.95 ffe9a0/.45 ffe08a/0", {}, true);
+    gradient("clear", "fffbe9 f6e9c6 efe1bf", {}, true);
+    gradient("wet", "7d5f35/.85 86683d/.75 9b7a49/.5", {}, true);
+    gradient("china", "ffffff eef3f6 cfdbe3", down);
+    gradient("well", "aebdc8 dfe8ed ffffff", down);
+  }
+  // The wall and the table run past the picture on both sides, so a wide or short card has no empty edges.
+  function room(box, title, tableTop) {
+    const pic = svg("svg", {viewBox: "0 0 600 400", class: "zsa-bm-scene", role: "img", "aria-labelledby": "zsa-bm-scene-title"}, box);
+    svg("title", {id: "zsa-bm-scene-title"}, pic, title);
+    materials(pic);
+    rect(pic, -1500, -300, 3600, 1000, 0, paint("wall"));
+    line(pic, "M-1500 70H2100M-1500 190H2100", "#0f2032", 2, {opacity: .5, ...detail});
+    rect(pic, -1500, tableTop, 3600, 500, 0, paint("table"));
+    line(pic, "M-1500 " + tableTop + "H2100", "#8ea0ae", 2.5, detail);
+    return pic;
+  }
+  // The row the student is on: the one just run, then the next one once a prediction is made.
+  const nowRow = test => done[test] && !preds[test][done[test]] ? done[test] - 1 : done[test];
+  function tag(pic, x, y, i, now) {
+    oval(pic, x, y, 20, 20, now ? "#96fdd7" : "#ffffff", {stroke: "#0f2540", "stroke-width": 3, class: now ? "zsa-bm-solid" : null});
+    svg("text", {x, y: y + 9.5, "text-anchor": "middle", class: "zsa-bm-svgnum" + (now ? " zsa-bm-svgnum--now" : ""), "aria-hidden": "true"}, pic, String(i + 1));
+  }
+  const REAGENT_HEX = {sugar: "#2f6fd6", starch: "#b9762a", protein: "#6c9fe6"};
+  // A dropper full of reagent over one tube. After a run its drops fall once.
+  function dropper(pic, x, test, falling) {
+    const g = group(pic, {class: "zsa-bm-dropper"});
+    path(g, `M${x - 12} 26C${x - 20} 10 ${x - 17}-12 ${x}-14C${x + 17}-12 ${x + 20} 10 ${x + 12} 26Z`, paint("bulb"), {stroke: "#5c1512", "stroke-width": 2});
+    rect(g, x - 14, 22, 28, 10, 4, "#9f2f28", {stroke: "#5c1512", "stroke-width": 1.5});
+    path(g, `M${x - 9} 32V62L${x - 3} 82H${x + 3}L${x + 9} 62V32Z`, "#eaf4fa", {stroke: "#51697c", "stroke-width": 2.5});
+    path(g, `M${x - 7} 42V61L${x - 2} 79H${x + 2}L${x + 7} 61V42Z`, REAGENT_HEX[test], result);
+    line(g, `M${x - 4} 38V60`, "#ffffff", 2, {opacity: .7, ...detail});
+    if (falling) for (const n of [1, 2, 3]) path(pic, `M${x} 84q8 11 0 17q-8-6 0-17`, REAGENT_HEX[test], {class: "zsa-bm-drop zsa-bm-drop--" + n});
+  }
+  function drawRack(box, test) {
+    const bath = test === "sugar", pic = room(box, benchTitle(test), 340);
+    // A light box behind the tubes, so every color is judged against white.
+    rect(pic, 22, 58, 556, 296, 14, "#0b1626", {opacity: .5, ...detail});
+    rect(pic, 26, 54, 548, 292, 12, paint("light"), {stroke: "#8ea3b3", "stroke-width": 3});
+    const liquid = x => `M${x - 25} 204V292a25 25 0 0 0 50 0V204Z`;
+    if (bath) {
+      // A hot plate under a glass tank of water.
+      rect(pic, 6, 350, 588, 44, 9, paint("dark"), {stroke: "#5b6c7b", "stroke-width": 2});
+      rect(pic, 40, 343, 520, 9, 4, "#ff7a3c", detail);
+      oval(pic, 552, 373, 11, 11, paint("steel"), {stroke: "#0f1821", "stroke-width": 2, ...detail});
+      oval(pic, 40, 373, 5, 5, "#ff8a4c", detail);
+      svg("text", {x: 300, y: 382, "text-anchor": "middle", class: "zsa-bm-svglabel", "aria-hidden": "true"}, pic, t("Hot-water bath"));
+      path(pic, "M16 176V328q0 14 14 14H570q14 0 14-14V176Z", paint("water"), {stroke: "#4f7f9f", "stroke-width": 4});
+      line(pic, "M18 180Q90 174 160 180T302 180T444 180T582 180", "#ffffff", 3, {opacity: .8, ...detail});
+      for (const [x, y, r] of [[52, 300, 5], [62, 256, 3.5], [138, 312, 4], [146, 236, 3], [246, 304, 5], [354, 290, 3.5], [362, 244, 4.5], [462, 314, 5], [454, 262, 3], [556, 296, 4]])
+        oval(pic, x, y, r, r, "none", {stroke: "#ffffff", "stroke-width": 1.8, opacity: .85, ...detail});
+      for (const x of [138, 246, 354, 462]) line(pic, `M${x} 120c-9-10 9-18 0-28s7-16 0-26`, "#9fb4c3", 5, {opacity: .6, ...detail});
+    } else {
+      for (const x of [30, 552]) rect(pic, x, 116, 18, 252, 4, paint("steel"), {stroke: "#51626f", "stroke-width": 2});
+    }
     ROWS(test).forEach((sample, i) => {
-      const x = 100 + i * 100, r = rowState(test, i);
-      const fill = r ? r.hex : "#e3ebf3";
-      svg("path", {d: `M${x - 16} 40V170a16 16 0 0 0 32 0V40`, fill: "#ffffff", stroke: "#475569", "stroke-width": 3}, pic);
-      svg("path", {d: `M${x - 13} 110V170a13 13 0 0 0 26 0V110Z`, fill}, pic);
-      svg("rect", {x: x - 8, y: 116, width: 5, height: 48, rx: 2.5, fill: "white", opacity: 0.45}, pic);
-      svg("circle", {cx: x, cy: 22, r: 15, fill: i === nextRow(test) ? "#0d6466" : "#ffffff", stroke: "#0d6466", "stroke-width": 2}, pic);
-      svg("text", {x, y: 28, "text-anchor": "middle", class: "zsa-bm-svgnum", fill: i === nextRow(test) ? "#ffffff" : "#0d6466", "aria-hidden": "true"}, pic, String(i + 1));
+      const x = 84 + i * 108, r = rowState(test, i), g = group(pic, {class: "zsa-bm-tube"});
+      path(g, `M${x - 28} 90V292a28 28 0 0 0 56 0V90`, "#ffffff", {"fill-opacity": .4, stroke: "#54697a", "stroke-width": 3.5});
+      path(g, liquid(x), r ? r.hex : "#dfeaf1", {stroke: r ? null : "#a9bcc9", "stroke-width": 1.5, ...result});
+      // The drops land in a clear sample, then the color of the result comes up.
+      if (fresh === i) path(g, liquid(x), "#dfeaf1", {class: "zsa-bm-clear"});
+      path(g, liquid(x), paint("round"), detail);
+      oval(g, x, 204, 25, 5.5, "#ffffff", {opacity: .45, ...detail});
+      line(g, `M${x - 17} 104V288`, "#ffffff", 6, {opacity: .75, ...detail});
+      rect(g, x - 33, 84, 66, 10, 5, "#f8fbfd", {stroke: "#54697a", "stroke-width": 3});
     });
+    // The rack's front bar holds the tubes and their row numbers.
+    rect(pic, 14, 124, 572, 40, 7, paint("steel"), {stroke: "#51626f", "stroke-width": 2.5});
+    line(pic, "M22 130H578", "#ffffff", 2.5, {opacity: .85, ...detail});
+    if (!bath) {
+      rect(pic, 14, 326, 572, 26, 7, paint("steel"), {stroke: "#51626f", "stroke-width": 2.5});
+      rect(pic, 4, 362, 592, 14, 6, paint("dark"), detail);
+    }
+    ROWS(test).forEach((sample, i) => tag(pic, 84 + i * 108, 144, i, i === nowRow(test)));
+    dropper(pic, 84 + nowRow(test) * 108, test, fresh >= 0);
   }
   function drawPaper(box) {
-    const pic = svg("svg", {viewBox: "0 0 600 230", class: "zsa-bm-scene", role: "img", "aria-labelledby": "zsa-bm-scene-title"}, box);
-    svg("title", {id: "zsa-bm-scene-title"}, pic, benchTitle("fat"));
-    svg("rect", {x: 0, y: 0, width: 600, height: 230, fill: "#fff8e6"}, pic);
-    // A lamp behind the paper.
-    svg("circle", {cx: 300, cy: 115, r: 160, fill: "#fff2b3", opacity: 0.7}, pic);
-    svg("rect", {x: 40, y: 50, width: 520, height: 150, rx: 6, fill: "#c8a46e", stroke: "#8a6a4a", "stroke-width": 3}, pic);
+    const pic = room(box, benchTitle("fat"), 372);
+    // A dim, warm wall and a lamp behind the paper.
+    rect(pic, -1500, -300, 3600, 672, 0, paint("warm"), detail);
+    oval(pic, 300, 190, 460, 330, paint("lamp"), detail);
+    line(pic, "M-1500 34H2100", "#93a5b2", 5);
+    for (const x of [120, 480]) rect(pic, x - 11, 22, 22, 52, 5, paint("bulb"), {stroke: "#5c1512", "stroke-width": 2});
+    path(pic, "M22 58H578V346L560 352L532 346L498 353L460 347L420 353L372 347L330 353L284 347L240 353L196 347L150 353L108 347L64 353L22 347Z", paint("kraft"), {stroke: "#7c5c32", "stroke-width": 3});
+    line(pic, "M40 86H560M34 288H520M80 318H566M52 116H300M330 104H570", "#8d6b3d", 1.5, {opacity: .22, ...detail});
+    for (const x of [120, 480]) rect(pic, x - 11, 34, 22, 40, 5, paint("bulb"), {stroke: "#5c1512", "stroke-width": 2, ...detail});
     ROWS("fat").forEach((sample, i) => {
-      const x = 100 + i * 100, r = rowState("fat", i);
-      if (r && r.positive) svg("ellipse", {cx: x, cy: 125, rx: 30, ry: 26, fill: r.hex, stroke: "#b48a4e", "stroke-width": 1.5}, pic);
-      else if (!r) svg("ellipse", {cx: x, cy: 125, rx: 26, ry: 22, fill: "none", stroke: "#6b5135", "stroke-width": 2, "stroke-dasharray": "5 5"}, pic);
-      svg("circle", {cx: x, cy: 22, r: 15, fill: i === nextRow("fat") ? "#0d6466" : "#ffffff", stroke: "#0d6466", "stroke-width": 2}, pic);
-      svg("text", {x, y: 28, "text-anchor": "middle", class: "zsa-bm-svgnum", fill: i === nextRow("fat") ? "#ffffff" : "#0d6466", "aria-hidden": "true"}, pic, String(i + 1));
+      const x = 84 + i * 108, r = rowState("fat", i);
+      oval(pic, x, 180, 47, 54, "none", {stroke: "#4f3a1c", "stroke-width": 2.5, "stroke-dasharray": r ? null : "7 7"});
+      if (r && r.positive) {
+        path(pic, `M${x - 40} 178Q${x - 40} 136 ${x - 4} 134Q${x + 42} 134 ${x + 40} 182Q${x + 38} 228 ${x} 227Q${x - 40} 226 ${x - 40} 178Z`, paint("clear"), {stroke: "#b48a4e", "stroke-width": 2, class: "zsa-bm-result"});
+      }
+      // Every drop starts wet and dark. Then it dries: only fat leaves a spot.
+      if (fresh === i) oval(pic, x, 180, 38, 44, paint("wet"), {class: "zsa-bm-clear"});
+      tag(pic, x, 276, i, i === nowRow("fat"));
     });
   }
   function plateTitle() {
@@ -289,52 +381,64 @@
     });
     return parts.join(" ");
   }
+  // The food samples: a white plate of wells for the three liquid tests, and a strip of brown paper for the fat test.
   function drawPlate(box) {
-    const pic = svg("svg", {viewBox: "0 0 600 250", class: "zsa-bm-scene", role: "img", "aria-labelledby": "zsa-bm-scene-title"}, box);
-    svg("title", {id: "zsa-bm-scene-title"}, pic, plateTitle());
-    svg("rect", {x: 0, y: 0, width: 600, height: 250, fill: "#f4f7fa"}, pic);
-    svg("rect", {x: 150, y: 28, width: 430, height: 214, rx: 16, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 3}, pic);
-    model.TESTS.forEach((test, j) => svg("text", {x: 210 + j * 106, y: 20, "text-anchor": "middle", class: "zsa-bm-svgsmall", "aria-hidden": "true"}, pic, t(TEST_SHORT[test])));
+    const pic = room(box, plateTitle(), 300), at = j => 212 + j * 107;
+    rect(pic, 148, 48, 340, 346, 22, "#0b1626", {opacity: .45, ...detail});
+    rect(pic, 152, 42, 334, 344, 20, paint("china"), {stroke: "#8fa3b2", "stroke-width": 3});
+    path(pic, "M496 44H590V384L570 390L548 384L524 390L496 384Z", paint("kraft"), {stroke: "#7c5c32", "stroke-width": 3});
+    model.TESTS.forEach((test, j) => svg("text", {x: j === 3 ? 543 : at(j) - 2, y: 29, "text-anchor": "middle", class: "zsa-bm-svglabel", "aria-hidden": "true"}, pic, t(TEST_SHORT[test])));
     model.foodRows(run).forEach((food, i) => {
-      const y = 62 + i * 52;
-      svg("text", {x: 140, y: y + 6, "text-anchor": "end", class: "zsa-bm-svgsmall", "aria-hidden": "true"}, pic, i === 0 ? sampleName(food) : t("Food {x}", {x: model.MYSTERY[i - 1].toUpperCase()}));
+      const y = 88 + i * 84, now = i === nowRow("food");
+      if (now) rect(pic, 3, y - 24, 140, 48, 10, "#96fdd7", {class: "zsa-bm-solid"});
+      svg("text", {x: 73, y: y + 9, "text-anchor": "middle", class: "zsa-bm-svglabel" + (now ? " zsa-bm-svgnum--now" : ""), "aria-hidden": "true"}, pic, i === 0 ? sampleName(food) : t("Food {x}", {x: model.MYSTERY[i - 1].toUpperCase()}));
       model.TESTS.forEach((test, j) => {
-        const x = 210 + j * 106, r = i < done.food ? model.result(food, test) : null;
-        svg("circle", {cx: x, cy: y, r: 20, fill: r ? (test === "fat" ? (r.positive ? r.hex : "#c8a46e") : r.hex) : "#e3ebf3", stroke: "#64748b", "stroke-width": 2}, pic);
+        const r = i < done.food ? model.result(food, test) : null;
+        if (test === "fat") {
+          oval(pic, 543, y, 33, 31, "none", {stroke: "#4f3a1c", "stroke-width": 2.5, "stroke-dasharray": r ? null : "7 7"});
+          if (r && r.positive) oval(pic, 543, y, 26, 25, paint("clear"), {stroke: "#b48a4e", "stroke-width": 2, ...result});
+          if (fresh === i) oval(pic, 543, y, 27, 26, paint("wet"), {class: "zsa-bm-clear"});
+          return;
+        }
+        const x = at(j);
+        oval(pic, x, y, 36, 33, paint("well"), {stroke: "#9fb1be", "stroke-width": 2.5});
+        oval(pic, x, y + 1.5, 28.5, 25.5, r ? r.hex : "#e3ebf0", {stroke: "#7d8f9d", "stroke-width": 1.5, ...result});
+        if (fresh === i) oval(pic, x, y + 1.5, 28.5, 25.5, "#e3ebf0", {class: "zsa-bm-clear"});
+        oval(pic, x - 9, y - 9, 10, 4.5, "#ffffff", {opacity: r ? .5 : .9, transform: `rotate(-24 ${x - 9} ${y - 9})`, ...detail});
       });
     });
   }
-  // The next row to run in a part (0 to 4), or 5 when every row is done.
-  const nextRow = test => done[test];
-  // On phones keep one copy of the apparatus, next to the current
-  // trial or its result. The full results table follows the task card.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  let sceneBox;
+  // On phones keep one copy of the apparatus in the task card, above the last result and the next trial. The full
+  // results table follows the task card. On wider screens the drawing stays beside the card.
+  const phone = matchMedia("screen and (max-width:600px)");
+  let sceneBox, fresh = -1;
   function placeScene() {
-    const task = $("task"), bench = $("bench");
-    if (phone.matches !== (task.nextElementSibling === bench)) {
+    // The task card and the key terms share a column, so they move together.
+    const task = $("task"), side = task.parentElement, bench = $("bench");
+    if (phone.matches !== (side.nextElementSibling === bench)) {
       if (bench.contains(document.activeElement)) {
-        if (phone.matches) bench.before(task); else bench.after(task);
-      } else if (phone.matches) task.after(bench); else task.before(bench);
+        if (phone.matches) bench.before(side); else bench.after(side);
+      } else if (phone.matches) side.after(bench); else side.before(bench);
     }
+    const result = task.querySelector(".zsa-bm-observe") || task.querySelector(".zsa-bm-example-box");
     if (!phone.matches) {
-      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
-      return;
+      if (sceneBox.parentNode !== bench) bench.prepend(sceneBox);
+      return result;
     }
     const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
-    const result = task.querySelector(".zsa-bm-observe") || task.querySelector(".zsa-bm-example-box");
-    const anchor = action ? action.parentElement : result;
-    if (anchor) anchor.before(sceneBox);
+    const anchor = result || task.querySelector(".zsa-bm-intro");
+    anchor.before(sceneBox);
+    // When the last result and the next button do not fit on the screen with the drawing, the drawing goes to the button.
+    if (result && action && action.getBoundingClientRect().bottom - sceneBox.getBoundingClientRect().top > innerHeight - 16) action.parentElement.before(sceneBox);
     return result;
   }
   function showTrial() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (!["example", "run"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-bm-example-box, .zsa-bm-observe")) return;
-    const scene = sceneBox.getBoundingClientRect();
-    const top = scene.top - 8;
-    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    const scene = sceneBox.getBoundingClientRect(), box = active.getBoundingClientRect();
+    const top = Math.min(scene.top, box.top) - 8, bottom = Math.max(scene.bottom, box.bottom) + 8;
     if (bottom - top > innerHeight) {
       active.scrollIntoView({block: "nearest", behavior: "instant"});
       return;
@@ -355,8 +459,9 @@
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
-    el("h2", {class: "zsa-bm-benchtitle"}, bench, t("Lab bench"));
     const box = el("div", {class: "zsa-bm-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-bm-benchtitle"}, box, t("Lab bench") + " ");
+    el("span", {}, title, t(PARTS[part]));
     sceneBox = box;
     if (part === 5) { drawPlate(box); foodTable(bench); }
     else {
@@ -364,6 +469,7 @@
       if (test === "fat") drawPaper(box); else drawRack(box, test);
       testTable(bench, test);
     }
+    fresh = -1;
     if (keep) focusKey(keep);
   }
   function predCell(row, list, i, words) {
@@ -483,21 +589,29 @@
   function stepTest(task, test) {
     const rows = model.ROWS[test], next = done[test];
     el("p", {class: "zsa-bm-reagent"}, task, t("Reagent: {reagent}", {reagent: t(REAGENTS[test])}));
-    el("p", {}, task, t(HOW[test]));
-    el("p", {class: "zsa-bm-variable"}, task, t("Only the sample changes. Everything else stays the same."));
-    el("p", {class: "zsa-bm-safety"}, task, t(SAFETY[test]));
     badges(task, rows.length, next);
+    // The trial comes first, next to the drawing. How the test is done follows it. The safety note stands right above the
+    // first trial's button, and after that it stays with the method.
+    const safety = () => el("p", {class: "zsa-bm-safety"}, task, t(SAFETY[test]));
+    const method = () => {
+      if (next > 1) exampleBox(task, exampleText(test));
+      el("p", {class: "zsa-bm-how"}, task, t(HOW[test]));
+      el("p", {class: "zsa-bm-variable"}, task, t("Only the sample changes. Everything else stays the same."));
+      if (next) safety();
+    };
     if (next === 0) {
-      el("p", {}, task, t("Start with the worked example. Row 1 is water, the negative control."));
+      el("p", {class: "zsa-bm-intro"}, task, t("Start with the worked example. Row 1 is water, the negative control."));
+      safety();
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-bm-example", "data-zsa-key": "example"}, el("div", {class: "zsa-bm-row"}, task), () => {
-        done[test] = 1;
+        done[test] = 1; fresh = 0;
         drawAll("predict:up");
         announce(exampleText(test));
       });
+      method();
       return;
     }
-    exampleBox(task, exampleText(test));
     if (next > 1) lastResult(task, test, next - 1);
+    else exampleBox(task, exampleText(test));
     if (next < rows.length) {
       const sample = rows[next];
       el("h3", {class: "zsa-bm-rowtitle"}, task, t("Row {n}: {sample}", {n: next + 1, sample: sampleName(sample)}));
@@ -506,11 +620,13 @@
           {prev: next, before: sampleName(rows[next - 1]), n: next + 1, nutrient: t(NUTRIENTS[test])}),
         words: PREDICT, value: preds[test][next], runLabel: t("Run the test"),
         onPick: dir => { preds[test][next] = dir; drawAll("run"); announce(t("Prediction: {word}. Run is unlocked.", {word: t(PREDICT[dir])})); },
-        onRun: () => { done[test] = next + 1; drawAll(done[test] < rows.length ? "predict:up" : "next"); announce(rowText(test, next)); }
+        onRun: () => { done[test] = next + 1; fresh = next; drawAll(done[test] < rows.length ? "predict:up" : "next"); announce(rowText(test, next)); }
       });
+      method();
       return;
     }
     nextPart(task, part < 4 ? part + 1 : 5, t(DONE_TEXT[test]));
+    method();
   }
   const DONE_TEXT = {
     sugar: w("All five tubes are tested. Benedict's solution finds simple sugar like glucose. The more glucose, the further the color goes from blue toward brick red. Starch did not change it."),
@@ -558,19 +674,25 @@
   }
   function stepFoods(task) {
     const next = done.food, rows = model.foodRows(run);
-    el("p", {}, task, t("Run all four tests on each food. Row 1 is milk, a worked example. Then test three mystery foods and find out which nutrients each one has."));
-    el("p", {class: "zsa-bm-variable"}, task, t("Every food gets the same four tests, done the same way as in parts 1 to 4."));
+    const about = () => t("Run all four tests on each food. Row 1 is milk, a worked example. Then test three mystery foods and find out which nutrients each one has.");
+    const method = () => {
+      if (next > 1) exampleBox(task, foodsExampleText());
+      if (next) el("p", {}, task, about());
+      el("p", {class: "zsa-bm-variable"}, task, t("Every food gets the same four tests, done the same way as in parts 1 to 4."));
+    };
     badges(task, rows.length, next);
     if (next === 0) {
+      el("p", {class: "zsa-bm-intro"}, task, about());
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-bm-example", "data-zsa-key": "example"}, el("div", {class: "zsa-bm-row"}, task), () => {
-        done.food = 1;
+        done.food = 1; fresh = 0;
         drawAll("predict:up");
         announce(foodsExampleText());
       });
+      method();
       return;
     }
-    exampleBox(task, foodsExampleText());
-    if (next > 1) {
+    if (next === 1) exampleBox(task, foodsExampleText());
+    else {
       const matched = preds.food[next - 1] === model.foodDirection(run, next - 1);
       const box = el("div", {class: "zsa-bm-observe" + (matched ? "" : " zsa-bm-observe--surprise")}, task);
       el("p", {class: "zsa-bm-observetitle"}, box, t("Last result"));
@@ -582,11 +704,13 @@
         legend: t("Predict: compared with Row {prev} ({before}), will Row {n} have more positive tests, the same number, or fewer?", {prev: next, before: foodLabel(next - 1), n: next + 1}),
         words: PREDICT_FOOD, value: preds.food[next], runLabel: t("Run all four tests"),
         onPick: dir => { preds.food[next] = dir; drawAll("run"); announce(t("Prediction: {word}. Run is unlocked.", {word: t(PREDICT_FOOD[dir])})); },
-        onRun: () => { done.food = next + 1; drawAll(done.food < rows.length ? "predict:up" : "food:a"); announce(foodRowText(next)); }
+        onRun: () => { done.food = next + 1; fresh = next; drawAll(done.food < rows.length ? "predict:up" : "food:a"); announce(foodRowText(next)); }
       });
+      method();
       return;
     }
     identify(task);
+    method();
   }
   // The choices in a fixed order for this run, so the right answer is not always in the same place.
   function order(list, salt) {
