@@ -62,7 +62,7 @@ body:has(.zsa-mp) {background:#f2f4fc;}
 .zsa-mp-controlhead label {font-size:15px; font-weight:650; color:#dfe4ff;}
 .zsa-mp-value {font-size:20px; font-weight:800; color:var(--mp-gold); font-variant-numeric:tabular-nums;}
 .zsa-mp-controlrow {display:flex; align-items:center; gap:6px;}
-.zsa-mp-control--wide .zsa-mp-value {flex:1 1 0; min-width:0; text-align:center; font-size:19px; line-height:1.15;}
+.zsa-mp-control--wide .zsa-mp-value {flex:1 1 0; min-width:0; text-align:center; font-size:17px; line-height:1.15;}
 .zsa-mp-control--wide .zsa-mp-controlhead {padding-bottom:4px;}
 .zsa-mp-controlrow input[type="range"] {flex:1 1 0; min-width:0; width:100%; height:46px; margin:0; background:transparent; accent-color:#fb923c; cursor:pointer; -webkit-appearance:none; appearance:none; touch-action:pan-y;}
 .zsa-mp-controlrow input::-webkit-slider-runnable-track {height:10px; border-radius:99px; background:#5964b8; border:1px solid #9aa5ee;}
