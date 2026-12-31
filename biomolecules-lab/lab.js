@@ -436,9 +436,8 @@
     const active = document.activeElement;
     if (!["example", "run"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-bm-example-box, .zsa-bm-observe")) return;
-    const scene = sceneBox.getBoundingClientRect();
-    const top = scene.top - 8;
-    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    const scene = sceneBox.getBoundingClientRect(), box = active.getBoundingClientRect();
+    const top = Math.min(scene.top, box.top) - 8, bottom = Math.max(scene.bottom, box.bottom) + 8;
     if (bottom - top > innerHeight) {
       active.scrollIntoView({block: "nearest", behavior: "instant"});
       return;
