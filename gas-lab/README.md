@@ -1,5 +1,7 @@
 # Gas Laws and KMT Lab
-Version: 1.2.7
+Version: 1.3.0
+
+Version 1.3.0 redraws the container as a large glass cylinder with a steel piston, a lid and a base plate, in a dark station that also holds the pressure gauge's display and the run buttons. The base plate's color follows the temperature, a held pressure puts a weight on the piston, and a held volume pins the piston. The model, numbers, graphs, investigations and lab check are unchanged.
 
 Version 1.2.7: the drag-onto-the-equipment code is one shared file, shared/zsa-dragdrop.js, instead of a copy in this lab. A second finger cannot steer or end a drag, and when most of the equipment is off screen it scrolls into view as soon as the drag starts.
 
