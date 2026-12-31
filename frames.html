@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Preview frames</title>
+<style>body{margin:8px;font:13px sans-serif;background:#888}#f{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}iframe{border:1px solid #000;background:#fff;display:block}pre{background:#fff;white-space:pre-wrap;font-size:12px;margin:4px 0}.b{overflow:hidden}</style>
+<div id="f"></div><pre id="log">working</pre>
+<script>
+// ?base=SHA&lab=folder&q=seed=1234&sizes=360x640,844x390&langs=en,es&steps=key|key|wait:800&zoom=1&hc=1&scroll=1&tall=1
+const P=new URLSearchParams(location.search),log=[];const out=t=>{log.push(t);document.getElementById("log").textContent=log.join("\n")};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const zoom=Number(P.get("zoom")||1);
+async function one(size,lang){
+  const [w,h]=size.split("x").map(Number);const box=document.createElement("div");box.className="b";box.style.width=w*zoom+"px";
+  const f=document.createElement("iframe");f.width=w;f.height=h;f.style.transform="scale("+zoom+")";f.style.transformOrigin="0 0";box.style.height=h*zoom+"px";box.append(f);document.getElementById("f").append(box);
+  const url="/zornscience/zornscience-activities/"+P.get("base")+"/"+P.get("lab")+"/index.html?"+(P.get("q")||"")+"&lang="+lang;
+  await new Promise(r=>{f.onload=r;f.src=url});await sleep(500);
+  const d=f.contentDocument,win=f.contentWindow;win.addEventListener("error",e=>out(size+lang+" ERROR "+e.message));
+  if(P.get("hc")){for(const s of d.styleSheets){let rules;try{rules=s.cssRules}catch(e){continue}for(let i=0;i<rules.length;i++){const r=rules[i];if(r.media&&/forced-colors:\s*active/.test(r.conditionText||r.media.mediaText)){const t=[...r.cssRules].map(x=>x.cssText).join("\n").replace(/\bCanvasText\b/g,"#fff").replace(/\bCanvas\b/g,"#000").replace(/\bHighlight\b/g,"#0ff");s.insertRule("@media all{"+t+"}",rules.length);}}}}
+  for(const st of (P.get("steps")||"").split("|").filter(Boolean)){
+    if(/^wait:/.test(st)){await sleep(Number(st.slice(5)));continue}
+    let sel=st.startsWith("css:")?st.slice(4):'[data-zsa-key="'+st+'"]',n=null;
+    for(let i=0;i<40;i++){n=d.querySelector(sel);if(n&&!n.disabled&&n.getAttribute("aria-disabled")!=="true")break;await sleep(150)}
+    if(!n){out(size+lang+" no "+st);break}n.focus({preventScroll:false});n.click();await sleep(120);
+  }
+  await sleep(Number(P.get("settle")||700));
+  if(P.get("top")){const n=d.querySelector(P.get("top"));if(n)win.scrollTo(0,n.getBoundingClientRect().top+win.scrollY-6)}
+  if(P.get("tall")){const H=d.documentElement.scrollHeight;f.height=H;box.style.height=H*zoom+"px"}
+  const probs=[];if(d.documentElement.scrollWidth>w)probs.push("SIDEWAYS "+d.documentElement.scrollWidth);
+  d.querySelectorAll("svg text").forEach(x=>{const m=x.getScreenCTM();if(!m||!x.getClientRects().length)return;const px=parseFloat(win.getComputedStyle(x).fontSize)*m.a;if(px<11)probs.push("small "+px.toFixed(1)+" "+x.textContent.slice(0,18));const s=x.ownerSVGElement.getBoundingClientRect(),r=x.getBoundingClientRect();if(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)probs.push("clipped "+x.textContent.slice(0,20))});
+  d.querySelectorAll("main button,main summary").forEach(b=>{if(!b.offsetParent)return;const r=b.getBoundingClientRect();if(r.width<44||r.height<44)probs.push("target "+Math.round(r.width)+"x"+Math.round(r.height)+" "+b.textContent.trim().slice(0,20));if(b.scrollWidth>b.clientWidth+1)probs.push("overflow "+b.textContent.trim().slice(0,30))});
+  out(size+" "+lang+": "+(probs.length?probs.join("; "):"ok")+" | page "+d.documentElement.scrollHeight+" focus "+(d.activeElement.getAttribute("data-zsa-key")||d.activeElement.id||d.activeElement.tagName));
+}
+(async()=>{const jobs=[];for(const s of (P.get("sizes")||"360x640").split(","))for(const l of (P.get("langs")||"en,es").split(","))jobs.push(one(s,l));await Promise.all(jobs);out("DONE");})().catch(e=>out("FAIL "+e));
+</script>
