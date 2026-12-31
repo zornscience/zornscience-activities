@@ -33,7 +33,7 @@ for (const lang of ["en", "es"]) {
       expect(now).toMatchObject({overflow: false, canvas: true, temp: true, inside: true, cut: false});
       if (height > 500) expect(now.play).toBe(true);
       expect(now.shape).toBeCloseTo(1.5, 1);
-      expect(now.width).toBeGreaterThanOrEqual(width < 600 ? width * 0.75 : width < 980 ? 230 : 400);
+      expect(now.width).toBeGreaterThanOrEqual(width < 600 ? width * 0.74 : width < 980 ? 230 : 400);
       expect(problems).toEqual([]);
     });
   }

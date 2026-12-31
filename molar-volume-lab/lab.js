@@ -401,7 +401,7 @@
       if (whole) svg("text", {x: cx - half - 10, y: yy + 9, "text-anchor": "end", class: "zsa-mv-closenum"}, inner, String(tenth / 10));
     }
     path(inner, `M${cx - half} ${c.y}V${c.y + c.h}M${cx + half} ${c.y}V${c.y + c.h}`, "none", {stroke: "#54697a", "stroke-width": 4.5});
-    label(g, c.x + c.w / 2, c.y - 12, "zsa-mv-svglabel", t("Close-up of the tube"));
+    label(g, c.x + c.w / 2 - 8, c.y - 12, "zsa-mv-svglabel", t("Close-up of the tube"));
   }
   // The digital barometer on the wall, always on.
   function barometer(pic, x) {
@@ -767,7 +767,7 @@
     kit.dataPanel(done, {prefix: "zsa-mv", t, rows: dataRows(), button});
     const more = el("div", {class: "zsa-mv-row"}, done);
     button(t("Try a new run"), "refresh", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "another"}, more, () => {
-      startNew(phone.matches);
+      startNew(phone.matches || matchMedia("(max-width:979px) and (max-height:500px)").matches);
       if (!phone.matches) $("bench").scrollIntoView({block: "start", behavior: reduced ? "auto" : "smooth"});
     });
   }
