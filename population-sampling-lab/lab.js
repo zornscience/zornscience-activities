@@ -184,7 +184,7 @@
       }
     }
     el("p", t("Striped squares look like good plant habitat, but you cannot see how many plants are there. Click a square to count it. Keyboard: arrow keys and Enter."), field, {class: "zsa-ps-caption"});
-    const notes = el("div", null, field, {class: "zsa-ps-notes"});
+    const notes = el("div", null, work, {class: "zsa-ps-card zsa-ps-notes"});
     table(notes, "Squares you counted", quadHeaders, quadRows(state));
     if (estimateRows().length) table(notes, "Estimates and true values", estimateHeaders, estimateRows());
     function place(index, usedMethod) {
@@ -315,7 +315,7 @@
     pondDrawing(observation, state);
     const compareKeys = wrong ? ["wear-off", "wear-on", "avoid-off", "avoid-on"] : ["small", "large"];
     const sharedMax = Math.max(500, ...compareKeys.flatMap(k => catches[k].records.map(r => r.estimate || 0))) * 1.1;
-    const notes = el("div", null, observation, {class: "zsa-ps-notes"});
+    const notes = el("div", null, work, {class: "zsa-ps-card zsa-ps-notes"});
     el("h3", t(content.series[key]), notes);
     plot(notes, state, sharedMax);
     table(notes, "Catch trials", catchHeaders, catchRows(state));
