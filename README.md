@@ -181,7 +181,7 @@ tools/build-about.js       writes each page's "About this activity" section, wit
 tools/build-home.js        writes each landing page card's EN / ES badge into index.html from shared/zsa-locales.js, and its picture (<folder>/thumb.webp, versioned by its bytes) (Node only; --check only checks)
 tools/build-thumbs.js      takes each activity's picture for the landing page: its first screen at 1280x800 in Chromium, scaled to 480x300 WebP, saved as <folder>/thumb.webp (about 9 KB each); `node tools/build-thumbs.js [folder ...]`, then `node tools/build-home.js`
 tools/seo-pages.js         each page's meta description in English and Mexican Spanish, and whether it is in the sitemap
-tools/build-seo.js         writes the description, canonical and hreflang tags into each page's head, plus sitemap.xml and robots.txt (Node only)
+tools/build-seo.js         writes the description, canonical, hreflang and share (Open Graph, Twitter) tags into each page's head, plus sitemap.xml and robots.txt (Node only)
 tools/build-site.js        builds _site, the folder GitHub Pages publishes: only the site, never answer keys, notes, tests or tools; writes the offline bundle table into the published sw.js (Node only)
 tools/build-offline.js     writes the manifest link and offline script into every page's head (--check only checks), works out the offline bundles, and reports their sizes (--report) (Node only)
 .github/workflows/deploy.yml  publishes _site to GitHub Pages on every push to main, once the tests (test.yml) and a smoke check of the built site (tools/smoke-site.js) pass on that revision
