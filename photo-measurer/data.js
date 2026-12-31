@@ -108,7 +108,7 @@
     "Zoom in": "Acercar",
     "Show the whole photo": "Mostrar toda la foto",
     "Undo": "Deshacer",
-    "Clear marks": "Borrar marcas",
+    "Clear": "Borrar",
     "Strip name": "Nombre de la tira",
     "Use the ruler in the photo": "Usar la regla de la foto",
     "Drag the ends of the yellow line onto the ruler in the photo, then type the length between them.": "Arrastra los extremos de la línea amarilla a la regla de la foto y escribe la longitud entre ellos.",
@@ -177,7 +177,7 @@
     "Spot distance (cm)": "Distancia de la mancha (cm)",
     "Solvent distance (cm)": "Distancia del disolvente (cm)",
     "Solution": "Solución",
-    "On the line?": "¿En la línea?",
+    "Used?": "¿Se usó?",
     "yes": "sí",
     "no": "no",
     "Solutions and color strength": "Soluciones e intensidad del color",
@@ -223,16 +223,16 @@
     "Move until you see no reflections.": "Muévete hasta que no veas reflejos.",
     // How it works
     "How it works, and how far to trust it": "Cómo funciona y cuánto confiar en el resultado",
-    "Rf = distance the spot traveled ÷ distance the solvent traveled. The tool measures both along the line from the start to the solvent front, so a crooked photo is fine. A photo taken at a slant is not: the far end looks shorter. Up to a slant of about 15° the Rf changes by about 0.02 or less.":
-      "Rf = distancia que recorrió la mancha ÷ distancia que recorrió el disolvente. La herramienta mide las dos sobre la línea que va del inicio al frente del disolvente, así que una foto chueca no importa. Una foto tomada con inclinación sí importa: el extremo lejano se ve más corto. Con una inclinación de hasta unos 15°, el Rf cambia alrededor de 0.02 o menos.",
+    "Rf = distance the spot traveled ÷ distance the solvent traveled. The tool measures both along the line from the start to the solvent front, so a crooked photo is fine. A photo taken at a slant is not: the far end looks shorter. At a slant of about 15°, an Rf near the middle changes by about 0.02.":
+      "Rf = distancia que recorrió la mancha ÷ distancia que recorrió el disolvente. La herramienta mide las dos sobre la línea que va del inicio al frente del disolvente, así que una foto chueca no importa. Una foto tomada con inclinación sí importa: el extremo lejano se ve más corto. Con una inclinación de unos 15°, un Rf cercano a la mitad cambia alrededor de 0.02.",
     "The tool compares the light in each circle with the white paper beside it, then with the blank: color strength = −log(solution ÷ blank). It uses the red, green or blue part of the photo, whichever changes most steadily. A line through the known solutions turns the unknown's color strength into a concentration.":
       "La herramienta compara la luz de cada círculo con el papel blanco de al lado y luego con el blanco: intensidad del color = −log(solución ÷ blanco). Usa la parte roja, verde o azul de la foto, la que cambie de manera más constante. Una línea por las soluciones conocidas convierte la intensidad del color de la muestra desconocida en una concentración.",
     "This works like absorbance, but it is not an absorbance reading. A spectrophotometer uses one wavelength. A phone camera mixes many wavelengths and changes the picture to make it look nice.":
       "Funciona como la absorbancia, pero no es una lectura de absorbancia. Un espectrofotómetro usa una sola longitud de onda. La cámara de un celular mezcla muchas longitudes de onda y cambia la imagen para que se vea bonita.",
     "The most common trap is uneven light. The points can still make a perfect line while the answer is 20% off or worse. That is why every circle comes with its own square of white paper.":
       "La trampa más común es la luz dispareja. Los puntos pueden formar una línea perfecta aunque la respuesta tenga un error de 20% o más. Por eso cada círculo tiene su propio cuadro de papel blanco.",
-    "In our computer tests, a good photo gave an answer within about 5% half the time and within about 10% nine times out of ten. We have not tested it on photos of real solutions yet. In one published study that used a similar phone method, 4 of 8 high school groups got within 10%. Use it to estimate, and use a spectrophotometer when the number matters.":
-      "En nuestras pruebas en computadora, una buena foto dio una respuesta con un error de hasta 5%, más o menos, la mitad de las veces, y de hasta 10%, más o menos, nueve de cada diez veces. Todavía no la hemos probado con fotos de soluciones reales. En un estudio publicado que usó un método parecido con celulares, 4 de 8 equipos de preparatoria tuvieron un error de hasta 10%. Úsala para estimar, y usa un espectrofotómetro cuando el número importe.",
+    "In our computer tests, a good photo of a red, purple or blue solution gave an answer within about 5% half the time and within about 10% nine times out of ten. Strong yellow solutions did worse, and many got no answer. We have not tested it on photos of real solutions yet. In one published study that used a similar phone method, 4 of 8 high school groups got within 10%. Use it to estimate, and use a spectrophotometer when the number matters.":
+      "En nuestras pruebas en computadora, una buena foto de una solución roja, morada o azul dio una respuesta con un error de hasta 5%, más o menos, la mitad de las veces, y de hasta 10%, más o menos, nueve de cada diez veces. A las soluciones amarillas concentradas les fue peor, y muchas no obtuvieron respuesta. Todavía no la hemos probado con fotos de soluciones reales. En un estudio publicado que usó un método parecido con celulares, 4 de 8 equipos de preparatoria tuvieron un error de hasta 10%. Úsala para estimar, y usa un espectrofotómetro cuando el número importe.",
     "The sample photos": "Las fotos de ejemplo",
     "The food coloring strips are a real photo from the ZornScience chromatography lab. The marker ink, the copper(II) sulfate and the red drink were made on a computer, with known answers, so you can check yourself.":
       "Las tiras de colorante vegetal son una foto real del laboratorio de cromatografía de ZornScience. La tinta de plumón, el sulfato de cobre(II) y la bebida roja se hicieron en computadora, con respuestas conocidas, para que puedas comprobar tus resultados."

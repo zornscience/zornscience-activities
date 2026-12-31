@@ -191,6 +191,11 @@ body:has(.zsa-pm) {background:#f2f5f9;}
   .zsa-pm .zsa-pm-say {flex-basis:100%; min-height:2.6em; font-size:17px;}
   .zsa-pm-table th, .zsa-pm-table td {padding:5px 7px;}
   .zsa-pm-table {font-size:15px;}
+  .zsa-pm-table .zsa-pm-concinput {width:4.6em; padding:6px 8px;}
+  .zsa-pm-card {padding:12px 12px 14px;}
+  .zsa-pm-bar {gap:6px; flex-wrap:nowrap;}
+  .zsa-pm-bar > .zsa-btn {padding:8px 13px;}
+  .zsa-pm-bar > .zsa-btn .zsa-pm-icon {display:none;}
   .zsa-pm-tip {padding:10px 12px;}
 }
 @media (forced-colors:active) {

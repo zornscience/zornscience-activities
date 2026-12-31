@@ -20,8 +20,8 @@ It is an estimate, and the page says so. The method is color strength = −log�
 Simulated photos through model cameras (`tests/unit/photo-measurer.test.js` repeats a smaller set) showed three things that shaped the tool:
 
 1. With a good photo, answers for a red dye, permanganate and copper(II) were within about 5% half the time and within about 10% nine times out of ten.
-2. Uneven light is the trap. With light that changes 15% across the photo and no correction, answers were off by about 20% to 40% while R² stayed near 0.998. R² cannot warn about it, so a square of white paper is read beside every circle, always. With the squares the error went back to a few percent.
-3. A strong, pure dye can push one color channel to black. Those readings are left out, and below R² = 0.95 no answer is given.
+2. Uneven light is the trap. With light that changes 15% across the photo and no correction, the typical answer was off by about 15% to 30%, and some by much more, while R² stayed above 0.99. R² cannot warn about it, so a square of white paper is read beside every circle, always. With the squares the error went back to a few percent.
+3. A strong, pure dye can push one color channel to black. Those readings are left out, and below R² = 0.95 no answer is given. A strong yellow dye got no answer in almost half of the trials, and a typical error of about 10% in the rest.
 
 It has not been tested on photos of real solutions with known concentrations. That is the first thing to do before relying on it in a graded lab.
 

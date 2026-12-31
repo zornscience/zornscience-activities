@@ -192,7 +192,7 @@
     if (!w || !D) return;
     var shape = D.ready ? D.height / D.width : 0.75;
     var most = phone.matches ? Math.max(260, Math.min(window.innerHeight * 0.56, 640)) : Math.max(360, Math.min(window.innerHeight - 300, 680));
-    var h = Math.round(Math.max(phone.matches ? 250 : 300, Math.min(most, w * shape)));
+    var h = Math.round(Math.max(phone.matches ? 190 : 300, Math.min(most, w * shape)));
     viewEl.style.setProperty("height", h + "px");
     box = {w: w, h: viewEl.clientHeight};
     if (!D.ready) return;
@@ -697,7 +697,7 @@
       var z = node("div", "zsa-pm-zoom");
       z.append(button("zsa-pm-tool", "minus", tr("Zoom out"), function () { zoom(1 / 1.5); }, true), button("zsa-pm-tool", "fit", tr("Show the whole photo"), function () { fitted = true; layout(); paint(); bar(); }, true),
         button("zsa-pm-tool", "plus", tr("Zoom in"), function () { zoom(1.5); }, true));
-      el.append(button("zsa-pm-tool", "undo", tr("Undo"), undo), button("zsa-pm-tool", "trash", tr("Clear marks"), clearAll), z);
+      el.append(button("zsa-pm-tool", "undo", tr("Undo"), undo), button("zsa-pm-tool", "trash", tr("Clear"), clearAll), z);
     }
   }
   function inspector() {
@@ -875,6 +875,8 @@
       return {id: s.id, kind: s.kind, conc: s.conc, spot: s.spot, paper: s.paper};
     });
   }
+  // Only a perfect fit reads 1.000.
+  function r2Text(v) { return v < 1 && v >= 0.9995 ? M.fmt(Math.min(v, 0.9999), 4) : M.fmt(v, 3); }
   function byId(id) { return D.solutions.filter(function (s) { return s.id === id; })[0]; }
   function concText(v, top) { return M.fmt(v, M.digitsFor(top)); }
   function colorSide(el) {
@@ -938,7 +940,7 @@
         fig.appendChild(svg("circle", {cx: X(p.conc), cy: Y(p.strength), r: 6, fill: p.used ? M.css(s.spot.rgb) : "none", "class": p.used ? "zsa-pm-cdot" : "zsa-pm-cdot zsa-pm-cdot--out"}));
       }
     });
-    var words = c.fit ? tr("Calibration line: color strength rises {m} for each {unit}, R² = {r2}.", {m: M.fmt(c.fit.m, c.fit.m < 0.1 ? 4 : 2), unit: D.unit, r2: M.fmt(c.fit.r2, 3)}) : tr("Calibration line, not enough points yet.");
+    var words = c.fit ? tr("Calibration line: color strength rises {m} for each {unit}, R² = {r2}.", {m: M.fmt(c.fit.m, c.fit.m < 0.1 ? 4 : 2), unit: D.unit, r2: r2Text(c.fit.r2)}) : tr("Calibration line, not enough points yet.");
     fig.setAttribute("aria-label", words + " " + tr("The numbers are in the table below."));
     return fig;
   }
@@ -962,7 +964,7 @@
     if (!glare && !edge) item(true, tr("No glare in the circles."));
     if (dark) item(false, tr("Too dark for the camera, so left out: {list}", {list: dark}));
     if (c.fit && c.fit.n >= 3) {
-      var r2 = {r2: M.fmt(c.fit.r2, 3)};
+      var r2 = {r2: r2Text(c.fit.r2)};
       if (c.quality === "good") item(true, tr("The known solutions make a straight line (R² = {r2}).", r2));
       else item(false, c.quality === "fair" ? tr("The line is a bit bent (R² = {r2}). Check the weakest and strongest solutions.", r2) : tr("The known solutions don't make a straight line (R² = {r2}).", r2));
       if (c.fit.n < 5) item(false, tr("Only {n} points on the line. Add more known solutions.", {n: c.fit.n}));
@@ -1007,10 +1009,10 @@
   }
   function colorTable(c) {
     var rows = D.solutions.map(function (s) { var p = c.points.filter(function (q) { return q.id === s.id; })[0]; return {s: s, p: p}; });
-    return {head: [tr("Solution"), tr("Concentration ({unit})", {unit: D.unit}), tr("Color strength"), tr("On the line?")], rows: rows, text: rows.map(function (r) {
+    return {head: [tr("Solution"), tr("Concentration ({unit})", {unit: D.unit}), tr("Color strength"), tr("Used?")], rows: rows, text: rows.map(function (r) {
       var u = c.unknowns.filter(function (q) { return q.id === r.s.id; })[0];
       var conc = r.s.kind === "blank" ? "0" : r.s.kind === "known" ? r.s.text : c.state === "ready" && !u.dark ? M.plain(u.conc, M.digitsFor(c.max)) : "";
-      return [r.s.kind === "blank" ? tr("Blank") : r.s.kind === "unknown" ? unknownName(r.s) : tr("Known"), conc, r.p ? M.plain(r.p.strength, 3) : "", r.s.kind === "unknown" ? "" : r.p && r.p.used ? tr("yes") : tr("no")];
+      return [r.s.kind === "blank" ? tr("Blank") : r.s.kind === "unknown" ? unknownName(r.s) : tr("Known"), conc, r.p ? M.plain(r.p.strength, 3) : "", r.s.kind === "unknown" || !c.fit ? "" : r.p && r.p.used ? tr("yes") : tr("no")];
     })};
   }
   var lastTable = null;
@@ -1199,6 +1201,8 @@
     resized = window.requestAnimationFrame(function () { layout(); paint(); if (narrow.matches !== wasNarrow) { wasNarrow = narrow.matches; results(); } });
   }
   window.addEventListener("resize", onResize);
+  // The stage can also change width with no window resize, for example when the page grows and a scroll bar appears.
+  if (window.ResizeObserver) new ResizeObserver(function () { if (viewEl.clientWidth !== box.w) onResize(); }).observe(viewEl);
 
   // ---------- Back link, language guard and the first photo ----------
   var from = M.safeFrom(new URLSearchParams(location.search).get("from"));
