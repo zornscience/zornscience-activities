@@ -1,6 +1,8 @@
 # AP Chemistry Unit 1 Practice
 
-Version: 1.2.2
+Version: 1.2.3
+
+Version 1.2.3: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
 Version 1.2.2: the Reference panel now lists hydrogen as 1.008, the AP periodic table value the worked solutions use (it still said 1.01). No question or answer changes.
 

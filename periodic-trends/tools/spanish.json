@@ -50,7 +50,7 @@
   "ui": {
     "props": {
       "radius": {"label": "radio atómico", "Label": "Radio atómico", "the": "el radio atómico", "aHigher": "un mayor radio atómico", "unit": " pm", "higher": "mayor", "question": "¿Cuál tiene el mayor radio atómico?",
-        "why": {"period": "A lo largo de un periodo, el radio atómico disminuye: cada elemento agrega un protón al mismo nivel de energía, así que una mayor carga nuclear efectiva acerca más los electrones al núcleo.",
+        "why": {"period": "A lo largo de un periodo, el radio atómico disminuye: cada elemento tiene un protón más en su núcleo y los electrones externos se quedan en el mismo nivel de energía, así que una mayor carga nuclear efectiva acerca más los electrones al núcleo.",
           "group": "Al bajar en un grupo, el radio atómico aumenta: cada periodo agrega un nivel de energía, así que los electrones externos están más lejos del núcleo."},
         "confuse": "Esa es la tendencia de la energía de ionización. El radio atómico cambia en sentido opuesto."},
       "en": {"label": "electronegatividad", "Label": "Electronegatividad", "the": "la electronegatividad", "aHigher": "una mayor electronegatividad", "unit": "", "higher": "mayor", "question": "¿Cuál tiene la mayor electronegatividad?",
@@ -73,7 +73,7 @@
     "feedback": {
       "relation": "El {nameA} está en el grupo {groupA}, periodo {periodA}; el {nameB} está en el grupo {groupB}, periodo {periodB}. Un grupo es una columna; un periodo es una fila.",
       "neither": "Sí comparten una fila o una columna. Busca ambos en la tabla: un grupo es una columna y un periodo es una fila.",
-      "flat": {"period": "Sí cambia. A lo largo de un periodo, cada elemento agrega un protón al mismo nivel de energía, y eso cambia la atracción sobre los electrones.",
+      "flat": {"period": "Sí cambia. A lo largo de un periodo, cada elemento tiene un protón más en su núcleo, y eso cambia la atracción sobre los electrones.",
         "group": "Sí cambia. Al bajar en un grupo, cada periodo agrega un nivel de energía, y eso cambia qué tan lejos del núcleo están los electrones externos."},
       "reverse": "{confuse} {think}",
       "atomicNumber": "Un número atómico mayor no siempre significa {aHigher}. Usa la tendencia: {theLabel} {direction} {where}.",

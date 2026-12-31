@@ -1,6 +1,6 @@
 # Percent Error and Percent Change Practice
 
-Version: 1.2.1
+Version: 1.2.2
 
 Generated practice for the Quantitative Skills lesson [Percent Error and Percent Change](https://zornscience.org/science/quantitative-skills/ratios-and-percents/percent-error-and-percent-change/). Every set has new numbers. Three skills: percent error, percent change, and setups and signs. A skill gives 8 questions; Mixed review gives 12, four of each. English: `/qs-percent-error-and-percent-change-practice/`. Mexican Spanish: `/qs-percent-error-and-percent-change-practice/?lang=es`.
 
@@ -41,6 +41,7 @@ Runs on the shared question-set engine (`../shared/zsa-practice.js`) with the ge
 
 ## Changelog
 
+1.2.2: In "Which calculation gives the percent change?", an increase no longer lists |new − original| ÷ original × 100 as a wrong choice, because it gives the right number when the value goes up. It lists new ÷ original × 100 instead. Decreases are unchanged.
 1.2.1: In Spanish, percent error is now error porcentual, the same words as the Spanish lesson (it said porcentaje de error).
 
 1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the skill bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.

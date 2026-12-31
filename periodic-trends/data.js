@@ -502,7 +502,7 @@
         "higher": "larger",
         "question": "Which has the larger atomic radius?",
         "why": {
-          "period": "Across a period, atomic radius decreases: each element adds a proton to the same energy level, so a greater effective nuclear charge pulls the electrons closer.",
+          "period": "Across a period, atomic radius decreases: each element has one more proton in its nucleus, and the outer electrons stay in the same energy level, so a greater effective nuclear charge pulls the electrons closer.",
           "group": "Down a group, atomic radius increases: each period adds an energy level, so the outer electrons are farther from the nucleus."
         },
         "confuse": "That is the ionization energy trend. Atomic radius goes the opposite way."
@@ -575,7 +575,7 @@
       "relation": "{NameA} is in group {groupA}, period {periodA}; {nameB} is in group {groupB}, period {periodB}. A group is a column; a period is a row.",
       "neither": "They do share a row or a column. Find both on the table: a group is a column, a period is a row.",
       "flat": {
-        "period": "It does change. Across a period every element adds a proton to the same energy level, and that changes the pull on the electrons.",
+        "period": "It does change. Across a period every element has one more proton in its nucleus, and that changes the pull on the electrons.",
         "group": "It does change. Down a group every period adds an energy level, and that changes how far the outer electrons are from the nucleus."
       },
       "reverse": "{confuse} {think}",
@@ -784,7 +784,7 @@
             "higher": "mayor",
             "question": "¿Cuál tiene el mayor radio atómico?",
             "why": {
-              "period": "A lo largo de un periodo, el radio atómico disminuye: cada elemento agrega un protón al mismo nivel de energía, así que una mayor carga nuclear efectiva acerca más los electrones al núcleo.",
+              "period": "A lo largo de un periodo, el radio atómico disminuye: cada elemento tiene un protón más en su núcleo y los electrones externos se quedan en el mismo nivel de energía, así que una mayor carga nuclear efectiva acerca más los electrones al núcleo.",
               "group": "Al bajar en un grupo, el radio atómico aumenta: cada periodo agrega un nivel de energía, así que los electrones externos están más lejos del núcleo."
             },
             "confuse": "Esa es la tendencia de la energía de ionización. El radio atómico cambia en sentido opuesto."
@@ -865,7 +865,7 @@
           "relation": "El {nameA} está en el grupo {groupA}, periodo {periodA}; el {nameB} está en el grupo {groupB}, periodo {periodB}. Un grupo es una columna; un periodo es una fila.",
           "neither": "Sí comparten una fila o una columna. Busca ambos en la tabla: un grupo es una columna y un periodo es una fila.",
           "flat": {
-            "period": "Sí cambia. A lo largo de un periodo, cada elemento agrega un protón al mismo nivel de energía, y eso cambia la atracción sobre los electrones.",
+            "period": "Sí cambia. A lo largo de un periodo, cada elemento tiene un protón más en su núcleo, y eso cambia la atracción sobre los electrones.",
             "group": "Sí cambia. Al bajar en un grupo, cada periodo agrega un nivel de energía, y eso cambia qué tan lejos del núcleo están los electrones externos."
           },
           "reverse": "{confuse} {think}",

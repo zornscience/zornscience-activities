@@ -1,6 +1,6 @@
 # Test Study Planner
 
-Version: 1.0.0
+Version: 1.0.1
 
 Turns "I have a test" into a plan for each day. The student picks a class, the units (or single topics) on the test, the date and the minutes they really have on each day of the week. The tool gives a day-by-day plan with links straight to the lesson, the video, the practice and the unit study guide on zornscience.org. Topics come back after growing gaps, and the plan repairs itself when a day is missed. For high school students. English and Mexican Spanish (`?lang=es`).
 
@@ -10,7 +10,7 @@ Turns "I have a test" into a plan for each day. The student picks a class, the u
 2. **My plan.** Today's list sits beside the calendar. Each card says what to do in one line, how many minutes it takes, and links to the right part of the lesson (opened in a new tab). The student marks Got it or Not yet. Not yet brings the topic back the next day.
 3. **The line of light.** Opening a card or choosing a topic draws a line through every day it comes back.
 4. **When life happens.** Each day has a time stepper and Take this day off. A missed day needs no action: the next visit moves the work into the days left and says so without blame. Feeling behind? offers three smaller plans (take today off, 15 more minutes a day, only what still feels shaky), each with how much of the test it covers, and Undo.
-5. **Keep a copy.** Add to my calendar (an .ics file), Copy plan link, Print. Up to four plans at once, and Keep these topics for the final after a test.
+5. **Keep a copy.** Add to my calendar (an .ics file), Copy plan link, Print. Up to four plans at once (a fifth asks which one to replace), and Keep these topics for the final after a test.
 
 Teachers can share a plan: set the topics and the date, start it, and post Copy plan link. The address also takes `?unit=<unit page id>` or `?course=chem|apchem|phys|phys1|bio|cbio|qs` and `?test=YYYY-MM-DD` to fill in the setup, and `?from=` links back to a lesson.
 
@@ -65,4 +65,5 @@ This is one of the few activities here that keep anything, because a plan has to
 
 ## Changelog
 
+- 1.0.1: With four plans saved, a fifth asks which one to replace instead of vanishing on reload. A past day opens even when its topic has left the plan. Work already done today counts when the day gets shorter. Plan links with marks from years away are cleaned.
 - 1.0.0: First version.

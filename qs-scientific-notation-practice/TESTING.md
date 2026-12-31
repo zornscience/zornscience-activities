@@ -1,6 +1,6 @@
 # Scientific Notation Practice testing
 
-Version: 1.2.1
+Version: 1.2.2
 
 ## Generators (Node)
 

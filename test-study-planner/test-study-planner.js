@@ -494,7 +494,8 @@
   // The line of light that joins every visit to one topic. It follows the topic chosen, or the first one on the day shown.
   function traceTopic() {
     if (traced !== null) return traced;
-    var d = dayOf(dayShown), item = d && (d.items.find(function (i) { return !i.done && !M.UNIT_KINDS[i.kind]; }) || d.items.find(function (i) { return !M.UNIT_KINDS[i.kind]; }));
+    // A topic marked on a past day may have been taken out of the plan since. It has no line to draw.
+    var d = dayOf(dayShown), own = d ? d.items.filter(function (i) { return result.visits[i.id]; }) : [], item = own.find(function (i) { return !i.done; }) || own[0];
     return item ? item.id : null;
   }
   function trace() {
@@ -877,12 +878,22 @@
     else hideNote();
     save();   // last, so a browser that cannot save says so
   }
-  $("go").addEventListener("click", function () {
+  // Starts the plan in Set up. With no room for one more, the student picks the plan it takes the place of.
+  function begin(replaced) {
     var plan = M.check(draft);
     if (editing && active()) active().plan = plan;
     else {
+      if (state.plans.length >= M.MAX_PLANS && !replaced) {
+        note([t("You have {n} plans, and this page has no room for more. Pick one to replace, or tap Not now.", {n: state.plans.length})], state.plans.map(function (p) {
+          return {text: t("Replace {test}, {date}", {test: testName(p.plan), date: monthDay(p.plan.test)}), run: function () { begin(p); }};
+        }));
+        $("note-actions").lastElementChild.focus();
+        $("note").scrollIntoView({block: "nearest"});
+        return;
+      }
       plan.start = now;
       state.keep = state.plans.length ? state.keep : $("save").checked;
+      state.plans = state.plans.filter(function (p) { return p !== replaced; });
       var id = "p" + now.toString(36), n = 1;
       while (state.plans.some(function (p) { return p.id === id + n; })) n++;
       state.plans.push({id: id + n, plan: plan, opened: now}); state.active = id + n;
@@ -890,7 +901,8 @@
     openPlan();
     window.scrollTo(0, 0); $("stage-title").focus();
     speak(t("Your plan is ready."));
-  });
+  }
+  $("go").addEventListener("click", function () { begin(); });
   $("cancel").addEventListener("click", function () { if (active()) { openPlan(); $("stage-title").focus(); } });
 
   // The day can change while the page is open (a laptop left on overnight).

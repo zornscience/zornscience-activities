@@ -220,6 +220,8 @@
     "New test": "Examen nuevo",
     "Delete this plan from this device?": "¿Borrar este plan de este dispositivo?",
     "Delete": "Borrar",
+    "You have {n} plans, and this page has no room for more. Pick one to replace, or tap Not now.": "Ya tienes {n} planes y esta página no puede guardar más. Elige cuál reemplazar o toca Ahora no.",
+    "Replace {test}, {date}": "Reemplazar {test}, {date}",
     "Plan deleted.": "Plan borrado.",
     "This browser is not saving your plan. Use Copy plan link or Print to keep it.": "Este navegador no está guardando tu plan. Usa Copiar enlace del plan o Imprimir para conservarlo.",
     "Link copied": "Enlace copiado",
