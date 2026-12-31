@@ -18,7 +18,7 @@
   }
   function counted(many, one, count) {return count === 1 ? say(one, {one:count}) : say(many, {count:count});}
   function el(id) {return document.getElementById("zsa-vlg-" + id);}
-  var tbody = el("rows"), points = [], result = null, svg = null, timer;
+  var tbody = el("rows"), points = [], result = null, drawnWidth = 0, timer;
   var fields = ["title", "xname", "xunit", "yname", "yunit"];
   var examples = {
     water:{title:"Temperature of water over time",xname:"Time",xunit:"min",yname:"Temperature",yunit:"°C",rows:[[0,20],[1,35],[2,50],[3,65],[4,80],[5,95]]},
@@ -75,28 +75,60 @@
     if (text !== undefined) n.textContent = text;
     return n;
   }
-  function draw() {
+  // Phones get their own drawing at the size it is shown, so 13 px numbers are 13 px on the screen. Downloads and
+  // print keep the 800 x 560 drawing below.
+  function smallShape(xa, ya, fitShown) {
+    var w = Math.max(260, el("chart").clientWidth || 300), sideways = innerWidth > 600, wide = w >= 400;
+    function longest(axis) {return Math.max.apply(null,axis.ticks.map(function (n) {return model.tickFormat(n,axis.step).length*7.3;}));}
+    var yWide = Math.min(longest(ya), w*.3), xWide = Math.min(longest(xa), w*.4);
+    var shape = {w:w, h:sideways ? 240 : Math.min(Math.round(w*.9), 360), left:Math.round(34+yWide), top:fitShown&&!wide ? 48 : 30, wide:wide, yWide:yWide, xWide:xWide};
+    shape.reminder = points.length>0 && (!value("xname") || !value("yname"));
+    shape.width = w-shape.left-Math.max(14,Math.round(xWide/2)+4);
+    shape.height = shape.h-shape.top-(shape.reminder&&!wide ? 78 : 62);
+    // Every line stays; when the numbers are long, only every second or third line is numbered, counted from zero.
+    shape.every = Math.min(xa.ticks.length-1, Math.max(1, Math.ceil((xWide+8)/(shape.width/(xa.ticks.length-1)))));
+    shape.from = Math.max(0, xa.ticks.indexOf(0));
+    return shape;
+  }
+  function build(small) {
     var title = value("title") || say("Your lab data"), xLabel = label("x"), yLabel = label("y");
     var xa = model.axis(points.map(function (p) {return p.x;}),el("zero").checked);
     var ya = model.axis(points.map(function (p) {return p.y;}),el("zero").checked);
-    var left = 110, top = 82, width = 610, height = 362;
+    var fitShown = result&&!result.error&&el("fit").checked, one = points.length === 1;
+    var shape = small ? smallShape(xa,ya,fitShown) : {w:800, h:560, left:110, top:82, width:610, height:362};
+    var left = shape.left, top = shape.top, width = shape.width, height = shape.height, fitted = [];
     function px(x) {return left + (x-xa.min)/(xa.max-xa.min)*width;}
     function py(y) {return top + height - (y-ya.min)/(ya.max-ya.min)*height;}
-    svg = node("svg",{viewBox:"0 0 800 560",width:800,height:560,role:"img","aria-labelledby":"zsa-vlg-svg-title zsa-vlg-svg-desc"});
+    var svg = node("svg",{viewBox:"0 0 "+shape.w+" "+shape.h,width:shape.w,height:shape.h,role:"img","aria-labelledby":"zsa-vlg-svg-title zsa-vlg-svg-desc"});
     svg.appendChild(node("title",{id:"zsa-vlg-svg-title"},title));
     var described = {y:yLabel, x:xLabel, count:points.length, one:points.length, equation:result&&!result.error ? equation() : "", r2:result&&!result.error&&result.r2!==null ? model.format(result.r2) : ""};
-    var fitShown = result&&!result.error&&el("fit").checked, one = points.length === 1;
     svg.appendChild(node("desc",{id:"zsa-vlg-svg-desc"},say(!fitShown ?
       (one ? "Scatter plot of {y} versus {x}. {one} data points. No fitted line shown. The measurements are available in the data table." : "Scatter plot of {y} versus {x}. {count} data points. No fitted line shown. The measurements are available in the data table.") :
       result.r2===null ? "Scatter plot of {y} versus {x}. {count} data points. Linear best fit: {equation}. R squared undefined for constant y. The measurements are available in the data table." :
         "Scatter plot of {y} versus {x}. {count} data points. Linear best fit: {equation}. R squared {r2}. The measurements are available in the data table.", described)));
-    svg.appendChild(node("rect",{width:800,height:560,fill:"white"}));
+    svg.appendChild(node("rect",{width:shape.w,height:shape.h,fill:"white"}));
     function text(x,y,content,attrs) {var t=node("text",Object.assign({x:x,y:y,fill:"#334155","font-family":"Arial, sans-serif","font-size":14},attrs||{}),content);svg.appendChild(t);return t;}
     function line(x1,y1,x2,y2,attrs) {svg.appendChild(node("line",Object.assign({x1:x1,y1:y1,x2:x2,y2:y2,stroke:"#e1e8f2","stroke-width":1},attrs||{})));}
-    var heading=text(400,34,title,{"text-anchor":"middle","font-size":20,"font-weight":600,fill:"#0b2a5b"});
+    // Text on the phone drawing keeps its natural width unless it would run past the room it has.
+    function fit(x,y,content,room,attrs) {var t=text(x,y,content,Object.assign({"font-size":13},attrs||{}));fitted.push([t,room]);return t;}
+    function wrap(x,y,content,size,attrs) {
+      var t=text(x,y,"",Object.assign({"text-anchor":"middle","font-size":size},attrs||{})),lines=[""];
+      content.split(" ").forEach(function (word) {var last=lines.length-1;if (lines[last]&&(lines[last]+word).length*size*.54>width-8) lines.push(word+" ");else lines[last]+=word+" ";});
+      lines.forEach(function (words,i) {t.appendChild(node("tspan",{x:x,dy:i?size*1.35:0},words));});
+      return y+lines.length*size*1.35;
+    }
+    var heading=text(shape.w/2,34,title,{"text-anchor":"middle","font-size":20,"font-weight":600,fill:"#0b2a5b"});
     heading.setAttribute("textLength", Math.min(title.length*10,690));heading.setAttribute("lengthAdjust","spacingAndGlyphs");
-    xa.ticks.forEach(function (x) {line(px(x),top,px(x),top+height);text(px(x),top+height+25,model.tickFormat(x,xa.step),{"text-anchor":"middle","font-size":13});});
-    ya.ticks.forEach(function (y) {line(left,py(y),left+width,py(y));text(left-12,py(y)+5,model.tickFormat(y,ya.step),{"text-anchor":"end","font-size":13});});
+    xa.ticks.forEach(function (x,i) {
+      line(px(x),top,px(x),top+height);
+      if (!small) text(px(x),top+height+25,model.tickFormat(x,xa.step),{"text-anchor":"middle","font-size":13});
+      else if ((i-shape.from)%shape.every===0) fit(px(x),top+height+20,model.tickFormat(x,xa.step),shape.xWide,{"text-anchor":"middle"});
+    });
+    ya.ticks.forEach(function (y) {
+      line(left,py(y),left+width,py(y));
+      if (!small) text(left-12,py(y)+5,model.tickFormat(y,ya.step),{"text-anchor":"end","font-size":13});
+      else fit(left-6,py(y)+4.5,model.tickFormat(y,ya.step),shape.yWide,{"text-anchor":"end"});
+    });
     line(left,top,left,top+height,{stroke:"#53657e","stroke-width":1.5});
     line(left,top+height,left+width,top+height,{stroke:"#53657e","stroke-width":1.5});
     if (xa.min<0&&xa.max>0) line(px(0),top,px(0),top+height,{stroke:"#9baac0"});
@@ -108,16 +140,37 @@
       plot.appendChild(node("line",{x1:px(xMin),y1:py(result.predict(xMin)),x2:px(xMax),y2:py(result.predict(xMax)),stroke:"#bf5b16","stroke-width":2.5,"stroke-dasharray":"8 5"}));
     }
     points.forEach(function (p) {var circle=node("circle",{cx:px(p.x),cy:py(p.y),r:4.5,fill:"#1d4ed8",stroke:"white","stroke-width":1.5});circle.appendChild(node("title",{},say("Row {row}: {x} = {xValue}, {y} = {yValue}",{row:p.row,x:xLabel,xValue:p.x,y:yLabel,yValue:p.y})));plot.appendChild(circle);});
-    text(415,503,xLabel,{"text-anchor":"middle","font-size":16,fill:"#0b2a5b",textLength:Math.min(xLabel.length*8,610),lengthAdjust:"spacingAndGlyphs"});
-    text(28,265,yLabel,{"text-anchor":"middle","font-size":16,fill:"#0b2a5b",transform:"rotate(-90 28 265)",textLength:Math.min(yLabel.length*8,362),lengthAdjust:"spacingAndGlyphs"});
-    svg.appendChild(node("circle",{cx:110,cy:62,r:4,fill:"#1d4ed8"}));text(122,67,say("Measurements"),{"font-size":12});
-    if (result&&!result.error&&el("fit").checked) {line(245,62,270,62,{stroke:"#bf5b16","stroke-width":2,"stroke-dasharray":"6 4"});text(279,67,equation()+"; R² = "+(result.r2===null?say("undefined"):model.format(result.r2)),{"font-size":12});}
-    if (!points.length) {text(415,235,say("Start with your measurements"),{"text-anchor":"middle","font-size":21,fill:"#0b2a5b"});text(415,267,say("Enter x and y pairs, or load a lesson example."),{"text-anchor":"middle","font-size":14});}
-    text(110,540,counted("ZornScience · {count} points","ZornScience · {one} points",points.length),{"font-size":11,fill:"#526178"});
-    if (points.length && (!value("xname") || !value("yname"))) text(720,540,say("Remember to name both axes"),{"text-anchor":"end","font-size":11,fill:"#526178"});
+    if (!small) {
+      text(415,503,xLabel,{"text-anchor":"middle","font-size":16,fill:"#0b2a5b",textLength:Math.min(xLabel.length*8,610),lengthAdjust:"spacingAndGlyphs"});
+      text(28,265,yLabel,{"text-anchor":"middle","font-size":16,fill:"#0b2a5b",transform:"rotate(-90 28 265)",textLength:Math.min(yLabel.length*8,362),lengthAdjust:"spacingAndGlyphs"});
+      svg.appendChild(node("circle",{cx:110,cy:62,r:4,fill:"#1d4ed8"}));text(122,67,say("Measurements"),{"font-size":12});
+      if (result&&!result.error&&el("fit").checked) {line(245,62,270,62,{stroke:"#bf5b16","stroke-width":2,"stroke-dasharray":"6 4"});text(279,67,equation()+"; R² = "+(result.r2===null?say("undefined"):model.format(result.r2)),{"font-size":12});}
+      if (!points.length) {text(415,235,say("Start with your measurements"),{"text-anchor":"middle","font-size":21,fill:"#0b2a5b"});text(415,267,say("Enter x and y pairs, or load a lesson example."),{"text-anchor":"middle","font-size":14});}
+      text(110,540,counted("ZornScience · {count} points","ZornScience · {one} points",points.length),{"font-size":11,fill:"#526178"});
+      if (points.length && (!value("xname") || !value("yname"))) text(720,540,say("Remember to name both axes"),{"text-anchor":"end","font-size":11,fill:"#526178"});
+    } else {
+      var navy={"text-anchor":"middle","font-size":14,fill:"#0b2a5b"},middle=top+height/2,below=top+height+40;
+      fit(left+width/2,below,xLabel,Math.min(width+20,2*(shape.w-left-width/2)-8),navy);
+      fit(15,middle,yLabel,height+(shape.top-6),Object.assign({transform:"rotate(-90 15 "+middle+")"},navy));
+      svg.appendChild(node("circle",{cx:left+4,cy:14,r:4,fill:"#1d4ed8"}));fit(left+14,18.5,say("Measurements"),120);
+      if (fitShown) {
+        var at=shape.wide ? left+124 : 12, row=shape.wide ? 14 : 33;
+        line(at,row,at+22,row,{stroke:"#bf5b16","stroke-width":2,"stroke-dasharray":"6 4"});
+        fit(at+28,row+4.5,equation()+"; R² = "+(result.r2===null?say("undefined"):model.format(result.r2)),shape.w-at-34);
+      }
+      if (!points.length) wrap(left+width/2,wrap(left+width/2,top+height*.32,say("Start with your measurements"),16,{fill:"#0b2a5b"})+4,say("Enter x and y pairs, or load a lesson example."),13);
+      fit(12,shape.h-7,counted("ZornScience · {count} points","ZornScience · {one} points",points.length),shape.w-24,{"font-size":12,fill:"#526178"});
+      if (shape.reminder) fit(shape.wide ? shape.w-12 : 12,shape.wide ? shape.h-7 : shape.h-23,say("Remember to name both axes"),shape.w-24,{"text-anchor":shape.wide ? "end" : "start","font-size":12,fill:"#526178"});
+    }
+    return {svg:svg, fitted:fitted, title:title};
+  }
+  function draw() {
+    var made = build(phone.matches);
+    drawnWidth = el("chart").clientWidth;
     // The phone title wraps outside the plot. Keep the original SVG for exports.
-    el("chart").setAttribute("data-zsa-title", title);
-    el("chart").replaceChildren(svg);
+    el("chart").setAttribute("data-zsa-title", made.title);
+    el("chart").replaceChildren(made.svg);
+    made.fitted.forEach(function (pair) {if (pair[0].getComputedTextLength()>pair[1]) {pair[0].setAttribute("textLength",pair[1]);pair[0].setAttribute("lengthAdjust","spacingAndGlyphs");}});
   }
   function equation() {return "y = "+model.format(result.slope)+"x "+(result.intercept<0?"− ":"+ ")+model.format(Math.abs(result.intercept));}
   function predict() {
@@ -176,7 +229,7 @@
   el("file").addEventListener("change",function(){var file=this.files[0];if(!file)return;if(file.size>1000000){importProblem(say("Choose a file smaller than 1 MB."));this.value="";return;}var reader=new FileReader();reader.onload=function(){importText(String(reader.result));};reader.onerror=function(){importProblem(say("This file could not be read. Try pasting the data instead."));};reader.readAsText(file);this.value="";});
   function download(href,extension) {var a=document.createElement("a");a.href=href;var name=value("title");if(spanish)name=name.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     a.download=(name.replace(/[^a-z0-9_-]+/gi,"-").slice(0,70)||say("zornscience-graph"))+"."+extension;root.appendChild(a);a.click();a.remove();speak(say("{format} download ready.",{format:extension.toUpperCase()}));}
-  function svgSource() {return new XMLSerializer().serializeToString(svg);}
+  function svgSource() {return new XMLSerializer().serializeToString(build(false).svg);}
   el("svg").addEventListener("click",function(){download("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgSource()),"svg");});
   el("csv").addEventListener("click",function(){download("data:text/csv;charset=utf-8,"+encodeURIComponent(model.csv(points,[label("x"),label("y")])),"csv");});
   el("png").addEventListener("click",function(){
@@ -223,7 +276,8 @@
     const bottom = (note.bottom - top <= innerHeight - 10 ? note.bottom : chart.bottom) + 10;
     if (top < 0 || bottom > innerHeight) window.scrollBy({top, behavior:"instant"});
   }
-  phone.addEventListener("change", placeExample);
+  phone.addEventListener("change", () => { placeExample(); draw(); });
+  new ResizeObserver(() => { if (phone.matches && el("chart").clientWidth !== drawnWidth) draw(); }).observe(el("chart"));
   placeExample();
   el("load").addEventListener("click", showExample);
   exampleBox.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) showExample(); });
