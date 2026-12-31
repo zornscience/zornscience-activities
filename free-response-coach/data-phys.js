@@ -2514,7 +2514,7 @@
 "fig": "p8-n1",
 "alt": "The same data on a scale that is much too big, so that all five points sit in one small corner of the grid."
 },
-"why": "The labels are fine, but the data must fill at least half of the grid. Use a smaller scale."
+"why": "The labels are fine, but the data must fill at least half of the grid. Choose a scale that spreads the points out."
 },
 {
 "tag": "draw",
@@ -2715,7 +2715,7 @@
 "fig": "p8-n1",
 "alt": "Los mismos datos en una escala demasiado grande, con los cinco puntos en una esquina pequeña de la cuadrícula."
 },
-"why": "Los rótulos están bien, pero los datos tienen que ocupar al menos la mitad de la cuadrícula. Usa una escala más pequeña."
+"why": "Los rótulos están bien, pero los datos tienen que ocupar al menos la mitad de la cuadrícula. Elige una escala que separe más los puntos."
 },
 {
 "tag": "draw",

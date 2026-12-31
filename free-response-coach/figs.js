@@ -9,7 +9,7 @@
     "Energy": "Energía", "Reaction progress": "Avance de la reacción", "no catalyst": "sin catalizador", "with catalyst": "con catalizador",
     "Volume of NaOH (mL)": "Volumen de NaOH (mL)", "equivalence": "equivalencia", "point": "", "salt bridge": "puente salino",
     "Contractions per minute": "Contracciones por minuto", "Sucrose concentration (mM)": "Concentración de sacarosa (mM)", "poison": "veneno",
-    "Light intensity (µmol/(m²·s))": "Intensidad de la luz (µmol/(m²·s))", "Net O₂ release (µmol/(m²·s))": "Liberación neta de O₂ (µmol/(m²·s))",
+    "Light intensity (µmol/(m²·s))": "Intensidad de la luz (µmol/(m²·s))", "Net O₂ release (µmol/(m²·s))": "O₂ neto liberado (µmol/(m²·s))",
     "light": "luz", "oxygen": "oxígeno", "sun": "sol", "shade": "sombra",
     "ribosome": "ribosoma", "mRNA": "ARNm", "tRNA": "ARNt",
     "Hawks": "Halcones", "Sparrows": "Gorriones", "Snakes": "Serpientes", "Grasshoppers": "Saltamontes", "Mice": "Ratones", "Grass": "Pasto", "Decomposers": "Descomponedores",
@@ -55,6 +55,7 @@
         });
         return n;
       },
+      span: function (x1, x2, y) { d.line(x1, y, x2, y, "f-dim"); d.line(x1, y - 5, x1, y + 5, "f-dim"); d.line(x2, y - 5, x2, y + 5, "f-dim"); },
       arrow: function (x1, y1, x2, y2, cls, head) {
         var a = Math.atan2(y2 - y1, x2 - x1), s = head || 9, bx = x2 - Math.cos(a) * s * 0.8, by = y2 - Math.sin(a) * s * 0.8;
         d.line(x1, y1, bx, by, (cls || "f-v") + " f-shaft");
@@ -91,12 +92,13 @@
   // ---------- Chemistry ----------
   function pes(d) {
     d.size(400, 262);
-    var P = d.plot({x: [0, 100], y: [0, 7], yt: [1, 2, 3, 4, 5, 6], grid: true, xg: [], box: [46, 22, 340, 176], xl: "Binding energy (MJ/mol)", yl: "Relative number of electrons"});
+    var P = d.plot({x: [0, 100], y: [0, 7], yt: [1, 2, 3, 4, 5, 6], grid: true, xg: [], box: [46, 22, 340, 176], yl: "Relative number of electrons"});
     [[10, 2, "151"], [32, 2, "12.1"], [48, 6, "7.79"], [74, 2, "1.09"], [92, 1, "0.58"]].forEach(function (p, i) {
       P.pts([[p[0] - 3, 0], [p[0] - 0.8, p[1] * 0.92], [p[0], p[1]], [p[0] + 0.8, p[1] * 0.92], [p[0] + 3, 0]], "f-peak");
       d.text(P.X(p[0]), P.Y(p[1]) - 7, String(i + 1), "middle", "f-b");
       d.text(P.X(p[0]), P.Y(0) + 17, p[2], "middle", "f-n");
     });
+    d.text(216, 238, "Binding energy (MJ/mol)");
     [21, 61].forEach(function (x) { d.rect(P.X(x) - 4, P.Y(0) - 7, 8, 14, "f-gap"); d.line(P.X(x) - 6, P.Y(0) + 6, P.X(x) - 1, P.Y(0) - 6, "f-axis"); d.line(P.X(x) + 1, P.Y(0) + 6, P.X(x) + 6, P.Y(0) - 6, "f-axis"); });
   }
   function lewis(d, lone) {
@@ -115,10 +117,10 @@
     d.line(40, 14, 40, 200, "f-axis"); d.line(40, 200, 328, 200, "f-axis");
     d.text(20, 108, "Energy", "middle", "", -90); d.text(184, 220, "Reaction progress");
     d.path("M52 122H92C132 122 138 38 172 38S214 160 256 160H318", "f-a");
-    d.text(74, 113, "2NO + Br_{2}", "middle", "f-n"); d.text(290, 152, "2NOBr", "middle", "f-n");
+    d.text(46, 141, "2NO + Br_{2}", "start", "f-n"); d.text(290, 152, "2NOBr", "middle", "f-n");
     if (second) {
       d.path(second === "good" ? "M52 122H92C132 122 140 82 172 82S212 160 256 160H318" : "M52 122H92C132 122 140 82 172 82S212 186 256 186H318", "f-c");
-      d.text(204, 40, "no catalyst", "start", "f-n f-ta"); d.text(172, 102, "with catalyst", "middle", "f-n f-tc");
+      d.text(204, 40, "no catalyst", "start", "f-n f-ta"); d.text(180, 172, "with catalyst", "middle", "f-n f-tc");
     }
   }
   function flask(d) {
@@ -183,7 +185,7 @@
     [[SUN, o.same ? "f-a" : "f-a", "sun"], [SHADE, o.same ? "f-a" : "f-c", "shade"]].forEach(function (s, k) {
       if (o.join !== false) P.pts(LIGHT.map(function (v, i) { return [v, s[0][i]]; }), s[1]);
       if (o.err) LIGHT.forEach(function (v, i) { var x = P.X(v), a = P.Y(s[0][i] + 1), b = P.Y(s[0][i] - 1); d.line(x, a, x, b, "f-err"); d.line(x - 5, a, x + 5, a, "f-err"); d.line(x - 5, b, x + 5, b, "f-err"); });
-      P.dots(LIGHT.map(function (v, i) { return [v, s[0][i]]; }), k && !o.same ? "f-pt2" : "f-pt");
+      LIGHT.forEach(function (v, i) { d.circle(P.X(v), P.Y(s[0][i]), 3.8, k && !o.same ? "f-pt2" : "f-pt"); });
       if (!o.same) d.text(P.X(1000), P.Y(k ? 7 : 20.5) + (k ? 22 : -12), s[2], "middle", "f-b " + (k ? "f-tc" : "f-ta"));
     });
   }
@@ -223,7 +225,7 @@
     d.size(340, 300);
     var P = d.plot({x: [0, 6], y: [-8, 8], x0: 0, xt: [1, 2, 3, 4, 5, 6], yt: [-8, -6, -4, -2, 0, 2, 4, 6, 8], xg: [0, 1, 2, 3, 4, 5, 6], grid: true, box: [44, 14, 270, 256]});
     d.text(170, 293, "*t* (s)"); d.text(13, 142, "*v* (m/s)", "middle", "", -90);
-    if (one) { P.pts(one, "f-a"); d.text(P.X(one[one.length - 1][0]) - 4, P.Y(one[one.length - 1][1]) + (one.length === 3 ? -9 : -14), "Cart 1", "end", "f-n f-b f-ta"); }
+    if (one) { P.pts(one, "f-a"); if (one.length === 3) d.text(P.X(6) - 4, P.Y(0) - 9, "Cart 1", "end", "f-n f-b f-ta"); else d.text(P.X(one[0][1] ? 4.5 : 2.6), P.Y(one[0][1] ? -4.6 : -6.7), "Cart 1", "end", "f-n f-b f-ta"); }
     if (two) { P.pts(two, "f-c"); d.text(P.X(6) - 2, P.Y(two[1][1]) - 9, "Cart 2", "end", "f-n f-b f-tc"); }
   }
   function disk(d) {
@@ -288,11 +290,11 @@
     d.rect(20, 16, 360, 288, "f-frame");
   }
   function beam(d) {
-    d.size(360, 262);
-    d.rect(14, 10, 16, 220, "f-wall"); d.rect(36, 174, 264, 14, "f-beam", 2); d.circle(36, 181, 6, "f-wheel"); d.line(30, 4, 298, 175, "f-cable");
-    d.text(52, 206, "hinge", "middle", "f-n"); d.text(176, 82, "cable", "start", "f-n"); d.path("M262 175A36 36 0 0 1 268 156", "f-thin"); d.text(244, 168, "37°", "middle", "f-n");
-    d.line(212, 188, 212, 206, "f-cable"); d.rect(178, 206, 68, 28, "f-sign", 4); d.text(212, 225, "12 kg", "middle", "f-n f-b");
-    d.line(36, 246, 300, 246, "f-dim"); d.text(268, 240, "3.0 m", "middle", "f-n"); d.line(36, 222, 170, 222, "f-dim"); d.text(112, 217, "2.0 m", "middle", "f-n");
+    d.size(360, 304);
+    d.rect(14, 4, 16, 250, "f-wall"); d.rect(36, 206, 264, 14, "f-beam", 2); d.circle(36, 213, 6, "f-wheel"); d.line(30, 6, 298, 207, "f-cable");
+    d.text(56, 238, "hinge", "middle", "f-n"); d.text(176, 98, "cable", "start", "f-n"); d.path("M258 206A40 40 0 0 1 266 183", "f-thin"); d.text(240, 200, "37°", "middle", "f-n");
+    d.line(212, 220, 212, 238, "f-cable"); d.rect(178, 238, 68, 28, "f-sign", 4); d.text(212, 257, "12 kg", "middle", "f-n f-b");
+    d.span(36, 212, 192); d.text(110, 185, "2.0 m", "middle", "f-n"); d.span(36, 300, 286); d.text(110, 280, "3.0 m", "middle", "f-n");
   }
   function beamForces(d, o) {
     d.size(360, 236);
@@ -305,13 +307,13 @@
     [[o.end ? 304 : 172], [216], [304]].forEach(function (p) { d.circle(p[0], 120, 3.5, "f-dot"); });
   }
   function orbit(d) {
-    d.size(360, 220);
-    d.ellipse(180, 110, 140, 88, "f-orbit"); d.circle(80, 110, 20, "f-planet"); d.text(80, 148, "*M*", "middle", "f-n"); d.circle(40, 110, 6.5, "f-pt2"); d.circle(320, 110, 6.5, "f-pt2");
-    d.text(24, 115, "P", "middle", "f-b"); d.text(338, 115, "Q", "middle", "f-b"); d.line(80, 110, 313, 110, "f-dim"); d.text(210, 102, "*r*_{Q}", "middle", "f-n"); d.line(47, 110, 80, 110, "f-dim2"); d.text(60, 84, "*r*_{P}", "middle", "f-n");
+    d.size(360, 224);
+    d.ellipse(180, 112, 140, 98, "f-orbit"); d.line(80, 112, 313, 112, "f-dim"); d.circle(80, 112, 20, "f-planet"); d.text(80, 82, "*M*", "middle", "f-n"); d.circle(40, 112, 6.5, "f-pt2"); d.circle(320, 112, 6.5, "f-pt2"); d.circle(80, 112, 2.5, "f-dot");
+    d.text(24, 117, "P", "middle", "f-b"); d.text(338, 117, "Q", "middle", "f-b"); d.text(210, 104, "*r*_{Q}", "middle", "f-n"); d.span(41, 80, 144); d.text(90, 149, "*r*_{P}", "start", "f-n");
   }
   function arrows(d, o) {
     d.size(400, 224);
-    var X = {m: 128, z: 228, p: 328};
+    var X = {m: 146, z: 240, p: 334};
     d.rect(10, 18, 12, 54, "f-wall"); d.line(22, 72, 388, 72, "f-axis");
     var zig = "M22 52h8", i; for (i = 0; i < 9; i++) zig += "l" + (i ? 7.6 : 3.8) + " " + (i % 2 ? 16 : i ? -16 : -8); d.path(zig + "L" + (X.m - 18) + " 52", "f-line");
     [["m", "−*A*"], ["z", "0"], ["p", "+*A*"]].forEach(function (k, n) { d.rect(X[k[0]] - 18, 34, 36, 36, n ? "f-ghostbox" : "f-cart1", 4); d.text(X[k[0]], 92, k[1], "middle", "f-n"); });
@@ -320,7 +322,7 @@
       ["m", "z", "p"].forEach(function (k, n) {
         d.circle(X[k], row[1], 4.6, "f-dot");
         if (!row[2]) return;
-        var v = row[2][n]; if (!v) d.text(X[k], row[1] - 11, "0", "middle", "f-b f-ta"); else d.arrow(X[k], row[1], X[k] + v * 46, row[1], row[0] === "Velocity" ? "f-f1" : "f-f3");
+        var v = row[2][n]; if (!v) d.text(X[k], row[1] - 11, "0", "middle", "f-b f-ta"); else d.arrow(X[k], row[1], X[k] + v * 44, row[1], row[0] === "Velocity" ? "f-f1" : "f-f3");
       });
     });
   }
@@ -331,7 +333,7 @@
     d.line(P.X(-1), P.Y(1), P.X(1), P.Y(1), "f-dash"); d.text(36, P.Y(1) + 5, "*E*", "end", "f-b"); d.text(16, 112, "Energy", "middle", "", -90); d.text(181, 254, "Position");
     if (!o) return;
     P.curve(o.u || function (x) { return x * x; }, -1, 1, "f-a"); P.curve(o.k || function (x) { return 1 - x * x; }, -1, 1, "f-c");
-    d.text(P.X(0.8), P.Y(0.8) - 10 - (o.u ? 0 : 2), "*U*_{s}", "end", "f-b f-ta"); d.text(P.X(0), P.Y(o.top || 1) + 24, "*K*", "middle", "f-b f-tc");
+    d.text(P.X(0.74), P.Y(0.8) - 10, "*U*_{s}", "end", "f-b f-ta"); d.text(P.X(o.kx || 0), P.Y(o.top || 1) + 24, "*K*", "middle", "f-b f-tc");
   }
   function tube(d) {
     d.size(280, 252);
@@ -371,7 +373,7 @@
     "p7-n1": function (d) { arrows(d, {f: [-1, 0, 1], v: [0, -1, 0]}); }, "p7-n2": function (d) { arrows(d, {f: [1, -1, -1], v: [0, -1, 0]}); }, "p7-n3": function (d) { arrows(d, {f: [1, 0, -1], v: [0, 1, 0]}); },
     "p7-ku": function (d) { energies(d); }, "p7-ku-a": function (d) { energies(d, {}); },
     "p7-c1": function (d) { energies(d, {u: Math.abs}); }, "p7-c2": function (d) { energies(d, {k: function (x) { return 0.6 * (1 - x * x); }, top: 0.6}); },
-    "p7-c3": function (d) { energies(d, {k: function (x) { return Math.exp(-x * x / 0.045); }}); },
+    "p7-c3": function (d) { energies(d, {k: function (x) { return Math.exp(-x * x / 0.045); }, kx: 0.24, top: 0.92}); },
     "p8-lab": tube, "p8-lab-a": function (d) { data(d, P8); },
     "p8-n1": function (d) { data(d, change(P8, {x: [0, 0.2], y: [0, 0.8], xt: [0, 0.04, 0.08, 0.12, 0.16, 0.2], xn: ["0", "0.04", "0.08", "0.12", "0.16", "0.20"], yt: [0, 0.2, 0.4, 0.6, 0.8], yn: ["0", "0.2", "0.4", "0.6", "0.8"], yg: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], fit: [[0, 0.05], [0.05, 0.175]]})); },
     "p8-n2": function (d) { data(d, change(P8, {pts: P8.pts.slice(1)})); }, "p8-n3": function (d) { data(d, change(P8, {fit: null, join: true})); }

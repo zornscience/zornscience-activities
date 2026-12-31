@@ -90,6 +90,11 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 .zsa-frc-cards li {display:grid;}
 .zsa-frc-card {display:flex; flex-direction:column; gap:6px; width:100%; padding:14px 16px 16px; border:1px solid var(--fr-line); border-radius:18px; background:white; color:inherit; text-align:left; transition:transform .15s,box-shadow .15s;}
 .zsa-frc-card:hover {transform:translateY(-3px); border-color:#a899ee; box-shadow:0 10px 22px #1b17471f;}
+.zsa-frc-cardhead {display:flex; gap:12px; align-items:flex-start;}
+.zsa-frc-cardtext {display:grid; gap:3px; min-width:0;}
+.zsa-frc-scene {width:52px; height:52px; flex:0 0 52px; padding:11px; border-radius:16px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; background:#ede9fe; color:#5b21d6;}
+.zsa-frc-scene--bio {background:#d1fae5; color:#065f46;}
+.zsa-frc-scene--phys {background:#dbeafe; color:#1e40af;}
 .zsa-frc-unit {font-size:14px; font-weight:650; line-height:1.35; color:var(--fr-violet);}
 .zsa-frc-cardtitle {font-size:20px; font-weight:750; line-height:1.25; color:var(--fr-ink);}
 .zsa-frc-meta {display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px;}
@@ -97,7 +102,6 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 /* A question: title bar, tools, the question beside its parts */
 .zsa-frc-topbar {display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-bottom:12px;}
 .zsa-frc-titles {min-width:0; flex:1 1 260px;}
-.zsa-frc-titles h2:focus-visible {outline:none; box-shadow:none;}
 .zsa-frc .zsa-frc-backbtn {min-height:44px; padding:8px 16px 8px 12px;}
 .zsa-frc-tools {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; margin-bottom:14px;}
 .zsa-frc-timer {display:inline-flex; align-items:center; gap:10px; padding:4px 4px 4px 14px; border-radius:99px; background:white; border:1px solid var(--fr-line); color:var(--fr-soft);}
@@ -111,6 +115,12 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
   .zsa-frc-grid {grid-template-columns:minmax(0,5fr) minmax(0,6fr);}
   .zsa-frc-left {position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto;}
 }
+.zsa-frc-map {display:flex; flex-wrap:wrap; gap:7px;}
+.zsa-frc-jump {display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:46px; min-height:44px; padding:4px 12px; border:1px solid #b9b3dc; border-radius:14px; background:white; color:var(--fr-ink); font-size:16px; font-weight:700;}
+.zsa-frc-jump:hover {background:#ede9fe;}
+.zsa-frc-jump--on {background:#d1fae5; border-color:#15803d; color:#064e3b;}
+.zsa-frc-jump .zsa-frc-icon {width:16px; height:16px; flex-basis:16px; stroke-width:3;}
+.zsa-frc-part h3:focus-visible, .zsa-frc-stage h3:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-frc-parts {display:grid; gap:14px; min-width:0;}
 .zsa-frc-part {display:grid; gap:10px; min-width:0; padding:16px 18px 18px; border-radius:20px; background:white; border:1px solid var(--fr-line); line-height:1.5;}
 .zsa-frc-parthead {display:flex; align-items:center; justify-content:space-between; gap:12px;}

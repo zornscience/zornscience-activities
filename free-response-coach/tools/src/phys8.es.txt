@@ -46,7 +46,7 @@ Un grupo anotó los datos de la tabla. <b>Completa</b> la tabla convirtiendo cad
 +1 draw | Por ejes rotulados con cantidades y unidades, con una escala lineal que use al menos la mitad de la cuadrícula
 ~y @fig p8-lab-a | Gráfica con ejes rotulados profundidad en metros y masa agregada en kilogramos, una escala que ocupa casi toda la cuadrícula, cinco puntos y una línea recta de mejor ajuste.
 ~n @fig p8-n1 | Los mismos datos en una escala demasiado grande, con los cinco puntos en una esquina pequeña de la cuadrícula.
-~w Los rótulos están bien, pero los datos tienen que ocupar al menos la mitad de la cuadrícula. Usa una escala más pequeña.
+~w Los rótulos están bien, pero los datos tienen que ocupar al menos la mitad de la cuadrícula. Elige una escala que separe más los puntos.
 +1 draw | Por graficar correctamente los cinco puntos
 ~y @fig p8-lab-a | Gráfica con cinco puntos en (0, 0.051), (0.010, 0.074), (0.020, 0.101), (0.030, 0.124) y (0.040, 0.151).
 ~n @fig p8-n2 | La misma gráfica con solo cuatro puntos. Falta el punto de cero masa agregada.

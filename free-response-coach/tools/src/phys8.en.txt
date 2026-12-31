@@ -46,7 +46,7 @@ One group recorded the data in the table. <b>Complete</b> the table by convertin
 +1 draw | For axes labeled with quantities and units, with a linear scale that uses at least half of the grid
 ~y @fig p8-lab-a | Graph with axes labeled depth in meters and added mass in kilograms, a scale that fills most of the grid, five points and a straight line of best fit.
 ~n @fig p8-n1 | The same data on a scale that is much too big, so that all five points sit in one small corner of the grid.
-~w The labels are fine, but the data must fill at least half of the grid. Use a smaller scale.
+~w The labels are fine, but the data must fill at least half of the grid. Choose a scale that spreads the points out.
 +1 draw | For correctly plotting the five points
 ~y @fig p8-lab-a | Graph with five points at (0, 0.051), (0.010, 0.074), (0.020, 0.101), (0.030, 0.124) and (0.040, 0.151).
 ~n @fig p8-n2 | The same graph with only four points. The point for zero added mass is missing.

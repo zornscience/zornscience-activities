@@ -49,6 +49,18 @@
     clock: "M12 7v5.2l3.4 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", print: "M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z", paper: "M6 3h9l4 4v14H6zM9 11h7M9 15h7", keys: "M3 7h18v10H3zM6.5 10.5h.01M10 10.5h.01M13.5 10.5h.01M17 10.5h.01M8 14h8",
     copy: "M9 9h11v11H9zM5 15H4V4h11v1", eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z", undo: "M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3", retry: "M20 11a8 8 0 1 0-2.3 6.4M20 5v6h-6"
   };
+  // One small picture for each question's card.
+  var SCENE = {
+    chem1: "M3 20h18M6 20V10M11 20V4M16 20v-7M20 20v-4", chem2: "M12 4.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM19 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9.8 9.8L6.8 14M14.2 9.8l3 4.2",
+    chem3: "M6 3h12l-1.5 18h-9zM6.6 9h10.8M10 13h.01M13.5 16h.01M11 17.6h.01", chem4: "M4 12a8 5.4 0 1 0 16 0 8 5.4 0 1 0-16 0zM8 14.5l8-5", chem5: "M4 17.500a8.6 8.6 0 1 1 16 0M12 15l4-5.5M12 15h.01M4 17.500h1.5M18.5 17.500H20",
+    chem6: "M12 3c1 4 5.500 5.500 5.500 10.800a5.500 5.500 0 0 1-11 0c0-2 1-3.200 2-4.300.3 1.700 1 2.500 2 2.800C10.300 9 10.500 6 12 3z", chem7: "M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 14.500h9", chem8: "M12 3.500s6 6.600 6 11a6 6 0 0 1-12 0c0-4.400 6-11 6-11zM9.500 15a2.600 2.600 0 0 0 2 2.600",
+    chem9: "M3 8h15v8H3zM21 11v2M7 10.500v3M5.500 12h3M12.500 12h3", bio1: "M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M12 4v6M12 10l-6 3M12 10l6 3M12 7L8 5M12 7l4-2", bio2: "M12 3.500c5 0 8.500 3.500 8.500 8s-3.500 9-8.500 9-8.500-4-8.500-9 3.500-8 8.500-8zM14 10a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400zM8 8.500h.01M8.500 15h.01",
+    bio3: "M5 19C4 10 10 5 20 4c1 10-5 16-13 14M5 20.500c2-5 5-8.500 9-10.500", bio4: "M9 6a6 6 0 1 0 0 12c1.200 0 2.200-.4 3-1 .8.6 1.800 1 3 1a6 6 0 1 0 0-12c-1.200 0-2.200.4-3 1-.8-.6-1.800-1-3-1zM9 12h.01M15 12h.01", bio5: "M12 21v-9M12 12c0-4-3-6.500-7.500-6.500C4.500 10 8 12 12 12zM12 15c0-4 3-7 7.500-7 0 4.500-3.500 7-7.500 7z",
+    bio6: "M3 16h18M7 16v3M12 16v3M17 16v3M5 7.500a2.300 2.300 0 1 0 4.600 0 2.300 2.300 0 1 0-4.600 0zM14 7.500a2.300 2.300 0 1 0 4.600 0 2.300 2.300 0 1 0-4.600 0zM9.600 7.500H14M16.300 9.800V16", bio7: "M12 20.500a8.500 8.500 0 1 1 8.500-8.500c0 3.700-2.600 6-5.700 6S9 15.500 9 13s1.500-4.200 3.600-4.200 3.200 1.400 3.200 3.100-1 2.300-2 2.300", bio8: "M10.500 4h3v3h-3zM4 17h3v3H4zM17 17h3v3h-3zM10.500 11h3v3h-3zM12 7v4M10.500 13.500L6.500 17M13.500 13.500l4 3.500",
+    phys1: "M3 7h13v8H3zM6 18.500h.01M13 18.500h.01M19 11h2.500M3 21h18", phys2: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 12h.01M16 10.300a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z", phys3: "M3 19.500h18L3 9zM7.500 8l4.300 2.500 2.200-3.700-4.300-2.500z",
+    phys4: "M2.500 12H10M7 8.500l3.500 3.500L7 15.500M21.500 12H14M17 8.500L13.500 12l3.500 3.500", phys5: "M4 3v18M4 14h16M4 4l16 10M12 14v3M9 17h6v3.500H9z", phys6: "M12 7c5.500 0 9.500 2.200 9.500 5s-4 5-9.500 5-9.500-2.200-9.500-5S6.500 7 12 7zM8.500 10.300a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM19.800 9h.01", phys7: "M3 4v16M3 12h2l1.500-3L9 15l2.500-6L14 15l1.200-3h1.600M16.800 8.500h4.700v7h-4.700z", phys8: "M9.500 3h5v14h-5zM3 10.500c2-1.500 4-1.500 6.500 0M14.500 10.500c2.500-1.500 4.500-1.500 6.500 0M9.500 13.500h5M3 20.500h18"
+  };
+  function scene(id) { ICONS[id] = SCENE[id]; var s = icon(id); s.setAttribute("class", "zsa-frc-scene zsa-frc-scene--" + ALL[id].course); return s; }
   function icon(name) {
     var svg = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("class", "zsa-frc-icon"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
@@ -224,7 +236,7 @@
   function pointsText(n) { return t("{n} points", {n: n}); }
   function questionCard(q) {
     var li = node("li"), c = content(q), n = countPoints(q), w = work[q.id], b = node("button", "zsa-frc-card"); b.type = "button";
-    add(b, node("span", "zsa-frc-unit", t("Unit {n}", {n: q.unit}) + ": " + q.unitName[lang()]), node("span", "zsa-frc-cardtitle", c.title));
+    add(b, add(node("span", "zsa-frc-cardhead"), scene(q.id), add(node("span", "zsa-frc-cardtext"), node("span", "zsa-frc-unit", t("Unit {n}", {n: q.unit}) + ": " + q.unitName[lang()]), node("span", "zsa-frc-cardtitle", c.title))));
     var meta = node("span", "zsa-frc-meta");
     add(meta, node("span", "zsa-frc-pill", pointsText(n)), node("span", "zsa-frc-pill", t("about {n} min", {n: q.minutes})));
     if (w && w.step === "done") { var s = model.score(w.marks); add(meta, node("span", "zsa-frc-pill zsa-frc-pill--done", t("You: {earned} of {total}", {earned: s.earned, total: s.total}))); }
@@ -271,7 +283,7 @@
     var tools = node("div", "zsa-frc-padtools");
     var startB = button(t("Draw here"), "zsa-frc-draw", function () { set(!on); }, "pencil");
     var undoB = button(t("Undo"), "", function () { strokes.pop(); paint(); }, "undo"), clearB = button(t("Clear"), "", function () { strokes.length = 0; paint(); }, "cross");
-    function paint() { paintStrokes(s.top, strokes); undoB.disabled = clearB.disabled = !strokes.length; }
+    function paint() { paintStrokes(s.top, strokes); undoB.disabled = clearB.disabled = !strokes.length; if (partMap.paint && s.top.isConnected) partMap.paint(); }
     function set(value) { on = value; wrap.classList.toggle("zsa-frc-pad--on", on); startB.lastChild.textContent = on ? t("Done drawing") : strokes.length ? t("Keep drawing") : t("Draw here"); startB.setAttribute("aria-pressed", String(on)); }
     function at(e) { var r = s.top.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * s.w * 10) / 10, Math.round((e.clientY - r.top) / r.height * s.h * 10) / 10]; }
     s.top.addEventListener("pointerdown", function (e) { if (!on || e.button > 0) return; e.preventDefault(); active = [at(e)]; strokes.push(active); if (s.top.setPointerCapture) s.top.setPointerCapture(e.pointerId); paint(); });
@@ -303,8 +315,10 @@
     });
     return bar;
   }
+  // label: text, or [text, words only a screen reader hears]
   function field(label, value, onInput, rows, symbols) {
-    var box = node("div", "zsa-frc-field"), id = "zsa-frc-f" + (field.n = (field.n || 0) + 1), l = node("label", "", label), area = node("textarea");
+    var box = node("div", "zsa-frc-field"), id = "zsa-frc-f" + (field.n = (field.n || 0) + 1), l = node("label", "", Array.isArray(label) ? label[0] : label), area = node("textarea");
+    if (Array.isArray(label)) l.appendChild(node("span", "zsa-sr-only", label[1]));
     l.htmlFor = id; area.id = id; area.rows = rows; area.value = value || ""; area.spellcheck = false; area.setAttribute("autocomplete", "off"); area.setAttribute("autocapitalize", "off");
     function grow() { area.rows = Math.min(16, Math.max(rows, area.value.split("\n").reduce(function (n, line) { return n + Math.max(1, Math.ceil(line.length / 48)); }, 0))); }
     area.addEventListener("input", function () { grow(); onInput(area.value); }); grow();
@@ -333,7 +347,28 @@
     dialog.showModal(); dialog.scrollTop = 0;
   }
   function emptyParts(c) {
-    return c.parts.filter(function (part, p) { return !(current.answers[p] || "").trim() && !(current.strokes[p] || []).length; });
+    return c.parts.filter(function (part, p) { return !filled(p); });
+  }
+  // Jump to a part; on Type here a check shows which parts have something in them.
+  function filled(p) { return !!((current.answers[p] || "").trim() || (current.strokes[p] || []).length); }
+  function partMap(c) {
+    var nav = node("nav", "zsa-frc-map"); nav.setAttribute("aria-label", t("Parts of the question"));
+    c.parts.forEach(function (part, p) {
+      var b = node("button", "zsa-frc-jump"); b.type = "button"; b.id = "zsa-frc-j" + p;
+      add(b, node("span", "zsa-sr-only", t("Go to part") + " "), node("span", "", part.id));
+      b.addEventListener("click", function () { var h = app.querySelector("#zsa-frc-p" + p); h.scrollIntoView({block: "start"}); h.focus({preventScroll: true}); });
+      nav.appendChild(b);
+    });
+    partMap.paint = function () {
+      c.parts.forEach(function (part, p) {
+        var b = nav.children[p], on = current.mode === "type" && filled(p);
+        if (b.classList.contains("zsa-frc-jump--on") === on) return;
+        b.classList.toggle("zsa-frc-jump--on", on);
+        if (on) add(b, icon("check"), node("span", "zsa-sr-only", ", " + t("started"))); else { b.removeChild(b.lastChild); b.removeChild(b.lastChild); }
+      });
+    };
+    partMap.paint();
+    return nav;
   }
   function write(q, c) {
     var box = node("div", "zsa-frc-writeview"), tools = node("div", "zsa-frc-tools"), w = current, n = countPoints(q);
@@ -350,12 +385,12 @@
     var info = node("p", "zsa-frc-small", t(KIND[q.kind]) + " · " + pointsText(n));
     if (w.mode === "paper") add(parts, add(node("div", "zsa-frc-papernote"), node("p", "", t("On the exam you write by hand, so paper is great practice. Label each part, then come back to score it.")), button(t("Print the question"), "", function () { printQuestion(q, c); }, "print")));
     c.parts.forEach(function (part, p) {
-      var card = node("section", "zsa-frc-part"), h = node("h3", "", partLabel(part.id)), head = node("div", "zsa-frc-parthead"), draws = hasDrawing(part), typed = w.mode === "type"; h.id = "zsa-frc-p" + p; card.setAttribute("aria-labelledby", h.id);
+      var card = node("section", "zsa-frc-part"), h = node("h3", "", partLabel(part.id)), head = node("div", "zsa-frc-parthead"); h.tabIndex = -1; var draws = hasDrawing(part), typed = w.mode === "type"; h.id = "zsa-frc-p" + p; card.setAttribute("aria-labelledby", h.id);
       add(head, h, node("span", "zsa-frc-pill", part.points.length === 1 ? t("1 point") : pointsText(part.points.length)));
       add(card, head); blocks(card, part.ask, draws && typed);
       if (typed) {
         if (draws) add(card, pad(p, part), node("p", "zsa-frc-small", t("You can also draw on paper, or describe your drawing in words.")));
-        add(card, field(draws ? t("Notes or description, part {id}", {id: part.id}) : t("Your answer, part {id}", {id: part.id}), w.answers[p], function (v) { w.answers[p] = v; }, draws ? 2 : 4, true));
+        add(card, field([draws ? t("Notes or description") : t("Your answer"), ", " + t("part {id}", {id: part.id})], w.answers[p], function (v) { w.answers[p] = v; partMap.paint(); }, draws ? 2 : 4, true));
       }
       add(parts, card);
     });
@@ -368,7 +403,7 @@
       toScore();
     }, "check"));
     add(parts, end);
-    add(grid, add(node("div", "zsa-frc-left"), questionPanel(c), info), parts);
+    add(grid, add(node("div", "zsa-frc-left"), questionPanel(c), partMap(c), info), parts);
     add(box, topBar(q, c), tools, grid);
     return box;
   }

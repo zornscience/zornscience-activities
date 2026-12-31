@@ -397,7 +397,7 @@
   "Use the exponent rules, work in scientific notation, find logs of powers of ten, and go between pH and hydrogen ion concentration.": "Usa las reglas de los exponentes, trabaja con notación científica, encuentra logaritmos de potencias de diez y pasa del pH a la concentración de iones de hidrógeno y de regreso.",
   // Study tools
   "Study tools": "Herramientas de estudio",
-  "Practice for tests and turn your class work into better grades. No account, and nothing you type is saved.": "Practica para tus exámenes y mejora tus trabajos de clase. Sin cuenta, y nada de lo que escribes se guarda.",
+  "Practice for tests and see what to work on next. No account needed.": "Practica para tus exámenes y ve qué te conviene repasar. No necesitas cuenta.",
   "Free-Response Practice": "Práctica de respuesta libre",
   "Free-Response Coach": "Práctica de respuesta libre",
   "Write an answer to an original AP® Chemistry, AP® Biology or AP® Physics 1 question, score it one point at a time and fix what is missing.": "Responde una pregunta original de Química AP®, Biología AP® o Física 1 AP®, califica tu respuesta punto por punto y corrige lo que le falta.",

@@ -92,8 +92,12 @@
     "On the exam you write by hand, so paper is great practice. Label each part, then come back to score it.": "En el examen escribes a mano, así que el papel es muy buena práctica. Rotula cada parte y luego regresa a calificarla.",
     "Print the question": "Imprimir la pregunta",
     "Part {id}": "Parte {id}",
-    "Your answer, part {id}": "Tu respuesta, parte {id}",
-    "Notes or description, part {id}": "Notas o descripción, parte {id}",
+    "Your answer": "Tu respuesta",
+    "Notes or description": "Notas o descripción",
+    "part {id}": "parte {id}",
+    "Parts of the question": "Partes de la pregunta",
+    "Go to part": "Ir a la parte",
+    "started": "empezada",
     "Symbols": "Símbolos",
     "Insert {symbol}": "Insertar {symbol}",
     "Draw here": "Dibujar aquí",
@@ -185,7 +189,7 @@
     "← Back to the lesson": "← Volver a la lección"
   }, reader: {
     chem: [
-      {q: "chem2", i: 3, first: false, en: "LiNO_{2} has a stronger lattice energy than KNO_{2}. Why?", es: "LiNO_{2} tiene una energía reticular mayor que KNO_{2}. ¿Por qué?"},
+      {q: "chem2", i: 3, first: false, en: "Compare the magnitudes of the lattice energies of LiNO_{2} and KNO_{2}. Is LiNO_{2} greater than, less than, or equal to KNO_{2}? Justify your answer.", es: "Compara las magnitudes de las energías reticulares de LiNO_{2} y KNO_{2}. ¿La de LiNO_{2} es mayor que, menor que o igual a la de KNO_{2}? Justifica tu respuesta."},
       {q: "chem5", i: 8, first: true, en: "A reaction goes faster at a higher temperature. Explain why.", es: "Una reacción es más rápida a mayor temperatura. Explica por qué."},
       {q: "chem3", i: 6, first: true, en: "Ethanol, CH_{3}CH_{2}OH, boils at 78 °C. Dimethyl ether, CH_{3}OCH_{3}, boils at −24 °C. Explain the difference.", es: "El etanol, CH_{3}CH_{2}OH, hierve a 78 °C. El éter dimetílico, CH_{3}OCH_{3}, hierve a −24 °C. Explica la diferencia."},
       {q: "chem2", i: 2, first: false, en: "Both N-O bonds in the nitrite ion, NO_{2}^{−}, are the same length. Explain why.", es: "Los dos enlaces N-O del ion nitrito, NO_{2}^{−}, tienen la misma longitud. Explica por qué."}
