@@ -111,6 +111,11 @@ body:has(.zsa-ev) {background:#eef2f5;}
   .zsa-ev-card {padding:8px 10px; column-gap:8px;}
   .zsa-ev-card--f {grid-template-columns:minmax(0,1fr);}
 }
+@media (max-width:359px) {
+  .zsa-ev-cards {grid-template-columns:minmax(0,1fr);}
+  .zsa-ev-controls > .zsa-ev-choices .zsa-ev-choice {gap:4px; padding:6px 4px;}
+  .zsa-ev-controls > .zsa-ev-choices input {width:18px; height:18px; flex-basis:18px;}
+}
 @media (max-height:500px) and (min-width:620px) { .zsa-ev .zsa-ev-scene {max-height:64vh;} }
 @media (forced-colors:active) {
   .zsa-ev-scene {forced-color-adjust:none; background:Canvas;}
