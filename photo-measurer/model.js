@@ -181,12 +181,14 @@
   }
   function fmt(n, digits) { return plain(n, digits).replace("-", "\u2212"); }
   // Digits after the point so a concentration of this size shows about 2 or 3 figures.
-  function digitsFor(top) { return top >= 50 ? 0 : top >= 5 ? 1 : top >= 0.5 ? 2 : top >= 0.05 ? 3 : 4; }
+  function digitsFor(top) { return top > 0 ? Math.max(0, Math.min(12, 2 - Math.floor(Math.log(2 * top) / Math.LN10 + 1e-9))) : 2; }
   function ticks(top) {
     var raw = top / 4, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), u = raw / p;
     var step = (u <= 1 ? 1 : u <= 2 ? 2 : u <= 2.5 ? 2.5 : u <= 5 ? 5 : 10) * p, list = [];
     for (var x = 0; x <= top * 1.0001; x += step) list.push(Number(x.toPrecision(6)));
-    return {values: list, digits: Math.max(0, Math.min(5, (String(Number(step.toPrecision(3))).split(".")[1] || "").length))};
+    var digits = 0;
+    while (digits < 12 && Math.abs(step * Math.pow(10, digits) - Math.round(step * Math.pow(10, digits))) > 1e-6 * step * Math.pow(10, digits)) digits++;
+    return {values: list, digits: digits};
   }
   function cell(value, sep) {
     var t = String(value).replace(/[\t\r\n]+/g, " ");

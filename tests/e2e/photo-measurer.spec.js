@@ -212,13 +212,19 @@ test("a file that is not a photo is refused in words and leaves the photo on the
   await expect(rows(page)).toHaveCount(2); await expect(page.locator("#zsa-pm-photo-strips")).toHaveAttribute("aria-pressed", "true");
 });
 
+// The copper picture as a student's own photo. With black, the liquid at that place is painted black.
+function vials(page, black) {
+  return page.evaluate(async ([src, black]) => {
+    const i = new Image(); i.src = src; await i.decode();
+    const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight;
+    const g = c.getContext("2d"); g.drawImage(i, 0, 0);
+    if (black) { g.fillStyle = "#000"; g.fillRect(black[0] - 36, black[1] - 36, 72, 72); }
+    return c.toDataURL("image/png").split(",")[1];
+  }, ["photos/copper.webp", black || null]).then(s => Buffer.from(s, "base64"));
+}
 test("in the student's own photo, color mode asks for each kind and each concentration", async ({page}) => {
   await open(page, "?mode=color");
-  await own(page, "vials.png", "image/png", await page.evaluate(async src => {
-    const i = new Image(); i.src = src; await i.decode();
-    const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext("2d").drawImage(i, 0, 0);
-    return c.toDataURL("image/png").split(",")[1];
-  }, "photos/copper.webp").then(s => Buffer.from(s, "base64")));
+  await own(page, "vials.png", "image/png", await vials(page));
   await expect(page.locator("#zsa-pm-photo-own-color")).toHaveAttribute("aria-pressed", "true"); await ready(page);
   await expect(page.locator("#zsa-pm-say")).toHaveText("Tap the blank, the container with plain water.");
   expect(await page.locator("#zsa-pm-side .zsa-pm-chart").evaluate(el => el.outerHTML)).not.toContain("NaN");
@@ -234,6 +240,27 @@ test("in the student's own photo, color mode asks for each kind and each concent
   const x = Number(await big(page).textContent());
   expect(Math.abs(x - 0.34) / 0.34).toBeLessThan(0.08);
   await expect(page.locator("#zsa-pm-answers")).toHaveCount(0);
+});
+
+test("with two unknowns, one too dark for the camera gets no number and the other keeps its answer", async ({page}) => {
+  await open(page, "?mode=color");
+  const dark = [T.copper.vials[5].x + 8, 480];
+  await own(page, "vials.png", "image/png", await vials(page, dark));
+  await expect(page.locator("#zsa-pm-photo-own-color")).toHaveAttribute("aria-pressed", "true"); await ready(page);
+  await tap(page, SIZE.copper, [T.copper.vials[0].x + 8, 480]);
+  for (const v of T.copper.vials.slice(1, 5)) {
+    await tap(page, SIZE.copper, [v.x + 8, 480]);
+    await page.locator("#zsa-pm-conc").fill(String(v.conc));
+  }
+  await page.locator("#zsa-pm-kind-unknown").click();
+  await tap(page, SIZE.copper, dark);
+  await expect(page.locator("#zsa-pm-side .zsa-pm-how").first()).toHaveText("The unknown is too dark for the camera. Dilute it and take a new photo.");
+  await expect(big(page)).toHaveCount(0);
+  await page.locator("#zsa-pm-kind-unknown").click();
+  await tap(page, SIZE.copper, [T.copper.vials[6].x + 8, 480]);
+  await expect(page.locator("#zsa-pm-side .zsa-pm-value strong")).toHaveCount(1);
+  expect(Math.abs(Number(await big(page).textContent()) - 0.34) / 0.34).toBeLessThan(0.1);
+  await expect(page.locator("#zsa-pm-side .zsa-pm-how").first()).toContainText("is too dark for the camera. Dilute it and take a new photo.");
 });
 
 test("copy, CSV and the marked photo carry what the table shows", async ({page, context, browserName}) => {
