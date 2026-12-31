@@ -135,6 +135,20 @@ test("build your own: letters, keys, units, errors in words, and nothing typed r
   await expect(wrong).toHaveText("There is no measurement called C.");
   expect(problems).toEqual([]);
 });
+test("temperatures in °C and K are not mixed, and a very tiny ± does not freeze the page", async ({page}) => {
+  const problems = errors(page);
+  await page.goto(PATH + "?lab=heat");
+  const start = await page.locator(id("answer")).textContent();
+  await page.locator(id("T2-value")).fill("301.15"); await page.locator(id("T2-unit")).selectOption("K");
+  await expect(page.locator(id("answer"))).toHaveText("Some temperatures are in °C and some are in K. Use the same one for all of them.");
+  await page.locator(id("T1-value")).fill("294.65"); await page.locator(id("T1-unit")).selectOption("K");
+  await expect(page.locator(id("answer"))).toHaveText(start);
+  await page.goto(PATH + "?lab=own");
+  await page.locator(id("A-value")).fill("1"); await page.locator(id("formula")).fill("A"); await page.locator(id("A-u")).fill("1e-16");
+  await expect(page.locator(id("plot")).locator("svg")).toHaveCount(1);
+  await page.locator(id("A-u")).fill("0.1"); await expect(page.locator(id("answer"))).toContainText("1.0");
+  expect(problems).toEqual([]);
+});
 test("a ready-made lab can be turned into your own formula with its readings", async ({page}) => {
   await page.goto(PATH + "?lab=molarity");
   await page.locator(id("makeown")).click();
