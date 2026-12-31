@@ -5250,7 +5250,7 @@ free-response question | pregunta de respuesta libre
 rubric | guía de calificación
 score (verb) | calificar
 earns the point / does not earn the point | gana el punto / no gana el punto
-You be the scorer | Tú calificas
+You be the scorer | Ahora calificas tú
 sample answer | ejemplo de respuesta
 Why it misses: | Por qué no lo gana:
 Not yet | Todavía no
