@@ -1,6 +1,6 @@
 # Molar Volume of Hydrogen Lab: testing
 
-Version: 1.0.7
+Version: 1.1.0
 
 ## Phone actions
 

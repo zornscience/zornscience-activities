@@ -281,9 +281,9 @@
   }
 
   // ---- The bench ----
-  // The tube is drawn at 3.4 px per mL. Its 0 mL mark is 8 px below the inside of its closed end. Once the levels are
-  // lined up, the bottom of the gas is at the water surface in the beaker.
-  const PX = 3.4, WATER = 262, RAISE = 30, TUBE_X = 452;
+  // The tube is drawn at 4.2 units per mL. Its 0 mL mark is 8 units below the inside of its closed end. Once the levels
+  // are lined up, the bottom of the gas is at the water surface in the beaker.
+  const PX = 4.2, WATER = 268, RAISE = 24, TUBE_X = 330, TUBE_LEN = 258, HALF = 15, FLOOR = 388;
   function scene() {
     const s = {ribbon: "tray", tube: "rack", filled: false, gas: 0, air: 0, level: false, react: false, left: 1, cage: false};
     if (st.done > 0 || (busy && busy.id === "sand")) s.ribbon = "sanded";
@@ -319,51 +319,198 @@
     parts.push(t("A thermometer is in the water. The barometer is on the wall."));
     return parts.join(" ");
   }
-  function ribbon(parent, x, y, length, angle) {
-    svg("path", {d: `M${x} ${y}h${length}`, stroke: "#b8c2ca", "stroke-width": 3.2, "stroke-linecap": "round", transform: angle ? `rotate(${angle} ${x} ${y})` : null}, parent);
+  // ---- Drawing helpers. All sizes are drawing units; nothing here feeds the chemistry. ----
+  const paint = name => "url(#zsa-mv-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const label = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-mv-detail"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-mv-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("rod", "5d6d7a dfe8ee 8b9ba8 4c5b67");
+    gradient("dark", "3c4a57 1f2b35 0f1821", down);
+    gradient("glass", "ffffff/.7 ffffff/.12 ffffff/0 8fb3c9/.35");
+    gradient("water", "9ad6f3/.62 5fb1e0/.62 3f8fc4/.72", down);
+    gradient("liquid", "4f9fce 8fd0f2 5fb1e0 3f86b6");
+    gradient("acid", "e0b74a fbe08a e8c257 b98c2c");
+    gradient("wood", "c58b52 9a6532 6d441d", down);
+    gradient("rubber", "2a2f36 5b636d 2a2f36 14181d");
+    gradient("copper", "f3b27a c8713a 8b451c", down);
+    gradient("shine", "ffffff d3dde4 f4f8fa a5b3be", {x2: ".7", y2: 1});
+    gradient("dull", "8b9095 6f757b 868b90 5d6369", {x2: ".7", y2: 1});
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("bottle", "d9f1ff/.9 a9d5ec/.75 7fb6d3/.85");
+    return defs;
   }
-  // The copper cage (a short coil) with the ribbon inside, centered at x, y.
-  function cage(parent, x, y, left, vertical) {
-    const g = svg("g", {transform: `translate(${x} ${y})${vertical ? "" : " rotate(90)"}`}, parent);
-    if (left > 0) svg("path", {d: `M0 ${-11 * left}V${11 * left}`, stroke: "#c3ccd3", "stroke-width": 3.4, "stroke-linecap": "round"}, g);
-    svg("path", {d: "M-6 -12q12 3 0 6t0 6t0 6t0 6", fill: "none", stroke: "#b45309", "stroke-width": 1.8}, g);
-    svg("path", {d: "M0 12v8", stroke: "#b45309", "stroke-width": 1.6}, g);
+  // The magnesium ribbon: a thin, curled strip of metal, dull until it is sanded.
+  function ribbon(parent, x, y, k, shiny) {
+    const g = group(parent, {transform: `translate(${x} ${y}) scale(${k})`, class: "zsa-mv-ribbon"});
+    path(g, "M0 0Q22 -12 46 -2T96 -3L99 9Q74 20 49 9T3 12Z", paint(shiny ? "shine" : "dull"), {stroke: shiny ? "#5f7281" : "#3e454c", "stroke-width": 1.8});
+    line(g, "M8 3Q26 -5 46 4", "#ffffff", 2, {opacity: shiny ? .95 : .2, ...detail});
+  }
+  // The copper cage (a short coil) with what is left of the ribbon inside. Its hook is at the bottom.
+  function cage(parent, x, y, left, turn) {
+    const g = group(parent, {transform: `translate(${x} ${y})${turn ? " rotate(" + turn + ")" : ""}`, class: "zsa-mv-cage"});
+    line(g, "M-9 -22Q10 -26 9 -19M-9 -12Q10 -16 9 -9M-9 -2Q10 -6 9 1M-9 8Q10 4 9 11", "#7b3b16", 2.4);
+    if (left > 0) rect(g, -4.5, 15 - 35 * left, 9, 35 * left, 3, paint("shine"), {stroke: "#5f7281", "stroke-width": 1.2});
+    line(g, "M9 -19Q8 -14 -9 -12M9 -9Q8 -4 -9 -2M9 1Q8 6 -9 8M9 11Q8 16 0 17V26", "#e0854a", 3);
     return g;
   }
-  function stopper(parent, x, y) {
-    svg("path", {d: `M${x - 11} ${y}h22l-2 14h-18Z`, fill: "#3f3f46", stroke: "#18181b", "stroke-width": 1}, parent);
-    svg("path", {d: `M${x} ${y}v14`, stroke: "#a1a1aa", "stroke-width": 2}, parent);
+  function stopper(parent, x, y, turn) {
+    const g = group(parent, {transform: `translate(${x} ${y})${turn ? " rotate(" + turn + ")" : ""}`});
+    path(g, "M-17 0H17L13 21H-13Z", paint("rubber"), {stroke: "#0b0e12", "stroke-width": 1.8});
+    line(g, "M0 1V20", "#aab4bd", 3);
   }
   // A magnified window on the tube around the bottom of the gas, so the volume can be read to 0.1 mL. The water
   // surface curves (the meniscus), and the reading is taken at the bottom of the curve.
-  const ZOOM = 36, CLOSE = {x: 590, y: 168, w: 150, h: 186};
-  function closeUp(pic, defs, tubeX, boundary, mL) {
-    const c = CLOSE, cx = c.x + c.w / 2 + 14, mid = c.y + c.h / 2;
+  const ZOOM = 45, CLOSE = {x: 466, y: 140, w: 208, h: 232};
+  function closeUp(pic, defs, boundary, mL) {
+    const c = CLOSE, cx = c.x + c.w / 2 + 22, mid = c.y + c.h / 2, half = 44;
     const clip = svg("clipPath", {id: "zsa-mv-closeclip"}, defs);
-    svg("rect", {x: c.x, y: c.y, width: c.w, height: c.h, rx: 8}, clip);
-    const g = svg("g", {"aria-hidden": "true"}, pic);
-    svg("path", {d: `M${tubeX + 11} ${boundary}L${c.x} ${mid}`, stroke: "#64748b", "stroke-width": 1.2, "stroke-dasharray": "4 3"}, g);
-    svg("rect", {x: c.x, y: c.y, width: c.w, height: c.h, rx: 8, fill: "#f8fafc", stroke: "#64748b", "stroke-width": 2}, g);
-    const inner = svg("g", {"clip-path": "url(#zsa-mv-closeclip)"}, g);
+    svg("rect", {x: c.x, y: c.y, width: c.w, height: c.h, rx: 14}, clip);
+    const g = group(pic, {"aria-hidden": "true"});
+    path(g, `M${TUBE_X + 22} ${boundary - 14}L${c.x} ${c.y + 14}V${c.y + c.h - 14}L${TUBE_X + 22} ${boundary + 14}Z`, "#96fdd7", {opacity: .14, ...detail});
+    rect(g, TUBE_X - 22, boundary - 14, 44, 28, 6, "none", {stroke: "#96fdd7", "stroke-width": 3});
+    rect(g, c.x, c.y, c.w, c.h, 14, "#eef5f9", {stroke: "#96fdd7", "stroke-width": 4});
+    const inner = group(g, {"clip-path": "url(#zsa-mv-closeclip)"});
     const y = v => mid + (v - mL) * ZOOM;
-    const half = 26;
     // Gas above, water below, with the meniscus dipping in the middle
-    svg("rect", {x: cx - half, y: c.y, width: half * 2, height: c.h, fill: "#ffffff"}, inner);
-    svg("path", {d: `M${cx - half} ${mid - 7}Q${cx} ${mid + 7} ${cx + half} ${mid - 7}V${c.y + c.h}H${cx - half}Z`, fill: "#cfe9f5"}, inner);
-    svg("path", {d: `M${cx - half} ${mid - 7}Q${cx} ${mid + 7} ${cx + half} ${mid - 7}`, fill: "none", stroke: "#3b82a6", "stroke-width": 2}, inner);
+    rect(inner, cx - half, c.y, half * 2, c.h, 0, "#ffffff");
+    path(inner, `M${cx - half} ${mid - 11}Q${cx} ${mid + 11} ${cx + half} ${mid - 11}V${c.y + c.h}H${cx - half}Z`, "#a9dcf4", {class: "zsa-mv-water"});
+    line(inner, `M${cx - half} ${mid - 11}Q${cx} ${mid + 11} ${cx + half} ${mid - 11}`, "#17618a", 3.5);
     // Marks every 0.1 mL, longer every 0.5 mL, numbered every 1 mL
     const lo = Math.max(0, Math.floor((mL - c.h / 2 / ZOOM) * 10)), hi = Math.min(model.TUBE * 10, Math.ceil((mL + c.h / 2 / ZOOM) * 10));
     for (let tenth = lo; tenth <= hi; tenth++) {
       const yy = y(tenth / 10), whole = tenth % 10 === 0, halfMark = tenth % 5 === 0;
-      svg("path", {d: `M${cx - half} ${yy}h${whole ? 24 : halfMark ? 16 : 9}`, stroke: "#1e293b", "stroke-width": whole ? 1.6 : 1}, inner);
-      if (whole) svg("text", {x: cx - half - 6, y: yy + 5, "text-anchor": "end", class: "zsa-mv-closenum"}, inner, String(tenth / 10));
+      path(inner, `M${cx - half} ${yy}h${whole ? 42 : halfMark ? 28 : 16}`, "none", {stroke: "#0f2540", "stroke-width": whole ? 2.8 : 1.6});
+      if (whole) svg("text", {x: cx - half - 10, y: yy + 9, "text-anchor": "end", class: "zsa-mv-closenum"}, inner, String(tenth / 10));
     }
-    svg("path", {d: `M${cx - half} ${c.y}V${c.y + c.h}M${cx + half} ${c.y}V${c.y + c.h}`, stroke: "#64748b", "stroke-width": 2.5}, inner);
-    svg("text", {x: c.x + c.w / 2, y: c.y - 8, "text-anchor": "middle", class: "zsa-mv-tiny"}, g, t("Close-up of the tube"));
+    path(inner, `M${cx - half} ${c.y}V${c.y + c.h}M${cx + half} ${c.y}V${c.y + c.h}`, "none", {stroke: "#54697a", "stroke-width": 4.5});
+    label(g, c.x + c.w / 2, c.y - 12, "zsa-mv-svglabel", t("Close-up of the tube"));
   }
-  // Use one drawing and one meter. In the phone layout put them just
-  // above the action and keep the data tables after the task in Tab order.
-  const phone = matchMedia("(max-width:600px), (max-width:979px) and (max-height:500px)");
+  // The digital barometer on the wall, always on.
+  function barometer(pic, x) {
+    rect(pic, x, 12, 200, 92, 14, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2.5});
+    rect(pic, x + 11, 22, 178, 42, 6, "#041512", {stroke: "#3b5160", "stroke-width": 1.5});
+    label(pic, x + 180, 53, "zsa-mv-readout", run.bar + " mmHg", "end");
+    label(pic, x + 100, 92, "zsa-mv-svglabel", t("Barometer"));
+  }
+  function balance(pic, s) {
+    // A glass draft shield around the pan, then the body with its display.
+    rect(pic, 34, 208, 148, 124, 8, "#bfe6ff", {"fill-opacity": .1, stroke: "#bcd3e2", "stroke-width": 3});
+    line(pic, "M50 222L84 320", "#ffffff", 5, {opacity: .18, ...detail});
+    rect(pic, 98, 306, 20, 22, 2, paint("rod"), detail);
+    path(pic, "M14 388L26 330H190L202 388Z", paint("steel"), {stroke: "#4c5b67", "stroke-width": 2.5});
+    oval(pic, 108, 304, 62, 11, paint("steel"), {stroke: "#4c5b67", "stroke-width": 2.5});
+    const on = s.ribbon === "balance" && st.done >= 2 && st.done < 3;
+    rect(pic, 34, 341, 148, 38, 5, "#041512", {stroke: "#3b5160", "stroke-width": 1.5});
+    label(pic, 172, 369, "zsa-mv-readout", (on ? f.grams(run.mass) : "0.0000") + " g", "end");
+    ribbon(pic, 60, 288, 1, true);
+  }
+  function supplies(pic, s) {
+    // A steel tray with the ribbon, sandpaper, copper wire and the stopper.
+    path(pic, "M34 272H176L202 384H8Z", paint("steel"), {stroke: "#4c5b67", "stroke-width": 3});
+    path(pic, "M44 281H166L187 374H23Z", "#dfe9ef", {stroke: "#8fa3b2", "stroke-width": 1.5});
+    if (s.cage) {
+      stopper(pic, 62, 328, -90);
+      cage(pic, 112, 328, 1, 90);
+      return;
+    }
+    ribbon(pic, 48, 302, 1.18, s.ribbon === "sanded");
+    const rub = group(pic, {class: busy && busy.id === "sand" ? "zsa-mv-rub" : null});
+    const pad = group(rub, {transform: busy && busy.id === "sand" ? "translate(-46 -34) rotate(-8 140 334)" : "rotate(-8 140 334)"});
+    rect(pad, 112, 322, 54, 34, 4, "#a4643a", {stroke: "#5d3216", "stroke-width": 2});
+    for (const [x, y] of [[120, 330], [131, 344], [142, 329], [152, 341], [159, 331], [124, 349], [147, 350]]) oval(pad, x, y, 1.6, 1.6, "#e2b48d", detail);
+    line(pic, "M32 352q6-13 12 0t12 0t12 0t12 0", "#c8713a", 3.5);
+    stopper(pic, 98, 346);
+  }
+  function acidBottle(pic) {
+    rect(pic, 612, 262, 40, 20, 4, "#b83a34", {stroke: "#5c1512", "stroke-width": 2});
+    path(pic, "M618 282H646V292Q672 300 672 322V380Q672 388 664 388H600Q592 388 592 380V322Q592 300 618 292Z", paint("bottle"), {stroke: "#4f7f9f", "stroke-width": 2.5});
+    rect(pic, 594, 324, 76, 42, 3, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+    label(pic, 632, 353, "zsa-mv-tiny", "6 M HCl");
+  }
+  function beakerBack(pic) {
+    // Ring stand, then the water behind the glass
+    rect(pic, 206, 376, 104, 12, 4, paint("dark"), {stroke: "#5b6c7b", "stroke-width": 2});
+    rect(pic, 230, 14, 12, 364, 5, paint("rod"), {stroke: "#3c4a57", "stroke-width": 1.5});
+    path(pic, `M264 ${WATER}H424V374Q424 386 412 386H276Q264 386 264 374Z`, paint("water"), {class: "zsa-mv-water"});
+  }
+  function beakerFront(pic, s) {
+    // Thermometer, then the beaker's glass
+    rect(pic, 391, 150, 14, 216, 7, "#f8fbfd", {stroke: "#54697a", "stroke-width": 2});
+    for (let i = 0; i < 9; i++) line(pic, `M393 ${172 + i * 16}h5`, "#54697a", 1.6, detail);
+    const top = 322 - (run.temp - 15) * 8;
+    rect(pic, 395.5, top, 5, 362 - top, 2, "#d92d20", {class: "zsa-mv-solid"});
+    oval(pic, 398, 366, 11, 11, "#d92d20", {stroke: "#7a1710", "stroke-width": 2, class: "zsa-mv-solid"});
+    line(pic, `M264 ${WATER}H424`, "#d8f2ff", 3);
+    path(pic, "M256 226Q264 228 264 238V374Q264 386 276 386H412Q424 386 424 374V238Q424 228 432 226", paint("glass"), {"fill-opacity": .5, stroke: "#dcecf6", "stroke-width": 4});
+    line(pic, "M276 246V360", "#ffffff", 6, {opacity: .45, ...detail});
+    if (s.level) line(pic, `M250 ${WATER}H438`, "#96fdd7", 4, {"stroke-dasharray": "10 8"});
+  }
+  function uprightTube(pic, s) {
+    // Upright in a wooden block, closed end down
+    const x = 520, bottom = 380, y0 = bottom - TUBE_LEN;
+    rect(pic, x - 48, 336, 96, 52, 7, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
+    if (s.filled) {
+      const acid = 10 * PX, space = run.bubble ? run.air / 10 * PX : 0;
+      path(pic, `M${x - HALF} ${y0 + 12 + space}V${bottom - HALF}a${HALF} ${HALF} 0 0 0 ${2 * HALF} 0V${y0 + 12 + space}Z`, paint("liquid"), {class: "zsa-mv-water"});
+      path(pic, `M${x - HALF} ${bottom - 6 - acid}V${bottom - HALF}a${HALF} ${HALF} 0 0 0 ${2 * HALF} 0V${bottom - 6 - acid}Z`, paint("acid"));
+    }
+    path(pic, `M${x - HALF} ${y0}V${bottom - HALF}a${HALF} ${HALF} 0 0 0 ${2 * HALF} 0V${y0}`, paint("glass"), {stroke: "#dcecf6", "stroke-width": 3.5});
+    for (let v = 0; v <= model.TUBE; v += 5) line(pic, `M${x - HALF + 2} ${bottom - 8 - v * PX}h${v % 10 === 0 ? 14 : 8}`, "#0f2540", 1.8, detail);
+    rect(pic, x - 19, y0 - 5, 38, 7, 3.5, "#eef6fb", {stroke: "#6d8494", "stroke-width": 2});
+    // The front of the block
+    path(pic, `M${x - 48} 352H${x + 48}V381Q${x + 48} 388 ${x + 41} 388H${x - 41}Q${x - 48} 388 ${x - 48} 381Z`, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
+  }
+  function invertedTube(pic, defs, s) {
+    const x = TUBE_X, gas = s.gas + s.air;
+    const y0 = WATER - 8 - (run.gas + run.air) / 10 * PX - (s.level ? 0 : RAISE), end = y0 + TUBE_LEN, boundary = y0 + 8 + gas * PX;
+    const body = `M${x - HALF} ${end}V${y0 + HALF}a${HALF} ${HALF} 0 0 1 ${2 * HALF} 0V${end}`;
+    path(pic, body + "Z", paint("liquid"), {class: "zsa-mv-water"});
+    if (gas > 0) {
+      path(pic, `M${x - HALF} ${Math.max(boundary, y0 + HALF)}V${y0 + HALF}a${HALF} ${HALF} 0 0 1 ${2 * HALF} 0V${Math.max(boundary, y0 + HALF)}Z`, "#e9f3f8");
+      line(pic, `M${x - HALF} ${boundary - 3}Q${x} ${boundary + 5} ${x + HALF} ${boundary - 3}`, "#17618a", 3);
+    }
+    // The cage and the magnesium near the stopper, with bubbles while it reacts
+    cage(pic, x, end - 48, s.react || s.left > 0 ? s.left : 0);
+    if (s.react) {
+      const fizz = group(pic, {class: "zsa-mv-fizz"}), span = Math.max(20, end - 74 - boundary);
+      for (let i = 0; i < 14; i++) oval(fizz, x + ((i * 7) % 5 - 2) * 4.6, boundary + 12 + (i * 37) % span, 2.4 + i % 3 * .9, 2.4 + i % 3 * .9, "#ffffff", {stroke: "#17618a", "stroke-width": 1});
+    }
+    path(pic, body, paint("glass"), {stroke: "#dcecf6", "stroke-width": 3.5});
+    // Marks every 5 mL, numbers every 10 mL
+    for (let v = 0; v <= model.TUBE; v += 5) {
+      const y = y0 + 8 + v * PX;
+      line(pic, `M${x - HALF + 1} ${y}h${v % 10 === 0 ? 15 : 9}`, "#0f2540", 2);
+      if (v % 10 === 0) label(pic, x - HALF - 7, y + 7, "zsa-mv-mark10", String(v), "end");
+    }
+    stopper(pic, x, end - 6);
+    // The clamp holds the tube to the ring stand.
+    rect(pic, 226, y0 + 92, 20, 22, 4, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 1.5});
+    line(pic, `M246 ${y0 + 103}H${x - 20}`, "#8fa3b4", 8);
+    rect(pic, x - 21, y0 + 94, 42, 18, 6, paint("steel"), {stroke: "#3c4a57", "stroke-width": 2});
+    if (s.air > 0 && !s.gas) label(pic, x + 26, y0 + 14 + s.air * PX / 2, "zsa-mv-svglabel", t("air"), "start");
+    if (gas > 0) closeUp(pic, defs, boundary, gas);
+  }
+  // Use one drawing and one meter. In the phone layout put them at the top of the task card (right above the button when
+  // the vapor pressure table is open) and keep the data table after the task in Tab order.
+  const phone = matchMedia("(max-width:600px)");
   let sceneBox;
   function placeScene() {
     const task = $("task"), bench = $("bench");
@@ -376,25 +523,17 @@
     }
     if (!sceneBox) return;
     if (!compact) {
-      if (sceneBox.parentElement !== bench) bench.firstElementChild.after(sceneBox);
-    } else if (finished()) $("task-title").after(sceneBox);
-    else task.querySelector('[data-zsa-key="act"]').parentElement.before(sceneBox);
+      if (sceneBox.parentElement !== bench) bench.prepend(sceneBox);
+    } else if (task.querySelector(".zsa-mv-vapor")) task.querySelector('[data-zsa-key="act"]').parentElement.before(sceneBox);
+    else $("task-title").after(sceneBox);
   }
+  // Keep the drawing, its last reading and the next button on the screen together.
   function showAction() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (active.dataset.zsaKey !== "act" && !(finished() && active === $("task-title"))) return;
-    const button = active.getBoundingClientRect();
-    const scene = sceneBox.getBoundingClientRect();
-    const bottom = Math.max(button.bottom, scene.bottom) + 8;
-    let top = Math.min(button.top, scene.top) - 8;
-    // Include the next instruction and safety note whenever they fit.
-    if (!finished()) {
-      const note = sceneBox.previousElementSibling.getBoundingClientRect().top - 8;
-      const next = $("task").querySelector(".zsa-mv-next").getBoundingClientRect().top - 8;
-      if (bottom - next <= innerHeight) top = next;
-      else if (bottom - note <= innerHeight) top = note;
-    }
+    const button = active.getBoundingClientRect(), scene = sceneBox.getBoundingClientRect();
+    const bottom = Math.max(button.bottom, scene.bottom) + 8, top = Math.min(button.top, scene.top) - 8;
     if (bottom - top > innerHeight) active.scrollIntoView({block: "nearest", behavior: "instant"});
     else if (top < 0 || bottom > innerHeight) {
       window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
@@ -411,124 +550,31 @@
     sceneBox = null;
     const bench = $("bench");
     bench.replaceChildren();
-    el("h2", {class: "zsa-mv-benchtitle"}, bench, t("Lab bench"));
-    const s = scene();
+    const s = scene(), inverted = s.tube === "inverted";
     const box = el("div", {class: "zsa-mv-scenebox"}, bench);
     sceneBox = box;
-    const pic = svg("svg", {viewBox: "0 40 1000 400", class: "zsa-mv-scene", role: "img", "aria-labelledby": "zsa-mv-scene-title"}, box);
+    const title = el("h2", {class: "zsa-mv-benchtitle"}, box, t("Lab bench") + " ");
+    el("span", {}, title, phaseName(phase()));
+    // While the gas is collected and read, the picture moves in on the beaker, the tube and its close-up.
+    const pic = svg("svg", {viewBox: inverted ? "200 0 484 420" : "0 0 690 420", class: "zsa-mv-scene", role: "img", "aria-labelledby": "zsa-mv-scene-title"}, box);
     svg("title", {id: "zsa-mv-scene-title"}, pic, sceneText(s));
-    const defs = svg("defs", {}, pic);
-    const grad = (id, stops, attrs) => { const lg = svg("linearGradient", Object.assign({id}, attrs || {}), defs); stops.forEach(([o, c, op]) => svg("stop", {offset: o, "stop-color": c, "stop-opacity": op === undefined ? 1 : op}, lg)); };
-    grad("zsa-mv-metal", [[0, "#77848b"], [0.2, "#dce3e7"], [0.55, "#f5f7f9"], [1, "#8e9ca4"]]);
-    grad("zsa-mv-glass", [[0, "#b9d4df", 0.55], [0.23, "#fff", 0.85], [0.5, "#d3e7ed", 0.2], [1, "#86a6b5", 0.6]]);
-    grad("zsa-mv-wall", [[0, "#eaf0f2"], [1, "#d6e2e7"]], {x2: 0, y2: 1});
-    svg("path", {d: "M0 40H1000V440H0Z", fill: "url(#zsa-mv-wall)"}, pic);
-    svg("path", {d: "M0 380H1000V405H0Z", fill: "#465c63"}, pic);
-    svg("path", {d: "M0 405H1000V440H0Z", fill: "#d5d9d2"}, pic);
-
-    // Analytical balance (from the Crucible Oxide Lab), reading to 0.0001 g.
-    const bal = svg("g", {}, pic);
-    svg("path", {d: "M35 339h195l12 41H22Z", fill: "url(#zsa-mv-metal)", stroke: "#75868e", "stroke-width": 2}, bal);
-    svg("rect", {x: 48, y: 349, width: 128, height: 25, rx: 3, fill: "#233b39"}, bal);
-    const onBalance = s.ribbon === "balance" && st.done >= 2 && st.done < 3;
-    svg("text", {x: 168, y: 368, "text-anchor": "end", class: "zsa-mv-readout", "aria-hidden": "true"}, bal, (onBalance ? f.grams(run.mass) : "0.0000") + " g");
-    svg("circle", {cx: 205, cy: 361, r: 8, fill: "#377e88"}, bal);
-    svg("rect", {x: 91, y: 328, width: 83, height: 11, fill: "#8c9ba3"}, bal);
-    svg("ellipse", {cx: 131, cy: 326, rx: 67, ry: 10, fill: "url(#zsa-mv-metal)", stroke: "#667981"}, bal);
-    if (s.ribbon === "balance") ribbon(bal, 106, 318, 50);
-
-    // Ring stand and buret clamp
-    const stand = svg("g", {}, pic);
-    svg("rect", {x: 300, y: 370, width: 96, height: 10, rx: 2, fill: "#5b6b73"}, stand);
-    svg("path", {d: "M322 70V372", stroke: "#657780", "stroke-width": 7}, stand);
-
-    // Beaker of water with a thermometer
-    const beaker = svg("g", {}, pic);
-    svg("path", {d: `M398 ${WATER}H510V372q-56 10-112 0Z`, fill: "#bfe3f2", opacity: 0.85}, beaker);
-    svg("path", {d: `M398 ${WATER}H510`, stroke: "#3b82a6", "stroke-width": 2}, beaker);
-    svg("path", {d: "M394 216h120M398 216V372q56 10 112 0V216", fill: "none", stroke: "#7c99a4", "stroke-width": 2.5}, beaker);
-    svg("path", {d: "M398 216V372q56 10 112 0V216", fill: "url(#zsa-mv-glass)", opacity: 0.35}, beaker);
-    const thermo = svg("g", {}, pic);
-    svg("rect", {x: 489, y: 176, width: 9, height: 178, rx: 4.5, fill: "#f8fafc", stroke: "#64748b", "stroke-width": 1.5}, thermo);
-    svg("circle", {cx: 493.5, cy: 356, r: 7, fill: "#dc2626", stroke: "#64748b", "stroke-width": 1.5}, thermo);
-    const top = 300 - (run.temp - 15) * 6;
-    svg("rect", {x: 491.5, y: top, width: 4, height: 356 - top, fill: "#dc2626"}, thermo);
-
-    // Gas measuring tube
-    const tube = svg("g", {}, pic);
-    const gasTotal = s.gas + s.air;
-    if (s.tube === "inverted") {
-      const finalGas = (run.gas + run.air) / 10;
-      const levelTop = WATER - 8 - finalGas * PX;
-      const y0 = levelTop - (s.level ? 0 : RAISE);
-      const length = 8 + model.TUBE * PX + 22;
-      const x = TUBE_X;
-      // Clamp arm
-      svg("path", {d: `M322 ${y0 + 34}H${x - 12}`, stroke: "#657780", "stroke-width": 5}, tube);
-      svg("rect", {x: x - 16, y: y0 + 26, width: 32, height: 16, rx: 3, fill: "#94a3b8", stroke: "#475569"}, tube);
-      // Liquid below the gas, then the gas at the top
-      const boundary = y0 + 8 + gasTotal * PX;
-      svg("rect", {x: x - 9, y: y0 + 2, width: 18, height: length - 4, rx: 8, fill: "#cfe9f5"}, tube);
-      if (gasTotal > 0) {
-        svg("rect", {x: x - 9, y: y0 + 2, width: 18, height: boundary - y0 - 2, rx: 8, fill: "#ffffff"}, tube);
-        svg("path", {d: `M${x - 9} ${boundary}q9 4 18 0`, fill: "none", stroke: "#3b82a6", "stroke-width": 1.6}, tube);
-      }
-      if (s.air > 0) svg("text", {x: x + 15, y: y0 + 12 + s.air * PX / 2, class: "zsa-mv-tiny", "aria-hidden": "true"}, tube, t("air"));
-      // Marks every 5 mL, numbers every 10 mL
-      for (let v = 0; v <= model.TUBE; v += 5) {
-        const y = y0 + 8 + v * PX;
-        svg("path", {d: `M${x - 9} ${y}h${v % 10 === 0 ? 9 : 5}`, stroke: "#334155", "stroke-width": 1}, tube);
-        if (v % 10 === 0) svg("text", {x: x - 13, y: y + 4, "text-anchor": "end", class: "zsa-mv-tiny", "aria-hidden": "true"}, tube, String(v));
-      }
-      svg("path", {d: `M${x - 10} ${y0 + length}V${y0 + 10}q0-10 10-10t10 10V${y0 + length}`, fill: "url(#zsa-mv-glass)", stroke: "#64748b", "stroke-width": 2}, tube);
-      // Copper cage and the magnesium near the stopper, bubbles while it reacts
-      if (s.left > 0 || s.react) cage(tube, x, y0 + length - 38, s.left, true);
-      else svg("path", {d: `M${x - 6} ${y0 + length - 50}q12 3 0 6t0 6t0 6t0 6`, fill: "none", stroke: "#b45309", "stroke-width": 1.8}, tube);
-      if (s.react) {
-        const fizz = svg("g", {class: "zsa-mv-fizz"}, tube);
-        for (let i = 0; i < 9; i++) svg("circle", {cx: x + ((i % 3) - 1) * 4, cy: boundary + 12 + ((i * 37) % Math.max(20, y0 + length - 60 - boundary)), r: 1.8 + (i % 2), fill: "white", stroke: "#3b82a6", "stroke-width": 0.8}, fizz);
-      }
-      stopper(tube, x, y0 + length - 2);
-      if (gasTotal > 0) closeUp(pic, defs, x, boundary, gasTotal);
-    } else {
-      // Upright on the bench in a tube stand, closed end down
-      const x = 640, bottom = 372, length = 8 + model.TUBE * PX + 22, y0 = bottom - length;
-      svg("rect", {x: x - 22, y: bottom - 26, width: 44, height: 34, rx: 4, fill: "#a16207", opacity: 0.85}, tube);
-      if (s.filled) {
-        const acid = 10 * PX, space = run.bubble ? run.air / 10 * PX : 0;
-        svg("rect", {x: x - 9, y: y0 + 12 + space, width: 18, height: length - 14 - space, rx: 8, fill: "#cfe9f5"}, tube);
-        svg("rect", {x: x - 9, y: bottom - 6 - acid, width: 18, height: acid, rx: 8, fill: "#fde68a"}, tube);
-      }
-      svg("path", {d: `M${x - 10} ${y0 + 10}V${bottom - 10}q0 10 10 10t10-10V${y0 + 10}`, fill: "url(#zsa-mv-glass)", stroke: "#64748b", "stroke-width": 2}, tube);
-      if (s.cage) { stopper(tube, 720, 358); cage(tube, 731, 352, 1, false); }
+    const defs = materials(pic);
+    // The wall and the table run past the picture on both sides, so a wide or short card has no empty edges.
+    rect(pic, -1500, -300, 3700, 1000, 0, paint("wall"));
+    oval(pic, 345, 180, 380, 240, paint("glow"), detail);
+    rect(pic, -1500, 380, 3700, 500, 0, paint("table"));
+    line(pic, "M-1500 380H2200", "#8ea0ae", 2.5, detail);
+    barometer(pic, inverted ? 472 : 466);
+    if (!inverted) {
+      const weighing = s.ribbon === "balance";
+      if (weighing) balance(pic, s); else supplies(pic, s);
+      label(pic, 106, 411, "zsa-mv-svglabel", weighing ? t("Balance") : t("Supplies"));
+      acidBottle(pic);
     }
-
-    // Supplies tray: magnesium ribbon, sandpaper, copper wire and the acid bottle
-    const tray = svg("g", {}, pic);
-    svg("rect", {x: 780, y: 362, width: 120, height: 14, rx: 4, fill: "#e2e8f0", stroke: "#94a3b8"}, tray);
-    svg("rect", {x: 856, y: 348, width: 28, height: 18, rx: 2, fill: "#b45309", opacity: 0.75, transform: "rotate(-8 870 357)"}, tray);
-    if (s.ribbon === "tray" || s.ribbon === "sanded") {
-      svg("path", {d: "M792 358h52", stroke: s.ribbon === "sanded" ? "#d6dde2" : "#8a949b", "stroke-width": 3.2, "stroke-linecap": "round"}, tray);
-    }
-    if (!s.cage) svg("path", {d: "M800 352q8-8 16 0t16 0", fill: "none", stroke: "#b45309", "stroke-width": 2}, tray);
-    if (s.tube === "rack" && !s.cage) stopper(tray, 760, 358);
-    const bottle = svg("g", {}, pic);
-    svg("path", {d: "M928 300h34v8q12 6 12 18v46h-58v-46q0-12 12-18Z", fill: "#e0f2fe", stroke: "#64748b", "stroke-width": 2}, bottle);
-    svg("rect", {x: 922, y: 330, width: 46, height: 28, fill: "white", stroke: "#94a3b8"}, bottle);
-    svg("text", {x: 945, y: 348, "text-anchor": "middle", class: "zsa-mv-tiny", "aria-hidden": "true"}, bottle, "6 M HCl");
-
-    // Barometer on the wall
-    const baro = svg("g", {}, pic);
-    svg("rect", {x: 790, y: 78, width: 180, height: 74, rx: 10, fill: "#334155", stroke: "#1e293b", "stroke-width": 2}, baro);
-    svg("rect", {x: 804, y: 90, width: 152, height: 36, rx: 4, fill: "#0b1d12"}, baro);
-    svg("text", {x: 946, y: 116, "text-anchor": "end", class: "zsa-mv-readout", "aria-hidden": "true"}, baro, run.bar + " mmHg");
-    svg("text", {x: 880, y: 144, "text-anchor": "middle", class: "zsa-mv-tinylight", "aria-hidden": "true"}, baro, t("Barometer"));
-
-    // Labels
-    const label = (x, text, anchor) => svg("text", {x, y: 428, "text-anchor": anchor || "middle", class: "zsa-mv-svglabel", "aria-hidden": "true"}, pic, text);
-    label(132, t("Balance"));
-    label(s.tube === "inverted" ? 452 : 600, t("Gas measuring tube"));
-    label(992, t("Supplies"), "end");
+    beakerBack(pic);
+    if (inverted) invertedTube(pic, defs, s); else uprightTube(pic, s);
+    beakerFront(pic, s);
+    label(pic, inverted ? 344 : 520, 411, "zsa-mv-svglabel", t("Gas measuring tube"));
 
     // The last reading, in words for everyone (the drawing's displays are hidden from screen readers).
     const meter = el("div", {class: "zsa-mv-meter"}, box);
@@ -554,20 +600,20 @@
   function drawTask() {
     const task = $("task");
     task.replaceChildren();
-    layoutOrder();
     const n = phase();
     el("p", {class: "zsa-mv-eyebrow"}, task, t("Part {n} of 4", {n}));
     el("h2", {id: "zsa-mv-task-title", tabindex: "-1"}, task, phaseName(n));
     if (n === 4) { stepFind(task); placeScene(); return; }
-    if (st.done === 0) el("p", {}, task, t("Make hydrogen gas from a weighed piece of magnesium and collect it over water. Then find how many liters one mole of it takes up at STP."));
-    if (st.done === 9) el("p", {}, task, t("You have the volume of gas. Now read the conditions it was measured at."));
     const a = busy || nextAction();
+    if (st.done === 9) el("p", {}, task, t("You have the volume of gas. Now read the conditions it was measured at."));
     el("p", {class: "zsa-mv-next"}, task, t("Next: {action}", {action: actionLabel(a)}));
-    el("p", {class: "zsa-mv-small"}, task, actionNote(a));
     if (a.id === "vapor") vaporTable(task);
     const row = el("div", {class: "zsa-mv-row"}, task);
     const b = button(busy ? t("Working. Please wait.") : actionLabel(a), a.icon, {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "act", "aria-disabled": busy ? "true" : null}, row, perform);
     if (busy) b.classList.add("zsa-mv-busy");
+    // The reason for the step follows its button, so the drawing and the button stay together.
+    el("p", {class: "zsa-mv-small zsa-mv-reason"}, task, actionNote(a));
+    if (st.done === 0) el("p", {}, task, t("Make hydrogen gas from a weighed piece of magnesium and collect it over water. Then find how many liters one mole of it takes up at STP."));
     placeScene();
   }
   function vaporTable(parent) {
@@ -746,9 +792,7 @@
   }
 
   // ---- Whole page ----
-  // On a phone, the calculation part puts the task above the bench.
-  function layoutOrder() { root.querySelector(".zsa-mv-layout").classList.toggle("zsa-mv-layout--task-first", phase() === 4); }
-  function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(); drawTask(); }
+  function render() { drawBar(); drawTrack(); drawBench(); drawTask(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {
     restoreStatic(t);

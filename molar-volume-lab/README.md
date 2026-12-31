@@ -1,6 +1,6 @@
 # Molar Volume of Hydrogen Lab
 
-Version: 1.0.7
+Version: 1.1.0
 
 Version 1.0.7: the action button keeps white text on its dark background while a step runs, so students can read it.
 
