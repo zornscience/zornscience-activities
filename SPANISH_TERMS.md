@@ -5369,3 +5369,14 @@ Starters / Example / Check | Para empezar / Ejemplo / Revisar | plain wording
 subscript / superscript | subíndice / superíndice | standard pair
 Google Docs / Google Sheets | Documentos de Google / Hojas de cálculo de Google | Google's own Spanish names
 Shared computer | Computadora compartida | plain wording
+
+## Reduced motion notes (faraday-lab 1.3.3, hookes-law-lab 1.3.5, pendulum-lab 1.3.5)
+
+The first words match the note in Kinetics and Collision Theory Sandbox. Limited check, plain wording.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+Your device asks for less motion | Tu dispositivo pide menos movimiento | Kinetics and Collision Theory Sandbox on this site
+Show the motion anyway | Mostrar el movimiento de todos modos | plain wording
+Next quarter trip | Siguiente cuarto del viaje | viaje, the lab's word for one full trip of the bob
+four cycles | cuatro ciclos | the lab's own Spanish

@@ -3,7 +3,9 @@ Buildless ZornScience simulation. Open index.html through a static web server.
 Adjust mass, pivot-to-center length, release angle, gravity and playback speed. Live energy bars and period predictions; no data recording or storage. An optional Lab check gives a completion code (see below).
 Physics: fixed-step RK4 for the full nonlinear pendulum; actual period computed by arithmetic-geometric mean. Zero gravity releases from rest with no motion.
 
-Version: 1.3.4
+Version: 1.3.5
+
+Version 1.3.5: Reduced motion. When the device asks for less motion, the release button moves the bob a quarter of its trip per press and stops exactly there, so the angle, speed, energy and time read true at both sides and at the bottom, and four presses time one full trip. Step +0.05 s works as before. Playback speed is off, because nothing plays. A **Show the motion anyway** box under the controls brings the animation back for the visit. Nothing changes on a device without the setting.
 
 The bob follows the finger that grabbed it through a change of direction. Canceling leaves it ready to release from the last angle on the chosen side.
 
