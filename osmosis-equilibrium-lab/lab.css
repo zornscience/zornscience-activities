@@ -96,7 +96,8 @@ body:has(.zsa-oe) {background:#eef2f7;}
   .zsa-oe-figure .zsa-oe-water {fill:GrayText; stroke:none;}
   .zsa-oe-figure .zsa-oe-bead {fill:CanvasText; stroke:none;}
   .zsa-oe-figure .zsa-oe-detail {display:none;}
-  .zsa-oe-figure text {fill:CanvasText; stroke:Canvas;}
+  .zsa-oe-figure text {fill:CanvasText;}
+  .zsa-oe-figure .zsa-oe-svgcount {stroke:Canvas;}
   .zsa-oe .zsa-oe-solution[aria-pressed="true"] {outline:3px solid Highlight; outline-offset:-4px;}
 }
 

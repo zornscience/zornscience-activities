@@ -236,3 +236,8 @@ body:has(.zsa-vm) {background:#eef2f5;}
   .zsa-vm-scenebox:not(:has(.zsa-vm-focus)) .zsa-vm-scene {max-height:calc(100vh - 140px);}
 }
 @media (max-width:340px) { .zsa-vm .zsa-vm-predbtn {padding:8px 3px; font-size:14px;} .zsa-vm-arrow {font-size:18px;} }
+/* On phones a row that is recorded no longer needs the knob, so the view and the result share the screen. */
+@media (max-width:600px) {
+  .zsa-vm-taskcard .zsa-vm-focus:has(input:disabled) {display:none;}
+  .zsa-vm-taskcard .zsa-vm-observe p {line-height:1.36;}
+}
