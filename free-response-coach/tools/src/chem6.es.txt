@@ -1,0 +1,33 @@
+# Calentador de manos instantáneo
+Un calentador de manos contiene una bolsa de agua y cloruro de calcio sólido. Cuando la bolsa se rompe, la sal se disuelve y el paquete se calienta. Para probar la idea, un estudiante disuelve 5.55 g de CaCl_{2} (masa molar 110.98 g/mol) en agua en un vaso de espuma sin tapa. La masa total de la solución es de 100.0 g y su temperatura sube de 22.0 °C a 31.0 °C. La capacidad calorífica específica de la solución es de 4.18 J/(g·°C).
+--- A
+<b>Calcula</b> el calor, en kilojoules, que gana la solución.
++1 calc | *q* = *mc*Δ*T* con la masa de toda la solución: 3.76 kJ (3.8 kJ también es correcto)
+~y *q* = (100.0 g)(4.18 J/(g·°C))(9.0 °C) = 3,760 J = 3.76 kJ
+~n *q* = (5.55 g)(4.18 J/(g·°C))(9.0 °C) = 209 J = 0.209 kJ
+~w Se calienta toda la solución, no solo la sal. Usa 100.0 g.
+= Δ*T* = 31.0 °C − 22.0 °C = 9.0 °C
+= *q* = *mc*Δ*T* = (100.0 g)(4.18 J/(g·°C))(9.0 °C) = 3,760 J = 3.76 kJ
+--- B
+<b>Calcula</b> la entalpía de disolución de CaCl_{2} en kJ/mol. Incluye el signo.
++1 calc | −75 kJ/mol, o un valor negativo congruente con la parte A
+~y 5.55 g ÷ 110.98 g/mol = 0.0500 mol. Δ*H* = −3.76 kJ/0.0500 mol = −75 kJ/mol
+~n Δ*H* = 3.76 kJ/0.0500 mol = 75 kJ/mol
+~w La solución se calentó, así que la disolución liberó energía. Δ*H* tiene que ser negativo.
+= Moles de CaCl_{2}: 5.55 g ÷ 110.98 g/mol = 0.0500 mol
+= La solución ganó calor, así que la disolución lo liberó: Δ*H* = −3.76 kJ/0.0500 mol = −75 kJ/mol
+--- C
+<b>Explica</b>, en términos de las atracciones entre las partículas, por qué se libera energía al disolver CaCl_{2}.
++1 why | Explicar que las atracciones que se forman entre los iones y el agua liberan más energía que la que se necesita para separar los iones (y las moléculas de agua)
+~y Se necesita energía para separar los iones, pero se libera más energía cuando los iones son atraídos por las moléculas de agua.
+~n Se libera energía cuando se rompen los enlaces iónicos de CaCl_{2}.
+~w Romper atracciones siempre absorbe energía. La energía se libera cuando se forman nuevas atracciones entre los iones y el agua.
+= Separar los iones entre sí y abrir espacio entre las moléculas de agua absorbe energía. Las nuevas atracciones entre los iones y el agua liberan más energía que esa, así que el proceso completo es exotérmico.
+--- D
+Durante el experimento se perdió algo de calor hacia el aire. ¿La magnitud del Δ*H* del estudiante es mayor que, menor que o igual a la magnitud real? <b>Justifica</b> tu respuesta.
++1 why | "Menor que", porque el cambio de temperatura medido es demasiado pequeño, así que el calor calculado es demasiado pequeño
+~y Menor que. Como se pierde calor hacia el aire, la temperatura sube menos de lo que debería, así que *q* y Δ*H* salen demasiado pequeños.
+~n Menor que, porque se perdió algo de calor.
+~w Relaciónalo con los datos. El calor perdido hace que Δ*T* sea demasiado pequeño, y por eso el *q* calculado también lo es.
+= Menor que. El calor que se va al aire no calienta la solución, así que el Δ*T* medido es demasiado pequeño. El *q* calculado es demasiado pequeño, y también la magnitud de Δ*H*.
+! La solución gana el calor que libera la sal. Los dos números tienen el mismo tamaño y signos opuestos.

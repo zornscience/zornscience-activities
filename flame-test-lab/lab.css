@@ -188,3 +188,5 @@ main.flame-lab [data-zsa-header] h1,.flame-lab h1{color:#eaf1ff!important}
   /* Do not point to a known symbol when testing the unknown. */
   .flame-lab .swatch.now {transform:none;}
 }
+/* The hint in the white Instructions window needs a darker gray than the ones on the stage. */
+.flame-lab dialog .hint{color:#516579}

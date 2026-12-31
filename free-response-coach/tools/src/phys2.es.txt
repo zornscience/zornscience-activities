@@ -1,0 +1,72 @@
+# Una moneda en la tornamesa
+Una moneda de masa *m* está sobre una tornamesa horizontal, a una distancia *r* del eje. La tornamesa parte del reposo y aumenta su rapidez muy despacio, así que la rapidez de la moneda es casi constante en cada vuelta. El coeficiente de fricción estática entre la moneda y la tornamesa es *μ*_{s}. Cuando la rapidez de la moneda es mayor que *v*_{máx}, la moneda se desliza.
+@fig p2-disk | Dos vistas de una tornamesa. La vista desde arriba muestra una moneda a una distancia r del centro. La vista de lado muestra la moneda encima de la tornamesa, a la derecha del eje vertical.
+--- A
+El punto representa la moneda en la vista de lado, cuando está a la derecha del eje y se mueve en un círculo sin deslizarse. <b>Dibuja y rotula</b> las fuerzas que se ejercen sobre la moneda.
+@fig p2-coin | Un solo punto con espacio vacío alrededor.
++1 draw | Una fuerza normal hacia arriba y una fuerza gravitacional hacia abajo de igual longitud
+~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
+~n @fig p2-n1 | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y mide cerca de la mitad de la fuerza gravitacional, que apunta hacia abajo. La fuerza de fricción estática apunta a la izquierda.
+~w La moneda no se mueve hacia arriba ni hacia abajo, así que estas dos fuerzas se equilibran. Dibújalas de la misma longitud.
++1 draw | Una fuerza de fricción estática que apunta a la izquierda, hacia el eje
+~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
+~n @fig p2-n2 | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la derecha, en dirección opuesta al eje.
+~w La fricción es lo que mantiene la moneda en un círculo, así que tiene que apuntar hacia el eje, a la izquierda.
++1 draw | No incluir otras fuerzas, como una fuerza hacia afuera o una "fuerza centrípeta" aparte
+~y @fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
+~n @fig p2-n3 | Diagrama de cuerpo libre con cuatro flechas: la fuerza normal hacia arriba, la fuerza gravitacional hacia abajo, la fuerza de fricción estática a la izquierda y una más a la izquierda rotulada fuerza centrípeta.
+~w "Centrípeta" describe la dirección de la fuerza neta. Aquí la fricción cumple esa función, así que no agregues otra flecha.
+=@fig p2-coin-a | Diagrama de cuerpo libre. La fuerza normal apunta hacia arriba y la fuerza gravitacional apunta hacia abajo con igual longitud. La fuerza de fricción estática apunta a la izquierda, hacia el eje.
+--- B
+<b>Deduce</b> una expresión para *v*_{máx} en términos de *μ*_{s}, *r* y constantes físicas.
++1 know | Usar la fricción como la fuerza neta hacia el centro: *f*_{s} = *mv*^{2}/*r*
+~y La fricción es la única fuerza horizontal, así que *f*_{s} = *mv*^{2}/*r*.
+~n *F* = *ma*, así que *f*_{s} = *ma*.
+~w Da un paso más. La moneda se mueve en un círculo, así que su aceleración es *v*^{2}/*r*.
++1 know | Usar la fuerza de fricción estática máxima *μ*_{s}*F*_{N} con *F*_{N} = *mg*
+~y En *v*_{máx} la fricción es máxima, *μ*_{s}*F*_{N}, y *F*_{N} = *mg*. Entonces *f*_{s} = *μ*_{s}*mg*.
+~n *f*_{s} = *μ*_{s}*F*_{N}
+~w Buen inicio, pero *F*_{N} no es una cantidad dada. La tornamesa es horizontal, así que *F*_{N} = *mg*.
++1 calc | Una expresión final correcta: *v*_{máx} = √(*μ*_{s}*gr*)
+~y *v*_{máx} = √(*μ*_{s}*gr*)
+~n *v*_{máx}^{2} = *μ*_{s}*gr*
+~w Falta un paso. La pregunta pide *v*_{máx}, así que saca la raíz cuadrada.
+= La fricción es la única fuerza horizontal, así que *f*_{s} = *mv*^{2}/*r*.
+= Con la rapidez máxima, *f*_{s} = *μ*_{s}*F*_{N} = *μ*_{s}*mg*. Entonces *μ*_{s}*mg* = *mv*_{máx}^{2}/*r*.
+= *v*_{máx} = √(*μ*_{s}*gr*)
+--- C
+En los ejes, <b>bosqueja</b> la magnitud de la fuerza de fricción sobre la moneda en función de su rapidez, desde el reposo hasta *v*_{máx}. En el eje vertical, rotula la fuerza de fricción en *v*_{máx} en términos de las cantidades dadas y constantes físicas.
+@fig p2-fv | Ejes en blanco de fuerza de fricción contra rapidez. La rapidez v máx está marcada en el eje horizontal.
++1 draw | Una curva que empieza en fuerza cero cuando la rapidez es cero
+~y @fig p2-fv-a | La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g.
+~n @fig p2-c1 | La fuerza de fricción empieza muy por encima de cero cuando la rapidez es cero y sube por una curva hasta mu s por m por g en v máx.
+~w En reposo la moneda no necesita una fuerza hacia el centro, así que la fricción es cero. Empieza la curva en el origen.
++1 draw | Una curva cada vez más inclinada al aumentar la rapidez
+~y @fig p2-fv-a | La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g.
+~n @fig p2-c2 | La fuerza de fricción sube en línea recta desde cero hasta mu s por m por g en v máx.
+~w La fricción depende de *v*^{2}, no de *v*. La gráfica es una curva cada vez más inclinada.
++1 draw | Una curva que termina en *v*_{máx} con la fuerza rotulada *μ*_{s}*mg*
+~y @fig p2-fv-a | La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g.
+~n @fig p2-c3 | La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza está rotulada f máx.
+~w El rótulo tiene que usar cantidades dadas. En *v*_{máx} la fuerza de fricción es *μ*_{s}*mg*.
+=@fig p2-fv-a | La fuerza de fricción empieza en cero y sube por una curva cada vez más inclinada. Termina en la rapidez v máx, donde la fuerza es mu s por m por g.
+--- D.i
+Se cambia la moneda por una de masa 2*m* hecha del mismo metal, a la misma distancia *r*. ¿La mayor rapidez sin deslizarse es ahora mayor que, menor que o igual a *v*_{máx}? <b>Justifica</b> tu respuesta.
++1 why | "Igual a", porque la masa se cancela: al duplicar *m* se duplican tanto la fuerza de fricción necesaria como la fuerza de fricción máxima disponible
+~y Igual a. Una moneda con el doble de masa necesita el doble de fricción, pero la fricción máxima también se duplica, así que la masa se cancela.
+~n Menor que, porque es más difícil mantener en un círculo la moneda más pesada.
+~w Sí necesita más fuerza, pero la fuerza de fricción máxima también se duplica. Los dos efectos se cancelan.
+= Igual a. La expresión *v*_{máx} = √(*μ*_{s}*gr*) no contiene la masa. La moneda más pesada necesita el doble de fuerza de fricción, pero la tornamesa también puede ejercer el doble.
+--- D.ii
+Ahora hay dos monedas idénticas sobre la tornamesa al mismo tiempo, una a una distancia *r* y otra a una distancia 2*r*. La tornamesa aumenta su rapidez despacio desde el reposo. ¿Cuál moneda se desliza primero? <b>Justifica</b> tu respuesta.
++1 why | Decir que las dos monedas tienen el mismo periodo, así que la moneda en 2*r* siempre se mueve al doble de rapidez
+~y Las dos monedas dan la vuelta en el mismo tiempo, pero la de afuera recorre el doble. Así que se mueve al doble de rapidez.
+~n Las dos monedas están en la misma tornamesa, así que tienen la misma rapidez.
+~w Tienen el mismo periodo, no la misma rapidez. La moneda de afuera recorre un círculo más grande en el mismo tiempo.
++1 why | Concluir que la moneda en 2*r* se desliza primero, porque necesita el doble de fuerza de fricción (*mv*^{2}/*r* con 2*v* y 2*r*) y las dos monedas tienen la misma fuerza de fricción máxima
+~y La moneda de afuera se desliza primero. Necesita *m*(2*v*)^{2}/(2*r*), el doble de fricción, pero las dos monedas tienen la misma fricción máxima.
+~n La moneda de afuera se desliza primero, porque se mueve más rápido.
+~w Más rápido, pero en un círculo más grande. Compara la fuerza necesaria, el doble, con la fricción máxima, igual para las dos.
+= Las monedas giran juntas, así que tienen el mismo periodo. La moneda de afuera recorre el doble de distancia en ese tiempo, así que su rapidez es el doble.
+= La fuerza de fricción necesaria es *m*(2*v*)^{2}/(2*r*) = 2*mv*^{2}/*r*, el doble de la que necesita la moneda de adentro. Las dos monedas tienen la misma fuerza de fricción máxima *μ*_{s}*mg*, así que la moneda en 2*r* se desliza primero.
+! *v*_{máx} es mayor en 2*r*, pero solo por un factor de √2. La rapidez real de la moneda de afuera es mayor por un factor de 2, así que de todos modos se desliza primero.

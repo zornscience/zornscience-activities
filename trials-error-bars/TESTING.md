@@ -1,6 +1,6 @@
 # Testing Trials and Error Bars
 
-Version: 1.0.0
+Version: 1.0.1
 
 `npm run test:unit` and `npx playwright test tests/e2e/trials-error-bars.spec.js`. The shared checks (`labs-a11y`, `i18n`, `offline`, `static`, `seo`, `about`, `home`) pick the page up from its folder and `lab.js`.
 

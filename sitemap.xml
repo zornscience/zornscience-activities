@@ -514,6 +514,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/flame-test-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/free-response-coach/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-response-coach/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-response-coach/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/free-response-coach/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/free-response-coach/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-response-coach/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-response-coach/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/free-response-coach/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/free-energy-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-energy-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-energy-lab/?lang=es"/>
@@ -584,6 +596,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/circular-gravity-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/circular-gravity-lab/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/circular-gravity-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/mission-planner/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mission-planner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mission-planner/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mission-planner/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/mission-planner/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mission-planner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mission-planner/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mission-planner/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/hardy-weinberg-lab/</loc>

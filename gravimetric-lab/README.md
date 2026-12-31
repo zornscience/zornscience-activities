@@ -1,4 +1,6 @@
-Version: 1.2.5
+Version: 1.2.6
+
+Version 1.2.6 makes the Instructions and Share windows readable: their text was light on white and is dark on white again. Look only; the model and questions are unchanged.
 
 On phones the existing bench and balance reading sit beside the current action. The busy button keeps keyboard focus and ignores repeat presses. On completion focus follows the result if the student stayed on the button.
 
