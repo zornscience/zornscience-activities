@@ -199,7 +199,7 @@
     path(parent, "M" + pts.join("L") + "Z", paint("candy"), {stroke: "#7c2d12", "stroke-width": 1.5, class: "zsa-oe-sugar"});
   }
   const SUGAR_IN = [[30, 50], [88, 50], [146, 50], [40, 228], [98, 228], [156, 228]];
-  const SUGAR_POS = [[284, 138], [340, 228], [240, 50], [396, 138], [360, 138], [264, 228], [396, 50], [246, 138], [322, 138], [396, 222]];
+  const SUGAR_POS = [[284, 138], [340, 228], [252, 50], [396, 138], [360, 138], [264, 228], [396, 50], [250, 138], [322, 138], [396, 222]];
   // One lane of water: an arrow as wide as the channel with one drop in it for each molecule counted.
   function lane(box, y, count, into) {
     const d = into ? `M398 ${y - 20}H40L12 ${y}L40 ${y + 20}H398` : `M22 ${y - 20}H380L408 ${y}L380 ${y + 20}H22`;
