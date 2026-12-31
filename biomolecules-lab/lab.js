@@ -436,8 +436,6 @@
     const active = document.activeElement;
     if (!["example", "run"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-bm-example-box, .zsa-bm-observe")) return;
-    // Beside the drawing, only the button or the result has to come into view.
-    if (!phone.matches) { active.scrollIntoView({block: "nearest", behavior: "instant"}); return; }
     const scene = sceneBox.getBoundingClientRect();
     const top = scene.top - 8;
     const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
