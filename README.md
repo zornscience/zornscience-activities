@@ -153,7 +153,7 @@ meiosis-lab/               Meiosis and Crossing Over Lab, v1.0.2 (grade 9 Biolog
 biomolecules-lab/          Biomolecules Food Testing Lab, v1.1.0 (grade 9 Biology, Benedict's, iodine, biuret and brown paper tests on known controls, then three seeded mystery foods; 1-tap predictions, worked Row 1 examples, a key terms bar; Lab check with completion code (`BMLC`); English and Mexican Spanish)
 enzyme-lab/                Enzyme Activity Lab, v1.1.3 (grade 9 Biology, catalase fair tests of temperature or pH, ruler measurement, graphing an optimum, active site zoom; English and Mexican Spanish)
 mitosis-lab/               Mitosis Detective: Inside an Onion Root Tip, v1.1.4 (grade 9 Biology, root zones, a focusing microscope, seeded cell tallies, percents to minutes, cycle wheel and copied data; English and Mexican Spanish)
-btb-carbon-cycle-lab/      BTB Carbon Cycle Lab, v1.0.4 (grade 9 Biology, spinach and bromothymol blue in light, dark and control tubes over 24 hours; English and Mexican Spanish)
+btb-carbon-cycle-lab/      BTB Carbon Cycle Lab, v1.1.0 (grade 9 Biology, spinach and bromothymol blue in light, dark and control tubes over 24 hours; English and Mexican Spanish)
 alka-seltzer-reaction-lab/ The Alka-Seltzer Reaction, v1.0.0 (grade 9 Biology, three tablet preparations, manual timing and BTB observations recorded on the lab worksheet; English and Mexican Spanish)
 natural-selection-lab/     Natural Selection Lab, v1.1.0 (grade 9 Biology, beetle generations, camouflage, environmental change and variation; English and Mexican Spanish)
 leaf-disk-lab/             Leaf Disk Lab, v1.2.3 (grade 9 Biology, floating spinach disks, guided photosynthesis investigations and graphs; Lab check with completion code (`LDLC`); English and Mexican Spanish)
