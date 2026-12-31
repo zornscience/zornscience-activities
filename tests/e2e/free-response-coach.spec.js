@@ -21,6 +21,8 @@ async function audit(page, label) {
 }
 // The page may ask before it closes with writing on it. Say yes.
 function leaveFreely(page) { page.on("dialog", (d) => d.accept()); }
+// The line that says how the pick went. It takes the focus, and its words sit in a span beside an icon.
+var verdict = (page) => page.locator(".zsa-frc-verdict");
 var button = (page, name) => page.getByRole("button", {name: name, exact: true});
 // The sample answer that earns the point is A when yesFirst says so. n counts from 1.
 async function pick(page, id, n, right, words) {
@@ -60,7 +62,8 @@ test("You be the scorer: a right and a wrong pick each show which answer earns t
   void problems;
   await go(page);
   await page.getByRole("button", {name: /so the ions in LiNO2 are closer together/}).click();
-  await expect(page.getByText("Good eye! You read that like a scorer.")).toBeFocused();
+  await expect(verdict(page)).toBeFocused();
+  await expect(verdict(page)).toHaveText("Good eye! You read that like a scorer.");
   await expect(page.getByText("Why it misses:")).toBeVisible();
   await expect(page.getByRole("button", {name: /^Answer [AB]/})).toHaveCount(0);
   await audit(page, "scored pair");
@@ -187,6 +190,7 @@ test("the timer is optional, pauses, speaks at 1 minute and at the end, and neve
   void problems; leaveFreely(page);
   await page.clock.install({time: new Date("2026-12-15T12:00:00")});
   await go(page, "?q=chem1");
+  await page.clock.pauseAt(new Date("2026-12-15T13:00:00"));  // from here the clock only moves when the test moves it
   var timer = page.getByRole("timer");
   await expect(timer).toHaveText("9:00");
   await page.clock.runFor(5000);
@@ -200,6 +204,7 @@ test("the timer is optional, pauses, speaks at 1 minute and at the end, and neve
   await button(page, "Resume").click();
   await page.clock.runFor(450000);
   await expect(timer).toHaveText("1:00");
+  await page.clock.runFor(100);
   await expect(page.locator("#zsa-frc-live")).toHaveText("1 minute left.");
   await page.clock.runFor(61000);
   await expect(timer).toHaveText("0:00");
@@ -286,7 +291,7 @@ test("keyboard only: from the course to a scored point", async ({page, problems}
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
-  await expect(page.getByText(/^(Good eye!|Close call!)/)).toBeFocused();
+  await expect(verdict(page)).toBeFocused();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(button(page, "Next point")).toBeFocused();
