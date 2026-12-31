@@ -1,8 +1,15 @@
 # Photoelectric Effect Lab: testing
 
-Version: 1.0.4
+Version: 1.1.0
 
 Run from the repository root: `node --test tests/unit/photoelectric-lab.test.js tests/unit/photoelectric-labcheck.test.js` and `npx playwright test tests/e2e/photoelectric-lab.spec.js tests/e2e/photoelectric-labcheck.spec.js`.
+
+## Bench drawing (tests/e2e/photoelectric-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages: the drawing is on the screen with the three trial buttons, the wavelength steps and the Record button, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- Rays, electrons, arrow lengths, digits and the wavelength in the drawing follow the model at eight lamp settings.
+- The electrons cross once after a trial button, not after recording it, and never with reduced motion.
+- High contrast (light and dark) keeps the lamp, the tube, the rays, the electrons and the counter.
 
 ## Unit tests (tests/unit/photoelectric-lab.test.js)
 
