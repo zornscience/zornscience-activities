@@ -121,7 +121,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-tiletext .zsa-tsp-icon {width:56px; height:56px;}
 .zsa-tsp-headtext {min-width:0; display:grid; gap:4px; justify-items:start;}
 .zsa-tsp-when2 {font-size:16px; color:var(--tsp-pale);}
-.zsa-tsp-status {margin-top:4px!important; padding:7px 14px; border-radius:14px; background:#ffffff1f; font-size:16px; font-weight:600; line-height:1.35;}
+.zsa-tsp-status {margin-top:4px!important; padding:7px 14px; border-radius:14px; background:#ffffff1f; font-size:16px; font-weight:600; line-height:1.35; text-wrap:balance;}
 .zsa-tsp-stage[data-mood="good"] .zsa-tsp-status {background:#065f46;}
 .zsa-tsp-stage[data-mood="tight"] .zsa-tsp-status {background:#8a3206;}
 
@@ -272,7 +272,7 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
   .zsa-tsp-units {grid-template-columns:repeat(2,minmax(0,1fr));}
   .zsa-tsp .zsa-tsp-unit {grid-template-columns:minmax(0,1fr); align-content:start; gap:6px; padding:8px 10px 10px;}
   .zsa-tsp-unitnum {height:30px; font-size:18px;} .zsa-tsp-unitpart {grid-column:1;}
-  .zsa-tsp-tabdate {display:none;}
+  .zsa-tsp-tabdate {display:none;} .zsa-tsp .zsa-tsp-tab {padding:8px 12px; font-size:14px; letter-spacing:-.01em;}
   .zsa-tsp-head {gap:12px; align-items:flex-start;}
   .zsa-tsp-tile {width:84px; min-height:88px; border-radius:18px;} .zsa-tsp-tilenum {font-size:38px;} .zsa-tsp-tiletext {font-size:12px;}
   .zsa-tsp-weekdays, .zsa-tsp-cells {gap:4px;}
@@ -287,6 +287,9 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
   .zsa-tsp-day {padding:12px 12px 14px;}
   .zsa-tsp .zsa-tsp-start .zsa-btn--primary {width:100%;}
   .zsa-tsp-actions .zsa-btn {flex:1 1 40%;}
+  .zsa-tsp-tiles {gap:6px;}
+  .zsa-tsp .zsa-tsp-topictile {grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:2px 10px; min-height:50px; padding:7px 12px;}
+  .zsa-tsp-topicsays {grid-column:1 / -1;}
 }
 
 @media (max-width:379px) {
