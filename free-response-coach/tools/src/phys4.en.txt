@@ -1,0 +1,72 @@
+# Sticky carts
+A spring launcher always gives Cart A the same speed *v*_{0} on a level, low-friction track. Cart A hits Cart B, which is at rest, and the carts stick together. A photogate measures the speed *v* of the joined carts. Students can change the mass *M* of Cart B by adding known masses, and they have a balance only for Cart B. They want to determine *v*_{0} and the mass *m*_{A} of Cart A.
+@fig p4-lab | A launcher at the left sends Cart A to the right at speed v 0. Cart B, loaded with added masses, is at rest. A photogate stands farther to the right.
+--- A
+<b>Describe</b> a procedure the students could use to collect the data they need. Include the quantities to measure, how to measure them, and one step that reduces experimental uncertainty.
++1 plan | Measuring the total mass *M* of Cart B and the speed *v* of the joined carts for at least four or five different values of *M*
+~y Put Cart B on the balance to get *M*. Launch Cart A and read *v* of the joined carts from the photogate. Do this for five different masses.
+~n Measure *M* with the balance, launch Cart A, and read *v* from the photogate.
+~w One value of *M* gives one point, not a graph. Say that you repeat it for at least four or five masses.
++1 plan | A valid step that reduces uncertainty, such as several trials at each mass with the average of *v*, or checking that the track is level
+~y Do three trials with each mass and average the speeds.
+~n Be careful and measure everything accurately.
+~w Too vague to follow. Name one step, such as three trials at each mass and the average of *v*.
+= Measure the mass *M* of Cart B with its added masses on the balance. Place Cart B at rest before the photogate. Launch Cart A so the carts stick together, and record the speed *v* from the photogate.
+= Do three trials and average *v*. Repeat with at least five values of *M*. Check that the track is level so that no net external force acts along it.
+--- B
+The students graph 1/*v* on the vertical axis and *M* on the horizontal axis. <b>Show that</b> the graph should be a straight line, and <b>explain</b> how to use it to <b>find</b> *v*_{0} and *m*_{A}.
++1 know | Using conservation of momentum to show that 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}
+~y *m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, so 1/*v* = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}. This has the form *y* = *mx* + *b*.
+~n *m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, so the graph is a straight line.
+~w The starting equation is right, but the line is not shown yet. Solve for 1/*v* to get the form *y* = *mx* + *b*.
++1 why | Stating that the vertical intercept is 1/*v*_{0} and the slope is 1/(*m*_{A}*v*_{0}) (or that *m*_{A} is the intercept divided by the slope)
+~y The intercept is 1/*v*_{0}, and the slope is 1/(*m*_{A}*v*_{0}).
+~n Use the slope and the intercept to find *v*_{0} and *m*_{A}.
+~w Say what each one equals: the intercept is 1/*v*_{0}, and the slope is 1/(*m*_{A}*v*_{0}).
+= *m*_{A}*v*_{0} = (*m*_{A} + *M*)*v*, so 1/*v* = (*m*_{A} + *M*)/(*m*_{A}*v*_{0}) = [1/(*m*_{A}*v*_{0})]*M* + 1/*v*_{0}.
+= The intercept is 1/*v*_{0}, so *v*_{0} = 1/intercept. The slope is 1/(*m*_{A}*v*_{0}), so *m*_{A} = intercept/slope.
+--- C.i
+One group recorded the data in the table. <b>Complete</b> the table.
+@table
+*M* (kg) ;; *v* (m/s) ;; 1/*v* (s/m)
+0.25 ;; 0.53 ;;
+0.50 ;; 0.41 ;;
+0.75 ;; 0.32 ;;
+1.00 ;; 0.27 ;;
+1.25 ;; 0.23 ;;
+@end
++1 calc | Five correct values: 1.89, 2.44, 3.13, 3.70, and 4.35 s/m (values rounded to two digits are also correct)
+~y 1.89, 2.44, 3.13, 3.70, 4.35
+~n 1.89, 2.44, 3.33, 3.70, 4.35
+~w Four are right, but 1/0.32 = 3.13, not 3.33. All five are needed, so check each one on your calculator.
+= 1/*v* (s/m): 1.89, 2.44, 3.13, 3.70, 4.35
+--- C.ii
+<b>Plot</b> 1/*v* as a function of *M* on the grid. Label the axes with quantities, units, and a numbered scale. <b>Draw</b> a straight line of best fit.
+@fig grid | Blank grid, 10 large squares wide and 8 large squares tall, with no labels.
++1 draw | Axes labeled with quantities and units, with a linear scale that uses at least half of the grid
+~y @fig p4-lab-a | Graph with axes labeled 1 over v in seconds per meter and M in kilograms, an even scale, five points in a rising line and a straight line of best fit.
+~n @fig p4-n1 | The same graph with the axes labeled only 1 over v and M, with no units.
+~w The scale is fine, but the units are missing. Write 1/*v* (s/m) and *M* (kg).
++1 draw | Correctly plotting the five points
+~y @fig p4-lab-a | Graph with five points at (0.25, 1.89), (0.50, 2.44), (0.75, 3.13), (1.00, 3.70) and (1.25, 4.35).
+~n @fig p4-n2 | The same graph with the third point at (0.75, 2.1), far below the line that the other points make.
+~w The third point should be at 3.13 s/m. When one point is far from the pattern, check it against the table.
++1 draw | A straight line of best fit that follows the trend and does not have to pass through the origin
+~y @fig p4-lab-a | Graph with a straight line of best fit that passes close to all five points and crosses the vertical axis at about 1.2.
+~n @fig p4-n3 | Graph with a straight line that starts at the origin and passes above or below most of the points.
+~w This line was forced through the origin. Follow the points and let the line cross the axis where it does, near 1.2 s/m.
+=@fig p4-lab-a | Graph of 1 over v in seconds per meter against the mass of Cart B in kilograms. Five points rise in a straight line from (0.25, 1.89) to (1.25, 4.35). The best fit line has a slope of about 2.5 and crosses the vertical axis at about 1.2 seconds per meter.
+--- D
+Use your line of best fit to <b>calculate</b> *v*_{0} and *m*_{A}.
++1 calc | Calculating *v*_{0} from the intercept (intercept about 1.2 s/m, *v*_{0} about 0.8 m/s)
+~y The intercept is 1.24 s/m, so *v*_{0} = 1/1.24 = 0.81 m/s.
+~n The intercept is 1.24, so *v*_{0} = 1.24 m/s.
+~w The intercept is 1/*v*_{0}, in s/m. Take 1 divided by it.
++1 calc | Calculating *m*_{A} from the slope and intercept (slope about 2.5 s/(m·kg), *m*_{A} about 0.5 kg)
+~y Slope = (4.20 − 1.24)/1.20 = 2.47. *m*_{A} = 1.24/2.47 = 0.50 kg
+~n *m*_{A} = slope = 2.47 kg
+~w The slope is 1/(*m*_{A}*v*_{0}), not the mass. Divide the intercept by the slope.
+= Two points on the line: (0, 1.24 s/m) and (1.20 kg, 4.20 s/m). Slope = (2.96 s/m)/(1.20 kg) = 2.47 s/(m·kg).
+= *v*_{0} = 1/(1.24 s/m) = 0.81 m/s
+= *m*_{A} = intercept/slope = 1.24/2.47 = 0.50 kg
+! Kinetic energy is not conserved when the carts stick together. Use momentum, not energy, to relate *v* and *v*_{0}.

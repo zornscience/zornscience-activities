@@ -1,0 +1,81 @@
+# Blue sparkling drink
+A company makes a blue sparkling drink. The color comes from a dye, the flavor is added as a solution in ethanol, and the bubbles are carbon dioxide. A chemist measures the absorbance of four solutions of the dye at 630 nm in a cuvette with a path length of 1.00 cm.
+@table
+Concentration of dye (M) ;; Absorbance
+1.00 × 10^{−6} ;; 0.130
+2.00 × 10^{−6} ;; 0.260
+3.00 × 10^{−6} ;; 0.390
+4.00 × 10^{−6} ;; 0.520
+@end
+--- A.i
+The dye absorbs light most strongly at 630 nm. <b>Explain</b> why this makes 630 nm a good wavelength for the measurements.
++1 why | Saying that a small change in concentration gives the largest change in absorbance, so the measurement is more sensitive
+~y At 630 nm, even a small change in concentration makes a clear change in absorbance, so the measurement is more precise.
+~n 630 nm is good because the dye absorbs the most light there.
+~w The question already says that. Add why it helps: small changes in concentration are easier to measure.
+= Where the dye absorbs most strongly, a small change in concentration gives a large change in absorbance. That makes the measurement more sensitive.
+--- A.ii
+<b>Calculate</b> the molar absorptivity of the dye at 630 nm. Include units.
++1 calc | 1.30 × 10^{5} M^{−1} cm^{−1}, with units
+~y *ε* = *A*/(*bc*) = 0.130/[(1.00 cm)(1.00 × 10^{−6} M)] = 1.30 × 10^{5} M^{−1} cm^{−1}
+~n *ε* = 0.130/[(1.00)(1.00 × 10^{−6})] = 1.30 × 10^{5}
+~w The number is right, but the question asks for units. Dividing by cm and M gives M^{−1} cm^{−1}.
+= *A* = *εbc*, so *ε* = *A*/(*bc*) = 0.130/[(1.00 cm)(1.00 × 10^{−6} M)] = 1.30 × 10^{5} M^{−1} cm^{−1}
+--- B
+The chemist removes the gas from the drink, adds water to 5.00 mL of the drink until the volume is 50.00 mL, and measures an absorbance of 0.325 for the diluted sample. Only the dye absorbs light at 630 nm. <b>Calculate</b> the concentration of dye in the original drink.
++1 calc | The concentration of the diluted sample: 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M, or a value consistent with part A
+~y *c* = *A*/(*εb*) = 0.325/(1.30 × 10^{5}) = 2.50 × 10^{−6} M in the diluted sample
+~n *c* = *A* × *ε* = (0.325)(1.30 × 10^{5}) = 4.23 × 10^{4} M
+~w Solve for *c* before you use numbers: divide by *ε*, not multiply. A concentration of 42,300 M is also impossible, which is a sign to check.
++1 calc | Multiplying by the dilution factor of 10: 2.50 × 10^{−5} M in the drink, or a value consistent with the first step
+~y The sample was diluted from 5.00 mL to 50.00 mL, so the drink is 10 times more concentrated: 2.50 × 10^{−5} M.
+~n The concentration of dye in the drink is 2.50 × 10^{−6} M.
+~w That is the diluted sample. The drink was diluted 10 times, so multiply by 10.
+= Diluted sample: *c* = 0.325/[(1.30 × 10^{5} M^{−1} cm^{−1})(1.00 cm)] = 2.50 × 10^{−6} M
+= Drink: (2.50 × 10^{−6} M)(50.00 mL/5.00 mL) = 2.50 × 10^{−5} M
+--- C
+There was a fingerprint on the cuvette when the chemist measured the diluted drink. Will the calculated concentration of dye be greater than, less than, or equal to the actual concentration? <b>Justify</b> your answer.
++1 why | "Greater than," because the fingerprint blocks some light, so the measured absorbance is too high
+~y Greater than. The fingerprint blocks some of the light, so the absorbance reads too high, and so does the concentration.
+~n Greater than, because the fingerprint affects the measurement.
+~w Affects it how? Say that it blocks light, so the absorbance is too high.
+= Greater than. The fingerprint absorbs or scatters some of the light, so less light reaches the detector. The absorbance reads too high, and a higher absorbance gives a higher calculated concentration.
+--- D
+Ethanol and dimethyl ether have the same molecular formula, C_{2}H_{6}O. <b>Explain</b> the difference in their boiling points in terms of intermolecular forces.
+@table
+Substance ;; Structure ;; Boiling point (°C)
+Ethanol ;; CH_{3}CH_{2}OH ;; 78
+Dimethyl ether ;; CH_{3}OCH_{3} ;; −24
+@end
++1 know | Stating that ethanol molecules form hydrogen bonds with each other (they have an O-H bond) and dimethyl ether molecules do not
+~y Ethanol has an O-H bond, so its molecules form hydrogen bonds with each other. Dimethyl ether has no O-H bond, so it has only dipole-dipole and dispersion forces.
+~n Ethanol has hydrogen bonds because it contains hydrogen and oxygen.
+~w So does dimethyl ether. Hydrogen bonds between molecules need H bonded to N, O, or F. Say that ethanol has O-H and the ether does not.
++1 why | Explaining that the forces between ethanol molecules are stronger, so more energy is needed to separate the molecules
+~y The forces between ethanol molecules are stronger, so it takes more energy to pull the molecules apart and boil the liquid.
+~n The bonds in ethanol are stronger, so it takes more heat to break them.
+~w Which bonds? Boiling does not break the bonds inside a molecule. Say that the forces between molecules are stronger.
+= Both substances have dispersion and dipole-dipole forces. Ethanol also has an O-H bond, so its molecules form hydrogen bonds with each other. Dimethyl ether has no H bonded to O.
+= The forces between ethanol molecules are stronger, so more energy is needed to separate them, and the boiling point is higher.
+--- E.i
+The chemist collects all of the carbon dioxide from one can in a rigid 2.00 L container at 25 °C. The pressure is 0.612 atm. <b>Calculate</b> the moles of carbon dioxide.
++1 calc | *n* = *PV*/(*RT*) = 0.0501 mol (0.0500 mol is also correct), with the temperature in kelvins
+~y *n* = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol
+~n *n* = (0.612)(2.00)/[(0.08206)(25)] = 0.597 mol
+~w The temperature must be in kelvins: 25 + 273 = 298 K.
+= *n* = *PV*/(*RT*) = (0.612 atm)(2.00 L)/[(0.08206 L·atm/(mol·K))(298 K)] = 0.0501 mol
+--- E.ii
+The container is heated to 50 °C. <b>Explain</b>, in terms of the motion of the particles, why the pressure increases.
++1 why | Explaining that the molecules move faster, so they hit the walls more often and with more force
+~y At a higher temperature the molecules move faster. They hit the walls more often and harder, so the pressure goes up.
+~n The pressure increases because pressure and temperature are directly proportional.
+~w That is the gas law. The question asks about particles: how they move and how they hit the walls.
+= At 50 °C the average kinetic energy of the molecules is higher, so they move faster. They hit the walls more often and with more force, so the pressure increases.
+--- E.iii
+When the gas is cooled and compressed until it is close to becoming a liquid, the measured pressure is lower than the pressure from *PV* = *nRT*. <b>Explain</b> why.
++1 why | Explaining that attractions between the molecules reduce the force of their collisions with the walls
+~y The molecules are close together and slow, so they attract each other. That pulls them back a little, and they hit the walls with less force.
+~n Real gases do not follow the ideal gas law at low temperatures.
+~w This says that the gas is not ideal, but not why. Name the cause: attractions between the molecules.
+= When the molecules are slow and close together, the attractions between them matter. The attractions pull molecules away from the walls, so the collisions are weaker and the pressure is lower than the ideal value.
+! Boiling separates molecules from each other. It does not break the covalent bonds inside them.

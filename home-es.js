@@ -410,6 +410,9 @@
   "Study Plan": "Plan de estudio",
   "Test Study Planner": "Planificador de estudio para tu examen",
   "Pick your units, your test date and your free time. Get a plan for each day, with links to the lessons, videos and practice.": "Elige tus unidades, la fecha de tu examen y tu tiempo libre. Recibe un plan para cada día, con enlaces a las lecciones, los videos y la práctica.",
+  "Free-Response Practice": "Práctica de respuesta libre",
+  "Free-Response Coach": "Práctica de respuesta libre",
+  "Write an answer to an original AP® Chemistry, AP® Biology or AP® Physics 1 question, score it one point at a time and fix what is missing.": "Responde una pregunta original de Química AP®, Biología AP® o Física 1 AP®, califica tu respuesta punto por punto y corrige lo que le falta.",
   // Teachers
   "For teachers": "Para docentes",
   "Activities marked with a completion code end a full round with a code that students can paste into Google Classroom.": "Las actividades marcadas con código de finalización terminan una ronda completa con un código que los estudiantes pueden pegar en Google Classroom.",

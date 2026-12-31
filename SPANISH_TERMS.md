@@ -5240,6 +5240,35 @@ English | Mexican Spanish | Source
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
 
+## Free-Response Coach (free-response-coach 1.0.0)
+
+New activity. The title follows the "Práctica de" pattern of the Style Kit. AP Chemistry, AP Biology and AP Physics 1 names and unit names are the ones on the live Spanish pages.
+
+English | Mexican Spanish
+--- | ---
+Free-Response Coach | Práctica de respuesta libre
+free-response question | pregunta de respuesta libre
+rubric | guía de calificación
+score (verb) | calificar
+earns the point / does not earn the point | gana el punto / no gana el punto
+You be the scorer | Ahora calificas tú
+sample answer | ejemplo de respuesta
+Why it misses: | Por qué no lo gana:
+Not yet | Todavía no
+My fix | Mi corrección
+timer | cronómetro
+sketch / draw and label | bosqueja / dibuja y rotula
+a value consistent with part A | un valor congruente con la parte A
+contractions per minute (rate of a repeated event) | frecuencia de contracción
+dashed line | línea discontinua
+turns around (motion) | cambia de sentido
+food web | red trófica
+overall equation | ecuación global
+buffer | solución amortiguadora
+driving force (cell) | fuerza impulsora
+
+Uncertain: "red trófica" follows the Style Kit; the published AP Biology Unit 8 free-response files say "red alimenticia".
+
 ## Trials and Error Bars (trials-error-bars 1.0.0)
 
 Reused from the Statistics and Graphs lessons and the Style Kit: ensayo, media, rango, desviación estándar, error estándar (EE), barras de error, se traslapan, contra (vs.), pendiente, ordenada al origen, línea de mejor ajuste, tabla, reporte de laboratorio.

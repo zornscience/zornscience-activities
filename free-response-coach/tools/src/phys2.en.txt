@@ -1,0 +1,72 @@
+# Coin on a turntable
+A coin of mass *m* sits on a level turntable at a distance *r* from the axis. The turntable starts at rest and speeds up very slowly, so the coin's speed is nearly constant during any one turn. The coefficient of static friction between the coin and the turntable is *μ*_{s}. When the coin's speed is greater than *v*_{max}, the coin slips.
+@fig p2-disk | Two views of a turntable. The top view shows a coin a distance r from the center. The side view shows the coin on top of the turntable, to the right of the vertical axis.
+--- A
+The dot represents the coin in the side view, when the coin is to the right of the axis and is moving in a circle without slipping. <b>Draw and label</b> the forces exerted on the coin.
+@fig p2-coin | A single dot with empty space around it.
++1 draw | An upward normal force and a downward gravitational force of equal length
+~y @fig p2-coin-a | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis.
+~n @fig p2-n1 | Free-body diagram. The normal force points up and is about half as long as the gravitational force, which points down. The static friction force points left.
+~w The coin does not move up or down, so these two forces balance. Draw them the same length.
++1 draw | A static friction force that points left, toward the axis
+~y @fig p2-coin-a | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis.
+~n @fig p2-n2 | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points right, away from the axis.
+~w Friction is what keeps the coin in a circle, so it must point toward the axis, to the left.
++1 draw | No other forces, such as an outward force or a separate "centripetal force"
+~y @fig p2-coin-a | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis.
+~n @fig p2-n3 | Free-body diagram with four arrows: the normal force up, the gravitational force down, the static friction force to the left, and one more to the left labeled centripetal force.
+~w "Centripetal" describes the direction of the net force. Here friction does that job, so do not add another arrow.
+=@fig p2-coin-a | Free-body diagram. The normal force points up and the gravitational force points down with equal length. The static friction force points left, toward the axis.
+--- B
+<b>Derive</b> an expression for *v*_{max} in terms of *μ*_{s}, *r*, and physical constants.
++1 know | Using friction as the net force toward the center: *f*_{s} = *mv*^{2}/*r*
+~y Friction is the only horizontal force, so *f*_{s} = *mv*^{2}/*r*.
+~n *F* = *ma*, so *f*_{s} = *ma*.
+~w Go one step further. The coin moves in a circle, so its acceleration is *v*^{2}/*r*.
++1 know | Using the maximum static friction force *μ*_{s}*F*_{N} with *F*_{N} = *mg*
+~y At *v*_{max} the friction is at its maximum, *μ*_{s}*F*_{N}, and *F*_{N} = *mg*. So *f*_{s} = *μ*_{s}*mg*.
+~n *f*_{s} = *μ*_{s}*F*_{N}
+~w Good start, but *F*_{N} is not a given quantity. The turntable is level, so *F*_{N} = *mg*.
++1 calc | A correct final expression: *v*_{max} = √(*μ*_{s}*gr*)
+~y *v*_{max} = √(*μ*_{s}*gr*)
+~n *v*_{max}^{2} = *μ*_{s}*gr*
+~w One step left. The question asks for *v*_{max}, so take the square root.
+= Friction is the only horizontal force, so *f*_{s} = *mv*^{2}/*r*.
+= At the greatest speed, *f*_{s} = *μ*_{s}*F*_{N} = *μ*_{s}*mg*. Then *μ*_{s}*mg* = *mv*_{max}^{2}/*r*.
+= *v*_{max} = √(*μ*_{s}*gr*)
+--- C
+On the axes, <b>sketch</b> the magnitude of the friction force on the coin as a function of the coin's speed, from rest to *v*_{max}. On the vertical axis, label the friction force at *v*_{max} in terms of given quantities and physical constants.
+@fig p2-fv | Blank axes for friction force against speed. The speed v max is marked on the horizontal axis.
++1 draw | A curve that starts at zero force at zero speed
+~y @fig p2-fv-a | The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g.
+~n @fig p2-c1 | The friction force starts well above zero at zero speed and rises along a curve to mu s times m times g at v max.
+~w At rest the coin needs no force toward the center, so friction is zero. Start the curve at the origin.
++1 draw | A curve that gets steeper as speed increases
+~y @fig p2-fv-a | The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g.
+~n @fig p2-c2 | The friction force rises in a straight line from zero to mu s times m times g at v max.
+~w Friction depends on *v*^{2}, not on *v*. The graph is a curve that gets steeper.
++1 draw | A curve that ends at *v*_{max} with the force labeled *μ*_{s}*mg*
+~y @fig p2-fv-a | The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g.
+~n @fig p2-c3 | The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is labeled f max.
+~w The label must use given quantities. At *v*_{max} the friction force is *μ*_{s}*mg*.
+=@fig p2-fv-a | The friction force starts at zero and rises along a curve that gets steeper. It ends at the speed v max, where the force is mu s times m times g.
+--- D.i
+The coin is replaced by a coin of mass 2*m* made of the same metal, at the same distance *r*. Is the greatest speed without slipping now greater than, less than, or equal to *v*_{max}? <b>Justify</b> your answer.
++1 why | "Equal to," because mass cancels: doubling *m* doubles both the friction force needed and the maximum friction force available
+~y Equal to. A coin with twice the mass needs twice the friction, but the maximum friction doubles too, so the mass cancels.
+~n Less than, because the heavier coin is harder to keep in a circle.
+~w It does need more force, but the maximum friction force also doubles. The two effects cancel.
+= Equal to. The expression *v*_{max} = √(*μ*_{s}*gr*) does not contain mass. The heavier coin needs twice the friction force, but the turntable can also exert twice as much.
+--- D.ii
+Two identical coins now sit on the turntable at the same time, one at distance *r* and one at distance 2*r*. The turntable slowly speeds up from rest. Which coin slips first? <b>Justify</b> your answer.
++1 why | Saying that both coins have the same period, so the coin at 2*r* always moves twice as fast
+~y Both coins go around in the same time, but the outer one travels twice as far. So it moves twice as fast.
+~n Both coins are on the same turntable, so they have the same speed.
+~w They have the same period, not the same speed. The outer coin covers a bigger circle in the same time.
++1 why | Concluding that the coin at 2*r* slips first, because it needs twice the friction force (*mv*^{2}/*r* with 2*v* and 2*r*) while both coins have the same maximum friction force
+~y The outer coin slips first. It needs *m*(2*v*)^{2}/(2*r*), twice as much friction, but both coins have the same maximum friction.
+~n The outer coin slips first, because it is moving faster.
+~w It is faster, but its circle is also bigger. Compare the force needed, twice as much, with the maximum friction, the same for both.
+= The coins go around together, so they have the same period. The outer coin travels twice as far in that time, so its speed is twice as great.
+= The friction force needed is *m*(2*v*)^{2}/(2*r*) = 2*mv*^{2}/*r*, twice the force the inner coin needs. Both coins have the same maximum friction force *μ*_{s}*mg*, so the coin at 2*r* slips first.
+! *v*_{max} is larger at 2*r*, but only by a factor of √2. The outer coin's actual speed is larger by a factor of 2, so it still slips first.

@@ -1,0 +1,32 @@
+# Inside the nitrite ion
+The nitrite ion, NO_{2}^{−}, is used to cure meats such as ham. In this ion, both oxygen atoms are bonded to the nitrogen atom.
+--- A
+<b>Draw</b> a complete Lewis diagram of the nitrite ion. Show all bonding and nonbonding electrons.
++1 draw | One N=O double bond, one N-O single bond, a lone pair on nitrogen, and complete octets (18 valence electrons)
+~y @fig c2-y | Lewis diagram of NO2 minus. Nitrogen in the center has one lone pair, a double bond to one oxygen with two lone pairs and a single bond to the other oxygen with three lone pairs.
+~n @fig c2-n | Lewis diagram of NO2 minus. Nitrogen in the center has no lone pair, a double bond to one oxygen with two lone pairs and a single bond to the other oxygen with three lone pairs.
+~w Count the electrons: this drawing has 16, and NO_{2}^{−} has 18. The missing pair belongs on nitrogen.
+= Valence electrons: 5 + 2(6) + 1 = 18.
+=@fig c2-y | Lewis diagram of NO2 minus. Nitrogen in the center has one lone pair, a double bond to one oxygen with two lone pairs and a single bond to the other oxygen with three lone pairs.
+--- B
+Is the O-N-O bond angle greater than, less than, or equal to 120°? <b>Justify</b> your answer using VSEPR theory.
++1 why | "Less than," because nitrogen has three electron domains and its lone pair repels the bonding pairs more strongly
+~y Less than 120°. Nitrogen has three electron domains, and the lone pair pushes the two bonds closer together.
+~n Less than 120°, because the ion is bent.
+~w Bent names the shape. It does not say why the angle is smaller. Name the lone pair and its repulsion.
+= Less than 120°. Nitrogen has three electron domains, which start out 120° apart. The lone pair takes up more space than a bond and pushes the N-O bonds closer together.
+--- C
+Both N-O bonds in the ion are 124 pm long. A typical N-O single bond is about 140 pm and a typical N=O double bond is about 120 pm. <b>Explain</b> why the two bonds are the same length.
++1 why | Explaining that the ion has two resonance structures, so the electrons are spread over both bonds and each bond is an average between a single and a double bond
+~y There are two resonance structures. The real ion is an average of them, with the electrons spread over both bonds, so both bonds are the same, between single and double.
+~n The double bond flips back and forth between the two oxygen atoms, so both bonds look the same.
+~w Nothing flips. The ion is always one structure, an average, with the electrons spread over both bonds.
+= Two equal resonance structures can be drawn. The real ion is an average of both, with the electrons of the second bond spread over both N-O bonds. Each bond is between a single and a double bond, so the lengths are equal.
+--- D
+Is the magnitude of the lattice energy of LiNO_{2} greater than, less than, or equal to that of KNO_{2}? <b>Justify</b> your answer using Coulomb's law.
++1 why | "Greater than," because Li^{+} is smaller than K^{+}, so the ions are closer together and attract more strongly
+~y Greater than. Li^{+} is smaller than K^{+}, so the ions in LiNO_{2} are closer together and the attraction is stronger.
+~n Greater than, because Li^{+} is smaller.
+~w So close. Finish the thought: smaller ions sit closer together, so they attract more strongly.
+= Greater than. The charges are the same in both salts, but Li^{+} has a smaller radius than K^{+}. The ions in LiNO_{2} are closer together, so by Coulomb's law they attract more strongly.
+! Resonance does not mean that the ion switches between structures. It means that one drawing is not enough to show where the electrons are.

@@ -1,0 +1,37 @@
+# Copper and nickel cell
+A student builds a galvanic cell at 25 °C. One half-cell has a nickel electrode in 1.0 M Ni(NO_{3})_{2}. The other has a copper electrode in 1.0 M Cu(NO_{3})_{2}.
+@fig c9-cell | Galvanic cell. A nickel electrode stands in a solution of nickel 2 plus ions on the left, and a copper electrode stands in a solution of copper 2 plus ions on the right. A wire with a voltmeter joins the electrodes, and a salt bridge joins the solutions.
+@table
+Half-reaction ;; *E*° (V)
+Cu^{2+}(*aq*) + 2*e*^{−} → Cu(*s*) ;; +0.34
+Ni^{2+}(*aq*) + 2*e*^{−} → Ni(*s*) ;; −0.26
+@end
+--- A
+<b>Calculate</b> the standard cell potential, *E*°_{cell}.
++1 calc | 0.34 V − (−0.26 V) = 0.60 V
+~y *E*°_{cell} = 0.34 V − (−0.26 V) = 0.60 V
+~n *E*°_{cell} = 0.34 V + (−0.26 V) = 0.08 V
+~w Nickel is oxidized, so its reduction potential is subtracted: 0.34 − (−0.26).
+= Copper(II) has the higher reduction potential, so it is reduced. *E*°_{cell} = 0.34 V − (−0.26 V) = 0.60 V
+--- B
+<b>Calculate</b> Δ*G*° for the cell reaction in kJ/mol_{rxn}.
++1 calc | Using *n* = 2 in Δ*G*° = −*nFE*°: about −120 kJ/mol_{rxn} (−116), or a value consistent with part A
+~y Δ*G*° = −*nFE*° = −(2)(96,485 C/mol)(0.60 V) = −116,000 J = −116 kJ/mol_{rxn}
+~n Δ*G*° = −*nFE*° = −(1)(96,485 C/mol)(0.60 V) = −58 kJ/mol_{rxn}
+~w Count the electrons in the half-reactions. Two are transferred, so *n* = 2.
+= Δ*G*° = −*nFE*° = −(2)(96,485 C/mol)(0.60 J/C) = −116,000 J/mol_{rxn}, or about −120 kJ/mol_{rxn}
+--- C
+Which electrode loses mass as the cell runs? <b>Justify</b> your answer with a half-reaction.
++1 why | The nickel electrode, because Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, so nickel atoms leave the metal as ions
+~y The nickel electrode. Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}, so nickel atoms leave the metal and go into the solution as ions.
+~n The nickel electrode, because it is the anode.
+~w True, but the question asks for a half-reaction. Show nickel metal turning into ions.
+= The nickel electrode loses mass. Nickel is oxidized at the anode: Ni(*s*) → Ni^{2+}(*aq*) + 2*e*^{−}. Atoms of the solid metal become ions in the solution.
+--- D
+The student builds a second cell that is the same, except that [Cu^{2+}] is 0.010 M. Is the potential of this cell greater than, less than, or equal to *E*°_{cell}? <b>Justify</b> your answer using *Q*.
++1 why | "Less than," because *Q* = [Ni^{2+}]/[Cu^{2+}] = 100 is greater than 1, so the cell is closer to equilibrium
+~y Less than. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. *Q* is greater than 1, so the cell is closer to equilibrium and the voltage is lower.
+~n Less than, because there is less Cu^{2+} to react.
+~w The question asks you to use *Q*. Show that *Q* is greater than 1, so the cell is closer to equilibrium than the standard cell.
+= Less than. *Q* = [Ni^{2+}]/[Cu^{2+}] = 1.0/0.010 = 100. In the standard cell *Q* = 1. A larger *Q* is closer to *K*, so the driving force and the voltage are smaller.
+! At equilibrium *Q* = *K* and the voltage is zero. The closer *Q* is to *K*, the lower the voltage.

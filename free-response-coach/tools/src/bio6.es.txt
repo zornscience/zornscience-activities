@@ -1,0 +1,33 @@
+# Un ribosoma en acción
+El modelo muestra un ribosoma durante la traducción. AUG codifica Met, GCU codifica Ala, UGG codifica Trp y GAA codifica Glu. UAA y UGA son codones de terminación.
+@fig b6-ribo | Modelo de la traducción. El ARNm dice, de 5 prima a 3 prima, A U G, G C U, U G G, G A A, U A A. Un ribosoma cubre el segundo y el tercer codón. Un ARNt en el segundo codón sostiene una cadena de dos aminoácidos, Met y Ala, y su anticodón se muestra como tres signos de interrogación. Un ARNt en el tercer codón tiene el anticodón A C C y sostiene el aminoácido Trp.
+Figura 1. Modelo de la traducción. Los círculos son aminoácidos.
+--- A
+<b>Identifica</b> las tres bases del anticodón marcado "???" en el orden en que se aparean con el codón de izquierda a derecha.
++1 know | CGA
+~y CGA
+~n CGT
+~w Casi. Un ARNt está hecho de ARN, que no tiene T. La base que se aparea con U es A.
+= El codón es GCU, así que las bases del anticodón son C, G y A.
+--- B
+<b>Explica</b> cómo las moléculas de ARNt hacen que los aminoácidos se agreguen en el orden correcto.
++1 why | Explicar que cada ARNt lleva un aminoácido específico, y su anticodón se aparea solo con el codón correspondiente del ARNm
+~y Cada ARNt lleva un tipo de aminoácido, y su anticodón solo se aparea con el codón correspondiente. Así, los codones determinan el orden.
+~n El ARNt lleva aminoácidos al ribosoma.
+~w Esa es su función, pero no dice cómo se determina el orden. Agrega el apareamiento entre el anticodón y el codón.
+= Cada ARNt lleva un tipo de aminoácido. Su anticodón se aparea con el codón correspondiente, así que el orden de los codones del ARNm determina el orden de los aminoácidos.
+--- C
+Una mutación en el ADN cambia el tercer codón de UGG a UGA. <b>Usa el modelo</b> para determinar los aminoácidos del polipéptido que se producirá.
++1 data | Met y Ala solamente, porque UGA es un codón de terminación
+~y Solo Met y Ala, porque UGA es un codón de terminación
+~n Met, Ala y Glu, porque el tercer codón se salta
+~w El ribosoma no se salta un codón de terminación. La traducción termina ahí, así que Glu nunca se agrega.
+= UGA es un codón de terminación, así que la traducción termina ahí. El polipéptido tiene solo dos aminoácidos: Met y Ala.
+--- D
+Otra mutación cambia el segundo codón de GCU a GCC. <b>Explica</b> cómo esta mutación podría no tener efecto en la proteína.
++1 why | Explicar que más de un codón puede codificar el mismo aminoácido (redundancia), así que GCC también puede codificar Ala
+~y Codones diferentes pueden codificar el mismo aminoácido. Si GCC también codifica Ala, la proteína es la misma.
+~n Solo cambió una base, y un cambio tan pequeño no importa.
+~w Una base puede importar mucho, como en la parte C. Di que GCC puede codificar el mismo aminoácido, Ala.
+= El código genético es redundante, así que varios codones pueden codificar el mismo aminoácido. GCC también codifica Ala, así que la secuencia de aminoácidos no cambia.
+! El polipéptido se produce en el ribosoma a partir del ARNm. El ARNm mismo no se convierte en proteína.

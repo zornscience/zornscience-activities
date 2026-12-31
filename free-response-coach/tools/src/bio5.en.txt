@@ -1,0 +1,31 @@
+# Pale leaves
+A plant species has green leaves. Some plants have pale leaves because of a mutation in the DNA of their chloroplasts. When a flower on a pale plant gets pollen from a green plant, all of the offspring are pale. In this species, seeds get their chloroplasts only from the egg cell.
+--- A
+<b>Describe</b> one way in which the inheritance of a gene in chloroplast DNA is different from the inheritance of a gene in the nucleus.
++1 know | Saying that chloroplast genes come from only one parent (through the egg), while genes in the nucleus come from both parents (or do not follow Mendelian ratios)
+~y Chloroplast genes come only from the parent that makes the egg. Genes in the nucleus come from both parents.
+~n Chloroplast genes are in the chloroplast and nuclear genes are in the nucleus.
+~w That is where the genes are, not how they are inherited. Say which parent each kind comes from.
+= An offspring gets one allele of a nuclear gene from each parent. It gets chloroplast genes from only one parent, through the egg cell.
+--- B
+<b>Explain</b> why chloroplasts have their own DNA, according to the theory of endosymbiosis.
++1 why | Explaining that chloroplasts came from free-living photosynthetic prokaryotes that were taken in by a larger cell and kept some of their own DNA
+~y Chloroplasts used to be free-living photosynthetic prokaryotes. A bigger cell took them in, and they kept some of their own DNA.
+~n Chloroplasts need their own DNA to make the proteins for photosynthesis.
+~w That is what the DNA is for. The theory explains where it came from: a prokaryote that a larger cell took in.
+= Long ago, a larger cell took in a photosynthetic prokaryote that had its own DNA. The prokaryote survived inside the cell, and its descendants became chloroplasts that still have some of that DNA.
+--- C
+A flower on a green plant gets pollen from a pale plant. <b>Predict</b> the phenotypes of the offspring.
++1 why | Predicting that all of the offspring are green
+~y All of the offspring will be green.
+~n Three out of four offspring will be green.
+~w That ratio is for a gene in the nucleus. Chloroplasts come only from the egg cell, so all of the offspring are the same.
+= All of the offspring will have green leaves.
+--- D
+<b>Justify</b> your prediction.
++1 why | Reasoning that the offspring get chloroplasts only from the egg cell of the green plant, which has normal chloroplast DNA, and none from the pollen
+~y The egg cell is from the green plant, so the seeds get normal chloroplasts. The pollen from the pale plant doesn't give any.
+~n Green is dominant over pale.
+~w Dominance is about two alleles in the nucleus. Here only the egg cell gives chloroplasts.
+= The egg cell comes from the green plant, so it has normal chloroplasts. The pollen of the pale plant gives no chloroplasts, so the mutation is not passed on.
+! Do not use a Punnett square for chloroplast genes. The result depends on which parent makes the egg cell.
