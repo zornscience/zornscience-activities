@@ -81,10 +81,10 @@
     var w = Math.max(260, el("chart").clientWidth || 300), sideways = innerWidth > 600, wide = w >= 400;
     function longest(axis) {return Math.max.apply(null,axis.ticks.map(function (n) {return model.tickFormat(n,axis.step).length*7.3;}));}
     var yWide = Math.min(longest(ya), w*.3), xWide = Math.min(longest(xa), w*.4);
-    var shape = {w:w, h:sideways ? 240 : Math.min(Math.round(w*.9), 360), left:Math.round(34+yWide), top:fitShown&&!wide ? 52 : 30, wide:wide, yWide:yWide, xWide:xWide};
+    var shape = {w:w, h:sideways ? 240 : Math.min(Math.round(w), 360), left:Math.round(34+yWide), top:fitShown&&!wide ? 53 : 34, wide:wide, yWide:yWide, xWide:xWide};
     shape.reminder = points.length>0 && (!value("xname") || !value("yname"));
     shape.width = w-shape.left-Math.max(14,Math.round(xWide/2)+4);
-    shape.height = shape.h-shape.top-(shape.reminder&&!wide ? 78 : 62);
+    shape.height = shape.h-shape.top-(shape.reminder&&!wide ? 82 : 66);
     // Every line stays; when the numbers are long, only every second or third line is numbered, counted from zero.
     shape.every = Math.min(xa.ticks.length-1, Math.max(1, Math.ceil((xWide+8)/(shape.width/(xa.ticks.length-1)))));
     shape.from = Math.max(0, xa.ticks.indexOf(0));
