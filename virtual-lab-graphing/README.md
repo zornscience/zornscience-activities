@@ -1,6 +1,6 @@
 # Virtual Lab Graphing Tool
 
-Version: 1.2.11
+Version: 1.2.12
 
 On phones, the lesson example selector and Load sit beside the original chart. The plot title wraps above it and the remove buttons have 44 px targets. Downloaded graphs keep their SVG titles.
 

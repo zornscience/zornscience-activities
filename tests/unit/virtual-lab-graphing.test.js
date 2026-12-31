@@ -130,6 +130,6 @@ test("past 2^53, where neighboring whole numbers cannot all be told apart, ticks
 
 test("the graphing page and all versioned assets ship together", () => {
   const html = require("node:fs").readFileSync(require.resolve("../../virtual-lab-graphing/index.html"), "utf8");
-  assert.match(html, /name="zsa-version" content="1\.2\.11"/);
-  assert.deepEqual([...new Set(Array.from(html.matchAll(/\?v=([^"]+)/g), m => m[1]))], ["1.2.11"]);
+  assert.match(html, /name="zsa-version" content="1\.2\.12"/);
+  assert.deepEqual([...new Set(Array.from(html.matchAll(/\?v=([^"]+)/g), m => m[1]))], ["1.2.12"]);
 });

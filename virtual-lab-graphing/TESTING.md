@@ -1,8 +1,10 @@
 # Virtual Lab Graphing Tool checks
 
-Version: 1.2.11
+Version: 1.2.12
 
 Run `npx playwright test tests/e2e/phone-bench-controls.spec.js --grep virtual-lab-graphing` for English and Spanish at 320x640, 360x640, 390x844 and 844x390. Load each example. Check the title, plot and result together and measure the remove buttons.
+
+On phones the chart is drawn at the size it is shown. `tests/e2e/phone-graph-numbers.spec.js` measures its numbers and names (12 px or more, inside the drawing, none touching) in English and Spanish at 320x640, 360x640, 390x844 and 844x390, and checks that a phone downloads the same 800 by 560 graph as a laptop.
 
 Run `node --test tests/unit/virtual-lab-graphing.test.js tests/unit/static.test.js` and `npx playwright test tests/e2e/virtual-lab-graphing.spec.js`.
 
