@@ -1,8 +1,14 @@
 # Osmosis at Equilibrium Lab: testing
 
-Version: 1.0.2
+Version: 1.1.0
 
 Run from the repository root: `node --test tests/unit/osmosis-equilibrium-lab.test.js` and `npx playwright test tests/e2e/osmosis-equilibrium-lab.spec.js`.
+
+## Drawing (tests/e2e/osmosis-equilibrium-bench.spec.js)
+
+- In all three solutions the drops in each channel equal the counts in and out, the sugar outside follows the solution and the cell follows the volume.
+- At phone, Chromebook and laptop sizes in both languages nothing in the drawing is cut off and its writing is large enough.
+- High contrast (light and dark) keeps the membrane, the water and the words.
 
 ## Unit tests (tests/unit/osmosis-equilibrium-lab.test.js)
 

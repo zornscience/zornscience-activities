@@ -41,9 +41,14 @@ body:has(.zsa-oe) {background:#eef2f7;}
 .zsa-oe-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
 .zsa-oe-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--oe-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-oe-trackdone .zsa-oe-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:420px) {
-  .zsa-oe .zsa-oe-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;}
-  .zsa-oe-tracknum {flex-basis:24px; height:24px;}
+/* On phones the parts take one row: the current part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-oe-track {display:flex; gap:5px;}
+  .zsa-oe-track > li {flex:0 0 45px;}
+  .zsa-oe-track > li:has([aria-current="step"]) {flex:1 1 0; min-width:0;}
+  .zsa-oe-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:14px; overflow-wrap:anywhere;}
+  .zsa-oe-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
+  .zsa-oe-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
 }
 
 /* Layout: bench and task card side by side on wide screens */
@@ -51,43 +56,60 @@ body:has(.zsa-oe) {background:#eef2f7;}
 @media (min-width:980px) { .zsa-oe-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
 @media (max-width:979px) { .zsa-oe-layout--task-first .zsa-oe-taskcard {order:-1;} }
 
-/* The bench */
-.zsa-oe-bench {min-width:0; background:var(--oe-bench); border:1px solid #b8cbe0; border-radius:16px; padding:14px; color:var(--oe-ink);}
-.zsa-oe .zsa-oe-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-oe-picker {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px;}
-@media (max-width:560px) { .zsa-oe-picker {grid-template-columns:minmax(0,1fr);} }
-.zsa-oe .zsa-oe-solution {display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:64px; padding:8px 10px; border:2px solid #7d93ad; border-radius:12px;
-  background:white; color:var(--oe-ink); font:inherit; font-size:15px; text-align:left; line-height:1.2; cursor:pointer; min-width:0;}
-.zsa-oe-solution:hover {background:#f1f6fc;}
-.zsa-oe .zsa-oe-solution[aria-pressed="true"] {border-color:var(--oe-ink); box-shadow:inset 0 0 0 2px var(--oe-ink); background:#f8fbff;}
-.zsa-oe-solname {font-weight:650; overflow-wrap:anywhere;}
-.zsa-oe-solsub {font-size:14px; color:#475569;}
-.zsa-oe-soldone {display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:650; color:var(--oe-green);}
+/* The bench: a dark station with the solutions as tabs, the drawing and its readout. The controls sit under it. */
+.zsa-oe-bench {min-width:0; color:var(--oe-ink);}
+.zsa-oe-shades {position:absolute;}
+.zsa-oe-scenebox {background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-oe .zsa-oe-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px 7px; letter-spacing:normal;}
+.zsa-oe-benchtitle span {font-weight:700; color:white;}
+.zsa-oe-picker {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:3px 8px 0;}
+.zsa-oe .zsa-oe-solution {display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:60px; padding:8px 10px; border:1px solid #4a637c; border-bottom:0; border-radius:12px 12px 0 0;
+  background:#1b3048; color:#e6eef6; font:inherit; font-size:15px; text-align:left; line-height:1.2; cursor:pointer; min-width:0;}
+.zsa-oe-solution:hover {background:#26425f;}
+.zsa-oe .zsa-oe-solution[aria-pressed="true"] {background:#f3fbf8; color:var(--oe-ink); border-color:#f3fbf8; box-shadow:inset 0 5px 0 #18a07f;}
+.zsa-oe .zsa-oe-solution:focus-visible {outline:3px solid #ffd166; outline-offset:-4px;}
+.zsa-oe .zsa-oe-solution[aria-pressed="true"]:focus-visible {outline-color:#1d4ed8;}
+.zsa-oe-solname {font-weight:700; overflow-wrap:anywhere;}
+.zsa-oe-solsub {font-size:14px; color:#c2d5e6;}
+.zsa-oe-solution[aria-pressed="true"] .zsa-oe-solsub {color:#3b4d60;}
+.zsa-oe-soldone {display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:650; color:#96fdd7;}
+.zsa-oe-solution[aria-pressed="true"] .zsa-oe-soldone {color:var(--oe-green);}
 .zsa-oe-soldone .zsa-oe-icon {width:16px; height:16px; flex-basis:16px;}
-.zsa-oe-scene {background:white; border:1px solid var(--oe-line); border-radius:14px; padding:10px 12px;}
-.zsa-oe-figure {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px;}
-.zsa-oe-closeup {display:block; flex:1 1 300px; min-width:0; max-width:100%; height:auto;}
-.zsa-oe-wholecell {display:block; flex:0 1 170px; min-width:0; max-width:220px; height:auto;}
-.zsa-oe-figure--small .zsa-oe-wholecell {flex-basis:130px;}
-.zsa-oe-inside {fill:#fef9c3; stroke:#a16207; stroke-width:1.5;}
-.zsa-oe-outside {fill:#e0f2fe; stroke:#0369a1; stroke-width:1.5;}
-.zsa-oe-bead {fill:#f9a8d4; stroke:#9d174d; stroke-width:1.2;}
-.zsa-oe-sugar {fill:#fb923c; stroke:#7c2d12; stroke-width:1.5;}
-.zsa-oe-water {fill:#3b82f6; stroke:#1e3a8a; stroke-width:1.5;}
-.zsa-oe-arrow {fill:none; stroke-linecap:round; stroke-linejoin:round;}
-.zsa-oe-arrow--in {stroke:var(--oe-in);}
-.zsa-oe-arrow--out {stroke:var(--oe-out); stroke-dasharray:10 6;}
-.zsa-oe-arrow--outhead {stroke:var(--oe-out);}
-.zsa-oe-startring {fill:none; stroke:#475569; stroke-width:2; stroke-dasharray:6 5;}
-.zsa-oe-cell {fill:#dcfce7; fill-opacity:.85; stroke:var(--oe-green); stroke-width:3;}
-.zsa-oe-svglabel {font-size:17px; font-weight:700; fill:var(--oe-ink);}
-.zsa-oe-svgsmall {font-size:15px; font-weight:600; fill:#334155;}
-.zsa-oe-svgcount {font-size:18px; font-weight:700; fill:#0f172a; paint-order:stroke; stroke:white; stroke-width:4px;}
-.zsa-oe-key {display:flex; flex-wrap:wrap; gap:4px 16px; list-style:none; margin:8px 0 0; padding:0; font-size:14px;}
-.zsa-oe-key li {display:flex; align-items:center; gap:6px;}
-.zsa-oe-keyicon {width:30px; height:20px; flex:0 0 30px;}
-.zsa-oe .zsa-oe-readout {margin:10px 0; padding:8px 12px; background:white; border:1px solid var(--oe-line); border-radius:10px; font-weight:600; font-variant-numeric:tabular-nums;}
-.zsa-oe-predict {background:white;}
+.zsa-oe-figure {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:3px; background:#101e32; border-top:3px solid #18a07f;}
+.zsa-oe-closeup, .zsa-oe-wholecell {display:block; width:100%; height:auto; min-width:0;}
+.zsa-oe-figure--small {border:0; border-radius:12px; overflow:hidden;}
+.zsa-oe-svglabel {font-size:18px; font-weight:700; fill:white;}
+.zsa-oe-svgsmall {font-size:17px; font-weight:600; fill:#e3edf5;}
+.zsa-oe-svgcount {font-size:21px; font-weight:750; fill:white; paint-order:stroke; stroke:#0d2b3c; stroke-width:5px;}
+.zsa-oe .zsa-oe-readout {margin:0; padding:9px 15px 11px; color:#96fdd7; font-weight:600; line-height:1.4; font-variant-numeric:tabular-nums;}
+/* After a window is counted its water moves through the channels and the cell changes size. */
+.zsa-oe-flow--in.zsa-oe-fresh {animation:zsa-oe-flowin .9s ease-out;}
+.zsa-oe-flow--out.zsa-oe-fresh {animation:zsa-oe-flowout .9s ease-out;}
+@keyframes zsa-oe-flowin {from {transform:translateX(380px);} to {transform:none;}}
+@keyframes zsa-oe-flowout {from {transform:translateX(-380px);} to {transform:none;}}
+@media (prefers-reduced-motion:reduce) { .zsa-oe .zsa-oe-fresh {animation:none;} }
+@media (forced-colors:active) {
+  .zsa-oe-figure svg {forced-color-adjust:none; background:Canvas;}
+  .zsa-oe-figure :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-oe-figure [fill="none"] {fill:none;}
+  .zsa-oe-figure .zsa-oe-water {fill:GrayText; stroke:none;}
+  .zsa-oe-figure .zsa-oe-bead {fill:CanvasText; stroke:none;}
+  .zsa-oe-figure .zsa-oe-detail {display:none;}
+  .zsa-oe-figure text {fill:CanvasText; stroke:Canvas;}
+  .zsa-oe .zsa-oe-solution[aria-pressed="true"] {outline:3px solid Highlight; outline-offset:-4px;}
+}
+
+/* Under the station: the prediction, the window buttons, the comparison, the key and the table */
+.zsa-oe-predict .zsa-oe-choice {margin:0;}
+.zsa-oe-predict {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 8px; background:white;}
+.zsa-oe-predict .zsa-oe-small {grid-column:1 / -1; margin:2px 4px 0;}
+.zsa-oe-predict .zsa-oe-choice {align-items:center; border:2px solid #cfd8e3; border-radius:10px; padding:6px 10px; font-size:16px; line-height:1.25;}
+.zsa-oe-predict .zsa-oe-choice:has(input:checked) {border-color:var(--oe-teal); background:#eefaf7;}
+.zsa-oe-predict .zsa-oe-choice input {margin:0;}
+.zsa-oe-key {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:4px 16px; list-style:none; margin:14px 4px; padding:0; font-size:15px;}
+.zsa-oe-key li {display:flex; align-items:center; gap:8px;}
+.zsa-oe-keyicon {width:33px; height:22px; flex:0 0 33px;}
 .zsa-oe-compare {margin-top:12px; padding:10px 12px; background:white; border:1px solid var(--oe-line); border-radius:14px;}
 .zsa-oe-compare h3:focus-visible, .zsa-oe-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 
@@ -160,26 +182,46 @@ body:has(.zsa-oe) {background:#eef2f7;}
 @media (prefers-reduced-motion:no-preference) { .zsa-oe-model summary::before {transition:transform .15s;} }
 @media (max-width:480px) {
   .zsa-oe {padding-left:10px; padding-right:10px;}
-  .zsa-oe-bench {padding:10px;}
   .zsa-oe-taskcard {padding:12px;}
   .zsa-oe-table th, .zsa-oe-table td {padding:5px 5px;}
   .zsa-oe-table {font-size:14px;}
 }
 
-/* Keep the two views, counts and window controls together above the key. */
-@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
-  .zsa-oe-bench > .zsa-oe-scene {padding:4px;}
-  .zsa-oe-bench .zsa-oe-figure {display:grid; gap:4px; justify-items:center; grid-template-columns:minmax(0,1fr);}
-  .zsa-oe-bench .zsa-oe-closeup {width:100%; max-height:34vh;}
-  .zsa-oe-bench .zsa-oe-wholecell {height:22vh; width:auto;}
-  .zsa-oe-bench .zsa-oe-svgsmall {font-size:22px;}
-  .zsa-oe-bench .zsa-oe-svgcount {font-size:21px;}
-  .zsa-oe-bench > .zsa-oe-readout {font-size:15px; line-height:1.35; margin:6px 0; padding:6px 8px;}
+/* On phones the station runs from edge to edge, with the whole cell and the count side by side under the close-up. The
+   prediction and the window buttons follow, so one screen holds them all. */
+@media screen and (max-width:600px) {
+  .zsa-oe-scenebox {margin:0 -10px; border-width:1px 0; border-radius:0;}
+  .zsa-oe .zsa-oe-benchtitle {display:none;}
+  .zsa-oe-picker {padding:8px 6px 0; gap:4px;}
+  .zsa-oe .zsa-oe-solution {padding:9px 6px 6px; font-size:14px;}
+  .zsa-oe-solsub {font-size:13px; line-height:1.2;}
+  .zsa-oe-scene {display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr); align-items:center;}
+  .zsa-oe-scene > .zsa-oe-figure {display:contents;}
+  .zsa-oe-scene .zsa-oe-closeup {grid-column:1 / -1; max-height:38vh; border-top:3px solid #18a07f; background:#0f3a4a;}
+  .zsa-oe-scene .zsa-oe-wholecell {max-height:25vh; margin-top:3px;}
+  .zsa-oe-scene .zsa-oe-svglabel {font-size:20px;}
+  .zsa-oe-scene .zsa-oe-svgsmall {font-size:20px;}
+  .zsa-oe-scene .zsa-oe-wholecell :is(.zsa-oe-svgsmall, .zsa-oe-svglabel) {font-size:22px;}
+  .zsa-oe-scene .zsa-oe-svgcount {font-size:24px;}
+  .zsa-oe .zsa-oe-readout {padding:6px 10px 6px 12px; font-size:15px; line-height:1.35;}
+  .zsa-oe-bench > .zsa-oe-predict {margin:8px 0 6px; padding:2px 6px 6px; gap:4px;}
+  .zsa-oe-predict legend {font-size:15px; line-height:1.25;}
+  .zsa-oe-predict .zsa-oe-choice {flex-direction:column; justify-content:center; gap:4px; padding:6px 3px; font-size:14px; line-height:1.15; text-align:center;}
+  .zsa-oe-predict .zsa-oe-small {font-size:14px; line-height:1.25;}
   .zsa-oe-bench > .zsa-oe-row {gap:6px; margin:6px 0;}
   .zsa-oe-bench > .zsa-oe-row .zsa-btn {flex:1 1 110px; padding:6px; font-size:15px;}
   .zsa-oe-bench > .zsa-oe-row .zsa-oe-small {margin:0;}
+  .zsa-oe-window {padding:8px;}
 }
-@media screen and (min-width:520px) and (max-width:979px) and (max-height:500px) {
-  .zsa-oe-bench .zsa-oe-figure {grid-template-columns:auto auto;}
-  .zsa-oe-bench .zsa-oe-figure svg {width:auto; height:46vh; max-height:none;}
+/* A phone on its side: everything a little lower, and the prediction in one row. */
+@media screen and (min-width:601px) and (max-width:979px) and (max-height:500px) {
+  .zsa-oe-scene .zsa-oe-figure {grid-template-columns:auto auto; justify-content:center;}
+  .zsa-oe-scene .zsa-oe-figure svg {width:auto; height:43vh;}
+  .zsa-oe-scene .zsa-oe-svgsmall {font-size:21px;}
+  .zsa-oe .zsa-oe-readout {padding:4px 12px 6px; font-size:15px; line-height:1.3;}
+  .zsa-oe-bench > .zsa-oe-predict {margin:4px 0; padding:0 8px 4px;}
+  .zsa-oe-predict legend {font-size:15px; line-height:1.2;}
+  .zsa-oe-predict .zsa-oe-choice {padding:2px 8px; font-size:15px;}
+  .zsa-oe-predict .zsa-oe-small {display:none;}
+  .zsa-oe-bench > .zsa-oe-row {margin:4px 0;}
 }

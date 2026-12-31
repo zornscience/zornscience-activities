@@ -159,59 +159,102 @@
   }
 
   // ---- The drawing: a close-up of the membrane and the whole cell ----
-  // opts: {id, row (a window or null), before (volume at the start of the window), label}. The text in the picture is
-  // also in its title, the readout and the table, so nothing depends on the drawing alone.
-  function hexagon(parent, x, y) {
-    const r = 9, pts = [];
-    for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; pts.push((x + r * Math.cos(a)).toFixed(1) + "," + (y + r * Math.sin(a)).toFixed(1)); }
-    svg("polygon", {points: pts.join(" "), class: "zsa-oe-sugar"}, parent);
+  // opts: {id, row (a window or null), small}. The text in the picture is also in its title, the readout and the table,
+  // so nothing depends on the drawing alone.
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-oe-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-oe-detail"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-oe-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("inner", "2a6a5c 1a4a45 113432", down);
+    gradient("outer", "1d6aa0 12486f 0c3049", down);
+    gradient("drop", "ffffff cfeaff 5fb4f5 1b6fc0", {cx: .36, cy: .3, r: .75}, true);
+    gradient("candy", "ffd9a3 ff9d3c c45a12", down);
+    gradient("bead", "ffe3ef f58bbd b23a78", {cx: .36, cy: .3, r: .75}, true);
+    gradient("cell", "7fe0c0 39a688 1c6b59", {cx: .38, cy: .32, r: .8}, true);
+    gradient("core", "cdb6f5 8d6bd0 54378f", {cx: .36, cy: .3, r: .8}, true);
+    return defs;
   }
-  const SUGAR_IN = [[50, 66], [140, 62], [64, 150], [150, 150], [40, 246], [158, 246]];
-  const SUGAR_POS = [[300, 60], [252, 240], [348, 148], [256, 148], [352, 240], [302, 180], [250, 64], [352, 66], [302, 140], [378, 184]];
+  // One set of shading for every copy of the drawing.
+  materials(svg("svg", {class: "zsa-oe-shades", width: 0, height: 0, "aria-hidden": "true", focusable: "false"}, root));
+  let fresh = false;
+  const caption = (p, x, y, cls, text) => svg("text", {x, y, "text-anchor": "middle", class: cls}, p, text);
+  const drop = (p, x, y, r) => oval(p, x, y, r, r, paint("drop"), {stroke: "#0b3a68", "stroke-width": 1, class: "zsa-oe-water"});
+  function hexagon(parent, x, y, r = 12) {
+    const pts = Array.from({length: 6}, (_, k) => { const a = Math.PI / 6 + k * Math.PI / 3; return (x + r * Math.cos(a)).toFixed(1) + " " + (y + r * Math.sin(a)).toFixed(1); });
+    path(parent, "M" + pts.join("L") + "Z", paint("candy"), {stroke: "#7c2d12", "stroke-width": 1.5, class: "zsa-oe-sugar"});
+  }
+  const SUGAR_IN = [[30, 50], [88, 50], [146, 50], [40, 228], [98, 228], [156, 228]];
+  const SUGAR_POS = [[284, 138], [340, 228], [240, 50], [396, 138], [360, 138], [264, 228], [396, 50], [246, 138], [322, 138], [396, 222]];
+  // One lane of water: an arrow as wide as the channel with one drop in it for each molecule counted.
+  function lane(box, y, count, into) {
+    const d = into ? `M398 ${y - 20}H40L12 ${y}L40 ${y + 20}H398` : `M22 ${y - 20}H380L408 ${y}L380 ${y + 20}H22`;
+    path(box, d, into ? "#5fb4f5" : "#ffb066", {"fill-opacity": .2, stroke: "none", class: "zsa-oe-detail"});
+    line(box, d, into ? "#8fd0ff" : "#ffbf80", 3, {class: "zsa-oe-lane", "stroke-dasharray": into ? null : "9 7"});
+    const flow = group(box, {class: "zsa-oe-flow zsa-oe-flow--" + (into ? "in" : "out") + (fresh ? " zsa-oe-fresh" : "")}), columns = Math.ceil(count / 2);
+    for (let i = 0; i < count; i++) {
+      const x = 46 + (Math.floor(i / 2) + .5) * 328 / columns;
+      drop(flow, into ? 420 - x : x, y + (i % 2 ? 8.5 : -8.5), 7);
+    }
+  }
   function diagram(parent, opts) {
     const row = opts.row, id = opts.id;
     const volume = row ? row.volume : model.START_VOLUME;
     const label = row
       ? t("Model cell, {solution}. Window {n} of 6: {in} water molecules crossed into the cell and {out} crossed out. Net: {net}. Cell volume: {volume} units, starting size 100 units.", {solution: name(id).toLowerCase(), n: row.window, in: row.in, out: row.out, net: signed(row.net), volume})
       : t("Model cell, {solution}, before the first window. Cell volume: 100 units.", {solution: name(id).toLowerCase()});
-    // One image made of two drawings, so on a phone the whole cell wraps below the close-up and the text stays large.
+    // One image made of two drawings, so on a phone the whole cell goes below the close-up and the text stays large.
     const figure = el("div", {class: "zsa-oe-figure" + (opts.small ? " zsa-oe-figure--small" : ""), role: "img", "aria-label": label}, parent);
     // Close-up: inside the cell, the membrane, the outside solution.
-    const box = svg("svg", {viewBox: "0 0 406 300", class: "zsa-oe-closeup", "aria-hidden": "true", focusable: "false"}, figure);
-    svg("text", {x: 100, y: 26, class: "zsa-oe-svglabel", "text-anchor": "middle"}, box, t("Inside the cell"));
-    svg("text", {x: 304, y: 26, class: "zsa-oe-svglabel", "text-anchor": "middle"}, box, t("Outside"));
-    svg("rect", {x: 10, y: 40, width: 182, height: 240, rx: 10, class: "zsa-oe-inside"}, box);
-    svg("rect", {x: 212, y: 40, width: 184, height: 240, rx: 10, class: "zsa-oe-outside"}, box);
-    // The membrane: two rows of beads, with open channels where the water crosses.
-    for (let y = 46; y <= 274; y += 12) {
-      if (Math.abs(y - 112) < 12 || Math.abs(y - 208) < 12) continue;
-      svg("circle", {cx: 197, cy: y, r: 5.5, class: "zsa-oe-bead"}, box);
-      svg("circle", {cx: 207, cy: y, r: 5.5, class: "zsa-oe-bead"}, box);
+    const box = svg("svg", {viewBox: "0 0 420 274", class: "zsa-oe-closeup", "aria-hidden": "true", focusable: "false"}, figure);
+    rect(box, 0, 0, 212, 274, 0, paint("inner")); rect(box, 208, 0, 212, 274, 0, paint("outer"));
+    [[20, 140, 9], [60, 160, 5], [120, 136, 7], [176, 144, 5], [70, 262, 6], [300, 40, 6], [226, 246, 5], [376, 250, 8], [410, 176, 5]].forEach(([x, y, r]) => oval(box, x, y, r, r, "#ffffff", {opacity: .08, ...detail}));
+    // The membrane: two rows of beads with their tails, and open channels where the water crosses.
+    for (let y = 6; y <= 274; y += 13) {
+      if (Math.abs(y - 92) < 25 || Math.abs(y - 184) < 25) continue;
+      line(box, `M194 ${y}H226`, "#f7b7d3", 3, detail);
+      [190, 230].forEach(x => oval(box, x, y, 7.5, 6.5, paint("bead"), {stroke: "#7d1f4f", "stroke-width": 1, class: "zsa-oe-bead"}));
     }
     SUGAR_IN.forEach(([x, y]) => hexagon(box, x, y));
     SUGAR_POS.slice(0, SUGAR_OUT[id]).forEach(([x, y]) => hexagon(box, x, y));
-    svg("text", {x: 100, y: 272, class: "zsa-oe-svgsmall", "text-anchor": "middle"}, box, t("{c} M sugar", {c: model.INSIDE.toFixed(1)}));
-    svg("text", {x: 304, y: 272, class: "zsa-oe-svgsmall", "text-anchor": "middle"}, box, t("{c} M sugar", {c: conc(id)}));
+    caption(box, 92, 25, "zsa-oe-svglabel", t("Inside the cell"));
+    caption(box, 328, 25, "zsa-oe-svglabel", t("Outside"));
+    caption(box, 92, 265, "zsa-oe-svgsmall", t("{c} M sugar", {c: model.INSIDE.toFixed(1)}));
+    caption(box, 328, 265, "zsa-oe-svgsmall", t("{c} M sugar", {c: conc(id)}));
     if (row) {
-      // In: a solid arrow from outside into the cell. Out: a dashed arrow from the cell to the outside. Thickness
-      // follows the count; the numbers are written next to each arrow.
-      const width = n => (2 + n / 5).toFixed(1);
-      svg("path", {d: "M380 112H40", class: "zsa-oe-arrow zsa-oe-arrow--in", "stroke-width": width(row.in)}, box);
-      svg("path", {d: "M52 100L30 112L52 124", class: "zsa-oe-arrow zsa-oe-arrow--in", "stroke-width": width(row.in)}, box);
-      svg("circle", {cx: 380, cy: 112, r: 7, class: "zsa-oe-water"}, box);
-      svg("path", {d: "M24 208H364", class: "zsa-oe-arrow zsa-oe-arrow--out", "stroke-width": width(row.out)}, box);
-      svg("path", {d: "M352 196L374 208L352 220", class: "zsa-oe-arrow zsa-oe-arrow--outhead", "stroke-width": width(row.out)}, box);
-      svg("circle", {cx: 24, cy: 208, r: 7, class: "zsa-oe-water"}, box);
-      svg("text", {x: 300, y: 98, class: "zsa-oe-svgcount", "text-anchor": "middle"}, box, t("In: {n}", {n: row.in}));
-      svg("text", {x: 100, y: 194, class: "zsa-oe-svgcount", "text-anchor": "middle"}, box, t("Out: {n}", {n: row.out}));
+      lane(box, 92, row.in, true); lane(box, 184, row.out, false);
+      caption(box, 318, 62, "zsa-oe-svgcount", t("In: {n}", {n: row.in}));
+      caption(box, 92, 154, "zsa-oe-svgcount", t("Out: {n}", {n: row.out}));
+    } else {
+      // Before the first window the channels are open and nothing has been counted yet.
+      [92, 184].forEach(y => line(box, `M178 ${y - 20}H242M178 ${y + 20}H242`, "#f7b7d3", 4));
     }
     // The whole cell: the dashed ring is the starting size; the solid outline follows the volume (not to scale).
-    const whole = svg("svg", {viewBox: "0 0 220 300", class: "zsa-oe-wholecell", "aria-hidden": "true", focusable: "false"}, figure);
-    svg("text", {x: 110, y: 26, class: "zsa-oe-svglabel", "text-anchor": "middle"}, whole, t("Whole cell"));
-    svg("circle", {cx: 110, cy: 150, r: 70, class: "zsa-oe-startring"}, whole);
-    svg("circle", {cx: 110, cy: 150, r: (70 * volume / model.START_VOLUME).toFixed(1), class: "zsa-oe-cell"}, whole);
-    svg("text", {x: 110, y: 266, class: "zsa-oe-svgcount", "text-anchor": "middle"}, whole, t("{v} units", {v: volume}));
-    if (row) svg("text", {x: 110, y: 290, class: "zsa-oe-svgsmall", "text-anchor": "middle"}, whole, t("Net: {net}", {net: signed(row.net)}));
+    const whole = svg("svg", {viewBox: "0 0 210 274", class: "zsa-oe-wholecell", "aria-hidden": "true", focusable: "false"}, figure);
+    rect(whole, 0, 0, 210, 274, 0, paint("outer"));
+    caption(whole, 105, 25, "zsa-oe-svglabel", t("Whole cell"));
+    const cell = group(group(whole, {transform: "translate(105 124)"}), {}), r = 68 * volume / model.START_VOLUME;
+    oval(cell, 0, 0, r, r, paint("cell"), {stroke: "#ffc2dc", "stroke-width": 5, class: "zsa-oe-cell"});
+    oval(cell, r * .12, -r * .08, r * .36, r * .34, paint("core"), {stroke: "#e2d4ff", "stroke-width": 2}); oval(cell, r * .18, -r * .1, r * .12, r * .11, "#40246f", detail);
+    [[-.5, .3, 25], [.42, .52, -30], [-.42, -.5, -40]].forEach(([x, y, a]) => oval(cell, x * r, y * r, r * .19, r * .1, "#ffcf7a", {stroke: "#8a5200", "stroke-width": 1.5, transform: `rotate(${a} ${(x * r).toFixed(1)} ${(y * r).toFixed(1)})`, ...detail}));
+    oval(whole, 105, 124, 68, 68, "none", {stroke: "#ffffff", "stroke-width": 2.5, "stroke-dasharray": "7 6", class: "zsa-oe-startring"});
+    if (fresh && row && !reduced) cell.animate([{transform: "scale(" + (volume - row.net) / volume + ")"}, {transform: "scale(1)"}], {duration: 700, delay: 500, easing: "ease-out", fill: "backwards"});
+    caption(whole, 105, 240, "zsa-oe-svgcount", t("{v} units", {v: volume}));
+    if (row) caption(whole, 105, 265, "zsa-oe-svgsmall", t("Net: {net}", {net: signed(row.net)}));
     return figure;
   }
   function key(parent) {
@@ -221,34 +264,21 @@
       ["out", w("Dashed arrow: water moving out of the cell")], ["ring", w("Dashed circle: starting size of the cell")]].forEach(([kind, text]) => {
       const li = el("li", {}, list);
       const s = svg("svg", {viewBox: "0 0 30 20", class: "zsa-oe-keyicon", "aria-hidden": "true", focusable: "false"}, li);
-      if (kind === "water") svg("circle", {cx: 15, cy: 10, r: 6, class: "zsa-oe-water"}, s);
-      else if (kind === "sugar") hexagon(s, 15, 10);
-      else if (kind === "bead") { svg("circle", {cx: 10, cy: 10, r: 5, class: "zsa-oe-bead"}, s); svg("circle", {cx: 20, cy: 10, r: 5, class: "zsa-oe-bead"}, s); }
-      else if (kind === "ring") svg("circle", {cx: 15, cy: 10, r: 8, class: "zsa-oe-startring"}, s);
-      else svg("path", {d: "M2 10H28", class: "zsa-oe-arrow zsa-oe-arrow--" + kind, "stroke-width": 4}, s);
+      if (kind === "water") drop(s, 15, 10, 7);
+      else if (kind === "sugar") hexagon(s, 15, 10, 9);
+      else if (kind === "bead") [8, 22].forEach(x => oval(s, x, 10, 6.5, 6, paint("bead"), {stroke: "#7d1f4f", "stroke-width": 1}));
+      else if (kind === "ring") oval(s, 15, 10, 8, 8, "none", {stroke: "#475569", "stroke-width": 2, "stroke-dasharray": "5 4"});
+      else line(s, kind === "in" ? "M28 4H11L3 10L11 16H28" : "M2 4H19L27 10L19 16H2", kind === "in" ? "#1d4ed8" : "#9a3412", 2.5, {"stroke-dasharray": kind === "in" ? null : "5 4"});
       el("span", {}, li, t(text));
     });
   }
 
   // ---- The bench: solution picker, prediction, drawing, window controls, counter table and the comparison ----
-  // Keep the key and data table available below the active window on phones.
   const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  function placeWindow() {
-    const bench = $("bench"), scene = bench.querySelector(".zsa-oe-scene");
-    const key = bench.querySelector(".zsa-oe-key"), table = bench.querySelector(".zsa-oe-tablewrap");
-    const compare = bench.querySelector(".zsa-oe-compare");
-    if (phone.matches) {
-      table.before(key);
-      if (compare) key.before(compare);
-    } else {
-      scene.append(key);
-      if (compare) table.after(compare);
-    }
-  }
   function showWindow() {
     const active = document.activeElement;
     if (!phone.matches || !active.matches('[data-zsa-key="next-window"], [data-zsa-key="all-windows"], #zsa-oe-compare-title')) return;
-    const scene = $("bench").querySelector(".zsa-oe-figure").getBoundingClientRect();
+    const scene = $("bench").querySelector(".zsa-oe-scene").getBoundingClientRect();
     const end = active.closest(".zsa-oe-row") || active;
     const top = Math.min(scene.top, end.getBoundingClientRect().top) - 8;
     const bottom = Math.max(scene.bottom, end.getBoundingClientRect().bottom, $("readout").getBoundingClientRect().bottom) + 8;
@@ -256,7 +286,7 @@
       window.scrollBy({top: top < 0 ? top : bottom - innerHeight, behavior: "instant"});
     }
   }
-  phone.addEventListener("change", () => { placeWindow(); showWindow(); });
+  phone.addEventListener("change", showWindow);
   matchMedia("(orientation: landscape)").addEventListener("change", showWindow);
   $("bench").addEventListener("focusin", e => {
     if (e.target.matches(":focus-visible")) showWindow();
@@ -265,8 +295,11 @@
   function drawBench(focus) {
     const bench = $("bench");
     bench.replaceChildren();
-    el("h2", {class: "zsa-oe-benchtitle"}, bench, t("Model cell"));
-    const picker = el("div", {class: "zsa-oe-picker", role: "group", "aria-label": t("Choose an outside solution")}, bench);
+    const id = state.current, shown = state.shown[id], row = shown ? rows(id)[shown - 1] : null;
+    const station = el("div", {class: "zsa-oe-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-oe-benchtitle"}, station, t("Model cell") + " ");
+    el("span", {}, title, name(id));
+    const picker = el("div", {class: "zsa-oe-picker", role: "group", "aria-label": t("Choose an outside solution")}, station);
     IDS.forEach(id => {
       const b = el("button", {type: "button", class: "zsa-oe-solution", "data-zsa-key": "solution:" + id, "aria-pressed": state.current === id ? "true" : "false"}, picker);
       el("span", {class: "zsa-oe-solname"}, b, name(id));
@@ -278,7 +311,11 @@
         announce(t("{solution} ({c} M sugar). The cell has {inside} M sugar inside.", {solution: name(id), c: conc(id), inside: model.INSIDE.toFixed(1)}));
       });
     });
-    const id = state.current, shown = state.shown[id], row = shown ? rows(id)[shown - 1] : null;
+    // Drawing and readout.
+    const scene = el("div", {class: "zsa-oe-scene"}, station);
+    diagram(scene, {id, row});
+    fresh = false;
+    el("p", {class: "zsa-oe-readout", id: "zsa-oe-readout"}, scene, readout(id));
     // Prediction: one tap before the first window; locked once the windows start.
     const set = el("fieldset", {class: "zsa-oe-choices zsa-oe-predict"}, bench);
     el("legend", {}, set, t("Predict: in this solution, the cell will..."));
@@ -295,11 +332,6 @@
       });
     });
     el("p", {class: "zsa-oe-small"}, set, shown ? t("Your prediction is locked in. Compare it with the result after window 6.") : t("There is no wrong prediction. You will compare it with the result after window 6."));
-    // Drawing, key and readout.
-    const scene = el("div", {class: "zsa-oe-scene"}, bench);
-    diagram(scene, {id, row});
-    key(scene);
-    el("p", {class: "zsa-oe-readout", id: "zsa-oe-readout"}, bench, readout(id));
     // Window controls. Before the prediction they say why they do nothing yet.
     if (!done(id)) {
       const controls = el("div", {class: "zsa-oe-row"}, bench);
@@ -308,9 +340,9 @@
       button(t("Show all windows"), "skip", {"data-zsa-key": "all-windows", "aria-disabled": waiting ? "true" : null, "aria-describedby": waiting ? "zsa-oe-needpred" : null}, controls, () => step(model.WINDOWS));
       if (waiting) el("p", {class: "zsa-oe-small", id: "zsa-oe-needpred"}, controls, t("Make your prediction first."));
     }
-    counterTable(bench, id);
     if (done(id)) comparison(bench, id);
-    if (phone.matches) placeWindow();
+    key(bench);
+    counterTable(bench, id);
     if (focus) focusKey(focus);
   }
   function readout(id) {
@@ -327,6 +359,7 @@
     state.shown[id] = Math.min(model.WINDOWS, state.shown[id] + count);
     const finished = done(id);
     if (finished && allDone()) unlock(2);
+    fresh = true;
     drawBench(finished ? null : "next-window");
     drawTask(); drawTrack();
     if (finished) { $("compare-title").focus(); announce(readout(id) + " " + compareText(id)); }
