@@ -22,7 +22,14 @@ function expr(min){let a=atom();while(i<tokens.length){let op=tokens[i];if(['!',
 let result=expr(0);if(i!==tokens.length)throw Error('SYNTAX');if(!Number.isFinite(result))throw Error('DOMAIN / OVERFLOW');return result;
 }
 function fraction(value,mixed=true){if(!Number.isFinite(value))return String(value);let sign=value<0?'-':'';value=Math.abs(value);let bestN=Math.round(value),bestD=1,found=false;for(let d=1;d<=10000;d++){let n=Math.round(value*d);if(Math.abs(n/d-value)<=1e-10*value){bestN=n;bestD=d;found=true;break}}if(!found)return sign+String(+value.toPrecision(10));if(bestD===1)return sign+bestN;const whole=Math.floor(bestN/bestD),rem=bestN%bestD;return sign+(mixed&&whole?whole+' '+rem:bestN)+'/'+bestD}
-var api={evaluate,fraction,factorial,choose};
+// A number with d decimal places, as FIX shows it. A calculator works in decimals, so a 5 right after the last place rounds
+// away from zero: 1.005 to 2 places is 1.01. toFixed alone sees the binary number just under 1.005 and gives 1.00. Only such
+// ties change: a number that is within rounding error of 12 significant digits or fewer. Every other number is toFixed's own.
+function fixed(n,d){const [m,x]=Math.abs(n).toExponential(13).split('e'),digits=m.replace(/\.?0+$/,''),places=(digits.split('.')[1]||'').length-Number(x);if(places!==d+1||!digits.endsWith('5')||digits.length>13)return n.toFixed(d);return (n<0?'-':'')+Number(digits.slice(0,-1)+'9e'+x).toFixed(d)}
+// The × to put before a key's text, or nothing. 10^( and the variable E would join a number typed just before them: 5, 10^( would
+// read 510^( and 3, E would read 3E (times ten to a power). The real calculator keeps them apart and multiplies.
+function joiner(before,text){if(text==='10^(')return /[\d.)πA-E²¹!%°′″rgs]$/.test(before)&&!/(n[CP]r|[\d.]E)$/.test(before)?'×':'';return text==='E'&&/[\d.]$/.test(before)?'×':''}
+var api={evaluate,fraction,fixed,joiner,factorial,choose};
 if(typeof document!=="undefined") {var root=document.querySelector('[data-zsa-activity="scientific-calculator"]');if(root)root.addEventListener('zsa-calculator:request-engine',function(event){event.detail.receive(api);});}
 if(typeof module==='object'&&module.exports)module.exports=api;
 }());
