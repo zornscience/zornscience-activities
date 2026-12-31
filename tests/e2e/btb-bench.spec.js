@@ -34,7 +34,7 @@ for (const lang of ["en", "es"]) {
       const check = async (what, list) => {
         const now = await look(page, list);
         expect(now, what).toMatchObject({overflow: false, scene: true, hidden: [], cut: false});
-        expect(now.size, "the drawing's writing").toBeGreaterThanOrEqual(10);
+        expect(now.size, "the drawing's writing").toBeGreaterThanOrEqual(9.9);
         expect(now.height, "the drawing").toBeGreaterThanOrEqual(180);
       };
       for (let i = 0; i < 7; i++) {

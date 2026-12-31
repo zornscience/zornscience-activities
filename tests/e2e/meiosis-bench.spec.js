@@ -2,6 +2,8 @@
 // The Meiosis and Crossing Over Lab's large drawing: it is on the screen with the worked example, the Run button and each result at phone,
 // Chromebook and laptop sizes in both languages, its cells and gametes follow the model, and high contrast keeps the shapes.
 const {test, expect} = require("./fixtures");
+const model = require("../../meiosis-lab/model.js");
+const RUN = model.generate(1234);
 const key = (page, k) => page.locator('[data-zsa-key="' + k + '"]');
 
 async function open(page, lang, width, height, media) {

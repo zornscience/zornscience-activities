@@ -88,7 +88,7 @@ body:has(.zsa-ep) {background:#eef2f5;}
 .zsa-ep-svgsmall {font-size:18px; font-weight:600; fill:#f1f7fb;}
 .zsa-ep-svglabel {font-size:19px; font-weight:700; fill:white;}
 .zsa-ep-svgtext {font-size:22px; font-weight:700; fill:white;}
-.zsa-ep-svgpanel {font-size:17px; font-weight:550; fill:#c2d5e6;}
+.zsa-ep-svgpanel {font-size:17.5px; font-weight:550; fill:#c2d5e6;}
 .zsa-ep-svgvalue {font-size:26px; font-weight:700; fill:#96fdd7;}
 .zsa-ep-svgvalue--long {font-size:19px;}
 .zsa-ep-svgstop {font-size:19px; font-weight:700; fill:#ffc9a3;}

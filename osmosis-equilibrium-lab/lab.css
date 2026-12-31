@@ -192,7 +192,7 @@ body:has(.zsa-oe) {background:#eef2f7;}
    prediction and the window buttons follow, so one screen holds them all. */
 @media screen and (max-width:600px) {
   .zsa-oe-scenebox {margin:0 -10px; border-width:1px 0; border-radius:0;}
-  .zsa-oe .zsa-oe-benchtitle {display:none;}
+  .zsa-oe .zsa-oe-benchtitle {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
   .zsa-oe-picker {padding:8px 6px 0; gap:4px;}
   .zsa-oe .zsa-oe-solution {padding:9px 6px 6px; font-size:14px;}
   .zsa-oe-solsub {font-size:13px; line-height:1.2;}
@@ -222,7 +222,8 @@ body:has(.zsa-oe) {background:#eef2f7;}
 /* Short phones: the prediction, both buttons and the drawing still fit one screen. */
 @media screen and (max-width:600px) and (max-height:700px) {
   .zsa-oe-scene .zsa-oe-closeup {max-height:34vh;}
-  .zsa-oe-scene .zsa-oe-wholecell {max-height:128px;}
+  .zsa-oe-scene .zsa-oe-wholecell {max-height:134px;}
+  .zsa-oe-scene .zsa-oe-wholecell :is(.zsa-oe-svgsmall, .zsa-oe-svglabel) {font-size:23.8px;}
   .zsa-oe-predict .zsa-oe-choice {padding:4px 2px; gap:2px;}
   .zsa-oe-predict .zsa-oe-small {font-size:13px; line-height:1.2;}
 }
@@ -231,6 +232,7 @@ body:has(.zsa-oe) {background:#eef2f7;}
   .zsa-oe-scene .zsa-oe-figure {grid-template-columns:auto auto; justify-content:center;}
   .zsa-oe-scene .zsa-oe-figure svg {width:auto; height:43vh;}
   .zsa-oe-scene .zsa-oe-svgsmall {font-size:21px;}
+  .zsa-oe-scene .zsa-oe-svglabel {font-size:20px;}
   .zsa-oe .zsa-oe-readout {padding:4px 12px 6px; font-size:15px; line-height:1.3;}
   .zsa-oe-bench > .zsa-oe-predict {margin:4px 0; padding:0 8px 4px;}
   .zsa-oe-predict legend {font-size:15px; line-height:1.2;}

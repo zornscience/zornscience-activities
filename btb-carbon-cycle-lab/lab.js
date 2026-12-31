@@ -88,7 +88,7 @@
   function tableColor(id) { return t(colorLabels[id]); }
   function startColorId() { return model.colorClass(model.ph(state.startDIC)); }
   // Helpers first. All sizes are drawing units; nothing here feeds the results.
-  const paint = name => "url(#zsa-bt-" + name + ")";
+  const paint = name => "url(#zsa-bt-paint-" + name + ")";
   const group = (p, attrs) => svg("g", attrs, p);
   const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
   const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
@@ -100,7 +100,7 @@
   function materials(pic) {
     const defs = svg("defs", {}, pic);
     function gradient(name, palette, direction, radial) {
-      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-bt-" + name, ...direction}, defs);
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-bt-paint-" + name, ...direction}, defs);
       palette.split(" ").forEach((spec, i, stops) => {
         const [color, opacity] = spec.split("/");
         svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);

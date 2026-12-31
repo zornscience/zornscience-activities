@@ -2,6 +2,8 @@
 // The Homeostasis Feedback Loop Lab's large drawing: it is on the screen with the worked example, the Run button and each result at phone,
 // Chromebook and laptop sizes in both languages, the body follows the model, and high contrast keeps the shapes.
 const {test, expect} = require("./fixtures");
+const model = require("../../homeostasis-lab/model.js");
+const RUN = model.generate(1234);
 const key = (page, k) => page.locator('[data-zsa-key="' + k + '"]');
 
 async function open(page, lang, width, height, media) {
@@ -18,7 +20,7 @@ async function press(page, k) {
 const look = (page, sel) => page.evaluate(what => {
   const scene = document.querySelector(".zsa-hm-scene"), s = scene.getBoundingClientRect();
   const on = n => { const r = n.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; };
-  const words = [...scene.querySelectorAll("text")].map(n => ({r: n.getBoundingClientRect(), px: parseFloat(getComputedStyle(n).fontSize) * n.getScreenCTM().a}));
+  const words = [...scene.querySelectorAll("text")].map(n => ({r: n.getBoundingClientRect(), px: parseFloat(getComputedStyle(n).fontSize) * Math.hypot(n.getScreenCTM().a, n.getScreenCTM().b)}));
   return {overflow: document.documentElement.scrollWidth > innerWidth + 1, scene: on(scene), target: on(document.querySelector(what)),
     cut: words.some(w => w.r.left < s.left - 1 || w.r.right > s.right + 1 || w.r.top < s.top - 1 || w.r.bottom > s.bottom + 1),
     size: Math.min(99, ...words.map(w => w.px)), height: s.height};
