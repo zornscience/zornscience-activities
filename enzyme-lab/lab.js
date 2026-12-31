@@ -109,9 +109,9 @@
   // ---------- drawings ----------
   // Shading. Every gradient gets its own id, because several pictures can be on the page at once.
   function shade(parent, id, colors, across) {
-    const g = svg(across === "ball" ? "radialGradient" : "linearGradient", Object.assign({id: "zsa-ez-" + id}, across === "ball" ? {cx: ".36", cy: ".3", r: ".75"} : across ? {} : {x2: 0, y2: 1}), svg("defs", {}, parent));
+    const g = svg(across === "ball" ? "radialGradient" : "linearGradient", Object.assign({id: "zsa-ez-shade-" + id}, across === "ball" ? {cx: ".36", cy: ".3", r: ".75"} : across ? {} : {x2: 0, y2: 1}), svg("defs", {}, parent));
     colors.forEach((color, i) => svg("stop", {offset: i / (colors.length - 1), "stop-color": color.split("/")[0], "stop-opacity": color.split("/")[1] || 1}, g));
-    return "url(#zsa-ez-" + id + ")";
+    return "url(#zsa-ez-shade-" + id + ")";
   }
   // The dark wall and the bench top behind a picture.
   function room(scene, id, W, H, table) {
@@ -278,7 +278,7 @@
     const result = svg("text", {x: 480, y: 289, "text-anchor": "middle", "font-size": 23, "font-weight": 600}, scene, state.hook.poured ? t("hook-foam") : t("hook-before"));
     // Small bottle that tips to pour.
     const dropper = svg("g", {}, scene), small = svg("g", {transform: "translate(13 22) scale(1.5) translate(-13 -22)"}, dropper);
-    svg("path", {d: "M8 0V-9H18V0Q27 2 27 10V40Q27 45 22 45H4Q-1 45 -1 40V10Q-1 2 8 0Z", fill: "url(#zsa-ez-hook-brown)", stroke: "#2f1806", "stroke-width": 1.2}, small);
+    svg("path", {d: "M8 0V-9H18V0Q27 2 27 10V40Q27 45 22 45H4Q-1 45 -1 40V10Q-1 2 8 0Z", fill: "url(#zsa-ez-shade-hook-brown)", stroke: "#2f1806", "stroke-width": 1.2}, small);
     svg("rect", {x: 2, y: 15, width: 22, height: 20, rx: 2, fill: "#ffffff"}, small);
     svg("path", {d: "M7 -8H19V-14H7Z", fill: "#e6eef3", stroke: "#54697a"}, small);
     const stream = svg("path", {d: "M478 112L478 190", stroke: "#a9dcf7", "stroke-width": 5, "stroke-linecap": "round", opacity: 0}, scene);

@@ -2,6 +2,8 @@
 
 Version: 1.2.0
 
+Version 1.2.0 redraws the pictures: a large peroxide bottle beside a scraped knee, glass tubes in water baths that look as cold or as hot as they are, a big ruler, and a shaded enzyme with its molecules, all on a dark bench. The pictures sit beside their controls from 700 px and fill the card on phones. The model, questions, words and data did not change.
+
 Version 1.1.3: In Spanish, dashed lines are "discontinua", the Style Kit word.
 
 Version 1.1.2 fixes the zoom view when the animation starts paused (reduced motion) or a condition is chosen while it is paused: Play now moves the molecules already in the picture. Before, they had no speed and vanished. No model, data or question changed.
