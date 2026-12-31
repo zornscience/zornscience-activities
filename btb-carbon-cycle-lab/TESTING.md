@@ -2,6 +2,12 @@
 
 Version: 1.1.0
 
+## Bench drawing (tests/e2e/btb-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages: the drawing is on the screen with the breath button and the color sentence in step 1 and with the time slider in step 4, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The lamps, the foil, the spinach and the colors follow the three setups.
+- High contrast (light and dark) keeps the glass, the rack and the liquid colors.
+
 ## Phone layout
 
 Run `npx playwright test tests/e2e/phone-trials.spec.js -g btb-carbon-cycle-lab` in Chromium. Check 320 x 640, 360 x 640, 390 x 844 and 844 x 390 in English and Spanish. Blow one breath, add more breaths, reset the BTB and return from step 2. Verify that the flask appears only once and the color sentence remains clear.

@@ -179,8 +179,8 @@
       const strips = group(g, {});
       [[x - 7, 288, -24], [x + 8, 322, 16]].forEach(([cx, cy, turn]) => {
         const leaf = group(strips, {transform: `translate(${cx} ${cy}) rotate(${turn})`});
-        path(leaf, "M-25 0Q-14 -15 4 -13T25 0Q16 14 -2 13T-25 0Z", paint("leaf"), {stroke: "#0f3d1a", "stroke-width": 2});
-        line(leaf, "M-22 0H20M-10 0L-3 -8M0 0L8 -8M-8 0L-1 8M3 0L10 7", "#c9efbd", 1.8, detail);
+        path(leaf, "M25 0Q16 14 -2 13T-25 0Q-14 -15 4 -13T25 0Z", paint("leaf"), {stroke: "#0f3d1a", "stroke-width": 2});
+        line(leaf, "M20 0H-22M-10 0L-3 -8M0 0L8 -8M-8 0L-1 8M3 0L10 7", "#c9efbd", 1.8, detail);
       });
       path(g, body, paint("glass"), {"fill-opacity": .5, stroke: "#e4f1f8", "stroke-width": 4});
       line(g, `M${x - 24} 112V306`, "#ffffff", 6, {opacity: .45, ...detail});
@@ -377,14 +377,14 @@
     }
     startRound(questions.map((_, i) => i));
   }
-  // On phones step 1 has the drawing right above its button. In step 4 the bench stays at the top of the screen while the
-  // hours pass, so the color key moves below the readings.
+  // On phones step 1 has the drawing right above its button, and in step 4 the bench stays at the top of the screen while
+  // the hours pass. In both, the color key goes to the end of the step.
   const phone = matchMedia("screen and (max-width:600px)");
   function placeFlask() {
     if (phone.matches && state.step === 0) nodes.blow.parentElement.before($("scene"));
     else $("status").before($("scene"));
     root.querySelector(".zsa-bt-layout").classList.toggle("zsa-bt-layout--watch", state.step === 3);
-    const bench = root.querySelector(".zsa-bt-bench"), home = phone.matches && state.step === 3 ? nodes.panels[3] : bench;
+    const bench = root.querySelector(".zsa-bt-bench"), home = phone.matches && (state.step === 0 || state.step === 3) ? nodes.panels[state.step] : bench;
     if (nodes.benchKey.parentElement !== home) home.append(nodes.benchKey);
   }
   function showFlask() {
