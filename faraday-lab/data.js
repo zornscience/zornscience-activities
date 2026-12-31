@@ -75,6 +75,10 @@
   "Inspect the drop": "Revisar la caída",
   "Ready": "Lista",
   "Release first. Then drag to pause at any instant; Resume continues from there.": "Primero suelta los imanes. Luego arrastra para pausar en cualquier instante; Reanudar continúa desde ahí.",
+  // Reduced motion
+  "Show the motion anyway": "Mostrar el movimiento de todos modos",
+  "Your device asks for less motion, so the drop goes straight to the result. Use Inspect the drop to see any moment.": "Tu dispositivo pide menos movimiento, así que la caída pasa directo al resultado. Usa Revisar la caída para ver cualquier momento.",
+  "Release first. Then drag to see any instant.": "Primero suelta los imanes. Luego arrastra para ver cualquier instante.",
   "Release magnets first": "Primero suelta los imanes",
   "{t} seconds into the drop": "{t} segundos desde el inicio de la caída",
   // Canvas labels

@@ -1,6 +1,8 @@
 # Faraday’s Law · Magnet Drop
 
-Version: 1.3.2
+Version: 1.3.3
+
+Version 1.3.3: Reduced motion. When the device asks for less motion, Release magnets goes straight to the caught magnets with the total time on the readout, and Inspect the drop shows any instant. Pause and Slow motion are off, because nothing plays. A **Show the motion anyway** box under the controls brings the animation back for the visit. Nothing changes on a device without the setting.
 
 On phones the strength control, magnet drop and observation share the bench. Release keeps keyboard focus through the drop.
 

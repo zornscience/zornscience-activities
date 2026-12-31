@@ -1,6 +1,8 @@
 # Validation
 
-Version: 1.3.4
+Version: 1.3.5
+
+Reduced motion: `tests/e2e/physics-reduced-motion.spec.js` checks the lab in English and Spanish with the setting on: no animation frames after a release, every reading against the model, the Show the motion anyway box, the setting changing during a visit, 320, 390 and 1366 px, and axe.
 
 ## Touch regression checks
 

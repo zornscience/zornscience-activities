@@ -115,6 +115,14 @@
   "Advanced 0.05 seconds of simulation time.": "Se avanzaron 0.05 segundos de tiempo de simulación.",
   "Returned to the starting position. Ready to repeat.": "La esfera volvió a la posición inicial. Lista para repetir.",
   "Paused while this tab was hidden. Resume when ready.": "Se pausó mientras esta pestaña estaba oculta. Reanuda cuando quieras.",
+  // Reduced motion
+  "Show the motion anyway": "Mostrar el movimiento de todos modos",
+  "Your device asks for less motion, so the bob moves a quarter of a trip each time you press the button. Step +0.05 s moves it a little at a time.": "Tu dispositivo pide menos movimiento, así que la esfera avanza un cuarto del viaje cada vez que presionas el botón. Avanzar +0.05 s la mueve poco a poco.",
+  "▶ Next quarter trip": "▶ Siguiente cuarto del viaje",
+  "Quarter 1 of 4: at the lowest point, moving fastest.": "Cuarto 1 de 4: en el punto más bajo, con la mayor rapidez.",
+  "Quarter 2 of 4: at the opposite side, stopped for an instant.": "Cuarto 2 de 4: en el lado opuesto, detenida por un instante.",
+  "Quarter 3 of 4: at the lowest point again, on the way back.": "Cuarto 3 de 4: otra vez en el punto más bajo, de regreso.",
+  "Quarter 4 of 4: back at the starting side. One full trip is complete.": "Cuarto 4 de 4: de vuelta en el lado inicial. Se completó un viaje.",
   // Cycle
   "0 complete oscillations": "0 oscilaciones completas",
   "{count} complete oscillation": "{count} oscilación completa",
