@@ -9,8 +9,8 @@
   var HUES = {dark: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
     light: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]};
   var THEMES = {
-    dark: {hue: HUES.dark, surface: "none", ink: "#ffffff", soft: "#c3d3ea", grid: "#ffffff1f", axis: "#8fa6c8", bar: "#ffffff", fit: "#fbbf24", ring: "#0c2140", dot: 0.95, wash: 0.34, box: "#06152c", font: "Inter, system-ui, sans-serif"},
-    light: {hue: HUES.light, surface: "#ffffff", ink: "#0f1f3a", soft: "#475569", grid: "#e2e8f0", axis: "#64748b", bar: "#0f1f3a", fit: "#b45309", ring: "#ffffff", dot: 0.8, wash: 0.28, box: "#ffffff", font: "Arial, Helvetica, sans-serif"}
+    dark: {hue: HUES.dark, surface: "none", ink: "#ffffff", soft: "#c3d3ea", grid: "#ffffff1f", axis: "#8fa6c8", bar: "#ffffff", fit: "#fbbf24", ring: "#0c2140", trial: "#ffffff", wash: 0.34, box: "#06152c", font: "Inter, system-ui, sans-serif"},
+    light: {hue: HUES.light, surface: "#ffffff", ink: "#0f1f3a", soft: "#475569", grid: "#e2e8f0", axis: "#64748b", bar: "#0f1f3a", fit: "#b45309", ring: "#ffffff", trial: "#475569", wash: 0.28, box: "#ffffff", font: "Arial, Helvetica, sans-serif"}
   };
   var M = null;
   function hue(i, theme) { var list = THEMES[theme].hue; return list[i >= 0 && i < list.length ? i : 0]; }
@@ -46,7 +46,7 @@
       g.key.push({type: k[0], text: k[1], x: kx, y: ky}); kx += room;
     });
     g.keyTop = top + 8;
-    top += spec.key.length ? 22 + ky * 20 : 0;
+    top += spec.key.length ? 32 + ky * 20 : 0;
 
     // How far each axis reaches. A bar end much farther out than the data (1 ÷ a number near zero) runs off the graph
     // instead of squeezing everything else flat.
@@ -85,7 +85,7 @@
     var base = py(bars ? Math.min(Math.max(0, ya.min), ya.max) : ya.min);
     g.base = base;
     marks.forEach(function (m, i) {
-      var x = bars ? p.x + band * (i + 0.5) : px(m.x), bw = Math.min(small ? 64 : 92, band * 0.62), spread = bars ? Math.min(bw * 0.32, 26) : 6, count = m.trials.length;
+      var x = bars ? p.x + band * (i + 0.5) : px(m.x), bw = Math.min(small ? 64 : 92, band * 0.62), spread = bars ? Math.min(bw * 0.32, 26) : small ? 9 : 12, count = m.trials.length;
       var has = finite(m.lo) || finite(m.hi) || off[i].lo || off[i].hi;
       g.marks.push({x: x, y: py(m.mean), base: base, bw: bw, has: has, flat: has && m.lo === m.hi,
         lo: off[i].lo ? p.y + p.h : py(finite(m.lo) ? m.lo : m.mean), hi: off[i].hi ? p.y : py(finite(m.hi) ? m.hi : m.mean), openLo: off[i].lo, openHi: off[i].hi,
@@ -149,10 +149,11 @@
     // The key
     g.key.forEach(function (k) {
       var x = (g.small ? 12 : 16) + k.x, y = g.keyTop + 8 + k.y * 20;
-      if (k.type === "bar") { svg.appendChild(node("rect", {x: x, y: y - 7, width: 16, height: 14, rx: 3, fill: th.hue[0], "fill-opacity": th.wash})); line(x + 1, y - 7, x + 15, y - 7, th.hue[0], 3); }
+      // Groups have their own colors, so the key shows the shape of a bar in none of them.
+      if (k.type === "bar") { svg.appendChild(node("rect", {x: x, y: y - 6, width: 16, height: 14, fill: th.soft, "fill-opacity": 0.25})); line(x + 1, y - 6, x + 15, y - 6, th.soft, 3); }
       if (k.type === "mean") svg.appendChild(node("circle", {cx: x + 8, cy: y, r: 6, fill: th.hue[0]}));
       if (k.type === "error") errorBar(svg, x + 8, y + 8, y - 8, 5, th.bar);
-      if (k.type === "trial") svg.appendChild(node("circle", {cx: x + 8, cy: y, r: 3.5, fill: th.surface === "none" ? "#ffffff" : th.hue[0], "fill-opacity": 0.75}));
+      if (k.type === "trial") svg.appendChild(node("circle", {cx: x + 8, cy: y, r: 4, fill: th.trial, "fill-opacity": 0.8}));
       if (k.type === "fit") line(x, y + 4, x + 17, y - 4, th.fit, 3);
       text(x + 24, y + size * 0.35, k.text, {fill: th.soft});
     });
@@ -189,11 +190,11 @@
         if (g.tilt) text(m.x + 4, p.y + p.h + 16, m.names[0] || "", {"text-anchor": "end", transform: "rotate(-40 " + r(m.x + 4) + " " + r(p.y + p.h + 16) + ")"});
         else m.names.forEach(function (n, i) { text(m.x, p.y + p.h + 19 + i * 16, n, {"text-anchor": "middle", fill: th.ink, "font-weight": 500}); });
       }
-      m.trials.forEach(function (d) { svg.appendChild(node("circle", {cx: r(d.x), cy: r(d.y), r: g.kind === "bars" ? 4.5 : 3, fill: th.surface === "none" && g.kind === "bars" ? "#ffffff" : color, "fill-opacity": g.kind === "bars" ? 0.8 : 0.6, stroke: th.ring, "stroke-width": 1})); });
+      m.trials.forEach(function (d) { svg.appendChild(node("circle", {cx: r(d.x), cy: r(d.y), r: g.kind === "bars" ? 4.5 : g.small ? 3 : 3.5, fill: th.trial, "fill-opacity": 0.8, stroke: th.ring, "stroke-width": 1})); });
     });
     g.marks.forEach(function (m) {
-      if (g.kind === "points") svg.appendChild(node("circle", {cx: r(m.x), cy: r(m.y), r: 6.5, fill: th.hue[m.hue] || th.hue[0], stroke: th.ring, "stroke-width": 2}));
       if (m.has) errorBar(svg, m.x, m.lo, m.hi, g.kind === "bars" ? Math.min(12, m.bw * 0.22) : 7, th.bar, m.openLo, m.openHi);
+      if (g.kind === "points") svg.appendChild(node("circle", {cx: r(m.x), cy: r(m.y), r: 6.5, fill: th.hue[m.hue] || th.hue[0], stroke: th.ring, "stroke-width": 1.5}));
     });
     return svg;
   }

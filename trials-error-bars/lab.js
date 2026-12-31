@@ -93,7 +93,7 @@
   function forget() { before = null; $("undo-bar").hidden = true; }
   function cell(i, j) { return $("rows").querySelector('[data-row="' + i + '"][data-col="' + j + '"]'); }
   function drawRows() {
-    var host = $("rows"); host.replaceChildren(); lastCell = null;
+    var host = $("rows"); host.replaceChildren(); host.classList.toggle("zsa-teb-rows--two", state.cols > 3); lastCell = null;
     state.rows.forEach(function (row, i) {
       var group = el("div", {class: "zsa-teb-row", role: "group"}, host), dot = svg("svg", {class: "zsa-teb-dot", viewBox: "0 0 14 14", width: 14, height: 14, "aria-hidden": "true"}, group);
       svg("circle", {cx: 7, cy: 7, r: 6}, dot);
@@ -117,7 +117,7 @@
       var row = rowName(state.rows[i], i), x = group.querySelector(".zsa-teb-x");
       group.setAttribute("aria-label", row);
       x.setAttribute("aria-label", t("{x}, row {n}", {x: withUnit(val("xname") || t("What you changed"), val("xunit")), n: i + 1}));
-      x.placeholder = t("group or number");
+      x.placeholder = t("x or group");
       group.querySelectorAll(".zsa-teb-cell").forEach(function (c, j) { c.setAttribute("aria-label", t("{row}, trial {n}", {row: row, n: j + 1})); c.placeholder = t("trial {n}", {n: j + 1}); });
       group.querySelector(".zsa-teb-kill").setAttribute("aria-label", t("Remove {row}", {row: row}));
       group.querySelector(".zsa-teb-kill").disabled = state.rows.length < 2;
@@ -162,7 +162,7 @@
     return M.straighten(now.points.map(function (d) { return {row: d.row, x: d.x, mean: d.st.mean, e: M.reach(d.st, state.bars), trials: d.values}; }), yId, xId);
   }
   function autoTitle() {
-    if (state.view === "straighten" && ready()) return t("{y} vs. {x}", {y: changed(state.y, name("y")), x: changed(state.x, name("x"))});
+    if (state.view === "straighten" && ready()) return t("{y} vs. {x}", {y: changed(state.y, name("y")), x: changed(state.x, low(name("x")))});
     return asBars() ? t("{y} by {x}", {y: name("y"), x: low(name("x"))}) : t("{y} vs. {x}", {y: name("y"), x: low(name("x"))});
   }
   function ready() { return now.numeric && now.points.length > 2 && new Set(now.points.map(function (d) { return d.x; })).size > 2; }
@@ -338,7 +338,7 @@
     $("intercept").textContent = M.sig(fit.intercept, 3) + (yu ? " " + yu : "");
     $("r2").textContent = fit.r2 === null ? t("none (flat line)") : M.r2(fit.r2);
     $("equation").textContent = yl + " = " + M.sig(fit.slope, 3) + " × " + xl + (fit.intercept < 0 ? " − " : " + ") + M.sig(Math.abs(fit.intercept), 3);
-    $("slope-words").textContent = t(fit.slope > 0 ? "Every time {x} goes up by 1{xu}, {y} goes up by {m}{yu}." : fit.slope < 0 ? "Every time {x} goes up by 1{xu}, {y} goes down by {m}{yu}." : "{y} stays the same as {x} changes.", {x: xl, y: yl, xu: xu ? " " + xu : "", yu: yu ? " " + yu : "", m: M.sig(Math.abs(fit.slope), 3)});
+    $("slope-words").textContent = t(fit.slope > 0 ? "When {x} goes up by 1{xu}, {y} goes up by {m}{yu}." : fit.slope < 0 ? "When {x} goes up by 1{xu}, {y} goes down by {m}{yu}." : "{y} stays the same as {x} changes.", {x: changed(state.x, low(name("x"))), y: changed(state.y, low(name("y"))), xu: xu ? " " + xu : "", yu: yu ? " " + yu : "", m: M.sig(Math.abs(fit.slope), 3)});
   }
 
   /* ---------- For the lab report ---------- */
@@ -351,7 +351,7 @@
   function caption() {
     if (!spec.marks.length) return t("Your figure caption will appear here.");
     var values = {y: low(name("y")), x: low(name("x")), n: trialsText(), bars: barText()}, some = spec.marks.some(function (m) { return m.lo !== null && m.lo !== undefined || m.openLo || m.openHi; });
-    var text = state.view === "straighten" ? t("Figure 1. {y} vs. {x}.", {y: changed(state.y, name("y")), x: changed(state.x, name("x"))}) : asBars() ? t("Figure 1. Mean {y} by {x}.", values) : t("Figure 1. Mean {y} vs. {x}.", values);
+    var text = state.view === "straighten" ? t("Figure 1. {y} vs. {x}.", {y: changed(state.y, name("y")), x: changed(state.x, low(name("x")))}) : asBars() ? t("Figure 1. Mean {y} by {x}.", values) : t("Figure 1. Mean {y} vs. {x}.", values);
     text += " " + (some ? t("Each mean is from {n}, and error bars show {bars}.", values) : t("Each mean is from {n}.", values));
     var fit = spec.fit;
     if (fit) text += " " + t("The line of best fit has a slope of {m} and R² = {r}.", {m: $("slope").textContent, r: fit.r2 === null ? "0" : M.r2(fit.r2)});
