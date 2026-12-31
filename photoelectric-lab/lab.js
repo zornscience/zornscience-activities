@@ -389,6 +389,14 @@
   let tables;
   function placeTables() { if (phone.matches) $("task").after(tables); else $("bench").append(tables); }
   phone.addEventListener("change", placeTables);
+  // On a phone held sideways, a focused control brings the whole drawing onto the screen beside it.
+  const sideways = matchMedia("(max-height:500px) and (min-width:601px)");
+  root.querySelector(".zsa-pe-layout").addEventListener("focusin", e => {
+    const scene = $("scenebox");
+    if (!sideways.matches || !scene) return;
+    const below = scene.getBoundingClientRect().bottom + 4 - innerHeight, room = e.target.getBoundingClientRect().top - 8;
+    if (below > 0 && room > 0) window.scrollBy({top: Math.min(below, room), behavior: "instant"});
+  });
   function drawInstrument(bench) {
     const box = el("div", {class: "zsa-pe-scenebox"}, bench);
     const title = el("h2", {class: "zsa-pe-benchtitle"}, box, t("Lab bench") + " ");
