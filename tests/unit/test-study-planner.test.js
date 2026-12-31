@@ -311,3 +311,76 @@ test("the list builder refuses a site that looks wrong and keeps what it reads",
   // The page's own file is exactly what the builder writes.
   assert.equal(read("data.js"), B.write(DATA.courses, DATA.read));
 });
+
+// ---------- Words ----------
+function loadCopy() {
+  var got, root = {addEventListener: function (name, handler) { handler({detail: {receive: function (v) { got = v; }}}); }};
+  require("vm").runInNewContext(read("copy.js"), {document: {querySelector: function () { return root; }}});
+  return got;
+}
+test("every string has Mexican Spanish with the same placeholders, no dashes, and nothing unused", function () {
+  var copy = loadCopy(), es = copy.es, js = read("test-study-planner.js"), used = new Set();
+  assert.equal(copy.title, "Test Study Planner");
+  for (var m of js.matchAll(/\b[tT]\("((?:[^"\\]|\\.)*)"/g)) used.add(JSON.parse('"' + m[1] + '"'));
+  for (m of js.matchAll(/plural\([^"]*?"((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"/g)) { used.add(m[1]); used.add(m[2]); }
+  assert.ok(used.size > 120, "found only " + used.size + " strings");
+  var html = read("index.html").replace(/<head>[\s\S]*<\/head>/, "").replace(/<!-- zsa-about -->[\s\S]*<!-- \/zsa-about -->/, "").replace(/<(noscript|script|style)[\s\S]*?<\/\1>/g, "");
+  html.split(/<[^>]+>/).map(function (s) { return s.trim(); }).filter(function (s) { return /[A-Za-z]{2}/.test(s); }).forEach(function (s) { used.add(s); });
+  for (m of html.matchAll(/aria-label="([^"]+)"/g)) used.add(m[1]);
+  ["ZornScience", "CC BY-NC-SA 4.0"].forEach(function (s) { used.delete(s); });
+  used.forEach(function (s) { assert.ok(Object.hasOwn(es, s), "missing Spanish: " + s); });
+  var header = ["Link copied.", "Link selected. Copy it with Ctrl+C or Command+C."];   // said by shared/zsa-header.js
+  Object.keys(es).forEach(function (k) {
+    function holes(s) { return (s.match(/\{\w+\}/g) || []).sort().join(); }
+    assert.equal(holes(es[k]), holes(k), "placeholders: " + k);
+    assert.ok(es[k].trim(), "empty: " + k);
+    assert.doesNotMatch(k + es[k], /[\u2013\u2014]/, k);
+    assert.ok(used.has(k) || header.indexOf(k) >= 0, "unused Spanish: " + k);
+  });
+  // Style Kit terms (section 5), and the student is always tú.
+  assert.equal(es["Got it"], "Lo entendí");
+  assert.equal(es["Not yet"], "Todavía no");
+  assert.equal(es["Study guide"], "Guía de estudio");
+  assert.equal(es["Practice problems"], "Problemas de práctica");
+  assert.equal(es["Video (in English)"], "Video (en inglés)");
+  assert.doesNotMatch(Object.values(es).join(" "), /\b(usted|ustedes|vosotros|su plan|sus planes)\b/i);
+});
+test("the words never blame: no behind, late, failed or should have", function () {
+  var english = Object.keys(loadCopy().es).filter(function (k) { return k !== "Feeling behind?"; }).join(" ");
+  assert.doesNotMatch(english, /\b(behind|late|failed|failing|should have|lazy|must|overdue)\b/i);
+});
+
+// ---------- Privacy ----------
+test("only store.js touches storage, one key, and the rest never reads the clock twice or reaches the network", function () {
+  ["model.js", "data.js", "copy.js", "test-study-planner.js"].forEach(function (f) {
+    assert.doesNotMatch(read(f), /localStorage|sessionStorage|indexedDB|document\.cookie|\bfetch\s*\(|XMLHttpRequest|sendBeacon|innerHTML/, f);
+  });
+  assert.doesNotMatch(read("model.js"), /new Date\(\)|Date\.now|Math\.random/);
+  assert.deepEqual(read("store.js").match(/localStorage/g).length, 1);
+  assert.deepEqual(read("store.js").match(/KEY = "([^"]+)"/)[1], "zsa-test-study-planner");
+});
+test("the store survives a blocked, full or damaged browser store", function () {
+  function load(localStorage) {
+    var box = {module: {exports: {}}, window: {}};
+    Object.defineProperty(box.window, "localStorage", {get: function () { if (localStorage === "blocked") throw new Error("blocked"); return localStorage; }});
+    require("vm").runInNewContext(read("store.js"), box);
+    return box.module.exports;
+  }
+  var blocked = load("blocked");
+  assert.equal(blocked.load(), null); assert.equal(blocked.save({a: 1}), false); assert.equal(blocked.clear(), false);
+  var full = load({getItem: function () { return "{broken"; }, setItem: function () { throw new Error("full"); }, removeItem: function () {}});
+  assert.equal(full.load(), null); assert.equal(full.save({a: 1}), false); assert.equal(full.clear(), true);
+  var kept = {}, fine = load({getItem: function (k) { return kept[k] || null; }, setItem: function (k, v) { kept[k] = v; }, removeItem: function (k) { delete kept[k]; }});
+  assert.equal(fine.load(), null); assert.equal(fine.save({v: 1}), true); assert.equal(fine.load().v, 1); fine.clear(); assert.deepEqual(kept, {});
+});
+
+// ---------- AP Exam dates ----------
+test("the AP Exam dates are real weekdays in May for the three AP courses", function () {
+  var js = read("test-study-planner.js"), dates = JSON.parse(js.match(/AP_EXAM = (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":'));
+  assert.deepEqual(Object.keys(dates).sort(), ["apchem", "cbio", "phys1"]);
+  Object.keys(dates).forEach(function (c) {
+    var day = M.fromIso(dates[c]);
+    assert.ok(DATA.courses.some(function (x) { return x.id === c; }), c);
+    assert.ok(day !== null && M.civil(day).m === 5 && M.weekday(day) >= 1 && M.weekday(day) <= 5, c + " " + dates[c]);
+  });
+});
