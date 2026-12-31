@@ -204,6 +204,7 @@ body:has(.zsa-pm) {background:#f2f5f9;}
 @media (max-width:359px) {
   .zsa-pm .zsa-pm-mode {padding:8px 12px;}
   .zsa-pm-mode .zsa-pm-icon {display:none;}
+  .zsa-pm-samples {grid-template-columns:minmax(0,1fr);}
 }
 @media (forced-colors:active) {
   .zsa-pm-stage {border:2px solid CanvasText;}
