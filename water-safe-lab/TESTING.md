@@ -1,6 +1,6 @@
 # Is This Water Safe? Copper Dilution Lab: testing
 
-Version: 1.1.0
+Version: 1.1.1
 
 ## Bench drawing (tests/e2e/water-safe-bench.spec.js)
 

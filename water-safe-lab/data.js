@@ -123,6 +123,8 @@
     "A bottle of 0.0100 M copper(II) sulfate stock solution and an empty 100.0 mL volumetric flask are on the bench.":
       "En la mesa hay un frasco de solución concentrada de sulfato de cobre(II) 0.0100 M y un matraz aforado de 100.0 mL vacío.",
     "The 100.0 mL volumetric flask holds 10.00 mL of the stock solution.": "El matraz aforado de 100.0 mL contiene 10.00 mL de la solución concentrada.",
+    "The 100.0 mL volumetric flask is full to the line with copper(II) sulfate solution.":
+      "El matraz aforado de 100.0 mL está lleno hasta la línea de aforo con solución de sulfato de cobre(II).",
     "The 100.0 mL volumetric flask is full to the line with 1.00 × 10⁻³ M copper(II) sulfate.":
       "El matraz aforado de 100.0 mL está lleno hasta la línea de aforo con sulfato de cobre(II) 1.00 × 10⁻³ M.",
     "Four standards from 1.00 to 4.00 × 10⁻⁵ M are purple, darker with more copper.": "Cuatro estándares de 1.00 a 4.00 × 10⁻⁵ M están morados, más oscuros entre más cobre tienen.",

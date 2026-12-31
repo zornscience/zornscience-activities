@@ -294,7 +294,9 @@
     const parts = [];
     parts.push(s.stage === 0 ? t("A bottle of 0.0100 M copper(II) sulfate stock solution and an empty 100.0 mL volumetric flask are on the bench.")
       : s.stage < 2 ? t("The 100.0 mL volumetric flask holds 10.00 mL of the stock solution.")
-        : t("The 100.0 mL volumetric flask is full to the line with 1.00 × 10⁻³ M copper(II) sulfate."));
+        // The concentration is the first question, so the description names it only once it is answered.
+        : stepDone("step1") ? t("The 100.0 mL volumetric flask is full to the line with 1.00 × 10⁻³ M copper(II) sulfate.")
+          : t("The 100.0 mL volumetric flask is full to the line with copper(II) sulfate solution."));
     if (s.standards) parts.push(s.colored ? t("Four standards from 1.00 to 4.00 × 10⁻⁵ M are purple, darker with more copper.") : t("Four standards from 1.00 to 4.00 × 10⁻⁵ M are almost colorless."));
     parts.push(s.tested.length ? t("Tap water samples tested: {taps}.", {taps: list(s.tested)}) : t("Four tap water samples, A to D, wait to be tested."));
     if (s.diluting) parts.push(t("A 25.00 mL volumetric flask holds the diluted sample from tap {tap}.", {tap: s.diluting}));

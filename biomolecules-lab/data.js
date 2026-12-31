@@ -227,6 +227,7 @@
     "Three tests are positive, so milk has simple sugar, protein and fat. It has no starch.":
       "Tres pruebas son positivas, así que la leche tiene azúcar simple, proteína y grasa. No tiene almidón.",
     "Row {n}, {sample}:": "Fila {n}, {sample}:",
+    "{n} positive test. Row {prev} had {m}.": "{n} prueba positiva. La fila {prev} tuvo {m}.",
     "{n} positive tests. Row {prev} had {m}.": "{n} pruebas positivas. La fila {prev} tuvo {m}.",
     "Run all four tests on each food. Row 1 is milk, a worked example. Then test three mystery foods and find out which nutrients each one has.":
       "Haz las cuatro pruebas con cada alimento. La fila 1 es leche, un ejemplo resuelto. Luego prueba tres alimentos misteriosos y descubre qué nutrientes tiene cada uno.",

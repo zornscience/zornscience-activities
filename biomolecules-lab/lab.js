@@ -669,7 +669,7 @@
     const results = model.TESTS.map(test => t("{test}: {result}.", {test: t(TEST_NAMES[test]), result: resultText(model.result(food, test))}));
     const dir = model.foodDirection(run, i);
     return [t("Row {n}, {sample}:", {n: i + 1, sample: foodLabel(i)})].concat(results,
-      t("{n} positive tests. Row {prev} had {m}.", {n, prev: i, m: before}),
+      n === 1 ? t("{n} positive test. Row {prev} had {m}.", {n, prev: i, m: before}) : t("{n} positive tests. Row {prev} had {m}.", {n, prev: i, m: before}),
       preds.food[i] === dir ? t("Your prediction matched.") : t("Your prediction did not match. A surprise is a chance to learn: look at what is in the tube.")).join(" ");
   }
   function stepFoods(task) {
