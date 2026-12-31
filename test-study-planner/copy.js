@@ -204,7 +204,7 @@
     "Now it is only the topics that need work.": "Ahora solo están los temas que necesitan trabajo.",
     "Your topics": "Tus temas",
     "Each light is a good visit on a different day. Tap a topic to see when it comes back.": "Cada luz es un buen repaso en un día distinto. Toca un tema para ver cuándo regresa.",
-    "{n} of {total} strong": "{n} de {total} dominados",
+    "{n} of {total} lights": "{n} de {total} luces",
     "{n} of 3 lights.": "{n} de 3 luces.",
     "Strong": "Dominado",
     "Back today": "Regresa hoy",
