@@ -5102,6 +5102,22 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
 
+## Photo Measurer (photo-measurer 1.0.0)
+
+Mexican Spanish, tú. All strings are in photo-measurer/data.js; the header and Share strings match the other labs word for word. Existing Style Kit terms used as listed: línea de partida, frente del disolvente, mancha, tira, colorante vegetal, blanco, solución conocida, muestra desconocida, curva de calibración, absorbancia, espectrofotómetro, longitud de onda, cruz (crosshair). "Rf", the unit symbols and the strip names stay as they are.
+
+| English | Mexican Spanish | Notes | Review |
+| --- | --- | --- | --- |
+| Photo Measurer (title) | Medidor de fotos | Noun-phrase title, plain wording | limited check |
+| color strength | intensidad del color | Plain wording; kept apart from absorbancia on purpose, because it is not an absorbance reading | limited check |
+| marker (pen) | plumón | Everyday Mexican word; rotulador is Spain, and marcador is already used for a marker on a scale | limited check |
+| glare / reflection | reflejo | Plain wording | |
+| photo check | revisión de la foto | Plain wording | |
+| uneven light / even light | luz dispareja / luz pareja | Everyday Mexican words | limited check |
+| crooked photo / photo taken at a slant | foto chueca / foto tomada con inclinación | chueca is everyday Mexican Spanish | limited check |
+| zoom in / zoom out | acercar / alejar | Matches the other labs | |
+| screenshot | captura de pantalla | Standard device wording | |
+
 ## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
