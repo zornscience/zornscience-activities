@@ -12,6 +12,7 @@
   var LIMITS = {d: [0.3, 1.5], Or: [0, 10], Om: [0, 10], OL: [0, 10]};
   var STEP_SIZES = [0.1, 0.01, 0.001, 0.0001];
   var FUTURE_LIMITS = [14, 25, 50];
+  var FINE_STEP = 0.01;       // steps this size or smaller are cut in half where they are too long to reach a = 0 (see lastSteps)
   var MAX_PAST = 60;          // the backward run gives up after this many Gy without reaching a = 0
   var MAX_POINTS = 4000;      // the plotted curve keeps at most this many points per direction
   // The age and numbers quoted in the paper, for the "Compare" notes. Our runs differ a little from the paper's
@@ -41,10 +42,32 @@
   }
   // One RK4 step of size h (h > 0) in the direction dir (+1 forward, -1 backward). Like the original program, a step
   // whose square root has no real value counts as a rate of 0; the run is stopped when the first stage does that.
-  function step(a, h, dir, p, Ok, H0) {
+  // Returns the new a, the first middle size it tried, and the smallest of the three.
+  function stages(a, h, dir, p, Ok, H0) {
     function f(x) { var r = rate(x, p, Ok, H0); return r === null ? 0 : r; }
-    var k1 = h * f(a), k2 = h * f(a + 0.5 * dir * k1), k3 = h * f(a + 0.5 * dir * k2), k4 = h * f(a + dir * k3);
-    return a + dir * (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+    var k1 = h * f(a), s2 = a + 0.5 * dir * k1, k2 = h * f(s2), s3 = a + 0.5 * dir * k2, k3 = h * f(s3), s4 = a + dir * k3, k4 = h * f(s4);
+    return {next: a + dir * (k1 + 2 * k2 + 2 * k3 + k4) / 6, first: s2, low: Math.min(s2, s3, s4)};
+  }
+  // Backward, near the Big Bang, a step can be too long: one of its middle sizes falls to 0 or below, where the equation
+  // means nothing, and the curve jumps back up instead of reaching 0. Only steps of FINE_STEP and smaller are checked, so
+  // the 0.1 and 1 steps still show what a step that is too big does.
+  function tooLong(s, h) { return h <= FINE_STEP + 1e-12 && s.low <= 0 && !(s.next <= 0 && s.first > 0); }
+  // From the point before such a step, cut the step in half and try again until the curve reaches 0 in an ordinary step.
+  // Returns {time, t, a}: the time of the Big Bang (null if the equation has no real answer first) and the points on the way.
+  function lastSteps(a, t, h, p, Ok, H0) {
+    var ts = [], as = [], time = null;
+    while (rate(a, p, Ok, H0) !== null) {
+      var s = stages(a, h, -1, p, Ok, H0);
+      if (tooLong(s, h)) {
+        if (h < 1e-9) { time = t; break; }
+        h /= 2;
+        continue;
+      }
+      if (s.next <= 0) { time = t + h * a / (a - s.next); break; }
+      a = s.next; t += h;
+      ts.push(t); as.push(a);
+    }
+    return {time: time, t: ts, a: as};
   }
 
   // Run from today (t = 0, a = 1) in one direction until the limit (Gy), the Big Bang (backward), a turning point, or the
@@ -61,7 +84,14 @@
       var t = n * h;
       if (t >= limit - 1e-12) { end = "limit"; break; }
       if (rate(a, p, Ok, H0) === null) { end = "turnaround"; break; }
-      var next = step(a, h, dir, p, Ok, H0);
+      var s = stages(a, h, dir, p, Ok, H0), next = s.next;
+      if (dir < 0 && tooLong(s, h)) {
+        var rest = lastSteps(a, t, h, p, Ok, H0);
+        rest.t.forEach(function (x, i) { ts.push(-x); as.push(rest.a[i]); });
+        if (rest.time === null) return {t: ts, a: as, end: "turnaround", time: null};
+        if (ts[ts.length - 1] === -rest.time) as[as.length - 1] = 0; else { ts.push(-rest.time); as.push(0); }
+        return {t: ts, a: as, end: "bigbang", time: rest.time};
+      }
       n++;
       if (dir < 0 && next <= 0) {
         // Linear interpolation inside the last step: a falls from a to 0 over a fraction a / (a - next) of it.
@@ -96,7 +126,8 @@
     var maxSteps = Math.ceil(MAX_PAST / h) + 1;
     while (n < maxSteps) {
       if (rate(a, p, Ok, H0) === null) return null;
-      var next = step(a, h, -1, p, Ok, H0);
+      var s = stages(a, h, -1, p, Ok, H0), next = s.next;
+      if (tooLong(s, h)) return lastSteps(a, n * h, h, p, Ok, H0).time;
       if (next <= 0) return n * h + h * a / (a - next);
       a = next; n++;
     }
@@ -152,7 +183,7 @@
 
   var model = {DEFAULTS: DEFAULTS, LIMITS: LIMITS, STEP_SIZES: STEP_SIZES, FUTURE_LIMITS: FUTURE_LIMITS, MAX_PAST: MAX_PAST,
     PAPER_AGE: PAPER_AGE, PRESETS: PRESETS, PRESET_LIST: PRESET_LIST, HUBBLE_FACTOR: HUBBLE_FACTOR,
-    curvature: curvature, geometry: geometry, hubbleGy: hubbleGy, rate: rate, step: step, run: run, solve: solve,
+    curvature: curvature, geometry: geometry, hubbleGy: hubbleGy, rate: rate, run: run, solve: solve,
     ageOnly: ageOnly, withoutLambda: withoutLambda, valueAt: valueAt, table: table, parseNumber: parseNumber,
     fmt: fmt};
   if (typeof module === "object" && module.exports) module.exports = model;
