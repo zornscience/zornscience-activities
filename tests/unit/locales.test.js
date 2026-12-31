@@ -25,11 +25,13 @@ const PUBLISHED_FLAGS = {
   "mitosis-lab": ["mitosis-lab/data.js", /FLAGS = Object\.freeze\(\{spanishToggle: true\}\)/]
 };
 
-test("the list covers the landing page: 122 cards, 120 with Spanish, 2 without", () => {
-  assert.equal(cards.length, 122);
-  assert.equal(new Set(cards).size, 122);
+test("the list covers the landing page: 124 cards, 122 with Spanish, 2 without", () => {
+  assert.equal(cards.length, 124);
+  // The Video Analysis Lab has two cards: one under Physics and one under Lab tools.
+  const twice = cards.filter((slug, i) => cards.indexOf(slug) !== i);
+  assert.deepEqual(twice, ["video-analysis-lab"]);
   Object.keys(locales.NOT_PUBLISHED).forEach(slug => assert.ok(cards.includes(slug), slug + " is on the landing page"));
-  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 120);
+  assert.equal(cards.filter(slug => locales.status(slug + "/") === "es").length, 122);
   assert.equal(cards.filter(slug => locales.status(slug + "/") !== "es").length, 2);
 });
 

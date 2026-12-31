@@ -64,7 +64,7 @@ PROPS.forEach(function (prop) {
 var ui = {
   props: {
     radius: {label: "atomic radius", Label: "Atomic radius", unit: " pm", higher: "larger", question: "Which has the larger atomic radius?",
-      why: {period: "Across a period, atomic radius decreases: each element adds a proton to the same energy level, so a greater effective nuclear charge pulls the electrons closer.",
+      why: {period: "Across a period, atomic radius decreases: each element has one more proton in its nucleus, and the outer electrons stay in the same energy level, so a greater effective nuclear charge pulls the electrons closer.",
         group: "Down a group, atomic radius increases: each period adds an energy level, so the outer electrons are farther from the nucleus."},
       confuse: "That is the ionization energy trend. Atomic radius goes the opposite way."},
     en: {label: "electronegativity", Label: "Electronegativity", unit: "", higher: "higher", question: "Which has the higher electronegativity?",
@@ -86,7 +86,7 @@ var ui = {
   feedback: {
     relation: "{NameA} is in group {groupA}, period {periodA}; {nameB} is in group {groupB}, period {periodB}. A group is a column; a period is a row.",
     neither: "They do share a row or a column. Find both on the table: a group is a column, a period is a row.",
-    flat: {period: "It does change. Across a period every element adds a proton to the same energy level, and that changes the pull on the electrons.",
+    flat: {period: "It does change. Across a period every element has one more proton in its nucleus, and that changes the pull on the electrons.",
       group: "It does change. Down a group every period adds an energy level, and that changes how far the outer electrons are from the nucleus."},
     reverse: "{confuse} {think}",
     atomicNumber: "A larger atomic number does not always mean a {higher} {label}. Use the trend: {label} {direction} {where}.",

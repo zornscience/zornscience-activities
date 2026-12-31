@@ -1,6 +1,6 @@
 # AP Chemistry Unit 3 Practice checks
 
-Version: 1.3.1
+Version: 1.3.3
 
 ## Answer audit, worked before authoring the question bank
 

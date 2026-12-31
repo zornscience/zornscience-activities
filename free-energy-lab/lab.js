@@ -171,6 +171,18 @@
     content(n, t(s, v));
     content($("live"), n.textContent);
   }
+  // An entry that is not a number: the reason replaces the last feedback, so an old "Correct answer." never stays up.
+  // Nothing is marked right or wrong.
+  function unreadable(out) {
+    for (var i = 1; i < arguments.length; i++) {
+      var problem = M.numberProblem(arguments[i].value);
+      if (problem) {
+        say(out, problem);
+        return true;
+      }
+    }
+    return false;
+  }
   function table(h, heads, rows, caption) {
     // The experiment data host is already the one focusable, labelled scroll region; a second one inside it would be a
     // second Tab stop for the same table, with its focus ring clipped by the first.
@@ -649,7 +661,10 @@
               ok = M.matchesNumber(n, v[side], 4);
             say(
               outs[i],
-              ok ? "Correct sum." : "Try again. Include every coefficient.",
+              ok
+                ? "Correct sum."
+                : M.sumProblem(ins[i].value) ||
+                    "Try again. Include every coefficient.",
             );
             ins[i].setAttribute("aria-invalid", String(!ok));
             ins[i].dataset.checked = ok ? "yes" : "no";
@@ -697,7 +712,8 @@
               note,
               unknownSolved
                 ? "Correct. S°(NO₂) = 240.1 J/(mol·K)."
-                : "Use 2S°(NO₂) − [2S°(NO) + S°(O₂)] = −146.4.",
+                : (unknown.value.trim() && M.numberProblem(unknown.value)) ||
+                    "Use 2S°(NO₂) − [2S°(NO) + S°(O₂)] = −146.4.",
             );
             recordData();
           },
@@ -876,7 +892,7 @@
       a,
       "Check",
       function () {
-        if (!Number.isFinite(M.parseNumber(answer.value))) return;
+        if (unreadable(result, answer)) return;
         var ok = M.matchesNumber(
           answer.value,
           M.gibbs(dh, ds, temp),
@@ -996,7 +1012,8 @@
           out,
           M.matchesNumber(input.value, -141.8, 4)
             ? "Correct. 2(−371.1) − [2(−300.2) + 0] = −141.8."
-            : "Try again. Apply coefficients before subtracting.",
+            : (input.value.trim() && M.numberProblem(input.value)) ||
+                "Try again. Apply coefficients before subtracting.",
         );
       },
       "check-formation",
@@ -1282,7 +1299,7 @@
       a,
       "Check",
       function () {
-        if (!Number.isFinite(M.parseNumber(ans.value))) return;
+        if (unreadable(out, ans)) return;
         var ok = M.matchesNumber(
           ans.value,
           direction === "forward" ? M.toK(dg, temp).k : dg,
@@ -1322,11 +1339,7 @@
       a,
       "Check chain",
       function () {
-        if (
-          !Number.isFinite(M.parseNumber(chainG.value)) ||
-          !Number.isFinite(M.parseNumber(chainK.value))
-        )
-          return;
+        if (unreadable(chainOut, chainG, chainK)) return;
         var r = M.thermo(chain.value, chem),
           g = M.gibbs(r.dh, r.ds, temp),
           ok =
@@ -1707,7 +1720,7 @@
               say(out, "Choose a favored partner to cancel the intermediate.");
               return;
             }
-            if (!Number.isFinite(M.parseNumber(ans.value))) return;
+            if (unreadable(out, ans)) return;
             output.replaceChildren();
             var v = M.combine(id, second.value === "add");
             p(output, "Common intermediate");

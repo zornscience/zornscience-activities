@@ -1,6 +1,6 @@
 # AP Chemistry Unit 7 Practice testing
 
-Version: 1.2.0
+Version: 1.2.2
 
 ## Independent worked answers
 

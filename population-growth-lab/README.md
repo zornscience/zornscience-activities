@@ -1,6 +1,8 @@
 # Population Growth Lab
 
-Version: 1.0.2
+Version: 1.0.3
+
+Version 1.0.3: In part 4, each percent of deer lost is worked out from the whole number of deer beside it. In run 1234, 2 of 50 deer now shows 4%, where it showed 3%. The graph, the questions, the evidence card and Copy my data use the same percents. The numbers of deer did not change, so the worksheet key for run 1234 needs new percents for Island A only.
 
 Version 1.0.2: On phones the graphs' numbers and the names on the displays are larger, and the Spanish close-up caption no longer runs off the drawing. Keyboard focus stays on the button that starts a run, through its result. No numbers, questions or codes changed.
 
@@ -36,7 +38,7 @@ Shared files: `zsa-base.css`, `zsa-lab-a11y.css`, `zsa-header.css` and `zsa-head
 - Duckweed: the pond is large with plenty of light and nutrients, so every frond buds at the same per capita rate however many fronds there are. Each day N grows by N × r × (1 ± 8%), rounded to whole fronds (at least 1), where r = 2^(1/T) − 1 for a doubling time T of 2, 3 or 4 days. The pond starts with 4 or 5 fronds (T = 2), 10, 12 or 14 (T = 3) or 20, 24 or 28 (T = 4). The counts make a J-shaped curve, and new fronds per day against N is a straight line through 0 with slope r. Each frond floats beside the frond that budded it, so the duckweed grows in clumps.
 - Yeast: N(t) = K ÷ (1 + (K − N0) ÷ N0 × e^(−rt)), with N0 = 2 million cells per mL, r of 0.40, 0.45, 0.50 or 0.55 per hour in both flasks, and K of 100 to 180 million cells per mL in 1% sugar and twice that in 2% sugar. Every 2 hours a drop is diluted 1 in 1, 10 or 100 so the 5 counted squares hold about 30 to 300 cells, and millions of cells per mL = (cells in 5 squares ÷ 5) × dilution × 0.25, since one square holds 0.000004 mL. Each count scatters by up to 4%. Real yeast also slows as alcohol builds up, and its count can fall once the sugar runs out; the model note says so.
 - Island deer: K of 300 to 500 and r_max of 0.35, 0.40 or 0.45 per year. Each year N grows by r_max N(K − N)/K (± 15%) and drifts by up to 3% of N. Two hard winters, one in years 23 to 26 and one in years 33 to 36, each kill 30% to 45% of the herd. A run is drawn again until the herd has reached 85% of K before each winter and grows at least 10 deer a year faster after the first winter than just before it, so step 3's answer always shows in the table.
-- Three islands of 10 km² hold 4 to 6, 14 to 18 and 30 to 40 deer per km². Disease takes d0 + kd × density percent and starvation ks × density² percent (at least 1%), so both rise with crowding; the hard freeze (10% to 18%) and the flood (4% to 8%) take the same share on every island, give or take 1 point. Wolves, in the Lab check, take w0 + kw × density percent. The numbers are made up to show the pattern clearly, and the model note says so.
+- Three islands of 10 km² hold 4 to 6, 14 to 18 and 30 to 40 deer per km². Disease takes d0 + kd × density percent and starvation ks × density² percent (at least 1%), so both rise with crowding; the hard freeze (10% to 18%) and the flood (4% to 8%) take the same share on every island, give or take 1 point. Each share is turned into whole deer, and the percent shown is that count out of the island's deer, so on a small herd it can sit a point or two from the share drawn. Wolves, in the Lab check, take w0 + kw × density percent. The numbers are made up to show the pattern clearly, and the model note says so.
 
 Each run (`?seed=NUMBER`, normalized to an unsigned 32-bit integer; without one, `crypto.getRandomValues` picks one and the page writes it into the address) draws the pond, the flasks, each flask's counts, the island and the three islands from their own streams.
 
