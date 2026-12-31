@@ -304,71 +304,182 @@
   }
   function swatch(parent, s) {
     const p = PAINT[s.color];
-    const node = svg("svg", {viewBox: "0 0 18 22", class: "zsa-msl-swatch", "aria-hidden": "true", focusable: "false"}, parent);
-    svg("path", {d: "M2 2v16q0 2 2 2h10q2 0 2-2V2", fill: "white", stroke: "#475569", "stroke-width": 1.5}, node);
-    svg("rect", {x: 3, y: 7, width: 12, height: 12, fill: p.fill, opacity: s.clear ? Math.max(p.opacity, 0.45) : 1}, node);
+    const node = svg("svg", {viewBox: "0 0 36 40", class: "zsa-msl-swatch", "aria-hidden": "true", focusable: "false"}, parent);
+    svg("rect", {x: 6, y: 5, width: 24, height: 29, fill: "white"}, node);
+    for (let k = 0; k < 4; k++) svg("rect", {x: 9, y: 8 + k * 6.5, width: 18, height: 2.6, fill: "#1e293b"}, node);
+    svg("rect", {x: 5, y: 14, width: 26, height: 21, rx: 3, fill: p.fill, opacity: s.clear ? Math.max(p.opacity, 0.45) : 1}, node);
+    svg("path", {d: "M2 3q3 1 3 4v26q0 4 4 4h18q4 0 4-4V3", fill: "none", stroke: "#475569", "stroke-width": 2, "stroke-linecap": "round"}, node);
     return node;
   }
-  // The picture of the current test. A striped card behind the beaker shows whether the liquid is clear or cloudy.
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-msl-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out. wet: every liquid.
+  const detail = {class: "zsa-msl-detail"}, wet = {class: "zsa-msl-liquid"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-msl-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("glass", "ffffff/.65 ffffff/.1 ffffff/0 8fb3c9/.35");
+    gradient("dark", "3c4a57 1f2b35 0f1821", down);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("torch", "f2c14e c98a16 7d5208", down);
+    gradient("lens", "fffbe0 fde047 f59e0b");
+    gradient("ray", "fef08a/.95 fde047/.9 fef08a/.75");
+    gradient("paper", "fffdf4 efe6cf d8ccae", down);
+    return defs;
+  }
+  // The wall and the table run past the picture on every side, so a wide or short card has no empty edges.
+  function room(pic, table, width) {
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("wall"));
+    oval(pic, width / 2, table * .5, width * .56, table * .66, paint("glow"), detail);
+    rect(pic, -1500, table, 4000, 800, 0, paint("table"));
+    line(pic, `M-1500 ${table}H2500`, "#8ea0ae", 2.5, detail);
+  }
+  // The striped card behind a beaker or a flask shows whether the liquid is clear or cloudy.
+  function stripes(pic, x, y, w, h, n) {
+    rect(pic, x, y, w, h, 3, "#ffffff", {stroke: "#7d8fa0", "stroke-width": 1.5});
+    for (let k = 0; k < n; k++) rect(pic, x + 7, y + 9 + k * (h - 10) / n, w - 14, (h - 10) / n * .42, 0, "#1e293b", {class: "zsa-msl-solid"});
+  }
+  function glassBeaker(pic, x, base, half, tall) {
+    path(pic, `M${x - half - 9} ${base - tall - 3}Q${x - half} ${base - tall} ${x - half} ${base - tall + 10}V${base - 12}Q${x - half} ${base} ${x - half + 12} ${base}H${x + half - 12}Q${x + half} ${base} ${x + half} ${base - 12}V${base - tall}`, "none", {stroke: "#e4f1f8", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round"});
+    line(pic, `M${x - half + 9} ${base - tall + 20}V${base - 22}`, "#ffffff", 5, {opacity: .6, ...detail});
+    line(pic, [.3, .45, .6, .75].map((k, i) => `M${x + half - (i % 2 ? 22 : 14)} ${base - tall * k}H${x + half - 4}`).join(""), "#ffffff", 2.5, detail);
+  }
+  function liquid(pic, x, base, half, height, fill, opacity, extra) {
+    path(pic, `M${x - half + 2} ${base - height}H${x + half - 2}V${base - 12}Q${x + half - 2} ${base - 2} ${x + half - 12} ${base - 2}H${x - half + 12}Q${x - half + 2} ${base - 2} ${x - half + 2} ${base - 12}Z`, fill, {"fill-opacity": opacity, ...wet, ...extra});
+  }
+  // The card on the table with the letter of the unknown. The milk with vinegar has its vinegar bottle in place of one.
+  function placard(pic, x, y, key) {
+    if (key !== CURD) {
+      path(pic, `M${x - 24} ${y}L${x - 20} ${y - 40}H${x + 20}L${x + 24} ${y}Z`, paint("paper"), {stroke: "#6b5b34", "stroke-width": 1.5});
+      caption(pic, x, y - 10, "zsa-msl-letter", key);
+      return;
+    }
+    path(pic, `M${x - 8} ${y - 62}H${x + 8}V${y - 46}Q${x + 20} ${y - 40} ${x + 20} ${y - 28}V${y - 4}Q${x + 20} ${y} ${x + 16} ${y}H${x - 16}Q${x - 20} ${y} ${x - 20} ${y - 4}V${y - 28}Q${x - 20} ${y - 40} ${x - 8} ${y - 46}Z`, "#f0dfae", {stroke: "#e4f1f8", "stroke-width": 2.5});
+    rect(pic, x - 10, y - 72, 20, 12, 3, "#c0392f", {stroke: "#5c1512", "stroke-width": 1.5});
+    rect(pic, x - 15, y - 28, 30, 16, 2, "#ffffff", detail);
+  }
+  // A wall clock. The hand and the shaded slice show the minutes the mixture has stood.
+  function wallClock(pic, x, y, r, seconds) {
+    const turn = seconds / 3600 * 2 * Math.PI, hx = x + r * .74 * Math.sin(turn), hy = y - r * .74 * Math.cos(turn);
+    oval(pic, x, y, r + 5, r + 5, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    oval(pic, x, y, r, r, "#f7fafc", {stroke: "#54697a", "stroke-width": 1});
+    if (seconds > 0) path(pic, `M${x} ${y}V${y - r * .84}A${r * .84} ${r * .84} 0 0 1 ${(x + r * .84 * Math.sin(turn)).toFixed(1)} ${(y - r * .84 * Math.cos(turn)).toFixed(1)}Z`, "#5fd3ae", detail);
+    for (let k = 0; k < 12; k++) {
+      const c = Math.cos(k * Math.PI / 6), q = Math.sin(k * Math.PI / 6), n = k % 3 ? .88 : .8;
+      line(pic, `M${(x + r * n * q).toFixed(1)} ${(y - r * n * c).toFixed(1)}L${(x + r * .95 * q).toFixed(1)} ${(y - r * .95 * c).toFixed(1)}`, "#1e293b", k % 3 ? 1.5 : 3);
+    }
+    line(pic, `M${x} ${y}L${hx.toFixed(1)} ${hy.toFixed(1)}`, "#b3261e", 3.5);
+    oval(pic, x, y, 4, 4, "#1e293b", {class: "zsa-msl-solid"});
+  }
+  // The solid on the bottom: a low, uneven heap.
+  function heap(pic, x, base, half, height, fill) {
+    path(pic, `M${x - half + 3} ${base - 12}V${base - height * .8}Q${x - half * .6} ${base - height * 1.15} ${x - half * .25} ${base - height * .92}T${x + half * .4} ${base - height}T${x + half - 3} ${base - height * .78}V${base - 12}Q${x + half - 3} ${base - 3} ${x + half - 12} ${base - 3}H${x - half + 12}Q${x - half + 3} ${base - 3} ${x - half + 3} ${base - 12}Z`, fill, {stroke: "#6b5f50", "stroke-width": 1.2, class: "zsa-msl-solid zsa-msl-heap"});
+  }
+  // The picture of the current test.
   function picture(parent, key, view) {
-    const s = sampleOf(key), r = unknownOf(key).results, p = PAINT[s.color];
-    const vb = view === "filter" ? "0 0 260 250" : "0 0 260 220";
-    const node = svg("svg", {viewBox: vb, class: "zsa-msl-svg", role: "img", "aria-labelledby": "zsa-msl-pic-title"}, parent);
-    svg("title", {id: "zsa-msl-pic-title"}, node, describe(key, view));
-    const stripes = (x, y, w, h) => {
-      svg("rect", {x, y, width: w, height: h, fill: "white", stroke: "#cbd5e1"}, node);
-      for (let k = 0; k < 6; k++) svg("rect", {x: x + 6, y: y + 10 + k * (h - 20) / 6, width: w - 12, height: 6, fill: "#1e293b"}, node);
-    };
+    const s = sampleOf(key), r = unknownOf(key).results, p = PAINT[s.color], BASE = 266;
+    const pic = svg("svg", {viewBox: "0 0 640 300", class: "zsa-msl-svg", role: "img", "aria-labelledby": "zsa-msl-pic-title"}, parent);
+    svg("title", {id: "zsa-msl-pic-title"}, pic, describe(key, view));
+    materials(pic);
+    room(pic, 232, 640);
+    const chalky = s.id === "sand" ? "#c9a15f" : "#f1efe8";
     if (view === "filter") {
       const tested = state.tested[key].filter;
-      // Funnel with filter paper over a flask.
-      stripes(150, 150, 90, 90);
-      svg("path", {d: "M70 20 L190 20 L138 92 L138 128 L122 128 L122 92 Z", fill: "#f1f5f9", stroke: "#475569", "stroke-width": 3}, node);
-      svg("path", {d: "M80 26 L180 26 L130 92 Z", fill: "#fffbeb", stroke: "#a8a29e", "stroke-width": 1.5}, node);
-      if (tested && r.filter) {
-        svg("path", {d: "M108 66 L152 66 L130 92 Z", fill: p.solid === "#a16207" ? "#b08d57" : "#e5e7eb", stroke: "#78716c", "stroke-width": 1.5}, node);
-        for (let k = 0; k < 7; k++) svg("circle", {cx: 116 + k * 4.5, cy: 72 + (k % 3) * 4, r: 2, fill: "#78716c"}, node);
-      }
-      // Flask with what dripped through.
-      svg("path", {d: "M112 132 L112 160 L80 228 Q78 236 88 236 L172 236 Q182 236 180 228 L148 160 L148 132", fill: "#ffffffaa", stroke: "#475569", "stroke-width": 3}, node);
+      // The ring stand
+      rect(pic, 104, 258, 190, 12, 4, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+      rect(pic, 122, 14, 10, 246, 4, paint("steel"), {stroke: "#46596a", "stroke-width": 1.5});
+      rect(pic, 116, 62, 24, 18, 3, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 1.5});
+      // The flask with what dripped through, and the striped card behind it
+      stripes(pic, 176, 186, 128, 74, 4);
       if (tested) {
-        const clearNow = r.filter;
-        svg("path", {d: "M98 198 L162 198 L179 230 Q180 234 172 234 L88 234 Q80 234 81 230 Z", fill: clearNow ? PAINT.colorless.fill : p.fill, opacity: clearNow ? 0.45 : (s.clear ? Math.max(p.opacity, 0.45) : 0.95)}, node);
-        for (let k = 0; k < 3; k++) svg("circle", {cx: 130, cy: 138 + k * 18, r: 3, fill: clearNow ? "#bae6fd" : p.fill, stroke: "#94a3b8"}, node);
+        const clear = r.filter;
+        path(pic, "M203 218H277L297 252Q299 262 289 262H191Q181 262 183 252Z", clear ? PAINT.colorless.fill : p.fill, {"fill-opacity": clear ? .35 : p.opacity, ...wet});
+        for (let k = 0; k < 3; k++) path(pic, `M240 ${156 + k * 19}q5 8 0 11q-5 -3 0 -11z`, clear ? "#cdeafb" : p.fill, {stroke: "#8fb3c9", "stroke-width": 1});
       }
-      return node;
+      path(pic, "M221 142H259M225 143V176L181 250Q176 264 191 264H289Q304 264 299 250L255 176V143", "none", {stroke: "#e4f1f8", "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round"});
+      line(pic, "M232 184L200 238", "#ffffff", 5, {opacity: .6, ...detail});
+      // The ring, the funnel and the filter paper
+      line(pic, "M132 71H172", "#8d9ba8", 7);
+      path(pic, "M156 30H324L250 112V152L230 142V112Z", "#dcecf5", {"fill-opacity": .3, stroke: "#e4f1f8", "stroke-width": 4, "stroke-linejoin": "round"});
+      path(pic, "M166 33H314L242 112Z", paint("paper"), {stroke: "#8c7d55", "stroke-width": 1.5});
+      line(pic, "M240 34L242 108M196 34L238 104M284 34L245 104", "#cdbf98", 1.5, detail);
+      if (tested && r.filter) {
+        path(pic, "M200 70Q218 62 240 68T284 69L242 111Z", chalky, {stroke: "#6b5f50", "stroke-width": 1.2, class: "zsa-msl-solid zsa-msl-heap"});
+        for (let k = 0; k < 9; k++) oval(pic, 214 + k * 6.6, 74 + (k % 3) * 5, 2, 2, "#8a7a62", detail);
+      }
+      line(pic, "M152 71H328", "#8d9ba8", 7);
+      // The beaker it was poured from
+      stripes(pic, 424, 136, 104, 122, 6);
+      liquid(pic, 476, BASE, 62, tested ? 14 : 92, p.fill, p.opacity);
+      glassBeaker(pic, 476, BASE, 62, 126);
+      placard(pic, 584, 286, key);
+      return pic;
     }
-    // A beaker on the bench, with the striped card behind it.
-    stripes(70, 30, 120, 170);
-    svg("path", {d: "M60 40 L60 196 Q60 206 70 206 L190 206 Q200 206 200 196 L200 40", fill: "#ffffff55", stroke: "#475569", "stroke-width": 3}, node);
-    const top = 70, bottom = 204;
+    const dark = view === "beam", X = 290, HALF = 92, FULL = 138, TALL = 196;
+    if (dark) rect(pic, -1500, -500, 4000, 1400, 0, "#050b14", {opacity: .38, ...detail});
+    stripes(pic, X - 76, 48, 152, 206, 9);
     if (view === "settles") {
-      const f = state.tested[key].settles || timer ? model.settled(s, state.stood[key]) : 0;
+      const f = state.tested[key].settles || timer ? model.settled(s, state.stood[key]) : 0, done = s.settleTime !== null && f >= 1;
       const cloud = s.clear ? p.opacity : (s.settleTime === null ? p.opacity : p.opacity * (1 - 0.92 * f));
-      svg("rect", {x: 62, y: top, width: 136, height: bottom - top, fill: s.settleTime !== null && f >= 1 ? PAINT.colorless.fill : p.fill, opacity: s.settleTime !== null && f >= 1 ? 0.35 : cloud}, node);
+      liquid(pic, X, BASE, HALF, FULL, done ? PAINT.colorless.fill : p.fill, done ? 0.35 : cloud);
       if (s.settleTime !== null && !s.clear) {
-        const flecks = Math.round(26 * (1 - f));
-        for (let k = 0; k < flecks; k++) svg("circle", {cx: 70 + (k * 37) % 122, cy: top + 10 + (k * 53) % (bottom - top - 30), r: 1.8, fill: p.solid}, node);
+        const flecks = Math.round(34 * (1 - f));
+        for (let k = 0; k < flecks; k++) oval(pic, X - 82 + (k * 47) % 164, BASE - FULL + 12 + (k * 53) % (FULL - 30), 2.4, 2.4, p.solid, detail);
       }
-      if (f > 0) svg("rect", {x: 62, y: bottom - 22 * f, width: 136, height: 22 * f, fill: s.id === "sand" ? "#c2a26b" : "#e5e7eb", stroke: "#78716c", "stroke-width": 1}, node);
-      if (key === CURD && f < 1) for (let k = 0; k < 9; k++) svg("ellipse", {cx: 80 + (k * 29) % 100, cy: top + 20 + (k * 41) % 90, rx: 6, ry: 4, fill: "#ffffff", stroke: "#a8a29e"}, node);
-      return node;
+      if (key === CURD && f < 1) for (let k = 0; k < 11; k++) oval(pic, X - 72 + (k * 41) % 146, BASE - FULL + 18 + (k * 47) % 96, 9, 6, "#ffffff", {stroke: "#a8a29e", "stroke-width": 1.2});
+      if (f > 0) heap(pic, X, BASE, HALF, 4 + 26 * f, chalky);
+      const stirred = !timer && !state.tested[key].settles;
+      if (stirred) {
+        line(pic, `M${X - 46} ${BASE - 112}Q${X} ${BASE - 98} ${X + 44} ${BASE - 112}M${X - 30} ${BASE - 84}Q${X} ${BASE - 74} ${X + 30} ${BASE - 84}`, "#ffffff", 3, {opacity: .6, ...detail});
+        line(pic, `M${X + 10} ${BASE - 40}L${X + 78} 26`, "#b9dcef", 8, {opacity: .9});
+      } else line(pic, "M396 280H520", "#b9dcef", 8, {opacity: .9});
+      glassBeaker(pic, X, BASE, HALF, TALL);
+      wallClock(pic, 520, 96, 52, stirred ? 0 : state.stood[key]);
+      placard(pic, 120, 280, key);
+      return pic;
     }
     // The light test: a flashlight on the left, the beam through the liquid and a spot on the card on the right.
-    svg("rect", {x: 62, y: top, width: 136, height: bottom - top, fill: p.fill, opacity: p.opacity}, node);
-    svg("rect", {x: 4, y: 120, width: 40, height: 22, rx: 4, fill: "#334155"}, node);
-    svg("path", {d: "M44 116 L56 112 L56 150 L44 146 Z", fill: "#475569"}, node);
-    if (state.tested[key].beam) {
-      if (r.beam) {
-        svg("path", {d: "M58 124 L202 122 L202 140 L58 138 Z", fill: "#fde047", opacity: 0.85}, node);
-        svg("path", {d: "M58 128 L202 128 L202 134 L58 134 Z", fill: "#facc15"}, node);
-      }
-      svg("circle", {cx: 58, cy: 131, r: 5, fill: "#fde047", stroke: "#ca8a04"}, node);
-      svg("circle", {cx: 202, cy: 131, r: 5, fill: "#fde047", stroke: "#ca8a04"}, node);
-      svg("rect", {x: 222, y: 96, width: 30, height: 70, fill: "white", stroke: "#94a3b8"}, node);
-      svg("circle", {cx: 237, cy: 131, r: 7, fill: "#fde047", stroke: "#ca8a04"}, node);
+    const Y = 188, lit = state.tested[key].beam;
+    liquid(pic, X, BASE, HALF, FULL, p.fill, p.opacity);
+    if (lit && r.beam) {
+      path(pic, `M${X - HALF + 3} ${Y - 11}L${X + HALF - 3} ${Y - 14}V${Y + 14}L${X - HALF + 3} ${Y + 11}Z`, paint("ray"), {stroke: "#b45309", "stroke-width": 1.5, class: "zsa-msl-solid zsa-msl-ray"});
+      path(pic, `M${X - HALF + 3} ${Y - 4}L${X + HALF - 3} ${Y - 5}V${Y + 5}L${X - HALF + 3} ${Y + 4}Z`, "#fffbe0", detail);
     }
-    return node;
+    glassBeaker(pic, X, BASE, HALF, TALL);
+    // The flashlight on its block
+    rect(pic, 40, 216, 92, 40, 4, "#7a5a38", {stroke: "#3b2410", "stroke-width": 2});
+    rect(pic, 22, Y - 17, 104, 34, 8, paint("torch"), {stroke: "#4a3005", "stroke-width": 2});
+    path(pic, `M124 ${Y - 17}L150 ${Y - 28}H162V${Y + 28}H150L124 ${Y + 17}Z`, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    rect(pic, 66, Y - 23, 22, 8, 3, "#b3261e", {stroke: "#4a0f0c", "stroke-width": 1});
+    line(pic, `M34 ${Y - 8}V${Y + 8}M42 ${Y - 8}V${Y + 8}M50 ${Y - 8}V${Y + 8}`, "#7d5208", 3, detail);
+    // The card the light lands on
+    path(pic, `M494 118L548 106V262L494 252Z`, "#f7fafc", {stroke: "#7d8fa0", "stroke-width": 2});
+    path(pic, "M488 254L556 266L560 274H482Z", "#7a5a38", {stroke: "#3b2410", "stroke-width": 1.5});
+    if (lit) {
+      oval(pic, 160, Y, 6, 25, paint("lens"), detail);
+      oval(pic, X - HALF, Y, 5, 12, "#fde047", {stroke: "#b45309", "stroke-width": 1.5});
+      oval(pic, X + HALF, Y, 5, 14, "#fde047", {stroke: "#b45309", "stroke-width": 1.5});
+      oval(pic, 521, Y - 2, 22, 32, "#fef3a0", {opacity: .7, ...detail});
+      oval(pic, 521, Y - 2, 13, 19, "#facc15", {stroke: "#b45309", "stroke-width": 2, class: "zsa-msl-solid"});
+    }
+    placard(pic, 410, 288, key);
+    return pic;
   }
 
   // ---- The task card ----
@@ -698,7 +809,7 @@
 
   // ---- Whole page ----
   // On a phone, steps 2 and 4 keep the bench first (it runs the tests); steps 3 and 5 put the task first.
-  function layoutOrder() { root.querySelector(".zsa-msl-layout").classList.toggle("zsa-msl-layout--task-first", state.step === 1 || state.step === 3 || state.step === 5); }
+  function layoutOrder() { root.querySelector(".zsa-msl-layout").classList.toggle("zsa-msl-layout--task-first", state.step === 3 || state.step === 5); }
   function render() { layoutOrder(); drawBar(); drawTrack(); drawBench(false); drawTask(); }
   function setBackLink() { $("back").href = kit.backLink(LESSON, i18n.lang, params.get("from")); }
   i18n.onChange = () => {

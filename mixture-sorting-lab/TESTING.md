@@ -1,6 +1,8 @@
 # Mixture Sorting Lab: testing
 
-Version: 1.0.3
+Version: 1.1.0
+
+`tests/e2e/mixture-sorting-bench.spec.js` (1.1.0) checks at phone, Chromebook and laptop sizes in both languages that each test shares one screen with its caption and buttons, that nothing in the picture is cut off, that each picture shows what its caption says (the heap, the solid on the paper, the beam), and that high contrast keeps the shapes.
 
 Run from the repository root: `node --test tests/unit/mixture-sorting-lab.test.js` and `npx playwright test tests/e2e/mixture-sorting-lab.spec.js`.
 
