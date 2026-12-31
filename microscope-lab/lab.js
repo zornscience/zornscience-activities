@@ -325,6 +325,7 @@
       rect(pic, 146, 237, 28, 5, 2, COLORS[slide].wall || COLORS[slide].cell, {class: "zsa-vm-solid"});
       line(pic, "M100 246Q112 230 128 238M220 246Q208 230 192 238", "#c9d6df", 4);
     }
+    path(pic, "M84 108L118 76H142V122H112Z", paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
     // Eyepiece, body tube and the turning nosepiece with its three lenses
     rect(pic, 144, 14, 34, 44, 5, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
     rect(pic, 139, 8, 44, 12, 5, "#1b2733", {stroke: "#8fa3b4", "stroke-width": 2});

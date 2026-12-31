@@ -77,9 +77,9 @@ body:has(.zsa-vm) {background:#eef2f5;}
   color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
 .zsa-vm-benchtitle span {font-weight:700; color:white;}
 .zsa-vm-scene {display:block; width:100%; height:auto; max-height:56vh; background:#1b334a;}
-.zsa-vm-svglabel {font-size:23px; font-weight:700; fill:white;}
+.zsa-vm-svglabel {font-size:26px; font-weight:700; fill:white;}
 .zsa-vm-scene .zsa-vm-svglabel--dark {font-size:21px; fill:#3b1605;}
-.zsa-vm-svgdark {font-size:21px; font-weight:700; fill:#0f2540;}
+.zsa-vm-svgdark {font-size:25px; font-weight:700; fill:#0f2540;}
 .zsa-vm-svgstop {font-size:19px; font-weight:750; fill:#a11717;}
 /* The worked example turns sharp, and the protein packets leave the cell, once. */
 .zsa-vm-view--fresh {animation:zsa-vm-sharpen 1.3s ease-out;}
