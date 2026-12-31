@@ -5239,7 +5239,7 @@ English | Mexican Spanish | Source
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
 
-## Test Study Planner (test-study-planner 1.0.0)
+## Test Study Planner (test-study-planner 1.0.1)
 
 Style Kit section 5 terms are used as they are (Guía de estudio, Problemas de práctica, Ideas clave, Lo entendí, Todavía no, Recuerda lo aprendido). The choices below are new. Lesson and unit titles come from the live Spanish pages.
 

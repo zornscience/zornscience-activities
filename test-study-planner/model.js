@@ -214,6 +214,10 @@
         return {kind: item.kind, id: item.id, minutes: item.minutes, done: false, ok: true};
       });
       logged.forEach(function (e) { var x = fromLog(e); x.extra = true; items.push(x); });
+      // Work already done today uses up today's time, even when the plan changed after it (less time, other topics).
+      // What no longer fits is left out here, so the days after it pick it up.
+      var used = items.reduce(function (sum, i) { return sum + (i.done ? i.minutes : 0); }, 0), room = capacity(plan, d);
+      items = items.filter(function (i) { if (i.done) return true; if (used + i.minutes > room) return false; used += i.minutes; return true; });
       items.forEach(function (item) { apply(plan, state, item, d, item.ok); });
       days.push({day: d, minutes: capacity(plan, d), items: items, past: false});
     }
@@ -290,6 +294,7 @@
     return bad ? null : check(plan);
   }
   // A plan read from a link or from the browser's storage, made safe to use, or null.
+  // Marks from long before the plan or after the test are dropped: build() walks every day from the first mark on.
   function check(p) {
     function whole(n) { return typeof n === "number" && isFinite(n) && Math.floor(n) === n; }
     if (!p || typeof p !== "object" || typeof p.course !== "string" || !whole(p.test) || !whole(p.start) || !Array.isArray(p.topics) || !Array.isArray(p.week) || p.week.length !== 7) return null;
@@ -298,7 +303,7 @@
     Object.keys(p.dates || {}).forEach(function (d) { if (whole(+d)) dates[+d] = clampMinutes(p.dates[d]); });
     return {course: p.course, test: p.test, start: p.start, week: p.week.map(clampMinutes), dates: dates,
       topics: p.topics.filter(function (t) { if (!t || !whole(t.id) || seen[t.id]) return false; seen[t.id] = true; return true; }).map(function (t) { return {id: t.id, shaky: !!t.shaky}; }),
-      log: (Array.isArray(p.log) ? p.log : []).filter(function (e) { return e && whole(e.d) && whole(e.id) && MINUTES[e.k]; })
+      log: (Array.isArray(p.log) ? p.log : []).filter(function (e) { return e && whole(e.d) && e.d >= p.start - 2 * MAX_DAYS && e.d <= p.test && whole(e.id) && MINUTES[e.k]; })
         .map(function (e) { return {d: e.d, k: e.k, id: e.id, ok: e.ok !== false, m: whole(e.m) && e.m > 0 && e.m <= MAX_MINUTES ? e.m : 0}; })};
   }
 
