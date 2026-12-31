@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="zsa-version" content="1.0.2"><title>Energy Pyramid and Trophic Cascade Lab | ZornScience</title>
+<meta name="zsa-version" content="1.1.0"><title>Energy Pyramid and Trophic Cascade Lab | ZornScience</title>
 <meta name="description" content="Follow energy up a food chain with the 10 percent rule, then remove sea otters and sea stars to see a trophic cascade and a keystone species." data-zsa-es="Sigue la energía en una cadena alimenticia con la regla del 10 por ciento y quita nutrias y estrellas de mar para ver una cascada trófica.">
 <link rel="canonical" href="https://activities.zornscience.org/energy-pyramid-lab/">
 <link rel="alternate" hreflang="en" href="https://activities.zornscience.org/energy-pyramid-lab/">
@@ -16,23 +16,23 @@
 <meta property="og:image" content="https://activities.zornscience.org/energy-pyramid-lab/thumb.webp">
 <meta property="og:image:alt" content="Energy Pyramid and Trophic Cascade Lab | ZornScience">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.png?v=1.0.2" type="image/png">
-<link rel="stylesheet" href="../shared/zsa-base.css?v=1.0.2">
-<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.0.2">
-<link rel="stylesheet" href="lab.css?v=1.0.2">
-<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.0.2">
-<link rel="stylesheet" href="../shared/zsa-header.css?v=1.0.2">
-<script src="../shared/zsa-embed.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-i18n.js?v=1.0.2" defer></script>
-<script src="data.js?v=1.0.2" defer></script>
-<script src="model.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-labkit.js?v=1.0.2" defer></script>
-<script src="lab.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-codes.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-labcheck.js?v=1.0.2" defer></script>
-<script src="labcheck.js?v=1.0.2" defer></script>
-<script src="../shared/zsa-header.js?v=1.0.2" defer></script>
-<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.0.2" defer></script><script src="../shared/zsa-report.js?v=1.0.2" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.0.2"></head><body><main class="zsa zsa-ep" data-zsa-activity="energy-pyramid-lab">
+<link rel="icon" href="../favicon.png?v=1.1.0" type="image/png">
+<link rel="stylesheet" href="../shared/zsa-base.css?v=1.1.0">
+<link rel="stylesheet" href="../shared/zsa-lab-a11y.css?v=1.1.0">
+<link rel="stylesheet" href="lab.css?v=1.1.0">
+<link rel="stylesheet" href="../shared/zsa-labcheck.css?v=1.1.0">
+<link rel="stylesheet" href="../shared/zsa-header.css?v=1.1.0">
+<script src="../shared/zsa-embed.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-i18n.js?v=1.1.0" defer></script>
+<script src="data.js?v=1.1.0" defer></script>
+<script src="model.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-labkit.js?v=1.1.0" defer></script>
+<script src="lab.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-codes.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-labcheck.js?v=1.1.0" defer></script>
+<script src="labcheck.js?v=1.1.0" defer></script>
+<script src="../shared/zsa-header.js?v=1.1.0" defer></script>
+<link rel="manifest" href="../manifest.json"><script src="../shared/zsa-offline.js?v=1.1.0" defer></script><script src="../shared/zsa-report.js?v=1.1.0" defer></script><link rel="stylesheet" href="../shared/zsa-about.css?v=1.1.0"></head><body><main class="zsa zsa-ep" data-zsa-activity="energy-pyramid-lab">
 <header data-zsa-header>
 <div data-zsa-header-row>
 <div data-zsa-header-identity><a data-zsa-header-brand href="https://zornscience.org/" aria-label="ZornScience home" data-zsa-chrome><img src="../favicon.png" alt="" width="40" height="39"></a><h1>Energy Pyramid and Trophic Cascade Lab</h1></div>
@@ -61,14 +61,16 @@
 </dialog>
 <noscript><p class="zsa-panel">This activity needs JavaScript. / Esta actividad necesita JavaScript.</p></noscript>
 <a class="zsa-back" id="zsa-ep-back" data-zsa-chrome href="https://zornscience.org/science/biology/unit-1-matter-and-energy-in-ecosystems/energy-pyramids/">Back to the lesson</a>
-<div class="zsa-ep-runbar" id="zsa-ep-runbar"></div>
-<section class="zsa-ep-terms" id="zsa-ep-terms" aria-labelledby="zsa-ep-terms-title"></section>
 <nav class="zsa-ep-tracknav" aria-label="Lab progress"><ol class="zsa-ep-track" id="zsa-ep-track"></ol></nav>
 <div class="zsa-ep-layout">
 <section class="zsa-ep-bench" id="zsa-ep-bench" aria-label="Ecosystem"></section>
+<div class="zsa-ep-side">
 <section class="zsa-ep-taskcard" id="zsa-ep-task" aria-labelledby="zsa-ep-task-title"></section>
+<section class="zsa-ep-terms" id="zsa-ep-terms" aria-labelledby="zsa-ep-terms-title"></section>
+</div>
 </div>
 <div class="zsa-ep-datawrap" id="zsa-ep-datawrap"></div>
+<div class="zsa-ep-runbar" id="zsa-ep-runbar"></div>
 <div class="zsa-ep-checkmount" id="zsa-ep-check"></div>
 <p class="zsa-sr-only" id="zsa-ep-live" aria-live="polite" aria-atomic="true"></p>
 <details class="zsa-ep-model"><summary>About this model</summary>

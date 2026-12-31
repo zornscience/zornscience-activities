@@ -235,16 +235,82 @@
   const BENCH = {1: w("Energy pyramid"), 2: w("Energy pyramid"), 3: w("Kelp forest"), 4: w("Rocky shore")};
   // A drawing stream for positions, so the same run always draws the same picture.
   const scatter = (n, i) => model.random((seed ^ (n * 7919 + i * 104729)) >>> 0);
+  const W = 640;
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-ep-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-ep-detail"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-ep-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("display", "041512 08251f", down);
+    gradient("sky", "8fcdf0 cdeaf8 eef8ee", down);
+    gradient("sun", "fff6c4 ffe27a/.7 ffe27a/0", {}, true);
+    gradient("front", "ffffff/.28 ffffff/0 000000/.18", down);
+    gradient("sea", "63bfe6 2f86ba 0f4d7c", down);
+    gradient("sand", "e2cf9f b89a62", down);
+    gradient("rock", "7b8b95 4c5b66 2c3842", down);
+    gradient("pool", "fbfaf4 e4ddc8", down);
+    return defs;
+  }
   function scene(parent, title) {
-    const pic = svg("svg", {viewBox: "0 0 600 340", class: "zsa-ep-scene", role: "img", "aria-labelledby": "zsa-ep-view-title"}, parent);
+    const pic = svg("svg", {viewBox: "0 0 " + W + " 360", class: "zsa-ep-scene", role: "img", "aria-labelledby": "zsa-ep-view-title"}, parent);
     svg("title", {id: "zsa-ep-view-title"}, pic, title);
-    svg("rect", {x: 0, y: 0, width: 600, height: 340, fill: "#ffffff"}, pic);
+    materials(pic);
     return pic;
   }
-  const text = (pic, x, y, cls, words, anchor) => svg("text", {x, y, class: cls, "text-anchor": anchor || null, "aria-hidden": "true"}, pic, words);
+  // room: the widest a label may be; fitLabels narrows it to that.
+  const text = (pic, x, y, cls, words, anchor, room) => svg("text", {x, y, class: cls, "text-anchor": anchor || null, "data-room": room, "aria-hidden": "true"}, pic, words);
+  // Words on lines of at most max characters (a long word gets a line of its own).
+  function wrap(label, max) {
+    const lines = [];
+    label.split(" ").forEach(word => {
+      const last = lines.length - 1;
+      if (last >= 0 && (lines[last] + " " + word).length <= max) lines[last] += " " + word; else lines.push(word);
+    });
+    return lines;
+  }
   // Parts 1 and 2: one bar per trophic level, widest at the bottom. Widths use a log scale (each level has a tenth of
   // the energy of the level below, so a straight scale would make the top bars too thin to see).
-  const BAR_COLORS = ["#4d7c0f", "#a16207", "#9a3412", "#7c2d12"];
+  const BAR_COLORS = ["#4d8a1c", "#b07a14", "#a94e28", "#7a4a86"], CREAM = "#fffaf0", INK = "#1f2937";
+  // Who lives on each level, drawn on its step. The middle of the feet is at 0, 0.
+  const ICONS_OF = {
+    grass(g, wide) {
+      for (let x = -wide / 2 + 9; x < wide / 2 - 6; x += 11) path(g, `M${x - 3} 0Q${x - 4} -20 ${x - 8 + (x * 7 % 9)} -36Q${x + 3} -20 ${x + 3} 0Z`, "#d9f7a6", detail);
+    },
+    grasshoppers(g) {
+      line(g, "M-2 -13L-17 -39L-28 -2M12 -9L7 0M20 -9L25 0", CREAM, 4);
+      line(g, "M28 -20Q35 -33 46 -33", CREAM, 2.5);
+      path(g, "M-34 -14Q-10 -30 22 -25Q36 -23 35 -14Q31 -7 18 -7Q-10 -6 -34 -14Z", CREAM);
+      line(g, "M-26 -15Q-4 -22 16 -18", "#b9a97c", 2, detail);
+      oval(g, 28, -17, 2.8, 2.8, INK, {class: "zsa-ep-solid"});
+    },
+    mice(g) {
+      line(g, "M-26 -5Q-46 -2 -48 -18Q-48 -28 -40 -30", CREAM, 3.5);
+      path(g, "M-28 0Q-34 -31 -4 -33Q14 -33 25 -19L38 -7Q38 0 29 0Z", CREAM);
+      oval(g, 11, -33, 9, 9, CREAM); oval(g, 11, -33, 5, 5, "#f0b8b0", detail);
+      oval(g, 25, -13, 2.6, 2.6, INK, {class: "zsa-ep-solid"});
+    },
+    snakes(g) {
+      line(g, "M19 -40H26", "#ff8d7c", 2.5);
+      line(g, "M-19 -5H9Q19 -5 19 -13T9 -21H-6Q-15 -21 -15 -30T-4 -39H9", CREAM, 8, {class: "zsa-ep-body"});
+      oval(g, 11, -40, 8, 6, CREAM);
+      oval(g, 13, -42, 1.8, 1.8, INK, {class: "zsa-ep-solid"});
+    }
+  };
   const barWidth = e => 40 + 68 * Math.log10(Math.max(e, 1));
   function pyramidTitle(n, i, energies) {
     if (i < 0) return t("Energy pyramid: not run yet.");
@@ -258,39 +324,66 @@
     const energies = n === 1 ? model.chain(run.grass).map((e, k) => k <= i ? e : null)
       : i >= 0 ? result(n, i).energies : [null, null, null, null];
     const pic = scene(parent, pyramidTitle(n, i, energies));
-    text(pic, 300, 30, "zsa-ep-svgtext", n === 2 && i >= 0 ? t(YEARS[result(n, i).year]) : t("A field food chain"), "middle");
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("sky"));
+    oval(pic, 588, 26, 90, 90, paint("sun"), detail);
+    path(pic, "M-1500 330Q-200 270 120 312T520 300T900 320L2500 300V900H-1500Z", "#b9dc93", detail);
+    path(pic, "M-1500 900V326Q40 312 320 324T2500 318V900Z", "#d7edb9", detail);
+    text(pic, 310, 28, "zsa-ep-svgtext zsa-ep-ink", n === 2 && i >= 0 ? t(YEARS[result(n, i).year]) : t("A field food chain"), "middle");
     energies.forEach((e, k) => {
-      const y = 248 - k * 62, name = t(LEVEL_NAMES[k + 1]).split(" ");
-      text(pic, 10, y + 22, "zsa-ep-svgsmall", name[0]);
-      if (name.length > 1) text(pic, 10, y + 42, "zsa-ep-svgsmall", name.slice(1).join(" "));
+      const y = 254 - k * 66, organism = t(ORGANISMS[model.LEVELS[k]]);
+      wrap(t(LEVEL_NAMES[k + 1]), 12).forEach((words, m) => text(pic, 10, y + 23 + m * 21, "zsa-ep-svgsmall zsa-ep-ink", words, "start", 138));
+      text(pic, 484, y + 23, "zsa-ep-svglabel zsa-ep-ink", organism, "start", 150);
+      text(pic, 484, y + 46, "zsa-ep-svgsmall zsa-ep-ink", e === null ? t("Not run yet") : t("{energy} kcal", {energy: big(e)}), "start", 150);
       if (e === null) {
-        svg("rect", {x: 250, y, width: 100, height: 52, rx: 6, fill: "#f8fafc", stroke: "#94a3b8", "stroke-width": 2, "stroke-dasharray": "6 5"}, pic);
-        text(pic, 300, y + 33, "zsa-ep-svgsmall", "?", "middle");
-        text(pic, 480, y + 22, "zsa-ep-svglabel", t(ORGANISMS[model.LEVELS[k]]));
-        text(pic, 480, y + 42, "zsa-ep-svgsmall", t("Not run yet"));
+        rect(pic, 260, y, 100, 54, 8, "#ffffff", {"fill-opacity": .45, stroke: "#5b7488", "stroke-width": 2.5, "stroke-dasharray": "7 6"});
+        text(pic, 310, y + 36, "zsa-ep-svgtext zsa-ep-ink", "?", "middle");
         return;
       }
-      const wd = barWidth(e);
-      svg("rect", {x: 300 - wd / 2, y, width: wd, height: 52, rx: 6, fill: BAR_COLORS[k]}, pic);
-      text(pic, 480, y + 22, "zsa-ep-svglabel", t(ORGANISMS[model.LEVELS[k]]));
-      text(pic, 480, y + 42, "zsa-ep-svgsmall", t("{energy} kcal", {energy: big(e)}));
+      const wide = barWidth(e), left = 310 - wide / 2, step = group(pic, {class: "zsa-ep-step" + (fresh && (n === 2 || k === i) ? " zsa-ep-fresh" : "")});
+      path(step, `M${left} ${y}L${left + 10} ${y - 10}H${left + wide - 10}L${left + wide} ${y}Z`, BAR_COLORS[k]);
+      path(step, `M${left} ${y}L${left + 10} ${y - 10}H${left + wide - 10}L${left + wide} ${y}Z`, "#ffffff", {opacity: .4, ...detail});
+      rect(step, left, y, wide, 54, 3, BAR_COLORS[k]);
+      rect(step, left, y, wide, 54, 3, paint("front"), detail);
+      ICONS_OF[model.LEVELS[k]](group(step, {transform: `translate(310 ${y + 50})`}), wide);
     });
-    text(pic, 300, 330, "zsa-ep-svgsmall", t("About 10% passes up each step. About 90% is lost as heat."), "middle");
+    text(pic, W / 2, 346, "zsa-ep-svgsmall zsa-ep-ink", t("About 10% passes up each step. About 90% is lost as heat."), "middle");
   }
-  // The panel beside a drawing: a label and its value, one under the other. A label longer than 16 characters (some
-  // Spanish ones) goes on two lines so it stays inside the picture.
-  function panel(pic, lines) {
-    let y = 44;
+  // The display beside a drawing: a label and its value, one under the other, wrapped to stay inside it. notes go
+  // under them in small writing.
+  function panel(pic, lines, notes) {
+    let y = 52;
+    rect(pic, 474, 18, 156, notes ? 330 : 270, 14, paint("display"), {stroke: "#3b5160", "stroke-width": 2.5});
+    const put = (words, max, cls, step) => wrap(words, max).forEach((part, j) => { if (j) y += step; text(pic, 486, y, cls, part, "start", 138); });
     lines.forEach(([label, v]) => {
-      const words = label.split(" ");
-      let split = words.length;
-      if (label.length > 16) { split = 1; while (split < words.length - 1 && words.slice(0, split + 1).join(" ").length <= 16) split++; }
-      const first = words.slice(0, split).join(" "), rest = words.slice(split).join(" ");
-      text(pic, 458, y, "zsa-ep-svgsmall", first);
-      if (rest) { y += 19; text(pic, 458, y, "zsa-ep-svgsmall", rest); }
-      text(pic, 458, y + 24, "zsa-ep-svgtext", v);
-      y += 64;
+      put(label, 16, "zsa-ep-svgpanel", 19);
+      y += v.length > 9 ? 23 : 28;
+      put(v, 14, v.length > 9 ? "zsa-ep-svgvalue zsa-ep-svgvalue--long" : "zsa-ep-svgvalue", 20);
+      y += notes ? 36 : 42;
     });
+    (notes || []).forEach(words => { put(words, 18, "zsa-ep-svgpanel", 19); y += 26; });
+  }
+  // A sea otter floating on its back, a sea urchin and one kelp plant.
+  function otter(pic, x, y, k) {
+    const g = group(pic, {transform: `translate(${x} ${y}) scale(${k})`, class: "zsa-ep-otter"});
+    path(g, "M-20 2Q-26 -6 -21 -9Q0 -15 18 -6Q26 2 16 8Q-6 13 -20 2Z", "#7a4a26", {stroke: "#3f2411", "stroke-width": 1.5});
+    line(g, "M-19 -6L-26 -12M-15 -8L-19 -16", "#5b3418", 5);
+    oval(g, 1, -5, 11, 5, "#b98a5c", detail);
+    oval(g, 18, -7, 8.5, 8, "#a9774a", {stroke: "#3f2411", "stroke-width": 1.5});
+    oval(g, 21, -9, 1.5, 1.5, INK, detail); oval(g, 16, -9, 1.5, 1.5, INK, detail); oval(g, 19, -5, 2.4, 1.7, INK, detail);
+  }
+  const SPINES = Array.from({length: 12}, (_, k) => { const a = k * Math.PI / 6; return `M0 0L${(11 * Math.cos(a)).toFixed(1)} ${(11 * Math.sin(a)).toFixed(1)}`; }).join("");
+  function urchin(pic, x, y) {
+    const g = group(pic, {transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: "zsa-ep-urchin"});
+    line(g, SPINES, "#4c1d72", 1.8);
+    oval(g, 0, 0, 6, 5.5, "#8b3fc4", {stroke: "#3b0764", "stroke-width": 1});
+  }
+  function kelp(pic, x, top) {
+    const g = group(pic, {class: "zsa-ep-kelp"}), h = 306 - top;
+    line(g, `M${x.toFixed(1)} 306q-12 ${(-h * .3).toFixed(1)} 0 ${(-h * .55).toFixed(1)}t2 ${(-h * .45).toFixed(1)}`, "#4b7a1e", 3.5);
+    for (let k = 0; k < 6; k++) {
+      const y = 306 - h * (k + 1) / 6.4, dir = k % 2 ? 1 : -1;
+      path(g, `M${x.toFixed(1)} ${y.toFixed(1)}q${dir * 8} -13 ${dir * 19} -9q${-dir * 7} 10 ${-dir * 19} 9Z`, k % 3 ? "#8fae2f" : "#a8c244", k % 3 ? detail : {});
+    }
   }
   // Part 3: a kelp forest. Otters at the surface, kelp from the sea floor, urchins on the bottom.
   function bayTitle(n, i) {
@@ -300,95 +393,134 @@
   }
   function drawBay(parent, n) {
     const i = done[n] - 1, r = i >= 0 ? result(n, i) : null, pic = scene(parent, bayTitle(n, i));
-    svg("rect", {x: 0, y: 0, width: 440, height: 340, rx: 10, fill: "#dbeafe"}, pic);
-    svg("rect", {x: 0, y: 300, width: 440, height: 40, fill: "#d6c7a1"}, pic);
-    svg("line", {x1: 0, x2: 440, y1: 52, y2: 52, stroke: "#60a5fa", "stroke-width": 2}, pic);
-    if (!r) {
-      text(pic, 220, 180, "zsa-ep-svgsmall", t("Run Row 1 to start."), "middle");
-    } else {
-      const rand = scatter(n, i);
-      for (let k = 0; k < r.kelp; k++) {
-        const x = 14 + (k + 0.5) * (412 / r.kelp), top = 90 + rand() * 60;
-        svg("path", {d: "M" + x.toFixed(1) + " 300Q" + (x - 10).toFixed(1) + " " + ((300 + top) / 2).toFixed(1) + " " + (x + 4).toFixed(1) + " " + top.toFixed(1), fill: "none", stroke: "#15803d", "stroke-width": 4, "stroke-linecap": "round"}, pic);
-        svg("ellipse", {cx: (x + 6).toFixed(1), cy: (top + 14).toFixed(1), rx: 7, ry: 3.5, fill: "#22c55e", transform: "rotate(-30 " + (x + 6).toFixed(1) + " " + (top + 14).toFixed(1) + ")"}, pic);
+    rect(pic, -1500, -500, 4000, 566, 0, "#d3ecf8");
+    rect(pic, -1500, 66, 4000, 900, 0, paint("sea"));
+    path(pic, "M60 66L-20 300H60L110 66ZM210 66L170 300H260L270 66ZM380 66L400 300H480L430 66Z", "#ffffff", {opacity: .1, ...detail});
+    path(pic, "M-1500 308Q-300 296 100 304T460 302T2500 306V900H-1500Z", paint("sand"));
+    let waves = "M-1500 66"; for (let x = -1500; x < 2100; x += 44) waves += "q11 -7 22 0t22 0";
+    line(pic, waves, "#f3fbff", 3, detail);
+    if (!r) text(pic, 228, 190, "zsa-ep-svgtext", t("Run Row 1 to start."), "middle", 430);
+    else {
+      const rand = scatter(n, i), plants = group(pic, fresh ? {class: "zsa-ep-fresh"} : {});
+      for (let k = 0; k < r.kelp; k++) kelp(plants, 14 + (k + 0.5) * (440 / r.kelp), 92 + rand() * 62);
+      for (let k = 0; k < r.urchins; k++) urchin(pic, 14 + rand() * 440, 312 + rand() * 34);
+      // Many otters float in two rows, the farther one a little smaller.
+      const rows = r.otters > 9 ? 2 : 1, perRow = Math.ceil(r.otters / rows);
+      for (let k = r.otters - 1; k >= 0; k--) {
+        const back = Math.floor(k / perRow), gap = 450 / perRow;
+        otter(pic, (12 + (k % perRow + 0.5 + (back ? 0.4 : 0)) * gap).toFixed(1), back ? 40 : 66, back ? .8 : rows > 1 ? 1 : 1.35);
       }
-      for (let k = 0; k < r.urchins; k++) {
-        const x = 12 + rand() * 416, y = 304 + rand() * 26;
-        svg("circle", {cx: x.toFixed(1), cy: y.toFixed(1), r: 5, fill: "#7e22ce", stroke: "#3b0764", "stroke-width": 2, "stroke-dasharray": "2 2"}, pic);
-      }
-      for (let k = 0; k < r.otters; k++) {
-        const x = 24 + k * 20;
-        svg("ellipse", {cx: x, cy: 46, rx: 9, ry: 5, fill: "#78350f"}, pic);
-        svg("circle", {cx: x + 8, cy: 42, r: 3.5, fill: "#92400e"}, pic);
-      }
-      if (r.otters === 0) text(pic, 220, 40, "zsa-ep-svgsmall", t("No sea otters"), "middle");
+      if (r.otters === 0) text(pic, 228, 44, "zsa-ep-svgtext zsa-ep-ink", t("No sea otters"), "middle", 430);
     }
     const value = v => r ? String(v) : t("Not run yet");
-    panel(pic, [[t("Sea otters"), value(r && r.otters)], [t("Sea urchins"), value(r && r.urchins)], [t("Kelp plants"), value(r && r.kelp)]]);
-    text(pic, 458, 250, "zsa-ep-svgsmall", t("Otters eat urchins."));
-    text(pic, 458, 274, "zsa-ep-svgsmall", t("Urchins eat kelp."));
+    panel(pic, [[t("Sea otters"), value(r && r.otters)], [t("Sea urchins"), value(r && r.urchins)], [t("Kelp plants"), value(r && r.kelp)]],
+      [t("Otters eat urchins."), t("Urchins eat kelp.")]);
   }
   // Part 4: one tile per species on the shore. A removed species has a red cross; species lost to the mussels are
   // covered by mussel shells.
   const TILE_COLORS = ["#ea580c", "#92400e", "#15803d", "#1e3a8a", "#be185d", "#0e7490", "#65a30d", "#7c3aed", "#b45309",
     "#0f766e", "#c2410c", "#4338ca", "#a21caf", "#047857", "#9f1239", "#1d4ed8", "#4d7c0f", "#6d28d9"];
   const TILE_INDEX = {seastars: 0, snails: 1, seaweed: 2};
+  // The living things of the shore, about 44 units wide, centered at 0, 0. The first four are the sea star, the snail,
+  // the seaweed and the mussels. The others take one of five shapes in their own color.
+  function mussel(g, x, y, turn, k) {
+    path(g, "M-10 5Q-12 -7 4 -8Q13 -6 11 2Q6 9 -10 5Z", TILE_COLORS[3], {transform: `translate(${x} ${y}) rotate(${turn}) scale(${k})`, stroke: "#0b1533", "stroke-width": 1.2});
+    line(g, "M-6 1Q0 -5 7 -4", "#7f9be0", 1.8, {transform: `translate(${x} ${y}) rotate(${turn}) scale(${k})`, ...detail});
+  }
+  function creature(g, k) {
+    const color = TILE_COLORS[k], edge = {stroke: "#1f2937", "stroke-width": 1.2};
+    if (k === 0) {
+      path(g, "M0 -25Q4 -9 8 -8L25 -8Q12 1 11 5L15 22Q3 12 0 12Q-3 12 -15 22L-11 5Q-12 1 -25 -8L-8 -8Q-4 -9 0 -25Z", color, {stroke: "#8a2c06", "stroke-width": 1.5, "stroke-linejoin": "round"});
+      line(g, "M0 -17V0L-16 -5M0 0L16 -5M0 0L9 14M0 0L-9 14", "#ffd9a8", 2.5, {"stroke-dasharray": "1 5", ...detail});
+    } else if (k === 1) {
+      path(g, "M-23 18Q-24 9 -12 10H16Q25 10 23 18Z", "#d9b48a", edge);
+      path(g, "M-14 12Q-18 -20 6 -20Q24 -16 18 12Z", color, edge);
+      line(g, "M14 6Q18 -12 4 -13Q-9 -11 -7 1Q-4 9 4 5Q8 0 3 -3", "#f3d2a6", 2.5, detail);
+      line(g, "M-20 11L-25 2M-16 10L-18 1", "#8a5a30", 2);
+    } else if (k === 2) {
+      line(g, "M0 24Q-3 4 -13 -20M0 24Q2 2 0 -24M0 24Q5 6 14 -17M-5 4Q-14 0 -20 -8M4 6Q14 4 20 -4", color, 6);
+      line(g, "M0 20Q2 2 0 -20", "#6fd08a", 1.8, detail);
+    } else if (k === 3) { mussel(g, -10, -8, -20, 1.1); mussel(g, 11, -5, 25, 1.1); mussel(g, -2, 12, 5, 1.1); }
+    else if (k % 5 === 4) { // sea anemone
+      for (let a = 0; a < 12; a++) oval(g, 0, -15, 4, 9, color, {transform: `rotate(${a * 30})`, stroke: "#1f2937", "stroke-width": .8});
+      oval(g, 0, 0, 10, 10, color, edge); oval(g, 0, 0, 5, 5, "#ffffff", {opacity: .6, ...detail});
+    } else if (k % 5 === 0) { // limpet
+      path(g, "M-24 16Q-14 -16 2 -20Q16 -14 24 16Q0 23 -24 16Z", color, edge);
+      line(g, "M2 -17L-14 14M2 -17L-5 17M2 -17L6 17M2 -17L16 14", "#ffffff", 1.8, {opacity: .6, ...detail});
+    } else if (k % 5 === 1) { // barnacles
+      [[-11, 7, 1], [11, 9, .9], [0, -11, .95]].forEach(([x, y, z]) => {
+        const b = group(g, {transform: `translate(${x} ${y}) scale(${z})`});
+        path(b, "M-13 11L-6 -9H6L13 11Z", color, edge); oval(b, 0, -9, 6, 3, "#1f2937", {class: "zsa-ep-solid"});
+        line(b, "M-3 -5L-6 10M3 -5L6 10", "#ffffff", 1.4, {opacity: .7, ...detail});
+      });
+    } else if (k % 5 === 2) { // chiton
+      oval(g, 0, 0, 25, 14, color, edge);
+      line(g, "M-15 -9Q-11 0 -15 9M-8 -11Q-4 0 -8 11M0 -12Q4 0 0 12M8 -11Q12 0 8 11M15 -9Q18 0 15 9", "#ffffff", 2, {opacity: .75, ...detail});
+    } else { // sponge
+      path(g, "M-20 18Q-24 -2 -14 -6Q-12 -22 -2 -14Q6 -26 13 -10Q25 -4 20 18Z", color, edge);
+      [[-13, 2], [-2, -6], [11, 0], [4, 10], [-8, 12]].forEach(([x, y]) => oval(g, x, y, 3, 2.4, "#1f2937", {opacity: .6, ...detail}));
+    }
+  }
   function shoreTitle(n, i) {
     if (i < 0) return t("Rocky shore: not run yet.");
     return t("Rocky shore, {trial}.", {trial: rowName(n, i).toLowerCase()}) + " " + resultText(n, result(n, i)) + ".";
   }
   function drawShore(parent, n) {
     const i = done[n] - 1, r = i >= 0 ? result(n, i) : null, pic = scene(parent, shoreTitle(n, i));
-    svg("rect", {x: 0, y: 0, width: 440, height: 340, rx: 10, fill: "#e2e8f0"}, pic);
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("rock"));
+    line(pic, "M-40 60Q80 90 170 40T420 80T700 40M-40 170Q120 210 240 150T700 190M-40 290Q160 250 300 300T700 270", "#1f2a33", 3, {opacity: .45, ...detail});
     const S = run.species, gone = r && r.removed !== "none" ? TILE_INDEX[r.removed] : -1;
     for (let k = 0; k < S; k++) {
-      const x = 20 + (k % 6) * 68, y = 30 + Math.floor(k / 6) * 68, cx = x + 29, cy = y + 29;
-      svg("rect", {x, y, width: 58, height: 58, rx: 8, fill: "#f8fafc", stroke: "#94a3b8"}, pic);
+      const x = 12 + (k % 6) * 76, y = 14 + Math.floor(k / 6) * 82, lost = r && r.takeover === "mussels" && k > r.species;
+      const tile = group(pic, {class: "zsa-ep-tile" + (lost ? " zsa-ep-lost" : "")});
+      rect(tile, x, y, 70, 74, 14, paint("pool"), {stroke: "#23303a", "stroke-width": 2});
+      const g = group(tile, {transform: `translate(${x + 35} ${y + 37})`});
       // A species lost to the mussels: its square is covered by mussel shells, and the species is not drawn.
-      if (r && r.takeover === "mussels" && k > r.species) {
-        for (let m = 0; m < 9; m++) svg("ellipse", {cx: x + 11 + (m % 3) * 18, cy: y + 11 + Math.floor(m / 3) * 18, rx: 9, ry: 6, fill: TILE_COLORS[3], stroke: "#0f172a", "stroke-width": 1}, pic);
+      if (lost) {
+        const shells = group(g, fresh ? {class: "zsa-ep-fresh"} : {});
+        for (let m = 0; m < 9; m++) mussel(shells, -22 + (m % 3) * 22, -23 + Math.floor(m / 3) * 23, m * 47 % 60 - 30, 1.15);
         continue;
       }
-      if (k === 0) svg("path", {d: "M" + cx + " " + (cy - 18) + "l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z", fill: k === gone ? "#cbd5e1" : TILE_COLORS[k]}, pic);
-      else if (k === 3) [[-8, -6], [6, -4], [-2, 8]].forEach(([dx, dy]) => svg("ellipse", {cx: cx + dx, cy: cy + dy, rx: 9, ry: 5, fill: TILE_COLORS[3]}, pic));
-      else svg("circle", {cx, cy, r: 15, fill: k === gone ? "#cbd5e1" : TILE_COLORS[k]}, pic);
-      if (k === gone) svg("path", {d: "M" + (cx - 16) + " " + (cy - 16) + "l32 32M" + (cx + 16) + " " + (cy - 16) + "l-32 32", stroke: "#b91c1c", "stroke-width": 4, "stroke-linecap": "round"}, pic);
+      creature(k === gone ? group(g, {opacity: .3}) : g, k);
+      if (k === gone) line(g, "M-24 -24L24 24M24 -24L-24 24", "#c81e1e", 7, {class: "zsa-ep-cross"});
     }
-    text(pic, 20, 300, "zsa-ep-svgsmall", t("Each square is one species."));
-    if (r && r.takeover === "mussels") text(pic, 20, 324, "zsa-ep-svgstop", t("Mussels covered the rocks."));
+    text(pic, 14, 290, "zsa-ep-svgsmall", t("Each square is one species."), "start", 446);
+    if (r && r.takeover === "mussels") text(pic, 14, 320, "zsa-ep-svgstop", t("Mussels covered the rocks."), "start", 446);
     const lines = r ? [[t("Removed"), t(SPECIES[r.removed])], [t("How many"), String(r.count)], [t("Species left"), String(r.species)]]
       : [[t("Removed"), t("Not run yet")]];
     panel(pic, lines);
   }
-  // On phones keep one copy of the apparatus, next to the current
-  // trial or its result. The full results table follows the task card.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  let sceneBox;
+  // On phones keep one copy of the drawing in the task card, above the last result and the next trial. The full
+  // results table follows the task card. On wider screens the drawing stays beside the card.
+  const phone = matchMedia("screen and (max-width:600px)");
+  let sceneBox, fresh = false;
   function placeScene() {
-    const task = $("task"), bench = $("bench");
-    if (phone.matches !== (task.nextElementSibling === bench)) {
+    // The task card and the key terms share a column, so they move together.
+    const task = $("task"), side = task.parentElement, bench = $("bench");
+    if (phone.matches !== (side.nextElementSibling === bench)) {
       if (bench.contains(document.activeElement)) {
-        if (phone.matches) bench.before(task); else bench.after(task);
-      } else if (phone.matches) task.after(bench); else task.before(bench);
+        if (phone.matches) bench.before(side); else bench.after(side);
+      } else if (phone.matches) side.after(bench); else side.before(bench);
     }
+    const result = task.querySelector(".zsa-ep-observe") || task.querySelector(".zsa-ep-example-box");
     if (!phone.matches) {
-      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
-      return;
+      if (sceneBox.parentNode !== bench) bench.prepend(sceneBox);
+      return result;
     }
     const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
-    const result = task.querySelector(".zsa-ep-observe") || task.querySelector(".zsa-ep-example-box");
-    const anchor = action ? action.parentElement : result;
-    if (anchor) anchor.before(sceneBox);
+    const anchor = result || task.querySelector(".zsa-ep-intro");
+    anchor.before(sceneBox);
+    // When the last result and the next button do not fit on the screen with the drawing, the drawing goes to the button.
+    if (result && action && action.getBoundingClientRect().bottom - sceneBox.getBoundingClientRect().top > innerHeight - 16) action.parentElement.before(sceneBox);
     return result;
   }
   function showTrial() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (!["example", "run"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-ep-example-box, .zsa-ep-observe")) return;
-    const scene = sceneBox.getBoundingClientRect();
-    const top = Math.min(scene.top, active.getBoundingClientRect().top) - 8;
-    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    const scene = sceneBox.getBoundingClientRect(), box = active.getBoundingClientRect();
+    const top = Math.min(scene.top, box.top) - 8, bottom = Math.max(scene.bottom, box.bottom) + 8;
     if (bottom - top > innerHeight) {
       active.scrollIntoView({block: "nearest", behavior: "instant"});
       return;
@@ -408,7 +540,7 @@
     const fit = () => box.querySelectorAll("svg.zsa-ep-scene text").forEach(node => {
       node.removeAttribute("textLength");
       const x = Number(node.getAttribute("x")), wide = node.getBBox().width;
-      const room = (node.getAttribute("text-anchor") === "middle" ? 2 * Math.min(x, 600 - x) : 600 - x) - 6;
+      const room = Number(node.dataset.room) || (node.getAttribute("text-anchor") === "middle" ? 2 * Math.min(x, W - x) : W - x) - 6;
       if (wide <= room || room <= 0) return;
       node.setAttribute("textLength", String(Math.floor(room)));
       node.setAttribute("lengthAdjust", "spacingAndGlyphs");
@@ -422,12 +554,14 @@
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
-    el("h2", {class: "zsa-ep-benchtitle"}, bench, t(BENCH[part]));
     const box = el("div", {class: "zsa-ep-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-ep-benchtitle"}, box, t(BENCH[part]) + " ");
+    el("span", {}, title, t(PARTS[part]));
     sceneBox = box;
     if (part <= 2) drawPyramid(box, part); else if (part === 3) drawBay(box, part); else drawShore(box, part);
     fitLabels(box);
     resultsTable(bench, part);
+    fresh = false;
     if (keep) focusKey(keep);
   }
   function predCell(row, n, i) {
@@ -563,20 +697,26 @@
   };
   function stepPart(task, n) {
     const rows = ROWS(n), next = done[n];
-    el("p", {}, task, t(HOW[n]));
-    el("p", {class: "zsa-ep-variable"}, task, t(VARIABLE[n]));
     badges(task, rows.length, next);
+    // The trial comes first, next to the drawing. How the test is done follows it.
+    const method = () => {
+      if (next > 1) exampleBox(task, exampleText(n));
+      el("p", {}, task, t(HOW[n]));
+      el("p", {class: "zsa-ep-variable"}, task, t(VARIABLE[n]));
+    };
     if (next === 0) {
-      el("p", {}, task, t("Start with the worked example in Row 1."));
+      el("p", {class: "zsa-ep-intro"}, task, t("Start with the worked example in Row 1."));
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-ep-example", "data-zsa-key": "example"}, el("div", {class: "zsa-ep-row"}, task), () => {
         done[n] = 1;
+        fresh = true;
         drawAll("predict:up");
         announce(exampleText(n));
       });
+      method();
       return;
     }
-    exampleBox(task, exampleText(n));
     if (next > 1) lastResult(task, n, next - 1);
+    else exampleBox(task, exampleText(n));
     if (next < rows.length) {
       el("h3", {class: "zsa-ep-rowtitle"}, task, t("Row {n}: {trial}", {n: next + 1, trial: rowName(n, next)}));
       predictRow(task, {
@@ -584,13 +724,15 @@
           {prev: next, before: rowName(n, next - 1), measure: t(MEASURES[n]), n: next + 1}),
         words: PREDICT[n], value: preds[n][next], runLabel: t("Run the trial"),
         onPick: dir => { preds[n][next] = dir; drawAll("run"); announce(t("Prediction: {word}. Run is unlocked.", {word: t(PREDICT[n][dir])})); },
-        onRun: () => { done[n] = next + 1; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); }
+        onRun: () => { done[n] = next + 1; fresh = true; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); }
       });
+      method();
       return;
     }
     const box = el("div", {class: "zsa-ep-done"}, task);
     el("p", {}, box, t(DONE_TEXT[n]));
     if (n < 4) button(t("Go on to {part}", {part: t(PARTS[n + 1])}), "arrow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "next"}, el("div", {class: "zsa-ep-row"}, box), () => goPart(n + 1));
+    method();
   }
 
   // ---- Copy my data: every row of every part, with its prediction ----

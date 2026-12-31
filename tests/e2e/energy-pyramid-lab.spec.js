@@ -143,9 +143,9 @@ test("the pyramid shows only the levels run, and the kelp and shore drawings fol
   await key(page, "part:3").click();
   await key(page, "example").click();
   const r1 = model.result(RUN, model.PARTS[3][0]);
-  await expect(page.locator(".zsa-ep-scene path[stroke='#15803d']")).toHaveCount(r1.kelp);
+  await expect(page.locator(".zsa-ep-scene .zsa-ep-kelp")).toHaveCount(r1.kelp);
   await key(page, "predict:down").click(); await key(page, "run").click();
-  await expect(page.locator(".zsa-ep-scene path[stroke='#15803d']")).toHaveCount(model.result(RUN, model.PARTS[3][1]).kelp);
+  await expect(page.locator(".zsa-ep-scene .zsa-ep-kelp")).toHaveCount(model.result(RUN, model.PARTS[3][1]).kelp);
   await expect(page.locator(".zsa-ep-scene")).toContainText("No sea otters");
   await key(page, "part:4").click();
   await key(page, "example").click();
