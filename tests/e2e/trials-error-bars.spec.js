@@ -40,7 +40,7 @@ test("opens on the lesson's plants: averages, error bars, a real difference and 
   await page.locator(id("math") + " summary").click();
   await expect(page.locator(id("math-steps"))).toContainText("x̄ = Σx ÷ n = 65 ÷ 5 = 13.0 cm");
   await expect(page.locator(id("math-steps"))).toContainText("√(10.00 ÷ 4) = 1.581 ≈ 1.6 cm");
-  await page.getByLabel("Row", {exact: true}).selectOption("1");
+  await page.locator(id("math-pick")).selectOption("1");
   await expect(page.locator(id("math-steps"))).toContainText("80 ÷ 5 = 16.0 cm");
 });
 
@@ -79,7 +79,7 @@ test("straighten the pendulum: pick the straight graph and read 4π²/g with its
   await page.getByText("Choose your own axes").click();
   await page.getByLabel("y-axis").selectOption("ln");
   await page.getByLabel("x-axis").selectOption("ln");
-  await expect(page.locator(id("equation"))).toContainText("ln(Period) = 0.5");
+  await expect(page.locator(id("equation"))).toHaveText("ln(Period) = 0.498 × ln(Length) + 0.695");
   await expect(page.locator(id("slope-unit"))).toHaveText("This slope has no units.");
   // The other sets.
   await page.getByRole("button", {name: "Fading dye"}).click();
