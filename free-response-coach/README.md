@@ -10,7 +10,7 @@ Free-response practice for AP® Chemistry, AP® Biology and AP® Physics 1. A st
 
 1. You be the scorer: two answers to a short question, one point. Pick the one that earns it.
 2. Pick a course and a question. Type here (with a row of symbols and a drawing pad for the drawing parts) or Use paper (the question can be printed). The timer is optional and gives each question its share of the exam's time.
-3. Score one point at a time: read what earns the point, pick the better sample answer, then mark their own answer Mine earns it or Not yet. If a box is empty, a reason is very short or a calculation has no number, the page asks once before it accepts the point. It never says that an answer is right or wrong, since it cannot read one.
+3. Score one point at a time: read what earns the point, pick the better sample answer, then mark their own answer Yes, +1 or Not yet. If a box is empty, a reason is very short or a calculation has no number, the page asks once before it accepts the point. It never says that an answer is right or wrong, since it cannot read one.
 4. Not yet opens a box to fix the answer.
 5. Results: points earned and points fixed, points by skill, every rubric point with the student's fix, a full sample answer and a common mistake. Copy my work, Print my work, and a link to the unit on zornscience.org.
 

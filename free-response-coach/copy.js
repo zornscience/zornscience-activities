@@ -28,7 +28,7 @@
     "If yours misses the point, fix it right away.": "Si la tuya no gana el punto, corrígela de inmediato.",
     "Your work stays on this page. It is not saved or sent anywhere, so copy or print it before you close the page.": "Tu trabajo se queda en esta página. No se guarda ni se envía a ningún lado, así que cópialo o imprímelo antes de cerrar la página.",
     "This tool needs JavaScript. Turn it on to use the Free-Response Coach.": "Esta herramienta necesita JavaScript. Actívalo para usar la Práctica de respuesta libre.",
-    "Write an answer, score it like a scorer, then fix it.": "Escribe una respuesta, califícala como en el examen y corrígela.",
+    "Write an answer, score it point by point, then fix it.": "Escribe una respuesta, califícala punto por punto y corrígela.",
     "The question": "La pregunta",
     "Close the question": "Cerrar la pregunta",
     // Home
@@ -60,7 +60,7 @@
     "earns the point": "gana el punto",
     "does not earn the point": "no gana el punto",
     "You picked this one.": "Elegiste esta.",
-    "What is missing?": "¿Qué le falta?",
+    "Why it misses:": "Por qué no lo gana:",
     "Good eye! You read that like a scorer.": "¡Buen ojo! Así se califica.",
     "Close call! Compare the two and look for what is missing.": "¡Por poco! Compara las dos y busca lo que falta.",
     // Kinds of question and of point
@@ -128,7 +128,7 @@
     "Now score yours": "Ahora califica la tuya",
     "First pick the sample answer that earns the point.": "Primero elige el ejemplo de respuesta que gana el punto.",
     "Does your answer earn this point?": "¿Tu respuesta gana este punto?",
-    "Mine earns it": "La mía lo gana",
+    "Yes, +1": "Sí, +1",
     "Not yet": "Todavía no",
     "Look at part {id} on your paper.": "Mira la parte {id} en tu papel.",
     "You left this part empty.": "Dejaste esta parte vacía.",

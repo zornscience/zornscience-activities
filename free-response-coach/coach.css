@@ -34,8 +34,7 @@ body:has(.zsa-frc) {background:#f3f2fb;}
 
 /* The dark stage */
 .zsa-frc-stage {position:relative; min-width:0; display:grid; gap:14px; align-content:start; padding:22px; border-radius:24px; color:white; overflow:hidden; background-color:#0d0b2b;
-  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#ffffff90 50%,transparent),radial-gradient(1.5px 1.5px at 91% 71%,#ffffff70 50%,transparent),radial-gradient(2px 2px at 67% 8%,#ffffff80 50%,transparent),
-    radial-gradient(1.5px 1.5px at 38% 94%,#ffffff70 50%,transparent),radial-gradient(2px 2px at 97% 24%,#ffffff70 50%,transparent),radial-gradient(ellipse at 40% 10%,#3a2a8c 0,#1c1650 48%,#0d0b2b 100%); box-shadow:0 14px 34px #1b174740;}
+  background-image:radial-gradient(ellipse at 40% 10%,#3a2a8c 0,#1c1650 48%,#0d0b2b 100%); box-shadow:0 14px 34px #1b174740;}
 .zsa-frc-stage h2, .zsa-frc-stage h3 {color:white;}
 .zsa-frc-stagehead {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px;}
 .zsa-frc .zsa-frc-lead {font-size:17px; font-weight:550; line-height:1.45; color:#dcd9f7;}
@@ -65,7 +64,8 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 .zsa-frc-duel--fig .zsa-frc-paper {padding-right:16px;}
 .zsa-frc-duel--fig .zsa-frc-paper--yes .zsa-frc-letter, .zsa-frc-duel--fig .zsa-frc-paper--no .zsa-frc-letter {min-height:44px;}
 .zsa-frc-paper--mine .zsa-frc-letter::after {content:" ●"; color:var(--fr-violet);}
-.zsa-frc-stamp {position:absolute; top:10px; right:12px; display:grid; place-items:center; width:54px; height:54px; border:4px solid currentColor; border-radius:50%; background:#fffdf5; font-size:22px; font-weight:850; line-height:1; transform:rotate(-12deg); animation:zsa-frc-stamp .35s cubic-bezier(.2,1.6,.5,1) backwards;}
+.zsa-frc-stamp {position:absolute; top:10px; right:12px; display:grid; place-items:center; width:54px; height:54px; border:4px solid currentColor; border-radius:50%; background:#fffdf5; font-size:22px; font-weight:850; line-height:1; transform:rotate(-12deg);}
+.zsa-frc-duel--fresh .zsa-frc-stamp {animation:zsa-frc-stamp .35s cubic-bezier(.2,1.6,.5,1) backwards;}
 .zsa-frc-paper--yes .zsa-frc-stamp {color:#15803d;}
 .zsa-frc-paper--no .zsa-frc-stamp {color:#b45309; animation-delay:.12s;}
 @keyframes zsa-frc-stamp {from {transform:rotate(16deg) scale(2.4); opacity:0;} to {transform:rotate(-12deg) scale(1); opacity:1;}}
@@ -87,6 +87,7 @@ button.zsa-frc-paper:active {transform:translateY(1px);}
 .zsa-frc-steps li:nth-child(2) .zsa-frc-stepicon {background:#d1fae5; color:#065f46;}
 .zsa-frc-steps li:nth-child(3) .zsa-frc-stepicon {background:#fef3c7; color:#92400e;}
 .zsa-frc-cards {display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); list-style:none; margin:12px 0 0; padding:0;}
+@media (min-width:1000px) {.zsa-frc-cards {grid-template-columns:repeat(3,minmax(0,1fr));} .zsa-frc-cards--even {grid-template-columns:repeat(4,minmax(0,1fr));}}
 .zsa-frc-cards li {display:grid;}
 .zsa-frc-card {display:flex; flex-direction:column; gap:6px; width:100%; padding:14px 16px 16px; border:1px solid var(--fr-line); border-radius:18px; background:white; color:inherit; text-align:left; transition:transform .15s,box-shadow .15s;}
 .zsa-frc-card:hover {transform:translateY(-3px); border-color:#a899ee; box-shadow:0 10px 22px #1b17471f;}

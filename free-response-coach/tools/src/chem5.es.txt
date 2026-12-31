@@ -10,7 +10,7 @@ Experimento ;; [NO] (M) ;; [Br_{2}] (M) ;; Velocidad inicial a la que se consume
 @end
 --- A.i
 <b>Determina</b> el orden de la reacción con respecto a NO. <b>Justifica</b> tu respuesta con los datos.
-+1 data | Por segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 = 3^{2} veces mayor
++1 data | Por segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 veces mayor (9 = 3^{2})
 ~y Segundo orden. Del experimento 1 al 3, [NO] se triplica y [Br_{2}] no cambia. La velocidad es 9 veces mayor, y 9 = 3^{2}.
 ~n Segundo orden, porque el coeficiente de NO en la ecuación es 2.
 ~w Los órdenes vienen de los datos, no de los coeficientes. Compara dos experimentos.

@@ -1035,7 +1035,7 @@
 "points": [
 {
 "tag": "data",
-"text": "For second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 = 3^{2} times as large",
+"text": "For second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 times as large (9 = 3^{2})",
 "yes": "Second order. From experiment 1 to 3, [NO] triples and [Br_{2}] stays the same. The rate goes up 9 times, and 9 = 3^{2}.",
 "no": "Second order, because the coefficient of NO in the equation is 2.",
 "why": "Orders come from data, not from coefficients. Compare two experiments."
@@ -1262,7 +1262,7 @@
 "points": [
 {
 "tag": "data",
-"text": "Por segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 = 3^{2} veces mayor",
+"text": "Por segundo orden, usando los experimentos 1 y 3: [NO] se triplica, [Br_{2}] es constante y la velocidad es 9 veces mayor (9 = 3^{2})",
 "yes": "Segundo orden. Del experimento 1 al 3, [NO] se triplica y [Br_{2}] no cambia. La velocidad es 9 veces mayor, y 9 = 3^{2}.",
 "no": "Segundo orden, porque el coeficiente de NO en la ecuación es 2.",
 "why": "Los órdenes vienen de los datos, no de los coeficientes. Compara dos experimentos."

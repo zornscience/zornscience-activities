@@ -181,12 +181,13 @@
 
   // ---------- Two answers, one point: the reader game and the scoring steps share it ----------
   // o: {yes, no, why, yesFirst, pick, onPick, label}. pick is "", "right" or "wrong".
+  var fresh = false;  // true for the one drawing right after a pick, so the stamps land once
   function duel(o) {
-    var box = node("div", "zsa-frc-duel" + (typeof o.yes === "string" ? "" : " zsa-frc-duel--fig")), order = o.yesFirst ? ["yes", "no"] : ["no", "yes"];
+    var box = node("div", "zsa-frc-duel" + (typeof o.yes === "string" ? "" : " zsa-frc-duel--fig") + (o.pick && fresh ? " zsa-frc-duel--fresh" : "")), order = o.yesFirst ? ["yes", "no"] : ["no", "yes"];
     box.setAttribute("role", "group"); box.setAttribute("aria-label", o.label);
     order.forEach(function (kind, i) {
       var letter = i ? "B" : "A", card = node(o.pick ? "div" : "button", "zsa-frc-paper");
-      if (!o.pick) { card.type = "button"; card.addEventListener("click", function () { o.onPick(kind === "yes" ? "right" : "wrong"); }); }
+      if (!o.pick) { card.type = "button"; card.addEventListener("click", function () { fresh = true; o.onPick(kind === "yes" ? "right" : "wrong"); }); }
       add(card, node("span", "zsa-frc-letter", t("Answer {letter}", {letter: letter})));
       var body = node("span", "zsa-frc-answer");
       if (typeof o[kind] === "string") rich(body, o[kind]); else body.appendChild(figure(o[kind], "zsa-frc-fig--sample"));
@@ -198,7 +199,7 @@
         var stamp = node("span", "zsa-frc-stamp"); stamp.appendChild(node("span", "", kind === "yes" ? "+1" : "0"));
         stamp.appendChild(node("span", "zsa-sr-only", " " + (kind === "yes" ? t("earns the point") : t("does not earn the point")) + (chosen ? ". " + t("You picked this one.") : "")));
         card.appendChild(stamp);
-        if (kind === "no") add(card, rich(add(node("span", "zsa-frc-why"), node("strong", "", t("What is missing?") + " ")), o.why));
+        if (kind === "no") add(card, rich(add(node("span", "zsa-frc-why"), node("strong", "", t("Why it misses:") + " ")), o.why));
       }
       box.appendChild(card);
     });
@@ -255,7 +256,7 @@
       tabs.appendChild(b);
     });
     var h = node("h2", "", t("Pick a question")); h.id = "zsa-frc-pick-title";
-    var ul = node("ul", "zsa-frc-cards"); DATA[course].forEach(function (q) { ul.appendChild(questionCard(q)); });
+    var ul = node("ul", "zsa-frc-cards" + (DATA[course].length % 4 ? "" : " zsa-frc-cards--even")); DATA[course].forEach(function (q) { ul.appendChild(questionCard(q)); });
     add(pick, h, node("p", "zsa-frc-small", t("Each one is original and scored with a rubric like the exam's.")), ul);
     add(box, tabs, readerCard(), steps(), pick);
     return box;
@@ -449,13 +450,13 @@
     else {
       var choose = node("div", "zsa-frc-choose"); choose.setAttribute("role", "group"); choose.setAttribute("aria-label", t("Does your answer earn this point?"));
       add(card, node("p", "zsa-frc-ask", t("Does your answer earn this point?")));
-      [["yes", "Mine earns it", "check"], ["no", "Not yet", "pencil"]].forEach(function (k) {
+      [["yes", "Yes, +1", "check"], ["no", "Not yet", "pencil"]].forEach(function (k) {
         var b = button(t(k[1]), "zsa-frc-self zsa-frc-self--" + k[0], function () {
           var why = k[0] === "yes" && w.mode === "type" && !m.asked && !(w.strokes[item.part] || []).length ? model.doubt(item.tag, w.answers[item.part], pt.yes) : "";
           if (why) { m.asked = why; render(false, ".zsa-frc-doubt"); return; }
           if (m.asked) m.asked = "done";
           m.self = k[0]; if (k[0] === "yes") m.fixed = false;
-          render(false, k[0] === "yes" ? "#zsa-frc-next" : ".zsa-frc-fix textarea, .zsa-frc-fix button");
+          render(false, k[0] === "yes" ? "#zsa-frc-next" : w.mode === "type" ? ".zsa-frc-fix textarea" : ".zsa-frc-fix button");
         }, k[2]);
         b.setAttribute("aria-pressed", String(m.self === k[0])); choose.appendChild(b);
       });
@@ -584,7 +585,7 @@
     var target = focus ? app.querySelector(focus) : top && render.ready && view !== "home" ? app.querySelector("#zsa-frc-title") : top && render.ready ? app.querySelector(".zsa-frc-tab[aria-pressed='true']") : null;
     if (target) target.focus({preventScroll: !!top});
     if (top && render.ready) window.scrollTo(0, view === "home" ? 0 : Math.max(0, app.getBoundingClientRect().top + window.pageYOffset - 8));
-    render.ready = true;
+    render.ready = true; fresh = false;
   }
   root.querySelector("#zsa-frc-question-close").addEventListener("click", function () { dialog.close(); });
 

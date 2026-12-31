@@ -10,7 +10,7 @@ Experiment ;; [NO] (M) ;; [Br_{2}] (M) ;; Initial rate at which Br_{2} is used (
 @end
 --- A.i
 <b>Determine</b> the order of the reaction with respect to NO. <b>Justify</b> your answer with the data.
-+1 data | For second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 = 3^{2} times as large
++1 data | For second order, using experiments 1 and 3: [NO] triples, [Br_{2}] is constant, and the rate is 9 times as large (9 = 3^{2})
 ~y Second order. From experiment 1 to 3, [NO] triples and [Br_{2}] stays the same. The rate goes up 9 times, and 9 = 3^{2}.
 ~n Second order, because the coefficient of NO in the equation is 2.
 ~w Orders come from data, not from coefficients. Compare two experiments.
