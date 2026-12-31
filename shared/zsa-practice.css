@@ -161,6 +161,10 @@ body:has(.zsa-practice) {background:#edf2f7;}
 .zsa-practice .zsa-practice-bar-track {fill:var(--zp-track);}
 .zsa-practice .zsa-practice-bar-fill {fill:var(--zp-teal); transform-box:fill-box; transform-origin:left center; animation:zp-grow .9s .25s cubic-bezier(.2,.7,.2,1) backwards;}
 .zsa-practice .zsa-practice-breakdown-score {min-width:3.5ch; text-align:right; color:var(--zsa-navy); font-weight:600; font-variant-numeric:tabular-nums;}
+/* The next step (engine 1.4): a note under its topic's bar, only for banks that have them. */
+.zsa-practice .zsa-practice-breakdown:has(.zsa-practice-next) {gap:22px;}
+.zsa-practice .zsa-practice-next {grid-column:1/-1; margin:0; padding:10px 14px; border:1px solid var(--zp-mint-line); border-left:4px solid var(--zp-teal); border-radius:10px; background:var(--zp-note); color:var(--zsa-navy); font-size:16px; line-height:1.55; overflow-wrap:anywhere;}
+.zsa-practice .zsa-practice-next strong {color:var(--zp-teal-ink);}
 .zsa-practice .zsa-practice-actions {display:flex; flex-wrap:wrap; gap:12px; margin:24px 0;}
 .zsa-practice .zsa-practice-review-item {margin:12px 0; border:1px solid var(--zp-line); border-radius:12px; background:#fff;}
 .zsa-practice .zsa-practice-review-item summary {display:flex; gap:10px; align-items:flex-start; padding:10px 16px; color:var(--zsa-navy);}

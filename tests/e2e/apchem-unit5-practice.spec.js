@@ -247,3 +247,34 @@ for (const lang of ["en", "es"]) test("all four models, exact topic IDs, layout 
     }
   }
 });
+
+// The next step under each topic of the results (engine 1.4): the sentence follows the score, and the lesson opens in
+// a new tab so the results stay.
+for (const lang of ["en", "es"]) test("one next step per topic, chosen from the score, in " + lang, async ({page, problems}) => {
+  void problems;
+  const plain = text => text.replace(/<\/?su[bp]>/g, "");
+  await page.goto(slug + (lang === "es" ? "?lang=es" : ""));
+  for (const [topic, right, level] of [["5.6", 6, "solid"], ["5.6", 3, "close"], ["5.2", 2, "again"], ["5.11", 0, "again"]]) {
+    await start(page, topic);
+    for (let i = 0; i < 6; i++) { await answer(page, await question(page), i < right); await el(page, "next").click(); }
+    const next = bank.topics.find(t => t.id === topic).next, note = el(page, "breakdown").locator(".zsa-practice-next");
+    await expect(note).toHaveCount(1);
+    const [before, link, after] = next[level][lang].split(/[{}]/);
+    await expect(note).toContainText((lang === "es" ? "Siguiente paso: " : "Next step: ") + plain(before));
+    if (level === "solid") await expect(note.locator("a")).toHaveCount(0);
+    else {
+      await expect(note).toContainText(plain(after));
+      const a = note.getByRole("link", {name: link + (lang === "es" ? " (se abre en una pestaña nueva)" : " (opens in a new tab)")});
+      await expect(a).toHaveAttribute("href", "https://zornscience.org" + (lang === "es" ? "/es" : "") + next.lesson);
+      await expect(a).toHaveAttribute("target", "_blank");
+      await expect(a).toHaveAttribute("rel", "noopener");
+    }
+    for (const width of [320, 1366]) { await page.setViewportSize({width, height:800}); await noOverflow(page); await audit(page); }
+    await el(page, "choose").click();
+  }
+  // Mixed review: one sentence for each of the 11 topics.
+  await start(page, "mixed");
+  for (let i = 0; i < 66; i++) { await answer(page, await question(page), i % 3 !== 0); await el(page, "next").click(); }
+  await expect(el(page, "breakdown").locator(".zsa-practice-next")).toHaveCount(11);
+  await page.setViewportSize({width:390, height:844}); await noOverflow(page); await audit(page);
+});

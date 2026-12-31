@@ -1,6 +1,8 @@
 # AP Chemistry Unit 5 Practice
 
-Version: 1.2.3
+Version: 1.3.0
+
+Version 1.3.0: The results show one next-step sentence under each topic (engine 1.4, `next` in `data.js`). All right gives a challenge, half or more right gives the idea most often missed with a link to the lesson, and less than half says what to read and what to practice. English and Mexican Spanish. This unit is the pilot; no question, answer or score changed.
 
 Version 1.2.2: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 

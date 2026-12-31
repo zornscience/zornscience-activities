@@ -435,7 +435,9 @@
     "Right answer and right reason":"Respuesta y razón correctas",
     "Right answer, wrong reason: {n}. A right answer for a wrong reason can fail on the next question, so review these too. They are marked below.":"Respuesta correcta con razón incorrecta: {n}. Una respuesta correcta con una razón incorrecta puede fallar en la siguiente pregunta, así que repasa estas también. Están marcadas abajo.",
     "Every right answer also had the right reason.":"Todas tus respuestas correctas también tuvieron la razón correcta.",
-    "Wrong reason":"Razón incorrecta"
+    "Wrong reason":"Razón incorrecta",
+    // The next step under each topic of the results (engine 1.4).
+    "Next step:":"Siguiente paso:", "(opens in a new tab)":"(se abre en una pestaña nueva)"
   };
   Object.keys(engineEs).forEach(function (key) { interfaceEs[key] = engineEs[key]; });
 

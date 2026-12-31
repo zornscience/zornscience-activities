@@ -5369,3 +5369,14 @@ Starters / Example / Check | Para empezar / Ejemplo / Revisar | plain wording
 subscript / superscript | subíndice / superíndice | standard pair
 Google Docs / Google Sheets | Documentos de Google / Hojas de cálculo de Google | Google's own Spanish names
 Shared computer | Computadora compartida | plain wording
+
+## Practice next steps (practice engine 1.4, apchem-unit5-practice 1.3.0)
+
+Chemistry words match the Spanish Unit 5 lessons (colina, valle, atajo, orden global, velocidad directa e inversa). Limited check on the rest.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+Next step: | Siguiente paso: | plain wording
+(opens in a new tab) | (se abre en una pestaña nueva) | plain wording
+explain out loud | explica en voz alta | Style Kit (pensar en voz alta)
+label (a drawing) | rotular | the lesson 5.6 example title, Rotulación de un perfil
