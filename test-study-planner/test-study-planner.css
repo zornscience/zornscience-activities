@@ -57,10 +57,10 @@ body:has(.zsa-tsp) {background:#f1f4fc;}
 .zsa-tsp-course input:focus-visible + span {outline:var(--zsa-focus-ring); outline-offset:var(--zsa-focus-offset);}
 .zsa-tsp-unithead {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; margin:8px 0 2px;}
 .zsa-tsp-units {display:grid; grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:8px;}
-.zsa-tsp .zsa-tsp-unit {position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 8px; min-height:62px; padding:8px; border:2px solid #ccd5ee; border-radius:16px; background:#f7f9ff; color:#39456f; text-align:left; transition:transform .12s;}
+.zsa-tsp .zsa-tsp-unit {position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 7px; min-height:62px; padding:8px 6px 8px 8px; border:2px solid #ccd5ee; border-radius:16px; background:#f7f9ff; color:#39456f; text-align:left; transition:transform .12s;}
 .zsa-tsp .zsa-tsp-unit:hover {transform:translateY(-2px); border-color:#8fa0d8;}
-.zsa-tsp-unitnum {display:grid; place-items:center; width:30px; height:42px; border-radius:10px; background:#dfe5f7; font-size:20px; font-weight:800; color:#39456f;}
-.zsa-tsp-unitname {font-size:14px; font-weight:650; line-height:1.2; letter-spacing:-.01em; overflow-wrap:break-word; hyphens:auto;}
+.zsa-tsp-unitnum {display:grid; place-items:center; width:28px; height:42px; border-radius:10px; background:#dfe5f7; font-size:20px; font-weight:800; color:#39456f;}
+.zsa-tsp-unitname {font-size:13.75px; font-weight:650; line-height:1.2; letter-spacing:-.02em; overflow-wrap:break-word; hyphens:auto;}
 .zsa-tsp-unitpart {grid-column:2; font-size:13px; font-weight:600;}
 .zsa-tsp .zsa-tsp-unit[aria-pressed="true"] {background:linear-gradient(160deg,#22347c,#101a47); border-color:#101a47; color:white; box-shadow:0 5px 14px #101a4740;}
 .zsa-tsp .zsa-tsp-unit[aria-pressed="true"] .zsa-tsp-unitnum {background:var(--c); color:#0a1233; box-shadow:0 0 14px -2px var(--c);}
