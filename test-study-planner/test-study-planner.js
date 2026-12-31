@@ -246,7 +246,7 @@
           summary(); redraw();
         });
         mark.append(icon("again"), node("span", "", t("Shaky")));
-        mark.appendChild(node("span", "zsa-sr-only", ": " + title(x)));
+        mark.setAttribute("aria-label", t("Shaky") + ": " + title(x));
         mark.setAttribute("aria-pressed", String(!!(on[x.id] && on[x.id].shaky)));
         mark.disabled = !on[x.id];
         row.appendChild(mark);
@@ -606,7 +606,7 @@
       li.appendChild(line);
       if (day === now) {
         var undo = button("zsa-tsp-link", t("Undo"), function () { unlog(item, day); traced = null; opened = undefined; redraw(); focusNext(); });
-        undo.appendChild(node("span", "zsa-sr-only", ": " + s.title));
+        undo.setAttribute("aria-label", t("Undo") + ": " + s.title);
         line.appendChild(undo);
       }
       return li;
@@ -642,7 +642,8 @@
           speak(left ? plural(left, "Marked. 1 thing left today.", "Marked. {n} things left today.") : t("Done for today. See you next time."));
           focusNext();
         });
-        b.append(icon(name), node("span", "", text), node("span", "zsa-sr-only", ": " + s.title));
+        b.append(icon(name), node("span", "", text));
+        b.setAttribute("aria-label", text + ": " + s.title);
         row.appendChild(b);
       }
       if (unitWide) mark("zsa-tsp-mark zsa-tsp-mark--yes", t("Done"), "check", true);
@@ -704,7 +705,7 @@
     var next = due ? now : result.visits[x.id].find(function (d) { return d > now; });
     var says = result.missing.indexOf(x.id) >= 0 ? t("Does not fit yet") : s.missed && next !== undefined ? next === now ? t("Back today") : next === now + 1 ? t("Back tomorrow") : t("Back {date}", {date: monthDay(next)}) : s.good >= 3 ? t("Strong") : "";
     if (says) b.appendChild(node("span", "zsa-tsp-topicsays", says));
-    b.appendChild(node("span", "zsa-sr-only", ". " + t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
+    b.appendChild(node("span", "zsa-sr-only", t("{n} of 3 lights.", {n: Math.min(3, s.good)})));
     li.appendChild(b); list.appendChild(li);
     return s.good >= 3;
   }
