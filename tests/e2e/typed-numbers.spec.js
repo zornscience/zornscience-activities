@@ -25,10 +25,8 @@ for (const lang of ["en", "es"]) for (const [size, viewport] of [["laptop", {wid
       await page.goto("/equilibrium-k-lab/?mode=rules" + q);
       await page.locator("#rule-factor").selectOption("2");
       const no = "Try again. Apply the exponent to K.", yes = "Correct answer.";
-      await page.locator("#rule-answer").fill("3.60e-3");
-      const button = page.locator("#panel-rules button").first(), out = "#panel-rules button + p >> nth=0";
-      await button.evaluate(b => { b.id = "rule-check"; });
-      await answers(page, "ek", "#rule-answer", "#rule-check", out, [["3.60e-3", yes], ["", no], ["3.60 x 10^-3", yes], ["3.60 x 10^-2", no], ["3.60*10^-3", yes],
+      await page.locator("#panel-rules button").first().evaluate(b => { b.id = "rule-check"; });
+      await answers(page, "ek", "#rule-answer", "#rule-check", "p:has(+ #rule-check)", [["3.60e-3", yes], ["", no], ["3.60 x 10^-3", yes], ["3.60 x 10^-2", no], ["3.60*10^-3", yes],
         ["0,0036", N.MESSAGES.comma], ["3.60 × 10^−3", yes], ["3.60 x 10 -3", N.MESSAGES.power], ["abc", N.MESSAGES.number], ["36", no]]);
     });
 
