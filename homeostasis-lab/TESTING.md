@@ -1,6 +1,12 @@
 # Homeostasis Feedback Loop Lab: testing
 
-Version: 1.0.1
+Version: 1.1.0
+
+## Drawing (tests/e2e/homeostasis-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, in all five parts: the drawing is on the screen with the worked example, the Run button and each result, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The organ is crossed out only when the sensor is off, and shivering and sweating follow the model.
+- High contrast (light and dark) keeps the body, the lines and the words.
 
 Run from the repository root: `node --test tests/unit/homeostasis-lab.test.js tests/unit/homeostasis-labcheck.test.js` and `npx playwright test tests/e2e/homeostasis-lab.spec.js tests/e2e/homeostasis-labcheck.spec.js`.
 

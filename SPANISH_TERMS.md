@@ -4641,7 +4641,7 @@ Source check (December 5, 2026): the UNAM CCH Vallejo food-testing practice (Act
 | Sugar test / Starch test / Protein test / Fat test | Prueba de azúcares / Prueba de almidón / Prueba de proteínas / Prueba de grasas | UNAM CCH (prueba de ... for each nutrient) | |
 | More / Same / Less / Fewer (predictions) | Más / Igual / Menos / Menos | Plain wording | |
 
-## Homeostasis Feedback Loop Lab (homeostasis-lab 1.0.1)
+## Homeostasis Feedback Loop Lab (homeostasis-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in homeostasis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: homeostasis, retroalimentación negativa, estímulo, respuesta, glucosa, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Sistemas de órganos, Estímulo y respuesta) and the unit name Células y homeostasis are from the live Spanish pages. The table below is in the Style Kit glossary too.
 
