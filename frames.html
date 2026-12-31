@@ -15,12 +15,13 @@ async function one(size,lang,base,into){
   if(P.get("hc")){for(const s of d.styleSheets){let rules;try{rules=s.cssRules}catch(e){continue}for(let i=0;i<rules.length;i++){const r=rules[i];if(r.media&&/forced-colors:\s*active/.test(r.conditionText||r.media.mediaText)){const t=[...r.cssRules].map(x=>x.cssText).join("\n").replace(/\bCanvasText\b/g,"#fff").replace(/\bCanvas\b/g,"#000").replace(/\bHighlight\b/g,"#0ff");s.insertRule("@media all{"+t+"}",rules.length);}}}}
   for(const st of (P.get("steps")||"").split("|").filter(Boolean)){
     if(/^wait:/.test(st)){await sleep(Number(st.slice(5)));continue}
+    const q=st.match(/^set:(.+?)=(.*)$/);if(q){const n=d.querySelector(q[1]);if(!n){out("no "+st);break}n.value=q[2];n.dispatchEvent(new win.Event("input",{bubbles:true}));n.dispatchEvent(new win.Event("change",{bubbles:true}));await sleep(120);continue}
     let sel=st.startsWith("css:")?st.slice(4):'[data-zsa-key="'+st+'"]',n=null;
     for(let i=0;i<40;i++){n=d.querySelector(sel);if(n&&!n.disabled&&n.getAttribute("aria-disabled")!=="true")break;await sleep(150)}
     if(!n){out(size+lang+" no "+st);break}n.focus({preventScroll:false});n.click();await sleep(120);
   }
   await sleep(Number(P.get("settle")||700));
-  if(P.get("top")){const n=d.querySelector(P.get("top"));if(n)win.scrollTo(0,n.getBoundingClientRect().top+win.scrollY-6)}
+  if(P.get("top")&&P.get("top")!=="stay"){const n=d.querySelector(P.get("top"));if(n)win.scrollTo(0,n.getBoundingClientRect().top+win.scrollY-6)}
   if(P.get("tall")){const H=d.documentElement.scrollHeight;f.height=H;box.style.height=H*zoom+"px"}
   const probs=[];if(d.documentElement.scrollWidth>w)probs.push("SIDEWAYS "+d.documentElement.scrollWidth+" "+[...d.querySelectorAll("main *")].filter(n=>n.getBoundingClientRect().right+win.scrollX>w+.5).slice(0,12).map(n=>n.tagName+"."+(n.getAttribute("class")||"")+":"+Math.round(n.getBoundingClientRect().right)+" "+n.textContent.slice(0,14)).join(" / "));
   d.querySelectorAll("svg text").forEach(x=>{const m=x.getScreenCTM();if(!m||!x.getClientRects().length)return;const px=parseFloat(win.getComputedStyle(x).fontSize)*m.a;if(px<11)probs.push("small "+px.toFixed(1)+" "+x.textContent.slice(0,18));const s=x.ownerSVGElement.getBoundingClientRect(),r=x.getBoundingClientRect();if(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)probs.push("clipped "+x.textContent.slice(0,20))});
