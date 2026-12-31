@@ -4668,7 +4668,7 @@ Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisi
 | sensor on / off | receptor encendido / apagado | Plain wording | |
 | Body dashboard | Panel del cuerpo | Plain wording | limited check |
 
-## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.2)
+## Virtual Microscope and Cell Structure Lab (microscope-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in microscope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: célula, núcleo, organelo, pared celular, membrana celular, cloroplasto, mitocondria, aparato de Golgi, lisosoma, retículo endoplasmático rugoso (RE rugoso), vesícula, procariota, eucariota, aumento (the lessons' fórmula de aumento), micrómetro (µm), ATP, lugol, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Teoría celular, Células procariotas y eucariotas, Organelos) are from the live Spanish pages. Spanish numbers have no thousands comma (4500 µm). The table below is in the Style Kit glossary too.
 
