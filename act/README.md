@@ -1,5 +1,7 @@
 # ACT Practice
-Version: 1.12.2
+Version: 1.12.3
+
+Version 1.12.3 changes one line under the lead: scores are saved only with a practice code and PIN, "and ZornScience never asks for your name." It said they "are never linked to your name," but a teacher can keep a list of which student has which code. No question, answer or score changed.
 
 Version 1.12.2 shows the data tables in the Science passages at full height on laptops. The passage pane has a fixed height there, and it squeezed every table to nothing.
 

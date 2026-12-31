@@ -5253,3 +5253,21 @@ y by group (graph title) | y según grupo | plain wording
 Each trial | Cada ensayo | lesson (ensayo)
 Made-up practice data | Datos inventados para practicar | plain wording
 When x goes up by 1 s, y goes up by 2 m | Por cada 1 s más de x, hay 2 m más de y | plain wording; needs no article before the student's own words
+
+## Test Study Planner (test-study-planner 1.0.1)
+
+Style Kit section 5 terms are used as they are (Guía de estudio, Problemas de práctica, Ideas clave, Lo entendí, Todavía no, Recuerda lo aprendido). The choices below are new. Lesson and unit titles come from the live Spanish pages.
+
+English | Mexican Spanish
+--- | ---
+Test Study Planner | Planificador de estudio para tu examen
+Study tools (landing page section) | Herramientas de estudio
+Shaky (a topic that needs more work) | Me cuesta
+Quick check | Revisión rápida
+Mixed practice | Práctica mixta
+Whole unit | Toda la unidad
+Topic coming back | Tema que regresa
+Day off | Día libre
+Strong (three good visits) | Dominado
+Feeling behind? | ¿Sientes que vas atrasado?
+final exam | examen final
