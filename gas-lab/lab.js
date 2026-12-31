@@ -373,37 +373,95 @@
     if (rect.width === box.w && rect.height === box.h && dpr === box.dpr) return;
     canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
     box.dpr = dpr; box.w = rect.width; box.h = rect.height;
-    var left = 30, top = 22, right = 8, bottom = 8;
+    // Room for the volume numbers on the left, the lid and piston above the full volume, and the base plate below.
+    // k is the thickness everything metal is drawn with.
+    var k = box.k = Math.max(8, Math.min(20, rect.height * 0.045)), wall = k * 0.45 + 2;
+    var left = 26 + wall, right = 8 + wall, top = k * 2.4 + 3, bottom = k * 1.9;
     box.S = Math.max(40, Math.min(rect.width - left - right, rect.height - top - bottom));
-    box.x0 = left + Math.max(0, (rect.width - left - right - box.S) / 2);
+    box.x0 = Math.max(left, (rect.width - box.S) / 2);
     box.y0 = top + box.S;
     draw();
+  }
+  function shade(x1, y1, x2, y2, colors) {
+    var g = ctx.createLinearGradient(x1, y1, x2, y2);
+    colors.forEach(function (color, i) { g.addColorStop(i / (colors.length - 1), color); });
+    return g;
+  }
+  function block(x, y, w, h, r, fillStyle, edge) {
+    var c = ctx; r = Math.min(r, w / 2, h / 2);
+    c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+    c.fillStyle = fillStyle; c.fill();
+    if (edge) { c.strokeStyle = edge; c.lineWidth = 1; c.stroke(); }
+  }
+  var STEEL = ["#6d7f8d", "#eef4f7", "#b4c3cd", "#7b8c99", "#54636f"];
+  // The base plate glows from ice blue at the lowest temperature through amber to red at the highest.
+  var GLOW = [[100, [70, 160, 255]], [300, [150, 190, 214]], [600, [255, 170, 60]], [1000, [255, 70, 40]]];
+  function glow(T, alpha) {
+    var i = 1;
+    while (i < GLOW.length - 1 && T > GLOW[i][0]) i++;
+    var a = GLOW[i - 1], b = GLOW[i], f = Math.max(0, Math.min(1, (T - a[0]) / (b[0] - a[0])));
+    return "rgba(" + a[1].map(function (v, j) { return Math.round(v + (b[1][j] - v) * f); }).join(",") + "," + alpha + ")";
+  }
+  // Behind the gas: the wall, the bench, the base plate and the inside of the cylinder.
+  function drawBack(c, S, x0, y0, k, top) {
+    var bench = y0 + k * 1.35, wall = k * 0.45 + 2, mid = x0 + S / 2;
+    c.fillStyle = shade(0, 0, 0, bench, ["#14253a", "#24435f"]); c.fillRect(0, 0, box.w, bench);
+    var light = c.createRadialGradient(mid, y0 - S * 0.5, S * 0.1, mid, y0 - S * 0.5, S * 1.1);
+    light.addColorStop(0, "rgba(191,230,255,.28)"); light.addColorStop(1, "rgba(191,230,255,0)");
+    c.fillStyle = light; c.fillRect(0, 0, box.w, bench);
+    c.fillStyle = shade(0, bench, 0, box.h, ["#5b6c7b", "#26343f"]); c.fillRect(0, bench, box.w, box.h - bench);
+    // Base plate with its glowing strip
+    block(x0 - wall - k, y0 + 1, S + 2 * (wall + k), k * 1.35, k * 0.35, shade(0, y0, 0, y0 + k * 1.4, ["#4a5b69", "#1b2831", "#0f1821"]));
+    block(x0 - wall, y0 + k * 0.5, S + 2 * wall, k * 0.4, k * 0.2, glow(state.T, 1));
+    // The empty part of the cylinder above the piston, then the gas
+    c.fillStyle = "rgba(200,228,245,.14)"; c.fillRect(x0, y0 - S - k * 1.6, S, Math.max(0, top - (y0 - S - k * 1.6)));
+    c.fillStyle = shade(x0, 0, x0 + S, 0, ["#d9e8f7", "#f4f9ff", "#e6f0fb"]); c.fillRect(x0, top, S, y0 - top);
+    c.fillStyle = shade(0, top, 0, y0, [glow(state.T, 0.04), glow(state.T, 0.4)]); c.fillRect(x0, top, S, y0 - top);
+  }
+  // In front of the gas: the glass walls, the lid, the rod and the piston. A held pressure puts a weight on the piston;
+  // a held volume pins the piston to the walls.
+  function drawFront(c, S, x0, y0, k, top) {
+    var wall = k * 0.45 + 2, full = y0 - S - k * 1.6, mid = x0 + S / 2, rod = Math.max(6, S * 0.045);
+    [x0 - wall, x0 + S].forEach(function (x) {
+      block(x, full, wall, y0 - full + 2, wall * 0.3, shade(x, 0, x + wall, 0, ["#eaf6ff", "#8fb6cd", "#d6ecf8", "#6d97b0"]), "#29465c");
+    });
+    c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(x0 + S * 0.045, full + k, Math.max(3, S * 0.022), S * 0.9);
+    // Rod
+    c.fillStyle = shade(mid - rod / 2, 0, mid + rod / 2, 0, STEEL); c.fillRect(mid - rod / 2, 0, rod, Math.max(0, top - k));
+    // Lid
+    block(x0 - wall - k * 0.35, full - k * 0.55, S + 2 * wall + k * 0.7, k * 0.75, k * 0.2, shade(0, full - k * 0.55, 0, full + k * 0.2, ["#dbe6ec", "#93a5b1", "#586a77"]), "#22333f");
+    // Piston with two seals
+    block(x0 + 1, top - k, S - 2, k, k * 0.15, shade(0, top - k, 0, top, ["#f2f7f9", "#a9bac5", "#5f707d"]), "#22333f");
+    c.fillStyle = "#1b2831"; c.fillRect(x0 + 1, top - k * 0.72, S - 2, k * 0.14); c.fillRect(x0 + 1, top - k * 0.4, S - 2, k * 0.14);
+    if (state.hold === "P") block(mid - S * 0.2, top - k * 1.75, S * 0.4, k * 0.78, k * 0.15, shade(mid - S * 0.2, 0, mid + S * 0.2, 0, ["#8a5a12", "#f6cf6b", "#d39a2c", "#7a4d0c"]), "#4a2f07");
+    if (state.hold === "V") [x0 - wall - k * 0.9, x0 + S - k * 0.5].forEach(function (x) {
+      block(x, top - k * 0.86, wall + k * 1.4, k * 0.72, k * 0.3, shade(0, top - k * 0.86, 0, top, ["#ff9a86", "#d8412f", "#8f1f14"]), "#4d0f09");
+    });
   }
   var jitter = 0;
   function draw() {
     if (!box.w) return;
-    var c = ctx, S = box.S, x0 = box.x0, y0 = box.y0;
+    var c = ctx, S = box.S, x0 = box.x0, y0 = box.y0, k = box.k;
     c.setTransform(box.dpr, 0, 0, box.dpr, 0, 0);
     c.clearRect(0, 0, box.w, box.h);
     var Hpx = sim.H * S, top = y0 - Hpx;
-    // Gas region and walls
-    c.fillStyle = "#eef4ff"; c.fillRect(x0, top, S, Hpx);
-    c.strokeStyle = "#0b2a5b"; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(x0, y0 - S - 4); c.lineTo(x0, y0); c.lineTo(x0 + S, y0); c.lineTo(x0 + S, y0 - S - 4); c.stroke();
+    drawBack(c, S, x0, y0, k, top);
     // Volume ticks on the left: every 1 L (ideal) or 0.25 L (real), labels every 2 L or 0.5 L.
-    var Vfull = R[state.mode].Vfull, stepL = state.mode === "real" ? 0.25 : 1;
-    c.fillStyle = "#334155"; c.strokeStyle = "#334155"; c.lineWidth = 1; c.font = "11px Inter, system-ui, sans-serif"; c.textAlign = "right"; c.textBaseline = "middle";
+    var Vfull = R[state.mode].Vfull, stepL = state.mode === "real" ? 0.25 : 1, edge = x0 - k * 0.45 - 3, size = S > 260 ? 14 : 12;
+    c.fillStyle = "#e3edf5"; c.strokeStyle = "#e3edf5"; c.lineWidth = 1.5; c.font = "600 " + size + "px Inter, system-ui, sans-serif"; c.textAlign = "right"; c.textBaseline = "middle";
     for (var v = stepL; v <= Vfull + 1e-9; v += stepL) {
       var y = y0 - v / Vfull * S, labelled = Math.round(v / stepL) % 2 === 0;
-      c.beginPath(); c.moveTo(x0 - (labelled ? 7 : 4), y); c.lineTo(x0 - 1, y); c.stroke();
-      if (labelled) c.fillText(state.mode === "real" ? v.toFixed(1) : String(v), x0 - 9, y);
+      c.beginPath(); c.moveTo(edge - (labelled ? 7 : 4), y); c.lineTo(edge, y); c.stroke();
+      if (labelled) c.fillText(state.mode === "real" ? v.toFixed(1) : String(v), edge - 9, y);
     }
-    c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillText(ui.L, 4, 12);
+    c.fillText(ui.L, edge - 9, y0 - S / Vfull * stepL);
     // Liquid layer (real gas mode, condensed)
     var r = sim.r, rpx = Math.max(r * S, 1.6);
     if (sim.liquidCount) {
       var floorPx = sim.floor * S;
-      c.fillStyle = "#c7d6ee"; c.fillRect(x0 + 1.5, y0 - floorPx, S - 3, floorPx - 1.5);
+      c.fillStyle = shade(0, y0 - floorPx, 0, y0, ["#a9c6ea", "#7fa3d4"]); c.fillRect(x0, y0 - floorPx, S, floorPx);
+      c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(x0, y0 - floorPx, S, 1.5);
     }
     // Attractions (real gas mode): faint lines between dots close enough to attract.
     if (state.mode === "real" && sim.real && sim.real.attractionTerm > 0.005) drawAttractions(c, S, x0, y0, rpx);
@@ -412,7 +470,7 @@
     for (var comp = 0; comp < state.gases.length; comp++) {
       var shape = mix ? slotOf(comp) : 0;
       c.fillStyle = COLORS[shape]; c.beginPath();
-      var size = state.mode === "real" ? rpx : (sim.n > 600 ? 2.4 : 3);
+      var size = state.mode === "real" ? rpx : (sim.n > 600 ? 2.4 : 3) * Math.max(1, S / 280);
       var liquidIndex = 0, cols = Math.max(1, Math.floor((S - 4) / (2.1 * rpx)));
       for (var i = 0; i < sim.n; i++) {
         if (sim.comp[i] !== comp) continue;
@@ -428,10 +486,7 @@
       }
       c.fill();
     }
-    // Piston and rod
-    c.fillStyle = "#0b2a5b"; c.fillRect(x0 + 1.5, top - 7, S - 3, 7);
-    c.fillRect(x0 + S / 2 - 3, Math.min(top - 7, 2), 6, Math.max(0, top - 7 - 2));
-    if (state.hold === "P") { c.fillRect(x0 + S / 2 - 18, 0, 36, 8); }
+    drawFront(c, S, x0, y0, k, top);
   }
   function drawAttractions(c, S, x0, y0, rpx) {
     var reach = Math.max(sim.r * 3, 0.03), cell = reach, grid = {};
