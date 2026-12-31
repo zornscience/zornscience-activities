@@ -220,7 +220,7 @@ test("a reload keeps the report, a shared computer keeps it in the tab only, and
   await expect(page.getByText("Welcome back.")).toBeVisible();
   await page.getByRole("button", {name: "Erase", exact: true}).click();
   await expect(page.getByRole("button", {name: "Keep it"})).toBeFocused();
-  await page.getByRole("button", {name: "Erase it"}).last().click();
+  await page.locator("#zsa-lrb-dialog-erase").getByRole("button", {name: "Erase it"}).click();
   await expect(page.getByLabel("Your question")).toHaveValue("");
   await page.waitForTimeout(500);
   expect(await page.evaluate((k) => [localStorage.getItem(k), sessionStorage.getItem(k)], KEY)).toEqual([null, null]);
