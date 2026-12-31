@@ -33,8 +33,8 @@
     g.translate(R + 4, R + 4);
     sphere(g, R, [[0, "#3f9df0"], [0.55, "#1d6fd1"], [1, "#0b3a86"]]);
     g.save(); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.clip();
-    const land = g.createRadialGradient(0, 0, R * 0.2, 0, 0, R);
-    [[0, "#e8eef2"], [0.28, "#c9d8c4"], [0.45, "#5c9a55"], [0.7, "#6fa552"], [0.86, "#c8b06a"], [1, "#9a8a4c"]].forEach(([at, color]) => land.addColorStop(at, color));
+    const land = g.createRadialGradient(0, 0, R * 0.12, 0, 0, R);
+    [[0, "#e6edf0"], [0.2, "#b9c7ae"], [0.36, "#6f9f63"], [0.62, "#5f9d4d"], [0.78, "#8aa653"], [0.88, "#cfb36c"], [1, "#a08a4e"]].forEach(([at, color]) => land.addColorStop(at, color));
     LAND.forEach((list, index) => {
       g.beginPath();
       for (let i = 0; i < list.length; i += 2) {
@@ -44,17 +44,19 @@
       g.closePath(); g.fillStyle = index === 1 ? "#f1f7fb" : land; g.fill();
       g.lineWidth = 2; g.strokeStyle = "#ffffff30"; g.stroke();
     });
-    // Sea ice around the pole, then a few bands of cloud.
+    // Sea ice around the pole, then streaks of cloud that follow the winds around it.
     g.beginPath();
-    for (let i = 0; i <= 40; i++) { const r = R * (0.15 + 0.035 * Math.sin(i * 1.7) + 0.025 * Math.sin(i * 0.6)), a = i / 40 * TAU; g.lineTo(r * Math.cos(a), r * Math.sin(a)); }
-    g.fillStyle = "#f8fcffe8"; g.fill();
+    for (let i = 0; i <= 90; i++) { const a = i / 90 * TAU, r = R * (0.17 + 0.03 * Math.sin(3 * a + 1) + 0.018 * Math.sin(7 * a) + 0.008 * Math.sin(17 * a)); g.lineTo(r * Math.cos(a), r * Math.sin(a)); }
+    g.fillStyle = "#f8fcffe6"; g.fill();
     g.lineCap = "round";
-    for (let i = 0; i < 46; i++) {
-      const r = R * (0.34 + 0.62 * next()), a = next() * TAU, w = 0.12 + 0.4 * next();
-      g.strokeStyle = "rgba(255,255,255," + (0.16 + 0.3 * next()).toFixed(2) + ")"; g.lineWidth = 5 + 13 * next();
-      g.beginPath();
-      for (let k = 0; k <= 8; k++) g.lineTo((r + 9 * Math.sin(k + i)) * Math.cos(a + w * k / 8), (r + 9 * Math.sin(k + i)) * Math.sin(a + w * k / 8));
-      g.stroke();
+    for (let i = 0; i < 34; i++) {
+      const r = R * (0.36 + 0.58 * next()), a = next() * TAU, w = 0.18 + 0.5 * next(), lean = R * (0.16 * next() - 0.08), strength = 0.1 + 0.16 * next(), thick = 6 + 12 * next();
+      for (let layer = 0; layer < 3; layer++) { // a wide faint streak, then two narrower ones on top: a soft edge
+        g.strokeStyle = "rgba(255,255,255," + strength.toFixed(2) + ")"; g.lineWidth = thick * (1 - 0.3 * layer);
+        g.beginPath();
+        for (let k = 0; k <= 14; k++) { const at = k / 14, q = r + lean * at + 3 * Math.sin(at * 5 + i); g.lineTo(q * Math.cos(a + w * at), q * Math.sin(a + w * at)); }
+        g.stroke();
+      }
     }
     g.restore();
     return {canvas: c, R, half: R + 4};
@@ -222,7 +224,7 @@
     // ---- Mission 1 ----
     function drawOrbit(s) {
       const R = model.R.earth, now = s.now;
-      look(0, 0, s.half, 0, 0);
+      look(0, 0, s.half, W > 640 ? 34 : 0, W > 640 ? 0 : 14);
       const r = Math.max(R * cam.k, small() ? 9 : 12);
       body("earth", X(0), Y(0), r, 0.6 + (now ? now[0] : 0) / 86164 * TAU, 2.6, "#60a5fa");
       if (r > 60) { ring(X(0), Y(0), model.AIR * cam.k, "#93c5fd66", 1.5); }

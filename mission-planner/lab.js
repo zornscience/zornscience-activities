@@ -289,6 +289,7 @@
   // The flight has reached the Moon (a choice to make) or its end (a report).
   function arrive() {
     const f = state.flight;
+    view.fx = null; view.flame = 0;
     if (f.mission === "moon" && f.stage === "coast" && f.canBrake && !f.coasting) {
       state.phase = "brake";
       award(["reach"]);
