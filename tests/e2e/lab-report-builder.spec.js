@@ -244,6 +244,8 @@ test("two tabs: a blank tab never erases a report, both tabs show the same repor
   await third.evaluate((k) => { sessionStorage.setItem(k, JSON.stringify({saved: Date.now(), report: Object.assign(JSON.parse(localStorage.getItem(k)).report, {step: "question"})})); }, KEY);
   await third.reload(); await expect(third.locator("#zsa-lrb-saved")).toHaveText("Saved only in this tab. Press Erase when you finish.");
   await step(third, "Claim");
+  await third.getByRole("button", {name: "Erase", exact: true}).click(); await third.locator("#zsa-lrb-dialog-erase").getByRole("button", {name: "Erase it"}).click();
+  await expect(third.locator("#zsa-lrb-card h2")).toHaveText("Question");
   expect(await page.evaluate((k) => localStorage.getItem(k) !== null, KEY)).toBe(true);
   await expect(page.getByLabel("Evidence 1", {exact: true})).toHaveValue("At 25 cm, the period was 1.01 s.");
 });

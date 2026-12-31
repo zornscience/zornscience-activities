@@ -53,7 +53,7 @@
   function save() {
     clearTimeout(saveTimer); saveTimer = null;
     if (!model.isEmpty(state)) { saved = keep.save(state, shared); kept = true; }
-    else { if (kept) keep.forget(shared); kept = false; saved = "yes"; }
+    else { if (kept) keep.erase(shared); kept = false; saved = "yes"; }
     showSaved();
   }
   // Typing saves after a short pause, and at once when the page is hidden or closed.
@@ -594,7 +594,7 @@
   // ---------- My work: where it is kept, a shared computer, a file, erase ----------
   function sharedSwitch(where) {
     var l = node("label", "checkrow zsa-lrb-shared"), i = document.createElement("input"); i.type = "checkbox"; i.id = "zsa-lrb-shared-" + where; i.checked = shared;
-    i.addEventListener("change", function () { shared = i.checked; save(); if (kept && (shared || saved !== "no")) keep.forget(!shared); ["card", "dialog"].forEach(function (w) { if ($("shared-" + w)) $("shared-" + w).checked = shared; }); speak($("saved").textContent); });
+    i.addEventListener("change", function () { shared = i.checked; save(); if (kept && (shared || saved !== "no")) keep.erase(!shared); ["card", "dialog"].forEach(function (w) { if ($("shared-" + w)) $("shared-" + w).checked = shared; }); speak($("saved").textContent); });
     return add(l, i, node("span", "", t("Shared computer? Erase my report when I close this tab.")));
   }
   var work = $("dialog-work"), eraser = $("dialog-erase"), partsDialog = $("dialog-parts");
@@ -630,7 +630,7 @@
   });
   root.querySelectorAll("[data-zsa-lrb-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
   $("erase-yes").addEventListener("click", function () {
-    clearTimeout(saveTimer); saveTimer = null; var mode = state.mode; state = model.blank(); state.mode = mode; welcome = false; copied = ""; keep.erase(); kept = false; saved = "yes"; eraser.close(); render(); focusHeading(); speak(t("Your report is erased."));
+    clearTimeout(saveTimer); saveTimer = null; var mode = state.mode; state = model.blank(); state.mode = mode; welcome = false; copied = ""; keep.erase(shared); kept = false; saved = "yes"; eraser.close(); render(); focusHeading(); speak(t("Your report is erased."));
   });
 
   // ---------- Pictures pasted or dropped anywhere on the page ----------

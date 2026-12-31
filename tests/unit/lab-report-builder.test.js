@@ -252,9 +252,11 @@ test("lrb: the report is kept in one place in this browser, a shared computer ke
   assert.deepEqual([...k.device.keys()], [k.api.KEY]); assert.equal(k.tab.size, 0);
   assert.equal(k.api.load().shared, false);
   // A tab on a shared computer saves without touching a report another tab keeps; ticking the box moves its own.
-  k.api.save({v: 1, pics: []}, true); assert.equal(k.device.size, 1); k.api.forget(false);
+  k.api.save({v: 1, pics: []}, true); assert.equal(k.device.size, 1); k.api.erase(false);
   assert.equal(k.device.size, 0, "the copy that others could open is gone"); assert.deepEqual([...k.tab.keys()], [k.api.KEY]); assert.equal(k.api.load().shared, true);
-  k.api.erase(); assert.equal(k.device.size + k.tab.size, 0); assert.equal(k.api.load(), null);
+  // Erase in a shared tab leaves a report that another tab keeps in the browser.
+  k.api.save({v: 1, pics: []}, false); k.api.erase(true); assert.equal(k.tab.size, 0); assert.equal(k.device.size, 1);
+  k.api.erase(false); assert.equal(k.device.size + k.tab.size, 0); assert.equal(k.api.load(), null);
 });
 test("lrb: a kept report is erased after 30 days without a change, pictures that do not fit are left out, and blocked storage is reported", () => {
   const k = keeper(); k.api.save({v: 1}, false);
@@ -264,7 +266,7 @@ test("lrb: a kept report is erased after 30 days without a change, pictures that
   assert.equal(small.api.save({v: 1, text: "kept", pics: ["x".repeat(500)]}, false), "text");
   assert.deepEqual(JSON.parse(JSON.stringify(small.api.load().report)), {v: 1, text: "kept", pics: []});
   assert.equal(small.api.save({v: 1, text: "x".repeat(500), pics: []}, false), "no");
-  const blocked = keeper({blocked: true}); assert.equal(blocked.api.load(), null); assert.equal(blocked.api.save({v: 1}, false), "no"); blocked.api.erase();
+  const blocked = keeper({blocked: true}); assert.equal(blocked.api.load(), null); assert.equal(blocked.api.save({v: 1}, false), "no"); blocked.api.erase(false);
 });
 
 test("lrb: the writing is never sent or put in the address, only keep.js touches storage, and the boxes keep it from a browser's spelling service", () => {

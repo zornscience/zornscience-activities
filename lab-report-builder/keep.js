@@ -37,10 +37,8 @@
       Object.keys(report).forEach(function (k) { light[k] = k === "pics" ? [] : report[k]; });
       return write(kind, light) ? "text" : "no";
     },
-    // One copy, when a report moves between the browser and the tab, or when the student deletes every word of it. A
-    // blank page never touches a report that another tab keeps.
-    forget: function (shared) { drop(shared ? "tab" : "device"); },
-    erase: function () { drop("tab"); drop("device"); },
+    // Erases one copy: the tab's (shared) or the browser's. Never both, because another tab can hold another report.
+    erase: function (shared) { drop(shared ? "tab" : "device"); },
     // Another tab of this browser changed or erased the kept report.
     watch: function (fn) { window.addEventListener("storage", function (event) { if (event.key === KEY || event.key === null) fn(event.newValue === null); }); }
   };
