@@ -5240,6 +5240,21 @@ English | Mexican Spanish | Source
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
 
+## Trials and Error Bars (trials-error-bars 1.0.0)
+
+Reused from the Statistics and Graphs lessons and the Style Kit: ensayo, media, rango, desviación estándar, error estándar (EE), barras de error, se traslapan, contra (vs.), pendiente, ordenada al origen, línea de mejor ajuste, tabla, reporte de laboratorio.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+straighten a curve | enderezar una curva | plain wording
+Which one looks straight? | ¿Cuál parece una recta? | recta, as in the Graphs lessons
+error bars show ±2 SE | las barras de error muestran ±2 EE | lesson (EE)
+figure caption | pie de figura | standard term in Mexican school reports
+y by group (graph title) | y según grupo | plain wording
+Each trial | Cada ensayo | lesson (ensayo)
+Made-up practice data | Datos inventados para practicar | plain wording
+When x goes up by 1 s, y goes up by 2 m | Por cada 1 s más de x, hay 2 m más de y | plain wording; needs no article before the student's own words
+
 ## Test Study Planner (test-study-planner 1.0.1)
 
 Style Kit section 5 terms are used as they are (Guía de estudio, Problemas de práctica, Ideas clave, Lo entendí, Todavía no, Recuerda lo aprendido). The choices below are new. Lesson and unit titles come from the live Spanish pages.
