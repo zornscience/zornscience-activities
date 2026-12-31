@@ -76,7 +76,7 @@
   function go(id, quiet) {
     if (steps().indexOf(id) < 0) return;
     state.step = id; active = null; welcome = false; help = state.support === "none" ? "check" : "frames"; exampleSide = "weak"; copied = "";
-    changed(); render();
+    save(); render();
     if (quiet) return;
     var heading = $("card").querySelector("h2");
     if (window.innerWidth < 980) $("card").scrollIntoView({block: "start"}); else window.scrollTo(0, Math.min(window.scrollY, $("work").offsetTop));

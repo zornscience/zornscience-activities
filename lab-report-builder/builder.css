@@ -88,8 +88,8 @@ body:has(.zsa-lrb) {background:#f3f2fb;}
 .zsa-lrb-walker {transition:transform 2.6s ease-in-out;}
 .zsa-lrb-walkerbody {animation:zsa-lrb-bob 1.8s ease-in-out infinite alternate;}
 .zsa-lrb-across .zsa-lrb-walker {transform:translateX(286px);}
-.zsa-lrb-sparks {fill:#fde68a; opacity:0; transition:opacity .5s 2.4s;}
-.zsa-lrb-across .zsa-lrb-sparks {opacity:1;}
+.zsa-lrb-sparks {fill:#fde68a; opacity:0;}
+.zsa-lrb-across .zsa-lrb-sparks {opacity:1; transition:opacity .5s 2.4s;}
 @keyframes zsa-lrb-drift {to {transform:translateX(9px);}}
 @keyframes zsa-lrb-wave {to {transform:skewY(4deg);}}
 @keyframes zsa-lrb-rise {from {transform:translateY(70px); opacity:0;}}
