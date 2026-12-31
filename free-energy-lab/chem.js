@@ -1,5 +1,9 @@
 (function () {
   "use strict";
+  // Typed numbers are read by the shared reader, shared/zsa-number.js, before this file's own parser.
+  var N = null;
+  if (typeof module === "object" && module.exports) N = require("../shared/zsa-number.js");
+  else document.querySelector('[data-zsa-activity="free-energy-lab"]').dispatchEvent(new CustomEvent("zsa:request-number", {detail: {receive: function (api) { N = api; }}}));
   function superscript(value) {
     return String(value)
       .split("")
@@ -40,11 +44,10 @@
     return out.replace(/^-/, "−");
   }
   function sigDigits(value) {
-    var s = String(value)
+    var s = N.tidy(value)
+      .split(/[eE]/)[0]
       .trim()
-      .split(/(?:[eE]|×)/)[0]
-      .trim()
-      .replace(/^[+\u2212-]/, "")
+      .replace(/^[+-]/, "")
       .replace(".", "")
       .replace(/^0+/, "");
     return Math.max(1, Math.min(6, s.length));
@@ -52,34 +55,7 @@
   // Only sums of numeric constants and multiples of x are accepted. No code execution.
   function parseLinear(value) {
     if (typeof value !== "string" || value.length > 160) return null;
-    var sup = {
-      "⁻": "-",
-      "⁺": "+",
-      "⁰": "0",
-      "¹": "1",
-      "²": "2",
-      "³": "3",
-      "⁴": "4",
-      "⁵": "5",
-      "⁶": "6",
-      "⁷": "7",
-      "⁸": "8",
-      "⁹": "9",
-    };
-    var s = value
-      .trim()
-      .replace(/[\u2212\u002d]/g, "-")
-      .replace(/\s*×\s*10([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (all, power) {
-        return (
-          "e" +
-          power
-            .split("")
-            .map(function (c) {
-              return sup[c];
-            })
-            .join("")
-        );
-      });
+    var s = N.tidy(value);
     if (!s) return null;
     var term =
       /([+-]?)\s*(?:(\d+(?:\.\d*)?|\.\d+)(?:[eE]([+-]?\d+))?(?:\s*(?:[*·×]\s*)?([xX]))?|([xX]))/y;
@@ -109,6 +85,18 @@
     if (typeof value === "number") return value;
     var parsed = parseLinear(value);
     return parsed && parsed.b === 0 ? parsed.a : NaN;
+  }
+  // What to tell a student whose entry is not a number. Empty when it can be read.
+  function numberProblem(value) {
+    return Number.isFinite(parseNumber(value))
+      ? ""
+      : N.MESSAGES[N.issue(value)];
+  }
+  // A sum such as 213.7 + 2 × 69.9 is fine, so only a decimal comma gets a message of its own.
+  function sumProblem(value) {
+    return Number.isNaN(parseSum(value)) && N.issue(value) === "comma"
+      ? N.MESSAGES.comma
+      : "";
   }
   function matchesNumber(value, expected, digits) {
     var n = parseNumber(value);
@@ -401,10 +389,9 @@
   }
   // Safe constant arithmetic for coefficient-weighted sums, without code execution.
   function parseSum(value) {
-    var s = String(value)
-      .replace(/−/g, "-")
+    var s = N.tidy(value)
       .replace(/\s/g, "")
-      .replace(/[×·]/g, "*");
+      .replace(/[xX×·]/g, "*");
     if (!/^[+\-\d.*]+$/.test(s) || s.length > 160) return NaN;
     var terms = s.match(/[+-]?[^+-]+/g);
     if (!terms || terms.join("") !== s) return NaN;
@@ -477,6 +464,8 @@
     superscript: superscript,
     parseNumber: parseNumber,
     matchesNumber: matchesNumber,
+    numberProblem: numberProblem,
+    sumProblem: sumProblem,
     niceScale: niceScale,
   };
   if (typeof module === "object" && module.exports) module.exports = api;

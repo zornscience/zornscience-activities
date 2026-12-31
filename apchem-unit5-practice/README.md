@@ -1,6 +1,8 @@
 # AP Chemistry Unit 5 Practice
 
-Version: 1.2.1
+Version: 1.2.3
+
+Version 1.2.2: Loads the newest shared practice file, which changed for other sets. No question or answer changed here.
 
 Version 1.2.1 moves one graph label (0.400 M) off the line in the concentration graph. No question changed.
 
@@ -61,3 +63,7 @@ Tab moves through native controls; arrows operate radios and selects. New questi
 1.0.0: Added 66 worked bilingual questions, four accessible models, kinetics reference, independent answer audits, browser coverage and the directory entry after Unit 4. Shared engine unchanged.
 
 ZornScience. CC BY-NC-SA 4.0.
+
+## Question wording fixes, December 31, 2026
+
+In version 1.2.3. Question 5.7-6 names the unit to choose (count), because "no units" fits a coefficient just as well and was marked wrong. No keyed answer changed.

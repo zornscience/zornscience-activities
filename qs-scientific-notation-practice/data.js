@@ -37,7 +37,7 @@
       var traps = [{answer:M.fixed(M.mul(coef, M.scale(-e)), Math.min(0, -e - n + 1)),
         note:big ? p("A number of 10 or more has a positive exponent.", "Un número de 10 o más tiene exponente positivo.") : p("A number less than 1 has a negative exponent.", "Un número menor que 1 tiene exponente negativo.")}];
       [e - 1, e + 1].forEach(function (wrong) { traps.push({answer:M.fixed(M.mul(coef, M.scale(wrong)), Math.min(0, wrong - n + 1)), note:p("The exponent counts the places the decimal point moved.", "El exponente cuenta los lugares que se movió el punto decimal.")}); });
-      return {type:"numeric", answer:text, precision:P, unit:unit || null, accept:UNITS[unit], check:{form:"sci", unit:"optional"},
+      return {type:"numeric", answer:text, precision:P, unit:unit || null, accept:UNITS[unit], check:{form:"sci", unit:"optional", digits:"exact"},
         display:withUnit(coef + " x 10^" + e, unit), answerText:p(withUnit(show(answer), unit), withUnit(show(answer), unit)), traps:traps, instruction:null,
         prompt:fill(p("Write {x} in scientific notation.", "Escribe {x} en notación científica."), {x:withUnit(show(text), unit)}),
         explanation:fill(big ? p("Move the decimal point {k} to the left, so one nonzero digit is in front: {c}. The number is 10 or more, so the exponent is positive: {a}.",
@@ -54,7 +54,7 @@
       var traps = [{answer:standard(d, -e), note:big ? p("A positive exponent makes the number bigger: move the decimal point to the right.", "Un exponente positivo hace el número más grande: mueve el punto decimal a la derecha.") :
         p("A negative exponent makes the number less than 1: move the decimal point to the left.", "Un exponente negativo hace el número menor que 1: mueve el punto decimal a la izquierda.")}];
       [e - 1, e + 1].forEach(function (wrong) { traps.push({answer:standard(d, wrong), note:fill(p("The exponent is {e}, so move the decimal point exactly {k}.", "El exponente es {e}, así que mueve el punto decimal exactamente {k}."), {e:show(String(e)), k:places(k)})}); });
-      return {type:"numeric", answer:answer, precision:P, unit:unit || null, accept:UNITS[unit], check:{form:"plain", unit:"optional"},
+      return {type:"numeric", answer:answer, precision:P, unit:unit || null, accept:UNITS[unit], check:{form:"plain", unit:"optional", digits:"exact"},
         display:withUnit(answer, unit), answerText:p(withUnit(show(answer), unit), withUnit(show(answer), unit)), traps:traps, instruction:null,
         prompt:fill(p("Write {x} in standard notation.", "Escribe {x} en notación estándar."), {x:withUnit(show(sci), unit)}),
         // The lesson's step "fill the empty places with zeros" is named only when zeros are added.

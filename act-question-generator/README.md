@@ -1,6 +1,15 @@
 # ACT Question Generator
 
-Version: 1.2.8
+Version: 1.2.9
+
+Version 1.2.9 fixes wording in 145 questions. No correct answer or choice order changed.
+
+- Pronoun clarity (10): the sentence to revise is now unclear. It was the correct answer, word for word.
+- Restrictive clauses (4): the items are things that can be damaged, set aside and repaired, such as desk lamps, not storm drains or interviews.
+- Geometric series (10): every choice is written as money, such as $937.50. One lone "937.5" stood out as the answer.
+- Film drying (20): the study measures water removed, not dry film mass, which more drying cannot raise.
+- Five studies of built items, such as a sound barrier (100): they no longer mention equal starting samples, and the question about them asks why all other conditions were kept the same.
+- Trigonometry (1): an explanation no longer says "3/5 = 3/5."
 
 Version 1.2.8: The small label above the study tip is larger on phones. No questions changed.
 

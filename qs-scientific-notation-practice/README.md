@@ -1,6 +1,6 @@
 # Scientific Notation Practice
 
-Version: 1.2.1
+Version: 1.2.2
 
 Generated practice for the Quantitative Skills lesson [Scientific Notation](https://zornscience.org/science/quantitative-skills/numbers/scientific-notation/). Every set has new numbers. Three skills: writing numbers in scientific notation, writing them back in standard notation, and reading scientific notation. A skill gives 8 questions; Mixed review gives 12, four of each. English: `/qs-scientific-notation-practice/`. Mexican Spanish: `/qs-scientific-notation-practice/?lang=es`.
 
@@ -38,6 +38,7 @@ Runs on the shared question-set engine with the generated-bank options (`../shar
 
 ## Changelog
 
+1.2.2: Every digit must match, because only the decimal point moves: 1.1 x 10^8 is no longer accepted for 1 x 10^8.
 1.2.1: The exponent rule is stated correctly. It used to say that every number bigger than 1 has a positive exponent, which is wrong from 1 to less than 10 (7.2 = 7.2 × 10⁰). The traps, explanations, the reading questions and the Reference card now say "10 or more" for a positive exponent, and the card adds the exponent of 0 line, in English and Mexican Spanish. The generated questions are unchanged.
 
 1.2.0: Before Check, an optional "How sure are you?" row (Guessing, Fairly sure, Very sure; in Spanish Estoy adivinando, Algo de seguridad, Mucha seguridad) lets a student rate each answer. The rating is kept in memory for the current set only and is never stored or sent. A wrong answer rated Very sure gets a note to read the steps closely, and a right answer rated Guessing gets a note to read them so it sticks. The results add "How sure you were" (one bar per rating used, with how many of those answers were right) and, when any Very sure answer was wrong, a line saying how many; those questions come first in the review list with a Very sure badge. With no ratings the results are as before. Question ids, answer checking, scoring, the skill bars and every feedback message and explanation are unchanged. This is the first part of the two-tier question work: the second tier (choosing a reason) will be added set by set.
