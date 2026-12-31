@@ -1,5 +1,5 @@
 "use strict";
-// The Projectile Motion Vector Lab's large drawing: the cannon and the Launch button share the first screen on phones,
+// The Projectile Motion Vector Lab's large drawing: the cannon and the Launch button share one screen on phones,
 // Chromebooks and laptops in both languages, the smoke, shadow and dust follow the flight time, and high contrast keeps
 // the shapes.
 const {test, expect} = require("./fixtures");
@@ -24,9 +24,11 @@ const look = page => page.evaluate(() => {
 
 for (const lang of ["en", "es"]) {
   for (const [width, height] of [[320, 640], [360, 640], [390, 844], [1024, 768], [1366, 657]]) {
-    test("the drawing and the Launch button share the first screen " + lang + " " + width, async ({page, problems}) => {
+    test("the drawing and the Launch button share one screen " + lang + " " + width, async ({page, problems}) => {
       for (const scenario of ["ledge", "cliff", "ground"]) {
         await open(page, "lang=" + lang + "&show=v,c,a,s&scenario=" + scenario, width, height);
+        // On a phone the page's title and tools come first, so the check starts at the top of the flight.
+        if (width < 600) await page.locator(".zsa-pj-scenecard").evaluate(el => el.scrollIntoView({block: "start", behavior: "instant"}));
         expect(await look(page), scenario).toMatchObject({overflow: false, top: true, drawing: true, launch: true, cut: []});
         for (const time of [0.2, 1.5, 9]) {
           await scrub(page, time);

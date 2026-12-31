@@ -158,7 +158,7 @@
 .zsa-pj-legend {display:flex;align-items:center;gap:6px;margin:0;font-size:var(--zsa-text-sm);}
 .zsa-pj-key-vx {display:inline-block;width:20px;border-top:3px solid var(--zsa-pj-vx);}
 .zsa-pj-key-vy {display:inline-block;width:20px;border-top:3px solid var(--zsa-pj-vy);margin-left:10px;}
-.zsa-pj-graph {display:block;width:100%;height:auto;max-height:340px;}
+.zsa-pj-graph {display:block;overflow:visible;width:100%;height:auto;max-height:340px;}
 .zsa-pj-grid {stroke:#e2e8f0;stroke-width:1;}
 .zsa-pj-zero {stroke:#64748b;stroke-width:1.5;}
 .zsa-pj-axis {stroke:#64748b;stroke-width:1.5;}

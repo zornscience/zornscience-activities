@@ -98,7 +98,7 @@
   function sceneSize() {
     var el = $("scene"), W = Math.round(Math.max(280, Math.min(1100, el.clientWidth || 900)));
     // On a laptop the drawing leaves room for its title and the Launch button on the same screen.
-    return {W: W, H: Math.round(Math.max(300, Math.min(520, W * 0.6, window.innerHeight - 235)))};
+    return {W: W, H: Math.round(Math.max(window.innerHeight < 500 ? 250 : 300, Math.min(520, W * 0.6, window.innerHeight - 235)))};
   }
   // Colors that shade a part from edge to edge: [id, stops, down (true) or across (false)].
   var PAINT = [
@@ -182,7 +182,7 @@
       bg.appendChild(svg("text", {x: 6, y: (top + 21 * big + 21).toFixed(1), class: "zsa-pj-ledgelabel"}, "h₀ = " + fmt(p.h0, 0) + " m"));
     }
     // Distance ticks along the ground, in meters from the launch point.
-    var maxX = (W - f.left - 14) / k, s = M.niceScale(0, maxX, Math.max(2, Math.floor((W - f.left) / 90))), d = M.decimals(s.step);
+    var maxX = (W - f.left - 14) / k, s = M.niceScale(0, maxX, Math.max(3, Math.floor((W - f.left) / 90))), d = M.decimals(s.step);
     s.ticks.forEach(function (n) {
       if (X(n) > W - 16) return;
       bg.appendChild(svg("line", {x1: X(n), y1: f.ground, x2: X(n), y2: f.ground + 24, class: "zsa-pj-tickline"}));
