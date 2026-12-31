@@ -8,7 +8,7 @@ Turns "I have a test" into a plan for each day. The student picks a class, the u
 
 1. **Set up.** Three questions beside a live plan: what is on the test, when it is, and how much time there really is (seven bars, one for each weekday, 0 to 120 minutes in steps of 15). Everything on the dark stage redraws at once, so the page works from the first tap. Topics can be left out or marked shaky (shaky topics go first and get a longer first visit).
 2. **My plan.** Today's list sits beside the calendar. Each card says what to do in one line, how many minutes it takes, and links to the right part of the lesson (opened in a new tab). The student marks Got it or Not yet. Not yet brings the topic back the next day.
-3. **The line of light.** Choosing a topic draws a line through every day it comes back.
+3. **The line of light.** Opening a card or choosing a topic draws a line through every day it comes back.
 4. **When life happens.** Each day has a time stepper and Take this day off. A missed day needs no action: the next visit moves the work into the days left and says so without blame. Feeling behind? offers three smaller plans (take today off, 15 more minutes a day, only what still feels shaky), each with how much of the test it covers, and Undo.
 5. **Keep a copy.** Add to my calendar (an .ics file), Copy plan link, Print. Up to four plans at once, and Keep these topics for the final after a test.
 
@@ -56,7 +56,7 @@ This is one of the few activities here that keep anything, because a plan has to
 ## Accessibility
 
 - Unit colors are never the only sign: every unit has its number, sessions are written out, and new, coming back and whole unit have different shapes.
-- The calendar is one tab stop with arrow keys, Home, End, Page Up and Page Down, and each day's label says its date and what is on it. The time bars are sliders with arrow keys.
+- The calendar is one tab stop with arrow keys, Home and End, and each day's label says its date and what is on it. The time bars are sliders with arrow keys.
 - 44 px targets (calendar days are wider than 38 px on a 320 px phone and taller than 60), body text at 16 px or more, no sideways scrolling from 320 px, reduced motion and high contrast supported.
 
 ## Mexican Spanish
