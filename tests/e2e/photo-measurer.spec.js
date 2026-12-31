@@ -268,7 +268,8 @@ for (const lang of ["", "lang=es"]) for (const mode of ["", "mode=color"]) {
       });
       expect(found.wide, size.join("x")).toBeLessThanOrEqual(0);
       expect(found.small, size.join("x")).toEqual([]);
-      expect(found.view[0]).toBeGreaterThan(280); expect(found.view[1]).toBeGreaterThan(185);
+      // The photo fills the stage on the narrowest phone (280 of 320 pixels).
+      expect(found.view[0], size.join("x")).toBeGreaterThanOrEqual(280); expect(found.view[1], size.join("x")).toBeGreaterThanOrEqual(190);
     }
   });
 }
