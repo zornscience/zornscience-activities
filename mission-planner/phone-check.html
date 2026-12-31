@@ -1,6 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>Phone sizes (temporary, removed before review)</title>
-<body style="margin:8px;display:flex;gap:12px;background:#ddd">
-<script>
-const q=new URLSearchParams(location.search);
-(q.get("f")||"390x844,390x844:es,360x640").split(",").forEach(x=>{const [s,l]=x.split(":"),[w,h]=s.split("x");const f=document.createElement("iframe");f.width=w;f.height=h;f.style.cssText="border:0;flex:none;background:#fff;border-radius:18px";f.src="index.html"+(l?"?lang="+l:"");f.title=x;document.body.append(f);});
-</script>

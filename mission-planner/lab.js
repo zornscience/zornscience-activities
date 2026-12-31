@@ -352,7 +352,7 @@
   function orbitHalf() {
     const f = state.phase === "plan" ? null : state.flight, reach = high => Math.max(9500, Math.min(450000, (high + model.R.earth) * 1.12));
     if (!f) return planned.kind === "escape" ? 60000 : reach(planned.high);
-    return f.kind === "escape" ? Math.max(20000, model.distance(view.now) * 1.12) : reach(f.high);
+    return f.kind === "escape" ? Math.max(20000, model.distance(view.now) * 1.26) : reach(f.high);
   }
   function paint() {
     if (!scene) return;
@@ -399,7 +399,9 @@
     const p = view.now, f = state.flight;
     if (state.mission === "mars") {
       const day = p[0] / model.DAY, m = model.planetAt("mars", model.FIRST_DAY + f.when + day);
-      hud.time.textContent = date(Math.round(f.when + day)) + " (" + t("day {day}", {day: fmt(day)}) + ")";
+      const narrow = $("map").clientWidth < 480; // no room for the date on a phone
+      hud.timeLabel.textContent = narrow ? t("Time") : t("Date");
+      hud.time.textContent = narrow ? t("{d} days", {d: fmt(day)}) : date(Math.round(f.when + day)) + " (" + t("day {day}", {day: fmt(day)}) + ")";
       hud.speed.textContent = fmt(model.speed(p), 1) + " km/s";
       hud.farLabel.textContent = t("To Mars"); hud.far.textContent = t("{n} million km", {n: million(Math.hypot(p[1] - m[0], p[2] - m[1]))});
       return;

@@ -104,6 +104,7 @@ body:has(.zsa-mp) {background:#f2f4fc;}
   .zsa-mp-maptools {right:14px; bottom:14px;}
 }
 @media (max-width:480px) {
+  .zsa-mp-hud {left:8px; top:8px; gap:4px; max-width:calc(100% - 16px);} .zsa-mp-hud div {padding:3px 8px;} .zsa-mp-hud dd {font-size:14px;}
   .zsa-mp {padding-left:10px; padding-right:10px;}
   .zsa-mp-tabs {width:100%; gap:3px;}
   .zsa-mp .zsa-mp-tab {flex:1 1 0; justify-content:center; padding:5px 6px; gap:6px; font-size:16px;}

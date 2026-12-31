@@ -215,6 +215,10 @@ module.exports = {
     en: "Whirl a puck on an air table, send a cart around a loop and time a satellite to test centripetal force and gravity in this Physics virtual lab.",
     es: "Haz girar un disco en una mesa de aire, manda un carrito por un rizo y mide la órbita de un satélite para probar la fuerza centrípeta y la gravitación."
   },
+  "mission-planner": {
+    en: "Plan a space mission: choose when and how hard to burn, launch from Earth orbit, and try to reach the Moon or Mars with real gravity and real dates.",
+    es: "Planea una misión espacial: elige cuándo y con qué fuerza encender el motor e intenta llegar a la Luna o a Marte con gravedad y fechas reales."
+  },
   "hardy-weinberg-lab": {
     en: "Count flowers to find allele frequencies, watch a garden reach Hardy-Weinberg equilibrium and test fields with chi-square in this Biology virtual lab.",
     es: "Cuenta flores para encontrar frecuencias alélicas, observa un jardín llegar al equilibrio de Hardy-Weinberg y pon a prueba campos con chi cuadrada."

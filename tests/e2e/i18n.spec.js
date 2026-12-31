@@ -71,6 +71,7 @@ const labs = {
   "chi-square-genetics-lab":"Laboratorio de genética y chi cuadrada",
   "cosmology-model":"Modelo cosmológico",
   "elevator-lab":"Laboratorio del elevador y la báscula",
+  "mission-planner":"Planificador de misiones",
   "initial-rates-lab":"Laboratorio de velocidades iniciales",
   "series-plating-lab":"Laboratorio de galvanoplastia en serie",
   "gas-lab":"Laboratorio de leyes de los gases y TCM",
