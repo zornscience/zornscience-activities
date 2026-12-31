@@ -121,7 +121,7 @@ test("a circle on a reflection or half off the solution is named in the photo ch
   await open(page, "?mode=color");
   const v = T.copper.vials[2];
   await tap(page, SIZE.copper, [v.x - 54, v.y]);
-  await expect(page.locator(".zsa-pm-checkitem--fix")).toContainText("An edge or a shadow is inside the circle: 0.2");
+  await expect(page.locator(".zsa-pm-checkitem--fix").first()).toContainText("An edge or a shadow is inside the circle: 0.2");
 });
 
 test("everything works from the keyboard, and focus stays on the mark being moved", async ({page}) => {

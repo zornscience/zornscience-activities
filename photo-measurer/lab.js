@@ -86,7 +86,7 @@
   var cursor = [0, 0], keyboard = false, hover = null, uid = 0, touched = false;
   function newDoc(id, m) {
     var s = SAMPLES[id], d = {id: id, mode: m, sample: s || null, ready: false, width: 0, height: 0, canvas: null, data: null, history: [], picked: null, answer: false,
-      strips: [], active: -1, ruler: null, solutions: [], next: "blank", radius: 20, paper: [0, -80], unit: "M"};
+      strips: [], active: -1, ruler: null, solutions: [], next: "blank", radius: 20, paper: [0, -80], placed: false, unit: "M"};
     if (s && s.mode === "rf") {
       d.ruler = JSON.parse(JSON.stringify(s.ruler));
       d.strips = s.strips.map(function (t) { return {name: t.name, start: t.start.slice(), front: t.front.slice(), spots: t.spots.map(function (p) { return {id: ++uid, p: p.slice()}; })}; });
@@ -98,7 +98,7 @@
     }
     return d;
   }
-  function snapshot() { return JSON.stringify({strips: D.strips, active: D.active, ruler: D.ruler, solutions: D.solutions, next: D.next, radius: D.radius, paper: D.paper, unit: D.unit, picked: D.picked}); }
+  function snapshot() { return JSON.stringify({strips: D.strips, active: D.active, ruler: D.ruler, solutions: D.solutions, next: D.next, radius: D.radius, paper: D.paper, placed: D.placed, unit: D.unit, picked: D.picked}); }
   function remember(tag) {
     // Several small changes to one mark (arrow keys, typing) undo together.
     var last = D.history[D.history.length - 1];
@@ -353,7 +353,7 @@
       });
       if (D.solutions.length) {
         var f = D.solutions[0];
-        list.push({key: "w", p: [f.p[0] + D.paper[0], f.p[1] + D.paper[1]], set: function (p) { D.paper = round([p[0] - f.p[0], p[1] - f.p[1]]); }, name: tr("White paper squares")});
+        list.push({key: "w", p: [f.p[0] + D.paper[0], f.p[1] + D.paper[1]], set: function (p) { D.paper = round([p[0] - f.p[0], p[1] - f.p[1]]); D.placed = true; }, name: tr("White paper squares")});
       }
     }
     return list;
@@ -454,6 +454,8 @@
       }
       var c = {id: ++uid, kind: kind, conc: conc, text: text, p: p};
       D.solutions.push(c); D.picked = "c:" + c.id;
+      // In the student's own photo the squares look for the white paper themselves, until the student moves them.
+      if (!D.sample && !D.placed) D.paper = M.findPaper(pixels(), D.width, D.height, D.solutions.map(function (q) { return q.p; }), D.radius) || D.paper;
       if (D.next === "blank") D.next = "known";
       words = tr("{name} placed.", {name: solutionName(c)});
     }
@@ -552,7 +554,7 @@
       if (!drag.moved && Math.hypot(q[0] - drag.x, q[1] - drag.y) < 3) return;
       if (!drag.moved) { remember(); drag.moved = true; }
       var p = limit(toPhoto(q[0] + drag.dx, q[1] + drag.dy));
-      if (drag.key === "w" && drag.from) D.paper = round([p[0] - drag.from.p[0], p[1] - drag.from.p[1]]);
+      if (drag.key === "w" && drag.from) { D.paper = round([p[0] - drag.from.p[0], p[1] - drag.from.p[1]]); D.placed = true; }
       else handleFor(drag.key).set(p);
       hover = p;
       later();

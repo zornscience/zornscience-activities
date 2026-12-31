@@ -64,6 +64,26 @@
     });
     return {rgb: rgb, glare: glare / n, spread: spread, count: n};
   }
+  // Where the white paper is, as one distance up or down from every circle: the nearest place that is even, not blown
+  // out, and about as bright in all three colors as the brightest place above or below each circle. Null if none is.
+  function findPaper(data, width, height, points, r) {
+    var offsets = [], best = points.map(function () { return 0; });
+    for (var o = r * 2.4; o < height; o += r * 1.2) offsets.push(-Math.round(o), Math.round(o));
+    var found = offsets.map(function (dy) {
+      var low = points.map(function (p) {
+        var y = p[1] + dy;
+        if (y < r || y > height - 1 - r) return 0;
+        var s = sample(data, width, height, p[0], y, r);
+        return !s || s.spread > 0.08 || s.glare > 0.5 ? 0 : Math.min(s.rgb[0], s.rgb[1], s.rgb[2]);
+      });
+      low.forEach(function (v, i) { best[i] = Math.max(best[i], v); });
+      return {dy: dy, low: low};
+    });
+    found.forEach(function (f) { f.score = Math.min.apply(null, f.low.map(function (v, i) { return best[i] ? v / best[i] : 0; })); });
+    var top = Math.max.apply(null, found.map(function (f) { return f.score; }).concat([0]));
+    if (top < 0.5) return null;
+    return [0, found.filter(function (f) { return f.score >= top * 0.92; })[0].dy];
+  }
   function css(rgb) { return "rgb(" + rgb.map(function (u) { return Math.round(encode(u) * 255); }).join(", ") + ")"; }
   function bright(rgb) { return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]; }
   // A plain name for a spot's color, judged against the paper around it (so yellow room light does not turn it orange).
@@ -211,7 +231,7 @@
     } catch (e) { return ""; }
   }
 
-  var api = {along: along, rf: rf, length: length, scale: scale, sample: sample, css: css, colorName: colorName, line: line, calibrate: calibrate,
+  var api = {along: along, rf: rf, length: length, scale: scale, sample: sample, findPaper: findPaper, css: css, colorName: colorName, line: line, calibrate: calibrate,
     t95: t95, plain: plain, fmt: fmt, digitsFor: digitsFor, ticks: ticks, table: table, readNumber: readNumber, workingSize: workingSize,
     fitView: fitView, clampView: clampView, zoomView: zoomView, safeFrom: safeFrom, encode: encode, bright: bright};
   if (typeof module === "object" && module.exports) module.exports = api;

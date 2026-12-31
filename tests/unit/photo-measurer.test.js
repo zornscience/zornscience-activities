@@ -74,6 +74,23 @@ test("photo measurer: a circle reads the light, ignores dust, and reports glare 
   assert.equal(M.sample(d, w, 80, -50, -50, 12), null);
 });
 
+test("photo measurer: the paper squares find white paper beside colored solutions, above or below, in uneven light", () => {
+  const w = 300, h = 200, pts = [[50, 120], [150, 120], [250, 120]], tint = [[1, 1, 1], [0.8, 0.95, 1], [0.4, 0.8, 0.95]];
+  const make = (top, bottom) => {
+    const d = new Uint8ClampedArray(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const k = Math.floor(x / 100), inside = Math.abs(x - pts[k][0]) < 25 && y > top && y < bottom, light = 235 - x * 0.25;
+      d.set([0, 1, 2].map(c => light * (inside ? tint[k][c] : 1)).concat(255), (y * w + x) * 4);
+    }
+    return d;
+  };
+  let o = M.findPaper(make(60, 180), w, h, pts, 8);
+  assert.equal(o[0], 0); assert.ok(o[1] <= -66 && o[1] > -90, "just above the solutions: " + o);
+  o = M.findPaper(make(-1, 150), w, h, pts, 8);
+  assert.ok(o[1] >= 38 && o[1] < 60, "just below them: " + o);
+  assert.equal(M.findPaper(flat(w, h, [255, 255, 255]), w, h, pts, 8), null, "blown out everywhere");
+});
+
 test("photo measurer: spots get the name a person would give them, under white and yellow light", () => {
   const cases = {red: [220, 60, 60], orange: [240, 140, 60], yellow: [240, 215, 70], green: [90, 170, 90], blue: [90, 150, 220], purple: [130, 90, 190], pink: [235, 130, 190], gray: [150, 150, 150], black: [20, 20, 20]};
   const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
