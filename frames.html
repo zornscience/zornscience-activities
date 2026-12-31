@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Preview frames</title>
 <style>body{margin:8px;font:13px sans-serif;background:#888}#f{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}iframe{border:1px solid #000;background:#fff;display:block}pre{background:#fff;white-space:pre-wrap;font-size:12px;margin:4px 0}.b{overflow:hidden}</style>
-<div id="f"></div><pre id="log">working</pre>
+<div id="f" aria-hidden="true"></div><pre id="log">working</pre>
 <script>
 // ?base=SHA&lab=folder&q=seed=1234&sizes=360x640,844x390&langs=en,es&steps=key|key|wait:800&zoom=1&hc=1&scroll=1&tall=1
 const P=new URLSearchParams(location.search),log=[];const out=t=>{log.push(t);document.getElementById("log").textContent=log.join("\n")};
@@ -8,7 +8,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const zoom=Number(P.get("zoom")||1);
 async function one(size,lang){
   const [w,h]=size.split("x").map(Number);const box=document.createElement("div");box.className="b";box.style.width=w*zoom+"px";
-  const f=document.createElement("iframe");f.width=w;f.height=h;f.style.transform="scale("+zoom+")";f.style.transformOrigin="0 0";box.style.height=h*zoom+"px";box.append(f);document.getElementById("f").append(box);
+  const f=document.createElement("iframe");f.width=w;f.height=h;f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.style.transform="scale("+zoom+")";f.style.transformOrigin="0 0";box.style.height=h*zoom+"px";box.append(f);document.getElementById("f").append(box);
   const url="/zornscience/zornscience-activities/"+P.get("base")+"/"+P.get("lab")+"/index.html?"+(P.get("q")||"")+"&lang="+lang;
   await new Promise(r=>{f.onload=r;f.src=url});await sleep(500);
   const d=f.contentDocument,win=f.contentWindow;win.addEventListener("error",e=>out(size+lang+" ERROR "+e.message));
