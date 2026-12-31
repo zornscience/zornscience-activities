@@ -68,6 +68,29 @@
     const node = svg("svg", {viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": t(title)}, parent);
     svg("title", {}, node, t(title)); return node;
   }
+  // The dark station that holds a drawing.
+  function station(node) { node.classList.add("zsa-ps-station"); return node; }
+  // Shading, once per drawing. Each name is a list of colors from the first edge to the last.
+  function shades(image, name, colors, round) {
+    const node = svg(round ? "radialGradient" : "linearGradient", Object.assign({id: "zsa-ps-" + name}, round ? {} : {x2: 0, y2: 1}), svg("defs", {}, image));
+    colors.split(" ").forEach((color, i, all) => svg("stop", {offset: i / (all.length - 1), "stop-color": "#" + color}, node));
+    return "url(#zsa-ps-" + name + ")";
+  }
+  // A strip of meadow with a counting frame. Phones show it above the controls, because the squares come after them.
+  function banner(parent) {
+    const image = svg("svg", {viewBox: "0 0 360 84", class: "zsa-ps-banner", "aria-hidden": "true", focusable: "false", preserveAspectRatio: "xMidYMax slice"}, parent);
+    parent.prepend(image);
+    svg("rect", {width: 360, height: 84, fill: shades(image, "sky", "8fd0f0 dff3fb")}, image);
+    svg("circle", {cx: 318, cy: 20, r: 11, fill: "#ffd34d"}, image);
+    svg("path", {d: "M0 48Q70 18 150 40T360 30V84H0Z", fill: "#7fb95a"}, image);
+    svg("path", {d: "M0 60Q110 34 210 54T360 50V84H0Z", fill: shades(image, "field", "6aa844 3f7d2f")}, image);
+    for (let i = 0; i < 34; i++) {
+      const x = 8 + i * 47 % 350, y = 58 + i * 29 % 20;
+      svg("path", {d: `M${x} ${y}v7m0 0q-4 0 -4 -3m4 3q4 0 4 -3`, fill: "none", stroke: "#1f5a26", "stroke-width": 1.4}, image);
+      svg("circle", {cx: x, cy: y, r: 2.3, fill: ["#ffd23f", "#ff7fa8", "#ffffff"][i % 3]}, image);
+    }
+    svg("path", {d: "M150 50H214L226 78H138Z", fill: "#ffffff", "fill-opacity": .25, stroke: "#ffffff", "stroke-width": 5, "stroke-linejoin": "round"}, image);
+  }
   function announce(text) { $("live").textContent = text; }
   function chooser(parent, title, name, options, selected, change) {
     const field = el("fieldset", null, parent); el("legend", t(title), field);
@@ -107,14 +130,12 @@
   function renderQuadrat() {
     const work = $("work"); work.replaceChildren();
     const setup = card(work, labels.quadrat, "mode-title");
-    idea(setup, ["You can't count every plant in a big meadow. Scientists count a few small squares, find the average, and scale up. This meadow has 100 squares. (Scientists call these squares quadrats.)", "Your job: count plants in some squares, estimate the whole meadow, then check how close you got."]);
-    el("p", t("The meadow is 20 m by 20 m, split into 100 squares. Each square is 2 m by 2 m. You can only see plants in squares you count."), setup);
+    banner(setup);
+    const state = quad[method], target = [3, 10, 20][state.stage];
+    el("p", t("Count {target} squares. Then estimate the whole meadow and check your answer.", {target}), setup);
     select(setup, "How to pick squares", "method", [["chosen", "I choose"], ["random", "Random"]], method, key => { method = key; renderQuadrat(); $("method").focus(); });
     el("p", t("I choose: you click squares yourself. Random: the computer picks for you. Try both and compare."), setup);
-    const state = quad[method], target = [3, 10, 20][state.stage];
     const ready = state.samples.length >= target, revealed = state.estimates.some(r => r.size === target);
-    el("p", t("Count {target} squares. Then estimate the whole meadow and check your answer.", {target}), setup);
-    el("p", t("Estimate = average plants per square × 100 squares"), setup);
     const mean = state.samples.length ? state.samples.reduce((sum, r) => sum + r.count, 0) / state.samples.length : 0;
     el("p", t("{count} of {target} squares counted. Average so far: {mean} plants per square.", {count: state.samples.length, target, mean: mean.toFixed(2)}), setup, {id: "zsa-ps-progress"});
     const random = button("Pick a random square", setup, () => place(model.randomQuadrat(seed, state.samples.map(r => r.cell), state.samples.length), "random"), {id: "zsa-ps-random"});
@@ -132,8 +153,10 @@
       if (state.stage < 2) button("Next: count more squares", setup, () => { state.stage++; renderQuadrat(); $(method === "random" ? "random" : "grid").focus(); }, {id: "zsa-ps-next-size"});
       else el("p", t("Done with this method! Switch how you pick squares to compare, then record your results on your worksheet."), setup);
     }
-    const field = card(work, "The meadow", "meadow-title");
-    el("p", t("Striped squares look like good plant habitat, but you cannot see how many plants are there. Click a square to count it. Keyboard: arrow keys and Enter."), field);
+    el("p", t("The meadow is 20 m by 20 m, split into 100 squares. Each square is 2 m by 2 m. You can only see plants in squares you count."), setup);
+    el("p", t("Estimate = average plants per square × 100 squares"), setup);
+    idea(setup, ["You can't count every plant in a big meadow. Scientists count a few small squares, find the average, and scale up. This meadow has 100 squares. (Scientists call these squares quadrats.)", "Your job: count plants in some squares, estimate the whole meadow, then check how close you got."]);
+    const field = station(card(work, "The meadow", "meadow-title"));
     const grid = el("div", null, field, {class: "zsa-ps-grid", role: "grid", "aria-label": t("Meadow squares"), id: "zsa-ps-grid", tabindex: "-1", "aria-rowcount": 10, "aria-colcount": 10});
     const cells = [];
     for (let row = 0; row < 10; row++) {
@@ -145,10 +168,12 @@
         const name = sample ? t("{cell}: {count} plants, {method}", {cell: cellName(index), count: sample.count, method: methodName(sample.method)}) : t("{cell}: not sampled", {cell: cellName(index)});
         const node = button("", wrapper, () => { if (method === "chosen") place(index, "chosen"); }, {class: "zsa-ps-cell" + (habitat ? " zsa-ps-habitat" : "") + (sample ? " zsa-ps-sampled" : ""), tabindex: index === cellFocus ? "0" : "-1", "aria-label": name, "aria-disabled": Boolean(sample) || ready || method !== "chosen", "data-cell": index});
         el("span", cellName(index) + (sample ? ": " + sample.count : ""), node);
-        const image = svg("svg", {viewBox: "0 0 40 24", "aria-hidden": "true"}, node);
+        const image = svg("svg", {viewBox: "0 0 60 40", "aria-hidden": "true"}, node);
         if (sample) meadow.plants.filter(p => p.cell === index).forEach(p => {
-          const x = (p.x % 2) * 17 + 4, y = (p.y % 2) * 8 + 2;
-          svg("path", {d: "M" + x + " " + y + "l-3 6h6Z", fill: "var(--zsa-success)"}, image);
+          // One plant where it grows in the square: two leaves, a stem and a flower.
+          const x = (p.x % 2) * 24 + 6, y = (p.y % 2) * 13 + 7;
+          svg("path", {d: `M${x} ${y}V${y + 8}M${x} ${y + 8}q-5 0 -5 -4q4 0 5 4q1 -4 5 -4q0 4 -5 4`, fill: "#2f8f3c", stroke: "#1d5f2a", "stroke-width": 1.2}, image);
+          svg("circle", {cx: x, cy: y, r: 2.7, fill: ["#ffd23f", "#ff7fa8", "#ffffff"][Math.floor(p.x * 7) % 3], stroke: "#7a3d12", "stroke-width": .8}, image);
         });
         node.addEventListener("focus", () => { cellFocus = index; cells.forEach((n, i) => { n.tabIndex = i === index ? 0 : -1; }); });
         node.addEventListener("keydown", event => {
@@ -158,8 +183,10 @@
         cells.push(node);
       }
     }
-    table(field, "Squares you counted", quadHeaders, quadRows(state));
-    if (estimateRows().length) table(field, "Estimates and true values", estimateHeaders, estimateRows());
+    el("p", t("Striped squares look like good plant habitat, but you cannot see how many plants are there. Click a square to count it. Keyboard: arrow keys and Enter."), field, {class: "zsa-ps-caption"});
+    const notes = el("div", null, field, {class: "zsa-ps-notes"});
+    table(notes, "Squares you counted", quadHeaders, quadRows(state));
+    if (estimateRows().length) table(notes, "Estimates and true values", estimateHeaders, estimateRows());
     function place(index, usedMethod) {
       if (ready || state.samples.some(r => r.cell === index)) { announce(t("Pick a square you have not counted yet.")); return; }
       cellFocus = index;
@@ -174,54 +201,77 @@
   function keyForPond() { return mode === "recapture" ? series : problem + (enabled ? "-on" : "-off"); }
   function pondDrawing(parent, state) {
     const node = el("div", null, parent, {class: "zsa-ps-pond"});
-    const image = drawing(node, "The pond. Only fish in your net are shown. All other fish are hidden.", 560, 210);
-    svg("rect", {x: 5, y: 5, width: 550, height: 200, rx: 60, fill: "var(--zsa-sky)", stroke: "var(--zsa-blue)", "stroke-width": 3}, image);
-    for (let i = 0; i < 5; i++) svg("path", {d: "M40 " + (35 + i * 35) + "q20 -10 40 0t40 0", fill: "none", stroke: "var(--zsa-blue)", "stroke-width": 2}, image);
+    const image = drawing(node, "The pond. Only fish in your net are shown. All other fish are hidden.", 640, 300);
+    const scale = shades(image, "scale", "ffd08a f28a3c b9501c");
+    svg("rect", {width: 640, height: 300, fill: shades(image, "bank", "8dbd62 5c9242"), class: "zsa-ps-detail"}, image);
+    svg("path", {d: "M40 40Q120 6 300 12T600 34Q640 90 624 180T560 280Q400 300 220 290T30 250Q4 200 12 130T40 40Z", fill: shades(image, "water", "4fb6d8 2585b4 125a86", true), stroke: "#d9c38c", "stroke-width": 7, class: "zsa-ps-water"}, image);
+    [[70, 70, 60], [250, 40, 90], [480, 268, 70], [90, 226, 60], [330, 276, 70], [560, 60, 40]].forEach(([x, y, w]) => svg("path", {d: `M${x} ${y}q${w / 4} -7 ${w / 2} 0t${w / 2} 0`, fill: "none", stroke: "#ffffff", "stroke-opacity": .45, "stroke-width": 2.5, "stroke-linecap": "round", class: "zsa-ps-detail"}, image));
+    // Reeds and lily pads at the edge.
+    [[20, 118], [30, 108], [42, 122], [604, 262], [616, 250], [592, 268]].forEach(([x, y], i) => {
+      svg("path", {d: `M${x} ${y + 26}Q${x + 2} ${y} ${x + (i % 2 ? 4 : -3)} ${y - 22}`, fill: "none", stroke: "#2d6b2f", "stroke-width": 3.5, "stroke-linecap": "round", class: "zsa-ps-detail"}, image);
+      svg("rect", {x: x + (i % 2 ? 1 : -6), y: y - 30, width: 6, height: 17, rx: 3, fill: "#6d4322", class: "zsa-ps-detail"}, image);
+    });
+    [[78, 262, 17], [108, 274, 12], [52, 58, 14]].forEach(([x, y, r]) => svg("path", {d: `M${x} ${y}L${x + r} ${y - r * .3}A${r} ${r * .62} 0 1 1 ${x + r * .9} ${y + r * .32}Z`, fill: "#4fa84e", stroke: "#23622a", "stroke-width": 1.5, class: "zsa-ps-detail"}, image));
     let ids = [], marks = [];
     if (state.phase === 1 || state.phase === 3) { ids = state.pending.first; marks = state.phase === 3 ? ids : []; }
     else if (state.phase === 4) { const last = state.records[state.records.length - 1]; ids = last.second; marks = last.marked; }
     if (ids.length) {
-      if (state.phase !== 3) svg("rect", {x: 150, y: 14, width: 385, height: 180, rx: 6, fill: "white", stroke: "var(--zsa-navy)", "stroke-dasharray": "5 4", "stroke-width": 2}, image);
+      const netted = state.phase !== 3, rows = Math.ceil(ids.length / 10), top = 150 - rows * 25;
+      if (netted) {
+        // The net: a handle, the dashed frame and its mesh.
+        svg("path", {d: `M2 ${top + rows * 50 + 18}L118 150`, fill: "none", stroke: "#8a5a2b", "stroke-width": 9, "stroke-linecap": "round", class: "zsa-ps-net"}, image);
+        svg("rect", {x: 116, y: top - 12, width: 494, height: rows * 50 + 24, rx: 16, fill: "#0b2f4a", "fill-opacity": .55, stroke: "#ffffff", "stroke-dasharray": "11 7", "stroke-width": 4, class: "zsa-ps-net"}, image);
+        let mesh = "";
+        for (let x = 141; x < 610; x += 24) mesh += `M${x} ${top - 10}V${top + rows * 50 + 10}`;
+        for (let y = top + 12; y < top + rows * 50 + 10; y += 24) mesh += `M118 ${y}H608`;
+        svg("path", {d: mesh, fill: "none", stroke: "#ffffff", "stroke-opacity": .16, "stroke-width": 1.5, class: "zsa-ps-detail"}, image);
+      }
       ids.forEach((id, i) => {
-        const x = 174 + i % 10 * 36, y = 38 + Math.floor(i / 10) * 42;
-        svg("path", {d: "M" + (x - 10) + " " + y + "q10 -12 20 0q-10 12 -20 0l-5 -6v12Z", fill: "var(--zsa-blue)", stroke: "var(--zsa-navy)"}, image);
-        if (marks.includes(id)) svg("circle", {cx: x, cy: y, r: 14, fill: "none", stroke: "var(--zsa-navy)", "stroke-width": 3}, image);
+        // In the net the fish are in rows of ten. Released fish are spread over the pond.
+        const angle = i * 2.39996, reach = Math.sqrt((i + .5) / ids.length);
+        const x = netted ? 146 + i % 10 * 48 : 318 + Math.cos(angle) * reach * 262, y = netted ? top + 25 + Math.floor(i / 10) * 50 : 150 + Math.sin(angle) * reach * 108;
+        const fish = svg("g", {transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` + (netted ? "" : ` rotate(${id * 47 % 50 - 25}) scale(${id % 2 ? -.85 : .85} .85)`), class: "zsa-ps-fish"}, image);
+        if (marks.includes(id)) svg("circle", {cx: 0, cy: 0, r: 21, fill: "#ffffff", "fill-opacity": .25, stroke: "#ffe14d", "stroke-width": 4.5, class: "zsa-ps-ring"}, fish);
+        svg("path", {d: "M-9 0L-20 -9Q-16 0 -20 9Z", fill: "#d96a26", stroke: "#5b2408", "stroke-width": 1.4}, fish);
+        svg("path", {d: "M-12 0Q-1 -13 16 0Q-1 13 -12 0Z", fill: scale, stroke: "#5b2408", "stroke-width": 1.6}, fish);
+        svg("path", {d: "M-2 -4q4 4 0 8M3 -4.5q3 4.5 0 9", fill: "none", stroke: "#ffffff", "stroke-opacity": .6, "stroke-width": 1.3, class: "zsa-ps-detail"}, fish);
+        svg("circle", {cx: 9.5, cy: -2, r: 1.8, fill: "#1c0d04"}, fish);
       });
     }
     const description = ["A fresh pond with no tagged fish. You cannot see how many fish are in it.", "Your first catch is in the net. None are tagged yet.", "", "Your tagged fish (rings) were released and mixed back in. The untagged fish stay hidden.", "Your second catch is in the net. Fish with a ring were tagged earlier."][state.phase];
-    el("p", t(description), parent);
-    el("p", t("Fish with a ring around them are tagged. The dashed box is your net."), parent);
+    el("p", t(description), parent, {class: "zsa-ps-caption"});
+    el("p", t("Fish with a ring around them are tagged. The dashed box is your net."), parent, {class: "zsa-ps-caption zsa-ps-caption--small"});
   }
   function plot(parent, state, sharedMax) {
     if (!state.records.length) return;
-    const host = el("div", null, parent, {class: "zsa-ps-plot"});
-    const image = drawing(host, "Trial estimates. Each dot is labeled by trial number and estimate.", 600, 80 + state.records.length * 30);
+    // A narrower drawing on phones, so its writing stays large enough to read.
+    const host = el("div", null, parent, {class: "zsa-ps-plot"}), W = matchMedia("(max-width:600px)").matches ? 370 : 600;
+    const image = drawing(host, "Trial estimates. Each dot is labeled by trial number and estimate.", W, 80 + state.records.length * 30);
     const max = sharedMax;
-    const scale = val => 80 + val / max * 450;
-    svg("path", {d: "M80 30V" + (45 + state.records.length * 30) + "H550", stroke: "var(--zsa-navy)", fill: "none", "stroke-width": 2}, image);
+    const scale = val => 80 + val / max * (W - 150);
+    svg("path", {d: "M80 30V" + (45 + state.records.length * 30) + "H" + (W - 50), stroke: "var(--zsa-navy)", fill: "none", "stroke-width": 2}, image);
     if (state.best !== null) {
       svg("line", {x1: scale(N), x2: scale(N), y1: 24, y2: 45 + state.records.length * 30, stroke: "var(--zsa-navy)", "stroke-dasharray": "6 3", "stroke-width": 3}, image);
-      svg("text", {x: scale(N), y: 16, "text-anchor": "middle", "font-size": 13}, image, t("Real total: {truth}", {truth: N}));
+      svg("text", {x: scale(N), y: 16, "text-anchor": "middle", "font-size": 15}, image, t("Real total: {truth}", {truth: N}));
     }
     state.records.forEach((record, i) => {
       const y = 47 + i * 30;
-      svg("text", {x: 5, y: y + 4, "font-size": 13}, image, t("Trial {number}", {number: i + 1}));
-      if (record.estimate !== null) svg("circle", {cx: scale(record.estimate), cy: y, r: 5, fill: "var(--zsa-blue)", stroke: "var(--zsa-navy)"}, image);
-      svg("text", {x: record.estimate === null ? 90 : Math.min(540, scale(record.estimate) + 9), y: y + 4, "font-size": 13}, image, String(resultEstimate(record.estimate)));
+      svg("text", {x: 5, y: y + 4, "font-size": 15}, image, t("Trial {number}", {number: i + 1}));
+      if (record.estimate !== null) svg("circle", {cx: scale(record.estimate), cy: y, r: 7, fill: "#e2762f", stroke: "#5b2408", "stroke-width": 1.5}, image);
+      svg("text", {x: record.estimate === null ? 90 : Math.min(W - 60, scale(record.estimate) + 11), y: y + 4, "font-size": 15}, image, String(resultEstimate(record.estimate)));
     });
-    svg("text", {x: 80, y: 67 + state.records.length * 30, "font-size": 13}, image, "0");
-    svg("text", {x: 530, y: 67 + state.records.length * 30, "font-size": 13}, image, String(Math.round(max)));
+    svg("text", {x: 80, y: 67 + state.records.length * 30, "font-size": 15}, image, "0");
+    svg("text", {x: W - 70, y: 67 + state.records.length * 30, "font-size": 15}, image, String(Math.round(max)));
   }
   function renderPond() {
     const work = $("work"); work.replaceChildren();
     const key = keyForPond(), state = catches[key], wrong = mode === "problems";
+    const observation = station(card(work, "What you see in the pond", "pond-title"));
     const setup = card(work, labels[mode], "mode-title");
     if (!wrong) {
-      idea(setup, ["You can't count every fish in a pond. Instead, catch some fish, tag them, and let them go. Later, catch a second batch. The share of tagged fish in that batch tells you how big the pond is.", "Example: tag 20 fish. Your next catch is 20 fish and 5 are tagged. That is 5 out of 20, or 1/4. So the 20 tagged fish are about 1/4 of the pond, and the pond holds about 80 fish. Math: 20 × 20 ÷ 5 = 80."]);
       el("p", t("Do 5 trials with small catches (20 fish) and 5 with large catches (40 fish). Which group of estimates is closer together?"), setup);
       select(setup, "Catch size", "series", [["small", "Small catches (20 fish)"], ["large", "Large catches (40 fish)"]], series, val => { series = val; renderPond(); $("series").focus(); });
     } else {
-      idea(setup, ["Mark and recapture only works if tagged fish act just like the other fish. What if they do not? Test two problems and see what happens to your estimates."]);
       el("p", t("For each problem, run 5 trials with the problem off, then 5 with it on. Every trial tags 30 fish and then catches 30 more from a fresh pond of the same size."), setup);
       select(setup, "Which problem?", "problem", [["wear", "Tags fall off"], ["avoid", "Tagged fish dodge the net"]], problem, val => { problem = val; renderPond(); $("problem").focus(); });
       select(setup, "Is the problem happening?", "setting", [["off", "No (normal pond)"], ["on", "Yes (problem on)"]], enabled ? "on" : "off", val => { enabled = val === "on"; renderPond(); $("setting").focus(); });
@@ -229,8 +279,6 @@
       const field = chooser(setup, "Predict first: when the problem is on, will estimates usually be too high, too low, or about right?", "prediction", [["higher", "Too high"], ["lower", "Too low"], ["same", "About right"]], state.prediction, val => { state.prediction = val; $("net").disabled = false; });
       if (state.records.length || state.phase) field.querySelectorAll("input").forEach(n => { n.disabled = true; });
     }
-    el("p", t("Estimate = M × C ÷ R. M = fish tagged. C = size of the second catch. R = tagged fish in the second catch."), setup);
-    el("p", t("With few recaptures, one more or one fewer tagged fish can change the estimate a lot. With no recaptures, the formula gives no estimate."), setup);
     if (!wrong) el("p", t("Each catch is {size} fish.", {size: state.M}), setup);
     const actions = el("div", null, setup, {class: "zsa-ps-actions"});
     const texts = ["1. Catch the first batch", "2. Tag and release them", "", "3. Catch the second batch", "Next trial"];
@@ -260,29 +308,34 @@
       numberEntry(setup, "best", "Your best estimate for the pond", guess => { state.best = guess; renderPond(); $("true-result").focus(); }, auto);
     }
     if (state.best !== null) el("p", t("You guessed {guess}. The real total is {truth}. You were off by {error}%.", {guess: state.best, truth: N, error: model.percentError(state.best, N)}), setup, {id: "zsa-ps-true-result", tabindex: "-1", class: "zsa-ps-result"});
-    const observation = card(work, "What you see in the pond", "pond-title");
+    el("p", t("Estimate = M × C ÷ R. M = fish tagged. C = size of the second catch. R = tagged fish in the second catch."), setup);
+    el("p", t("With few recaptures, one more or one fewer tagged fish can change the estimate a lot. With no recaptures, the formula gives no estimate."), setup);
+    if (wrong) idea(setup, ["Mark and recapture only works if tagged fish act just like the other fish. What if they do not? Test two problems and see what happens to your estimates."]);
+    else idea(setup, ["You can't count every fish in a pond. Instead, catch some fish, tag them, and let them go. Later, catch a second batch. The share of tagged fish in that batch tells you how big the pond is.", "Example: tag 20 fish. Your next catch is 20 fish and 5 are tagged. That is 5 out of 20, or 1/4. So the 20 tagged fish are about 1/4 of the pond, and the pond holds about 80 fish. Math: 20 × 20 ÷ 5 = 80."]);
     pondDrawing(observation, state);
     const compareKeys = wrong ? ["wear-off", "wear-on", "avoid-off", "avoid-on"] : ["small", "large"];
     const sharedMax = Math.max(500, ...compareKeys.flatMap(k => catches[k].records.map(r => r.estimate || 0))) * 1.1;
-    el("h3", t(content.series[key]), observation);
-    plot(observation, state, sharedMax);
-    table(observation, "Catch trials", catchHeaders, catchRows(state));
+    const notes = el("div", null, observation, {class: "zsa-ps-notes"});
+    el("h3", t(content.series[key]), notes);
+    plot(notes, state, sharedMax);
+    table(notes, "Catch trials", catchHeaders, catchRows(state));
     const others = compareKeys.filter(k => k !== key && catches[k].records.length);
     if (others.length) {
-      const comparison = card(work, "Compare your results", "comparison-title");
+      const comparison = card(work, "Compare your results", "comparison-title"); comparison.classList.add("zsa-ps-comparison");
       el("p", t("Every graph uses the same scale, so you can compare how spread out the dots are. The tables show exact numbers."), comparison);
       others.forEach(k => { el("h3", t(content.series[k]), comparison); plot(comparison, catches[k], sharedMax); });
     }
   }
   function render() {
     root.querySelectorAll("[data-ps-mode]").forEach(node => node.setAttribute("aria-pressed", node.dataset.psMode === mode));
+    $("work").classList.toggle("zsa-ps-ponds", mode !== "quadrat");
     if (mode === "quadrat") renderQuadrat(); else renderPond();
   }
   function renderModes() {
     $("tabs").replaceChildren();
     Object.entries(labels).forEach(([key, text]) => button(text, $("tabs"), () => {
       mode = key; render();
-      $("mode-title").setAttribute("tabindex", "-1"); $("mode-title").focus();
+      $("mode-title").setAttribute("tabindex", "-1"); $("mode-title").focus({preventScroll: true});
     }, {"data-ps-mode": key, "aria-pressed": key === mode}));
     render();
   }

@@ -115,7 +115,7 @@ test("the PSLC entry is id 40 and all 32 first-try patterns with Show me counts 
   assert.deepEqual(spec.totals, check.questions.map(x => [x.id]));
   assert.equal(codes.payloadLength(spec), 15);
   const version = read("population-sampling-lab/index.html").match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.5.2");
+  assert.equal(version, "1.6.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -125,7 +125,7 @@ test("the PSLC entry is id 40 and all 32 first-try patterns with Show me counts 
       assert.match(code, /^PSLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "PSLC"); assert.equal(d.activity.id, 40);
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.5"); assert.equal(d.date, "2026-12-06");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.6"); assert.equal(d.date, "2026-12-06");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }

@@ -1,6 +1,8 @@
 # Population Sampling Lab testing
 
-Version: 1.5.2
+Version: 1.6.0
+
+Version 1.6.0: `tests/e2e/population-sampling-bench.spec.js` checks that each counted square shows one flower for each plant, that the net holds the catch and a ring for each tagged fish, that the net button and the pond share the screen at phone and laptop sizes in both languages, and that high contrast keeps the fish and the rings.
 
 Run from the repository root:
 

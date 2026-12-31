@@ -6,8 +6,9 @@
 .zsa-lb-actions, .zsa-lb-key, .zsa-lb-stations { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .zsa-lb-actions .zsa-btn, .zsa-lb-stations .zsa-btn { padding: 8px 13px; font-size: 1rem; }
 .zsa-lb-actions .zsa-btn[aria-pressed="true"], .zsa-lb-stations .zsa-btn[aria-current="step"] {
-  box-shadow: inset 0 -3px var(--zsa-blue);
-  background: var(--zsa-sky);
+  background: #101e32;
+  border-color: #101e32;
+  color: white;
 }
 .zsa-lb-stations { justify-content: space-between; padding: 4px 0; }
 .zsa-lb-start-options, .zsa-lb-bench { display: grid; gap: 16px; margin: 16px 0; }
@@ -19,7 +20,7 @@
   padding: 10px;
   border: 1px solid var(--zsa-border);
   border-radius: var(--zsa-radius-lg);
-  background: #f5f8f9;
+  background: #eef4f6;
 }
 .zsa-lb-figure > .zsa-lb-actions { margin: 0 0 8px; }
 .zsa-lb-figure svg { display: block; width: 100%; height: auto; }

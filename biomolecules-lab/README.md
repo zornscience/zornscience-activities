@@ -1,8 +1,10 @@
 # Biomolecules Food Testing Lab
 
-Version: 1.0.1
+Version: 1.1.0
 
-On phones the rack, paper or plate appears beside the current trial in reading order. Running a row moves focus to its observation, with the results table below the task.
+The first thing on the page is a large drawing of the bench: five test tubes in front of a light box (over a hot plate and a glass water bath in the sugar test), brown paper hanging in front of a lamp, or a white spot plate with a strip of brown paper for the four foods. The row the student is on has a mint number. A dropper holds the reagent over that tube, and after a run three drops fall and the color of the result comes up (not with reduced motion). The drawing uses the model's own result colors and the row numbers of the table.
+
+The task card starts with the trial: the last result, the prediction and Run. How the test is done, the safety note and the worked example follow. The key terms bar and the run bar sit under the bench. On phones the drawing moves into the task card, above the last result, or next to the Run button when both do not fit on the screen; running a row moves focus to its observation. On a phone held sideways the drawing stays on the screen beside the card.
 
 Biology virtual lab for Unit 5, Molecules of Life (lessons Monomers and Polymers, Carbohydrates, Lipids and Proteins). Students run the four classic food tests on known samples, then use the same tests to find the nutrients in three mystery foods and name each food. Built for grade 9 students who read below grade level and for English learners: every part starts with a worked example, every later row asks for a 1-tap prediction before Run unlocks, and a key terms bar glosses six words with their Spanish (or English).
 
