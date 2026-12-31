@@ -110,7 +110,7 @@
     "Day off.": "Día libre.",
     "1 thing to do, {time}.": "1 actividad, {time}.",
     "{n} things to do, {time}.": "{n} actividades, {time}.",
-    "{n} done.": "{n} hechas.",
+    "{n} done.": "Hechas: {n}.",
     "What the shapes mean": "Qué significan las figuras",
     "New topic": "Tema nuevo",
     "Topic coming back": "Tema que regresa",
