@@ -8,6 +8,13 @@ Run `npx playwright test tests/e2e/phone-trials.spec.js -g biomolecules-lab` in 
 
 Run from the repository root: `node --test tests/unit/biomolecules-lab.test.js tests/unit/biomolecules-labcheck.test.js` and `npx playwright test tests/e2e/biomolecules-lab.spec.js tests/e2e/biomolecules-labcheck.spec.js`.
 
+## Bench drawing (tests/e2e/biomolecules-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, in all five parts: after a row the drawing is on the screen with its result, its writing is at least 11 px, nothing is cut off, and there is no sideways scrolling.
+- Each tube, spot and well has the model's color for its sample and test, and rows not run yet show no result.
+- The drops and the color change play once after a run, not after a prediction, and never with reduced motion.
+- High contrast (light and dark) keeps the tubes, the results' colors and the numbers.
+
 ## Unit tests (tests/unit/biomolecules-lab.test.js)
 
 - Every sample's level has a color and a meaning for each test; negatives are blue, yellow-brown, blue and no spot; the color scales go up in order; starch and egg white stay blue in the sugar test and glucose stays yellow-brown in the starch test.

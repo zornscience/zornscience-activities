@@ -188,7 +188,7 @@ body:has(.zsa-bm) {background:#eef2f5;}
 .zsa-bm-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--bm-line); border-radius:12px;}
 .zsa-bm .zsa-bm-legend {margin:0 0 8px; font-weight:650; font-size:16px; line-height:1.4; color:var(--bm-ink);}
 .zsa-bm-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
-.zsa-bm .zsa-bm-predbtn {flex:1 1 0; min-width:80px; justify-content:center; background:white; color:var(--bm-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-bm .zsa-bm-predbtn {flex:1 1 0; min-width:68px; justify-content:center; background:white; color:var(--bm-ink); border:2px solid #7d93ad; font-weight:650;}
 .zsa-bm .zsa-bm-predbtn:hover {background:#f1f6fc;}
 .zsa-bm .zsa-bm-predbtn[aria-pressed="true"] {background:var(--bm-ink); border-color:var(--bm-ink); color:white;}
 .zsa-bm-arrow {font-size:22px; line-height:1;}

@@ -274,6 +274,7 @@
     gradient("heat", "ff9a4d/.95 ff6a2b/.5 ff6a2b/0", {}, true);
     gradient("bulb", "ef6a5a c23f35 8d2622");
     gradient("kraft", "d8b783 c8a46e b58f58", {x2: ".5", y2: 1});
+    gradient("warm", "2e2620 4a3b2a 3a2f24", down);
     gradient("lamp", "fff6cf/.95 ffe9a0/.45 ffe08a/0", {}, true);
     gradient("clear", "fffbe9 f6e9c6 efe1bf", {}, true);
     gradient("wet", "7d5f35/.85 86683d/.75 9b7a49/.5", {}, true);
@@ -352,7 +353,8 @@
   }
   function drawPaper(box) {
     const pic = room(box, benchTitle("fat"), 372);
-    // A lamp behind the paper.
+    // A dim, warm wall and a lamp behind the paper.
+    rect(pic, -1500, -300, 3600, 672, 0, paint("warm"), detail);
     oval(pic, 300, 190, 460, 330, paint("lamp"), detail);
     line(pic, "M-1500 34H2100", "#93a5b2", 5);
     for (const x of [120, 480]) rect(pic, x - 11, 22, 22, 52, 5, paint("bulb"), {stroke: "#5c1512", "stroke-width": 2});
