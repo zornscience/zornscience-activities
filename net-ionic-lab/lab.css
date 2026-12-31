@@ -80,3 +80,7 @@ body:has(.ionic-lab) .zsa [data-zsa-header] h1,body:has(.ionic-lab) [data-zsa-he
   #apparatus .capacity {font-size:22px; transform:translateX(-24px);}
   #apparatus [data-bottle] text {font-size:16px;}
 }
+/* The Instructions and Share windows are white, so their text takes back the dark-on-white colors. */
+.ionic-lab dialog{--zsa-navy:#132b43;--zsa-slate:#40546b;--zsa-border:#dce5ed;--zsa-border-strong:#b9c8d8;--zsa-sky:#eef4fb;--zsa-blue:#1d4ed8;color:#40546b}
+.ionic-lab dialog h2{color:#132b43}
+.ionic-lab dialog a{color:#1d4ed8}

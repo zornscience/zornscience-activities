@@ -349,7 +349,9 @@
 
   /* ---------- For the lab report ---------- */
   function trialsText() {
-    var list = (state.view === "straighten" ? spec.marks.length ? now.points : [] : asBars() ? now.data : now.points).map(function (d) { return d.st.n; });
+    // Only the points on the graph count: straightening can leave one out, like 1/x at x = 0.
+    var on = state.view !== "straighten" ? null : spec.marks.length ? spec.made.points.map(function (p) { return p.row; }) : [];
+    var list = (on ? now.points.filter(function (d) { return on.indexOf(d.row) >= 0; }) : asBars() ? now.data : now.points).map(function (d) { return d.st.n; });
     if (!list.length) return "";
     var a = Math.min.apply(null, list), b = Math.max.apply(null, list);
     return a === b ? (a === 1 ? t("1 trial") : t("{n} trials", {n: a})) : t("{a} to {b} trials", {a: a, b: b});
@@ -427,7 +429,7 @@
     root.classList.toggle("zsa-teb--straight", straight);
     placeTable(straight);
     $("view-averages").setAttribute("aria-pressed", String(!straight)); $("view-straighten").setAttribute("aria-pressed", String(straight));
-    $("averages").hidden = straight; $("details").hidden = straight; $("straighten").hidden = !straight; if (!straight) { $("slope-box").hidden = true; $("need").hidden = true; }
+    $("averages").hidden = straight; $("details").hidden = straight; $("straighten").hidden = !straight; if (!straight) ["slope-box", "slope-card", "need"].forEach(function (id) { $(id).hidden = true; });
     $("shape-box").hidden = straight || !now.numeric; $("shape").checked = state.shape === "bars";
     $("zero-box").hidden = straight ? !ready() : asBars(); $("line-box").hidden = !straight || !ready(); $("trials-box").hidden = straight && !ready();
     spec = straight && !ready() ? {kind: "points", title: "", xLabel: "", yLabel: "", marks: [], key: []} : makeSpec();

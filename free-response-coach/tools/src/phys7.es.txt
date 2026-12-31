@@ -1,0 +1,70 @@
+# Un bloque en un resorte
+Un bloque de masa *m* está unido a un resorte horizontal con constante del resorte *k* sobre una superficie sin fricción. El bloque se jala hasta *x* = +*A* y se suelta desde el reposo en el tiempo *t* = 0. Se mueve con movimiento armónico simple con periodo *T* y energía total *E*. La derecha es positiva.
+--- A
+Primero el bloque se mueve de +*A* a −*A* pasando por *x* = 0. En la figura, <b>dibuja</b> flechas que empiecen en los puntos para mostrar la fuerza neta sobre el bloque y la velocidad del bloque en cada posición durante este primer recorrido. Si una cantidad es cero, escribe "0" junto al punto.
+@fig p7-arrows | Un resorte unido a una pared a la izquierda, con el bloque dibujado en tres posiciones: menos A, cero y más A. Debajo de cada posición hay un punto para la fuerza neta y un punto para la velocidad.
++1 draw | Flechas de fuerza neta de igual longitud que apuntan hacia *x* = 0 en los dos extremos
+~y @fig p7-arrows-a | En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero.
+~n @fig p7-n1 | En menos A la fuerza neta apunta a la izquierda y en más A apunta a la derecha. En cero la fuerza neta es cero. En cero la velocidad apunta a la izquierda, y en los dos extremos es cero.
+~w Un resorte estirado o comprimido regresa el bloque. Las dos flechas de fuerza tienen que apuntar hacia *x* = 0.
++1 draw | Una fuerza neta de cero en *x* = 0
+~y @fig p7-arrows-a | En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero.
+~n @fig p7-n2 | En menos A la fuerza neta apunta a la derecha y en más A apunta a la izquierda. En cero la fuerza neta apunta a la izquierda. En cero la velocidad apunta a la izquierda, y en los dos extremos es cero.
+~w Ahí el bloque se mueve a la izquierda, pero el resorte no está estirado. Sin estiramiento no hay fuerza, así que escribe 0.
++1 draw | Una velocidad de cero en los dos extremos y una flecha de velocidad hacia la izquierda en *x* = 0
+~y @fig p7-arrows-a | En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero.
+~n @fig p7-n3 | En menos A la fuerza neta apunta a la derecha y en más A apunta a la izquierda. En cero la fuerza neta es cero. En cero la velocidad apunta a la derecha, y en los dos extremos es cero.
+~w La pregunta es sobre el primer recorrido, de +*A* a −*A*. El bloque se mueve a la izquierda al pasar por *x* = 0.
+=@fig p7-arrows-a | En menos A la fuerza neta apunta a la derecha y la velocidad es cero. En cero la fuerza neta es cero y la velocidad apunta a la izquierda. En más A la fuerza neta apunta a la izquierda y la velocidad es cero. Las dos flechas de fuerza tienen igual longitud.
+--- B
+<b>Deduce</b> una expresión para la rapidez máxima del bloque en términos de *A*, *k* y *m*.
++1 know | Usar la conservación de la energía entre *x* = *A* y *x* = 0
+~y No hay fricción, así que la energía total en *x* = *A* es igual a la energía total en *x* = 0.
+~n La fuerza del resorte es *F* = *kx*.
+~w Es cierto, pero la fuerza cambia en el camino. Compara la energía en *x* = *A* con la energía en *x* = 0.
++1 know | Igualar ½*kA*^{2} con ½*mv*_{máx}^{2}
+~y ½*kA*^{2} = ½*mv*_{máx}^{2}
+~n *kA* = ½*mv*_{máx}^{2}
+~w *kA* es una fuerza, no una energía. La energía del resorte es ½*kA*^{2}.
++1 calc | Una expresión final correcta: *v*_{máx} = *A*√(*k*/*m*)
+~y *v*_{máx} = *A*√(*k*/*m*)
+~n *v*_{máx} = √(*kA*/*m*)
+~w *A* está al cuadrado en la ecuación de energía, así que sale de la raíz: *A*√(*k*/*m*).
+= En *x* = *A* toda la energía está en el resorte y en *x* = 0 toda es cinética.
+= ½*kA*^{2} = ½*mv*_{máx}^{2}, así que *v*_{máx} = *A*√(*k*/*m*).
+--- C
+En los ejes, <b>bosqueja y rotula</b> la energía potencial elástica *U*_{s} y la energía cinética *K* en función de la posición desde −*A* hasta +*A*.
+@fig p7-ku | Ejes en blanco de energía contra posición. Están marcadas las posiciones menos A, cero y más A. La energía total E está marcada con una línea punteada horizontal.
++1 draw | Una curva de *U*_{s} que es cero en *x* = 0, se curva hacia arriba y llega a *E* en los dos extremos
+~y @fig p7-ku-a | La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en los dos extremos. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos.
+~n @fig p7-c1 | La energía potencial del resorte es una V formada por dos rectas, cero en el centro y E en los dos extremos. La energía cinética es una curva invertida, E en el centro y cero en los dos extremos.
+~w La energía depende de *x*^{2}, así que la gráfica es una curva, no una V.
++1 draw | Una curva de *K* que es *E* en *x* = 0, se curva hacia abajo y llega a cero en los dos extremos
+~y @fig p7-ku-a | La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en los dos extremos. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos.
+~n @fig p7-c2 | La energía potencial del resorte es una curva que es cero en el centro y E en los dos extremos. La energía cinética es una curva invertida que en el centro llega solo a cerca de 60 por ciento de E.
+~w En *x* = 0 el resorte no guarda energía, así que toda es cinética. La curva de *K* tiene que llegar a *E*.
++1 draw | Curvas que suman *E* en cada posición (se cruzan en *E*/2)
+~y @fig p7-ku-a | La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en los dos extremos. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos. Las curvas se cruzan en la mitad de E.
+~n @fig p7-c3 | La energía potencial del resorte es una curva que es cero en el centro y E en los dos extremos. La energía cinética es un pico angosto que es E en el centro y baja rápido, así que las curvas se cruzan muy por debajo de la mitad de E.
+~w Revisa un punto entre el centro y un extremo. Ahí *U*_{s} + *K* también tiene que ser igual a *E*, así que las curvas se cruzan en *E*/2.
+=@fig p7-ku-a | La energía potencial elástica es una curva en forma de U que es cero en el centro y llega a E en menos A y más A. La energía cinética es una curva invertida que es E en el centro y cero en los dos extremos. Las curvas se cruzan en la mitad de E.
+--- D.i
+Se cambia el bloque por uno de masa 4*m*. Se jala hasta la misma posición +*A* y se suelta desde el reposo. <b>Describe</b> cómo cambia la gráfica de la parte C, si es que cambia. <b>Justifica</b> tu respuesta.
++1 why | Decir que la gráfica no cambia, porque *E* = ½*kA*^{2} y *U*_{s} = ½*kx*^{2} no dependen de la masa
+~y No cambia. El resorte y el estiramiento son los mismos, y ½*kA*^{2} no contiene la masa.
+~n Las dos curvas suben, porque el bloque tiene más masa y por eso más energía.
+~w La energía viene de estirar el resorte, ½*kA*^{2}. La masa no forma parte de ella, así que nada cambia.
+= La gráfica no cambia. El resorte es el mismo y se estira lo mismo, así que *E* = ½*kA*^{2} y *U*_{s} = ½*kx*^{2} son iguales en cada posición. Entonces *K* = *E* − *U*_{s} también es igual.
+--- D.ii
+<b>Determina</b> cómo se comparan el periodo y la rapidez máxima del bloque de masa 4*m* con los del bloque de masa *m*.
++1 calc | Un periodo dos veces mayor, a partir de *T* = 2*π*√(*m*/*k*)
+~y *T* = 2*π*√(*m*/*k*), así que con 4*m* el periodo es √4 = 2 veces mayor.
+~n El periodo es 4 veces mayor, porque la masa es 4 veces mayor.
+~w La masa está dentro de una raíz cuadrada en *T* = 2*π*√(*m*/*k*). La raíz cuadrada de 4 es 2.
++1 calc | Una rapidez máxima igual a la mitad, a partir de *v*_{máx} = *A*√(*k*/*m*)
+~y *v*_{máx} = *A*√(*k*/*m*), así que con 4*m* la rapidez es la mitad.
+~n La rapidez máxima es la misma, porque la energía es la misma.
+~w La energía cinética es la misma, pero la masa es mayor, así que la rapidez tiene que ser menor. Usa *A*√(*k*/*m*).
+= *T* es proporcional a √*m*, así que el nuevo periodo es 2*T*.
+= *v*_{máx} es proporcional a 1/√*m*, así que la nueva rapidez máxima es la mitad de la primera. La energía cinética en el centro es la misma, pero la masa es cuatro veces mayor.
+! La fuerza neta y la aceleración son máximas donde la rapidez es cero, y son cero donde la rapidez es máxima.

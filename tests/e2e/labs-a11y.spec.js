@@ -15,7 +15,7 @@ var base = require("@playwright/test");
 var AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 var ROOT = path.resolve(__dirname, "../..");
-var EXTRA = ["gas-lab", "virtual-lab-graphing", "circuit-builder"];
+var EXTRA = ["gas-lab", "virtual-lab-graphing", "uncertainty-calculator", "circuit-builder"];
 var LABS = fs.readdirSync(ROOT).filter(function (d) {
   return fs.existsSync(path.join(ROOT, d, "index.html")) && (fs.existsSync(path.join(ROOT, d, "lab.js")) || EXTRA.indexOf(d) >= 0);
 }).sort();
@@ -199,5 +199,30 @@ LABS.forEach(function (slug) {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     expect(await button.evaluate(function (e) { return e === document.activeElement; }), "focus returns to the button").toBe(true);
+  });
+
+  ["en", "es"].forEach(function (lang) {
+    test(slug + " (" + lang + "): text in every window has enough contrast", async function ({page}) {
+      await open(page, slug, lang);
+      await page.evaluate(AXE);
+      // The page scans above skip closed windows, so open each one in turn. Text in exactly the background color
+      // comes back as incomplete (equalRatio), not as a violation, so it counts too.
+      var problems = await page.evaluate(async function () {
+        var out = [];
+        for (var d of Array.from(document.querySelectorAll("dialog"))) {
+          if (!d.open) d.showModal();
+          var r = await window.axe.run(d, {runOnly: {type: "rule", values: ["color-contrast"]}});
+          r.violations.concat(r.incomplete).forEach(function (v) {
+            v.nodes.forEach(function (n) {
+              var data = (n.any[0] || {}).data || {};
+              if (r.violations.indexOf(v) >= 0 || data.messageKey === "equalRatio") out.push(d.id + ": " + n.target.join(" ") + " " + data.contrastRatio);
+            });
+          });
+          d.close();
+        }
+        return out;
+      });
+      expect(problems).toEqual([]);
+    });
   });
 });

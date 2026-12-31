@@ -191,6 +191,10 @@ module.exports = {
     en: "Explore the flame colors of eight metal salts and a mystery sample in the ZornScience virtual flame test lab, then identify the unknown metal.",
     es: "Explora los colores de llama de ocho sales metálicas y una muestra desconocida en el laboratorio virtual de prueba de la llama e identifica el metal."
   },
+  "free-response-coach": {
+    en: "Practice free-response questions in chemistry, biology and physics: write an answer, score it one point at a time with sample answers, then fix it.",
+    es: "Practica preguntas de respuesta libre de química, biología y física: escribe una respuesta, califícala punto por punto y corrige lo que le falta."
+  },
   "free-energy-lab": {
     en: "Predict entropy changes, explore Gibbs free energy and temperature, link ΔG° with K, and compare kinetic control, dissolving and coupled reactions.",
     es: "Predice cambios de entropía, explora la energía libre de Gibbs y la temperatura, relaciona ΔG° con K y compara el control cinético y las reacciones acopladas."
@@ -214,6 +218,10 @@ module.exports = {
   "circular-gravity-lab": {
     en: "Whirl a puck on an air table, send a cart around a loop and time a satellite to test centripetal force and gravity in this Physics virtual lab.",
     es: "Haz girar un disco en una mesa de aire, manda un carrito por un rizo y mide la órbita de un satélite para probar la fuerza centrípeta y la gravitación."
+  },
+  "mission-planner": {
+    en: "Plan a space mission: choose when and how hard to burn, launch from Earth orbit, and try to reach the Moon or Mars with real gravity and real dates.",
+    es: "Planea una misión espacial: elige cuándo y con qué fuerza encender el motor e intenta llegar a la Luna o a Marte con gravedad y fechas reales."
   },
   "hardy-weinberg-lab": {
     en: "Count flowers to find allele frequencies, watch a garden reach Hardy-Weinberg equilibrium and test fields with chi-square in this Biology virtual lab.",
@@ -371,6 +379,10 @@ module.exports = {
     en: "Make a study plan for your science test. Pick units, a date and your free time, and get daily steps with lessons, videos and practice. No account.",
     es: "Haz un plan de estudio para tu examen de ciencias. Elige unidades, fecha y tiempo libre y recibe pasos diarios con lecciones, videos y práctica."
   },
+  "lab-report-builder": {
+    en: "Write a lab report from your own data, one step at a time: claim, evidence and reasoning, sentence frames, and a copy for Google Docs. No account.",
+    es: "Escribe un reporte de laboratorio con tus propios datos, paso a paso: afirmación, evidencia y razonamiento, con marcos de oración. Sin cuenta."
+  },
   "recall-check": {
     en: "A two minute Recall Check for the end of a lesson: write what you remember, compare it with the Big Ideas and fix what you missed. Nothing is saved.",
     es: "Un repaso de dos minutos al final de la lección: escribe lo que recuerdas, compáralo con las ideas clave y corrige lo que se te olvidó. Nada se guarda."
@@ -491,6 +503,10 @@ module.exports = {
     en: "React copper(II) chloride with aluminum or iron, find the limiting reactant and theoretical yield, then dry the copper to constant mass for the percent yield.",
     es: "Haz reaccionar cloruro de cobre(II) con aluminio o hierro, encuentra el reactivo limitante y el rendimiento teórico, y seca el cobre hasta masa constante."
   },
+  "photo-measurer": {
+    en: "Measure a photo of your lab work: tap a chromatography strip for Rf values, or compare colors to estimate a concentration. Photos stay on your device.",
+    es: "Mide una foto de tu laboratorio: toca una tira de cromatografía para obtener valores de Rf o compara colores para estimar una concentración."
+  },
   "titration-lab": {
     en: "Titrate strong and weak acids and bases with a virtual burette and indicators, then connect the pH curve to the equivalence point and pKa.",
     es: "Titula ácidos y bases fuertes y débiles con una bureta virtual e indicadores, y relaciona la curva de pH con el punto de equivalencia y el pKa."
@@ -498,6 +514,10 @@ module.exports = {
   "trials-error-bars": {
     en: "Turn repeated trials into a mean, standard deviation, standard error and error bars, then straighten a curve to read its slope with units.",
     es: "Convierte ensayos repetidos en media, desviación estándar, error estándar y barras de error, y endereza una curva para leer su pendiente con unidades."
+  },
+  "uncertainty-calculator": {
+    en: "Find the uncertainty of your lab answer step by step. Enter readings with their ±, see which one matters most, and round it for your lab report.",
+    es: "Encuentra la incertidumbre de tu respuesta paso a paso. Escribe tus lecturas con su ±, mira cuál importa más y redondea para tu reporte."
   },
   "video-analysis-lab": {
     en: "Mark a ball frame by frame in a falling-ball or rolling-ball video, set the scale with a ruler, and fit the graphs to measure g and velocity.",

@@ -1,0 +1,11 @@
+# Lab Report Builder checks
+
+Version: 1.0.0
+
+- `node --test tests/unit/lab-report-builder.test.js` (16 tests): which parts each kind of report has; a finished report has nothing missing and an empty one says so once; every check (blanks, units, numbers that are not in the table, opinions, human error, first person) in English and Spanish, with good writing left alone; every strong example passes its own check; pasted tables from a spreadsheet or a CSV file; cleaning a report read back from storage or a file; the states of the bridge; subscripts and superscripts; the copied HTML and plain text with everything a student typed escaped; the Word file, unzipped and read; where the report is kept, the shared computer choice, the 30 days, blocked and full storage; no network, address or cookie use, and storage in `keep.js` only; every string has Mexican Spanish with the same placeholders and none is unused; no frame holds science.
+- `npx playwright test tests/e2e/lab-report-builder.spec.js`: first load; frames, blanks and fading help; symbols; a blank page to a finished report; Check; numbers from the table; the table and pictures; Copy for Google Docs (the clipboard is read back) and the .docx download; print; reload, shared computer and Erase; a saved file on another computer; Change parts; keyboard; privacy; Spanish on every part with no English left, and switching in place; 320 and 390 px with 44 px targets; forced colors; axe-core on each kind of screen.
+- Shared checks that cover it: `tests/unit/static.test.js` (house rules, with one exception for storage in `keep.js` and one for the Word file's XML names in `doc.js`), `tests/unit/home.test.js`, `tests/unit/locales.test.js`, `tests/unit/offline.test.js`, `tests/e2e/about.spec.js`, `tests/e2e/seo.spec.js`, `tests/e2e/activity-headers.spec.js`.
+
+Checked by hand before release: the .docx converted by Google Drive into a Google Doc keeps the title, headings, table with a header row, picture with its description, and real subscripts and superscripts. The same file opens in LibreOffice. Copy for Google Docs, pasted into a real Google Doc in Chrome on Windows, kept the headings, a full-width table and the picture.
+
+Not automated: real screen readers, Safari and Firefox, phones and school Chromebooks, and turning a file in through Google Classroom.

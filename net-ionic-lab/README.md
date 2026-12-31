@@ -8,7 +8,9 @@ Solutions use the concentrations specified in the source lab: 1 M sodium chlorid
 
 Validation: JavaScript syntax check; Chromium interaction checks for all ten mixtures, resets, five settling states, dialogs and mobile overflow. Existing shared code is unchanged.
 
-Version: 1.2.5
+Version: 1.2.6
+
+Version 1.2.6 makes the Instructions and Share windows readable: their text was light on white and is dark on white again. Look only; the model and questions are unchanged.
 
 In forced colors the beaker outline, graduations and labels use system colors. The original observation names the result only after mixing. Check the 20 mL mark against the surface as the solid settles.
 

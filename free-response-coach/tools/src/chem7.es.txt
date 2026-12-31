@@ -1,0 +1,34 @@
+# El gas café
+En un matraz rígido y sellado, el gas incoloro N_{2}O_{4} está en equilibrio con el gas café NO_{2}:
+N_{2}O_{4}(*g*) ⇌ 2NO_{2}(*g*)     Δ*H*° = +57 kJ/mol_{rxn}
+A cierta temperatura, las presiones parciales en el equilibrio son 0.40 atm de N_{2}O_{4} y 0.60 atm de NO_{2}.
+@fig c7-flask | Un matraz redondo y sellado, lleno de un gas café claro.
+--- A
+<b>Escribe</b> la expresión de *K*_{p} y calcula su valor.
++1 calc | *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90
+~y *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90
+~n *K*_{p} = *P*_{NO₂}/*P*_{N₂O₄} = 0.60/0.40 = 1.5
+~w El coeficiente 2 se vuelve un exponente. Eleva al cuadrado la presión de NO_{2}.
+= *K*_{p} = (*P*_{NO₂})^{2}/*P*_{N₂O₄} = (0.60)^{2}/0.40 = 0.90
+--- B
+El matraz se pone en agua caliente. <b>Predice</b> si el color café se vuelve más oscuro o más claro. <b>Justifica</b> tu predicción.
++1 why | "Más oscuro", porque la reacción directa es endotérmica, así que una temperatura mayor favorece el producto, NO_{2}
+~y Más oscuro. La reacción directa es endotérmica, así que al calentar el equilibrio se desplaza hacia los productos y se forma más NO_{2} café.
+~n Más oscuro, porque el equilibrio se desplaza a la derecha.
+~w ¿Por qué a la derecha? Usa Δ*H*: es positivo, así que la reacción directa absorbe calor.
+= Más oscuro. Δ*H*° es positivo, así que la reacción directa es endotérmica. A mayor temperatura el equilibrio se desplaza hacia los productos, y hay más NO_{2} café.
+--- C
+A la temperatura original, un segundo matraz empieza con 0.50 atm de N_{2}O_{4} y 0.50 atm de NO_{2}. <b>Determina</b> en qué dirección avanza la reacción para llegar al equilibrio. <b>Justifica</b> tu respuesta con un cálculo.
++1 calc | *Q* = (0.50)^{2}/0.50 = 0.50, que es menor que *K*_{p}, así que la reacción avanza hacia los productos
+~y *Q* = (0.50)^{2}/0.50 = 0.50. *Q* es menor que *K*_{p} (0.90), así que la reacción avanza hacia los productos.
+~n Las dos presiones son iguales, así que la reacción ya está en equilibrio.
+~w Equilibrio no quiere decir cantidades iguales. Calcula *Q* y compárala con *K*_{p}.
+= *Q* = (0.50)^{2}/0.50 = 0.50. *Q* < *K*_{p}, así que la reacción avanza hacia los productos hasta que *Q* = 0.90.
+--- D
+Se agrega gas argón al primer matraz a temperatura constante. Un estudiante dice: "La presión total sube, así que el equilibrio se desplaza hacia el lado con menos moles de gas". ¿Tiene razón? <b>Justifica</b> tu respuesta.
++1 why | "No tiene razón", porque las presiones parciales de NO_{2} y N_{2}O_{4} no cambian, así que *Q* sigue siendo igual a *K*_{p}
+~y No tiene razón. El matraz es rígido, así que las presiones parciales de NO_{2} y N_{2}O_{4} no cambian. *Q* sigue siendo igual a *K*_{p}, así que no hay desplazamiento.
+~n No tiene razón, porque el argón es un gas noble y no reacciona.
+~w Es cierto, pero no termina el argumento. Di que las presiones parciales de NO_{2} y N_{2}O_{4} no cambian.
+= El estudiante no tiene razón. El volumen del matraz es constante, así que agregar argón no cambia las presiones parciales de NO_{2} y N_{2}O_{4}. *Q* sigue siendo igual a *K*_{p} y el equilibrio no se desplaza.
+! Compara *Q* con *K* antes de predecir una dirección. Las cantidades no tienen que ser iguales en el equilibrio.

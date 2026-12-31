@@ -5102,6 +5102,22 @@ Source check (December 8, 2026): Apple Soporte (Latin American Spanish) on frame
 | yellow ruler (the on-screen calibration ruler) | regla amarilla | Plain wording; matches regla de un metro (Pendulum Lab) | |
 | Copy data; Download CSV | Copiar datos; Descargar CSV | Matches Copiar mis datos in the other labs | |
 
+## Photo Measurer (photo-measurer 1.0.0)
+
+Mexican Spanish, tú. All strings are in photo-measurer/data.js; the header and Share strings match the other labs word for word. Existing Style Kit terms used as listed: línea de partida, frente del disolvente, mancha, tira, colorante vegetal, blanco, solución conocida, muestra desconocida, curva de calibración, absorbancia, espectrofotómetro, longitud de onda, cruz (crosshair). "Rf", the unit symbols and the strip names stay as they are.
+
+| English | Mexican Spanish | Notes | Review |
+| --- | --- | --- | --- |
+| Photo Measurer (title) | Medidor de fotos | Noun-phrase title, plain wording | limited check |
+| color strength | intensidad del color | Plain wording; kept apart from absorbancia on purpose, because it is not an absorbance reading | limited check |
+| marker (pen) | plumón | Everyday Mexican word; rotulador is Spain, and marcador is already used for a marker on a scale | limited check |
+| glare / reflection | reflejo | Plain wording | |
+| photo check | revisión de la foto | Plain wording | |
+| uneven light / even light | luz dispareja / luz pareja | Everyday Mexican words | limited check |
+| crooked photo / photo taken at a slant | foto chueca / foto tomada con inclinación | chueca is everyday Mexican Spanish | limited check |
+| zoom in / zoom out | acercar / alejar | Matches the other labs | |
+| screenshot | captura de pantalla | Standard device wording | |
+
 ## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
@@ -5240,6 +5256,52 @@ English | Mexican Spanish | Source
 sin θ (model equations) | sen θ | Style Kit; inclined-plane
 covalent radius / metallic radius | radio covalente / radio metálico | radio covalente is already used in this file; radio metálico is the standard pair in general chemistry
 
+## Mission Planner (mission-planner 1.0.0)
+
+Mexican Spanish, tú. All strings are in mission-planner/data.js. The live lessons Tercera ley de Newton, Campos gravitacionales y órbitas, Gravitación universal and 6.6 Movimiento de satélites en órbita were read and their words come first: jalar and jalón for the pull of gravity, trayectoria, órbita, momento angular, energía total, cantidad de movimiento. Rapidez is speed and velocidad is the vector.
+
+| English | Mexican Spanish | Source |
+| --- | --- | --- |
+| Mission Planner | Planificador de misiones | Plain wording |
+| burn (one firing of the engine) | encendido | Common in Spanish space news (encendido del motor) |
+| How hard to burn | Fuerza del encendido | Plain wording |
+| to brake | frenar | Plain wording |
+| launch window | ventana de lanzamiento | Standard term |
+| patch (mission patch) | insignia | Common for mission patches (insignia de la misión) |
+| flight log | bitácora de vuelo | Bitácora is the usual word in Mexico |
+| planned path | trayectoria planeada | trayectoria from the lessons |
+| Mars's path (its orbit as a line on the map) | el camino de Marte | Plain wording, so it is not confused with the ship's trayectoria |
+| supplies | provisiones | Plain wording |
+
+## Free-Response Coach (free-response-coach 1.0.0)
+
+New activity. The title follows the "Práctica de" pattern of the Style Kit. AP Chemistry, AP Biology and AP Physics 1 names and unit names are the ones on the live Spanish pages.
+
+English | Mexican Spanish
+--- | ---
+Free-Response Coach | Práctica de respuesta libre
+free-response question | pregunta de respuesta libre
+rubric | guía de calificación
+score (verb) | calificar
+earns the point / does not earn the point | gana el punto / no gana el punto
+You be the scorer | Ahora calificas tú
+sample answer | ejemplo de respuesta
+Why it misses: | Por qué no lo gana:
+Not yet | Todavía no
+My fix | Mi corrección
+timer | cronómetro
+sketch / draw and label | bosqueja / dibuja y rotula
+a value consistent with part A | un valor congruente con la parte A
+contractions per minute (rate of a repeated event) | frecuencia de contracción
+dashed line | línea discontinua
+turns around (motion) | cambia de sentido
+food web | red trófica
+overall equation | ecuación global
+buffer | solución amortiguadora
+driving force (cell) | fuerza impulsora
+
+Uncertain: "red trófica" follows the Style Kit; the published AP Biology Unit 8 free-response files say "red alimenticia".
+
 ## Trials and Error Bars (trials-error-bars 1.0.0)
 
 Reused from the Statistics and Graphs lessons and the Style Kit: ensayo, media, rango, desviación estándar, error estándar (EE), barras de error, se traslapan, contra (vs.), pendiente, ordenada al origen, línea de mejor ajuste, tabla, reporte de laboratorio.
@@ -5272,3 +5334,38 @@ Day off | Día libre
 Strong (three good visits) | Dominado
 Feeling behind? | ¿Sientes que vas atrasado?
 final exam | examen final
+
+## Uncertainty Calculator (uncertainty-calculator 1.0.0)
+
+Words follow the Style Kit glossary (probeta graduada, bureta, vaso de precipitados, rapidez, rendimiento porcentual, error porcentual). The rest:
+
+English | Mexican Spanish | Source
+--- | --- | ---
+uncertainty | incertidumbre | live ZornScience pages; UNAM, Guía de Laboratorio de Física
+could be off by ± / Find my ± | puede variar ± / Buscar mi ± | plain wording
+reading (of a tool) | lectura | UNAM, Guía de Laboratorio de Física
+half of the smallest mark | la mitad de la marca más pequeña | plain wording for la mitad de la mínima división (UNAM)
+add them / square rule | sumarlos / regla de los cuadrados | plain wording
+accepted value | valor aceptado | Style Kit
+zeroed balance | balanza tarada | from tarar (Style Kit)
+volumetric flask | matraz aforado | Style Kit
+caliper | vernier | UNAM, Guía de Laboratorio de Física
+tape measure | cinta métrica | Style Kit
+stopwatch / photogate | cronómetro / fotocompuerta | Style Kit
+lab report | reporte de laboratorio | other activities on this site
+
+## Lab Report Builder (lab-report-builder 1.0.0)
+
+Style Kit terms are reused: reporte de laboratorio, marco de oración, tabla de datos, ensayo, error porcentual, gráfica. The section names match the Spanish lab handouts. Terms marked plain wording have had a limited check.
+
+English | Mexican Spanish | Source
+--- | --- | ---
+Lab Report Builder (title) | Arma tu reporte de laboratorio | plain wording
+Question / Background / Prediction / Procedure | Pregunta / Antecedentes / Predicción / Procedimiento | Spanish lab handouts
+Data / Calculations / Claim / Evidence / Reasoning | Datos / Cálculos / Afirmación / Evidencia / Razonamiento | Style Kit; Spanish lab handouts
+Sources of error / Works cited | Fuentes de error / Referencias | Spanish lab handouts; plain wording
+connecting words | conectores | plain wording (used in Mexican Spanish classes)
+Starters / Example / Check | Para empezar / Ejemplo / Revisar | plain wording
+subscript / superscript | subíndice / superíndice | standard pair
+Google Docs / Google Sheets | Documentos de Google / Hojas de cálculo de Google | Google's own Spanish names
+Shared computer | Computadora compartida | plain wording

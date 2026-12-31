@@ -514,6 +514,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/flame-test-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/free-response-coach/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-response-coach/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-response-coach/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/free-response-coach/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/free-response-coach/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-response-coach/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-response-coach/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/free-response-coach/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/free-energy-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/free-energy-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/free-energy-lab/?lang=es"/>
@@ -584,6 +596,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/circular-gravity-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/circular-gravity-lab/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/circular-gravity-lab/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/mission-planner/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mission-planner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mission-planner/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mission-planner/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/mission-planner/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/mission-planner/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/mission-planner/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/mission-planner/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/hardy-weinberg-lab/</loc>
@@ -1054,6 +1078,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/test-study-planner/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/lab-report-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/lab-report-builder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/lab-report-builder/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/lab-report-builder/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/lab-report-builder/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/lab-report-builder/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/lab-report-builder/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/lab-report-builder/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/recall-check/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/recall-check/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/recall-check/?lang=es"/>
@@ -1414,6 +1450,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/stoichiometry-yield-lab/"/>
   </url>
   <url>
+    <loc>https://activities.zornscience.org/photo-measurer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/photo-measurer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/photo-measurer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/photo-measurer/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/photo-measurer/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/photo-measurer/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/photo-measurer/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/photo-measurer/"/>
+  </url>
+  <url>
     <loc>https://activities.zornscience.org/titration-lab/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/titration-lab/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/titration-lab/?lang=es"/>
@@ -1436,6 +1484,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/trials-error-bars/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/trials-error-bars/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/trials-error-bars/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/uncertainty-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/uncertainty-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/uncertainty-calculator/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/uncertainty-calculator/"/>
+  </url>
+  <url>
+    <loc>https://activities.zornscience.org/uncertainty-calculator/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://activities.zornscience.org/uncertainty-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://activities.zornscience.org/uncertainty-calculator/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://activities.zornscience.org/uncertainty-calculator/"/>
   </url>
   <url>
     <loc>https://activities.zornscience.org/video-analysis-lab/</loc>

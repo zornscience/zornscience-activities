@@ -1,0 +1,50 @@
+# Satellite on an oval path
+A satellite moves around a planet of mass *M* in an elliptical orbit. At point P the satellite is closest to the planet, at a distance *r*_{P} from the planet's center. At point Q it is farthest away, at a distance *r*_{Q}. Its speeds at these points are *v*_{P} and *v*_{Q}. No other objects affect the satellite.
+@fig p6-orbit | An elliptical orbit around a planet. Point P is the closest point, on the left, at distance r P from the planet's center. Point Q is the farthest point, on the right, at distance r Q.
+--- A
+Is *v*_{Q} <b>greater than</b>, <b>less than</b>, or <b>equal to</b> *v*_{P}? Without using or manipulating equations, <b>justify</b> your answer in terms of energy.
++1 why | Choosing "less than" with an attempt at a relevant justification
+~y Less than. The satellite has less kinetic energy when it is far away.
+~n Less than.
+~w A choice with no reason does not earn the point. Add at least one relevant reason about energy.
++1 know | Saying that the total mechanical energy of the satellite-planet system is constant
+~y The total mechanical energy of the satellite and the planet together stays the same.
+~n The satellite has energy at both points.
+~w Say what happens to the total: the mechanical energy of the satellite-planet system is constant.
++1 why | Reasoning that the gravitational potential energy increases as the satellite moves away, so its kinetic energy and speed decrease
+~y As it moves away, the gravitational potential energy goes up, so the kinetic energy has to go down. It is slower at Q.
+~n It is slower at Q, because gravity is weaker there.
+~w A weaker force does not mean a lower speed. Use energy: potential energy goes up, so kinetic energy goes down.
+= Less than. No external force does work on the satellite-planet system, so its total mechanical energy stays the same.
+= As the satellite moves from P to Q, it gets farther from the planet, and the gravitational potential energy of the system increases. The kinetic energy must decrease by the same amount, so the satellite is slower at Q.
+--- B
+<b>Derive</b> an expression for *v*_{P} in terms of *M*, *r*_{P}, *r*_{Q}, and physical constants.
++1 know | Using conservation of angular momentum: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}
+~y Angular momentum is conserved: *mv*_{P}*r*_{P} = *mv*_{Q}*r*_{Q}
+~n Momentum is conserved: *mv*_{P} = *mv*_{Q}
+~w Linear momentum changes, because gravity pulls on the satellite. Angular momentum about the planet is constant, so include *r*.
++1 know | Using conservation of energy: ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}
+~y ½*mv*_{P}^{2} − *GMm*/*r*_{P} = ½*mv*_{Q}^{2} − *GMm*/*r*_{Q}
+~n ½*mv*_{P}^{2} + *mgr*_{P} = ½*mv*_{Q}^{2} + *mgr*_{Q}
+~w *mgh* works only near the surface, where *g* is constant. For an orbit use −*GMm*/*r*.
++1 calc | A correct final expression: *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
+~y *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
+~n *v*_{P} = √(*GM*/*r*_{P})
+~w That is the speed for a circular orbit. This orbit is an ellipse, so the answer must include *r*_{Q}.
+= *v*_{Q} = *v*_{P}*r*_{P}/*r*_{Q}. Substitute into the energy equation:
+= ½*v*_{P}^{2}(1 − *r*_{P}^{2}/*r*_{Q}^{2}) = *GM*(1/*r*_{P} − 1/*r*_{Q})
+= ½*v*_{P}^{2}(*r*_{Q} − *r*_{P})(*r*_{Q} + *r*_{P})/*r*_{Q}^{2} = *GM*(*r*_{Q} − *r*_{P})/(*r*_{P}*r*_{Q})
+= *v*_{P} = √{2*GMr*_{Q}/[*r*_{P}(*r*_{P} + *r*_{Q})]}
+--- C
+In one orbit, *r*_{Q} = 3*r*_{P}. Use a relationship from part B to <b>find</b> *v*_{Q} in terms of *v*_{P}, and <b>explain</b> how the result supports your answer to part A.
++1 calc | *v*_{Q} = *v*_{P}/3 from conservation of angular momentum
+~y *v*_{Q} = *v*_{P}*r*_{P}/(3*r*_{P}) = *v*_{P}/3
+~n *v*_{Q} = 3*v*_{P}, because *r*_{Q} = 3*r*_{P}
+~w The product *vr* stays constant. When *r* is 3 times as large, *v* is one third as large.
++1 why | Stating that this agrees with part A, because the satellite is slower (one third the speed and one ninth the kinetic energy) at the farthest point
+~y At Q the speed is only one third as large, so the satellite is slower at the farthest point. That is what I said in part A.
+~n The math supports my answer to part A.
+~w Say how. The result, *v*_{P}/3, shows that the satellite is slower at Q.
+= *v*_{Q} = *v*_{P}*r*_{P}/*r*_{Q} = *v*_{P}/3.
+= The speed at Q is one third of the speed at P, and the kinetic energy is one ninth as large. That agrees with part A.
+! The equation *v* = √(*GM*/*r*) works only for circular orbits. It does not give the speed at P or Q.
