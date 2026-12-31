@@ -190,11 +190,11 @@
   var viewEl = $("view"), photo = $("photo"), marks = $("marks"), handlesEl = $("handles"), loupe = $("loupe");
   var phone = matchMedia("(max-width:700px)");
   function layout() {
-    // The stage takes the photo's shape, up to about two thirds of the window's height, so the marks and the result fit.
+    // The stage takes the photo's shape, but no taller than leaves room for the tools under it on the first screen.
     var w = viewEl.clientWidth;
     if (!w || !D) return;
     var shape = D.ready ? D.height / D.width : 0.75;
-    var most = Math.max(260, Math.min(window.innerHeight * (phone.matches ? 0.56 : 0.66), 640));
+    var most = phone.matches ? Math.max(260, Math.min(window.innerHeight * 0.56, 640)) : Math.max(340, Math.min(window.innerHeight - 360, 640));
     var h = Math.round(Math.max(phone.matches ? 250 : 300, Math.min(most, w * shape)));
     viewEl.style.setProperty("height", h + "px");
     box = {w: w, h: viewEl.clientHeight};
