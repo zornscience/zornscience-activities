@@ -149,6 +149,9 @@ test("the table grows, moves down with Enter, keeps full rows from being removed
   await expect(page.getByLabel("Row 5, column 1")).toBeFocused();
   await page.getByRole("button", {name: "Remove the last row"}).click();
   await expect(page.getByRole("button", {name: "Remove the last row"})).toBeDisabled();
+  // A row that has just been filled cannot be removed, and one that has just been cleared can.
+  await page.getByLabel("Row 4, column 1").fill(""); await expect(page.getByRole("button", {name: "Remove the last row"})).toBeEnabled();
+  await page.getByLabel("Row 4, column 1").fill("9"); await expect(page.getByRole("button", {name: "Remove the last row"})).toBeDisabled();
   await page.getByRole("button", {name: "Add a column"}).click();
   await expect(page.getByLabel("Heading of column 4")).toBeFocused();
   await page.locator("#zsa-lrb-file").setInputFiles({name: "photo.png", mimeType: "image/png", buffer: Buffer.from(PNG, "base64")});
@@ -210,7 +213,7 @@ test("a reload keeps the report, a shared computer keeps it in the tab only, and
   await page.getByRole("button", {name: "Keep going"}).click();
   await page.getByRole("button", {name: "My work"}).click();
   await page.getByLabel("Shared computer? Erase my report when I close this tab.").check();
-  await expect(page.locator("#zsa-lrb-saved")).toHaveText("Saved only in this tab. Closing the tab erases it.");
+  await expect(page.locator("#zsa-lrb-saved")).toHaveText("Saved only in this tab. Press Erase when you finish.");
   await audit(page, "my work");
   expect(await page.evaluate((k) => [localStorage.getItem(k) === null, sessionStorage.getItem(k) === null], KEY)).toEqual([true, false]);
   // The next student's tab is blank.
@@ -224,6 +227,25 @@ test("a reload keeps the report, a shared computer keeps it in the tab only, and
   await expect(page.getByLabel("Your question")).toHaveValue("");
   await page.waitForTimeout(500);
   expect(await page.evaluate((k) => [localStorage.getItem(k), sessionStorage.getItem(k)], KEY)).toEqual([null, null]);
+});
+
+test("two tabs: a blank tab never erases a report, both tabs show the same report, and a shared tab leaves the other one alone", async ({page, context, problems}) => {
+  void problems;
+  await go(page);
+  var other = await context.newPage(); await go(other);
+  await write(page); await step(page, "Evidence");
+  // The tab that was blank now has the report, and moving around in it loses nothing.
+  await expect(other.getByLabel("Your question")).toHaveValue("How does the length of a pendulum affect its period?");
+  await step(other, "Evidence");
+  await other.getByLabel("Evidence 1", {exact: true}).fill("At 25 cm, the period was 1.01 s."); await step(other, "Reasoning");
+  await expect(page.getByLabel("Evidence 1", {exact: true})).toHaveValue("At 25 cm, the period was 1.01 s.");
+  // A third tab on a shared computer, with its own report, does not touch the kept one.
+  var third = await context.newPage(); await go(third);
+  await third.evaluate((k) => { sessionStorage.setItem(k, JSON.stringify({saved: Date.now(), report: Object.assign(JSON.parse(localStorage.getItem(k)).report, {step: "question"})})); }, KEY);
+  await third.reload(); await expect(third.locator("#zsa-lrb-saved")).toHaveText("Saved only in this tab. Press Erase when you finish.");
+  await step(third, "Claim");
+  expect(await page.evaluate((k) => localStorage.getItem(k) !== null, KEY)).toBe(true);
+  await expect(page.getByLabel("Evidence 1", {exact: true})).toHaveValue("At 25 cm, the period was 1.01 s.");
 });
 
 test("a report saved to a file opens on another computer, and a file that is not one is refused", async ({page, browser, problems}) => {
