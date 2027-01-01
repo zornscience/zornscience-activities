@@ -3894,7 +3894,7 @@ The shared Lab check labels are the Gas lab pilot's. Readout and control names f
 | a factor of √2 | un factor de √2 | Question 4 explanation. |
 | harder to move | cuesta más mover | Question 5 feedback. |
 
-## BTB Carbon Cycle Lab (btb-carbon-cycle-lab 1.0.4)
+## BTB Carbon Cycle Lab (btb-carbon-cycle-lab 1.1.0)
 
 Strings in `btb-carbon-cycle-lab/data.js`.
 
@@ -4641,7 +4641,7 @@ Source check (December 5, 2026): the UNAM CCH Vallejo food-testing practice (Act
 | Sugar test / Starch test / Protein test / Fat test | Prueba de azúcares / Prueba de almidón / Prueba de proteínas / Prueba de grasas | UNAM CCH (prueba de ... for each nutrient) | |
 | More / Same / Less / Fewer (predictions) | Más / Igual / Menos / Menos | Plain wording | |
 
-## Homeostasis Feedback Loop Lab (homeostasis-lab 1.0.1)
+## Homeostasis Feedback Loop Lab (homeostasis-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in homeostasis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: homeostasis, retroalimentación negativa, estímulo, respuesta, glucosa, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Sistemas de órganos, Estímulo y respuesta) and the unit name Células y homeostasis are from the live Spanish pages. The table below is in the Style Kit glossary too.
 
@@ -4668,7 +4668,7 @@ Source check (December 5, 2026): UNAM Facultad de Medicina, Departamento de Fisi
 | sensor on / off | receptor encendido / apagado | Plain wording | |
 | Body dashboard | Panel del cuerpo | Plain wording | limited check |
 
-## Virtual Microscope and Cell Structure Lab (microscope-lab 1.0.2)
+## Virtual Microscope and Cell Structure Lab (microscope-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in microscope-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Unit 6 lesson terms used as listed: célula, núcleo, organelo, pared celular, membrana celular, cloroplasto, mitocondria, aparato de Golgi, lisosoma, retículo endoplasmático rugoso (RE rugoso), vesícula, procariota, eucariota, aumento (the lessons' fórmula de aumento), micrómetro (µm), ATP, lugol, ensayo (trial), número de ensayo (semilla), ejemplo resuelto, predicción, Comprobación del laboratorio. The lesson titles (Teoría celular, Células procariotas y eucariotas, Organelos) are from the live Spanish pages. Spanish numbers have no thousands comma (4500 µm). The table below is in the Style Kit glossary too.
 
@@ -4694,7 +4694,7 @@ Source check (December 5, 2026): Universidad de Puerto Rico Mayagüez, El micros
 | Broken organelle (part title) | Organelo descompuesto | Plain wording; organelo from the lessons | limited check |
 | More / Bigger / Same / Fewer / Smaller / Less (predictions) | Más / Más grande / Igual / Menos / Más pequeña / Menos | Plain wording; pequeña agrees with célula | |
 
-## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.0.2)
+## Energy Pyramid and Trophic Cascade Lab (energy-pyramid-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in energy-pyramid-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 1 and Unit 3 lesson terms used as listed: nivel trófico, pirámide de energía, regla del 10 por ciento, productor, consumidor primario, secundario y terciario, depredadores del tope, cadena alimenticia, respiración celular, cascada trófica, especie clave, nutrias marinas, erizos de mar, kelp, páramos de erizos, estrellas de mar, mejillones, costa rocosa, pasto, saltamontes, ratones, serpientes. The lesson titles (Pirámides de energía, Productores, consumidores y redes tróficas, Depredadores, presas y especies clave) are from the live Spanish pages. Spanish numbers have no thousands comma (10000 kcal), so the lab writes 10000 where the live lesson writes 10,000. Each prediction measure carries its own article ("¿cómo será la energía almacenada?"), so the question agrees with feminine and plural measures. The table below is in the Style Kit glossary too.
 
@@ -4714,7 +4714,7 @@ Source check (December 5, 2026): the live ZornScience Spanish lessons (Pirámide
 | Mussels covered the rocks | Los mejillones cubrieron las rocas | mejillones from the live lesson; National Geographic en Español on Paine | |
 | kilocalories (kcal) | kilocalorías (kcal) | RAE; SI symbol unchanged | |
 
-## Meiosis and Crossing Over Lab (meiosis-lab 1.0.2)
+## Meiosis and Crossing Over Lab (meiosis-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in meiosis-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and live Biology Unit 10 and Unit 7 lesson terms used as listed: meiosis I, meiosis II, mitosis, cromosoma, cromosomas homólogos, diploide, haploide, gameto, cigoto, óvulo, espermatozoide, progenitor, alelo, tétrada, entrecruzamiento, distribución independiente, fecundación, no disyunción, trisomía 21, reducción a la mitad, unidades de ADN. The lesson titles (Meiosis, Trastornos cromosómicos y cariotipos, Mitosis) are from the live Spanish pages. Each Spanish prediction measure carries its own article ("¿cómo será el número de tipos de gametos?"). The table below is in the Style Kit glossary too.
 
@@ -5118,7 +5118,7 @@ Mexican Spanish, tú. All strings are in photo-measurer/data.js; the header and 
 | zoom in / zoom out | acercar / alejar | Matches the other labs | |
 | screenshot | captura de pantalla | Standard device wording | |
 
-## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.0.2)
+## Osmosis at Equilibrium Lab (osmosis-equilibrium-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in osmosis-equilibrium-lab/data.js; the header, Share, run bar, word bank and Copy my data strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Existing terms used as listed: ósmosis, membrana celular, selectivamente permeable, soluto, solución (never disolución), solución hipotónica / isotónica / hipertónica, equilibrio dinámico, transporte pasivo, Afirmación / Evidencia / Razonamiento, banco de palabras, conteo, ensayo, cilindros de papa, sacarosa, Simbología and the key strings of the potato core lab (Círculo azul pequeño: molécula de agua; Cuentas rosas con canales: membrana celular).
 
@@ -5166,7 +5166,7 @@ Source check (December 12, 2026): the live ZornScience lessons 5.2 Introducción
 | New reactions (button) | Reacciones nuevas | Plain wording | limited check |
 | Case 1, Case 2 | Caso 1, Caso 2 | Earlier entry case = caso | |
 
-## Series Plating Lab (series-plating-lab 1.0.4)
+## Series Plating Lab (series-plating-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in series-plating-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) and the header strings match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: electrólisis, celda electrolítica, constante de Faraday, galvanoplastia, corriente, masa molar, semirreacción, ánodo, cátodo. The live Spanish lesson 9.11 Electrólisis y ley de Faraday was read and its words come first: ley de Faraday, carga, moles de electrones, semirreacción, fuente de poder, masa molar, galvanoplastia, se deposita. Words already in this file are reused: en serie, fuente de poder de CD, corrida, eficiencia de corriente.
 

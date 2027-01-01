@@ -1,6 +1,8 @@
 # BTB Carbon Cycle Lab
 
-Version: 1.0.4
+Version: 1.1.0
+
+Version 1.1.0: the lab opens on a large flask of BTB with a straw and a rack of three big test tubes, with a lamp over each tube in the light and foil around the one in the dark. From 601 px the bench stays beside the steps. On phones it sits right above the breath button in step 1, and at the top of the screen while the 24 hours pass in step 4. The numbers, questions, data and words did not change.
 
 On phones the first step puts the flask with the breath buttons, count and color note. The navigation bar scrolls with that step. Later steps use the original bench.
 

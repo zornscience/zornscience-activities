@@ -42,21 +42,86 @@ body:has(.zsa-vm) {background:#eef2f5;}
 .zsa-vm-trackitem {min-width:0;}
 .zsa-vm-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--vm-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-vm-trackdone .zsa-vm-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:860px) { .zsa-vm-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-vm-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-vm-tracknum {flex-basis:24px; height:24px;} }
+@media (max-width:860px) and (min-width:601px) { .zsa-vm-trackstep {font-size:14px; padding:6px 7px; gap:6px;} .zsa-vm-tracknum {flex-basis:24px; height:24px;} }
+.zsa-vm .zsa-vm-trackstep {height:100%; font-size:15px; line-height:1.25;}
+@media (max-width:860px) { .zsa-vm .zsa-vm-trackstep {font-size:14px;} }
+/* On phones the parts take one row: the current part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-vm-track {display:flex; gap:5px;}
+  .zsa-vm-track > li {flex:0 0 45px;}
+  .zsa-vm-track > li:has([aria-current="step"]) {flex:1 1 0; min-width:0;}
+  .zsa-vm-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:14px; overflow-wrap:anywhere;}
+  .zsa-vm-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
+  .zsa-vm-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  .zsa-vm-trackstep[aria-current="step"] > .zsa-vm-tracknum {display:none;}
+}
+/* The smallest phones have no room for the name, which is also the title right below. */
+@media (max-width:359px) {
+  .zsa-vm-track > li, .zsa-vm-track > li:has([aria-current="step"]) {flex:1 1 0;}
+  .zsa-vm-trackstep[aria-current="step"] {justify-content:center;}
+  .zsa-vm-trackstep[aria-current="step"] > .zsa-vm-tracknum {display:inline-flex;}
+  .zsa-vm-trackstep > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-vm-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-vm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+/* Layout. Phones: one column, and the script moves the drawing into the task card. From 601 px the drawing is on the
+   left and stays on the screen beside the task. From 980 px the data tables sit under the drawing. */
+.zsa-vm-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
+.zsa-vm-bench {display:contents;}
+.zsa-vm-bench > .zsa-vm-scenebox {position:sticky; top:8px;}
+@media (min-width:601px) {
+  .zsa-vm-layout {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
+  .zsa-vm-bench > .zsa-vm-scenebox {grid-column:1; grid-row:1;}
+  .zsa-vm-taskcard {grid-column:2; grid-row:1;}
+  .zsa-vm-bench > .zsa-vm-tablewrap {grid-column:1 / -1;}
+}
+@media (min-width:980px) {
+  .zsa-vm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto 1fr;}
+  .zsa-vm-bench > .zsa-vm-scenebox {position:static;}
+  .zsa-vm-taskcard {grid-row:1 / 3;}
+  .zsa-vm-bench > .zsa-vm-tablewrap {grid-column:1; grid-row:2;}
+}
 
-/* The bench */
-.zsa-vm-bench {min-width:0; background:var(--vm-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--vm-ink);}
-.zsa-vm .zsa-vm-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-vm-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--vm-line); border-radius:14px; padding:8px;}
-.zsa-vm-scene {display:block; width:100%; height:auto; border-radius:10px;}
+/* The bench: a title bar, the drawing and its readout */
+.zsa-vm-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-vm .zsa-vm-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
+.zsa-vm-benchtitle span {font-weight:700; color:white;}
+.zsa-vm-scene {display:block; width:100%; height:auto; max-height:56vh; background:#1b334a;}
+.zsa-vm-svglabel {font-size:26px; font-weight:700; fill:white;}
+.zsa-vm-scene .zsa-vm-svglabel--dark {font-size:21px; fill:#3b1605;}
+.zsa-vm-svgdark {font-size:25px; font-weight:700; fill:#0f2540;}
+.zsa-vm-svgstop {font-size:19px; font-weight:750; fill:#a11717;}
+/* The worked example turns sharp, and the protein packets leave the cell, once. */
+.zsa-vm-view--fresh {animation:zsa-vm-sharpen 1.3s ease-out;}
+.zsa-vm-packets {animation:zsa-vm-leave 1.3s ease-out;}
+@keyframes zsa-vm-sharpen {from {filter:blur(7px);} to {filter:blur(0);}}
+@keyframes zsa-vm-leave {from {transform:translateX(-110px); opacity:.2;} to {transform:none; opacity:1;}}
+@media (prefers-reduced-motion:reduce) { .zsa-vm .zsa-vm-view--fresh, .zsa-vm .zsa-vm-packets {animation:none;} }
+@media (forced-colors:active) {
+  .zsa-vm-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-vm-scene :where(path,rect,ellipse):where(:not(.zsa-vm-view *, pattern *)) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-vm-scene [fill="none"] {fill:none;}
+  .zsa-vm-scene [fill="url(#zsa-vm-glass)"] {fill:none;}
+  .zsa-vm-scene .zsa-vm-liquid {fill:GrayText; stroke:none;}
+  .zsa-vm-scene .zsa-vm-solid {fill:CanvasText;}
+  /* What the lens shows keeps its colors, like a photo. */
+  .zsa-vm-scene circle:where(:not(.zsa-vm-view *)) {stroke:CanvasText;}
+  .zsa-vm-scene .zsa-vm-svgdark {fill:#0f2540;}
+  .zsa-vm-scene .zsa-vm-detail {display:none;}
+  .zsa-vm-scene text {fill:CanvasText;}
+}
+.zsa-vm-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; color:#96fdd7; padding:8px 15px 10px; font-variant-numeric:tabular-nums;}
+.zsa-vm .zsa-vm-meterlabel {margin:0; font-size:14px; line-height:1.35; color:#c2d5e6; flex:1 1 100%;}
+.zsa-vm .zsa-vm-display {margin:0; font-size:28px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#96fdd7;}
+.zsa-vm .zsa-vm-meternote {margin:0; line-height:1.3; color:#c2d5e6;}
+
+.zsa-vm .zsa-vm-display {font-family:inherit; font-size:24px;}
+.zsa-vm-meternote {display:flex; flex-wrap:wrap; gap:0 16px; flex:1 1 100%; font-size:15px;}
+.zsa-vm .zsa-vm-chip {margin:0; padding:1px 10px; border:2px solid #f7b955; border-radius:999px; color:#f7b955; font-size:15px; font-weight:700;}
+.zsa-vm .zsa-vm-chip--good {border-color:#96fdd7; color:#96fdd7;}
 
 /* Tables */
-.zsa-vm-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--vm-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-vm-tablewrap {overflow-x:auto; margin:0; max-width:100%; background:white; border:1px solid var(--vm-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-vm-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
 .zsa-vm-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--vm-ink);}
 .zsa-vm-table th, .zsa-vm-table td {padding:6px 8px; border-top:1px solid var(--vm-line); text-align:left; vertical-align:middle;}
@@ -66,7 +131,7 @@ body:has(.zsa-vm) {background:#eef2f5;}
 .zsa-vm-table thead th {background:#f1f5f9; color:var(--vm-ink); font-size:14px;}
 
 /* Task card */
-.zsa-vm-taskcard {background:white; border:1px solid var(--vm-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-vm-taskcard {background:white; border:1px solid var(--vm-line); border-radius:16px; padding:12px 18px 16px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
 .zsa-vm-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-vm-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--vm-line);}
 .zsa-vm-observe {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--vm-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--vm-ink);}
@@ -87,8 +152,6 @@ body:has(.zsa-vm) {background:#eef2f5;}
 .zsa-vm-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--vm-ink);}
 @media (max-width:480px) {
   .zsa-vm {padding-left:10px; padding-right:10px;}
-  .zsa-vm-bench {padding:10px;}
-  .zsa-vm-taskcard {padding:12px;}
   .zsa-vm-table th, .zsa-vm-table td {padding:5px 5px;}
   .zsa-vm-barside {margin-left:0;}
 }
@@ -113,45 +176,71 @@ body:has(.zsa-vm) {background:#eef2f5;}
 .zsa-vm-badge {display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; border:2px solid #7d93ad; color:#475569; background:white;}
 .zsa-vm-badge--done {background:var(--vm-green); border-color:var(--vm-green); color:white;}
 .zsa-vm-badge--now {background:var(--vm-teal); border-color:var(--vm-teal); color:white; box-shadow:0 0 0 3px #99d5d6;}
-.zsa-vm .zsa-vm-rowtitle {margin:16px 0 4px;}
+.zsa-vm .zsa-vm-rowtitle {margin:12px 0 4px;}
 .zsa-vm-example-box {margin:10px 0; padding:8px 12px; border:2px dashed #7d93ad; border-radius:12px; background:#f8fafc;}
 .zsa-vm .zsa-vm-example-title {margin:0 0 4px; font-weight:700; color:var(--vm-ink);}
 .zsa-vm-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--vm-line); border-radius:12px;}
-.zsa-vm .zsa-vm-legend {margin:0 0 8px; font-weight:650; color:var(--vm-ink);}
+.zsa-vm .zsa-vm-legend {margin:0 0 8px; font-weight:650; font-size:16px; line-height:1.4; color:var(--vm-ink);}
 .zsa-vm-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
-.zsa-vm .zsa-vm-predbtn {flex:1 1 110px; justify-content:center; background:white; color:var(--vm-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-vm .zsa-vm-predbtn {flex:1 1 0; min-width:68px; justify-content:center; background:white; color:var(--vm-ink); border:2px solid #7d93ad; font-weight:650;}
 .zsa-vm .zsa-vm-predbtn:hover {background:#f1f6fc;}
 .zsa-vm .zsa-vm-predbtn[aria-pressed="true"] {background:var(--vm-ink); border-color:var(--vm-ink); color:white;}
 .zsa-vm-arrow {font-size:22px; line-height:1;}
 .zsa-vm-observe--surprise {border-left-color:var(--vm-amber); background:#fff7ed;}
 .zsa-vm .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
 
-/* The microscope view and the cell model */
-.zsa-vm-svgtext {font-size:17px; font-weight:650; fill:#0f2540;}
-.zsa-vm-svgsmall {font-size:15px; fill:#334155;}
-.zsa-vm-svglabel {font-size:14px; font-weight:650; fill:#0f2540;}
-.zsa-vm-svgstop {font-size:14px; font-weight:700; fill:#9a3412;}
-.zsa-vm-svgsharp {font-size:16px; font-weight:700; fill:#166534;}
-.zsa-vm-svgblur {font-size:16px; font-weight:700; fill:#9a3412;}
 /* Focus knob */
-.zsa-vm-focus {display:grid; gap:6px; margin:4px 4px 2px; padding:8px 12px; background:#f8fafc; border:1px solid var(--vm-line); border-radius:12px;}
-.zsa-vm-focus label {font-weight:650; color:var(--vm-ink);}
-.zsa-vm-focus input[type="range"] {width:100%; min-height:44px; accent-color:var(--vm-teal); cursor:pointer;}
+.zsa-vm-focus {display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 14px; padding:6px 15px 9px; background:#1a2c42; border-top:1px solid #30445b;}
+.zsa-vm-focus label {font-weight:650; color:white;}
+.zsa-vm-focus input[type="range"] {width:100%; min-height:44px; accent-color:#96fdd7; cursor:pointer;}
 .zsa-vm-focus input[type="range"]:disabled {cursor:not-allowed; opacity:.6;}
-.zsa-vm-focus input[type="range"]:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
-.zsa-vm .zsa-vm-focusstate {margin:0; font-size:15px; font-weight:650; color:var(--vm-amber);}
-.zsa-vm .zsa-vm-focusstate--sharp {color:var(--vm-green);}
+.zsa-vm-focus input[type="range"]:focus-visible {outline:3px solid #9cc7ff; outline-offset:2px;}
+.zsa-vm .zsa-vm-focusstate {grid-column:1 / -1; margin:0; font-size:15px; font-weight:650; line-height:1.3; color:#f7b955;}
+.zsa-vm .zsa-vm-focusstate--sharp {color:#96fdd7;}
 .zsa-vm-table td.zsa-vm-off {color:var(--vm-amber); font-weight:650;}
 
-/* The active trial shares the phone viewport with its drawing. */
-.zsa-vm-taskcard .zsa-vm-scenebox {grid-template-columns:minmax(0,1fr); margin-top:10px;}
-.zsa-vm-taskcard .zsa-vm-scene {max-height:32vh;}
-.zsa-vm-taskcard :is(.zsa-vm-example-box, .zsa-vm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
-@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+/* On phones the drawing fills the task card from edge to edge, right above the button. */
+@media (max-width:600px) {
+  .zsa-vm .zsa-vm-taskcard {padding:10px 12px 12px;}
+  .zsa-vm-taskcard .zsa-vm-scenebox {margin:8px -13px 0; border-width:1px 0; border-radius:0;}
+  .zsa-vm-taskcard .zsa-vm-benchtitle {display:none;}
+  .zsa-vm-scene {max-height:36vh;}
+  .zsa-vm-meter {padding:5px 12px 7px; gap:0 10px;}
+  .zsa-vm .zsa-vm-display {font-size:24px;}
+  .zsa-vm .zsa-vm-meternote {font-size:14px;}
+  .zsa-vm-row {margin:8px 0 4px;}
+}
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-vm .zsa-vm-benchtitle {padding:5px 12px;}
+  .zsa-vm-meter {padding:4px 12px 6px; gap:0 12px;}
+  .zsa-vm .zsa-vm-display {font-size:22px;}
+  .zsa-vm .zsa-vm-meternote {font-size:14px;}
+  .zsa-vm-scene {max-height:calc(100vh - 226px);}
+}
+.zsa-vm-taskcard :is(.zsa-vm-example-box, .zsa-vm-observe) p {margin:3px 0; line-height:1.45;}
+.zsa-vm-taskcard .zsa-vm-badges {margin:10px 0;}
+@media (max-width:600px) {
+  .zsa-vm-taskcard .zsa-vm-scenebox {margin-bottom:10px;}
+  .zsa-vm .zsa-vm-badges {margin:8px 0;}
+  .zsa-vm-predictbtns {gap:6px;}
+  .zsa-vm .zsa-vm-predbtn {padding:8px 6px; gap:4px;}
   .zsa-vm-taskcard :is(.zsa-vm-example-box, .zsa-vm-observe) {font-size:16px; line-height:1.4;}
 }
-.zsa-vm-taskcard .zsa-vm-focus {margin:0; padding:4px 8px; gap:2px;}
-.zsa-vm-taskcard .zsa-vm-focusstate {margin:0;}
-@media (min-width:520px) and (max-height:500px) {
-  .zsa-vm-taskcard .zsa-vm-scenebox:has(.zsa-vm-focus) {grid-template-columns:minmax(0,1fr) 45%; align-items:center;}
+.zsa-vm-taskcard :is(.zsa-vm-example-box, .zsa-vm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+@media (max-width:600px) {
+  .zsa-vm .zsa-vm-display {font-size:20px;}
+  .zsa-vm-meternote {font-size:14px; gap:0 12px;}
+  .zsa-vm-focus {padding:2px 12px 6px;}
 }
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-vm .zsa-vm-display {font-size:19px;}
+  .zsa-vm-focus {padding:0 12px 5px;}
+  .zsa-vm-scenebox:not(:has(.zsa-vm-focus)) .zsa-vm-scene {max-height:calc(100vh - 140px);}
+}
+@media (max-width:340px) { .zsa-vm .zsa-vm-predbtn {padding:8px 3px; font-size:14px;} .zsa-vm-arrow {font-size:18px;} }
+/* On phones a row that is recorded no longer needs the knob, so the view and the result share the screen. */
+@media (max-width:600px) {
+  .zsa-vm-taskcard .zsa-vm-focus:has(input:disabled) {display:none;}
+  .zsa-vm-taskcard .zsa-vm-observe p {line-height:1.36;}
+}
+@media (max-width:860px) and (min-width:601px) { .zsa-vm .zsa-vm-predbtn {padding:8px 6px; gap:5px;} }

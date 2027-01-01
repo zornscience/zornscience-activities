@@ -17,8 +17,11 @@ const cut = (page, scene) => page.locator(scene + " text").evaluateAll(nodes => 
 // The step names that pass the edge of their button.
 const spill = (page, step) => page.locator(step).evaluateAll(buttons => buttons.filter(button => {
   const box = button.getBoundingClientRect(), range = document.createRange();
-  range.selectNodeContents(button);
-  return Array.from(range.getClientRects()).some(r => r.width > 1 && (r.right > box.right + 0.5 || r.left < box.left - 0.5));
+  // On phones the other steps show their number, and their name is there for screen readers only (a 1 px box).
+  return Array.from(button.childNodes).filter(n => !n.getBoundingClientRect || n.getBoundingClientRect().width > 1).some(n => {
+    range.selectNodeContents(n);
+    return Array.from(range.getClientRects()).some(r => r.width > 1 && (r.right > box.right + 0.5 || r.left < box.left - 0.5));
+  });
 }).map(button => button.textContent));
 
 for (const [lab, p] of [["energy-pyramid-lab", "ep"], ["meiosis-lab", "ms"], ["microscope-lab", "vm"]]) for (const lang of ["en", "es"]) {

@@ -1,6 +1,8 @@
 # Energy Pyramid and Trophic Cascade Lab
 
-Version: 1.0.2
+Version: 1.1.0
+
+Version 1.1.0: the lab opens on large outdoor drawings. The pyramid is four steps under an open sky with who lives on each one, the kelp forest has otters floating on the surface, urchins and tall kelp, and the rocky shore shows a living thing in each square. What a trial changes grows in once (not with reduced motion). The words and values in the drawings are larger. On phones the drawing sits right by the trial; from 601 px it stays beside the task; from 980 px the results table sits under it. The key terms are under the task card and the run bar is below the lab. The numbers, questions, data and words did not change.
 
 Drawing labels narrow just enough to fit when the Spanish words are longer. The step buttons use two columns up to 860 px wide.
 

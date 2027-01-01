@@ -1,6 +1,8 @@
 # Series Plating Lab: testing
 
-Version: 1.0.4
+Version: 1.1.0
+
+`tests/e2e/series-plating-bench.spec.js` (1.1.0) checks at phone, Chromebook and laptop sizes in both languages that the drawing, the settings and the Run button share one screen, that no writing in the drawing is cut off or too small, that the silver coat is thicker than the copper coat after a run, and that high contrast keeps the bars, the wires and the two patterns.
 
 Run from the repository root: `node --test tests/unit/series-plating-lab.test.js` and `npx playwright test tests/e2e/series-plating-lab.spec.js`.
 

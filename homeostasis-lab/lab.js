@@ -248,7 +248,90 @@
       : t("The response undoes the change: negative feedback.");
     if (back) el("p", {class: "zsa-hm-loopback" + (r.inRange ? "" : " zsa-hm-loopback--off")}, wrap, back);
   }
-  const LINE = ["#475569", "#0d6466", "#b45309", "#7c3aed"];
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-hm-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-hm-detail"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-hm-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("display", "0b1b2c 12283e", down);
+    gradient("body", "2f8fa8 1f6c86 134a62", down);
+    gradient("lit", "96fdd7/.75 96fdd7/.2 96fdd7/0", {}, true);
+    gradient("blood", "8f1420 e0475a a51a2a");
+    gradient("organ", "ffd9a0 e79a45", down);
+    gradient("brain", "ffc4cf e2768c", down);
+    return defs;
+  }
+  // The volunteer, as on a body scanner: the organ that senses the change (the pancreas for blood sugar, the brain for
+  // temperature), what changed in the corner, and the response of the last row. Every part of it is also in words in
+  // the feedback loop under the drawing.
+  function drawBody(pic, n) {
+    const i = loopRow(n), trial = ROWS(n)[i], ran = i < done[n], r = result(n, i), sugar = SUGAR(n), on = trial.sensor;
+    const g = group(pic, {class: "zsa-hm-body"}), edge = {stroke: "#8fe3f2", "stroke-width": 2.5, "stroke-linejoin": "round"};
+    oval(pic, 100, 150, 96, 150, "#6fd3ea", {opacity: .09, ...detail});
+    path(g, "M84 84V102Q82 110 66 114Q38 120 34 146L20 240Q18 252 28 254Q38 255 41 243L54 176L56 340H96L100 262L104 340H144L146 176L159 243Q162 255 172 254Q182 252 180 240L166 146Q162 120 134 114Q118 110 116 102V84Z", paint("body"), edge);
+    path(g, "M100 14Q132 14 131 50Q130 84 100 94Q70 84 69 50Q68 14 100 14Z", paint("body"), edge);
+    line(g, "M66 150V230M134 150V230", "#bff3ff", 2, {opacity: .35, ...detail});
+    const lit = (x, y, size) => { if (on) oval(pic, x, y, size, size, paint("lit"), {class: "zsa-hm-detail" + (ran && fresh ? " zsa-hm-pulse" : "")}); };
+    const off = (x, y, size) => line(pic, `M${x - size} ${y - size}L${x + size} ${y + size}M${x + size} ${y - size}L${x - size} ${y + size}`, "#ff6b57", 6, {class: "zsa-hm-cross"});
+    if (sugar) {
+      // Stomach, pancreas and a blood vessel with sugar in it: one cube for each 15 mg/dL of the value measured.
+      path(pic, "M104 132Q132 128 130 154Q128 178 98 176Q84 174 84 166Q104 166 104 150Z", "#f29aa6", {stroke: "#8f3245", "stroke-width": 2});
+      lit(92, 192, 52);
+      path(pic, "M62 186Q74 176 92 182Q112 188 128 180Q134 184 126 194Q106 206 86 200Q66 204 62 186Z", on ? paint("organ") : "#7f8d98", {stroke: "#7a4710", "stroke-width": 2, class: "zsa-hm-organ"});
+      if (!on) off(95, 191, 17);
+      rect(pic, 168, 22, 28, 236, 14, paint("blood"), {stroke: "#ffb3bb", "stroke-width": 2});
+      const cubes = ran ? Math.round(model.measure(n, r) / 15) : Math.round(run.sugar / 15);
+      for (let k = 0; k < cubes; k++) rect(pic, (k % 2 ? 183 : 171.5), 246 - k * 13.4, 10, 10, 2, "#ffffff", {stroke: "#7f1d2a", "stroke-width": 1, class: "zsa-hm-cube" + (ran && fresh ? " zsa-hm-drop" : "")});
+      if (ran && on && r[r.kind === "meal" ? "insulin" : "glucagon"] !== "none") line(pic, "M130 188H162M154 180L163 188L154 196", "#96fdd7", 4.5, {class: fresh ? "zsa-hm-drop" : null});
+    } else {
+      lit(100, 44, 50);
+      path(pic, "M76 50Q72 34 84 28Q90 20 101 23Q114 19 119 29Q130 36 125 49Q124 59 112 58L106 68H98L97 59Q80 62 76 50Z", on ? paint("brain") : "#7f8d98", {stroke: "#7f2a40", "stroke-width": 2, class: "zsa-hm-organ"});
+      if (on) line(pic, "M84 40Q92 34 98 42T116 40M88 51Q98 46 106 52", "#8f3245", 2, detail);
+      else off(100, 44, 18);
+      if (ran && r.response !== "none") {
+        const many = r.amount === "a lot";
+        line(pic, "M100 72V128M92 120L100 129L108 120", "#96fdd7", 4.5);
+        if (r.response === "sweating") {
+          (many ? [[62, 30], [140, 34], [56, 64], [146, 70], [44, 128], [156, 130], [84, 146], [116, 160], [28, 190], [172, 192], [92, 200]] : [[62, 36], [140, 58], [50, 130], [150, 140]])
+            .forEach(([x, y]) => path(pic, `M${x} ${y - 11}Q${x + 9} ${y + 2} ${x} ${y + 8}Q${x - 9} ${y + 2} ${x} ${y - 11}Z`, "#7fd4ff", {stroke: "#0b4a72", "stroke-width": 1.2, class: "zsa-hm-sweat" + (fresh ? " zsa-hm-drop" : "")}));
+        } else line(pic, "M20 128l-9 8 9 8-9 8 9 8M180 128l9 8-9 8 9 8-9 8M54 22l-9 8 9 8-9 8 9 8M146 22l9 8-9 8 9 8-9 8", "#ffffff", 4, {class: fresh ? "zsa-hm-drop" : null});
+      }
+    }
+    // What changed: the meal on its plate, the minutes on a clock, or the room's weather.
+    const c = group(pic, {transform: "translate(34 40)"});
+    if (trial.kind === "meal") {
+      const size = {none: 0, small: 6, medium: 10, large: 14}[trial.meal];
+      oval(c, 0, 0, 25, 25, "#f3f7fa", {stroke: "#8fa3b4", "stroke-width": 2}); oval(c, 0, 0, 17, 17, "#dfe8ee", detail);
+      if (size) { oval(c, -3, 2, size, size * .8, "#e2a23b", {stroke: "#7a4d0c", "stroke-width": 1.5}); oval(c, size * .55, -size * .5, size * .55, size * .5, "#5aa845", {stroke: "#23541a", "stroke-width": 1.5}); }
+    } else if (trial.kind === "exercise") {
+      oval(c, 0, 2, 24, 24, "#f3f7fa", {stroke: "#8fa3b4", "stroke-width": 3}); rect(c, -5, -30, 10, 8, 2, "#8fa3b4");
+      // One turn of the clock is 2 hours.
+      const a = trial.minutes * 3 * Math.PI / 180;
+      if (trial.minutes) path(c, `M0 2V-16A18 18 0 ${trial.minutes > 60 ? 1 : 0} 1 ${(18 * Math.sin(a)).toFixed(1)} ${(2 - 18 * Math.cos(a)).toFixed(1)}Z`, "#ffb454");
+      line(c, "M0 2V-14", "#1f2937", 3);
+    } else if (trial.room < 15) line(c, "M0 -23V23M-20 -11.5L20 11.5M-20 11.5L20 -11.5M-6 -20L0 -14L6 -20M-6 20L0 14L6 20", "#bfe6ff", 4);
+    else {
+      const hot = trial.room > 25;
+      if (hot) for (let a = 0; a < 8; a++) line(c, "M0 -18V-25", "#ffcf4d", 4, {transform: `rotate(${a * 45})`});
+      oval(c, 0, 0, hot ? 13 : 15, hot ? 13 : 15, hot ? "#ffb52e" : "#d7e3ea", {stroke: hot ? "#8a5200" : "#7f95a5", "stroke-width": 2});
+    }
+  }
+  const LINE = ["#d3e0ea", "#4fe0c2", "#ffb454", "#cbaaff"];
   function graphTitle(n) {
     const parts = [SUGAR(n) ? t("Graph of blood sugar over 3 hours, with the normal range from 70 to 140 mg/dL shaded.")
       : t("Graph of body temperature over 1 hour, with the normal range from 36.5 to 37.5 °C shaded.")];
@@ -262,30 +345,29 @@
     const sugar = SUGAR(n);
     const [y0, y1, step] = sugar ? (n === 4 ? [60, 260, 40] : [60, 160, 20]) : [34, 40, 1];
     const tMax = sugar ? 180 : 60, tStep = sugar ? 30 : 10;
-    const X0 = 78, X1 = 560, Y0 = 254, Y1 = 40;
+    const X0 = 280, X1 = 590, Y0 = 266, Y1 = 26;
     const px = x => X0 + (X1 - X0) * x / tMax, py = v => Y0 - (Y0 - Y1) * (v - y0) / (y1 - y0);
-    const pic = svg("svg", {viewBox: "0 0 600 300", class: "zsa-hm-scene", role: "img", "aria-labelledby": "zsa-hm-graph-title"}, parent);
+    const pic = svg("svg", {viewBox: "0 0 640 330", class: "zsa-hm-scene", role: "img", "aria-labelledby": "zsa-hm-graph-title"}, parent);
     svg("title", {id: "zsa-hm-graph-title"}, pic, graphTitle(n));
-    svg("rect", {x: 0, y: 0, width: 600, height: 300, fill: "#ffffff"}, pic);
+    materials(pic);
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("display"));
+    drawBody(pic, n);
+    rect(pic, 204, 8, 428, 314, 14, "#071421", {stroke: "#3b5a72", "stroke-width": 2});
     const [lo, hi] = sugar ? model.SUGAR_RANGE : model.TEMP_RANGE.map(x => x / 10);
-    svg("rect", {x: X0, y: py(hi), width: X1 - X0, height: py(lo) - py(hi), fill: "#dcfce7"}, pic);
-    // A key above the plot, where no line can cross it: the shaded normal range and, in parts 4 and 5, the dashed line.
-    svg("rect", {x: X0, y: 8, width: 26, height: 14, fill: "#dcfce7", stroke: "#86efac"}, pic);
-    svg("text", {x: X0 + 34, y: 20, class: "zsa-hm-svgkey", "aria-hidden": "true"}, pic, t("Normal range"));
-    if (n >= 4) {
-      svg("line", {x1: X0 + 210, x2: X0 + 246, y1: 15, y2: 15, stroke: "#334155", "stroke-width": 3, "stroke-dasharray": "9 6"}, pic);
-      svg("text", {x: X0 + 254, y: 20, class: "zsa-hm-svgkey", "aria-hidden": "true"}, pic, t("Sensor off"));
-    }
+    const words = (x, y, cls, label, anchor, more) => svg("text", {x, y, "text-anchor": anchor || null, class: cls, "aria-hidden": "true", ...more}, pic, label);
+    rect(pic, X0, py(hi), X1 - X0, py(lo) - py(hi), 0, "#2fbf71", {"fill-opacity": .3, class: "zsa-hm-range"});
     for (let v = y0; v <= y1 + 1e-9; v += step) {
-      svg("line", {x1: X0, x2: X1, y1: py(v), y2: py(v), stroke: "#e2e8f0", "stroke-width": 1}, pic);
-      svg("text", {x: X0 - 8, y: py(v) + 5, "text-anchor": "end", class: "zsa-hm-svgtick", "aria-hidden": "true"}, pic, String(v));
+      line(pic, `M${X0} ${py(v)}H${X1}`, "#4a647a", 1, detail);
+      words(X0 - 7, py(v) + 6, "zsa-hm-svgtick", String(v), "end");
     }
-    for (let x = 0; x <= tMax; x += tStep) svg("text", {x: px(x), y: Y0 + 20, "text-anchor": "middle", class: "zsa-hm-svgtick", "aria-hidden": "true"}, pic, String(x));
-    svg("line", {x1: X0, x2: X0, y1: Y1, y2: Y0, stroke: "#334155", "stroke-width": 2}, pic);
-    svg("line", {x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: "#334155", "stroke-width": 2}, pic);
-    svg("text", {x: (X0 + X1) / 2, y: 292, "text-anchor": "middle", class: "zsa-hm-svgsmall", "aria-hidden": "true"}, pic, t("Time (minutes)"));
-    svg("text", {x: 18, y: (Y0 + Y1) / 2, "text-anchor": "middle", transform: "rotate(-90 18 " + (Y0 + Y1) / 2 + ")", class: "zsa-hm-svgsmall", "aria-hidden": "true"}, pic,
-      sugar ? t("Blood sugar (mg/dL)") : t("Body temperature (°C)"));
+    for (let x = 0; x <= tMax; x += tStep) words(px(x), Y0 + 22, "zsa-hm-svgtick", String(x), "middle");
+    line(pic, `M${X0} ${Y1}V${Y0}H${X1}`, "#c9d8e4", 2.5);
+    words((X0 + X1) / 2, 314, "zsa-hm-svgsmall", t("Time (minutes)"), "middle");
+    words(224, (Y0 + Y1) / 2, "zsa-hm-svgsmall", sugar ? t("Blood sugar (mg/dL)") : t("Body temperature (°C)"), "middle", {transform: "rotate(-90 224 " + (Y0 + Y1) / 2 + ")"});
+    // The key, under the drawing where its writing stays full size on a phone.
+    const key = el("div", {class: "zsa-hm-key", "aria-hidden": "true"}, parent);
+    el("span", {class: "zsa-hm-svgkey zsa-hm-svgkey--range"}, key, t("Normal range"));
+    if (n >= 4) el("span", {class: "zsa-hm-svgkey zsa-hm-svgkey--off"}, key, t("Sensor off"));
     const ends = [];
     ROWS(n).forEach((trial, i) => {
       if (i >= done[n]) return;
@@ -295,49 +377,51 @@
         pts.push(px(x).toFixed(1) + "," + py(Math.min(y1, Math.max(y0, v))).toFixed(1));
       }
       const last = i === done[n] - 1;
-      svg("polyline", {points: pts.join(" "), fill: "none", stroke: LINE[i], "stroke-width": last ? 4 : 2.5, "stroke-dasharray": trial.sensor ? null : "9 6",
+      svg("polyline", {points: pts.join(" "), fill: "none", stroke: LINE[i], class: last && fresh ? "zsa-hm-fresh" : null, "stroke-width": last ? 5 : 3, "stroke-dasharray": trial.sensor ? null : "9 6",
         "stroke-linejoin": "round", "stroke-linecap": "round"}, pic);
       ends.push([i, Number(pts[pts.length - 1].split(",")[1])]);
     });
     // Row labels at the end of each line, spread at least 26 px apart so they never sit on top of each other.
     ends.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-    const GAP = 26, top = Y1 + 12, bottom = Y0 - 12;
+    const GAP = 28, top = Y1 + 12, bottom = Y0 - 12;
     ends.forEach((e, k) => { e[1] = Math.max(top, e[1], k ? ends[k - 1][1] + GAP : top); });
     for (let k = ends.length - 1; k >= 0; k--) ends[k][1] = Math.min(ends[k][1], k === ends.length - 1 ? bottom : ends[k + 1][1] - GAP);
     ends.forEach(([i, ly]) => {
-      svg("circle", {cx: X1 + 20, cy: ly, r: 12, fill: LINE[i]}, pic);
-      svg("text", {x: X1 + 20, y: ly + 5, "text-anchor": "middle", class: "zsa-hm-svgnum", fill: "#ffffff", "aria-hidden": "true"}, pic, String(i + 1));
+      svg("circle", {cx: X1 + 21, cy: ly, r: 13, fill: LINE[i], class: "zsa-hm-end"}, pic);
+      svg("text", {x: X1 + 21, y: ly + 6.5, "text-anchor": "middle", class: "zsa-hm-svgnum", fill: "#071421", "aria-hidden": "true"}, pic, String(i + 1));
     });
   }
-  // On phones keep one copy of the graph, next to the current
-  // trial or its result. The full results table follows the task card.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  let sceneBox;
+  // On phones keep one copy of the drawing in the task card, above the last result and the next trial. The full
+  // results table follows the task card. On wider screens the drawing stays beside the card.
+  const phone = matchMedia("screen and (max-width:600px)");
+  let sceneBox, fresh = false;
   function placeScene() {
-    const task = $("task"), bench = $("bench");
-    if (phone.matches !== (task.nextElementSibling === bench)) {
+    // The task card and the key terms share a column, so they move together.
+    const task = $("task"), side = task.parentElement, bench = $("bench");
+    if (phone.matches !== (side.nextElementSibling === bench)) {
       if (bench.contains(document.activeElement)) {
-        if (phone.matches) bench.before(task); else bench.after(task);
-      } else if (phone.matches) task.after(bench); else task.before(bench);
+        if (phone.matches) bench.before(side); else bench.after(side);
+      } else if (phone.matches) side.after(bench); else side.before(bench);
     }
+    const result = task.querySelector(".zsa-hm-observe") || task.querySelector(".zsa-hm-example-box");
     if (!phone.matches) {
-      if (sceneBox.parentNode !== bench) bench.querySelector(".zsa-hm-loop").after(sceneBox);
-      return;
+      if (sceneBox.parentNode !== bench) bench.prepend(sceneBox);
+      return result;
     }
     const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
-    const result = task.querySelector(".zsa-hm-observe") || task.querySelector(".zsa-hm-example-box");
-    const anchor = action ? action.parentElement : result;
-    if (anchor) anchor.before(sceneBox);
+    const anchor = result || task.querySelector(".zsa-hm-intro");
+    anchor.before(sceneBox);
+    // When the last result and the next button do not fit on the screen with the drawing, the drawing goes to the button.
+    if (result && action && action.getBoundingClientRect().bottom - sceneBox.getBoundingClientRect().top > innerHeight - 16) action.parentElement.before(sceneBox);
     return result;
   }
   function showTrial() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (!["example", "run"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-hm-example-box, .zsa-hm-observe")) return;
-    const scene = sceneBox.getBoundingClientRect();
-    const top = Math.min(scene.top, active.getBoundingClientRect().top) - 8;
-    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    const scene = sceneBox.getBoundingClientRect(), box = active.getBoundingClientRect();
+    const top = Math.min(scene.top, box.top) - 8, bottom = Math.max(scene.bottom, box.bottom) + 8;
     if (bottom - top > innerHeight) {
       active.scrollIntoView({block: "nearest", behavior: "instant"});
       return;
@@ -358,12 +442,15 @@
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
-    el("h2", {class: "zsa-hm-benchtitle"}, bench, t("Body dashboard"));
-    drawLoop(bench, part);
     const box = el("div", {class: "zsa-hm-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-hm-benchtitle"}, box, t("Body dashboard") + " ");
+    el("span", {}, title, t(PARTS[part]));
     sceneBox = box;
     drawGraph(box, part);
-    resultsTable(bench, part);
+    const tables = el("div", {class: "zsa-hm-tables"}, bench);
+    drawLoop(tables, part);
+    resultsTable(tables, part);
+    fresh = false;
     if (keep) focusKey(keep);
   }
   function predCell(row, n, i) {
@@ -501,20 +588,26 @@
   };
   function stepPart(task, n) {
     const rows = ROWS(n), next = done[n];
-    el("p", {}, task, t(HOW[n]));
-    el("p", {class: "zsa-hm-variable"}, task, t(VARIABLE[n]));
     badges(task, rows.length, next);
+    // The trial comes first, next to the drawing. How the test is done follows it.
+    const method = () => {
+      if (next > 1) exampleBox(task, exampleText(n));
+      el("p", {}, task, t(HOW[n]));
+      el("p", {class: "zsa-hm-variable"}, task, t(VARIABLE[n]));
+    };
     if (next === 0) {
-      el("p", {}, task, t("Start with the worked example in Row 1."));
+      el("p", {class: "zsa-hm-intro"}, task, t("Start with the worked example in Row 1."));
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-hm-example", "data-zsa-key": "example"}, el("div", {class: "zsa-hm-row"}, task), () => {
         done[n] = 1;
+        fresh = true;
         drawAll("predict:up");
         announce(exampleText(n));
       });
+      method();
       return;
     }
-    exampleBox(task, exampleText(n));
     if (next > 1) lastResult(task, n, next - 1);
+    else exampleBox(task, exampleText(n));
     if (next < rows.length) {
       el("h3", {class: "zsa-hm-rowtitle"}, task, t("Row {n}: {trial}", {n: next + 1, trial: rowName(n, next)}));
       const legend = SUGAR(n)
@@ -525,13 +618,15 @@
       predictRow(task, {
         legend, words: words(n), value: preds[n][next], runLabel: t("Run the trial"),
         onPick: dir => { preds[n][next] = dir; drawAll("run"); announce(t("Prediction: {word}. Run is unlocked.", {word: t(words(n)[dir])})); },
-        onRun: () => { done[n] = next + 1; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); }
+        onRun: () => { done[n] = next + 1; fresh = true; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); }
       });
+      method();
       return;
     }
     const box = el("div", {class: "zsa-hm-done"}, task);
     el("p", {}, box, t(DONE_TEXT[n]));
     if (n < 5) button(t("Go on to {part}", {part: t(PARTS[n + 1])}), "arrow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "next"}, el("div", {class: "zsa-hm-row"}, box), () => goPart(n + 1));
+    method();
   }
 
   // ---- Copy my data: every row of every part, with its prediction ----

@@ -116,7 +116,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Energy Pyramid and Trophic Cascade Lab");
     expect(d.activity.id).toBe(56);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({tenpct: 1, heat: 1, drought: 0, cascade: 1, keystone: 1});
     expect(d.show).toBe(0);
     await axe(page, lang + " lab check");

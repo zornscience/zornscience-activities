@@ -115,7 +115,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Meiosis and Crossing Over Lab");
     expect(d.activity.id).toBe(57);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({halve: 1, when: 1, assort: 1, crossing: 0, nondis: 1});
     expect(d.show).toBe(0);
     await axe(page, lang + " lab check");
