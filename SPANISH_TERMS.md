@@ -4356,7 +4356,7 @@ Source check (November 29, 2026): sources were found through web search and read
 | reads a little off (thermometer) | marca un poco de más o de menos | Plain Mexican wording | |
 | Solutions and freezing point (landing page topic) | Soluciones y punto de congelación | | |
 
-## Mixture Sorting Lab (mixture-sorting-lab 1.0.3)
+## Mixture Sorting Lab (mixture-sorting-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in mixture-sorting-lab/data.js; the shared Copy my data strings (shared/zsa-labkit.js) match the other labs. Published with an EN / ES toggle that switches in place. Terms used as in Style Kit section 6 and the live Spanish lesson Características de las soluciones: solución, coloide, suspensión, mezcla homogénea / heterogénea, efecto Tyndall, haz de luz, dispersar la luz, se sedimenta, transparente, turbio, partículas, tamaño de partícula, iones o moléculas sueltas, vaso de precipitados, desconocido (Desconocido A, as the label), ensayo, semilla, almidón, sulfato de cobre(II), filtración.
 
@@ -4509,7 +4509,7 @@ Source check (December 3, 2026): the live Spanish lesson Estructuras de Lewis (Q
 | Electron count; Total charge; Charge check | Conteo de electrones; Carga total; Revisión de cargas | Plain wording | |
 | Round (Part 3), first try | Ronda, primer intento | As in the other labs' Lab check text ("al primer intento") | |
 
-## Properties of Liquids Lab (liquid-properties-lab 1.0.6)
+## Properties of Liquids Lab (liquid-properties-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in liquid-properties-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit and lesson terms used as listed: FIM (fuerzas intermoleculares), puentes de hidrógeno, fuerzas de dispersión de London, dipolo-dipolo, polar, no polar, cohesión, tensión superficial, rapidez de evaporación, punto de ebullición, lo semejante disuelve a lo semejante (glossary form, with "a"), electrones, etanol, 1-butanol, tubo de ensayo, gotero, lentes de seguridad, inflamable, banco de palabras, Afirmación / Evidencia / Razonamiento, número de ensayo (semilla). Lesson title from the live Spanish page: Propiedades debidas a las fuerzas intermoleculares. Liquid names are lowercase with the article in sentences (el agua, el metanol) and capitalized without it in buttons and tables (Agua, Metanol); the page contracts "de el" and "a el" to "del" and "al" when a name fills a slot. The table below is in the Style Kit glossary too.
 
@@ -4560,7 +4560,7 @@ Source check (December 3, 2026): UNAM Facultad de Química, Química General I, 
 | anhydrous / dihydrate | anhidro / dihidrato | Standard IUPAC-based nomenclature | |
 | Limiting reactant and percent yield (landing page topic) | Reactivo limitante y rendimiento porcentual | Glossary terms | |
 | Lab check titles: Find the limiting reactant, Theoretical yield, Evidence in the beaker, Percent yield at constant mass, Over 100% | Encuentra el reactivo limitante, Rendimiento teórico, Evidencia en el vaso de precipitados, Rendimiento porcentual a masa constante, Mayor que 100% | Glossary terms; noun-phrase titles | |
-## Molar Volume of Hydrogen Lab (molar-volume-lab 1.0.7)
+## Molar Volume of Hydrogen Lab (molar-volume-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in molar-volume-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit terms used as listed: volumen molar, TPE (never STP in Spanish), presión de vapor, ley de Dalton (de las presiones parciales), error porcentual, valor aceptado, cinta de magnesio, lijar, soporte universal, pinzas para bureta, menisco, vaso de precipitados, ácido clorhídrico, gas hidrógeno, burbujea, kelvin (lowercase), balanza, charola, lentes de seguridad, número de ensayo (semilla). Lesson title from the live Spanish page: Conversiones de 1 paso. The table below is in the Style Kit glossary too, since v1.84.
 
@@ -4746,7 +4746,7 @@ Source check (December 6, 2026): the SEP Aprende en Casa secundaria Matemáticas
 | closer together | más cercanas entre sí | Plain wording | |
 | dimmer light | luz menos intensa | Matches the lab's "intensidad de la luz" | |
 
-## First-group Lab checks (physics-graphing-lab 1.2.0, circuit-builder 1.2.2, equipotential-lab 1.3.2, faraday-lab 1.3.2)
+## First-group Lab checks (physics-graphing-lab 1.3.0, circuit-builder 1.2.2, equipotential-lab 1.3.2, faraday-lab 1.3.2)
 
 Mexican Spanish, tú. The Lab check strings are in each lab's data.js; the shared Lab check labels match the other lab checks. Each lab keeps its own existing terms: Physics Graphing (control deslizante Tiempo, lectura de Posición / Velocidad / Tiempo, carrito), Circuit Builder (pila, foco, resistor, multímetro, modo Corriente / Voltaje, en serie, en paralelo, rama), Equipotential (punta, voltímetro, campo eléctrico, punto medio, Shift, flechas), Faraday (Soltar los imanes, Revisar la caída, cobre con ranura, corrientes parásitas, rapidez terminal, intensidad del imán).
 
@@ -4760,7 +4760,7 @@ Source check (December 6, 2026): the RAE Diccionario panhispánico de dudas (bar
 | a stronger magnet | un imán más intenso | Matches the lab's "intensidad del imán" | |
 | What does the meter show? / the readout show? | ¿Qué marca el medidor? / ¿Qué marca la lectura? | Plain wording, as in the other Lab checks | |
 
-## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.0.7)
+## Is This Water Safe? Copper Dilution Lab (water-safe-lab 1.1.0)
 
 Mexican Spanish, tú. All strings are in water-safe-lab/data.js; the six strings of the shared Copy my data panel (shared/zsa-labkit.js), the header strings and the Lab check labels match the other labs word for word. Published with an EN / ES toggle that switches in place. Style Kit glossary terms used as listed: solución concentrada (stock solution, not solución madre), matraz aforado, línea de aforo, pipeta volumétrica, solución estándar and estándares (not solución patrón), colorímetro, absorbancia, curva de calibración, alícuota, sulfato de cobre(II), agua destilada, menisco, vaso de precipitados, masa molar, número de ensayo. The Solutions Lab and the Beer's Law Lab already use línea de aforo, estándar, agua destilada and marcar for a reading, and this lab matches them.
 

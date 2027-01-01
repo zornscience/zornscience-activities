@@ -1,6 +1,6 @@
 /* Kinetics and Collision Theory Sandbox. Shared tokens and components come from ../shared/zsa-base.css; everything
-   here is zsa-kn-. Layout: one column on phones (conditions, box, graph, energy, questions, reflection); from 760px
-   the box and the graph sit side by side; from 1100px the conditions are a 280px column beside the work. */
+   here is zsa-kn-. Layout: one column on phones (the conditions with the box on top, readings, graph, energy,
+   questions, reflection); from 980px the box is large on the left and the conditions are a column on its right. */
 .zsa.zsa-kn {--zsa-max-width:1440px; --zsa-kn-a:#1d4ed8; --zsa-kn-b:#c2410c; --zsa-kn-p:#047857; --zsa-kn-mark:#7e22ce; --zsa-kn-win:#d97706;}
 .zsa-kn-header {margin-bottom:8px;}
 .zsa-kn-topline {display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;}
@@ -22,12 +22,14 @@
 .zsa-kn-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
 .zsa-kn-side,.zsa-kn-work {min-width:0;}
 .zsa-kn .zsa-card {margin:0 0 16px;background:var(--zsa-white);}
-@media(min-width:1100px) {
-  .zsa-kn-layout {grid-template-columns:280px minmax(0,1fr);column-gap:24px;align-items:start;}
+@media(min-width:980px) {
+  .zsa-kn-layout {grid-template-columns:minmax(0,1fr) 300px;column-gap:20px;align-items:start;}
+  .zsa-kn-side {grid-column:2;grid-row:1;}
+  .zsa-kn-work {grid-column:1;grid-row:1;}
   .zsa-kn .zsa-card {padding:20px 24px;}
+  .zsa-kn .zsa-kn-setup {padding:14px 20px;}
 }
-.zsa-kn-lab {display:grid;grid-template-columns:minmax(0,1fr);column-gap:16px;}
-@media(min-width:760px) {.zsa-kn-lab {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}}
+.zsa-kn-lab {display:grid;grid-template-columns:minmax(0,1fr);}
 
 /* Conditions */
 .zsa-kn-slider {margin:0 0 4px;}
@@ -38,37 +40,68 @@
 .zsa-kn-select {display:block;width:100%;min-height:44px;margin:6px 0;padding:8px 10px;background:var(--zsa-white);color:var(--zsa-navy);border:1px solid var(--zsa-navy);border-radius:var(--zsa-radius);}
 .zsa-kn-wide {width:100%;margin-top:8px;}
 .zsa-kn-catalyst[aria-pressed="true"] {background:var(--zsa-sky);border-width:2px;font-weight:600;}
-@media(min-width:600px) and (max-width:1099px) {
+@media(min-width:600px) and (max-width:979px) {
   .zsa-kn-setup {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;}
   .zsa-kn-setup > .zsa-eyebrow,.zsa-kn-setup > h2 {grid-column:1 / -1;}
   .zsa-kn-setup > .zsa-kn-wide {align-self:start;}
 }
 
 /* The box */
-.zsa-kn-canvas {display:block;width:100%;aspect-ratio:3 / 2;height:auto;background:#f8fbff;border:2px solid var(--zsa-navy);border-radius:var(--zsa-radius-sm);}
+.zsa-kn-boxcard {min-width:0;overflow:hidden;margin:0 0 16px;padding-bottom:8px;background:#101e32;color:#dbe7f5;border-radius:14px;box-shadow:0 8px 24px rgba(11,42,91,.18);}
+.zsa-kn-bar {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding:9px 18px;background:#0b1626;}
+.zsa-kn .zsa-kn-bar h2 {order:-1;margin:0;font-size:1.1rem;color:#fff;}
+.zsa-kn .zsa-kn-bar .zsa-eyebrow {color:#96fdd7;}
+.zsa-kn-boxcard .zsa-kn-small {color:#dbe7f5;}
+.zsa-kn-chamber {padding:14px 12px 10px;background:linear-gradient(#1d3553,#101e32);color:#fff;}
+.zsa-kn-vessel {position:relative;width:min(100%, max(420px, (100vh - 278px) * 1.888));aspect-ratio:880 / 466;margin:0 auto;}
+.zsa-kn-frame {position:absolute;inset:0;width:100%;height:100%;}
+.zsa-kn .zsa-kn-vessel .zsa-kn-canvas {position:absolute;left:13.636%;top:3.863%;width:68.182%;height:85.837%;background:linear-gradient(160deg,#1a3559,#0b1729 60%);border-radius:3px;}
+.zsa-kn-narrow {margin:0 -8px;border-radius:12px;padding:8px 6px;}
+.zsa-kn-narrow .zsa-kn-vessel {width:100%;aspect-ratio:652 / 466;}
+.zsa-kn .zsa-kn-narrow .zsa-kn-vessel .zsa-kn-canvas {left:3.988%;width:92.025%;}
+.zsa-kn-chamber .zsa-kn-legend {justify-content:center;}
+.zsa-kn-narrow .zsa-kn-legend {gap:4px;}
+.zsa-kn-narrow .zsa-kn-legend span:not(:first-child) {margin-left:3px;}
+.zsa-kn-steel {fill:url(#zsa-kn-steel);stroke:#333c47;stroke-width:1;}
+.zsa-kn-grip {fill:#c2410c;stroke:#5b1f06;stroke-width:1.5;}
+.zsa-kn-glass {fill:#0b1729;stroke:#a9cdf0;stroke-width:3;}
+.zsa-kn-bolt {fill:#38424e;stroke:#dfe4ea;stroke-width:1;}
+.zsa-kn-plate {fill:url(#zsa-kn-plate);stroke:#0b1626;stroke-width:1;}
+.zsa-kn-heat {fill:#ff7a1a;}
+.zsa-kn-coil {fill:none;stroke-width:4;stroke-linecap:round;}
+.zsa-kn-tube {fill:#eaf4ff;stroke:#9fb6d1;stroke-width:2;}
+.zsa-kn-fill {fill:#e02424;}
+.zsa-kn-notch {stroke:#dbe7f5;stroke-width:2;}
+.zsa-kn-notch-label {font-size:15px;font-weight:600;fill:#fff;font-variant-numeric:tabular-nums;}
 .zsa-kn-legend {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0;font-size:var(--zsa-text-label);}
 .zsa-kn-legend span {display:inline-block;flex:none;}
 .zsa-kn-legend span:not(:first-child) {margin-left:8px;}
 .zsa-kn-legend .zsa-kn-key-text:not(:first-child) {margin-left:0;}
 .zsa-kn-key-a,.zsa-kn-key-b,.zsa-kn-key-c,.zsa-kn-key-d {width:14px;height:14px;border-radius:50%;}
-.zsa-kn-key-a {background:var(--zsa-kn-a);}
-.zsa-kn-key-b {background:#ffffff;border:4px solid var(--zsa-kn-b);}
-.zsa-kn-key-c {background:var(--zsa-kn-p);}
-.zsa-kn-key-d {background:#ffffff;border:4px solid var(--zsa-kn-p);}
-.zsa-kn-key-hit {width:14px;height:14px;border-radius:50%;border:2px solid #94a3b8;}
-.zsa-kn-key-win {width:16px;height:16px;border-radius:50%;border:3px solid var(--zsa-kn-win);background:#fde68a;}
+.zsa-kn-key-a {background:#4c97ff;}
+.zsa-kn-key-b {background:#ffffff;border:4px solid #fb8a3c;}
+.zsa-kn-key-c {background:#2fcf94;}
+.zsa-kn-key-d {background:#ffffff;border:4px solid #2fcf94;}
+.zsa-kn-key-hit {width:14px;height:14px;border-radius:50%;border:2px solid #a9bbd1;}
+.zsa-kn-key-win {width:16px;height:16px;border-radius:50%;border:3px solid #ffb020;background:#fff0b3;}
 .zsa-kn-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
 .zsa-kn-actions .zsa-btn {padding:10px 16px;min-width:6.5em;}
-.zsa-kn-status {min-height:3.3em;}
-.zsa-kn-readouts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0;margin:0;background:var(--zsa-sky);border-radius:var(--zsa-radius);padding:10px 0;}
+.zsa-kn-boxcard .zsa-kn-actions {margin:0;padding:10px 18px 0;}
+.zsa-kn-boxcard .zsa-kn-actions .zsa-btn {background:transparent;border-color:#9fb6d1;color:#fff;}
+.zsa-kn-boxcard .zsa-kn-actions .zsa-btn:hover {background:#22364f;}
+.zsa-kn-boxcard .zsa-kn-actions .zsa-btn--primary {background:#96fdd7;border-color:#96fdd7;color:#0b1626;font-weight:700;}
+.zsa-kn-boxcard .zsa-kn-actions .zsa-btn--primary:hover {background:#c5ffe9;}
+.zsa-kn-boxcard > .zsa-kn-small {margin:8px 18px;}
+.zsa-kn-status {min-height:1.6em;}
+.zsa-kn-readouts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 0;margin:0;background:#0b1626;padding:10px 6px;}
 .zsa-kn-readouts > div {padding:0 12px;min-width:0;}
-.zsa-kn-readouts > div:nth-child(odd) {border-right:1px solid var(--zsa-border);}
-.zsa-kn-readouts dt {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--zsa-blue);}
-.zsa-kn-readouts dd {margin:0;font-size:1.15rem;font-weight:600;color:var(--zsa-navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
-@media(min-width:1280px) {
+.zsa-kn-readouts > div:nth-child(odd) {border-right:1px solid #2b405b;}
+.zsa-kn-readouts dt {font-size:var(--zsa-text-label);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b9cce3;}
+.zsa-kn-readouts dd {margin:0;font-size:1.15rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+@media(min-width:760px) {
   .zsa-kn-readouts {grid-template-columns:repeat(3,minmax(0,1fr));}
   .zsa-kn-readouts > div:nth-child(odd) {border-right:0;}
-  .zsa-kn-readouts > div:not(:nth-child(3n)) {border-right:1px solid var(--zsa-border);}
+  .zsa-kn-readouts > div:not(:nth-child(3n)) {border-right:1px solid #2b405b;}
 }
 
 /* Graph */
@@ -100,7 +133,7 @@
 .zsa-kn-energy-grid {display:grid;gap:8px 24px;}
 @media(min-width:700px) {.zsa-kn-energy-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
 .zsa-kn-figure {margin:0;min-width:0;}
-.zsa-kn-chart {display:block;width:100%;max-width:460px;height:auto;}
+.zsa-kn-chart {display:block;overflow:visible;width:100%;max-width:460px;height:auto;}
 .zsa-kn-curve {fill:none;stroke:var(--zsa-navy);stroke-width:2.5;stroke-linejoin:round;}
 .zsa-kn-curve-cat {fill:none;stroke:var(--zsa-kn-p);stroke-width:2.5;stroke-dasharray:7 4;}
 .zsa-kn-level {stroke:#94a3b8;stroke-width:1;stroke-dasharray:4 3;}
@@ -167,11 +200,21 @@
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){#zsa-kn-canvas.zsa-dd-drop{animation:none}}
 
-/* Keep the original 3:2 particle coordinates on short landscape screens. */
-.zsa-kn-setup .zsa-kn-canvas {max-width:62vh; margin-inline:auto;}
+/* On phones the box sits in the conditions card. On short landscape screens it stays beside the temperature. */
+.zsa-kn-setup .zsa-kn-vessel {max-width:78vh;}
 .zsa-kn-setup .zsa-kn-actions {margin-bottom:16px;}
 @media (min-width:600px) and (max-width:979px) and (max-height:500px) {
-  .zsa-kn-setup .zsa-kn-canvas {grid-column:2; grid-row:3;}
-  .zsa-kn-setup .zsa-kn-legend {grid-column:3; grid-row:3; align-self:center;}
+  .zsa-kn-setup .zsa-kn-chamber {grid-column:2 / -1; grid-row:3;}
   .zsa-kn-setup .zsa-kn-actions {grid-column:1 / -1;}
+}
+/* High contrast: the box, its key and its frame are a picture and keep their own colors. */
+@media(forced-colors:active) {
+  .zsa-kn-chamber {forced-color-adjust:none;}
+  .zsa-kn-boxcard {border:1px solid CanvasText;}
+}
+@media print {
+  .zsa-kn-boxcard,.zsa-kn-bar,.zsa-kn-readouts,.zsa-kn-chamber,.zsa-kn .zsa-kn-vessel .zsa-kn-canvas {background:none;box-shadow:none;}
+  .zsa-kn-frame {display:none;}
+  .zsa-kn .zsa-kn-vessel .zsa-kn-canvas {border:2px solid #0b1626;}
+  .zsa-kn .zsa-kn-bar h2,.zsa-kn .zsa-kn-bar .zsa-eyebrow,.zsa-kn-boxcard .zsa-kn-small,.zsa-kn-chamber,.zsa-kn-readouts dt,.zsa-kn-readouts dd {color:#0b1626;}
 }

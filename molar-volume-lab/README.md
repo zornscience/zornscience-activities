@@ -1,6 +1,8 @@
 # Molar Volume of Hydrogen Lab
 
-Version: 1.0.7
+Version: 1.1.0
+
+The first thing on the page is a large drawing of the bench. It shows the supplies or the analytical balance, a beaker with a thermometer, the gas measuring tube, the acid and a digital barometer. When the tube is turned over, the picture moves in on the beaker and the tube, with a large close-up of the gas and the curved water surface, and a dashed line once the levels match. The reason for each step follows its button. On phones the drawing, the last reading and the button are on the screen together. On a phone held sideways the drawing stays beside the task.
 
 Version 1.0.7: the action button keeps white text on its dark background while a step runs, so students can read it.
 

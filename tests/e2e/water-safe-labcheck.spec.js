@@ -135,7 +135,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Is This Water Safe? Copper Dilution Lab");
     expect(d.activity.id).toBe(58);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({limit: 1, step1: 0, pipet: 1, trap: 1, verdict: 1});
     expect(d.show).toBe(0);
     await finish(page);

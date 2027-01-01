@@ -1,6 +1,12 @@
 # Is This Water Safe? Copper Dilution Lab: testing
 
-Version: 1.0.7
+Version: 1.1.0
+
+## Bench drawing (tests/e2e/water-safe-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, after each action: the drawing, the last reading and the next control are on the screen, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The colorimeter's display shows the last reading, and a sample with more copper is a darker purple.
+- High contrast (light and dark) keeps the flasks, the bottles, the display and the liquid.
 
 Run from the repository root: `node --test tests/unit/water-safe-lab.test.js tests/unit/water-safe-labcheck.test.js` and `npx playwright test tests/e2e/water-safe-lab.spec.js tests/e2e/water-safe-labcheck.spec.js`.
 

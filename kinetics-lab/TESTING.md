@@ -1,5 +1,7 @@
 # Verification record
-Version: 1.3.4
+Version: 1.4.0
+
+`tests/e2e/kinetics-chamber.spec.js` (1.4.0) checks at phone, Chromebook and laptop sizes in both languages that the box, the Pause button and the Temperature slider share one screen, that the box keeps its 3 by 2 shape inside the frame, that the thermometer, the heating plate and the piston follow the settings, and that high contrast keeps the picture.
 
 ## Phone layout
 
