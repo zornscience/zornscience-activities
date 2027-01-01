@@ -1,6 +1,13 @@
 # Molar Volume of Hydrogen Lab: testing
 
-Version: 1.0.7
+Version: 1.1.0
+
+## Bench drawing (tests/e2e/molar-volume-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, after each of the 12 steps: the drawing, the last reading and the button are on the screen, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The balance, the barometer, the thermometer and the close-up agree with the run, with and without the air bubble.
+- The sandpaper and the bubbles move only while their step runs.
+- High contrast (light and dark) keeps the tube, the marks, the close-up and the water line.
 
 ## Phone actions
 

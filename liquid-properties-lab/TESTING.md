@@ -1,12 +1,18 @@
 # Properties of Liquids Lab: testing
 
-Version: 1.0.6
+Version: 1.1.0
 
 ## Phone actions
 
 Run `npx playwright test tests/e2e/phone-actions.spec.js -g liquid-properties-lab`. Check the active control and the resulting observation at 320, 360 and 390 px and in phone landscape in English and Mexican Spanish. Test Enter and taps with reduced motion. Rotate during the first animated step in embed mode and verify focus and the result without manually scrolling.
 
 Run from the repository root: `node --test tests/unit/liquid-properties-lab.test.js tests/unit/liquid-properties-labcheck.test.js` and `npx playwright test tests/e2e/liquid-properties-lab.spec.js tests/e2e/liquid-properties-labcheck.spec.js`.
+
+## Bench drawing (tests/e2e/liquid-properties-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, after trials in the first four parts: the drawing, its meter, the button and the result are on the screen, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- The water dome is the tallest and the oil the flattest, the dot on the graph is at the probe's last temperature, and only mineral oil makes a second layer.
+- High contrast (light and dark) keeps the penny, the graph and the two layers.
 
 ## Unit tests (tests/unit/liquid-properties-lab.test.js)
 

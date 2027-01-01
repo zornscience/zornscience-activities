@@ -110,7 +110,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Properties of Liquids Lab");
     expect(d.activity.id).toBe(49);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(st => [st.key, st.correct]))).toEqual({penny: 1, evap: 1, mix: 0, series: 1, size: 1});
     expect(d.show).toBe(0);
     await finish(page);

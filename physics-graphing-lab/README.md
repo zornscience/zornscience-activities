@@ -1,5 +1,7 @@
 # Physics Graphing Lab
-Version: 1.2.0
+Version: 1.3.0
+
+Version 1.3.0 puts the motion track first, large and in one station with its readouts and the playback controls: a cart with a brass mass on a steel track, wheels that turn as it rolls, and a pointer on the position scale. The settings are beside it from 1000 px and right below it on phones, and each graph carries the color of its quantity. Print lab is next to the written answer. The physics, scenarios, questions, words, CSV and completion code did not change.
 
 Version 1.2.0 adds a Lab check: `?check=1` (add `&lang=es` for Spanish) opens five multiple-choice questions under the lab, each with Set up the lab, feedback on every wrong choice, Show me after two wrong tries, and a completion code (`PHLC`, registry id 16) that the teacher checker reads. Set up the lab loads the question's starting scenario in Explore mode with the Time slider at 0; the student drags the Time slider and reads the readouts. Every number in the questions comes from `physics.js` (`stateAt`, `turnTime`, `fmt`) through `labcheck.js`; `data.js` holds the questions and their Mexican Spanish, and `../shared/zsa-labcheck.js` runs them. The questions match the printable Lab check sheet (`phys-motion-graphs-lab-check.pdf` and its key). Without `?check=1` the lab looks and works as before.
 

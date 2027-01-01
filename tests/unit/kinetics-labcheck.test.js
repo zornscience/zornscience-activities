@@ -133,7 +133,7 @@ test("the KLC entry is id 35 and all 32 first-try patterns with Show me counts r
   assert.deepEqual(spec.items, [0, 1, 2, 3, 4]);
   assert.equal(codes.payloadLength(spec), 15, "two characters longer than a five-question code under id 32");
   const version = html.match(/<meta name="zsa-version" content="([\d.]+)">/)[1];
-  assert.equal(version, "1.3.4");
+  assert.equal(version, "1.4.0");
   for (let mask = 0; mask < 32; mask++) {
     const totals = {}, results = {};
     let score = 0;
@@ -143,7 +143,7 @@ test("the KLC entry is id 35 and all 32 first-try patterns with Show me counts r
       assert.match(code, /^KLC-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]$/);
       const d = codes.checkText("Student\t" + code, 8191)[0].result;
       assert.equal(d.status, "valid"); assert.equal(d.activity.prefix, "KLC"); assert.equal(d.activity.id, 35);
-      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.3"); assert.equal(d.date, "2026-11-29");
+      assert.equal(d.show, show); assert.equal(d.items, 5); assert.equal(d.version, "1.4"); assert.equal(d.date, "2026-11-29");
       assert.deepEqual(Object.fromEntries(d.stats.map(st => [st.key, st.correct])), results);
     }
   }
@@ -183,11 +183,11 @@ test("the lab hands the check a setup that pauses at time 0 with a fixed seed, a
 });
 
 test("the page loads the Lab check after the lab, with one new mount and the lab's own ids untouched", () => {
-  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.3\.4" defer><\/script>/g)].map(x => x[1]);
+  const scripts = [...html.matchAll(/<script src="([^"?]+)\?v=1\.4\.0" defer><\/script>/g)].map(x => x[1]);
   const at = s => scripts.indexOf(s);
   for (const s of ["data.js", "sim.js", "lab.js", "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "labcheck.js"]) assert.ok(at(s) >= 0, s);
   assert.ok(at("data.js") < at("sim.js") && at("sim.js") < at("lab.js") && at("lab.js") < at("../shared/zsa-codes.js") && at("../shared/zsa-codes.js") < at("../shared/zsa-labcheck.js") && at("../shared/zsa-labcheck.js") < at("labcheck.js"));
-  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.3\.4">/);
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/shared\/zsa-labcheck\.css\?v=1\.4\.0">/);
   assert.doesNotMatch(html, /\?v=1\.1\.3|content="1\.1\.3"/);
   assert.equal((html.match(/id="zsa-kt-check"/g) || []).length, 1);
   assert.match(html, /<\/section>\n<\/div>\n<\/div>\n<div class="zsa-kn-checkmount" id="zsa-kt-check"><\/div>\n<p class="zsa-sr-only" id="zsa-kn-live"/);
@@ -197,7 +197,7 @@ test("the page loads the Lab check after the lab, with one new mount and the lab
   assert.equal(M.QUESTIONS.length, 6);
   assert.doesNotMatch(read("kinetics-lab/data.js") + adapter, /zsa-kn-check/);
   const readme = read("kinetics-lab/README.md");
-  assert.match(readme, /^Version: 1\.3\.4$/m);
+  assert.match(readme, /^Version: 1\.4\.0$/m);
   assert.match(readme, /Only the Lab check issues a completion code\./);
   assert.doesNotMatch(readme, /\*\*No completion code\*\* for now|and no completion code: the sandbox/);
 });

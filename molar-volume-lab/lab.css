@@ -1,6 +1,6 @@
 /* Molar Volume of Hydrogen Lab. Classes are zsa-mv-. Load after zsa-base.css and zsa-lab-a11y.css.
-   A lab bench holds the analytical balance, a gas measuring tube clamped upside down in a beaker of water with a
-   thermometer, a barometer on the wall and the supplies. The tube, the gas and the water levels are also told in words
+   A large drawing holds the supplies or the analytical balance, a gas measuring tube (upright, then clamped upside
+   down in a beaker of water with a thermometer and shown close up) and a barometer on the wall. The tube, the gas and the water levels are also told in words
    (the drawing's title, the Last reading display and the Data table), and feedback has ✓ or ↻ and words, so nothing
    relies on color or the picture alone. Text contrast is at least 4.5:1 (checked by axe in the tests). */
 .zsa-mv {--zsa-max-width:1200px; --mv-ink:#0f2540; --mv-bench:#e4ebef; --mv-line:#cbd5e1; --mv-teal:#0d6466;
@@ -18,6 +18,7 @@ body:has(.zsa-mv) {background:#eef2f5;}
 .zsa-mv .zsa-btn.zsa-mv-busy:hover {background:#475569; border-color:#475569; color:white;}
 .zsa-mv-row {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 4px;}
 .zsa-mv-small {font-size:15px; color:#475569;}
+.zsa-mv-safety {margin:8px 0; padding:8px 12px; border-left:4px solid #9a3412; background:#fff7ed; border-radius:0 10px 10px 0; color:#7c2d12; font-size:15px;}
 .zsa-mv-eyebrow {font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--mv-teal); margin:0 0 2px;}
 
 /* Run bar: run number, mode, metal and the lid error */
@@ -46,35 +47,67 @@ body:has(.zsa-mv) {background:#eef2f5;}
 .zsa-mv-tracknum {display:inline-flex; align-items:center; justify-content:center; flex:0 0 28px; height:28px; border-radius:50%; border:2px solid currentColor; font-weight:700;}
 .zsa-mv-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--mv-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-mv-trackdone .zsa-mv-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:640px) { .zsa-mv-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-mv-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-mv-tracknum {flex-basis:24px; height:24px;} }
+/* On phones the four parts take one row: the current part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-mv-track {display:flex;}
+  .zsa-mv-trackstep {flex:0 0 46px; min-height:46px; padding:4px; justify-content:center; overflow-wrap:anywhere;}
+  .zsa-mv-trackstep[aria-current="step"] {flex:1 1 0; justify-content:flex-start; padding:4px 8px;}
+  .zsa-mv-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-mv-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-mv-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
-@media (max-width:979px) { .zsa-mv-layout--task-first .zsa-mv-taskcard {order:-1;} }
+/* Layout. Phones: one column, and the script moves the drawing into the task card. From 601 px the drawing is on the
+   left and stays on the screen beside the task. From 980 px the data table sits under the drawing. */
+.zsa-mv-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
+.zsa-mv-bench {display:contents;}
+.zsa-mv-bench > .zsa-mv-scenebox {position:sticky; top:8px;}
+@media (min-width:601px) {
+  .zsa-mv-layout {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
+  .zsa-mv-bench > .zsa-mv-scenebox {grid-column:1; grid-row:1;}
+  .zsa-mv-taskcard {grid-column:2; grid-row:1;}
+  .zsa-mv-bench > .zsa-mv-tablewrap {grid-column:1 / -1;}
+}
+@media (min-width:980px) {
+  .zsa-mv-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto 1fr;}
+  .zsa-mv-bench > .zsa-mv-scenebox {position:static;}
+  .zsa-mv-taskcard {grid-row:1 / 3;}
+  .zsa-mv-bench > .zsa-mv-tablewrap {grid-column:1; grid-row:2;}
+}
 
 /* The bench */
-.zsa-mv-bench {min-width:0; background:var(--mv-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--mv-ink);}
-.zsa-mv .zsa-mv-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-mv-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--mv-line); border-radius:14px; padding:8px;}
-.zsa-mv-scene {display:block; width:100%; height:auto; border-radius:10px;}
-.zsa-mv-svglabel {font-size:24px; font-weight:650; fill:#1e293b;}
-.zsa-mv-readout {font-size:19px; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; fill:#86efac;}
-.zsa-mv-tiny {font-size:13px; font-weight:600; fill:#1e293b;}
-.zsa-mv-closenum {font-size:15px; font-weight:700; fill:#1e293b;}
-.zsa-mv-tinylight {font-size:15px; font-weight:650; fill:#e2e8f0;}
-.zsa-mv-fizz {animation:zsa-mv-rise .6s linear infinite;}
-@keyframes zsa-mv-rise {from {transform:translateY(6px); opacity:.5;} to {transform:translateY(-6px); opacity:1;}}
-@media (prefers-reduced-motion:reduce) { .zsa-mv-fizz {animation:none;} }
-.zsa-mv-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:#0b1d12; color:#4ade80; border-radius:12px; padding:8px 14px; font-variant-numeric:tabular-nums;}
-.zsa-mv .zsa-mv-meterlabel {margin:0; font-size:14px; color:#bbf7d0; letter-spacing:.04em; flex:1 1 100%;}
-.zsa-mv .zsa-mv-display {margin:0; font-size:32px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#4ade80;}
+.zsa-mv-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-mv .zsa-mv-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
+.zsa-mv-benchtitle span {font-weight:700; color:white;}
+.zsa-mv-scene {display:block; width:100%; height:auto; max-height:56vh; background:#1b334a;}
+.zsa-mv-svglabel {font-size:23px; font-weight:650; fill:white;}
+.zsa-mv-readout {font:700 29px ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; fill:#96fdd7;}
+.zsa-mv-tiny {font-size:19px; font-weight:750; fill:#0f2540;}
+.zsa-mv-closenum {font-size:29px; font-weight:750; fill:#0f2540;}
+.zsa-mv-mark10 {font-size:20px; font-weight:700; fill:white; stroke:#14253a; stroke-width:4px; paint-order:stroke;}
+/* The bubbles and the sandpaper move only while that step runs. */
+.zsa-mv-fizz {animation:zsa-mv-rise .3s linear infinite;}
+.zsa-mv-rub {animation:zsa-mv-rub .24s ease-in-out infinite alternate;}
+@keyframes zsa-mv-rise {from {transform:translateY(8px); opacity:.6;} to {transform:translateY(-8px); opacity:1;}}
+@keyframes zsa-mv-rub {from {transform:translateX(-10px);} to {transform:translateX(26px);}}
+@media (prefers-reduced-motion:reduce) { .zsa-mv .zsa-mv-fizz, .zsa-mv .zsa-mv-rub {animation:none;} }
+@media (forced-colors:active) {
+  .zsa-mv-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-mv-scene :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-mv-scene [fill="none"] {fill:none;}
+  .zsa-mv-scene .zsa-mv-water {fill:GrayText; fill-opacity:.55;}
+  .zsa-mv-scene [fill="url(#zsa-mv-glass)"] {fill:none;}
+  .zsa-mv-scene .zsa-mv-solid {fill:CanvasText;}
+  .zsa-mv-scene .zsa-mv-detail {display:none;}
+  .zsa-mv-scene text {fill:CanvasText; stroke:none;}
+}
+.zsa-mv-meter {display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; color:#96fdd7; padding:8px 15px 10px; font-variant-numeric:tabular-nums;}
+.zsa-mv .zsa-mv-meterlabel {margin:0; font-size:14px; line-height:1.35; color:#c2d5e6; flex:1 1 100%;}
+.zsa-mv .zsa-mv-display {margin:0; font-size:28px; font-weight:700; line-height:1.1; font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; color:#96fdd7;}
 .zsa-mv-unit {font-size:22px;}
-.zsa-mv .zsa-mv-meternote {margin:0; color:#d1fae5;}
+.zsa-mv .zsa-mv-meternote {margin:0; color:#c2d5e6;}
 
 /* Tables */
-.zsa-mv-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--mv-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-mv-tablewrap {overflow-x:auto; margin:0; max-width:100%; background:white; border:1px solid var(--mv-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-mv-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
 .zsa-mv-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--mv-ink);}
 .zsa-mv-table th, .zsa-mv-table td {padding:6px 8px; border-top:1px solid var(--mv-line); text-align:right; vertical-align:middle;}
@@ -82,9 +115,11 @@ body:has(.zsa-mv) {background:#eef2f5;}
 .zsa-mv-table th[scope="row"] {font-weight:600;}
 .zsa-mv-table thead th {background:#f1f5f9; color:var(--mv-ink); font-size:14px;}
 
+.zsa-mv-taskcard .zsa-mv-tablewrap {margin:10px 0;}
+.zsa-mv-taskcard .zsa-btn[data-zsa-key="act"] {flex:1 1 auto; min-height:56px; font-weight:650;}
 .zsa-mv-vapor {max-width:360px;}
 /* Task card */
-.zsa-mv-taskcard {background:white; border:1px solid var(--mv-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-mv-taskcard {background:white; border:1px solid var(--mv-line); border-radius:16px; padding:12px 18px 16px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
 .zsa-mv-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-mv .zsa-mv-next {font-weight:650; color:var(--mv-ink);}
 .zsa-mv-steps {margin:8px 0; padding:8px 12px 8px 32px; border-left:4px solid var(--mv-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--mv-ink);}
@@ -113,9 +148,7 @@ body:has(.zsa-mv) {background:#eef2f5;}
 .zsa-mv-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--mv-ink);}
 @media (max-width:480px) {
   .zsa-mv {padding-left:10px; padding-right:10px;}
-  .zsa-mv-bench {padding:10px;}
   .zsa-mv-taskcard {padding:12px;}
-  .zsa-mv .zsa-mv-display {font-size:30px;}
   .zsa-mv-table th, .zsa-mv-table td {padding:5px 5px;}
   .zsa-mv-barside {margin-left:0;}
 }
@@ -130,13 +163,19 @@ body:has(.zsa-mv) {background:#eef2f5;}
 @keyframes zsa-dd-pulse{50%{outline-color:#a9c2ff}}
 @media (prefers-reduced-motion:reduce){.zsa-mv-scene.zsa-dd-drop{animation:none}}
 
-/* The existing scene sits with the phone action. Short screens need room for the readout beside it. */
-.zsa-mv-taskcard .zsa-mv-scenebox {margin-top:10px; grid-template-columns:minmax(0,1fr);}
-.zsa-mv-taskcard .zsa-mv-scene {max-height:32vh;}
-.zsa-mv-taskcard .zsa-mv-meter {padding:6px 10px; gap:2px 8px;}
-.zsa-mv-taskcard .zsa-mv-display {font-size:26px;}
-.zsa-mv-taskcard .zsa-mv-scenebox + .zsa-mv-row {margin-top:8px;}
-@media (min-width:520px) and (max-height:500px) {
-  .zsa-mv-taskcard .zsa-mv-scenebox:has(.zsa-mv-meter) {grid-template-columns:minmax(0,1fr) 40%; align-items:center;}
-  .zsa-mv-taskcard .zsa-mv-scene {max-height:46vh;}
+/* On phones the drawing fills the task card from edge to edge, under its title. */
+@media (max-width:600px) {
+  .zsa-mv .zsa-mv-taskcard {padding:10px 12px 12px;}
+  .zsa-mv-taskcard .zsa-mv-scenebox {margin:8px -13px 10px; border-width:1px 0; border-radius:0;}
+  .zsa-mv-taskcard .zsa-mv-benchtitle {display:none;}
+  .zsa-mv-scene {max-height:36vh;}
+  .zsa-mv-meter {padding:5px 12px 7px; gap:0 10px;}
+  .zsa-mv .zsa-mv-display {font-size:24px;}
+  .zsa-mv-row {margin:8px 0 4px;}
+}
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-mv .zsa-mv-benchtitle {padding:5px 12px;}
+  .zsa-mv-meter {padding:4px 12px 6px;}
+  .zsa-mv .zsa-mv-display {font-size:22px;}
+  .zsa-mv-scene {max-height:calc(100vh - 130px);}
 }

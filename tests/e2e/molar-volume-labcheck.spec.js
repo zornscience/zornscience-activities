@@ -137,7 +137,7 @@ for (const lang of ["en", "es"]) {
     expect(d.status).toBe("valid");
     expect(d.activity.name).toBe("Molar Volume of Hydrogen Lab");
     expect(d.activity.id).toBe(codes.activity("MVLC").id);
-    expect(d.version).toBe("1.0");
+    expect(d.version).toBe("1.1");
     expect(Object.fromEntries(d.stats.map(s => [s.key, s.correct]))).toEqual({moles: 1, pressure: 1, stp: 0, molar: 1, bubble: 1});
     expect(d.show).toBe(0);
     await finish(page);

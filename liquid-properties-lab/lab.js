@@ -258,50 +258,117 @@
   }
 
   // ---- The bench drawings ----
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-lq-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out. wet: every liquid.
+  const detail = {class: "zsa-lq-detail"}, wet = {class: "zsa-lq-liquid"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-lq-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("dark", "3c4a57 1f2b35 0f1821", down);
+    gradient("glass", "ffffff/.65 ffffff/.1 ffffff/0 8fb3c9/.35");
+    gradient("bottle", "d9f1ff/.9 a9d5ec/.75 7fb6d3/.85");
+    gradient("rubber", "7d1f1a d8564d a5312a 6a1814");
+    gradient("wood", "c58b52 9a6532 6d441d", down);
+    gradient("copper", "f7c497 d5834c b3622f", {x2: 1, y2: 1});
+    gradient("rim", "7a3a17 d98a54 f3bd8f b8652f 6b3112");
+    gradient("dome", "ffffff/.75 ffffff/.25 ffffff/.08", down);
+    gradient("blue", "9ad1fb 4f9fe8 2f78c9", down);
+    gradient("oil", "fdf3cf f3d98c e3bd5f", down);
+  }
+  // A squeeze bottle or reagent bottle: the band has the color of the liquid's line and drops.
+  function bottle(pic, x, y, id) {
+    const g = group(pic, {transform: `translate(${x} ${y})`});
+    rect(g, 22, -128, 28, 20, 4, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2});
+    path(g, "M25 -108H47V-98Q72 -90 72 -68V-8Q72 0 64 0H8Q0 0 0 -8V-68Q0 -90 25 -98Z", paint("bottle"), {stroke: "#4f7f9f", "stroke-width": 2.5});
+    rect(g, 3, -62, 66, 40, 2, "#ffffff", {stroke: "#54697a", "stroke-width": 1.5});
+    path(g, "M36 -58q11 14 11 21a11 11 0 0 1-22 0q0-7 11-21Z", COLORS[id], {class: "zsa-lq-solid"});
+    line(g, "M10 -82V-68", "#ffffff", 4, {opacity: .8, ...detail});
+  }
+
   // share is how far the trial has played (0 to 1), or null before it starts. A finished trial is drawn at 1.
   function drawScene(n, id, share) {
     const box = $("scene");
     if (!box) return;
     box.replaceChildren();
-    const pic = svg("svg", {viewBox: "0 0 600 330", class: "zsa-lq-scene", role: "img", "aria-labelledby": "zsa-lq-scene-title"}, box);
+    const pic = svg("svg", {viewBox: "0 0 640 400", class: "zsa-lq-scene", role: "img", "aria-labelledby": "zsa-lq-scene-title"}, box);
     const title = svg("title", {id: "zsa-lq-scene-title"}, pic);
-    svg("path", {d: "M0 0H600V330H0Z", fill: "#eef3f6"}, pic);
-    svg("path", {d: "M0 270H600V330H0Z", fill: "#d5d9d2"}, pic);
-    svg("path", {d: "M0 270H600", stroke: "#94a3b8", "stroke-width": 2}, pic);
+    materials(pic);
+    // The wall and the table run past the picture on both sides, so a wide or short card has no empty edges.
+    const table = KIND[n] === "drops" ? 236 : 346;
+    rect(pic, -1500, -300, 3700, 1000, 0, paint("wall"));
+    oval(pic, 320, 170, 360, 220, paint("glow"), detail);
+    rect(pic, -1500, table, 3700, 600, 0, paint("table"));
+    line(pic, `M-1500 ${table}H2200`, "#8ea0ae", 2.5, detail);
     if (KIND[n] === "drops") title.textContent = drawPenny(pic, id, share);
     else if (KIND[n] === "mix") title.textContent = drawTube(pic, id, share);
     else title.textContent = drawProbe(pic, n, id, share);
     if (KIND[n] === "evap") setReading(n, id, share);
     if (KIND[n] === "drops") setCount(id, share);
   }
-  // Drops on a penny, seen from the side.
+  // Drops on a penny, seen from just above the bench.
   function dropsAt(id, share) { return share === null ? 0 : Math.min(run.drops[id] + 1, Math.floor(share * (run.drops[id] + 1.6))); }
+  function goggles(pic) {
+    const g = group(pic, {transform: "translate(470 168)"});
+    line(g, "M10 34Q-16 8 24 4H124Q164 8 140 34", "#7f93a3", 8);
+    path(g, "M14 14Q74 0 136 14Q150 40 132 62Q104 74 88 54Q75 40 62 54Q46 74 18 62Q0 40 14 14Z", "#bfe6ff", {"fill-opacity": .5, stroke: "#dcecf6", "stroke-width": 5});
+    line(g, "M26 26L42 50M36 24L48 42M100 26L116 50", "#ffffff", 4, {opacity: .6, ...detail});
+  }
   function drawPenny(pic, id, share) {
-    const k = dropsAt(id, share), p = model.penny(run, id, k);
-    const color = COLORS[id];
-    // The penny
-    svg("ellipse", {cx: 300, cy: 262, rx: 120, ry: 10, fill: "#9a5b2f", stroke: "#6b3a1c", "stroke-width": 2}, pic);
-    svg("rect", {x: 180, y: 252, width: 240, height: 10, fill: "#b8743e"}, pic);
-    svg("ellipse", {cx: 300, cy: 252, rx: 120, ry: 10, fill: "#c98a4b", stroke: "#6b3a1c", "stroke-width": 2}, pic);
+    const k = dropsAt(id, share), p = model.penny(run, id, k), color = COLORS[id];
+    const cx = 320, face = 290, rx = 186, ry = 32, edge = 20;
+    bottle(pic, 34, 264, id);
+    goggles(pic);
+    path(pic, "M82 262H558L622 366H18Z", "#eef3f6", {stroke: "#9fb2c0", "stroke-width": 2});
+    path(pic, "M100 270H540M60 352H580", "none", {stroke: "#ced9e1", "stroke-width": 3, "stroke-dasharray": "3 9", ...detail});
+    oval(pic, cx, face + edge + 9, rx + 8, ry + 2, "#0f1821", {opacity: .28, ...detail});
+    // The penny: a ribbed copper edge, then the face with its raised rim
+    path(pic, `M${cx - rx} ${face}V${face + edge}A${rx} ${ry} 0 0 0 ${cx + rx} ${face + edge}V${face}Z`, paint("rim"), {stroke: "#5f2c10", "stroke-width": 2.5});
+    oval(pic, cx, face, rx, ry, paint("copper"), {stroke: "#5f2c10", "stroke-width": 2.5});
+    oval(pic, cx, face, rx - 13, ry - 4, "none", {stroke: "#93491d", "stroke-width": 2.5});
+    oval(pic, cx, face + 1, rx - 15, ry - 5, "none", {stroke: "#ffd9b8", "stroke-width": 1.5, opacity: .7, ...detail});
     // The liquid: a dome whose height depends on the liquid's cohesion and the share of drops added.
-    const tall = {water: 62, ipa: 26, acetone: 20, oil: 12}[id];
-    const h = tall * p.height;
+    const h = {water: 104, ipa: 44, acetone: 32, oil: 17}[id] * p.height;
     if (p.count > 0) {
-      const spread = id === "water" ? 70 + 46 * p.height : 118;
-      svg("path", {d: `M${300 - spread} 252Q${300 - spread} ${252 - h * 1.25} 300 ${252 - h * 1.25}Q${300 + spread} ${252 - h * 1.25} ${300 + spread} 252Z`, fill: color, opacity: 0.32, stroke: color, "stroke-width": 2}, pic);
+      const across = id === "water" ? 108 + 74 * p.height : 180, bulge = id === "water" ? 1.05 : 1, deep = ry * across / rx;
+      const dome = `M${cx - across} ${face}C${cx - across * bulge} ${face - h * 1.33 - deep * .4} ${cx + across * bulge} ${face - h * 1.33 - deep * .4} ${cx + across} ${face}A${across} ${deep} 0 0 1 ${cx - across} ${face}Z`;
+      path(pic, dome, "#e8f5fc", {"fill-opacity": .5, ...detail});
+      path(pic, dome, color, {"fill-opacity": .36, stroke: color, "stroke-width": 3, class: "zsa-lq-liquid zsa-lq-dome"});
+      path(pic, dome, paint("dome"), detail);
+      line(pic, `M${cx - across * .62} ${face - h * .62}Q${cx - across * .42} ${face - h * .92 - 5} ${cx - across * .12} ${face - h - 5}`, "#ffffff", 5, {opacity: .85, ...detail});
     }
     if (p.spilled) {
-      svg("path", {d: "M420 252q10 4 12 16h-10q-2-8-8-10z", fill: color, opacity: 0.45}, pic);
-      svg("ellipse", {cx: 450, cy: 272, rx: 46, ry: 5, fill: color, opacity: 0.35}, pic);
+      path(pic, "M476 330q44 -8 78 6t28 20q-34 12 -78 8t-62 -14t34 -20Z", color, {"fill-opacity": .45, stroke: color, "stroke-width": 2.5, ...wet});
+      path(pic, "M462 296q24 -2 40 2q4 12 12 40h-30q0 -28 -22 -42Z", color, {"fill-opacity": .5, stroke: color, "stroke-width": 2.5, ...wet});
+      line(pic, "M494 304q6 14 8 28", "#ffffff", 3.5, {opacity: .7, ...detail});
     }
     // The dropper
-    svg("rect", {x: 286, y: 20, width: 28, height: 40, rx: 10, fill: "#334155"}, pic);
-    svg("path", {d: "M290 60h20l-6 70h-8z", fill: "#e2e8f0", stroke: "#64748b", "stroke-width": 2}, pic);
+    const left = 1 - .8 * k / (run.drops[id] + 1);
+    path(pic, `M${cx - 9} ${108 - 62 * left}H${cx + 9}V108L${cx + 4} 146H${cx - 4}L${cx - 9} 108Z`, color, {"fill-opacity": .6, ...wet});
+    path(pic, `M${cx - 11} 40H${cx + 11}V108L${cx + 5} 150H${cx - 5}L${cx - 11} 108Z`, paint("glass"), {stroke: "#e4f1f8", "stroke-width": 3});
+    path(pic, `M${cx - 15} 46V4Q${cx - 15} -14 ${cx} -14T${cx + 15} 4V46Z`, paint("rubber"), {stroke: "#4a0f0c", "stroke-width": 2.5});
     if (share !== null && share < 1 && k <= run.drops[id]) {
       const fall = (share * (run.drops[id] + 1.6)) % 1;
-      svg("ellipse", {cx: 300, cy: 140 + fall * (238 - 140 - h), rx: 5, ry: 7, fill: color, opacity: 0.75}, pic);
+      path(pic, "M0 -13q9 11 9 17a9 9 0 0 1-18 0q0-6 9-17Z", color, {transform: `translate(${cx} ${168 + fall * (face - 178 - h)})`, stroke: "#ffffff", "stroke-width": 2, class: "zsa-lq-solid"});
     }
-    svg("text", {x: 300, y: 312, "text-anchor": "middle", class: "zsa-lq-svglabel", "aria-hidden": "true"}, pic, NameOf(id));
+    caption(pic, 320, 391, "zsa-lq-svglabel", NameOf(id));
     const parts = [t("A penny on the bench with a dropper of {liquid} above it.", {liquid: nameOf(id)})];
     if (share === null) parts.push(t("No drops yet."));
     else if (p.spilled) parts.push(t("The penny held {n} drops. The next drop spilled over the edge.", {n: run.drops[id]}));
@@ -312,42 +379,59 @@
     const r = root.querySelector('[data-zsa-key="count"]');
     if (r) r.textContent = String(Math.min(run.drops[id], dropsAt(id, share)));
   }
-  // A probe wrapped in filter paper, and the graph of its temperature.
-  const GX = 262, GW = 310, GY = 26, GH = 200, TMAX = 25;
+  // A probe wrapped in filter paper, wired to a screen with the graph of its temperature.
+  const GX = 308, GW = 302, GY = 58, GH = 232, TMAX = 25;
   const gx = s => GX + GW * s / model.WINDOW, gy = c => GY + GH * (1 - c / TMAX);
   function drawProbe(pic, n, id, share) {
     const lab = share === null ? 0 : share * model.WINDOW;
-    // The bench edge, the probe and the paper
-    svg("rect", {x: 10, y: 172, width: 110, height: 98, fill: "#cbd5c4"}, pic);
-    svg("path", {d: "M10 172h110", stroke: "#64748b", "stroke-width": 3}, pic);
-    svg("path", {d: "M56 160H22", stroke: "#1e293b", "stroke-width": 6, "stroke-linecap": "round"}, pic);
-    svg("rect", {x: 56, y: 155, width: 92, height: 10, rx: 3, fill: "#94a3b8"}, pic);
-    svg("rect", {x: 146, y: 156, width: 30, height: 8, rx: 3, fill: "#64748b"}, pic);
-    const wet = share === null ? 1 : Math.max(0, 1 - lab / model.EVAP[id].low * 0.9);
-    svg("rect", {x: 160, y: 150, width: 40, height: 20, rx: 4, fill: "#ffffff", stroke: "#94a3b8"}, pic);
-    svg("rect", {x: 160, y: 150, width: 40, height: 20, rx: 4, fill: COLORS[id], opacity: (0.08 + 0.4 * wet).toFixed(2)}, pic);
-    svg("text", {x: 92, y: 142, "text-anchor": "middle", class: "zsa-lq-svgsmall", "aria-hidden": "true"}, pic, t("Probe"));
-    svg("text", {x: 180, y: 194, "text-anchor": "middle", class: "zsa-lq-svgsmall", "aria-hidden": "true"}, pic, t("Filter paper"));
-    // The graph
-    svg("rect", {x: GX, y: GY, width: GW, height: GH, fill: "white", stroke: "#94a3b8"}, pic);
+    const damp = share === null ? 1 : Math.max(0, 1 - lab / model.EVAP[id].low * 0.9);
+    // The wooden bench edge, with the probe taped to it so its tip hangs in the air
+    rect(pic, -1500, 182, 1596, 164, 6, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
+    rect(pic, -1500, 182, 1602, 16, 4, "#dca86d", {stroke: "#4c2f12", "stroke-width": 2.5});
+    line(pic, "M10 226Q50 218 84 230M20 268Q52 278 86 266M8 308Q40 300 80 312", "#5f3a17", 2.5, {opacity: .6, ...detail});
+    line(pic, "M28 168C-20 168 -14 74 60 62S190 52 250 52", "#0c141c", 9);
+    line(pic, "M28 168C-20 168 -14 74 60 62S190 52 250 52", "#6e8191", 4, detail);
+    rect(pic, 24, 156, 92, 25, 8, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2.5});
+    rect(pic, 116, 163, 104, 11, 5, paint("steel"), {stroke: "#4c5b67", "stroke-width": 2});
+    path(pic, "M46 151H72V196H46Z", "#f4e7b8", {stroke: "#a58d46", "stroke-width": 2});
+    // The filter paper, damp until the liquid is gone
+    rect(pic, 142, 146, 78, 45, 7, "#ffffff", {stroke: "#8fa3b4", "stroke-width": 2.5});
+    rect(pic, 142, 146, 78, 45, 7, COLORS[id], {"fill-opacity": (.06 + .42 * damp).toFixed(2), class: "zsa-lq-paper"});
+    line(pic, "M158 147V190M204 147V190", "#b83a34", 4);
+    if (share !== null && share < 1 && damp > 0 && run.dt[id] >= .5) {
+      for (let i = 0; i < 3; i++) {
+        const rise = (share * 9 + i / 3) % 1;
+        line(pic, `M${162 + i * 20} ${138 - rise * 26}q-8 -8 0 -16t0 -16`, "#dff3ff", 4, {opacity: (.9 * (1 - rise)).toFixed(2)});
+      }
+    }
+    caption(pic, 66, 140, "zsa-lq-svgsmall", t("Probe"));
+    caption(pic, 176, 216, "zsa-lq-svgsmall", t("Filter paper"));
+    bottle(pic, 140, 358, id);
+    caption(pic, 176, 389, "zsa-lq-svglabel", NameOf(id));
+    // The screen with the graph
+    rect(pic, 404, 356, 120, 26, 5, paint("dark"), {stroke: "#5b6c7b", "stroke-width": 2});
+    rect(pic, 246, 8, 388, 352, 16, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 3});
+    rect(pic, 258, 20, 364, 328, 7, "#fbfdfe", {stroke: "#3b5160", "stroke-width": 1.5});
     for (let c = 0; c <= TMAX; c += 5) {
-      svg("path", {d: `M${GX} ${gy(c)}h${GW}`, stroke: "#e2e8f0"}, pic);
-      svg("text", {x: GX - 6, y: gy(c) + 5, "text-anchor": "end", class: "zsa-lq-svgtick", "aria-hidden": "true"}, pic, String(c));
+      line(pic, `M${GX} ${gy(c)}h${GW}`, "#d5e0e8", 1.5, {class: "zsa-lq-grid"});
+      caption(pic, GX - 8, gy(c) + 6, "zsa-lq-svgtick", String(c), "end");
     }
     for (let s = 0; s <= model.WINDOW; s += 60) {
-      svg("path", {d: `M${gx(s)} ${GY}v${GH}`, stroke: "#e2e8f0"}, pic);
-      svg("text", {x: gx(s), y: GY + GH + 18, "text-anchor": "middle", class: "zsa-lq-svgtick", "aria-hidden": "true"}, pic, String(s));
+      line(pic, `M${gx(s)} ${GY}v${GH}`, "#d5e0e8", 1.5, {class: "zsa-lq-grid"});
+      caption(pic, Math.min(gx(s), 602), GY + GH + 22, "zsa-lq-svgtick", String(s));
     }
-    svg("text", {x: GX + GW / 2, y: GY + GH + 38, "text-anchor": "middle", class: "zsa-lq-svgsmall", "aria-hidden": "true"}, pic, t("Time (s)"));
-    svg("text", {x: GX - 34, y: GY - 10, "text-anchor": "start", class: "zsa-lq-svgsmall", "aria-hidden": "true"}, pic, t("Temperature (°C)"));
+    line(pic, `M${GX} ${GY}V${GY + GH}H${GX + GW}`, "#46596a", 3);
+    caption(pic, GX + GW / 2, GY + GH + 46, "zsa-lq-svgaxis", t("Time (s)"));
+    caption(pic, 268, 44, "zsa-lq-svgaxis", t("Temperature (°C)"), "start");
     // Other liquids already run in this part, in gray, then this one in color.
     const curve = (liq, upTo, attrs) => {
       const pts = [];
       for (let s = 0; s <= upTo + 0.001; s += 4) pts.push(gx(s).toFixed(1) + " " + gy(model.temp(run, liq, s)).toFixed(1));
       if (pts.length > 1) svg("path", Object.assign({d: "M" + pts.join("L"), fill: "none", "stroke-linejoin": "round"}, attrs), pic);
     };
-    SETS()[n].forEach(liq => { if (liq !== id && done.has(key(n, liq))) curve(liq, model.WINDOW, {stroke: "#94a3b8", "stroke-width": 2}); });
-    if (share !== null) curve(id, lab, {stroke: COLORS[id], "stroke-width": 4});
+    SETS()[n].forEach(liq => { if (liq !== id && done.has(key(n, liq))) curve(liq, model.WINDOW, {stroke: "#8496a5", "stroke-width": 2.5, class: "zsa-lq-past"}); });
+    if (share !== null) curve(id, lab, {stroke: COLORS[id], "stroke-width": 6, class: "zsa-lq-curve"});
+    oval(pic, gx(lab), gy(model.temp(run, id, lab)), 8, 8, COLORS[id], {stroke: "#ffffff", "stroke-width": 2.5, class: "zsa-lq-solid"});
     const parts = [t("A temperature probe wrapped in filter paper hangs over the edge of the bench. Next to it is a graph of temperature against time.")];
     if (share === null) parts.push(t("The paper is soaked in {liquid}. The probe reads {temp}.", {liquid: nameOf(id), temp: deg(run.room)}));
     else parts.push(t("{Liquid}: after {time} s the probe reads {temp}. The lowest so far is {low}.", {Liquid: NameOf(id), time: Math.round(lab), temp: deg(model.temp(run, id, lab)), low: deg(lowSoFar(id, lab))}));
@@ -362,26 +446,41 @@
   }
   // A test tube of blue water, with the liquid added and shaken.
   function drawTube(pic, id, share) {
-    const two = model.MIX[id] === "two";
-    const g = svg("g", {}, pic);
-    const tilt = share !== null && share > 0.3 && share < 0.7 ? Math.sin(share * 60) * 12 : 0;
-    g.setAttribute("transform", `rotate(${tilt.toFixed(1)} 300 160)`);
-    const left = 270, right = 330, top = 40, bottom = 250;
-    const water = 160, full = share === null ? water : 100;
-    svg("path", {d: `M${left} ${full}V${bottom - 30}a30 30 0 0 0 60 0V${full}Z`, fill: "#93c5fd", opacity: 0.85}, g);
-    if (share !== null) {
-      const settled = share >= 0.7;
-      if (two && settled) {
-        svg("path", {d: `M${left} ${full}H${right}V${water}H${left}Z`, fill: "#fef3c7"}, g);
-        svg("path", {d: `M${left} ${water}H${right}`, stroke: "#a16207", "stroke-width": 2}, g);
-      } else if (two) {
-        for (let i = 0; i < 12; i++) svg("circle", {cx: left + 8 + (i * 17) % 44, cy: 110 + (i * 37) % 110, r: 4 + i % 3, fill: "#fef3c7", stroke: "#a16207"}, g);
-      } else svg("path", {d: `M${left} ${full}V${water}H${right}V${full}Z`, fill: "#93c5fd", opacity: 0.85}, g);
+    const two = model.MIX[id] === "two", shaking = share !== null && share > 0.3 && share < 0.7, settled = share !== null && share >= 0.7;
+    const left = 276, right = 364, top = 44, bottom = 334, water = 226, full = share === null ? water : 126;
+    const inside = y => `M${left} ${y}V${bottom - 44}a44 44 0 0 0 88 0V${y}Z`;
+    // The beaker of dyed water on the left, the other liquid on the right
+    path(pic, "M36 262H132V344Q132 352 124 352H44Q36 352 36 344Z", paint("blue"), wet);
+    path(pic, "M28 214Q36 216 36 226V344Q36 352 44 352H124Q132 352 132 344V226Q132 216 140 214", paint("glass"), {stroke: "#dcecf6", "stroke-width": 4});
+    line(pic, "M36 262H132", "#e3f3ff", 3);
+    line(pic, "M48 232V336", "#ffffff", 5, {opacity: .5, ...detail});
+    bottle(pic, 556, 354, id);
+    const rack = () => {
+      rect(pic, 206, 314, 228, 42, 7, paint("wood"), {stroke: "#4c2f12", "stroke-width": 2.5});
+      line(pic, "M222 330Q300 322 420 332M222 344Q330 338 418 345", "#5f3a17", 2, {opacity: .55, ...detail});
+    };
+    if (shaking) rack();
+    const g = group(pic, {transform: shaking ? `rotate(${(Math.sin(share * 60) * 12).toFixed(1)} 320 190) translate(0 -12)` : null});
+    path(g, inside(full), paint("blue"), wet);
+    if (share !== null && two && settled) {
+      path(g, `M${left} ${full}H${right}V${water}H${left}Z`, paint("oil"), {class: "zsa-lq-oil"});
+      line(g, `M${left} ${water}Q320 ${water + 8} ${right} ${water}`, "#8a5a0c", 4);
+    } else if (share !== null && two) {
+      for (let i = 0; i < 16; i++) oval(g, left + 13 + (i * .618 % 1) * 62, full + 15 + i * 10.5, 5 + i * 7 % 5, 5 + i * 7 % 5, "#fbe9b0", {stroke: "#8a5a0c", "stroke-width": 2, class: "zsa-lq-oil"});
     }
-    svg("path", {d: `M${left} ${top}V${bottom - 30}a30 30 0 0 0 60 0V${top}`, fill: "none", stroke: "#64748b", "stroke-width": 3}, g);
-    if (share !== null) svg("rect", {x: left - 4, y: top - 22, width: 68, height: 26, rx: 5, fill: "#475569"}, g);
-    svg("rect", {x: 190, y: 250, width: 220, height: 20, rx: 4, fill: "#a8a29e"}, pic);
-    svg("text", {x: 300, y: 312, "text-anchor": "middle", class: "zsa-lq-svglabel", "aria-hidden": "true"}, pic, t("Water + {liquid}", {liquid: nameOf(id)}));
+    line(g, `M${left} ${full}Q320 ${full + 8} ${right} ${full}`, "#ffffff", 3.5);
+    path(g, `M${left} ${top}V${bottom - 44}a44 44 0 0 0 88 0V${top}`, paint("glass"), {stroke: "#e4f1f8", "stroke-width": 4.5});
+    line(g, `M${left + 13} ${top + 20}V${bottom - 56}`, "#ffffff", 6, {opacity: .5, ...detail});
+    if (share === null) rect(g, left - 7, top - 6, 102, 11, 5.5, "#eef6fb", {stroke: "#6d8494", "stroke-width": 2});
+    else path(g, `M${left - 6} ${top - 26}H${right + 6}L${right - 3} ${top + 20}H${left + 3}Z`, paint("dark"), {stroke: "#8fa3b4", "stroke-width": 2.5});
+    if (!shaking) rack();
+    if (two && settled) {
+      line(pic, `M${right + 6} ${(full + water) / 2}h28`, "#96fdd7", 3);
+      caption(pic, right + 42, (full + water) / 2 + 8, "zsa-lq-svglabel", NameOf("oil"), "start");
+      line(pic, `M${left - 6} 272h-28`, "#96fdd7", 3);
+      caption(pic, left - 42, 280, "zsa-lq-svglabel", NameOf("water"), "end");
+    }
+    caption(pic, 320, 389, "zsa-lq-svglabel", t("Water + {liquid}", {liquid: nameOf(id)}));
     const parts = [t("A test tube with 5 mL of water dyed with blue food coloring.")];
     if (share === null) parts.push(t("5 mL of {liquid} is ready to add.", {liquid: nameOf(id)}));
     else if (share < 0.7) parts.push(t("The stoppered tube is being shaken."));
@@ -392,7 +491,7 @@
   // ---- The bench ----
   // Use one drawing and one meter. In the phone layout put them just
   // above the action and keep the data tables after the task in Tab order.
-  const phone = matchMedia("(max-width:600px), (max-width:979px) and (max-height:500px)");
+  const phone = matchMedia("(max-width:600px)");
   let sceneBox;
   function placeScene() {
     const task = $("task"), bench = $("bench");
@@ -405,19 +504,21 @@
     }
     if (!sceneBox) return;
     if (!compact) {
-      if (sceneBox.parentElement !== bench) bench.firstElementChild.after(sceneBox);
+      if (sceneBox.parentElement !== bench) bench.prepend(sceneBox);
     } else task.querySelector('[data-zsa-key="act"]').parentElement.before(sceneBox);
   }
+  // Keep the drawing, its meter, the button and the last result on the screen together.
   function showAction() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (active.dataset.zsaKey !== "act") return;
-    const top = sceneBox.getBoundingClientRect().top - 8;
+    const scene = sceneBox.getBoundingClientRect(), button = active.getBoundingClientRect();
     const observation = $("task").querySelector(".zsa-lq-observe");
-    let bottom = (observation || active).getBoundingClientRect().bottom + 8;
+    const top = Math.min(scene.top, button.top) - 8;
+    let bottom = Math.max(scene.bottom, (observation || active).getBoundingClientRect().bottom) + 8;
     // On short screens prioritize the result sentence over the extra notes.
     if (observation && bottom - top > innerHeight) {
-      bottom = observation.querySelector(".zsa-lq-observetitle").getBoundingClientRect().bottom + 8;
+      bottom = Math.max(scene.bottom, observation.querySelector(".zsa-lq-observetitle").getBoundingClientRect().bottom) + 8;
     }
     if (bottom - top > innerHeight) active.scrollIntoView({block: "nearest", behavior: "instant"});
     else if (top < 0 || bottom > innerHeight) {
@@ -435,10 +536,13 @@
     sceneBox = null;
     const bench = $("bench");
     bench.replaceChildren();
-    el("h2", {class: "zsa-lq-benchtitle"}, bench, part === 5 ? t("Your results") : t("Lab bench"));
-    if (part <= 4) {
+    bench.classList.toggle("zsa-lq-bench--results", part === 5);
+    if (part === 5) el("h2", {}, bench, t("Your results"));
+    else {
       const id = pick[part];
       const box = el("div", {class: "zsa-lq-scenebox"}, bench);
+      const title = el("h2", {class: "zsa-lq-benchtitle"}, box, t("Lab bench") + " ");
+      el("span", {}, title, t(PARTS[part]));
       sceneBox = box;
       el("div", {id: "zsa-lq-scene"}, box);
       const meter = el("div", {class: "zsa-lq-meter"}, box);
@@ -460,12 +564,13 @@
       }
       drawScene(part, id, ran ? 1 : null);
     }
-    if (part === 1 || part === 5) dropsTable(bench);
-    if (part === 2 || part === 5) evapTable(bench, model.FOUR, w("Evaporation results"));
-    if (part === 3 || part === 5) mixTable(bench);
-    if (part === 4 || part === 5) evapTable(bench, model.ALCOHOLS, w("Alcohol series results"));
-    if (part === 4) moleculeTable(bench, model.ALCOHOLS);
-    if (part === 5) moleculeTable(bench, model.FOUR.concat(model.ALCOHOLS));
+    const tables = el("div", {class: "zsa-lq-tables"}, bench);
+    if (part === 1 || part === 5) dropsTable(tables);
+    if (part === 2 || part === 5) evapTable(tables, model.FOUR, w("Evaporation results"));
+    if (part === 3 || part === 5) mixTable(tables);
+    if (part === 4 || part === 5) evapTable(tables, model.ALCOHOLS, w("Alcohol series results"));
+    if (part === 4) moleculeTable(tables, model.ALCOHOLS);
+    if (part === 5) moleculeTable(tables, model.FOUR.concat(model.ALCOHOLS));
   }
   function table(parent, caption, heads) {
     const wrap = el("div", {class: "zsa-lq-tablewrap", tabindex: "0", role: "region", "aria-label": t(caption)}, parent);
@@ -569,18 +674,21 @@
     button(t("Go on to {part}", {part: t(PARTS[n])}), "arrow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "next"}, el("div", {class: "zsa-lq-row"}, box), () => goPart(n));
   }
   function stepDrops(task) {
-    el("p", {}, task, t("Cohesion is how strongly the molecules of a liquid attract each other. Add drops of each liquid to a clean, dry penny, one at a time, and count how many it holds before the liquid spills over the edge."));
-    el("p", {class: "zsa-lq-safety"}, task, t("Safety: acetone and isopropyl alcohol are flammable. Keep them away from flames, and wear goggles."));
+    // The safety note stands above the first trial's button, and after that it follows the task.
+    const safety = () => el("p", {class: "zsa-lq-safety"}, task, t("Safety: acetone and isopropyl alcohol are flammable. Keep them away from flames, and wear goggles."));
+    if (!done.size) safety();
     liquidToggle(task, 1);
     trialButton(task, 1);
+    el("p", {}, task, t("Cohesion is how strongly the molecules of a liquid attract each other. Add drops of each liquid to a clean, dry penny, one at a time, and count how many it holds before the liquid spills over the edge."));
+    if (done.size) safety();
     if (partDone(1)) nextPart(task, 2, t("All four liquids are done. Compare the drop counts in the table."));
   }
   function stepEvap(task, n) {
+    liquidToggle(task, n);
+    trialButton(task, n);
     if (n === 2) el("p", {}, task, t("Evaporation takes energy, so a wet probe cools as the liquid evaporates. The faster a liquid evaporates, the more the temperature drops. Soak the filter paper on the probe in each liquid, take it out and record the temperature for 4 minutes."));
     else el("p", {}, task, t("All four alcohols have an O-H group, and each one has one more carbon than the one before it. Run each one in the same evaporation test."));
     el("p", {class: "zsa-lq-small"}, task, t("Temperature drop, ΔT = start temperature − lowest temperature."));
-    liquidToggle(task, n);
-    trialButton(task, n);
     if (n === 2) {
       if (partDone(2)) nextPart(task, 3, t("All four liquids are done. A bigger temperature drop means faster evaporation. Which liquid evaporated fastest, and which barely evaporated?"));
       return;
@@ -602,9 +710,9 @@
     polar: w("Alcohols are molecular compounds. There are no ions in them.")
   };
   function stepMix(task) {
-    el("p", {}, task, t("Add 5 mL of each liquid to 5 mL of water dyed with blue food coloring. Stopper the tube, shake it and let it stand. Does it make one layer or two?"));
     liquidToggle(task, 3);
     trialButton(task, 3);
+    el("p", {}, task, t("Add 5 mL of each liquid to 5 mL of water dyed with blue food coloring. Stopper the tube, shake it and let it stand. Does it make one layer or two?"));
     if (!trialsDone(3)) return;
     const locked = choiceSet(task, {id: "mix", answer: checks.mix, after: '[data-zsa-key="next"]',
       legend: t("Why does mineral oil make its own layer instead of mixing with water?"),
