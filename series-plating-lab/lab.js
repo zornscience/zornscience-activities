@@ -149,6 +149,63 @@
     else parts.push(t("The cells have not run yet."));
     return parts.join(" ");
   }
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-sp-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out. wet: every liquid.
+  const detail = {class: "zsa-sp-detail"}, wet = {class: "zsa-sp-liquid"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-sp-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("wall", "14253a 22405b 1b334a", down);
+    gradient("table", "5b6c7b 34434f 1f2b36", down);
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("glass", "ffffff/.65 ffffff/.1 ffffff/0 8fb3c9/.35");
+    gradient("dark", "3c4a57 1f2b35 0f1821", down);
+    gradient("steel", "f4f8fa b9c7d1 72838f", down);
+    gradient("case", "46576a 27374a 162230", down);
+    gradient("cu", "a9dcf8 6dbbe8 4aa3dc", down);
+    gradient("ag", "f3f8fc dbe6ef c3d2de", down);
+    gradient("shine", "ffffff/0 ffffff/.55 ffffff/0 000000/.25");
+    gradient("bar", "8f9caa f2f5f8 a9b4bf 6d7986");
+    return defs;
+  }
+  // The wall and the table run past the picture on every side, so a wide or short card has no empty edges.
+  function room(pic, table, width) {
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("wall"));
+    oval(pic, width / 2, table * .5, width * .56, table * .66, paint("glow"), detail);
+    rect(pic, -1500, table, 4000, 800, 0, paint("table"));
+    line(pic, `M-1500 ${table}H2500`, "#8ea0ae", 2.5, detail);
+  }
+  // Metal that has plated onto a cathode: a rough coat, thicker for more mass, on the part that is in the solution.
+  function deposit(parent, x, grow, fill) {
+    let right = "", left = "";
+    for (let i = 0; i < 8; i++) {
+      const out = grow + (i % 3 - 1) * grow * .22;
+      right += `q${(out * .9).toFixed(1)} 5.5 0 11`;
+      left += `q${(-out * .9).toFixed(1)} -5.5 0 -11`;
+    }
+    const edge = grow * .55, d = `M${x - edge} 176H${x + 20 + edge}${right}Q${x + 10} ${268 + grow} ${x - edge} 264${left}Z`;
+    path(parent, d, fill, {stroke: "#1e293b", "stroke-width": 1.5, class: "zsa-sp-plated"});
+    path(parent, d, paint("shine"), detail);
+  }
+  // An alligator clip at the top of an electrode, in the color of its wire.
+  function clip(parent, x, color) {
+    path(parent, `M${x - 9} 104H${x + 9}L${x + 7} 134H${x + 3}L${x} 128L${x - 3} 134H${x - 7}Z`, color, {stroke: "#0b1626", "stroke-width": 1.5});
+    line(parent, `M${x - 5} 108V124`, "#ffffff", 2, {opacity: .5, ...detail});
+  }
   function drawScene(box) {
     const pic = svg("svg", {viewBox: "0 0 640 350", class: "zsa-sp-scene", role: "img", "aria-labelledby": "zsa-sp-scene-title"}, box);
     svg("title", {id: "zsa-sp-scene-title"}, pic, sceneText());
@@ -160,42 +217,55 @@
     const dots = svg("pattern", {id: "zsa-sp-dots", width: 6, height: 6, patternUnits: "userSpaceOnUse"}, defs);
     svg("rect", {width: 6, height: 6, fill: "#d7dee8"}, dots);
     svg("circle", {cx: 3, cy: 3, r: 1.4, fill: "#334155"}, dots);
-    svg("rect", {x: 0, y: 0, width: 640, height: 350, fill: "#f8fafc"}, pic);
-    // The power supply: positive terminal on the left, negative on the right
-    svg("rect", {x: 204, y: 12, width: 232, height: 66, rx: 8, fill: "#0f2540"}, pic);
-    svg("text", {x: 320, y: 38, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#f8fafc", "aria-hidden": "true"}, pic, t("DC power supply"));
-    svg("text", {x: 320, y: 64, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#86efac", "aria-hidden": "true"}, pic, setting.current + " A");
-    svg("circle", {cx: 204, cy: 45, r: 11, fill: "#ffffff", stroke: "#0f2540", "stroke-width": 2}, pic);
-    svg("text", {x: 204, y: 51, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, "+");
-    svg("circle", {cx: 436, cy: 45, r: 11, fill: "#ffffff", stroke: "#0f2540", "stroke-width": 2}, pic);
-    svg("text", {x: 436, y: 51, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, "−");
-    // The wires: one path through both cells
-    const wire = {fill: "none", stroke: "#334155", "stroke-width": 3};
-    svg("path", Object.assign({d: "M193 45 H90 V122"}, wire), pic);
-    svg("path", Object.assign({d: "M230 122 V102 H410 V122"}, wire), pic);
-    svg("path", Object.assign({d: "M447 45 H550 V122"}, wire), pic);
-    // Electron flow arrows, each with e⁻
-    [[140, 45, 1], [320, 102, -1], [500, 45, 1]].forEach(([x, y, dir]) => {
-      svg("path", {d: `M${x - 9 * dir} ${y - 6} L${x + 7 * dir} ${y} L${x - 9 * dir} ${y + 6} Z`, fill: "#1d4ed8"}, pic);
-      svgText({x, y: y - 10, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#1d4ed8", "aria-hidden": "true"}, pic, "e⁻");
+    materials(pic);
+    room(pic, 288, 640);
+    // The wires: one path through both cells, red from the positive terminal and dark blue to the negative one
+    [["M193 45H116Q90 45 90 72V112", "#d23b32"], ["M230 112Q230 102 244 102H396Q410 102 410 112", "#e0a526"], ["M447 45H524Q550 45 550 72V112", "#2f6fc4"]].forEach(([d2, color]) => {
+      line(pic, d2, "#0b1626", 7, {class: "zsa-sp-wire"});
+      line(pic, d2, color, 4.5, detail);
     });
+    // The power supply: positive terminal on the left, negative on the right
+    rect(pic, 224, 78, 22, 8, 3, "#0b1626"); rect(pic, 394, 78, 22, 8, 3, "#0b1626");
+    rect(pic, 204, 8, 232, 72, 9, paint("case"), {stroke: "#8fa3b4", "stroke-width": 2});
+    svg("text", {x: 320, y: 29, "text-anchor": "middle", class: "zsa-sp-svgsmall zsa-sp-light", "aria-hidden": "true"}, pic, t("DC power supply"));
+    rect(pic, 262, 37, 116, 34, 5, "#04130f", {stroke: "#5c7186", "stroke-width": 2});
+    svg("text", {x: 320, y: 62, "text-anchor": "middle", class: "zsa-sp-digits", "aria-hidden": "true"}, pic, setting.current + " A");
+    oval(pic, 408, 54, 11, 11, paint("steel"), {stroke: "#0b1626", "stroke-width": 1.5, ...detail});
+    line(pic, "M408 54L414 46", "#0b1626", 3, detail);
+    oval(pic, 238, 54, 6, 6, last ? "#4ade80" : "#33475a", {stroke: "#0b1626", "stroke-width": 1.5, ...detail});
+    svg("circle", {cx: 204, cy: 45, r: 12, class: "zsa-sp-post zsa-sp-post--plus"}, pic);
+    svg("text", {x: 204, y: 52, "text-anchor": "middle", class: "zsa-sp-svglabel zsa-sp-light", "aria-hidden": "true"}, pic, "+");
+    svg("circle", {cx: 436, cy: 45, r: 12, class: "zsa-sp-post"}, pic);
+    svg("text", {x: 436, y: 52, "text-anchor": "middle", class: "zsa-sp-svglabel zsa-sp-light", "aria-hidden": "true"}, pic, "−");
+    // Electron flow arrows, each with e⁻
+    [[146, 45, 1], [320, 102, -1], [494, 45, 1]].forEach(([x, y, dir]) => {
+      path(pic, `M${x - 11 * dir} ${y - 9}L${x + 11 * dir} ${y}L${x - 11 * dir} ${y + 9}Z`, "#96fdd7", {stroke: "#0b1626", "stroke-width": 1.5, class: "zsa-sp-solid"});
+    });
+    [[146, 30], [350, 126], [494, 30]].forEach(([x, y]) => svgText({x, y, "text-anchor": "middle", class: "zsa-sp-svgsmall zsa-sp-electron", "aria-hidden": "true"}, pic, "e⁻"));
     // The two cells
-    [["cu", 40, "Cu²⁺(aq)", w("Cell 1: copper"), "#bfdbfe"], ["ag", 360, "Ag⁺(aq)", w("Cell 2: silver"), "#e2e8f0"]].forEach(([id, x0, ion, name, liquid]) => {
-      svg("rect", {x: x0 + 2, y: 172, width: 236, height: 126, fill: liquid}, pic);
-      svg("path", {d: `M${x0} 150 V300 H${x0 + 240} V150`, fill: "none", stroke: "#475569", "stroke-width": 3}, pic);
-      const anode = x0 + 40, cathode = x0 + 180;
-      svg("rect", {x: anode, y: 122, width: 20, height: 140, fill: id === "cu" ? "url(#zsa-sp-hatch)" : "url(#zsa-sp-dots)", stroke: "#1e293b", "stroke-width": 1.5}, pic);
-      svg("rect", {x: cathode, y: 122, width: 20, height: 140, fill: "#94a3b8", stroke: "#1e293b", "stroke-width": 1.5}, pic);
-      if (last) {
-        const g = last.cells[id].mass, grow = 3 + 9 * Math.sqrt(g / 8.05);
-        svg("rect", {x: cathode - grow, y: 180, width: 20 + 2 * grow, height: 84, rx: 3,
-          fill: id === "cu" ? "url(#zsa-sp-hatch)" : "url(#zsa-sp-dots)", stroke: "#1e293b", "stroke-width": 1.5}, pic);
-      }
-      svgText({x: x0 + 120, y: 232, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, ion);
-      svg("text", {x: anode + 10, y: 286, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#0f2540", "aria-hidden": "true"}, pic, t("anode"));
-      svg("text", {x: cathode + 10, y: 286, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#0f2540", "aria-hidden": "true"}, pic, t("cathode"));
-      svg("text", {x: x0 + 120, y: 324, "text-anchor": "middle", class: "zsa-sp-svglabel", fill: "#0f2540", "aria-hidden": "true"}, pic, t(name));
-      svg("text", {x: x0 + 120, y: 345, "text-anchor": "middle", class: "zsa-sp-svgsmall", fill: "#334155", "aria-hidden": "true"}, pic,
+    [["cu", 40, "Cu²⁺(aq)", w("Cell 1: copper")], ["ag", 360, "Ag⁺(aq)", w("Cell 2: silver")]].forEach(([id, x0, ion, name]) => {
+      const anode = x0 + 40, cathode = x0 + 180, metal = id === "cu" ? "url(#zsa-sp-hatch)" : "url(#zsa-sp-dots)";
+      oval(pic, x0 + 120, 303, 126, 8, "#0b1626", {opacity: .45, ...detail});
+      rect(pic, x0 + 4, 142, 232, 150, 14, "#dff1fb", {opacity: .16, ...detail});
+      path(pic, `M${x0 + 3} 170H${x0 + 237}V284Q${x0 + 237} 298 ${x0 + 223} 298H${x0 + 17}Q${x0 + 3} 298 ${x0 + 3} 284Z`, paint(id), wet);
+      oval(pic, x0 + 120, 170, 117, 5, "#ffffff", {opacity: .55, ...detail});
+      // The bars: an anode of the cell's own metal, and a steel cathode that the metal plates onto
+      rect(pic, anode, 122, 20, 142, 2, metal, {stroke: "#1e293b", "stroke-width": 1.5, class: "zsa-sp-plated"});
+      rect(pic, anode, 122, 20, 142, 2, paint("shine"), detail);
+      rect(pic, cathode, 122, 20, 142, 2, paint("bar"), {stroke: "#1e293b", "stroke-width": 1.5});
+      if (last) deposit(pic, cathode, 3 + 9 * Math.sqrt(last.cells[id].mass / 8.05), metal);
+      path(pic, `M${anode - 3} 171H${anode + 23}V264H${anode - 3}Z`, paint(id), {opacity: .22, ...detail});
+      clip(pic, anode + 10, id === "cu" ? "#d23b32" : "#e0a526");
+      clip(pic, cathode + 10, id === "cu" ? "#e0a526" : "#2f6fc4");
+      // The glass, with its lip, its marks and a line of light
+      path(pic, `M${x0 - 5} 140Q${x0 + 2} 141 ${x0 + 2} 150V284Q${x0 + 2} 300 ${x0 + 18} 300H${x0 + 222}Q${x0 + 238} 300 ${x0 + 238} 284V150Q${x0 + 238} 141 ${x0 + 245} 140`, "none", {stroke: "#e4f1f8", "stroke-width": 4, "stroke-linecap": "round"});
+      line(pic, `M${x0 + 11} 158V276`, "#ffffff", 5, {opacity: .55, ...detail});
+      line(pic, `M${x0 + 226} 196H${x0 + 234}M${x0 + 220} 220H${x0 + 234}M${x0 + 226} 244H${x0 + 234}M${x0 + 220} 268H${x0 + 234}`, "#ffffff", 2, detail);
+      svgText({x: x0 + 120, y: 226, "text-anchor": "middle", class: "zsa-sp-svglabel zsa-sp-dark", "aria-hidden": "true"}, pic, ion);
+      svg("text", {x: anode + 10, y: 287, "text-anchor": "middle", class: "zsa-sp-svgsmall zsa-sp-dark", "aria-hidden": "true"}, pic, t("anode"));
+      svg("text", {x: cathode + 10, y: 287, "text-anchor": "middle", class: "zsa-sp-svgsmall zsa-sp-dark", "aria-hidden": "true"}, pic, t("cathode"));
+      svg("text", {x: x0 + 120, y: 323, "text-anchor": "middle", class: "zsa-sp-svglabel zsa-sp-light", "aria-hidden": "true"}, pic, t(name));
+      svg("text", {x: x0 + 120, y: 344, "text-anchor": "middle", class: "zsa-sp-svgsmall zsa-sp-gain", "aria-hidden": "true"}, pic,
         last ? t("Cathode gained {mass}", {mass: massOf(last, id)}) : t("Not run yet"));
     });
   }

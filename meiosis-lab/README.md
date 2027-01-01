@@ -1,6 +1,8 @@
 # Meiosis and Crossing Over Lab
 
-Version: 1.0.2
+Version: 1.1.0
+
+Version 1.1.0: the lab opens on a large microscope screen. The cells are round and lit, copied chromosomes are two joined rods, and new cells grow in after each trial (not with reduced motion). The words and values in the drawing are larger. On phones the drawing sits right by the trial; from 601 px it stays beside the task; from 980 px the results table sits under it. The key terms are under the task card and the run bar is below the lab. The numbers, questions, data and words did not change.
 
 Drawing labels narrow just enough to fit when the Spanish words are longer. The step buttons use two columns up to 860 px wide.
 

@@ -229,10 +229,42 @@
   const BENCH = {1: w("Meiosis tracker"), 2: w("Kinds of gametes"), 3: w("A chromosome pair"), 4: w("Four gametes")};
   // A drawing stream, so the same run always draws the same picture.
   const scatter = (n, i) => model.random((seed ^ (n * 7919 + i * 104729)) >>> 0);
+  const W = 640, TALL = 360;
+  // Helpers first. All sizes are drawing units; nothing here feeds the results.
+  const paint = name => "url(#zsa-ms-" + name + ")";
+  const group = (p, attrs) => svg("g", attrs, p);
+  const path = (p, d, fill, attrs) => svg("path", {d, fill, ...attrs}, p);
+  const rect = (p, x, y, width, height, rx, fill, attrs) => svg("rect", {x, y, width, height, rx, fill, ...attrs}, p);
+  const oval = (p, cx, cy, rx, ry, fill, attrs) => svg("ellipse", {cx, cy, rx, ry, fill, ...attrs}, p);
+  const line = (p, d, stroke, width, attrs) => path(p, d, "none", {stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs});
+  const caption = (p, x, y, cls, text, anchor) => svg("text", {x, y, "text-anchor": anchor || "middle", class: cls, "aria-hidden": "true"}, p, text);
+  // detail: shading that high contrast mode leaves out.
+  const detail = {class: "zsa-ms-detail"};
+  function materials(pic) {
+    const defs = svg("defs", {}, pic);
+    function gradient(name, palette, direction, radial) {
+      const g = svg(radial ? "radialGradient" : "linearGradient", {id: "zsa-ms-" + name, ...direction}, defs);
+      palette.split(" ").forEach((spec, i, stops) => {
+        const [color, opacity] = spec.split("/");
+        svg("stop", {offset: i / (stops.length - 1), "stop-color": "#" + color, "stop-opacity": opacity}, g);
+      });
+    }
+    const down = {x2: 0, y2: 1};
+    gradient("glow", "bfe6ff/.32 bfe6ff/.1 bfe6ff/0", {}, true);
+    gradient("cell", "f3fffb c9efe4 8fcfc4", {}, true);
+    gradient("screen", "0b1b2c 15324a", down);
+    gradient("display", "041512 08251f", down);
+    return defs;
+  }
+  // The microscope's screen: dark, lit in the middle, with a few specks out of focus. It runs past the picture.
   function scene(parent, title) {
-    const pic = svg("svg", {viewBox: "0 0 600 340", class: "zsa-ms-scene", role: "img", "aria-labelledby": "zsa-ms-view-title"}, parent);
+    const pic = svg("svg", {viewBox: "0 0 " + W + " " + TALL, class: "zsa-ms-scene", role: "img", "aria-labelledby": "zsa-ms-view-title"}, parent);
     svg("title", {id: "zsa-ms-view-title"}, pic, title);
-    svg("rect", {x: 0, y: 0, width: 600, height: 340, fill: "#ffffff"}, pic);
+    materials(pic);
+    rect(pic, -1500, -500, 4000, 1400, 0, paint("screen"));
+    oval(pic, 300, 150, 420, 230, paint("glow"), detail);
+    const rand = scatter(9, 0), specks = group(pic, detail);
+    for (let k = 0; k < 16; k++) oval(specks, Math.round(rand() * W), Math.round(rand() * TALL), 3 + rand() * 7, 3 + rand() * 7, "#bfe6ff", {opacity: .1});
     return pic;
   }
   const text = (pic, x, y, cls, words, anchor) => svg("text", {x, y, class: cls, "text-anchor": anchor || null, "aria-hidden": "true"}, pic, words);
@@ -247,22 +279,37 @@
   }
   // The mother's chromosomes are blue and the father's orange. Pair k is shorter than pair k - 1.
   const MOM = "#1d4ed8", DAD = "#c2410c", LINE = "#0f172a";
-  const pairLength = k => 30 - k * 5;
+  const side = color => color === MOM ? "mom" : "dad";
   // One chromosome, standing up, centered at (x, y): one rod, or two copies joined at the middle once it is copied.
-  function chromosome(pic, x, y, len, color, copied) {
-    const rod = dx => svg("rect", {x: (x + dx - 2.5).toFixed(1), y: (y - len / 2).toFixed(1), width: 5, height: len, rx: 2.5, fill: color}, pic);
-    if (copied) { rod(-3); rod(3); svg("circle", {cx: x, cy: y, r: 3, fill: LINE}, pic); } else rod(0);
+  // thick is the width of a rod.
+  function chromosome(pic, x, y, len, thick, color, copied) {
+    const g = group(pic, {transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`}), h = len / 2;
+    const rod = bend => {
+      const far = bend * thick * 1.25, near = bend * thick * .35, d = `M${far} ${-h}Q${near} ${-h * .4} ${near} 0Q${near} ${h * .4} ${far} ${h}`;
+      line(g, d, color, thick, {class: "zsa-ms-" + side(color)});
+      line(g, `M${far - thick * .18} ${-h + 1}Q${near - thick * .18} ${-h * .4} ${near - thick * .18} ${-h * .22}`, "#ffffff", thick * .22, {opacity: .55, ...detail});
+    };
+    if (copied) { rod(-1); rod(1); svg("circle", {cx: 0, cy: 0, r: (thick * .62).toFixed(1), fill: LINE, class: "zsa-ms-solid"}, g); }
+    else { rod(.2); }
   }
-  // A cell (a circle) holding chromosomes: list of [pair, color, copied]. A big cell with more than four puts them in
-  // two rows so copied chromosomes do not touch.
-  function cell(pic, cx, cy, radius, chromosomes, scale, outline) {
-    svg("circle", Object.assign({cx, cy, r: radius, fill: "#f8fafc", stroke: "#64748b", "stroke-width": 2}, outline || {}), pic);
-    const rows = chromosomes.length > 4 && radius >= 40 ? 2 : 1, perRow = Math.ceil(chromosomes.length / rows);
-    const gap = Math.min(18, (radius * 1.5) / Math.max(perRow, 1)), size = rows === 2 ? scale * 0.75 : scale;
+  // A cell (a circle) holding chromosomes: list of [pair, color, copied]. More than four go in two rows. fresh cells
+  // grow in once. wrong gets a red dashed outline.
+  function cell(pic, cx, cy, radius, chromosomes, options) {
+    const o = options || {}, g = group(pic, {class: "zsa-ms-cell" + (o.fresh ? " zsa-ms-fresh" : "") + (o.wrong ? " zsa-ms-wrong" : "")});
+    if (!o.wrong) svg("circle", {cx, cy, r: radius + 5, fill: "#9ff0dd", opacity: .16, ...detail}, g);
+    svg("circle", {cx, cy, r: radius, fill: paint("cell"), stroke: o.wrong ? "#ff5a45" : "#e6fff8", "stroke-width": o.wrong ? 5 : 2.5, "stroke-dasharray": o.wrong ? "9 6" : null}, g);
+    line(g, `M${cx - radius * .72} ${cy - radius * .42}Q${cx - radius * .5} ${cy - radius * .76} ${cx - radius * .1} ${cy - radius * .84}`, "#ffffff", radius * .07, {opacity: .9, ...detail});
+    const rows = chromosomes.length > 4 ? 2 : 1, perRow = Math.ceil(chromosomes.length / rows);
+    const gap = Math.min(radius * .46, radius * 1.36 / Math.max(perRow, 1)), size = radius * (rows === 2 ? .62 : .95), thick = Math.max(3.4, Math.min(8, gap * .26));
     chromosomes.forEach(([k, color, copied], j) => {
       const row = Math.floor(j / perRow), col = j % perRow, inRow = Math.min(perRow, chromosomes.length - row * perRow);
-      chromosome(pic, cx + (col - (inRow - 1) / 2) * gap, cy + (rows === 2 ? (row - 0.5) * radius * 0.75 : 0), pairLength(k) * size, color, copied);
+      chromosome(g, cx + (col - (inRow - 1) / 2) * gap, cy + (rows === 2 ? (row - .5) * radius * .82 : 0), size * (1 - k * .15), thick, color, copied);
     });
+  }
+  // An empty place on the screen, before the first trial of a part.
+  function waiting(pic) {
+    svg("circle", {cx: 228, cy: 150, r: 84, fill: "#bfe6ff", "fill-opacity": .07, stroke: "#8fb0c8", "stroke-width": 2.5}, pic);
+    wrap(t("Run Row 1 to start."), 13).forEach((words, j, all) => text(pic, 228, 157 + (j - (all.length - 1) / 2) * 24, "zsa-ms-svgsmall", words, "middle"));
   }
   // Part 1: four stages, left to right. A stage not yet run is a dashed box.
   function trackerTitle(n, i) {
@@ -278,37 +325,39 @@
     const both = copied => { const out = []; for (let k = 0; k < P; k++) out.push([k, MOM, copied], [k, DAD, copied]); return out; };
     const half = (side, copied) => Array.from({length: P}, (_, k) => [k, first[k] === side ? MOM : DAD, copied]);
     model.STAGES.forEach((stage, k) => {
-      const x = 75 + k * 150;
-      if (k > 0) svg("path", {d: "M" + (x - 86) + " 150h20m-7 -7l7 7-7 7", fill: "none", stroke: "#64748b", "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round"}, pic);
-      const name = wrap(t(STAGES[stage]), 17);
-      name.forEach((line, j) => text(pic, x, 290 + j * 18, "zsa-ms-svgsmall", line, "middle"));
+      const x = 80 + k * 160, now = k === i && fresh;
+      if (k > 0) line(pic, "M" + (x - 90) + " 138h20m-8 -8l8 8-8 8", k > i ? "#5d7a92" : "#96fdd7", 4);
+      const name = wrap(t(STAGES[stage]).replace(/ (II?)$/, "\u00a0$1"), 13);
+      name.forEach((words, m) => text(pic, x, 288 + m * 21, "zsa-ms-svgsmall", words, "middle"));
       if (k > i) {
-        svg("rect", {x: x - 50, y: 100, width: 100, height: 100, rx: 8, fill: "#f8fafc", stroke: "#94a3b8", "stroke-width": 2, "stroke-dasharray": "6 5"}, pic);
-        text(pic, x, 156, "zsa-ms-svgsmall", "?", "middle");
+        rect(pic, x - 56, 82, 112, 112, 22, "#bfe6ff", {"fill-opacity": .07, stroke: "#8fb0c8", "stroke-width": 2.5, "stroke-dasharray": "7 6"});
+        text(pic, x, 148, "zsa-ms-svgtext", "?", "middle");
         return;
       }
-      const r = result(n, k);
-      if (k === 0) cell(pic, x, 150, 62, both(false), 1);
-      else if (k === 1) cell(pic, x, 150, 62, both(true), 1);
-      else if (k === 2) [true, false].forEach((side, j) => cell(pic, x, 95 + j * 112, 46, half(side, true), 1));
-      else [true, false].forEach((side, j) => [0, 1].forEach(c => cell(pic, x, 52 + (j * 2 + c) * 64, 29, half(side, false), 0.8)));
-      text(pic, x, 290 + name.length * 18 + 4, "zsa-ms-svglabel", r.chromosomes === 1 ? t("1 chromosome") : t("{c} chromosomes", {c: r.chromosomes}), "middle");
+      const r = result(n, k), o = {fresh: now};
+      if (k === 0) cell(pic, x, 138, 62, both(false), o);
+      else if (k === 1) cell(pic, x, 138, 62, both(true), o);
+      else if (k === 2) [true, false].forEach((first, m) => cell(pic, x, 78 + m * 124, 55, half(first, true), o));
+      else [true, false].forEach((first, m) => [0, 1].forEach(c => cell(pic, x, 38 + (m * 2 + c) * 67, 30, half(first, false), o)));
+      text(pic, x, 344, "zsa-ms-svglabel", r.chromosomes === 1 ? t("1 chromosome") : t("{c} chromosomes", {c: r.chromosomes}), "middle");
     });
   }
-  // The panel beside a drawing: a label and its value, one under the other, wrapped to stay inside the picture.
+  // The display beside a drawing: a label and its value, one under the other, wrapped to stay inside it.
   function panel(pic, lines) {
-    let y = 44;
+    let y = 62;
+    rect(pic, 474, 24, 156, 236, 14, paint("display"), {stroke: "#3b5160", "stroke-width": 2.5});
     lines.forEach(([label, v]) => {
-      wrap(label, 16).forEach((line, j) => { if (j) y += 19; text(pic, 458, y, "zsa-ms-svgsmall", line); });
-      text(pic, 458, y + 24, "zsa-ms-svgtext", v);
-      y += 64;
+      wrap(label, 15).forEach((words, j) => { if (j) y += 20; text(pic, 486, y, "zsa-ms-svgpanel", words); });
+      text(pic, 486, y + 32, "zsa-ms-svgvalue", v);
+      y += 82;
     });
   }
   function legend(pic) {
-    svg("rect", {x: 20, y: 306, width: 14, height: 14, rx: 3, fill: MOM}, pic);
-    text(pic, 40, 318, "zsa-ms-svgsmall", t("From the mother"));
-    svg("rect", {x: 220, y: 306, width: 14, height: 14, rx: 3, fill: DAD}, pic);
-    text(pic, 240, 318, "zsa-ms-svgsmall", t("From the father"));
+    [[24, MOM, t("From the mother")], [250, DAD, t("From the father")]].forEach(([x, color, words]) => {
+      rect(pic, x, 318, 24, 24, 6, "#eafaf5", {stroke: "none"});
+      line(pic, `M${x + 12} 324V336`, color, 7, {class: "zsa-ms-" + side(color)});
+      text(pic, x + 33, 336, "zsa-ms-svgsmall", words);
+    });
   }
   // Part 2: every kind of gamete, each a small cell with one chromosome from each pair.
   function gametesTitle(n, i) {
@@ -317,15 +366,16 @@
   }
   function drawKinds(parent, n) {
     const i = done[n] - 1, r = i >= 0 ? result(n, i) : null, pic = scene(parent, gametesTitle(n, i));
-    if (!r) text(pic, 220, 160, "zsa-ms-svgsmall", t("Run Row 1 to start."), "middle");
+    if (!r) waiting(pic);
     else {
-      const perRow = Math.min(r.kinds, 8), rows = Math.ceil(r.kinds / perRow);
+      // Few kinds are drawn large; sixteen still fit in two rows.
+      const [perRow, radius, across, down] = {2: [2, 82, 190, 0], 4: [4, 50, 112, 0], 8: [4, 50, 112, 112], 16: [8, 25, 56, 84]}[r.kinds], rows = r.kinds / perRow;
       for (let g = 0; g < r.kinds; g++) {
         const col = g % perRow, row = Math.floor(g / perRow);
-        const cx = 220 + (col - (perRow - 1) / 2) * 52, cy = 160 + (row - (rows - 1) / 2) * 70;
-        cell(pic, cx, cy, 23, Array.from({length: r.pairs}, (_, k) => [k, (g >> (r.pairs - 1 - k)) & 1 ? DAD : MOM, false]), 0.75);
+        const cx = 232 + (col - (perRow - 1) / 2) * across, cy = 132 + (row - (rows - 1) / 2) * down;
+        cell(pic, cx, cy, radius, Array.from({length: r.pairs}, (_, k) => [k, (g >> (r.pairs - 1 - k)) & 1 ? DAD : MOM, false]), {fresh});
       }
-      text(pic, 220, 280, "zsa-ms-svgsmall", t("Each circle is one kind of gamete."), "middle");
+      text(pic, 232, 284, "zsa-ms-svgsmall", t("Each circle is one kind of gamete."), "middle");
     }
     legend(pic);
     panel(pic, [[t("Pairs of chromosomes"), r ? String(r.pairs) : t("Not run yet")], [t("Kinds of gametes"), r ? String(r.kinds) : t("Not run yet")]]);
@@ -336,33 +386,35 @@
     if (i < 0) return t("A chromosome pair: not run yet.");
     return t("A chromosome pair, {trial}.", {trial: low(rowName(n, i))}) + " " + resultText(n, result(n, i)) + ".";
   }
-  const SQUARE = 8, LEFT = 20, GENE_A = 5;
+  const SQUARE = 7.8, LEFT = 18, GENE_A = 5;
   const sx = square => LEFT + square * SQUARE;
   function drawCross(parent, n) {
     const i = done[n] - 1, r = i >= 0 ? result(n, i) : null, pic = scene(parent, crossTitle(n, i));
     const d = r ? r.distance : model.PARTS[3][0].distance, a = sx(GENE_A) + SQUARE / 2, b = sx(GENE_A + d) + SQUARE / 2;
     const cross = sx(GENE_A + d / 2) + SQUARE / 2, end = sx(model.LENGTH);
-    text(pic, LEFT, 26, "zsa-ms-svgsmall", t("Before crossing over"));
-    text(pic, LEFT, 196, "zsa-ms-svgsmall", t("After one crossover between the genes"));
     // strand(y, color left of the swap, color right of the swap, swap point, alleles)
     const strand = (y, left, right, at, alleles) => {
-      svg("rect", {x: LEFT, y: y - 5, width: at - LEFT, height: 10, fill: left}, pic);
-      svg("rect", {x: at, y: y - 5, width: end - at, height: 10, fill: right}, pic);
-      for (let s = 5; s < model.LENGTH; s += 5) svg("line", {x1: sx(s), x2: sx(s), y1: y - 5, y2: y + 5, stroke: "#ffffff", "stroke-width": 1}, pic);
+      const bar = (from, to, color) => rect(pic, from, y - 8, to - from, 16, 0, color, {class: "zsa-ms-" + side(color) + "bar"});
+      oval(pic, LEFT, y, 7, 8, left, {class: "zsa-ms-" + side(left) + "bar"}); oval(pic, end, y, 7, 8, right, {class: "zsa-ms-" + side(right) + "bar"});
+      bar(LEFT, at, left); if (at < end) bar(at, end, right);
+      line(pic, `M${LEFT} ${y - 4}H${end}`, "#ffffff", 2.5, {opacity: .4, ...detail});
+      for (let s = 5; s < model.LENGTH; s += 5) line(pic, `M${sx(s)} ${y - 6}V${y + 6}`, "#ffffff", 1.2, {opacity: .7, ...detail});
       [[a, alleles[0]], [b, alleles[1]]].forEach(([x, letter]) => {
-        svg("rect", {x: x - 3, y: y - 9, width: 6, height: 18, fill: "#facc15", stroke: LINE, "stroke-width": 1}, pic);
-        svg("rect", {x: x + 5, y: y - 9, width: 14, height: 18, rx: 3, fill: "#ffffff", stroke: LINE, "stroke-width": 1}, pic);
-        text(pic, x + 12, y + 5, "zsa-ms-svggene", letter, "middle");
+        rect(pic, x - 3, y - 12, 6, 24, 1, "#facc15", {stroke: LINE, "stroke-width": 1, class: "zsa-ms-solid"});
+        rect(pic, x + 4, y - 12, 20, 24, 4, "#ffffff", {stroke: LINE, "stroke-width": 1});
+        text(pic, x + 14, y + 7, "zsa-ms-svggene", letter, "middle");
       });
     };
-    if (!r) text(pic, 220, 120, "zsa-ms-svgsmall", t("Run Row 1 to start."), "middle");
+    if (!r) { waiting(pic); }
     else {
-      [[54, MOM, "AB"], [82, MOM, "AB"], [110, DAD, "ab"], [138, DAD, "ab"]].forEach(([y, c, al]) => strand(y, c, c, end, al));
-      svg("path", {d: "M" + (cross - 7) + " 80l14 32m0 -32l-14 32", stroke: LINE, "stroke-width": 2.5, "stroke-linecap": "round"}, pic);
-      [[224, MOM, MOM, "AB"], [252, MOM, DAD, "Ab"], [280, DAD, MOM, "aB"], [308, DAD, DAD, "ab"]].forEach(([y, l, rr, al]) => strand(y, l, rr, cross, al));
-      [252, 280].forEach(y => text(pic, end + 6, y + 5, "zsa-ms-svgstop", t("new")));
-      svg("path", {d: "M" + a + " 160v8h" + (b - a) + "v-8", fill: "none", stroke: "#475569", "stroke-width": 1.5}, pic);
-      text(pic, (a + b) / 2, 182, "zsa-ms-svgsmall", d === 1 ? t("1 square") : t("{d} squares", {d}), "middle");
+      text(pic, LEFT - 6, 28, "zsa-ms-svgsmall", t("Before crossing over"));
+      text(pic, LEFT - 6, 212, "zsa-ms-svgsmall", t("After one crossover between the genes"));
+      [[50, MOM, "AB"], [80, MOM, "AB"], [110, DAD, "ab"], [140, DAD, "ab"]].forEach(([y, c, al]) => strand(y, c, c, end, al));
+      [["#ffffff", 9], [LINE, 4.5]].forEach(([color, wide], k) => line(pic, "M" + (cross - 9) + " 78l18 34m0 -34l-18 34", color, wide, k ? {} : detail));
+      [[236, MOM, MOM, "AB"], [266, MOM, DAD, "Ab"], [296, DAD, MOM, "aB"], [326, DAD, DAD, "ab"]].forEach(([y, l, rr, al]) => strand(y, l, rr, cross, al));
+      [266, 296].forEach(y => text(pic, end + 12, y + 6, "zsa-ms-svglabel", t("new")));
+      line(pic, "M" + a + " 160v8h" + (b - a) + "v-8", "#96fdd7", 2.5);
+      text(pic, (a + b) / 2 < 90 ? 90 : (a + b) / 2, 188, "zsa-ms-svglabel", d === 1 ? t("1 square") : t("{d} squares", {d}), "middle");
     }
     panel(pic, [[t("Distance between genes"), r ? (r.distance === 1 ? t("1 square") : t("{d} squares", {d: r.distance})) : t("Not run yet")],
       [t("New combinations"), r ? t("{r} of 100", {r: r.recombinant}) : t("Not run yet")]]);
@@ -374,8 +426,8 @@
   }
   function drawSplit(parent, n) {
     const i = done[n] - 1, r = i >= 0 ? result(n, i) : null, pic = scene(parent, splitTitle(n, i)), P = run.pairs, stuck = run.stuck - 1;
-    text(pic, 220, 34, "zsa-ms-svgsmall", t("Each gamete should have {c} chromosomes.", {c: P}), "middle");
-    if (!r) text(pic, 220, 160, "zsa-ms-svgsmall", t("Run Row 1 to start."), "middle");
+    text(pic, 232, 34, "zsa-ms-svgsmall", t("Each gamete should have {c} chromosomes.", {c: P}), "middle");
+    if (!r) waiting(pic);
     else {
       const rand = scatter(4, i), first = Array.from({length: P}, () => rand() < 0.5);
       r.gametes.forEach((count, g) => {
@@ -387,45 +439,47 @@
             if (r.error === "meiosis1") list.push([k, MOM, false], [k, DAD, false]); else list.push(own(k), own(k));
           } else if (count === P) list.push(own(k));
         }
-        const wrong = count !== P, cx = 70 + g * 100;
-        cell(pic, cx, 150, 42, list, 1, wrong ? {stroke: "#b91c1c", "stroke-width": 3, "stroke-dasharray": "7 4"} : null);
-        text(pic, cx, 220, "zsa-ms-svgtext", String(count), "middle");
-        if (wrong) wrap(t("Wrong number"), 10).forEach((line, j) => text(pic, cx, 244 + j * 18, "zsa-ms-svgstop", line, "middle"));
+        const wrong = count !== P, cx = 62 + g * 114;
+        cell(pic, cx, 112, 50, list, {fresh, wrong});
+        text(pic, cx, 200, "zsa-ms-svgvalue", String(count), "middle");
+        if (wrong) wrap(t("Wrong number"), 10).forEach((words, j) => text(pic, cx, 224 + j * 20, "zsa-ms-svgstop", words, "middle"));
       });
-      text(pic, 220, 290, "zsa-ms-svgsmall", t("Under each gamete: how many chromosomes it has."), "middle");
+      text(pic, 316, 288, "zsa-ms-svgsmall", t("Under each gamete: how many chromosomes it has."), "middle");
     }
     legend(pic);
     panel(pic, [[t("Should have"), String(P)], [t("Wrong number"), r ? t("{w} of 4", {w: r.wrong}) : t("Not run yet")]]);
   }
-  // On phones keep one copy of the apparatus, next to the current
-  // trial or its result. The full results table follows the task card.
-  const phone = matchMedia("screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px)");
-  let sceneBox;
+  // On phones keep one copy of the drawing in the task card, above the last result and the next trial. The full
+  // results table follows the task card. On wider screens the drawing stays beside the card.
+  const phone = matchMedia("screen and (max-width:600px)");
+  let sceneBox, fresh = false;
   function placeScene() {
-    const task = $("task"), bench = $("bench");
-    if (phone.matches !== (task.nextElementSibling === bench)) {
+    // The task card and the key terms share a column, so they move together.
+    const task = $("task"), side = task.parentElement, bench = $("bench");
+    if (phone.matches !== (side.nextElementSibling === bench)) {
       if (bench.contains(document.activeElement)) {
-        if (phone.matches) bench.before(task); else bench.after(task);
-      } else if (phone.matches) task.after(bench); else task.before(bench);
+        if (phone.matches) bench.before(side); else bench.after(side);
+      } else if (phone.matches) side.after(bench); else side.before(bench);
     }
+    const result = task.querySelector(".zsa-ms-observe") || task.querySelector(".zsa-ms-example-box");
     if (!phone.matches) {
-      if (sceneBox.parentNode !== bench) bench.firstElementChild.after(sceneBox);
-      return;
+      if (sceneBox.parentNode !== bench) bench.prepend(sceneBox);
+      return result;
     }
     const action = task.querySelector('[data-zsa-key="example"], [data-zsa-key="run"]:enabled');
-    const result = task.querySelector(".zsa-ms-observe") || task.querySelector(".zsa-ms-example-box");
-    const anchor = action ? action.parentElement : result;
-    if (anchor) anchor.before(sceneBox);
+    const anchor = result || task.querySelector(".zsa-ms-intro");
+    anchor.before(sceneBox);
+    // When the last result and the next button do not fit on the screen with the drawing, the drawing goes to the button.
+    if (result && action && action.getBoundingClientRect().bottom - sceneBox.getBoundingClientRect().top > innerHeight - 16) action.parentElement.before(sceneBox);
     return result;
   }
   function showTrial() {
-    if (!phone.matches || !sceneBox) return;
+    if (!sceneBox) return;
     const active = document.activeElement;
     if (!["example", "run"].includes(active.dataset.zsaKey) &&
         !active.matches(".zsa-ms-example-box, .zsa-ms-observe")) return;
-    const scene = sceneBox.getBoundingClientRect();
-    const top = Math.min(scene.top, active.getBoundingClientRect().top) - 8;
-    const bottom = Math.max(scene.bottom, active.getBoundingClientRect().bottom) + 8;
+    const scene = sceneBox.getBoundingClientRect(), box = active.getBoundingClientRect();
+    const top = Math.min(scene.top, box.top) - 8, bottom = Math.max(scene.bottom, box.bottom) + 8;
     if (bottom - top > innerHeight) {
       active.scrollIntoView({block: "nearest", behavior: "instant"});
       return;
@@ -445,7 +499,7 @@
     const fit = () => box.querySelectorAll("svg.zsa-ms-scene text").forEach(node => {
       node.removeAttribute("textLength");
       const x = Number(node.getAttribute("x")), wide = node.getBBox().width;
-      const room = (node.getAttribute("text-anchor") === "middle" ? 2 * Math.min(x, 600 - x) : 600 - x) - 6;
+      const room = (node.getAttribute("text-anchor") === "middle" ? Math.min(part === 1 ? 156 : W, 2 * Math.min(x, W - x)) : W - x) - 6;
       if (wide <= room || room <= 0) return;
       node.setAttribute("textLength", String(Math.floor(room)));
       node.setAttribute("lengthAdjust", "spacingAndGlyphs");
@@ -459,12 +513,14 @@
     const active = document.activeElement;
     const keep = key || (active && bench.contains(active) ? active.getAttribute("data-zsa-key") : null);
     bench.replaceChildren();
-    el("h2", {class: "zsa-ms-benchtitle"}, bench, t(BENCH[part]));
     const box = el("div", {class: "zsa-ms-scenebox"}, bench);
+    const title = el("h2", {class: "zsa-ms-benchtitle"}, box, t(BENCH[part]) + " ");
+    el("span", {}, title, t(PARTS[part]));
     sceneBox = box;
     [null, drawTracker, drawKinds, drawCross, drawSplit][part](box, part);
     fitLabels(box);
     resultsTable(bench, part);
+    fresh = false;
     if (keep) focusKey(keep);
   }
   function predCell(row, n, i) {
@@ -599,20 +655,26 @@
   };
   function stepPart(task, n) {
     const rows = ROWS(n), next = done[n];
-    el("p", {}, task, t(HOW[n], {pairs: run.pairs, diploid: 2 * run.pairs}));
-    el("p", {class: "zsa-ms-variable"}, task, t(VARIABLE[n]));
     badges(task, rows.length, next);
+    // The trial comes first, next to the drawing. How the test is done follows it.
+    const method = () => {
+      if (next > 1) exampleBox(task, exampleText(n));
+      el("p", {}, task, t(HOW[n], {pairs: run.pairs, diploid: 2 * run.pairs}));
+      el("p", {class: "zsa-ms-variable"}, task, t(VARIABLE[n]));
+    };
     if (next === 0) {
-      el("p", {}, task, t("Start with the worked example in Row 1."));
+      el("p", {class: "zsa-ms-intro"}, task, t("Start with the worked example in Row 1."));
       button(t("Run the example trial (Row 1)"), "play", {class: "zsa-btn zsa-btn--primary zsa-ms-example", "data-zsa-key": "example"}, el("div", {class: "zsa-ms-row"}, task), () => {
         done[n] = 1;
+        fresh = true;
         drawAll("predict:up");
         announce(exampleText(n));
       });
+      method();
       return;
     }
-    exampleBox(task, exampleText(n));
     if (next > 1) lastResult(task, n, next - 1);
+    else exampleBox(task, exampleText(n));
     if (next < rows.length) {
       el("h3", {class: "zsa-ms-rowtitle"}, task, t("Row {n}: {trial}", {n: next + 1, trial: rowName(n, next)}));
       predictRow(task, {
@@ -620,13 +682,15 @@
           {prev: next, before: rowName(n, next - 1), measure: t(MEASURES[n]), n: next + 1}),
         words: PREDICT[n], value: preds[n][next], runLabel: t("Run the trial"),
         onPick: dir => { preds[n][next] = dir; drawAll("run"); announce(t("Prediction: {word}. Run is unlocked.", {word: t(PREDICT[n][dir])})); },
-        onRun: () => { done[n] = next + 1; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); }
+        onRun: () => { done[n] = next + 1; fresh = true; drawAll(done[n] < rows.length ? "predict:up" : "next"); announce(rowText(n, next)); }
       });
+      method();
       return;
     }
     const box = el("div", {class: "zsa-ms-done"}, task);
     el("p", {}, box, t(DONE_TEXT[n]));
     if (n < 4) button(t("Go on to {part}", {part: t(PARTS[n + 1])}), "arrow", {class: "zsa-btn zsa-btn--primary", "data-zsa-key": "next"}, el("div", {class: "zsa-ms-row"}, box), () => goPart(n + 1));
+    method();
   }
 
   // ---- Copy my data: every row of every part, with its prediction ----

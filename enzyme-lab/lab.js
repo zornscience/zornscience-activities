@@ -107,6 +107,28 @@
   }
 
   // ---------- drawings ----------
+  // Shading. Every gradient gets its own id, because several pictures can be on the page at once.
+  function shade(parent, id, colors, across) {
+    const g = svg(across === "ball" ? "radialGradient" : "linearGradient", Object.assign({id: "zsa-ez-shade-" + id}, across === "ball" ? {cx: ".36", cy: ".3", r: ".75"} : across ? {} : {x2: 0, y2: 1}), svg("defs", {}, parent));
+    colors.forEach((color, i) => svg("stop", {offset: i / (colors.length - 1), "stop-color": color.split("/")[0], "stop-opacity": color.split("/")[1] || 1}, g));
+    return "url(#zsa-ez-shade-" + id + ")";
+  }
+  // The dark wall and the bench top behind a picture.
+  function room(scene, id, W, H, table) {
+    svg("rect", {width: W, height: H, fill: shade(scene, id + "-wall", ["#14253a", "#24445f"])}, scene);
+    svg("ellipse", {cx: W / 2, cy: table * .5, rx: W * .52, ry: table * .62, fill: shade(scene, id + "-glow", ["#bfe6ff/.26", "#bfe6ff/0"], "ball")}, scene);
+    if (table < H) svg("rect", {y: table, width: W, height: H - table, fill: shade(scene, id + "-table", ["#5b6c7b", "#2b3945"])}, scene);
+  }
+  // A water bath at one of the five temperatures: ice in the cold one, steam over the hottest.
+  function bath(parent, id, x, y, width, height, temperature) {
+    const colors = {0: ["#dff3ff", "#6fb8ea"], 20: ["#cfe6f0", "#7ba6bd"], 37: ["#ffe9c4", "#e0a052"], 55: ["#ffd2a0", "#dd7a35"], 80: ["#ffb494", "#cf4527"]}[temperature];
+    svg("rect", {x, y, width, height, rx: 8, fill: shade(parent, id, colors), stroke: "#dce8f0", "stroke-width": 2}, parent);
+    if (temperature === 0) [[.08, .1, -8], [.66, .06, 10], [.1, .62, 14], [.7, .6, -12]].forEach(([a, b, turn]) => {
+      const k = Math.min(width * .2, 15), cx = x + width * a, cy = y + height * b;
+      svg("rect", {x: cx, y: cy, width: k, height: k, rx: 3, fill: "#ffffff", "fill-opacity": .85, stroke: "#5fa6d6", transform: "rotate(" + turn + " " + cx + " " + cy + ")"}, parent);
+    });
+    if (temperature === 80) [.12, .84].forEach(a => svg("path", {d: "M" + (x + width * a) + " " + (y - 4) + "q-6 -8 0 -15t0 -15", fill: "none", stroke: "#ffffff", "stroke-opacity": .75, "stroke-width": 2.5, "stroke-linecap": "round"}, parent));
+  }
   // One test tube. Returns the nodes that change during a run.
   function drawTube(parent, x, top, bottom, width, mmScale, tube, foamMm, options = {}) {
     const g = svg("g", {}, parent);
@@ -118,18 +140,20 @@
     const outline = "M" + left + " " + top + "V" + (bottom - radius) + "A" + radius + " " + radius + " 0 0 0 " + right + " " + (bottom - radius) + "V" + top;
     svg("path", {d: outline + "Z"}, clip);
     const inside = svg("g", {"clip-path": "url(#" + clipId + ")"}, g);
-    svg("rect", {x: left, y: top, width, height: bottom - top, fill: "#f7fbff"}, inside);
+    svg("rect", {x: left, y: top, width, height: bottom - top, fill: "#dcefff", "fill-opacity": .2}, inside);
     if (liquid > 0) {
-      svg("rect", {x: left, y: surface, width, height: liquid + 2, fill: tube.extract > 0 ? "#d9a35f" : "#cfe6f7"}, inside);
-      if (tube.extract > 0 && tube.peroxide > 0) svg("rect", {x: left, y: surface, width, height: Math.max(2, tube.peroxide * 6 * liquid / (tube.extract + tube.peroxide) / 6), fill: "#e7bd84"}, inside);
+      const mix = tube.extract > 0 ? ["#e2ab64", "#b3702c"] : ["#d9f1ff", "#8fcaec"];
+      svg("rect", {x: left, y: surface, width, height: liquid + 2, fill: shade(g, options.id + "-mix", mix)}, inside);
+      if (tube.extract > 0 && tube.peroxide > 0) svg("rect", {x: left, y: surface, width, height: Math.max(2, tube.peroxide * 6 * liquid / (tube.extract + tube.peroxide) / 6), fill: "#efc994"}, inside);
     }
     const foamGroup = svg("g", {}, inside);
-    const foamRect = svg("rect", {x: left, y: surface, width, height: 0, fill: "#fff5d6", stroke: "#a8946a", "stroke-width": 1.2}, foamGroup);
+    const foamRect = svg("rect", {x: left, y: surface, width, height: 0, fill: "#fff6dc", stroke: "#a8946a", "stroke-width": 1.2}, foamGroup);
     const bubbles = [];
     for (let i = 0; i < 12; i++) bubbles.push(svg("circle", {cx: left + 5 + (i * 11) % Math.max(6, width - 10), cy: surface, r: Math.min(width / 6, 3 + i % 3), fill: "#ffffff", stroke: "#a8946a", "stroke-width": 1}, foamGroup));
-    svg("path", {d: outline, fill: "none", stroke: "#4b6478", "stroke-width": 2.5}, g);
-    svg("path", {d: "M" + (left - 5) + " " + top + "H" + (right + 5), stroke: "#4b6478", "stroke-width": 3, "stroke-linecap": "round"}, g);
-    svg("path", {d: "M" + (left + 5) + " " + (top + 10) + "V" + (bottom - radius - 6), stroke: "#ffffff", "stroke-width": 3, "stroke-opacity": .8, "stroke-linecap": "round"}, g);
+    svg("path", {d: outline + "Z", fill: shade(g, options.id + "-glass", ["#ffffff/.5", "#ffffff/.05", "#ffffff/0", "#7ea6bd/.4"], true)}, g);
+    svg("path", {d: outline, fill: "none", stroke: "#dcecf5", "stroke-width": Math.max(2.5, width / 18)}, g);
+    svg("rect", {x: left - width * .1, y: top - width * .06, width: width * 1.2, height: Math.max(5, width * .12), rx: Math.max(2.5, width * .06), fill: "#eaf5fb", stroke: "#6d8494", "stroke-width": 1.2}, g);
+    svg("path", {d: "M" + (left + width * .2) + " " + (top + width * .4) + "V" + (bottom - radius - 6), stroke: "#ffffff", "stroke-width": Math.max(2.5, width * .07), "stroke-opacity": .75, "stroke-linecap": "round"}, g);
     const nodes = {foamRect, bubbles, surface, mmScale, left, width};
     setFoam(nodes, foamMm, 0);
     return nodes;
@@ -209,46 +233,55 @@
   function renderHook(panel) {
     const box = card(panel, "hook", t("hook-title"), t("step-number", {number: 1}) + " " + t("step-hook"));
     el("p", t("hook-intro"), box);
-    const scene = drawing(el("div", null, box, {class: "zsa-ez-figure zsa-ez-hook-figure"}), t("hook-figure"), 640, 300);
+    const split = el("div", null, box, {class: "zsa-ez-split"});
+    const scene = drawing(el("div", null, split, {class: "zsa-ez-figure zsa-ez-dark"}), t("hook-figure"), 640, 300);
     drawHook(scene);
-    button(t(state.hook.poured ? "hook-pour-again" : "hook-pour"), el("p", null, box), pour, {id: "zsa-ez-pour", class: "zsa-btn zsa-btn--primary"});
-    el("p", state.hook.poured ? t("hook-observed") : "", box, {id: "zsa-ez-hook-observed", class: "zsa-ez-observation"});
-    chips(box, t("hook-predict"), "hook", HOOK_CHOICES.map(key => ({value: key, text: t(key)})), state.hook.prediction, value => {
+    const side = el("div", null, split, {class: "zsa-ez-side"});
+    button(t(state.hook.poured ? "hook-pour-again" : "hook-pour"), el("p", null, side), pour, {id: "zsa-ez-pour", class: "zsa-btn zsa-btn--primary"});
+    el("p", state.hook.poured ? t("hook-observed") : "", side, {id: "zsa-ez-hook-observed", class: "zsa-ez-observation"});
+    chips(side, t("hook-predict"), "hook", HOOK_CHOICES.map(key => ({value: key, text: t(key)})), state.hook.prediction, value => {
       state.hook.prediction = value; render(); announce(t("hook-saved"));
     }, {class: "zsa-ez-chips zsa-ez-stack"});
     if (state.hook.prediction) {
-      const idea = el("div", null, box, {class: "zsa-ez-idea"});
+      const idea = el("div", null, side, {class: "zsa-ez-idea"});
       el("p", t("hook-saved"), idea, {class: "zsa-ez-strong"});
       el("p", t("hook-science"), idea);
       el("p", t("hook-equation"), idea, {class: "zsa-ez-equation", lang: "en"});
       el("p", t("hook-question"), idea);
     }
-    nextButton(box, "bench", !state.hook.prediction);
+    nextButton(side, "bench", !state.hook.prediction);
   }
   let hookNodes = null;
   function drawHook(scene) {
-    svg("rect", {width: 640, height: 300, fill: "#eef6fb"}, scene);
-    svg("rect", {y: 262, width: 640, height: 38, fill: "#d8e4ec"}, scene);
-    svg("path", {d: "M320 20V280", stroke: "#b8c9d6", "stroke-dasharray": "6 6"}, scene);
+    room(scene, "hook", 640, 300, 258);
+    svg("path", {d: "M320 20V244", stroke: "#8fb0c8", "stroke-width": 2, "stroke-dasharray": "6 6"}, scene);
     // Brown bottle, sealed.
-    svg("rect", {x: 110, y: 50, width: 40, height: 22, rx: 4, fill: "#26323a"}, scene);
-    svg("path", {d: "M116 72H144V96Q178 104 178 132V252Q178 262 168 262H92Q82 262 82 252V132Q82 104 116 96Z", fill: "#7a4a1e", stroke: "#4a2c10", "stroke-width": 2}, scene);
-    svg("rect", {x: 92, y: 150, width: 76, height: 64, rx: 4, fill: "#ffffff"}, scene);
-    svg("text", {x: 130, y: 178, "text-anchor": "middle", "font-size": 22, "font-weight": 700}, scene, "H₂O₂");
-    svg("text", {x: 130, y: 200, "text-anchor": "middle", "font-size": 18}, scene, "3%");
-    svg("text", {x: 160, y: 34, "text-anchor": "middle", "font-size": 26, "font-weight": 650}, scene, t("hook-bottle"));
-    svg("text", {x: 160, y: 290, "text-anchor": "middle", "font-size": 24}, scene, t("hook-no-bubbles"));
-    // Knee with a scrape.
-    svg("path", {d: "M360 262Q372 168 440 150Q520 132 560 176Q604 222 610 262Z", fill: "#a8714a", stroke: "#6e4527", "stroke-width": 2}, scene);
+    svg("ellipse", {cx: 160, cy: 262, rx: 66, ry: 7, fill: "#0b1621", "fill-opacity": .5}, scene);
+    svg("path", {d: "M134 70H186V94Q226 104 226 136V250Q226 262 214 262H106Q94 262 94 250V136Q94 104 134 94Z", fill: shade(scene, "hook-brown", ["#5a3010", "#b06a2a", "#8a4f1c", "#4a260b"], true), stroke: "#2f1806", "stroke-width": 2}, scene);
+    svg("path", {d: "M108 140V244", stroke: "#ffd9a6", "stroke-opacity": .55, "stroke-width": 6, "stroke-linecap": "round"}, scene);
+    svg("rect", {x: 128, y: 46, width: 64, height: 28, rx: 5, fill: shade(scene, "hook-cap", ["#f7fafc", "#c6d2da", "#8a9ba8"]), stroke: "#54697a", "stroke-width": 1.5}, scene);
+    svg("path", {d: "M138 50V70M148 50V70M158 50V70M168 50V70M178 50V70", stroke: "#7b8d9a", "stroke-width": 1.5}, scene);
+    svg("rect", {x: 104, y: 142, width: 112, height: 88, rx: 5, fill: "#ffffff", stroke: "#c9d5dd"}, scene);
+    svg("rect", {x: 104, y: 142, width: 112, height: 12, rx: 4, fill: "#1d6fb8"}, scene);
+    svg("text", {x: 160, y: 190, "text-anchor": "middle", "font-size": 30, "font-weight": 750, class: "zsa-ez-ink"}, scene, "H₂O₂");
+    svg("text", {x: 160, y: 217, "text-anchor": "middle", "font-size": 22, "font-weight": 600, class: "zsa-ez-ink"}, scene, "3%");
+    svg("text", {x: 160, y: 32, "text-anchor": "middle", "font-size": 24, "font-weight": 650}, scene, t("hook-bottle"));
+    svg("text", {x: 160, y: 289, "text-anchor": "middle", "font-size": 23, "font-weight": 600}, scene, t("hook-no-bubbles"));
+    // A bent knee with a scrape, and the leg of a pair of shorts.
+    svg("path", {d: "M640 176Q560 152 500 156Q430 160 424 212Q420 236 408 262H506Q512 246 526 240Q586 254 640 262Z", fill: shade(scene, "hook-skin", ["#d9a074", "#b9794c", "#8f5732"]), stroke: "#6b3f22", "stroke-width": 2}, scene);
+    svg("path", {d: "M640 166Q606 156 572 154Q560 200 570 254Q604 262 640 266Z", fill: shade(scene, "hook-shorts", ["#3f6fb5", "#24477e"]), stroke: "#152c52", "stroke-width": 2}, scene);
+    svg("path", {d: "M574 158Q562 204 572 250", fill: "none", stroke: "#9cbdf0", "stroke-width": 2, "stroke-dasharray": "5 4"}, scene);
+    svg("ellipse", {cx: 478, cy: 200, rx: 36, ry: 20, fill: "#d9483b", "fill-opacity": .35}, scene);
     [[452, 198, 488, 192], [458, 208, 500, 200], [466, 216, 494, 212]].forEach(([x1, y1, x2, y2]) =>
-      svg("path", {d: "M" + x1 + " " + y1 + "L" + x2 + " " + y2, stroke: "#b3261e", "stroke-width": 4, "stroke-linecap": "round"}, scene));
-    svg("text", {x: 480, y: 34, "text-anchor": "middle", "font-size": 26, "font-weight": 650}, scene, t("hook-scrape"));
-    const result = svg("text", {x: 480, y: 290, "text-anchor": "middle", "font-size": 24}, scene, state.hook.poured ? t("hook-foam") : t("hook-before"));
-    // Small dropper bottle that tips to pour.
-    const dropper = svg("g", {}, scene);
-    svg("rect", {x: 0, y: 0, width: 26, height: 44, rx: 5, fill: "#7a4a1e", stroke: "#4a2c10", "stroke-width": 1.5}, dropper);
-    svg("path", {d: "M8 0V-12H18V0Z", fill: "#26323a"}, dropper);
-    const stream = svg("path", {d: "M478 104L478 186", stroke: "#8cc6ea", "stroke-width": 4, "stroke-linecap": "round", opacity: 0}, scene);
+      svg("path", {d: "M" + x1 + " " + y1 + "L" + x2 + " " + y2, stroke: "#a3150f", "stroke-width": 4.5, "stroke-linecap": "round"}, scene));
+    svg("text", {x: 480, y: 32, "text-anchor": "middle", "font-size": 24, "font-weight": 650}, scene, t("hook-scrape"));
+    const result = svg("text", {x: 480, y: 289, "text-anchor": "middle", "font-size": 23, "font-weight": 600}, scene, state.hook.poured ? t("hook-foam") : t("hook-before"));
+    // Small bottle that tips to pour.
+    const dropper = svg("g", {}, scene), small = svg("g", {transform: "translate(13 22) scale(1.5) translate(-13 -22)"}, dropper);
+    svg("path", {d: "M8 0V-9H18V0Q27 2 27 10V40Q27 45 22 45H4Q-1 45 -1 40V10Q-1 2 8 0Z", fill: "url(#zsa-ez-shade-hook-brown)", stroke: "#2f1806", "stroke-width": 1.2}, small);
+    svg("rect", {x: 2, y: 15, width: 22, height: 20, rx: 2, fill: "#ffffff"}, small);
+    svg("path", {d: "M7 -8H19V-14H7Z", fill: "#e6eef3", stroke: "#54697a"}, small);
+    const stream = svg("path", {d: "M478 112L478 190", stroke: "#a9dcf7", "stroke-width": 5, "stroke-linecap": "round", opacity: 0}, scene);
     const foam = svg("g", {"aria-hidden": "true"}, scene);
     const spots = [[456, 190, 9], [472, 184, 11], [490, 186, 10], [504, 194, 8], [464, 202, 8], [482, 198, 12], [498, 206, 9], [474, 212, 7], [446, 200, 6], [512, 202, 6], [486, 176, 7], [462, 178, 6]];
     const circles = spots.map(([cx, cy, r]) => svg("circle", {cx, cy, r: 0, fill: "#ffffff", stroke: "#7d97ab", "stroke-width": 1.2, "data-r": r}, foam));
@@ -258,7 +291,7 @@
   function paintHook(progress) {
     if (!hookNodes) return;
     const tilt = progress > 0 && progress < 1 ? 1 : 0;
-    hookNodes.dropper.setAttribute("transform", tilt ? "translate(468 70) rotate(140 13 22)" : "translate(540 70)");
+    hookNodes.dropper.setAttribute("transform", tilt ? "translate(432 51) rotate(140 13 22)" : "translate(560 78)");
     hookNodes.stream.setAttribute("opacity", tilt ? ".9" : "0");
     hookNodes.circles.forEach((c, i) => {
       const local = Math.min(1, Math.max(0, progress * 1.6 - i * 0.05));
@@ -290,21 +323,24 @@
   function renderBench(panel) {
     const box = card(panel, "bench", t("bench-title"), t("step-number", {number: 2}) + " " + t("step-bench"));
     el("p", t("bench-intro"), box);
-    chips(box, t("bench-variable"), "variable", model.VARIABLES.map(v => ({value: v, text: t("bench-variable-" + v)})), state.variable, value => {
+    // The choices on one side, the tools and the rack on the other. On phones they follow each other.
+    const split = el("div", null, box, {class: "zsa-ez-split zsa-ez-split--bench"}), side = el("div", null, split, {class: "zsa-ez-side"});
+    chips(side, t("bench-variable"), "variable", model.VARIABLES.map(v => ({value: v, text: t("bench-variable-" + v)})), state.variable, value => {
       state.variable = value; render(); announce(t("bench-variable-chosen", {variable: variableName(value)}));
     }, {class: "zsa-ez-chips zsa-ez-stack"});
     const d = current();
-    if (!d) { el("p", t("bench-choose-first"), box, {class: "zsa-ez-gate"}); return; }
+    if (!d) { el("p", t("bench-choose-first"), side, {class: "zsa-ez-gate"}); return; }
     const variable = state.variable, locked = d.trials.length > 0;
-    if (locked) renderLocked(box, d);
-    chips(box, t("bench-source"), "source", ["liver", "potato"].map(s => ({value: s, text: sourceName(s), disabled: locked})), d.source, value => {
+    if (locked) renderLocked(side, d);
+    chips(side, t("bench-source"), "source", ["liver", "potato"].map(s => ({value: s, text: sourceName(s), disabled: locked})), d.source, value => {
       d.source = value; d.checked = false; d.result = null; render();
     });
-    chips(box, t("bench-predict", {variable: variableName(variable)}), "predict", model.LEVELS[variable].map(level => ({value: level, text: levelText(variable, level)})), d.predicted, value => {
+    chips(side, t("bench-predict", {variable: variableName(variable)}), "predict", model.LEVELS[variable].map(level => ({value: level, text: levelText(variable, level)})), d.predicted, value => {
       d.predicted = value; render(); announce(t("bench-predict-saved", {level: levelText(variable, value)}));
     });
 
-    const tools = el("div", null, box, {class: "zsa-ez-tools"});
+    const main = el("div", null, split, {class: "zsa-ez-main"});
+    const tools = el("div", null, main, {class: "zsa-ez-tools"});
     chips(tools, t("bench-tool"), "tool", TOOLS.map(tool => ({value: tool, text: t("tool-" + tool, {source: sourceName(d.source)}), disabled: locked})), state.tool, value => {
       state.tool = value; render();
     }, {class: "zsa-ez-chips zsa-ez-toolbar"});
@@ -312,12 +348,12 @@
     if (state.tool === "buffer") chips(tools, t("bench-buffer-level"), "buffer", model.LEVELS.ph.map(level => ({value: level, text: levelText("ph", level), disabled: locked})), state.buffer, value => { state.buffer = value; render(); });
     el("p", t("bench-tap-hint", {tool: toolText(d)}), tools, {class: "zsa-ez-hint", id: "zsa-ez-tool-hint"});
 
-    const rack = el("div", null, box, {class: "zsa-ez-rack", role: "group", "aria-label": t("rack-label")});
+    const rack = el("div", null, main, {class: "zsa-ez-rack", role: "group", "aria-label": t("rack-label")});
     d.tubes.forEach((tube, i) => {
       const node = el("button", null, rack, {type: "button", class: "zsa-ez-tube", id: "zsa-ez-tube-" + (i + 1)});
       if (locked) node.disabled = true;
       const pic = svg("svg", {viewBox: "0 0 60 150", "aria-hidden": "true", focusable: "false"}, node);
-      bathBand(pic, tube.temperature);
+      bath(pic, "bath-" + i, 3, 74, 54, 72, tube.temperature);
       drawTube(pic, 30, 12, 140, 26, 1, tube, 0, {id: "rack-" + i, liquidHeight: (tube.extract + tube.peroxide) * 9});
       el("span", t("tube-number", {number: i + 1}), node, {class: "zsa-ez-tube-name"});
       el("span", t("tube-extract", {ml: tube.extract}), node);
@@ -326,16 +362,12 @@
       el("span", levelText("ph", tube.ph), node);
       node.addEventListener("click", () => applyTool(i));
     });
-    const actions = el("p", null, box, {class: "zsa-ez-actions"});
+    const actions = el("p", null, main, {class: "zsa-ez-actions"});
     button(t("bench-check"), actions, () => checkSetup(), {id: "zsa-ez-check-setup", class: "zsa-btn zsa-btn--primary"});
-    const result = el("div", null, box, {id: "zsa-ez-fair-result", class: "zsa-ez-fair"});
+    const result = el("div", null, main, {id: "zsa-ez-fair-result", class: "zsa-ez-fair"});
     if (d.result) renderFairResult(result, d, variable);
-    nextButton(box, "run", !(d.checked && d.predicted !== null));
-    if (d.checked && d.predicted === null) el("p", t("bench-need-prediction"), box, {class: "zsa-ez-hint"});
-  }
-  function bathBand(pic, temperature) {
-    const fill = {0: "#cfe8ff", 20: "#e6f0f5", 37: "#ffe7c2", 55: "#ffcf99", 80: "#ffad85"}[temperature];
-    svg("rect", {x: 4, y: 80, width: 52, height: 66, rx: 6, fill, stroke: "#9fb3c2"}, pic);
+    nextButton(main, "run", !(d.checked && d.predicted !== null));
+    if (d.checked && d.predicted === null) el("p", t("bench-need-prediction"), main, {class: "zsa-ez-hint"});
   }
   function toolText(d) {
     if (state.tool === "bath") return t("tool-bath-level", {level: levelText("temperature", state.bath)});
@@ -420,14 +452,16 @@
     if (!d || !d.checked || d.predicted === null) { gate(box, t("run-gate"), "bench"); return; }
     const variable = state.variable, trial = d.trials[d.trials.length - 1];
     el("p", t("run-kept", {variable: variableName(variable), kept: keptText(variable, d)}), box);
-    const figure = el("div", null, box, {class: "zsa-ez-figure zsa-ez-rack-figure"});
+    const split = el("div", null, box, {class: "zsa-ez-split"});
+    const figure = el("div", null, split, {class: "zsa-ez-figure zsa-ez-dark"});
     const W = fit(figure, 720);
     const scene = drawing(figure, t("run-figure", {variable: variableName(variable)}), W, 330);
     const nodes = drawRack(scene, d, variable, W);
-    const panelRow = el("div", null, box, {class: "zsa-ez-timer"});
+    const side = el("div", null, split, {class: "zsa-ez-side"});
+    const panelRow = el("div", null, side, {class: "zsa-ez-timer"});
     el("p", "", panelRow, {id: "zsa-ez-clock", class: "zsa-ez-readout"});
     el("progress", null, panelRow, {id: "zsa-ez-progress", max: model.RUN_SECONDS, value: 0, "aria-label": t("run-progress")});
-    const actions = el("p", null, box, {class: "zsa-ez-actions"});
+    const actions = el("p", null, side, {class: "zsa-ez-actions"});
     const running = run && run.frame;
     if (running) {
       button(t("run-skip"), actions, skipRun, {id: "zsa-ez-skip"});
@@ -448,17 +482,16 @@
     nextButton(box, "graph", completeTrials(d) === 0);
   }
   function drawRack(scene, d, variable, W) {
-    const slot = W / 5, tubeWidth = Math.min(40, slot - 30), band = Math.min(80, slot - 8);
-    svg("rect", {width: W, height: 330, fill: "#eef6fb"}, scene);
-    svg("rect", {x: 6, y: 200, width: W - 12, height: 80, rx: 10, fill: "#dbe8f1", stroke: "#9fb3c2"}, scene);
-    const order = d.tubes.map((tube, index) => ({tube, index}));
-    return order.map(({tube, index}) => {
+    const slot = W / 5, tubeWidth = Math.min(46, slot - 26), band = Math.min(96, slot - 8);
+    room(scene, "run", W, 330, 272);
+    // A steel rack holds the tubes over their water baths.
+    svg("rect", {x: 4, y: 58, width: W - 8, height: 16, rx: 5, fill: shade(scene, "run-steel", ["#f4f8fa", "#b9c7d1", "#72838f"]), stroke: "#33475a"}, scene);
+    return d.tubes.map((tube, index) => {
       const x = slot / 2 + index * slot;
-      const fill = {0: "#cfe8ff", 20: "#e6f0f5", 37: "#ffe7c2", 55: "#ffcf99", 80: "#ffad85"}[tube.temperature];
-      svg("rect", {x: x - band / 2, y: 196, width: band, height: 84, rx: 8, fill, stroke: "#9fb3c2"}, scene);
-      const nodes = drawTube(scene, x, 20, 270, tubeWidth, 1.6, tube, 0, {id: "run-" + index, liquidHeight: 40});
-      svg("text", {x, y: 300, "text-anchor": "middle", "font-size": 15, "font-weight": 650}, scene, t("tube-number", {number: index + 1}));
-      svg("text", {x, y: 320, "text-anchor": "middle", "font-size": 15}, scene, levelText(variable, tube[variable]));
+      bath(scene, "run-bath-" + index, x - band / 2, 178, band, 104, tube.temperature);
+      const nodes = drawTube(scene, x, 26, 272, tubeWidth, 1.6, tube, 0, {id: "run-" + index, liquidHeight: 44});
+      svg("text", {x, y: 303, "text-anchor": "middle", "font-size": 15, "font-weight": 650}, scene, t("tube-number", {number: index + 1}));
+      svg("text", {x, y: 323, "text-anchor": "middle", "font-size": 15, "font-weight": 600}, scene, levelText(variable, tube[variable]));
       return nodes;
     });
   }
@@ -515,25 +548,26 @@
       if (done) node.disabled = true;
     });
     const i = state.measure, layout = el("div", null, wrap, {class: "zsa-ez-measure-row"});
-    const fig = el("div", null, layout, {class: "zsa-ez-ruler-figure"});
+    const fig = el("div", null, layout, {class: "zsa-ez-ruler-figure zsa-ez-dark"});
     const scene = drawing(fig, t("measure-figure", {number: i + 1}), 300, 400, {class: "zsa-ez-ruler-svg"});
-    svg("rect", {width: 300, height: 400, fill: "#f4f9fc"}, scene);
+    room(scene, "measure", 300, 400, 384);
     const tube = drawTube(scene, 110, 20, 375, 70, 3, d.tubes[i], trial.foam[i], {id: "measure", liquidHeight: 35});
     const zero = tube.surface;
     // Ruler: zero at the liquid surface, 1 mm ticks, labels every 10 mm.
-    svg("rect", {x: 168, y: zero - 100 * 3 - 10, width: 58, height: 100 * 3 + 20, fill: "#fff6d6", stroke: "#a68a2c", rx: 3}, scene);
+    svg("rect", {x: 168, y: zero - 100 * 3 - 10, width: 58, height: 100 * 3 + 20, fill: shade(scene, "ruler", ["#f2d98a", "#fff3c9", "#eccf78"], true), stroke: "#8a6d1c", rx: 3}, scene);
     for (let mm = 0; mm <= 100; mm++) {
       const y = zero - mm * 3, long = mm % 10 === 0, mid = mm % 5 === 0;
       svg("path", {d: "M168 " + y + "H" + (168 + (long ? 22 : mid ? 15 : 8)), stroke: "#3b3110", "stroke-width": long ? 1.6 : 1}, scene);
-      if (long) svg("text", {x: 196, y: y + 5, "font-size": 13}, scene, String(mm));
+      if (long) svg("text", {x: 194, y: y + 5, "font-size": 14, "font-weight": 600, class: "zsa-ez-ink"}, scene, String(mm));
     }
-    svg("text", {x: 197, y: zero + 26, "text-anchor": "middle", "font-size": 12}, scene, "mm");
+    svg("text", {x: 197, y: zero + 27, "text-anchor": "middle", "font-size": 15, "font-weight": 600}, scene, "mm");
     const marker = svg("g", {role: "slider", tabindex: "0", class: "zsa-ez-marker", id: "zsa-ez-marker",
       "aria-label": t("marker-label", {number: i + 1}), "aria-valuemin": "0", "aria-valuemax": String(model.RULER_MAX)}, scene);
-    svg("path", {d: "M64 0H232", stroke: "#1d4ed8", "stroke-width": 2.5, "stroke-dasharray": "6 3"}, marker);
-    svg("path", {d: "M232 0L256 -14H292V14H256Z", fill: "#1d4ed8"}, marker);
+    svg("path", {d: "M64 0H232", stroke: "#0b2a5b", "stroke-width": 5}, marker);
+    svg("path", {d: "M64 0H232", stroke: "#7cc0ff", "stroke-width": 2.5, "stroke-dasharray": "6 3"}, marker);
+    svg("path", {d: "M232 0L254 -16H294V16H254Z", fill: "#1d4ed8", stroke: "#cfe3ff", "stroke-width": 1.5}, marker);
     svg("rect", {x: 226, y: -22, width: 72, height: 44, rx: 8, fill: "none", class: "zsa-ez-marker-ring"}, marker);
-    const label = svg("text", {x: 274, y: 5, "text-anchor": "middle", "font-size": 13, fill: "#ffffff", "font-weight": 700}, marker);
+    const label = svg("text", {x: 272, y: 6, "text-anchor": "middle", "font-size": 17, fill: "#ffffff", "font-weight": 700}, marker);
     function place(mm) {
       state.reading = Math.max(0, Math.min(model.RULER_MAX, Math.round(mm)));
       marker.setAttribute("transform", "translate(0 " + (zero - state.reading * 3) + ")");
@@ -790,32 +824,33 @@
   function renderZoom(panel) {
     const box = card(panel, "zoom", t("zoom-title"), t("step-number", {number: 5}) + " " + t("step-zoom"));
     el("p", t("zoom-intro"), box);
-    chips(box, t("zoom-choose"), "zoom", ZOOM_STATES.map(key => ({value: key, text: t("zoom-" + key)})), state.zoom, value => {
+    const split = el("div", null, box, {class: "zsa-ez-split"}), main = el("div", null, split, {class: "zsa-ez-main"}), side = el("div", null, split, {class: "zsa-ez-side"});
+    chips(side, t("zoom-choose"), "zoom", ZOOM_STATES.map(key => ({value: key, text: t("zoom-" + key)})), state.zoom, value => {
       const from = zoom ? zoom.morph : zoomInfo[state.zoom].denatured;
       state.zoom = value; render(); if (zoom) zoom.morph = from;
       announce(t("zoom-caption-" + value));
       if (reduced || !state.playing) { if (zoom) { zoom.morph = zoomInfo[value].denatured; paintZoom(); } }
     });
-    const figure = el("div", null, box, {class: "zsa-ez-figure zsa-ez-zoom-figure"});
+    const figure = el("div", null, main, {class: "zsa-ez-figure zsa-ez-dark zsa-ez-zoom-figure"});
     const scene = drawing(figure, t("zoom-figure"), 600, 380);
     buildZoom(scene);
-    const controls = el("p", null, box, {class: "zsa-ez-actions"});
+    const controls = el("p", null, main, {class: "zsa-ez-actions"});
     button(t(state.playing ? "zoom-pause" : "zoom-play"), controls, () => {
       state.playing = !state.playing;
       $("zoom-toggle").textContent = t(state.playing ? "zoom-pause" : "zoom-play");
       if (state.playing) startZoom(); else stopZoom();
     }, {id: "zsa-ez-zoom-toggle"});
     el("span", "", controls, {id: "zsa-ez-zoom-count", class: "zsa-ez-hint"});
-    if (reduced) el("p", t("zoom-reduced"), box, {class: "zsa-ez-hint"});
-    el("p", t("zoom-caption-" + state.zoom), box, {id: "zsa-ez-zoom-caption", class: "zsa-ez-idea"});
-    const legend = el("ul", null, box, {class: "zsa-ez-legend"});
+    if (reduced) el("p", t("zoom-reduced"), side, {class: "zsa-ez-hint"});
+    el("p", t("zoom-caption-" + state.zoom), side, {id: "zsa-ez-zoom-caption", class: "zsa-ez-idea"});
+    const legend = el("ul", null, side, {class: "zsa-ez-legend"});
     [["enzyme", "legend-enzyme"], ["site", "legend-site"], ["substrate", "legend-substrate"], ["water", "legend-water"], ["oxygen", "legend-oxygen"]].forEach(([kind, key]) => {
       const li = el("li", null, legend);
       const icon = svg("svg", {viewBox: "0 0 40 24", width: 40, height: 24, "aria-hidden": "true", focusable: "false"}, li);
       legendIcon(icon, kind);
       el("span", t(key), li);
     });
-    nextButton(box, "check", false);
+    nextButton(side, "check", false);
     paintZoom();
     if (state.playing) startZoom();
   }
@@ -828,30 +863,37 @@
   }
   function molecule(parent, x, y, kind, scale = 1) {
     const g = svg("g", {transform: "translate(" + x + " " + y + ") scale(" + scale + ")"}, parent);
+    // A shine on each atom.
+    const shine = spots => spots.forEach(([cx, cy, r]) => svg("circle", {cx: cx - r * .3, cy: cy - r * .35, r: r * .32, fill: "#ffffff", "fill-opacity": .75}, g));
     if (kind === "substrate") {
       svg("circle", {cx: -19, cy: -9, r: 6, fill: "#f8fafc", stroke: "#475569"}, g);
       svg("circle", {cx: 19, cy: -9, r: 6, fill: "#f8fafc", stroke: "#475569"}, g);
       svg("circle", {cx: -8, cy: 0, r: 10, fill: "#ef4444", stroke: "#7f1d1d", "stroke-width": 1.5}, g);
       svg("circle", {cx: 8, cy: 0, r: 10, fill: "#ef4444", stroke: "#7f1d1d", "stroke-width": 1.5}, g);
+      shine([[-8, 0, 10], [8, 0, 10]]);
     } else if (kind === "water") {
       svg("circle", {cx: -10, cy: 8, r: 6, fill: "#f8fafc", stroke: "#475569"}, g);
       svg("circle", {cx: 10, cy: 8, r: 6, fill: "#f8fafc", stroke: "#475569"}, g);
       svg("circle", {cx: 0, cy: 0, r: 10, fill: "#38bdf8", stroke: "#0c4a6e", "stroke-width": 1.5}, g);
+      shine([[0, 0, 10]]);
     } else {
       svg("circle", {cx: 0, cy: 0, r: 20, fill: "#ffffff", "fill-opacity": .5, stroke: "#64748b", "stroke-dasharray": "3 3"}, g);
       svg("circle", {cx: -7, cy: 0, r: 9, fill: "#ef4444", stroke: "#7f1d1d", "stroke-width": 1.5}, g);
       svg("circle", {cx: 7, cy: 0, r: 9, fill: "#ef4444", stroke: "#7f1d1d", "stroke-width": 1.5}, g);
+      shine([[-7, 0, 9], [7, 0, 9]]);
     }
     return g;
   }
   function buildZoom(scene) {
-    svg("rect", {width: 600, height: 380, fill: "#f0f7ff"}, scene);
-    const enzyme = svg("path", {d: blob(NATIVE), fill: "#86c5a4", stroke: "#1f6f4a", "stroke-width": 3}, scene);
-    svg("text", {x: ZOOM.cx, y: ZOOM.cy + 30, "text-anchor": "middle", "font-size": 26, "font-weight": 700, fill: "#14532d"}, scene, t("zoom-enzyme"));
-    const siteLabel = svg("g", {}, scene);
-    svg("path", {d: "M396 70L330 108", stroke: "#334155", "stroke-width": 1.5}, siteLabel);
-    svg("text", {x: 400, y: 64, "font-size": 24, "font-weight": 650}, siteLabel, t("zoom-active-site"));
+    svg("rect", {width: 600, height: 380, fill: shade(scene, "zoom-water", ["#1f5570", "#143a55", "#0b2236"], "ball")}, scene);
+    [[60, 70, 16], [540, 300, 22], [90, 300, 11], [520, 90, 9], [40, 190, 8], [470, 340, 12]].forEach(([cx, cy, r]) => svg("circle", {cx, cy, r, fill: "#bfe6ff", "fill-opacity": .1}, scene));
+    const enzyme = svg("path", {d: blob(NATIVE), fill: shade(scene, "zoom-enzyme", ["#d8ffe9", "#8fdcb2", "#3f9d70", "#1f6f4a"], "ball"), stroke: "#c9ffe2", "stroke-width": 3}, scene);
+    svg("text", {x: ZOOM.cx, y: ZOOM.cy + 30, "text-anchor": "middle", "font-size": 27, "font-weight": 750, class: "zsa-ez-ink"}, scene, t("zoom-enzyme"));
     const layer = svg("g", {}, scene);
+    const siteLabel = svg("g", {}, scene);
+    svg("path", {d: "M396 70L330 108", stroke: "#d9e6f0", "stroke-width": 2.5}, siteLabel);
+    svg("rect", {x: 392, y: 38, width: 176, height: 36, rx: 10, fill: "#0f2c42", "fill-opacity": .88}, siteLabel);
+    svg("text", {x: 480, y: 64, "text-anchor": "middle", "font-size": 24, "font-weight": 650}, siteLabel, t("zoom-active-site"));
     const status = svg("text", {x: 16, y: 368, "font-size": 24, "font-weight": 650}, scene, "");
     const rng = model.random(session.seed ^ 0x5bd1e995);
     zoom = {scene, enzyme, siteLabel, layer, status, rng, morph: zoomInfo[state.zoom].denatured, items: [], count: 0, last: 0, frame: 0, spawn: 0};
@@ -879,9 +921,9 @@
     } else {
       const item = {kind: "substrate", x: site.x + 40, y: site.y - 70, vx: 0, vy: 0, state: "free", age: 0};
       item.node = molecule(z.layer, item.x, item.y, "substrate"); z.items.push(item);
-      const arrow = svg("path", {d: "M" + (site.x + 10) + " " + (site.y - 30) + "L" + (site.x + 34) + " " + (site.y - 56), stroke: "#b91c1c", "stroke-width": 3, "marker-end": ""}, z.layer);
+      const arrow = svg("path", {d: "M" + (site.x + 10) + " " + (site.y - 30) + "L" + (site.x + 34) + " " + (site.y - 56), stroke: "#ff8a75", "stroke-width": 4, "stroke-linecap": "round"}, z.layer);
       z.items.push({kind: "arrow", node: arrow, state: "free", x: 0, y: 0, age: 0});
-      svg("text", {x: site.x + 70, y: site.y - 30, "font-size": 22, "font-weight": 700, fill: "#991b1b"}, z.layer, "✗ " + t("zoom-no-fit"));
+      svg("text", {x: site.x + 70, y: site.y - 30, "font-size": 23, "font-weight": 700}, z.layer, "✗ " + t("zoom-no-fit"));
     }
   }
   function paintZoom() {

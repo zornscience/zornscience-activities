@@ -1,8 +1,8 @@
 # Osmosis at Equilibrium Lab
 
-Version: 1.0.2
+Version: 1.1.0
 
-On phones the membrane, whole cell and count stay with the window buttons. The diagram key and full data table follow the active window and comparison.
+Version 1.1.0: the bench opens on a large close-up of the membrane beside the whole cell. Each window fills the two channels with one drop for every molecule counted, and the cell grows or shrinks inside its dashed starting ring (no motion with reduced motion). The three solutions are tabs on the drawing, and the prediction and window buttons sit right under it, on one screen on phones. The key, the comparison and the table follow. The run bar is under the lab. The model, numbers, questions and words did not change.
 
 Version 1.0.1: In Spanish, dashed lines are "discontinua", the Style Kit word.
 

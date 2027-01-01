@@ -42,22 +42,94 @@ body:has(.zsa-hm) {background:#eef2f5;}
 .zsa-hm-trackitem {min-width:0;}
 .zsa-hm-trackdone {position:absolute; top:-9px; right:-7px; display:inline-flex; width:22px; height:22px; border-radius:50%; background:var(--hm-green); color:white; border:2px solid white; align-items:center; justify-content:center;}
 .zsa-hm-trackdone .zsa-hm-icon {width:14px; height:14px; flex-basis:14px;}
-@media (max-width:760px) { .zsa-hm-track {grid-template-columns:repeat(3,minmax(0,1fr));} }
-@media (max-width:480px) { .zsa-hm-track {grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media (max-width:420px) { .zsa-hm-trackstep {font-size:14px; padding:6px 8px; gap:6px; overflow-wrap:anywhere;} .zsa-hm-tracknum {flex-basis:24px; height:24px;} }
+@media (max-width:860px) and (min-width:601px) { .zsa-hm-trackstep {font-size:14px; padding:6px 7px; gap:6px;} .zsa-hm-tracknum {flex-basis:24px; height:24px;} }
+.zsa-hm .zsa-hm-trackstep {height:100%; font-size:15px; line-height:1.25;}
+@media (max-width:860px) { .zsa-hm .zsa-hm-trackstep {font-size:14px;} }
+/* On phones the parts take one row: the current part shows its name, the others their number. */
+@media (max-width:600px) {
+  .zsa-hm-track {display:flex; gap:5px;}
+  .zsa-hm-track > li {flex:0 0 45px;}
+  .zsa-hm-track > li:has([aria-current="step"]) {flex:1 1 0; min-width:0;}
+  .zsa-hm-trackstep {min-height:46px; padding:4px; justify-content:center; font-size:14px; overflow-wrap:anywhere;}
+  .zsa-hm-trackstep[aria-current="step"] {justify-content:flex-start; padding:4px 8px;}
+  .zsa-hm-trackstep:not([aria-current]) > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  .zsa-hm-trackstep[aria-current="step"] > .zsa-hm-tracknum {display:none;}
+}
+/* The smallest phones have no room for the name, which is also the title right below. */
+@media (max-width:359px) {
+  .zsa-hm-track > li, .zsa-hm-track > li:has([aria-current="step"]) {flex:1 1 0;}
+  .zsa-hm-trackstep[aria-current="step"] {justify-content:center;}
+  .zsa-hm-trackstep[aria-current="step"] > .zsa-hm-tracknum {display:inline-flex;}
+  .zsa-hm-trackstep > span:not([class]) {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+}
 
-/* Layout: bench and task card side by side on wide screens */
-.zsa-hm-layout {display:grid; gap:18px; align-items:start;}
-@media (min-width:980px) { .zsa-hm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);} }
+/* Layout. Phones: one column, and the script moves the drawing into the task card. From 601 px the drawing is on the
+   left and stays on the screen beside the task. From 980 px the data tables sit under the drawing. */
+.zsa-hm-layout {display:grid; gap:14px; align-items:start; grid-template-columns:minmax(0,1fr);}
+.zsa-hm-bench {display:contents;}
+.zsa-hm-tables {min-width:0;}
+.zsa-hm-tables > :first-child {margin-top:0;}
+.zsa-hm-side {display:grid; gap:14px; min-width:0;}
+.zsa-hm-bench > .zsa-hm-scenebox {position:sticky; top:8px;}
+@media (min-width:601px) {
+  .zsa-hm-layout {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
+  .zsa-hm-bench > .zsa-hm-scenebox {grid-column:1; grid-row:1;}
+  .zsa-hm-side {grid-column:2; grid-row:1;}
+  .zsa-hm-bench > .zsa-hm-tables {grid-column:1 / -1;}
+}
+@media (min-width:980px) {
+  .zsa-hm-layout {grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr); grid-template-rows:auto 1fr;}
+  .zsa-hm-bench > .zsa-hm-scenebox {position:static;}
+  .zsa-hm-side {grid-row:1 / 3;}
+  .zsa-hm-bench > .zsa-hm-tables {grid-column:1; grid-row:2;}
+}
 
-/* The bench */
-.zsa-hm-bench {min-width:0; background:var(--hm-bench); border:1px solid #b8cbd6; border-radius:16px; padding:14px; color:var(--hm-ink);}
-.zsa-hm .zsa-hm-benchtitle {font-size:20px; margin:0 0 10px;}
-.zsa-hm-scenebox {display:grid; gap:10px; background:white; border:1px solid var(--hm-line); border-radius:14px; padding:8px;}
-.zsa-hm-scene {display:block; width:100%; height:auto; border-radius:10px;}
+/* The bench: a title bar, the drawing and its readout */
+.zsa-hm-scenebox {min-width:0; background:#101e32; border:1px solid #30445b; border-radius:18px; box-shadow:0 8px 20px #1026401a; overflow:hidden;}
+.zsa-hm .zsa-hm-benchtitle {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:2px 12px;
+  color:#c2d5e6; font-size:14px; font-weight:500; margin:0; padding:9px 15px; letter-spacing:normal;}
+.zsa-hm-benchtitle span {font-weight:700; color:white;}
+.zsa-hm-scene {display:block; width:100%; height:auto; max-height:56vh; background:#0b1b2c;}
+.zsa-hm-svgsmall {font-size:17.5px; font-weight:600; fill:#d9e6f0;}
+.zsa-hm-svgtick {font-size:17.5px; fill:#d9e6f0; font-variant-numeric:tabular-nums;}
+.zsa-hm-svgnum {font-size:18px; font-weight:750;}
+/* The key under the graph */
+.zsa-hm-key {display:flex; flex-wrap:wrap; gap:2px 22px; padding:7px 15px 9px; color:#d9e6f0;}
+.zsa-hm-svgkey {display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:600; line-height:1.3;}
+.zsa-hm-svgkey::before {content:""; width:26px; height:14px; background:#1c5a45; border:1px solid #2fbf71;}
+.zsa-hm-svgkey--off::before {width:30px; height:0; background:none; border:0; border-top:3px dashed #d9e6f0;}
+@media (max-width:340px) {
+  .zsa-hm-key {gap:2px 6px; padding:6px 6px 8px;}
+  .zsa-hm-svgkey {gap:4px; font-size:14px; letter-spacing:-.02em;}
+  .zsa-hm-svgkey::before, .zsa-hm-svgkey--off::before {width:14px;}
+}
+/* After a trial its line is drawn once, and the response shows after it. */
+.zsa-hm-fresh {animation:zsa-hm-draw 1.4s linear;}
+.zsa-hm-drop {animation:zsa-hm-show .6s .9s ease-out backwards;}
+.zsa-hm-pulse {animation:zsa-hm-show .9s ease-out;}
+@keyframes zsa-hm-draw {from {clip-path:inset(-10px 100% -10px 0);} to {clip-path:inset(-10px 0 -10px 0);}}
+@keyframes zsa-hm-show {from {opacity:0;} to {opacity:1;}}
+@media (prefers-reduced-motion:reduce) { .zsa-hm :is(.zsa-hm-fresh, .zsa-hm-drop, .zsa-hm-pulse) {animation:none;} }
+@media (forced-colors:active) {
+  .zsa-hm-scene {forced-color-adjust:none; background:Canvas;}
+  .zsa-hm-scene :where(path,rect,ellipse) {fill:Canvas; stroke:CanvasText; stroke-width:2.5;}
+  .zsa-hm-scene [fill="none"] {fill:none;}
+  .zsa-hm-scene [fill="url(#zsa-hm-glass)"] {fill:none;}
+  .zsa-hm-scene .zsa-hm-liquid {fill:GrayText; stroke:none;}
+  .zsa-hm-scene .zsa-hm-solid {fill:CanvasText;}
+  .zsa-hm-scene polyline {stroke:CanvasText;}
+  .zsa-hm-scene .zsa-hm-range {fill:GrayText; stroke:none;}
+  .zsa-hm-scene .zsa-hm-end {fill:CanvasText;}
+  .zsa-hm-scene .zsa-hm-svgnum {fill:Canvas;}
+  .zsa-hm-scene :is(.zsa-hm-cross, .zsa-hm-organ) {stroke:CanvasText; stroke-width:4;}
+  .zsa-hm-key .zsa-hm-svgkey::before {border-color:CanvasText;}
+  .zsa-hm-key .zsa-hm-svgkey--range::before {forced-color-adjust:none; background:GrayText;}
+  .zsa-hm-scene .zsa-hm-detail {display:none;}
+  .zsa-hm-scene text {fill:CanvasText;}
+}
 
 /* Tables */
-.zsa-hm-tablewrap {overflow-x:auto; margin:12px 0 0; max-width:100%; background:white; border:1px solid var(--hm-line); border-radius:12px; padding:0 10px 6px;}
+.zsa-hm-tablewrap {overflow-x:auto; margin:0; max-width:100%; background:white; border:1px solid var(--hm-line); border-radius:12px; padding:0 10px 6px;}
 .zsa-hm-table {border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums;}
 .zsa-hm-table caption {text-align:left; font-weight:700; padding:8px 0; color:var(--hm-ink);}
 .zsa-hm-table th, .zsa-hm-table td {padding:6px 8px; border-top:1px solid var(--hm-line); text-align:left; vertical-align:middle;}
@@ -67,7 +139,7 @@ body:has(.zsa-hm) {background:#eef2f5;}
 .zsa-hm-table thead th {background:#f1f5f9; color:var(--hm-ink); font-size:14px;}
 
 /* Task card */
-.zsa-hm-taskcard {background:white; border:1px solid var(--hm-line); border-radius:16px; padding:16px 18px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
+.zsa-hm-taskcard {background:white; border:1px solid var(--hm-line); border-radius:16px; padding:12px 18px 16px; min-width:0; box-shadow:0 6px 18px #0f25400f;}
 .zsa-hm-taskcard h2:focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
 .zsa-hm-done {margin-top:14px; padding-top:6px; border-top:1px solid var(--hm-line);}
 .zsa-hm-observe {margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--hm-teal); background:#f0f9f9; border-radius:0 10px 10px 0; color:var(--hm-ink);}
@@ -88,15 +160,13 @@ body:has(.zsa-hm) {background:#eef2f5;}
 .zsa-hm-model summary {cursor:pointer; min-height:44px; display:flex; align-items:center; gap:8px; font-weight:650; color:var(--hm-ink);}
 @media (max-width:480px) {
   .zsa-hm {padding-left:10px; padding-right:10px;}
-  .zsa-hm-bench {padding:10px;}
-  .zsa-hm-taskcard {padding:12px;}
   .zsa-hm-table th, .zsa-hm-table td {padding:5px 5px;}
   .zsa-hm-barside {margin-left:0;}
 }
 
 
 /* Key terms bar: six words, each opens a short gloss with the word in the other language */
-.zsa-hm-terms {margin:0 0 12px; padding:10px 14px 12px; background:white; border:1px solid var(--hm-line); border-radius:14px;}
+.zsa-hm-terms {margin:0; min-width:0; padding:10px 14px 12px; background:white; border:1px solid var(--hm-line); border-radius:14px;}
 .zsa-hm-termshead {display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; color:var(--hm-ink);}
 .zsa-hm .zsa-hm-termshead h2 {font-size:18px; margin:0;}
 .zsa-hm .zsa-hm-termsnote {margin:0;}
@@ -108,14 +178,8 @@ body:has(.zsa-hm) {background:#eef2f5;}
 .zsa-hm .zsa-hm-gloss p {margin:0;}
 .zsa-hm-other {color:#334155;}
 
-/* The graph */
-.zsa-hm-svgsmall {font-size:16px; font-weight:650; fill:#1e293b;}
-.zsa-hm-svgtick {font-size:14px; fill:#334155;}
-.zsa-hm-svgkey {font-size:14px; font-weight:650; fill:#1e293b;}
-.zsa-hm-svgnum {font-size:15px; font-weight:700;}
-
 /* Feedback loop strip: change, sensor, response, each a card with an arrow between them */
-.zsa-hm-loop {margin:0 0 12px; padding:10px 12px; background:white; border:1px solid var(--hm-line); border-radius:14px;}
+.zsa-hm-loop {margin:0 0 14px; padding:10px 12px; background:white; border:1px solid var(--hm-line); border-radius:14px;}
 .zsa-hm .zsa-hm-looptitle {margin:0 0 8px; font-weight:650; color:var(--hm-ink);}
 .zsa-hm-loopsteps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; list-style:none; margin:0; padding:0;}
 .zsa-hm-loopstep {position:relative; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border:2px solid var(--hm-teal); border-radius:12px; background:#f0f9f9; min-width:0; overflow-wrap:anywhere;}
@@ -138,39 +202,43 @@ body:has(.zsa-hm) {background:#eef2f5;}
 .zsa-hm-badge {display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:700; border:2px solid #7d93ad; color:#475569; background:white;}
 .zsa-hm-badge--done {background:var(--hm-green); border-color:var(--hm-green); color:white;}
 .zsa-hm-badge--now {background:var(--hm-teal); border-color:var(--hm-teal); color:white; box-shadow:0 0 0 3px #99d5d6;}
-.zsa-hm .zsa-hm-rowtitle {margin:16px 0 4px;}
+.zsa-hm .zsa-hm-rowtitle {margin:12px 0 4px;}
 .zsa-hm-example-box {margin:10px 0; padding:8px 12px; border:2px dashed #7d93ad; border-radius:12px; background:#f8fafc;}
 .zsa-hm .zsa-hm-example-title {margin:0 0 4px; font-weight:700; color:var(--hm-ink);}
 .zsa-hm-predict {margin:8px 0 0; padding:8px 12px 10px; border:1px solid var(--hm-line); border-radius:12px;}
-.zsa-hm .zsa-hm-legend {margin:0 0 8px; font-weight:650; color:var(--hm-ink);}
+.zsa-hm .zsa-hm-legend {margin:0 0 8px; font-weight:650; font-size:16px; line-height:1.4; color:var(--hm-ink);}
 .zsa-hm-predictbtns {display:flex; flex-wrap:wrap; gap:8px;}
-.zsa-hm .zsa-hm-predbtn {flex:1 1 110px; justify-content:center; background:white; color:var(--hm-ink); border:2px solid #7d93ad; font-weight:650;}
+.zsa-hm .zsa-hm-predbtn {flex:1 1 0; min-width:68px; justify-content:center; background:white; color:var(--hm-ink); border:2px solid #7d93ad; font-weight:650;}
 .zsa-hm .zsa-hm-predbtn:hover {background:#f1f6fc;}
 .zsa-hm .zsa-hm-predbtn[aria-pressed="true"] {background:var(--hm-ink); border-color:var(--hm-ink); color:white;}
 .zsa-hm-arrow {font-size:22px; line-height:1;}
 .zsa-hm-observe--surprise {border-left-color:var(--hm-amber); background:#fff7ed;}
 .zsa-hm .zsa-btn:disabled {opacity:.75; cursor:not-allowed;}
 
-/* The active trial shares the phone viewport with its drawing. */
-.zsa-hm-taskcard .zsa-hm-scenebox {grid-template-columns:minmax(0,1fr); margin-top:10px;}
-.zsa-hm-taskcard .zsa-hm-scene {max-height:32vh;}
-.zsa-hm-taskcard :is(.zsa-hm-example-box, .zsa-hm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
-@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
+/* On phones the drawing fills the task card from edge to edge, right above the button. */
+@media (max-width:600px) {
+  .zsa-hm .zsa-hm-taskcard {padding:10px 12px 12px;}
+  .zsa-hm-taskcard .zsa-hm-scenebox {margin:8px -13px 0; border-width:1px 0; border-radius:0;}
+  .zsa-hm-taskcard .zsa-hm-benchtitle {display:none;}
+  .zsa-hm-scene {max-height:36vh;}
+  .zsa-hm-scene .zsa-hm-svgtick {font-size:21px;}
+  .zsa-hm-scene .zsa-hm-svgsmall {font-size:19px;}
+  .zsa-hm-row {margin:8px 0 4px;}
+}
+@media (max-height:500px) and (min-width:601px) {
+  .zsa-hm .zsa-hm-benchtitle {padding:5px 12px;}
+  .zsa-hm-scene {max-height:calc(100vh - 170px);}
+}
+.zsa-hm-taskcard :is(.zsa-hm-example-box, .zsa-hm-observe) p {margin:3px 0; line-height:1.45;}
+.zsa-hm-taskcard .zsa-hm-badges {margin:10px 0;}
+@media (max-width:600px) {
+  .zsa-hm-taskcard .zsa-hm-scenebox {margin-bottom:10px;}
+  .zsa-hm-key {padding:4px 12px 6px;}
+  .zsa-hm .zsa-hm-badges {margin:8px 0;}
+  .zsa-hm-predictbtns {gap:6px;}
+  .zsa-hm .zsa-hm-predbtn {padding:8px 6px; gap:4px;}
   .zsa-hm-taskcard :is(.zsa-hm-example-box, .zsa-hm-observe) {font-size:16px; line-height:1.4;}
 }
-@media screen and (min-width:680px) and (max-width:979px) and (max-height:500px) {
-  .zsa-hm-taskcard {display:grid; grid-template-columns:45% minmax(0,1fr); column-gap:12px; align-items:center;}
-  .zsa-hm-taskcard > * {grid-column:1 / -1;}
-  .zsa-hm-taskcard .zsa-hm-scenebox {grid-column:1;}
-  .zsa-hm-taskcard .zsa-hm-scenebox + * {grid-column:2;}
-  .zsa-hm-taskcard .zsa-hm-scene {max-height:60vh;}
-}
-@media screen and (max-width:600px), screen and (max-width:979px) and (max-height:500px) {
-  .zsa-hm-taskcard .zsa-hm-scenebox {padding:3px;}
-  .zsa-hm-taskcard .zsa-hm-svgkey {font-size:32px; transform:translate(-72px,8px);}
-  .zsa-hm-taskcard .zsa-hm-scene rect[stroke] {transform:translate(-72px,4px);}
-  .zsa-hm-taskcard .zsa-hm-scene line[stroke-dasharray] {transform:translate(-28px,4px);}
-  .zsa-hm-taskcard .zsa-hm-scene line + .zsa-hm-svgkey {transform:translate(-28px,8px);}
-  .zsa-hm-taskcard .zsa-hm-svgtick {font-size:20px;}
-  .zsa-hm-taskcard .zsa-hm-svgnum {font-size:19px;}
-}
+.zsa-hm-taskcard :is(.zsa-hm-example-box, .zsa-hm-observe):focus-visible {outline:3px solid #1d4ed8; outline-offset:2px;}
+@media (max-width:340px) { .zsa-hm .zsa-hm-predbtn {padding:8px 3px; font-size:14px;} .zsa-hm-arrow {font-size:18px;} }
+@media (max-width:860px) and (min-width:601px) { .zsa-hm .zsa-hm-predbtn {padding:8px 6px; gap:5px;} }

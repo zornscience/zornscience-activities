@@ -1,6 +1,8 @@
 # Virtual Microscope and Cell Structure Lab
 
-Version: 1.0.2
+Version: 1.1.0
+
+Version 1.1.0: the lab opens on a large microscope beside what you see through it. The lens in use points at the slide, the focus knob on the drawing turns with the slider, and the words that used to be small print in the picture (slide, magnification, field width, scale bar, focus) are under it. Part 4 is a large cell. On phones the drawing sits right by the trial; from 601 px it stays beside the task; from 980 px the results table sits under it. The run bar and the key terms are below the lab. The numbers, questions, data and words did not change.
 
 Drawing labels narrow just enough to fit when the Spanish words are longer. The step buttons use two columns up to 860 px wide.
 

@@ -1,6 +1,11 @@
 # Meiosis and Crossing Over Lab: testing
 
-Version: 1.0.2
+Version: 1.1.0
+
+## Drawing (tests/e2e/meiosis-bench.spec.js)
+
+- At 320, 360, 390, 844 and 1366 px in both languages, in all four parts: the drawing is on the screen with the worked example, the Run button and each result, its writing is large enough, nothing is cut off, and there is no sideways scrolling.
+- High contrast (light and dark) keeps the cells, the chromosomes and the words.
 
 Run `npx playwright test tests/e2e/labels-fit.spec.js` in Chromium. In Spanish, every word in the drawings and step buttons must be whole at 360, 500, 768, 861 and 1366 px.
 
