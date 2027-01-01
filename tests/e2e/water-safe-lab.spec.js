@@ -180,8 +180,10 @@ test("the scene title follows the flasks, the standards, the taps and the colori
   await expect(title).toContainText("The colorimeter shows: --.");
   await check(page, "limit", "right");
   await act(page, 2);
-  await expect(title).toContainText("full to the line with 1.00 × 10⁻³ M copper(II) sulfate");
+  // The description does not give away the first answer.
+  await expect(title).toContainText("full to the line with copper(II) sulfate solution");
   await check(page, "step1", "right");
+  await expect(title).toContainText("full to the line with 1.00 × 10⁻³ M copper(II) sulfate");
   await check(page, "volume", "right");
   await act(page, 1);
   await expect(title).toContainText("are almost colorless");

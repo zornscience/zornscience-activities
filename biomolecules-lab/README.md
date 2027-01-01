@@ -1,6 +1,6 @@
 # Biomolecules Food Testing Lab
 
-Version: 1.1.0
+Version: 1.1.1
 
 The first thing on the page is a large drawing of the bench: five test tubes in front of a light box (over a hot plate and a glass water bath in the sugar test), brown paper hanging in front of a lamp, or a white spot plate with a strip of brown paper for the four foods. The row the student is on has a mint number. A dropper holds the reagent over that tube, and after a run three drops fall and the color of the result comes up (not with reduced motion). The drawing uses the model's own result colors and the row numbers of the table.
 

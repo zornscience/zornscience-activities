@@ -207,7 +207,7 @@ test("biomolecules: Style Kit, lesson and new Spanish terms are used, and are in
   assert.equal(es["Biomolecules Food Testing Lab"], "Laboratorio de biomoléculas en los alimentos");
   assert.equal(es["Lab check"], "Comprobación del laboratorio");
   const terms = read("SPANISH_TERMS.md");
-  assert.match(terms, /## Biomolecules Food Testing Lab \(biomolecules-lab 1\.1\.0\)/);
+  assert.match(terms, /## Biomolecules Food Testing Lab \(biomolecules-lab 1\.1\.1\)/);
   for (const term of ["Laboratorio de biomoléculas en los alimentos", "reactivo de Benedict", "reactivo de Biuret", "papel estraza", "mancha translúcida",
     "baño María", "rojo ladrillo", "café amarillento", "azul negro", "control negativo / control positivo", "alimento misterioso", "grenetina"]) {
     assert.ok(terms.includes("| " + term), term);
@@ -241,14 +241,14 @@ test("biomolecules: no dashes in the lab's files and the page is wired like the 
   const html = read("biomolecules-lab/index.html");
   for (const asset of ["../shared/zsa-i18n.js", "../shared/zsa-labkit.js", "../shared/zsa-embed.js", "../shared/zsa-header.js",
     "../shared/zsa-codes.js", "../shared/zsa-labcheck.js", "model.js", "data.js", "lab.js", "labcheck.js"]) {
-    assert.ok(html.includes('src="' + asset + '?v=1.1.0"'), asset);
+    assert.ok(html.includes('src="' + asset + '?v=1.1.1"'), asset);
   }
-  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.0"]);
-  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.1.0"'));
-  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.0"'));
-  assert.match(html, /<meta name="zsa-version" content="1\.1\.0">/);
-  assert.match(read("biomolecules-lab/README.md"), /^Version: 1\.1\.0$/m);
-  assert.match(read("biomolecules-lab/TESTING.md"), /^Version: 1\.1\.0$/m);
+  assert.deepEqual([...new Set([...html.matchAll(/\?v=([\d.]+)/g)].map(x => x[1]))], ["1.1.1"]);
+  assert.ok(html.includes('href="../shared/zsa-labcheck.css?v=1.1.1"'));
+  assert.ok(html.includes('href="../shared/zsa-about.css?v=1.1.1"'));
+  assert.match(html, /<meta name="zsa-version" content="1\.1\.1">/);
+  assert.match(read("biomolecules-lab/README.md"), /^Version: 1\.1\.1$/m);
+  assert.match(read("biomolecules-lab/TESTING.md"), /^Version: 1\.1\.1$/m);
   assert.match(html, /connect-src 'none'/);
   assert.ok(html.indexOf('src="lab.js') < html.indexOf('src="labcheck.js'));
   assert.equal((html.match(/id="zsa-bm-check"/g) || []).length, 1);

@@ -1,6 +1,6 @@
 # Biomolecules Food Testing Lab: testing
 
-Version: 1.1.0
+Version: 1.1.1
 
 ## Phone layout
 
